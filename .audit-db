@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T17:09:15.789228",
+  "generated": "2026-10-11T10:31:50.309875",
   "stats": {
     "total_findings": 40,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 664,
+    "files_audited": 693,
     "files_with_findings": 15,
-    "files_clean": 649,
+    "files_clean": 678,
     "integrity_avg": 97
   },
   "findings": [
@@ -1952,7 +1952,7 @@
       "phase": 10,
       "integrity": 100,
       "findings": 1,
-      "auditDate": "2026-10-09"
+      "auditDate": "2026-10-11"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -1983,6 +1983,16 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-07-26"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/TaoMath2.lean",
+      "id": "tao_math2_compiled",
+      "label": "Tao Math 2.0 (Caltech 2026, compiled)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-10-11"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
@@ -2142,6 +2152,26 @@
       "auditDate": "2026-07-26"
     },
     {
+      "file": "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
+      "id": "filter_precision",
+      "label": "Filter Precision (verification, reporting, curation)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-10-11"
+    },
+    {
+      "file": "PhysProof/Foundations/ProofEconomy/Frontier.lean",
+      "id": "problem_frontier",
+      "label": "Problem Frontier (difficulty is unbounded)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-10-11"
+    },
+    {
       "file": "PhysProof/Foundations/ProofEconomy/Goodhart.lean",
       "id": "goodhart_divergence",
       "label": "Goodhart Divergence (proxies and goals)",
@@ -2162,6 +2192,16 @@
       "auditDate": "2026-08-21"
     },
     {
+      "file": "PhysProof/Foundations/ProofEconomy/LivingNetwork.lean",
+      "id": "living_network",
+      "label": "Living Network (add, retract, no circular support)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-10-11"
+    },
+    {
       "file": "PhysProof/Foundations/ProofEconomy/Pipeline.lean",
       "id": "proof_pipeline",
       "label": "Proof Pipeline (capacity algebra)",
@@ -2170,6 +2210,26 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-07-26"
+    },
+    {
+      "file": "PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean",
+      "id": "red_blue_team",
+      "label": "Red Team / Blue Team (weakest link and additive review)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-10-11"
+    },
+    {
+      "file": "PhysProof/Foundations/ProofEconomy/Renewal.lean",
+      "id": "problem_renewal",
+      "label": "Problem Renewal (the renewable cycle as a geometric series)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-10-11"
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
@@ -3479,6 +3539,30 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
+      "id": "coulomb_dirac_polynomial_witness",
+      "label": "Constructed Coulomb Dirac radial polynomials",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean",
+      "id": "coulomb_dirac_quantization",
+      "label": "Dirac Coulomb polynomial quantization",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+      "id": "coulomb_finite_mass",
+      "label": "Hydrogen \u2014 displayed finite-mass energy terms",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/DirichletBox.lean",
       "id": "dirichlet_box",
       "label": "Dirichlet Box (Frequency Floor from the Eigen-ODE)",
@@ -3612,7 +3696,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-10-09"
+      "auditDate": "2026-10-11"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -3725,7 +3809,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-10-09"
+      "auditDate": "2026-10-11"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -4097,6 +4181,16 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Validation/Math2Test.lean",
+      "id": "math2_test",
+      "label": "Math 2.0 Validation (ETP and IGP24 population counts)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-10-11"
+    },
+    {
       "file": "PhysProof/Validation/Measurement.lean",
       "id": "measurement",
       "label": "Measurement",
@@ -4230,6 +4324,22 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "id": "hydrogen_2026_test",
+      "label": "Hydrogen 2026 \u2014 experiment resolves the Rydberg approximation",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean",
+      "id": "hydrogen_dirac_enclosure",
+      "label": "Hydrogen Dirac correction \u2014 certified enclosure",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
       "id": "hydrogen_like_ladder_test",
       "label": "Hydrogen-like Ladder \u2014 1S\u20133S/1S\u20132S ratio, 1S Lamb shift, muonium and positronium vs the derived Bohr prediction",
@@ -4237,6 +4347,22 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+      "id": "hydrogen_recoil_enclosure",
+      "label": "Hydrogen \u2014 certified quadratic mass correction",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+      "id": "hydrogen_recoil_test",
+      "label": "Hydrogen \u2014 finite-mass terms widen the missing correction",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
@@ -4455,6 +4581,14 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+      "id": "antibunching_source_test",
+      "label": "Quantum-dot antibunching \u2014 classical intensity mixtures excluded",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
       "id": "chsh_corpus_test",
       "label": "CHSH Corpus \u2014 eight experiments inside the derived window (2, 2\u221a2]",
@@ -4488,6 +4622,14 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "id": "mermin_corpus_test",
+      "label": "Mermin experiments \u2014 finite classical mixtures excluded",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
@@ -4534,6 +4676,14 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+      "id": "superdense_capacity_test",
+      "label": "Superdense coding \u2014 measured capacity and derived logarithms",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
@@ -4602,7 +4752,7 @@
     {
       "file": "PhysProof/Validation/Unified.lean",
       "id": "unified_validation",
-      "label": "Unified Validation \u2014 comparisons and CHSH predictions",
+      "label": "Unified Validation \u2014 comparisons and derived model tests",
       "phase": 10,
       "integrity": 100,
       "findings": 0

@@ -1,7 +1,33 @@
 {
-  "generated": "2026-10-11T01:31:56.037212+00:00",
+  "generated": "2026-10-11T17:28:13.644373+00:00",
   "root": "PhysProof",
   "findings": [
+    {
+      "decl": "etp_equational_laws",
+      "file": "PhysProof/Validation/Math2Test.lean",
+      "line": 290,
+      "check": "fake-exact-experimental",
+      "severity": "critical",
+      "detail": "`uncertainty := 0` on a record with no exactness warrant and a real publication DOI \u2014 no exactness warrant found in experimentName / source / decl name. An experimental value quoted as exact is unfalsifiable: no measurement can disagree with it. Encode the published error bar, or add an `exact-by-definition` comment saying why it is exact.",
+      "experimentName": "Equational Theories Project: equational laws on magmas",
+      "value": "4694",
+      "uncertainty": "0",
+      "zero_uncertainty_bucket": "unclassified",
+      "doi": "10.48550/arXiv.2512.07087"
+    },
+    {
+      "decl": "etp_implication_edges",
+      "file": "PhysProof/Validation/Math2Test.lean",
+      "line": 301,
+      "check": "fake-exact-experimental",
+      "severity": "critical",
+      "detail": "`uncertainty := 0` on a record with no exactness warrant and a real publication DOI \u2014 no exactness warrant found in experimentName / source / decl name. An experimental value quoted as exact is unfalsifiable: no measurement can disagree with it. Encode the published error bar, or add an `exact-by-definition` comment saying why it is exact.",
+      "experimentName": "Equational Theories Project: implication-graph edges determined",
+      "value": "22028942",
+      "uncertainty": "0",
+      "zero_uncertainty_bucket": "unclassified",
+      "doi": "10.48550/arXiv.2512.07087"
+    },
     {
       "decl": "gw250114_delta_f_220",
       "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
@@ -1079,12 +1105,12 @@
     }
   ],
   "stats": {
-    "literal_field_sites": 392,
-    "literals_seen": 390,
-    "literal_sites_upper_bound": 392,
-    "records_parsed": 383,
+    "literal_field_sites": 395,
+    "literals_seen": 393,
+    "literal_sites_upper_bound": 395,
+    "records_parsed": 386,
     "records_skipped": 7,
-    "physics_records": 370,
+    "physics_records": 373,
     "toy_records_excluded": 13,
     "parse_success_rate": 97.7,
     "head_vs_field_site_gap": 2,
@@ -1095,18 +1121,18 @@
     "unparsed_value_forms": [],
     "unparsed_uncertainty_forms": [],
     "suppressed_records": 18,
-    "zero_uncertainty_records": 99,
+    "zero_uncertainty_records": 102,
     "zero_uncertainty_buckets": {
       "exact-count": 42,
-      "unclassified": 8,
+      "unclassified": 10,
       "si-exact-2019": 3,
-      "theoretical-value": 27,
+      "theoretical-value": 28,
       "project-self-record": 14,
       "proposal-design": 5
     },
     "value_quote_forms": {
       "decimal": 209,
-      "integer": 133,
+      "integer": 136,
       "exact-rational": 19,
       "compound": 11,
       "scientific": 11
@@ -1114,14 +1140,15 @@
     "sigfig_status": {
       "coherent": 247,
       "skipped: single-significant-digit integer reference value carries no decimal-place claim": 8,
-      "n/a (uncertainty is exactly 0)": 99,
+      "n/a (uncertainty is exactly 0)": 102,
       "skipped: value written as `compound` \u2014 no decimal resolution is defined for it": 11,
       "over-quoted": 3,
       "under-quoted": 1,
       "skipped: value written as `exact-rational` \u2014 no decimal resolution is defined for it": 14
     },
-    "findings_total": 75,
+    "findings_total": 77,
     "findings_by_check": {
+      "fake-exact-experimental": 2,
       "uncertainty-exceeds-value": 6,
       "sigfig-over-quoted": 1,
       "empty-doi-on-cited-record": 37,
@@ -1132,6 +1159,7 @@
       "stale-pdg-edition": 12
     },
     "findings_by_severity": {
+      "critical": 2,
       "high": 7,
       "low": 44,
       "informational": 24

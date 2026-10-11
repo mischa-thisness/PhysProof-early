@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-11T01:33:04.288530+00:00",
+  "generated": "2026-10-11T17:46:40.525234+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -2553,6 +2553,36 @@
         "PhysProof.aphasic_induction_consistent"
       ],
       "nonkernel_axiom_closure": []
+    },
+    {
+      "name": "etp_implication_edges",
+      "display_name": "Equational Theories Project: edges of the implication graph determined",
+      "file": "PhysProof/Validation/Math2Test.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "unregistered",
+      "witnesses": [],
+      "nonkernel_axiom_closure": null
+    },
+    {
+      "name": "etp_equational_laws",
+      "display_name": "Equational Theories Project: equational laws on magmas studied",
+      "file": "PhysProof/Validation/Math2Test.lean",
+      "pass": false,
+      "axioms_required": [],
+      "status": "unregistered",
+      "witnesses": [],
+      "nonkernel_axiom_closure": null
+    },
+    {
+      "name": "igp24_transitive_groups_degree24",
+      "display_name": "Transitive permutation groups of degree 24 (candidate Galois groups of irreducible degree-24 polynomials)",
+      "file": "PhysProof/Validation/Math2Test.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "unregistered",
+      "witnesses": [],
+      "nonkernel_axiom_closure": null
     },
     {
       "name": "z_mass_mutant_rejected",
@@ -5419,7 +5449,7 @@
   },
   "stats": {
     "total_axioms": 133,
-    "total_experiments": 356,
+    "total_experiments": 359,
     "axioms_with_experiment_coverage": 0,
     "coverage_pct": 0.0,
     "axioms_with_any_usage": 73,
@@ -5447,7 +5477,7 @@
     "coverage_basis": "measured Lean axiom closures of registered validation witnesses; checked receipt reuse permitted",
     "coverage_scope": "registered witnesses only; proof dependence is not experimental confirmation",
     "experiments_with_witness": 265,
-    "experiments_without_witness": 91,
+    "experiments_without_witness": 94,
     "registered_witnesses_measured": 397,
     "evidence_status": "current"
   },
@@ -5851,8 +5881,8 @@
     "PhysProof.zooZBosonMassTest_consistent": []
   },
   "measured_build": [
-    1791679521.86253,
-    1791679719.1735144
+    1791740485.900773,
+    1791740510.5489137
   ],
-  "inputs_fingerprint": "4356754e1ffe5828a2ea64eba8d3a8f5ebaef7ef26f230a776f66ed5a31efa01"
+  "inputs_fingerprint": "d08fc0f897dc941975cdede69a1f4335b3d526e678ae0d64b4535434fb48990e"
 }

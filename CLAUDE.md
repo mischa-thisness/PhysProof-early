@@ -9,21 +9,23 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-09T17:26:21-06:00 -->
+<!-- Last updated: 2026-10-11T11:49:02-06:00 -->
 
 ## Current Project State
 
 ### Recorded build report
-The lifecycle reported a successful build when this snapshot was generated. No exact-commit receipt is embedded here.
+Build completed successfully.
+
+This is a lifecycle report at snapshot generation time, not an exact-commit verification receipt.
 
 ### Sorry Stats
-- Open: 9 (+1 orphaned DB record(s) with no live declaration)
+- Open: 8 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 32 — documented admissions; DO NOT DISCHARGE
-- Sorry tokens in source: 41 (= open + permanent)
-- Done: 650 — 559 genuine · 70 axiom-discharged · 21 specified (conditional-form)
-- Done (historical): 821 — 157 excluded as stale: 132 vanished, 23 missing-file, 2 now-axiom (provenance recount 2026-06-16)
+- Sorry tokens in source: 40 (= open + permanent)
+- Done: 651 — 560 genuine · 70 axiom-discharged · 21 specified (conditional-form)
+- Done (historical): 822 — 157 excluded as stale: 132 vanished, 23 missing-file, 2 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 3 (trivial/True — not real proofs)
-- Ready: 9
+- Ready: 8
 - Blocked: 0
 - Stuck: 0
 
@@ -42,7 +44,8 @@ The lifecycle reported a successful build when this snapshot was generated. No e
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       935 sessions
+       937 sessions
 
 ### Next Priority
-(check latest journal)
+- Decision `s937-area-law-port-route`: port a formalisation of the OpenAI family-265 argument (or any independently verified proof) into PhysProof once one exists. The observation that decides it is TNLean #8735 completing, or a refereed paper. Until then the loop should not swing tactically at `uniform_area_law_unconditional`.
+- …(truncated — see latest journal)

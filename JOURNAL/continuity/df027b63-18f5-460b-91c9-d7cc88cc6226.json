@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "session",
+  "author": "Claude (autonomous loop)",
+  "session_id": "937",
+  "investigation_id": "grid-area-law",
+  "title": "The 2D area law is still open; a uniform boundary-squared law is proved",
+  "outcome": "uniform_area_law_unconditional remains an open sorry: two audits found the statement faithful and not vacuous, and three literature reviews found no accepted proof or counterexample as of 2026-10-11. Proved pure-kernel instead: on the open L x L grid, 2*min(|A|,|A^c|) <= (crossing edges)^2 uniformly in L, hence S(A) <= (log q / 2) * boundary(A)^2 for every unit vector (GridIsoperimetry.lean, commit 4660db7a2, full build 9011 jobs, no detector flags).",
+  "changes": [
+    "Added PhysProof/Targets/GridIsoperimetry.lean: uniform edge isoperimetry, the boundary-squared entropy law, tightness at L = 2, and three probes of the open target's statement.",
+    "Logged statement verification, three probes, a decomposition attempt and a POSTMORTEM for uniform_area_law_unconditional; effort check GREEN.",
+    "Committed Codex's 2026-10-09 compassion research notes (7f13c38b2) and nine session-936 event records (6a493723f) before the loop started."
+  ],
+  "uncertainty": "The only claimed proof of the target (OpenAI family 265, public 2026-10-06) is unrefereed and still being formalised in TNLean; no exact-commit receipt or fresh kernel replay was recorded for 4660db7a2, only a local integrated build.",
+  "next_decision": "Port a verified formalisation of the 2D area law when TNLean #8735 completes (decision s937-area-law-port-route); meanwhile the loop moves to M2 road unit U2.",
+  "evidence": [
+    {
+      "label": "Technical record",
+      "path": "JOURNAL/session-937.md"
+    },
+    {
+      "label": "Boundary-squared law and probes",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Open target",
+      "path": "PhysProof/Targets/GridAreaLaw.lean"
+    },
+    {
+      "label": "Anshu-Arad-Gosset, area law for 2D frustration-free systems",
+      "url": "https://arxiv.org/abs/2103.02492"
+    }
+  ],
+  "id": "df027b63-18f5-460b-91c9-d7cc88cc6226",
+  "recorded_at": "2026-10-11T17:29:27.813244Z"
+}

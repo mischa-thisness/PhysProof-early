@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-11T01:32:08.939604+00:00",
+  "generated": "2026-10-11T17:28:41.648065+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -1874,6 +1874,7 @@
     "PhysProof.Foundations.Metatheory.SheafOfSorries": "kernel-pure",
     "PhysProof.Foundations.Metatheory.Soundness": "kernel-pure",
     "PhysProof.Foundations.Metatheory.TaoICM": "kernel-pure",
+    "PhysProof.Foundations.Metatheory.TaoMath2": "kernel-pure",
     "PhysProof.Foundations.Metatheory.TegmarkIPAM": "compiler-trusted-transitive",
     "PhysProof.Foundations.Metatheory.VExpr": "kernel-pure",
     "PhysProof.Foundations.PhysicalConstants": "kernel-pure",
@@ -1892,9 +1893,14 @@
     "PhysProof.Foundations.Probability.BornRuleFromBits": "compiler-trusted-transitive",
     "PhysProof.Foundations.Probability.MartinLofRandomness": "compiler-trusted-transitive",
     "PhysProof.Foundations.ProofEconomy.ExpositionChannel": "kernel-pure",
+    "PhysProof.Foundations.ProofEconomy.FilterPrecision": "kernel-pure",
+    "PhysProof.Foundations.ProofEconomy.Frontier": "kernel-pure",
     "PhysProof.Foundations.ProofEconomy.Goodhart": "kernel-pure",
     "PhysProof.Foundations.ProofEconomy.LiveRoad": "kernel-pure",
+    "PhysProof.Foundations.ProofEconomy.LivingNetwork": "kernel-pure",
     "PhysProof.Foundations.ProofEconomy.Pipeline": "kernel-pure",
+    "PhysProof.Foundations.ProofEconomy.RedBlueTeam": "kernel-pure",
+    "PhysProof.Foundations.ProofEconomy.Renewal": "kernel-pure",
     "PhysProof.Foundations.QuantumDarwinism.BroadcastCircuit": "compiler-trusted-transitive",
     "PhysProof.Foundations.QuantumDarwinism.CausalRecords": "compiler-trusted-transitive",
     "PhysProof.Foundations.QuantumDarwinism.ClassicalBroadcast": "compiler-trusted-transitive",
@@ -2050,6 +2056,7 @@
     "PhysProof.Physics.Quantum.BuzekHillery": "kernel-pure",
     "PhysProof.Physics.Quantum.CHSHExpectation": "kernel-pure",
     "PhysProof.Physics.Quantum.CloningOptimality": "kernel-pure",
+    "PhysProof.Physics.Quantum.CoulombAction": "kernel-pure",
     "PhysProof.Physics.Quantum.CoulombCharge": "kernel-pure",
     "PhysProof.Physics.Quantum.CoulombDiracPolynomialWitness": "kernel-pure",
     "PhysProof.Physics.Quantum.CoulombDiracQuantization": "kernel-pure",
@@ -2107,6 +2114,7 @@
     "PhysProof.Targets.GrandUnification": "compiler-trusted-transitive",
     "PhysProof.Targets.GridAreaLaw": "kernel-pure",
     "PhysProof.Targets.GridCircuitBoundary": "kernel-pure",
+    "PhysProof.Targets.GridIsoperimetry": "kernel-pure",
     "PhysProof.Targets.HolographicEntropy": "compiler-trusted-transitive",
     "PhysProof.Targets.HolographicEntropyCone": "kernel-pure",
     "PhysProof.Targets.ItFromBitBridge": "compiler-trusted-transitive",
@@ -2162,6 +2170,7 @@
     "PhysProof.Validation.LandauerLadderTest": "compiler-trusted-transitive",
     "PhysProof.Validation.LandauerTest": "kernel-pure",
     "PhysProof.Validation.LanguageOfThoughtTest": "compiler-trusted-transitive",
+    "PhysProof.Validation.Math2Test": "kernel-pure",
     "PhysProof.Validation.Measurement": "kernel-pure",
     "PhysProof.Validation.MutationTest": "kernel-pure",
     "PhysProof.Validation.Omnibus": "compiler-trusted-transitive",
@@ -2239,9 +2248,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 685,
-    "modules": 685,
-    "import_edges": 1543,
+    "files_scanned": 694,
+    "modules": 694,
+    "import_edges": 1566,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2260,14 +2269,14 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 611,
+      "kernel-pure": 620,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 68
     },
     "module_tier_pct": {
-      "kernel-pure": 89.2,
+      "kernel-pure": 89.3,
       "compiler-trusted-direct": 0.9,
-      "compiler-trusted-transitive": 9.9
+      "compiler-trusted-transitive": 9.8
     },
     "headline_anchors": 19,
     "headline_direct": 0,

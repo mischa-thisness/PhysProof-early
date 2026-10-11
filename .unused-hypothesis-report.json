@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-11T00:47:16.384393+00:00",
+  "generated": "2026-10-11T17:46:46.845950+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -96,14 +96,14 @@
     {
       "name": "coulomb_selfadjoint_realization_unconditional",
       "file": "PhysProof/Physics/Quantum/HydrogenForm.lean",
-      "line": 66,
+      "line": 50,
       "unused": [
         "hZ"
       ],
       "total_hypotheses": 2,
       "confidence": "high",
       "self_annotated": false,
-      "proof_preview": "by            sorry"
+      "proof_preview": "by   exact coulomb_realization_exists_unique Z"
     },
     {
       "name": "cpt_translation_inner_product",
@@ -493,6 +493,19 @@
       "proof_preview": "by   unfold activationProbability   have h := Real.exp_le_exp.mpr (show -2 * \u03b2 \u2264 -\u03b2 * (2 - s) by nlinarith)   linarith"
     },
     {
+      "name": "base_lt_searchSuccess",
+      "file": "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
+      "line": 508,
+      "unused": [
+        "hp0",
+        "hk"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold searchSuccess   have hq0 : 0 < 1 - p := sub_pos.2 hp1   have hq1 : 1 - p < 1 := by linarith   have : (1 - p) ^ k < (1 - p) ^ 1 := pow_lt_pow_right_o"
+    },
+    {
       "name": "bekensteinBound_pos",
       "file": "PhysProof/Physics/Quantum/BekensteinBound.lean",
       "line": 216,
@@ -530,6 +543,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by      by_cases hy0 : y = 0   \u00b7 simp [hy0]; exact cauchySeq_const 0      have huc_raw : UniformContinuousOn f (Icc (-(N : \u211d)) N) :=     IsCompact.uniformContin"
+    },
+    {
+      "name": "contamination_yield_lt_stock",
+      "file": "PhysProof/Foundations/ProofEconomy/Renewal.lean",
+      "line": 904,
+      "unused": [
+        "hP",
+        "hr"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [div_lt_iff\u2080 (by linarith)]   nlinarith"
     },
     {
       "name": "dissipative_resolvent_doubling",
@@ -595,6 +621,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [Nat.even_iff, Nat.even_iff]   omega"
+    },
+    {
+      "name": "faster_ahead_at_every_step",
+      "file": "PhysProof/Foundations/ProofEconomy/Renewal.lean",
+      "line": 554,
+      "unused": [
+        "hr",
+        "hss"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h1r : 0 < 1 - r := by linarith   have hq' : 0 \u2264 renewalRatio s' r := by unfold renewalRatio; linarith   have hqq : renewalRatio s' r \u2264 renewalRatio s "
     },
     {
       "name": "flux_quantum_cooper_pair",
@@ -818,6 +857,19 @@
       "proof_preview": "by   have hN_pos : (0 : \u211d) < (N : \u211d) := Nat.cast_pos.mpr hN         obtain \u27e8x, hx_def\u27e9 : \u2203 x : \u211d, x = (1 - \u03b4) * setup.system_entropy / \u03b7 :=     \u27e8_, rfl\u27e9   have "
     },
     {
+      "name": "renewal_beats_speed",
+      "file": "PhysProof/Foundations/ProofEconomy/Renewal.lean",
+      "line": 842,
+      "unused": [
+        "hr",
+        "hr1"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "div_lt_div_of_pos_left hP (by linarith) (by linarith)"
+    },
+    {
       "name": "restSchedule_end",
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
       "line": 1776,
@@ -907,6 +959,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hg := sqrt_bounds (le_trans hgl hgu)     (show gl ^ 2 \u2264 k ^ 2 - x by linarith [hx.2])     (show k ^ 2 - x \u2264 gu ^ 2 by linarith [hx.1])   let d := (N :"
+    },
+    {
+      "name": "searchSuccess_incomplete_tendsto_one",
+      "file": "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
+      "line": 500,
+      "unused": [
+        "hp1",
+        "hc1"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "searchSuccess_tendsto_one (mul_pos hp0 hc0) (by nlinarith)"
     },
     {
       "name": "singleRail_uniform_geometry_not_binding",
@@ -1612,6 +1677,18 @@
       "proof_preview": "by   intro z hz   have hz_conj : z * starRingEnd \u2102 z = 1 := by     have h := RCLike.mul_conj (K := \u2102) z     simp only [hz, one_pow, RCLike.ofReal_one] at h; exa"
     },
     {
+      "name": "dilution_iff_triage_binding",
+      "file": "PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean",
+      "line": 491,
+      "unused": [
+        "hf'"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hS : 0 < t + f := add_pos_of_pos_of_nonneg ht hf   have hS' : 0 < t + (f + f') := by linarith   constructor   \u00b7 intro h     by_contra hle     have hle"
+    },
+    {
       "name": "discount_reverses_for_every_gamma",
       "file": "PhysProof/Foundations/InformationTheory/CompressionProgress.lean",
       "line": 566,
@@ -2296,6 +2373,18 @@
       "proof_preview": "by   rw [lebesgueAvgApprox_pointPVM_zero _ _ (by omega), integral_blockSymbol_Ico,     blockSet_inter_even, volume_blockTail, ENNReal.toReal_ofReal (by positivi"
     },
     {
+      "name": "lifetime_yield_strictMono_stock",
+      "file": "PhysProof/Foundations/ProofEconomy/Renewal.lean",
+      "line": 852,
+      "unused": [
+        "hr"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [lifetime_yield_eq h\u2080 h\u2082, lifetime_yield_eq h\u2080' h\u2082']   exact div_lt_div_of_pos_right hPP (by linarith)"
+    },
+    {
       "name": "linear_interp_error_bound",
       "file": "PhysProof/Targets/NeuralVerification.lean",
       "line": 484,
@@ -2426,6 +2515,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hstar := S.norm_star_apply_xi_le hy hband     (b := s+1) (fun u hu => le_trans hu.2 (by linarith))   have hexp : (Real.exp ((s+1)/2))^2 = Real.exp (s+"
+    },
+    {
+      "name": "more_compute_beats_better",
+      "file": "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
+      "line": 657,
+      "unused": [
+        "hp'1"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hlt : searchSuccess p' k < 1 := by     unfold searchSuccess     have : 0 < (1 - p') ^ k := pow_pos (by linarith) k     linarith   exact ((searchSucces"
     },
     {
       "name": "multivariate_UAT_relu_mlp_certified",
@@ -2702,6 +2803,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hpow : 0 \u2264 r ^ (m + 1) := pow_nonneg hr _   have hhalf' : (1 / 2 : \u211d) \u2264 1 - r := by linarith   calc     r ^ (m + 1) / (1 - r) \u2264 r ^ (m + 1) / (1 / 2 :"
+    },
+    {
+      "name": "precision_lt_base_iff",
+      "file": "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
+      "line": 418,
+      "unused": [
+        "hpos"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold precision   have hq : 0 < 1 - p := sub_pos.2 hp1   have hD : 0 < p * c + (1 - p) * \u03b5 := by     rcases hc.eq_or_lt with h | h     \u00b7 rw [\u2190 h, mul_zero"
     },
     {
       "name": "prefixList_getElem?",
@@ -3040,6 +3153,18 @@
       "proof_preview": "by         obtain \u27e8_, C\u2080, K, _, hK\u27e9 := hgap         refine \u27e8|C\u2080| + 1, by positivity, fun \u03c4 h\u03c4 => ?_\u27e9         let x : EuclideanSpace4 := (WithLp.equiv 2 (Fin 4 \u2192"
     },
     {
+      "name": "searchSuccess_tendsto_one",
+      "file": "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
+      "line": 487,
+      "unused": [
+        "hp0"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h := tendsto_pow_atTop_nhds_zero_of_lt_one (sub_nonneg.2 hp1) (by linarith : 1 - p < 1)   have h' := (tendsto_const_nhds (x := (1 : \u211d))).sub h   simpa"
+    },
+    {
       "name": "shiftedKineticInverseSymbol_cancel",
       "file": "PhysProof/Physics/Quantum/FreeKineticResolvent.lean",
       "line": 33,
@@ -3364,6 +3489,18 @@
       "proof_preview": "by   have hexp : \u2200 t \u2208 Icc (0 : \u211d) T,       HasDerivWithinAt (fun u : \u211d => NormedSpace.exp (-(u \u2022 a)))         (-(a * NormedSpace.exp (-(t \u2022 a)))) (Icc (0 : \u211d) "
     },
     {
+      "name": "triageYield_ample",
+      "file": "PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean",
+      "line": 473,
+      "unused": [
+        "hpos"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold triageYield   rw [min_eq_right h]   field_simp"
+    },
+    {
       "name": "uniformPLApprox_eq_active_sum_on_subinterval",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
       "line": 3653,
@@ -3485,10 +3622,10 @@
     }
   ],
   "stats": {
-    "total_findings": 282,
+    "total_findings": 293,
     "findings_with_3plus": 17,
     "high_confidence": 15,
-    "low_confidence": 267,
+    "low_confidence": 278,
     "high_confidence_3plus": 3
   }
 }

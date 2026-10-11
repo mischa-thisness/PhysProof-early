@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T23:26:10.122169+00:00",
+  "generated": "2026-10-11T17:48:52.401043+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
@@ -12970,10 +12970,10 @@
     {
       "name": "coulomb_selfadjoint_realization_unconditional",
       "file": "PhysProof/Physics/Quantum/HydrogenForm.lean",
-      "status": "open",
-      "proof_kind": "open",
-      "base": 0.0,
-      "base_reason": "status=open",
+      "status": "done",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -12987,8 +12987,8 @@
         }
       ],
       "bonus": [],
-      "score": 0.0,
-      "dominant_factor": "base(status=open)",
+      "score": 70.0,
+      "dominant_factor": "unused_hypothesis",
       "cross_reports": []
     },
     {
@@ -15688,21 +15688,21 @@
     "count": 709,
     "excluded_stale": 157,
     "decile_histogram": [
-      83,
+      82,
       113,
       71,
       8,
       58,
       0,
       14,
-      17,
+      18,
       28,
       317
     ],
     "decile_sparkline": "\u2582\u2583\u2582 \u2581   \u2581\u2588",
-    "mean": 59.28,
+    "mean": 59.38,
     "median": 72.2,
-    "count_below_50": 333,
+    "count_below_50": 332,
     "done_count_below_50": 291,
     "ten_lowest": [
       {
@@ -15758,8 +15758,8 @@
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-10-09T23:25:03.886272+00:00",
-    "prev_mean": 59.28,
+    "prev_generated": "2026-10-11T17:27:49.937416+00:00",
+    "prev_mean": 59.38,
     "mean_delta": 0.0,
     "changed": 0,
     "new_declarations": [],

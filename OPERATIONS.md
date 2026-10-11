@@ -163,7 +163,7 @@ Surfaces in the AWARENESS briefing section as a gap signal. Outputs: `.papers-co
 
 ## Empirical Grounding (Session 214, expanded through 294)
 
-Benchmark: a per-domain experiment corpus across the `PhysProof/Validation/*.lean` files in 7 domains, every physics domain ≥ 20 experiments. Live counts (experiments · files · per-domain breakdown) come from `make benchmark` → `data/experiment-benchmark.json`: currently <!-- AUTO-STATE:experiments -->356<!-- /AUTO-STATE:experiments --> experiments across <!-- AUTO-STATE:validation-files -->87<!-- /AUTO-STATE:validation-files --> Validation files (<!-- AUTO-STATE:experiments-passfail -->350 pass / 6 fail<!-- /AUTO-STATE:experiments-passfail -->).
+Benchmark: a per-domain experiment corpus across the `PhysProof/Validation/*.lean` files in 7 domains, every physics domain ≥ 20 experiments. Live counts (experiments · files · per-domain breakdown) come from `make benchmark` → `data/experiment-benchmark.json`: currently <!-- AUTO-STATE:experiments -->359<!-- /AUTO-STATE:experiments --> experiments across <!-- AUTO-STATE:validation-files -->88<!-- /AUTO-STATE:validation-files --> Validation files (<!-- AUTO-STATE:experiments-passfail -->352 pass / 6 fail<!-- /AUTO-STATE:experiments-passfail -->).
 
 Anchor modules: `Validation/ParticleZooTest.lean` (13 PDG 2024 masses + Z width + lifetimes), `Validation/FundamentalConstantsTest.lean` (8 CODATA 2022 constants, proves 3.1σ shift in α between 2018 and 2022), `Validation/MutationTest.lean` (deliberate-error testing), `Interactive/Explore.lean` (guided REPL), `Computable/HydrogenSpectrum.lean` (bridges computable/noncomputable gap).
 

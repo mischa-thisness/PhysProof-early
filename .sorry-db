@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-10T19:41:10.160210",
+  "generated": "2026-10-11T11:45:14.416521",
   "stats": {
     "total": 9,
     "open": 8,
@@ -8,7 +8,7 @@
     "done": 651,
     "done_historical": 822,
     "provenance_census": {
-      "present": 667,
+      "present": 668,
       "axiomatized": 2,
       "vanished": 132,
       "missing": 23,
@@ -33992,13 +33992,13 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HydrogenForm.lean",
-      "line": 66,
+      "line": 50,
       "name": "theorem coulomb_selfadjoint_realization_unconditional",
       "kind": "theorem",
       "decl_name": "coulomb_selfadjoint_realization_unconditional",
       "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Agreement with the fixed Coulomb action, including the test-function domain.",
       "strategy": "",
       "reference": "",
@@ -34062,7 +34062,8 @@
           "timestamp": "2026-10-09T17:02:39.179341"
         }
       ],
-      "proof_kind": "genuine"
+      "proof_kind": "genuine",
+      "provenance": "present"
     },
     {
       "attempts": 0,
@@ -35282,16 +35283,16 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 5,
-      "last_attempt": "2026-10-09T15:30:58.091956",
-      "last_attempt_notes": "[partial] decomposition: actual coefficient action and exterior unitary entropy invariance: GridLocalAction source 04ea0f0cf1a96a8e8fc615b9213d835e3b9da588 proves actual coefficient-matrix left/right action, conjugation of reduced density, exterior unitary invariance of reduced state, norm and entropy, and a zero-map counterexample. Isolated full 8953-job build, nine guards and fresh module replay pass. The three grid modules are now merged; integrated checks are running. No entropy growth bound for crossing gates or general area-law proof is claimed.",
+      "attempts": 11,
+      "last_attempt": "2026-10-11T11:26:40.655451",
+      "last_attempt_notes": "[fail] POSTMORTEM: TRIED: statement audit, literature status, three probes, and a uniform boundary-squared law (GridIsoperimetry.lean, 4660db7a2) on top of the s932-s933 grid entropy, product-ground and local-action infrastructure. ERRORED: no step from the full-system gap to a linear entropy bound exists in the repo or in refereed literature; the target is the frustrated, global-gap 2D area-law conjecture (Anshu-Arad-Gosset arXiv:2103.02492 Discussion lists it as open; their strongest 2D result needs frustration-freeness plus a local gap and is only near-linear). WOULD UNBLOCK: a verified proof. The unrefereed OpenAI family-265 preprint (openai/math adc7f124, public 2026-10-06) claims one; LionSR/TNLean is formalising it (#8735, 12 of 24 subtasks on 2026-10-11). Porting that formalisation once complete is the concrete route. NEXT SESSION: check TNLean #8735 status; meanwhile do not swing tactically at this target.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 937: The loop's top target, `uniform_area_law_unconditional` (`PhysProof/Targets/GridAreaLaw.lean:60`), is the frustrated, global-gap two-dimensional area ",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
@@ -35331,6 +35332,49 @@
           "result": "partial",
           "reason": "GridLocalAction source 04ea0f0cf1a96a8e8fc615b9213d835e3b9da588 proves actual coefficient-matrix left/right action, conjugation of reduced density, exterior unitary invariance of reduced state, norm and entropy, and a zero-map counterexample. Isolated full 8953-job build, nine guards and fresh module replay pass. The three grid modules are now merged; integrated checks are running. No entropy growth bound for crossing gates or general area-law proof is claimed.",
           "timestamp": "2026-10-09T15:30:58.091956"
+        },
+        {
+          "session": 937,
+          "strategy": "verification:statement audit + literature status",
+          "result": "partial",
+          "reason": "Statement faithful to openai/math Basic.lean:135, not vacuous (product and Bell-gate witnesses), boundary counts each crossing edge once (card_crossingEdge). Status: open; frustrated global-gap 2D area law unproved in refereed literature (AAG arXiv:2103.02492 Discussion); OpenAI family-265 preprint (public 2026-10-06) claims a proof, unrefereed, TNLean formalisation in progress (#8735 12/24). No defect found.",
+          "timestamp": "2026-10-11T11:10:24.593899"
+        },
+        {
+          "session": 937,
+          "strategy": "decomposition:uniform edge isoperimetry, boundary-squared law",
+          "result": "partial",
+          "reason": "Proved GridIsoperimetry.lean (4660db7a2): 2*min(|A|,|Ac|) <= cross^2 uniformly in L and S(A) <= (log q/2) boundary^2 for every unit vector; pure kernel, both reviewers accepted. It isolates the gap: the target needs boundary^1; for arbitrary unit vectors boundary^2 is tight (half-grid strip, not formalised), so the remaining step must use locality and the gap.",
+          "timestamp": "2026-10-11T11:26:29.559794",
+          "lines_written": 381
+        },
+        {
+          "session": 937,
+          "strategy": "probe:premises inhabited by the product Hamiltonian at the target's binder shape",
+          "result": "partial",
+          "reason": "PROBE 1 in GridIsoperimetry.lean: IsGridHamiltonian, UniqueGround and FullSystemGap hold for productOnsite at every L, q, and the conclusion holds there with zero entropy; the premises are satisfiable, not vacuous.",
+          "timestamp": "2026-10-11T11:26:40.299961"
+        },
+        {
+          "session": 937,
+          "strategy": "probe:zero-boundary regions and complement symmetry",
+          "result": "partial",
+          "reason": "PROBE 2: for any unit vector the empty and full regions have zero entropy and zero boundary, and S(Ac)=S(A); the degenerate cases neither fail nor constrain C.",
+          "timestamp": "2026-10-11T11:26:40.408925"
+        },
+        {
+          "session": 937,
+          "strategy": "probe:Bell-gate witness forces C >= log 2 / 2",
+          "result": "partial",
+          "reason": "PROBE 3 and the companion example: instantiating the 2x2 body of UniformAreaLaw at q=2, J=2, Delta=1 with bellGrid_ground_gap and bellGridState_entropy forces C >= log 2 / 2; the conclusion is not trivially satisfiable.",
+          "timestamp": "2026-10-11T11:26:40.533926"
+        },
+        {
+          "session": 937,
+          "strategy": "POSTMORTEM",
+          "result": "fail",
+          "reason": "TRIED: statement audit, literature status, three probes, and a uniform boundary-squared law (GridIsoperimetry.lean, 4660db7a2) on top of the s932-s933 grid entropy, product-ground and local-action infrastructure. ERRORED: no step from the full-system gap to a linear entropy bound exists in the repo or in refereed literature; the target is the frustrated, global-gap 2D area-law conjecture (Anshu-Arad-Gosset arXiv:2103.02492 Discussion lists it as open; their strongest 2D result needs frustration-freeness plus a local gap and is only near-linear). WOULD UNBLOCK: a verified proof. The unrefereed OpenAI family-265 preprint (openai/math adc7f124, public 2026-10-06) claims one; LionSR/TNLean is formalising it (#8735, 12 of 24 subtasks on 2026-10-11). Porting that formalisation once complete is the concrete route. NEXT SESSION: check TNLean #8735 status; meanwhile do not swing tactically at this target.",
+          "timestamp": "2026-10-11T11:26:40.655451"
         }
       ],
       "proof_kind": "open"
@@ -48234,6 +48278,65 @@
       "sorry_count": 3
     },
     {
+      "file": "PhysProof/Foundations/Metatheory/TaoMath2.lean",
+      "id": "tao_math2_compiled",
+      "label": "Tao Math 2.0 (Caltech 2026, compiled)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "tao_icm_compiled",
+        "filter_precision",
+        "red_blue_team",
+        "problem_renewal",
+        "problem_frontier",
+        "living_network",
+        "math2_test",
+        "honest_gaps"
+      ],
+      "witness_level": "intended",
+      "domain": "metamathematics",
+      "desc": "Terence Tao's \"Math 2.0\" public lecture (AIM Public Lecture Series, Caltech, 2026-10-09; 27 slides) and his AI-views living summary page (updated 2026-10-09) compiled into a register of twenty-eight claims across seven verdicts \u2014 5 provenInHouse \u00b7 9 modelledInHouse \u00b7 1 provedEarlier \u00b7 2 empiricallyAnchored \u00b7 4 selfApplied \u00b7 4 permanentGap \u00b7 3 outOfScope (math2_claims_audit, by decide). Fourteen rows rest on theorems in this tree: five under a stated reading, nine only for a model whose decisive parameter is an empirical premise. Which sources supply rows is our choice: the slides, selected claims from Parts III and V of the summary page, and its header; not every section of those parts yields a row, Parts I, II and IV are not compiled, and, apart from citing the existing is\u2192ought admission (stated over PhysicalAwareSystem), no AWARENESS or physics anchor is touched. The headline is structural, continues the ICM 2026 register, and has a scope. In the smallest model of Tao's renewable cycle, with renewal credited per solved problem and an undiscounted infinite-horizon total, the harvest speed (the quantity we take AI capability to raise: capability as speed, not reach) cancels out of a field's lifetime yield, which is P\u2080/(1\u2212r), set by the initial stock and the renewal factor r. Discount the total (any factor 0 < \u03b4 < 1) and, for a positive stock and admissible speeds, speed strictly raises it (discounted_yield_strictMono_speed). Credit renewal to attempting, where slide 16 and the 2026-09-07 post locate the lessons (reading them as a > 0 follow-up problems per open problem per step is our step), and at a fixed r and a fixed attempt rate a, for a positive stock and speeds with 0 < s(1\u2212r)\u2212a < 2, speed strictly lowers the undiscounted lifetime sum (attempt_lifetime_yield_strictAnti_speed; the sums count problems solved only where 0 \u2264 s \u2264 1 and s(1\u2212r)\u2212a \u2264 1, physicalA_iff in Renewal.lean). That result holds a fixed, as the cancellation holds r fixed: the closed form depends on speed only through a/s (attempt_effective_renewal), so an attempt rate proportional to speed would leave it unchanged. For the undiscounted total, where renewal comes from decides the sign of speed's effect. The cancellation is conservation (conservation, lifetime_yield_of_drain), and it holds because the model assumes every problem is eventually solved, a fixed stock with no inflow except the follow-ups of solved problems (no renewal from attempts), an infinite undiscounted horizon and a renewal factor independent of speed; with the stock fixed, renewal decides how many, and in the depleting case r < 1, where the faster harvester's pool stays non-negative, it is never behind at any step (faster_ahead_at_every_step; with a positive stock and s < s' it is strictly ahead from step 1, faster_strictly_ahead), the sense in which speed decides when. The second finding, close to definitional, is that Tao's two demands about AI output (verify it; measure capability honestly) are one Bayes-precision identity read in two directions: a sound filter makes its output's precision one for every nonzero base rate, so that precision says nothing about the base rate, which survives in the acceptance rate per attempt (sound_acceptRate_injective, for a known completeness c), read against the number of attempts; with failures reported at a known nonzero rate it is also recoverable from the reported share (reportedRate_injOn). That is the negative-results half of slide 11's call; its resource-consumption half, read as the attempt budget against a sound verifier, is that a success rate reported without its budget does not rank generators (more_compute_beats_better). Four rows point at the existing is\u2192ought admission (HonestGaps.is_implies_ought_gap), a marker rather than a formal statement of these judgements: as its own CANDOR note records, its literal type is provable with degenerate witnesses. No new sorry is added. The classifier is a tautology of construction, as in every register-sort module.",
+      "relevance": "The ICM 2026 lecture (TaoICM.lean, Proof Indigestion) analysed a pipeline; the Caltech lecture names its programme \"Math 2.0\" and, in place of a naive problems-to-solutions arrow (slide 17), draws a renewable cycle (slides 18\u201319). It does not withdraw the pipeline, which the summary page keeps in Part V beside the cycle. The lecture also adds reporting bias, unbounded difficulty, ablation and the living network, and the AI-views page supplies the red-team, verification and Simpson's-paradox arguments. Compiling them separates what is a theorem, what is a theorem about a model of our own, whose force as a reading depends on a named empirical premise, what was already proved in the tree, what is data, what is true of this repository, what is a value judgement, and what is not a mathematical claim at all.",
+      "diffRationale": "Inductive Math2Claim (28) + Math2Verdict (7) + total classifier + 28 rfl exhibits + omnibus distribution by decide; bridge examples, each proving every clause its docstring names, typechecking against the theorems in Foundations/ProofEconomy/{FilterPrecision,RedBlueTeam,Renewal,Frontier,LivingNetwork} and the earlier Pipeline, Goodhart and Interpretability/VerificationAsymmetry; two headline theorems (capability_drops_out, one_filter_two_questions), guarded with assert_no_sorry and assert_pure_kernel. Zero axioms, zero sorrys.",
+      "ref": "Tao, \"Math 2.0\", AIM Public Lecture Series, Caltech, 2026-10-09; Tao, \"Terence Tao on AI in mathematics (and beyond)\", living summary, updated 2026-10-09; Tao, Mastodon threads 2025-07-25, 2026-08-27, 2026-09-02, 2026-09-07, 2026-09-08, 2026-10-06",
+      "url": "https://physproof.thisness.us/math-2-0",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-10-11",
+      "links": [
+        {
+          "title": "Math 2.0, Compiled (companion paper)",
+          "url": "https://physproof.thisness.us/math-2-0",
+          "type": "paper"
+        },
+        {
+          "title": "Tao, Math 2.0 (Caltech 2026 slides)",
+          "url": "https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf",
+          "type": "paper"
+        },
+        {
+          "title": "Terence Tao on AI (living summary)",
+          "url": "https://teorth.github.io/tao-web/ai-views.html",
+          "type": "paper"
+        },
+        {
+          "title": "Proof Indigestion, Compiled (the ICM 2026 register)",
+          "url": "https://physproof.thisness.us/proof-indigestion",
+          "type": "paper"
+        },
+        {
+          "title": "The In-Verse Elephant, Compiled (the is\u2192ought admission)",
+          "url": "https://physproof.thisness.us/in-verse",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
       "id": "tegmark_ipam_compiled",
       "label": "Tegmark IPAM 2026 (The Extractable Fraction, compiled)",
@@ -49138,6 +49241,109 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
+      "id": "filter_precision",
+      "label": "Filter Precision (verification, reporting, curation)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [
+        "tao_math2_compiled"
+      ],
+      "blockedBy": [
+        "proof_pipeline"
+      ],
+      "witness_level": "intended",
+      "domain": "metamathematics",
+      "desc": "One Bayes-precision identity read three ways, from Terence Tao's Math 2.0 lecture (Caltech, 2026-10-09), his AI-views summary page, and his 2026-08-27 Mastodon thread. A filter that accepts good items with probability c and bad items with probability \u03b5, applied to a stream whose good fraction is p, accepts a fraction acceptRate = p\u00b7c + (1\u2212p)\u00b7\u03b5 of the attempts and passes a stream of precision p\u00b7c / (p\u00b7c + (1\u2212p)\u00b7\u03b5). Read as VERIFICATION: a sound filter (\u03b5 = 0, c > 0) makes the accepted stream all good for every p > 0; for a base rate strictly between 0 and 1, a filter raises precision iff it discriminates (\u03b5 < c), lowers it iff it anti-discriminates (c < \u03b5, when it accepts anything), and an undiscriminating one that accepts anything (c = \u03b5 \u2260 0) returns exactly p; retrying against a sound and complete verifier (c = 1) drives success to one and beats p from the second attempt on, a sound verifier of completeness c in (0, 1] still drives success to one (the comparison with p can then fail at small k), and one undiscriminating acceptance step at a nonzero rate stays at p. That is one mechanism (verifiability at use time, generator held fixed) for one of the three task features slide 7 names, not slide 6's training-and-investment account. Read as REPORTING (slide 10, \"Reporting bias\", and slide 11): success-only reporting returns the rate one for every nonzero true rate, so the reported share carries no information about the rate; for a true rate strictly between 0 and 1, the reported rate equals the true rate iff failures are reported in full; any known nonzero failure-reporting rate leaves the true rate recoverable. That is the negative-results half of slide 11's call. For its resource-consumption half, read as the number of independent attempts k against a sound verifier (the argument of searchSuccess being the per-attempt verified-success probability p\u00b7c), a success rate reported without k does not rank generators: for any budget k and any per-attempt rate p' < 1, a generator with any per-attempt rate p in (0, 1] succeeds more often at some budget k'; with k \u2260 0 known, the success rate determines p\u00b7c on (\u2212\u221e, 1]. Read as CURATION (Tao's 2026-08-27 Simpson's-paradox toy model): Tao's own made-up numbers invert the well-written to poorly-written ratio from 9 to 1/9, so in this per-item model, which has no volume or capacity term, a journal's admissible false-pass rate becomes exactly 81 times smaller if its output precision is to stay fixed. The headline observation is elementary (x/x = 1): the property that makes a verifier useful is the property that erases the generator's base rate from its output's precision. The base rate survives in the acceptance rate per attempt (injective in p iff c \u2260 \u03b5), which can be read only against the number of attempts.",
+      "relevance": "The AI-views summary page calls verification \"the load-bearing idea across all of Tao's writing\" (the page's own drafted wording) and, later in the same part under \"Measure it honestly\", calls for honest measurement and flags the reporting bias against negative results; slide 11 of the lecture asks that assessments \"fully report key statistics such as resource consumption and negative results\"; slide 10 is the reporting-bias slide (a survivorship-bias diagram above a caption) and slide 20 the stage-3-trial thought experiment. Writing the filter down shows the two demands are one formula pointed at two different questions, and turns the signal-to-noise part of the Simpson's-paradox thread into an exact per-item curation requirement.",
+      "diffRationale": "One precision identity and five auxiliary definitions (acceptRate, the identity's denominator; reportedRate := precision p 1 q, its c = 1 case; and the standalone searchSuccess, share, snr), read three ways; proofs by field arithmetic (div_self, lt_div_iff\u2080, div_lt_iff\u2080, le_div_iff\u2080, mul_eq_zero), a limit through Tendsto.div, the geometric limit tendsto_pow_atTop_nhds_zero_of_lt_one (with an eventually-exists step for the compute comparison), and pow_left_inj\u2080 for recovering the per-attempt rate. Zero sorrys, zero axioms. Elementary by design: the content is the modelling and the identification of three readings, not the difficulty.",
+      "ref": "Tao, \"Math 2.0\", AIM Public Lecture Series, Caltech, 2026-10-09 (slides 4, 6\u20137, 10\u201311, 18\u201320); Tao, \"Terence Tao on AI in mathematics (and beyond)\", living summary, updated 2026-10-09; Tao, Mastodon thread on a variant of Simpson's paradox, 2026-08-27",
+      "url": "https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-10-11",
+      "links": [
+        {
+          "title": "Math 2.0, Compiled (companion paper)",
+          "url": "https://physproof.thisness.us/math-2-0",
+          "type": "paper"
+        },
+        {
+          "title": "Tao, Math 2.0 (Caltech 2026 slides)",
+          "url": "https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf",
+          "type": "paper"
+        },
+        {
+          "title": "Terence Tao on AI (living summary)",
+          "url": "https://teorth.github.io/tao-web/ai-views.html",
+          "type": "paper"
+        },
+        {
+          "title": "Tao, a variant of Simpson's paradox (Mastodon, 2026-08-27)",
+          "url": "https://mathstodon.xyz/@tao/117169038028698262",
+          "type": "paper"
+        },
+        {
+          "title": "Proof Indigestion, Compiled (the ICM 2026 companion)",
+          "url": "https://physproof.thisness.us/proof-indigestion",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ProofEconomy/Frontier.lean",
+      "id": "problem_frontier",
+      "label": "Problem Frontier (difficulty is unbounded)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [
+        "tao_math2_compiled"
+      ],
+      "blockedBy": [
+        "verification_asymmetry"
+      ],
+      "witness_level": "intended",
+      "domain": "metamathematics",
+      "desc": "Slide 8 of Terence Tao's Math 2.0 lecture (Caltech, 2026-10-09): \"the space of mathematical problems remains infinite; and the difficulty level of such problems is unbounded. Because of this, the future frontiers of mathematics will always continue to expand.\" For a proof system over a finite alphabet, with difficulty read as the length of the shortest proof, the step from the first clause to the second is a pigeonhole: only finitely many statements have a proof of length at most k, so if the system proves infinitely many statements, infinitely many lie beyond every budget k, and every budget is exceeded by a larger one that reaches something new. Under this reading the step is also an equivalence: \"difficulty is unbounded\" holds exactly when the system proves infinitely many statements (difficulty_unbounded_iff_infinite; the direction from unbounded difficulty to infinitely many provable statements needs no finite alphabet, unbounded_imp_infinite; the direction from infinitely many provable statements to unbounded difficulty, difficulty_unbounded, can fail without one, natConcl_infinite_not_unbounded). The pigeonhole derives slide 8's second clause from the module's rendering of the first (itself only a reading of \"the space of mathematical problems remains infinite\") and captures no further content of \"unbounded\"; unbounded difficulty here can be nothing more than unbounded statement size (echo_provableWithin_iff, echo_provable_infinite). The antecedent is a hypothesis of the theorems, not a result: it says only that the system has infinitely many distinct outputs (provable_infinite_iff_range_infinite). A system proving finitely many statements fails it, but every proof system of mathematical interest meets it (one proving n = n for every numeral already does), so under this reading slide 8's second clause, and its third clause read without time (`reach_extends_without_end`), hold for every such system over a finite alphabet, whatever the state of mathematics or of AI tools; read in time, the third clause also needs a budget schedule that grows without bound (`schedule_reaches_all_iff_unbounded`). What expands is the reach (the statements provable within budget k); the set of provable statements beyond budget k can only shrink as k grows, and the reach need not grow at every step (evenConcl_in_scope_but_stalls). Read as reach_extends_without_end, \"will always continue to expand\" has no time in it: beyond every budget there is something new to reach. Read in time, with a budget schedule, the reach keeps growing only if the budget grows without bound: an unbounded schedule reaches each provable statement at some finite time (schedule_eventually_reaches), a bounded one leaves infinitely many provable statements unreached at every time (bounded_schedule_misses_infinitely_many), and given the antecedent a schedule reaches every provable statement exactly when it is unbounded (schedule_reaches_all_iff_unbounded). That budgets grow without bound is a premise about future effort and capability which the module assumes and does not derive. A parenthesis in Tao's 2026-09-08 thread, that difficulty \"can even be undecidable\", is not formalized here; read as \"no algorithm decides whether a problem has any certificate at all\" it is the halting problem, already in the tree as certificate_search_uncomputable, which is about Partrec codes rather than this module's proof systems.",
+      "relevance": "Tao's answer to the impression that AI is closing mathematics rests on the infinitude of problems and the unboundedness of difficulty. Compiling it separates what is a theorem (no finite proof budget covers all provable statements: a counting fact) from what is empirical (most problems \"at the current frontier\" remain unsolved even with massive compute: not recorded here), and shows how little the counting fact adds under the shortest-proof reading over a finite alphabet: unbounded difficulty is equivalent to infinitely many provable statements, and can be nothing more than statements getting longer. It also says what \"expand\" can mean: the reach grows without end, but need not grow at every step, and each provable statement is reached at some finite budget; read in time, the reach keeps growing only under a budget that grows without bound, a premise the module assumes. And it notes that the antecedent is cheap: it says only that the system has infinitely many distinct outputs (proved), which every proof system of mathematical interest has (a remark, not a theorem), so under this reading the theorems carry no information about the state of mathematics or of AI.",
+      "diffRationale": "List.finite_length_le for the finite alphabet, image/preimage of finite sets under concl and Option.some, Set.Infinite.diff for the frontier; the converse by bounding the lengths of chosen proofs over a finite set (Set.Finite.bddAbove); the range characterization by preimage and image under Option.some; the bounded schedule by monotonicity from frontier_infinite at the bound; the infinite-alphabet, unary, even and echo systems by explicit proofs. Zero sorrys, zero axioms. A pigeonhole, labelled as such, with its converse.",
+      "ref": "Tao, \"Math 2.0\", Caltech (2026-10-09), slides 8 and 13; Tao, Mastodon thread 2026-09-08 (the drinking-water-and-ocean analogy)",
+      "url": "https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-10-11",
+      "links": [
+        {
+          "title": "Math 2.0, Compiled (companion paper)",
+          "url": "https://physproof.thisness.us/math-2-0",
+          "type": "paper"
+        },
+        {
+          "title": "Tao, Math 2.0 (Caltech 2026 slides)",
+          "url": "https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf",
+          "type": "paper"
+        },
+        {
+          "title": "Tao, Mastodon thread on scarcity among infinitely many problems (2026-09-08)",
+          "url": "https://mathstodon.xyz/@tao/117237320796901560",
+          "type": "paper"
+        },
+        {
+          "title": "The Extractable Fraction, Compiled (verification asymmetry)",
+          "url": "https://physproof.thisness.us/extractable-fraction",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/ProofEconomy/Goodhart.lean",
       "id": "goodhart_divergence",
       "label": "Goodhart Divergence (proxies and goals)",
@@ -49220,6 +49426,48 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/ProofEconomy/LivingNetwork.lean",
+      "id": "living_network",
+      "label": "Living Network (add, retract, no circular support)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [
+        "tao_math2_compiled"
+      ],
+      "blockedBy": [],
+      "witness_level": "intended",
+      "domain": "metamathematics",
+      "desc": "Slide 24 of Terence Tao's Math 2.0 lecture (Caltech, 2026-10-09) describes the Integrated Explicit Analytic Number Theory Network as a living \"spreadsheet\" combining interconnected results \"that can be updated in real time by adding results to, or removing from, the network\". This module models such a network as results with one premise set each: a result is supported when it is present and all its premises are supported (least fixed point, an inductive predicate). Three properties are proved for this model; Tao states no closure property, so they belong to the model, not to the slide. Adding results never invalidates anything (monotonicity; it holds by construction, because no result in the model refutes or conflicts with another). Removing a result invalidates exactly the supported results that depend on it, transitively (retraction_local and its converse retraction_kills_dependents, combined in retraction_iff and supported_diff_iff). And no result on a cycle of premises is supported: a self-justifying loop is never certified (support implies accessibility, and accessibility forbids cycles). Because each result has one premise set, this holds even when the result's other premises are grounded; with alternative derivations, only support derived through the cycle would be excluded. PhysProof's warrant-empty bucket is an analogue of retraction for axioms: it holds out the declarations whose transitive axiom closure contains a currently declared kernel-refuted axiom (refutation artifacts excluded).",
+      "relevance": "Slide 22 lists collating many research papers into a larger living network among Tao's examples of Math 2.0 usage of AI, with the IEANTN as an initial attempt. In this model three closure properties make the support relation predictable under adding and removing: adding cannot remove support, removing affects exactly the dependents, and loops support nothing. The third (no circular support) is the formal counterpart of the statement-verification protocol's circularity check (AGENTS.md cites session 151, where a strategy for cpt_implies_equal_masses assumed its own conclusion), with one seam: the check rejects a proof strategy and session 151 left the statement open, while in the model a result has a single premise set, so a circular one leaves the result itself unsupported.",
+      "diffRationale": "An inductive Supported predicate; monotonicity and retraction locality by induction on it (Relation.ReflTransGen.head for the dependency path); the converse (removal invalidates every dependent) by Relation.ReflTransGen.head_induction_on, giving retraction_iff and supported_diff_iff; no circular support through Acc and core's Acc.transGen. Zero sorrys, zero axioms.",
+      "ref": "Tao, \"Math 2.0\", Caltech (2026-10-09), slides 22 and 24; Tao, ICERM talk \"The Integrated Explicit Analytic Number Theory Network\" (2026-05-15), as summarized on his AI-views page",
+      "url": "https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-10-11",
+      "links": [
+        {
+          "title": "Math 2.0, Compiled (companion paper)",
+          "url": "https://physproof.thisness.us/math-2-0",
+          "type": "paper"
+        },
+        {
+          "title": "Tao, Math 2.0 (Caltech 2026 slides)",
+          "url": "https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf",
+          "type": "paper"
+        },
+        {
+          "title": "Terence Tao on AI (living summary)",
+          "url": "https://teorth.github.io/tao-web/ai-views.html",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/ProofEconomy/Pipeline.lean",
       "id": "proof_pipeline",
       "label": "Proof Pipeline (capacity algebra)",
@@ -49261,6 +49509,119 @@
         {
           "title": "Leiden Declaration on AI and Mathematics",
           "url": "https://leidendeclaration.ai/",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean",
+      "id": "red_blue_team",
+      "label": "Red Team / Blue Team (weakest link and additive review)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [
+        "tao_math2_compiled"
+      ],
+      "blockedBy": [
+        "proof_pipeline"
+      ],
+      "witness_level": "intended",
+      "domain": "metamathematics",
+      "desc": "Terence Tao's red-team/blue-team argument (Mastodon, 2025-07-25; summarized in Part III of his AI-views page) as set algebra. A blue team's vulnerabilities are the union of its members' vulnerabilities, so the system is secure iff every member is (the weakest link); a red team's findings are the union of its members' findings, so contributions add. In this representation the two teams use the same union (the weakest-link iff and additivity hold for both), and the residual (vulnerabilities not found) is monotone in the blue team and antitone in the red team. That is one formal reading of Tao's \"mathematicians would call them 'dual'\"; the theorem uses only the monotonicity of the two aggregators, not weakest-link or additivity, and a De Morgan reading (blue-team strength is a meet, red findings a join) is equally available and also proved. Adding a blue member leaves the residual unchanged iff the red team finds every flaw it adds beyond those already present. Tao's rule that \"'blue team' AI use should only be permitted up to the capability of one's 'red team' to catch and correct any errors generated\" is a sufficient condition for that iff: it implies the iff's right side and is stronger than it. It is also necessary for a builder whose flaws are new, but not in general (kernel-checked counter-model). The exact form of the rule is formalized, not his \"almost all\" form, and a found flaw counts as corrected. In the cost-free set model augmenting the red team never enlarges the residual, while replacing a reliable reviewer with an unreliable one can (kernel-checked witness). A triage model gives one exact reading of \"excessive low-quality reports can dilute attention from critical issues\" for random-order triage, with 'low-quality' read as false reports and 'critical issues' as true findings: extra false reports lower the expected true findings handled iff the new report total exceeds triage capacity. The parenthesis follows Tao's serious-versus-trivial example, so 'low-quality' may also mean trivial but true. The model has no severity; under the false-report reading extra true reports, trivial or not, never lower the expected true findings handled, and the same iff covers the severity reading only with t reread as the reports of critical issues and f as all other reports (kernel-checked witness at capacity 10 facing 5 true and 5 false reports: 15 trivial true reports raise the first reading's yield from 5 to 8 and lower the critical findings handled from 5 to 2). Tao's condition that unreliable output be effectively filtered or triaged by experienced members is not modelled; only its perfect, cost-free extreme is defined, and it sees no dilution by definition.",
+      "relevance": "Tao's case for using unreliable tools on the red team rather than the blue team rests on an asymmetry between two teams he says mathematicians would call 'dual'. Writing it down gives one formal reading of that asymmetry (monotone versus antitone dependence of one residual set, beside a De Morgan meet/join reading), shows that his deployment rule is a sufficient condition for an iff (it implies the iff's right side), and turns two of his caveats into checked statements: replacement can hurt (counter-model replace_can_hurt; augmenting cannot in the cost-free model, by construction) and dilution (an iff for random-order triage, under the reading of low-quality as false; the same iff covers a severity reading once t is reread as the critical reports, and the two readings can disagree). His triability condition and his \"almost all\" tolerance are named as outside the model.",
+      "diffRationale": "Indexed unions over Set \u03b9; monotonicity by biUnion_subset_biUnion_left, and the order-reversal reading from monotonicity alone; De Morgan by Set.compl_iUnion; the residual-invariance iff by set extensionality, restated through Set.diff_subset_iff; necessity for fresh flaws from disjointness, and a Fin 2 counter-model to necessity in general; a concrete Fin 3 counter-model for replacement; the dilution iff by case analysis on min and division monotonicity; monotonicity in true reports by case analysis on min, with the empty desk separately; the two-readings witness by norm_num; the perfect filter's no-dilution by rfl (it holds by definition), and its comparison with random-order triage by case analysis on min, with the empty desk separately. Zero sorrys, zero axioms. Elementary by design.",
+      "ref": "Tao, Mastodon thread on red and blue teams (2025-07-25, posts 1/3 and 3/3); Tao, AI-views living summary (Part III \"Red team over blue team\", updated 2026-10-09); Klowden & Tao, arXiv:2603.26524 \u00a76.2 (cited through the summary, not read)",
+      "url": "https://mathstodon.xyz/@tao/114915604830689046",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-10-11",
+      "links": [
+        {
+          "title": "Math 2.0, Compiled (companion paper)",
+          "url": "https://physproof.thisness.us/math-2-0",
+          "type": "paper"
+        },
+        {
+          "title": "Tao, red team vs blue team (Mastodon, 2025-07-25)",
+          "url": "https://mathstodon.xyz/@tao/114915604830689046",
+          "type": "paper"
+        },
+        {
+          "title": "Terence Tao on AI (living summary)",
+          "url": "https://teorth.github.io/tao-web/ai-views.html",
+          "type": "paper"
+        },
+        {
+          "title": "Tao, Math 2.0 (Caltech 2026 slides)",
+          "url": "https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ProofEconomy/Renewal.lean",
+      "id": "problem_renewal",
+      "label": "Problem Renewal (the renewable cycle as a geometric series)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [
+        "tao_math2_compiled"
+      ],
+      "blockedBy": [
+        "proof_pipeline"
+      ],
+      "witness_level": "intended",
+      "domain": "metamathematics",
+      "desc": "A model of Terence Tao's \"renewable cycle\" (Math 2.0, Caltech 2026-10-09, slides 17\u201319) and of his claim that open problems are being mined \"as a non-renewable resource\" (Mastodon, 2026-09-07; the 2026-09-02 thread's wording is that pre-AI-era problems \"have become something resembling a non-renewable resource\", as uncontaminated benchmarks). A pool of promising open problems is harvested at rate s per step; each solved problem returns r follow-up problems; nothing else enters the pool. The headline, with its scope: with renewal credited per solution and an undiscounted infinite-horizon total, speed cancels (the lifetime yield is exactly P\u2080/(1\u2212r) whenever 0 < s(1\u2212r) < 2, independent of the harvest speed s); discount the total (any factor 0 < \u03b4 < 1) and, for a positive stock and admissible speeds, speed strictly raises it; credit renewal to attempting, a follow-ups per open problem per step with a > 0 (our reading of slide 16's \"The lessons learned while attempting to solve these problems\" and of the 2026-09-07 post's \"the process of solving the problem itself\"), and at a fixed r and a fixed attempt rate a (the same a at both speeds: renewal from attempting that does not change with the harvest speed or with who or what is solving), for a positive stock and speeds with 0 < s(1\u2212r)\u2212a < 2, speed strictly lowers the lifetime sum, which becomes sP\u2080/(s(1\u2212r)\u2212a), the per-solution formula at the effective renewal factor r + a/s. The fixed a carries this result as a fixed r carries the cancellation: the closed form depends on speed and attempt rate only through a/s, for positive speeds the faster closed form is smaller iff its a/s is smaller, and an attempt rate in proportion to the speed cancels the speed again. The inequality between the sums holds on the whole band; it compares numbers of problems solved only where both speeds are physical, 0 \u2264 s \u2264 1 and s(1\u2212r)\u2212a \u2264 1 (elsewhere in the band, e.g. s = 3/2, r = 0, a = 1/10, the first harvest exceeds the pool and, as for the per-solution formula on 1 < s(1\u2212r) < 2, the sum no longer counts problems). For the undiscounted total, at a fixed r and a fixed a, where renewal comes from decides the sign of speed's effect. The cancellation is conservation: for any harvest sequence whatever, (1\u2212r)\u00b7(harvest so far) = P\u2080 \u2212 (pool now), so any schedule that drains the pool, at any speed, has cumulative harvest tending to P\u2080/(1\u2212r). Speed drops out because the model assumes every problem is eventually solved, no inflow besides the follow-ups of solved problems (a fixed P\u2080, no renewal from attempts), an infinite undiscounted horizon and a fixed r; these assumptions carry the result. With attempt renewal and a positive stock the pool never shrinks iff s(1\u2212r) \u2264 a, so at a fixed r < 1 and a fixed a > 0 the same field's pool never shrinks at low speed and shrinks at high speed. For r < 1 and a non-negative stock, a faster harvester whose pool stays non-negative (s \u2264 s' and s'(1\u2212r) \u2264 1) is never behind at any step, and with a positive stock and s < s' it is strictly ahead from step 1 on; in the alternating band 1 < s(1\u2212r) < 2 it can be behind. Consequences, all theorems about the model with a positive stock: at admissible speeds a faster harvester with a lower renewal factor (r' < r < 1) leads at the first step and trails in the limit; with r' < r < 1 and any two admissible speeds (no speed ordering) the lower-renewal harvester's cumulative count is eventually below the other's forever, a one-count temporal analogue of the 2026-09-05 bounded-gaps counterfactual, which is known here only through the summary page's paraphrase (\"more numerical progress and far less mathematics\", two measures at one date, which one count cannot represent); with r < 0 (each solution also spoils other open problems, our reading of slide 16's \"sterilize the surrounding field\") an admissible harvester's lifetime yield is strictly below the initial stock; at r = 1 the pool is constant and, at any positive speed, the cumulative yield unbounded. A kernel-checked neighbourhood exploration (slide 25's \"neighborhood of a theorem\"), for a positive stock and a nonzero speed (so that the first harvest s\u00b7P\u2080 is nonzero), shows the summability region 0 < s(1\u2212r) < 2 is sharp and is not nested with the non-negative-pool region s(1\u2212r) \u2264 1: inside the summability region the pool stays non-negative exactly on 0 < s(1\u2212r) \u2264 1, the band 1 < s(1\u2212r) < 2 is summable with a negative pool, and s(1\u2212r) \u2264 0 with s \u2260 0 (e.g. r = 1, s > 0) has a non-negative pool and no finite total (at s = 0 the harvest is identically 0 and sums to 0). A physical reading also needs 0 \u2264 s \u2264 1 (and, in the attempt model, s(1\u2212r)\u2212a \u2264 1).",
+      "relevance": "Tao's renewable-cycle diagram is qualitative. Writing the smallest model it suggests turns \"Indiscriminate use of AI to solve problems in a non-renewable fashion damages the long-term health and progress of the field\" into a statement with a precise core: for the undiscounted lifetime total, where renewal comes from decides the sign of speed's effect. Credited per solved problem, renewal gives a conservation identity: everything that enters the pool (P\u2080 plus r per solved problem) eventually leaves it (harvested, or for r < 0 spoiled), so harvest speed drops out of the lifetime total. Credited to attempting (our reading of slide 16 and the 2026-09-07 post), it makes speed strictly lower the lifetime total at a fixed r and a fixed attempt rate a; an attempt rate rising in proportion to the speed would cancel the speed again, so the fixed a carries that result. Discounting the total makes speed strictly raise it. In the per-solution model, holding the initial stock P\u2080 fixed, with no inflow of new problems and an undiscounted total, every long-run effect of AI on the lifetime yield therefore runs through the renewal factor; with attempt renewal it runs through the effective factor r + a/s, in which the speed appears. Tao's sources name a second channel the model does not have, which in the model's terms is enlarging the stock, by AI or by prospecting (slide 12: imaginative use of AI expands the research frontier; 2026-09-08: a new tool can \"enlarge the radius of the sphere of results one can plausibly reach\", though he adds that a notable feature of the current AI era is \"the absence of any definitive such boundaries\"; 2026-09-07: prospecting for new sources of problems, proposed there as one response to their depletion, not as something AI does). The model's assumptions (proportional harvest, deterministic fluid pool, constant r, renewal credited per solved problem, a closed pool, every problem eventually solved, an infinite undiscounted horizon) are ours, not Tao's, and are named; so is the attempt-renewal variant and its rate a, held fixed as the speed changes.",
+      "diffRationale": "Geometric series via hasSum_geometric_of_abs_lt_one and summable_geometric_iff_norm_lt_one; the speed-independence by tsum uniqueness; conservation by induction on Finset.sum_range_succ for arbitrary sequences (with an optional inflow term); the drained-pool limit via Tendsto.div_const, upgraded to HasSum under a non-negative harvest by hasSum_iff_tendsto_nat_of_nonneg, with an alternating-harmonic counter-model (Antitone.tendsto_alternating_series_of_tendsto_zero, Real.not_summable_one_div_natCast) showing the upgrade needs a sign condition; the every-step speed comparison by pow_le_pow_left\u2080 (pow_lt_pow_left\u2080 for the strict form) on the conservation identity; the discounted and attempt-renewal variants by the same geometric series with ratios \u03b4(1 \u2212 s(1\u2212r)) and 1 \u2212 s(1\u2212r) + a, compared by div_lt_div_iff\u2080 and nlinarith, and the effective renewal factor by field_simp; the eventual-trailing statement through HasSum.tendsto_sum_nat and Filter.Tendsto.eventually_lt; counter-models at the two boundary points of the summability region, in the alternating band, and at r = 1; the general non-nesting statements by combining harvest_summable_iff with pool_nonneg_iff. Zero sorrys, zero axioms.",
+      "ref": "Tao, \"Math 2.0\", Caltech (2026-10-09), slides 8, 12, 16\u201319, 25; Tao, Mastodon threads of 2026-09-02, 2026-09-07, 2026-09-08, 2026-10-06 (as fetched); the 2026-09-05 bounded-gaps thread (mathstodon 117219548485446992) only through the AI-views summary page's paraphrase (not fetched); Tao, AI-views living summary, Part V",
+      "url": "https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-10-11",
+      "links": [
+        {
+          "title": "Math 2.0, Compiled (companion paper)",
+          "url": "https://physproof.thisness.us/math-2-0",
+          "type": "paper"
+        },
+        {
+          "title": "Tao, Math 2.0 (Caltech 2026 slides)",
+          "url": "https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf",
+          "type": "paper"
+        },
+        {
+          "title": "Tao, open problems as a non-renewable resource (Mastodon, 2026-09-02)",
+          "url": "https://mathstodon.xyz/@tao/117204929023813310",
+          "type": "paper"
+        },
+        {
+          "title": "Tao, the ETP as a case study (Mastodon, 2026-09-07)",
+          "url": "https://mathstodon.xyz/@tao/117230983266837293",
+          "type": "paper"
+        },
+        {
+          "title": "Tao, scarcity among infinitely many problems (Mastodon, 2026-09-08)",
+          "url": "https://mathstodon.xyz/@tao/117237320796901560",
+          "type": "paper"
+        },
+        {
+          "title": "Tao, what a Math 1.0 breakthrough generates (Mastodon, 2026-10-06)",
+          "url": "https://mathstodon.xyz/@tao/117395267721642920",
+          "type": "paper"
+        },
+        {
+          "title": "Terence Tao on AI (living summary)",
+          "url": "https://teorth.github.io/tao-web/ai-views.html",
           "type": "paper"
         }
       ],
@@ -58960,6 +59321,70 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/Math2Test.lean",
+      "id": "math2_test",
+      "label": "Math 2.0 Validation (ETP and IGP24 population counts)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [
+        "tao_math2_compiled"
+      ],
+      "blockedBy": [
+        "measurement"
+      ],
+      "witness_level": "intended",
+      "domain": "metamathematics",
+      "desc": "The two large-scale data sets that slide 13 of Terence Tao's Math 2.0 lecture (Caltech, 2026-10-09) names as early examples, with which, the slide says, \"one can perform new types of experimental mathematics: 'population surveys' rather than 'case studies'\"; slides 14 and 15 describe them. Recorded with sources. The Equational Theories Project determined all 22,028,942 edges of the implication graph between the 4694 simplest equational laws on magmas (Bolan et al., arXiv:2512.07087, abstract); the kernel checks that this is exactly 4694 \u00d7 4693, the number of ordered pairs of distinct laws, and that it exceeds the slide's \"over 22 million\". The IGP24 challenge sought degree-24 polynomials \"with each of the 25,000 possible Galois groups at this degree\"; 25,000 is the number of transitive permutation groups of degree 24 up to conjugacy (OEIS A002106 entry, n = 24; the classification is cited as Hulpke, J. Symbolic Comput. 39 (2005) 1\u201330, whose text was not read), that is, the candidate Galois groups of an irreducible degree-24 polynomial over \u211a. Whether each candidate occurs over \u211a is the inverse Galois problem at degree 24. For the solvable candidates it is a theorem, though not a constructive one: Shafarevich's theorem says every finite solvable group is a Galois group over \u211a (complete proofs in Schmidt and Wingberg, arXiv:math/9809211, and Neukirch, Schmidt and Wingberg, Cohomology of Number Fields, ch. IX; cited as background, the arXiv record checked, neither text read), and a transitive group of degree 24 occurs as the Galois group of an irreducible degree-24 polynomial over \u211a exactly when the abstract group occurs over \u211a (take the fixed field of a point stabiliser, which is core-free). Shafarevich's proof produces no polynomial. The cited sources do not settle the non-solvable candidates, and how many of the 25,000 are solvable was not checked. IGP24's objective was explicit polynomials (\"to locate polynomials with specified Galois groups\", Tao, 2026-09-02 thread). This file claims neither occurrence nor polynomials, and formalizes none of this. The IGP24 theorem is a transcription check, true by construction. Tao's 2026-09-07 estimates (3 billion implications at order five; about 40 billion for pairs of order-four laws) are checked only as arithmetic, under our reading of what he counted, on law counts from an exact Python enumeration (Papers/math-2-0/etp-law-count.py, not kernel-checked) that reproduces the ETP's 4694; its order-five count also equals the closed form Cat(6)\u00b7Bell(7)/2. That reading takes laws of order exactly five and exactly four because those counts match his figures; his post describes the ETP set as laws \"of order at most four\", and the order-at-most parallels (\u2248 3.92 \u00d7 10\u2079 and \u2248 5.17 \u00d7 10\u00b9\u2070) are recorded too. Tao's Simpson's-paradox toy numbers are NOT recorded here: he calls them \"artificial and exaggerated\", and they live as model constants in Foundations/ProofEconomy/FilterPrecision.lean.",
+      "relevance": "Slide 13's claim, that such data sets make a new kind of experimental mathematics possible, is methodological and is not a theorem; what this file anchors is the two counts the slides cite, which sources pin exactly. Neither count is a capability measurement in the sense of FilterPrecision.lean's reporting model, where the denominator is a generator's attempts. The ETP is a complete enumeration of truth values: a false implication is a settled negative answer, not a failed attempt. IGP24's first stage did measure difficulty, by counting how many contestants found a polynomial for each group while polynomials were withheld; releasing the polynomials permanently degraded the ability to repeat that measurement, a cost of more disclosure, not of partial reporting.",
+      "diffRationale": "Three Measurement records with DOIs and one list of enumerated law counts (input data from a Python script, not kernel-checked). Seven theorems: one arithmetic consistency check between the two ETP numbers from the abstract (4694 \u00d7 4693), one inequality against the slide's \"over 22 million\", one transcription check for IGP24 (true by construction, closed by rfl), and four arithmetic checks on the enumerated counts (orders 0\u20134 sum to the ETP's 4694; the order-five count equals Cat(6)\u00b7Bell(7)/2 computed with Mathlib's catalan and Nat.bell; the products behind Tao's 3-billion and 40-billion estimates). Proofs by norm_num, simp, decide and rfl. Zero sorrys, zero axioms.",
+      "ref": "Bolan et al., \"The Equational Theories Project\", arXiv:2512.07087 (2025); OEIS A002106; Hulpke, \"Constructing transitive permutation groups\", J. Symbolic Comput. 39 (2005) 1\u201330; Schmidt and Wingberg, \"Safarevic's theorem on solvable groups as Galois groups\", arXiv:math/9809211 (1998), cited as background; Neukirch, Schmidt and Wingberg, Cohomology of Number Fields, ch. IX, cited as background; Tao, \"Math 2.0\", Caltech (2026-10-09), slides 13\u201315; Tao, Mastodon threads of 2026-09-02 (IGP24) and 2026-09-07 (ETP); Papers/math-2-0/etp-law-count.py",
+      "url": "https://arxiv.org/abs/2512.07087",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-10-11",
+      "links": [
+        {
+          "title": "Math 2.0, Compiled (companion paper)",
+          "url": "https://physproof.thisness.us/math-2-0",
+          "type": "paper"
+        },
+        {
+          "title": "The Equational Theories Project (arXiv:2512.07087)",
+          "url": "https://arxiv.org/abs/2512.07087",
+          "type": "paper"
+        },
+        {
+          "title": "OEIS A002106, number of transitive permutation groups of degree n",
+          "url": "https://oeis.org/A002106",
+          "type": "paper"
+        },
+        {
+          "title": "Schmidt and Wingberg, Safarevic's theorem on solvable groups as Galois groups (arXiv:math/9809211)",
+          "url": "https://arxiv.org/abs/math/9809211",
+          "type": "paper"
+        },
+        {
+          "title": "Tao, Math 2.0 (Caltech 2026 slides)",
+          "url": "https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf",
+          "type": "paper"
+        },
+        {
+          "title": "Tao, Mastodon thread with the IGP24 difficulty map (2026-09-02)",
+          "url": "https://mathstodon.xyz/@tao/117204929023813310",
+          "type": "paper"
+        },
+        {
+          "title": "Tao, Mastodon thread on the ETP and its order-five and pairs estimates (2026-09-07)",
+          "url": "https://mathstodon.xyz/@tao/117230983266837293",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/Measurement.lean",
       "body": "# Experimental Measurement with Uncertainty\n\nThis file defines the core `Measurement` structure for encoding experimental\nphysics data with uncertainty, citation metadata, and dimensional information.\n\n## Main definitions\n\n- `Measurement`                     : structure with rational value, uncertainty, citation, dimension\n- `Measurement.interval`            : maps to `Set.Icc` over `R` via `Q`-to-`R` coercion\n- `Measurement.interval_nonempty`   : proves lower <= upper (well-formedness for `Icc_subset_Icc_iff`)\n- `Measurement.addValues`           : uncertainty propagation for addition (uncertainties add)\n- `Measurement.scaleValue`          : uncertainty propagation for scalar multiplication (|q| * uncertainty)\n- `Measurement.subValues`           : uncertainty propagation for subtraction (uncertainties add)\n\n## Physics context\n\nThe encoded reading \"2.42 +- 0.20\" defines the interval [2.22, 2.62].\nThe structure does not assert that the true value lies there, or assign a\nconfidence level. Those interpretations require the source's uncertainty\nconvention and statistical model. Published finite decimals are stored as\nexact rationals, including values inferred from a fit rather than read directly.\n\n## Citation metadata\n\nThe Lean file IS the database. Every number is traceable to a published paper\nvia `experimentName`, `source`, `doi`, and `year` fields. This eliminates the\nneed for a separate data store \u2014 the formal proof carries its own evidence.\n\n## Connection to Yang-Mills\n\nThe mass gap claim will ultimately be validated against lattice QCD measurements\n(e.g., glueball mass from lattice simulations). Each such measurement will be\nencoded as a `Measurement` and checked against the formally proved bound.\n\n## Design decisions\n\n- **D-01:** Use `Q` for all values (exact arithmetic, `norm_num`-friendly)\n- **D-02:** Citation metadata as structure fields (Lean file = database)\n- **D-03:** `dimension : Dimension` as plain field (not type parameter)\n- **D-08:** Follows `CertifiedApprox.lean` patterns for error propagation",
       "id": "measurement",
@@ -59055,7 +59480,7 @@
       ],
       "witness_level": "stub",
       "domain": "other",
-      "desc": "GENERATED by scripts/generate-validation-omnibus.py (session 921). One Lean conjunction, validation_omnibus_conj, whose type lists every closed TestablePrediction.isConsistent theorem in Validation/ \u2014 249 registered predictions over 261 of the 356 benchmark experiments \u2014 and whose proof is the tuple of those theorems. A second list, refutationRegistry, carries the 88 closed refutations (a cited datum proved to lie OUTSIDE a rival theory's band, the modus-tollens half). The counts are kernel-checked by rfl, so the module cannot claim more entries than it carries, and `--check` fails the generator when a consistency theorem exists in Validation/ that the registry omits.",
+      "desc": "GENERATED by scripts/generate-validation-omnibus.py (session 921). One Lean conjunction, validation_omnibus_conj, whose type lists every closed TestablePrediction.isConsistent theorem in Validation/ \u2014 249 registered predictions over 261 of the 359 benchmark experiments \u2014 and whose proof is the tuple of those theorems. A second list, refutationRegistry, carries the 88 closed refutations (a cited datum proved to lie OUTSIDE a rival theory's band, the modus-tollens half). The counts are kernel-checked by rfl, so the module cannot claim more entries than it carries, and `--check` fails the generator when a consistency theorem exists in Validation/ that the registry omits.",
       "relevance": "The owner's standing goal is a single theorem incorporating all experimental validation. This module is the honest form of that object at the DECLARED witness level (docs/WITNESS-DEPTH.md): it aggregates what the library has kernel-checked against published measurements, and it names the INTENDED witness \u2014 every quantitative law of known physics with a published measurement \u2014 as open. It proves nothing a constituent theorem did not; its content is (a) the single object and (b) the sync contract that keeps the object complete relative to the files.",
       "diffRationale": "Pure aggregation: a structure bundling a phantom experiment type, its TestablePrediction instance and its consistency theorem; a generated list; an explicit And-chain; rfl length facts. Zero sorrys, zero axioms by construction (every entry is an existing kernel-checked theorem).",
       "ref": "Popper, The Logic of Scientific Discovery (1959); PhysProof docs/VALIDATION-AS-PROOF.md, docs/WITNESS-DEPTH.md, docs/AXIOM-LEDGER.md \u00a74",

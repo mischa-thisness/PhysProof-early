@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-11T01:41:26Z",
+  "generated_at": "2026-10-11T17:45:42Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -8,16 +8,16 @@
     "counterexample_attempts": 1
   },
   "counts": {
-    "total_open": 9,
+    "total_open": 8,
     "total_orphaned": 1,
-    "total_attackable": 2,
+    "total_attackable": 1,
     "total_fatigued_blocker": 0,
     "total_permanent": 32,
     "red": 0,
-    "yellow": 2,
-    "green": 0,
+    "yellow": 0,
+    "green": 1,
     "zero_attempts": 0,
-    "with_postmortem": 5
+    "with_postmortem": 6
   },
   "strategy_families": [
     "mathlib-lookup",
@@ -41,40 +41,6 @@
   ],
   "targets": [
     {
-      "name": "theorem coulomb_selfadjoint_realization_unconditional",
-      "file": "PhysProof/Physics/Quantum/HydrogenForm.lean",
-      "line": 66,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "YELLOW",
-      "raw_verdict": "YELLOW",
-      "attempts": 5,
-      "real_attempts": 4,
-      "distinct_families": 3,
-      "probes": 1,
-      "mathlib_searches": 1,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 3,
-      "family_counts": {
-        "mathlib-lookup": 1,
-        "decomposition": 2,
-        "direct": 1,
-        "legacy": 1
-      },
-      "sessions_touched": [
-        928,
-        934,
-        935
-      ],
-      "unmet": [
-        "probes 1/3",
-        "counterexample attempts 0/1"
-      ]
-    },
-    {
       "name": "theorem uniform_area_law_unconditional",
       "file": "PhysProof/Targets/GridAreaLaw.lean",
       "line": 60,
@@ -82,28 +48,28 @@
       "difficulty": "unknown",
       "tags": [],
       "class": "attackable",
-      "verdict": "YELLOW",
-      "raw_verdict": "YELLOW",
-      "attempts": 5,
-      "real_attempts": 5,
-      "distinct_families": 3,
-      "probes": 0,
+      "verdict": "GREEN",
+      "raw_verdict": "GREEN",
+      "attempts": 7,
+      "real_attempts": 6,
+      "distinct_families": 4,
+      "probes": 3,
       "mathlib_searches": 1,
       "counterexample_attempts": 1,
-      "postmortem_written": false,
-      "ladder_max_step": 3,
+      "postmortem_written": true,
+      "ladder_max_step": 8,
       "family_counts": {
         "mathlib-lookup": 1,
-        "decomposition": 3,
-        "direct": 1
+        "decomposition": 4,
+        "direct": 1,
+        "verification": 1
       },
       "sessions_touched": [
         932,
-        933
+        933,
+        937
       ],
-      "unmet": [
-        "probes 0/3"
-      ]
+      "unmet": []
     },
     {
       "name": "theorem asymptotic_internal_transparency_open",

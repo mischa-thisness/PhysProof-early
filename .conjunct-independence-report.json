@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-11T01:31:59.629643+00:00",
+  "generated": "2026-10-11T16:38:00.560281+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -1295,17 +1295,23 @@
         {
           "conjunct": 4,
           "head": "Summable",
-          "grade": "none",
-          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
-          "witness": null
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 3,
+          "witness": {
+            "name": "drain_without_hasSum",
+            "file": "PhysProof/Foundations/ProofEconomy/Renewal.lean",
+            "line": 516,
+            "instance": "h"
+          }
         }
       ],
       "witness_score": {
         "all_but_one": 0,
-        "any_negation": 0,
+        "any_negation": 1,
         "searchable_conjuncts": 4,
         "not_applicable": 1,
-        "verdict": "independence NOT established \u2014 0/4 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+        "verdict": "independence NOT established \u2014 1/4 conjuncts have a bare negation witness, none with the siblings established alongside"
       },
       "suspicious_pairs": [],
       "evidence_strength": "weak",
@@ -9069,6 +9075,37 @@
       "evidence_strength": "moderate"
     },
     {
+      "name": "evenConcl_in_scope_but_stalls",
+      "file": "PhysProof/Foundations/ProofEconomy/Frontier.lean",
+      "line": 598,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 3,
+      "top_level_arity": 3,
+      "conjunct_heads": [
+        null,
+        "Provable",
+        null
+      ],
+      "proof_components": 3,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "{n | Provable evenConcl n}.Infinite",
+          "text_j": "(\u2200 k, \u2203 n, Provable evenConcl n \u2227 \u00ac ProvableWithin evenConcl k n)",
+          "evidence": [
+            {
+              "kind": "head-occurs-in-sibling",
+              "detail": "head predicate `Provable` of conjunct 2 occurs as a token inside conjunct 1"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "bottleneck_migrates",
       "file": "PhysProof/Foundations/ProofEconomy/Pipeline.lean",
       "line": 329,
@@ -10447,16 +10484,16 @@
     }
   ],
   "stats": {
-    "files_scanned": 685,
-    "declarations_scanned": 16552,
+    "files_scanned": 693,
+    "declarations_scanned": 16764,
     "predicates_with_arity_ge_3": 125,
     "arity_earned": 1,
     "arity_partially_earned": 0,
     "arity_unaudited": 116,
     "predicates_with_suspicious_pairs": 8,
-    "theorem_conjunctions_seen": 414,
-    "theorem_conjunctions_flagged": 15,
+    "theorem_conjunctions_seen": 426,
+    "theorem_conjunctions_flagged": 16,
     "instance_duplicate_components": 45,
-    "total_findings": 68
+    "total_findings": 69
   }
 }

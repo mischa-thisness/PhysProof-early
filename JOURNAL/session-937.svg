@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="On the grid, twice the smaller side of a region is at most the square of its crossing edges, so every state's entropy is at most half log q times boundary squared. The linear area law for gapped ground states remains open.">
+<!-- LAYOUT viewport=desktop canvas=900x300
+(28,28,470,20,"The area law is still open; its square is not")
+(28,47,700,12,"A uniform edge-isoperimetric inequality on the L × L grid bounds every state's entropy by boundary²")
+(700,28,60,12,"PROVED")
+(800,28,40,12,"OPEN")
+(44,221,60,11,"region A")
+(150,221,110,11,"6 crossing edges")
+(370,92,300,15,"Volume: S(A) ≤ log q · min(|A|, |Aᶜ|)")
+(370,124,420,15,"Grid geometry: 2·min(|A|, |Aᶜ|) ≤ (crossing edges)²")
+(370,152,400,13,"Half grid at L = 6: 2 · 18 = 6², so the constant 2 is tight")
+(370,178,430,13,"Checked in Lean at L = 2; the open target needs boundary¹")
+(28,252,360,20,"S(A) ≤ (log q / 2) · boundary(A)²")
+(480,250,180,12,"GridIsoperimetry.lean:298 ↗")
+(28,274,800,12,"Holds for every unit vector. The linear law for gapped ground states (uniform_area_law_unconditional) remains open.")
+(28,293,460,10,"PhysProof · Session 937 · Claude · Edge isoperimetry and the 2D area law")
+-->
+<rect width="900" height="300" fill="#121e2d"/>
+<g font-family="sans-serif" fill="#eef2f6">
+<rect x="682" y="10" width="92" height="26" rx="13" fill="#275746"/>
+<rect x="778" y="10" width="86" height="26" rx="13" fill="#5a4a22"/>
+<path d="M28 57H872M28 233H872" stroke="#46617c"/>
+<rect x="44" y="62" width="128" height="146" rx="12" fill="#254f6a" fill-opacity=".45" stroke="#86c9f0" stroke-dasharray="5 4"/>
+<path d="M60 74L104 74M104 74L148 74M192 74L236 74M236 74L280 74M60 98L104 98M104 98L148 98M192 98L236 98M236 98L280 98M60 122L104 122M104 122L148 122M192 122L236 122M236 122L280 122M60 146L104 146M104 146L148 146M192 146L236 146M236 146L280 146M60 170L104 170M104 170L148 170M192 170L236 170M236 170L280 170M60 194L104 194M104 194L148 194M192 194L236 194M236 194L280 194M60 74L60 98M60 98L60 122M60 122L60 146M60 146L60 170M60 170L60 194M104 74L104 98M104 98L104 122M104 122L104 146M104 146L104 170M104 170L104 194M148 74L148 98M148 98L148 122M148 122L148 146M148 146L148 170M148 170L148 194M192 74L192 98M192 98L192 122M192 122L192 146M192 146L192 170M192 170L192 194M236 74L236 98M236 98L236 122M236 122L236 146M236 146L236 170M236 170L236 194M280 74L280 98M280 98L280 122M280 122L280 146M280 146L280 170M280 170L280 194" stroke="#6d859d" stroke-width="2" fill="none"/>
+<path d="M148 74L192 74M148 98L192 98M148 122L192 122M148 146L192 146M148 170L192 170M148 194L192 194" stroke="#f5c477" stroke-width="5" fill="none"/>
+<circle cx="60" cy="74" r="5" fill="#86c9f0"/><circle cx="60" cy="98" r="5" fill="#86c9f0"/><circle cx="60" cy="122" r="5" fill="#86c9f0"/><circle cx="60" cy="146" r="5" fill="#86c9f0"/><circle cx="60" cy="170" r="5" fill="#86c9f0"/><circle cx="60" cy="194" r="5" fill="#86c9f0"/><circle cx="104" cy="74" r="5" fill="#86c9f0"/><circle cx="104" cy="98" r="5" fill="#86c9f0"/><circle cx="104" cy="122" r="5" fill="#86c9f0"/><circle cx="104" cy="146" r="5" fill="#86c9f0"/><circle cx="104" cy="170" r="5" fill="#86c9f0"/><circle cx="104" cy="194" r="5" fill="#86c9f0"/><circle cx="148" cy="74" r="5" fill="#86c9f0"/><circle cx="148" cy="98" r="5" fill="#86c9f0"/><circle cx="148" cy="122" r="5" fill="#86c9f0"/><circle cx="148" cy="146" r="5" fill="#86c9f0"/><circle cx="148" cy="170" r="5" fill="#86c9f0"/><circle cx="148" cy="194" r="5" fill="#86c9f0"/><circle cx="192" cy="74" r="5" fill="#c6deed"/><circle cx="192" cy="98" r="5" fill="#c6deed"/><circle cx="192" cy="122" r="5" fill="#c6deed"/><circle cx="192" cy="146" r="5" fill="#c6deed"/><circle cx="192" cy="170" r="5" fill="#c6deed"/><circle cx="192" cy="194" r="5" fill="#c6deed"/><circle cx="236" cy="74" r="5" fill="#c6deed"/><circle cx="236" cy="98" r="5" fill="#c6deed"/><circle cx="236" cy="122" r="5" fill="#c6deed"/><circle cx="236" cy="146" r="5" fill="#c6deed"/><circle cx="236" cy="170" r="5" fill="#c6deed"/><circle cx="236" cy="194" r="5" fill="#c6deed"/><circle cx="280" cy="74" r="5" fill="#c6deed"/><circle cx="280" cy="98" r="5" fill="#c6deed"/><circle cx="280" cy="122" r="5" fill="#c6deed"/><circle cx="280" cy="146" r="5" fill="#c6deed"/><circle cx="280" cy="170" r="5" fill="#c6deed"/><circle cx="280" cy="194" r="5" fill="#c6deed"/>
+<text x="28" y="28" font-size="20">The area law is still open; its square is not</text>
+<text x="28" y="47" font-size="12" fill="#b9c9dd">A uniform edge-isoperimetric inequality on the L × L grid bounds every state's entropy by boundary²</text>
+<text x="700" y="28" font-size="12" fill="#c7ffde">PROVED</text>
+<text x="800" y="28" font-size="12" fill="#ffdaa0">OPEN</text>
+<text x="44" y="221" font-size="11" fill="#b9e4ff">region A</text>
+<text x="150" y="221" font-size="11" fill="#ffdaa0">6 crossing edges</text>
+<text x="370" y="92" font-size="15">Volume: S(A) ≤ log q · min(|A|, |Aᶜ|)</text>
+<text x="370" y="124" font-size="15" fill="#ffdaa0">Grid geometry: 2·min(|A|, |Aᶜ|) ≤ (crossing edges)²</text>
+<text x="370" y="152" font-size="13" fill="#b9c9dd">Half grid at L = 6: 2 · 18 = 6², so the constant 2 is tight</text>
+<text x="370" y="178" font-size="13" fill="#b9c9dd">Checked in Lean at L = 2; the open target needs boundary¹</text>
+<text x="28" y="252" font-size="20" fill="#c7ffde">S(A) ≤ (log q / 2) · boundary(A)²</text>
+<text x="480" y="250" font-size="12" fill="#a9ccff" data-lean-file="PhysProof/Targets/GridIsoperimetry.lean" data-lean-line="298" style="cursor:pointer" text-decoration="underline">GridIsoperimetry.lean:298 ↗</text>
+<text x="28" y="274" font-size="12" fill="#b9c9dd">Holds for every unit vector. The linear law for gapped ground states (uniform_area_law_unconditional) remains open.</text>
+<text x="28" y="293" font-size="10" font-style="italic" fill="#b9c9dd">PhysProof · Session 937 · Claude · Edge isoperimetry and the 2D area law</text>
+</g></svg>

@@ -1,9 +1,8 @@
 {
-  "generated": "2026-10-09T17:20:04.962034",
-  "total_triaged": 9,
+  "generated": "2026-10-11T11:45:15.823081",
+  "total_triaged": 8,
   "verdicts": {
     "FATIGUED": 7,
-    "SUSPICIOUS": 1,
     "UNKNOWN": 1
   },
   "results": [
@@ -138,33 +137,12 @@
       "blocks_count": 1
     },
     {
-      "name": "coulomb_selfadjoint_realization_unconditional",
-      "file": "PhysProof/Physics/Quantum/HydrogenForm.lean",
-      "line": 66,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 6,
-      "verdict": "SUSPICIOUS",
-      "findings": [
-        {
-          "check": "false_pattern",
-          "verdict": "SUSPICIOUS",
-          "reason": "Unbounded operator theorem may need domain condition"
-        }
-      ],
-      "good_patterns": [
-        "has self-adjoint condition",
-        "has boundedness condition"
-      ],
-      "blocks_count": 0
-    },
-    {
       "name": "uniform_area_law_unconditional",
       "file": "PhysProof/Targets/GridAreaLaw.lean",
       "line": 60,
       "status": "open",
       "difficulty": "unknown",
-      "attempts": 5,
+      "attempts": 11,
       "verdict": "UNKNOWN",
       "findings": [],
       "good_patterns": [],
