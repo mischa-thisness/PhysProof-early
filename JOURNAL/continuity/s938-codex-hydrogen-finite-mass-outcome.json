@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "s938-codex-hydrogen-finite-mass-outcome",
+  "kind": "session",
+  "author": "Codex",
+  "session_id": "938",
+  "investigation_id": "hydrogen-finite-mass",
+  "title": "Finite-mass hydrogen milestone integrated; publication followups handed over",
+  "outcome": "The finite-mass certificate, aggregate and graph linkage are already on origin/main. Nine audited Lean files and three authored evidence files are unchanged. The historical full-freshness failure was caused by a root-module omission; main already fixed it, and all 68 existing checker regressions passed on the resumed fresh checkout. The live catalogue contains the hydrogen trail and three refutations.",
+  "changes": [
+    "Preserved the original 27-OK/1-STALE publication failure beside the later integrated repair and historical 28-OK receipt.",
+    "Recorded current main/live differences and an explicit integrator handoff; no duplicate proof or checker edit was introduced."
+  ],
+  "uncertainty": "Live ca07d59f7 predates main 87d6d9e4a. Main and live catalogue have no matching whole-source build receipt and retain stale hydrogen Progress badges; current integration needs build, evidence review, regeneration and publication by the integrator. The finite-mass law is specified and the controlled omitted-physics remainder is still open.",
+  "next_decision": "The integrator should refresh and verify the current source revision; the next scientific obligation is the controlled joint radiative/recoil/proton-structure remainder in s936-hydrogen-controlled-remainder.",
+  "evidence": [
+    {
+      "label": "Integrator handoff with scientific scope and publication boundaries",
+      "path": "META/hydrogen-recoil-936/resume-2026-10-11/HANDOFF.md"
+    },
+    {
+      "label": "Independent current main and live audit",
+      "path": "META/hydrogen-recoil-936/resume-2026-10-11/reconciliation-live-audit.json"
+    },
+    {
+      "label": "Freshness regressions on current main",
+      "path": "META/hydrogen-recoil-936/resume-2026-10-11/freshness-regressions.log"
+    },
+    {
+      "label": "Retained exact-commit verification",
+      "path": "META/hydrogen-recoil-936/verification-final/independent-summary.json"
+    }
+  ],
+  "recorded_at": "2026-10-11T19:48:02.530981Z"
+}

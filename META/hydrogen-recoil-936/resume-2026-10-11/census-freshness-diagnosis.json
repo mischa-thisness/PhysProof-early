@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-11T19:45:15.636445+00:00",
+  "author": "Codex independent recoil reviewer",
+  "historical_session_id": "936",
+  "main_reviewed_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+  "scope": "Read-only historical failure diagnosis; authored only this receipt in the coordinator-owned handoff worktree. No source edits, lifecycle, builds, network publication or main-checkout writes.",
+  "historical_failure": {
+    "source_revision": "e32458f1792e402ebd2407f7849dda99d841872c",
+    "freshness_generated": "2026-10-10T19:35:44.305557+00:00",
+    "freshness_exit_code": 1,
+    "row": {
+      "stat": "closed (trust-weighted)",
+      "pill_labels": [
+        "closed (trust-weighted)"
+      ],
+      "verdict": "STALE",
+      "reasons": [
+        "STALE: census_current: shipped True \u2260 fresh False"
+      ],
+      "fields": [
+        {
+          "name": "raw",
+          "live": 650,
+          "shipped": 650,
+          "fresh": 650
+        },
+        {
+          "name": "weighted",
+          "live": 599.8,
+          "shipped": 599.8,
+          "fresh": 599.8
+        },
+        {
+          "name": "ratio",
+          "live": 0.9228,
+          "shipped": 0.9228,
+          "fresh": 0.9228
+        },
+        {
+          "name": "census_current",
+          "live": true,
+          "shipped": true,
+          "fresh": false
+        }
+      ]
+    },
+    "source_worktree": "/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof",
+    "evidence_sha256": {
+      ".dashboard-freshness.json": "d6afbb9a2aa4d7cef11af9703ba3a5f81897ffb4d890dd7a211843b8f2076516",
+      "META/hydrogen-recoil-936/deploy.log": "9551a9c7d2881ae5967a53dcc9cc64694174406108b98c2bfa9e93272b51c145"
+    },
+    "preserved": true
+  },
+  "causal_diagnosis": [
+    "Commit 87cb6529c added PhysProof.lean to the census producer source key. The old independent freshness consumer still compared that key with only PhysProof/**/*.lean, so an import-only root edit incorrectly failed equality.",
+    "The fresh census_current manifest field invokes derive_census_contract on the real checkout (self.root). It does not use the copied sandbox timestamp. The sandbox copies top-level PhysProof.lean with cp -a or shutil.copy2, both preserving mtime. No sandbox repair is indicated.",
+    "The old consumer also omitted the root PhysProof.olean from its compiled-artifact maximum. The existing main fix includes root and descendant sources and artifacts."
+  ],
+  "same_retained_input_reproduction": {
+    "historical_checker": {
+      "current": false,
+      "detail": {
+        "lean_max_mtime": 1791659065.319115,
+        "newest_lean_mtime": 1791658739.8069236,
+        "generated": "2026-10-10T19:15:46.144215+00:00",
+        "newest_olean_mtime": 1791659012.1696904,
+        "lean_ok": false,
+        "olean_ok": true
+      },
+      "source_sha256": "cf07767bbb5db3c8cc416a960da635e634f2f8ad6814362036f4d1effe130df1"
+    },
+    "current_main_checker": {
+      "current": true,
+      "detail": {
+        "lean_max_mtime": 1791659065.319115,
+        "newest_lean_mtime": 1791659065.319115,
+        "generated": "2026-10-10T19:15:46.144215+00:00",
+        "newest_olean_mtime": 1791659141.2096415,
+        "lean_ok": true,
+        "olean_ok": true
+      },
+      "source_sha256": "147fefbc86802c686701425ef55996eb57161080a46c21213e4e374389a8af99"
+    },
+    "producer_census_status": {
+      "current": true,
+      "reasons": [],
+      "generated": "2026-10-10T19:15:46.144215+00:00"
+    }
+  },
+  "already_integrated_fixes": [
+    {
+      "commit": "77aee43fdfdadf8911e48fb6a024126477527eb2",
+      "effect": "Includes root Lean and olean in the independent census contract; adds root inputs and real-filesystem regression coverage."
+    },
+    {
+      "commit": "cc33cded1",
+      "effect": "Keeps neighboring consumer input keys aligned with their producers; in particular, rigor remains descendant-only because its detectors do not read PhysProof.lean."
+    }
+  ],
+  "regression_review": {
+    "file": "tests/test-census-contract-root-module.py",
+    "sha256": "cd14a507b66f8d05a8fd60a77642c27f3afc3cb219801968432da84165873787",
+    "case_count": 6,
+    "cases": [
+      "test_control_submodules_only",
+      "test_root_module_newest_and_census_current",
+      "test_root_module_edited_after_census",
+      "test_root_older_than_submodules_is_combined_not_substituted",
+      "test_submodule_olean_rebuilt_after_census_with_root_present",
+      "test_root_olean_rebuilt_after_census"
+    ],
+    "method": "Temporary real files with os.utime; tests invoke actual Checker.glob_mtimes and derive_census_contract. Controls verify both passing current censuses and failing edited/rebuilt inputs.",
+    "test_execution": "Not rerun by this subagent. Coordinator owns the current freshness-suite run; this record distinguishes source-reviewed regression coverage from the read-only actual-input reproduction above.",
+    "neighboring_suite": {
+      "file": "tests/test-freshness-producer-keys.py",
+      "sha256": "1f47530221895f7701b55581392f960c7fce8df4123f66c8e2a5ff46719ccff5"
+    }
+  },
+  "current_source_sha256": {
+    "scripts/check-dashboard-freshness.py": "147fefbc86802c686701425ef55996eb57161080a46c21213e4e374389a8af99",
+    "scripts/dashboard-freshness/sandbox.py": "a465bce75f8c44eef23c242a182c09f0aaa95fae920f80e6148fb2ea6ac772ba",
+    "scripts/dashboard-freshness/manifest.json": "d624cb527b54a136d1909c417621a3c01c80c9a29dabddfbabdd656e769730d4",
+    "scripts/axiom-closure-census.py": "ac7e278b12ba9827741c3949e164f7b389635b60aa061ad63a531e4b1cc8f23a"
+  },
+  "recommendation": "Do not duplicate or cherry-pick a new source fix. Retain the failed historical receipt, include this diagnosis in the branch handoff, and use the existing current-main regressions for validation. Only the integrator publishes."
+}
