@@ -1,0 +1,51 @@
+{
+  "id": "laplacian",
+  "entry": {
+    "id": "laplacian",
+    "title": "Laplacian",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">For a simple undirected graph, the combinatorial Laplacian is L=D−A, with adjacency matrix A and diagonal degree matrix D. Its zero-eigenvalue multiplicity is the number of connected components.</p>\n<p class=\"entry-scope\">For a connected graph with at least two vertices λ₂ is the smallest positive eigenvalue. If the graph is disconnected λ₂ can be zero, so it is not always the smallest nonzero value.</p>\n\n<p>Source: <code>scripts/compute-universe-metrics.py</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/compute-universe-metrics.py",
+      "sources": [
+        "scripts/compute-universe-metrics.py"
+      ],
+      "scope": "Undirected simple union is explicit; combinatorial D−A, component zero multiplicity and second eigenvalue are separate from first positive eigenvalue."
+    },
+    "match_terms": [
+      "Laplacian",
+      "graph Laplacian"
+    ],
+    "source_references": [
+      "scripts/compute-universe-metrics.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Undirected simple union is explicit; combinatorial D−A, component zero multiplicity and second eigenvalue are separate from first positive eigenvalue."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/compute-universe-metrics.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "f744ff2e58b845920771c0180f8afa4ca357e5cc39ea2bc22f3cbd735772861a",
+        "lines_or_sections": "377–406, 573–605",
+        "supports": "Undirected simple union is explicit; combinatorial D−A, component zero multiplicity and second eigenvalue are separate from first positive eigenvalue."
+      }
+    ],
+    "findings": [
+      "Confirmed: Undirected simple union is explicit; combinatorial D−A, component zero multiplicity and second eigenvalue are separate from first positive eigenvalue."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Undirected simple union is explicit; combinatorial D−A, component zero multiplicity and second eigenvalue are separate from first positive eigenvalue.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

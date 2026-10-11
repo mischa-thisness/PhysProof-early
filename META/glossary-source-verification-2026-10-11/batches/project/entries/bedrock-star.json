@@ -1,0 +1,47 @@
+{
+  "id": "bedrock-star",
+  "entry": {
+    "id": "bedrock-star",
+    "title": "bedrock star (a named Mathlib constant)",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><path d=\"M40 14 L44 34 L64 40 L44 46 L40 66 L36 46 L16 40 L36 34 Z\" fill=\"currentColor\" opacity=\"0.9\" stroke=\"none\"></path><path d=\"M40 8 v6 M40 66 v6 M8 40 h6 M66 40 h6\" stroke=\"var(--fg-dim)\" stroke-width=\"1\"></path><circle cx=\"40\" cy=\"40\" fill=\"var(--warn)\" r=\"3\" stroke=\"none\"></circle></svg>\n<p class=\"entry-definition\">A bedrock star represents an external constant among the Atlas’s most frequently recorded uses. The builder selects a configurable top group and aggregates the remaining references into namespace plates.</p>\n<p>Its initial angle follows the weighted directions of its users. Widely spread usage places it nearer the center, followed by layout adjustment; it need not sit at the exact center.</p>\n<p>Intuition: a bright landmark helps locate heavily reused imported material. Frequency of recorded use favors ubiquitous types and helpers, and does not directly measure theorem depth or physical importance.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/build-proof-atlas.py",
+      "sources": [
+        "scripts/build-proof-atlas.py"
+      ],
+      "scope": "Corrected exact-centre positioning claim; actual radius includes an offset and layout repulsion."
+    },
+    "match_terms": [
+      "bedrock star"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Corrected exact-centre positioning claim; actual radius includes an offset and layout repulsion."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/build-proof-atlas.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c878faba39ac0580076fff600eba6f5cebbee334310278add63bb27399732d9d",
+        "lines_or_sections": "898–941, 2379–2425",
+        "supports": "Top usage ranking, usage-weighted angle, radius 25+60*rbar and repulsion."
+      }
+    ],
+    "findings": [
+      "Replaced impossible exact-center promise with the actual offset-radius and repulsion behavior."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Corrected exact-centre positioning claim; actual radius includes an offset and layout repulsion.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

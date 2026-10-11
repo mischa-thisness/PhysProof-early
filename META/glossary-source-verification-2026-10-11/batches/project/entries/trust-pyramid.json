@@ -1,0 +1,58 @@
+{
+  "id": "trust-pyramid",
+  "entry": {
+    "id": "trust-pyramid",
+    "title": "trust pyramid / paradigm page",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A trust pyramid is a presentation of different evidence grades: proved statements, conditional results, admitted assumptions and open gaps. Each grade describes what was checked and what remains assumed.</p>\n<p class=\"entry-scope\">The former standalone paradigm route is retired. Current proof-kind and axiom displays are the relevant dashboard surfaces; their classifications are audit data rather than a semantic guarantee that every specification is adequate.</p>\n\n<p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "docs/DASHBOARD-GUIDE.md",
+      "sources": [
+        "docs/DASHBOARD-GUIDE.md",
+        "scripts/classify-proof-kind.py"
+      ],
+      "scope": "Confirmed a presentation of evidence grades; retained the warning that a classification cannot establish semantic adequacy."
+    },
+    "match_terms": [
+      "trust pyramid"
+    ],
+    "source_references": [
+      "docs/DASHBOARD-GUIDE.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Confirmed a presentation of evidence grades; retained the warning that a classification cannot establish semantic adequacy."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/DASHBOARD-GUIDE.md",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "8fbd4b0e5ebd761d182138e176b22bbb9d78327133faa5b1370c14c287c3e215",
+        "lines_or_sections": "Routes; Status Bar proof-kind display",
+        "supports": "Retired paradigm route and current proof-kind surface."
+      },
+      {
+        "path_or_url": "scripts/classify-proof-kind.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "23976f7cc43e7e83c1fb30343e290428e515c7f51137ee44673b13673174a87d",
+        "lines_or_sections": "Classification rules and output summary",
+        "supports": "Grades distinguish syntax/assumption patterns rather than guaranteeing adequate statements."
+      }
+    ],
+    "findings": [
+      "Confirmed: Confirmed a presentation of evidence grades; retained the warning that a classification cannot establish semantic adequacy."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Confirmed a presentation of evidence grades; retained the warning that a classification cannot establish semantic adequacy.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

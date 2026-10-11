@@ -1,0 +1,55 @@
+{
+  "id": "atlas-book",
+  "entry": {
+    "id": "atlas-book",
+    "title": "the Book (atlas companion)",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><path d=\"M40 18 C34 14 24 13 16 15 v46 c8 -2 18 -1 24 3 c6 -4 16 -5 24 -3 v-46 c-8 -2 -18 -1 -24 3 z\" stroke=\"var(--fg-dim)\" stroke-width=\"1.6\"></path><path d=\"M40 18 v46\" stroke=\"var(--fg-dim)\" stroke-width=\"1.2\"></path><path d=\"M22 26 h12 M22 33 h12 M22 40 h12 M22 47 h8\" stroke=\"currentColor\" stroke-width=\"1.4\"></path><circle cx=\"54\" cy=\"32\" fill=\"currentColor\" r=\"2.5\" stroke=\"none\"></circle><circle cx=\"62\" cy=\"40\" fill=\"currentColor\" r=\"2\" stroke=\"none\"></circle><circle cx=\"50\" cy=\"44\" fill=\"currentColor\" r=\"2\" stroke=\"none\"></circle><path d=\"M54 32 L62 40 M54 32 L50 44\" stroke=\"var(--fg-dim)\" stroke-width=\"1\"></path></svg>\n<p class=\"entry-definition\">The Atlas Book is the document view paired with the graph. It organizes published region and module descriptions, declaration details and curated routes into readable chapters.</p>\n<p>Reading a chapter can move the camera toward its region; selecting an item on the map can reveal it in the Book. The text and tables describe the loaded dataset, whose source revision and freshness still matter.</p>\n<p>Intuition: a guidebook and a map help locate the same material from two directions. Neither presentation certifies that every statement in the collection is complete.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "dashboard/src/atlas/ui/book.js",
+      "sources": [
+        "dashboard/src/atlas/ui/book.js",
+        "dashboard/src/atlas/main.js"
+      ],
+      "scope": "Reduced fragile exhaustive UI promises to the actual bidirectional map/document relation."
+    },
+    "match_terms": [
+      "atlas companion book"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Reduced fragile exhaustive UI promises to the actual bidirectional map/document relation."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "dashboard/src/atlas/ui/book.js",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "6863d9daae6320d74df67f885469bc97f7e6cbb7d16572df16a3c82770e6ada4",
+        "lines_or_sections": "Book construction, intersection observer and reveal",
+        "supports": "Book panels and region/module content."
+      },
+      {
+        "path_or_url": "dashboard/src/atlas/main.js",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "11893b011f3bbfd8c4b24630146baeb476f55efefc731fb6de4cfd4a7cf917a6",
+        "lines_or_sections": "274–286, 350–359, 661–686",
+        "supports": "Scroll peeks and selection reveals are separate interactions."
+      }
+    ],
+    "findings": [
+      "Confirmed: Reduced fragile exhaustive UI promises to the actual bidirectional map/document relation."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Reduced fragile exhaustive UI promises to the actual bidirectional map/document relation.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

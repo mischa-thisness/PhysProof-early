@@ -1,0 +1,59 @@
+{
+  "id": "density-matrix",
+  "entry": {
+    "id": "density-matrix",
+    "title": "density matrix",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A density matrix is a positive-semidefinite matrix of trace one representing a quantum state. It includes coherence through off-diagonal entries, not only classical outcome probabilities.</p>\n<p class=\"entry-scope\">For a nonempty-edge undirected graph, L/tr(L) is mathematically a density matrix. This normalization requires nonzero trace and does not establish that the source graph is a physical quantum system.</p>\n\n<p>Source: <code>scripts/compute-universe-metrics.py</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+      "sources": [
+        "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+        "scripts/compute-universe-metrics.py"
+      ],
+      "scope": "Checked positivity/unit trace and graph normalization; matrix interpretation is mathematical, not evidence of a physical quantum graph."
+    },
+    "match_terms": [
+      "density matrix",
+      "density matrices"
+    ],
+    "source_references": [
+      "scripts/compute-universe-metrics.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Checked positivity/unit trace and graph normalization; matrix interpretation is mathematical, not evidence of a physical quantum graph."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "541a1b4df0aa61b51d4dc32ddbeb4480cd75c12930c2b238b3093e63ba6d19cf",
+        "lines_or_sections": "182–193",
+        "supports": "Finite-dimensional self-adjoint positive trace-one operator."
+      },
+      {
+        "path_or_url": "scripts/compute-universe-metrics.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "f744ff2e58b845920771c0180f8afa4ca357e5cc39ea2bc22f3cbd735772861a",
+        "lines_or_sections": "587–610",
+        "supports": "Normalized Laplacian spectrum with nonzero trace guard."
+      }
+    ],
+    "findings": [
+      "Confirmed: Checked positivity/unit trace and graph normalization; matrix interpretation is mathematical, not evidence of a physical quantum graph."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Checked positivity/unit trace and graph normalization; matrix interpretation is mathematical, not evidence of a physical quantum graph.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

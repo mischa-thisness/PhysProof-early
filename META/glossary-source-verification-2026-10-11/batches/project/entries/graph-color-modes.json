@@ -1,0 +1,49 @@
+{
+  "id": "graph-color-modes",
+  "entry": {
+    "id": "graph-color-modes",
+    "title": "heat / recency (graph color modes)",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"30\" cy=\"30\" fill=\"var(--bad)\" opacity=\"0.5\" r=\"24\" stroke=\"none\"></circle><circle cx=\"30\" cy=\"30\" r=\"24\" stroke=\"var(--bad)\"></circle><circle cx=\"52\" cy=\"50\" fill=\"var(--ok)\" opacity=\"0.4\" r=\"24\" stroke=\"none\"></circle><circle cx=\"52\" cy=\"50\" r=\"24\" stroke=\"var(--ok)\"></circle><circle cx=\"30\" cy=\"30\" fill=\"currentColor\" r=\"4\" stroke=\"none\"></circle><circle cx=\"52\" cy=\"50\" fill=\"currentColor\" r=\"4\" stroke=\"none\"></circle></svg>\n<p class=\"entry-definition\">The module graph’s heat mode colors nodes by the recorded <code>blocks_count</code>. Recency colors them by the age of <code>last_proved_session</code>, falling back to <code>session_last</code> when needed.</p>\n<p>These are display overlays. A high dependent count does not prove that resolving the node will complete its dependents, and a recent session value is not always a newly completed proof.</p>\n<p>Intuition: the same map can be shaded by connectivity or recorded activity. Neither shading changes its roads or certifies their condition.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "dashboard/src/html/client-app.js",
+      "sources": [
+        "dashboard/src/html/client-app.js"
+      ],
+      "scope": "Replaced guaranteed cascade interpretation with the actual color inputs and recency fallback."
+    },
+    "match_terms": [
+      "graph heat",
+      "recency lens",
+      "graph color modes"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Replaced guaranteed cascade interpretation with the actual color inputs and recency fallback."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "dashboard/src/html/client-app.js",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "f46f2d6cc8317b0547bc6685d07cb4b2ed1a30254f8233f5061d8c4197b63fda",
+        "lines_or_sections": "7888–7910",
+        "supports": "Heat reads blocks_count; recency uses last_proved_session or session_last fallback."
+      }
+    ],
+    "findings": [
+      "Confirmed: Replaced guaranteed cascade interpretation with the actual color inputs and recency fallback."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Replaced guaranteed cascade interpretation with the actual color inputs and recency fallback.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

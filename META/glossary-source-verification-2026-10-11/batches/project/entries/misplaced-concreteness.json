@@ -1,0 +1,63 @@
+{
+  "id": "misplaced-concreteness",
+  "entry": {
+    "id": "misplaced-concreteness",
+    "title": "Fallacy of misplaced concreteness",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect height=\"40\" rx=\"2\" stroke=\"var(--fg-dim)\" width=\"30\" x=\"10\" y=\"14\"></rect><path d=\"M16 24 Q24 20 34 26\" stroke=\"var(--accent2)\"></path><circle cx=\"25\" cy=\"40\" r=\"5\" stroke=\"var(--accent2)\"></circle><path d=\"M48 50 Q56 30 70 44\" stroke=\"var(--ok)\"></path><path d=\"M48 54 L70 54\" stroke=\"var(--ok)\"></path><line stroke=\"var(--warn)\" x1=\"40\" x2=\"50\" y1=\"34\" y2=\"40\"></line><path d=\"M44 40 L40 34 L46 36\" fill=\"none\" stroke=\"var(--warn)\"></path></svg>\n<p class=\"entry-definition\">Whitehead’s fallacy of misplaced concreteness is treating an abstraction as though it were the concrete reality it describes. A mathematically precise model can still omit relevant features or represent the wrong thing.</p>\n<p>For PhysProof, a proved formula, benchmark predicate or theorem label must be connected to the intended system through justified assumptions and evidence. Passing a broad authored interval check does not automatically establish predictive adequacy or settle a philosophical grounding problem.</p>\n<p>Intuition: a map can be internally consistent while placing a lake incorrectly. Checking its symbols is useful; comparing it with the actual terrain answers a different question.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://www.gutenberg.org/cache/epub/68611/pg68611-images.html",
+      "sources": [
+        "https://www.gutenberg.org/cache/epub/68611/pg68611-images.html",
+        "PhysProof/Foundations/Awareness/Core.lean",
+        "PhysProof/Foundations/Awareness/Empirical.lean"
+      ],
+      "scope": "Removed the false perfect-dictionary synonym and the assertion that A4 automatically prevents self-flattering abstraction."
+    },
+    "match_terms": [
+      "fallacy of misplaced concreteness",
+      "misplaced concreteness"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Removed the false perfect-dictionary synonym and the assertion that A4 automatically prevents self-flattering abstraction."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://www.gutenberg.org/cache/epub/68611/pg68611-images.html",
+        "revision_or_access_date": "2026-10-11",
+        "lines_or_sections": "Chapter III, paragraph introducing Fallacy of Misplaced Concreteness",
+        "supports": "Whitehead names the error of mistaking an abstract representation for concrete fact."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Awareness/Core.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e28e86fa7d2e55be61b336c7f2ab4dcc6eff223354b5280ece90904bf6be06fa",
+        "lines_or_sections": "233–255",
+        "supports": "Formal benchmark predicate requires interpretation and selected records."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Awareness/Empirical.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "210d37b72cdc9d123d7a80182eaa1edbd1296c2d6299de334642284f72a2a964",
+        "lines_or_sections": "116–209, 266–279",
+        "supports": "Authored windows and stub A1–A3 limit claims of automatic empirical grounding."
+      }
+    ],
+    "findings": [
+      "Confirmed: Removed the false perfect-dictionary synonym and the assertion that A4 automatically prevents self-flattering abstraction."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Removed the false perfect-dictionary synonym and the assertion that A4 automatically prevents self-flattering abstraction.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "cascade",
+  "entry": {
+    "id": "cascade",
+    "title": "cascade (unblock ripple)",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A cascade is newly available downstream work after a blocking dependency is resolved. The projected reach of a change can help prioritize work.</p>\n<p class=\"entry-scope\">The estimate depends on the recorded graph and on other remaining prerequisites. It is not a theorem that all dependents will immediately close, nor a consequence of a small spectral gap.</p>\n\n<p>Source: <code>scripts/contagion-priority.py</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/contagion-priority.py",
+      "sources": [
+        "scripts/contagion-priority.py"
+      ],
+      "scope": "Estimate sums recorded blocked targets and reported contagion descendants; it does not check all residual proof obligations."
+    },
+    "match_terms": [
+      "unblock cascade",
+      "cascade reach"
+    ],
+    "source_references": [
+      "scripts/contagion-priority.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Estimate sums recorded blocked targets and reported contagion descendants; it does not check all residual proof obligations."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/contagion-priority.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "bb9f754de9729da4d0e9200a527458d03b59d9096996bf9ded1a333a3f487a62",
+        "lines_or_sections": "85–97",
+        "supports": "Estimate sums recorded blocked targets and reported contagion descendants; it does not check all residual proof obligations."
+      }
+    ],
+    "findings": [
+      "Confirmed: Estimate sums recorded blocked targets and reported contagion descendants; it does not check all residual proof obligations."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Estimate sums recorded blocked targets and reported contagion descendants; it does not check all residual proof obligations.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "pillar",
+  "entry": {
+    "id": "pillar",
+    "title": "pillar",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A pillar is a strategic research objective used to organize related modules, open work and dashboard progress. The exact set of dashboard pillars is defined by its current configuration.</p>\n<p class=\"entry-scope\">A strategic grouping is not a connected-component theorem or an assurance that its target has been proved. Consult the current project context and criteria rather than a copied count of graph bands.</p>\n\n<p>Source: <code>docs/PROJECT-CONTEXT.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "dashboard/src/html/client-app.js",
+      "sources": [
+        "dashboard/src/html/client-app.js",
+        "docs/PROJECT-CONTEXT.md"
+      ],
+      "scope": "Confirmed strategic grouping against implementation rather than inferring a connected component or a completed proof."
+    },
+    "match_terms": [
+      "strategic pillar"
+    ],
+    "source_references": [
+      "docs/PROJECT-CONTEXT.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Confirmed strategic grouping against implementation rather than inferring a connected component or a completed proof."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "dashboard/src/html/client-app.js",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "f46f2d6cc8317b0547bc6685d07cb4b2ed1a30254f8233f5061d8c4197b63fda",
+        "lines_or_sections": "1704–1709, 1739–1742",
+        "supports": "Pillar keys and node grouping are authored strategic categories."
+      },
+      {
+        "path_or_url": "docs/PROJECT-CONTEXT.md",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "659023b7bfa11769f7f57812fe1140aa27c03e9d0706a76f8c2e99f7d8368fc0",
+        "lines_or_sections": "Project Identity",
+        "supports": "Strategic research anchors and their scope."
+      }
+    ],
+    "findings": [
+      "Confirmed: Confirmed strategic grouping against implementation rather than inferring a connected component or a completed proof."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Confirmed strategic grouping against implementation rather than inferring a connected component or a completed proof.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

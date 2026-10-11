@@ -1,0 +1,55 @@
+{
+  "id": "proof-atlas",
+  "entry": {
+    "id": "proof-atlas",
+    "title": "Proof Atlas (the /atlas view)",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"40\" cy=\"40\" fill=\"var(--warn)\" r=\"7\" stroke=\"none\"></circle><circle cx=\"40\" cy=\"40\" r=\"16\" stroke=\"var(--fg-dim)\" stroke-width=\"1\"></circle><circle cx=\"40\" cy=\"40\" r=\"26\" stroke=\"var(--fg-dim)\" stroke-width=\"1\"></circle><circle cx=\"40\" cy=\"40\" r=\"35\" stroke=\"var(--fg-dim)\" stroke-width=\"1\"></circle><circle cx=\"52\" cy=\"28\" fill=\"currentColor\" r=\"2.5\" stroke=\"none\"></circle><circle cx=\"24\" cy=\"46\" fill=\"currentColor\" r=\"2.5\" stroke=\"none\"></circle><circle cx=\"60\" cy=\"52\" fill=\"currentColor\" r=\"2.5\" stroke=\"none\"></circle><circle cx=\"34\" cy=\"14\" fill=\"var(--bad)\" r=\"2.5\" stroke=\"none\"></circle><circle cx=\"14\" cy=\"30\" fill=\"currentColor\" r=\"2.5\" stroke=\"none\"></circle><path d=\"M52 28 L44 36\" stroke=\"var(--fg-dim)\" stroke-width=\"1.2\"></path><path d=\"M60 52 L52 28\" stroke=\"var(--fg-dim)\" stroke-width=\"1.2\"></path><path d=\"M34 14 L52 28\" stroke=\"var(--fg-dim)\" stroke-width=\"1.2\"></path></svg>\n<p class=\"entry-definition\">The Proof Atlas is the dashboard’s interactive map of the declarations represented in its published dataset. It combines compiler reference data, source/index records, graph layout and evidence-status classifications.</p>\n<p>Its reference edges show recorded mentions, which can omit dependencies introduced by automation. Missing or stale inputs are a coverage limitation; the map is not the full proof-term axiom closure.</p>\n<p>Intuition: the map lets readers explore statements and their recorded connections. Distance, size and color summarize chosen data fields, not mathematical difficulty or independent scientific verification.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/build-proof-atlas.py",
+      "sources": [
+        "scripts/build-proof-atlas.py",
+        "dashboard/src/atlas/main.js"
+      ],
+      "scope": "Removed universal every-declaration promise and distance-as-logical-inference wording."
+    },
+    "match_terms": [
+      "Proof Atlas"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Removed universal every-declaration promise and distance-as-logical-inference wording."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/build-proof-atlas.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c878faba39ac0580076fff600eba6f5cebbee334310278add63bb27399732d9d",
+        "lines_or_sections": "stage2_parse_ileans, stage3_join, stage4_edges, stage6_semantics",
+        "supports": "Compiler reference extraction, source/index joining and classifications."
+      },
+      {
+        "path_or_url": "dashboard/src/atlas/main.js",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "11893b011f3bbfd8c4b24630146baeb476f55efefc731fb6de4cfd4a7cf917a6",
+        "lines_or_sections": "Renderer initialization and selection handling",
+        "supports": "Interactive declaration graph."
+      }
+    ],
+    "findings": [
+      "Confirmed: Removed universal every-declaration promise and distance-as-logical-inference wording."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Removed universal every-declaration promise and distance-as-logical-inference wording.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

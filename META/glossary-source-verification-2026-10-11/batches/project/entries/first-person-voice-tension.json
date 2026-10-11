@@ -1,0 +1,47 @@
+{
+  "id": "first-person-voice-tension",
+  "entry": {
+    "id": "first-person-voice-tension",
+    "title": "First-person voice tension",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect height=\"52\" rx=\"3\" stroke=\"var(--fg-dim)\" width=\"36\" x=\"22\" y=\"14\"></rect><path d=\"M22 14 Q40 6 58 14\" stroke=\"var(--fg-dim)\"></path><circle cx=\"40\" cy=\"40\" r=\"7\" stroke=\"var(--warn)\"></circle><path d=\"M40 40 L40 50\" stroke=\"var(--warn)\"></path><rect height=\"8\" rx=\"1\" stroke=\"var(--warn)\" width=\"10\" x=\"35\" y=\"50\"></rect><path d=\"M40 33 L40 28 M48 26 L52 22 M32 26 L28 22\" stroke=\"var(--bad)\"></path></svg>\n<p class=\"entry-definition\">The first-person voice tension is the unresolved question of what warrants a machine-generated “I understand” or another first-person claim. The project records it as a permanent admission in <code>ChiangTest.lean</code>.</p>\n<p>Its literal proposition asks for an unconstrained sincerity predicate and a distinct benchmark. A constantly true predicate and a benchmark with different length can satisfy that shape, so proving it would not establish sincerity or experience. The intended tension lives in the paper and CANDOR note.</p>\n<p>This marker is not an undecidability theorem and does not prove either consciousness or its absence. It preserves a question the current formal vocabulary does not settle.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "sources": [
+        "PhysProof/Foundations/Metatheory/ChiangTest.lean"
+      ],
+      "scope": "Removed unsupported closest-to-hard-problem rhetoric and explained the actual weak proposition and its permanent status."
+    },
+    "match_terms": [
+      "First-person voice tension"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Removed unsupported closest-to-hard-problem rhetoric and explained the actual weak proposition and its permanent status."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "bb73ea8d5970981004361033e6dd6783fdcb308c8042c64d4ac3e1e074628da3",
+        "lines_or_sections": "404–449",
+        "supports": "Sincerity predicate and distinct benchmark can be supplied degenerately; intended sincerity is not encoded."
+      }
+    ],
+    "findings": [
+      "Confirmed: Removed unsupported closest-to-hard-problem rhetoric and explained the actual weak proposition and its permanent status."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Removed unsupported closest-to-hard-problem rhetoric and explained the actual weak proposition and its permanent status.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}
