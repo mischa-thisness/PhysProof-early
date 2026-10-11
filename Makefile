@@ -534,6 +534,10 @@ test: test-bound-widening honesty-self-test
 	@python3 tests/dashboard-freshness-check.py
 	@python3 tests/test-census-contract-root-module.py
 	@python3 tests/test-root-module-lifecycle.py
+	@python3 tests/test-gitleaks-config.py
+	@python3 tests/test-deploy-ordering-guard.py
+	@python3 tests/test-prune-worktrees-safety.py
+	@python3 tests/test-seats.py
 	@python3 tests/test-freshness-producer-keys.py
 	@node tests/sync-universe-metrics.mjs
 	@node tests/progress-api.mjs
