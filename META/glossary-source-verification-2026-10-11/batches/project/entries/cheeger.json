@@ -1,0 +1,58 @@
+{
+  "id": "cheeger",
+  "entry": {
+    "id": "cheeger",
+    "title": "Cheeger inequality",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">For a connected finite undirected graph with at least two vertices, let h be the minimum edge-boundary size divided by the smaller side’s total degree. If λ₂ is the second eigenvalue of the normalized Laplacian, Cheeger’s inequality gives <code>λ₂/2 ≤ h ≤ √(2λ₂)</code>.</p>\n<p>This relates bottlenecks to spectral connectivity. The dashboard computes a combinatorial Laplacian instead, so its eigenvalue cannot be inserted into this formula without changing the normalization and constants.</p>\n<p>The inequality is about a specified graph. It does not grade proof quality or imply that every cut vertex produces a tiny eigenvalue.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://cseweb.ucsd.edu/~slovett/workshops/socal-theory-day-2014/trevisan-talk.pdf",
+      "sources": [
+        "https://cseweb.ucsd.edu/~slovett/workshops/socal-theory-day-2014/trevisan-talk.pdf",
+        "scripts/compute-universe-metrics.py"
+      ],
+      "scope": "Specified normalization and conductance convention; do not substitute the dashboard’s unnormalized λ2 into these constants."
+    },
+    "match_terms": [
+      "Cheeger inequality",
+      "Cheeger’s inequality"
+    ],
+    "source_references": [
+      "scripts/compute-universe-metrics.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Specified normalization and conductance convention; do not substitute the dashboard’s unnormalized λ2 into these constants."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://cseweb.ucsd.edu/~slovett/workshops/socal-theory-day-2014/trevisan-talk.pdf",
+        "revision_or_access_date": "2026-10-11",
+        "lines_or_sections": "Slides 33–38: conductance versus λ2 and Cheeger inequality",
+        "supports": "Normalized conductance satisfies λ2/2 ≤ φ ≤ sqrt(2λ2)."
+      },
+      {
+        "path_or_url": "scripts/compute-universe-metrics.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "f744ff2e58b845920771c0180f8afa4ca357e5cc39ea2bc22f3cbd735772861a",
+        "lines_or_sections": "587–605",
+        "supports": "Dashboard producer instead computes the combinatorial Laplacian."
+      }
+    ],
+    "findings": [
+      "Confirmed: Specified normalization and conductance convention; do not substitute the dashboard’s unnormalized λ2 into these constants."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Specified normalization and conductance convention; do not substitute the dashboard’s unnormalized λ2 into these constants.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

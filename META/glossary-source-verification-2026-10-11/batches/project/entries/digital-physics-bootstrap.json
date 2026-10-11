@@ -1,0 +1,50 @@
+{
+  "id": "digital-physics-bootstrap",
+  "entry": {
+    "id": "digital-physics-bootstrap",
+    "title": "Digital physics bootstrap",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">PhysProof’s digital-physics bootstrap studies links between computation and physical models. Its named capstone assumes the finite-spectrum detector equivalence, then chooses a detector, encoding and sufficient fuel for each encoded finite spectrum.</p>\n<p>The theorem does not derive all physics from computation or identify a physical Lean-kernel execution with such a spectrum. In the reviewed <code>verified_digital_physics_bootstrap</code>, the typechecker-soundness premise is unused, and the BF-run existence conjunct does not require agreement with the typechecker verdict.</p>\n<p>A formal program witness can establish exactly its encoded claim while leaving the intended physical or self-verification bridge open. Inspect the proposition and axiom closure, not the strength suggested by a capstone’s name.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "sources": [
+        "PhysProof/Targets/DigitalPhysicsBootstrap.lean"
+      ],
+      "scope": "Replaced a generic caution with the exact conditional statement and documented the verified variant’s absent typechecker link."
+    },
+    "match_terms": [
+      "digital physics bootstrap"
+    ],
+    "source_references": [
+      "PhysProof/Targets/DigitalPhysicsBootstrap.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Replaced a generic caution with the exact conditional statement and documented the verified variant’s absent typechecker link."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "9edcd91e3337566d274dce87da9486cd0f7418e5545f28ab2dedefd68f7a8d67",
+        "lines_or_sections": "611–633, 993–1039",
+        "supports": "Conditional finite-spectrum detector construction; verified variant does not use soundness premise or tie a run to typeCheck."
+      }
+    ],
+    "findings": [
+      "Confirmed: Replaced a generic caution with the exact conditional statement and documented the verified variant’s absent typechecker link."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Replaced a generic caution with the exact conditional statement and documented the verified variant’s absent typechecker link.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

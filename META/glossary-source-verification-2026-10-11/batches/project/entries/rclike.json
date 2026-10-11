@@ -1,0 +1,48 @@
+{
+  "id": "rclike",
+  "entry": {
+    "id": "rclike",
+    "title": "$\\mathbb{R}$ / $\\mathbb{C}$ / RCLike",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><line stroke=\"var(--fg-dim)\" stroke-width=\"1.6\" x1=\"10\" x2=\"34\" y1=\"22\" y2=\"22\"></line><circle cx=\"22\" cy=\"22\" fill=\"currentColor\" r=\"2.4\" stroke=\"none\"></circle><line stroke=\"var(--fg-dim)\" stroke-width=\"1.4\" x1=\"58\" x2=\"58\" y1=\"10\" y2=\"34\"></line><line stroke=\"var(--fg-dim)\" stroke-width=\"1.4\" x1=\"46\" x2=\"70\" y1=\"22\" y2=\"22\"></line><circle cx=\"63\" cy=\"17\" fill=\"var(--accent2)\" r=\"2.4\" stroke=\"none\"></circle><path d=\"M22 30 L40 54\" stroke=\"var(--ok)\" stroke-width=\"1.6\"></path><path d=\"M58 38 L40 54\" stroke=\"var(--ok)\" stroke-width=\"1.6\"></path><circle cx=\"40\" cy=\"60\" fill=\"none\" r=\"10\" stroke=\"var(--heading)\" stroke-width=\"1.8\"></circle><path d=\"M36 60 L44 60 M40 56 L40 64\" stroke=\"var(--heading)\" stroke-width=\"1.4\"></path></svg>\n<p class=\"entry-definition\"><code>RCLike 𝕜</code> is Mathlib’s abstraction for real or complex scalar analysis. It combines a complete normed field, a real algebra, conjugation and real/imaginary-coordinate operations satisfying specified laws.</p>\n<p>A theorem stated with suitable <code>RCLike</code> assumptions can apply to both ℝ and ℂ. This is a chosen library interface, not a claim that every fact shared by the two number systems follows from the name alone.</p>\n<p>Intuition: one interface lets two scalar systems use the same analytical tools. Additional hypotheses in each theorem still matter; a noncomputable definition concerns executable code availability.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/RCLike/Basic.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/RCLike/Basic.lean"
+      ],
+      "scope": "Removed the unqualified exactly-all-shared-structure assertion; stated the actual abstraction and instantiation scope."
+    },
+    "match_terms": [
+      "RCLike",
+      "IsROrC"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Removed the unqualified exactly-all-shared-structure assertion; stated the actual abstraction and instantiation scope."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/RCLike/Basic.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "5bd8738dd1b59de57cb5a6384fb557159cda462dda468ecb831fd1adaacb333a",
+        "lines_or_sections": "57–83",
+        "supports": "RCLike extends complete normed real algebra and star field structure, with real/imaginary coordinates."
+      }
+    ],
+    "findings": [
+      "Confirmed: Removed the unqualified exactly-all-shared-structure assertion; stated the actual abstraction and instantiation scope."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Removed the unqualified exactly-all-shared-structure assertion; stated the actual abstraction and instantiation scope.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

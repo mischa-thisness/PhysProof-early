@@ -1,0 +1,55 @@
+{
+  "id": "blueprint-stage",
+  "entry": {
+    "id": "blueprint-stage",
+    "title": "blueprint stage",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect height=\"60\" rx=\"2\" stroke=\"var(--fg-dim)\" stroke-width=\"1.2\" width=\"60\" x=\"10\" y=\"10\"></rect><path d=\"M10 26 h60 M10 42 h60 M10 58 h60 M26 10 v60 M42 10 v60 M58 10 v60\" opacity=\"0.5\" stroke=\"var(--fg-dim)\" stroke-width=\"0.5\"></path><circle cx=\"40\" cy=\"40\" r=\"16\" stroke=\"currentColor\" stroke-width=\"1.6\"></circle><circle cx=\"40\" cy=\"40\" fill=\"currentColor\" r=\"4\" stroke=\"none\"></circle><path d=\"M40 24 v-6 M62 40 h6\" stroke=\"currentColor\" stroke-width=\"1.2\"></path><rect height=\"8\" stroke=\"currentColor\" stroke-width=\"1.2\" width=\"20\" x=\"46\" y=\"60\"></rect></svg>\n<p class=\"entry-definition\">The Atlas blueprint stage changes the visual palette and drafting-style presentation of the same loaded graph. Its title block includes a shortened drawing identifier derived from the published Atlas content hash.</p>\n<p>The identifier helps compare payloads; it is not an exact Git revision or an independent proof certificate. The displayed graph can omit dependencies, and its area and density describe layout rather than evidence.</p>\n<p>Intuition: two drawing styles can show the same dataset. For reproducibility, use the full source and verification receipts alongside the payload identity.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "dashboard/src/atlas/ui/margin.js",
+      "sources": [
+        "dashboard/src/atlas/ui/margin.js",
+        "scripts/build-proof-atlas.py"
+      ],
+      "scope": "Corrected the claim that an abbreviated drawing hash guarantees identical entire proof state."
+    },
+    "match_terms": [
+      "blueprint stage"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Corrected the claim that an abbreviated drawing hash guarantees identical entire proof state."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "dashboard/src/atlas/ui/margin.js",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "73d4c2f28ab40b2259900673c933aa32d0f8a5da392234fdcc0d2d00d30d1aa3",
+        "lines_or_sections": "47–82, 227–255",
+        "supports": "Stage labels, density warning and abbreviated drawing identifier."
+      },
+      {
+        "path_or_url": "scripts/build-proof-atlas.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c878faba39ac0580076fff600eba6f5cebbee334310278add63bb27399732d9d",
+        "lines_or_sections": "2695–2709",
+        "supports": "Content hash covers binary plus ordered detail shards, then is truncated."
+      }
+    ],
+    "findings": [
+      "Removed whole-proof-state guarantee from an abbreviated payload hash."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Corrected the claim that an abbreviated drawing hash guarantees identical entire proof state.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

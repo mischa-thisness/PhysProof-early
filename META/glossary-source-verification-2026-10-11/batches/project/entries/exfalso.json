@@ -1,0 +1,58 @@
+{
+  "id": "exfalso",
+  "entry": {
+    "id": "exfalso",
+    "title": "exfalso (vacuous close)",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>exfalso</code> replaces the current goal by <code>False</code>, using the constructive principle that a contradiction implies any proposition. It is a standard valid proof step.</p>\n<p class=\"entry-scope\">The audit concern is a supposedly substantive result made vacuous by impossible premises. Deriving a contradiction during a legitimate proof of a negation is not that defect, and <code>exfalso</code> itself does not require classical logic.</p>\n\n<p>Source: <code>scripts/detect-exfalso-vacuous.py</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/FalseOrByContra.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/FalseOrByContra.lean",
+        "scripts/detect-exfalso-vacuous.py"
+      ],
+      "scope": "The full entry correctly treats exfalso as valid constructive reasoning and limits the audit concern to impossible substantive premises."
+    },
+    "match_terms": [
+      "exfalso"
+    ],
+    "source_references": [
+      "scripts/detect-exfalso-vacuous.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The full entry correctly treats exfalso as valid constructive reasoning and limits the audit concern to impossible substantive premises."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/FalseOrByContra.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "b5f2230a0f2824e18be4eb45c74e2df86acd9a262ab7975e819336e9ccacef86",
+        "lines_or_sections": "False.elim fallback; lines 20–65",
+        "supports": "The tactic changes the obligation to False using elimination."
+      },
+      {
+        "path_or_url": "scripts/detect-exfalso-vacuous.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "d56c6651ad2af6e7552b6a46e1ffd3d5fdf8a27fa9eddd5640b20c62bf02c6b2",
+        "lines_or_sections": "Detection strategy; lines 1–31",
+        "supports": "The detector explicitly warns of legitimate contradiction-proof false positives."
+      }
+    ],
+    "findings": [
+      "Confirmed: The full entry correctly treats exfalso as valid constructive reasoning and limits the audit concern to impossible substantive premises."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The full entry correctly treats exfalso as valid constructive reasoning and limits the audit concern to impossible substantive premises.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

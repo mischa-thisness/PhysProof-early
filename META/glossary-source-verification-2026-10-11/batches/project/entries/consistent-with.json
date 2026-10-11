@@ -1,0 +1,51 @@
+{
+  "id": "consistent-with",
+  "entry": {
+    "id": "consistent-with",
+    "title": "consistentWith (interval containment)",
+    "category": {
+      "id": "sec-data",
+      "title": "Data sources"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Measurement.consistentWith means the entire encoded measurement interval is a subset of a stated bound. For closed intervals, this reduces to comparing the lower and upper endpoints.</p>\n<p class=\"entry-scope\">This is the project’s formal containment criterion. It is not the universal definition of statistical agreement and does not certify the measurement, its uncertainty convention or the model’s applicability.</p>\n\n<p>Source: <code>PhysProof/Validation/Consistency.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Validation/Consistency.lean",
+      "sources": [
+        "PhysProof/Validation/Consistency.lean"
+      ],
+      "scope": "The predicate is subset containment and the interval theorem is exactly two endpoint inequalities."
+    },
+    "match_terms": [
+      "consistentWith",
+      "interval containment"
+    ],
+    "source_references": [
+      "PhysProof/Validation/Consistency.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The predicate is subset containment and the interval theorem is exactly two endpoint inequalities."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Validation/Consistency.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "cacf167a77000d8cfec962a85497bf8e1be752364293df1d30392475301ba3dd",
+        "lines_or_sections": "98–147",
+        "supports": "The predicate is subset containment and the interval theorem is exactly two endpoint inequalities."
+      }
+    ],
+    "findings": [
+      "The predicate is subset containment and the interval theorem is exactly two endpoint inequalities."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The predicate is subset containment and the interval theorem is exactly two endpoint inequalities.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

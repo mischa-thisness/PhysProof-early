@@ -1,0 +1,50 @@
+{
+  "id": "parallel-session",
+  "entry": {
+    "id": "parallel-session",
+    "title": "parallel proof session",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A parallel session coordinates independent workers on agreed tasks and interfaces, with each writer using its own worktree, branch and shared path claim.</p>\n<p>The named integrator assigns sessions and owns global lifecycle, integration and publication. An unassigned investigation keeps local evidence rather than borrowing the canonical session number. Claims coordinate cooperating checkouts; they are not a universal writer fence.</p>\n<p>Separate workbenches prevent accidental overlap, while a shared assembly plan is still needed to combine the parts.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "docs/COORDINATION.md",
+      "sources": [
+        "docs/COORDINATION.md"
+      ],
+      "scope": "Updated to current shared-seat coordination rules."
+    },
+    "match_terms": [
+      "parallel proof session"
+    ],
+    "source_references": [
+      "docs/SESSION-CONTINUITY.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Updated to current shared-seat coordination rules."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/COORDINATION.md",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "dd2d08a75e610d75e21bc0e86b346ab05ce05f94ea9e6cfe111b972fb8b7f04a",
+        "lines_or_sections": "Roles and scope; Before writing; Validation and handoff",
+        "supports": "Worktree/branch/claim per writer; only named integrator assigns sessions, integrates and publishes."
+      }
+    ],
+    "findings": [
+      "Added path claims, unassigned-investigation handling and explicit integrator responsibility."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Updated to current shared-seat coordination rules.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

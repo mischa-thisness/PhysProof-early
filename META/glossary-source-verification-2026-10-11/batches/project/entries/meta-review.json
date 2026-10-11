@@ -1,0 +1,48 @@
+{
+  "id": "meta-review",
+  "entry": {
+    "id": "meta-review",
+    "title": "meta-review loop",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"34\" cy=\"34\" r=\"18\" stroke=\"currentColor\"></circle><line stroke=\"var(--heading)\" stroke-width=\"2.4\" x1=\"47\" x2=\"66\" y1=\"47\" y2=\"66\"></line><circle cx=\"34\" cy=\"34\" fill=\"var(--accent2)\" r=\"3\" stroke=\"none\"></circle><circle cx=\"34\" cy=\"23\" fill=\"var(--ok)\" r=\"2\" stroke=\"none\"></circle><circle cx=\"45\" cy=\"34\" fill=\"var(--ok)\" r=\"2\" stroke=\"none\"></circle><circle cx=\"34\" cy=\"45\" fill=\"var(--ok)\" r=\"2\" stroke=\"none\"></circle><circle cx=\"23\" cy=\"34\" fill=\"var(--warn)\" r=\"2\" stroke=\"none\"></circle><line stroke=\"var(--rule)\" stroke-width=\"1.2\" x1=\"34\" x2=\"34\" y1=\"23\" y2=\"45\"></line><line stroke=\"var(--rule)\" stroke-width=\"1.2\" x1=\"23\" x2=\"45\" y1=\"34\" y2=\"34\"></line></svg>\n<p class=\"entry-definition\">The meta-review loop periodically combines project signals about anchor progress, honesty findings, emissions, vocabulary, contract adherence, loop behavior and directives.</p>\n<p>The current due check uses twenty sessions or thirty days since the last recorded review. These are heuristic summaries of available records; a passing report does not establish complete policy compliance or scientific correctness.</p>\n<p>Like reviewing a voyage’s log, it helps identify patterns that are difficult to see during individual maneuvers.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/meta-review.py",
+      "sources": [
+        "scripts/meta-review.py"
+      ],
+      "scope": "Removed hard-coded timeout and exhaustive-review implications."
+    },
+    "match_terms": [
+      "meta-review loop",
+      "meta-review"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Removed hard-coded timeout and exhaustive-review implications."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/meta-review.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "7cdda91751ad9af28c341633ddc2eb5cf3cc0ab2295014761d321f0d3b807517",
+        "lines_or_sections": "is_due; check functions; lines 118–158,858–877",
+        "supports": "Schedules from session/date thresholds and combines seven heuristic checks."
+      }
+    ],
+    "findings": [
+      "Scope narrowed from an all-at-once inspection guarantee to the implemented heuristic record checks."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Removed hard-coded timeout and exhaustive-review implications.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

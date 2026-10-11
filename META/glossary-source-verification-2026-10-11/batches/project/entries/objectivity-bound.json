@@ -1,0 +1,50 @@
+{
+  "id": "objectivity-bound",
+  "entry": {
+    "id": "objectivity-bound",
+    "title": "objectivity bound",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The project’s objectivity-bound family bounds an explicitly defined information-redundancy quantity using fragment entropy and capacity assumptions. Its geometric version also assumes a link from total capacity to a stated regional budget.</p>\n<p>The theorem requires positive system entropy, a suitable information threshold, a qualifying fragment and the displayed entropy/capacity inequalities. General confinement alone does not supply the capacity premise.</p>\n<p>This is a conditional model theorem. It does not certify actual observers, independent evidence or an unconditional geometric limit on all physical records.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "sources": [
+        "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean"
+      ],
+      "scope": "Made the bound about the implemented redundancy quantity rather than a derived count of disjoint physical records."
+    },
+    "match_terms": [
+      "objectivity bound"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Made the bound about the implemented redundancy quantity rather than a derived count of disjoint physical records."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "ec8ca0b65464172351592097438d88f86bce1d97fc0fdffd6dc4053cf6479d6d",
+        "lines_or_sections": "280–300, 345–378",
+        "supports": "Explicit positive entropy, nonempty threshold set, entropy inequality, capacity and region-budget premises."
+      }
+    ],
+    "findings": [
+      "Confirmed: Made the bound about the implemented redundancy quantity rather than a derived count of disjoint physical records."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Made the bound about the implemented redundancy quantity rather than a derived count of disjoint physical records.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

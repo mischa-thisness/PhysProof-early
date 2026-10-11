@@ -1,0 +1,57 @@
+{
+  "id": "star-ring",
+  "entry": {
+    "id": "star-ring",
+    "title": "star / StarRing ($\\dagger$)",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><line stroke=\"var(--rule)\" x1=\"14\" x2=\"66\" y1=\"40\" y2=\"40\"></line><circle cx=\"30\" cy=\"26\" fill=\"currentColor\" r=\"3\" stroke=\"none\"></circle><circle cx=\"30\" cy=\"54\" fill=\"var(--accent2)\" r=\"3\" stroke=\"none\"></circle><path d=\"M 30 26 L 30 54\" stroke=\"var(--fg-dim)\" stroke-dasharray=\"3 3\"></path><circle cx=\"54\" cy=\"40\" fill=\"none\" r=\"4\" stroke=\"var(--ok)\"></circle><path d=\"M 50 36 L 58 44\" stroke=\"var(--ok)\"></path><path d=\"M 58 36 L 50 44\" stroke=\"var(--ok)\"></path><text fill=\"var(--fg-dim)\" font-size=\"9\" stroke=\"none\" x=\"22\" y=\"22\">a</text><text fill=\"var(--fg-dim)\" font-size=\"9\" stroke=\"none\" x=\"22\" y=\"66\">a*</text></svg>\n<p class=\"entry-definition\"><code>star</code> is an operation used for conjugation or adjoints. With <code>StarRing</code>, it is an additive involution that reverses multiplication: <code>star (a*b) = star b * star a</code>. <code>StarModule</code> expresses compatibility with scalar multiplication.</p>\n<p><code>IsSelfAdjoint a</code> means <code>star a = a</code>. A bare <code>Star</code> instance only provides the operation; the involution and multiplication laws require the corresponding stronger classes. For unbounded operators, domains also matter.</p>\n<p>Intuition: a mirror applied twice returns the original object when the involution law is available. The operator-adjoint interpretation needs the appropriate operator structure, not merely the name of the operation.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Star/Basic.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Star/Basic.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Star/SelfAdjoint.lean"
+      ],
+      "scope": "Distinguished the bare operation from its laws and replaced the unsupported StarAlgebra-class wording with the actual StarModule interface."
+    },
+    "match_terms": [
+      "StarRing",
+      "StarAlgebra",
+      "IsSelfAdjoint"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Distinguished the bare operation from its laws and replaced the unsupported StarAlgebra-class wording with the actual StarModule interface."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Star/Basic.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "29680e8dc4888cb3df2674f18e56aaaf4a6825c0bbea9dd579d56091a9bc62fe",
+        "lines_or_sections": "117–123, 273–277, 390–399",
+        "supports": "StarMul, StarRing and StarModule supply distinct laws."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Star/SelfAdjoint.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "b3f0920dfbc6d709e15d0bd34e77432ab87c42b2450e627fe7854e017489c73f",
+        "lines_or_sections": "49–51",
+        "supports": "IsSelfAdjoint means star x = x."
+      }
+    ],
+    "findings": [
+      "Corrected bare-star versus StarRing laws and named the actual scalar-compatibility class."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Distinguished the bare operation from its laws and replaced the unsupported StarAlgebra-class wording with the actual StarModule interface.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

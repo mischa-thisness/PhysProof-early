@@ -1,0 +1,50 @@
+{
+  "id": "governance-state",
+  "entry": {
+    "id": "governance-state",
+    "title": "governance state",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Governance state aggregates operational information such as regime, open proposals, review timing, directives and current audit summaries for briefing and dashboard consumers.</p>\n<p class=\"entry-scope\">It is a generated snapshot. Its freshness and inputs must be checked; a status label or runtime estimate does not certify that every summarized action occurred.</p>\n\n<p>Source: <code>scripts/governance-state.py</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/governance-state.py",
+      "sources": [
+        "scripts/governance-state.py"
+      ],
+      "scope": "Aggregates cached/generated inputs with freshness labels; it is a snapshot rather than proof of actions."
+    },
+    "match_terms": [
+      "governance state"
+    ],
+    "source_references": [
+      "scripts/governance-state.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Aggregates cached/generated inputs with freshness labels; it is a snapshot rather than proof of actions."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/governance-state.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a7c540b253a53e2c255ba1478932dd84395cb0690ac83107cfb930aca8061300",
+        "lines_or_sections": "build_state; lines 278–318",
+        "supports": "Aggregates cached/generated inputs with freshness labels; it is a snapshot rather than proof of actions."
+      }
+    ],
+    "findings": [
+      "Confirmed: Aggregates cached/generated inputs with freshness labels; it is a snapshot rather than proof of actions."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Aggregates cached/generated inputs with freshness labels; it is a snapshot rather than proof of actions.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

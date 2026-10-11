@@ -1,0 +1,50 @@
+{
+  "id": "axiom-debt",
+  "entry": {
+    "id": "axiom-debt",
+    "title": "axiom debt",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Axiom debt is the collection of admitted assumptions still requiring proof, reconstruction or explicit scientific justification in the project.</p>\n<p class=\"entry-scope\">Mathematical construction debt, physical premises and open research assumptions are not all the same category. Replacing a genuinely unproved assumption with a named ledger entry makes it visible but does not discharge it.</p>\n\n<p>Source: <code>docs/YANG-MILLS-CONSTRUCTION.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/axiom-debt.py",
+      "sources": [
+        "scripts/axiom-debt.py"
+      ],
+      "scope": "The entry correctly separates different classes of admitted assumptions and does not equate a ledger with discharge."
+    },
+    "match_terms": [
+      "axiom debt"
+    ],
+    "source_references": [
+      "docs/YANG-MILLS-CONSTRUCTION.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The entry correctly separates different classes of admitted assumptions and does not equate a ledger with discharge."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/axiom-debt.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "89258e4dc237b70294bed30f5d694c0ef0a2b19ed0a976d1189b1d87e76530c5",
+        "lines_or_sections": "stratification inputs; count_usages",
+        "supports": "The entry correctly separates different classes of admitted assumptions and does not equate a ledger with discharge."
+      }
+    ],
+    "findings": [
+      "Confirmed: The entry correctly separates different classes of admitted assumptions and does not equate a ledger with discharge."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The entry correctly separates different classes of admitted assumptions and does not equate a ledger with discharge.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

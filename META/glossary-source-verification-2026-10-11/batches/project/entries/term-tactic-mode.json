@@ -1,0 +1,49 @@
+{
+  "id": "term-tactic-mode",
+  "entry": {
+    "id": "term-tactic-mode",
+    "title": "term mode vs tactic mode ( by )",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Term mode writes a proof as a term directly inhabiting the goal type (a <a href=\"#lean-theorem\">theorem</a> body); tactic mode is entered with <code>by</code>, where tactics manipulate an open goal whose unsolved holes are <a href=\"#metavariable\">metavariables</a> until closed, e.g. by <a href=\"#tactic-exact\">exact</a>. Since <code>by t</code> elaborates to a term, the modes interleave with no boundary.</p>\n<!--P:term-tactic-mode--><details><summary>Intuition and limits</summary><div class=\"plain\"><div aria-hidden=\"true\" class=\"plain-svg\"><svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"24\" cy=\"24\" r=\"10\" stroke=\"var(--ok)\"></circle><path d=\"M20 24 L23 27 L29 21\" stroke=\"var(--ok)\" stroke-width=\"1.8\"></path><rect height=\"52\" rx=\"3\" stroke=\"var(--heading)\" width=\"24\" x=\"44\" y=\"14\"></rect><line stroke=\"var(--fg-dim)\" stroke-width=\"1.6\" x1=\"49\" x2=\"63\" y1=\"24\" y2=\"24\"></line><line stroke=\"var(--fg-dim)\" stroke-width=\"1.6\" x1=\"49\" x2=\"63\" y1=\"34\" y2=\"34\"></line><line stroke=\"var(--fg-dim)\" stroke-width=\"1.6\" x1=\"49\" x2=\"59\" y1=\"44\" y2=\"44\"></line><path d=\"M34 30 L44 38\" stroke=\"var(--rule)\" stroke-dasharray=\"2 3\"></path><circle cx=\"24\" cy=\"54\" fill=\"currentColor\" r=\"3\" stroke=\"none\"></circle></svg></div><p class=\"plain-text\">Think of two ways to assemble flat-pack furniture: hand over the finished piece directly, or follow a numbered instruction sheet step by step until it stands. A proof in Lean works the same way — you can give a <strong>term</strong> that <em>is</em> a value of the goal's type, or open a <strong>tactic</strong> block with <code>by</code> and run commands that whittle the goal down. The two are not rivals: <code>by ...</code> is itself just a term, so a tactic proof can sit anywhere a term is expected and term-mode and tactic-mode nest freely. PhysProof uses both — a one-line term where the witness is obvious, a <code>by</code> block where the argument needs scaffolding.</p></div></details><!--/P-->\n\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/Basic.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/Basic.lean"
+      ],
+      "scope": "Tactics operate within term elaboration and ultimately assign proof terms; direct and tactic forms can nest."
+    },
+    "match_terms": [
+      "term mode",
+      "tactic mode",
+      "tactic block"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Tactics operate within term elaboration and ultimately assign proof terms; direct and tactic forms can nest."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/Basic.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "cad9201ab791e4bd420ef20e867c019625670f79951f3ff512bd5906c3ea57b2",
+        "lines_or_sections": "TacticM, goal processing and term elaboration; lines 17–65",
+        "supports": "Tactics operate within term elaboration and ultimately assign proof terms; direct and tactic forms can nest."
+      }
+    ],
+    "findings": [
+      "Confirmed: Tactics operate within term elaboration and ultimately assign proof terms; direct and tactic forms can nest."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Tactics operate within term elaboration and ultimately assign proof terms; direct and tactic forms can nest.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

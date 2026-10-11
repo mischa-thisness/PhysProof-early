@@ -1,0 +1,59 @@
+{
+  "id": "attackable-sorry",
+  "entry": {
+    "id": "attackable-sorry",
+    "title": "attackable sorry",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">An attackable sorry is the project classifier’s default work category for an open entry that is not classified as a permanent admission, orphan, fatigued blocker or supported statement finding.</p>\n<p>The label schedules proof effort; it does not establish that the statement is true, easy or ready for a particular tactic. Statement verification and prerequisite discovery still come first.</p>\n<p>It is a place in the work queue, not a certificate that the road is clear.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/_sorry_classify.py",
+      "sources": [
+        "scripts/_sorry_classify.py",
+        "AGENTS.md"
+      ],
+      "scope": "Corrected an unsupported guarantee about known prerequisites."
+    },
+    "match_terms": [
+      "attackable sorry",
+      "attackable sorries"
+    ],
+    "source_references": [
+      "docs/YANG-MILLS-CONSTRUCTION.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Corrected an unsupported guarantee about known prerequisites."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/_sorry_classify.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "83dc6b49c681ee2d20c2baa42905774a1ed3b5aa5482d5e06728a70b66ee6257",
+        "lines_or_sections": "classify; lines 219–260",
+        "supports": "Attackable is the fallback after permanent, orphaned, fatigued blocker and statement finding."
+      },
+      {
+        "path_or_url": "AGENTS.md",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e4452722855aed8563a7b39684ae8be4984e0d12379300da43074fbbbf3bbf06",
+        "lines_or_sections": "Statement Verification Protocol",
+        "supports": "A statement must be checked for truth, vacuity and circularity before major proof effort."
+      }
+    ],
+    "findings": [
+      "The old definition implied a concrete next attempt and understood prerequisites, which classify() does not require."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Corrected an unsupported guarantee about known prerequisites.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "tactic-induction",
+  "entry": {
+    "id": "tactic-induction",
+    "title": "induction / structural recursion",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>induction x</code> applies the recursor of <code>x</code>'s <a href=\"#lean-inductive\">inductive type</a>, generating one subgoal per constructor with an induction hypothesis bound for each recursive argument; <code>induction … with</code> names the cases and hypotheses. Unlike <a href=\"#tactic-obtain\">cases</a>, it supplies the recursive hypothesis, encoding structural recursion.</p>\n<!--P:tactic-induction--><details><summary>Intuition and limits</summary><div class=\"plain\"><div aria-hidden=\"true\" class=\"plain-svg\"><svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"18\" cy=\"60\" r=\"6\" stroke=\"var(--ok)\"></circle><text fill=\"var(--ok)\" font-size=\"8\" stroke=\"none\" x=\"14\" y=\"63\">0</text><path d=\"M26 56 L36 46\" stroke=\"var(--heading)\"></path><polyline points=\"31 47 37 45 35 51\" stroke=\"var(--heading)\"></polyline><circle cx=\"42\" cy=\"40\" r=\"6\" stroke=\"currentColor\"></circle><path d=\"M50 34 L60 24\" stroke=\"var(--heading)\"></path><polyline points=\"55 25 61 23 59 29\" stroke=\"var(--heading)\"></polyline><circle cx=\"66\" cy=\"18\" r=\"6\" stroke=\"currentColor\"></circle><text fill=\"var(--fg-dim)\" font-size=\"7\" stroke=\"none\" x=\"30\" y=\"30\">n→n+1</text></svg></div><p class=\"plain-text\">Like a row of dominoes where knocking the first and showing each tips the next topples them all, <strong><code>induction</code></strong> proves a goal by climbing a type's constructors. It gives you one subgoal per constructor of the inductive type, and for any recursive argument it hands you an <strong>induction hypothesis</strong> — the result already assumed for the smaller piece. <code>induction n with | zero =&gt; ... | succ k ih =&gt; ...</code> names the base and step cases and the hypothesis <code>ih</code>. It is the tactic face of an <a href=\"#lean-inductive\">inductive type</a>'s eliminator, and PhysProof uses it for natural-number bounds, lists, and the constructive register-machine traces behind it-from-bit.</p></div></details><!--/P-->\n\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Tactics.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Tactics.lean"
+      ],
+      "scope": "Constructor branches, recursive hypotheses and the natural-number domino illustration match the recursor-oriented tactic."
+    },
+    "match_terms": [
+      "induction tactic",
+      "structural recursion"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Constructor branches, recursive hypotheses and the natural-number domino illustration match the recursor-oriented tactic."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Tactics.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "3f6b6e0855d14e26d9122fd9dd7af1eec10cb5874628fed96f0e2cbe4b888009",
+        "lines_or_sections": "947–974",
+        "supports": "Constructor branches, recursive hypotheses and the natural-number domino illustration match the recursor-oriented tactic."
+      }
+    ],
+    "findings": [
+      "Confirmed: Constructor branches, recursive hypotheses and the natural-number domino illustration match the recursor-oriented tactic."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Constructor branches, recursive hypotheses and the natural-number domino illustration match the recursor-oriented tactic.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

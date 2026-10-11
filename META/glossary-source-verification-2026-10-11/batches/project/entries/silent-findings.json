@@ -1,0 +1,56 @@
+{
+  "id": "silent-findings",
+  "entry": {
+    "id": "silent-findings",
+    "title": "silent findings",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"40\" cy=\"34\" r=\"20\" stroke=\"var(--fg-dim)\"></circle><circle cx=\"40\" cy=\"34\" fill=\"var(--bad)\" r=\"6\" stroke=\"none\"></circle><path d=\"M40 14 L40 8\" stroke=\"var(--rule)\"></path><path d=\"M14 56 Q22 48 30 56 T46 56 T62 56\" stroke=\"var(--warn)\" stroke-width=\"1.6\"></path><line stroke=\"var(--bad)\" x1=\"58\" x2=\"66\" y1=\"16\" y2=\"8\"></line><line stroke=\"var(--bad)\" x1=\"66\" x2=\"58\" y1=\"16\" y2=\"8\"></line></svg>\n<p class=\"entry-definition\">A silent finding is a result present in an honesty detector’s findings but missing from the corresponding tracked project ledger. The classifier reports untracked specified, axiom-discharged and vacuous findings separately.</p>\n<p>Silent means unaccounted for in this bookkeeping, not undiscoverable or necessarily an invalid Lean theorem. Inspect the detector, source and disclosure before deciding the finding’s significance.</p>\n<p>Think of a test report whose issue has not yet reached the issue tracker: the first job is to reconcile and review the record.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/classify-proof-kind.py",
+      "sources": [
+        "scripts/classify-proof-kind.py",
+        "scripts/register-axiom-discharged.py"
+      ],
+      "scope": "Removed the analogy equating every detector flag with an established defect."
+    },
+    "match_terms": [
+      "silent finding",
+      "silent findings"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Removed the analogy equating every detector flag with an established defect."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/classify-proof-kind.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "23976f7cc43e7e83c1fb30343e290428e515c7f51137ee44673b13673174a87d",
+        "lines_or_sections": "silent_findings; lines 580–677",
+        "supports": "Computes untracked names in specified, axiom_discharged and vacuous detector sets."
+      },
+      {
+        "path_or_url": "scripts/register-axiom-discharged.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "59406c46d4ec0ee5744e349c86c44a6ab093f0ea173c973d48518eb0b6485643",
+        "lines_or_sections": "main; lines 200–300",
+        "supports": "Registers untracked axiom-discharge findings into the project ledger."
+      }
+    ],
+    "findings": [
+      "Old smoke/carbon-monoxide analogy asserted actual defects where the source only establishes detector findings."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Removed the analogy equating every detector flag with an established defect.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

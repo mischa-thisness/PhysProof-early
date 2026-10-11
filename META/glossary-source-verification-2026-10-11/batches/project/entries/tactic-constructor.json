@@ -1,0 +1,57 @@
+{
+  "id": "tactic-constructor",
+  "entry": {
+    "id": "tactic-constructor",
+    "title": "constructor / use / exists",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><text fill=\"var(--heading)\" font-size=\"10\" stroke=\"none\" x=\"12\" y=\"24\">∃x</text><circle cx=\"22\" cy=\"50\" fill=\"currentColor\" r=\"7\" stroke=\"none\"></circle><text fill=\"var(--fg-dim)\" font-size=\"8\" stroke=\"none\" x=\"17\" y=\"53\">w</text><path d=\"M32 50 L46 50\" stroke=\"var(--fg-dim)\"></path><polyline points=\"40 46 46 50 40 54\" stroke=\"var(--fg-dim)\"></polyline><path d=\"M52 38 L52 62\" stroke=\"var(--ok)\"></path><path d=\"M58 38 L58 62\" stroke=\"var(--ok)\"></path><path d=\"M50 50 L60 50\" stroke=\"var(--ok)\"></path><text fill=\"var(--ok)\" font-size=\"7\" stroke=\"none\" x=\"50\" y=\"30\">P w</text></svg>\n<p class=\"entry-definition\"><code>constructor</code> applies the first matching constructor of an inductive goal and leaves unresolved constructor arguments as goals. For an existential, an explicit constructor term such as <code>⟨w, hw⟩</code> provides a witness and a proof of its property.</p>\n<p>For a conjunction, the two obligations prove its two propositions. For a dependent pair, the second component is data in the type indexed by the first component; it need not be a proposition.</p>\n<p>Intuition: assembling a record requires supplying every requested part. Choosing a witness starts an existential proof; the accompanying property still needs a proof.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Tactics.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Tactics.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Core.lean"
+      ],
+      "scope": "Separated existential proof obligations from dependent-pair data fields; removed claim that every constructor use is an anonymous single-constructor term."
+    },
+    "match_terms": [
+      "constructor tactic",
+      "use tactic",
+      "exists tactic"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Separated existential proof obligations from dependent-pair data fields; removed claim that every constructor use is an anonymous single-constructor term."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Tactics.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "3f6b6e0855d14e26d9122fd9dd7af1eec10cb5874628fed96f0e2cbe4b888009",
+        "lines_or_sections": "255–259",
+        "supports": "First matching constructor."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Core.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "f0a289aa3d900902d5ffb534f7793ba91ea5b4eb10e38fa2711fa45dc0183458",
+        "lines_or_sections": "188–207, 266–310",
+        "supports": "Conjunction, existential and dependent-pair constructors."
+      }
+    ],
+    "findings": [
+      "Corrected the treatment of Sigma fields as predicates and the overbroad equivalence to anonymous constructors."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Separated existential proof obligations from dependent-pair data fields; removed claim that every constructor use is an anonymous single-constructor term.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

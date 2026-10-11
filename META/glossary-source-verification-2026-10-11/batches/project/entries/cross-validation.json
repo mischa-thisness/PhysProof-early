@@ -1,0 +1,57 @@
+{
+  "id": "cross-validation",
+  "entry": {
+    "id": "cross-validation",
+    "title": "Cross-experiment validation",
+    "category": {
+      "id": "sec-data",
+      "title": "Data sources"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The validation library compares encoded measurements by checking interval overlap, separation and related cross-experiment relations.</p>\n<p class=\"entry-scope\">Overlap alone is not independent corroboration, especially if experiments share data or systematics; non-overlap of one-sigma intervals alone is not decisive inconsistency. The relation and uncertainty conventions must be interpreted.</p>\n\n<p>Source: <code>PhysProof/Validation/CrossValidation.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Validation/CrossValidation.lean",
+      "sources": [
+        "PhysProof/Validation/CrossValidation.lean",
+        "https://physics.nist.gov/cuu/Uncertainty/coverage.html"
+      ],
+      "scope": "Overlap is formally characterized; the source explicitly explains why apparatus-dependent CHSH values need not overlap across setups."
+    },
+    "match_terms": [
+      "cross-experiment validation"
+    ],
+    "source_references": [
+      "PhysProof/Validation/CrossValidation.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Overlap is formally characterized; the source explicitly explains why apparatus-dependent CHSH values need not overlap across setups."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Validation/CrossValidation.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "5fd4690aae90e2d6831848f66a048268bf9048945a866d416233e6cc313afd54",
+        "lines_or_sections": "122–176",
+        "supports": "Overlap is formally characterized; the source explicitly explains why apparatus-dependent CHSH values need not overlap across setups."
+      },
+      {
+        "path_or_url": "https://physics.nist.gov/cuu/Uncertainty/coverage.html",
+        "revision_or_access_date": "2026-10-11",
+        "lines_or_sections": "Expanded uncertainty and coverage factor",
+        "supports": "Coverage depends on uncertainty model and coverage factor, so interval disjointness alone is not a fixed significance test."
+      }
+    ],
+    "findings": [
+      "Overlap is formally characterized; the source explicitly explains why apparatus-dependent CHSH values need not overlap across setups."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Overlap is formally characterized; the source explicitly explains why apparatus-dependent CHSH values need not overlap across setups.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

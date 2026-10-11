@@ -1,0 +1,56 @@
+{
+  "id": "bedrock",
+  "entry": {
+    "id": "bedrock",
+    "title": "bedrock (Mathlib and Lean core)",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><path d=\"M8 58 Q20 50 32 58 T56 58 T80 58\" stroke=\"var(--fg-dim)\" stroke-width=\"1.6\"></path><path d=\"M8 66 Q20 58 32 66 T56 66 T80 66\" stroke=\"var(--fg-dim)\" stroke-width=\"1.6\"></path><rect fill=\"var(--fg-dim)\" height=\"8\" opacity=\"0.5\" stroke=\"none\" width=\"60\" x=\"10\" y=\"66\"></rect><circle cx=\"26\" cy=\"36\" fill=\"currentColor\" r=\"4\" stroke=\"none\"></circle><circle cx=\"46\" cy=\"24\" fill=\"currentColor\" r=\"4\" stroke=\"none\"></circle><circle cx=\"58\" cy=\"42\" fill=\"var(--warn)\" r=\"4\" stroke=\"none\"></circle><path d=\"M26 40 v16\" stroke=\"var(--accent2)\" stroke-width=\"1.4\"></path><path d=\"M46 28 v28\" stroke=\"var(--accent2)\" stroke-width=\"1.4\"></path><path d=\"M58 46 v10\" stroke=\"var(--accent2)\" stroke-width=\"1.4\"></path></svg>\n<p class=\"entry-definition\">Atlas bedrock represents external constants referenced by the project, such as Lean and Mathlib declarations. Frequently used constants become individual stars; others are grouped into namespace plates.</p>\n<p>A node with no recorded internal dependencies has depth zero. That does not mean its complete proof foundation is visible, nor that every external declaration is an unproved assumption.</p>\n<p>Intuition: imported mathematics is ground outside the project’s own map. Its verification and axiom dependencies remain relevant even when it is drawn as a single region.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/build-proof-atlas.py",
+      "sources": [
+        "scripts/build-proof-atlas.py",
+        "scripts/build-proof-atlas.py"
+      ],
+      "scope": "Clarified external provenance and zero-depth convention without implying that absence of references proves a complete foundation."
+    },
+    "match_terms": [
+      "Mathlib bedrock",
+      "proof bedrock"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Clarified external provenance and zero-depth convention without implying that absence of references proves a complete foundation."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/build-proof-atlas.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c878faba39ac0580076fff600eba6f5cebbee334310278add63bb27399732d9d",
+        "lines_or_sections": "898–941",
+        "supports": "External references divided into ranked stars and namespace plates."
+      },
+      {
+        "path_or_url": "scripts/build-proof-atlas.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c878faba39ac0580076fff600eba6f5cebbee334310278add63bb27399732d9d",
+        "lines_or_sections": "813–863",
+        "supports": "Depth zero means no internal dependencies after condensation."
+      }
+    ],
+    "findings": [
+      "Confirmed: Clarified external provenance and zero-depth convention without implying that absence of references proves a complete foundation."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Clarified external provenance and zero-depth convention without implying that absence of references proves a complete foundation.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

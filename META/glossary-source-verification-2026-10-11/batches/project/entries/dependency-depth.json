@@ -1,0 +1,50 @@
+{
+  "id": "dependency-depth",
+  "entry": {
+    "id": "dependency-depth",
+    "title": "dependency depth (steps above bedrock)",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Atlas dependency depth is the longest path through its internal reference graph to a declaration with no internal references, after any required cycle condensation. Such a base declaration has depth zero.</p>\n<p class=\"entry-scope\">The compiler reference graph can omit facts introduced silently by automation. Its depth is a graph statistic, not proof difficulty, axiom closure or a count of every logical inference.</p>\n\n<p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/build-proof-atlas.py",
+      "sources": [
+        "scripts/build-proof-atlas.py"
+      ],
+      "scope": "SCC condensation precedes longest-path depth, and stale uncensused depths can remain unknown."
+    },
+    "match_terms": [
+      "dependency depth"
+    ],
+    "source_references": [
+      "docs/DASHBOARD-GUIDE.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; SCC condensation precedes longest-path depth, and stale uncensused depths can remain unknown."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/build-proof-atlas.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c878faba39ac0580076fff600eba6f5cebbee334310278add63bb27399732d9d",
+        "lines_or_sections": "813–863",
+        "supports": "SCC condensation precedes longest-path depth, and stale uncensused depths can remain unknown."
+      }
+    ],
+    "findings": [
+      "Confirmed: SCC condensation precedes longest-path depth, and stale uncensused depths can remain unknown."
+    ],
+    "disposition": "source-verified",
+    "rationale": "SCC condensation precedes longest-path depth, and stale uncensused depths can remain unknown.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "integrity",
+  "entry": {
+    "id": "integrity",
+    "title": "integrity audit",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The integrity suite runs a collection of checks for known proof, metadata, documentation and workflow defects. Its results identify detected findings and the checks that ran on a given input.</p>\n<p class=\"entry-scope\">Passing the suite does not establish every specification’s meaning or guarantee no defect remains. The current target inventory and evidence receipt are preferable to a fixed glossary count.</p>\n\n<p>Source: <code>docs/AUDIT-PROTOCOL.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "Makefile",
+      "sources": [
+        "Makefile"
+      ],
+      "scope": "The suite invokes a current explicit target list. Entry avoids a fixed count and universal correctness claims."
+    },
+    "match_terms": [
+      "integrity audit",
+      "integrity checks"
+    ],
+    "source_references": [
+      "docs/AUDIT-PROTOCOL.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The suite invokes a current explicit target list. Entry avoids a fixed count and universal correctness claims."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "Makefile",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "96d2f554fe1a0da873107a51a839ce8814d86d5a2feda8a0f252817f11d427b9",
+        "lines_or_sections": "INTEGRITY_CHECKS and integrity target; lines 386–391",
+        "supports": "The suite invokes a current explicit target list. Entry avoids a fixed count and universal correctness claims."
+      }
+    ],
+    "findings": [
+      "Confirmed: The suite invokes a current explicit target list. Entry avoids a fixed count and universal correctness claims."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The suite invokes a current explicit target list. Entry avoids a fixed count and universal correctness claims.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

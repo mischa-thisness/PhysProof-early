@@ -1,0 +1,50 @@
+{
+  "id": "calibration",
+  "entry": {
+    "id": "calibration",
+    "title": "difficulty calibration",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Difficulty calibration compares earlier task estimates with recorded attempts and outcomes to improve later planning.</p>\n<p class=\"entry-scope\">A score is only as informative as its labels, sample and measurement rule. It is not a calibrated probability of theorem truth or a guarantee that future estimates will be accurate.</p>\n\n<p>Source: <code>scripts/calibrate-difficulty.py</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/calibrate-difficulty.py",
+      "sources": [
+        "scripts/calibrate-difficulty.py"
+      ],
+      "scope": "The script reads expected/actual journal labels and updates matching open entries; the definition appropriately limits predictive meaning."
+    },
+    "match_terms": [
+      "difficulty calibration"
+    ],
+    "source_references": [
+      "scripts/calibrate-difficulty.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The script reads expected/actual journal labels and updates matching open entries; the definition appropriately limits predictive meaning."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/calibrate-difficulty.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c56756319586926730549d2c69a99d7128a40523388195e6df062c10671d59d5",
+        "lines_or_sections": "parse_calibrations and apply_calibrations; lines 36–190",
+        "supports": "The script reads expected/actual journal labels and updates matching open entries; the definition appropriately limits predictive meaning."
+      }
+    ],
+    "findings": [
+      "Confirmed: The script reads expected/actual journal labels and updates matching open entries; the definition appropriately limits predictive meaning."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The script reads expected/actual journal labels and updates matching open entries; the definition appropriately limits predictive meaning.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

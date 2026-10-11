@@ -1,0 +1,55 @@
+{
+  "id": "drift-detection",
+  "entry": {
+    "id": "drift-detection",
+    "title": "drift detection",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><line stroke=\"var(--fg-dim)\" stroke-width=\"2.4\" x1=\"16\" x2=\"16\" y1=\"14\" y2=\"66\"></line><line stroke=\"var(--rule)\" stroke-dasharray=\"3 4\" x1=\"16\" x2=\"50\" y1=\"24\" y2=\"40\"></line><rect height=\"12\" rx=\"2\" stroke=\"var(--warn)\" width=\"18\" x=\"48\" y=\"34\"></rect><line stroke=\"currentColor\" x1=\"16\" x2=\"30\" y1=\"24\" y2=\"30\"></line><rect height=\"10\" rx=\"2\" stroke=\"var(--ok)\" stroke-dasharray=\"2 3\" width=\"14\" x=\"22\" y=\"22\"></rect><path d=\"M52 58 Q57 54 62 58 T72 58\" stroke=\"var(--accent2)\" stroke-width=\"1.4\"></path></svg>\n<p class=\"entry-definition\">Drift detection compares project descriptions or recorded behavior with the state and policies they are meant to describe. PhysProof uses several targeted checks and the periodic meta-review to surface discrepancies.</p>\n<p>These checks cover different risks, including stale narration, missing disclosures and operational deviations. They are limited by their inputs and patterns; the modesty audit specifically targets selected stale under-claims.</p>\n<p>A warning is a prompt to compare the story with its evidence, not an automatic verdict that the story is false.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/meta-review.py",
+      "sources": [
+        "scripts/meta-review.py",
+        "scripts/detect-modesty-drift.py"
+      ],
+      "scope": "Corrected the claim that all meta-review drift checks only detect overclaims."
+    },
+    "match_terms": [
+      "drift detection"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Corrected the claim that all meta-review drift checks only detect overclaims."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/meta-review.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "7cdda91751ad9af28c341633ddc2eb5cf3cc0ab2295014761d321f0d3b807517",
+        "lines_or_sections": "check_anchor_progress, check_vocabulary_ban, check_contract_adherence, check_directive_adherence",
+        "supports": "Combines heuristic signals and can propose corrective work."
+      },
+      {
+        "path_or_url": "scripts/detect-modesty-drift.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "3bc2acb88a9d1880e1916cc16482dc752fe0eadc8abecdf963dd2b34e91994e3",
+        "lines_or_sections": "module contract; lines 1–55",
+        "supports": "Separate static checks target stale under-claims."
+      }
+    ],
+    "findings": [
+      "Meta-review covers operational and policy drift as well as overclaiming."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Corrected the claim that all meta-review drift checks only detect overclaims.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "chiang-test",
+  "entry": {
+    "id": "chiang-test",
+    "title": "Chiang Test (four-valued verdict map)",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><path d=\"M40 10 L40 26\"></path><path d=\"M40 26 L16 40 M40 26 L32 40 M40 26 L48 40 M40 26 L64 40\" stroke=\"var(--fg-dim)\"></path><rect height=\"24\" rx=\"2\" width=\"12\" x=\"10\" y=\"42\"></rect><rect height=\"24\" rx=\"2\" width=\"12\" x=\"26\" y=\"42\"></rect><rect height=\"24\" rx=\"2\" width=\"12\" x=\"42\" y=\"42\"></rect><rect height=\"24\" rx=\"2\" width=\"12\" x=\"58\" y=\"42\"></rect><circle cx=\"16\" cy=\"60\" fill=\"currentColor\" r=\"2.5\" stroke=\"none\"></circle><circle cx=\"16\" cy=\"53\" fill=\"currentColor\" r=\"2.5\" stroke=\"none\"></circle><circle cx=\"16\" cy=\"46\" fill=\"currentColor\" r=\"2.5\" stroke=\"none\"></circle><circle cx=\"32\" cy=\"60\" fill=\"currentColor\" r=\"2.5\" stroke=\"none\"></circle><circle cx=\"48\" cy=\"60\" fill=\"var(--ok)\" r=\"2.5\" stroke=\"none\"></circle><circle cx=\"64\" cy=\"60\" fill=\"var(--warn)\" r=\"2.5\" stroke=\"none\"></circle></svg>\n<p class=\"entry-definition\">The Chiang test is PhysProof’s authored classification of eight charges reconstructed from Ted Chiang’s criticism of machine consciousness. The Lean classifier assigns four to conceded-in-advance, two to self-applied, one to closed-via-condition and one to open-tension.</p>\n<p>The count theorem verifies that assignment. It does not independently establish that the criticism has been answered. The condition-based reply leaves its philosophical weight open, alongside the first-person voice issue; both are represented by permanent admission markers whose literal propositions have cheap witnesses.</p>\n<p>The paper claims no result establishing AI consciousness. A checker certifies the encoded propositions, while interpretation and evidential adequacy remain separate review tasks.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "sources": [
+        "PhysProof/Foundations/Metatheory/ChiangTest.lean"
+      ],
+      "scope": "Distinguished the encoded verdict distribution from a proof that Chiang’s charges are answered; clarified that one partial verdict still leaves weightiness open."
+    },
+    "match_terms": [
+      "Chiang Test"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Distinguished the encoded verdict distribution from a proof that Chiang’s charges are answered; clarified that one partial verdict still leaves weightiness open."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "bb73ea8d5970981004361033e6dd6783fdcb308c8042c64d4ac3e1e074628da3",
+        "lines_or_sections": "211–221, 390–449, 457–494",
+        "supports": "Authored eight-charge classifier with 4/2/1/1 counts and two symbolic permanent gaps."
+      }
+    ],
+    "findings": [
+      "Confirmed: Distinguished the encoded verdict distribution from a proof that Chiang’s charges are answered; clarified that one partial verdict still leaves weightiness open."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Distinguished the encoded verdict distribution from a proof that Chiang’s charges are answered; clarified that one partial verdict still leaves weightiness open.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

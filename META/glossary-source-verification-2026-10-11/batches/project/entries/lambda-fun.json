@@ -1,0 +1,52 @@
+{
+  "id": "lambda-fun",
+  "entry": {
+    "id": "lambda-fun",
+    "title": "fun / $\\lambda$ (anonymous function)",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>fun x =&gt; t</code> constructs a function that maps x to t; dependent functions can have result types varying with x.</p>\n<p class=\"entry-scope\">Lambda abstraction is a key part of proof terms under Curry–Howard, but not every definition is a function: definitions can also name numbers, structures, types and other data.</p>\n\n<p>Source: <code>AGENTS.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Expr.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Expr.lean"
+      ],
+      "scope": "The expression constructor models anonymous functions; the entry correctly rejects the claim that every definition is a function."
+    },
+    "match_terms": [
+      "anonymous function",
+      "lambda expression",
+      "lambda term"
+    ],
+    "source_references": [
+      "AGENTS.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The expression constructor models anonymous functions; the entry correctly rejects the claim that every definition is a function."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Expr.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "517126a4dd21436963fa35548e1a1e52d3c5c7c2aa5feecf6cfc78e9272d5945",
+        "lines_or_sections": "lam; lines 370–383",
+        "supports": "The expression constructor models anonymous functions; the entry correctly rejects the claim that every definition is a function."
+      }
+    ],
+    "findings": [
+      "Confirmed: The expression constructor models anonymous functions; the entry correctly rejects the claim that every definition is a function."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The expression constructor models anonymous functions; the entry correctly rejects the claim that every definition is a function.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}
