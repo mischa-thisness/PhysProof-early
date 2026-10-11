@@ -1,0 +1,55 @@
+{
+  "id": "tactic-simp",
+  "entry": {
+    "id": "tactic-simp",
+    "title": "simp / simp only / dsimp",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>simp</code> simplifies using registered rules and built-in simplifications; <code>simp only</code> restricts the supplied lemma set while retaining specified built-in reduction behavior. <code>dsimp</code> focuses on definitional simplification.</p>\n<p class=\"entry-scope\">The resulting form is relative to the rules and settings, not a canonical normal form for all mathematics. A failed simplification is not a proof that the goal is false.</p>\n\n<p>Source: <code>AGENTS.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Tactics.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Tactics.lean"
+      ],
+      "scope": "The relative simplifier rule set and retained built-in reductions support the bounded definition; failure is not refutation."
+    },
+    "match_terms": [
+      "simp only",
+      "dsimp",
+      "simp tactic"
+    ],
+    "source_references": [
+      "AGENTS.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The relative simplifier rule set and retained built-in reductions support the bounded definition; failure is not refutation."
+    },
+    "code_terms": [
+      "simp"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Tactics.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "3f6b6e0855d14e26d9122fd9dd7af1eec10cb5874628fed96f0e2cbe4b888009",
+        "lines_or_sections": "623–742",
+        "supports": "The relative simplifier rule set and retained built-in reductions support the bounded definition; failure is not refutation."
+      }
+    ],
+    "findings": [
+      "Confirmed: The relative simplifier rule set and retained built-in reductions support the bounded definition; failure is not refutation."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The relative simplifier rule set and retained built-in reductions support the bounded definition; failure is not refutation.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

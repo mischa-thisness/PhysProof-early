@@ -1,0 +1,48 @@
+{
+  "id": "match-pattern",
+  "entry": {
+    "id": "match-pattern",
+    "title": "match / pattern matching",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"40\" cy=\"18\" fill=\"var(--heading)\" r=\"5\" stroke=\"none\"></circle><path d=\"M40 23 L22 40 M40 23 L58 40\" stroke=\"var(--rule)\"></path><rect height=\"16\" rx=\"2\" stroke=\"var(--accent2)\" width=\"20\" x=\"12\" y=\"42\"></rect><rect height=\"16\" rx=\"2\" stroke=\"var(--ok)\" width=\"20\" x=\"48\" y=\"42\"></rect><circle cx=\"22\" cy=\"50\" fill=\"var(--accent2)\" r=\"2.6\" stroke=\"none\"></circle><circle cx=\"58\" cy=\"50\" fill=\"var(--ok)\" r=\"2.6\" stroke=\"none\"></circle><path d=\"M18 64 L26 64 M54 64 L62 64\" stroke=\"var(--fg-dim)\" stroke-width=\"1.4\"></path></svg>\n<p class=\"entry-definition\">Pattern matching analyzes data against alternatives, binding the variables in the successful pattern. Lean supports dependent patterns and optional equations recording the matched value.</p>\n<p>The elaborator translates a match into the underlying elimination machinery. A proof using it still has the assumptions and dependencies of its branches; syntax alone does not establish a pure axiom closure.</p>\n<p>Like routing a parcel by its label and reading the address, matching selects a case and makes its contents available.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Parser/Term.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Parser/Term.lean"
+      ],
+      "scope": "Removed the blanket inference that recursor compilation alone means fully trusted."
+    },
+    "match_terms": [
+      "pattern matching",
+      "match expression"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Removed the blanket inference that recursor compilation alone means fully trusted."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Parser/Term.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "d966421394899f51996ac64295d8eedd01b6016569d1b62cb4bf70a83b7bbb3d",
+        "lines_or_sections": "match documentation; lines 291–324",
+        "supports": "Pattern alternatives bind constructor data and can carry dependent equality information."
+      }
+    ],
+    "findings": [
+      "Removed an unconditional trust guarantee attached to a syntactic construct."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Removed the blanket inference that recursor compilation alone means fully trusted.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

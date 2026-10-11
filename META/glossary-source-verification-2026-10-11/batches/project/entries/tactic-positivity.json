@@ -1,0 +1,65 @@
+{
+  "id": "tactic-positivity",
+  "entry": {
+    "id": "tactic-positivity",
+    "title": "positivity / gcongr / bound",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><line stroke=\"var(--rule)\" x1=\"14\" x2=\"66\" y1=\"64\" y2=\"64\"></line><line stroke=\"var(--fg-dim)\" x1=\"40\" x2=\"40\" y1=\"14\" y2=\"64\"></line><circle cx=\"40\" cy=\"22\" fill=\"var(--heading)\" r=\"4\" stroke=\"none\"></circle><line stroke=\"var(--rule)\" x1=\"40\" x2=\"26\" y1=\"26\" y2=\"40\"></line><line stroke=\"var(--rule)\" x1=\"40\" x2=\"54\" y1=\"26\" y2=\"40\"></line><circle cx=\"26\" cy=\"44\" fill=\"var(--ok)\" r=\"3.4\" stroke=\"none\"></circle><circle cx=\"54\" cy=\"44\" fill=\"var(--ok)\" r=\"3.4\" stroke=\"none\"></circle><line stroke=\"var(--rule)\" x1=\"54\" x2=\"46\" y1=\"48\" y2=\"58\"></line><line stroke=\"var(--rule)\" x1=\"54\" x2=\"62\" y1=\"48\" y2=\"58\"></line><circle cx=\"46\" cy=\"60\" fill=\"var(--ok)\" r=\"3\" stroke=\"none\"></circle><circle cx=\"62\" cy=\"60\" fill=\"var(--ok)\" r=\"3\" stroke=\"none\"></circle></svg>\n<p class=\"entry-definition\"><code>positivity</code> attempts to prove that an expression is positive, nonnegative or nonzero using registered extensions. <code>gcongr</code> applies relational congruence lemmas to reduce a comparison to smaller comparisons and side conditions. <code>bound</code> searches with a curated rule set for inequalities.</p>\n<p>For example, reducing <code>a*x ≤ b*y</code> to <code>a ≤ b</code> and <code>x ≤ y</code> also requires appropriate sign assumptions, such as <code>0 ≤ x</code> and <code>0 ≤ b</code> over the reals. The side conditions are part of the proof.</p>\n<p>Intuition: a positive-ingredient recipe illustrates positivity only when the operations preserve the claimed sign. These tactics discharge justified structural steps; an uncovered step remains an obligation.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/Positivity/Core.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/Positivity/Core.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/GCongr/Core.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/Bound.lean"
+      ],
+      "scope": "Checked the three tactics separately and restored the sign conditions omitted by the multiplication analogy."
+    },
+    "match_terms": [
+      "positivity tactic",
+      "gcongr",
+      "bound tactic"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Checked the three tactics separately and restored the sign conditions omitted by the multiplication analogy."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/Positivity/Core.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "e13b33b5d69f6410ad6beac81d398fb58e5726222facefec155c570862fdc4b0",
+        "lines_or_sections": "15–48, 62–98",
+        "supports": "Extensions produce explicit positive, nonnegative or nonzero proofs."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/GCongr/Core.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "f2f57d4de79c5b5f00f17bb31bdac8c5070ea40dd1c3f18ea4de80a883890368",
+        "lines_or_sections": "19–95",
+        "supports": "Generalized congruence uses registered relational lemmas with sign side conditions."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/Bound.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "ac4a9d8ba886d04037c442fad71f297689043f5d30de556239020715e299e4e1",
+        "lines_or_sections": "15–63",
+        "supports": "Bound chains structural inequalities using an Aesop rule set."
+      }
+    ],
+    "findings": [
+      "The old product comparison analogy omitted necessary sign hypotheses; removed brittle claims about every internal discharger."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Checked the three tactics separately and restored the sign conditions omitted by the multiplication analogy.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

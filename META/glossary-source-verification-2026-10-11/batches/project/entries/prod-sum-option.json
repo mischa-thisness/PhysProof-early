@@ -1,0 +1,57 @@
+{
+  "id": "prod-sum-option",
+  "entry": {
+    "id": "prod-sum-option",
+    "title": "Prod ($\\times$) / Sum ($\\oplus$) / Option",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>Prod α β</code> ($\\alpha \\times \\beta$) is the type of pairs with projections <code>.1</code>, <code>.2</code>; <code>Sum α β</code> ($\\alpha \\oplus \\beta$) is the disjoint union with injections <code>.inl</code>, <code>.inr</code>; <code>Option α</code> adjoins a <code>none</code> to the values of $\\alpha$. <code>Prod</code> is the constant-fibre case of a <a href=\"#sigma-subtype\">Sigma type</a>, and all three are ordinary <a href=\"#lean-inductive\">inductive</a> definitions.</p>\n<!--P:prod-sum-option--><details><summary>Intuition and limits</summary><div class=\"plain\"><div aria-hidden=\"true\" class=\"plain-svg\"><svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect fill=\"none\" height=\"16\" rx=\"2\" stroke=\"var(--heading)\" width=\"24\" x=\"10\" y=\"14\"></rect><circle cx=\"18\" cy=\"22\" fill=\"currentColor\" r=\"2\" stroke=\"none\"></circle><circle cx=\"26\" cy=\"22\" fill=\"var(--accent2)\" r=\"2\" stroke=\"none\"></circle><path d=\"M46 14 l-8 16 M54 14 l8 16\" stroke=\"var(--accent2)\"></path><circle cx=\"42\" cy=\"30\" fill=\"currentColor\" r=\"2\" stroke=\"none\"></circle><circle cx=\"66\" cy=\"30\" fill=\"var(--ok)\" r=\"2\" stroke=\"none\"></circle><rect fill=\"none\" height=\"16\" rx=\"8\" stroke=\"var(--fg-dim)\" width=\"28\" x=\"40\" y=\"50\"></rect><circle cx=\"50\" cy=\"58\" fill=\"currentColor\" r=\"2.4\" stroke=\"none\"></circle><circle cx=\"62\" cy=\"58\" fill=\"none\" r=\"3\" stroke=\"var(--bad)\" stroke-dasharray=\"2 2\"></circle></svg></div><p class=\"plain-text\">Think of three everyday containers: a lunchbox with two compartments that are <em>both</em> filled, a fork in the road where you take <em>one</em> branch and a tag tells you which, and a slot that either holds a coin or sits empty. Those are exactly <strong>Prod</strong> (a pair <code>(a, b)</code> carrying an $\\alpha$ <em>and</em> a $\\beta$), <strong>Sum</strong> (a tagged <code>α ⊕ β</code> that is one <em>or</em> the other), and <strong>Option</strong> (<code>α</code> with an extra <code>none</code> bolted on for absence). They are the workhorse data combinators of Lean. Each is the simple, non-dependent shadow of a more general construct — <code>Prod</code> of a <a href=\"#sigma-subtype\">Sigma type</a> and <code>Sum</code>/<code>Option</code> of ordinary <a href=\"#lean-inductive\">inductive types</a>.</p></div></details><!--/P-->\n\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Core.lean"
+      ],
+      "scope": "Pair, tagged choice and optional-value definitions support all three container analogies; constant-family Sigma is a conceptual correspondence, not claimed definitional identity."
+    },
+    "match_terms": [
+      "product type",
+      "sum type",
+      "option type"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Pair, tagged choice and optional-value definitions support all three container analogies; constant-family Sigma is a conceptual correspondence, not claimed definitional identity."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "8f7cb4fa6dd34299944ad2b083b8a4b205e69c50893df3b199d130a2fbf0280b",
+        "lines_or_sections": "550–569, 2895–2913",
+        "supports": "Pair structure and optional data."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Core.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "f0a289aa3d900902d5ffb534f7793ba91ea5b4eb10e38fa2711fa45dc0183458",
+        "lines_or_sections": "207–226, 266–285",
+        "supports": "Tagged sum and dependent-pair definitions."
+      }
+    ],
+    "findings": [
+      "Confirmed: Pair, tagged choice and optional-value definitions support all three container analogies; constant-family Sigma is a conceptual correspondence, not claimed definitional identity."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Pair, tagged choice and optional-value definitions support all three container analogies; constant-family Sigma is a conceptual correspondence, not claimed definitional identity.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

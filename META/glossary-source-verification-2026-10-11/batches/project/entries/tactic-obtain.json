@@ -1,0 +1,49 @@
+{
+  "id": "tactic-obtain",
+  "entry": {
+    "id": "tactic-obtain",
+    "title": "obtain / rcases / cases",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>obtain pat := h</code> (and <code>rcases h with pat</code>) destructure <code>h</code> by its inductive constructors using <a href=\"#anonymous-constructor\">anonymous-constructor</a> <a href=\"#match-pattern\">patterns</a>: <code>⟨_, _⟩</code> for and-/sigma-/<a href=\"#quantifiers\">∃</a>-elimination, <code>_ | _</code> for case-split. Plain <code>cases</code> performs the same elimination via the type's recursor without nested-pattern sugar.</p>\n<!--P:tactic-obtain--><details><summary>Intuition and limits</summary><div class=\"plain\"><div aria-hidden=\"true\" class=\"plain-svg\"><svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect height=\"16\" rx=\"2\" stroke=\"var(--heading)\" width=\"20\" x=\"30\" y=\"14\"></rect><text fill=\"var(--heading)\" font-size=\"9\" stroke=\"none\" x=\"34\" y=\"26\">∃∧</text><path d=\"M34 30 L22 48\" stroke=\"var(--fg-dim)\"></path><path d=\"M46 30 L58 48\" stroke=\"var(--fg-dim)\"></path><circle cx=\"22\" cy=\"56\" fill=\"currentColor\" r=\"7\" stroke=\"none\"></circle><text fill=\"var(--ok)\" font-size=\"8\" stroke=\"none\" x=\"18\" y=\"59\">x</text><circle cx=\"58\" cy=\"56\" r=\"7\" stroke=\"var(--ok)\"></circle><text fill=\"var(--ok)\" font-size=\"7\" stroke=\"none\" x=\"54\" y=\"59\">hx</text></svg></div><p class=\"plain-text\">Like cracking open a walnut to get at the kernel inside, <strong><code>obtain</code></strong> takes a hypothesis apart along its constructors. From an existential $\\exists x, P x$ it hands you a witness <code>x</code> together with a proof <code>hx</code> that the witness works; from a conjunction $A \\land B$ it gives you both halves; from an inductive type it splits into one branch per constructor. The <a href=\"#match-pattern\">pattern</a> you supply drives the shape: <code>⟨x, hx⟩</code> for a pair, or <code>h1 | h2</code> for an or-split. <strong><code>rcases</code></strong> and <strong><code>cases</code></strong> are the same machinery — PhysProof leans on these constantly to unfold spectral and entanglement hypotheses into usable parts.</p></div></details><!--/P-->\n\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/RCases.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/RCases.lean"
+      ],
+      "scope": "All constructor-pattern examples and the existential/conjunction walnut analogy match recursive cases; obtain also permits an explicit new proof obligation."
+    },
+    "match_terms": [
+      "obtain tactic",
+      "rcases",
+      "cases tactic"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; All constructor-pattern examples and the existential/conjunction walnut analogy match recursive cases; obtain also permits an explicit new proof obligation."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/RCases.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "a5c5694178d7a376baa6f8ccda1e946a7dc1b048d06be083b7afc6d3f255e675",
+        "lines_or_sections": "15–57",
+        "supports": "All constructor-pattern examples and the existential/conjunction walnut analogy match recursive cases; obtain also permits an explicit new proof obligation."
+      }
+    ],
+    "findings": [
+      "Confirmed: All constructor-pattern examples and the existential/conjunction walnut analogy match recursive cases; obtain also permits an explicit new proof obligation."
+    ],
+    "disposition": "source-verified",
+    "rationale": "All constructor-pattern examples and the existential/conjunction walnut analogy match recursive cases; obtain also permits an explicit new proof obligation.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

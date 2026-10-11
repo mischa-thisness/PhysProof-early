@@ -1,0 +1,52 @@
+{
+  "id": "let-have-term",
+  "entry": {
+    "id": "let-have-term",
+    "title": "let / have (term-level bindings)",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>let</code> introduces a local definition, while <code>have</code> introduces an intermediate term or proof for use in the following body.</p>\n<p class=\"entry-scope\">The final declaration’s term can retain dependencies on the supplied value or proof. A local binding does not imply its evidence is discarded from the axiom-dependency analysis.</p>\n\n<p>Source: <code>AGENTS.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Parser/Term.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Parser/Term.lean"
+      ],
+      "scope": "let introduces a local definition; have creates a nondependent let. Dependencies can remain in the final expression."
+    },
+    "match_terms": [
+      "term-level binding",
+      "term-level have",
+      "let binding"
+    ],
+    "source_references": [
+      "AGENTS.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; let introduces a local definition; have creates a nondependent let. Dependencies can remain in the final expression."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Parser/Term.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "d966421394899f51996ac64295d8eedd01b6016569d1b62cb4bf70a83b7bbb3d",
+        "lines_or_sections": "let and have; lines 487–524",
+        "supports": "let introduces a local definition; have creates a nondependent let. Dependencies can remain in the final expression."
+      }
+    ],
+    "findings": [
+      "Confirmed: let introduces a local definition; have creates a nondependent let. Dependencies can remain in the final expression."
+    ],
+    "disposition": "source-verified",
+    "rationale": "let introduces a local definition; have creates a nondependent let. Dependencies can remain in the final expression.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "pi-type",
+  "entry": {
+    "id": "pi-type",
+    "title": "dependent function type ($\\Pi$ / $\\forall$)",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>dependent function (Π / Pi) type</strong> <code>(x : α) → β x</code> is the type of functions whose codomain <code>β x</code> varies with the argument; when <code>β</code> is constant it degenerates to the simple arrow. The <a href=\"#quantifiers\">universal quantifier</a> <code>∀ x, p x</code> is exactly a Π-type valued in <a href=\"#prop-type-sort\">Prop</a>, inhabited by a <a href=\"#lambda-fun\">lambda</a> <code>fun x =&gt; ⟨proof of p x⟩</code>. This is the function-type half of <a href=\"#curry-howard\">Curry-Howard</a>; its pair-type dual is <a href=\"#sigma-subtype\">the Σ type</a>.</p>\n<!--P:pi-type--><details><summary>Intuition and limits</summary><div class=\"plain\"><div aria-hidden=\"true\" class=\"plain-svg\"><svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\">\n<circle cx=\"22\" cy=\"24\" fill=\"currentColor\" r=\"3\" stroke=\"none\"></circle>\n<circle cx=\"22\" cy=\"40\" fill=\"currentColor\" r=\"3\" stroke=\"none\"></circle>\n<circle cx=\"22\" cy=\"56\" fill=\"currentColor\" r=\"3\" stroke=\"none\"></circle>\n<path d=\"M26 24 H54\" stroke=\"var(--fg-dim)\"></path>\n<path d=\"M26 40 H54\" stroke=\"var(--fg-dim)\"></path>\n<path d=\"M26 56 H54\" stroke=\"var(--fg-dim)\"></path>\n<rect height=\"12\" rx=\"2\" stroke=\"var(--heading)\" width=\"14\" x=\"56\" y=\"18\"></rect>\n<rect height=\"12\" rx=\"2\" stroke=\"var(--ok)\" width=\"14\" x=\"56\" y=\"34\"></rect>\n<rect height=\"12\" rx=\"2\" stroke=\"var(--accent2)\" width=\"14\" x=\"56\" y=\"50\"></rect>\n<text fill=\"var(--heading)\" font-size=\"8\" stroke=\"none\" text-anchor=\"middle\" x=\"40\" y=\"15\">Π</text>\n</svg></div><p class=\"plain-text\">A vending machine where each button drops a <em>different kind</em> of item — press \"chips\" and you get a bag, press \"water\" and you get a bottle, not just one fixed product. A <strong>dependent function type</strong>, written <code>(x : α) → β x</code>, is a function whose output <em>type</em> may depend on the input value, generalizing the ordinary arrow $A \\to B$ where the codomain is fixed. The universal quantifier <code>∀ x, p x</code> is literally this same type landing in <a href=\"#prop-type-sort\">Prop</a>: a proof of $\\forall x, p~x$ is a function sending each $x$ to a proof of $p~x$. This propositions-as-types identification is the <a href=\"#curry-howard\">Curry-Howard</a> heart of Lean, so PhysProof builds and applies universal physics laws as plain functions.</p></div></details><!--/P-->\n\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Expr.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Expr.lean"
+      ],
+      "scope": "Dependent arrows and universal quantification use forallE, with lambda expressions supplying functions; the vending-machine analogy preserves input-dependent result type."
+    },
+    "match_terms": [
+      "dependent function type",
+      "Pi type",
+      "Π-type"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Dependent arrows and universal quantification use forallE, with lambda expressions supplying functions; the vending-machine analogy preserves input-dependent result type."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Expr.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "517126a4dd21436963fa35548e1a1e52d3c5c7c2aa5feecf6cfc78e9272d5945",
+        "lines_or_sections": "forallE and lam; lines 370–403",
+        "supports": "Dependent arrows and universal quantification use forallE, with lambda expressions supplying functions; the vending-machine analogy preserves input-dependent result type."
+      }
+    ],
+    "findings": [
+      "Confirmed: Dependent arrows and universal quantification use forallE, with lambda expressions supplying functions; the vending-machine analogy preserves input-dependent result type."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Dependent arrows and universal quantification use forallE, with lambda expressions supplying functions; the vending-machine analogy preserves input-dependent result type.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

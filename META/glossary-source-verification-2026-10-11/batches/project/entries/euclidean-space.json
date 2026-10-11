@@ -1,0 +1,57 @@
+{
+  "id": "euclidean-space",
+  "entry": {
+    "id": "euclidean-space",
+    "title": "EuclideanSpace / PiLp",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><line stroke=\"var(--rule)\" x1=\"12\" x2=\"68\" y1=\"68\" y2=\"68\"></line><line stroke=\"var(--rule)\" x1=\"12\" x2=\"12\" y1=\"68\" y2=\"12\"></line><line stroke=\"var(--heading)\" x1=\"12\" x2=\"56\" y1=\"68\" y2=\"34\"></line><line stroke=\"var(--heading)\" x1=\"12\" x2=\"36\" y1=\"68\" y2=\"22\"></line><circle cx=\"56\" cy=\"34\" fill=\"currentColor\" r=\"3\" stroke=\"none\"></circle><circle cx=\"36\" cy=\"22\" fill=\"currentColor\" r=\"3\" stroke=\"none\"></circle><path d=\"M 36 22 L 56 34\" stroke=\"var(--ok)\" stroke-dasharray=\"3 3\"></path><path d=\"M 18 64 a 6 6 0 0 0 -4 -4\" stroke=\"var(--fg-dim)\"></path><text fill=\"var(--fg-dim)\" font-size=\"9\" stroke=\"none\" x=\"60\" y=\"30\">L²</text></svg>\n<p class=\"entry-definition\"><code>EuclideanSpace 𝕜 (Fin n)</code> abbreviates <code>PiLp 2 (fun _ : Fin n =&gt; 𝕜)</code>. For an <code>RCLike</code> scalar field it gives n coordinates with the Euclidean norm, the square root of the sum of squared coordinate magnitudes.</p>\n<p>This finite real/complex inner-product space is complete. The wrapper carries the ℓ² norm rather than the ordinary finite-function type’s supremum norm.</p>\n<p>Intuition: coordinates describe an arrow, and the Pythagorean rule measures its length. The scalar and finiteness assumptions are what justify the Hilbert-space interpretation.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+        "PhysProof/Physics/Quantum/PauliCHSH.lean"
+      ],
+      "scope": "Made the real/complex scalar assumption explicit and retained the square-root norm interpretation."
+    },
+    "match_terms": [
+      "EuclideanSpace",
+      "PiLp",
+      "Euclidean space"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Made the real/complex scalar assumption explicit and retained the square-root norm interpretation."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "4df49dd497992b022f3d18ee79ea0ae5536be7a452779b4c2400b1d136b7a2bb",
+        "lines_or_sections": "67–109",
+        "supports": "Finite PiLp2 inner product and EuclideanSpace abbreviation."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "3dc0d5f7d64ad61976a317ef154ed50a4edabb1d78bc34ce9bdb10f77d3b45c3",
+        "lines_or_sections": "75–91",
+        "supports": "Concrete Pauli tensor operators."
+      }
+    ],
+    "findings": [
+      "Confirmed: Made the real/complex scalar assumption explicit and retained the square-root norm interpretation."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Made the real/complex scalar assumption explicit and retained the square-root norm interpretation.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

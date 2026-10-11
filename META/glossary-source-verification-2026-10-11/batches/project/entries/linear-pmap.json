@@ -1,0 +1,52 @@
+{
+  "id": "linear-pmap",
+  "entry": {
+    "id": "linear-pmap",
+    "title": "LinearMap / LinearPMap",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A LinearMap is an algebraically linear map on its full carrier. A LinearPMap represents a linear map on a chosen submodule of a carrier.</p>\n<p class=\"entry-scope\">A partial linear map need not have a proper or dense domain. Those conditions are added when modeling particular unbounded operators; the type alone does not supply them.</p>\n\n<p>Source: <code>PhysProof/Analysis/UnboundedOperator/Adjoint.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/LinearPMap.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/LinearPMap.lean"
+      ],
+      "scope": "The definition imposes neither density nor properness of the domain; those extra model assumptions are correctly separated."
+    },
+    "match_terms": [
+      "LinearMap",
+      "LinearPMap",
+      "partial linear map"
+    ],
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/Adjoint.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The definition imposes neither density nor properness of the domain; those extra model assumptions are correctly separated."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/LinearPMap.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "614b1a4ba8da80a3812689e0956151f545ede3ac5190265983cd31ef75ecfe76",
+        "lines_or_sections": "40–51",
+        "supports": "Domain is an arbitrary submodule with a semilinear map on it."
+      }
+    ],
+    "findings": [
+      "Confirmed: The definition imposes neither density nor properness of the domain; those extra model assumptions are correctly separated."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The definition imposes neither density nor properness of the domain; those extra model assumptions are correctly separated.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "tactic-fin-cases",
+  "entry": {
+    "id": "tactic-fin-cases",
+    "title": "fin_cases / interval_cases",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><line stroke=\"var(--rule)\" x1=\"14\" x2=\"66\" y1=\"62\" y2=\"62\"></line><path d=\"M18 46 H26 V62 H18 Z\" stroke=\"var(--heading)\"></path><path d=\"M30 46 H38 V62 H30 Z\" stroke=\"var(--heading)\"></path><path d=\"M42 46 H50 V62 H42 Z\" stroke=\"var(--heading)\"></path><path d=\"M54 46 H62 V62 H54 Z\" stroke=\"var(--heading)\"></path><path d=\"M22 42 l2 2 3 -4\" stroke=\"var(--ok)\"></path><path d=\"M34 42 l2 2 3 -4\" stroke=\"var(--ok)\"></path><path d=\"M46 42 l2 2 3 -4\" stroke=\"var(--ok)\"></path><path d=\"M58 42 l2 2 3 -4\" stroke=\"var(--ok)\"></path><line stroke=\"var(--fg-dim)\" stroke-dasharray=\"3 3\" x1=\"14\" x2=\"66\" y1=\"22\" y2=\"22\"></line><circle cx=\"40\" cy=\"22\" fill=\"var(--fg-dim)\" r=\"2.5\" stroke=\"none\"></circle></svg>\n<p class=\"entry-definition\"><code>fin_cases</code> splits a finite membership hypothesis, or a value whose type has a <code>Fintype</code> instance, into cases. <code>interval_cases</code> enumerates the possible natural-number or integer values allowed by suitable bounds.</p>\n<p>A membership hypothesis can refer to a list, multiset or finite set; <code>Fintype</code> is a typeclass supplying finite enumeration, not itself a set. Each resulting branch still requires a proof.</p>\n<p>Intuition: if a dial has exactly four possible positions, checking all four exhausts it. A four-digit lock has many more combinations; the size of the actual finite domain determines the work.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/FinCases.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/FinCases.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/IntervalCases.lean"
+      ],
+      "scope": "Corrected Fintype-as-set confusion and the four-digit lock analogy."
+    },
+    "match_terms": [
+      "fin_cases",
+      "interval_cases"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Corrected Fintype-as-set confusion and the four-digit lock analogy."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/FinCases.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "a7ecb037ebbeb09cb9d5460012119e2ce37d3db65361353f50ea200a26bf4d97",
+        "lines_or_sections": "15–40",
+        "supports": "Finite membership or an inhabitant of a Fintype can be split."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/IntervalCases.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "56c75cd2712e5a544c7314b2088e88b211c6aa4b91a34683cda089744f2ca366",
+        "lines_or_sections": "15–25",
+        "supports": "Nat/Int bounds and finite interval case split."
+      }
+    ],
+    "findings": [
+      "Corrected the definition and misleading lock example."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Corrected Fintype-as-set confusion and the four-digit lock analogy.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}
