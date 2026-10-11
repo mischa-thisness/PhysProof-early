@@ -163,7 +163,7 @@ Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison 
 <p>Source: <code>docs/SESSION-CONTINUITY.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 88f15150308a · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
+Source review needs renewal · source changed: docs/COORDINATION.md
 
 ## session regime {#regime}
 
@@ -1602,7 +1602,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Validation/TestablePrediction.lean</code>, <code>docs/VALIDATION-AS-PROOF.md</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: docs/VALIDATION-AS-PROOF.md
 
 ## IsAware predicate (A1–A4 conjunction) {#isaware-predicate}
 
@@ -3141,7 +3141,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Removed guaranteed one-po
 <p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Confirmed a presentation of evidence grades; retained the warning that a classification cannot establish semantic adequacy.
+Source review needs renewal · source changed: docs/DASHBOARD-GUIDE.md
 
 ## frontier / context (graph lenses) {#frontier-lens}
 
@@ -3449,7 +3449,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The two data fields and d
 <p>Source: <code>docs/VALIDATION-AS-PROOF.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · The documented strategy expressly separates arithmetic proof from measurement acquisition and model applicability.
+Source review needs renewal · source changed: docs/VALIDATION-AS-PROOF.md
 
 ## Cross-experiment validation {#cross-validation}
 
@@ -3479,7 +3479,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Disjointness proves no co
 <p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Verified the UI summary against its construction and retained the registered-corpus limitation, without promoting rows to independent experiments.
+Source review needs renewal · source changed: docs/VALIDATION-AS-PROOF.md
 
 ## Precision ladder {#precision-ladder}
 
@@ -3544,7 +3544,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The full entry correctly 
 <p>Under the coordination contract, the named integrator owns this global workflow. A worker supplies scoped changes and evidence from its own worktree rather than invoking supersession independently.</p>
 <p>Like an opening inspection, it records the checks that ran; a completed checklist does not guarantee every mathematical statement or physical interpretation is correct.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Added current integrator ownership to a lifecycle command.
+Source review needs renewal · source changed: Makefile; source changed: docs/COORDINATION.md
 
 ## TestablePrediction {#testable-prediction}
 
@@ -3553,7 +3553,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Added current integrator 
 
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · The interval-on-number-line analogy agrees with the actual interface; it does not claim experimental truth follows from the theorem.
+Source review needs renewal · source changed: docs/VALIDATION-AS-PROOF.md
 
 ## Tetrahedron {#tetrahedron}
 
@@ -3603,7 +3603,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The reporting-convention 
 <p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
+Source review needs renewal · source changed: docs/DASHBOARD-GUIDE.md
 
 ## live feed / emission events {#live-feed}
 
@@ -3632,7 +3632,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The entry correctly separ
 <p>Source: <code>docs/AUDIT-PROTOCOL.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · The suite invokes a current explicit target list. Entry avoids a fixed count and universal correctness claims.
+Source review needs renewal · source changed: Makefile
 
 ## difficulty calibration {#calibration}
 
@@ -3652,7 +3652,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The script reads expected
 <p>Source: <code>DIRECTIVES.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 88f15150308a · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
+Source review needs renewal · source changed: docs/COORDINATION.md
 
 ## directives {#directives}
 
@@ -3735,7 +3735,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Narrowed absence findings
 <p>It is a plan to be revised as evidence changes, not proof that a selected statement is true or a license to reserve a session independently of the integrator.</p>
 <p>Like naming a destination before setting out, it helps explain a change of route without treating the original route as guaranteed.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Removed a historical quota anecdote and stated the current planning role.
+Source review needs renewal · source changed: docs/COORDINATION.md
 
 ## priority ranking {#priority-ranking}
 
@@ -3812,7 +3812,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Removed a universal accou
 <p>Its SHAPED or RELEASE_READY verdict means those configured checks passed on those inputs. It does not certify every theorem, replace a build and semantic review, or authorize a worker to publish.</p>
 <p>It is one reviewed checklist in a release process, not a universal certificate of correctness.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Separated release-readiness criteria from scientific proof and publication authorization.
+Source review needs renewal · source changed: docs/COORDINATION.md
 
 ## honesty self-test {#honesty-self-test}
 
@@ -3840,7 +3840,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Concrete mutants and admi
 <p>The named integrator assigns sessions and owns global lifecycle, integration and publication. An unassigned investigation keeps local evidence rather than borrowing the canonical session number. Claims coordinate cooperating checkouts; they are not a universal writer fence.</p>
 <p>Separate workbenches prevent accidental overlap, while a shared assembly plan is still needed to combine the parts.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Updated to current shared-seat coordination rules.
+Source review needs renewal · source changed: docs/COORDINATION.md
 
 ## worktree isolation {#worktree-isolation}
 
@@ -3848,7 +3848,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Updated to current shared
 <p>Use a separate writable build cache and coordinate shared interfaces. Worktrees still share resources such as Git administration and external services; they do not grant independent authority over integration or publication.</p>
 <p>A separate desk protects local papers, but does not create a separate building or an independent release process.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Preserved the limits of isolation and added concrete current constraints.
+Source review needs renewal · source changed: docs/COORDINATION.md
 
 ## sorry2lemma / disprove {#sorry2lemma}
 
@@ -3876,7 +3876,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected the implication
 <p>These are source and ledger summaries, not a complete kernel-generated list of all mathematical prerequisites. The report consumes Sketch DB information; it does not verify the sketch or produce its completion estimate.</p>
 <p>It resembles an itemized work note assembled from several ledgers, whose entries still need checking against the actual job.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected the direction of dependency and limited completeness.
+Source review needs renewal · source changed: Makefile
 
 ## Lean 4 (proof assistant) {#lean4}
 
@@ -6035,7 +6035,7 @@ Source reviewed 2026-10-11 at revision 87d6d9e4a339 · Direct inspection of the 
 <!--P:coordination-integrator--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">An editor can assemble independently reviewed chapters into one edition. Accepting a chapter does not certify that the printed edition is correct; assembly and final verification still matter.</p></div></details><!--/P-->
 <p>Sources: <code>docs/COORDINATION.md</code> and <code>scripts/coordination.py</code>.</p>
 
-Source reviewed 2026-10-11 at revision 88f15150308a · Direct manual and implementation comparison; this does not certify every running harness or remote host.
+Source review needs renewal · source changed: docs/COORDINATION.md; source changed: scripts/coordination.py
 
 ## Path claim {#path-claim}
 
@@ -6044,7 +6044,7 @@ Source reviewed 2026-10-11 at revision 88f15150308a · Direct manual and impleme
 <!--P:path-claim--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">A sign-out ledger identifies who is working on a shared drawing. An overdue entry prompts contact with the owner; it does not mean the drawing may be discarded.</p></div></details><!--/P-->
 <p>Sources: <code>docs/COORDINATION.md</code> and <code>scripts/coordination.py</code>.</p>
 
-Source reviewed 2026-10-11 at revision 88f15150308a · Direct manual and implementation comparison; this does not certify every running harness or remote host.
+Source review needs renewal · source changed: docs/COORDINATION.md; source changed: scripts/coordination.py
 
 ## Verified worktree handoff {#verified-handoff}
 
@@ -6053,7 +6053,7 @@ Source reviewed 2026-10-11 at revision 88f15150308a · Direct manual and impleme
 <!--P:verified-handoff--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">Passing a labeled laboratory notebook preserves which experiment and unfinished step the next researcher receives. The transfer itself neither repeats the experiment nor confirms the result.</p></div></details><!--/P-->
 <p>Sources: <code>docs/COORDINATION.md</code> and <code>scripts/coordination.py</code>.</p>
 
-Source reviewed 2026-10-11 at revision 88f15150308a · Direct manual and implementation comparison; this does not certify every running harness or remote host.
+Source review needs renewal · source changed: docs/COORDINATION.md; source changed: scripts/coordination.py
 
 ## Plain-language gloss (PLG) {#plain-language-gloss}
 
