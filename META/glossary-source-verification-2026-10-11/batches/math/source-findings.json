@@ -16,21 +16,21 @@
       "path": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
       "line": 265,
       "sha256": "5afaa58af2f1d265cf8b3a6d6f31c4c426a1ee2eb1806f56a483b1cc84368f32",
-      "claim": "PrincipalBundle supplies a locally trivial smooth principal bundle.",
-      "problem": "Core record does not supply local trivializations or smoothness; LocalSection at307 does not assert continuity. Uses left MulAction rather than right action.",
+      "claim": "Glossary previously attributed local triviality and smoothness to the core PrincipalBundle record.",
+      "problem": "API scope distinction, not a false source claim: the source documents a separate LocallyTrivialPrincipalBundle in LocalTriviality.lean, with open cover and continuous equivariant charts (298\u2013325, 593\u2013607). Core LocalSection alone does not assert continuity.",
       "proposed_correction": "Preserve current core API but describe it as topological fiber-torsor/division data; add local triviality and required regularity hypotheses when a theorem needs them.",
       "evidence": "Direct inspection of fields/definition at the recorded revision and line. Corresponding glossary receipt cites independent mathematical definitions where needed.",
-      "status": "Read-only integration finding; glossary scope corrected, no Lean changes."
+      "status": "Glossary/API scope correction only; source already documents the richer companion API. No Lean defect alleged."
     },
     {
       "path": "PhysProof/Geometry/Riemannian/HodgeStar.lean",
       "line": 298,
       "sha256": "cc9b5ca3d2b165f7f8e1a6f3be3e304dcb6b6059fb87e25411cfd79acf82db9a",
-      "claim": "The supplied volume argument specifies the orientation of hodgeStar.",
-      "problem": "_vol is ignored; construction uses stdOrthonormalBasis. Current square theorem is on exterior-basis elements.",
+      "claim": "Glossary previously implied the supplied volume argument specifies orientation.",
+      "problem": "Documented API limitation, not a false source comment: _vol is explicitly ignored; construction uses stdOrthonormalBasis and current square theorem is on exterior-basis elements.",
       "proposed_correction": "Document chosen-basis orientation and restricted theorem scope; an orientation-sensitive API requires a separate mathematical implementation.",
       "evidence": "Direct inspection of fields/definition at the recorded revision and line. Corresponding glossary receipt cites independent mathematical definitions where needed.",
-      "status": "Read-only integration finding; glossary scope corrected, no Lean changes."
+      "status": "Glossary/API scope correction only; source already documents ignored volume. No undisclosed implementation defect alleged."
     },
     {
       "path": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
@@ -41,6 +41,16 @@
       "proposed_correction": "Keep limitations visible whenever using this carrier as geometry; do not infer a simplicial complex or continuum convergence from the record alone.",
       "evidence": "Direct inspection of fields/definition at the recorded revision and line. Corresponding glossary receipt cites independent mathematical definitions where needed.",
       "status": "Read-only integration finding; glossary scope corrected, no Lean changes."
+    },
+    {
+      "path": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "line": 611,
+      "sha256": "ba415ec8c78943742b73dffc202ff7f5ceca47dd778170585a20d0de823502f3",
+      "claim": "A uniform codeBound on level-m prefix program indices captures the standard notion of effective Martin-L\u00f6f test.",
+      "problem": "The record has no uniform c.e. open enumeration; the fixed bound is on the minimal natural-number program index. Standard Levin\u2013Schnorr uses optimal prefix-free description LENGTH. The comparison is not established by this definition or the one-direction theorem.",
+      "proposed_correction": "Document EffectiveMLTest as a restricted coded-prefix test model; proving equivalence with standard ML tests requires a new effective-open-test interface and prefix-free bit-length complexity.",
+      "evidence": "Direct definitions620\u2013635 and AlgorithmicInfo/KolmogorovComplexity158\u2013181; Alexander Shen Algorithmic Information Theory, sections28\u201329 and Theorem30.",
+      "status": "Read-only source-comment finding; glossary explicitly distinguishes the model. No Lean change."
     }
   ]
 }

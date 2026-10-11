@@ -1,0 +1,49 @@
+{
+  "id": "interval-topology",
+  "entry": {
+    "id": "interval-topology",
+    "title": "Interval / open / closed / closure",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>topology</strong> specifies open sets containing the whole space and closed under arbitrary unions and finite intersections. A set is closed when its complement is open. On the real line, $(a,b)$ excludes its endpoints while $[a,b]$ includes them.</p>\n<p class=\"entry-scope\">The empty set is open as the empty union. A set may be both open and closed, or neither; endpoint notation for real intervals should not be confused with a general definition of openness in every space.</p>\n<!--P:interval-topology--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Open intervals describe neighborhoods without their endpoints; closed intervals retain those endpoints. In more general spaces the topology, rather than a drawing of a boundary, decides which sets are open.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Defs/Basic.lean\" target=\"_blank\" rel=\"noopener\">Basic.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Defs/Basic.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "open set",
+      "closed set",
+      "topological closure",
+      "open interval",
+      "closed interval"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Defs/Basic.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Defs/Basic.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "db2c0b80e2976b2de31bd62b1aca210d591b2960361357c11ce3105d4a30bfc5",
+        "lines_or_sections": "69–103",
+        "supports": "Topology axioms and definition of closed complement."
+      }
+    ],
+    "findings": [
+      "Completed the topology axioms; removed an interval-membership empirical-validation example that contradicted the actual entire-interval containment protocol."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

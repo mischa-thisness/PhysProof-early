@@ -1,0 +1,48 @@
+{
+  "id": "weyl-eigenvalue-continuity",
+  "entry": {
+    "id": "weyl-eigenvalue-continuity",
+    "title": "Weyl eigenvalue continuity (perturbation)",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><strong>Weyl’s eigenvalue perturbation bound</strong> says that corresponding ordered eigenvalues of same-size Hermitian matrices change by at most the operator norm of the matrix perturbation: $|\\lambda_k(A)-\\lambda_k(B)|\\le\\|A-B\\|_{\\mathrm{op}}$. This implies their continuity.</p>\n<p class=\"entry-scope\">PhysProof’s inspected theorem proves the real symmetric case using the Euclidean operator norm. Its neural approximation theorem is existential and uniform on a fixed entry-bounded finite-dimensional matrix cube. It does not certify an arbitrary trained network, an unbounded matrix family or an infinite-volume mass gap.</p>\n<!--P:weyl-eigenvalue-continuity--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A small operator-norm change cannot move an ordered eigenvalue far. Approximating these continuous finite-matrix values on a bounded domain is a separate approximation statement.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Weyl eigenvalue continuity",
+      "Weyl perturbation bound",
+      "Weyl's inequality",
+      "Weyl’s inequality"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "3612352ffe41c973739405c48ed9c2da99e7bcd3f2ca21bc208e30732451ef9b",
+        "lines_or_sections": "430–445, 2086–2117",
+        "supports": "Exact real symmetric Weyl bound and entry-bounded finite-matrix ReLU existence theorem."
+      }
+    ],
+    "findings": [
+      "Specified norm, matrix domain and neural existence scope; avoided translating finite matrix approximation into continuum physics."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

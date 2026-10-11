@@ -14,7 +14,9 @@
       "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
       "sources": [
-        "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean"
+        "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+        "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+        "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean"
       ],
       "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
     },
@@ -23,7 +25,9 @@
     ],
     "source_references": [
       "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
-      "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean"
+      "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean"
     ],
     "editorial_review": {
       "date": "2026-10-11",
@@ -45,6 +49,20 @@
         "sha256_if_local": "c531d1d4eb46f06c3a3b6674a1cd88743dda0d4345132064c5a4a4c76cabd275",
         "lines_or_sections": "201–237",
         "supports": "Representation includes equality of domains and agreement of operator action, not just scalar spectral values."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "56442933dbd662e6db326f29342f8fa04064b331d8a1df1427c89d6b7dd77bd2",
+        "lines_or_sections": "319–324",
+        "supports": "RepresentsBW extends norm/domain representation with off-diagonal first-moment pairing."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "4cd4d47bf41e21d7061e9bc4d0220ab78f5b4458ec41962993d6e185958d30f7",
+        "lines_or_sections": "1462–1470",
+        "supports": "RepresentsB exact domain iff second-moment integrability and norm-squared identity."
       }
     ],
     "findings": [

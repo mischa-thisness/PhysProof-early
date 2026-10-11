@@ -1,0 +1,59 @@
+{
+  "id": "partial-order",
+  "entry": {
+    "id": "partial-order",
+    "title": "Partial order / poset",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>partial order</strong> is a relation $\\le$ that is reflexive, transitive and antisymmetric: $a\\le b$ and $b\\le a$ imply $a=b$. Unlike a total order, it need not compare every pair.</p>\n<p class=\"entry-scope\">Reachability including the zero-length path is a preorder on any directed graph; it is a partial order only when directed cycles between distinct vertices are excluded, or after quotienting mutual reachability.</p>\n<!--P:partial-order--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">“Is an ancestor of, or is the same person as” illustrates a partial order when ancestry has no cycles. Two unrelated people need not be comparable.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Order/Defs/PartialOrder.lean\" target=\"_blank\" rel=\"noopener\">PartialOrder.lean</a>, <code>PhysProof/Foundations/Metatheory/SheafOfSorries.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Order/Defs/PartialOrder.lean",
+      "sources": [
+        "PhysProof/Foundations/Metatheory/SheafOfSorries.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "partial order",
+      "partial orders",
+      "partially ordered set",
+      "poset",
+      "posets"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Order/Defs/PartialOrder.lean",
+      "PhysProof/Foundations/Metatheory/SheafOfSorries.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Order/Defs/PartialOrder.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "ba0c20f94e6cb796953524776afb3907632af184e4bb42871653a612ce2ba591",
+        "lines_or_sections": "166–180",
+        "supports": "PartialOrder extends reflexive/transitive Preorder with antisymmetry."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "d0f1631c8592ed5839e6a8bfdc165e1a1e232e3b1a192587fa305501ce968e6d",
+        "lines_or_sections": "133–152",
+        "supports": "Project graph uses reflexive transitive reverse reachability; core acyclic field only excludes self-imports."
+      }
+    ],
+    "findings": [
+      "Qualified graph reachability and fixed the reflexive ancestry analogy."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}
