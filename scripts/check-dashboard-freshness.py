@@ -873,14 +873,22 @@ class Checker:
 
     def derive_census_contract(self):
         """Census contract on the real tree (no Lean): lean_max_mtime equals the
-        newest .lean mtime and generated is at or after the newest .olean."""
+        newest .lean mtime and generated is at or after the newest .olean.
+
+        Both sides include the root module, exactly as axiom-closure-census.py
+        keys them (lean_max_mtime / olean_max_mtime: PhysProof.lean and
+        PhysProof/**/*.lean, PhysProof.olean and PhysProof/**/*.olean). Without
+        the root, an edit that leaves PhysProof.lean the newest source (adding
+        an import) made this contract report a current census as STALE."""
         try:
             census = json.loads((self.root / ".axiom-closure-census.json").read_text())
         except (OSError, ValueError) as exc:
             self.notes.append(f"census contract: census store unreadable ({exc})")
             return False
-        lean = [m for m, _ in self.glob_mtimes("PhysProof/**/*.lean")]
-        olean = [m for m, _ in self.glob_mtimes(".lake/build/lib/lean/PhysProof/**/*.olean")]
+        lean = [m for m, _ in self.glob_mtimes("PhysProof.lean")]
+        lean += [m for m, _ in self.glob_mtimes("PhysProof/**/*.lean")]
+        olean = [m for m, _ in self.glob_mtimes(".lake/build/lib/lean/PhysProof.olean")]
+        olean += [m for m, _ in self.glob_mtimes(".lake/build/lib/lean/PhysProof/**/*.olean")]
         newest_lean = max(lean) if lean else None
         newest_olean = max(olean) if olean else None
         gen = parse_iso(census.get("generated"))
@@ -1249,7 +1257,10 @@ class Checker:
         if isinstance(stale, list) and stale:
             add("STALE", f"input: {len(stale)} detector report(s) flagged stale by the aggregate: {', '.join(map(str, stale[:4]))}")
         oldest = parse_iso(inputs.get("oldest_generated"))
-        lean = [m for m, _ in self.glob_mtimes("PhysProof/**/*.lean")]
+        # Root module included, as in derive_census_contract: its imports decide
+        # which declarations the detectors see.
+        lean = [m for m, _ in self.glob_mtimes("PhysProof.lean")]
+        lean += [m for m, _ in self.glob_mtimes("PhysProof/**/*.lean")]
         newest = max(lean) if lean else None
         if oldest is None:
             add("STALE", "input: rigor_suite.inputs.oldest_generated missing")

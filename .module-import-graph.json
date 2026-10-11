@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-11T00:20:32.007115+00:00",
+  "generated": "2026-10-11T01:41:26.568802+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -271,6 +271,8 @@
     "PhysProof.Foundations.Holography.BekensteinBousso",
     "PhysProof.Foundations.InformationTheory.BayesLearnerProgress",
     "PhysProof.Foundations.InformationTheory.BayesMixture",
+    "PhysProof.Foundations.InformationTheory.CompassionateDecision",
+    "PhysProof.Foundations.InformationTheory.CompassionateDecisionAudit",
     "PhysProof.Foundations.InformationTheory.CompressionProgress",
     "PhysProof.Foundations.InformationTheory.CrossEntropyKL",
     "PhysProof.Foundations.InformationTheory.CuriosityRewards",
@@ -2582,6 +2584,14 @@
     {
       "from": "PhysProof.Foundations.InformationTheory.BayesMixture",
       "to": "PhysProof.Foundations.InformationTheory.JointDistribution"
+    },
+    {
+      "from": "PhysProof.Foundations.InformationTheory.CompassionateDecision",
+      "to": "PhysProof.Foundations.InformationTheory.CuriosityRewards"
+    },
+    {
+      "from": "PhysProof.Foundations.InformationTheory.CompassionateDecisionAudit",
+      "to": "PhysProof.Foundations.InformationTheory.CompassionateDecision"
     },
     {
       "from": "PhysProof.Foundations.InformationTheory.CompressionProgress",
@@ -6853,12 +6863,12 @@
     }
   ],
   "stats": {
-    "node_count": 683,
-    "edge_count": 1541,
-    "external_count": 419,
-    "total_bytes": 20362426,
-    "avg_bytes_per_module": 29813.2,
-    "root_count": 119,
+    "node_count": 685,
+    "edge_count": 1543,
+    "external_count": 420,
+    "total_bytes": 20391140,
+    "avg_bytes_per_module": 29768.1,
+    "root_count": 120,
     "leaf_count": 60,
     "max_fan_in": 230,
     "max_fan_out": 88,
@@ -6870,7 +6880,7 @@
       "CategoryTheory": 1,
       "Combinatorics": 10,
       "Computable": 2,
-      "Foundations": 213,
+      "Foundations": 215,
       "Geometry": 53,
       "Interactive": 1,
       "root": 1,
@@ -7016,6 +7026,10 @@
         6
       ],
       [
+        "Lean.Elab.Command",
+        6
+      ],
+      [
         "Mathlib.Algebra.Ring.IsFormallyReal",
         5
       ],
@@ -7037,10 +7051,6 @@
       ],
       [
         "Mathlib.Computability.Halting",
-        5
-      ],
-      [
-        "Mathlib.Data.List.Basic",
         5
       ]
     ],
@@ -7256,6 +7266,7 @@
     "PhysProof.Foundations.ConstructorTheory.ImpossibilityTriangle",
     "PhysProof.Foundations.Holography.AreaTheoremGW250114",
     "PhysProof.Foundations.Holography.BekensteinBousso",
+    "PhysProof.Foundations.InformationTheory.CompassionateDecisionAudit",
     "PhysProof.Foundations.ItFromBit.HardwareInTheLoop",
     "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
     "PhysProof.Foundations.Metatheory.ChiangTest",

@@ -74,7 +74,7 @@
        {"name": "census_current", "live": "intelligence:trust_weighted.census_current", "fresh": {"derive": "census_contract"}, "since_publish": true, "inconclusive_while_building": true}
      ],
      "contracts": [{"name": "true", "field": "census_current", "verdict": "STALE", "reason": "census"}],
-     "inputs": {"sources": ["PhysProof/**/*.lean", "scripts/sorry-scan.sh", "scripts/detect-*.py", "scripts/classify-proof-kind.py", "scripts/compute-trust-weighted.py", "scripts/axiom-stratification.py", "scripts/axiom-closure-census.py", "data/axiom-trust-weights*.json"], "files": [".lake/build/lib/lean/PhysProof/**/*.olean"], "stores": [".axiom-closure-census.json"], "sorry_db_statuses": true}},
+     "inputs": {"sources": ["PhysProof/**/*.lean", "PhysProof.lean", "scripts/sorry-scan.sh", "scripts/detect-*.py", "scripts/classify-proof-kind.py", "scripts/compute-trust-weighted.py", "scripts/axiom-stratification.py", "scripts/axiom-closure-census.py", "data/axiom-trust-weights*.json"], "files": [".lake/build/lib/lean/PhysProof/**/*.olean", ".lake/build/lib/lean/PhysProof.olean"], "stores": [".axiom-closure-census.json"], "sorry_db_statuses": true}},
     {"stat": "closed (tracked)", "pill_labels": ["closed (tracked)"],
      "fields": [
        {"name": "done", "live": "state:state.sorry_db.stats.done", "fresh": {"store": ".sorry-db", "path": "stats.done"}},
@@ -143,7 +143,7 @@
        {"name": "total_findings", "live": "intelligence:rigor_suite.total_findings", "fresh": {"store": ".rigor-suite.json", "path": "total_findings"}}
      ],
      "contracts": [{"name": "rigor_inputs_current", "verdict": "STALE", "reason": "input"}],
-     "inputs": {"sources": ["PhysProof/**/*.lean", "scripts/detect-*.py", "scripts/rigor-summary.py", "scripts/_lean_*.py", "data/*.json"], "sorry_db_statuses": true}},
+     "inputs": {"sources": ["PhysProof/**/*.lean", "PhysProof.lean", "scripts/detect-*.py", "scripts/rigor-summary.py", "scripts/_lean_*.py", "data/*.json"], "sorry_db_statuses": true}},
     {"stat": "build", "pill_labels": ["build"],
      "fields": [{"name": "status", "live": "state:state.build_status", "fresh": {"derive": "build_status"}, "inconclusive_while_building": true}],
      "inputs": {"sources": ["PhysProof/**/*.lean", "PhysProof.lean", "lakefile.*", "lake-manifest.json", "lean-toolchain"], "files": [".build-clean-stamp", ".last-build-output.exit", ".last-build-output.target"]}},
