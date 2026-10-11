@@ -50,7 +50,12 @@ class Dispositions(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="physproof-dispositions-test-")
         self.addCleanup(self.temp.cleanup)
-        self.env_patch = patch.dict(os.environ, isolated_environment(), clear=True)
+        fixture_env = isolated_environment()
+        fixture_env.update(HOME=str(Path(self.temp.name) / "home"),
+                           XDG_CONFIG_HOME=str(Path(self.temp.name) / "config"))
+        Path(fixture_env["HOME"]).mkdir()
+        Path(fixture_env["XDG_CONFIG_HOME"]).mkdir()
+        self.env_patch = patch.dict(os.environ, fixture_env, clear=True)
         self.env_patch.start()
         self.addCleanup(self.env_patch.stop)
         self.directory = Path(self.temp.name)
@@ -90,9 +95,9 @@ class Dispositions(unittest.TestCase):
 
     def submit(self):
         (self.worker / "work.txt").write_text("independently checked fixture result\n")
-        self.git("add", "work.txt", cwd=self.worker)
-        self.git("commit", "-qm", "worker result", cwd=self.worker)
         (self.worker / "receipt.txt").write_text("fixture validation evidence\n")
+        self.git("add", "work.txt", "receipt.txt", cwd=self.worker)
+        self.git("commit", "-qm", "worker result with committed evidence", cwd=self.worker)
         return self.worker_registry.operation("submit", "fixture-task", self.claim_row["token"],
                                               evidence=["receipt.txt"])
 
@@ -119,7 +124,7 @@ class Dispositions(unittest.TestCase):
         after = self.row()
         self.assertEqual(after["state"], "released")
         self.assertEqual(after["disposition"], disposition)
-        self.assertNotEqual(after["token"], before["token"])
+        self.assertTrue(after["token"] != before["token"], "Disposition must revoke the fixture token")
         for key in ("owner", "worktree", "branch", "base", "scopes", "dependencies",
                     "evidence", "head", "tree"):
             self.assertEqual(after.get(key), before.get(key), key)
@@ -129,6 +134,7 @@ class Dispositions(unittest.TestCase):
         self.assertEqual(event["disposition"], disposition)
         self.assertEqual(event["previous_state"], before["state"])
         self.assertEqual(event["actor"], ACTOR)
+        self.assertEqual(event["role"], "integrator")
         self.assertEqual(event["actor_worktree"], str(self.root))
         self.assertEqual(event["actor_branch"], "main")
         self.assertEqual(event["authorization"], AUTHORIZATION)
@@ -290,7 +296,7 @@ class Dispositions(unittest.TestCase):
         old_script = self.directory / "old-coordination.py"
         old_script.write_text(self.old_source)
         p = subprocess.run([sys.executable, str(old_script), "--root", str(self.root), "status"],
-                           capture_output=True, text=True, timeout=15)
+                           env=isolated_environment(), capture_output=True, text=True, timeout=15)
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
         rows = json.loads(p.stdout)["tasks"]
         self.assertEqual({row["disposition"] for row in rows}, {"integrated", "recovered"})
@@ -319,10 +325,11 @@ class Dispositions(unittest.TestCase):
         self.land()
         self.disposition("integrate")
         original = self.raw_registry()
-        for field in ("head", "tree", "origin_main"):
+        for field, value in (("head", "not-a-git-object"), ("tree", "not-a-git-object"),
+                             ("origin_main", "not-a-git-object"), ("previous_state", "active")):
             with self.subTest(field=field):
                 bad = copy.deepcopy(original)
-                bad["tasks"]["fixture-task"]["history"][-1][field] = "not-a-git-object"
+                bad["tasks"]["fixture-task"]["history"][-1][field] = value
                 raw = json.dumps(bad)
                 self.registry_path.write_text(raw)
                 with self.assertRaises(c.CoordinationError):
@@ -352,7 +359,8 @@ class Dispositions(unittest.TestCase):
                 with self.assertRaises(c.CoordinationError):
                     self.registry.status()
                 self.assertEqual(self.registry_path.read_text(), raw)
-        for field, value in (("state", "submitted"), ("disposition", "integrated")):
+        for field, value in (("state", "submitted"), ("state", "active"),
+                             ("disposition", "integrated")):
             with self.subTest(field=field, value=value):
                 bad = copy.deepcopy(original)
                 bad["tasks"]["fixture-task"][field] = value
@@ -380,7 +388,8 @@ class Dispositions(unittest.TestCase):
                         command, "--task", "fixture-task", "--authorization", AUTHORIZATION]
                 if command == "recover":
                     args += ["--reason", "Fixture audited loss", "--evidence", self.audit.name]
-                p = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+                p = subprocess.Popen(args, env=isolated_environment(),
+                                     stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
                 processes.append(p)
                 self.addCleanup(lambda p=p: p.kill() if p.poll() is None else None)
             deadline = time.monotonic() + 10
@@ -405,9 +414,96 @@ class Dispositions(unittest.TestCase):
             with self.subTest(extra=extra):
                 p = subprocess.run([sys.executable, str(SCRIPT), "--root", str(self.root), "recover",
                                     "--task", "fixture-task", "--authorization", AUTHORIZATION, *extra],
-                                   capture_output=True, text=True, timeout=15)
+                                   env=isolated_environment(), capture_output=True, text=True, timeout=15)
                 self.assertNotEqual(p.returncode, 0)
                 self.assertEqual(self.registry_path.read_bytes(), before)
+
+    def test_integrate_rejects_active_handoff_with_retained_landed_submission(self):
+        submitted = self.submit()
+        self.land()
+        recipient = self.directory / "recipient"
+        self.git("worktree", "add", "-b", "handoff/fixture/recipient", str(recipient), submitted["head"])
+        transferred = self.worker_registry.operation(
+            "handoff", "fixture-task", self.claim_row["token"],
+            owner="Fixture recipient", worktree=recipient)
+        self.assertEqual(transferred["state"], "active")
+        self.assertEqual(transferred["head"], submitted["head"])
+        self.assertEqual(transferred["tree"], submitted["tree"])
+        before = self.registry_path.read_bytes()
+        with self.assertRaisesRegex(c.CoordinationError, "submitted claim"):
+            self.disposition("integrate")
+        self.assertTrue(self.registry_path.read_bytes() == before,
+                        "An older landed receipt must not terminate active recipient work")
+
+    def test_detached_integrator_can_audit_integration(self):
+        self.submit()
+        self.land()
+        head = self.git("rev-parse", "HEAD")
+        self.git("switch", "--detach", head)
+        result = self.disposition("integrate")
+        self.assertEqual(result["disposition"], "integrated")
+        event = result["history"][-1]
+        self.assertEqual(event["actor_branch"], f"detached@{head}")
+        self.assertEqual(event["actor_worktree"], str(self.root))
+        self.assertEqual(event["role"], "integrator")
+        self.assertNotIn("token", result)
+
+    def test_detached_integrator_can_audit_recovery(self):
+        self.git("switch", "--detach", self.seed)
+        result = self.disposition("recover")
+        self.assertEqual(result["disposition"], "recovered")
+        event = result["history"][-1]
+        self.assertEqual(event["actor_branch"], f"detached@{self.seed}")
+        self.assertEqual(event["role"], "integrator")
+        self.assertEqual(event["authorization"], AUTHORIZATION)
+
+    def assert_released_owner_diagnostic(self, disposition):
+        before = self.registry_path.read_bytes()
+        for command in ("check", "renew", "release", "submit", "handoff"):
+            with self.subTest(command=command):
+                with self.assertRaises(c.CoordinationError) as caught:
+                    self.worker_registry.operation(command, "fixture-task", self.claim_row["token"])
+                self.assertIn("released", str(caught.exception))
+                self.assertIn(disposition, str(caught.exception))
+                self.assertNotIn("Stale", str(caught.exception))
+        with self.assertRaisesRegex(c.CoordinationError, f"released.*{disposition}"):
+            self.worker_registry.reissue("fixture-task")
+        self.assertTrue(self.registry_path.read_bytes() == before)
+
+    def test_integrated_task_reports_release_before_stale_token(self):
+        self.submit()
+        self.land()
+        self.disposition("integrate")
+        self.assert_released_owner_diagnostic("integrated")
+
+    def test_recovered_task_reports_release_before_stale_token(self):
+        self.disposition("recover")
+        self.assert_released_owner_diagnostic("recovered")
+
+    def test_recovery_path_errors_name_evidence_and_reject_globs_and_backslashes(self):
+        before = self.registry_path.read_bytes()
+        for path in ("*.json", "review?.json", "[r]eview.json", "folder\\review.json", ".git/config"):
+            with self.subTest(path=path), self.assertRaisesRegex(c.CoordinationError, "Evidence"):
+                self.disposition(evidence=[path])
+            self.assertTrue(self.registry_path.read_bytes() == before)
+
+    def test_role_extension_is_recorded_validated_and_optional_for_old_audits(self):
+        result = self.disposition()
+        self.assertEqual(result["history"][-1]["role"], "integrator")
+        original = self.raw_registry()
+        legacy = copy.deepcopy(original)
+        del legacy["tasks"]["fixture-task"]["history"][-1]["role"]
+        self.registry_path.write_text(json.dumps(legacy))
+        self.assertEqual(self.registry.status()["tasks"][0]["state"], "released")
+        for role in ("worker", "", None):
+            with self.subTest(role=role):
+                bad = copy.deepcopy(original)
+                bad["tasks"]["fixture-task"]["history"][-1]["role"] = role
+                raw = json.dumps(bad)
+                self.registry_path.write_text(raw)
+                with self.assertRaisesRegex(c.CoordinationError, "role"):
+                    self.registry.status()
+                self.assertTrue(self.registry_path.read_text() == raw)
 
 
 if __name__ == "__main__":
