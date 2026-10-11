@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-11T20:20:45.459842+00:00",
+  "session": 938,
+  "investigation": "hydrogen-docs-refresh",
+  "scope": "Bounded current dashboard documentation follow-up; no source, Lean, UI, generated fields, history or prior audit receipts edited.",
+  "base_head": "ccae87fc35bcb2e6c73f69d2505da24d40b14f0c",
+  "files": [
+    {
+      "path": "docs/DASHBOARD-GUIDE.md",
+      "before_sha256": "fe0fc060889de89b57ca08eab4e1b3ac801ddc2920f44197ec688d8a222a4ba2",
+      "after_sha256": "30c15373383d1a550c4d20add7267ee5508ee7a1f199eea85ac6e093d987bfc1",
+      "auto_state_preserved": true
+    },
+    {
+      "path": "OPERATIONS.md",
+      "before_sha256": "8c73735773f86e1014ed83987c448666199dcdf46a1592d248bd176b16d7b021",
+      "after_sha256": "cd12baf98d4253a12ab1bde053f018239afb27667f4dbe54562dcb6846ff1b22",
+      "auto_state_preserved": true
+    }
+  ],
+  "findings_corrected": [
+    "Primary navigation is Graph, Live, Papers, Atlas, Progress; desktop Explore and phone More share a filtered menu builder.",
+    "Papers and reading tools have gallery homes; Roadmap and RSS retain Live links. Removed false direct-menu/bottom-tab claims.",
+    "Cmd-K caps open/stuck entries at 200 and searches indexed files/declarations after two characters.",
+    "Empirical explorer uses validation-report.js, live benchmark counts, uncertainty atlas and per-record inspector; bundled checks are separate JavaScript comparisons.",
+    "Removed frozen current declaration/file/size totals and standalone-page totals; named index fields and producer output.",
+    "Proof-kind modal has seven done-kinds, with four excluded from headline; open/stuck are lifecycle states.",
+    "Removed frozen axiom means and rigor findings; source functions live in client-app.js.",
+    "Retained narrative examples as historical: current renderer does not call generateNarrative.",
+    "Atlas freshness includes root PhysProof.lean/compiler interface; declaration parsing remains module-scoped.",
+    "OPERATIONS describes heterogeneous benchmark rows, preserving generated count markers exactly."
+  ],
+  "source_evidence": [
+    {
+      "path": "dashboard/src/html/client-app.js",
+      "sha256": "f46f2d6cc8317b0547bc6685d07cb4b2ed1a30254f8233f5061d8c4197b63fda"
+    },
+    {
+      "path": "dashboard/src/html/papers.js",
+      "sha256": "9c2f40bc74e161ae29feb3307791fe12c2554e86b48fbb0fafe57559d15b6ba8"
+    },
+    {
+      "path": "dashboard/src/html/validation-report.js",
+      "sha256": "5458c40887684b310f9705313cffb45559048e4bf3e8ad8189a64a4338b79fab"
+    },
+    {
+      "path": "dashboard/src/html/shell.js",
+      "sha256": "ee89253eaa500969286d2a227af4970c3e594de76aa250bc5a2e56e4d66c2bfe"
+    },
+    {
+      "path": "dashboard/src/styles/responsive.js",
+      "sha256": "78c9ef89fa54767981b3912c4a52b4d433270d914cef3fd85afe2569d8775731"
+    },
+    {
+      "path": "scripts/build-decl-index.py",
+      "sha256": "c6ea1603749e5c91ee2047e87100567c11a523705ac97e9334c9e93b787fa336"
+    },
+    {
+      "path": "scripts/build-proof-atlas.py",
+      "sha256": "c878faba39ac0580076fff600eba6f5cebbee334310278add63bb27399732d9d"
+    }
+  ],
+  "validation": {
+    "auto_state_unchanged": true,
+    "historical_audit_receipt_untouched": true,
+    "source_code_unchanged_by_this_task": true,
+    "diff_check": "passed",
+    "doc_diff_check": {
+      "exit_code": 0,
+      "output": ""
+    },
+    "prior_audit_unchanged": {
+      "exit_code": 0,
+      "output": ""
+    },
+    "narrative_callsite_audit": "generateNarrative appears only at its definition across dashboard/src"
+  },
+  "limits": [
+    "Read-only source inspection supports prose; no independent UI rendering, build, publication or live-state claim.",
+    "Dated historical audit examples remain historical; current generated totals are refreshed by parent."
+  ],
+  "source_anchors": [
+    {
+      "path": "dashboard/src/html/client-app.js",
+      "symbols": [
+        "renderHeader",
+        "renderHeaderHtml",
+        "renderMoreMenuHtml",
+        "renderCommandPaletteResults",
+        "showStatTip (proof-kind branch)",
+        "generateNarrative"
+      ]
+    },
+    {
+      "path": "dashboard/src/html/validation-report.js",
+      "symbols": [
+        "evShell",
+        "evRenderLoaded",
+        "evAtlas",
+        "evInspector",
+        "evChecksHtml"
+      ]
+    },
+    {
+      "path": "dashboard/src/html/papers.js",
+      "symbols": [
+        "renderPapersView"
+      ]
+    },
+    {
+      "path": "scripts/build-decl-index.py",
+      "symbols": [
+        "total_decls; f/o index arrays; producer size output"
+      ]
+    },
+    {
+      "path": "scripts/build-proof-atlas.py",
+      "symbols": [
+        "freshness_files",
+        "stage1_freshness"
+      ]
+    }
+  ],
+  "completed_at": "2026-10-11T20:21:19.279468+00:00"
+}

@@ -95,7 +95,7 @@ REPO = HERE.parent
 sys.path.insert(0, str(PKG))
 sys.path.insert(0, str(HERE))
 import sandbox as sbx  # noqa: E402
-from _input_fingerprint import tree_fingerprint  # noqa: E402
+from _input_fingerprint import tree_fingerprint, validation_build_inputs  # noqa: E402
 
 EXIT_OK, EXIT_FINDING, EXIT_INSTRUMENT, EXIT_INCONCLUSIVE = 0, 1, 2, 3
 FINDINGS = ("REGRESSED", "FIDELITY", "STALE")
@@ -806,7 +806,10 @@ class Checker:
             return reasons
         newer = []
         derived = self.manifest["_writers"]  # stores the refresh itself rewrites are not sources
-        for pattern in list(inputs.get("sources", [])) + list(inputs.get("files", [])):
+        patterns = list(inputs.get("sources", [])) + list(inputs.get("files", []))
+        if inputs.get("validation_build_receipts"):
+            patterns += validation_build_inputs(self.root)
+        for pattern in patterns:
             for mt, rel in self.glob_mtimes(pattern):
                 if mt > start and rel not in derived:
                     newer.append(rel)

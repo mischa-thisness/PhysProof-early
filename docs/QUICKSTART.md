@@ -69,7 +69,7 @@ bash scripts/lake-build.sh PhysProof.Foundations.Awareness.Core   # targeted
 
 [**physproof.thisness.us**](https://physproof.thisness.us/) shows project state updated at session boundaries:
 
-- **Stats bar** — open sorrys, honest-done count, axiom count, experiment count. Click the "proved" pill to see the six-bucket honest-count breakdown.
+- **Stats bar** — open sorrys, honest-done count, axiom count, benchmark-row count. Click the "proved" pill to see the seven-kind classification ledger.
 - **Graph** — module dependency graph with node inspect panels (per-node health grade, triage verdict, axiom trust level, strategy journal).
 - **Live feed** (`/live`) — real-time events emitted during sessions: strategy changes, discoveries, pivots, proved theorems, session SVG art.
 - **Papers** — rendered `Papers/awareness/` and `Papers/in-verse-elephant/` HTML + per-module HTML renders from `Papers/modules/`.
@@ -91,16 +91,17 @@ That file is a good study-sample for how this project writes Lean: heavy docstri
 
 ## What a `sorry` means here
 
-Not "placeholder." Every `sorry` is a type-checked specification that records exactly what's missing. Six classifications in the honest-count framework (see [`PROTOCOLS.md`](../PROTOCOLS.md); witness depth is a separate diagnostic axis):
+Not "placeholder." Every `sorry` is a type-checked specification that records exactly what's missing. Seven done-kind classifications in the honest-count framework (see [`PROTOCOLS.md`](../PROTOCOLS.md); witness depth is a separate diagnostic axis):
 
 | Kind | What it means |
 |------|---------------|
-| **genuine** | Proof does real mathematical work; body is a proper term/tactic. |
+| **genuine** | Default when no classifier detector fires; this label alone is not an independent semantic review. |
 | **specified** | Conditional-form: theorem takes the conclusion as a hypothesis and projects it out. Still useful as a reduction lemma; not a "proof." |
 | **axiom-discharged** | Body is `some_axiom args`. The axiom carries the content. |
 | **vacuous** | `exfalso` from false hypothesis, or conclusion is `True`. Not a proof. |
 | **warrant-empty** | A nominally proved declaration depends on a refuted axiom. |
 | **inhabitation-only** | A constant witness inhabits the type while the statement has no failing input. |
+| **sorry-transitive** | The measured kernel closure contains `sorryAx`, including through dependencies. Excluded from the headline. |
 
 Run `make honest` to see the breakdown. The "proved" count on the dashboard is the honest headline number; the pill's modal shows the buckets.
 

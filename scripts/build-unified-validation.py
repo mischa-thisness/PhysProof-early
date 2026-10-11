@@ -12,6 +12,7 @@ import importlib.util
 import json
 import os
 import re
+import shlex
 import tempfile
 import time
 from bisect import bisect_right
@@ -53,15 +54,90 @@ def fingerprint(root):
                                   for p in files).encode()).hexdigest()
 
 
+def safe_evidence_path(root, value):
+    """Only repository-relative evidence, without traversal or symlinks."""
+    if not isinstance(value, str) or not value:
+        return None
+    relative = Path(value)
+    if relative.is_absolute() or '..' in relative.parts:
+        return None
+    if any(part == '.git' or part == '.env' or part.startswith('.env.') for part in relative.parts):
+        return None
+    path = root
+    for part in relative.parts:
+        path = path / part
+        if path.is_symlink():
+            return None
+    return relative.as_posix()
+
+
+def receipt_paths(root):
+    if safe_evidence_path(root, str(RECEIPT_INDEX)) is None:
+        return []
+    try:
+        paths = json.loads((root / RECEIPT_INDEX).read_text()) if (root / RECEIPT_INDEX).exists() else [str(RECEIPT)]
+    except (OSError, ValueError):
+        return []
+    if not isinstance(paths, list):
+        return []
+    return sorted({p for value in paths if (p := safe_evidence_path(root, value)) is not None})
+
+
+def indexed_receipts(root):
+    receipts = []
+    for path in receipt_paths(root):
+        try:
+            receipt = json.loads((root / path).read_text())
+        except (OSError, ValueError):
+            continue
+        if isinstance(receipt, dict):
+            receipts.append((path, receipt))
+    return receipts
+
+
+def receipt_input_paths(root):
+    """Shared producer/checker/sandbox input list; missing paths stay inputs."""
+    paths = set(receipt_paths(root))
+    if safe_evidence_path(root, str(RECEIPT_INDEX)) is not None:
+        paths.add(str(RECEIPT_INDEX))
+    for _, receipt in indexed_receipts(root):
+        if (log := safe_evidence_path(root, receipt.get('log'))) is not None:
+            paths.add(log)
+    return sorted(paths)
+
+
+def full_build_command(command):
+    """Accept a full wrapper receipt, including recorded env/clean prefixes."""
+    if not isinstance(command, str):
+        return False
+    try:
+        lexer = shlex.shlex(command, posix=True, punctuation_chars=';')
+        lexer.whitespace_split = True
+        tokens = list(lexer)
+    except ValueError:
+        return False
+    if ';' in tokens:
+        tokens = tokens[len(tokens) - tokens[::-1].index(';'):]
+    while tokens and re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*=.*', tokens[0]):
+        tokens.pop(0)
+    return tokens == ['bash', 'scripts/lake-build.sh']
+
+
 def build_receipt(root, source_hash):
-    paths = json.loads((root / RECEIPT_INDEX).read_text()) if (root / RECEIPT_INDEX).exists() else [str(RECEIPT)]
-    receipts = [(p, json.loads((root / p).read_text())) for p in paths if (root / p).exists()]
+    receipts = indexed_receipts(root)
     # Preserve historical receipts. Only a successful build of these sources
     # with its retained log bytes may supply the current local-build label.
-    for path, receipt in sorted(receipts, key=lambda p: p[1].get('checked_at', ''), reverse=True):
-        log = root / receipt.get('log', '')
-        if (receipt.get('exit_code') == 0 and receipt.get('source_fingerprint') == source_hash
-                and log.is_file() and sha(log) == receipt.get('log_sha256')):
+    for path, receipt in sorted(receipts, key=lambda p: str(p[1].get('checked_at') or ''), reverse=True):
+        log_path = safe_evidence_path(root, receipt.get('log'))
+        try:
+            matches = (type(receipt.get('exit_code')) is int and receipt['exit_code'] == 0
+                       and full_build_command(receipt.get('command'))
+                       and receipt.get('source_fingerprint') == source_hash
+                       and log_path is not None and (root / log_path).is_file()
+                       and sha(root / log_path) == receipt.get('log_sha256'))
+        except OSError:
+            matches = False
+        if matches:
             return path, receipt, True
     return (*receipts[0], False) if receipts else (None, None, False)
 

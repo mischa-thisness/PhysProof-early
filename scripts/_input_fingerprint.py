@@ -35,7 +35,8 @@ Two functions, one module, so every caller computes the same digest:
     moved between a ship and a check: sha256 over the sorted
     ``(path, size, mtime_ns)`` of ``PhysProof/**/*.lean``, ``ROADMAP.md``,
     ``heartbeats.md``, ``JOURNAL/continuity/*.json`` and
-    ``docs/pillar-criteria.json``.
+    ``docs/pillar-criteria.json``, plus the root module, build configuration,
+    receipt-reader implementation and indexed build receipts with retained logs.
 
 Both digests are seat-local by construction (they contain mtimes). They say
 "these are the inputs this seat measured", never "this is the revision".
@@ -51,9 +52,11 @@ Python callers import it:
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import os
 import sys
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Callable, Iterable
 
@@ -68,6 +71,29 @@ TREE_GLOBS = ("PhysProof/**/*.lean", "JOURNAL/continuity/*.json")
 TREE_FILES = ("ROADMAP.md", "heartbeats.md", "docs/pillar-criteria.json")
 
 FORMAT_TAG = "input-fingerprint-v1"
+
+
+@lru_cache(maxsize=1)
+def validation_build_reader():
+    """Share the catalogue's receipt reader without building its catalogue."""
+    path = Path(__file__).with_name('build-unified-validation.py')
+    spec = importlib.util.spec_from_file_location('_validation_build_reader', path)
+    reader = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(reader)
+    return reader
+
+
+def validation_build_receipt_inputs(root):
+    return validation_build_reader().receipt_input_paths(Path(root))
+
+
+def validation_build_inputs(root):
+    """Build evidence inputs shared by the ship key and freshness checker."""
+    root = Path(root)
+    reader = validation_build_reader()
+    return sorted(set(validation_build_receipt_inputs(root)) |
+                  {str(p.relative_to(root)) for p in reader.build_inputs(root)} |
+                  {'scripts/build-unified-validation.py', 'scripts/_input_fingerprint.py'})
 
 
 def strip_volatile(obj: Any) -> Any:
@@ -166,14 +192,15 @@ def tree_fingerprint(root: str | os.PathLike = PROJECT_DIR) -> str:
     """sha256 over sorted (path, size, mtime_ns) of the header-input tree.
 
     Covers PhysProof/**/*.lean, ROADMAP.md, heartbeats.md,
-    JOURNAL/continuity/*.json and docs/pillar-criteria.json under ``root``.
+    JOURNAL/continuity/*.json, docs/pillar-criteria.json and validation build
+    evidence inputs (including indexed retained logs) under ``root``.
     One canonical JSON line per path, sorted by relative POSIX path; a
     missing fixed file is recorded as ``[path, null, null]``.
     """
     base = Path(root).resolve()
     h = hashlib.sha256()
-    h.update(canonical_json(["tree-fingerprint-v1"]).encode() + b"\n")
-    for row in _metadata_rows(base, TREE_GLOBS, TREE_FILES):
+    h.update(canonical_json(["tree-fingerprint-v2"]).encode() + b"\n")
+    for row in _metadata_rows(base, TREE_GLOBS, (*TREE_FILES, *validation_build_inputs(base))):
         h.update(canonical_json(row).encode() + b"\n")
     return h.hexdigest()
 

@@ -198,6 +198,22 @@ class BuildReceipts(unittest.TestCase):
         receipt = self.record(checkpoint_path=checkpoint)
         self.assertEqual(receipt['source_fingerprint'], unified.fingerprint(self.root))
 
+    def test_reader_requires_un_targeted_wrapper_command(self):
+        commands = {
+            'bash scripts/lake-build.sh': True,
+            'LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh': True,
+            'lake clean PhysProof; LAKE_BUILD_LOG=/tmp/build.log bash scripts/lake-build.sh': True,
+            'bash scripts/lake-build.sh PhysProof.A': False,
+            'lake build PhysProof.A': False,
+            'echo bash scripts/lake-build.sh': False,
+            'bash scripts/lake-build.sh; echo done': False,
+            '"unterminated': False,
+            None: False,
+        }
+        for command, expected in commands.items():
+            with self.subTest(command=command):
+                self.assertEqual(unified.full_build_command(command), expected)
+
 
 if __name__ == '__main__':
     unittest.main()

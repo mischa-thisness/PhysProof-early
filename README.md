@@ -154,7 +154,7 @@ In April 2026 the project added a [companion paper](https://physproof.thisness.u
 - **A1** alphabetization closure — the alphabetizer is itself a term in its own alphabet (witnessed by the 102-character Brainfuck gap detector, `K_hasGap_bounded`)
 - **A2** thermodynamic grounding — Landauer lower bound per bit, Bekenstein upper bound per region
 - **A3** honest self-accounting — the session-247 classifier + four detectors, re-run at every build
-- **A4** empirical coupling — interval-membership over a nine-entry PDG 2024 / CODATA 2022 benchmark ([`physproof_A4_empirical`](PhysProof/Foundations/Awareness/Empirical.lean), s612), backed by the full `Validation/` corpus (<!-- AUTO-STATE:experiments -->359<!-- /AUTO-STATE:experiments --> experiments, <!-- AUTO-STATE:experiments-passfail -->352 pass / 6 fail<!-- /AUTO-STATE:experiments-passfail -->)
+- **A4** empirical coupling — interval-membership over a nine-entry PDG 2024 / CODATA 2022 benchmark ([`physproof_A4_empirical`](PhysProof/Foundations/Awareness/Empirical.lean), s612), alongside the broader `Validation/` corpus (<!-- AUTO-STATE:experiments -->359<!-- /AUTO-STATE:experiments --> benchmark rows, <!-- AUTO-STATE:experiments-passfail -->352 pass / 6 fail<!-- /AUTO-STATE:experiments-passfail -->)
 
 The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundations/Awareness/):
 
@@ -193,7 +193,7 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
 | Headline done | <!-- AUTO-STATE:counts:headline -->651 = 560 genuine + 21 specified + 70 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline --> |
 | Stuck attackable targets | <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> (permanent-by-design admissions are listed separately above) |
 | Axioms | <!-- AUTO-STATE:axioms -->133 axioms<!-- /AUTO-STATE:axioms --> classified across trust levels <!-- AUTO-STATE:axioms:levels -->L2 45 · L3 19 · L4 68 · L5 1<!-- /AUTO-STATE:axioms:levels -->, average trust <!-- AUTO-STATE:axioms:trust-avg -->1.83<!-- /AUTO-STATE:axioms:trust-avg -->; <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct --> occur in the measured kernel axiom closures of registered validation witnesses; this is proof dependency, not experimental confirmation |
-| Experiments | <!-- AUTO-STATE:experiments -->359<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->88<!-- /AUTO-STATE:validation-files --> benchmark-carrying Validation/ files (<!-- AUTO-STATE:experiments-passfail -->352 pass / 6 fail<!-- /AUTO-STATE:experiments-passfail -->; 7 domains; these are recorded benchmark annotations, not a count of independently confirmed theories) |
+| Benchmark rows | <!-- AUTO-STATE:experiments -->359<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->88<!-- /AUTO-STATE:validation-files --> benchmark-carrying Validation/ files (<!-- AUTO-STATE:experiments-passfail -->352 pass / 6 fail<!-- /AUTO-STATE:experiments-passfail -->; 7 domains; these are recorded benchmark annotations, not a count of independently confirmed theories) |
 | Dashboard nodes | <!-- AUTO-STATE:dashboard-nodes -->497<!-- /AUTO-STATE:dashboard-nodes --> (across phases 0–11) |
 | Heartbeats ([`heartbeats.md`](heartbeats.md)) | <!-- AUTO-STATE:heartbeats -->753<!-- /AUTO-STATE:heartbeats --> |
 | Development sessions | <!-- AUTO-STATE:session -->938<!-- /AUTO-STATE:session --> |

@@ -23,6 +23,7 @@ import tarfile
 from _lean_comments import strip_comments_and_strings
 from _lean_decl_re import DECL_RE
 from _session_continuity import build_report
+from _input_fingerprint import validation_build_reader
 
 ROOT = Path(__file__).resolve().parents[1]
 KERNEL = {"propext", "Classical.choice", "Quot.sound"}
@@ -37,6 +38,31 @@ def read_json(path, default=None):
         return json.loads(Path(path).read_text())
     except (OSError, ValueError):
         return default
+
+
+def local_build_evidence(root):
+    """A matching full local build is distinct from replay and publication."""
+    reader = validation_build_reader()
+    try:
+        source_hash = reader.fingerprint(root)
+        path, receipt, matching = reader.build_receipt(root, source_hash)
+    except (OSError, ValueError):
+        matching = False
+    if matching:
+        return dict(status='available', revision=None, recorded_at=receipt.get('checked_at'),
+                    fingerprint=source_hash,
+                    reference=dict(file=path, line=1, name='Local full-build receipt'),
+                    detail='Successful local full Lean build matches the current Lean sources and build configuration; retained log hash verified. No Git revision, independent replay or publication is attested.')
+    exit_path = root / '.last-build-output.exit'
+    try:
+        build_exit = exit_path.read_text().strip()
+        recorded_at = datetime.fromtimestamp(exit_path.stat().st_mtime, timezone.utc).isoformat()
+    except OSError:
+        build_exit, recorded_at = None, None
+    return dict(status='partial' if build_exit == '0' else 'unavailable', revision=None,
+                recorded_at=recorded_at,
+                detail='Last build exited 0; this exit file has no Git revision binding. It is not an independent replay.'
+                if build_exit == '0' else 'No matching successful local full-build receipt available.')
 
 
 def git(root, *args):
@@ -632,11 +658,7 @@ def build(root):
                              lean_source_unchanged=clean_source,fingerprint=source_hash),
                   replay=replay_evidence(replay_text,head,current_artifact_fingerprint(root) if replay_receipt_shape else None),
                   publication=publication_evidence(receipts,head))
-    exit_path=root/".last-build-output.exit"
-    build_exit=exit_path.read_text().strip() if exit_path.exists() else None
-    evidence["build"]=dict(status="partial" if build_exit=="0" else "unavailable",revision=None,
-                           recorded_at=datetime.fromtimestamp(exit_path.stat().st_mtime,timezone.utc).isoformat() if exit_path.exists() else None,
-                           detail="Last build exited 0; this exit file has no Git revision binding. It is not an independent replay." if build_exit=="0" else "No successful local build receipt available.")
+    evidence["build"]=local_build_evidence(root)
     for p in receipts:
         hashes=p.get("source_sha256",{})
         if hashes and all(n in files and digest(files[n])==h for n,h in hashes.items()) and p.get("dashboard_build_status")=="clean":

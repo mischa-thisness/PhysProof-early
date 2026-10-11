@@ -203,6 +203,78 @@ class ProgressTests(unittest.TestCase):
         self.assertEqual(e["status"],"partial")
         self.assertIsNone(e["revision"])
 
+    def build_fixture(self, root):
+        reader = self.mod.validation_build_reader()
+        files = {'PhysProof/A.lean': 'example : 1 = 1 := rfl',
+                 'PhysProof.lean': 'import PhysProof.A', 'lakefile.toml': 'name = "PhysProof"',
+                 'lake-manifest.json': '{}', 'lean-toolchain': 'leanprover/lean4:v4.30.0-rc1',
+                 'META/custom/verification-build.log': 'Build completed successfully'}
+        for path, content in files.items():
+            p = root / path
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(content)
+        receipt = dict(exit_code=0, source_fingerprint=reader.fingerprint(root),
+                       command='bash scripts/lake-build.sh',
+                       log='META/custom/verification-build.log',
+                       log_sha256=reader.sha(root / 'META/custom/verification-build.log'),
+                       checked_at='2026-10-11T12:00:00+00:00')
+        (root / 'data').mkdir()
+        (root / reader.RECEIPT_INDEX).write_text(json.dumps(['META/custom/build.json']))
+        (root / 'META/custom/build.json').write_text(json.dumps(receipt))
+        return receipt
+
+    def test_custom_full_build_receipt_is_available_without_revision_or_replay_claim(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            receipt = self.build_fixture(root)
+            result = self.mod.local_build_evidence(root)
+            self.assertFalse((root / '.last-build-output.exit').exists())
+            self.assertEqual(result['status'], 'available')
+            self.assertIsNone(result['revision'])
+            self.assertEqual(result['fingerprint'], receipt['source_fingerprint'])
+            self.assertEqual(result['reference']['file'], 'META/custom/build.json')
+            self.assertIn('No Git revision, independent replay or publication', result['detail'])
+
+    def test_changed_source_or_config_invalidates_build_receipt(self):
+        for file in ('PhysProof/A.lean', 'PhysProof.lean', 'lake-manifest.json', 'lean-toolchain'):
+            with self.subTest(file=file), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                self.build_fixture(root)
+                (root / file).write_text('changed')
+                self.assertEqual(self.mod.local_build_evidence(root)['status'], 'unavailable')
+
+    def test_tampered_missing_or_failed_build_evidence_is_unavailable(self):
+        for defect in ('tampered', 'missing', 'failed', 'malformed', 'false_exit', 'bad_index', 'targeted', 'missing_command'):
+            with self.subTest(defect=defect), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                receipt = self.build_fixture(root)
+                if defect == 'tampered':
+                    (root / receipt['log']).write_text('tampered')
+                elif defect == 'missing':
+                    (root / receipt['log']).unlink()
+                elif defect == 'malformed':
+                    (root / 'META/custom/build.json').write_text('{bad')
+                elif defect == 'bad_index':
+                    (root / 'data/validation-build-receipts.json').write_text('{bad')
+                elif defect in ('targeted', 'missing_command'):
+                    receipt['command'] = 'bash scripts/lake-build.sh PhysProof.A' if defect == 'targeted' else None
+                    (root / 'META/custom/build.json').write_text(json.dumps(receipt))
+                else:
+                    receipt['exit_code'] = False if defect == 'false_exit' else 1
+                    (root / 'META/custom/build.json').write_text(json.dumps(receipt))
+                self.assertEqual(self.mod.local_build_evidence(root)['status'], 'unavailable')
+
+    def test_exit_sidecar_remains_partial_when_receipt_is_stale(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.build_fixture(root)
+            (root / 'PhysProof/A.lean').write_text('changed')
+            (root / '.last-build-output.exit').write_text('0')
+            result = self.mod.local_build_evidence(root)
+            self.assertEqual(result['status'], 'partial')
+            self.assertIsNone(result['revision'])
+            self.assertNotIn('reference', result)
+
     def test_frontier_new_prerequisite_is_not_cleared(self):
         a=self.inv(old="theorem"); b=self.inv(old="theorem",new="theorem")
         d=self.mod.frontier_delta([{"name":"old"},{"name":"new"}],a,b,self.census({"old":["ax"]}),self.census())
