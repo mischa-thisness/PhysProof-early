@@ -345,6 +345,7 @@ import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
 import PhysProof.Physics.QFT.Constructive.WilsonConfiguration
 import PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure
 import PhysProof.Physics.QFT.Constructive.LatticeRectangle
+import PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph
 import PhysProof.Physics.QFT.Constructive.PlaquetteExpectation
 import PhysProof.Physics.QFT.Constructive.RectangleExpectation
 import PhysProof.Physics.QFT.Constructive.HaarPointExpectation
