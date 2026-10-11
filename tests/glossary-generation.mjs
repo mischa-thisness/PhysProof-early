@@ -36,4 +36,17 @@ for (const match of GLOSSARY_HTML.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/scr
   if (!match[0].includes('application/json')) new vm.Script(match[1]);
 }
 execFileSync('python3', ['scripts/build-glossary.py', '--check'], {stdio:'inherit'});
+execFileSync('python3', ['-c', String.raw`
+import runpy, sys
+sys.argv = ['scripts/build-glossary.py', '--check']
+definition = runpy.run_path(sys.argv[0])['definition_text']
+prefix = '<p class="entry-definition">A conditional theorem.</p>'
+scope = '<p>Its hypothesis remains unproved.</p>'
+panel = '<details><summary>Intuition and <em>limits</em></summary><p>A lamp.</p><details><summary>Nested analogy</summary>Still a lamp.</details></details>'
+assert definition(prefix + panel + scope) == 'A conditional theorem. Its hypothesis remains unproved.'
+assert definition(prefix + '<details><summary>Proof scope</summary>' + scope + '</details>') == 'A conditional theorem. Proof scope Its hypothesis remains unproved.'
+assert definition(prefix + '<!--P:test-->' + panel + '<!--/P-->' + scope) == definition(prefix + scope)
+assert definition(prefix + '<p>x<sup>2</sup> and a<sub>i</sub></p>') == 'A conditional theorem. x^(2) and a_(i)'
+print('PASS: old and new intuition panels are omitted; nested panels, scope disclosures and mathematical scripts are handled separately.')
+`], {stdio:'inherit'});
 console.log(`PASS: ${source.length} definitions retain scope, explicit match vocabulary, shared source, safe executable scripts, content version and deterministic generation.`);

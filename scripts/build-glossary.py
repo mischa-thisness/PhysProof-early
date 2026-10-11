@@ -19,6 +19,34 @@ class Text(HTMLParser):
 def plain(markup):
     p=Text();p.feed(markup);return ' '.join(''.join(p.parts).split())
 
+class PopupText(Text):
+    """Omit explicitly labelled intuition panels, retaining other disclosures.
+
+    A stack keeps nested details intact. Buffering until the closing tag also
+    supports authored emphasis inside the summary label.
+    """
+    def __init__(self):
+        super().__init__();self.details=[]
+    def handle_starttag(self,tag,attrs):
+        if tag=='details':
+            self.details.append({'parent':self.parts,'summary':[],'in_summary':False})
+            self.parts=[]
+        elif tag=='summary' and self.details:
+            self.details[-1]['in_summary']=True
+        super().handle_starttag(tag,attrs)
+    def handle_data(self,data):
+        if self.details and self.details[-1]['in_summary']:
+            self.details[-1]['summary'].append(data)
+        super().handle_data(data)
+    def handle_endtag(self,tag):
+        super().handle_endtag(tag)
+        if tag=='summary' and self.details:
+            self.details[-1]['in_summary']=False
+        elif tag=='details' and self.details:
+            content=self.parts;frame=self.details.pop();self.parts=frame['parent']
+            label=' '.join(''.join(frame['summary']).split()).casefold()
+            if label!='intuition and limits':self.parts.extend(content)
+
 def definition_text(markup):
     """Keep the entire definition, including its scope limits, in the popup.
 
@@ -30,7 +58,8 @@ def definition_text(markup):
     # Some entries finish their definition in a list or a scope paragraph
     # after the collapsible intuition. Retain those, especially admissions.
     main=re.sub(r'<!--P:[^>]*-->.*?<!--/P-->','',markup,flags=re.S)
-    return plain(main)
+    p=PopupText();p.feed(main);p.close()
+    return ' '.join(''.join(p.parts).split())
 
 def script_json(value):
     """JSON safe in HTML script elements as well as generated JS modules."""
