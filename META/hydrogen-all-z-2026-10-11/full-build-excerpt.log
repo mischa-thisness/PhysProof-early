@@ -1,0 +1,31 @@
+18591:info: PhysProof/Physics/Quantum/CoulombAction.lean:32:0: PhysProof.HydrogenForm.coulombAction (Z : ℝ) (φ : SchwartzMap Space ℂ) (x : Space) : ℂ
+18592:info: PhysProof/Physics/Quantum/CoulombAction.lean:33:0: PhysProof.HydrogenForm.RealizesCoulomb (Z : ℝ) (T : UnboundedOperator ↥CoulombHilbert) : Prop
+18595:info: PhysProof/Physics/Quantum/CoulombDomain.lean:91:0: PhysProof.HydrogenForm.schwartz_hardy (f : SchwartzMap Space ℂ) :
+18599:info: PhysProof/Physics/Quantum/CoulombDomain.lean:92:0: PhysProof.HydrogenForm.coulombAction_memLp (Z : ℝ) (f : SchwartzMap Space ℂ) : MemLp (coulombAction Z f) 2 volume
+18602:info: PhysProof/Physics/Quantum/CoulombSchwartzOperator.lean:213:0: PhysProof.HydrogenForm.coulombSchwartzOperator (Z : ℝ) : UnboundedOperator ↥CoulombHilbert
+18603:info: PhysProof/Physics/Quantum/CoulombSchwartzOperator.lean:214:0: PhysProof.HydrogenForm.coulombSchwartzOperator_realizes (Z : ℝ) : RealizesCoulomb Z (coulombSchwartzOperator Z)
+18606:info: PhysProof/Physics/Quantum/CoulombGreen.lean:60:0: PhysProof.HydrogenForm.schwartz_second_green (f g : SchwartzMap Space ℂ) (v : Space) :
+18608:info: PhysProof/Physics/Quantum/CoulombGreen.lean:61:0: PhysProof.HydrogenForm.schwartz_gradient_energy (f : SchwartzMap Space ℂ) (v : Space) :
+18612:info: PhysProof/Physics/Quantum/CoulombSymmetry.lean:104:0: PhysProof.HydrogenForm.coulombSchwartzOperator_isSymmetric (Z : ℝ) : (coulombSchwartzOperator Z).IsSymmetric
+18927:info: PhysProof/Physics/Quantum/FreeKinetic.lean:119:0: PhysProof.HydrogenForm.freeKinetic : UnboundedOperator ↥CoulombHilbert
+18928:info: PhysProof/Physics/Quantum/FreeKinetic.lean:120:0: PhysProof.HydrogenForm.freeKinetic_apply_schwartz (f : SchwartzMap Space ℂ) :
+18932:info: PhysProof/Physics/Quantum/KineticResolvent.lean:85:0: PhysProof.HydrogenForm.kineticInverse_embedding (f : SchwartzMap Space ℂ) :
+18938:info: PhysProof/Physics/Quantum/KineticMultiplierCore.lean:166:0: PhysProof.HydrogenForm.kineticTestGraph_dense_in_graph : ↑kineticMultiplier.graph ⊆ closure kineticTestGraph
+18952:info: PhysProof/Physics/Quantum/FreeKineticResolvent.lean:122:0: PhysProof.HydrogenForm.freeKineticResolvent_action (a : ℝ) (ha : 0 < a) (g : ↥CoulombHilbert) :
+18956:info: PhysProof/Physics/Quantum/FreeKineticCore.lean:89:0: PhysProof.HydrogenForm.freeKinetic_schwartz_isCore :
+18960:info: PhysProof/Physics/Quantum/CoulombRelativeBound.lean:95:0: PhysProof.HydrogenForm.potentialTest_relative_bound (Z : ℝ) (f : SchwartzMap Space ℂ) (ε : ℝ) (hε : 0 < ε) :
+18964:info: PhysProof/Physics/Quantum/CoulombGraphExtension.lean:158:0: PhysProof.HydrogenForm.coulombPotentialGraph_relative_bound (Z ε : ℝ) (hε : 0 < ε) (x : ↥freeKinetic.graph) :
+18966:info: PhysProof/Physics/Quantum/CoulombGraphExtension.lean:159:0: PhysProof.HydrogenForm.coulombPotentialGraph_symmetric (Z : ℝ) (x y : ↥freeKinetic.graph) :
+18968:info: PhysProof/Physics/Quantum/CoulombGraphExtension.lean:160:0: PhysProof.HydrogenForm.coulombOperator (Z : ℝ) : UnboundedOperator ↥CoulombHilbert
+18976:info: PhysProof/Physics/Quantum/CoulombResolvent.lean:125:0: PhysProof.HydrogenForm.coulombOperator_isSelfAdjoint (Z : ℝ) : (coulombOperator Z).IsSelfAdjoint
+18979:info: PhysProof/Physics/Quantum/CoulombRealization.lean:87:0: PhysProof.HydrogenForm.coulomb_realization_exists_unique (Z : ℝ) : ∃! T, T.IsSelfAdjoint ∧ RealizesCoulomb Z T
+18980:⚠ [8464/9013] Replayed PhysProof.Physics.Quantum.HydrogenForm
+18982:warning: PhysProof/Physics/Quantum/HydrogenForm.lean:40:67: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+18985:info: PhysProof/Physics/Quantum/HydrogenForm.lean:56:0: PhysProof.HydrogenForm.hydrogen_energy_lower_bound {ψ : FormVector 1} (hψ : FormAdmissible ψ) :
+18987:info: PhysProof/Physics/Quantum/HydrogenForm.lean:57:0: PhysProof.HydrogenForm.coulomb_selfadjoint_realization_unconditional (Z : ℝ) :
+18991:info: PhysProof/Physics/Quantum/CoulombCharge.lean:63:0: PhysProof.HydrogenForm.coulombOperator_charge_injective : Function.Injective coulombOperator
+18992:info: PhysProof/Physics/Quantum/CoulombCharge.lean:64:0: PhysProof.HydrogenForm.coulombOperator_eq_free_iff (Z : ℝ) : coulombOperator Z = freeKinetic ↔ Z = 0
+-- All linting checks passed!
+✔ [9013/9013] Ran PhysProof/PhysProof:default
+Build completed successfully (9013 jobs).
+exit=0
