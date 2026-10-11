@@ -1,0 +1,84 @@
+---- node tests/dashboard-browser-selection.js
+Error: Cannot find module 'puppeteer'
+Require stack:
+- /home/mischa/projects/PhysProof/.claude/worktrees/busy-mccarthy-abda29/tests/dashboard-browser-selection.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1603:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)
+    at require.resolve (node:internal/modules/helpers:336:31)
+    at Object.<anonymous> (/home/mischa/projects/PhysProof/.claude/worktrees/busy-mccarthy-abda29/tests/dashboard-browser-selection.js:16:31)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/home/mischa/projects/PhysProof/.claude/worktrees/busy-mccarthy-abda29/tests/dashboard-browser-selection.js'
+  ]
+}
+
+Node.js v26.11.1
+---- node tests/session-continuity-browser.js
+Error: Cannot find module 'puppeteer'
+Require stack:
+- /home/mischa/projects/PhysProof/.claude/worktrees/busy-mccarthy-abda29/tests/session-continuity-browser.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1603:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)
+    at Module._load (node:internal/modules/cjs/loader:1370:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1713:12)
+    at require (node:internal/modules/helpers:318:16)
+    at Object.<anonymous> (/home/mischa/projects/PhysProof/.claude/worktrees/busy-mccarthy-abda29/tests/session-continuity-browser.js:8:19)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/home/mischa/projects/PhysProof/.claude/worktrees/busy-mccarthy-abda29/tests/session-continuity-browser.js'
+  ]
+}
+
+Node.js v26.11.1
+---- node tests/header-stats-regression.mjs
+PASS C4: the sync pill title names the published revision and dirty flag
+PASS C4: the last-sync report bands on the data sync, never on telemetry
+PASS C5: a session_start event raises the odometer, within a ghost cap
+PASS C8: the heartbeats pill shows the newer of its summaries, and repaints when a newer one arrives
+PASS C9: plain-lang reads the published aggregate first, and labels the browser fallback
+PASS C11: the rigor title gives the inputs age, not the aggregation time
+PASS C12: bundled checks disclose their implemented scope and separate ledger
+PASS C13: the closed pill says when the census was not current
+PASS R9 interim: the blocked pill says what it counts, not graph state
+PASS C4: with no data sync on record the report says "never synced", not "fresh"
+PASS C8: a payload with a newer stamp but fewer heartbeats does not roll the pill back
+PASS C2: the boot idle callback that loads intel has a timeout of at most 1.5 s
+PASS L2: Layer 4 probes the header routes as non-empty JSON objects
+PASS L2: Layer 5 sits after Layer 4 and before the verdict, and only exit 0 keeps the deploy verified
+PASS C1: intel landing after the first state render repaints the stats row
+PASS C1: an open phone "more" panel stays open across the repaint
+PASS C3: an idle lite poll keeps the header ages ticking (updateRelativeTimes in the early return)
+PASS C6 (i): a lite poll that sees a new sync refetches the Progress report
+PASS C2: a failed intel fetch is retried once after 5 s, then not again
+PASS C8: a successful heartbeats fetch repaints the header pill
+---- node tests/import-overlay-regression.js
+Error: Cannot find module 'puppeteer'
+Require stack:
+- /home/mischa/projects/PhysProof/.claude/worktrees/busy-mccarthy-abda29/tests/import-overlay-regression.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1603:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)
+    at Module._load (node:internal/modules/cjs/loader:1370:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1713:12)
+    at require (node:internal/modules/helpers:318:16)
+    at Object.<anonymous> (/home/mischa/projects/PhysProof/.claude/worktrees/busy-mccarthy-abda29/tests/import-overlay-regression.js:11:19)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/home/mischa/projects/PhysProof/.claude/worktrees/busy-mccarthy-abda29/tests/import-overlay-regression.js'
+  ]
+}
+
+Node.js v26.11.1

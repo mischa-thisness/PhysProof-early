@@ -1,0 +1,121 @@
+{
+ "task": "hydrogen-all-z-2026-10-11",
+ "base": "b7ed9788c0053bbe9d9f08c3535f18a772105d0b",
+ "branch": "claude/busy-mccarthy-abda29",
+ "worktree": "/home/mischa/projects/PhysProof/.claude/worktrees/busy-mccarthy-abda29",
+ "toolchain": "leanprover/lean4:v4.30.0-rc1",
+ "environment": {
+  "PHYSPROOF_AGENT": "Claude Code worker (Remote Control thread, worktree busy-mccarthy-abda29)",
+  "PHYSPROOF_INVESTIGATION_ID": "hydrogen-all-z-2026-10-11",
+  "LAKE_NO_EMIT": "1"
+ },
+ "unset_environment": [
+  "PHYSPROOF_SESSION_ID",
+  "PHYSPROOF_COORDINATION_ROLE"
+ ],
+ "source_sha256": {
+  "PhysProof/Physics/Quantum/HydrogenForm.lean": "a459b1afd90cdf1622def51f4a954bdaf3f9a25907c1b1cc86b736956331795e"
+ },
+ "statement_before": "theorem coulomb_selfadjoint_realization_unconditional (Z : ℝ) (hZ : 0 < Z) : ∃! T : UnboundedOperator CoulombHilbert, T.IsSelfAdjoint ∧ RealizesCoulomb Z T",
+ "statement_after": "theorem coulomb_selfadjoint_realization_unconditional (Z : ℝ) : ∃! T : UnboundedOperator CoulombHilbert, T.IsSelfAdjoint ∧ RealizesCoulomb Z T",
+ "runs": [
+  {
+   "command": "bash scripts/lake-build.sh PhysProof.Physics.Quantum.HydrogenForm",
+   "exit_code": 0,
+   "result": "Build completed successfully (3607 jobs).",
+   "full_log_sha256": "7c6d9a63e987413ebb1549278300b969ef9915847f88fe9a88ab775b1d28c2be",
+   "log": "targeted-build-excerpt.log",
+   "log_sha256": "a6007b069b867486684fbe8118dbefa6414444ac1971ee4604826ee6ebf4346b"
+  },
+  {
+   "command": "bash scripts/lake-build.sh",
+   "started_at": "2026-10-11T22:21:15Z",
+   "finished_at": "2026-10-11T22:22:01Z",
+   "exit_code": 0,
+   "result": "Build completed successfully (9013 jobs).",
+   "note": "Private reflinked .lake from the primary checkout at the same base; only HydrogenForm and its dependents re-ran. The assert_pure_kernel guard on the changed theorem is part of the build.",
+   "full_log_sha256": "8f8694929c9eff33c1da727130bf361f95da129e67838f8b83226a059638ab47",
+   "log": "full-build-excerpt.log",
+   "log_sha256": "cf4a5e8976b8eac2f7e9d46df1cce242e2dcac46c2becbd80888610db882f574"
+  },
+  {
+   "command": "make unused-hyp",
+   "exit_code": 0,
+   "before": {
+    "total_findings": 294,
+    "high_confidence": 15
+   },
+   "after": {
+    "total_findings": 293,
+    "high_confidence": 14
+   },
+   "removed": [
+    [
+     "PhysProof/Physics/Quantum/HydrogenForm.lean",
+     "coulomb_selfadjoint_realization_unconditional"
+    ]
+   ],
+   "added": [],
+   "log": "unused-hyp.log",
+   "log_sha256": "0e7f430ca83d2935dbdf517d6cd3e15405501ba9410387a4bf63d37683b77745"
+  },
+  {
+   "command": "make conditional-form",
+   "exit_code": 0,
+   "before_after": {
+    "conditional_count": 24,
+    "tautological_count": 3,
+    "done_counted": 21,
+    "done_counted_undisclosed": 0
+   },
+   "changed_findings": [],
+   "log": "conditional-form.log",
+   "log_sha256": "f1bc01419ff028fed75705963d06aa90793745445e3d7cc0aa49efece483d60c"
+  },
+  {
+   "command": "make axiom-discharge",
+   "exit_code": 0,
+   "total_findings_before_after": 62,
+   "changed_findings": [],
+   "log": "axiom-discharge.log",
+   "log_sha256": "7b643339d54fa16627d0deca1b38b322304a458935ee09f1eaece45c46a86d23"
+  },
+  {
+   "command": "make exfalso",
+   "exit_code": 0,
+   "total_findings_before_after": 1,
+   "high_severity": 0,
+   "changed_findings": [],
+   "log": "exfalso.log",
+   "log_sha256": "894a562b49ff2fc594f8adf71396c240e24458a230245235fc9178345a47c958"
+  },
+  {
+   "command": "python3 scripts/signature-registry.py --json",
+   "exit_code": 0,
+   "total_findings": 0,
+   "note": "Registry diff limited to this theorem's entry; regenerated files restored, not committed."
+  },
+  {
+   "command": "make test",
+   "exit_code": 2,
+   "note": "Every step before docs-gate-selftest passed once a local gitignored heartbeats.json was generated with scripts/extract-heartbeats.py (a fresh worktree lacks it; check-doc-freshness' heartbeats-stale fixture needs it). docs-gate-selftest then failed its met-contract case in this worktree path; its inputs (Makefile, the hook, mandatory_docs.py, verify-docs-read.py) are untouched by this diff.",
+   "log": "make-test.log",
+   "log_sha256": "9964fca27cb41838b5baa694c4e337bdbbb3ad4562c7df987a7bef8f00946c49"
+  },
+  {
+   "command": "each remaining make test step run individually",
+   "passed": 47,
+   "failed": 4,
+   "failures": {
+    "node tests/dashboard-browser-selection.js": "puppeteer not installed in this worktree",
+    "node tests/session-continuity-browser.js": "puppeteer not installed in this worktree",
+    "node tests/import-overlay-regression.js": "puppeteer not installed in this worktree",
+    "node tests/header-stats-regression.mjs": "C3 fails with 'refreshLiveActivity is not defined'; dashboard code at the base, untouched by this diff"
+   },
+   "log": "make-test-remaining-steps.tsv",
+   "log_sha256": "068c76d8404c5a6371b380a28508ecd2af222892258dd34359e22801e0f7122d",
+   "failure_log": "make-test-remaining-failures.log",
+   "failure_log_sha256": "f1432bc13a4c2d11f6edbd81882dca677ad4e3319ec1bb24a1a5afdc86916f58"
+  }
+ ]
+}

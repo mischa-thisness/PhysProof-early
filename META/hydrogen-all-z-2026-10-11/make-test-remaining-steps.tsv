@@ -1,0 +1,51 @@
+PASS	make rigor-selftest --no-print-directory
+PASS	bash tests/end-session-proof-delta.sh
+PASS	bash tests/end-session-deploy-notice.sh
+PASS	bash tests/emission-compliance-record-guard.sh
+PASS	python3 tests/test-release-audit.py
+PASS	python3 tests/test-axiom-census-cache.py
+PASS	python3 tests/test-atlas-freshness.py
+PASS	python3 tests/test-atlas-bundle-identity.py
+PASS	bash tests/deploy-atlas-freshness.sh
+PASS	python3 tests/deploy-browser-gate.py
+FAIL rc=1	node tests/dashboard-browser-selection.js
+PASS	python3 tests/test-backup-offsite.py
+PASS	python3 tests/header-producers-regression.py
+PASS	python3 tests/session-vitals-regression.py
+PASS	bash tests/envcheck-wrapper-regression.sh
+PASS	python3 tests/push-dashboard-prerequisites.py
+PASS	python3 tests/dashboard-freshness-check.py
+PASS	python3 tests/test-census-contract-root-module.py
+PASS	python3 tests/test-root-module-lifecycle.py
+PASS	python3 tests/test-gitleaks-config.py
+PASS	python3 tests/test-deploy-ordering-guard.py
+PASS	python3 tests/test-prune-worktrees-safety.py
+PASS	python3 tests/test-seats.py
+PASS	python3 tests/test-end-session-commit-refusal.py
+PASS	python3 tests/test-coordination.py
+PASS	python3 tests/test-coordination-dispositions.py
+PASS	python3 tests/test-coordination-cleanup.py
+PASS	python3 tests/test-lake-build-concurrency.py
+PASS	python3 tests/test-proof-claims-concurrency.py
+PASS	python3 tests/test-worker-harness-boundaries.py
+PASS	python3 tests/test-freshness-producer-keys.py
+PASS	node tests/sync-universe-metrics.mjs
+PASS	node tests/progress-api.mjs
+PASS	node tests/progress-rendering.js
+PASS	node tests/roadmap-api.mjs
+PASS	node tests/roadmap-rendering.js
+PASS	python3 tests/test-progress-observatory.py
+PASS	python3 tests/test-session-continuity.py
+PASS	python3 tests/test-emission-identity.py
+PASS	python3 tests/test-heartbeat-publication.py
+PASS	python3 tests/test-continuity-staging.py
+PASS	python3 tests/test-session-workflow.py
+PASS	python3 tests/end-session-assigned-artifacts.py
+PASS	python3 tests/narrative-journal-prose.py
+PASS	node tests/session-continuity-api.mjs
+PASS	node tests/session-continuity-rendering.js
+FAIL rc=1	node tests/session-continuity-browser.js
+FAIL rc=1	node tests/header-stats-regression.mjs
+FAIL rc=1	node tests/import-overlay-regression.js
+PASS	echo ""
+PASS	echo "Test umbrella green (gate, lifecycle and release-planning checks)"
