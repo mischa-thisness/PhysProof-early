@@ -179,10 +179,13 @@ prediction, derivation and falsifier. An axiom-free numerical containment proof
 can be useful while contributing no project-axiom dependency.
 
 The owner approved this recomputation and promotion of `omnibus-check` to
-`make integrity` on 2026-10-09. Individual numerical and provenance repairs
-have separate records in
-`data/validation-evidence-reviews.json`; their findings and current source hashes
-should be checked before treating an older defect list as outstanding.
+`make integrity` on 2026-10-09. The known benchmark-value defects from
+session 921 remain annotated in source (`VALUE DEFECT (s921, owner decision
+pending)`), and on 2026-10-09 the owner chose to keep them annotated without a
+numerical or bound repair; this change does not alter measurements,
+uncertainties or theory bounds. Separate provenance and numerical reviews of
+other records are in `data/validation-evidence-reviews.json`; none of them
+repairs an s921 row.
 
 ## The bound only tightens
 
