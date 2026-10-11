@@ -1,0 +1,82 @@
+{
+  "id": "constructor-theory",
+  "entry": {
+    "id": "constructor-theory",
+    "title": "constructor theory",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Constructor theory is a proposed formulation of physics in terms of which transformations can be performed arbitrarily accurately while the device retains its ability to perform them again. A task specifies allowed input-output transformations; possibility and impossibility are judged relative to physical laws and permitted resources.</p>\n<p class=\"entry-scope\">PhysProof uses a simplified single input/output-set task and a transformation function. Repeatability is supplied by an opaque placeholder axiom. Its spectral bridge assumes a mass gap and vacuum support before proving the corresponding low-energy output task impossible; it does not derive the gap. Quantum no-cloning rules out one universal copier for arbitrary unknown states, not copying every distinguishable set. The local InformationMedium existential fields do not require their witness tasks to actually distinguish or copy the named attributes.</p>\n<!--P:constructor-theory--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A repeatable machine is specified by what it can make from stated inputs and resources. A forbidden output may follow from an assumed spectral restriction, but the restriction still needs its own evidence.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/ConstructorTheory/Task.lean</code>, <code>PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean</code>, <code>PhysProof/Foundations/ConstructorTheory/InformationMedium.lean</code>, <a href=\"https://arxiv.org/pdf/1210.7439\" target=\"_blank\" rel=\"noopener\">1210.7439</a>, <a href=\"https://arxiv.org/pdf/1405.5563\" target=\"_blank\" rel=\"noopener\">1405.5563</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/ConstructorTheory/Task.lean",
+      "sources": [
+        "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
+        "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
+        "https://arxiv.org/pdf/1210.7439",
+        "https://arxiv.org/pdf/1405.5563"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "constructor theory"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Foundations/ConstructorTheory/Task.lean",
+      "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
+      "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
+      "https://arxiv.org/pdf/1210.7439",
+      "https://arxiv.org/pdf/1405.5563"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/ConstructorTheory/Task.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a981ad9c34c2bd5b1288f798c668db381cc3a99e305fb5639b920d4a2bd87883",
+        "lines_or_sections": "177–218;240–306",
+        "supports": "Simplified tasks, unenforced composition compatibility and repeatability placeholder."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "4ec61776518039c0295348dbcadaeebfa10be074349457406bba21b26f93cce3",
+        "lines_or_sections": "298–350;393–465",
+        "supports": "Mass-gap and vacuum assumptions in the impossibility bridge."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "f1445b02543e499e3da9b50f36d0a71eeba9a1a6ce483c9c28fadc8e4cae00ba",
+        "lines_or_sections": "169–205",
+        "supports": "Weak existential task fields."
+      },
+      {
+        "path_or_url": "https://arxiv.org/pdf/1210.7439",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Section1.1 pages2–5",
+        "supports": "Task, repeatability and arbitrary-accuracy possibility."
+      },
+      {
+        "path_or_url": "https://arxiv.org/pdf/1405.5563",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Sections4 and8.3",
+        "supports": "Clonable variables and limitations on universal cloning."
+      }
+    ],
+    "findings": [
+      "Qualified the research-program status, local task simplification and axiomatic repeatability; removed implication of a new mass-gap derivation."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "causal-dynamical-triangulations",
+  "entry": {
+    "id": "causal-dynamical-triangulations",
+    "title": "causal dynamical triangulations",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Causal dynamical triangulations (CDT) is a quantum-gravity approach using a path integral over specified causal, piecewise-flat triangulations.</p>\n<p class=\"entry-scope\">PhysProof’s FoliatedMesh records time labels and a causal adjacency condition. Its timelikeEdgeSq is not tied to the mesh’s squared edge lengths, and its CDTAction uses simplified simplex counts. cdtReggeLimit proves an algebraic regrouping of that action; the phase and dimensional-reduction results remain opaque placeholder axioms.</p>\n<!--P:causal-dynamical-triangulations--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">One assembles candidate histories from permitted building blocks and assigns weights. Counting blocks is only one part of defining and evaluating that sum.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean</code>, <a href=\"https://arxiv.org/html/hep-th/0505113\" target=\"_blank\" rel=\"noopener\">0505113</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "sources": [
+        "https://arxiv.org/html/hep-th/0505113"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "causal dynamical triangulations",
+      "CDT"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "https://arxiv.org/html/hep-th/0505113"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "096bdfc462895b03df1575772b573eee8a5dca888a9a5a0649e64f4bdc8c1713",
+        "lines_or_sections": "146–199; 237–277; 294–327",
+        "supports": "Uncoupled negative timelike label, simplified action, ring identity and opaque phase/reduction propositions."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/hep-th/0505113",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Introduction and diffusion discussion",
+        "supports": "CDT path-integral ensemble and numerical dimension analysis."
+      }
+    ],
+    "findings": [
+      "Added missing metric-incidence caveat and distinguished the proved polynomial identity from a Regge continuum limit.",
+      "Source review delegated to coordinator; local source hashes independently matched, proposed full entry inspected by batch owner. BD and CSG independently cross-checked against local declarations and original papers by both reviewers."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "trace",
+  "entry": {
+    "id": "trace",
+    "title": "trace",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The trace of a finite square matrix is the sum of its diagonal entries. Over a commutative field, $\\operatorname{tr}(AB)=\\operatorname{tr}(BA)$ whenever both products make sense, which gives invariance under change of basis.</p>\n<p class=\"entry-scope\">For a complex finite matrix, its trace also equals the sum of eigenvalues counted with algebraic multiplicity. Infinite-dimensional operators require additional conditions such as trace class for an ordinary finite trace; summing arbitrary diagonal entries is not automatically justified. This review records the finite-matrix definition and cyclic identity, not a general trace-class construction.</p>\n<!--P:trace--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Add the diagonal entries after choosing a basis. A different basis changes those entries but not their sum. That finite-dimensional invariance does not license an unqualified infinite sum.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/Trace.lean\" target=\"_blank\" rel=\"noopener\">Trace.lean</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/Charpoly/Eigs.lean\" target=\"_blank\" rel=\"noopener\">Eigs.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/Trace.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/Charpoly/Eigs.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "matrix trace",
+      "operator trace"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/Trace.lean",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/Charpoly/Eigs.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/Trace.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "8053b04dc1c67b3a7d14262acc43b574e521940085e031726947f3c2241b7a73",
+        "lines_or_sections": "36–52; 150–162",
+        "supports": "Finite trace definition, diagonal case and trace_mul_comm."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/Charpoly/Eigs.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "1462327c88319a8a173ba85ab3f061e976fc01fd8646892e30387a715e127b01",
+        "lines_or_sections": "65–99",
+        "supports": "Trace equals characteristic-polynomial roots counted with multiplicity when it splits; algebraically closed specialization."
+      }
+    ],
+    "findings": [
+      "Specified finite dimension, commutative scalars and eigenvalue multiplicity; removed unverified applications to entropy and Killing forms from this definition."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

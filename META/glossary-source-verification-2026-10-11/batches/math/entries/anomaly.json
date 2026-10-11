@@ -1,0 +1,56 @@
+{
+  "id": "anomaly",
+  "entry": {
+    "id": "anomaly",
+    "title": "anomaly cancellation",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">An anomaly is a failure of a classical symmetry relation in the quantized theory. An uncancelled anomaly in a required gauge symmetry obstructs a consistent gauge theory; anomalies of global symmetries can instead carry physical information.</p>\n<p class=\"entry-scope\">Cancellation conditions depend on the symmetry, representations and dimension; perturbative chiral coefficients alone are not a complete check of every global or mixed anomaly. PhysProof’s SU(5) check adds predefined coefficients −1 and N−4 at N=5. It verifies that arithmetic, not a derivation of the coefficients from representation traces. Its Spin(10) anomaly-freedom headline is an opaque proposition supplied by a named axiom.</p>\n<!--P:anomaly--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A symmetry needed to remove unphysical descriptions must survive the quantum calculation. Checking a supplied list of contributions sums to zero is one step; obtaining the right contributions and considering other obstructions are additional steps.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/GUT/AnomalyCancellation.lean</code>, <a href=\"https://arxiv.org/html/0802.0634\" target=\"_blank\" rel=\"noopener\">0802.0634</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "sources": [
+        "https://arxiv.org/html/0802.0634"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "gauge anomaly",
+      "gauge anomalies"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "https://arxiv.org/html/0802.0634"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a725c6d507ff04368876918209f4cfd0d03be986442376a6a3a349be9b879324",
+        "lines_or_sections": "170–250;334–371",
+        "supports": "Recorded coefficient arithmetic and axiom-held Spin10 claim."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/0802.0634",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Sections1,4.2 and7.1–7.3",
+        "supports": "Anomaly meaning, gauge consistency and representation-dependent cancellation."
+      }
+    ],
+    "findings": [
+      "Corrected claim that local arithmetic derived the anomaly coefficients and separated gauge from global-symmetry anomalies."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

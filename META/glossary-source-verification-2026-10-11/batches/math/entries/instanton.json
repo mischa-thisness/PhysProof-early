@@ -1,0 +1,58 @@
+{
+  "id": "instanton",
+  "entry": {
+    "id": "instanton",
+    "title": "instanton",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">An instanton is a finite-action solution of Euclidean field equations; in four-dimensional Yang–Mills theory the term commonly refers to self-dual or anti-self-dual gauge fields.</p>\n<p class=\"entry-scope\">An instanton moduli space consists of the relevant solutions modulo gauge transformations, with boundary or framing conventions specified. PhysProof’s GaugeQuotientSpace quotients all of its ConnectionForm data by gauge equivalence; it imposes no finite-action, Euclidean field-equation or self-duality condition. That quotient alone is therefore not an instanton moduli-space construction.</p>\n<!--P:instanton--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">First select configurations satisfying the instanton equations, then identify descriptions related by gauge transformations. Identifying every configuration before imposing the equations gives a larger space.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Geometry/FiberBundle/GaugeQuotient.lean</code>, <a href=\"https://arxiv.org/html/hep-th/0509216\" target=\"_blank\" rel=\"noopener\">0509216</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Geometry/FiberBundle/GaugeQuotient.lean",
+      "sources": [
+        "https://arxiv.org/html/hep-th/0509216"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "instanton",
+      "instantons"
+    ],
+    "source_references": [
+      "PhysProof/Geometry/FiberBundle/GaugeQuotient.lean",
+      "https://arxiv.org/html/hep-th/0509216"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Geometry/FiberBundle/GaugeQuotient.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "9557b7717f9c42213fcd5e65344692e0d6beb78fdff8e6e8ce1ac509086f3834",
+        "lines_or_sections": "113–137",
+        "supports": "Setoid and quotient of all connection forms, with no instanton-equation restriction."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/hep-th/0509216",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§1.1 equations1.1–1.7; terminology note at end of instanton discussion",
+        "supports": "Finite-action Euclidean solutions and the self-dual Yang–Mills specialization."
+      }
+    ],
+    "findings": [
+      "Confirmed the baseline solution-space versus all-connections distinction directly in the quotient definition.",
+      "Avoided conflating a formal gauge quotient with a smooth instanton moduli space.",
+      "Direct source review delegated to physics reviewer; batch owner inspected the full proposed definition, scope and analogy and independently matched all local source hashes. High-risk Moreva observer/fidelity, Haag–Kastler fields, modular-data scope, Hadamard growth, diagonal spectrum, Nelson premises and operator-closure statements cross-checked by batch owner across the delegated supplements."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

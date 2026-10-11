@@ -1,0 +1,65 @@
+{
+  "id": "dense-domain-set",
+  "entry": {
+    "id": "dense-domain-set",
+    "title": "dense subset",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A subset $D$ of a topological space is <strong>dense</strong> when its closure is the whole space. In a metric space, every point can then be approximated arbitrarily closely by points of $D$. A densely defined operator has such a dense domain.</p>\n<p class=\"entry-scope\">Two continuous maps into a Hausdorff space that agree on a dense subset agree everywhere. Continuity and the Hausdorff condition matter; completeness is not required for this uniqueness statement. Density alone says nothing about an unbounded operator being closed.</p>\n<!--P:dense-domain-set--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Dense test points reach arbitrarily close to every point. They do not have to contain every point, and agreement on them determines a continuous map only under the stated hypotheses.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Defs/Basic.lean\" target=\"_blank\" rel=\"noopener\">Basic.lean</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Separation/Hausdorff.lean\" target=\"_blank\" rel=\"noopener\">Hausdorff.lean</a>, <code>PhysProof/Analysis/UnboundedOperator/Basic.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Defs/Basic.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Separation/Hausdorff.lean",
+        "PhysProof/Analysis/UnboundedOperator/Basic.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "dense subset",
+      "dense subsets"
+    ],
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Defs/Basic.lean",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Separation/Hausdorff.lean",
+      "PhysProof/Analysis/UnboundedOperator/Basic.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Defs/Basic.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "db2c0b80e2976b2de31bd62b1aca210d591b2960361357c11ce3105d4a30bfc5",
+        "lines_or_sections": "138–144",
+        "supports": "Dense and DenseRange definitions."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Separation/Hausdorff.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "9716a39c2514e8e7817915735cd66b40f322b7e012a839e5da51b6ae1bcc748e",
+        "lines_or_sections": "500–510",
+        "supports": "Continuous.ext_on: equality on a dense subset for continuous maps to a T2 space."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "b524b76ca31ff3ac5473c73e5141a77571e6b301b1e6f42880fdff4481b9be87",
+        "lines_or_sections": "172–224",
+        "supports": "Dense-domain operator data and graph, closedness and closability definitions; the type also admits bounded operators."
+      }
+    ],
+    "findings": [
+      "Corrected the hypotheses of dense-set uniqueness and kept density distinct from closedness and completeness."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

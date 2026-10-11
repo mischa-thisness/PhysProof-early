@@ -1,0 +1,46 @@
+{
+  "id": "complex-numbers",
+  "entry": {
+    "id": "complex-numbers",
+    "title": "complex numbers",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A complex number is $z=a+bi$ with real $a,b$ and $i^2=-1$. Its conjugate is $a-bi$, and its squared modulus is $a^2+b^2$. Addition and multiplication extend real arithmetic to this two-dimensional real plane.</p>\n<p class=\"entry-scope\">Mathlib represents Complex using real and imaginary parts. Quantum amplitudes use this arithmetic, but a probability interpretation requires a normalized state and a specified measurement; the modulus of an arbitrary complex number need not be at most one.</p>\n<!--P:complex-numbers--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Multiplication by $i$ rotates the complex plane by a quarter turn. Length and phase are useful pictures for nonzero numbers; zero has no uniquely defined phase.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Data/Complex/Basic.lean\" target=\"_blank\" rel=\"noopener\">Basic.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Data/Complex/Basic.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "complex number",
+      "complex numbers"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Data/Complex/Basic.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Data/Complex/Basic.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "b26f6e653e122ea18e2dc1f790e46f6e3218b23bacd5d6b441324f11277c978b",
+        "lines_or_sections": "27–52; 456–488",
+        "supports": "Complex as two real components, conjugation and normSq."
+      }
+    ],
+    "findings": [
+      "Qualified the former unconditional identification of an arbitrary amplitude squared with a probability; identified the zero-phase limitation of the clock-hand analogy."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

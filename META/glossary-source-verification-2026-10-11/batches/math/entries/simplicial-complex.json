@@ -1,0 +1,57 @@
+{
+  "id": "simplicial-complex",
+  "entry": {
+    "id": "simplicial-complex",
+    "title": "Simplicial complex / triangulation",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>simplicial complex</strong> consists of simplices organized so that every face is included and intersections follow the face structure. Abstractly it is a family of finite vertex subsets closed under taking faces; its geometric realization glues the corresponding geometric simplices.</p>\n<p class=\"entry-scope\">A triangulation is a homeomorphism from the target space to such a realization. Smooth manifolds admit triangulations, but some topological manifolds do not. PhysProof’s inspected SimplicialMesh stores vertices, a simplex count and edge-length data; it does not yet store simplex incidence, so that record alone is not a full simplicial complex.</p>\n<!--P:simplicial-complex--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Vertices, edges and filled triangles fit together with all their faces accounted for. Merely knowing how many triangles exist and the distances between vertices does not specify which triangles are present.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://web.stanford.edu/~cm5/Gokova.pdf\" target=\"_blank\" rel=\"noopener\">Gokova.pdf</a>, <code>PhysProof/Foundations/Pregeometry/ReggeCalculus.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://web.stanford.edu/~cm5/Gokova.pdf",
+      "sources": [
+        "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "simplicial complex",
+      "simplicial complexes",
+      "triangulation"
+    ],
+    "source_references": [
+      "https://web.stanford.edu/~cm5/Gokova.pdf",
+      "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://web.stanford.edu/~cm5/Gokova.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§2.1–2.2, pp.2–3; Theorem1.1",
+        "supports": "Author’s definitions of simplicial triangulations and smooth/topological triangulation distinction."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c99f471617c444d1d6004a231a52507018aa5fdd086d85ea7e7932ebd6748f38",
+        "lines_or_sections": "117–154",
+        "supports": "SimplicialMesh fields and explicit source note that no simplex incidence is recorded."
+      }
+    ],
+    "findings": [
+      "Retained the smooth/topological distinction and exposed the project mesh record’s incidence limitation."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

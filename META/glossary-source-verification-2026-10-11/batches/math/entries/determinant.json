@@ -1,0 +1,56 @@
+{
+  "id": "determinant",
+  "entry": {
+    "id": "determinant",
+    "title": "determinant",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The determinant assigns a scalar to a finite square matrix by an alternating multilinear expression in its rows. It satisfies $\\det(AB)=\\det(A)\\det(B)$. Over a field, a matrix is invertible exactly when its determinant is nonzero.</p>\n<p class=\"entry-scope\">Over a commutative ring the correct general condition is that the determinant is a unit, not merely nonzero. The determinant of a complex matrix may be complex; a signed real-volume interpretation uses real coordinates and orientation conventions.</p>\n<!--P:determinant--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">For a real diagonal matrix, the determinant multiplies the factors applied along the coordinate directions. A zero factor collapses a direction and makes the matrix singular. This example does not turn a complex determinant into a signed real volume.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean\" target=\"_blank\" rel=\"noopener\">Basic.lean</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/NonsingularInverse.lean\" target=\"_blank\" rel=\"noopener\">NonsingularInverse.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/NonsingularInverse.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "determinant",
+      "determinants"
+    ],
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/NonsingularInverse.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "18fd46c88d720a62e6ffc03b220827109dd812caa3a7f51683bb36265aaa9bd8",
+        "lines_or_sections": "48–76; det_mul",
+        "supports": "Alternating determinant, Leibniz formula, diagonal product and multiplicativity."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/NonsingularInverse.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "0ea4aa9845e8e72bf948cfa433dec75e90ded79dc9c5450ba671bcee6074dab9",
+        "lines_or_sections": "120–132",
+        "supports": "Invertibility iff the determinant is a unit."
+      }
+    ],
+    "findings": [
+      "Added the ring-versus-field invertibility condition; retained the real/complex interpretation limit."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "causal-set",
+  "entry": {
+    "id": "causal-set",
+    "title": "causal set",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A causal set is a locally finite partially ordered set intended to model causal precedence; PhysProof additionally requires countability. Local finiteness means every order interval contains finitely many elements, not that the whole set is finite.</p>\n<p class=\"entry-scope\">PhysProof uses closed intervals including endpoints, so a link has interval cardinality2. Poisson sprinkling can induce an order from a given spacetime, but recovering a smooth Lorentzian geometry from an arbitrary causal set is not automatic. The project’s LorentzianManifold carrier is a simplified order/volume record; a faithful embedding in that carrier is not itself continuum reconstruction.</p>\n<!--P:causal-set--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Events are related by which can causally precede which. Counting intermediate events supplies discrete data; turning those counts into continuum distances requires additional assumptions.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/Pregeometry/CausalSet.lean</code>, <code>PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean</code>, <a href=\"https://arxiv.org/html/1903.11544\" target=\"_blank\" rel=\"noopener\">1903.11544</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "sources": [
+        "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+        "https://arxiv.org/html/1903.11544"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "causal set",
+      "causal sets",
+      "causet",
+      "causets"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "https://arxiv.org/html/1903.11544"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "799e2c8dc89bc8297e9186b1ab760ec8fcd4cfbc19f722c628e767935bbe6fb5",
+        "lines_or_sections": "124–191;220–239",
+        "supports": "Countable locally finite partial order, closed interval, link and counting volume."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a759ce8a68b5ef1ce1a8187b0c874205662ec83e641da3d6cf07035bb0575c7f",
+        "lines_or_sections": "112–195",
+        "supports": "Simplified target and order embedding."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/1903.11544",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Section3: continuum approximation and faithful embedding",
+        "supports": "Causal-set continuum interpretation and limits of reconstruction."
+      }
+    ],
+    "findings": [
+      "Replaced generic evidence with actual order definitions, countability and interval convention."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "quantum-field",
+  "entry": {
+    "id": "quantum-field",
+    "title": "Quantum field / field theory",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">In the Wightman approach, a <strong>quantum field</strong> is an operator-valued distribution: smearing a field with a test function yields an operator on a common dense invariant domain. A relativistic theory adds covariance, locality, vacuum and spectral conditions.</p>\n<p class=\"entry-scope\">Individual point values need not be operators. PhysProof’s WightmanTheory stores smeared field maps on its common domain and separately states covariance, bosonic locality and the spectral condition. Its fieldMap field does not itself require linearity or continuity in the test function; these distributional requirements need separate justification. Defining this interface does not construct an interacting theory or establish the four-dimensional Yang–Mills mass gap.</p>\n<!--P:quantum-field--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A field is probed over a smooth spacetime region rather than evaluated as a well-behaved operator at an exact point. The axioms specify how those probes fit together; a model must still realize them.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "quantum field",
+      "quantum field theory",
+      "QFT"
+    ],
+    "source_references": [
+      "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c439412e0c53997fcec5f39dd0fa50863d81975c718e32146a91b6728e6d4056",
+        "lines_or_sections": "461–484, 627–741",
+        "supports": "Common dense domain, smeared field maps, spectral condition and covariance interface."
+      }
+    ],
+    "findings": [
+      "Kept distributional and domain requirements, removed any identification of all interacting theories with free Fock space."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

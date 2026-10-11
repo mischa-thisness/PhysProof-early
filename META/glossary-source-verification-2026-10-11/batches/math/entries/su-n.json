@@ -1,0 +1,65 @@
+{
+  "id": "su-n",
+  "entry": {
+    "id": "su-n",
+    "title": "SU(N) — special unitary group",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">$SU(N)$ is the group of complex $N\\times N$ unitary matrices with determinant one. Its real Lie algebra consists of traceless skew-Hermitian matrices, with commutator bracket.</p>\n<p class=\"entry-scope\">PhysProof uses Mathlib’s matrix group and a concrete matrix carrier for the Lie algebra. The group alone does not choose particle representations or construct a quantum field theory; an embedding of another gauge group requires a specified map and injectivity proof.</p>\n<!--P:su-n--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Unitary transformations preserve the inner product; determinant one further restricts them. These are exact matrix conditions, not an assumption that every such group describes nature.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/UnitaryGroup.lean\" target=\"_blank\" rel=\"noopener\">UnitaryGroup.lean</a>, <code>PhysProof/Algebra/LieGroup/MatrixLieGroup.lean</code>, <code>PhysProof/Physics/GUT/GeorgiGlashow.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/UnitaryGroup.lean",
+      "sources": [
+        "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+        "PhysProof/Physics/GUT/GeorgiGlashow.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "SU(N)",
+      "special unitary group"
+    ],
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/UnitaryGroup.lean",
+      "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "PhysProof/Physics/GUT/GeorgiGlashow.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/UnitaryGroup.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "0136abe584007ffe1b9e9b0016b792ed92bc2de36fa710e87af9cb87d0808f93",
+        "lines_or_sections": "249–281",
+        "supports": "Matrix group membership and group structure."
+      },
+      {
+        "path_or_url": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "31abaac58c8d7e8d2776738d8f92c6e777a2a158827a7aa75eda56a3e4dfb2f4",
+        "lines_or_sections": "447–453",
+        "supports": "Concrete traceless skew-Hermitian carrier."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "6daf3b712bcfe0acd88a5454825264ff6b56ade846433ebfc0a1c2e06d432005",
+        "lines_or_sections": "488–492",
+        "supports": "A separately stated injectivity theorem for the chosen quotient embedding."
+      }
+    ],
+    "findings": [
+      "Confirmed standard definition and removed any automatic embedding or physical-realization inference."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "reviewer": "Codex physics reviewer /root/tooltip_runtime",
+  "date": "2026-10-11",
+  "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+  "entries": [
+    {
+      "id": "diagonal-operator",
+      "definition": "A multiplication operator multiplies functions or coordinates by a specified coefficient, on a domain where the product remains in the Hilbert space. For a real sequence $\\lambda_k$ on $\\ell^2$, the diagonal action is $(Dx)_k=\\lambda_k x_k$. Its maximal domain is $\\{x\\in\\ell^2:(\\lambda_kx_k)_k\\in\\ell^2\\}$.",
+      "limits": "PhysProof first defines this action on finite-support vectors and proves that its closure equals the self-adjoint maximal operator. Both have point spectrum $\\{\\lambda_k\\}$; the full spectrum theorem concerns the maximal operator and gives $\\overline{\\{\\lambda_k\\}}$. Outside that closure the inverse multiplies by $1/(\\lambda_k-z)$. An unbounded coefficient sequence does not define an operator on every vector of $\\ell^2$, and these discrete spectrum formulas do not describe every multiplication operator on a general measure space.",
+      "intuition": "Each coordinate has its own scale factor. A limit of scale factors can belong to the full spectrum without being an eigenvalue: positive factors approaching zero never give a zero coordinate eigenvalue, yet zero lies in their closure.",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "d93e3b814333fb9c4674c30508118f98dbb8ba60fafe5cbaefb3c08078ec2171",
+          "lines_or_sections": "187–215; 370–399",
+          "supports": "Finite-support domain, diagonal action and analytic-vector construction."
+        },
+        {
+          "path_or_url": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "14dce26d8f54502969bbbd1f0fbb930e0b60834864ecb132c5d9493c23d29b0d",
+          "lines_or_sections": "83–145; 349–379",
+          "supports": "Maximal square-summability domain, direct self-adjointness, and proper-domain example."
+        },
+        {
+          "path_or_url": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "a5f345f76098c20c156f9a0a0a8c65dc02a2c8183206d497b02e695877c9a4ca",
+          "lines_or_sections": "157–208; 324–369; 445–479; 594–688",
+          "supports": "Point spectrum, closure identity, explicit bounded resolvent, and full spectrum of the maximal realization."
+        }
+      ],
+      "findings": [
+        "Distinguished the finite-support core from its maximal self-adjoint closure and point spectrum from full spectrum.",
+        "Removed historical priority and axiom-free slogans; these receipts establish inspected theorem statements and proof bodies, not a new compiler run.",
+        "The shared multiplication-operator match term requires the broad definition; the sequence-specific spectral claims are explicitly restricted."
+      ]
+    },
+    {
+      "id": "resolvent",
+      "definition": "The resolvent of an operator $T$ at $z$ is the inverse $R(z)=(T-zI)^{-1}$ when $T-zI:D(T)\\to H$ is bijective and that inverse is bounded as a map $H\\to H$. These $z$ form the resolvent set; its complement is the spectrum. The resolvent varies analytically on its open domain.",
+      "limits": "Boundedness, surjectivity and the operator domain all matter: absence of an eigenvector alone does not put a point in the resolvent set. For a self-adjoint operator, the resolvent norm is the reciprocal of the distance to the spectrum; a general nonnormal operator can have a much larger norm. PhysProof explicitly requires an everywhere-defined continuous linear inverse with values in the operator domain and proves the resolvent identity and openness.",
+      "intuition": "The inverse solves an equation with a unique answer for every input. Its norm measures how much the answer can amplify the input, so uniqueness without a uniform bound is insufficient.",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "a6da6c2886cceab29c632eebd3db4f77509986a0baace69fa1a68d78d54b1f3a",
+          "lines_or_sections": "169–222; 249–254; 706–739; 858–977",
+          "supports": "Exact bounded-inverse definition, closed-bijection criterion, first identity and open resolvent set."
+        },
+        {
+          "path_or_url": "https://www-fourier.univ-grenoble-alpes.fr/~joye/spectral.pdf",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "§2 Definition 2.4 and Proposition 2.1; §4 Corollary 4.1",
+          "supports": "Bounded resolvent, analyticity and self-adjoint norm–distance formula."
+        }
+      ],
+      "findings": [
+        "Replaced the vague project-context pointer with the exact operator-domain and bounded-inverse definitions.",
+        "Preserved the distinction between generic resolvent behavior and the self-adjoint norm–distance equality. Analyticity is cited to the external mathematical source; the local statements inspected here are identity and openness."
+      ]
+    },
+    {
+      "id": "nelson-analytic-vector",
+      "definition": "An analytic vector for $T$ belongs to the domain of every power of $T$ and satisfies $\\sum_{n\\ge0}\\|T^n x\\|r^n/n!<\\infty$ for some $r>0$. Nelson’s analytic-vector theorem says that a densely defined symmetric operator on a complex Hilbert space is essentially self-adjoint if its analytic vectors are dense.",
+      "limits": "Each vector may have its own positive radius; finite differentiability or membership in every power domain alone does not supply the series bound. PhysProof encodes an orbit, domain membership, the iteration rule and summability explicitly. The declaration retaining the name nelson_analytic_vector_ess_self_adjoint_axiom is a theorem in the inspected revision, proved through the closure and deficiency-space route. This review inspected that proof and its premises; it does not certify a new kernel replay.",
+      "intuition": "Repeated application of the operator must grow slowly enough for a local power series to converge. A dense supply of such vectors, together with symmetry, rules out ambiguity in the self-adjoint closure.",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "b524b76ca31ff3ac5473c73e5141a77571e6b301b1e6f42880fdff4481b9be87",
+          "lines_or_sections": "169–183",
+          "supports": "The operator structure already carries a dense complex-linear domain."
+        },
+        {
+          "path_or_url": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "d53541f2e51df5b11914532012ccd37d9ea2184dcfc3e1b17f641541dbee6aed",
+          "lines_or_sections": "185–240; 7545–7641",
+          "supports": "Analytic orbit and density definitions; actual closure/deficiency assembly and final theorem declaration."
+        },
+        {
+          "path_or_url": "https://www-fourier.univ-grenoble-alpes.fr/~joye/spectral.pdf",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "§5 Definition 5.2 and Theorem 5.3, printed p.32",
+          "supports": "Analytic-vector series condition and Nelson’s essential-self-adjointness criterion."
+        }
+      ],
+      "findings": [
+        "Confirmed the exact series, positive radius, all-iterate domain condition and Hilbert-space density.",
+        "The actual theorem body supersedes older session narratives; the legacy _axiom suffix does not make this declaration an axiom.",
+        "Did not infer analytic-vector density for every named test-function space merely from a docstring example."
+      ]
+    },
+    {
+      "id": "operator-closure",
+      "definition": "An operator is closed when its graph is closed in $H\\times H$: if $x_n\\to x$ and $Tx_n\\to y$, with $x_n\\in D(T)$, then $x\\in D(T)$ and $Tx=y$. It is closable when the closure of its graph still defines a single-valued operator. That operator, $\\overline T$, is its smallest closed extension.",
+      "limits": "Closing the graph takes limits of both inputs and outputs, not just the input domain. Closedness alone does not imply self-adjointness. PhysProof’s closure constructor is total, but its graph identity, extension and minimality theorems require IsClosable; without that premise the constructor’s fallback action is not the mathematical graph closure. For a closable operator, the source proves that essential self-adjointness is equivalent to self-adjointness of its closure.",
+      "intuition": "Add all limits of consistent input–output pairs. If the same limiting input could acquire different outputs, there is no single-valued operator closure; the closability condition excludes that ambiguity.",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "b524b76ca31ff3ac5473c73e5141a77571e6b301b1e6f42880fdff4481b9be87",
+          "lines_or_sections": "169–226",
+          "supports": "Dense domain, graph, closedness and single-valued graph-closure criterion."
+        },
+        {
+          "path_or_url": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "0729e5185357dc12157dbea95919c9b7fd7534fd26c4fd617d7066addc797e2c",
+          "lines_or_sections": "184–244; 261–328",
+          "supports": "Total-constructor boundary; graph identity, extension, minimality and essential-self-adjointness equivalence under closability."
+        }
+      ],
+      "findings": [
+        "Made the closed-operator definition explicit because that phrase is an automatic match form for this entry.",
+        "Preserved the closability premise throughout and distinguished graph closure from domain closure and from self-adjointness.",
+        "The fallback is a total-definition convention already documented in the source, not a repaired Lean theorem or a claim that arbitrary multivalued relations are operator closures."
+      ]
+    }
+  ],
+  "scope": "Read-only review of four remaining math entries against exact local source and enumerated primary author notes. No Lean edits, new compiler replay or canonical glossary changes. Proposed rows for the math owner to incorporate."
+}

@@ -1,0 +1,59 @@
+{
+  "id": "planck-units",
+  "entry": {
+    "id": "planck-units",
+    "title": "Planck units / natural units",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Planck units use $\\hbar$, $c$ and $G$ to set characteristic scales, including $\\ell_P=\\sqrt{\\hbar G/c^3}$, $t_P=\\ell_P/c$ and $E_P=\\sqrt{\\hbar c^5/G}$. CODATA2022 gives approximately $1.616\\times10^{-35}$m, $5.391\\times10^{-44}$s and $1.221\\times10^{19}$GeV respectively.</p>\n<p class=\"entry-scope\">These scales do not establish minimum lengths, time steps or literal horizon pixels. Natural units can set ℏ=c=1 without setting G=1; Planck units add that convention. PhysProof’s constants already have value1 with retained dimension tags, and the unit classes record equalities for those chosen values rather than deriving measured SI numbers.</p>\n<!--P:planck-units--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Changing rulers can simplify equations without changing physics. Building a ruler from constants supplies a scale, not evidence that spacetime is tiled by that ruler.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/PhysicalConstants.lean</code>, <a href=\"https://physics.nist.gov/cuu/Constants/Table/allascii.txt\" target=\"_blank\" rel=\"noopener\">allascii.txt</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/PhysicalConstants.lean",
+      "sources": [
+        "https://physics.nist.gov/cuu/Constants/Table/allascii.txt"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Planck units",
+      "natural units",
+      "Planck length",
+      "Planck time",
+      "Planck energy"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Foundations/PhysicalConstants.lean",
+      "https://physics.nist.gov/cuu/Constants/Table/allascii.txt"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/PhysicalConstants.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e800b0acdba20c16836b9d75a43237e989de9fe2714f9eb32a57d9b074b2dbbd",
+        "lines_or_sections": "148–216",
+        "supports": "Typed value1 constants and natural/Planck-unit classes."
+      },
+      {
+        "path_or_url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "2022CODATA rows Newtonian constant, Planck length/mass energy/time",
+        "supports": "Approximate Planck scales and nonzero uncertainties inherited from G."
+      }
+    ],
+    "findings": [
+      "Removed minimum-grain/pixel implication and separated chosen units from empirical constant values."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

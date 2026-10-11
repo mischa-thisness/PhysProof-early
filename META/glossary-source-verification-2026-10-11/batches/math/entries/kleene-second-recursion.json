@@ -1,0 +1,57 @@
+{
+  "id": "kleene-second-recursion",
+  "entry": {
+    "id": "kleene-second-recursion",
+    "title": "Kleene's Second Recursion Theorem",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><strong>Kleene’s second recursion theorem</strong> supplies a program that behaves like a partial computable procedure given that program’s own code. In the related fixed-point formulation, every total computable transformation $F$ of program codes has a code $e$ with the same partial-function behavior as $F(e)$.</p>\n<p class=\"entry-scope\">The fixed point is behavioral, not literal code equality; a different transformation may require a different code. Mathlib proves these statements for its partial-recursive code model. PhysProof’s awareness instance instead uses a behaviorally constant stub interpreter, so its short proof does not establish the intended rich-interpreter bridge.</p>\n<!--P:kleene-second-recursion--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">For each computable code-editing rule there is a program whose behavior survives that particular edit. This does not supply one program immune to every possible edit.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Computability/PartrecCode.lean\" target=\"_blank\" rel=\"noopener\">PartrecCode.lean</a>, <code>PhysProof/Foundations/Awareness/FixedPoint.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Computability/PartrecCode.lean",
+      "sources": [
+        "PhysProof/Foundations/Awareness/FixedPoint.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Kleene's second recursion theorem",
+      "Kleene’s second recursion theorem",
+      "Kleene recursion theorem"
+    ],
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Computability/PartrecCode.lean",
+      "PhysProof/Foundations/Awareness/FixedPoint.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Computability/PartrecCode.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "543fdfc34bbc62e0d2bdff524be58e58abdd4ebded0ca25fac7edf791aadb2df",
+        "lines_or_sections": "1001–1027",
+        "supports": "Total computable code-transform fixed point and Partrec₂ second recursion theorem."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Awareness/FixedPoint.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "bcf7ec02ecbb98ef9313ea956576f4691f91d87459c61b5db770d177ce5df5f5",
+        "lines_or_sections": "99–169",
+        "supports": "ComputedByCode, behavioral equality predicate and actual stub proof by rfl."
+      }
+    ],
+    "findings": [
+      "Preserved quantifier order and computability; exposed the concrete instance’s constant-interpreter scope."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

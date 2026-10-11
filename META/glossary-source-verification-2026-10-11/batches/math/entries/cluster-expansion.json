@@ -1,0 +1,58 @@
+{
+  "id": "cluster-expansion",
+  "entry": {
+    "id": "cluster-expansion",
+    "title": "cluster expansion / KP criterion",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A cluster expansion expresses log partition functions and connected correlations through connected collections of interacting polymers. A Kotecký–Preiss bound is a sufficient small-activity criterion for convergence in an appropriate polymer model.</p>\n<p class=\"entry-scope\">In the inspected PhysProof module, pressure is the finite sum of absolute activities, not log Z; cluster_expansion_convergence proves a finite exponential-weight bound. The local incompatibility relation is irreflexive, unlike the usual hard-core convention that includes self-incompatibility in the KP sum. The decay result uses polymerDistance=1, and weakCoupling_massGap is a finite activity estimate. None of these statements alone proves spatial correlation decay or a Hamiltonian mass gap.</p>\n<!--P:cluster-expansion--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Connected clusters organize interaction corrections. Controlling a finite list of weights is useful, but it is a different result from showing an infinite expansion converges or correlations decay with distance.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean</code>, <a href=\"https://webspace.science.uu.nl/~ferna107/papers/ferpro07.pdf\" target=\"_blank\" rel=\"noopener\">ferpro07.pdf</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+      "sources": [
+        "https://webspace.science.uu.nl/~ferna107/papers/ferpro07.pdf"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "cluster expansion",
+      "KP criterion",
+      "Kotecký-Preiss criterion",
+      "Kotecky-Preiss criterion"
+    ],
+    "source_references": [
+      "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+      "https://webspace.science.uu.nl/~ferna107/papers/ferpro07.pdf"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "df4eceef81a0b26ed2b8a740b06e78901197fa3ca0a83af071762c3e053f1d61",
+        "lines_or_sections": "229–299;346–424;449–453;478–607",
+        "supports": "Actual polymer relation, finite pressure, convergence bound, constant distance and finite mass-gap-named estimate."
+      },
+      {
+        "path_or_url": "https://webspace.science.uu.nl/~ferna107/papers/ferpro07.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Section2 equations2.2,2.7,2.12–2.15",
+        "supports": "Standard hard-core relation, cluster expansion and KP criterion including self-incompatibility."
+      }
+    ],
+    "findings": [
+      "Corrected log-Z/convergence/mass-gap identification and documented a substantive incompatibility-convention mismatch."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

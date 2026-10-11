@@ -1,0 +1,57 @@
+{
+  "id": "manifold",
+  "entry": {
+    "id": "manifold",
+    "title": "Manifold",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Under the usual finite-dimensional convention, a <strong>topological manifold</strong> is a Hausdorff, second-countable space locally homeomorphic to Euclidean space of a fixed dimension. A <strong>smooth manifold</strong> additionally has compatible charts whose transition maps are smooth.</p>\n<p class=\"entry-scope\">A differentiable structure is additional data; a metric, orientation and connection are further structures. Mathlib’s ChartedSpace is more general than this convention and does not itself bundle all these hypotheses; its IsManifold predicate controls regularity of chart changes.</p>\n<!--P:manifold--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A curved surface can look like a flat coordinate patch nearby. Compatible overlaps connect those patches, while a metric separately tells you how to measure lengths.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/ChartedSpace.lean\" target=\"_blank\" rel=\"noopener\">ChartedSpace.lean</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/IsManifold/Basic.lean\" target=\"_blank\" rel=\"noopener\">Basic.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/ChartedSpace.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/IsManifold/Basic.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "topological manifold",
+      "smooth manifold",
+      "manifold"
+    ],
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/ChartedSpace.lean",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/IsManifold/Basic.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/ChartedSpace.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "7a8d61158e194af53877fc78dd8652d5e2cc1f5f8f9f91e45b09c1a5ddb13d4d",
+        "lines_or_sections": "128–146",
+        "supports": "ChartedSpace provides an atlas of local homeomorphisms covering the space."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/IsManifold/Basic.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "7099c3f6b06dc921e132425630c0ba3f29a8be0d8472b73984ad003f0bceb246",
+        "lines_or_sections": "28–45",
+        "supports": "ModelWithCorners, regularity groupoid and IsManifold meaning."
+      }
+    ],
+    "findings": [
+      "Specified the convention rather than incorrectly equating Mathlib’s broad ChartedSpace with the complete standard manifold definition."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

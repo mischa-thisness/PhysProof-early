@@ -1,0 +1,56 @@
+{
+  "id": "lcqft",
+  "entry": {
+    "id": "lcqft",
+    "title": "LCQFT",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Locally covariant quantum field theory assigns observable algebras to suitable globally hyperbolic spacetimes and injective algebra homomorphisms to suitable isometric embeddings, respecting identity and composition. Causality and time-slice properties impose further physical requirements.</p>\n<p class=\"entry-scope\">PhysProof’s inspected LocCovQFT is a functor to bare types and functions, with no algebra operations. Its base spacetime and embedding records use geometric placeholder axioms; the richer companion preserves a supplied symmetric interval function. The local Einstein-causality field is a reflexive equality, and IsCauchyMorphism does not encode an actual Cauchy surface. Thus this file supplies a structural interface, not the full standard LCQFT model or a construction of quantum gravity.</p>\n<!--P:lcqft--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The same local experiment should be described compatibly when embedded into different suitable backgrounds. A map between labels is the organizational skeleton; algebraic observables and geometric compatibility supply the physics.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/QFT/Axioms/LCQFT.lean</code>, <a href=\"https://arxiv.org/html/math-ph/0112041\" target=\"_blank\" rel=\"noopener\">0112041</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "sources": [
+        "https://arxiv.org/html/math-ph/0112041"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "LCQFT",
+      "locally covariant quantum field theory"
+    ],
+    "source_references": [
+      "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "https://arxiv.org/html/math-ph/0112041"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "15aa94cce29e93b0e7fd1b7e303c5a92c95f04c7f8b8699811db036c071c8c45",
+        "lines_or_sections": "151–212;241–257;306–436",
+        "supports": "Bare functor, placeholder geometry, interval companion and exact weakened physical fields."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/math-ph/0112041",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Section2.2 categories and Definition2.1",
+        "supports": "Standard spacetime/algebra morphisms, covariance, causality and time-slice requirements."
+      }
+    ],
+    "findings": [
+      "Exposed missing algebra and tautological causality instead of identifying the local record with the textbook theory."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

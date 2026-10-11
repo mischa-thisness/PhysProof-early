@@ -1,0 +1,65 @@
+{
+  "id": "szilard-engine",
+  "entry": {
+    "id": "szilard-engine",
+    "title": "Szilard engine",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A Szilard engine uses measurement and feedback to extract work from a thermal reservoir. In the ideal symmetric one-particle cycle, perfect knowledge of which half contains the particle permits reversible isothermal expansion yielding $k_BT\\ln2$.</p>\n<p class=\"entry-scope\">This is an ideal cycle and average-work statement, not a payoff for every individual bit-processing operation. PhysProof stores a rounded theoretical ceiling0.693 in W/kT units; dividing that stored value by0.693 yields1 by arithmetic. Its separate Landauer comparison concerns a stored experimental interval around0.99. Neither theorem derives the thermodynamic cycle or independently validates the cited data; the information-engine source flags unresolved experimental value defects.</p>\n<!--P:szilard-engine--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The measured side determines how to place the piston and extract work during expansion. Returning the controller and memory to their initial state belongs in the full thermodynamic accounting.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://arxiv.org/html/1402.5907\" target=\"_blank\" rel=\"noopener\">1402.5907</a>, <code>PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean</code>, <code>PhysProof/Validation/InformationEngineTest.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://arxiv.org/html/1402.5907",
+      "sources": [
+        "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
+        "PhysProof/Validation/InformationEngineTest.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Szilard engine",
+      "Szilard ceiling"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://arxiv.org/html/1402.5907",
+      "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
+      "PhysProof/Validation/InformationEngineTest.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://arxiv.org/html/1402.5907",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Introduction and Figure1 description",
+        "supports": "Ideal cycle, reversible information-to-work conversion and memory accounting."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "79a331077bf180a68cc8664dfaf6260255c24aeb29ab80df70fa46d8f16b2789",
+        "lines_or_sections": "181–239;253–264",
+        "supports": "Measurement bundle, encoded Landauer comparison and rounded ceiling normalization."
+      },
+      {
+        "path_or_url": "PhysProof/Validation/InformationEngineTest.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "2cb2770660e72386eae9fc7517c2560257e1a212f3bea0ba089c3bb4f267f1f7",
+        "lines_or_sections": "225–278",
+        "supports": "Rounded theoretical ceiling and explicitly flagged measurement value defects."
+      }
+    ],
+    "findings": [
+      "Corrected old claim both stored central values are1 and distinguished rounding arithmetic from ideal ln2 and physical derivation."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

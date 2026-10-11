@@ -1,0 +1,57 @@
+{
+  "id": "faithful-embedding",
+  "entry": {
+    "id": "faithful-embedding",
+    "title": "faithful embedding / Hauptvermutung",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A faithful embedding in causal-set theory relates discrete order to spacetime causality while matching element counts to spacetime volume statistically at a specified density and scale.</p>\n<p class=\"entry-scope\">PhysProof’s FaithfulEmbedding records only an injection and order equivalence. Its VolumeFaithfulEmbedding companion requires the volume of the embedded discrete interval image to equal its element count, not the volume of the whole spacetime Alexandrov interval. With a usual non-atomic spacetime volume, such a finite image has zero volume. LorentzianManifold here has no smooth metric or measure-additivity laws; its Hauptvermutung and Malament results are opaque placeholders.</p>\n<!--P:faithful-embedding--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Placing ordered dots in a landscape must account for both their order and their density. Matching order alone cannot establish the volume or uniquely recover the landscape.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean</code>, <a href=\"https://arxiv.org/html/1903.11544\" target=\"_blank\" rel=\"noopener\">1903.11544</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "sources": [
+        "https://arxiv.org/html/1903.11544"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "faithful embedding",
+      "Hauptvermutung"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "https://arxiv.org/html/1903.11544"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a759ce8a68b5ef1ce1a8187b0c874205662ec83e641da3d6cf07035bb0575c7f",
+        "lines_or_sections": "112–144;149–195;262–279",
+        "supports": "Abstract order/nonnegative-volume carrier; injection-only FaithfulEmbedding and exact interval-count companion."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/1903.11544",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§3, equations6–10",
+        "supports": "Poisson sprinkling, statistical embedding and spacetime approximation conditions."
+      }
+    ],
+    "findings": [
+      "Corrected outdated axiomatized-carrier language: LorentzianManifold is a structure. Added missing density distinction and existing richer companion.",
+      "Coordinator supplied direct source review; physics reviewer independently crosschecked these scope and locator refinements. Batch owner inspected the final text and local interval-image formula."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

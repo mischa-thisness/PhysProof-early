@@ -1,0 +1,60 @@
+{
+  "id": "injective-surjective",
+  "entry": {
+    "id": "injective-surjective",
+    "title": "injective / surjective / bijective",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A function is injective if $f(x)=f(y)$ implies $x=y$, surjective if every codomain value is attained, and bijective if it has both properties. A bijection has an inverse function.</p>\n<p class=\"entry-scope\">These are properties of the specified domain and codomain. A set-theoretic inverse need not preserve continuity, linear structure or norms without additional assumptions. Operator resolvents use a suitable bounded inverse, so bijectivity alone is not the whole analytic condition.</p>\n<!--P:injective-surjective--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Injectivity means no two keys lead to the same value; surjectivity means no target value is missed. Together they let the lookup be reversed uniquely, without by themselves saying how continuous that reversal is.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://leanprover-community.github.io/mathematics_in_lean/C04_Sets_and_Functions.html\" target=\"_blank\" rel=\"noopener\">C04_Sets_and_Functions.html</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Logic/Function/Defs.lean\" target=\"_blank\" rel=\"noopener\">Defs.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://leanprover-community.github.io/mathematics_in_lean/C04_Sets_and_Functions.html",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Logic/Function/Defs.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "injective",
+      "surjective",
+      "bijective",
+      "injectivity",
+      "surjectivity",
+      "bijectivity"
+    ],
+    "source_references": [
+      "https://leanprover-community.github.io/mathematics_in_lean/C04_Sets_and_Functions.html",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Logic/Function/Defs.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://leanprover-community.github.io/mathematics_in_lean/C04_Sets_and_Functions.html",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§4.1 sets; §4.2 images, range, inverses",
+        "supports": "Type-based functions, predicates as sets, image/range and inverse properties."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Logic/Function/Defs.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "a0bc946156ae978f0285594e38cdb282bf96513fd52eac7c947c359eb97e8ca0",
+        "lines_or_sections": "52–61",
+        "supports": "Bijective is the conjunction of Injective and Surjective."
+      }
+    ],
+    "findings": [
+      "Definition retained in substance; replaced an unrelated project-context source with direct function documentation."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

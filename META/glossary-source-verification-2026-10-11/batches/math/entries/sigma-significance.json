@@ -1,0 +1,67 @@
+{
+  "id": "sigma-significance",
+  "entry": {
+    "id": "sigma-significance",
+    "title": "Standard deviation / sigma ($\\sigma$) significance",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A standard deviation σ describes spread under a probability model. An nσ discrepancy divides a deviation by the relevant uncertainty; combined uncertainties must account for correlations and the statistical model.</p>\n<p class=\"entry-scope\">The interpretation of a tail probability or confidence level needs additional assumptions. PhysProof’s Measurement stores a nonnegative rational width without a distribution or calibration proof, and TestablePrediction.isConsistent asserts interval containment. Neither definition alone supplies a discovery significance or guarantees that the true value lies inside the interval.</p>\n<!--P:sigma-significance--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A quoted uncertainty is meaningful only with its interpretation. Showing one interval fits inside another is exact arithmetic about those intervals, not a calculation of how surprising the data are.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Validation/Measurement.lean</code>, <code>PhysProof/Validation/TestablePrediction.lean</code>, <a href=\"https://physics.nist.gov/cuu/Uncertainty/combination.html\" target=\"_blank\" rel=\"noopener\">combination.html</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Validation/Measurement.lean",
+      "sources": [
+        "PhysProof/Validation/TestablePrediction.lean",
+        "https://physics.nist.gov/cuu/Uncertainty/combination.html"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "standard deviation",
+      "sigma significance",
+      "n-sigma",
+      "1σ"
+    ],
+    "source_references": [
+      "PhysProof/Validation/Measurement.lean",
+      "PhysProof/Validation/TestablePrediction.lean",
+      "https://physics.nist.gov/cuu/Uncertainty/combination.html"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Validation/Measurement.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "1dedd62f6e61ad4499addf4637167154bbcd24cbb5b7b8d76fdaee1937940e75",
+        "lines_or_sections": "143–175",
+        "supports": "Measurement fields and interval with explicit no-confidence guarantee."
+      },
+      {
+        "path_or_url": "PhysProof/Validation/TestablePrediction.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577",
+        "lines_or_sections": "132–151",
+        "supports": "Consistency definition."
+      },
+      {
+        "path_or_url": "https://physics.nist.gov/cuu/Uncertainty/combination.html",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Equation6, covariance terms and Meaning of uncertainty",
+        "supports": "Combined standard uncertainty and conditions for Gaussian coverage."
+      }
+    ],
+    "findings": [
+      "Confirmed and expanded distinction between spread, statistical significance and the project interval predicate."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

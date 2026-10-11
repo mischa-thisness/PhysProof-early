@@ -1,0 +1,65 @@
+{
+  "id": "curvature-2form",
+  "entry": {
+    "id": "curvature-2form",
+    "title": "Curvature 2-form",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The <strong>curvature 2-form</strong> of a connection $\\omega$ is $F=d\\omega+\\tfrac12[\\omega,\\omega]$ using the graded Lie bracket; locally, for matrices, $F=dA+A\\wedge A$. It measures the failure of covariant derivatives to commute and satisfies the Bianchi identity.</p>\n<p class=\"entry-scope\">PhysProof’s bundle CurvatureForm currently omits dω and uses a bracket defined as zero, so it is identically zero. Its covariant derivative also returns zero and smoothness is provided through a named placeholder axiom. This does not invalidate the separately implemented coordinate YangMillsClassical theorem, whose genuine bracket and derivative hypotheses are explicit.</p>\n<!--P:curvature-2form--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Curvature describes infinitesimal loop-transport mismatch. A record whose curvature is defined to be zero cannot demonstrate that mismatch in a nonflat model.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://math.stanford.edu/~ralph/fiber.pdf\" target=\"_blank\" rel=\"noopener\">fiber.pdf</a>, <code>PhysProof/Geometry/FiberBundle/Curvature.lean</code>, <code>PhysProof/Physics/Classical/YangMillsClassical.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://math.stanford.edu/~ralph/fiber.pdf",
+      "sources": [
+        "PhysProof/Geometry/FiberBundle/Curvature.lean",
+        "PhysProof/Physics/Classical/YangMillsClassical.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "curvature 2-form",
+      "curvature two-form"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://math.stanford.edu/~ralph/fiber.pdf",
+      "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "PhysProof/Physics/Classical/YangMillsClassical.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://math.stanford.edu/~ralph/fiber.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§2.5, formula2.6 and Theorem1.30, pp.38–39",
+        "supports": "Curvature as commutator defect and Bianchi identity."
+      },
+      {
+        "path_or_url": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c4e157257a4fa1e0108621a7bded4ffeaa7ab5cc5b4ef89e8bc0bad3db203400",
+        "lines_or_sections": "272–292, 325–327, 369–382, 561–579",
+        "supports": "Smoothness placeholder, zero bracket, omitted exterior derivative and zero covariant derivative."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "14fad2cc4f24ebffe3a4eb3709769c15aa5f9695dafa066bd8a221561c0b6e80",
+        "lines_or_sections": "260–270, 715–736",
+        "supports": "Separate derivative-plus-bracket field strength and genuine coordinate Bianchi theorem."
+      }
+    ],
+    "findings": [
+      "Preserved mathematical definition while explicitly exposing identically-zero bundle implementation, without conflating it with genuine coordinate results."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

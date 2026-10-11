@@ -1,0 +1,73 @@
+{
+  "id": "spectral-theorem",
+  "entry": {
+    "id": "spectral-theorem",
+    "title": "spectral theorem",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The <strong>spectral theorem</strong> for a self-adjoint operator $T$ on a complex Hilbert space represents it by a unique projection-valued measure on the Borel subsets of the real line: $T=\\int\\lambda\\,dE(\\lambda)$. For unbounded $T$, its domain is determined by finiteness of the spectral second moment.</p>\n<p class=\"entry-scope\">This does not imply a discrete spectrum, a lower energy bound or a positive mass gap. The project’s Borel theorem uses the sign-sensitive predicate RepresentsBW; a weaker scalar predicate alone does not determine the representing measure uniquely.</p>\n<!--P:spectral-theorem--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Finite-dimensional diagonalization separates a matrix into energy directions. The spectral theorem generalizes this to measurable spectral bands without requiring an eigenvector basis.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "sources": [
+        "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+        "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+        "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "spectral theorem"
+    ],
+    "source_references": [
+      "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "56442933dbd662e6db326f29342f8fa04064b331d8a1df1427c89d6b7dd77bd2",
+        "lines_or_sections": "1792–1816",
+        "supports": "spectral_theoremB has unique BorelPVM with RepresentsBW for self-adjoint T on nontrivial H; source explains why weaker RepresentsB is insufficient."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c531d1d4eb46f06c3a3b6674a1cd88743dda0d4345132064c5a4a4c76cabd275",
+        "lines_or_sections": "201–237",
+        "supports": "Representation includes equality of domains and agreement of operator action, not just scalar spectral values."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "56442933dbd662e6db326f29342f8fa04064b331d8a1df1427c89d6b7dd77bd2",
+        "lines_or_sections": "319–324",
+        "supports": "RepresentsBW extends norm/domain representation with off-diagonal first-moment pairing."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "4cd4d47bf41e21d7061e9bc4d0220ab78f5b4458ec41962993d6e185958d30f7",
+        "lines_or_sections": "1462–1470",
+        "supports": "RepresentsB exact domain iff second-moment integrability and norm-squared identity."
+      }
+    ],
+    "findings": [
+      "Replaced a broad obsolete anchor with the actual Borel exists-unique theorem and retained explicit absence of mass-gap inference."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

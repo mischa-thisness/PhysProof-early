@@ -1,0 +1,58 @@
+{
+  "id": "eigenvalue-eigenvector",
+  "entry": {
+    "id": "eigenvalue-eigenvector",
+    "title": "eigenvalue / eigenvector",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">For a linear operator $T$, an eigenvector is a nonzero vector $v$ satisfying $Tv=\\lambda v$; the scalar $\\lambda$ is its eigenvalue. For an operator with a restricted domain, $v$ must belong to that domain.</p>\n<p class=\"entry-scope\">Eigenvalues describe point spectrum. Infinite-dimensional spectra can also contain values with no eigenvectors, so a list of eigenvalues does not generally describe all spectral behavior. In quantum theory, connecting the operator to an observable requires the measurement model and the relevant self-adjoint realization.</p>\n<!--P:eigenvalue-eigenvector--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">An eigenvector spans a direction preserved by the operator up to scalar multiplication. The scalar can be negative, zero or complex; the picture need not mean stretching forward along a real arrow.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Eigenspace/Basic.lean\" target=\"_blank\" rel=\"noopener\">Basic.lean</a>, <code>PhysProof/Analysis/UnboundedOperator/DiagonalEigenstatesOnHilbertBasis.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Eigenspace/Basic.lean",
+      "sources": [
+        "PhysProof/Analysis/UnboundedOperator/DiagonalEigenstatesOnHilbertBasis.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "eigenvalue",
+      "eigenvalues",
+      "eigenvector",
+      "eigenvectors"
+    ],
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Eigenspace/Basic.lean",
+      "PhysProof/Analysis/UnboundedOperator/DiagonalEigenstatesOnHilbertBasis.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Eigenspace/Basic.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "19bf293b4eba37891eeae77bcd3933ac92f9fcf97cbbfeadbc724c4855f0094c",
+        "lines_or_sections": "400–451",
+        "supports": "Eigenspace, nonzero eigenvector condition and eigenvalue definition."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/DiagonalEigenstatesOnHilbertBasis.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "d5515788eae63fb7e1abf925a08587720b9ea5ac81cd53c88f52588ce3e850b2",
+        "lines_or_sections": "mulLp_hasEigenvalue and point-spectrum discussion",
+        "supports": "The project distinguishes symbol-range eigenvalues from closure-of-range spectrum."
+      }
+    ],
+    "findings": [
+      "Made the nonzero/domain requirements explicit and corrected the direction analogy for zero and complex eigenvalues; kept point spectrum separate from the full spectrum."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}
