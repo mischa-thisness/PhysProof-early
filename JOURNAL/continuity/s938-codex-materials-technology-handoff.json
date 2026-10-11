@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "author": "Codex",
+  "session_id": "938",
+  "investigation_id": "materials-technology-resume",
+  "id": "s938-codex-materials-technology-handoff",
+  "kind": "followup",
+  "subject": {
+    "kind": "investigation",
+    "id": "materials-technology-paper"
+  },
+  "status": "verified",
+  "summary": "Reverified the already published page under the new seat rules: source hashes and locators match, downloads match and live interactions pass. The reset test now asserts its result and the omitted publication-status entry is repaired on codex/materials-technology-resume. Unfinished: integrator merge and normal publication of documentation plus the prepared heartbeat. No application-page deployment is pending, and this seat did not publish.",
+  "evidence": [
+    {
+      "label": "Handoff and scope",
+      "path": "META/materials-technology-resume-2026-10-11/README.md"
+    },
+    {
+      "label": "Live downloads and Papers navigation",
+      "path": "META/materials-technology-resume-2026-10-11/gallery-downloads.json"
+    },
+    {
+      "label": "Popup dismissal and mobile reset",
+      "path": "META/materials-technology-resume-2026-10-11/popup-dismissal.json"
+    }
+  ],
+  "recorded_at": "2026-10-11T19:46:51.307807Z"
+}

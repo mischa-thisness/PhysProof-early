@@ -29,8 +29,9 @@ of arXiv version-state.
 
 Established session 469; table last refreshed session 707 (2026-07-05); the
 `extractable-fraction` row was added at session 902, the `p-vs-np` row at
-session 904, the `learning-curve` row at session 917 and the `math-2-0` row on
-2026-10-11, each without re-auditing the earlier rows:
+session 904, the `learning-curve` row at session 917 and the `math-2-0` and
+`materials-technology` rows on 2026-10-11, each without re-auditing the earlier
+rows:
 
 | Paper | Version | arXiv status | Last revision |
 |-------|---------|--------------|----------------|
@@ -49,6 +50,7 @@ session 904, the `learning-curve` row at session 917 and the `math-2-0` row on
 | math-2-0 | V1.0 | HTML-only (no LaTeX source); not yet deposited; LIVE at /math-2-0 | 2026-10-11 (first publication, after three review rounds) |
 | heritable-whole | V1.0 research synthesis | not deposited; dashboard publication prepared at /heritable-whole; verify against the publication receipt | 2026-10-09 (first manuscript; conditional models and proposed experiments, no new Lean theorem) |
 | compassionate-intelligence | research manuscript with separately verified Lean supplement | not deposited; LIVE at /compassionate-intelligence; exact public artifacts verified in META/compassionate-intelligence-publication | 2026-10-09 manuscript; no new experiments or proof of artificial subjective experience |
+| materials-technology | interactive applications guide with Markdown edition and source claim audit | dashboard publication verified at [/materials-technology](https://physproof.thisness.us/materials-technology); receipts in [META/materials-technology-2026-10-10/publication](../META/materials-technology-2026-10-10/publication/README.md) | 2026-10-10 first publication; six existing results, conditional bounds and proposed experiments; no new Lean theorem or confirmed physical discovery |
 
 The arXiv deposits (EW-14, EW-15) are blocked on `requires_mischa_approval=true`
 per AUTONOMY.md. This plan documents what happens *after* those

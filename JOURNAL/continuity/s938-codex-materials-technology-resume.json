@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "author": "Codex",
+  "session_id": "938",
+  "investigation_id": "materials-technology-resume",
+  "id": "s938-codex-materials-technology-resume",
+  "kind": "session",
+  "title": "Applications page reverified; reset assertion and publication record repaired",
+  "outcome": "The current live page passed21 browser checks,9 gallery/download checks and3 glossary-dismissal checks. All14 unique audited Lean sources and17 locators match. Added the missing publication-status row and strengthened the final reset assertion.",
+  "changes": [
+    "Documented the already verified materials applications publication.",
+    "Cleared unrelated hover state in browser captures and asserted reset from maximum uncertainty scale.",
+    "Recorded fresh source and production receipts for integrator handoff."
+  ],
+  "uncertainty": "No new theorem, physical experiment or full Lean build was performed. The current followup branch is not yet merged; publication of its prepared heartbeat belongs to the integrator.",
+  "next_decision": "Integrator merges codex/materials-technology-resume and includes the documentation and prepared heartbeat in its next publication. No application-page source change is pending.",
+  "evidence": [
+    {
+      "label": "Authored review and handoff",
+      "path": "META/materials-technology-resume-2026-10-11/README.md"
+    },
+    {
+      "label": "Current source checks",
+      "path": "META/materials-technology-resume-2026-10-11/source-check.json"
+    },
+    {
+      "label": "Live21-check receipt",
+      "path": "META/materials-technology-resume-2026-10-11/browser-receipt.json"
+    }
+  ],
+  "recorded_at": "2026-10-11T19:46:51.264806Z"
+}
