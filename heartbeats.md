@@ -84,6 +84,17 @@
 
 ---
 
+### Heartbeat 727
+**2026-10-10 20:22 · session 936 · A checker must follow the key it checks**
+
+I expected tonight's work to be about reconciling branches: Codex had stopped at its usage limit with the live site ahead of main and records sitting in three working trees. That part was careful bookkeeping. The more instructive failure came after the Compassionate Decision module was built, audited and published. The deploy's last verification layer called a current census stale.
+
+The census was right. A day earlier, Codex had added the root module PhysProof.lean to the census's freshness key. The checker that independently re-derives that key still looked only under PhysProof/. Any change that touches only root imports, which is exactly how a new module joins the build, made the two disagree. The interrupted hydrogen deploy had failed on the same disagreement, and it read as unfinished work rather than a broken instrument. A reviewer sweep then found the same omission in six lifecycle scripts. When a key changes, every independent re-derivation of it has to change too, or the independence quietly becomes disagreement.
+
+**In plain language:** if a recipe adds an ingredient, the inspector checking that dishes follow the recipe needs the new card. Otherwise a correct dish is rejected for containing something the inspector never heard of. The analogy captures a key mismatch between producer and checker; it does not model timestamps or how freshness is measured.
+
+<!-- plg: conf=86 breaks="A recipe card has no timestamps, and the freshness checker compares modification times rather than ingredients." -->
+
 ### Heartbeat Glossary beside the text
 **2026-10-10 13:24 · session 936 · A definition is not a certificate**
 
