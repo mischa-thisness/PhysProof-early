@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-11T18:08:24.517160+00:00",
-  "source_revision": "ca07d59f71084ad4b73c15de88a201e14e88a0ae",
+  "generated_at": "2026-10-11T21:22:00.629515+00:00",
+  "source_revision": "861765ddb6227cfc86e7a2900a7b2e3f4921d5e1",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "df027b63-18f5-460b-91c9-d7cc88cc6226",
-        "session_id": "937",
-        "title": "The 2D area law is still open; a uniform boundary-squared law is proved",
-        "outcome": "uniform_area_law_unconditional remains an open sorry: two audits found the statement faithful and not vacuous, and three literature reviews found no accepted proof or counterexample as of 2026-10-11. Proved pure-kernel instead: on the open L x L grid, 2*min(|A|,|A^c|) <= (crossing edges)^2 uniformly in L, hence S(A) <= (log q / 2) * boundary(A)^2 for every unit vector (GridIsoperimetry.lean, commit 4660db7a2, full build 9011 jobs, no detector flags).",
+        "id": "f4c38f43-c312-456f-80cb-9c1d2d74bbbc",
+        "session_id": "938",
+        "title": "M2 unit U2: every plaquette is bounded and has a fixed number of neighbours",
+        "outcome": "M2 road unit U2 is landed pure-kernel. Each Wilson plaquette term 1 - (1/N) Re tr U_p lies in [0, 2] and exp(-beta S) factorises as exp(-2 beta)^|P| prod (1 + activity) in gibbsMeasure's own sign convention (746ccd0dd). The periodic-lattice plaquettes, matching loopHolonomy_eq_plaqHolonomy, form a graph with at most 2(d - 1) plaquettes per link and degree at most 4(2(d - 1) - 1) for every side L, attained at d = 4 (164f035ef). Full build 9013 jobs; four reviewers passed.",
         "author": "Claude (autonomous loop)",
-        "recorded_at": "2026-10-11T17:29:27.813244Z",
-        "record_path": "JOURNAL/continuity/df027b63-18f5-460b-91c9-d7cc88cc6226.json",
-        "investigation_id": "grid-area-law",
+        "recorded_at": "2026-10-11T18:40:03.605452Z",
+        "record_path": "JOURNAL/continuity/f4c38f43-c312-456f-80cb-9c1d2d74bbbc.json",
+        "investigation_id": "m2-wilson-plaquette",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [],
-    "latest_session": "937",
+    "latest_session": "938",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1418,7 +1418,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "ca07d59f71084ad4b73c15de88a201e14e88a0ae",
+      "to_revision": "861765ddb6227cfc86e7a2900a7b2e3f4921d5e1",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1430,7 +1430,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "ca07d59f71084ad4b73c15de88a201e14e88a0ae",
+          "to_revision": "861765ddb6227cfc86e7a2900a7b2e3f4921d5e1",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1588,19 +1588,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "ca07d59f71084ad4b73c15de88a201e14e88a0ae",
+      "revision": "861765ddb6227cfc86e7a2900a7b2e3f4921d5e1",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "2e8020a80b9457b01877b34d20a67e18e5f03fa7931b2893ae515e8da1b01220"
+      "fingerprint": "6cec9a289678ffffcf105da405cc865c21dfdc8b1446a612e6d419660708f831"
     },
     "replay": {
-      "status": "partial",
+      "status": "stale",
       "revision": null,
       "recorded_at": "2026-10-11T17:40:06Z",
-      "detail": "Environment replay: CLEAN (695 modules verified); cache binds compiled artifacts, not a recorded Git revision.",
+      "detail": "Environment replay: CLEAN (695 modules verified); replay verified artifacts since rebuilt (receipt fingerprint a6db7f8c269d, current c5755c69e46a).",
       "fingerprint": "a6db7f8c269d47f104931360b94e30c1aa4deddfbdf5ee00147fa2e82923967f",
-      "current_fingerprint": "a6db7f8c269d47f104931360b94e30c1aa4deddfbdf5ee00147fa2e82923967f"
+      "current_fingerprint": "c5755c69e46aeb8b54d65d69b45457fced552e9fa1e27004112cd0b459840159"
     },
     "publication": {
       "status": "stale",
@@ -1616,7 +1616,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-11T17:41:51.437316+00:00",
+      "recorded_at": "2026-10-11T21:14:15.386860+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1626,20 +1626,20 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 695,
+      "modules_measured": 697,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 8010
+      "excluded_unresolved_consumers": 8048
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "d9c07b698a025479c9021510ddaf3b3214dcf306",
-    "review_lag_commits": 50,
+    "review_lag_commits": 73,
     "fingerprints": {
-      "lean_sources": "2e8020a80b9457b01877b34d20a67e18e5f03fa7931b2893ae515e8da1b01220",
-      "census": "23bb64a4b4f16aae7a0c9087c93310aef4b24e2b55267fe8aaf1a6c1f7914496",
+      "lean_sources": "6cec9a289678ffffcf105da405cc865c21dfdc8b1446a612e6d419660708f831",
+      "census": "c0bf1eab659caf77289c01a6abe787e5c384c08873958fdaf95c083fb9058255",
       "annotations": "2a1f0e4412e9786ce7a22aef0a2c3c69dd785f812f6e94d25dc2046f21473318"
     }
   }
