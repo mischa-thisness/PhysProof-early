@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""The pre-commit secret scan must have rules.
+"""The pre-commit secret scan must have rules, and must not print what it finds.
 
 Until 2026-10-11 `.gitleaks.toml` held only an allowlist. Gitleaks then
 replaces its built-in rules with the file's rules, which were none, so
 `gitleaks protect --staged` passed everything, including the plaintext API key
 in the Codex app's untracked `.codex/config.toml`. These tests stage files in
-a throwaway repository with the shipped config and check what the hook's
-command does with them. Nothing here reads a real secret.
+a throwaway repository with the shipped config and run the scan the way
+.githooks/pre-commit does. Every secret here is generated on the spot; nothing
+reads a real one.
 """
 from pathlib import Path
+import re
 import secrets
 import shutil
 import string
@@ -18,12 +20,26 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 GITLEAKS = shutil.which("gitleaks")
+HOOK = (ROOT / ".githooks/pre-commit").read_text()
+# A workflow key of the shape that appears in META/ records. Assembled here
+# so this file's own literal does not trip the scan it tests.
+WORKFLOW_KEY = "m3_bayes" + "_mixture"
+
+
+def hook_scan_command():
+    """The gitleaks command line exactly as .githooks/pre-commit runs it."""
+    match = re.search(r"gitleaks protect[^\n;|&]*", HOOK)
+    assert match, ".githooks/pre-commit no longer runs gitleaks protect"
+    return match.group(0).strip()
 
 
 @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
 class GitleaksConfigTests(unittest.TestCase):
-    def protect(self, files, config=ROOT / ".gitleaks.toml"):
-        """Stage FILES (path -> text) in a new repo; return protect's exit code."""
+    def protect(self, files, config=ROOT / ".gitleaks.toml", output=False):
+        """Stage FILES (path -> text) in a new repo and run the hook's scan.
+
+        Returns the exit code, or (exit code, combined output) with output=True.
+        """
         with tempfile.TemporaryDirectory(prefix="physproof-gitleaks-") as tmp:
             repo = Path(tmp)
             subprocess.run(["git", "init", "-q", str(repo)], check=True)
@@ -33,9 +49,10 @@ class GitleaksConfigTests(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(text)
                 subprocess.run(["git", "-C", str(repo), "add", "-f", rel], check=True)
-            result = subprocess.run(
-                [GITLEAKS, "protect", "--staged", "--redact", "--no-banner"],
-                cwd=repo, capture_output=True, text=True, timeout=60)
+            result = subprocess.run(["bash", "-c", hook_scan_command() + " --no-banner"],
+                                    cwd=repo, capture_output=True, text=True, timeout=60)
+            if output:
+                return result.returncode, result.stdout + result.stderr
             return result.returncode
 
     def fake_token(self):
@@ -53,21 +70,44 @@ class GitleaksConfigTests(unittest.TestCase):
         self.assertEqual(self.protect({".codex/hooks.json": '{"hooks": {}}\n'}), 0)
 
     def test_research_records_still_commit(self):
-        """The false positives seen in 1,500 commits: hashes and key-like ids in META/."""
-        digest = secrets.token_hex(32)
-        receipt = (f'{{"evidence_key": "{digest}",\n'
-                   f' "journal-push-perkey-refactor-spec.md": "{digest}",\n'
-                   f' "key": "layer2-scope-review1",\n'
-                   f' "commit": "{"cd" * 20}"}}\n')
+        """The generic rule's false positives in 1,500 commits: hashes and ids in META/."""
+        sha256, sha1 = secrets.token_hex(32), secrets.token_hex(20)
+        receipt = (f'{{"evidence_key": "{sha256}",\n'
+                   f' "journal-push-perkey-refactor-spec.md": "{sha256}",\n'
+                   f' "scripts/session_helpers.py": "{sha1}",\n'
+                   f' "key": "{WORKFLOW_KEY}"}}\n')
         self.assertEqual(self.protect({"META/run/receipt.json": receipt}), 0)
-        self.assertEqual(self.protect({".validation-axiom-evidence.json": receipt}), 0)
+        self.assertEqual(self.protect({".validation-axiom-evidence.json":
+                                       f'{{"evidence_key": "{sha256}"}}\n'}), 0)
+        self.assertEqual(self.protect({"META/run/NOTES.md":
+                                       "measured by the library's own API:\n"
+                                       "  `chain2_causalVolume : causalVolume 0 1 = 2`\n"}), 0)
 
-    def test_generic_rule_still_applies_outside_research_records(self):
-        digest = secrets.token_hex(32)
-        self.assertEqual(self.protect({"config/settings.toml": f'api_key = "{digest}"\n'}), 1)
+    def test_hex_shaped_secrets_are_refused(self):
+        """The dashboard sync key is 64 hex (openssl rand -hex 32), in META/ too."""
+        key = secrets.token_hex(32)
+        cases = {
+            "config/settings.toml": f'api_key = "{key}"\n',
+            "scripts/sync.sh": f"export PHYSPROOF_SYNC_KEY={key}\n",
+            "scripts/curl.sh": f"curl -H 'X-Sync-Key: {key}' https://example.invalid\n",
+            "META/run/source-commit.log": f"PHYSPROOF_SYNC_KEY={key}\n",
+            "META/run/receipt.min.json":
+                f'{{"evidence_key": "{secrets.token_hex(32)}", "sync_key": "{key}"}}\n',
+        }
+        for rel, text in cases.items():
+            with self.subTest(path=rel):
+                self.assertEqual(self.protect({rel: text}), 1)
 
     def test_format_specific_rules_still_scan_research_records(self):
         self.assertEqual(self.protect({"META/run/transcript.md": f'token = "{self.fake_token()}"\n'}), 1)
+
+    def test_hook_does_not_print_the_secret(self):
+        """A refused commit's output is often saved (META/*/source-commit.log)."""
+        token = self.fake_token()
+        rc, out = self.protect({"notes.toml": f'token = "{token}"\n'}, output=True)
+        self.assertEqual(rc, 1)
+        self.assertNotIn(token, out)
+        self.assertNotIn(token[4:], out)
 
     def test_allowlist_only_config_was_blind(self):
         """Control: the pre-2026-10-11 config (allowlist only) passed a token."""

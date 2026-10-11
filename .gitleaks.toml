@@ -22,16 +22,34 @@
     '''1bdcf9e4c8474019a89b508e0f635c6d''',
   ]
 
+# The two allowlists below clear the heuristic generic-api-key rule's false
+# positives in generated research records, and nothing else: every finding
+# in the last 1,500 commits was one of these two shapes. Format-specific rules
+# (GitHub, Anthropic, OpenAI, Cloudflare, AWS, private keys) are unaffected,
+# and a hex-shaped secret such as the dashboard sync key is still refused,
+# in META/ too, unless it sits under a content-hash key.
 [[allowlists]]
-  description = "Generated research records"
-  # META/ receipts, workflow results and notes name things by content hash
-  # ("evidence_key": <sha256>) and by key-like identifiers ("key":
-  # "layer2-..."), which the heuristic generic-api-key rule reads as secrets:
-  # every finding in the last 1,500 commits was one of these. Only that one
-  # heuristic is skipped here; the format-specific rules (GitHub, Anthropic,
-  # OpenAI, Cloudflare, AWS, private keys, ...) still scan these paths.
+  description = "Content hashes in receipts and evidence records"
+  # "evidence_key": "<sha1|sha256>" and "<file>.<ext>": "<sha1|sha256>"
   targetRules = ["generic-api-key"]
+  condition = "AND"
+  regexTarget = "match"
   paths = [
-    '''(^|/)META/''',
-    '''(^|/)\.validation-axiom-evidence\.json$''',
+    '''^(META/.+|\.validation-axiom-evidence\.json)$''',
+  ]
+  regexes = [
+    '''^(?:evidence_key|[\w.+-]*\.[A-Za-z0-9]{1,5})"\s*:\s*"[0-9a-f]{40}(?:[0-9a-f]{24})?"''',
+  ]
+
+[[allowlists]]
+  description = "Snake-case identifiers in research records"
+  # Workflow keys such as "m3_bayes_mixture" and Lean names such as
+  # chain2_causalVolume.
+  targetRules = ["generic-api-key"]
+  condition = "AND"
+  paths = [
+    '''^META/.+$''',
+  ]
+  regexes = [
+    '''^[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+$''',
   ]
