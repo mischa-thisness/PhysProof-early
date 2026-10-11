@@ -1,0 +1,179 @@
+{
+  "base": "861765ddb6227cfc86e7a2900a7b2e3f4921d5e1",
+  "scope": "C1 registry dispositions and coordination regression suites; disposable Git fixtures, no live integrator command.",
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex-C1-verifier",
+    "PHYSPROOF_INVESTIGATION_ID": "codex-coordination-c1-dispositions-2026-10-11",
+    "LAKE_NO_EMIT": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "unset_environment": [
+    "PHYSPROOF_SESSION_ID",
+    "PHYSPROOF_COORDINATION_ROLE"
+  ],
+  "source_sha256": {
+    "scripts/coordination.py": "dc88332ebd9088a1dc260754222fa3a0fa87cf01ee7617b4307f5aa7936a5beb",
+    "tests/test-coordination-dispositions.py": "da211f920285728cdb65abc2c41284ca1879fd708506ad9f239f3eb37ac04bfd",
+    "docs/COORDINATION.md": "b99903d48b16d3652d370b9093e364bf004e379abfdd1a3c60f2e9d0ebda76aa"
+  },
+  "sources_unchanged": true,
+  "python_ast_check": "passed",
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "tests/test-gitleaks-config.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c1-dispositions/PhysProof",
+      "started_at": "2026-10-11T21:30:27.801284+00:00",
+      "finished_at": "2026-10-11T21:30:28.881020+00:00",
+      "exit_code": 0,
+      "tests": 8,
+      "log": "test-gitleaks-config.log",
+      "log_sha256": "b64f8c4191e52bdfdf9f98f612494ce71400ca106b48167da93d8077e083e300"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-deploy-ordering-guard.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c1-dispositions/PhysProof",
+      "started_at": "2026-10-11T21:30:28.881090+00:00",
+      "finished_at": "2026-10-11T21:30:30.235880+00:00",
+      "exit_code": 0,
+      "tests": 13,
+      "log": "test-deploy-ordering-guard.log",
+      "log_sha256": "525ba862565b65afabc1ec5da6a31cc1adacc1f5d4f7070bba17cf0fed374675"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-prune-worktrees-safety.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c1-dispositions/PhysProof",
+      "started_at": "2026-10-11T21:30:30.235945+00:00",
+      "finished_at": "2026-10-11T21:30:30.888052+00:00",
+      "exit_code": 0,
+      "tests": 4,
+      "log": "test-prune-worktrees-safety.log",
+      "log_sha256": "ec46294b9f648607ffc55e98a1fdfd262277802bb83dbf9c37a6bbc6ca8ed880"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-seats.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c1-dispositions/PhysProof",
+      "started_at": "2026-10-11T21:30:30.888153+00:00",
+      "finished_at": "2026-10-11T21:31:05.566627+00:00",
+      "exit_code": 0,
+      "tests": 4,
+      "log": "test-seats.log",
+      "log_sha256": "882c24061aa7e9272b434ea87f8a75572c4170ba59d71d65edbe4911637d78d0"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-end-session-commit-refusal.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c1-dispositions/PhysProof",
+      "started_at": "2026-10-11T21:31:05.566738+00:00",
+      "finished_at": "2026-10-11T21:31:05.648671+00:00",
+      "exit_code": 0,
+      "tests": 4,
+      "log": "test-end-session-commit-refusal.log",
+      "log_sha256": "5ad2abcaedb00a8827a6be07e1ec471e87b6466022e7e3fa2441e54b7005861b"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-coordination.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c1-dispositions/PhysProof",
+      "started_at": "2026-10-11T21:31:05.648725+00:00",
+      "finished_at": "2026-10-11T21:31:06.750485+00:00",
+      "exit_code": 0,
+      "tests": 18,
+      "log": "test-coordination.log",
+      "log_sha256": "b4a9dda9d9847a6eb7f1d5f8dbdf22691278ffbee49b78027f138952e7d785ed"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-coordination-cleanup.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c1-dispositions/PhysProof",
+      "started_at": "2026-10-11T21:31:06.750557+00:00",
+      "finished_at": "2026-10-11T21:31:06.927922+00:00",
+      "exit_code": 0,
+      "tests": 1,
+      "log": "test-coordination-cleanup.log",
+      "log_sha256": "b35d0257c77cde39aa45186be6c539ae591d3b802fffdb0f76ffa34aedca3867"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-lake-build-concurrency.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c1-dispositions/PhysProof",
+      "started_at": "2026-10-11T21:31:06.927987+00:00",
+      "finished_at": "2026-10-11T21:31:07.456581+00:00",
+      "exit_code": 0,
+      "tests": 5,
+      "log": "test-lake-build-concurrency.log",
+      "log_sha256": "9787cc2f90c97e4dea7b28dbc8e744b7975c22055ff6abd68ea53ce0835034d3"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-proof-claims-concurrency.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c1-dispositions/PhysProof",
+      "started_at": "2026-10-11T21:31:07.456634+00:00",
+      "finished_at": "2026-10-11T21:31:08.169549+00:00",
+      "exit_code": 0,
+      "tests": 5,
+      "log": "test-proof-claims-concurrency.log",
+      "log_sha256": "5254010fd8f689e39231024a31c5cecd04c8927640cebc64e743c4bb35a0fc46"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-worker-harness-boundaries.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c1-dispositions/PhysProof",
+      "started_at": "2026-10-11T21:31:08.169594+00:00",
+      "finished_at": "2026-10-11T21:31:08.330973+00:00",
+      "exit_code": 0,
+      "tests": 6,
+      "log": "test-worker-harness-boundaries.log",
+      "log_sha256": "e43008330e9c05e46979a2d17bc6487a568ab6a038092a1ad7f8b40f3b2735a7"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-coordination-dispositions.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c1-dispositions/PhysProof",
+      "started_at": "2026-10-11T21:31:08.331030+00:00",
+      "finished_at": "2026-10-11T21:31:09.465783+00:00",
+      "exit_code": 0,
+      "tests": 19,
+      "log": "test-coordination-dispositions.log",
+      "log_sha256": "832a578af900b59dbddafea48bdec37d718a13de301126e84b9227daa8180aa7"
+    }
+  ],
+  "total_tests": 87,
+  "all_passed": true
+}

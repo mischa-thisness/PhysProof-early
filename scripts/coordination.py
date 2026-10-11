@@ -89,6 +89,35 @@ def unique_object(pairs):
     return result
 
 
+def object_id(value):
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", value)
+
+
+def validate_disposition(event):
+    """Validate the optional audit extension while retaining schema-1 readers."""
+    if (event.get("action") != "release" or
+            event.get("disposition") not in ("integrated", "recovered") or
+            event.get("previous_state") not in ("active", "submitted") or
+            not all(isinstance(event.get(k), str) and event[k].strip() for k in
+                    ("actor", "actor_worktree", "actor_branch", "authorization")) or
+            not Path(event["actor_worktree"]).is_absolute()):
+        raise CoordinationError("Invalid disposition audit; preserve it and investigate")
+    if event["disposition"] == "integrated":
+        if (event["previous_state"] != "submitted" or
+                not all(object_id(event.get(k)) for k in ("head", "tree", "origin_main"))):
+            raise CoordinationError("Invalid integration audit; preserve it and investigate")
+    else:
+        if (not isinstance(event.get("reason"), str) or not event["reason"].strip() or
+                not isinstance(event.get("evidence"), list) or not event["evidence"]):
+            raise CoordinationError("Invalid recovery audit; preserve it and investigate")
+        for receipt in event["evidence"]:
+            if (not isinstance(receipt, dict) or
+                    scope(receipt.get("path")) != receipt["path"] or
+                    not isinstance(receipt.get("sha256"), str) or
+                    not re.fullmatch(r"[0-9a-f]{64}", receipt["sha256"])):
+                raise CoordinationError("Invalid recovery evidence; preserve it and investigate")
+
+
 def validate(db):
     if (not isinstance(db, dict) or type(db.get("schema_version")) is not int or
             db["schema_version"] != 1 or not isinstance(db.get("tasks"), dict)):
@@ -124,6 +153,17 @@ def validate(db):
                     not all(isinstance(event.get(k), str) and event[k]
                             for k in ("at", "owner", "worktree"))):
                 raise CoordinationError("Invalid task history; preserve it and investigate")
+            if "disposition" in event:
+                validate_disposition(event)
+        if "disposition" in row:
+            if (row["state"] != "released" or
+                    row["disposition"] not in ("integrated", "recovered") or
+                    not row["history"] or
+                    row["history"][-1].get("disposition") != row["disposition"] or
+                    not isinstance(row.get("released_at"), str) or not row["released_at"]):
+                raise CoordinationError("Invalid terminal disposition; preserve it and investigate")
+        elif any("disposition" in event for event in row["history"]):
+            raise CoordinationError("Missing terminal disposition; preserve it and investigate")
         for evidence in row["evidence"]:
             if (not isinstance(evidence, dict) or
                     not isinstance(evidence.get("path"), str) or not evidence["path"] or
@@ -288,6 +328,69 @@ class Registry:
                 rows.append(row)
             return {"schema_version": 1, "shared_directory": str(self.directory), "tasks": rows}
 
+    def disposition(self, command, task, authorization, reason=None, evidence=()):
+        """End a claim by an explicitly declared integrator, without its token.
+
+        Role/actor/authorization are cooperative assertions, not an identity
+        service. The caller must be designated by the user and fetch origin
+        before integration; we record the exact local remote-tracking snapshot.
+        """
+        if command not in ("integrate", "recover"):
+            raise CoordinationError("Unknown integrator disposition")
+        actor = os.environ.get("PHYSPROOF_AGENT", "").strip()
+        if os.environ.get("PHYSPROOF_COORDINATION_ROLE") != "integrator" or not actor:
+            raise CoordinationError("Integrator disposition requires explicit "
+                                    "PHYSPROOF_COORDINATION_ROLE=integrator and PHYSPROOF_AGENT")
+        if not isinstance(authorization, str) or not authorization.strip():
+            raise CoordinationError("An explicit integrator authorization reference is required")
+        if command == "recover" and (not isinstance(reason, str) or not reason.strip() or not evidence):
+            raise CoordinationError("Recovery requires a reason and audit evidence")
+        with self.transaction() as db:
+            row = db["tasks"].get(task)
+            if not row:
+                raise CoordinationError("Unknown task")
+            if row["state"] == "released":
+                raise CoordinationError("Task has already been released")
+            kind = "integrated" if command == "integrate" else "recovered"
+            # Keep action=release so older worktrees can still validate/read the
+            # common registry. Additional fields retain the specific operation.
+            event = dict(at=timestamp(), action="release", disposition=kind,
+                         owner=row["owner"], worktree=row["worktree"],
+                         previous_state=row["state"], actor=actor,
+                         actor_worktree=str(self.root),
+                         actor_branch=git(self.root, "symbolic-ref", "--short", "HEAD"),
+                         authorization=authorization.strip())
+            if command == "integrate":
+                if row["state"] != "submitted":
+                    raise CoordinationError("Integration requires a submitted claim")
+                head = git(self.root, "rev-parse", "--verify", f"{row['head']}^{{commit}}")
+                tree = git(self.root, "rev-parse", "--verify", f"{head}^{{tree}}")
+                if head != row["head"] or tree != row["tree"]:
+                    raise CoordinationError("Submitted head/tree does not match its Git objects")
+                main = git(self.root, "rev-parse", "--verify", "refs/remotes/origin/main^{commit}")
+                try:
+                    git(self.root, "merge-base", "--is-ancestor", head, main)
+                except CoordinationError as exc:
+                    raise CoordinationError("Submitted head is not a verified ancestor of "
+                                            "refs/remotes/origin/main; fetch and review the landing") from exc
+                event.update(head=head, tree=tree, origin_main=main)
+            else:
+                receipts = []
+                for raw in evidence:
+                    relative = scope(raw)
+                    canonical_paths(self.root, [relative])
+                    path = self.root / relative
+                    if not path.is_file():
+                        raise CoordinationError("Recovery evidence must be an existing file in this worktree")
+                    receipts.append(dict(path=relative, sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
+                event.update(reason=reason.strip(), evidence=receipts)
+            # No owner path/branch access: that is exactly what may have been
+            # lost. No files, worktrees or refs are removed or rewritten.
+            row.update(state="released", disposition=kind, released_at=event["at"],
+                       token=str(uuid.uuid4()))
+            row["history"].append(event)
+            return {k: v for k, v in row.items() if k != "token"}
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -313,6 +416,13 @@ def main():
             p.add_argument("--worktree", required=True)
         if command == "submit":
             p.add_argument("--evidence", action="append", required=True)
+    for command in ("integrate", "recover"):
+        p = sub.add_parser(command)
+        p.add_argument("--task", required=True)
+        p.add_argument("--authorization", required=True)
+        if command == "recover":
+            p.add_argument("--reason", required=True)
+            p.add_argument("--evidence", action="append", required=True)
     args = parser.parse_args()
     try:
         registry = Registry(args.root)
@@ -321,6 +431,10 @@ def main():
         elif args.command == "claim":
             result = registry.claim(args.task, args.owner, args.scope, args.base, args.session,
                                     args.dependency, args.ttl)
+        elif args.command in ("integrate", "recover"):
+            result = registry.disposition(args.command, args.task, args.authorization,
+                                          reason=getattr(args, "reason", None),
+                                          evidence=getattr(args, "evidence", ()))
         else:
             result = registry.operation(args.command, args.task, args.token,
                                         ttl=getattr(args, "ttl", 1800), owner=getattr(args, "owner", None),

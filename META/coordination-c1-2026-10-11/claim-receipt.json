@@ -1,0 +1,35 @@
+{
+  "command": [
+    "python3",
+    "scripts/coordination.py",
+    "claim",
+    "--task",
+    "codex-coordination-c1-dispositions-2026-10-11",
+    "--owner",
+    "codex",
+    "--ttl",
+    "14400",
+    "--scope",
+    "scripts/coordination.py",
+    "--scope",
+    "tests/test-coordination-dispositions.py",
+    "--scope",
+    "docs/COORDINATION.md",
+    "--scope",
+    "META/coordination-c1-2026-10-11/"
+  ],
+  "exit_code": 0,
+  "result": {
+    "task": "codex-coordination-c1-dispositions-2026-10-11",
+    "owner": "codex",
+    "state": "active",
+    "branch": "codex/coordination-c1-dispositions",
+    "base": "861765ddb6227cfc86e7a2900a7b2e3f4921d5e1",
+    "scopes": [
+      "META/coordination-c1-2026-10-11",
+      "docs/COORDINATION.md",
+      "scripts/coordination.py",
+      "tests/test-coordination-dispositions.py"
+    ]
+  }
+}
