@@ -1,0 +1,52 @@
+{
+  "id": "shannon-entropy",
+  "entry": {
+    "id": "shannon-entropy",
+    "title": "Shannon entropy",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">For a finite probability distribution p, Shannon entropy is H(p)=−∑ᵢpᵢ log pᵢ, with 0 log0 interpreted as0. Natural logarithms give nats; division by ln2 gives bits. It is expected surprisal. PhysProof proves nonnegativity and the finite-alphabet maximum bound. Under suitable lossless coding assumptions, bit entropy lower-bounds expected code length; it is not an exact integer code length for each outcome.</p>\n<details><summary>Intuition and limits</summary><p class=\"plain-text\">Frequent outcomes can receive short codewords and rare outcomes longer ones. Entropy describes the average coding limit under the source model, not a guarantee that every message compresses.</p></details>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/InformationTheory/ShannonEntropy.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/InformationTheory/ShannonEntropy.lean</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/InformationTheory/SourceCoding.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/InformationTheory/SourceCoding.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean"
+    },
+    "match_terms": [
+      "Shannon entropy"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "PhysProof/Foundations/InformationTheory/SourceCoding.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "1d6d015a44fef440d8aeb081060506bc1d64e7da0569d48a7750c8f688e9db29",
+        "lines_or_sections": "108–116; 152–175; 184–231",
+        "supports": "Finite normalized distribution, expected surprisal, nonnegativity and maximum bound."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "cfec0975f5aa7ca118b4d24aaac6330dbcb9d69881d0f2b9db37963f2327dc71",
+        "lines_or_sections": "194–214",
+        "supports": "Expected binary length bounds under coding hypotheses."
+      }
+    ],
+    "findings": [
+      "Removed transient kernel counts. Clarified finite distribution and asymptotic/expected coding meaning."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

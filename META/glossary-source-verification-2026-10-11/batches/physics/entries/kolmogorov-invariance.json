@@ -1,0 +1,53 @@
+{
+  "id": "kolmogorov-invariance",
+  "entry": {
+    "id": "kolmogorov-invariance",
+    "title": "invariance theorem (Kolmogorov)",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The invariance theorem bounds the difference between description complexities for two optimal universal machines by a machine-dependent additive constant.</p>\n<p class=\"entry-scope\">The required optimality is more than bare Turing universality. PhysProof separately studies a least-index complexity for one numbering in KolmogorovUncomputable; its uncomputability does not establish additive optimality for that numbering.</p>\n\n<p>Source: <code>PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean"
+    },
+    "match_terms": [
+      "Kolmogorov invariance theorem",
+      "invariance theorem"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+      "PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a33caf6aacea5f663b47c1903788908f1732404d0a52bbad834f67184c5ed61b",
+        "lines_or_sections": "344–364; 406–417",
+        "supports": "Two bounded-overhead simulations assumed, attainable outputs required."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "1a39d57a4b852e853358fbbea8103661a7d257fadc33aa949607df955f306517",
+        "lines_or_sections": "274–296; 438–445",
+        "supports": "Least-index complexity and uncomputability without additive optimality."
+      }
+    ],
+    "findings": [
+      "Retained optimal-machine requirement and distinction from least-index uncomputability."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}
