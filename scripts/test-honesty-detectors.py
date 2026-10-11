@@ -176,6 +176,7 @@ CORPUS_MANIFEST = [
         "expected_negative": [
             "clean_real_exists",
             "clean_real_conclusion",
+            "clean_do_def",
         ],
     },
     {

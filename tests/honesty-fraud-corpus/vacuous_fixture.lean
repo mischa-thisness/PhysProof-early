@@ -45,4 +45,13 @@ theorem clean_real_exists -- CORPUS-CLEAN
 theorem clean_real_conclusion -- CORPUS-CLEAN
     (n : ℕ) : n + 0 = n := by rfl
 
+/-- Negative control: a `:= do` definition followed by elaboration-time test
+    data. The detector must stop at `:= do` and not read the data below as
+    this definition's signature (the s938 `Linter.lean` false positive). -/
+private def clean_do_def (n : Nat) : Option Nat := do -- CORPUS-CLEAN
+  return n
+
+run_elab do
+  let _ ← Lean.Elab.Term.elabType (← `(∃ _ : Nat, True))
+
 end HonestyFraudCorpus.Vacuous

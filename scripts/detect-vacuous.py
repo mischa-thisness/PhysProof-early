@@ -119,6 +119,12 @@ def extract_decl_type_region(lines, start_idx):
         # Check for body start markers
         if ":= by" in stripped or stripped.endswith(":=") or stripped.endswith("by"):
             break
+        # `:= do` also opens a body (s938). Without this stop a `def … := do`
+        # read up to 30 lines past its signature, and the elaboration-time test
+        # data after `hasTrueExistsBody` in Linter.lean (`∃ _ : Nat, True`) was
+        # reported as that definition's vacuous statement.
+        if ":= do" in stripped:
+            break
         if stripped == "where":
             break
         if stripped == "sorry":
