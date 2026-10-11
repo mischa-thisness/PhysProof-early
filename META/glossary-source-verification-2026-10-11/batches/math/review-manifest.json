@@ -1,0 +1,2914 @@
+{
+  "task": "glossary-source-math-2026-10-11",
+  "date": "2026-10-11",
+  "branch": "codex/glossary-review-math",
+  "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+  "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+  "mathlib_revision": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "scope": "Complete source review of the 178 previously pending entries in sec-math, sec-phys-found and sec-extended from the frozen 624-entry baseline. Per-entry proposals only; canonical glossary, Lean sources and generated artifacts untouched.",
+  "counts": {
+    "assigned": 178,
+    "reviewed": 178,
+    "remaining": 0,
+    "unresolved_definition_reviews": 0,
+    "categories": {
+      "sec-extended": 53,
+      "sec-math": 81,
+      "sec-phys-found": 44
+    },
+    "dispositions": {
+      "corrected-and-source-reviewed": 178
+    },
+    "unique_cited_sources": 229,
+    "local_project_files_hash_verified": 112,
+    "pinned_mathlib_files_hash_verified": 60,
+    "source_findings": 19
+  },
+  "review_method": {
+    "checks": [
+      "Definition, prerequisites, example/analogy and scope compared with actual source declarations and primary documentation.",
+      "Full corrected prose authored with visible model/API/empirical limits.",
+      "Stable IDs, titles, categories, aliases, prose-match forms and code-only forms preserved.",
+      "Every local project and Mathlib source hash compared with both inspected bytes and exact Git revision.",
+      "All 178 proposals overlaid on the frozen 624-entry glossary: zero structural errors."
+    ],
+    "attribution": {
+      "batch_owner_primary_reviews": 139,
+      "coordinator_primary_reviews": 17,
+      "physics_reviewer_primary_reviews": 22,
+      "integration_review": "Batch owner inspected all delegated proposed wording and source identities, and independently cross-checked high-risk declarations. Delegated primary reads are attributed in per-entry findings and supplement files."
+    },
+    "limits": [
+      "No new Lean compiler or kernel replay is claimed by this batch.",
+      "Source-reviewed means the definition and its stated limitations are supported; it does not certify every referenced model as standard, every theorem as physically applicable, or every numerical benchmark as independently verified.",
+      "Moreva benchmark-input provenance remains unresolved and is explicitly stated in the affected entries. Immirzi calibration and Szilard model inputs retain their specified theoretical/conditional scope.",
+      "The 19 source findings include false comments, mathematical-model mismatches and already documented API limitations; they are not 19 newly repaired Lean defects.",
+      "No deployment, publication, canonical glossary edit or generated-data update was performed by this worker."
+    ]
+  },
+  "validation": {
+    "command": "python3 META/glossary-source-verification-2026-10-11/batches/math/build_manifest.py",
+    "result": "PASS",
+    "overlay_entry_count": 624,
+    "structural_errors": 0,
+    "local_source_hash_mismatches": 0,
+    "missing_receipts": 0
+  },
+  "source_findings": {
+    "path": "source-findings.json",
+    "sha256": "5eebd282acdbdd95d8474164df66d70a1be00617928ceebd2ef0ff0b0dbc269f"
+  },
+  "receipts": [
+    {
+      "id": "a4-empirical-coupling",
+      "path": "entries/a4-empirical-coupling.json",
+      "sha256": "47a0848233d0fa8e0c53aa88b62cbd26f0f9d80cf5d70b2c91b20d28204e4acb"
+    },
+    {
+      "id": "adjoint-operator",
+      "path": "entries/adjoint-operator.json",
+      "sha256": "8b9826e2b56edbdf73417b4e95bbc337f196bb4735ba321371df88607de373c0"
+    },
+    {
+      "id": "analytic-continuation",
+      "path": "entries/analytic-continuation.json",
+      "sha256": "f49dfb5f29b66a35ba68c5dd7ce5a4f000e157936d0eb360ef1591b578bb42be"
+    },
+    {
+      "id": "anomaly",
+      "path": "entries/anomaly.json",
+      "sha256": "d4342dd9b29dfbecef61449593a9fbb1aabd604d2df42ef8df0dd0550674302c"
+    },
+    {
+      "id": "anomaly-cancellation",
+      "path": "entries/anomaly-cancellation.json",
+      "sha256": "6cf0e842adadadccba5dd18bc219077676b47214ce2f45f4832df6a3f5757026"
+    },
+    {
+      "id": "awareness-independence",
+      "path": "entries/awareness-independence.json",
+      "sha256": "32a6e05e6ae3d9f967220beb133f5e149d550b3e2213f9e68b7cdf4202024170"
+    },
+    {
+      "id": "barbero-immirzi",
+      "path": "entries/barbero-immirzi.json",
+      "sha256": "ada2e05848c48e7f4ac062d0b353c4b541e4fa73a16d6ec731d4c41d3dae5680"
+    },
+    {
+      "id": "bell-theorem",
+      "path": "entries/bell-theorem.json",
+      "sha256": "917ce1ac560cec66fb5cf8d3c7e157733114d5ecdabb82a670b00141c631d96b"
+    },
+    {
+      "id": "benincasa-dowker-action",
+      "path": "entries/benincasa-dowker-action.json",
+      "sha256": "dc2efb14a16e22b16f531c3cad953aeacc460a6f4e26932d19c57ace8e5fe94f"
+    },
+    {
+      "id": "bianchi-identity",
+      "path": "entries/bianchi-identity.json",
+      "sha256": "e4546aa41c597ad9440fae0cdfb8d7d79ff83e37187586f4d98bb2fc2e874490"
+    },
+    {
+      "id": "black-hole-horizon",
+      "path": "entries/black-hole-horizon.json",
+      "sha256": "8fece9fdbfb42ca3248222ae8db07b765c85cf07a200c3db97450fed94b9fc70"
+    },
+    {
+      "id": "bootstrap",
+      "path": "entries/bootstrap.json",
+      "sha256": "798c918fbf97be1dd5b98f108b87856ea78b7065ced7e550b2a59cd88424ec2b"
+    },
+    {
+      "id": "borel-sigma-algebra",
+      "path": "entries/borel-sigma-algebra.json",
+      "sha256": "0e998607a0e6bf8134906dd7f4d52f8ef94b7797cd4e3b3b5dc2d13cb00614dc"
+    },
+    {
+      "id": "born-rule",
+      "path": "entries/born-rule.json",
+      "sha256": "e17952a6c90145710525d9c9e2f37ed76c0ab13ea538fa1b426bce3df49fc8ab"
+    },
+    {
+      "id": "bounded-unbounded-operator",
+      "path": "entries/bounded-unbounded-operator.json",
+      "sha256": "93c9c0c5dddaba7457425332b537794f36bbcdd901fbfd992259f6e24d9ec874"
+    },
+    {
+      "id": "bousso",
+      "path": "entries/bousso.json",
+      "sha256": "f0c602a77df4395cc1d5e15a403fdfe54f0aa67cb622a34206b30857c520ca01"
+    },
+    {
+      "id": "category-functor",
+      "path": "entries/category-functor.json",
+      "sha256": "83cdbd30f286e5b4c21fb44d563904b6524ed15cc319a46d48bc26eddbfbb7c9"
+    },
+    {
+      "id": "causal-dynamical-triangulations",
+      "path": "entries/causal-dynamical-triangulations.json",
+      "sha256": "a8cd78b7534c06664a100752a424c0b7a95b9cdb8750faa7497e854fb00d5885"
+    },
+    {
+      "id": "causal-interval",
+      "path": "entries/causal-interval.json",
+      "sha256": "de01f383aacac8c5cf0ad8d31ce4cfb639ab57377d85c488fa36e75f8dea598e"
+    },
+    {
+      "id": "causal-set",
+      "path": "entries/causal-set.json",
+      "sha256": "9b055cb4bef37af268fa50559da5ce6340f2f20a0f673d345c6fbd4124df8192"
+    },
+    {
+      "id": "causal-structure",
+      "path": "entries/causal-structure.json",
+      "sha256": "11fea03c4cbe1942779a17cfd68fc82c4f4f986545e4e8a63ea8b059bfcab90d"
+    },
+    {
+      "id": "ccr-car",
+      "path": "entries/ccr-car.json",
+      "sha256": "1ff56d7508ff7e0c1344a9c171b06bd4a7b722f8abb359a7983d19344a49503b"
+    },
+    {
+      "id": "characteristic-function",
+      "path": "entries/characteristic-function.json",
+      "sha256": "46b149c3852e336496b07f80cfb63520951bd695cbb7eee4a4cc3eb9bedb0602"
+    },
+    {
+      "id": "classical-sequential-growth",
+      "path": "entries/classical-sequential-growth.json",
+      "sha256": "05cbd71f19f2b90ed773f2db5f6cfe97e95048c283c38baafac7dbe6941358dd"
+    },
+    {
+      "id": "closable-operator",
+      "path": "entries/closable-operator.json",
+      "sha256": "51ab2ba46907c57ceef522dc6353d27c3198e8cbeabac652c0c7b803f040be9b"
+    },
+    {
+      "id": "cluster-expansion",
+      "path": "entries/cluster-expansion.json",
+      "sha256": "86c822df664e7295fd674d28e830030b6a5d3f6391b6d8df3a5aa80d849ef8e4"
+    },
+    {
+      "id": "compact-operator",
+      "path": "entries/compact-operator.json",
+      "sha256": "78e9fac3bb246fa7b363b901c1352543ad4dc70cc00954d1eee66df310c94b23"
+    },
+    {
+      "id": "compact-simple-lie-group",
+      "path": "entries/compact-simple-lie-group.json",
+      "sha256": "8e2953af0600eea8fdb9cf446bb1e1307e0be282099509cac21ed74e69ed1210"
+    },
+    {
+      "id": "completeness-convergence",
+      "path": "entries/completeness-convergence.json",
+      "sha256": "84ddd19e092487b3ad79299a01e393978c5567a5261184ebf76d784bb8573581"
+    },
+    {
+      "id": "complex-numbers",
+      "path": "entries/complex-numbers.json",
+      "sha256": "47b747adb00e18d70a1d789b241b017698acd8f7d32fdf90fe27826e155f2066"
+    },
+    {
+      "id": "constructor-theory",
+      "path": "entries/constructor-theory.json",
+      "sha256": "8e5b9686324af2bf34998ddecd63238d15cf24981641783326cd072bd9cfecf5"
+    },
+    {
+      "id": "continuum-limit",
+      "path": "entries/continuum-limit.json",
+      "sha256": "7744bcf8b15ee62c88d0c305c6efa0b4f140306cd20c3f89647c6d3077549cc4"
+    },
+    {
+      "id": "correlation",
+      "path": "entries/correlation.json",
+      "sha256": "1b98414ec06c419b3282935cb70b4f685be49aa9a4e412aa584d752bb9e1088c"
+    },
+    {
+      "id": "coupling-constant",
+      "path": "entries/coupling-constant.json",
+      "sha256": "bca2b0ff154cdbeb02f3a06c80e1e4d3f039bb7c54511174357a16ec9b79858e"
+    },
+    {
+      "id": "critical-line",
+      "path": "entries/critical-line.json",
+      "sha256": "608c219ec53c820ee4d5744c5cbf0a2f92c792962ca5a9f48b14a93daf612e8e"
+    },
+    {
+      "id": "cubitt-undecidability",
+      "path": "entries/cubitt-undecidability.json",
+      "sha256": "cf95425f31ab5cee245058de847265d67b5655baaaeb4e74be534520dab23427"
+    },
+    {
+      "id": "curvature-2form",
+      "path": "entries/curvature-2form.json",
+      "sha256": "87612f8d374c74c5671032982ce4ff0e0d755ab47082b0a2f8e1c780cda864c4"
+    },
+    {
+      "id": "deficit-angle",
+      "path": "entries/deficit-angle.json",
+      "sha256": "e6152f8af2202acd3d7dc409f68b7c6e5e8adaa18ca0318f4a98ab86690b0e38"
+    },
+    {
+      "id": "dense-domain-set",
+      "path": "entries/dense-domain-set.json",
+      "sha256": "4636f1ce08497b84b56e1f53dcb7046bd0f9c5ac9784becae5d9f1c644cdfb5f"
+    },
+    {
+      "id": "determinant",
+      "path": "entries/determinant.json",
+      "sha256": "6c2a50a5ebfc07865253b83dee93fe4ae04a689079c48266adb95c2cbf7e9631"
+    },
+    {
+      "id": "diagonal-operator",
+      "path": "entries/diagonal-operator.json",
+      "sha256": "6b6e304148ce2aa00a7f738d9c38df32109828be409d98db4b9632415bd6afd9"
+    },
+    {
+      "id": "diagonalisation-self-reference",
+      "path": "entries/diagonalisation-self-reference.json",
+      "sha256": "ff9f11e6227996f8fe755409f9016577f620862a1a5e37106b785e40151c6000"
+    },
+    {
+      "id": "distribution",
+      "path": "entries/distribution.json",
+      "sha256": "f1e6d1b9df81fcc7a8c17d218d5027e6d88c740b9f6acae6ed82c390e1a9d333"
+    },
+    {
+      "id": "eigenvalue-eigenvector",
+      "path": "entries/eigenvalue-eigenvector.json",
+      "sha256": "55698a492f9d0beeab9b20b8572c5207d9519ebd1699c1cca29fc1acfcb32aad"
+    },
+    {
+      "id": "entanglement",
+      "path": "entries/entanglement.json",
+      "sha256": "ce38bae384640ebe72dd631eb28299bb31b2357ab387e1c26ed4d4783b993ec1"
+    },
+    {
+      "id": "euler-lagrange",
+      "path": "entries/euler-lagrange.json",
+      "sha256": "de5a3123c5f7538f6f1fdbff24b2876b91f2f2234892b96b3aba9c4cb630ce15"
+    },
+    {
+      "id": "faithful-embedding",
+      "path": "entries/faithful-embedding.json",
+      "sha256": "6c62b676af9970f5e7f9ae5d639ab0ee8c48a73c1ce02e3feeceaf6ea3b1f66f"
+    },
+    {
+      "id": "falsifiability",
+      "path": "entries/falsifiability.json",
+      "sha256": "d5aa4a0a3a98352b59815371a8edee2469fc326240901d1f41e404a65f781a73"
+    },
+    {
+      "id": "falsifiability-decomposition",
+      "path": "entries/falsifiability-decomposition.json",
+      "sha256": "be68f2da332246342c77ae7f5a8dd050f20f60aea2e5d3e532df6e9acdc68726"
+    },
+    {
+      "id": "field-strength",
+      "path": "entries/field-strength.json",
+      "sha256": "4ef15c365bb7fd5af59cd8426771f28dee95eedaddb0ce6188dd3c1adc34a5ed"
+    },
+    {
+      "id": "fundamental-adjoint-rep",
+      "path": "entries/fundamental-adjoint-rep.json",
+      "sha256": "c673f83d69820d25cac32ad8e4d8d75f232f32dda89da2f8dfe90d0cfec1eb12"
+    },
+    {
+      "id": "fundamental-constants",
+      "path": "entries/fundamental-constants.json",
+      "sha256": "35eb723e08db760955c3ef87b88b5414092a4e4ab3f37510d6522af98a4e0ac9"
+    },
+    {
+      "id": "gauge-connection",
+      "path": "entries/gauge-connection.json",
+      "sha256": "d04e8149b5ec3c4803a7f3d8062a5be1c30e0cca69bb5c21e27ca69389ff4988"
+    },
+    {
+      "id": "gauge-theory",
+      "path": "entries/gauge-theory.json",
+      "sha256": "ac031955d7fedbe9424f18871c630b22487ee097851264d8959f1f55b3a9c7bd"
+    },
+    {
+      "id": "general-relativity",
+      "path": "entries/general-relativity.json",
+      "sha256": "9696373ef09f232b4bcdfa281b572547f82bcc8424ad2cf918d9f0fc571a1703"
+    },
+    {
+      "id": "graph-coloring",
+      "path": "entries/graph-coloring.json",
+      "sha256": "27c808887be20c9f5c1d357377dc3513acccde37e11137f96a5b6a214532f0e6"
+    },
+    {
+      "id": "gribov-ambiguity",
+      "path": "entries/gribov-ambiguity.json",
+      "sha256": "6aaac283e116ff6b800a677a34557cba3424ea7524c4ecae189ed817a0b8bb49"
+    },
+    {
+      "id": "ground-state-vacuum",
+      "path": "entries/ground-state-vacuum.json",
+      "sha256": "96f9a4fba45358c855e709ba1e3a73709259d4a16f7bee31c94172e6f0b3a464"
+    },
+    {
+      "id": "group",
+      "path": "entries/group.json",
+      "sha256": "b3b71319ccff564705a04519a695c279db8cd5c767ee231f690d7cc1d7501387"
+    },
+    {
+      "id": "group-representation",
+      "path": "entries/group-representation.json",
+      "sha256": "76c450387e7a569074ae7e379579e051b56465253057c715c8cd4100c7afef03"
+    },
+    {
+      "id": "gut",
+      "path": "entries/gut.json",
+      "sha256": "1fab14acc85627fd4ac1a18f374a89c1172cbf6dac944c99491474fa03628900"
+    },
+    {
+      "id": "gut-embeddings",
+      "path": "entries/gut-embeddings.json",
+      "sha256": "c4658c00319ff2b9ce85e35045669e79ff132f2cdd9c77637e330a5b91cb1e02"
+    },
+    {
+      "id": "haag-kastler",
+      "path": "entries/haag-kastler.json",
+      "sha256": "867011bcd5595128836c32fcf8b1dd09cf3f9ba6bce48811587c57c61d45c0d9"
+    },
+    {
+      "id": "hadamard-factorization",
+      "path": "entries/hadamard-factorization.json",
+      "sha256": "33a21f8c88e793d7e787173492d04235f30564f349d0fe50efff0ead3c6d89a8"
+    },
+    {
+      "id": "hamiltonian",
+      "path": "entries/hamiltonian.json",
+      "sha256": "e136a9bd3c2e5fa2f49292cf69a3b997c555dc0c837589e13b851764c7f0ad81"
+    },
+    {
+      "id": "hamiltonian-classical",
+      "path": "entries/hamiltonian-classical.json",
+      "sha256": "0f1e6e814a31ad2fd966e81082503e4f34970c64b1f2b3b3fe0975e954596f42"
+    },
+    {
+      "id": "hidden-variable-theory",
+      "path": "entries/hidden-variable-theory.json",
+      "sha256": "3507ee36f82f119c1d391022fbad8d4de6f2e25e55c67065c361949268ac6c6f"
+    },
+    {
+      "id": "higgs-mechanism",
+      "path": "entries/higgs-mechanism.json",
+      "sha256": "125a9f6033e3b6b8842f220151ae7491c1ecd069854c6ff70ab669bcbce45719"
+    },
+    {
+      "id": "hilbert-direct-sum",
+      "path": "entries/hilbert-direct-sum.json",
+      "sha256": "caae2680c4f891e6f47f532c4847a4c6db09c1b8fb71a6cef977c6f7a8207af6"
+    },
+    {
+      "id": "hilbert-polya",
+      "path": "entries/hilbert-polya.json",
+      "sha256": "c7da3f1fd497ae21e10d9ce74ba075180c3c70c91d39095d9f73948fc5477e80"
+    },
+    {
+      "id": "hilbert-schmidt-operator",
+      "path": "entries/hilbert-schmidt-operator.json",
+      "sha256": "ca22b84a7c017a63ca97b0d3473608873b5c39fa9c5ad044ede91115c5ce5825"
+    },
+    {
+      "id": "hilbert-space",
+      "path": "entries/hilbert-space.json",
+      "sha256": "464f1b817a2865cd9bac381d0c87bf31e9c3a29642352057ebaa9378bffd9cec"
+    },
+    {
+      "id": "hilbert-tensor-product",
+      "path": "entries/hilbert-tensor-product.json",
+      "sha256": "e99d8c802cd866997e5217fe7556d521700804068b03558e96c7722d754a3727"
+    },
+    {
+      "id": "hodge-star",
+      "path": "entries/hodge-star.json",
+      "sha256": "637e4b9d58ecac5356391cb38e44eb2f848735f43f0487b300f4e69721f61eee"
+    },
+    {
+      "id": "holographic-entropy",
+      "path": "entries/holographic-entropy.json",
+      "sha256": "db2ddedf246d93d3e0b146781b638031953c79e19ac087cf8f7edbd705d788db"
+    },
+    {
+      "id": "holographic-principle",
+      "path": "entries/holographic-principle.json",
+      "sha256": "d4bb4ad7fc5d047417f87d742b45b832dafe3933ff8693797ff7132cda893d99"
+    },
+    {
+      "id": "holonomy",
+      "path": "entries/holonomy.json",
+      "sha256": "7858c7779343a9b75319276d86aaf7e4e5dad37de53737cb6c2beca083c1b1ea"
+    },
+    {
+      "id": "horizontal-lift",
+      "path": "entries/horizontal-lift.json",
+      "sha256": "49b84bc52e324b81040ba150b4e5346a986875dd04f73ab76279599d95e4e83b"
+    },
+    {
+      "id": "hurwitz-zeta-residue",
+      "path": "entries/hurwitz-zeta-residue.json",
+      "sha256": "aee9f33885b9f4671c65f4794bbb8a244fd09c665ebd73881e4d77976a161ceb"
+    },
+    {
+      "id": "injective-surjective",
+      "path": "entries/injective-surjective.json",
+      "sha256": "233ba2b6e37deb11802fe2f7396bd83dd1a72f5620644079ea63c11598b7f2a4"
+    },
+    {
+      "id": "inner-product",
+      "path": "entries/inner-product.json",
+      "sha256": "66d857c09235607cb327750c80f6dfb3cfef4d1d2dcb24604d898dbbb25275e1"
+    },
+    {
+      "id": "inner-product-space",
+      "path": "entries/inner-product-space.json",
+      "sha256": "1565e14ffaa6cf24d46f4da7050a416fac6912220bc139b8861a576e8737ca60"
+    },
+    {
+      "id": "instanton",
+      "path": "entries/instanton.json",
+      "sha256": "d47f15e21c3a6973e340188b94852b42b7ee32ff24aedfbf361863e5c8a8527e"
+    },
+    {
+      "id": "intertwiner",
+      "path": "entries/intertwiner.json",
+      "sha256": "379cffd114ac58163e389940c7189afc8cd9e3c80af48891cc83c6377e54e217"
+    },
+    {
+      "id": "interval-topology",
+      "path": "entries/interval-topology.json",
+      "sha256": "cf8840dba0efa76ccc1da50bfd3e74acdfe386bdc116af09ac759a076940ad3c"
+    },
+    {
+      "id": "killing-form",
+      "path": "entries/killing-form.json",
+      "sha256": "c2e6db876efefbc78134aca9993b9e7973a54ec556c6881b4394b2045a4c230c"
+    },
+    {
+      "id": "kleene-second-recursion",
+      "path": "entries/kleene-second-recursion.json",
+      "sha256": "cc87e1c5d145c8b3237a44cfc5e01075b1f9837246e284ea0cd2f5a26630d06f"
+    },
+    {
+      "id": "kraft",
+      "path": "entries/kraft.json",
+      "sha256": "9d93daee776879ca700cf5da61f4461d96df12d3ab8e86e579b458f8d334f5ea"
+    },
+    {
+      "id": "lagrangian",
+      "path": "entries/lagrangian.json",
+      "sha256": "fa4d8608eecbe688c325771ce49141d318e686cbffbf1f1be1cfd706d3b2984d"
+    },
+    {
+      "id": "lattice-gauge",
+      "path": "entries/lattice-gauge.json",
+      "sha256": "7d669cc84055756e1fce93c0dee3d2e03e2f8f3ab7e2d4599e50f2c09d051a06"
+    },
+    {
+      "id": "lawvere-fixed-point",
+      "path": "entries/lawvere-fixed-point.json",
+      "sha256": "4d22c707bb0272ad15a53719bc5ad9bf094986e0c5519ecc60a2121ece9181ee"
+    },
+    {
+      "id": "lcqft",
+      "path": "entries/lcqft.json",
+      "sha256": "8531f9bb745d49b49c62a870d7820d4bf8e7626b4edf65e8bbc63be566ab80b6"
+    },
+    {
+      "id": "lie-group-algebra",
+      "path": "entries/lie-group-algebra.json",
+      "sha256": "4c0a0995810db59ee96b592bd033bfad92d5a45f46b11b3604837c6eea9e76ea"
+    },
+    {
+      "id": "light-sheet",
+      "path": "entries/light-sheet.json",
+      "sha256": "0005822d2234bf06788d2800a071b19938533a44c77d09340a635dcb3ecca7c6"
+    },
+    {
+      "id": "linear-operator",
+      "path": "entries/linear-operator.json",
+      "sha256": "8f86dd7f8bd6c6d14e32e036919be48fb18b04c2c2df9a672908acdd8b429a48"
+    },
+    {
+      "id": "logarithm",
+      "path": "entries/logarithm.json",
+      "sha256": "ef230b3834d2e84d8d682112ab4cafc50a57bfbbd40c855b9cae1a40ff539459"
+    },
+    {
+      "id": "lp-space",
+      "path": "entries/lp-space.json",
+      "sha256": "f6055d2a56938549e48507dfafccc6c41ec72cb0d97e24229d565d786e1da51b"
+    },
+    {
+      "id": "lqc-bounce",
+      "path": "entries/lqc-bounce.json",
+      "sha256": "760373c014b777e77f3086a4613b2cfe2b14ec4fe5489dfc1f72fb7f40ee53a4"
+    },
+    {
+      "id": "lqg-area-gap",
+      "path": "entries/lqg-area-gap.json",
+      "sha256": "3867055e4749ad41541d8629be5d87ea63aaa71ab3d378436c20ba1a763882f8"
+    },
+    {
+      "id": "manifold",
+      "path": "entries/manifold.json",
+      "sha256": "89e7a92069da060b5eae6959cc5d9fa6ff3b064e4f7941ad7a669caeac53d29d"
+    },
+    {
+      "id": "martin-lof-randomness",
+      "path": "entries/martin-lof-randomness.json",
+      "sha256": "d44b84fa3fb5a5a44b4bf1fee3d9c9e3d5a0834b68a65cc87bcb399e881e749e"
+    },
+    {
+      "id": "matrix",
+      "path": "entries/matrix.json",
+      "sha256": "35458791c8b0cd1d11e42cd56c48634e0e1fc303cc5396d1b8669da007cd9a9c"
+    },
+    {
+      "id": "matrix-diagonalization",
+      "path": "entries/matrix-diagonalization.json",
+      "sha256": "9ea32fecdc1e6c8856ee521655105c656de2927db77e72e30c0664501a63bfce"
+    },
+    {
+      "id": "measure-theory",
+      "path": "entries/measure-theory.json",
+      "sha256": "34e6688316bc91a0ad62ad7c134b60ebfed8d93c6d9220c2f3118ed0faedd64a"
+    },
+    {
+      "id": "metric-completion",
+      "path": "entries/metric-completion.json",
+      "sha256": "cfb2fab4364f9b0d6e1153de0556abe3222aab46beb1acb766748fec10becf34"
+    },
+    {
+      "id": "metric-curvature",
+      "path": "entries/metric-curvature.json",
+      "sha256": "a5bc62442443ce0f980ec29f5e07e63fa1224a4335ddca0335dad2c889a000d8"
+    },
+    {
+      "id": "minkowski-euclidean-signature",
+      "path": "entries/minkowski-euclidean-signature.json",
+      "sha256": "60aeeb06b11c8b457704008b02427f00c9ceb70041fb4b1d9f2985bb583baa25"
+    },
+    {
+      "id": "modular-theory",
+      "path": "entries/modular-theory.json",
+      "sha256": "ae7d985a57c9397049fb850b0ffa240f10307a1ed9c218a4b9de4d3ab8177192"
+    },
+    {
+      "id": "module-dag",
+      "path": "entries/module-dag.json",
+      "sha256": "2df633e8d33771e0cfbf7404f2d1101d984b2f08692062011bdabf4d0debb336"
+    },
+    {
+      "id": "moreva-2014",
+      "path": "entries/moreva-2014.json",
+      "sha256": "dd6dcb00faaa0207238cf28afe9ed1a73f725b57e470b5b6ca1ef8b35e85fc55"
+    },
+    {
+      "id": "moser-spindle",
+      "path": "entries/moser-spindle.json",
+      "sha256": "9fd42514412625509af13f257b31aa3d85f146891f984ea09c7604e6c54754d6"
+    },
+    {
+      "id": "myrheim-meyer-dimension",
+      "path": "entries/myrheim-meyer-dimension.json",
+      "sha256": "ceaca39a10f957870c9f80f72a8ae757719a48256a9a97185d0162b350cbf41f"
+    },
+    {
+      "id": "nelson-analytic-vector",
+      "path": "entries/nelson-analytic-vector.json",
+      "sha256": "d35c236cf4ac93b8e14761c9b3b4fa56a97fde9336960ec0b92f981ff2a918ac"
+    },
+    {
+      "id": "noether-theorem",
+      "path": "entries/noether-theorem.json",
+      "sha256": "ddaef76aee1df30110b473010288f3ccea10677d0b8269185a51fbe5717591c6"
+    },
+    {
+      "id": "nontrivial-zero",
+      "path": "entries/nontrivial-zero.json",
+      "sha256": "68f0ae136783d92e7d330a88f9ffde35943fc6dea093a6da1b3f6369176377a4"
+    },
+    {
+      "id": "observable-measurement",
+      "path": "entries/observable-measurement.json",
+      "sha256": "8d6dc971b584c2ad23867629ff4b8a03737acde477a2bcb6db4f7e6e2781a8fc"
+    },
+    {
+      "id": "operator-closure",
+      "path": "entries/operator-closure.json",
+      "sha256": "468bcc998a3b9ff35e506606b9e76e9fb989341d39a377c429fd893f5de5ef63"
+    },
+    {
+      "id": "operator-domain",
+      "path": "entries/operator-domain.json",
+      "sha256": "fb6d1ee4c6aff395e7ef3781a0a645e13aedea5ce80eb48e496b498ee2612b6e"
+    },
+    {
+      "id": "operator-exponential",
+      "path": "entries/operator-exponential.json",
+      "sha256": "bd5d5ed056a7f97d47350ac04e7bdd6f826c3cd137289b071d2f8f2c4e52a8c0"
+    },
+    {
+      "id": "operator-spectrum",
+      "path": "entries/operator-spectrum.json",
+      "sha256": "be35e11404b238980b76c20a9ada3835a70dac3a3e63e50a35a5090feb71709c"
+    },
+    {
+      "id": "orthogonal-projection",
+      "path": "entries/orthogonal-projection.json",
+      "sha256": "b848662df77cd3806cd0b1febb39c652a64bffaf5b31a49c81d54f8234815ec6"
+    },
+    {
+      "id": "orthonormal-basis",
+      "path": "entries/orthonormal-basis.json",
+      "sha256": "c0120f8dd6ae889b7165abfc903b1ea4cd00f9c4699161f89338447916b2d626"
+    },
+    {
+      "id": "page-wootters",
+      "path": "entries/page-wootters.json",
+      "sha256": "573744ebba3965d3e66b2ab4fb87308ea259e5ef58afe3fd5801878f8c001c26"
+    },
+    {
+      "id": "pair-correlation",
+      "path": "entries/pair-correlation.json",
+      "sha256": "3d5b916037808a1cb17e962accc625e0e69187058ac9d8a69f1ba8baf7922679"
+    },
+    {
+      "id": "parallel-transport",
+      "path": "entries/parallel-transport.json",
+      "sha256": "3ef570d8b102d714430b5452797cc065dbaa8fe6c7a5ecddd0a8a175e2dd1f24"
+    },
+    {
+      "id": "partial-order",
+      "path": "entries/partial-order.json",
+      "sha256": "e8ba3e3d08ffb40e0838e327fa069a0aae3fb3afc297f5155b12d2507fecee49"
+    },
+    {
+      "id": "partition-function",
+      "path": "entries/partition-function.json",
+      "sha256": "59b09d061da9f8e4f7c22d2b9d57d65f87312501dec0c6166006f347dd383556"
+    },
+    {
+      "id": "path-integral-action",
+      "path": "entries/path-integral-action.json",
+      "sha256": "890f3ce858baa64f0837e6d0a9d2fdc04f2149ff42245c27a730a1b7b3230740"
+    },
+    {
+      "id": "planck-units",
+      "path": "entries/planck-units.json",
+      "sha256": "7ac63ab9112dd6fe0d6578c5d8196b88d9f6bff1730cbe416ecd138aac78b670"
+    },
+    {
+      "id": "polarization-identity",
+      "path": "entries/polarization-identity.json",
+      "sha256": "6af6d3400a74cc41e5016691060d512fd50ab73b4c12435583c18a7a4631d12d"
+    },
+    {
+      "id": "positive-semidefinite",
+      "path": "entries/positive-semidefinite.json",
+      "sha256": "4d074a85909b255d25eeb8b72c0d648e0a5e5ec71bd229fbad04c2a45418e7fc"
+    },
+    {
+      "id": "power-series",
+      "path": "entries/power-series.json",
+      "sha256": "deb6750dbdd35d06cc186c79a4dc99a6a5477c22a6e8093481031b752e465ea2"
+    },
+    {
+      "id": "pregeometry",
+      "path": "entries/pregeometry.json",
+      "sha256": "2bf112b34ded3621b26555fa6cb6bf91e21984ef83ef82234c84671a97d8d53f"
+    },
+    {
+      "id": "principal-bundle",
+      "path": "entries/principal-bundle.json",
+      "sha256": "083ba108fa3822ad09414e341432ea20d16a0cf82071ed7dd0a56c3bbe39d6c6"
+    },
+    {
+      "id": "probability-expectation",
+      "path": "entries/probability-expectation.json",
+      "sha256": "54cae78e58ebf14a8d87721f662bff85a8c284ba2584760f227f4fe0eb019295"
+    },
+    {
+      "id": "quantum-field",
+      "path": "entries/quantum-field.json",
+      "sha256": "f4577ec982fb633bb5eb3df1010dd31cb281201f5c85951e96fd01ff002c6fc4"
+    },
+    {
+      "id": "quantum-state",
+      "path": "entries/quantum-state.json",
+      "sha256": "5877c647713c66a3a1718e9d6a5d7261eddf70b757adec89ac988bbbbd126f66"
+    },
+    {
+      "id": "reflection-positivity",
+      "path": "entries/reflection-positivity.json",
+      "sha256": "7e897c61aef508f616d256e7c94cfa411bfc575ebbe1d3af34e35731e2c5d807"
+    },
+    {
+      "id": "regge",
+      "path": "entries/regge.json",
+      "sha256": "7788b03f3dd848798d585c9334c09f5e0ab2388b7aacb82f2145ce4a14ecbb34"
+    },
+    {
+      "id": "renormalization-group",
+      "path": "entries/renormalization-group.json",
+      "sha256": "7f660b5f3a3ac1018ffe72ea23ec2d31572f0540e3b1b02f611927d46d06f6e0"
+    },
+    {
+      "id": "representation-theory",
+      "path": "entries/representation-theory.json",
+      "sha256": "5fe3403965263a0a623ea56901ce99f21d37ac3eb117ed207ef16ad4ad6ba3ce"
+    },
+    {
+      "id": "resolvent",
+      "path": "entries/resolvent.json",
+      "sha256": "a001a76ef075a182d7f6cf964f8f099fcf18617d937567e46e9d0337bfbc75b4"
+    },
+    {
+      "id": "riemann-zeta",
+      "path": "entries/riemann-zeta.json",
+      "sha256": "e506c39f236ccd285bb6d60b5af74af65087a00612a94f31f0882fa463207b29"
+    },
+    {
+      "id": "riesz-representation",
+      "path": "entries/riesz-representation.json",
+      "sha256": "e0a3cfcf0d6cdf29664584b4deea3be0d121ede8af3ff9facd0e17d4148390c5"
+    },
+    {
+      "id": "schnorr-theorem",
+      "path": "entries/schnorr-theorem.json",
+      "sha256": "948c01a5bc63bde901ffd9ac852095d12e9e323c3aba8321be8e9aedf9bbb67c"
+    },
+    {
+      "id": "self-adjoint-operator",
+      "path": "entries/self-adjoint-operator.json",
+      "sha256": "8534eb6e3a1ed487b1a508a53d09b713ef62f8e77ff4d99e59fb16907a2ca7c5"
+    },
+    {
+      "id": "sesquilinear-form",
+      "path": "entries/sesquilinear-form.json",
+      "sha256": "f0874ec3119e93c67877bd2ba9d63a7fb3d1c7d461f6d206872e68c8bc266583"
+    },
+    {
+      "id": "set-function-map",
+      "path": "entries/set-function-map.json",
+      "sha256": "8449741678dd981d5677f43b5699a295c93c0ffa1067723f53dfa32d58887e10"
+    },
+    {
+      "id": "sheaf-cohomology",
+      "path": "entries/sheaf-cohomology.json",
+      "sha256": "12a72812ac91ed79cacc62d20655b56694a8555b08828cb0153d25522b3256d0"
+    },
+    {
+      "id": "sheaf-of-sorries",
+      "path": "entries/sheaf-of-sorries.json",
+      "sha256": "98762827c92b155de7b84bb8a1f05b3110c808dab6159d97b3420f0171a13232"
+    },
+    {
+      "id": "sigma-significance",
+      "path": "entries/sigma-significance.json",
+      "sha256": "6eecbb2213fde87e9361385af750b4c346bf752e7f9d470baf684ef7a00c554d"
+    },
+    {
+      "id": "simplicial-complex",
+      "path": "entries/simplicial-complex.json",
+      "sha256": "fc7cdc92cc46ec12a3b330b15096bb68d71cfa4324c3670f33762be5ba534719"
+    },
+    {
+      "id": "special-relativity",
+      "path": "entries/special-relativity.json",
+      "sha256": "d19e84be804f7eac8013ce119d849d7ba62b16b988373149ae05f0f1204aabde"
+    },
+    {
+      "id": "spectral-dimension",
+      "path": "entries/spectral-dimension.json",
+      "sha256": "6b5118fd25cbe9843dba8270a4bc11425dbd04bcc9aff1fbcb7decb02943efdb"
+    },
+    {
+      "id": "spectral-theorem",
+      "path": "entries/spectral-theorem.json",
+      "sha256": "989f3532385d12a1cadc463e9db15e8b170e9ec89040002527c66addb5890165"
+    },
+    {
+      "id": "spin-group-spinor",
+      "path": "entries/spin-group-spinor.json",
+      "sha256": "a5ca8b2abbcc095b5b2000119d99e73d6c60d1cf055a6d68fbb097ddf0417854"
+    },
+    {
+      "id": "spin-network",
+      "path": "entries/spin-network.json",
+      "sha256": "555d01e814b028409ef14bcfc02894f279efa5fdfd81d079051a1a5598fae320"
+    },
+    {
+      "id": "spin-spinor",
+      "path": "entries/spin-spinor.json",
+      "sha256": "009412fa99d96305104e7a96fc6f92ceffe07579eed054b2afec18257068d178"
+    },
+    {
+      "id": "spinfoam",
+      "path": "entries/spinfoam.json",
+      "sha256": "60b23fa5946381a621d66155a38b8289a1733eaae0732a2fc7b8b3559626f81b"
+    },
+    {
+      "id": "sprinkling",
+      "path": "entries/sprinkling.json",
+      "sha256": "20b1ca26ce8d5ae6a10b5ad3708fc6ffdb552fcca50a70324698d3c8d426a03a"
+    },
+    {
+      "id": "standard-model",
+      "path": "entries/standard-model.json",
+      "sha256": "f1b7809eb521d4d49817f80fe8061d4c39d65ada5f93e003180dca8569b44eab"
+    },
+    {
+      "id": "standard-model-group",
+      "path": "entries/standard-model-group.json",
+      "sha256": "ed64bb3e3fdb0014ee7fc665b17c14c4e8d8f5bfea78ada55c5fee669d1f46d8"
+    },
+    {
+      "id": "stones-theorem",
+      "path": "entries/stones-theorem.json",
+      "sha256": "dc740e27858ce3cfee08d0c6978f306c644d65c54c2349dfbbf1ef493997e580"
+    },
+    {
+      "id": "su-n",
+      "path": "entries/su-n.json",
+      "sha256": "a44474ed279ecfbf39090364338971025d63486451a99f9fa7968242fcd8dc1a"
+    },
+    {
+      "id": "su2-irrep",
+      "path": "entries/su2-irrep.json",
+      "sha256": "25d2fa1a8696ee53ddb63117bcaece1229753141502ca9397bb0379ba727224b"
+    },
+    {
+      "id": "symmetric-antisymmetric",
+      "path": "entries/symmetric-antisymmetric.json",
+      "sha256": "e95f0a5b4112fba44fd508c42b8c68124362433b6bbe68b952223c88472b8181"
+    },
+    {
+      "id": "symmetric-operator",
+      "path": "entries/symmetric-operator.json",
+      "sha256": "22a2e8200dfe96876644c2c5f634760c601bd7fb16ab5a61d5e47f7c31c9f240"
+    },
+    {
+      "id": "szilard-engine",
+      "path": "entries/szilard-engine.json",
+      "sha256": "d0aa2d5e8d62dc1d30b8af0dccb7abffb856993df9b0ce751af16c41a6226425"
+    },
+    {
+      "id": "tensor-network",
+      "path": "entries/tensor-network.json",
+      "sha256": "b2fbc63c8e209fde514b459c16ad4d104c76ee2649585c571a7e05a8975098b1"
+    },
+    {
+      "id": "thermodynamic-entropy",
+      "path": "entries/thermodynamic-entropy.json",
+      "sha256": "fea4de653e603c47932d40ca831ee0da2c2fba15d2a79702dcedff1af732dcbc"
+    },
+    {
+      "id": "trace",
+      "path": "entries/trace.json",
+      "sha256": "a806c135da36f4c1117ef5fdff80d56e421628429ef5d47e2c7ccbeb2a713492"
+    },
+    {
+      "id": "transfer-matrix",
+      "path": "entries/transfer-matrix.json",
+      "sha256": "f7b56bf51f9ebbf3ecb1f6b20217d7021e35569174a6b756ce9adbdada768d03"
+    },
+    {
+      "id": "unitary-operator",
+      "path": "entries/unitary-operator.json",
+      "sha256": "310dc10b0ff287968f8746195970be3b9d7a6482f75bae72b063544501674680"
+    },
+    {
+      "id": "variational-principle",
+      "path": "entries/variational-principle.json",
+      "sha256": "1e0a8ba10a1bec0d414e96fb5cd25ed0daf7ee9a8b848f12295fd77655b9241e"
+    },
+    {
+      "id": "vector-space",
+      "path": "entries/vector-space.json",
+      "sha256": "42306c172af1eb0d46cf02105de44229f8d4d43a57ee7ae3789cfa59109f860c"
+    },
+    {
+      "id": "weak-gravity-bound",
+      "path": "entries/weak-gravity-bound.json",
+      "sha256": "1314304b62b12ea74eeead7473f75907076ddea07231967037645ec537670664"
+    },
+    {
+      "id": "weyl-eigenvalue-continuity",
+      "path": "entries/weyl-eigenvalue-continuity.json",
+      "sha256": "698bad68c66947ec3732edf007a1db5059655a0c2326d1c0113914c8333d7688"
+    },
+    {
+      "id": "wheeler-dewitt",
+      "path": "entries/wheeler-dewitt.json",
+      "sha256": "d68006c6d94beb576d07a55eab9ccaf0c7b485f23ea783f04e9d633a969d3246"
+    }
+  ],
+  "sources": [
+    {
+      "path_or_url": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "ea444a8387abcd06736d4a15e10c65118432739768ec57c137354a530d153e83",
+      "entry_ids": [
+        "compact-simple-lie-group"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "31abaac58c8d7e8d2776738d8f92c6e777a2a158827a7aa75eda56a3e4dfb2f4",
+      "entry_ids": [
+        "fundamental-adjoint-rep",
+        "su-n"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Algebra/LieGroup/Representations.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "bc4daa707133f0547a5059c008796f8d1b775f77010f2cd9f64d09f28d1e0821",
+      "entry_ids": [
+        "group-representation"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "2652453a46421b5e0c9668eb6f7d5f3084d6f05712d61656d5f51669e6ddd0a3",
+      "entry_ids": [
+        "lie-group-algebra",
+        "spin-spinor",
+        "su2-irrep"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Analysis/ComplexAnalysis/Hadamard/Factorization.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "68db4358343ea4dc4a675f0e51cd0f7ddd16c2d87a128c40ccefcc55b35653fc",
+      "entry_ids": [
+        "hadamard-factorization"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Analysis/ComplexAnalysis/Hadamard/Growth.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "310ff36f80d3b639afd9cd087eb8d5614b0c974b9c2a6e2ac472dd5056e79b20",
+      "entry_ids": [
+        "hadamard-factorization"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "73db4b794761496bb92ccf8a115d731048225a190b13cafe78041f6103558911",
+      "entry_ids": [
+        "hurwitz-zeta-residue"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Analysis/Distribution/TemperedDistribution.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "c11f51127332587121101d7c508d8527ae674a9a4ac0c6473ab9ac60071d7d91",
+      "entry_ids": [
+        "distribution"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "5dd0b51909c442996fd5b8b51651114a08035fb79ea85944d543b7a744fc34a7",
+      "entry_ids": [
+        "characteristic-function"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Analysis/HilbertSchmidt.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "0fd450fc5228e4eadc5feca52260f71243bb5f30739dab03f6125b22e6e47c57",
+      "entry_ids": [
+        "compact-operator",
+        "hilbert-schmidt-operator"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Analysis/ModularTheory/Model.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "f52918cef2cefced212394f9bc681a61edfa39a33a06773e1971aed057976232",
+      "entry_ids": [
+        "modular-theory"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "4cd4d47bf41e21d7061e9bc4d0220ab78f5b4458ec41962993d6e185958d30f7",
+      "entry_ids": [
+        "spectral-theorem"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "56442933dbd662e6db326f29342f8fa04064b331d8a1df1427c89d6b7dd77bd2",
+      "entry_ids": [
+        "spectral-theorem",
+        "spectral-theorem"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "509cc1f1c42ffaa55062d87a9e4a935ba4a788e849bff30f72999647b64213db",
+      "entry_ids": [
+        "adjoint-operator",
+        "bounded-unbounded-operator",
+        "hamiltonian",
+        "self-adjoint-operator",
+        "symmetric-operator"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "d53541f2e51df5b11914532012ccd37d9ea2184dcfc3e1b17f641541dbee6aed",
+      "entry_ids": [
+        "nelson-analytic-vector",
+        "operator-exponential",
+        "power-series"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "b524b76ca31ff3ac5473c73e5141a77571e6b301b1e6f42880fdff4481b9be87",
+      "entry_ids": [
+        "bounded-unbounded-operator",
+        "closable-operator",
+        "dense-domain-set",
+        "nelson-analytic-vector",
+        "operator-closure",
+        "operator-domain"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "0729e5185357dc12157dbea95919c9b7fd7534fd26c4fd617d7066addc797e2c",
+      "entry_ids": [
+        "closable-operator",
+        "operator-closure"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Analysis/UnboundedOperator/DiagonalEigenstatesOnHilbertBasis.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "d5515788eae63fb7e1abf925a08587720b9ea5ac81cd53c88f52588ce3e850b2",
+      "entry_ids": [
+        "eigenvalue-eigenvector"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "d93e3b814333fb9c4674c30508118f98dbb8ba60fafe5cbaefb3c08078ec2171",
+      "entry_ids": [
+        "diagonal-operator",
+        "lp-space"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "14dce26d8f54502969bbbd1f0fbb930e0b60834864ecb132c5d9493c23d29b0d",
+      "entry_ids": [
+        "diagonal-operator"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "a5f345f76098c20c156f9a0a0a8c65dc02a2c8183206d497b02e695877c9a4ca",
+      "entry_ids": [
+        "diagonal-operator"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "0ede4ae5b678070e394e14f4f681a196a1f5116325ed3fc65b35a25fb2c4db98",
+      "entry_ids": [
+        "sesquilinear-form"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "608fa6ae945c8b4c01a0ca9bd84695ae327bf04b023cc7e30c50eade0bec85c5",
+      "entry_ids": [
+        "observable-measurement",
+        "orthogonal-projection",
+        "polarization-identity"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "c531d1d4eb46f06c3a3b6674a1cd88743dda0d4345132064c5a4a4c76cabd275",
+      "entry_ids": [
+        "borel-sigma-algebra",
+        "spectral-theorem"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "a6da6c2886cceab29c632eebd3db4f77509986a0baace69fa1a68d78d54b1f3a",
+      "entry_ids": [
+        "operator-spectrum",
+        "resolvent",
+        "self-adjoint-operator"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "68298fff5d6ebf20db04bee008fe75fc447b6705919971b8bc1ead0ba15bcbf6",
+      "entry_ids": [
+        "hamiltonian",
+        "operator-exponential",
+        "stones-theorem",
+        "unitary-operator"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Combinatorics/MoserSpindle.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "b2e6b05d1c4a3ba3ffa49f0aeaede26024658b2e192f4e4b2b7808af0799e4a3",
+      "entry_ids": [
+        "graph-coloring",
+        "moser-spindle"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Combinatorics/PlaneColoring/Basic.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "67504c5e0d03ccdf79fc350135833310dbdc0a1c79331be13aaa4174d3d7b52f",
+      "entry_ids": [
+        "graph-coloring"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "7794d55d93331e929f751c0d45c3e7f0e24b0d0960311db52aad2a9eb6630a52",
+      "entry_ids": [
+        "kraft"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "a33caf6aacea5f663b47c1903788908f1732404d0a52bbad834f67184c5ed61b",
+      "entry_ids": [
+        "schnorr-theorem"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/Awareness/Core.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "e28e86fa7d2e55be61b336c7f2ab4dcc6eff223354b5280ece90904bf6be06fa",
+      "entry_ids": [
+        "a4-empirical-coupling",
+        "awareness-independence",
+        "falsifiability-decomposition"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/Awareness/Empirical.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "210d37b72cdc9d123d7a80182eaa1edbd1296c2d6299de334642284f72a2a964",
+      "entry_ids": [
+        "a4-empirical-coupling"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/Awareness/FixedPoint.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "bcf7ec02ecbb98ef9313ea956576f4691f91d87459c61b5db770d177ce5df5f5",
+      "entry_ids": [
+        "kleene-second-recursion"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/Awareness/Independence.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "55f7da26c0a1b6f12902c6b393a58860bbd6662205c7045a8bbd2ef9ceb6273f",
+      "entry_ids": [
+        "awareness-independence"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/Awareness/Separation.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "b69b9be03d601f1d990b0b50d5a8379939b7644ed99148b6a0b57b67302f5fde",
+      "entry_ids": [
+        "falsifiability-decomposition"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "3612352ffe41c973739405c48ed9c2da99e7bcd3f2ca21bc208e30732451ef9b",
+      "entry_ids": [
+        "weyl-eigenvalue-continuity"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "f1445b02543e499e3da9b50f36d0a71eeba9a1a6ce483c9c28fadc8e4cae00ba",
+      "entry_ids": [
+        "constructor-theory"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "4ec61776518039c0295348dbcadaeebfa10be074349457406bba21b26f93cce3",
+      "entry_ids": [
+        "constructor-theory"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/ConstructorTheory/Task.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "a981ad9c34c2bd5b1288f798c668db381cc3a99e305fb5639b920d4a2bd87883",
+      "entry_ids": [
+        "constructor-theory"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/Holography/BekensteinBousso.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "2676a572ee49667766f57a59ea3005cc0b1ef26f24756721a35fd251933792ec",
+      "entry_ids": [
+        "holographic-principle",
+        "light-sheet",
+        "weak-gravity-bound"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "cfec0975f5aa7ca118b4d24aaac6330dbcb9d69881d0f2b9db37963f2327dc71",
+      "entry_ids": [
+        "kraft"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "79a331077bf180a68cc8664dfaf6260255c24aeb29ab80df70fa46d8f16b2789",
+      "entry_ids": [
+        "szilard-engine"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "d0f1631c8592ed5839e6a8bfdc165e1a1e232e3b1a192587fa305501ce968e6d",
+      "entry_ids": [
+        "module-dag",
+        "partial-order",
+        "sheaf-cohomology",
+        "sheaf-of-sorries"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/PhysicalConstants.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "e800b0acdba20c16836b9d75a43237e989de9fe2714f9eb32a57d9b074b2dbbd",
+      "entry_ids": [
+        "fundamental-constants",
+        "planck-units"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "173b55e0451762921a7193322c9e2f48e00331964fce8dee41152e5cbbcb4581",
+      "entry_ids": [
+        "benincasa-dowker-action"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "096bdfc462895b03df1575772b573eee8a5dca888a9a5a0649e64f4bdc8c1713",
+      "entry_ids": [
+        "causal-dynamical-triangulations"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "799e2c8dc89bc8297e9186b1ab760ec8fcd4cfbc19f722c628e767935bbe6fb5",
+      "entry_ids": [
+        "causal-interval",
+        "causal-set"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "e22ecec8aaeab2491d619c0c1cb619eabaf42dc025e09159d89cdd11dbb1c2fb",
+      "entry_ids": [
+        "classical-sequential-growth"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "db7b7dabb729da8ab6cb8bf878db8733e32e854e5a27a845bf301ce4fc108a1d",
+      "entry_ids": [
+        "spectral-dimension"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "a759ce8a68b5ef1ce1a8187b0c874205662ec83e641da3d6cf07035bb0575c7f",
+      "entry_ids": [
+        "causal-set",
+        "faithful-embedding",
+        "pregeometry"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "c99f471617c444d1d6004a231a52507018aa5fdd086d85ea7e7932ebd6748f38",
+      "entry_ids": [
+        "deficit-angle",
+        "regge",
+        "simplicial-complex"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "3f8a5ab1bec2648160281dbc2f0ed279778b8dc03266eb33e5a2865c4322e399",
+      "entry_ids": [
+        "barbero-immirzi",
+        "intertwiner",
+        "lqg-area-gap",
+        "spin-network"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "3823cc6782e44730ea80246eeea9d9ec2235a540a1fe7aad26fc1490f2547adf",
+      "entry_ids": [
+        "intertwiner",
+        "spinfoam"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "f8133d5d128d5bf4055a0ca12bc8ad906aebecdc8e895376be56d70f9d352425",
+      "entry_ids": [
+        "myrheim-meyer-dimension",
+        "sprinkling"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "33b0bc0c807a466b35f69ee93c93505f8a34eb9e1bd462e441dcd074ec9abfb4",
+      "entry_ids": [
+        "tensor-network"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/Pregeometry/Triangle.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "ffc868347eedfa2023c9545e7f4d644018006b705d3415e80d99c754a4ae3300",
+      "entry_ids": [
+        "barbero-immirzi",
+        "lqc-bounce"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "94e57ec69b14bdb9206ec9cce60389f129a0d3dfc10392cfc76550734a360f6f",
+      "entry_ids": [
+        "born-rule"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "ba415ec8c78943742b73dffc202ff7f5ceca47dd778170585a20d0de823502f3",
+      "entry_ids": [
+        "martin-lof-randomness",
+        "schnorr-theorem"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "541a1b4df0aa61b51d4dc32ddbeb4480cd75c12930c2b238b3093e63ba6d19cf",
+      "entry_ids": [
+        "entanglement",
+        "quantum-state"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "45f6f11207efc427d16b30f3cec2f0984bcc9312a39b7e5040cd6a9378364614",
+      "entry_ids": [
+        "born-rule"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "cab03d758e4a900311433ac5cac4d91c72435f9c0554291680a4acf88379549a",
+      "entry_ids": [
+        "gauge-connection"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "c4e157257a4fa1e0108621a7bded4ffeaa7ab5cc5b4ef89e8bc0bad3db203400",
+      "entry_ids": [
+        "bianchi-identity",
+        "curvature-2form"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Geometry/FiberBundle/GaugeQuotient.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "9557b7717f9c42213fcd5e65344692e0d6beb78fdff8e6e8ce1ac509086f3834",
+      "entry_ids": [
+        "instanton"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "6dfad7151dd894d743294390688adf3185cda371b2f1ac78228ede701793361d",
+      "entry_ids": [
+        "gribov-ambiguity"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "13414f10d0f06853d2ae71976ca45cafc48ce7fe9123e5f9910f0cda7473eccd",
+      "entry_ids": [
+        "holonomy"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "d7c25c196bc1d92a3aa5b478a8bc36f17cc540cc1a2312f55ff759f2f74708d2",
+      "entry_ids": [
+        "horizontal-lift"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Geometry/FiberBundle/KillingForm.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "171533f205dd35dd6782267473934e6c568d5f5467429d93a7dbce64f693acca",
+      "entry_ids": [
+        "killing-form"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Geometry/FiberBundle/LocalTriviality.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "906fd2e803498851de8d234266d9a3e4ac263df7c4abcd2039d5489865ab8a85",
+      "entry_ids": [
+        "principal-bundle"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "4acd7e56cf7922567f5d36d383bb3c7df764c672d5d0fee2dfb55809d197b598",
+      "entry_ids": [
+        "parallel-transport"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "5afaa58af2f1d265cf8b3a6d6f31c4c426a1ee2eb1806f56a483b1cc84368f32",
+      "entry_ids": [
+        "principal-bundle"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Geometry/Riemannian/HodgeStar.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "cc9b5ca3d2b165f7f8e1a6f3be3e304dcb6b6059fb87e25411cfd79acf82db9a",
+      "entry_ids": [
+        "hodge-star"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Mathlib/HilbertTensorProduct.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "8395ba05405062f8a7f22c231f01aca4389033310253fbc405fcc82114012e65",
+      "entry_ids": [
+        "hilbert-tensor-product",
+        "metric-completion"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/Classical/Hamiltonian.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "d6155d87cc599ff970654ed69dd6d9d56bb66bc2e52af0ef206fc55a86bb09ab",
+      "entry_ids": [
+        "hamiltonian-classical"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/Classical/Lagrangian.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "dea1b7365f1f4accedb2938836e3dcb736fbef1805c86d3846f015d14db52f97",
+      "entry_ids": [
+        "euler-lagrange",
+        "lagrangian",
+        "variational-principle"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/Classical/Noether.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "11f71133c51a06f295e759efe0a319ea5565d207a46ea8bc74f23370f0b3024f",
+      "entry_ids": [
+        "noether-theorem"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "14fad2cc4f24ebffe3a4eb3709769c15aa5f9695dafa066bd8a221561c0b6e80",
+      "entry_ids": [
+        "bianchi-identity",
+        "curvature-2form",
+        "field-strength",
+        "gauge-theory"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "53877175f3a3b7367bcc4681b05280a0df346145742a085e204cf34e36193e47",
+      "entry_ids": [
+        "thermodynamic-entropy"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "a725c6d507ff04368876918209f4cfd0d03be986442376a6a3a349be9b879324",
+      "entry_ids": [
+        "anomaly-cancellation",
+        "anomaly"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "6daf3b712bcfe0acd88a5454825264ff6b56ade846433ebfc0a1c2e06d432005",
+      "entry_ids": [
+        "fundamental-adjoint-rep",
+        "group-representation",
+        "gut",
+        "standard-model-group",
+        "su-n"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "df3715e513da1a988db0f7f2877e4664f170307ea42610570326b3b7dc95819d",
+      "entry_ids": [
+        "gut-embeddings",
+        "gut",
+        "spin-group-spinor"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "aa2547208f9303a0f146eb93e2e18e88d44fd4b4e2fc06777782c8c019a5678d",
+      "entry_ids": [
+        "standard-model-group",
+        "standard-model"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "cbf92996f243b5cd0d0118b75ff7afa413c8d0624e7fe8878d8debb28c5bc815",
+      "entry_ids": [
+        "higgs-mechanism"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "8b2eacbfce57cbcdaa5778ca7ad38b750866a0570422d586802b37fa65343e58",
+      "entry_ids": [
+        "haag-kastler"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "15aa94cce29e93b0e7fd1b7e303c5a92c95f04c7f8b8699811db036c071c8c45",
+      "entry_ids": [
+        "lcqft"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "38f9f38ba79166dfa0abdb21511ea8f4c48ce4a09072b4a856d734b380c79a20",
+      "entry_ids": [
+        "causal-structure",
+        "minkowski-euclidean-signature",
+        "special-relativity"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "0b69826567b0a95cca0fa74a08a042c3ef86b1682a7c980fe17480c88744a2ee",
+      "entry_ids": [
+        "reflection-positivity"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "0c892e913ed948e14838f33ad67c756b93647f6829da3c06594bb4cf30d0ea10",
+      "entry_ids": [
+        "reflection-positivity"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "c439412e0c53997fcec5f39dd0fa50863d81975c718e32146a91b6728e6d4056",
+      "entry_ids": [
+        "ground-state-vacuum",
+        "quantum-field"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "df4eceef81a0b26ed2b8a740b06e78901197fa3ca0a83af071762c3e053f1d61",
+      "entry_ids": [
+        "cluster-expansion"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "5a21888b8ce971eb0dfc98b53b0ae6c58afdb1bbe4b8587bcb96d93cb12d0af1",
+      "entry_ids": [
+        "continuum-limit",
+        "coupling-constant",
+        "renormalization-group"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "cd2fdd2f65764a3b25e1e14023400b87f62a282d03ec0ca90b057b688c79775d",
+      "entry_ids": [
+        "lattice-gauge",
+        "transfer-matrix"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "0ccab3ea1a533c61dc6800d669a5d1d19183d8b72607fb12b062d9306fe3a38e",
+      "entry_ids": [
+        "coupling-constant",
+        "renormalization-group"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "4355a5c2a047b894e2f862e47a4566d5af9868b089765e0c1c84cb3c571296cd",
+      "entry_ids": [
+        "partition-function",
+        "transfer-matrix"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "9be7b7a34e18cd84f085ad25ae3ae2db7fe9b7dda5067d15fd93521f50976bc3",
+      "entry_ids": [
+        "minkowski-euclidean-signature",
+        "path-integral-action"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "e1a6277284fd60d7af20fa22bfcc640305bd5ddb3a63303aa93e8a07ba9db227",
+      "entry_ids": [
+        "ccr-car",
+        "hilbert-direct-sum",
+        "hilbert-tensor-product",
+        "symmetric-antisymmetric"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/Quantum/BellTheorem.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "3a01220ce112bfe7c12d3dc018f59f009511308add8a9daec5a40bc2d151ccb9",
+      "entry_ids": [
+        "bell-theorem",
+        "hidden-variable-theory"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "d2dee72c735f28fa250188d7cafc27cad120c6d34c4451d5338afd55a40b2822",
+      "entry_ids": [
+        "ground-state-vacuum",
+        "hamiltonian",
+        "observable-measurement",
+        "quantum-state"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "df105907226abf83c8466a896a3dde0f1c42273a5fd6637a3e3bd32267821a26",
+      "entry_ids": [
+        "general-relativity"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "9d89d80925d5c9c33bb6968683f52ec503308eabfd89d62c884449212dd99b30",
+      "entry_ids": [
+        "wheeler-dewitt"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "9edcd91e3337566d274dce87da9486cd0f7418e5545f28ab2dedefd68f7a8d67",
+      "entry_ids": [
+        "bootstrap"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Targets/GrandUnification.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "0b46e3425fb64085f01d90ed5fb5e88e8e18d348ab9b0ad899636d8e002585d2",
+      "entry_ids": [
+        "gut-embeddings",
+        "gut"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Targets/HolographicEntropy.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "dfd4839dbd1d39eba776565c107b3a1854d02901e1a10543a6b16e43408c9162",
+      "entry_ids": [
+        "bousso",
+        "holographic-entropy"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Targets/PregeometryTarget.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "d2edc64d6ad26d379cb74b778ed14c83ffab36673c95f1e13dc317598de60c11",
+      "entry_ids": [
+        "pregeometry"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Targets/RiemannHypothesis.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "70b8004d512041e2aae61b7bd2fa352cd26bf078206dcd89afcee0e6a5be9a27",
+      "entry_ids": [
+        "critical-line",
+        "hilbert-polya",
+        "nontrivial-zero",
+        "pair-correlation"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "f4a74684b9760e71f3d1a734c95cd6f918457ebb25d1c4a930cc28c3a0e5374d",
+      "entry_ids": [
+        "cubitt-undecidability"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "f9564fce15e7f81e7f6e9b741bb3e8632dce8f3983d8c33c69f2d0f062942afa",
+      "entry_ids": [
+        "black-hole-horizon"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Validation/InformationEngineTest.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "2cb2770660e72386eae9fc7517c2560257e1a212f3bea0ba089c3bb4f267f1f7",
+      "entry_ids": [
+        "szilard-engine"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Validation/Measurement.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "1dedd62f6e61ad4499addf4637167154bbcd24cbb5b7b8d76fdaee1937940e75",
+      "entry_ids": [
+        "sigma-significance"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "9cdee4da8f3893a518895bdf182060caa0c8a7b0fa8f73f01c732e2b3d417911",
+      "entry_ids": [
+        "moreva-2014",
+        "page-wootters"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "1d5d6c1ee65a88ff9803531bc5fa650c524788edac95078223d10e4d4e8b81e5",
+      "entry_ids": [
+        "barbero-immirzi"
+      ]
+    },
+    {
+      "path_or_url": "PhysProof/Validation/TestablePrediction.lean",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577",
+      "entry_ids": [
+        "falsifiability",
+        "sigma-significance"
+      ]
+    },
+    {
+      "path_or_url": "docs/VALIDATION-AS-PROOF.md",
+      "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sha256_if_local": "1ca44580950cb0e1dcdc50e626504b97b271bea93869d5413d4fcf11c0f5b658",
+      "entry_ids": [
+        "falsifiability"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/abs/1205.2019",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "spinfoam"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/abs/1306.2164",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "tensor-network"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/abs/1502.04573",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "cubitt-undecidability"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/abs/gr-qc/0602086",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "lqc-bounce"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/abs/gr-qc/9612030",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "barbero-immirzi"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/abs/hep-th/0203101",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "holographic-principle"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/abs/hep-th/9905177",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "light-sheet",
+        "weak-gravity-bound"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/html/0802.0634",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "anomaly-cancellation",
+        "anomaly"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/html/0804.0672",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "wheeler-dewitt"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/html/1001.2725",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "benincasa-dowker-action"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/html/1102.0468",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "higgs-mechanism"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/html/1202.1491",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "gribov-ambiguity"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/html/1310.4691",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "moreva-2014",
+        "page-wootters"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/html/1402.5907",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "szilard-engine"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/html/1803.04993",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "haag-kastler",
+        "modular-theory"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/html/1903.11544",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "causal-set",
+        "faithful-embedding",
+        "myrheim-meyer-dimension",
+        "sprinkling"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/html/2306.04799",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "pair-correlation"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/html/2503.15449v4",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "pair-correlation"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/html/gr-qc/0407052",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "barbero-immirzi"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/html/gr-qc/9602046",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "intertwiner",
+        "lqg-area-gap",
+        "spin-network"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/html/gr-qc/9712019",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "general-relativity",
+        "metric-curvature"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/html/gr-qc/9904062",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "classical-sequential-growth"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/html/gr-qc/9912119",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "black-hole-horizon",
+        "causal-structure"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/html/hep-th/0203101",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "bousso"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/html/hep-th/0505113",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "causal-dynamical-triangulations",
+        "spectral-dimension"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/html/hep-th/0509216",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "instanton"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/html/hep-th/0603001",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "holographic-entropy"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/html/math-ph/0112041",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "lcqft"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/pdf/1210.7439",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "constructor-theory"
+      ]
+    },
+    {
+      "path_or_url": "https://arxiv.org/pdf/1405.5563",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "constructor-theory"
+      ]
+    },
+    {
+      "path_or_url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "observable-measurement",
+        "quantum-state"
+      ]
+    },
+    {
+      "path_or_url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.6.pdf",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "entanglement"
+      ]
+    },
+    {
+      "path_or_url": "https://doi.org/10.1007/bf01645738",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "reflection-positivity"
+      ]
+    },
+    {
+      "path_or_url": "https://fb15.pages.uni-marburg.de/ag-von-domaros/teaching/fecomp/canonical-ensemble.html",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "partition-function"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Group/Defs.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "42339420f399c0d4307be675b6459d62f2fad343b50eb63ea17a38fd9ea325f5",
+      "entry_ids": [
+        "group"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Lie/TraceForm.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "d491d3d7121c7691653ec1750c8bd97fa6dc2e00c4e70ba8e37c121cd48bffb0",
+      "entry_ids": [
+        "killing-form"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Module/Defs.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "a16283ef47b3a4442571581eb062c220b257c4c999bb2e3c37d89cca5b1d97fa",
+      "entry_ids": [
+        "vector-space"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Module/LinearMap/Defs.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "8050eea9ff9cdf23a61364f1c88760c51b1b7f952c91d33192ad93e28d72b476",
+      "entry_ids": [
+        "linear-operator",
+        "matrix"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Analytic/ConvergenceRadius.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "c6563d472d483e8f8c9f9c1712a166aecf100c4c07e5e6a28d32b7e656bdd55f",
+      "entry_ids": [
+        "power-series"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Analytic/IsolatedZeros.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "6b3d76d7e2957d3ca41e0118feb896698226125aae5eccb856a96adaa2e7c814",
+      "entry_ids": [
+        "analytic-continuation"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Analytic/Uniqueness.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "c396287ccdf62666424020214fc8c123ec5024a25eee01f02962f80e22b8656c",
+      "entry_ids": [
+        "analytic-continuation"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Distribution/Distribution.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "37eb02964579e53d23385967f337425f3c859de5632d48aecd15bca52e2e4d8e",
+      "entry_ids": [
+        "distribution"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Distribution/TemperedDistribution.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "556946dedfb8271619bb106ecd2ff2f6a29ff9bb784fd8aadfea964489e70e74",
+      "entry_ids": [
+        "distribution"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Distribution/TestFunction.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "058e514d9c985cbccd2c6ce438da6710f5a90d680831cfa25be8686dee062234",
+      "entry_ids": [
+        "distribution"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Basic.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "5b95dccc6230b9251744b12292942814523bf36b7cb41bd50c31d00a99296f3e",
+      "entry_ids": [
+        "polarization-identity"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Defs.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "a023749056eb8415f074b7b0a66bc21dc3f1491db27c78b64997be21d48c3013",
+      "entry_ids": [
+        "hilbert-space",
+        "inner-product-space",
+        "inner-product",
+        "sesquilinear-form"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Dual.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "26e8e9002c7f599d472f26aad25d57ff899cc8f0907cb3fe43fe0748f9b4ac1d",
+      "entry_ids": [
+        "riesz-representation"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "4df49dd497992b022f3d18ee79ea0ae5536be7a452779b4c2400b1d136b7a2bb",
+      "entry_ids": [
+        "orthonormal-basis",
+        "vector-space"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Spectrum.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "b02a447f63a6f13a8354014ae1472b77a259c77ea51571dc6c537ee77e0bf8c5",
+      "entry_ids": [
+        "matrix-diagonalization",
+        "self-adjoint-operator"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/TensorProduct.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "d447a5b721b58b9777aa12940b2c7fa29568897da92232419a29ebab32142a35",
+      "entry_ids": [
+        "hilbert-tensor-product"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/l2Space.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "4c0ae7ee924606528019f34c96638f770a11b09259a4a3806ccd113e226c06b4",
+      "entry_ids": [
+        "hilbert-direct-sum",
+        "lp-space",
+        "orthonormal-basis"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Normed/Algebra/Exponential.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "e38a114005b7d7538f9ed037ceae3010607ee882b17cb861f465b245b0297be5",
+      "entry_ids": [
+        "operator-exponential"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Normed/Operator/BoundedLinearMaps.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "6f649bf27faf368e08822b070b13a796a0e7d739f6d8f7f5b6d0433454e23c2c",
+      "entry_ids": [
+        "bounded-unbounded-operator"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Normed/Operator/Compact.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "c04e3d805aeee45c4bc810577600789453344aea6295b2f9897efdc7828f5805",
+      "entry_ids": [
+        "compact-operator"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/SpecialFunctions/Log/Base.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "585f502f8c45eaac27a8d18548104a6125b0738d2e9e6c7c0e4eaa62f2c4366a",
+      "entry_ids": [
+        "logarithm"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "d6caebfcc45de74cf22aeff92815e30596697c39ddb2bd83927b06dccf14e216",
+      "entry_ids": [
+        "logarithm"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/CategoryTheory/Category/Basic.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "19e168fe9ea4ed2a2a59667046f0a367a87eec3c7120d0bc8d0114c790a33ad7",
+      "entry_ids": [
+        "category-functor"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/CategoryTheory/Functor/Basic.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "4f83e2808a72834b420fca31a8d15a08921bdc4feb1736fa90f58944771e27c1",
+      "entry_ids": [
+        "category-functor"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Computability/PartrecCode.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "543fdfc34bbc62e0d2bdff524be58e58abdd4ebded0ca25fac7edf791aadb2df",
+      "entry_ids": [
+        "diagonalisation-self-reference",
+        "kleene-second-recursion"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Data/Complex/Basic.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "b26f6e653e122ea18e2dc1f790e46f6e3218b23bacd5d6b441324f11277c978b",
+      "entry_ids": [
+        "complex-numbers"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Data/Set/Defs.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "23dcc8b8b5bf533949d0be221d90a727bb32b654ccd335515a28c7b3e9d19b3f",
+      "entry_ids": [
+        "set-function-map"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LeftInvariantDerivation.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "9ba4115ead3056d5a417ae8bb49329c14ef4a76b285c22ea928e4a5b2a805a2d",
+      "entry_ids": [
+        "lie-group-algebra"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LieGroup.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "2ecc19306d5132c15b9bd988324aa6fc4ce39574648d5b6878bef76a1a8162c0",
+      "entry_ids": [
+        "lie-group-algebra"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/ChartedSpace.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "7a8d61158e194af53877fc78dd8652d5e2cc1f5f8f9f91e45b09c1a5ddb13d4d",
+      "entry_ids": [
+        "manifold"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/IsManifold/Basic.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "7099c3f6b06dc921e132425630c0ba3f29a8be0d8472b73984ad003f0bceb246",
+      "entry_ids": [
+        "manifold"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Eigenspace/Basic.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "19bf293b4eba37891eeae77bcd3933ac92f9fcf97cbbfeadbc724c4855f0094c",
+      "entry_ids": [
+        "eigenvalue-eigenvector"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/ExteriorPower/Basic.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "505297b3c6685113f41d9b154bd08ab0b4e149c4d19c31d53a4b9a8a35e5024a",
+      "entry_ids": [
+        "symmetric-antisymmetric"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/Charpoly/Eigs.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "1462327c88319a8a173ba85ab3f061e976fc01fd8646892e30387a715e127b01",
+      "entry_ids": [
+        "trace"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/Defs.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "26df3c9532e04422c31a07f9a8bae0a4d0c7ff26cf1544354e4159b11a121b38",
+      "entry_ids": [
+        "matrix"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "18fd46c88d720a62e6ffc03b220827109dd812caa3a7f51683bb36265aaa9bd8",
+      "entry_ids": [
+        "determinant"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/NonsingularInverse.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "0ea4aa9845e8e72bf948cfa433dec75e90ded79dc9c5450ba671bcee6074dab9",
+      "entry_ids": [
+        "determinant"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/PosDef.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "74c8ae228e460c007d34cfd2e3fc37403d9edf0d9fc3b3a30ec5cba721701685",
+      "entry_ids": [
+        "positive-semidefinite"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/Trace.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "8053b04dc1c67b3a7d14262acc43b574e521940085e031726947f3c2241b7a73",
+      "entry_ids": [
+        "trace"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/TensorPower/Symmetric.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "af2b334e4bf7057be1d5010ab8d0f19e0672bae0eddb82979572c386e31bf5e6",
+      "entry_ids": [
+        "symmetric-antisymmetric"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/UnitaryGroup.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "0136abe584007ffe1b9e9b0016b792ed92bc2de36fa710e87af9cb87d0808f93",
+      "entry_ids": [
+        "su-n"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Logic/Function/Basic.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "5dffbb69147f9bf2cfc8de6083b7eab88d0b297762052e5e81d19a77f346dc97",
+      "entry_ids": [
+        "diagonalisation-self-reference",
+        "lawvere-fixed-point"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Logic/Function/Defs.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "a0bc946156ae978f0285594e38cdb282bf96513fd52eac7c947c359eb97e8ca0",
+      "entry_ids": [
+        "injective-surjective"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "0925c873ca55862f0597027e0afdc767ac4170d35c4ad1899e40c23d51eebe18",
+      "entry_ids": [
+        "borel-sigma-algebra"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "f075726f5a8e8357b23cc95e0938ae9790a49801e6e6f48c9e9e9b6bcd606ec3",
+      "entry_ids": [
+        "probability-expectation"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "c25fa7bec393a7ff980b5ab783a71e777916e0de76334b21907e1c79a199546b",
+      "entry_ids": [
+        "characteristic-function"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/MeasureSpaceDef.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "7e21326ea910d58460960fec38af91dad9555acbea45e38c1bb7c8fc12e90c0e",
+      "entry_ids": [
+        "measure-theory"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "34bdbdb79e43624ab484bcf99165cf3e1922a761d9b42c71d4a6bc75ec0031a4",
+      "entry_ids": [
+        "measure-theory",
+        "probability-expectation"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/NumberTheory/LSeries/HurwitzZeta.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "d1bdbcb6d96cd427d204aaa85359fff994ca88c85d86bf9129130b314b7b9fc3",
+      "entry_ids": [
+        "hurwitz-zeta-residue"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/NumberTheory/LSeries/RiemannZeta.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "811ef56cccde601429456722b12e835a0d36a07eaca6342e953ac7b7769195fb",
+      "entry_ids": [
+        "critical-line",
+        "nontrivial-zero",
+        "riemann-zeta"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Order/Defs/PartialOrder.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "ba0c20f94e6cb796953524776afb3907632af184e4bb42871653a612ce2ba591",
+      "entry_ids": [
+        "partial-order"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Probability/Moments/Covariance.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "dec05ba2b2cc26c0079c12308c87b754f96806d111e595bd5490c206953f6d3a",
+      "entry_ids": [
+        "correlation"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/RepresentationTheory/Basic.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "096a215fb48039b61bcb195b05a24b4271fb003d327d14e738bf873437aa95ad",
+      "entry_ids": [
+        "representation-theory"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/RepresentationTheory/Irreducible.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "6de670df9b66d220dc8315e233113c1614e2523e5377e686d39ec82ab7ab8a4d",
+      "entry_ids": [
+        "representation-theory"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Defs/Basic.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "db2c0b80e2976b2de31bd62b1aca210d591b2960361357c11ce3105d4a30bfc5",
+      "entry_ids": [
+        "dense-domain-set",
+        "interval-topology"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/MetricSpace/Completion.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "e38cad091f8c24b0cfb866b08380a89fa454698ede53a630d2246fb031c78b37",
+      "entry_ids": [
+        "metric-completion"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Separation/Hausdorff.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "9716a39c2514e8e7817915735cd66b40f322b7e012a839e5da51b6ae1bcc748e",
+      "entry_ids": [
+        "dense-domain-set"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Sheaves/Sheaf.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "06fdd0dda03ebb674c22a81e0a9916b991062ce7ebc2d35079318d1f106d6d39",
+      "entry_ids": [
+        "category-functor",
+        "sheaf-cohomology"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/UniformSpace/Cauchy.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "81fb6745c36e65e6433f75f7b15ca36e003ccfb57c63413778690b88ff012551",
+      "entry_ids": [
+        "completeness-convergence",
+        "hilbert-space",
+        "inner-product-space"
+      ]
+    },
+    {
+      "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/UniformSpace/Completion.lean",
+      "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "sha256_if_local": "4cdfd41e6a622acd2b916475367973c6cadb036b58b794f5b51d0658ff5798d7",
+      "entry_ids": [
+        "metric-completion"
+      ]
+    },
+    {
+      "path_or_url": "https://jde27.uk/lgla/45_killing_2.html",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "killing-form"
+      ]
+    },
+    {
+      "path_or_url": "https://leanprover-community.github.io/mathematics_in_lean/C04_Sets_and_Functions.html",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "injective-surjective",
+        "set-function-map"
+      ]
+    },
+    {
+      "path_or_url": "https://math.stanford.edu/~conrad/diffgeomPage/handouts/star.pdf",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "hodge-star"
+      ]
+    },
+    {
+      "path_or_url": "https://math.stanford.edu/~ralph/fiber.pdf",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "curvature-2form",
+        "gauge-connection",
+        "gauge-theory"
+      ]
+    },
+    {
+      "path_or_url": "https://math.ucr.edu/home/baez/guts.pdf",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "gut-embeddings",
+        "gut",
+        "standard-model"
+      ]
+    },
+    {
+      "path_or_url": "https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec17.pdf",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "compact-simple-lie-group"
+      ]
+    },
+    {
+      "path_or_url": "https://ocw.mit.edu/courses/18-757-representations-of-lie-groups-fall-2023/mit18_757_f23_lec_full.pdf",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "representation-theory"
+      ]
+    },
+    {
+      "path_or_url": "https://ocw.mit.edu/courses/8-321-quantum-theory-i-fall-2017/e7c103b8e7ee71a613da948682f9a123_MIT8_321F17_lec10.pdf",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "minkowski-euclidean-signature",
+        "path-integral-action"
+      ]
+    },
+    {
+      "path_or_url": "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-qcd.pdf",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "coupling-constant",
+        "renormalization-group"
+      ]
+    },
+    {
+      "path_or_url": "https://people.math.harvard.edu/~ctm/home/text/class/harvard/213a/10/html/home/course/course.pdf",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "hadamard-factorization"
+      ]
+    },
+    {
+      "path_or_url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "fundamental-constants",
+        "planck-units"
+      ]
+    },
+    {
+      "path_or_url": "https://physics.nist.gov/cuu/Uncertainty/combination.html",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "sigma-significance"
+      ]
+    },
+    {
+      "path_or_url": "https://stacks.math.columbia.edu/tag/01FT",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "sheaf-cohomology"
+      ]
+    },
+    {
+      "path_or_url": "https://tac.mta.ca/tac/reprints/articles/15/tr15.pdf",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "lawvere-fixed-point"
+      ]
+    },
+    {
+      "path_or_url": "https://web.ma.utexas.edu/users/dafr/DiracNotes.pdf",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "spin-group-spinor"
+      ]
+    },
+    {
+      "path_or_url": "https://web.stanford.edu/~cm5/Gokova.pdf",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "simplicial-complex"
+      ]
+    },
+    {
+      "path_or_url": "https://webspace.science.uu.nl/~ferna107/papers/ferpro07.pdf",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "cluster-expansion"
+      ]
+    },
+    {
+      "path_or_url": "https://www-fourier.univ-grenoble-alpes.fr/~joye/spectral.pdf",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "nelson-analytic-vector",
+        "resolvent"
+      ]
+    },
+    {
+      "path_or_url": "https://www.bipm.org/en/measurement-units/si-defining-constants",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "fundamental-constants"
+      ]
+    },
+    {
+      "path_or_url": "https://www.lirmm.fr/~ashen/uppsala-notes.pdf",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "martin-lof-randomness",
+        "schnorr-theorem"
+      ]
+    },
+    {
+      "path_or_url": "https://www.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe2.pdf",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "adjoint-operator"
+      ]
+    },
+    {
+      "path_or_url": "https://www.math.ucdavis.edu/~bxn/introduction_to_qss-lecture4-su2.pdf",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "spin-spinor",
+        "su2-irrep"
+      ]
+    },
+    {
+      "path_or_url": "https://www.ocw.mit.edu/ans7870/16/16.unified/thermoF03/chapter_7.htm",
+      "revision_or_access_date": "accessed 2026-10-11",
+      "sha256_if_local": null,
+      "entry_ids": [
+        "thermodynamic-entropy"
+      ]
+    }
+  ]
+}
