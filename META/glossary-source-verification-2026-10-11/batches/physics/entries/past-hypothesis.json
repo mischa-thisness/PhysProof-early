@@ -1,0 +1,44 @@
+{
+  "id": "past-hypothesis",
+  "entry": {
+    "id": "past-hypothesis",
+    "title": "Past Hypothesis",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Past Hypothesis posits a special low-entropy initial macrostate to explain the observed thermodynamic arrow of time.</p>\n<p class=\"entry-scope\">The cyclic-universe model studies a stronger case with zero coarse-grained entropy in a one-dimensional macrostate. Proving that conditional minimum does not explain why the universe began there or remove the initial-state assumption.</p>\n\n<p>Source: <code>PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean"
+    },
+    "match_terms": [
+      "Past Hypothesis"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "b3ca5a46c4f7a181fbdd24736290509e571afa09cdee352bd3b987ccc1bb61cf",
+        "lines_or_sections": "89–108",
+        "supports": "Concentration/dimension premises and positivity only for admissible comparison weights."
+      }
+    ],
+    "findings": [
+      "Retained low-entropy boundary-condition status. Local minimum theorem explicitly asks for nonnegative comparison weights; it does not derive the initial condition or uniqueness."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

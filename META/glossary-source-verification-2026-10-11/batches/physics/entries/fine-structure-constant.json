@@ -1,0 +1,53 @@
+{
+  "id": "fine-structure-constant",
+  "entry": {
+    "id": "fine-structure-constant",
+    "title": "Fine-structure constant ($\\alpha$)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The fine-structure constant α=e²/(4πε0ℏc) is a dimensionless electromagnetic coupling. Quoted low-energy adjusted values must specify their edition and uncertainty; effective couplings also run with scale.</p>\n<p class=\"entry-scope\">PhysProof stores selected reported numbers as rational inputs and checks interval relations. Disjoint one-sigma intervals are not by themselves a calibrated significance test of an inter-edition shift.</p>\n\n<p>Source: <code>PhysProof/Validation/FundamentalConstantsTest.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Validation/FundamentalConstantsTest.lean"
+    },
+    "match_terms": [
+      "fine-structure constant",
+      "fine structure constant"
+    ],
+    "source_references": [
+      "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "https://physics.nist.gov/cuu/Constants/Table/allascii.txt"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Validation/FundamentalConstantsTest.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "ee33a548d0c77f2467bb885878f9028ad88641c165910135960b2eeecf63ffbc",
+        "lines_or_sections": "205–235; 435–457",
+        "supports": "Recorded edition-specific inverse-alpha inputs and limited arithmetic comparison."
+      },
+      {
+        "path_or_url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "2022 CODATA table; fine-structure and inverse fine-structure rows",
+        "supports": "Edition, dimensionless values and stated uncertainties."
+      }
+    ],
+    "findings": [
+      "Retained scale/edition/uncertainty qualification; no calibrated significance inferred from disjoint intervals."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

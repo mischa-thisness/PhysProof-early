@@ -1,0 +1,45 @@
+{
+  "id": "banks-fischler-dimension",
+  "entry": {
+    "id": "banks-fischler-dimension",
+    "title": "Banks–Fischler holographic dimension ($D = e^S$)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Banks–Fischler finite-dimensional picture relates a horizon’s dimensionless entropy S to an effective number of states through D≈e^S. It is a conjectural interpretation of horizon entropy.</p>\n<p class=\"entry-scope\">S here uses natural logarithms, not bits; S bits would give 2^S states. A real-valued exponential formula is not by itself construction of an integer-dimensional Hilbert space or proof that our universe has that dimension.</p>\n\n<p>Source: <code>PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean"
+    },
+    "match_terms": [
+      "Banks-Fischler dimension",
+      "Banks-Fischler holographic dimension"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "bbfa7873b44e840863663275c9e1958ccd6459833da8f3721e4758346b5d2ae9",
+        "lines_or_sections": "109–115; 163–199",
+        "supports": "Real-valued exp(entropy) dimension model, not integer Hilbert dimension."
+      }
+    ],
+    "findings": [
+      "Retained conjectural interpretation and logarithm-unit qualifications. This is a specified model relation, not a physical finite-dimensionality proof."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

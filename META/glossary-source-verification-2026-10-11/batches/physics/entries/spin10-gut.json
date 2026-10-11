@@ -1,0 +1,53 @@
+{
+  "id": "spin10-gut",
+  "entry": {
+    "id": "spin10-gut",
+    "title": "Spin(10) GUT / Baez-Huerta diagram",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Spin(10) grand unification places a generation, including a right-handed-neutrino degree of freedom, in a 16-dimensional chiral spinor. The mathematical framework includes SU(5) and Pati–Salam routes. PhysProof currently axiomatizes Spin10 and its maps, proves dimension arithmetic, and assumes the commuting-square identity. Its two maps are bare homomorphisms without the intended injectivity or kernel conditions; even trivial maps satisfy those types. This is not yet a formal construction of the intended embeddings or representation branching.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/GUT/Spin10Model.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/GUT/Spin10Model.lean</a></p>\n<p><a href=\"https://arxiv.org/html/0904.1556v2\" rel=\"noopener\" target=\"_blank\">Source: https://arxiv.org/html/0904.1556v2</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/GUT/Spin10Model.lean"
+    },
+    "match_terms": [
+      "Spin(10) GUT",
+      "Baez-Huerta diagram"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Physics/GUT/Spin10Model.lean",
+      "https://arxiv.org/html/0904.1556v2"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/GUT/Spin10Model.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "df3715e513da1a988db0f7f2877e4664f170307ea42610570326b3b7dc95819d",
+        "lines_or_sections": "135–143; 183–203; 215–252; 306–329",
+        "supports": "Axiomatized group, arithmetic branching dimensions, weak maps and assumed square."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/0904.1556v2",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Sections 3.2–3.5, Theorems 2–7",
+        "supports": "Mathematical Spin(10) representation and subgroup framework."
+      }
+    ],
+    "findings": [
+      "Removed historical census; retained axiomatized and degenerate-map limitations. Dimension sums are not formal branching rules."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

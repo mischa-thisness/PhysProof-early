@@ -1,0 +1,54 @@
+{
+  "id": "tight-binding",
+  "entry": {
+    "id": "tight-binding",
+    "title": "Tight-binding / SSH model",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Tight-binding approximates a quantum system using localized orbitals, hopping amplitudes and on-site energies. PhysProof builds a finite Hermitian matrix for an open SSH chain with alternating hoppings and turns it into a self-adjoint operator. Its gap theorem gives an existential interval above zero for N>1 and unequal hoppings. This does not supply a universal gap size: boundaries, chain length and the difference between finite-chain and bulk spectra matter.</p>\n<details><summary>Intuition and limits</summary><p class=\"plain-text\">Orbitals act like sites between which an electron can hop. The hopping picture is an approximation to a physical material, and edge states can change the finite-chain spectrum.</p></details>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/CondensedMatter/TightBinding.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/CondensedMatter/TightBinding.lean</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/CondensedMatter/BandGap.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/CondensedMatter/BandGap.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/CondensedMatter/TightBinding.lean"
+    },
+    "match_terms": [
+      "tight-binding",
+      "tight binding",
+      "SSH model"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Physics/CondensedMatter/TightBinding.lean",
+      "PhysProof/Physics/CondensedMatter/BandGap.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "50d943b4e11e597af50c7c5d46c394a978ca73850be862718df21398a29900e5",
+        "lines_or_sections": "185–265; 359–372",
+        "supports": "Finite open-chain SSH matrix and self-adjoint realization."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/CondensedMatter/BandGap.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "82ad3d53d354b51944faa9bbf7a0ee4f09346c4b67bb03bc81dc5490ad4b29e2",
+        "lines_or_sections": "1062–1108",
+        "supports": "N>1 and unequal hoppings; existential finite spectral gap."
+      }
+    ],
+    "findings": [
+      "Removed universal alternation-opens-gap claim, transient counters and unsupported identification with periodic Bloch dispersion."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

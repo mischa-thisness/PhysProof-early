@@ -1,0 +1,54 @@
+{
+  "id": "georgi-glashow-su5",
+  "entry": {
+    "id": "georgi-glashow-su5",
+    "title": "Georgi-Glashow SU(5) model",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Georgi–Glashow model embeds the appropriate Standard Model gauge-group quotient into SU(5), organizing a generation into 5̄⊕10 and introducing additional heavy gauge bosons.</p>\n<p class=\"entry-scope\">The map from the unquotiented SU(3)×SU(2)×U(1) product has a discrete kernel in the stated convention; only its induced quotient map is injective. Proton-decay predictions depend on the model and scales.</p>\n\n<p>Source: <code>PhysProof/Physics/GUT/GeorgiGlashow.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/GUT/GeorgiGlashow.lean"
+    },
+    "match_terms": [
+      "Georgi-Glashow model",
+      "Georgi-Glashow SU(5)",
+      "SU(5) GUT"
+    ],
+    "source_references": [
+      "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "https://arxiv.org/html/0904.1556v2"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "6daf3b712bcfe0acd88a5454825264ff6b56ade846433ebfc0a1c2e06d432005",
+        "lines_or_sections": "195–253; 465–488; 510–606",
+        "supports": "Explicit map, Z6 kernel, quotient injectivity and representation bookkeeping."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/0904.1556v2",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Section 3.1, Theorem 1",
+        "supports": "SU(5) organization and Standard Model quotient."
+      }
+    ],
+    "findings": [
+      "Retained quotient rather than unquotiented embedding and model-dependent proton-decay caveat."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

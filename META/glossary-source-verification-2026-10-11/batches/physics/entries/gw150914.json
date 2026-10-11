@@ -1,0 +1,52 @@
+{
+  "id": "gw150914",
+  "entry": {
+    "id": "gw150914",
+    "title": "GW150914",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">GW150914 was the first directly detected gravitational-wave event, consistent with a binary black-hole merger. Its inferred masses and spins depend on waveform models and come with uncertainties.</p>\n<p class=\"entry-scope\">PhysProof stores selected published values as rational benchmark inputs. Comparing central mass squares alone omits spin and uncertainty propagation and therefore does not establish the full horizon-area increase measurement.</p>\n\n<p>Source: <code>PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean"
+    },
+    "match_terms": [
+      "GW150914"
+    ],
+    "source_references": [
+      "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+      "https://ligo.org/science-summaries/GW150914/"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "1b3a2c793b49e9eae3fe4b03255027c2f11713782b49511f612312d918b7ce23",
+        "lines_or_sections": "215–262",
+        "supports": "Recorded rational mass inputs and symmetric uncertainty representation."
+      },
+      {
+        "path_or_url": "https://ligo.org/science-summaries/GW150914/",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Detection and physical-characteristics sections",
+        "supports": "First direct detection, model-inferred masses and rotating remnant."
+      }
+    ],
+    "findings": [
+      "Retained physical event versus arithmetic area proxy. Stored symmetric intervals are not a full likelihood/covariance analysis."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

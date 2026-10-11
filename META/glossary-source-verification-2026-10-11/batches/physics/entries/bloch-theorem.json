@@ -1,0 +1,47 @@
+{
+  "id": "bloch-theorem",
+  "entry": {
+    "id": "bloch-theorem",
+    "title": "Bloch's theorem / band structure",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Bloch’s theorem decomposes suitable periodic Hamiltonians into quasimomentum sectors, with wavefunctions of the form e^{ik·x}uₖ(x) and lattice-periodic uₖ. Sector energies form bands. PhysProof’s BlochTheory module currently records periodic factors and ordered band functions; those records alone are not a spectral decomposition theorem for an arbitrary periodic Hamiltonian. Ordering does not exclude degeneracies or crossings, and pointwise band separation differs from a global gap.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/CondensedMatter/BlochTheory.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/CondensedMatter/BlochTheory.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/CondensedMatter/BlochTheory.lean"
+    },
+    "match_terms": [
+      "Bloch theorem",
+      "Bloch’s theorem",
+      "Bloch's theorem",
+      "band structure"
+    ],
+    "source_references": [
+      "PhysProof/Physics/CondensedMatter/BlochTheory.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/CondensedMatter/BlochTheory.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "809f044aae9c85321ab5c1b88d3e74567b7fd74a6d44ff1f416afdf96b0f834f",
+        "lines_or_sections": "174–245",
+        "supports": "BlochWave and ordered BandStructure records; direct and global gap predicates."
+      }
+    ],
+    "findings": [
+      "Clarified that local records specify band data rather than deriving a full direct-integral Bloch theorem for a periodic Schrödinger operator."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}
