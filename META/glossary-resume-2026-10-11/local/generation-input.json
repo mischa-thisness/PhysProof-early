@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-10-11T19:52:04.384960+00:00",
+  "catalog_entries": 624,
+  "source_sha256": "061857e120e7e4bb8c6e8c340d1a68251ca94c758eb88879ecccac8d7218c5d4",
+  "commands": [
+    [
+      "python3",
+      "scripts/build-glossary.py"
+    ],
+    [
+      "node",
+      "scripts/atlas-gloss-gen.mjs"
+    ]
+  ]
+}

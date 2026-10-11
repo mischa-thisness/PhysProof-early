@@ -14,4 +14,6 @@ Definitions distinguish a scientific concept from the exact scope of its PhysPro
 
 The shared reader runtime presents matching glossary terms in rollover, focus and tap popups on web reading surfaces. Matching uses reviewed lexical forms; historical paper, journal and heartbeat source text stays intact. Printed documents and external Markdown viewers do not execute the web popup runtime.
 
-The session 936 [content audit](../META/s936-glossary-audit/content-review.json) records an editorial disposition for every catalog entry, and the coverage manifest links project domains and papers to required terms. These inventories make coverage inspectable; they do not claim that every possible future concept is already defined.
+The session 936 [content audit](../META/s936-glossary-audit/content-review.json) records an editorial disposition for every entry in that snapshot, and the coverage manifest links project domains and papers to required terms. These inventories make coverage inspectable; they do not claim that every possible future concept is already defined.
+
+The session 938 [followup audit](../META/glossary-resume-2026-10-11/README.md) reviews the later Math 2.0 entries, adds six concepts from newly integrated modules, and refreshes the module inventory. Its source comparisons, local build and real public reader checks have separate receipts. The integrator handoff distinguishes the published catalog from the followup branch awaiting publication.

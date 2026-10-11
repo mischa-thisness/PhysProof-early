@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "audited_on": "2026-10-10",
+  "audited_on": "2026-10-11",
   "scope": "Explicit minimum concept mappings for every current paper/essay, Lean source directory and top-level manual. The module list is a discovery baseline, not a per-theorem semantic review. New modules and manuals become review candidates; new papers/domains require a map.",
   "papers": {
     "Papers/aware-sun": {
@@ -179,9 +179,15 @@
         "filter-precision",
         "renewable-cycle",
         "red-team-blue-team",
-        "proof-indigestion"
+        "proof-indigestion",
+        "formal-proof-axiom",
+        "dependency-dag",
+        "permanent-admission",
+        "normative-premise",
+        "living-network",
+        "proof-length-frontier"
       ],
-      "scope": "Required reader-facing concepts for math-2-0: one precision identity read as verification and as reporting, the renewal model of open problems, the red-team and blue-team set model, and the predecessor proof-pipeline vocabulary; source wording and proof status must be reviewed independently."
+      "scope": "Required reader concepts for Math 2.0: filter precision, reporting and verification, problem renewal, adversarial review, inductive dependency support and proof-length frontiers. Model assumptions, empirical premises and normative judgements remain distinct from the source lecture and from physical validation."
     },
     "Papers/modules": {
       "terms": [
@@ -388,9 +394,15 @@
         "filter-precision",
         "renewable-cycle",
         "red-team-blue-team",
-        "proof-indigestion"
+        "proof-indigestion",
+        "formal-proof-axiom",
+        "dependency-dag",
+        "permanent-admission",
+        "normative-premise",
+        "living-network",
+        "proof-length-frontier"
       ],
-      "scope": "Required reader-facing concepts for math-2-0: one precision identity read as verification and as reporting, the renewal model of open problems, the red-team and blue-team set model, and the predecessor proof-pipeline vocabulary; source wording and proof status must be reviewed independently."
+      "scope": "Required reader concepts for Math 2.0: filter precision, reporting and verification, problem renewal, adversarial review, inductive dependency support and proof-length frontiers. Model assumptions, empirical premises and normative judgements remain distinct from the source lecture and from physical validation."
     },
     "dashboard/src/assets/objectivity-geometry-paper.js": {
       "terms": [
@@ -788,9 +800,17 @@
         "kl-divergence",
         "source-coding-theorem",
         "compression-progress",
-        "bayesian-surprise"
+        "bayesian-surprise",
+        "functional-care",
+        "loss-function",
+        "bayes-risk",
+        "value-of-information",
+        "total-variation-distance",
+        "normative-premise",
+        "axiom-closure",
+        "source-inspection"
       ],
-      "scope": "Finite probabilistic information, coding, Bayes-mixture learning and compression rewards."
+      "scope": "Finite probabilistic information, coding, Bayes-mixture learning and compression rewards, plus finite welfare-directed decision models with an explicit loss and source/dependency-audit boundaries."
     },
     "PhysProof/Foundations/InformationThermodynamics": {
       "terms": [
@@ -826,9 +846,15 @@
         "permanent-admission",
         "candor-degenerate-witness",
         "soundness-completeness",
-        "lean4lean"
+        "lean4lean",
+        "filter-precision",
+        "renewable-cycle",
+        "red-team-blue-team",
+        "normative-premise",
+        "living-network",
+        "proof-length-frontier"
       ],
-      "scope": "Claim registries, structural scope boundaries and proof/specification audits."
+      "scope": "Claim registries, structural scope boundaries and proof/specification audits, including the Math 2.0 model-versus-source and normative distinctions."
     },
     "PhysProof/Foundations/Pregeometry": {
       "terms": [
@@ -852,9 +878,16 @@
       "terms": [
         "proof-indigestion",
         "honest-count",
-        "extractable-fraction"
+        "extractable-fraction",
+        "filter-precision",
+        "renewable-cycle",
+        "red-team-blue-team",
+        "dependency-dag",
+        "formal-proof-axiom",
+        "living-network",
+        "proof-length-frontier"
       ],
-      "scope": "Capacity, backlog, exposition and audit models of proof production."
+      "scope": "Capacity, backlog and exposition models of proof production, filter precision, problem renewal, adversarial review and formal dependency support; these are specified models rather than measured laws of research."
     },
     "PhysProof/Foundations/QuantumDarwinism": {
       "terms": [
@@ -990,9 +1023,14 @@
         "reflection-positivity",
         "cluster-expansion",
         "renormalization-group",
-        "continuum-limit"
+        "continuum-limit",
+        "holonomy",
+        "su-n",
+        "wilson-plaquette",
+        "gibbs-measure",
+        "plaquette-adjacency-graph"
       ],
-      "scope": "Lattice constructions and their analytic limit obligations."
+      "scope": "Lattice configurations, plaquette holonomies/actions, normalized Gibbs measures and plaquette adjacency, with analytic limit and correlation-decay obligations kept distinct from finite-volume combinatorics."
     },
     "PhysProof/Physics/QFT/FreeField": {
       "terms": [
@@ -1029,7 +1067,8 @@
         "survival-probability",
         "reduced-mass",
         "finite-mass-correction",
-        "fine-structure-centroid"
+        "fine-structure-centroid",
+        "operator-domain"
       ],
       "scope": "Quantum mechanics, finite circuits, Bell bounds, Coulomb spectral work and explicitly scoped finite-mass spectral models."
     },
@@ -1042,9 +1081,10 @@
         "holographic-entropy",
         "pregeometry",
         "entanglement-area-law",
-        "circuit-boundary-budget"
+        "circuit-boundary-budget",
+        "edge-isoperimetric-inequality"
       ],
-      "scope": "Top-level project target statements; glossary coverage does not certify target closure."
+      "scope": "Top-level project target statements, restricted circuit bounds and the boundary-squared isoperimetric estimate; vocabulary coverage does not certify target closure or a linear gap-only area law."
     },
     "PhysProof/Topology": {
       "terms": [
@@ -1069,7 +1109,8 @@
         "falsifier",
         "validation-omnibus",
         "empirical-slack",
-        "omitted-correction-budget"
+        "omitted-correction-budget",
+        "source-inspection"
       ],
       "scope": "Measurement records, interval consistency, derived-bound provenance, necessary omitted-correction budgets and aggregate registries."
     },
@@ -1100,7 +1141,9 @@
         "reduced-mass",
         "finite-mass-correction",
         "fine-structure-centroid",
-        "omitted-correction-budget"
+        "omitted-correction-budget",
+        "certified-approximation",
+        "experimental-tension"
       ],
       "scope": "Particle measurements, Bell experiments and model-specific parameter tests, including hydrogen finite-mass input envelopes and necessary omitted-correction budgets."
     },
@@ -1272,9 +1315,15 @@
     "docs/M2-PERCOLATION-COMPARISON.md": {
       "terms": [
         "connectivity",
-        "phase-transition"
+        "phase-transition",
+        "lattice-gauge",
+        "holonomy",
+        "cluster-expansion",
+        "wilson-plaquette",
+        "gibbs-measure",
+        "plaquette-adjacency-graph"
       ],
-      "scope": "Required vocabulary for m2 percolation comparison; maps concepts, not every incidental word."
+      "scope": "Reader vocabulary for lattice plaquettes, their adjacency/activation comparison and the further obligations needed for correlation decay; a degree or trace bound alone is not a mass-gap theorem."
     },
     "docs/MATHLIB-BLOCKERS-REPORT.md": {
       "terms": [
@@ -1754,6 +1803,8 @@
     "PhysProof/Foundations/Holography/BekensteinBousso.lean",
     "PhysProof/Foundations/InformationTheory/BayesLearnerProgress.lean",
     "PhysProof/Foundations/InformationTheory/BayesMixture.lean",
+    "PhysProof/Foundations/InformationTheory/CompassionateDecision.lean",
+    "PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean",
     "PhysProof/Foundations/InformationTheory/CompressionProgress.lean",
     "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
     "PhysProof/Foundations/InformationTheory/CuriosityRewards.lean",
@@ -1805,6 +1856,7 @@
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
     "PhysProof/Foundations/Metatheory/Soundness.lean",
     "PhysProof/Foundations/Metatheory/TaoICM.lean",
+    "PhysProof/Foundations/Metatheory/TaoMath2.lean",
     "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
     "PhysProof/Foundations/Metatheory/VExpr.lean",
     "PhysProof/Foundations/PhysicalConstants.lean",
@@ -1823,9 +1875,14 @@
     "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
     "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
     "PhysProof/Foundations/ProofEconomy/ExpositionChannel.lean",
+    "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
+    "PhysProof/Foundations/ProofEconomy/Frontier.lean",
     "PhysProof/Foundations/ProofEconomy/Goodhart.lean",
     "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+    "PhysProof/Foundations/ProofEconomy/LivingNetwork.lean",
     "PhysProof/Foundations/ProofEconomy/Pipeline.lean",
+    "PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean",
+    "PhysProof/Foundations/ProofEconomy/Renewal.lean",
     "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
     "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean",
     "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
@@ -1970,6 +2027,8 @@
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
     "PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean",
     "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
     "PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean",
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -1981,10 +2040,12 @@
     "PhysProof/Physics/Quantum/BuzekHillery.lean",
     "PhysProof/Physics/Quantum/CHSHExpectation.lean",
     "PhysProof/Physics/Quantum/CloningOptimality.lean",
+    "PhysProof/Physics/Quantum/CoulombAction.lean",
     "PhysProof/Physics/Quantum/CoulombCharge.lean",
     "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
     "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean",
     "PhysProof/Physics/Quantum/CoulombDomain.lean",
+    "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
     "PhysProof/Physics/Quantum/CoulombGraphExtension.lean",
     "PhysProof/Physics/Quantum/CoulombGreen.lean",
     "PhysProof/Physics/Quantum/CoulombRealization.lean",
@@ -2037,6 +2098,7 @@
     "PhysProof/Targets/GrandUnification.lean",
     "PhysProof/Targets/GridAreaLaw.lean",
     "PhysProof/Targets/GridCircuitBoundary.lean",
+    "PhysProof/Targets/GridIsoperimetry.lean",
     "PhysProof/Targets/HolographicEntropy.lean",
     "PhysProof/Targets/HolographicEntropyCone.lean",
     "PhysProof/Targets/ItFromBitBridge.lean",
@@ -2092,6 +2154,7 @@
     "PhysProof/Validation/LandauerLadderTest.lean",
     "PhysProof/Validation/LandauerTest.lean",
     "PhysProof/Validation/LanguageOfThoughtTest.lean",
+    "PhysProof/Validation/Math2Test.lean",
     "PhysProof/Validation/Measurement.lean",
     "PhysProof/Validation/MutationTest.lean",
     "PhysProof/Validation/Omnibus.lean",
@@ -2108,7 +2171,10 @@
     "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
     "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
     "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+    "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean",
     "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+    "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+    "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
     "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
     "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
     "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",

@@ -1,0 +1,286 @@
+{
+  "date": "2026-10-11",
+  "session": 938,
+  "investigation": "glossary-audit-2026-10-10",
+  "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+  "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency.",
+  "entries": [
+    {
+      "id": "renewable-cycle",
+      "disposition": "Retained the checked recurrence and speed-cancellation result; condensed historical attribution and moved the positive-stock, nonnegative-pool and modelling limits into visible scope.",
+      "source_paths": [
+        "PhysProof/Foundations/ProofEconomy/Renewal.lean",
+        "PhysProof/Foundations/Metatheory/TaoMath2.lean"
+      ],
+      "declarations_inspected": [
+        "renewalRatio",
+        "pool_succ",
+        "harvest_hasSum",
+        "lifetime_yield_independent_of_speed",
+        "physical_iff",
+        "capability_drops_out"
+      ],
+      "new_entry": false
+    },
+    {
+      "id": "red-team-blue-team",
+      "disposition": "Preserved the exact residual-set criterion while separating it from recommendations about real teams, correction capability and costs; replaced a lengthy attribution-led definition with the concept.",
+      "source_paths": [
+        "PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean"
+      ],
+      "declarations_inspected": [
+        "blueVuln",
+        "redFound",
+        "residual",
+        "blue_insert_residual_eq_iff'",
+        "blue_insert_safe_of_covered",
+        "blue_insert_residual_eq_iff_of_fresh",
+        "residual_antitone_red",
+        "replace_can_hurt"
+      ],
+      "new_entry": false
+    },
+    {
+      "id": "filter-precision",
+      "disposition": "Corrected three omissions: positive acceptance for statistical precision, fixed known completeness for identifying the base rate, and independence belonging to repeated attempts rather than the one-item precision identity.",
+      "source_paths": [
+        "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
+        "PhysProof/Foundations/Metatheory/TaoMath2.lean"
+      ],
+      "declarations_inspected": [
+        "precision",
+        "acceptRate",
+        "precision_sound",
+        "sound_acceptRate_injective",
+        "reportedRate_eq_iff_full",
+        "reportedRate_injOn",
+        "one_filter_two_questions"
+      ],
+      "new_entry": false
+    },
+    {
+      "id": "wilson-plaquette",
+      "disposition": "Added the local Wilson action with matrix-size, geometry, dependence and continuum limits.",
+      "source_paths": [
+        "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
+        "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+        "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean"
+      ],
+      "declarations_inspected": [
+        "plaqHolonomy",
+        "plaqAction_eq_trace",
+        "plaqAction_nonneg",
+        "plaqAction_le_two",
+        "plaqAction_N_zero",
+        "exp_neg_wilsonGibbsAction_eq_prod",
+        "plaqTuple_isClosed"
+      ],
+      "new_entry": true
+    },
+    {
+      "id": "gibbs-measure",
+      "disposition": "Added the normalized finite-volume measure, with positivity/integrability requirements and a distinction between mathematical coupling and thermodynamic interpretation.",
+      "source_paths": [
+        "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+        "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean"
+      ],
+      "declarations_inspected": [
+        "partitionZ",
+        "gibbsDensity_integrable",
+        "partitionZ_pos",
+        "gibbsMeasure",
+        "gibbsMeasure_isProbability",
+        "wilsonGibbs_isProbability",
+        "activationProbability_plaqAction_le_uniform"
+      ],
+      "new_entry": true
+    },
+    {
+      "id": "plaquette-adjacency-graph",
+      "disposition": "Added the concrete periodic geometry and proved incidence/degree bounds without promoting them to a probabilistic or mass-gap result.",
+      "source_paths": [
+        "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean"
+      ],
+      "declarations_inspected": [
+        "TorusPlaq",
+        "plaqGraph",
+        "card_torusPlaquettes_eq",
+        "card_plaqsThrough_le",
+        "degree_le",
+        "degree_four_three",
+        "degree_weight_lt_one_of_lt"
+      ],
+      "new_entry": true
+    },
+    {
+      "id": "edge-isoperimetric-inequality",
+      "disposition": "Added the edge-boundary concept and its quadratic entropy consequence, keeping it distinct from the still-open linear area law.",
+      "source_paths": [
+        "PhysProof/Targets/GridIsoperimetry.lean",
+        "PhysProof/Targets/GridCircuitBoundary.lean",
+        "PhysProof/Physics/Quantum/GridEntropy.lean"
+      ],
+      "declarations_inspected": [
+        "two_mul_min_card_le_crossing_sq",
+        "two_mul_min_card_le_boundary_sq",
+        "vonNeumannEntropy_le_half_log_boundary_sq",
+        "isoperimetry_equality_two_by_two"
+      ],
+      "new_entry": true
+    },
+    {
+      "id": "living-network",
+      "disposition": "Added least inductive support and exact retraction with the single-premise-set and non-semantic-support limits.",
+      "source_paths": [
+        "PhysProof/Foundations/ProofEconomy/LivingNetwork.lean"
+      ],
+      "declarations_inspected": [
+        "Supported",
+        "Supported.mono",
+        "supported_diff_iff",
+        "retraction_iff",
+        "no_circular_support"
+      ],
+      "new_entry": true
+    },
+    {
+      "id": "proof-length-frontier",
+      "disposition": "Added the shortest-proof reading of frontier, distinguishing it from graph lenses, time complexity and claims about future research.",
+      "source_paths": [
+        "PhysProof/Foundations/ProofEconomy/Frontier.lean"
+      ],
+      "declarations_inspected": [
+        "Provable",
+        "ProvableWithin",
+        "reach_mono",
+        "frontier_antitone",
+        "provableWithin_finite",
+        "frontier_infinite",
+        "difficulty_unbounded_iff_infinite",
+        "schedule_eventually_reaches",
+        "natConcl_infinite_not_unbounded",
+        "echo_provableWithin_iff"
+      ],
+      "new_entry": true
+    }
+  ],
+  "sources": [
+    {
+      "path": "PhysProof/Foundations/Metatheory/TaoMath2.lean",
+      "sha256": "1b93db1ea7559dec12bbd4818d39d38db5e59cb6bbff811938fe8436163ccfe1",
+      "line_count": 1671
+    },
+    {
+      "path": "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
+      "sha256": "fcd061dbba93289356cf057ec9b47161003da8c18a514fcce4ea39d5a698ffd9",
+      "line_count": 906
+    },
+    {
+      "path": "PhysProof/Foundations/ProofEconomy/Frontier.lean",
+      "sha256": "c1ad6cb0a418d3d9e59af99d4db026217c2b8b7fef97519dd98bfe53bcce777e",
+      "line_count": 750
+    },
+    {
+      "path": "PhysProof/Foundations/ProofEconomy/LivingNetwork.lean",
+      "sha256": "82b532dc1548044bf4de8be6140e2c88cfe155989c64c13a0bdad51a43f3783b",
+      "line_count": 368
+    },
+    {
+      "path": "PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean",
+      "sha256": "7f9ab6edf5581867dac82115b82209ec4f643fac0bfbbb979d86a708edc35e78",
+      "line_count": 683
+    },
+    {
+      "path": "PhysProof/Foundations/ProofEconomy/Renewal.lean",
+      "sha256": "9b511360213416fe622e8204d8389f587f1f5993cbd718732e09a63ad5672a68",
+      "line_count": 1346
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+      "sha256": "5a76f92b26e039fc2627bab046d4ee87c79082930167778dbc048b8cb15016a2",
+      "line_count": 272
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
+      "sha256": "08d8c7cfe9f310bd324c461d6979fa77aeb0a04b5b1764f49661d85fe772bc42",
+      "line_count": 484
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
+      "sha256": "a4e2e81ffa5984356edbec3486ab0e5d6927ba589cf45c183e651271e2da822f",
+      "line_count": 516
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropy.lean",
+      "sha256": "af093781be4a653f1eed8571d23fe80db29e1c1936ad47a88e4d4f0c790382d4",
+      "line_count": 162
+    },
+    {
+      "path": "PhysProof/Targets/GridCircuitBoundary.lean",
+      "sha256": "c8222dc43bda7ba948273ef0d456ac56a55fabeed51ecbfc26117b93b60d12e6",
+      "line_count": 174
+    },
+    {
+      "path": "PhysProof/Targets/GridIsoperimetry.lean",
+      "sha256": "c0d5042b1a0d155a3383380964e72bbec58bca9d7e00a70ee8560f8ea8e7a4b2",
+      "line_count": 381
+    }
+  ],
+  "external_context_checked": [
+    {
+      "url": "https://teorth.github.io/tao-web/ai-views.html",
+      "scope": "Checked reviewed-author summary provenance and red/blue-team attribution. The mathematical definitions and limits above are justified by local declarations; no external attribution is treated as their proof."
+    }
+  ],
+  "external_context_unavailable": [
+    {
+      "url": "https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf",
+      "result": "Web open returned inaccessible. No direct slide verification claimed; precise slide quotations removed from these concise glossary definitions."
+    }
+  ],
+  "baseline": {
+    "entries": 618,
+    "source_review_records": 111,
+    "editorial_review_records": 618,
+    "pending_source_verification": 507
+  },
+  "result": {
+    "entries": 624,
+    "source_review_records": 120,
+    "editorial_review_records": 624,
+    "pending_source_verification": 504
+  },
+  "catalog_sha256_before": "0e0738d60ef71e795742515ca531f269a58c72e65f7dac8ad0603661f5ee96d1",
+  "catalog_sha256_after": "061857e120e7e4bb8c6e8c340d1a68251ca94c758eb88879ecccac8d7218c5d4",
+  "unchanged_original_pending": "The original 504 entries without deeper source-verification records remain pending; this bounded review makes no new verification claim about them.",
+  "validation": "No new Lean compilation, kernel replay, deployment or generated-asset mutation performed by this content review.",
+  "structural_validation": {
+    "errors": [],
+    "warnings": [
+      {
+        "code": "pending-source-verification",
+        "detail": "504 entries have no valid source-verification record; editorial review is counted separately"
+      }
+    ],
+    "reviewed_entries": 120,
+    "editorial_reviewed_entries": 624,
+    "match_terms": 1549,
+    "code_terms": 15
+  },
+  "semantic_diff_check": {
+    "changed_existing": [
+      "renewable-cycle",
+      "red-team-blue-team",
+      "filter-precision"
+    ],
+    "new_ids": [
+      "wilson-plaquette",
+      "gibbs-measure",
+      "plaquette-adjacency-graph",
+      "edge-isoperimetric-inequality",
+      "living-network",
+      "proof-length-frontier"
+    ],
+    "unchanged_existing": 615
+  }
+}
