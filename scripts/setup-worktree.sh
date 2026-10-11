@@ -2,7 +2,7 @@
 # setup-worktree.sh — Prepare a worktree for parallel proof work
 #
 # Called by sub-agents at the start of their work.
-# Sets up the .lake build cache so `lake build` works without
+# Sets up the .lake build cache so the build wrapper works without
 # re-downloading or re-compiling Mathlib.
 #
 # Usage (from worktree root):
@@ -45,11 +45,9 @@ else
     fi
 fi
 
-# Copy .env for emit.sh (dashboard credentials)
-if [ -f "$MAIN_ROOT/.env" ] && [ ! -f .env ]; then
-    cp "$MAIN_ROOT/.env" .env
-    echo "  ✅ .env copied (emit.sh will work)"
-fi
+# Worker worktrees do not need publishing credentials. emit.sh routes activity
+# to the canonical checkout; publication belongs to the integrator. Preserve
+# any existing local .env, but never distribute the primary checkout's copy.
 
 # Copy .sorry-db for reference
 if [ -f "$MAIN_ROOT/.sorry-db" ] && [ ! -f .sorry-db ]; then
@@ -58,4 +56,4 @@ if [ -f "$MAIN_ROOT/.sorry-db" ] && [ ! -f .sorry-db ]; then
 fi
 
 echo ""
-echo "Worktree ready. Run 'lake build PhysProof.Module.Name' to verify."
+echo "Worktree ready. Run 'bash scripts/lake-build.sh PhysProof.Module.Name' to verify."
