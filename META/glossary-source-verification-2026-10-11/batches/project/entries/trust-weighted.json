@@ -1,0 +1,51 @@
+{
+  "id": "trust-weighted",
+  "entry": {
+    "id": "trust-weighted",
+    "title": "trust-weighted count",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A trust-weighted count applies explicitly chosen weights to classified results to summarize the corpus. The displayed value depends on the current categories, weights and input revision.</p>\n<p class=\"entry-scope\">These weights are reporting conventions, not probabilities that theorems are true. Inspect the current producer and bucket definitions; an aggregate cannot turn a vacuous or assumed result into a substantive proof.</p>\n\n<p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/compute-trust-weighted.py",
+      "sources": [
+        "scripts/compute-trust-weighted.py"
+      ],
+      "scope": "The reporting-convention and non-probability qualifications match the actual implementation."
+    },
+    "match_terms": [
+      "trust-weighted count",
+      "trust-weighted"
+    ],
+    "source_references": [
+      "docs/DASHBOARD-GUIDE.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The reporting-convention and non-probability qualifications match the actual implementation."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/compute-trust-weighted.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "5e8ae51e0c1d74c9f5593ae0d46365a1205330353755a834f666bd4f1bd38def",
+        "lines_or_sections": "WEIGHTS and classified cohort; lines 48–125",
+        "supports": "Explicit conventional weights and exact cohort alignment produce the aggregate."
+      }
+    ],
+    "findings": [
+      "Confirmed: The reporting-convention and non-probability qualifications match the actual implementation."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The reporting-convention and non-probability qualifications match the actual implementation.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

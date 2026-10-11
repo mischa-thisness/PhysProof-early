@@ -1,0 +1,51 @@
+{
+  "id": "kernel-pure",
+  "entry": {
+    "id": "kernel-pure",
+    "title": "kernel-pure (proved from bedrock alone)",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">In PhysProof, kernel-pure means a declaration’s measured axiom closure contains only the accepted Lean axioms, normally propext, Classical.choice and Quot.sound.</p>\n<p class=\"entry-scope\">The census is tied to a specific environment and revision. This property does not establish scientific meaning, non-vacuity, empirical accuracy or independent replay; uncensused declarations need their own evidence.</p>\n\n<p>Source: <code>docs/REPRODUCIBILITY.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/axiom-closure-census.py",
+      "sources": [
+        "scripts/axiom-closure-census.py"
+      ],
+      "scope": "The empty closure also qualifies. The entry already limits the result to a measured revision and makes no inference of non-vacuity, empirical accuracy or replay."
+    },
+    "match_terms": [
+      "kernel-pure",
+      "pure kernel"
+    ],
+    "source_references": [
+      "docs/REPRODUCIBILITY.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The empty closure also qualifies. The entry already limits the result to a measured revision and makes no inference of non-vacuity, empirical accuracy or replay."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/axiom-closure-census.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "ac7e278b12ba9827741c3949e164f7b389635b60aa061ad63a531e4b1cc8f23a",
+        "lines_or_sections": "KERNEL_THREE and QUERY; lines 95–140",
+        "supports": "A declaration is counted pure when measured closure adds nothing beyond the three accepted axioms."
+      }
+    ],
+    "findings": [
+      "Confirmed: The empty closure also qualifies. The entry already limits the result to a measured revision and makes no inference of non-vacuity, empirical accuracy or replay."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The empty closure also qualifies. The entry already limits the result to a measured revision and makes no inference of non-vacuity, empirical accuracy or replay.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

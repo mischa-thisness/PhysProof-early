@@ -1,0 +1,50 @@
+{
+  "id": "honesty-self-test",
+  "entry": {
+    "id": "honesty-self-test",
+    "title": "honesty self-test",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The honesty self-test checks audit detectors against a finite corpus of planted defects and clean controls, helping catch regressions in the tooling.</p>\n<p class=\"entry-scope\">Passing establishes the expected responses on those fixtures. It does not show that every future defect will be detected or that every possible clean proof avoids false alarms.</p>\n\n<p>Source: <code>scripts/test-honesty-detectors.py</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/test-honesty-detectors.py",
+      "sources": [
+        "scripts/test-honesty-detectors.py"
+      ],
+      "scope": "Finite defect/control fixtures test known detector behavior; the entry explicitly rejects universal completeness claims."
+    },
+    "match_terms": [
+      "honesty self-test"
+    ],
+    "source_references": [
+      "scripts/test-honesty-detectors.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Finite defect/control fixtures test known detector behavior; the entry explicitly rejects universal completeness claims."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/test-honesty-detectors.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "154b025fa80552ad8c092494ae4def767410b4bab8fd66412c11c3c25687eb6a",
+        "lines_or_sections": "MANIFEST expected_positive and expected_negative controls; report generation",
+        "supports": "Finite defect/control fixtures test known detector behavior; the entry explicitly rejects universal completeness claims."
+      }
+    ],
+    "findings": [
+      "Confirmed: Finite defect/control fixtures test known detector behavior; the entry explicitly rejects universal completeness claims."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Finite defect/control fixtures test known detector behavior; the entry explicitly rejects universal completeness claims.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

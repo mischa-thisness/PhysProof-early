@@ -1,0 +1,51 @@
+{
+  "id": "conditional-form",
+  "entry": {
+    "id": "conditional-form",
+    "title": "conditional form",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A conditional-form finding flags a theorem that repackages its substantive premises as the claimed conclusion, often in an existential witness. The project detector recognizes selected source patterns, including tuples of hypothesis names and certain forwarding proofs.</p>\n<p>For example, from P and an available a one can prove ∃ x, P. This does not establish P. A flagged conditional lemma can be useful when its role is disclosed; the detector is a review aid rather than a complete semantic test.</p>\n<p>An inventory of supplied ingredients is useful, but it does not produce those ingredients. This analogy concerns the claim being made, not the validity of conditional reasoning.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/detect-conditional-form.py",
+      "sources": [
+        "scripts/detect-conditional-form.py"
+      ],
+      "scope": "The existential example and the empty-witness-type qualification are sound. Added the detector’s heuristic scope."
+    },
+    "match_terms": [
+      "conditional form",
+      "conditional-form"
+    ],
+    "source_references": [
+      "scripts/detect-conditional-form.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The existential example and the empty-witness-type qualification are sound. Added the detector’s heuristic scope."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/detect-conditional-form.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "72ee0b6449b478d48de1d5830efcbe36a9d3f1df90f1c70ac8dab8d84b3a0aa3",
+        "lines_or_sections": "classify_theorem; check_anonymous_constructor; lines 304–342,648–710",
+        "supports": "The detector recognizes specific syntactic repackaging patterns and distinguishes disclosed and undisclosed findings."
+      }
+    ],
+    "findings": [
+      "Clarified that the actual detector is syntactic and intentionally incomplete."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "The existential example and the empty-witness-type qualification are sound. Added the detector’s heuristic scope.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

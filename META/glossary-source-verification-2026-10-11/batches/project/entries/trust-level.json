@@ -1,0 +1,51 @@
+{
+  "id": "trust-level",
+  "entry": {
+    "id": "trust-level",
+    "title": "trust level (axiom strata)",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A trust level categorizes an assumption or result according to the project’s declared evidence policy, distinguishing accepted logical axioms, proved dependencies, admitted mathematical or physical premises and open gaps.</p>\n<p class=\"entry-scope\">The category system and dependency source are reporting conventions. A curated graph score is not a full kernel axiom closure, and an accepted logical axiom does not certify scientific interpretation.</p>\n\n<p>Source: <code>scripts/axiom-stratification.py</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/axiom-stratification.py",
+      "sources": [
+        "scripts/axiom-stratification.py"
+      ],
+      "scope": "The entry’s warning that a curated score is not a kernel closure is essential and supported by the BFS implementation."
+    },
+    "match_terms": [
+      "trust level",
+      "axiom strata"
+    ],
+    "source_references": [
+      "scripts/axiom-stratification.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The entry’s warning that a curated score is not a kernel closure is essential and supported by the BFS implementation."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/axiom-stratification.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e6e94084919c981e097d3cf7cd7985d5b07b58de93c0ec95d3d3000880f0841e",
+        "lines_or_sections": "LEVEL_NAMES; classify_axiom; compute_trust_scores lines 574–645",
+        "supports": "Assigns policy strata and propagates maximum level over blockedBy planning edges."
+      }
+    ],
+    "findings": [
+      "Confirmed: The entry’s warning that a curated score is not a kernel closure is essential and supported by the BFS implementation."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The entry’s warning that a curated score is not a kernel closure is essential and supported by the BFS implementation.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

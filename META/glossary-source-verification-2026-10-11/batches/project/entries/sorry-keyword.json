@@ -1,0 +1,69 @@
+{
+  "id": "sorry-keyword",
+  "entry": {
+    "id": "sorry-keyword",
+    "title": "sorry / sorryAx",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect height=\"44\" rx=\"4\" stroke=\"var(--fg-dim)\" width=\"56\" x=\"12\" y=\"14\"></rect><path d=\"M30 14 L30 30 A10 10 0 0 0 50 30 L50 14\" stroke=\"var(--bad)\"></path><line stroke=\"var(--bad)\" stroke-dasharray=\"3 4\" x1=\"40\" x2=\"40\" y1=\"30\" y2=\"58\"></line><path d=\"M22 58 L58 58\" stroke=\"var(--rule)\"></path><circle cx=\"40\" cy=\"66\" fill=\"var(--bad)\" r=\"3\" stroke=\"none\"></circle><path d=\"M16 44 L24 44 M56 44 L64 44\" stroke=\"var(--fg-dim)\" stroke-width=\"1.4\"></path></svg>\n<p class=\"entry-definition\">The Lean keyword sorry admits an inhabitant of the required type through the polymorphic axiom sorryAx. Explicit sorry and synthetic placeholders produced after errors are distinguishable in the elaborator.</p>\n<p>A declaration depending on sorryAx remains conditional on that admitted axiom even when compilation succeeds. #print axioms is a dependency inspection; PhysProof’s ledger and scanners are separate tools whose coverage and freshness must be checked.</p>\n<p>A typed placeholder reserves the shape of an unfinished part. It is not the completed part, and a project log is not created by Lean’s kernel itself.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Meta/Sorry.lean",
+        "scripts/classify-proof-kind.py"
+      ],
+      "scope": "Removed automatic-ledger and unconditional logging guarantees."
+    },
+    "match_terms": [
+      "sorryAx",
+      "sorry keyword",
+      "sorry placeholder",
+      "Lean sorry"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Removed automatic-ledger and unconditional logging guarantees."
+    },
+    "code_terms": [
+      "sorry"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "8f7cb4fa6dd34299944ad2b083b8a4b205e69c50893df3b199d130a2fbf0280b",
+        "lines_or_sections": "sorryAx declaration and docstring; lines 727–745",
+        "supports": "sorryAx supplies an inhabitant of any Sort; explicit sorry is non-synthetic."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Meta/Sorry.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "f537c9417a005a59fb210b451765419f21d182f6e54a37be515b7eb48c0e5d50",
+        "lines_or_sections": "mkSorry and labeled sorries; lines 19–46",
+        "supports": "Elaboration constructs sorryAx terms; labels/uniqueness may decorate them."
+      },
+      {
+        "path_or_url": "scripts/classify-proof-kind.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "23976f7cc43e7e83c1fb30343e290428e515c7f51137ee44673b13673174a87d",
+        "lines_or_sections": "_sorry_transitive_names",
+        "supports": "Project ledger and census are separate downstream tools."
+      }
+    ],
+    "findings": [
+      "Lean does not automatically log every use into PhysProof sorry-db; removed that promise and the escape-door logging analogy."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Removed automatic-ledger and unconditional logging guarantees.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}
