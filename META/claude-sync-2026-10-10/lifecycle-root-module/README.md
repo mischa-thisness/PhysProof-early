@@ -121,3 +121,26 @@ drift apart again:
 - The census-contract looseness the reviewer of `77aee43fd` noted (1e-3 s
   lean tolerance, an older olean rule, no `.ilean` check). It predates both
   fixes.
+
+## Neighbouring consumers keyed on their producers (second commit)
+
+The review found three consumers whose key differed from the producer they
+check, all in the same family as the lifecycle sites:
+
+| Consumer | Producer | Before | After |
+|---|---|---|---|
+| `check-dashboard-freshness.py` `contract_rigor_inputs_current` | `rigor-summary.py` and its detectors, which walk `PhysProof/` as text and never read the root | `77aee43fd` had added `PhysProof.lean`, by analogy with the census | `PhysProof/**` only, in the contract and in the rigor row's manifest inputs |
+| `manifest.json` Progress line row inputs | `build-progress-observatory.py` `source_files`, which fingerprints `PhysProof.lean` | `PhysProof/**` only | adds `PhysProof.lean` |
+| `graph-audit.py` atlas freshness | `build-proof-atlas.py` stage 1, which now records `PhysProof.ilean` in `ileanMaxMtime` | newest `.ilean` under `PhysProof/` only | adds `PhysProof.ilean` |
+
+The first was the costly one. After a root-only commit, `rigor-summary.py
+--refresh-stale` correctly re-ran nothing, but the contract then called the
+detector reports stale. Unless the root moved after the ship, that verdict
+was STALE, not INCONCLUSIVE, and a STALE fails deploy Layer 5.
+
+`tests/test-freshness-producer-keys.py` (4 tests, wired into `make test`)
+runs each consumer against a throwaway tree. The Progress-row test checks
+that the row's input globs cover every file the producer fingerprints. On the
+earlier scripts, 3 of the 4 tests fail; the one that passes is the control (a
+module edit still reads STALE).
+

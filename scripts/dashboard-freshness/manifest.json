@@ -143,7 +143,7 @@
        {"name": "total_findings", "live": "intelligence:rigor_suite.total_findings", "fresh": {"store": ".rigor-suite.json", "path": "total_findings"}}
      ],
      "contracts": [{"name": "rigor_inputs_current", "verdict": "STALE", "reason": "input"}],
-     "inputs": {"sources": ["PhysProof/**/*.lean", "PhysProof.lean", "scripts/detect-*.py", "scripts/rigor-summary.py", "scripts/_lean_*.py", "data/*.json"], "sorry_db_statuses": true}},
+     "inputs": {"sources": ["PhysProof/**/*.lean", "scripts/detect-*.py", "scripts/rigor-summary.py", "scripts/_lean_*.py", "data/*.json"], "sorry_db_statuses": true}},
     {"stat": "build", "pill_labels": ["build"],
      "fields": [{"name": "status", "live": "state:state.build_status", "fresh": {"derive": "build_status"}, "inconclusive_while_building": true}],
      "inputs": {"sources": ["PhysProof/**/*.lean", "PhysProof.lean", "lakefile.*", "lake-manifest.json", "lean-toolchain"], "files": [".build-clean-stamp", ".last-build-output.exit", ".last-build-output.target"]}},
@@ -199,7 +199,7 @@
        {"name": "source_revision", "live": "progress:source_revision"}
      ],
      "contracts": [{"name": "progress_revision"}],
-     "inputs": {"sources": ["PhysProof/**/*.lean", "data/progress-evidence.json", "scripts/build-progress-observatory.py", "scripts/_session_continuity.py", "JOURNAL/continuity/*.json", "META/*/publication-receipt.json"], "files": [".envcheck-result", ".last-build-output.exit"], "head": true}},
+     "inputs": {"sources": ["PhysProof/**/*.lean", "PhysProof.lean", "data/progress-evidence.json", "scripts/build-progress-observatory.py", "scripts/_session_continuity.py", "JOURNAL/continuity/*.json", "META/*/publication-receipt.json"], "files": [".envcheck-result", ".last-build-output.exit"], "head": true}},
     {"stat": "Roadmap page", "pill_labels": ["Roadmap"],
      "fields": [
        {"name": "markdown_sha256", "live": "roadmap:markdown", "fresh": {"file": "ROADMAP.md"}, "transform": "sha256"},

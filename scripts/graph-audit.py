@@ -375,9 +375,15 @@ def check_atlas_report(atlas_dir: Path, regions_json: Path, client_src: str,
         scc = report.get("sccNontrivial", report.get("scc_nontrivial"))
         if isinstance(scc, int) and scc > 5:
             out.append(("warn", "atlas: %d non-trivial SCCs in the dependency graph (expected <= 5)" % scc))
-        # freshness vs the ileans it was built from
+        # freshness vs the ileans it was built from: the root module's
+        # PhysProof.ilean as well, as build-proof-atlas.py's freshness_files
+        # records it in sources.ileanMaxMtime (2026-10-11)
         try:
-            newest = max(p.stat().st_mtime for p in (ROOT / ".lake/build/lib/lean/PhysProof").rglob("*.ilean"))
+            lib = ROOT / ".lake/build/lib/lean"
+            ileans = list((lib / "PhysProof").rglob("*.ilean"))
+            if (lib / "PhysProof.ilean").is_file():
+                ileans.append(lib / "PhysProof.ilean")
+            newest = max(p.stat().st_mtime for p in ileans)
             src_m = (manifest.get("sources") or {}).get("ileanMaxMtime")
             try:
                 src_m = float(src_m)

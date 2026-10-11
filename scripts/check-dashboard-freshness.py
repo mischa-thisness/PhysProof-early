@@ -1257,10 +1257,13 @@ class Checker:
         if isinstance(stale, list) and stale:
             add("STALE", f"input: {len(stale)} detector report(s) flagged stale by the aggregate: {', '.join(map(str, stale[:4]))}")
         oldest = parse_iso(inputs.get("oldest_generated"))
-        # Root module included, as in derive_census_contract: its imports decide
-        # which declarations the detectors see.
-        lean = [m for m, _ in self.glob_mtimes("PhysProof.lean")]
-        lean += [m for m, _ in self.glob_mtimes("PhysProof/**/*.lean")]
+        # PhysProof/** only, the key rigor-summary.py and its detectors use: each
+        # detector walks the PhysProof/ directory as text and never reads the
+        # root module. 77aee43fd had added PhysProof.lean here by analogy with
+        # the census (which queries `import PhysProof`); then a root-only commit
+        # made the contract call reports stale that the producer, correctly,
+        # had no reason to re-run (review of 2026-10-11).
+        lean = [m for m, _ in self.glob_mtimes("PhysProof/**/*.lean")]
         newest = max(lean) if lean else None
         if oldest is None:
             add("STALE", "input: rigor_suite.inputs.oldest_generated missing")
