@@ -44,6 +44,10 @@ research/
 .hypothesis-ingested-ids
 .hypothesis-errors
 .env
+# The Codex app writes its private config, credentials included, into the
+# checkout it runs in. Its tracked hooks.json and hooks/ stay tracked.
+/.codex/config.toml
+/.codex/auth.json
 dashboard/.wrangler/
 dashboard-v2/node_modules/
 *.DS_Store

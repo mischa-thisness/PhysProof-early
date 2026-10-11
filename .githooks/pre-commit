@@ -3,8 +3,9 @@
 
 echo "🔍 Scanning for secrets with gitleaks..."
 
-# Run gitleaks on staged files
-if ! gitleaks protect --staged --verbose; then
+# Run gitleaks on staged files. --redact keeps a found secret out of the
+# output, which seats often save into META/*/source-commit.log files.
+if ! gitleaks protect --staged --redact --verbose; then
     echo ""
     echo "❌ COMMIT BLOCKED: Secrets detected!"
     echo ""

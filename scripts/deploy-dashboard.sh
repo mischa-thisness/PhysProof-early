@@ -43,6 +43,36 @@ if grep -q '^\s*minify.*false' "$PROJECT_DIR/dashboard/esbuild.config.mjs" 2>/de
     exit 1
 fi
 
+# BEGIN WORKER ORDERING CHECK (2026-10-11)
+# The Worker upload below replaces the live dashboard code, and push-dashboard's
+# ordering guard (s920 P2) used to run only for the data sync, after that
+# upload. A deploy from a checkout behind the live revision (a main checkout
+# that has not pulled, or main while the site runs an unmerged branch, as it
+# did on 2026-10-10 with Codex's e32458f17) swapped in older code first and
+# only then had its data push refused. Ask the same guard before any work, and
+# again just before the upload. The guard reads the live revision from the
+# last data sync (/api/history); the Worker upload records none, so another
+# checkout's deploy that has uploaded but not yet synced is invisible to it.
+# Closing that gap needs a shared publish lock or a revision stamped into the
+# Worker (coordination proposal, P4). An unreadable live revision (exit 3) is
+# not a refusal: a broken live Worker must not block the deploy that repairs
+# it, and the data sync's own check before its POST still fails closed.
+worker_ordering_check() {
+    local rc=0
+    (cd "$PROJECT_DIR" && DASHBOARD_ORDER_CHECK_ONLY=1 REQUIRE_DASHBOARD_SYNC=1 \
+        PHYSPROOF_DASH_URL="${PHYSPROOF_DASH_URL:-https://${DOMAIN}}" \
+        bash "$PROJECT_DIR/scripts/push-dashboard.sh") || rc=$?
+    case "$rc" in
+        0) ;;
+        3) echo "  ⚠ ($1) the live revision could not be read (is the live Worker down?); deploying anyway." ;;
+        *) echo "  ❌ ABORT ($1): the live dashboard is not at HEAD or an ancestor of HEAD, so this deploy would replace newer live code. Nothing was uploaded."
+           exit 1 ;;
+    esac
+}
+# END WORKER ORDERING CHECK
+echo "-> Ordering check (live revision vs HEAD)..."
+worker_ordering_check "before the build"
+
 # BEGIN SOURCE ATLAS PREFLIGHT
 # Validate compiler freshness and the paired axiom census before publishing
 # any code. A previous atlas is not evidence for the current Lean checkout.
@@ -431,6 +461,7 @@ if [ -z "$CF_ANALYTICS_TOKEN" ]; then
 fi
 
 # ── Deploy worker ──
+worker_ordering_check "before the Worker upload"
 echo "-> Deploying $WORKER_NAME to account $ACCOUNT_ID..."
 
 # Write auth headers to temp file to avoid exposing the credential in ps aux

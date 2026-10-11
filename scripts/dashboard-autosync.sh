@@ -70,9 +70,10 @@
 #   and re-sending the same data cannot fix it, so it is logged, not retried.
 #
 #   The push runs with the publish overrides ALLOW_REVISION_REGRESS,
-#   DASHBOARD_PAYLOAD_OUT, DASHBOARD_RECORD_NONCE_OUT, PUBLISH_LOCK_WAIT and
-#   REQUIRE_DASHBOARD_SYNC removed: an unattended publish never inherits them
-#   from the shell that made the commit.
+#   DASHBOARD_ORDER_CHECK_ONLY, DASHBOARD_PAYLOAD_OUT,
+#   DASHBOARD_RECORD_NONCE_OUT, PUBLISH_LOCK_WAIT and REQUIRE_DASHBOARD_SYNC
+#   removed: an unattended publish never inherits them from the shell that
+#   made the commit.
 #
 # Files (all gitignored): .dashboard-sync.pending (trigger reasons, one per
 # line), .dashboard-autosync.lock (one waiter; holds the last attempt epoch),
@@ -430,7 +431,7 @@ SPAWNPY
             log "DRY RUN: would run SKIP_BUILD=1 SKIP_BRIDGE=1 SKIP_JOURNALS=1 bash scripts/push-dashboard.sh (nothing refreshed or sent)"
         else
             env -u ALLOW_REVISION_REGRESS -u DASHBOARD_PAYLOAD_OUT -u DASHBOARD_RECORD_NONCE_OUT \
-                -u PUBLISH_LOCK_WAIT -u REQUIRE_DASHBOARD_SYNC \
+                -u PUBLISH_LOCK_WAIT -u REQUIRE_DASHBOARD_SYNC -u DASHBOARD_ORDER_CHECK_ONLY \
                 SKIP_BUILD=1 SKIP_BRIDGE=1 SKIP_JOURNALS=1 \
                 bash scripts/push-dashboard.sh >> "$LOG" 2>&1 7>&- || rc=$?
         fi

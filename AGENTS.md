@@ -40,6 +40,47 @@ Run normal Git hooks and signing. Do not merge to main without build and smoke.
 An mtime stamp is local evidence only; external verification uses the exact-commit
 procedure in [REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
 
+## Concurrent seats
+
+Several agents work this repository at once: the autonomous loop, Claude
+Remote Control threads, the Codex app, sometimes another machine. Each is a
+seat. Mischa approved these rules on 2026-10-11; the evidence and the changes
+still to come are in
+[the coordination proposal](META/claude-project/claude-codex-coordination-2026-10-11.md).
+
+1. **Work in your own worktree on your own branch**, created from a freshly
+   fetched `origin/main`, never from local `main` or `HEAD`. The main checkout
+   `~/projects/PhysProof` belongs to the integrator (the loop when it runs):
+   other seats read there and nothing more. `emit.sh` is the exception; it
+   writes every seat's events there on purpose. Codex threads start in the
+   main checkout, so create a worktree (`create_worktree` from `origin/main`)
+   before the first write and pass it as the working directory to every
+   command and subagent. No worktrees under `/tmp`.
+2. **Look before you choose work.** Run `python3 scripts/seats.py --fetch --live`.
+   Search for the target on main (`git grep -n <name> origin/main`), on other
+   branches, in `.proposals.json` and in its `.sorry-db` notes.
+3. **Commit each verified piece by explicit path and push your branch** to
+   `origin`. Never force-push, and never rebase a branch you have pushed.
+4. **Only the integrator pushes `main` and publishes.** Push your branch and
+   hand it over. The integrator merges between cycles, builds, runs the
+   honesty detectors and the dashboard smoke, pushes `main` to both remotes,
+   then deploys from the main checkout at that commit. Do not deploy from a
+   worktree or a seat branch, and do not upload the Worker or KV values
+   directly to Cloudflare.
+5. **The integrator reserves session numbers.** Other seats do not run
+   `make session`, `make end` or `session-loop.sh`. They set
+   `PHYSPROOF_AGENT` (`Codex`, `Claude Fable`, `Claude Opus`),
+   `PHYSPROOF_SESSION_ID` to the open session and their own
+   `PHYSPROOF_INVESTIGATION_ID`.
+6. **Hand off before you stop.** Commit, push your branch and add a continuity
+   followup that names what is unfinished. To take over another seat's work,
+   branch from its tip as `handoff/<seat>/<task>`; never commit inside another
+   seat's worktree or on its branch.
+7. **Never hand-merge generated files.** Pure reports take main's copy and are
+   regenerated. History stores (`.sorry-db` attempt history and permanent
+   admissions, `.retrospective.json`) are unioned by record. Decisions
+   (`.proposals.json`) are merged entry by entry.
+
 ## Core Principles
 
 1. **Everything must typecheck.** `bash scripts/lake-build.sh <Target>` for fast iteration, full `bash scripts/lake-build.sh` when done. If you can't make it typecheck, leave a `sorry` with a `-- TODO:` comment.

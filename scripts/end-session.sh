@@ -1676,12 +1676,22 @@ else
     # someone else's commit" (prop-2026-08-30-004).
     PRE_COMMIT_HEAD=$(git rev-parse HEAD 2>/dev/null || true)
     COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && { echo "  Committed"; COMMIT_OK=1; } || {
-        if grep -q "nothing to commit" <<< "$COMMIT_OUTPUT"; then
+        # "nothing added to commit but untracked files present" is git's
+        # wording when only untracked files exist; it is not a refusal.
+        if grep -qE "nothing (added )?to commit" <<< "$COMMIT_OUTPUT"; then
             echo "  (nothing to commit)"
             COMMIT_OK=1  # nothing to commit is fine
         else
             echo "  Commit failed:"
             echo "$COMMIT_OUTPUT" | sed 's/^/    /'
+            # A refused commit (the gitleaks pre-commit scan, a doc or build
+            # guard) used to leave the exit code at 0, so the loop published
+            # and moved on, and the next iteration restaged the same files
+            # and was refused again, silently (2026-10-11 review). Fail
+            # closed like the integrity blocks below, and say why on the feed.
+            COMMIT_BLOCK=1
+            bash scripts/emit.sh stuck "commit_refused" \
+                "close-out commit refused: $(grep -m1 -E 'BLOCKED|leaks found|ERROR|error' <<< "$COMMIT_OUTPUT" | head -c 200)" 2>/dev/null || true
         fi
     }
 fi
@@ -2061,6 +2071,7 @@ echo "+==========================================+"
 # (it fixed a *crashing* end-session, not a *deliberately-blocking* one).
 # VACUOUS / PHANTOM stay exit-0: those are benign expected skips the loop's
 # phantom-reuse + empty-cycle handling already accounts for.
-if [ "$PHASE_FAILURES" -gt 0 ] || [ "${INTEGRITY_BLOCK:-0}" -eq 1 ] || [ "${SVG_MISSING_BLOCK:-0}" -eq 1 ]; then
+if [ "$PHASE_FAILURES" -gt 0 ] || [ "${INTEGRITY_BLOCK:-0}" -eq 1 ] || [ "${SVG_MISSING_BLOCK:-0}" -eq 1 ] \
+   || [ "${COMMIT_BLOCK:-0}" -eq 1 ]; then
     exit 1
 fi
