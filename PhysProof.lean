@@ -489,6 +489,15 @@ import PhysProof.Foundations.ProofEconomy.ExpositionChannel
 import PhysProof.Foundations.Metatheory.TaoICM
 import PhysProof.Validation.ProofEconomyTest
 import PhysProof.Validation.ExpositionChannelTest
+-- Foundations: ProofEconomy + Metatheory (Phase 10 — Math 2.0, Compiled,
+-- Papers/math-2-0/ (draft), Tao's Caltech 2026 lecture and AI-views page)
+import PhysProof.Foundations.ProofEconomy.FilterPrecision
+import PhysProof.Foundations.ProofEconomy.RedBlueTeam
+import PhysProof.Foundations.ProofEconomy.Renewal
+import PhysProof.Foundations.ProofEconomy.Frontier
+import PhysProof.Foundations.ProofEconomy.LivingNetwork
+import PhysProof.Foundations.Metatheory.TaoMath2
+import PhysProof.Validation.Math2Test
 -- Combinatorics: machine-checked entries for the optimization-constants database
 -- (Tao ICM 2026 slide 52) — see Papers/proof-indigestion
 import PhysProof.Combinatorics.MoserSpindle
