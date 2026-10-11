@@ -1,0 +1,56 @@
+{
+  "id": "hurwitz-zeta-residue",
+  "entry": {
+    "id": "hurwitz-zeta-residue",
+    "title": "Hurwitz zeta / residue theorem",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">For $a&gt;0$ and $\\operatorname{Re}(s)&gt;1$, the <strong>Hurwitz zeta function</strong> starts from $\\zeta(s,a)=\\sum_{n=0}^{\\infty}(n+a)^{-s}$ and is continued meromorphically in $s$. A <strong>residue</strong> is the coefficient of $(z-z_0)^{-1}$ near an isolated singularity; residue theorems relate contour integrals to sums of these coefficients.</p>\n<p class=\"entry-scope\">These are separate constructions. The pinned Mathlib HurwitzZeta API uses a parameter modulo1 with its documented periodic convention, so arbitrary positive shifts require translation care. PhysProof’s inspected rectangle theorem requires meromorphicity, finitely many simple poles and no boundary poles; its normalized contour integral equals the residue sum.</p>\n<!--P:hurwitz-zeta-residue--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A residue extracts the singular coefficient that contributes to a contour integral. A shifted zeta series is one possible analytic function to study, not something automatically supplied by defining rectangles.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/NumberTheory/LSeries/HurwitzZeta.lean\" target=\"_blank\" rel=\"noopener\">HurwitzZeta.lean</a>, <code>PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/NumberTheory/LSeries/HurwitzZeta.lean",
+      "sources": [
+        "PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Hurwitz zeta",
+      "residue theorem"
+    ],
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/NumberTheory/LSeries/HurwitzZeta.lean",
+      "PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/NumberTheory/LSeries/HurwitzZeta.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "d1bdbcb6d96cd427d204aaa85359fff994ca88c85d86bf9129130b314b7b9fc3",
+        "lines_or_sections": "13–36, 50–67",
+        "supports": "Hurwitz series, continuation and periodic parameter convention."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "73db4b794761496bb92ccf8a115d731048225a190b13cafe78041f6103558911",
+        "lines_or_sections": "1012–1019",
+        "supports": "Exact rectangle residue theorem and its hypotheses."
+      }
+    ],
+    "findings": [
+      "Added convergence/shift conventions and exact simple-pole rectangle scope instead of inferring a full development from a module name."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

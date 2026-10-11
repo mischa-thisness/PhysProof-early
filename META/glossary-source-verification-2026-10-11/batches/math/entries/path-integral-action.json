@@ -1,0 +1,56 @@
+{
+  "id": "path-integral-action",
+  "entry": {
+    "id": "path-integral-action",
+    "title": "Path integral / action",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>path integral</strong> formally expresses a quantum transition amplitude as a sum over histories weighted by $e^{iS[q]/\\hbar}$, where $S[q]$ is the action. Stationary-phase methods connect suitable semiclassical limits to stationary classical trajectories.</p>\n<p class=\"entry-scope\">A formal symbol for an integral is not a constructed measure. Wick rotation can relate suitable real-time and Euclidean theories, but does not automatically guarantee convergence, positivity or reconstruction. PhysProof’s inspected WickRotation compatibility is an opaque predicate supplied by a named axiom; it is not an explicit analytic-continuation identity.</p>\n<!--P:path-integral-action--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Each history contributes an amplitude with an action-dependent phase. Nearby phases may reinforce near stationary histories, while others cancel; this is an approximation picture with hypotheses, not a guarantee that one classical path always wins.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://ocw.mit.edu/courses/8-321-quantum-theory-i-fall-2017/e7c103b8e7ee71a613da948682f9a123_MIT8_321F17_lec10.pdf\" target=\"_blank\" rel=\"noopener\">e7c103b8e7ee71a613da948682f9a123_MIT8_321F17_lec10.pdf</a>, <code>PhysProof/Physics/QFT/Constructive/WickRotation.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://ocw.mit.edu/courses/8-321-quantum-theory-i-fall-2017/e7c103b8e7ee71a613da948682f9a123_MIT8_321F17_lec10.pdf",
+      "sources": [
+        "PhysProof/Physics/QFT/Constructive/WickRotation.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "path integral",
+      "path integrals"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://ocw.mit.edu/courses/8-321-quantum-theory-i-fall-2017/e7c103b8e7ee71a613da948682f9a123_MIT8_321F17_lec10.pdf",
+      "PhysProof/Physics/QFT/Constructive/WickRotation.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://ocw.mit.edu/courses/8-321-quantum-theory-i-fall-2017/e7c103b8e7ee71a613da948682f9a123_MIT8_321F17_lec10.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§10.1.2, pp.50–51, equations10.23–10.25",
+        "supports": "Formal path integral, action and stationary-phase relation."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "9be7b7a34e18cd84f085ad25ae3ae2db7fe9b7dda5067d15fd93521f50976bc3",
+        "lines_or_sections": "190–233",
+        "supports": "Opaque two-point compatibility and unconditional placeholder supplier."
+      }
+    ],
+    "findings": [
+      "Removed automatic convergence/positive-weight claims and deterministic classical-path rhetoric; made local compatibility interface explicit."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

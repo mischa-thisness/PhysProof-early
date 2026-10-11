@@ -1,0 +1,56 @@
+{
+  "id": "entanglement",
+  "entry": {
+    "id": "entanglement",
+    "title": "Entanglement",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">For a fixed bipartition, a pure state is <strong>entangled</strong> when it is not a product vector. In finite dimensions a mixed state is entangled when it is not a convex mixture of product density operators.</p>\n<p class=\"entry-scope\">Entanglement depends on the specified tensor-product split. In infinite dimensions the definition of separability requires an appropriate closure. Mixed-state entropy alone is not an entanglement measure, and entangled states need not violate a particular Bell test.</p>\n<!--P:entanglement--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The joint state can contain correlations that cannot be reproduced by mixing independent quantum states of the two parts. Ordinary classical correlation alone does not establish entanglement.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://cs.uwaterloo.ca/~watrous/TQI/TQI.6.pdf\" target=\"_blank\" rel=\"noopener\">TQI.6.pdf</a>, <code>PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.6.pdf",
+      "sources": [
+        "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "entanglement",
+      "entangled state"
+    ],
+    "source_references": [
+      "https://cs.uwaterloo.ca/~watrous/TQI/TQI.6.pdf",
+      "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.6.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§6.1.1, Definitions6.1–6.2; §6.5 pp.388–389",
+        "supports": "Finite-dimensional separability relative to a bipartition and entangled states without Bell-nonlocal correlations."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "541a1b4df0aa61b51d4dc32ddbeb4480cd75c12930c2b238b3093e63ba6d19cf",
+        "lines_or_sections": "178–216, 284–292",
+        "supports": "Finite-dimensional density and entropy framework used in the project."
+      }
+    ],
+    "findings": [
+      "Added finite-dimensional convex-mixture scope; removed any implication that arbitrary mixed-state entropy is entanglement."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

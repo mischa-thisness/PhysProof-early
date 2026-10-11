@@ -1,0 +1,46 @@
+{
+  "id": "field-strength",
+  "entry": {
+    "id": "field-strength",
+    "title": "Field strength / curvature",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The <strong>field strength</strong> of a gauge potential is its curvature. In local components, $F_{\\mu\\nu}=\\partial_\\mu A_\\nu-\\partial_\\nu A_\\mu+[A_\\mu,A_\\nu]$; for matrix-valued forms this is $F=dA+A\\wedge A$.</p>\n<p class=\"entry-scope\">The bracket term vanishes for an abelian Lie algebra. In graded-form bracket notation the same expression is dA+½[A,A]. PhysProof’s coordinate definition takes its bracket explicitly; being curvature does not by itself mean the field solves the Yang–Mills equations.</p>\n<!--P:field-strength--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Curvature measures the infinitesimal mismatch from comparing fibers around a loop. Noncommuting internal transformations contribute the bracket term.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/Classical/YangMillsClassical.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "field strength",
+      "field-strength tensor"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Classical/YangMillsClassical.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "14fad2cc4f24ebffe3a4eb3709769c15aa5f9695dafa066bd8a221561c0b6e80",
+        "lines_or_sections": "250–272",
+        "supports": "Actual smooth field and derivative-plus-bracket definition."
+      }
+    ],
+    "findings": [
+      "Verified signs/components; kept dynamics distinct from the definition of curvature."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "lagrangian",
+  "entry": {
+    "id": "lagrangian",
+    "title": "Lagrangian / action functional",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>Lagrangian</strong> $L(q,\\dot q,t)$ specifies an action functional $S[q]=\\int L(q(t),\\dot q(t),t)\\,dt$. In common mechanical models it is kinetic minus potential energy. Stationary action means the first variation vanishes for the allowed variations.</p>\n<p class=\"entry-scope\">Stationarity is not necessarily a minimum. PhysProof’s inspected stationary-action equivalence concerns an autonomous scalar Lagrangian and a C² path, with C² regularity of L jointly in position and velocity and variations vanishing at both endpoints.</p>\n<!--P:lagrangian--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The action assigns a number to an entire candidate trajectory. Stationarity asks whether every allowed small perturbation leaves that number unchanged to first order; it need not select a unique or least-scoring path.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/Classical/Lagrangian.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Classical/Lagrangian.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Lagrangian",
+      "Lagrangians",
+      "action functional"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Physics/Classical/Lagrangian.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Classical/Lagrangian.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "dea1b7365f1f4accedb2938836e3dcb736fbef1805c86d3846f015d14db52f97",
+        "lines_or_sections": "174–245, 748–755",
+        "supports": "Autonomous and action definitions, endpoint variation condition, exact equivalence hypotheses."
+      }
+    ],
+    "findings": [
+      "Replaced file-level sorry counts with actual theorem scope; removed claim that all natural motion automatically minimizes the action."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

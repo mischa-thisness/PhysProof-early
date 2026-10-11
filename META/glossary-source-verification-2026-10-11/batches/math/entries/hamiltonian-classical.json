@@ -1,0 +1,46 @@
+{
+  "id": "hamiltonian-classical",
+  "entry": {
+    "id": "hamiltonian-classical",
+    "title": "Hamiltonian (classical) / Legendre transform",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A classical <strong>Hamiltonian</strong> describes dynamics in position–momentum phase space through Hamilton’s equations. When the velocity-to-momentum map can be inverted, $p=\\partial L/\\partial\\dot q$ gives the Legendre transform $H=p\\cdot\\dot q-L$.</p>\n<p class=\"entry-scope\">PhysProof defines the convex dual as a supremum over velocities. Its equivalence theorem additionally assumes boundedness, attainment and differentiability; these do not follow merely from writing the supremum. Conservation is proved for an autonomous C¹ Hamiltonian along differentiable Hamilton flows. Explicit time dependence or singular Lagrangians need separate analysis.</p>\n<!--P:hamiltonian-classical--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Changing from velocity to momentum coordinates can describe the same regular dynamics. The coordinate change and finite supremum must actually exist before the two descriptions can be identified.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/Classical/Hamiltonian.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Classical/Hamiltonian.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "classical Hamiltonian",
+      "Legendre transform"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Classical/Hamiltonian.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Classical/Hamiltonian.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "d6155d87cc599ff970654ed69dd6d9d56bb66bc2e52af0ef206fc55a86bb09ab",
+        "lines_or_sections": "163–172, 421–483, 871–876",
+        "supports": "Supremum definition, flow, equivalence assumptions and autonomous energy derivative theorem."
+      }
+    ],
+    "findings": [
+      "Added exact dual regularity hypotheses and separated formal total supremum from a valid finite Legendre transform."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

@@ -51,6 +51,16 @@
       "proposed_correction": "Document EffectiveMLTest as a restricted coded-prefix test model; proving equivalence with standard ML tests requires a new effective-open-test interface and prefix-free bit-length complexity.",
       "evidence": "Direct definitions620\u2013635 and AlgorithmicInfo/KolmogorovComplexity158\u2013181; Alexander Shen Algorithmic Information Theory, sections28\u201329 and Theorem30.",
       "status": "Read-only source-comment finding; glossary explicitly distinguishes the model. No Lean change."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 649,
+      "sha256": "c439412e0c53997fcec5f39dd0fa50863d81975c718e32146a91b6728e6d4056",
+      "claim": "fieldMap in WightmanQFT supplies the operator-valued tempered distribution needed for Wightman fields.",
+      "problem": "The fieldMap is a plain map from test functions to operators linear in the state. The inspected record does not require linearity or distributional continuity in the test function. These are extra regularity requirements for the standard Wightman framework.",
+      "proposed_correction": "Document the missing test-function regularity, or extend the interface with the appropriate linearity and tempered-continuity requirements before using standard distributional reconstruction results.",
+      "evidence": "Direct read of complete WightmanQFT fields461\u2013741, especially649\u2013657.",
+      "status": "Read-only API-scope finding for integrator; no Lean changes."
     }
   ]
 }
