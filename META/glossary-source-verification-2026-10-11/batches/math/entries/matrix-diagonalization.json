@@ -1,0 +1,45 @@
+{
+  "id": "matrix-diagonalization",
+  "entry": {
+    "id": "matrix-diagonalization",
+    "title": "matrix diagonalization",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A finite square matrix is diagonalizable over its scalar field when there is a basis of eigenvectors, equivalently when a change of basis makes its matrix diagonal. A real symmetric or complex Hermitian matrix has an orthonormal eigenbasis with real eigenvalues.</p>\n<p class=\"entry-scope\">Diagonalizability depends on the scalar field and is not automatic for arbitrary matrices. The finite-dimensional orthonormal-basis result does not assert that every infinite-dimensional self-adjoint operator has an eigenvector basis.</p>\n<!--P:matrix-diagonalization--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Choosing eigenvectors as coordinates makes the transformation act separately on each coordinate. Such a coordinate choice exists under the stated hypotheses; a general matrix can fail to provide enough eigenvectors.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Spectrum.lean\" target=\"_blank\" rel=\"noopener\">Spectrum.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Spectrum.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "matrix diagonalization"
+    ],
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Spectrum.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Spectrum.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "b02a447f63a6f13a8354014ae1472b77a259c77ea51571dc6c537ee77e0bf8c5",
+        "lines_or_sections": "18–40; 274–325",
+        "supports": "Finite-dimensional symmetric-operator eigenvalues and orthonormal eigenvector basis."
+      }
+    ],
+    "findings": [
+      "Retained the finite/infinite distinction and supplied the exact finite-dimensional source rather than a project overview."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}
