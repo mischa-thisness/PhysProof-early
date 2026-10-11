@@ -21,19 +21,22 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 CORE = ["AGENTS.md", "DIRECTIVES.md", "AUTONOMY.md", "docs/SESSION-CONTINUITY.md"]
 TOPICS = {
     "proof": ["PROTOCOLS.md", "docs/EFFORT-PROTOCOL.md", "docs/GOTCHAS.md",
-              "docs/AUDIT-PROTOCOL.md", "docs/WITNESS-DEPTH.md"],
+              "docs/AUDIT-PROTOCOL.md", "docs/WITNESS-DEPTH.md", "docs/COORDINATION.md"],
     "architecture": ["docs/ARCHITECTURE.md", "docs/YANG-MILLS-CONSTRUCTION.md"],
     "axioms": ["docs/AXIOM-DISCHARGE-PROTOCOL.md", "docs/STATEMENT-REPAIRS.md"],
     "validation": ["docs/VALIDATION-AS-PROOF.md", "docs/RESEARCH-EXPERIMENTAL-BENCHMARKS.md"],
-    "parallel": ["docs/PARALLEL-SESSIONS.md"],
+    "coordination": ["docs/COORDINATION.md"],
+    "parallel": ["docs/PARALLEL-SESSIONS.md", "docs/COORDINATION.md"],
     "lifecycle": ["OPERATIONS.md", "docs/SESSION-PROTOCOL.md", "docs/LAND-CRITERIA.md",
-                  "docs/NEXT-LOOP-INSTRUCTIONS.md", "docs/PLAIN-LANGUAGE-PROTOCOL.md"],
+                  "docs/NEXT-LOOP-INSTRUCTIONS.md", "docs/PLAIN-LANGUAGE-PROTOCOL.md",
+                  "docs/COORDINATION.md"],
     "briefing": ["docs/BRIEFING-SYSTEM.md", "docs/DOCUMENTATION-CONTRACT.md"],
     "dashboard": ["OPERATIONS.md", "docs/DASHBOARD-GUIDE.md", "docs/SVG-PROTOCOL.md",
-                  "docs/PLAIN-LANGUAGE-PROTOCOL.md"],
+                  "docs/PLAIN-LANGUAGE-PROTOCOL.md", "docs/COORDINATION.md"],
     "governance": ["docs/AUTONOMOUS-GOVERNANCE.md"],
     "reproducibility": ["docs/REPRODUCIBILITY.md", ".state/README.md"],
-    "papers": [".agents/skills/papers-index/SKILL.md", "docs/POST-PUBLICATION-PLAN.md"],
+    "papers": [".agents/skills/papers-index/SKILL.md", "docs/POST-PUBLICATION-PLAN.md",
+               "docs/COORDINATION.md"],
 }
 
 
@@ -57,6 +60,9 @@ def topics_for_paths(paths=()):
             selected += ["papers"]
         if rel.startswith("scripts/") or rel in ("Makefile", "OPERATIONS.md"):
             selected += ["lifecycle"]
+        if rel in ("docs/COORDINATION.md", "docs/PARALLEL-SESSIONS.md",
+                   "docs/SESSION-CONTINUITY.md", "AUTONOMY.md", "DIRECTIVES.md"):
+            selected += ["coordination"]
         if any(s in rel for s in ("briefing", "mandatory_docs", "verify-docs-read", "meta-orchestrator")) or rel in ("AGENTS.md", "CLAUDE.md"):
             selected += ["briefing"]
         if rel.startswith(".build") or rel in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"):

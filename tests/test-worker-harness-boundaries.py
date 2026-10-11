@@ -86,6 +86,22 @@ class WorkerBoundaries(unittest.TestCase):
         self.assertEqual((self.repo / '.lake/cache-example').read_text(), 'cached module')
         self.assertIn('bash scripts/lake-build.sh PhysProof.Module.Name', result.stdout)
 
+    def test_setup_rejects_shared_and_dangling_cache_symlinks(self):
+        (self.repo / '.lake').mkdir()
+        (self.repo / '.lake/sentinel').write_text('primary cache')
+        linked = self.root / 'linked'
+        self.git(self.repo, 'worktree', 'add', '-q', '-b', 'worker/proof', str(linked), 'main')
+        for target in (self.repo / '.lake', self.root / 'missing-cache'):
+            with self.subTest(target=target):
+                (linked / '.lake').symlink_to(target, target_is_directory=True)
+                result = subprocess.run(['bash', 'scripts/setup-worktree.sh'], cwd=linked,
+                                        env=self.env, capture_output=True, text=True, timeout=10)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('Refusing', result.stderr)
+                self.assertTrue((linked / '.lake').is_symlink())
+                self.assertEqual((self.repo / '.lake/sentinel').read_text(), 'primary cache')
+                (linked / '.lake').unlink()
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -497,6 +497,12 @@ axiom-gate:
 # mktemp; the honesty self-test runs against tests/honesty-fraud-corpus/),
 # so they sit inside INTEGRITY_CHECKS. No `|| true` — these are gates:
 # a red self-test must fail the suite, not scroll past in -j8 output.
+
+# Standalone package; does not contribute to the PhysProof census.
+.PHONY: test-coordination-proofs
+test-coordination-proofs:
+	@python3 tests/run-coordination-proofs.py
+
 test-bound-widening:
 	@bash scripts/test-bound-widening.sh
 
@@ -539,6 +545,11 @@ test: test-bound-widening honesty-self-test
 	@python3 tests/test-prune-worktrees-safety.py
 	@python3 tests/test-seats.py
 	@python3 tests/test-end-session-commit-refusal.py
+	@python3 tests/test-coordination.py
+	@python3 tests/test-coordination-cleanup.py
+	@python3 tests/test-lake-build-concurrency.py
+	@python3 tests/test-proof-claims-concurrency.py
+	@python3 tests/test-worker-harness-boundaries.py
 	@python3 tests/test-freshness-producer-keys.py
 	@node tests/sync-universe-metrics.mjs
 	@node tests/progress-api.mjs

@@ -24,6 +24,7 @@ HOOK = (ROOT / ".githooks/pre-commit").read_text()
 # A workflow key of the shape that appears in META/ records. Assembled here
 # so this file's own literal does not trip the scan it tests.
 WORKFLOW_KEY = "m3_bayes" + "_mixture"
+PUBLIC_ANALYTICS_TOKEN = "1bdcf9e4c8474019" + "a89b508e0f635c6d"
 
 
 def hook_scan_command():
@@ -82,21 +83,39 @@ class GitleaksConfigTests(unittest.TestCase):
         self.assertEqual(self.protect({"META/run/NOTES.md":
                                        "measured by the library's own API:\n"
                                        "  `chain2_causalVolume : causalVolume 0 1 = 2`\n"}), 0)
+        self.assertEqual(self.protect({"META/run/source-commit.log":
+                                       f"source_commit={sha1}\nsource_sha256={sha256}\n"}), 0)
+        self.assertEqual(self.protect({"META/run/receipt.min.json":
+                                       f'{{"evidence_key":"{sha256}","source_commit":"{sha1}",'
+                                       f'"scripts/api-key.py":"{sha256}"}}\n'}), 0)
+        self.assertEqual(self.protect({"dashboard/analytics.toml":
+                                       f'token = "{PUBLIC_ANALYTICS_TOKEN}"\n'}), 0)
 
     def test_hex_shaped_secrets_are_refused(self):
-        """The dashboard sync key is 64 hex (openssl rand -hex 32), in META/ too."""
-        key = secrets.token_hex(32)
-        cases = {
-            "config/settings.toml": f'api_key = "{key}"\n',
-            "scripts/sync.sh": f"export PHYSPROOF_SYNC_KEY={key}\n",
-            "scripts/curl.sh": f"curl -H 'X-Sync-Key: {key}' https://example.invalid\n",
-            "META/run/source-commit.log": f"PHYSPROOF_SYNC_KEY={key}\n",
-            "META/run/receipt.min.json":
-                f'{{"evidence_key": "{secrets.token_hex(32)}", "sync_key": "{key}"}}\n',
+        """Explicit credential fields fail even below the generic entropy floor."""
+        # Keep the random case and add deterministic coverage of the inherited
+        # generic rule's <3.5-bit blind spot. Assemble fixtures so the tests'
+        # own source does not contain a literal credential; labels expose none.
+        keys = {
+            "random-64": secrets.token_hex(32),
+            "balanced-64": "".join(format(i, "x") for i in range(16)) * 4,
+            "low-entropy-64": "".join(format(i, "x") for i in range(8)) * 8,
+            "low-entropy-40": "".join(format(i, "x") for i in range(8)) * 5,
+            "low-entropy-32": "".join(format(i, "x") for i in range(8)) * 4,
+            "public-prefix-64": PUBLIC_ANALYTICS_TOKEN + secrets.token_hex(16),
         }
-        for rel, text in cases.items():
-            with self.subTest(path=rel):
-                self.assertEqual(self.protect({rel: text}), 1)
+        for label, key in keys.items():
+            cases = {
+                "config/settings.toml": f'api_key = "{key}"\n',
+                "scripts/sync.sh": f"export PHYSPROOF_SYNC_KEY={key}\n",
+                "scripts/curl.sh": f"curl -H 'X-Sync-Key: {key}' https://example.invalid\n",
+                "META/run/source-commit.log": f"PHYSPROOF_SYNC_KEY={key}\n",
+                "META/run/receipt.min.json":
+                    f'{{"evidence_key": "{secrets.token_hex(32)}", "sync_key": "{key}"}}\n',
+            }
+            for rel, text in cases.items():
+                with self.subTest(profile=label, path=rel):
+                    self.assertEqual(self.protect({rel: text}), 1)
 
     def test_format_specific_rules_still_scan_research_records(self):
         self.assertEqual(self.protect({"META/run/transcript.md": f'token = "{self.fake_token()}"\n'}), 1)
@@ -106,8 +125,8 @@ class GitleaksConfigTests(unittest.TestCase):
         token = self.fake_token()
         rc, out = self.protect({"notes.toml": f'token = "{token}"\n'}, output=True)
         self.assertEqual(rc, 1)
-        self.assertNotIn(token, out)
-        self.assertNotIn(token[4:], out)
+        self.assertFalse(token in out, "scan output exposed the fixture token")
+        self.assertFalse(token[4:] in out, "scan output exposed the fixture token body")
 
     def test_allowlist_only_config_was_blind(self):
         """Control: the pre-2026-10-11 config (allowlist only) passed a token."""

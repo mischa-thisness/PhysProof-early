@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exercise competing real processes/worktrees, recovery and source handoffs."""
 import importlib.util
+import copy
 import json
 import os
 from pathlib import Path
@@ -41,6 +42,12 @@ class Ownership(unittest.TestCase):
     def claim(self, registry=None, task="one", path="proof/A.lean", ttl=1800):
         return (registry or self.a).claim(task, "Codex", [path], ttl=ttl)
 
+    def push_origin(self):
+        remote = Path(self.temp.name) / "remote.git"
+        subprocess.run(["git", "init", "--bare", str(remote)], check=True, capture_output=True)
+        self.run_git("remote", "add", "origin", str(remote))
+        self.run_git("push", "origin", "main")
+
     def test_shared_scope_and_directory_collision(self):
         self.claim(path="proof")
         with self.assertRaises(c.CoordinationError):
@@ -74,15 +81,60 @@ class Ownership(unittest.TestCase):
         with self.assertRaises(c.CoordinationError):
             self.a.operation("handoff", "one", r["token"], owner="Claude", worktree=self.other)
         # Local bare origin supplies real remote reachability without network.
-        remote = Path(self.temp.name) / "remote.git"
-        subprocess.run(["git", "init", "--bare", str(remote)], check=True, capture_output=True)
-        self.run_git("remote", "add", "origin", str(remote))
-        self.run_git("push", "origin", "main")
+        self.push_origin()
         h = self.a.operation("handoff", "one", r["token"], owner="Claude", worktree=self.other)
         self.assertNotEqual(r["token"], h["token"])
-        with self.assertRaises(c.CoordinationError):
+        with self.assertRaises(c.CoordinationError) as caught:
             self.a.operation("renew", "one", r["token"])
+        self.assertIn(str(self.other), str(caught.exception))
+        self.assertIn("handoff/fixture/other", str(caught.exception))
+        self.assertNotIn(h["token"], str(caught.exception))
         self.assertTrue(self.b.operation("check", "one", h["token"])["valid"])
+
+    def test_changed_branch_cannot_use_existing_claim(self):
+        r = self.claim()
+        self.run_git("switch", "-c", "unrelated")
+        (self.root / "receipt").write_text("fixture evidence\n")
+        for operation in ("check", "renew", "release", "submit"):
+            with self.subTest(operation=operation), self.assertRaises(c.CoordinationError):
+                self.a.operation(operation, "one", r["token"], evidence=["receipt"])
+        self.run_git("switch", "main")
+        self.assertTrue(self.a.operation("check", "one", r["token"])["valid"])
+
+    def test_literal_pathspec_filename_is_checked_for_dirt(self):
+        path = ":(literal)new.lean"
+        r = self.claim(path=path)
+        (self.root / path).write_text("uncommitted claimed source\n")
+        (self.root / "receipt").write_text("fixture evidence\n")
+        with self.assertRaises(c.CoordinationError):
+            self.a.operation("submit", "one", r["token"], evidence=["receipt"])
+        self.run_git("--literal-pathspecs", "add", "--", path)
+        self.run_git("commit", "-qm", "literal source filename")
+        out = self.a.operation("submit", "one", r["token"], evidence=["receipt"])
+        self.assertEqual(out["state"], "submitted")
+
+    def test_handoff_refuses_dirty_recipient_and_retains_owner(self):
+        r = self.claim(path="new.lean")
+        self.push_origin()
+        (self.other / "new.lean").write_text("recipient's unfinished work\n")
+        with self.assertRaises(c.CoordinationError):
+            self.a.operation("handoff", "one", r["token"], owner="Claude", worktree=self.other)
+        self.assertTrue(self.a.operation("check", "one", r["token"])["valid"])
+        self.assertEqual((self.other / "new.lean").read_text(), "recipient's unfinished work\n")
+
+    def test_handoff_refuses_recipient_alias_and_retains_owner(self):
+        r = self.claim(path="new.lean")
+        self.push_origin()
+        (self.other / "new.lean").symlink_to(self.root / "seed")
+        with self.assertRaises(c.CoordinationError):
+            self.a.operation("handoff", "one", r["token"], owner="Claude", worktree=self.other)
+        self.assertTrue(self.a.operation("check", "one", r["token"])["valid"])
+
+    def test_alias_created_after_claim_cannot_validate_or_submit(self):
+        r = self.claim(path="new.lean")
+        (self.root / "new.lean").symlink_to(self.other / "seed")
+        with self.assertRaises(c.CoordinationError):
+            self.a.operation("check", "one", r["token"])
 
     def test_wrong_worktree_cannot_release(self):
         r = self.claim()
@@ -97,6 +149,9 @@ class Ownership(unittest.TestCase):
         self.assertEqual(len(rows), 2)
         self.assertEqual(rows[0]["history"][-1]["action"], "release")
         self.assertNotIn("token", rows[0])
+        for operation in ("check", "renew", "release", "submit", "handoff"):
+            with self.subTest(operation=operation), self.assertRaises(c.CoordinationError):
+                self.a.operation(operation, "one", r["token"])
 
     def test_corruption_fails_closed(self):
         self.claim()
@@ -105,6 +160,51 @@ class Ownership(unittest.TestCase):
         with self.assertRaises(c.CoordinationError):
             self.claim(self.b, "two", "different.lean")
         self.assertEqual(p.read_text(), "broken\n")
+
+    def test_malformed_fields_fail_closed_without_rewriting(self):
+        self.claim()
+        path = self.a.directory / "registry.json"
+        original = json.loads(path.read_text())
+        for field, value in (("expires_at", float("nan")), ("expires_at", True),
+                             ("history", {}), ("history", [{}]), ("evidence", ["bad"]),
+                             ("branch", None), ("dependencies", ["missing"]),
+                             ("scopes", [17]), ("state", "submitted")):
+            with self.subTest(field=field, value=value):
+                bad = copy.deepcopy(original)
+                bad["tasks"]["one"][field] = value
+                raw = json.dumps(bad)
+                path.write_text(raw)
+                with self.assertRaises(c.CoordinationError):
+                    self.claim(self.b, "different", "different.lean")
+                self.assertEqual(path.read_text(), raw)
+
+    def test_overlapping_corrupt_records_fail_closed(self):
+        r = self.claim()
+        path = self.a.directory / "registry.json"
+        db = json.loads(path.read_text())
+        duplicate = copy.deepcopy(db["tasks"]["one"])
+        duplicate.update(task="two", owner="Claude", worktree=str(self.other),
+                         branch="handoff/fixture/other", token="different-token")
+        db["tasks"]["two"] = duplicate
+        raw = json.dumps(db)
+        path.write_text(raw)
+        with self.assertRaises(c.CoordinationError):
+            self.a.operation("check", "one", r["token"])
+        with self.assertRaises(c.CoordinationError):
+            self.b.operation("check", "two", "different-token")
+        self.assertEqual(path.read_text(), raw)
+
+    def test_duplicate_json_keys_do_not_silently_drop_claims(self):
+        self.claim()
+        path = self.a.directory / "registry.json"
+        row = json.loads(path.read_text())["tasks"]["one"]
+        replacement = copy.deepcopy(row)
+        replacement["scopes"] = ["unrelated.lean"]
+        raw = '{"schema_version":1,"tasks":{"one":' + json.dumps(row) + ',"one":' + json.dumps(replacement) + '}}'
+        path.write_text(raw)
+        with self.assertRaises(c.CoordinationError):
+            self.claim(self.b, "two")
+        self.assertEqual(path.read_text(), raw)
 
     def test_path_escape_alias_and_integrator_paths_refused(self):
         (self.root / "alias").symlink_to(self.other, target_is_directory=True)

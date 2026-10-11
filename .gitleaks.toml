@@ -14,12 +14,23 @@
   description = "Codex private configuration file"
   path = '''(^|/)\.codex/(config\.toml|auth\.json)$'''
 
+# A 64-hex dashboard key can fall below the built-in generic rule's entropy
+# threshold. Explicit API/sync credential fields get a separate, entropy-free rule.
+# Match the field itself, not a hash-valued filename such as "api-key.py";
+# receipt/id allowlists below apply only to the generic rule, never this one.
+[[rules]]
+  id = "explicit-hex-api-sync-key"
+  description = "Hex API or dashboard sync credential"
+  regex = '''(?i)\b(?:[a-z0-9]+[_-])*(?:api|sync)[_-]?key\b["']?[ \t]*[=:][ \t]*["']?([a-f0-9]{32}(?:[a-f0-9]{8}|[a-f0-9]{32})?)\b'''
+  secretGroup = 1
+  keywords = ["api_key", "api-key", "apikey", "sync_key", "sync-key", "synckey"]
+
 [[allowlists]]
   description = "Public tokens"
   # Cloudflare Web Analytics beacon token (public tracking ID, not a secret)
   # Equivalent to Google Analytics measurement ID - safe to commit.
   regexes = [
-    '''1bdcf9e4c8474019a89b508e0f635c6d''',
+    '''^1bdcf9e4c8474019a89b508e0f635c6d$''',
   ]
 
 # The two allowlists below clear the heuristic generic-api-key rule's false

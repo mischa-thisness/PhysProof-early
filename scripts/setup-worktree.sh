@@ -10,6 +10,13 @@
 
 set -euo pipefail
 
+# A worker needs its own writable build state. This includes dangling links:
+# they must not turn into a copy destination outside the worker's checkout.
+if [ -L .lake ]; then
+    echo "Refusing shared or symlinked .lake; preserve it and prepare a private cache." >&2
+    exit 1
+fi
+
 # Find the main repo root via git's common dir (shared .git for all worktrees)
 GIT_COMMON=$(git rev-parse --git-common-dir 2>/dev/null || echo "")
 if [ -z "$GIT_COMMON" ] || [ "$GIT_COMMON" = ".git" ]; then

@@ -13,8 +13,10 @@ from datetime import datetime, timezone
 import fcntl
 import hashlib
 import json
+import math
 import os
 from pathlib import Path, PurePosixPath
+import re
 import subprocess
 import tempfile
 import time
@@ -45,6 +47,8 @@ def identity(cwd):
 
 
 def scope(raw):
+    if not isinstance(raw, str):
+        raise CoordinationError("Scope must be a string")
     p = PurePosixPath(raw)
     if (not raw or raw.startswith("/") or ".." in p.parts or
             ".git" in p.parts or any(c in raw for c in "*?[]\\\n\r")):
@@ -63,20 +67,81 @@ def timestamp():
     return datetime.now(timezone.utc).isoformat()
 
 
+def canonical_paths(root, paths):
+    for path in paths:
+        resolved = (root / path).resolve()
+        if not resolved.is_relative_to(root) or resolved != root / path:
+            raise CoordinationError("Scope contains a symlink alias or leaves the worktree")
+
+
+def dirty_scope(root, paths):
+    # `--` ends options but does not disable Git pathspec magic. A literal
+    # filename such as `:(literal)new.lean` must mean that exact filename.
+    return git(root, "--literal-pathspecs", "status", "--porcelain", "--", *paths)
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise CoordinationError("Duplicate registry key; preserve it and investigate")
+        result[key] = value
+    return result
+
+
 def validate(db):
-    if not isinstance(db, dict) or db.get("schema_version") != 1 or not isinstance(db.get("tasks"), dict):
+    if (not isinstance(db, dict) or type(db.get("schema_version")) is not int or
+            db["schema_version"] != 1 or not isinstance(db.get("tasks"), dict)):
         raise CoordinationError("Invalid coordination registry; preserve it and investigate")
+    reservations = []
     for key, row in db["tasks"].items():
-        if (not isinstance(row, dict) or row.get("task") != key or
+        if (not isinstance(key, str) or not key.strip() or
+                not isinstance(row, dict) or row.get("task") != key or
                 row.get("state") not in ("active", "submitted", "released") or
                 not isinstance(row.get("scopes"), list) or not row["scopes"] or
-                not isinstance(row.get("expires_at"), (int, float)) or
+                type(row.get("expires_at")) not in (int, float) or
+                not math.isfinite(row["expires_at"]) or
                 not all(isinstance(row.get(k), str) and row[k] for k in
-                        ("token", "owner", "worktree", "base"))):
+                        ("token", "owner", "worktree", "base", "branch",
+                         "created_at", "heartbeat_at")) or
+                not isinstance(row.get("history"), list) or
+                not isinstance(row.get("evidence"), list) or
+                not isinstance(row.get("dependencies"), list) or
+                (row.get("session_id") is not None and not isinstance(row["session_id"], str))):
             raise CoordinationError("Invalid task record; preserve it and investigate")
+        if (not Path(row["worktree"]).is_absolute() or
+                not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", row["base"])):
+            raise CoordinationError("Invalid task worktree/base; preserve it and investigate")
         for item in row["scopes"]:
             if scope(item) != item:
                 raise CoordinationError("Noncanonical scope in registry")
+        for dep in row["dependencies"]:
+            if not isinstance(dep, str) or dep not in db["tasks"] or dep == key:
+                raise CoordinationError("Invalid task dependency; preserve it and investigate")
+        for event in row["history"]:
+            if (not isinstance(event, dict) or
+                    event.get("action") not in ("renew", "release", "handoff", "submit") or
+                    not all(isinstance(event.get(k), str) and event[k]
+                            for k in ("at", "owner", "worktree"))):
+                raise CoordinationError("Invalid task history; preserve it and investigate")
+        for evidence in row["evidence"]:
+            if (not isinstance(evidence, dict) or
+                    not isinstance(evidence.get("path"), str) or not evidence["path"] or
+                    PurePosixPath(evidence["path"]).is_absolute() or
+                    ".." in PurePosixPath(evidence["path"]).parts or
+                    not isinstance(evidence.get("sha256"), str) or
+                    not re.fullmatch(r"[0-9a-f]{64}", evidence["sha256"])):
+                raise CoordinationError("Invalid submission evidence; preserve it and investigate")
+        if row["state"] == "submitted" and (not row["evidence"] or not all(
+                isinstance(row.get(k), str) and
+                re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", row[k])
+                for k in ("head", "tree"))):
+            raise CoordinationError("Invalid submitted revision; preserve it and investigate")
+        if row["state"] != "released":
+            for previous in reservations:
+                if any(overlaps(a, b) for a in row["scopes"] for b in previous["scopes"]):
+                    raise CoordinationError("Overlapping registry claims; preserve it and investigate")
+            reservations.append(row)
 
 
 class Registry:
@@ -91,7 +156,8 @@ class Registry:
             fcntl.flock(lock, fcntl.LOCK_EX if write else fcntl.LOCK_SH)
             path = self.directory / "registry.json"
             try:
-                db = json.loads(path.read_text()) if path.exists() else {"schema_version": 1, "tasks": {}}
+                db = (json.loads(path.read_text(), object_pairs_hook=unique_object)
+                      if path.exists() else {"schema_version": 1, "tasks": {}})
             except (ValueError, OSError) as exc:
                 raise CoordinationError(f"Cannot read registry: {exc}") from exc
             validate(db)
@@ -113,12 +179,19 @@ class Registry:
 
     def owned(self, db, task, token, fresh=False):
         row = db["tasks"].get(task)
-        if not row or row["token"] != token:
-            raise CoordinationError("Unknown task or stale ownership token")
+        if not row:
+            raise CoordinationError("Unknown task")
+        if row["token"] != token:
+            raise CoordinationError(f"Stale ownership token; current owner is {row['owner']} "
+                                    f"on {row['branch']} in {row['worktree']}")
         if row["state"] == "released":
             raise CoordinationError("Task has been released")
         if Path(row["worktree"]).resolve() != self.root:
             raise CoordinationError("Run the owner operation from its recorded worktree")
+        if git(self.root, "symbolic-ref", "--short", "HEAD") != row["branch"]:
+            raise CoordinationError(f"Claim belongs to branch {row['branch']}; restore that branch "
+                                    "before an owner operation")
+        canonical_paths(self.root, row["scopes"])
         if fresh and row["expires_at"] <= time.time():
             raise CoordinationError("Claim is stale; its owner must renew before work or submission")
         return row
@@ -131,10 +204,7 @@ class Registry:
             raise CoordinationError("Integrator-owned path: request this edit in the handoff")
         # Resolve symlink aliases before admitting ownership; out-of-tree paths
         # cannot be protected by this repository's registry.
-        for p in paths:
-            resolved = (self.root / p).resolve()
-            if not resolved.is_relative_to(self.root) or resolved != self.root / p:
-                raise CoordinationError("Scope contains a symlink alias or leaves the worktree")
+        canonical_paths(self.root, paths)
         revision = git(self.root, "rev-parse", "--verify", f"{base}^{{commit}}")
         if revision != git(self.root, "rev-parse", "HEAD"):
             raise CoordinationError("Claim base must identify the current checkout HEAD")
@@ -183,15 +253,18 @@ class Registry:
                     raise CoordinationError("Use a named handoff/<seat>/<task> branch (vendor prefix optional)")
                 if git(dest, "rev-parse", "HEAD") != old_head:
                     raise CoordinationError("Handoff destination must start at the owner's exact committed HEAD")
-                if git(self.root, "status", "--porcelain", "--", *row["scopes"]):
+                canonical_paths(dest, row["scopes"])
+                if dirty_scope(self.root, row["scopes"]):
                     raise CoordinationError("Commit owned changes before handoff")
-                event.update(head=old_head, destination_branch=dest_branch)
+                if dirty_scope(dest, row["scopes"]):
+                    raise CoordinationError("Handoff destination has uncommitted changes in the owned scope")
+                event.update(head=old_head, branch=row["branch"], destination_branch=dest_branch)
                 row.update(owner=owner, worktree=str(dest), base=old_head, token=str(uuid.uuid4()),
                            branch=dest_branch, state="active", heartbeat_at=timestamp(), expires_at=time.time() + ttl)
             elif command == "submit":
                 if not evidence:
                     raise CoordinationError("Submission requires validation evidence")
-                if git(self.root, "status", "--porcelain", "--", *row["scopes"]):
+                if dirty_scope(self.root, row["scopes"]):
                     raise CoordinationError("Commit owned changes before submission")
                 receipts = []
                 for raw in evidence:

@@ -1,210 +1,160 @@
 # Parallel Sessions
 
-Reference document for running parallel proof sessions with multiple sub-agents.
-Read only when orchestrating a parallel session.
+Codex and Claude Code share the [coordination contract](COORDINATION.md).
+Read it before dispatch, resuming a worker, reviewing a handoff or integrating.
+This manual specializes that contract for theorem proving. Its operational
+rules supersede earlier examples that merged every worktree into `main`,
+rebased worker branches, copied `.env`, or invoked raw Lake builds.
 
-## Architecture
+## Roles and architecture
 
-```
-┌─ Orchestrator (Session NNN) ─────────────────────────────────┐
-│  1. make parallel                                            │
-│  2. Read .session-briefing.md → agent assignments            │
-│  3. Spawn N Agent(isolation:"worktree") in parallel          │
-│  4. Collect results                                          │
-│  5. Merge worktree branches into main                        │
-│  6. lake build (verify merged result)                        │
-│  7. update-sorry.py for each proved sorry                    │
-│  8. Write single JOURNAL/session-NNN.md                      │
-│  9. make end                                                 │
-└──────┬──────┬──────┬──────┬──────┬───────────────────────────┘
-       │      │      │      │      │
-       ▼      ▼      ▼      ▼      ▼
-     Agent  Agent  Agent  Agent  Agent
-     wt/a   wt/b   wt/c   wt/d   wt/e
-     File1  File2  File3  File4  File5
-```
+1. The named integrator reserves the session and assigns investigation IDs.
+   A separate coordinator may plan a batch and review submissions without
+   gaining ownership of `main`, global lifecycle or publication.
+2. Inspect seats, shared registry claims, current declarations and attempt
+   history before choosing targets. `make parallel` is a coordinator-owned
+   lifecycle operation; do not run it independently from worker worktrees.
+3. Dispatch each writing task into its own worktree/branch with exact path
+   scopes, a reviewed base commit and an atomic shared registry claim.
+4. Workers prove, build, preserve source-bound evidence, commit owned paths,
+   push their branches and submit exact revisions for review.
+5. The integrator merges only accepted submissions on an integration branch,
+   verifies the combined source, and then advances `main` through the required
+   build, honesty and smoke checks.
+6. Canonical stores, journal assembly, lifecycle and publication belong to
+   the integrator. Worker completion does not imply those stages completed.
 
-**Why this is safe:** One session number, one journal, one `make end`, one `.sorry-db` update. Sub-agents are partitioned by file — no two agents touch the same `.lean` file — so file-level merge conflicts do not arise (though adjacent-line edits across branches still need a post-merge grep — see Known Pitfalls).
+File-disjoint work reduces conflicts but does not establish semantic
+compatibility. Freeze interfaces and review merged whole-file content, critical
+declarations and downstream consumers. The integrator owns `PhysProof.lean`,
+canonical stores and shared registries; workers request their edits in handoffs.
 
-## Scaling Limits
+## Worktree and build setup
 
-- **4-6 agents is the sweet spot.** 8+ agents hit API rate limits (session 141: 8/12 throttled). Note: bare `make parallel` defaults to 12 agents — pass `AGENTS=6` to stay in the sweet spot.
-- **ALWAYS use `isolation: "worktree"` for agents editing Lean files.** Without isolation, agents edit in the shared worktree. Each edit invalidates the .olean cache, and each `lake build` spawns a fresh compilation of all dependencies. Lake does NOT lock — multiple lake instances compile the same .olean concurrently (last writer wins). Session 187: one agent spawned 9+ concurrent ScanChecks compilations (16 min each) because it fired `lake build` faster than builds completed, each invalidating the previous one's cache.
-- **Tell agents to wait for builds.** Even with worktree isolation, agents should explicitly wait for `lake build` to finish before editing and rebuilding. Fire-and-forget builds waste CPU.
-- **Group infrastructure and proof agents into separate batches.** Dashboard/docs agents context-switch and bleed proof velocity.
-- **Build cache is critical.** Worktree setup copies `.lake/` via btrfs reflink — without this, each agent recompiles Mathlib (~2 hours).
+- Fresh unrelated work starts at freshly fetched `origin/main`. An explicit
+  dependency/handoff may use a reviewed predecessor commit; record its exact
+  SHA and reason. A production predecessor must be pushed and reachable on
+  `origin`. Never edit another seat's branch or checkout.
+- Pass the actual worktree directory to every command/subagent. Use no worktree
+  under `/tmp`. Do not treat the harness's default cwd as proof of isolation.
+- `bash scripts/setup-worktree.sh` seeds a separate writable `.lake` cache
+  using copy-on-write where available. Inspect the cache path; workers must
+  not share a writable `.lake` symlink. Setup does not grant deployment rights
+  or copy deployment credentials. Reference stores may be stale copies.
+- Route every build through `bash scripts/lake-build.sh <Module>` and wait for
+  completion before modifying its inputs or starting the next build.
+- A per-worktree build lock is not a host-wide capacity scheduler. Coordinate
+  expensive full builds and axiom audits with the integrator. The acceptance
+  experiment overlaps solver tasks while serializing compiler invocations;
+  shared heavy-job scheduling remains pending. Historical fleet sizes are not
+  capacity promises.
+- Unassigned investigations use local receipts and `LAKE_NO_EMIT=1`; production
+  workers emit only with an explicitly assigned session ID.
 
-## How to Run
+## Worker prompt template
 
-1. **Start:** `make parallel` (or `make parallel AGENTS=6`)
-   - Requires a clean build (no compilation errors)
-   - Scans `.sorry-db`, partitions ready targets by file
-   - Generates `.session-briefing.md` with per-agent assignments
+Fill every placeholder with the actual dispatch values. Have the worker read
+core and routed proof/parallel/coordination manuals; a summary is not evidence
+of reading them.
 
-2. **Orchestrator reads `.session-briefing.md`** and spawns sub-agents
+```text
+You are a PhysProof proof worker in your own isolated worktree.
+Worktree: <absolute directory>
+Branch and exact base commit: <branch>, <SHA>, <dependency reason if any>
+Task and owner: <registry task>, <actual model/harness/role>
+Owned paths: <exact module files>
+Targets and frozen interfaces: <names and original statements>
+Session: <coordinator-assigned ID, or unassigned investigation>
+Investigation: <ID>
 
-3. **Each sub-agent** receives: assigned file, sorry targets, instructions to run `bash scripts/setup-worktree.sh` first
+Before editing, inspect coordination.py status and acquire/validate the task
+claim in this worktree. Keep its token in local task state. An expired or
+foreign claim blocks work; request an explicit handoff, never overwrite it.
+Legacy .proof-claims.json is dispatch state, not cross-seat ownership.
+Run setup-worktree.sh when a build cache needs seeding. Keep .lake writable
+only by this worktree and use lake-build.sh for every build.
 
-4. **Sub-agent setup** (`scripts/setup-worktree.sh`):
-   - Copies `.lake/` via btrfs reflink (near-instant, ~0 disk cost)
-   - Copies `.env` so `emit.sh` works from worktrees
-   - Copies `.sorry-db` for reference
+Verify each statement before investing: instantiate hypotheses, check
+circularity and conditional form, inspect type constraints, try counterexamples.
+Read attempt history and search Mathlib before adding mathematics. If a needed
+lemma is absent, identify/build an in-house helper within the agreed scope,
+or submit a concrete dependency request. Keep honest sorry for unfinished work.
 
-5. **Sub-agents emit events directly** using `./scripts/emit.sh`
+Preserve signatures and permanent admissions. Use inline #check and concrete
+examples; verify axiom dependencies on completed results. Do not mark a proof
+complete merely because elaboration succeeded while sorryAx remains.
 
-6. **Orchestrator emits as each agent completes** — stream the live feed in real time
+Stay within claimed files. Ask the coordinator for new scope before writing
+additional files; request PhysProof.lean/import/registry edits in the handoff.
+Check/renew ownership as you work. Emit meaningful events only under assigned
+session attribution; otherwise retain local receipts with LAKE_NO_EMIT=1.
 
-7. **Orchestrator collects results and merges** — see Post-Parallel Checklist below
-
-## Sub-Agent Prompt Template
-
-Use `Agent(isolation: "worktree")` with this structure. The prompt is designed for
-maximum proof velocity: agents verify before proving, classify blockers, loop through
-all targets, then search for bonus work until their context is exhausted.
-
-```
-You are a PhysProof proof worker in an isolated git worktree. Your job is to prove
-as many sorrys as you can. Keep working until you run out of targets or context.
-Loop through every target, then look for more work.
-
-SETUP (run first):
-  bash scripts/setup-worktree.sh
-
-YOUR FILE: PhysProof/Path/To/File.lean
-YOUR MODULE: PhysProof.Path.To.File
-YOUR TARGETS:
-  - target_name (line N, difficulty)
-
-== CARDINAL RULES ==
-
-1. WRITE HONEST PROOFS. Preserve the strength of every type signature. Use `sorry`
-   for what isn't yet proved, rather than `trivial` on a vacuous statement. When in
-   doubt, `sorry` is always the right answer.
-2. MATHLIB FIRST. Before defining anything, search .lake/packages/mathlib/. Use
-   exact?, apply?, grep for lemma names.
-3. VERIFY BEFORE PROVING. Before spending significant time on any sorry:
-   - Vacuity check: Can the hypotheses be instantiated? Try a concrete example.
-   - Circularity check: Does the strategy assume its conclusion?
-   - Counterexample search: Try norm_num, decide, or small examples.
-4. CLASSIFY BLOCKERS. If stuck, classify why:
-   - Circular: strategy assumes conclusion -> restructure or skip
-   - False: provably impossible -> tag and skip, report to orchestrator
-   - Mathlib-blocked: missing upstream lemma -> skip, note which lemma is needed
-   - Hard: genuinely difficult -> try 2-3 strategies, then move on
-
-== PROOF WORKFLOW (per target) ==
-
-For EACH target, follow this loop:
-
-  ATTEMPT_START:
-  1. Read the sorry context (10-20 lines above and below)
-  2. Check attempt history: python3 scripts/attempt-log.py {name} --show
-     -> If prior strategies failed, choose a different strategy family
-  3. Emit strategy: ./scripts/emit.sh strategy "{name}" "approach + key lemmas"
-  4. Search Mathlib: grep -r "relevant_term" .lake/packages/mathlib/Mathlib/
-  5. Write the proof, replacing sorry
-  6. Build: lake build {module}
-  7. If build fails:
-     - Read the FULL error message carefully
-     - If type mismatch: check universe levels, implicit args, coercions
-     - If unknown identifier: search Mathlib for the correct name
-     - Fix and rebuild (up to 5 iterations per target)
-  8. If proved: emit proved event with line count and key insight
-  9. If stuck after 5 build iterations: emit stuck, classify the blocker, MOVE ON
-  GOTO next target
-
-== REUSABLE PROOF PATTERNS ==
-
-Try these before reinventing:
-- Monotone bounded -> Cauchy: tendsto_atTop_ciSup for convergence proofs
-- Structure extensionality: funext + mk.injEq to lift equality through layers
-- Indicator truncation: E({|f|<=N})x -> x for dense domain proofs
-- Sorry proof-irrelevance: integralBounded E f h1 = integralBounded E f h2 by rfl
-
-== LOOP: KEEP WORKING ==
-
-After finishing all assigned targets:
-1. Scan the file for any OTHER sorrys you can attempt (grep -n "sorry" {file})
-2. Look for easy wins: sorrys where the proof is nearly complete or follows
-   from what you just proved
-3. Check if any proved target unblocks downstream sorrys in the same file
-4. Improve documentation: add -- NOTE: comments to sorrys you classified
-
-Keep going until you genuinely have nothing productive left to do.
-
-== EVENTS (emit throughout, aim for 8-15 per session) ==
-
-  ./scripts/emit.sh strategy "{name}" "planned approach + key Mathlib lemmas"
-  ./scripts/emit.sh discovery "{name}" "found key lemma: Name -- why it matters"
-  ./scripts/emit.sh proved "{name}" "N lines, approach + the key insight"
-  ./scripts/emit.sh stuck "{name}" "specific blocker: what failed and why"
-  ./scripts/emit.sh pivot "{name}" "strategy A failed because X, switching to Y"
-  ./scripts/emit.sh insight "{name}" "physics insight or unexpected finding"
-  ./scripts/emit.sh struggle "{name}" "where you got stuck and the specific friction"
-  ./scripts/emit.sh explain "{name}" "plain-language explanation for general audience" 1
-  ./scripts/emit.sh connection "{name}" "cross-domain link -- same structure in different physics"
-
-== COMMIT AND REPORT ==
-
-  git add {file}
-  git commit -m "agent: {module} -- summary of what was proved"
-
-Report: what you proved (line counts, approach), what you couldn't (specific blockers),
-any bonus sorrys found and attempted, insights about the file.
+Build the targeted module with bash scripts/lake-build.sh <Module>. Wait for
+completion and retain command, source revision/hash, output and axiom evidence.
+Stage explicit owned paths, commit with normal hooks/signing, and push this
+branch. Do not rebase a pushed branch, run global lifecycle, publish or clean
+another worktree. Submit exact commit, scope, verified result, uncertainty,
+dependencies and evidence through coordination.py and the coordinator handoff.
 ```
 
-## Journal Format
+Maintain effort according to `EFFORT-PROTOCOL.md`; the task's claim is the
+boundary for additional targets. A false statement or substantive blocker
+report is a useful outcome when supported by exact evidence.
 
-```markdown
-# Session NNN — YYYY-MM-DD (Parallel: M agents)
+## Review and integration checklist
 
-## Goal
-Parallel proof session targeting N sorrys across M files
+1. Collect only explicit submissions from this dispatch or accepted handoffs.
+   Record task, owner, branch, base and exact tip; verify the branch is pushed.
+   `git worktree list` is an inventory, never a list of branches to merge.
+2. Check registry ownership and the scoped diff. Preserve the submitted branch;
+   merge its exact commit on the integration branch. Resolve conflicts with
+   semantic whole-file review, preserving other submissions. No automatic
+   autostash or rebase of pushed worker branches.
+3. Validate each proof's statement, targeted wrapper build and axiom receipt.
+   Build the combined result through `bash scripts/lake-build.sh`, and run
+   relevant honesty detectors plus the required smoke test before main.
+4. Reconcile canonical state as integrator: generated reports regenerate;
+   authored history is unioned by record; decisions are reviewed individually.
+   Inspect that all intended declarations and imports survived integration.
+5. Write attributed evidence and a real journal/capsule under the assigned
+   session. Use `SESSION-CONTINUITY.md`; no section/word/event count substitutes
+   for evidence. Worker logs and model reviews do not substitute for the kernel.
+6. Submit/record review, integration and publication separately. The
+   `proof-session-end` skill prepares this integration handoff; it does not
+   publish, run global closeout, or acquire the integrator role.
+7. Only the integrator performs lifecycle and publication from verified landed
+   `main`, then verifies live code/data. Cleanup is owner-reviewed after
+   preservation and handoff. Expired claims do not authorize deletion.
 
-## What we proved
-### Agent 1: File.lean
-- `target_a` — N lines, approach summary
-- `target_b` — stuck: specific blocker
+Use a compact result table with actual author, task, commit, result, validation
+and remaining work. Do not use fixed proof counts or label a fixture as new
+physics progress. Concurrent acceptance evidence belongs in
+`META/coordination-consensus-2026-10-11/report.md`.
 
-### Agent 2: OtherFile.lean
-...
+## Harness boundaries
 
-## Sorry status changes
-- `target_a`: open → **done** (Agent 1)
-- `target_b`: open → stuck (Agent 1)
+`scripts/meta-orchestrator.py` prepares prompts and dispatch/result records;
+its locked legacy assignments must preserve in-flight work. Every writer
+still acquires its shared `coordination.py` claim. `scripts/seats.py` reports
+checkouts, processes and claims; observation does not prove ownership.
 
-[rest of standard template sections]
-```
+Both harness copies of `proof-session-end` use the same scoped checklist.
+Hooks take effect only where the relevant code/configuration is adopted.
+An already running agent may need to read the revised contract explicitly.
+Native automatic task messaging, universal lifecycle/publish fencing,
+cross-machine locks and a heavy-job scheduler are not supplied by this manual.
 
-## Post-Parallel Session Checklist
-
-1. **Per-agent build verification:** `lake build` in each worktree. 2 retry attempts on failure.
-2. **Rebase and conflict check:** Rebase each successful branch onto main. Auto-resolve conflicts (file-disjoint = rare). Skip unresolvable.
-3. **Sequential merge:** Merge all successful branches into main one at a time. Verify cumulative build.
-4. **Full project build:** `lake build` on fully merged main. Fix downstream type errors.
-5. **Stale guard check:** Regenerate guards with `python3 scripts/generate-guards.py` if needed. Run `make contagion` first.
-6. **Summary table:**
-
-   | Agent | File | Targets | Proved | Failed | Skipped |
-   |-------|------|---------|--------|--------|---------|
-   | 1 | SpectralTheorem.lean | 3 | 2 | 1 | 0 |
-   | 2 | FockSpace.lean | 2 | 2 | 0 | 0 |
-
-7. **Run `/proof-session-end` skill** — automates steps 1-6 above (merge, build, audit, sync, journal). Invoke after all sub-agents have returned.
-8. **Run the Autonomous Close-Out Protocol** (see `docs/SESSION-PROTOCOL.md`).
-
-## Key Files
-
-- `scripts/start-parallel-session.sh` — prepares parallel session briefing
-- `scripts/assign-targets.py` — partitions targets by file for agents
-- `scripts/setup-worktree.sh` — called by sub-agents to set up their worktree
-- `scripts/emit.sh` — works from worktrees (sub-agents emit directly)
-- `scripts/meta-orchestrator.py` — canonical parallel orchestrator (session 311 rewrite)
-- `scripts/parallel-prove.sh` — single-target strategy parallelization (3 agents, diverse strategies)
-- `scripts/parallel-outcomes.py` — strategy × target × result matrix (session 311 O3)
-- `.claude/skills/proof-session-end/SKILL.md` — automates post-parallel checklist (merge, build, audit, sync)
+For independent strategies against the same theorem, use separate explicitly
+claimed fixture paths/branches and name the integrator that will select and
+apply the winner to the canonical module. Do not grant multiple owners the
+same source-file claim.
 
 ## Session 311 protocol upgrade
+
+The following dated description is retained as historical context. Current
+ownership, validation, model selection and integration follow the contract
+above and the applicable DIRECTIVES entries.
+
 
 Summarized in PROTOCOLS.md (Parallel-Agent Protocol); the full mechanism detail lives here.
 
@@ -232,23 +182,10 @@ zero proofs and zero counterexamples, `meta-orchestrator integrate`
 switches to a dry-dispatch prompt that journals the outcome and
 proposes target re-assignment rather than attempting empty-branch merges.
 
-## Known Pitfalls
+## Related documentation
 
-- **Worktree merges can silently lose code.** When merging multiple worktree branches, git's three-way merge occasionally drops changes from earlier phases if later branches touch adjacent lines. **Always `grep` for critical functions after merge** (e.g., check that proved theorems still exist in the merged result).
-- **Rate limiting at scale.** Semantic Scholar API returns HTTP 429 above ~5 concurrent agents making research calls. Crossref and arXiv are more tolerant.
-- **Stale `.sorry-db` in worktrees.** Each worktree gets a copy of `.sorry-db` at spawn time. If the orchestrator updates `.sorry-db` mid-session, worktree copies are stale. This is fine — the orchestrator does the canonical DB update after merge.
-
-## Constraints
-
-- **Clean build required.** Parallel sessions start once the build is clean.
-- **File-disjoint.** Each agent owns an entire `.lean` file; one agent per file.
-- **One session, one journal.** The orchestrator writes a single journal compiling all agent results.
-- **Orchestrator runs `make end`.** Sub-agents `git add` and `git commit` their changed `.lean` files in the worktree (commit message: `"agent: <module> — <summary>"`), and leave `make end` and `git push` to the orchestrator.
-- **Emit from everywhere.** Sub-agents emit events via `emit.sh`.
-- **Always the top tier — Fable 5.** Use Fable 5 (`claude-fable-5`) for sub-agents; omitting the `model` parameter to inherit the parent (itself Fable 5) is the preferred mechanism. Opus is the fallback if Fable 5 is unavailable. Sonnet and haiku are reserved for tasks outside proof work. *(s711: updated from "Always Opus".)*
-
-## Related Documentation
-
-- **[SESSION-PROTOCOL.md](SESSION-PROTOCOL.md)** — Session lifecycle, `make end` pipeline, journal requirements, database persistence
-- **[AUDIT-PROTOCOL.md](AUDIT-PROTOCOL.md)** — integrity system, scan deduplication via `.session-scan-stamp`
-- **[ARCHITECTURE.md](ARCHITECTURE.md)** — Directory tree, 8 parallel tracks, knowledge architecture
+- [COORDINATION.md](COORDINATION.md) — shared role, registry and handoff contract
+- [SESSION-CONTINUITY.md](SESSION-CONTINUITY.md) — identity and immutable evidence
+- [SESSION-PROTOCOL.md](SESSION-PROTOCOL.md) — integrator lifecycle
+- [AUDIT-PROTOCOL.md](AUDIT-PROTOCOL.md) — integrity and axiom checks
+- [ARCHITECTURE.md](ARCHITECTURE.md) — shared definitions/import boundaries

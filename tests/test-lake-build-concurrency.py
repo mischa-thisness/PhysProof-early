@@ -103,6 +103,17 @@ class BuildWaiters(unittest.TestCase):
         self.assertEqual(p.returncode, 75, out + err)
         self.assertFalse((self.repo / 'invocations').exists())
 
+    def test_no_emit_does_not_invoke_emitter_even_with_local_env(self):
+        (self.repo / 'source').write_text('pass')
+        (self.repo / '.env').write_text('FIXTURE_ONLY=1\n')
+        (self.repo / 'scripts/emit.sh').write_text(
+            '#!/bin/sh\nprintf unexpected > emitter-was-invoked\n')
+        (self.repo / 'scripts/emit.sh').chmod(0o755)
+        p = self.spawn()
+        out, err = p.communicate(timeout=10)
+        self.assertEqual(p.returncode, 0, out + err)
+        self.assertFalse((self.repo / 'emitter-was-invoked').exists())
+
 
 if __name__ == '__main__':
     unittest.main()

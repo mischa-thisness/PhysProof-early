@@ -5,6 +5,12 @@ entry point for Claude Fable and Codex, including honesty, statement verificatio
 validation, continuity and task-specific document routing. Do not maintain a
 second copy here. DIRECTIVES.md retains precedence over AGENTS.md defaults.
 
+For concurrent work with Codex, other Claude seats or the autonomous loop,
+read [docs/COORDINATION.md](docs/COORDINATION.md): claim paths in the shared
+registry, write in your own worktree, and submit verified branches to the named
+integrator. Role ownership comes from an explicit assignment, not a running
+process or a copied session number.
+
 Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md).
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 

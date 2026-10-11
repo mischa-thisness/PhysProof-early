@@ -38,6 +38,19 @@ or increment the number. Coordinate separate simultaneous sessions explicitly
 before either writes shared lifecycle state. Immutable records protect authored
 files from overwrite; they do not make global lifecycle commands concurrent-safe.
 
+The [shared coordination contract](COORDINATION.md) defines that coordinator as
+the explicitly assigned integrator. Workers reserve their files through
+`scripts/coordination.py`, using their own worktree and branch. Registry state
+is local to worktrees sharing the Git common directory; continuity records are
+durable evidence, not a distributed lock or live worker reservation.
+
+An investigation without a coordinator-assigned session keeps local receipts
+under its investigation ID. Do not fabricate a session ID or invoke emitter
+fallback to the canonical `.session-number`. Use `LAKE_NO_EMIT=1` for such
+builds; add session-required records only after assignment. A task submission
+identifies actual author/model, exact branch/commit, owned files, preserved
+statements/interfaces, commands/receipts, remaining work and dependencies.
+
 Records live in `JOURNAL/continuity/<id>.json`, one create-only JSON file per
 record. Each carries schema_version 1, an immutable id, UTC recorded_at, an
 explicit author and session_id; use investigation_id for related work across
@@ -152,7 +165,9 @@ build cannot establish replay or public-byte verification. Missing/stale evidenc
 is unknown. A historical activity event does not establish a live worker. A
 session may finish its research while publication is pending; append the receipt.
 
-Publish an authored heartbeat with the coordinator's next label, assigned session,
+Workers submit their authored reflection to the integrator without publishing
+an older worktree's entire heartbeat list. The integrator publishes an authored
+heartbeat with the coordinator's next label, assigned session,
 title, and reviewed body file (including its plain-language gloss and confidence):
 
 ```sh
@@ -179,7 +194,8 @@ python3 scripts/journal-quality.py --content-gate JOURNAL/session-916.md
 ```
 
 `make end` calls these checks through `session_helpers.py continuity-check`
-before cleanup/commit/publication. Session 916 onward requires an authored
+before cleanup/commit/publication, under integrator ownership. Worker submission
+does not invoke `make end` or claim integrated/published status. Session 916 onward requires an authored
 capsule. Missing evidence, conflicting records, genuine placeholders, unreviewed
 drafts and invalid glosses produce named editorial diagnostics, never scientific
 STUCK. No length, bullet or prediction count can block publication or demand
