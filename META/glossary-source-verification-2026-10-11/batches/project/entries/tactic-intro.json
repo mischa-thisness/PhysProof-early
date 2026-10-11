@@ -1,0 +1,62 @@
+{
+  "id": "tactic-intro",
+  "entry": {
+    "id": "tactic-intro",
+    "title": "intro / rintro",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>intro</code> proves a function or universally quantified goal by introducing its next binder into the local context. <code>rintro</code> also destructures introduced data using patterns.</p>\n<p class=\"entry-scope\">The tactic creates the corresponding body goal and constructs an abstraction for the original goal. It does not change the logical strength of the proposition merely by naming a hypothesis.</p>\n\n<p>Source: <code>AGENTS.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Tactics.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Tactics.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/RCases.lean"
+      ],
+      "scope": "Introducing binders constructs the body of an abstraction; the pattern variant is documented in Init/RCases."
+    },
+    "match_terms": [
+      "rintro",
+      "intro tactic"
+    ],
+    "source_references": [
+      "AGENTS.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Introducing binders constructs the body of an abstraction; the pattern variant is documented in Init/RCases."
+    },
+    "code_terms": [
+      "intro"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Tactics.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "3f6b6e0855d14e26d9122fd9dd7af1eec10cb5874628fed96f0e2cbe4b888009",
+        "lines_or_sections": "24–75",
+        "supports": "Introducing binders constructs the body of an abstraction; the pattern variant is documented in Init/RCases."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/RCases.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "a5c5694178d7a376baa6f8ccda1e946a7dc1b048d06be083b7afc6d3f255e675",
+        "lines_or_sections": "48–57",
+        "supports": "rintro introduces then recursively destructures arguments."
+      }
+    ],
+    "findings": [
+      "Confirmed: Introducing binders constructs the body of an abstraction; the pattern variant is documented in Init/RCases."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Introducing binders constructs the body of an abstraction; the pattern variant is documented in Init/RCases.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "quantum-recurrence",
+  "entry": {
+    "id": "quantum-recurrence",
+    "title": "Quantum recurrence / exact periodicity",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Evolution under a fixed finite-dimensional self-adjoint Hamiltonian returns arbitrarily close to its initial state. Exact periodicity is stronger: commensurable occupied energies give a vector period, while commensurable occupied energy differences give a ray period up to global phase. PhysProof proves its exact-period result from integer-multiple energies. Rational relations and zero coefficients matter; a phase orbit need not fill the entire torus.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean"
+    },
+    "match_terms": [
+      "quantum recurrence",
+      "exact periodicity"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean",
+      "PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "4eb954b68d75888d759a4e40f4174ffd4e8cc2035aa33f935d72ec183832651b",
+        "lines_or_sections": "98–116",
+        "supports": "Finite time-independent diagonal evolution."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "9f2ae5d3648f7239254a0845d1fd101a25b7d498f91f0ded0cd43308ae08bbc5",
+        "lines_or_sections": "98–162; 184–202",
+        "supports": "Commensurable sufficiency and occupied-mode rational necessity."
+      }
+    ],
+    "findings": [
+      "Restricted generic recurrence statement to time-independent finite-dimensional Hamiltonian; distinguished ray and vector periodicity."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

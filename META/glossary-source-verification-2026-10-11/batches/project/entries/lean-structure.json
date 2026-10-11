@@ -1,0 +1,64 @@
+{
+  "id": "lean-structure",
+  "entry": {
+    "id": "lean-structure",
+    "title": "structure (record type)",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect height=\"48\" rx=\"4\" stroke=\"var(--heading)\" width=\"48\" x=\"16\" y=\"16\"></rect><line stroke=\"var(--rule)\" x1=\"16\" x2=\"64\" y1=\"32\" y2=\"32\"></line><line stroke=\"var(--rule)\" x1=\"16\" x2=\"64\" y1=\"48\" y2=\"48\"></line><line stroke=\"var(--fg-dim)\" x1=\"24\" x2=\"34\" y1=\"24\" y2=\"24\"></line><circle cx=\"52\" cy=\"24\" fill=\"var(--ok)\" r=\"2.5\" stroke=\"none\"></circle><line stroke=\"var(--fg-dim)\" x1=\"24\" x2=\"34\" y1=\"40\" y2=\"40\"></line><circle cx=\"52\" cy=\"40\" fill=\"var(--ok)\" r=\"2.5\" stroke=\"none\"></circle><line stroke=\"var(--fg-dim)\" x1=\"24\" x2=\"34\" y1=\"56\" y2=\"56\"></line><circle cx=\"52\" cy=\"56\" fill=\"var(--ok)\" r=\"2.5\" stroke=\"none\"></circle></svg>\n<p class=\"entry-definition\">The structure command declares a record with named fields, a constructor and field projections. Fields can depend on earlier fields, and extends supports inherited structure.</p>\n<p>A structure resembles a labelled form: a completed value supplies data and proofs for its required fields. PhysicalAwareSystem and Measurement are project examples. Many classes are records too, but Lean also supports class inductive declarations.</p>\n<p>Packaging fields only establishes the conditions actually required by their types; an omitted or trivial field does not acquire its intended meaning from the record name.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Parser/Command.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Parser/Command.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean",
+        "PhysProof/Foundations/Awareness/Core.lean"
+      ],
+      "scope": "Retained the form analogy but corrected the blanket characterization of all classes."
+    },
+    "match_terms": [
+      "Lean structure",
+      "record type"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Retained the form analogy but corrected the blanket characterization of all classes."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Parser/Command.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "6a85f125f30464fe6f6fc1e8d536d9ca19ac8dc9bd2c83bb82759a9c31710a19",
+        "lines_or_sections": "structure parser; lines 244–279",
+        "supports": "Record fields and extends syntax."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "8f7cb4fa6dd34299944ad2b083b8a4b205e69c50893df3b199d130a2fbf0280b",
+        "lines_or_sections": "Subtype; lines 662–672",
+        "supports": "Concrete record with dependent proof field."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Awareness/Core.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e28e86fa7d2e55be61b336c7f2ab4dcc6eff223354b5280ece90904bf6be06fa",
+        "lines_or_sections": "PhysicalAwareSystem; lines 152–158",
+        "supports": "The project example is a data bundle."
+      }
+    ],
+    "findings": [
+      "All classes are not structures: Nonempty is class inductive in the pinned Prelude."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Retained the form analogy but corrected the blanket characterization of all classes.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

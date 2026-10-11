@@ -1,0 +1,55 @@
+{
+  "id": "tactic-ext",
+  "entry": {
+    "id": "tactic-ext",
+    "title": "ext / funext (tactic)",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>ext</code> applies registered <a href=\"#lean-attribute\">@[ext]</a> lemmas to reduce a goal $a = b$ to equality of the components of $a$ and $b$, introducing fresh variables for any indices; on a function goal $f = g$ it reduces to $\\forall x, f(x) = g(x)$, which is exactly <a href=\"#funext\">function extensionality</a>. It proves only the equalities its registered lemmas justify; the remaining component goals must still be discharged.</p>\n<!--P:tactic-ext--><details><summary>Intuition and limits</summary><div class=\"plain\"><div aria-hidden=\"true\" class=\"plain-svg\"><svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><line stroke=\"var(--rule)\" x1=\"14\" x2=\"14\" y1=\"20\" y2=\"60\"></line><line stroke=\"var(--rule)\" x1=\"66\" x2=\"66\" y1=\"20\" y2=\"60\"></line><circle cx=\"14\" cy=\"28\" fill=\"var(--heading)\" r=\"3\" stroke=\"none\"></circle><circle cx=\"14\" cy=\"44\" fill=\"var(--heading)\" r=\"3\" stroke=\"none\"></circle><circle cx=\"14\" cy=\"60\" fill=\"var(--heading)\" r=\"3\" stroke=\"none\"></circle><circle cx=\"66\" cy=\"28\" fill=\"var(--heading)\" r=\"3\" stroke=\"none\"></circle><circle cx=\"66\" cy=\"44\" fill=\"var(--heading)\" r=\"3\" stroke=\"none\"></circle><circle cx=\"66\" cy=\"60\" fill=\"var(--heading)\" r=\"3\" stroke=\"none\"></circle><line stroke=\"var(--ok)\" x1=\"17\" x2=\"63\" y1=\"28\" y2=\"28\"></line><line stroke=\"var(--ok)\" stroke-dasharray=\"3 4\" x1=\"17\" x2=\"63\" y1=\"44\" y2=\"44\"></line><line stroke=\"var(--ok)\" stroke-dasharray=\"3 4\" x1=\"17\" x2=\"63\" y1=\"60\" y2=\"60\"></line></svg></div><p class=\"plain-text\">Two recipes are <em>the same recipe</em> not because the cards look identical but because they call for the same ingredient at every step. <strong><code>ext</code></strong> is the tactic that takes a goal like \"these two functions are equal\" and replaces it with \"they agree on every input\" — turning one hard equality into a pointwise check. For functions this is literally <strong>function extensionality</strong>, the principle that <code>funext</code> encodes; <code>ext</code> generalizes it to sets, structures, and operators by following the <code>@[ext]</code> lemmas registered for each type. In PhysProof it is the workhorse for proving two operators or measures equal, since most such equalities are easiest to attack component-by-component.</p></div></details><!--/P-->\n\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/Ext.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/Ext.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Meta/Tactic/Ext.lean"
+      ],
+      "scope": "Checked component-wise extensionality and its analogy; remaining component equalities are explicitly required."
+    },
+    "match_terms": [
+      "ext tactic"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Checked component-wise extensionality and its analogy; remaining component equalities are explicitly required."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/Ext.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "74a0558d3c19fd2d3dbc7fb1ab708a8d2168fbff44955683435f30a5338bd96a",
+        "lines_or_sections": "27–68",
+        "supports": "Structure extensionality ignores proof fields and builds component equalities."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Meta/Tactic/Ext.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "93beb6ec9041dd274d3b702ed809dde75965b8579735bdb990084b7e54573323",
+        "lines_or_sections": "module: ext tactic and ext theorem search",
+        "supports": "Registered extensionality theorem search; generated component goals."
+      }
+    ],
+    "findings": [
+      "Confirmed: Checked component-wise extensionality and its analogy; remaining component equalities are explicitly required."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Checked component-wise extensionality and its analogy; remaining component equalities are explicitly required.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

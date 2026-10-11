@@ -1,0 +1,49 @@
+{
+  "id": "candor-degenerate-witness",
+  "entry": {
+    "id": "candor-degenerate-witness",
+    "title": "CANDOR / degenerate-witness disclosure",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><path d=\"M30 64 Q40 58 50 64\" stroke=\"var(--fg-dim)\" stroke-width=\"1.4\"></path><path d=\"M40 60 V22\" stroke=\"currentColor\"></path><path d=\"M40 22 L62 27 L40 33 Z\" fill=\"var(--warn)\" stroke=\"var(--warn)\"></path><circle cx=\"40\" cy=\"60\" fill=\"currentColor\" r=\"2.4\" stroke=\"none\"></circle><path d=\"M20 48 a4 5 0 1 0 0.1 0\" stroke=\"var(--bad)\" stroke-width=\"1.6\"></path></svg>\n<p class=\"entry-definition\">A CANDOR note explicitly identifies a cheap or degenerate witness that satisfies a declaration while missing its intended meaning. In <code>HonestGaps.lean</code>, three permanent admission markers disclose exactly this mismatch.</p>\n<p>For example, an unconstrained moral predicate can be constantly true, and an existential equality to a measured real number can use that very number. Neither supplies moral warrant or settles ontological vagueness.</p>\n<p>The policy preserves these particular markers until their paper-level admissions are revised. The note records the gap between formal vocabulary and intent; it is not a proof that the literal proposition is difficult or unprovable.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+      "sources": [
+        "PhysProof/Foundations/Metatheory/HonestGaps.lean"
+      ],
+      "scope": "Clarified that symbolic admission markers can have provable literal statements and do not become deep results when those statements are discharged."
+    },
+    "match_terms": [
+      "degenerate-witness disclosure",
+      "CANDOR disclosure",
+      "CANDOR"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Clarified that symbolic admission markers can have provable literal statements and do not become deep results when those statements are discharged."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "9f689fa936e42a74ff7560e78d40f184a251cb7dbdcd66c3c9aa4b13c2a3a502",
+        "lines_or_sections": "125–158, 180–199, 224–249",
+        "supports": "CANDOR notes exhibit constant moral predicate, alternate borderline extensions and measured-value witnesses."
+      }
+    ],
+    "findings": [
+      "Confirmed: Clarified that symbolic admission markers can have provable literal statements and do not become deep results when those statements are discharged."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Clarified that symbolic admission markers can have provable literal statements and do not become deep results when those statements are discharged.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "band-dot",
+  "entry": {
+    "id": "band-dot",
+    "title": "band-dot (atlas mark)",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"40\" cy=\"40\" fill=\"currentColor\" opacity=\"0.85\" r=\"26\" stroke=\"none\"></circle><path d=\"M22 40 h36\" stroke=\"var(--bg)\" stroke-width=\"5\"></path><circle cx=\"48\" cy=\"40\" fill=\"var(--bg)\" r=\"6\" stroke=\"none\"></circle><rect fill=\"currentColor\" height=\"20\" opacity=\"0.5\" rx=\"2\" stroke=\"none\" width=\"20\" x=\"12\" y=\"8\"></rect><path d=\"M15 18 h14 M22 11 v14\" stroke=\"var(--bg)\" stroke-width=\"2.5\"></path></svg>\n<p class=\"entry-definition\">A band-dot is a compact Atlas mark for an encoded value in relation to a declared band. Detailed views can show its uncertainty and the bound together with the recorded verdict.</p>\n<p>The source values may be exact rational strings, but drawing uses floating-point coordinates and the compact glyph uses quantized positions. Values beyond the band can be represented by endpoint markers; the tiny slit is not a precision scale.</p>\n<p>Intuition: the mark is a signpost toward the actual numbers. Read the bound, uncertainty convention and claim type in the detail panel; the bead alone cannot establish containment of the entire interval.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/build-proof-atlas.py",
+      "sources": [
+        "scripts/build-proof-atlas.py",
+        "dashboard/src/atlas/ui/banddot.js"
+      ],
+      "scope": "Corrected the claim that the bead’s drawn position is exact; numeric source text and visual encoding are distinct."
+    },
+    "match_terms": [
+      "band-dot"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Corrected the claim that the bead’s drawn position is exact; numeric source text and visual encoding are distinct."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/build-proof-atlas.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c878faba39ac0580076fff600eba6f5cebbee334310278add63bb27399732d9d",
+        "lines_or_sections": "1395–1409",
+        "supports": "Exact fractions become a quantized byte position with endpoint clipping."
+      },
+      {
+        "path_or_url": "dashboard/src/atlas/ui/banddot.js",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "8f2737ae07dea392dcfd1b2ec0b12cd69f2a919ad51342cb9aecdf1cff5e64a0",
+        "lines_or_sections": "1–21, 45–74",
+        "supports": "Exact fraction strings converted to floating point for drawing."
+      }
+    ],
+    "findings": [
+      "Removed exact-pixel-position claim and central-value/whole-interval conflation."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Corrected the claim that the bead’s drawn position is exact; numeric source text and visual encoding are distinct.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

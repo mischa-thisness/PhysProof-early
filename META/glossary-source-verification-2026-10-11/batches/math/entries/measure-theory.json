@@ -1,0 +1,57 @@
+{
+  "id": "measure-theory",
+  "entry": {
+    "id": "measure-theory",
+    "title": "Measure / integration",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>measure</strong> assigns each measurable set a value in $[0,\\infty]$, assigns zero to the empty set, and is countably additive on pairwise disjoint measurable sets. A σ-algebra specifies which sets satisfy the measurable-set rules; integration uses their measured sizes.</p>\n<p class=\"entry-scope\">Infinite measure is allowed. In Mathlib a Measure also carries a canonical outer-measure extension to all sets, but countable additivity is asserted for measurable sets. Probability adds the separate requirement that total mass equal one.</p>\n<!--P:measure-theory--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A measure is a consistent way to assign size. Disjoint measurable pieces add up even in a countable collection; arbitrary overlapping pieces cannot simply be added.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/MeasureSpaceDef.lean\" target=\"_blank\" rel=\"noopener\">MeasureSpaceDef.lean</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean\" target=\"_blank\" rel=\"noopener\">Probability.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/MeasureSpaceDef.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "measure theory",
+      "Lebesgue integration",
+      "Lebesgue measure"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/MeasureSpaceDef.lean",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/MeasureSpaceDef.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "7e21326ea910d58460960fec38af91dad9555acbea45e38c1bb7c8fc12e90c0e",
+        "lines_or_sections": "70–96",
+        "supports": "Measure extends OuterMeasure, takes extended nonnegative-real values, and has countable additivity on measurable disjoint families."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "34bdbdb79e43624ab484bcf99165cf3e1922a761d9b42c71d4a6bc75ec0031a4",
+        "lines_or_sections": "59–74",
+        "supports": "Probability is a separate total-mass-one typeclass."
+      }
+    ],
+    "findings": [
+      "Made the extended value infinity explicit, qualified measurable additivity, and removed unnecessary unverified cross-project application claims."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "confidence",
+  "entry": {
+    "id": "confidence",
+    "title": "file confidence",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">File confidence is an authored review score summarizing concerns such as statement quality, proof gaps, assumptions, witness adequacy and documentation.</p>\n<p class=\"entry-scope\">It is a heuristic rating, not a calibrated probability of expert acceptance. Proof-kind classifications also require scope and source evidence; neither score replaces a kernel check or semantic review.</p>\n\n<p>Source: <code>PROTOCOLS.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PROTOCOLS.md",
+      "sources": [
+        "PROTOCOLS.md"
+      ],
+      "scope": "The eight axes and authored ratings support a heuristic file-quality score, not a calibrated acceptance probability."
+    },
+    "match_terms": [
+      "file confidence",
+      "confidence score"
+    ],
+    "source_references": [
+      "PROTOCOLS.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The eight axes and authored ratings support a heuristic file-quality score, not a calibrated acceptance probability."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PROTOCOLS.md",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "ba12df4be8dd514d329f14d1d7b76544a98a3cddfd0d1735d50e93de8fee8e42",
+        "lines_or_sections": "File Confidence Rating; lines 218–252",
+        "supports": "The eight axes and authored ratings support a heuristic file-quality score, not a calibrated acceptance probability."
+      }
+    ],
+    "findings": [
+      "Confirmed: The eight axes and authored ratings support a heuristic file-quality score, not a calibrated acceptance probability."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The eight axes and authored ratings support a heuristic file-quality score, not a calibrated acceptance probability.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

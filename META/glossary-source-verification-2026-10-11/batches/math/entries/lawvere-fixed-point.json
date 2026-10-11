@@ -1,0 +1,56 @@
+{
+  "id": "lawvere-fixed-point",
+  "entry": {
+    "id": "lawvere-fixed-point",
+    "title": "Lawvere fixed-point theorem",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><strong>Lawvere’s fixed-point theorem</strong> says that in a cartesian closed category, a weakly point-surjective map $A\\to B^A$ makes every endomorphism of $B$ have a fixed point. For sets, a surjection $f:A\\to(A\\to B)$ implies that every $g:B\\to B$ has some $b$ with $g(b)=b$.</p>\n<p class=\"entry-scope\">Weak point-surjectivity is a precise categorical condition on global points and represented maps; it is not automatic from the existence of an evaluation operation. Applying the theorem to syntax or programs needs an encoding that satisfies its hypotheses.</p>\n<!--P:lawvere-fixed-point--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Represent the function that applies g to the diagonal value f(a)(a), then evaluate its representing index at itself. That diagonal value is the fixed point.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://tac.mta.ca/tac/reprints/articles/15/tr15.pdf\" target=\"_blank\" rel=\"noopener\">tr15.pdf</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Logic/Function/Basic.lean\" target=\"_blank\" rel=\"noopener\">Basic.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://tac.mta.ca/tac/reprints/articles/15/tr15.pdf",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Logic/Function/Basic.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Lawvere fixed-point theorem",
+      "Lawvere fixed point theorem"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://tac.mta.ca/tac/reprints/articles/15/tr15.pdf",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Logic/Function/Basic.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://tac.mta.ca/tac/reprints/articles/15/tr15.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§1, weak point-surjectivity definition and Theorem1.1, pp.4–5",
+        "supports": "Exact categorical hypothesis and diagonal proof."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Logic/Function/Basic.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "5dffbb69147f9bf2cfc8de6083b7eab88d0b297762052e5e81d19a77f346dc97",
+        "lines_or_sections": "247–255",
+        "supports": "Set/type version and explicit proof."
+      }
+    ],
+    "findings": [
+      "Corrected point-surjectivity precision and removed blanket claims that every named self-reference theorem follows without additional encoding work."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

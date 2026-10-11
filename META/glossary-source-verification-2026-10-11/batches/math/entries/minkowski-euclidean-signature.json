@@ -1,0 +1,66 @@
+{
+  "id": "minkowski-euclidean-signature",
+  "entry": {
+    "id": "minkowski-euclidean-signature",
+    "title": "Minkowski vs Euclidean signature",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A Lorentzian metric has one sign opposite to the other spatial signs; the project uses $-+++$. A Euclidean metric is positive definite. Wick rotation relates suitable real-time and imaginary-time quantities by analytic continuation.</p>\n<p class=\"entry-scope\">The sign change alters causal structure. Convergence, reflection positivity and analytic continuation require their own hypotheses. PhysProof’s WickTwoPointCompatible is currently an opaque proposition supplied by an axiom; its presence does not compute or prove the continuation of a specified pair of correlation functions.</p>\n<!--P:minkowski-euclidean-signature--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Imaginary time can turn some oscillatory expressions into decaying ones. That useful transformation is a method whose domain must be justified, not a universal repair for divergent integrals.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean</code>, <code>PhysProof/Physics/QFT/Constructive/WickRotation.lean</code>, <a href=\"https://ocw.mit.edu/courses/8-321-quantum-theory-i-fall-2017/e7c103b8e7ee71a613da948682f9a123_MIT8_321F17_lec10.pdf\" target=\"_blank\" rel=\"noopener\">e7c103b8e7ee71a613da948682f9a123_MIT8_321F17_lec10.pdf</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean",
+      "sources": [
+        "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+        "https://ocw.mit.edu/courses/8-321-quantum-theory-i-fall-2017/e7c103b8e7ee71a613da948682f9a123_MIT8_321F17_lec10.pdf"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Minkowski signature",
+      "Euclidean signature",
+      "Lorentzian metric"
+    ],
+    "source_references": [
+      "PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean",
+      "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "https://ocw.mit.edu/courses/8-321-quantum-theory-i-fall-2017/e7c103b8e7ee71a613da948682f9a123_MIT8_321F17_lec10.pdf"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "38f9f38ba79166dfa0abdb21511ea8f4c48ce4a09072b4a856d734b380c79a20",
+        "lines_or_sections": "105–121",
+        "supports": "Lorentzian sign convention."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "9be7b7a34e18cd84f085ad25ae3ae2db7fe9b7dda5067d15fd93521f50976bc3",
+        "lines_or_sections": "190–233",
+        "supports": "Opaque two-point compatibility and default axiom."
+      },
+      {
+        "path_or_url": "https://ocw.mit.edu/courses/8-321-quantum-theory-i-fall-2017/e7c103b8e7ee71a613da948682f9a123_MIT8_321F17_lec10.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§10.1.2, pages50–51",
+        "supports": "Real/imaginary time path-integral expressions in their quantum-mechanical setting."
+      }
+    ],
+    "findings": [
+      "Exposed the actual compatibility placeholder and retained convergence/reconstruction limits."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

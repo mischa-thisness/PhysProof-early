@@ -1,0 +1,53 @@
+{
+  "id": "spectrum-broadcast-structure",
+  "entry": {
+    "id": "spectrum-broadcast-structure",
+    "title": "Spectrum broadcast structure (SBS)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A spectrum broadcast structure is a state of the form ∑ᵢpᵢ|i⟩⟨i|⊗ρᵢ¹⊗…⊗ρᵢᴺ with mutually orthogonal conditional supports within each environment fragment.</p>\n<p class=\"entry-scope\">It models locally distinguishable redundant classical records under its factorization conditions. Claims relating approximate SBS and quantum Darwinism need their own hypotheses; no universal ranking of all objectivity formalisms is asserted.</p>\n\n<p>Source: <code>PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean"
+    },
+    "match_terms": [
+      "spectrum broadcast structure",
+      "SBS"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+      "https://arxiv.org/html/1312.6588v2"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "1643bf6d62eb381d5fab5495b38f71779a466a59fc58360ce66e042d58c74100",
+        "lines_or_sections": "193–241",
+        "supports": "Conditional densities, orthogonal support and weighted pointer data."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/1312.6588v2",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Section II.1, equations 1–2; Section II.2",
+        "supports": "Product conditional records and strong-independence assumptions."
+      }
+    ],
+    "findings": [
+      "Retained factorization and approximate-versus-exact qualifications. Local data record should not imply arbitrary dynamics produces SBS."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

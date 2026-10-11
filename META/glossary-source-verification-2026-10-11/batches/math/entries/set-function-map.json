@@ -1,0 +1,58 @@
+{
+  "id": "set-function-map",
+  "entry": {
+    "id": "set-function-map",
+    "title": "set, function, map",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A set collects elements of a specified ambient type. A function $f:A\\to B$ assigns exactly one value $f(a)\\in B$ to each $a\\in A$. Its domain is $A$, its codomain is $B$, and its range is $\\{f(a):a\\in A\\}$.</p>\n<p class=\"entry-scope\">Lean treats functions between types as primitive and represents a set of elements of a type by a membership predicate. A relation is a predicate on pairs; it need not be a function. Partial functions require an explicit domain or a representation of undefined outputs.</p>\n<!--P:set-function-map--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A lookup table gives one value for every allowed key. Some codomain values may never occur. The comparison explains total, single-valued functions; a general relation can associate one input with several outputs.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://leanprover-community.github.io/mathematics_in_lean/C04_Sets_and_Functions.html\" target=\"_blank\" rel=\"noopener\">C04_Sets_and_Functions.html</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Data/Set/Defs.lean\" target=\"_blank\" rel=\"noopener\">Defs.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://leanprover-community.github.io/mathematics_in_lean/C04_Sets_and_Functions.html",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Data/Set/Defs.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "set-theoretic function",
+      "set theoretic function",
+      "function domain",
+      "function codomain"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://leanprover-community.github.io/mathematics_in_lean/C04_Sets_and_Functions.html",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Data/Set/Defs.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://leanprover-community.github.io/mathematics_in_lean/C04_Sets_and_Functions.html",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§4.1 sets; §4.2 images, range, inverses",
+        "supports": "Type-based functions, predicates as sets, image/range and inverse properties."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Data/Set/Defs.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "23dcc8b8b5bf533949d0be221d90a727bb32b654ccd335515a28c7b3e9d19b3f",
+        "lines_or_sections": "43–81",
+        "supports": "Set, membership, set-builder notation and extensionality."
+      }
+    ],
+    "findings": [
+      "Corrected the old analogy that described an ordering as a vending machine dispensing pairs; an ordering is a relation and generally is not a function."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

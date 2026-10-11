@@ -1,0 +1,58 @@
+{
+  "id": "kraft",
+  "entry": {
+    "id": "kraft",
+    "title": "Kraft inequality",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Kraft’s inequality bounds the codeword budget of a binary prefix-free code: $\\sum_w2^{-|w|}\\le1$. For a D-symbol alphabet the corresponding weight is $D^{-|w|}$; unique decodability also implies the Kraft–McMillan bound.</p>\n<p class=\"entry-scope\">PhysProof’s finite bridge requires a length-preserving bijection to a finite uniquely decodable code over a two-symbol alphabet. The separate KraftInequalityHolds predicate is a totalized real tsum bound, so without summability or an actual code witness it should not be read as a valid infinite probability budget. SourceCoding proves that its finite Shannon length assignment satisfies the budget; constructing codewords and establishing a chosen interpreter’s properties remain separate tasks.</p>\n<!--P:kraft--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A codeword occupies a branch of a binary tree, blocking all descendants. Prefix-free words occupy disjoint branches, whose total fair-bit weight is at most one.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean</code>, <code>PhysProof/Foundations/InformationTheory/SourceCoding.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
+      "sources": [
+        "PhysProof/Foundations/InformationTheory/SourceCoding.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Kraft inequality",
+      "Kraft's inequality",
+      "Kraft’s inequality",
+      "Kraft-McMillan inequality"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
+      "PhysProof/Foundations/InformationTheory/SourceCoding.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "7794d55d93331e929f751c0d45c3e7f0e24b0d0960311db52aad2a9eb6630a52",
+        "lines_or_sections": "164–270",
+        "supports": "Numeric predicate and finite length-preserving uniquely-decodable-code bridge."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "cfec0975f5aa7ca118b4d24aaac6330dbcb9d69881d0f2b9db37963f2327dc71",
+        "lines_or_sections": "114–151",
+        "supports": "Finite Kraft admissibility and Shannon-length bound."
+      }
+    ],
+    "findings": [
+      "Added binary/general alphabet distinction and exact finite bridge rather than treating the numeric predicate as prefix-freeness."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

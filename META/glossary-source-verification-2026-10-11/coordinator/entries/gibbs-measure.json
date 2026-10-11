@@ -1,0 +1,78 @@
+{
+  "id": "gibbs-measure",
+  "entry": {
+    "id": "gibbs-measure",
+    "title": "Gibbs measure and Gibbs weight",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A finite-volume Gibbs measure weights configurations $U$ by $e^{-\\beta S(U)}$ relative to a base measure $\\mu$, then normalizes: $d\\nu=Z^{-1}e^{-\\beta S}d\\mu$, where the <a href=\"#partition-function\">partition function</a> is $Z=\\int e^{-\\beta S}\\,d\\mu$ and must satisfy $0&lt;Z&lt;\\infty$. In the Wilson construction, the base is product Haar probability on finitely many $SU(N)$ links and $S$ is the Wilson action.</p>\n<p class=\"entry-scope\">The reviewed construction proves integrability, positivity of $Z$ and total mass one using a continuous action on a compact configuration space with a probability base measure. It permits any real $\\beta$ mathematically; the separate activation estimates assume $\\beta\\geq0$. Here $\\beta$ is the parameter multiplying the normalized lattice action; its physical interpretation depends on conventions. Finite-volume normalization establishes neither a thermodynamic or continuum limit nor uniqueness, clustering or a mass gap in such a limit.</p>\n<!--P:gibbs-measure--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Start with a reference distribution over configurations, change their weights using the action, and divide by the total weight. This creates a probability distribution once that total is finite and nonzero; it does not show how correlations behave as the lattice grows.</p></div></details><!--/P-->\n<p>Reviewed source: <code>PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean</code>; <code>PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean</code>. Declarations: <code>partitionZ</code>, <code>gibbsDensity_integrable</code>, <code>partitionZ_pos</code>, <code>gibbsMeasure</code>, <code>gibbsMeasure_isProbability</code>, <code>wilsonGibbs_isProbability</code>, <code>activationProbability_plaqAction_le_uniform</code>.</p>\n",
+    "match_terms": [
+      "Gibbs measure",
+      "Gibbs measures",
+      "Gibbs weight",
+      "Gibbs weights",
+      "Gibbs density",
+      "Wilson–Gibbs measure",
+      "Wilson–Gibbs"
+    ],
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+      "sources": [
+        "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    },
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Definition, visible qualifications, analogy and explicit matching phrases reviewed together; formal model results kept separate from empirical claims and still-open targets."
+    },
+    "source_references": [
+      "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+      "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
+      "META/glossary-resume-2026-10-11/content/source-review.json"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "META/glossary-resume-2026-10-11/content/source-review.json",
+        "sha256_if_local": "e2c5c1f9d7cde0ae922d72991ad55f66c195a353a6b5ef39d4e7db94e518f114",
+        "revision_or_access_date": "Git revision 87d6d9e4a339b244b6c828cc16175f4758bd300b",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+        "sha256_if_local": "5a76f92b26e039fc2627bab046d4ee87c79082930167778dbc048b8cb15016a2",
+        "revision_or_access_date": "Git revision 87d6d9e4a339b244b6c828cc16175f4758bd300b",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
+        "sha256_if_local": "08d8c7cfe9f310bd324c461d6979fa77aeb0a04b5b1764f49661d85fe772bc42",
+        "revision_or_access_date": "Git revision 87d6d9e4a339b244b6c828cc16175f4758bd300b",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+      "sources": [
+        "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    }
+  }
+}

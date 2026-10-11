@@ -1,0 +1,57 @@
+{
+  "id": "sprinkling",
+  "entry": {
+    "id": "sprinkling",
+    "title": "causal set sprinkling",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A Poisson sprinkling samples spacetime points according to volume, with mean count ρV in a region of volume V, and inherits the spacetime causal order.</p>\n<p class=\"entry-scope\">PhysProof’s Sprinkling is a finite injectively embedded point set with a positive density label. It carries no probability measure or Poisson count law. Its order properties follow from the embedding and its finiteness is built in; the expected-count claim remains an opaque placeholder.</p>\n<!--P:sprinkling--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Random dots can sample a region without a preferred regular grid. A fixed finite collection of dots does not by itself establish the claimed sampling distribution.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/Pregeometry/Sprinkling.lean</code>, <a href=\"https://arxiv.org/html/1903.11544\" target=\"_blank\" rel=\"noopener\">1903.11544</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "sources": [
+        "https://arxiv.org/html/1903.11544"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "causal set sprinkling",
+      "Poisson sprinkling"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "https://arxiv.org/html/1903.11544"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "f8133d5d128d5bf4055a0ca12bc8ad906aebecdc8e895376be56d70f9d352425",
+        "lines_or_sections": "117–129; 178–197; 227–267; 271–317",
+        "supports": "Finite injection and density label; induced causal order; opaque expected-count and dimension propositions."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/1903.11544",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Sections 3 and 4.1, equations 14–18",
+        "supports": "Poisson embedding and statistical continuum approximation; comparable-pair ordering fraction and its normalization."
+      }
+    ],
+    "findings": [
+      "Separated standard stochastic construction from the deterministic local skeleton.",
+      "Source review delegated to coordinator; local source hashes independently matched, proposed full entry inspected by batch owner. BD and CSG independently cross-checked against local declarations and original papers by both reviewers."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

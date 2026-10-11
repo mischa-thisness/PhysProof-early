@@ -1,0 +1,61 @@
+{
+  "id": "metavariable",
+  "entry": {
+    "id": "metavariable",
+    "title": "metavariable / goal / local context",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><line stroke=\"var(--rule)\" x1=\"12\" x2=\"68\" y1=\"40\" y2=\"40\"></line><rect height=\"10\" rx=\"2\" stroke=\"var(--fg-dim)\" width=\"22\" x=\"14\" y=\"18\"></rect><path d=\"M18 23 h13\" stroke=\"var(--fg-dim)\" stroke-width=\"1.4\"></path><rect height=\"7\" rx=\"2\" stroke=\"var(--fg-dim)\" width=\"22\" x=\"14\" y=\"30\"></rect><circle cx=\"52\" cy=\"26\" r=\"11\" stroke=\"var(--bad)\" stroke-dasharray=\"4 4\"></circle><path d=\"M48 23 q4 -5 8 0 q0 3 -4 4 v3\" stroke=\"var(--bad)\"></path><circle cx=\"52\" cy=\"35\" fill=\"var(--bad)\" r=\"1.6\" stroke=\"none\"></circle><path d=\"M40 56 h9\" stroke=\"var(--ok)\"></path><path d=\"M46 52 l4 4 -4 4\" stroke=\"var(--ok)\"></path><circle cx=\"58\" cy=\"56\" fill=\"var(--ok)\" r=\"5\" stroke=\"none\"></circle></svg>\n<p class=\"entry-definition\">A metavariable is a typed placeholder used during elaboration, with a local context specifying which variables it may depend on. Tactic goals are represented by metavariables.</p>\n<p>Tactics can assign a goal or replace it with subgoals. A finished proof requires successful elaboration and checking without unintended admissions; error recovery or sorry can fill holes without proving the intended claim.</p>\n<p>It is a typed blank in a form. Filling every blank is necessary bookkeeping, but the supplied evidence still matters.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/MetavarContext.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/MetavarContext.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/Basic.lean"
+      ],
+      "scope": "Qualified the claim that clearing goals establishes a completed proof."
+    },
+    "match_terms": [
+      "metavariable",
+      "metavariables",
+      "Lean local context",
+      "tactic local context"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Qualified the claim that clearing goals establishes a completed proof."
+    },
+    "code_terms": [
+      "local context"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/MetavarContext.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "e3f0c92f4a20997e2b9189af70a13f307623b4323676f14dc50077e14fd469ac",
+        "lines_or_sections": "MetavarDecl; lines 293–312",
+        "supports": "Carries local context, type, local instances and kind."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/Basic.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "cad9201ab791e4bd420ef20e867c019625670f79951f3ff512bd5906c3ea57b2",
+        "lines_or_sections": "reportUnsolvedGoals and admitGoal; lines 17–30",
+        "supports": "Error recovery can introduce synthetic sorry placeholders."
+      }
+    ],
+    "findings": [
+      "A goal can be assigned sorryAx; no-goals alone is not proof completeness."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Qualified the claim that clearing goals establishes a completed proof.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

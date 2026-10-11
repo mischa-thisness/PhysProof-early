@@ -1,0 +1,49 @@
+{
+  "id": "propositional-equality",
+  "entry": {
+    "id": "propositional-equality",
+    "title": "Eq / $=$ / HEq",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Propositional equality is the inductive type <code>Eq : α → α → Prop</code> with single constructor <code>rfl</code>; it is eliminated by substitution (the $\\blacktriangleright$ operator and the <a href=\"#tactic-rw\">rw</a> tactic). <code>HEq</code> relates terms of definitionally distinct types where dependent indices obstruct a homogeneous <code>=</code>; both reduce to <a href=\"#rfl-defeq\">rfl</a> in the trivial case, and equality of proofs themselves is collapsed by <a href=\"#proof-irrelevance\">proof irrelevance</a>.</p>\n<!--P:propositional-equality--><details><summary>Intuition and limits</summary><div class=\"plain\"><div aria-hidden=\"true\" class=\"plain-svg\"><svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"22\" cy=\"30\" r=\"6\" stroke=\"var(--heading)\"></circle><circle cx=\"58\" cy=\"30\" r=\"6\" stroke=\"var(--heading)\"></circle><path d=\"M28 30 h24\" stroke=\"var(--accent2)\"></path><path d=\"M48 26 l4 4 -4 4\" stroke=\"var(--accent2)\"></path><path d=\"M32 24 l16 0 M32 36 l16 0\" stroke=\"var(--ok)\"></path><circle cx=\"22\" cy=\"58\" r=\"6\" stroke=\"var(--fg-dim)\"></circle><rect height=\"12\" stroke=\"var(--fg-dim)\" width=\"12\" x=\"50\" y=\"52\"></rect><path d=\"M28 58 h22\" stroke=\"var(--bad)\" stroke-dasharray=\"3 3\"></path></svg></div><p class=\"plain-text\">Two parcels can carry identical contents even though they were shipped separately — proving they match takes opening both and comparing, not just glancing at the labels. <strong>Propositional equality</strong> is the inductive proposition <code>a = b</code> (the type <code>Eq a b</code>) whose only constructor is <code>rfl</code>; once you have such a proof you may substitute one side for the other using $\\blacktriangleright$ or the <code>rw</code> tactic. Unlike definitional equality it can demand a real, multi-step argument. When dependent indices clash — two terms whose types are only equal after rewriting — Lean offers <code>HEq</code> (heterogeneous equality) to relate them across types. In PhysProof these are the workhorse for transporting facts about operators, measures and norms along established identities.</p></div></details><!--/P-->\n\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean"
+      ],
+      "scope": "Eq has reflexivity and substitution; HEq allows heterogeneous types. The parcel analogy distinguishes proof of equality from definitional reduction."
+    },
+    "match_terms": [
+      "propositional equality",
+      "heterogeneous equality",
+      "HEq"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Eq has reflexivity and substitution; HEq allows heterogeneous types. The parcel analogy distinguishes proof of equality from definitional reduction."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "8f7cb4fa6dd34299944ad2b083b8a4b205e69c50893df3b199d130a2fbf0280b",
+        "lines_or_sections": "Eq and HEq; lines 54–104; Eq.subst at 369",
+        "supports": "Eq has reflexivity and substitution; HEq allows heterogeneous types. The parcel analogy distinguishes proof of equality from definitional reduction."
+      }
+    ],
+    "findings": [
+      "Confirmed: Eq has reflexivity and substitution; HEq allows heterogeneous types. The parcel analogy distinguishes proof of equality from definitional reduction."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Eq has reflexivity and substitution; HEq allows heterogeneous types. The parcel analogy distinguishes proof of equality from definitional reduction.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

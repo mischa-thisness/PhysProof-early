@@ -1,0 +1,55 @@
+{
+  "id": "nonempty-inhabited",
+  "entry": {
+    "id": "nonempty-inhabited",
+    "title": "Nonempty / Inhabited",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>Nonempty α</code> is a proposition asserting that α has an element. <code>Inhabited α</code> provides a chosen default element as data.</p>\n<p class=\"entry-scope\">Nonemptiness rules out one empty-carrier vacuity, but does not establish that a theorem’s conclusion is substantive or that its premises do not already contain its conclusion.</p>\n\n<p>Source: <code>AGENTS.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean"
+      ],
+      "scope": "The data/proposition distinction is exact; nonemptiness does not remove circular or weak conclusions."
+    },
+    "match_terms": [
+      "Nonempty proposition",
+      "Inhabited typeclass"
+    ],
+    "source_references": [
+      "AGENTS.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The data/proposition distinction is exact; nonemptiness does not remove circular or weak conclusions."
+    },
+    "code_terms": [
+      "Nonempty",
+      "Inhabited"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "8f7cb4fa6dd34299944ad2b083b8a4b205e69c50893df3b199d130a2fbf0280b",
+        "lines_or_sections": "765–805",
+        "supports": "Inhabited supplies default data; Nonempty is a proposition."
+      }
+    ],
+    "findings": [
+      "Confirmed: The data/proposition distinction is exact; nonemptiness does not remove circular or weak conclusions."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The data/proposition distinction is exact; nonemptiness does not remove circular or weak conclusions.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

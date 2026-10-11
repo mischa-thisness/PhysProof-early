@@ -1,0 +1,58 @@
+{
+  "id": "lp-space",
+  "entry": {
+    "id": "lp-space",
+    "title": "$\\ell^2$ space",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The space $\\ell^2(I,\\mathbb C)$ consists of indexed complex families $(a_i)$ with $\\sum_i |a_i|^2$ finite. Its inner product is $\\sum_i\\overline{a_i}b_i$ and its norm is the square root of the sum of squared magnitudes. It is a Hilbert space.</p>\n<p class=\"entry-scope\">The sum is a summable family, not merely a totalized Lean tsum expression. PhysProof’s DiagH is the countable case <code>lp (fun _ : ℕ =&gt; ℂ) 2</code>. This carrier definition does not by itself prove spectral claims about a chosen diagonal operator.</p>\n<!--P:lp-space--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">An infinite mixing board is allowed when the squared levels have a finite total. There may be infinitely many nonzero levels; finite support is a useful dense subspace, not the whole space.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/l2Space.lean\" target=\"_blank\" rel=\"noopener\">l2Space.lean</a>, <code>PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/l2Space.lean",
+      "sources": [
+        "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "ℓ² space",
+      "ℓ² spaces",
+      "ell-two space",
+      "ell^2 space"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/l2Space.lean",
+      "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/l2Space.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "4c0ae7ee924606528019f34c96638f770a11b09259a4a3806ccd113e226c06b4",
+        "lines_or_sections": "13–75, 98–116",
+        "supports": "Hilbert direct sums and square-summable sequence spaces, with summed inner product and completeness inherited from complete fibers."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "d93e3b814333fb9c4674c30508118f98dbb8ba60fafe5cbaefb3c08078ec2171",
+        "lines_or_sections": "101–119",
+        "supports": "DiagH is lp over natural-number-indexed complex coordinates; finiteSupp is a separate domain submodule."
+      }
+    ],
+    "findings": [
+      "Removed dated session, first-construction and axiom-status claims; checked the actual carrier and distinguished it from its finite-support domain."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

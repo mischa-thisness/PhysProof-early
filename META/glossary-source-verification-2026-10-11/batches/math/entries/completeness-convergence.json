@@ -1,0 +1,48 @@
+{
+  "id": "completeness-convergence",
+  "entry": {
+    "id": "completeness-convergence",
+    "title": "completeness / Cauchy / convergence",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">In a metric space, a sequence converges to $x$ when its distance to $x$ tends to zero. It is <strong>Cauchy</strong> when sufficiently late terms are arbitrarily close to one another. The space is <strong>complete</strong> if every Cauchy sequence has a limit in the space; Mathlib states completeness more generally using Cauchy filters.</p>\n<p class=\"entry-scope\">Completeness does not make every sequence or series converge. One must first prove the relevant Cauchy or summability condition, and specify the topology when taking operator limits.</p>\n<!--P:completeness-convergence--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Completeness says that a sequence whose terms eventually crowd together cannot approach a missing point outside the space. It does not promise that an arbitrary wandering sequence settles down.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/UniformSpace/Cauchy.lean\" target=\"_blank\" rel=\"noopener\">Cauchy.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/UniformSpace/Cauchy.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Cauchy sequence",
+      "Cauchy sequences",
+      "Cauchy convergence",
+      "metric completeness"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/UniformSpace/Cauchy.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/UniformSpace/Cauchy.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "81fb6745c36e65e6433f75f7b15ca36e003ccfb57c63413778690b88ff012551",
+        "lines_or_sections": "25–38, 178–196, 366–371",
+        "supports": "Cauchy filters/sequences and CompleteSpace: every Cauchy filter converges."
+      }
+    ],
+    "findings": [
+      "Removed the implication that completeness alone validates all Fourier, power-series, or operator limits and unverified project-construction status."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

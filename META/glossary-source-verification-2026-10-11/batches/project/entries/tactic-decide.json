@@ -1,0 +1,58 @@
+{
+  "id": "tactic-decide",
+  "entry": {
+    "id": "tactic-decide",
+    "title": "decide / native_decide",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The tactic decide proves a decidable proposition by reducing its decision procedure and supplying a proof checked by Lean’s kernel. native_decide uses compiled evaluation.</p>\n<p>In the project’s Lean 4.30.0-rc1 toolchain, native evaluation adds an axiom recording the successful Boolean computation. Inspect the exact declaration’s axiom closure when assessing that additional trust dependency.</p>\n<p>The distinction is between checking the computation inside the proof checker and accepting the result of an external computation as a new assumption.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/Decide.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/Decide.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Meta/Native.lean"
+      ],
+      "scope": "Replaced unrelated historical Brainfuck aside with the actual pinned implementation boundary."
+    },
+    "match_terms": [
+      "decide tactic"
+    ],
+    "source_references": [
+      "docs/REPRODUCIBILITY.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Replaced unrelated historical Brainfuck aside with the actual pinned implementation boundary."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/Decide.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "dee90e4014937a8c8f381c871382593ade37ff29acc4aad3eef2578f76fbbee2",
+        "lines_or_sections": "evalDecideCore; doElab; doKernel; evalNativeDecide",
+        "supports": "Ordinary decide constructs a reduction-checked proof; native mode calls nativeEqTrue."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Meta/Native.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "397554d3596406078d060a4f69c9acc9cb31c73a6a1e8fc7cab98c79672ae70e",
+        "lines_or_sections": "nativeEqTrue; lines 18–85",
+        "supports": "Compiled evaluation generates an axiom asserting the evaluated Boolean is true."
+      }
+    ],
+    "findings": [
+      "The exact installed version adds a generated computation axiom; stated that mechanism explicitly."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Replaced unrelated historical Brainfuck aside with the actual pinned implementation boundary.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

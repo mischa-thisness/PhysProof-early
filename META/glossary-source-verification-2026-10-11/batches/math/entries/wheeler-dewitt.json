@@ -1,0 +1,55 @@
+{
+  "id": "wheeler-dewitt",
+  "entry": {
+    "id": "wheeler-dewitt",
+    "title": "Wheeler-DeWitt equation",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Wheeler–DeWitt equation is a proposed quantum Hamiltonian constraint, schematically $\\widehat{\\mathcal H}\\Psi=0$, on states of geometry and matter. Its lack of an external Schrödinger-time parameter is part of the problem of time in canonical quantum gravity.</p>\n<p class=\"entry-scope\">The equation does not say the Hamiltonian operator is identically zero or prove that all relational change disappears. PhysProof’s minisuperspace record supplies a one-variable potential, a wavefunction, first differentiability, a totalized second-derivative equality and square-integrability. It does not require a nonzero normalized state or explicitly assume twice differentiability. The Stone/Page–Wootters conceptual bridges in this file are opaque axiom-held propositions, not deductions from this record.</p>\n<!--P:wheeler-dewitt--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A constraint selects allowed descriptions of an entire system. Extracting a clock and evolution within that description is a further construction; deleting the time derivative from an ordinary equation is not a derivation.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/Quantum/WheelerDeWitt.lean</code>, <a href=\"https://arxiv.org/html/0804.0672\" target=\"_blank\" rel=\"noopener\">0804.0672</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "sources": [
+        "https://arxiv.org/html/0804.0672"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Wheeler-DeWitt equation"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "https://arxiv.org/html/0804.0672"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "9d89d80925d5c9c33bb6968683f52ec503308eabfd89d62c884449212dd99b30",
+        "lines_or_sections": "116–204;217–274",
+        "supports": "Minisuperspace potential and exact wavefunction fields; opaque conceptual bridges."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/0804.0672",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Sections2–3: canonical/minisuperspace quantization and problem of time",
+        "supports": "Hamiltonian-constraint interpretation and relational-time issue."
+      }
+    ],
+    "findings": [
+      "Corrected HΨ=0 versus H=0, removed frozen-universe derivation and stated incomplete differential/nonzero-state premises."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

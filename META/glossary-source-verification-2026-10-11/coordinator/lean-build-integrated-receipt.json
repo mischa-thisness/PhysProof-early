@@ -1,0 +1,25 @@
+{
+  "command": "LAKE_NO_EMIT=1 PHYSPROOF_AGENT=Codex PHYSPROOF_INVESTIGATION_ID=glossary-source-verification-2026-10-11 bash scripts/lake-build.sh",
+  "exit_code": 0,
+  "commit": "88f15150308a4cf8726525412afe0b5ab51e422a",
+  "integrated_main": "01171784aed073597e0f5fbb2791dda5c745d2ae",
+  "uncommitted_lean_source_changes": [],
+  "jobs": 9013,
+  "linters": {
+    "errors": 0,
+    "declarations": 19191,
+    "automatically_generated": 20924
+  },
+  "freshly_rebuilt": [
+    "PhysProof.Physics.Quantum.HydrogenForm",
+    "PhysProof"
+  ],
+  "log": {
+    "path": "META/glossary-source-verification-2026-10-11/coordinator/lean-build-integrated.log.gz",
+    "sha256": "c965781e01b53cdbd0f16263bcea8dba0c2e6c48c23212f1df384333e5287f29",
+    "compression": "gzip",
+    "uncompressed_sha256": "37409f97351feffe618af4d72dcd6b124afef1c534ccc1ada87a8e10209f00e2"
+  },
+  "scope": "Full wrapper build using an independent reflink cache. The merged HydrogenForm and root module were freshly rebuilt; unchanged dependencies were replayed from cache. This is not independent kernel replay or compilation of every dependency from scratch. Non-Lean glossary/checker edits were in progress and are checked separately.",
+  "session_emissions": false
+}

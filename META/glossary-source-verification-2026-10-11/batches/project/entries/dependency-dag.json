@@ -1,0 +1,69 @@
+{
+  "id": "dependency-dag",
+  "entry": {
+    "id": "dependency-dag",
+    "title": "DAG (dependency graph)",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A directed acyclic graph has no directed cycle and admits a topological ordering. A dependency graph records which items depend on which other items; a general reference graph can contain cycles and need condensation before it is a DAG.</p>\n<p>PhysProof’s curated module relationships, compiler reference edges and proof-term axiom closures are distinct evidence. The Atlas condenses strongly connected components when calculating depth.</p>\n<p>A drawn or curated edge is not by itself evidence that the kernel used that declaration; the provenance of the graph determines what its paths mean.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/build-proof-atlas.py",
+      "sources": [
+        "scripts/build-proof-atlas.py",
+        "scripts/compute-universe-metrics.py",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Util/CollectAxioms.lean"
+      ],
+      "scope": "Confirmed the DAG definition but clarified that a reference graph may need SCC condensation."
+    },
+    "match_terms": [
+      "dependency DAG",
+      "dependency graph",
+      "directed acyclic graph",
+      "DAG"
+    ],
+    "source_references": [
+      "docs/DASHBOARD-GUIDE.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Confirmed the DAG definition but clarified that a reference graph may need SCC condensation."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/build-proof-atlas.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c878faba39ac0580076fff600eba6f5cebbee334310278add63bb27399732d9d",
+        "lines_or_sections": "744–767, 813–860",
+        "supports": "Reference graph and SCC condensation."
+      },
+      {
+        "path_or_url": "scripts/compute-universe-metrics.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "f744ff2e58b845920771c0180f8afa4ca357e5cc39ea2bc22f3cbd735772861a",
+        "lines_or_sections": "377–406",
+        "supports": "Separate curated graph is symmetrized for spectral measurements."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Util/CollectAxioms.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "64f340d42f18c51ee83527f03fa69cc26415dd71dcf7fe71031b7760be90007d",
+        "lines_or_sections": "collect and collectAxioms",
+        "supports": "Proof-term axiom traversal is distinct from source-reference graph."
+      }
+    ],
+    "findings": [
+      "Confirmed: Confirmed the DAG definition but clarified that a reference graph may need SCC condensation."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Confirmed the DAG definition but clarified that a reference graph may need SCC condensation.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "group-representation",
+  "entry": {
+    "id": "group-representation",
+    "title": "Representation (of a group)",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A linear representation of a group $G$ on $V$ assigns each element an invertible linear map, with $\\rho(gh)=\\rho(g)\\rho(h)$ and $\\rho(1)=1$. A smooth Lie-group representation has additional regularity, allowing differentiation to a Lie-algebra representation.</p>\n<p class=\"entry-scope\">PhysProof’s LieGroupRep has a genuine homomorphism into linear endomorphisms; inverses follow from the group laws. Its smoothness field is an opaque proposition supplied by a default axiom. The concrete fiveBarRep defines conjugate matrix multiplication, but a file-level sorry count would not establish its complete axiom dependency or analytic regularity.</p>\n<!--P:group-representation--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The same symmetry can act on several spaces. A representation states exactly how it acts; it does not by itself select the particles realized in an experiment.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Algebra/LieGroup/Representations.lean</code>, <code>PhysProof/Physics/GUT/GeorgiGlashow.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Algebra/LieGroup/Representations.lean",
+      "sources": [
+        "PhysProof/Physics/GUT/GeorgiGlashow.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "group representation",
+      "group representations"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Algebra/LieGroup/Representations.lean",
+      "PhysProof/Physics/GUT/GeorgiGlashow.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Algebra/LieGroup/Representations.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "bc4daa707133f0547a5059c008796f8d1b775f77010f2cd9f64d09f28d1e0821",
+        "lines_or_sections": "216–255",
+        "supports": "Homomorphism data and opaque smoothness premise."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "6daf3b712bcfe0acd88a5454825264ff6b56ade846433ebfc0a1c2e06d432005",
+        "lines_or_sections": "496–561",
+        "supports": "Actual conjugate fundamental action versus binomial dimension calculation."
+      }
+    ],
+    "findings": [
+      "Removed grep-based zero-axiom assurance: imported/default smoothness axiom matters. Replaced stage/particle-slot analogy with explicit action scope."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

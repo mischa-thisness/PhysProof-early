@@ -1,0 +1,45 @@
+{
+  "id": "fock-space",
+  "entry": {
+    "id": "fock-space",
+    "title": "Fock space",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Fock space over a one-particle Hilbert space h is the Hilbert direct sum of its symmetric tensor powers for bosons, or antisymmetric tensor powers for fermions, including a one-dimensional zero-particle sector. Its vectors may superpose different particle numbers. PhysProof constructs these spaces from completed particle sectors. Fock representations describe free fields and many useful many-body models; an interacting QFT need not share a single global free-particle Fock representation.</p>\n<details><summary>Intuition and limits</summary><p class=\"plain-text\">Each floor of a building represents a particle-number sector. A state can have components on several floors; the picture describes a decomposition of a state space, not particles occupying literal floors.</p></details>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/QFT/FreeField/FockSpace.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/QFT/FreeField/FockSpace.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/QFT/FreeField/FockSpace.lean"
+    },
+    "match_terms": [
+      "Fock space",
+      "Fock spaces"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Physics/QFT/FreeField/FockSpace.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e1a6277284fd60d7af20fa22bfcc640305bd5ddb3a63303aa93e8a07ba9db227",
+        "lines_or_sections": "2460–2570",
+        "supports": "Completed fermionic sectors and Hilbert direct sum of completed bosonic sectors."
+      }
+    ],
+    "findings": [
+      "Removed suggestion all QFT state spaces are Fock spaces. Clarified sector superpositions and vacuum sector."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

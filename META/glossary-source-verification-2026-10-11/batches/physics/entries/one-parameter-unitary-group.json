@@ -1,0 +1,46 @@
+{
+  "id": "one-parameter-unitary-group",
+  "entry": {
+    "id": "one-parameter-unitary-group",
+    "title": "Stone's theorem (one-parameter unitary group)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Stone’s theorem identifies strongly continuous one-parameter unitary groups U(t) with self-adjoint generators H, using a stated sign convention such as U(t)=e^(itH).</p>\n<p class=\"entry-scope\">Strong continuity is weaker than smoothness. The orbit is differentiable on the generator domain; the theorem alone does not imply a positive spectral gap.</p>\n\n<p>Source: <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean"
+    },
+    "match_terms": [
+      "one-parameter unitary group",
+      "one parameter unitary group",
+      "strongly continuous unitary group"
+    ],
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "68298fff5d6ebf20db04bee008fe75fc447b6705919971b8bc1ead0ba15bcbf6",
+        "lines_or_sections": "3481–3532, 3678–3697",
+        "supports": "Generator-domain differentiability and equivalence of self-adjoint operators with strongly continuous unitary groups."
+      }
+    ],
+    "findings": [
+      "Retained stated sign convention, strong continuity and no-gap warning."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

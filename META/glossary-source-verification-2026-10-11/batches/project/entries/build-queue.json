@@ -1,0 +1,48 @@
+{
+  "id": "build-queue",
+  "entry": {
+    "id": "build-queue",
+    "title": "build-queue",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The in-house construction backlog (<code>make build-queue</code>) of mathematics PhysProof will build itself, in priority order, per the <a href=\"#charter\">Yang-Mills Construction Charter</a>. It replaces the older \"Mathlib-blocked\" framing: when a proof needs infrastructure Mathlib lacks, that gap is a build-queue item to construct here, not an upstream dependency to wait on. When the <a href=\"#attackable-sorry\">attackable-sorry</a> pool is dry, build-queue construction is the default work.</p>\n<!--P:build-queue--><details><summary>Intuition and limits</summary><div class=\"plain\"><div aria-hidden=\"true\" class=\"plain-svg\"><svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect fill=\"none\" height=\"18\" stroke=\"var(--ok)\" width=\"22\" x=\"14\" y=\"50\"></rect><rect fill=\"none\" height=\"18\" width=\"22\" x=\"44\" y=\"50\"></rect><rect fill=\"none\" height=\"18\" stroke=\"var(--fg-dim)\" width=\"22\" x=\"24\" y=\"30\"></rect><rect fill=\"none\" height=\"14\" stroke=\"var(--rule)\" width=\"22\" x=\"30\" y=\"12\"></rect><path d=\"M70 30 l6 6 -6 6\" stroke=\"var(--accent2)\"></path><line stroke=\"var(--accent2)\" x1=\"58\" x2=\"75\" y1=\"36\" y2=\"36\"></line></svg></div><p class=\"plain-text\">Think of a master carpenter who refuses to wait for a hardware store to stock the special joint she needs — she keeps a <strong>shop backlog</strong> of parts to fabricate herself, in priority order, and turns to it whenever the main job is blocked. That backlog is the build-queue: the list of mathematical infrastructure PhysProof will construct in-house rather than treating as an outside dependency. The key reframing is that a missing Mathlib result is not a wall to wait behind but the <strong>next item to build</strong>. When there are no ready-to-attack open proofs left, working down this queue is the default job — the shop never idles waiting on a supplier.</p></div></details><!--/P-->\n\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/build-queue.py",
+      "sources": [
+        "scripts/build-queue.py"
+      ],
+      "scope": "The queue is derived from charter layer and priority tables, with L2/sorry cross-references. The workshop analogy expresses policy, not proof completion."
+    },
+    "match_terms": [
+      "build-queue",
+      "build queue"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The queue is derived from charter layer and priority tables, with L2/sorry cross-references. The workshop analogy expresses policy, not proof completion."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/build-queue.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "d19841e3377c4c5275469c5705798c3a0ed377d7c2337b39bc495ffa702fb9e0",
+        "lines_or_sections": "parse_layers, parse_priority; lines 52–129",
+        "supports": "The queue is derived from charter layer and priority tables, with L2/sorry cross-references. The workshop analogy expresses policy, not proof completion."
+      }
+    ],
+    "findings": [
+      "Confirmed: The queue is derived from charter layer and priority tables, with L2/sorry cross-references. The workshop analogy expresses policy, not proof completion."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The queue is derived from charter layer and priority tables, with L2/sorry cross-references. The workshop analogy expresses policy, not proof completion.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

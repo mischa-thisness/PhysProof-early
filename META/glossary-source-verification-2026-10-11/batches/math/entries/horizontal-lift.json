@@ -1,0 +1,49 @@
+{
+  "id": "horizontal-lift",
+  "entry": {
+    "id": "horizontal-lift",
+    "title": "Horizontal lift",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A horizontal lift of a base path is a path in the bundle’s total space that projects to it and whose velocity lies in the connection’s horizontal subspace. A chosen initial point specifies where the lift starts in its fiber.</p>\n<p class=\"entry-scope\">Existence and uniqueness require the stated regularity and domain conditions. PhysProof proves chart-level ODE results, including interval existence and uniqueness for bounded continuous linear fields. Its TrivConnectionData stores basePath and baseVel separately without a field asserting that one differentiates to the other; that link is additional when interpreting its ODE as the lift of an actual differentiable base path. This does not alone supply general principal-bundle patching.</p>\n<!--P:horizontal-lift--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The connection specifies which motion counts as horizontal while following a route in the base. An algebraic candidate velocity is not yet a solved path with the required derivative.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "horizontal lift",
+      "horizontal lifts",
+      "horizontalLift"
+    ],
+    "source_references": [
+      "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "d7c25c196bc1d92a3aa5b478a8bc36f17cc540cc1a2312f55ff759f2f74708d2",
+        "lines_or_sections": "164–207; 241–266; 444–452; 492–515; 1514–1527",
+        "supports": "Independent path/velocity data, genuine derivative conditions and interval-scoped linear ODE existence/uniqueness."
+      }
+    ],
+    "findings": [
+      "Retained progress on actual derivative conditions and added the missing basePath/baseVel linkage in the record.",
+      "No claim that a chart-level linear ODE theorem closes every older bundle-level lift statement.",
+      "Direct source review delegated to physics reviewer; batch owner inspected the full proposed definition, scope and analogy and independently matched all local source hashes. High-risk Moreva observer/fidelity, Haag–Kastler fields, modular-data scope, Hadamard growth, diagonal spectrum, Nelson premises and operator-closure statements cross-checked by batch owner across the delegated supplements."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

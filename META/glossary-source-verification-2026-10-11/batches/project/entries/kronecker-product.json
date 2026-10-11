@@ -1,0 +1,56 @@
+{
+  "id": "kronecker-product",
+  "entry": {
+    "id": "kronecker-product",
+    "title": "Matrix.kronecker ($\\otimes_k$)",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>Matrix.kroneckerMap (· * ·) A B</code>, written $A \\otimes_k B$, is the block matrix whose $(i,j)$ block is $A_{ij}\\,B$; for square inputs it represents the operator tensor product on the corresponding <a href=\"#hilbert-tensor-product\">tensor-product space</a>, and PhysProof composes single-qubit Pauli <a href=\"#matrix\">matrices</a> via this product to form the two-qubit <a href=\"#chsh\">CHSH</a> observable.</p>\n<!--P:kronecker-product--><details><summary>Intuition and limits</summary><div class=\"plain\"><div aria-hidden=\"true\" class=\"plain-svg\"><svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect height=\"20\" stroke=\"var(--heading)\" width=\"20\" x=\"10\" y=\"30\"></rect><line stroke=\"var(--rule)\" x1=\"20\" x2=\"20\" y1=\"30\" y2=\"50\"></line><line stroke=\"var(--rule)\" x1=\"10\" x2=\"30\" y1=\"40\" y2=\"40\"></line><text fill=\"var(--accent2)\" font-size=\"12\" stroke=\"none\" x=\"36\" y=\"43\">⊗</text><rect height=\"22\" stroke=\"var(--heading)\" width=\"22\" x=\"50\" y=\"14\"></rect><line stroke=\"var(--rule)\" x1=\"61\" x2=\"61\" y1=\"14\" y2=\"36\"></line><line stroke=\"var(--rule)\" x1=\"50\" x2=\"72\" y1=\"25\" y2=\"25\"></line><rect height=\"22\" stroke=\"var(--ok)\" width=\"22\" x=\"50\" y=\"44\"></rect><line stroke=\"var(--ok)\" x1=\"61\" x2=\"61\" y1=\"44\" y2=\"66\"></line><line stroke=\"var(--ok)\" x1=\"50\" x2=\"72\" y1=\"55\" y2=\"55\"></line></svg></div><p class=\"plain-text\">To describe two coins at once you list every pairing — HH, HT, TH, TT — so a 2×2 thing combined with another 2×2 thing blows up into a 4×4 grid of all combinations. The <strong>Kronecker product</strong> <code>A ⊗ₖ B</code> does this for matrices: it tiles a scaled copy of $B$ into each entry of $A$, giving the matrix realization of the tensor product of operators. That is how PhysProof builds the two-qubit operators — the concrete Pauli <a href=\"#chsh\">CHSH</a> operator — out of single-qubit Pauli matrices. It is the matrix-level shadow of the <a href=\"#hilbert-tensor-product\">Hilbert tensor product</a>.</p></div></details><!--/P-->\n\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/Kronecker.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/Kronecker.lean",
+        "PhysProof/Physics/Quantum/PauliCHSH.lean"
+      ],
+      "scope": "The block-matrix definition, two-by-two to four-by-four illustration and concrete Pauli use match the source."
+    },
+    "match_terms": [
+      "Kronecker product",
+      "Matrix.kronecker"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The block-matrix definition, two-by-two to four-by-four illustration and concrete Pauli use match the source."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/Kronecker.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "21677bef1ed3ce63be1263e7d0e416bf28339b15a3108cc15dd93598f5717131",
+        "lines_or_sections": "54–62",
+        "supports": "Entries multiply paired row/column coordinates."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "3dc0d5f7d64ad61976a317ef154ed50a4edabb1d78bc34ce9bdb10f77d3b45c3",
+        "lines_or_sections": "75–109",
+        "supports": "Single-qubit matrices lifted with Kronecker identities."
+      }
+    ],
+    "findings": [
+      "Confirmed: The block-matrix definition, two-by-two to four-by-four illustration and concrete Pauli use match the source."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The block-matrix definition, two-by-two to four-by-four illustration and concrete Pauli use match the source.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

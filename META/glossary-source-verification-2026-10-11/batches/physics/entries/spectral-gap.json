@@ -1,0 +1,56 @@
+{
+  "id": "spectral-gap",
+  "entry": {
+    "id": "spectral-gap",
+    "title": "spectral gap",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [
+      "gap",
+      "spectrum"
+    ],
+    "html": "<p class=\"entry-definition\">A spectral gap is an interval missing from an operator’s spectrum, often the interval separating a ground-state energy from the remaining spectrum. For a graph, specify which Laplacian and which eigenvalue convention is used.</p>\n<p class=\"entry-scope\">For an undirected graph on at least two vertices, the second-smallest Laplacian eigenvalue λ₂ is zero when the graph is disconnected. Its first strictly positive eigenvalue is a different statistic in that case. Neither graph statistic proves a physical mass gap.</p>\n\n<p>Source: <code>scripts/compute-universe-metrics.py</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/compute-universe-metrics.py"
+    },
+    "match_terms": [
+      "spectral gap",
+      "spectral-gap"
+    ],
+    "source_references": [
+      "scripts/compute-universe-metrics.py",
+      "PhysProof/Analysis/UnboundedOperator/Spectrum.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/compute-universe-metrics.py",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "f744ff2e58b845920771c0180f8afa4ca357e5cc39ea2bc22f3cbd735772861a",
+        "lines_or_sections": "586–605",
+        "supports": "Unnormalized graph Laplacian L=D−A, eigenvalue convention and component-zero handling."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a6da6c2886cceab29c632eebd3db4f77509986a0baace69fa1a68d78d54b1f3a",
+        "lines_or_sections": "186–198, 224–239",
+        "supports": "Operator spectrum versus eigenvalues."
+      }
+    ],
+    "findings": [
+      "Retained graph/physical distinction and disconnected-graph zero convention."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

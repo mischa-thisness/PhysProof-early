@@ -1,0 +1,53 @@
+{
+  "id": "curry-howard",
+  "entry": {
+    "id": "curry-howard",
+    "title": "Curry–Howard correspondence",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Curry–Howard relates propositions to types and proofs to terms: an implication is represented by a function taking proofs of its premise to proofs of its conclusion.</p>\n<p class=\"entry-scope\">Lean checks a proof term’s type under its environment. This is not the same operation as running all compiled program code, and admitted axioms such as sorryAx remain visible assumptions.</p>\n\n<p>Source: <code>AGENTS.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/"
+    },
+    "match_terms": [
+      "Curry-Howard correspondence",
+      "Curry-Howard"
+    ],
+    "source_references": [
+      "https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/",
+      "https://lean-lang.org/doc/reference/latest/ValidatingProofs/"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Sections3.1–3.2",
+        "supports": "Implication represented by proof-transforming function."
+      },
+      {
+        "path_or_url": "https://lean-lang.org/doc/reference/latest/ValidatingProofs/",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Axioms and native computation sections",
+        "supports": "Proof-term checking, admitted axioms and compiler trust boundaries."
+      }
+    ],
+    "findings": [
+      "Retained term/type correspondence and explicit warning that compilation of arbitrary code is not the same operation as proof checking."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

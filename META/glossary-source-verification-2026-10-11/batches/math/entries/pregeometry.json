@@ -1,0 +1,56 @@
+{
+  "id": "pregeometry",
+  "entry": {
+    "id": "pregeometry",
+    "title": "pregeometry",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Pregeometry is a research program in which spacetime geometry arises from more primitive data, such as causal relations, combinatorial complexes or quantum networks. The emergence of a smooth metric and dynamics is part of the claim to be established.</p>\n<p class=\"entry-scope\">PhysProof explores several such data models, but their existence and structural bridges have different strengths. The inspected bits-to-geometry theorem can reuse the causal set itself as a target with a dimension label and zero volume; a stronger companion uses counting volume. Neither carrier has a smooth atlas or Lorentzian metric. The broad pregeometry thesis remains an opaque proposition discharged by a named placeholder axiom, not a derived account of spacetime emergence.</p>\n<!--P:pregeometry--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A woven pattern may resemble a smooth surface at a distance. A pregeometry proposal must show mathematically when that resemblance yields the intended metric and laws; naming a network a spacetime does not do so.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Targets/PregeometryTarget.lean</code>, <code>PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Targets/PregeometryTarget.lean",
+      "sources": [
+        "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "pregeometry",
+      "pregeometric"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Targets/PregeometryTarget.lean",
+      "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Targets/PregeometryTarget.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "d2edc64d6ad26d379cb74b778ed14c83ffab36673c95f1e13dc317598de60c11",
+        "lines_or_sections": "132–185;280–325;590–617",
+        "supports": "Opaque headline, zero-volume relabeling and counting-volume companion."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a759ce8a68b5ef1ce1a8187b0c874205662ec83e641da3d6cf07035bb0575c7f",
+        "lines_or_sections": "112–144;149–195;262–279",
+        "supports": "Bare order/volume target and image-volume embedding predicates."
+      }
+    ],
+    "findings": [
+      "Removed blanket claim that every substrate has an established continuum recovery and identified the exact grades of the formal bridge."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

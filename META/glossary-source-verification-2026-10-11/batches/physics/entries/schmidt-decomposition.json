@@ -1,0 +1,44 @@
+{
+  "id": "schmidt-decomposition",
+  "entry": {
+    "id": "schmidt-decomposition",
+    "title": "Schmidt decomposition",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A finite-dimensional bipartite pure state has a Schmidt decomposition Ψ=∑ᵢαᵢsᵢ⊗eᵢ, with orthonormal families and αᵢ≥0. For a normalized state, ∑ᵢαᵢ²=1. The nonzero coefficients determine the reduced-state spectra; their number is the Schmidt rank. Rank one means a product state, while rank alone does not specify the amount of entanglement. PhysProof’s existence theorem treats normalized states in its finite-dimensional setting.</p>\n<details><summary>Intuition and limits</summary><p class=\"plain-text\">The singular value decomposition chooses matching orthonormal directions on the two sides so that only paired terms remain.</p></details>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/QuantumDarwinism/Envariance.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/QuantumDarwinism/Envariance.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean"
+    },
+    "match_terms": [
+      "Schmidt decomposition"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Foundations/QuantumDarwinism/Envariance.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "45f6f11207efc427d16b30f3cec2f0984bcc9312a39b7e5040cd6a9378364614",
+        "lines_or_sections": "199–225; 753–778",
+        "supports": "Finite-dimensional normalized decomposition and existence theorem."
+      }
+    ],
+    "findings": [
+      "Removed transient census. Schmidt rank does not fully measure how much entanglement a state has; coefficients matter."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

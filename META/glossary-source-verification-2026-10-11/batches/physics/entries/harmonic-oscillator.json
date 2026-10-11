@@ -1,0 +1,47 @@
+{
+  "id": "harmonic-oscillator",
+  "entry": {
+    "id": "harmonic-oscillator",
+    "title": "Quantum harmonic oscillator / Hermite functions",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The quantum harmonic oscillator has Hamiltonian p²/(2m)+mω²x²/2 and energy eigenvalues ℏω(n+1/2). Its position-space eigenfunctions are Hermite functions.</p>\n<p class=\"entry-scope\">Creation and annihilation identities need their domains, and a formal implementation must establish integrability, orthonormality and completeness separately. Historical sorry counts are not a current verification receipt.</p>\n\n<p>Source: <code>PhysProof/Physics/Quantum/HarmonicOscillator.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Quantum/HarmonicOscillator.lean"
+    },
+    "match_terms": [
+      "quantum harmonic oscillator",
+      "harmonic oscillator",
+      "Hermite function",
+      "Hermite functions"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Quantum/HarmonicOscillator.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "cf2d551ca9b30f419564e36458f19593f2a485cc60cfd48e02aa6c3bff7e261b",
+        "lines_or_sections": "225–345; 1284; 1354–1384",
+        "supports": "Hamiltonian, Hermite functions, orthonormality and pointwise eigen-equation in natural units."
+      }
+    ],
+    "findings": [
+      "Retained domain/completeness distinctions. Local energy uses ℏ=1; glossary physical formula restores ℏ. Historical proof counts not used as evidence."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

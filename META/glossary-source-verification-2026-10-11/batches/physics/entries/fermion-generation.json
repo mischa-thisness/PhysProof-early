@@ -1,0 +1,53 @@
+{
+  "id": "fermion-generation",
+  "entry": {
+    "id": "fermion-generation",
+    "title": "Fermion generation",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A fermion generation is one repeated family of quarks and leptons: an up-type quark, a down-type quark, a charged lepton and a neutrino, with the corresponding color and chiral degrees of freedom. The minimal Standard Model has 15 Weyl components per family; adding a right-handed neutrino gives 16. Spin(10) models organize those 16 in a chiral spinor. PhysProof checks associated dimension sums; those sums do not establish the representation branching or explain why there are three observed families.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/GUT/Spin10Model.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/GUT/Spin10Model.lean</a></p>\n<p><a href=\"https://arxiv.org/html/0904.1556v2\" rel=\"noopener\" target=\"_blank\">Source: https://arxiv.org/html/0904.1556v2</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/GUT/Spin10Model.lean"
+    },
+    "match_terms": [
+      "fermion generation",
+      "fermion generations"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Physics/GUT/Spin10Model.lean",
+      "https://arxiv.org/html/0904.1556v2"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/GUT/Spin10Model.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "df3715e513da1a988db0f7f2877e4664f170307ea42610570326b3b7dc95819d",
+        "lines_or_sections": "183–203",
+        "supports": "Numerical dimension identities with explicit no-branching-object caveat."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/0904.1556v2",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Section 2.2–2.3, fermion tables and right-handed-neutrino qualification",
+        "supports": "Generation particle content and optional additional neutrino degree of freedom."
+      }
+    ],
+    "findings": [
+      "Defined the term independently of GUT speculation; distinguished minimal SM15 Weyl components from extended16 and arithmetic from representation proof."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

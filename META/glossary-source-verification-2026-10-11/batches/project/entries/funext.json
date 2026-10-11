@@ -1,0 +1,48 @@
+{
+  "id": "funext",
+  "entry": {
+    "id": "funext",
+    "title": "funext / function extensionality",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>funext : (∀ x, f x = g x) → f = g</code> upgrades pointwise agreement to <a href=\"#propositional-equality\">propositional equality</a> of functions; it is provable in Lean's type theory (from quotient/Eq machinery) and exposed by the <a href=\"#tactic-ext\">ext</a> tactic. It is the dependent-function analogue of <a href=\"#iff-propext\">propext</a>, and together they give the extensionality principles Mathlib assumes throughout.</p>\n<!--P:funext--><details><summary>Intuition and limits</summary><div class=\"plain\"><div aria-hidden=\"true\" class=\"plain-svg\"><svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><line stroke=\"var(--rule)\" x1=\"16\" x2=\"66\" y1=\"66\" y2=\"66\"></line><circle cx=\"26\" cy=\"50\" fill=\"var(--ok)\" r=\"2.5\" stroke=\"none\"></circle><circle cx=\"40\" cy=\"36\" fill=\"var(--ok)\" r=\"2.5\" stroke=\"none\"></circle><circle cx=\"54\" cy=\"24\" fill=\"var(--ok)\" r=\"2.5\" stroke=\"none\"></circle><path d=\"M26 50 q14 -16 28 -26\" stroke=\"var(--heading)\"></path><path d=\"M26 50 q14 -16 28 -26\" stroke=\"var(--accent2)\" stroke-dasharray=\"2 3\"></path><line stroke=\"var(--fg-dim)\" stroke-dasharray=\"2 3\" x1=\"26\" x2=\"26\" y1=\"50\" y2=\"66\"></line><line stroke=\"var(--fg-dim)\" stroke-dasharray=\"2 3\" x1=\"54\" x2=\"54\" y1=\"24\" y2=\"66\"></line></svg></div><p class=\"plain-text\">Two vending machines are interchangeable if, for every button you could press, they dispense exactly the same snack — match on all inputs and they are the same machine. <strong>Function extensionality</strong> (<code>funext</code>) captures precisely that: two functions agreeing at every input are equal as functions. Lean provides it both as a theorem you can apply and as the <code>funext</code> / <code>ext</code> tactic that peels a goal <code>f = g</code> down to <code>∀ x, f x = g x</code>. It is the function-level companion to <code>propext</code>, which does the same job for propositions. In PhysProof it underlies countless equalities between operators, sequences and measures that are defined pointwise.</p></div></details><!--/P-->\n\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Core.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Core.lean"
+      ],
+      "scope": "The proof uses Quot.sound to turn pointwise equality into function equality; the input/output analogy matches that theorem."
+    },
+    "match_terms": [
+      "funext",
+      "function extensionality"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The proof uses Quot.sound to turn pointwise equality into function equality; the input/output analogy matches that theorem."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Core.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "f0a289aa3d900902d5ffb534f7793ba91ea5b4eb10e38fa2711fa45dc0183458",
+        "lines_or_sections": "funext; lines 2270–2291",
+        "supports": "The proof uses Quot.sound to turn pointwise equality into function equality; the input/output analogy matches that theorem."
+      }
+    ],
+    "findings": [
+      "Confirmed: The proof uses Quot.sound to turn pointwise equality into function equality; the input/output analogy matches that theorem."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The proof uses Quot.sound to turn pointwise equality into function equality; the input/output analogy matches that theorem.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

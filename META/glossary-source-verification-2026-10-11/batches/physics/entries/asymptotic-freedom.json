@@ -1,0 +1,53 @@
+{
+  "id": "asymptotic-freedom",
+  "entry": {
+    "id": "asymptotic-freedom",
+    "title": "Asymptotic freedom",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Asymptotic freedom is the decrease of a running coupling toward zero at high energy. Pure nonabelian Yang–Mills theory has this behavior; with matter, it depends on the matter content.</p>\n<p class=\"entry-scope\">Nonabelian symmetry alone is not sufficient for asymptotic freedom. The validation module compares specified running-coupling bounds with cited values; it is not a construction of the continuum mass gap.</p>\n\n<p>Source: <code>PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean"
+    },
+    "match_terms": [
+      "asymptotic freedom",
+      "asymptotically free"
+    ],
+    "source_references": [
+      "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+      "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-qcd.pdf"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e4517886bcdd518ef4e5bf611e9f2e6991686675e2d4987dcdfef63e818a2255",
+        "lines_or_sections": "218–254; 329–388",
+        "supports": "Specified coupling inputs and ordering checks."
+      },
+      {
+        "path_or_url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-qcd.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Section9.1, equations9.3–9.4",
+        "supports": "Beta-function sign, matter dependence and running."
+      }
+    ],
+    "findings": [
+      "Retained nonabelian-is-not-sufficient and mass-gap distinctions. This review does not re-audit every experimental number in the module."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

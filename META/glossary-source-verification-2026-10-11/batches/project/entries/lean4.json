@@ -1,0 +1,67 @@
+{
+  "id": "lean4",
+  "entry": {
+    "id": "lean4",
+    "title": "Lean 4 (proof assistant)",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Lean 4 is a programming language and proof assistant based on dependent type theory. Its kernel checks that elaborated proof terms have their stated types under the declarations and axioms in the environment.</p>\n<p class=\"entry-scope\">A checked term may still depend on <code>sorryAx</code>, other admitted axioms or a weak specification. Independent replay and statement review complement compilation.</p>\n\n<p>Source: <code>AGENTS.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Declaration.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Declaration.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/AddDecl.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean"
+      ],
+      "scope": "Checked the ordinary kernel-checking path and admitted-axiom distinction. The definition describes normal checked operation, not builds run with debugging checks disabled."
+    },
+    "match_terms": [
+      "Lean 4",
+      "Lean4"
+    ],
+    "source_references": [
+      "AGENTS.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Checked the ordinary kernel-checking path and admitted-axiom distinction. The definition describes normal checked operation, not builds run with debugging checks disabled."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Declaration.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "ca8ef13f4bb13725ebf7bc23c7de72ff1e0af75580a7007f5d3a7c69cc4004de",
+        "lines_or_sections": "Declaration datatype and theorem/axiom variants",
+        "supports": "Proofs and assumptions are distinct environment declarations."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/AddDecl.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "356d349bf8fc11ed1c6879505199cb3dc2f5cede81dc65cd78714a3ad0e564a2",
+        "lines_or_sections": "18–28",
+        "supports": "Normal declaration addition invokes kernel checking; debug skip option is separate."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "8f7cb4fa6dd34299944ad2b083b8a4b205e69c50893df3b199d130a2fbf0280b",
+        "lines_or_sections": "727–745",
+        "supports": "Sorry is represented using sorryAx."
+      }
+    ],
+    "findings": [
+      "Confirmed: Checked the ordinary kernel-checking path and admitted-axiom distinction. The definition describes normal checked operation, not builds run with debugging checks disabled."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Checked the ordinary kernel-checking path and admitted-axiom distinction. The definition describes normal checked operation, not builds run with debugging checks disabled.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

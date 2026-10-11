@@ -1,0 +1,47 @@
+{
+  "id": "coulomb-hamiltonian",
+  "entry": {
+    "id": "coulomb-hamiltonian",
+    "title": "Coulomb Hamiltonian / quadratic form",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A Coulomb Hamiltonian combines kinetic energy with inverse-distance electrostatic interactions. A quadratic-form formulation studies its energy on a specified form domain before constructing an operator.</p>\n<p class=\"entry-scope\">Singular potentials make domains and relative bounds essential. Hydrogen energy formulas, many-electron stability and relativistic Dirac models are distinct claims, with distinct assumptions in the linked source tree.</p>\n\n<p>Source: <code>PhysProof/Analysis/CoulombForm/Model.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/CoulombForm/Model.lean"
+    },
+    "match_terms": [
+      "Coulomb Hamiltonian",
+      "Coulomb quadratic form",
+      "Coulomb form",
+      "hydrogen spectrum"
+    ],
+    "source_references": [
+      "PhysProof/Analysis/CoulombForm/Model.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/CoulombForm/Model.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "0f96529c25bba1371976a1ea7be38624ffad4c66e43ba540dfa9fd8ed89a4599",
+        "lines_or_sections": "24–61",
+        "supports": "Many-electron kinetic, nuclear attraction and pair repulsion forms; weak gradients, antisymmetry and integrability requirements."
+      }
+    ],
+    "findings": [
+      "Retained form-domain and singular-potential qualifications. This source defines a nonrelativistic fixed-nucleus energy form, not a relativistic Dirac operator or a general stability theorem."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

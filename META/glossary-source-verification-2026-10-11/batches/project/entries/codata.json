@@ -1,0 +1,57 @@
+{
+  "id": "codata",
+  "entry": {
+    "id": "codata",
+    "title": "CODATA",
+    "category": {
+      "id": "sec-data",
+      "title": "Data sources"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">CODATA’s Task Group on Fundamental Constants publishes adjusted values and uncertainties from selected measurement data and consistency analyses. Each adjustment is a versioned scientific product.</p>\n<p class=\"entry-scope\">PhysProof encodes particular adjusted values as empirical inputs. Arithmetic relations between editions do not independently validate the adjustment or establish a statistical significance without covariance and uncertainty assumptions.</p>\n\n<p>Source: <code>PhysProof/Validation/FundamentalConstantsTest.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://physics.nist.gov/cuu/Constants/international.html",
+      "sources": [
+        "https://physics.nist.gov/cuu/Constants/international.html",
+        "PhysProof/Validation/FundamentalConstantsTest.lean"
+      ],
+      "scope": "Confirmed versioned adjusted inputs and retained the covariance/statistical-significance limitation."
+    },
+    "match_terms": [
+      "CODATA"
+    ],
+    "source_references": [
+      "PhysProof/Validation/FundamentalConstantsTest.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Confirmed versioned adjusted inputs and retained the covariance/statistical-significance limitation."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://physics.nist.gov/cuu/Constants/international.html",
+        "revision_or_access_date": "2026-10-11",
+        "lines_or_sections": "Role of CODATA",
+        "supports": "Task Group maintains editioned recommended constants."
+      },
+      {
+        "path_or_url": "PhysProof/Validation/FundamentalConstantsTest.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "ee33a548d0c77f2467bb885878f9028ad88641c165910135960b2eeecf63ffbc",
+        "lines_or_sections": "207–233",
+        "supports": "Two adjustment editions are encoded as separate Measurements."
+      }
+    ],
+    "findings": [
+      "Confirmed: Confirmed versioned adjusted inputs and retained the covariance/statistical-significance limitation."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Confirmed versioned adjusted inputs and retained the covariance/statistical-significance limitation.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

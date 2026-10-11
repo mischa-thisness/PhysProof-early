@@ -1,0 +1,71 @@
+{
+  "id": "nelson-analytic-vector",
+  "entry": {
+    "id": "nelson-analytic-vector",
+    "title": "Nelson's analytic-vector theorem",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">An analytic vector for $T$ belongs to the domain of every power of $T$ and satisfies $\\sum_{n\\ge0}\\|T^n x\\|r^n/n!&lt;\\infty$ for some $r&gt;0$. Nelson’s analytic-vector theorem says that a densely defined symmetric operator on a complex Hilbert space is essentially self-adjoint if its analytic vectors are dense.</p>\n<p class=\"entry-scope\">Each vector may have its own positive radius; finite differentiability or membership in every power domain alone does not supply the series bound. PhysProof encodes an orbit, domain membership, the iteration rule and summability explicitly. The declaration retaining the name nelson_analytic_vector_ess_self_adjoint_axiom is a theorem in the inspected revision, proved through the closure and deficiency-space route. This review inspected that proof and its premises; it does not certify a new kernel replay.</p>\n<!--P:nelson-analytic-vector--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Repeated application of the operator must grow slowly enough for a local power series to converge. A dense supply of such vectors, together with symmetry, rules out ambiguity in the self-adjoint closure.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Analysis/UnboundedOperator/Basic.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean</code>, <a href=\"https://www-fourier.univ-grenoble-alpes.fr/~joye/spectral.pdf\" target=\"_blank\" rel=\"noopener\">spectral.pdf</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+      "sources": [
+        "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+        "https://www-fourier.univ-grenoble-alpes.fr/~joye/spectral.pdf"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Nelson's analytic-vector theorem",
+      "Nelson’s analytic-vector theorem",
+      "Nelson analytic-vector theorem",
+      "analytic vector",
+      "analytic vectors"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+      "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "https://www-fourier.univ-grenoble-alpes.fr/~joye/spectral.pdf"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "b524b76ca31ff3ac5473c73e5141a77571e6b301b1e6f42880fdff4481b9be87",
+        "lines_or_sections": "169–183",
+        "supports": "The operator structure already carries a dense complex-linear domain."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "d53541f2e51df5b11914532012ccd37d9ea2184dcfc3e1b17f641541dbee6aed",
+        "lines_or_sections": "185–240; 7545–7641",
+        "supports": "Analytic orbit and density definitions; actual closure/deficiency assembly and final theorem declaration."
+      },
+      {
+        "path_or_url": "https://www-fourier.univ-grenoble-alpes.fr/~joye/spectral.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§5 Definition 5.2 and Theorem 5.3, printed p.32",
+        "supports": "Analytic-vector series condition and Nelson’s essential-self-adjointness criterion."
+      }
+    ],
+    "findings": [
+      "Confirmed the exact series, positive radius, all-iterate domain condition and Hilbert-space density.",
+      "The actual theorem body supersedes older session narratives; the legacy _axiom suffix does not make this declaration an axiom.",
+      "Did not infer analytic-vector density for every named test-function space merely from a docstring example.",
+      "Direct source review delegated to physics reviewer; batch owner inspected the full proposed definition, scope and analogy and independently matched all local source hashes. High-risk Moreva observer/fidelity, Haag–Kastler fields, modular-data scope, Hadamard growth, diagonal spectrum, Nelson premises and operator-closure statements cross-checked by batch owner across the delegated supplements."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

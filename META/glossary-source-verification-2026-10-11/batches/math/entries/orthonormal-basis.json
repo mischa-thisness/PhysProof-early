@@ -1,0 +1,58 @@
+{
+  "id": "orthonormal-basis",
+  "entry": {
+    "id": "orthonormal-basis",
+    "title": "basis / orthonormal basis",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">An algebraic basis gives unique finite linear expansions. An orthonormal family has $\\langle e_i,e_j\\rangle=\\delta_{ij}$. A Hilbert basis is a complete orthonormal family: each vector is the norm-convergent sum $x=\\sum_i\\langle e_i,x\\rangle e_i$, using the convention linear in the second slot.</p>\n<p class=\"entry-scope\">Mathlib distinguishes finite OrthonormalBasis from HilbertBasis, which identifies the space isometrically with square-summable coefficients indexed by the basis. The index set need not be countable; countability follows under suitable separability assumptions. A Hilbert basis generally is not an algebraic basis.</p>\n<!--P:orthonormal-basis--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Perpendicular unit directions give coordinates by inner products. In finite dimensions the expansion is finite; in a Hilbert basis it can require a convergent infinite sum. Confusing these two meanings of basis loses a necessary convergence condition.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/PiL2.lean\" target=\"_blank\" rel=\"noopener\">PiL2.lean</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/l2Space.lean\" target=\"_blank\" rel=\"noopener\">l2Space.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/l2Space.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "orthonormal basis",
+      "orthonormal bases",
+      "Hilbert basis",
+      "Hilbert bases"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/l2Space.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "4df49dd497992b022f3d18ee79ea0ae5536be7a452779b4c2400b1d136b7a2bb",
+        "lines_or_sections": "374–390",
+        "supports": "Finite OrthonormalBasis as a linear isometry to Euclidean space."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/l2Space.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "4c0ae7ee924606528019f34c96638f770a11b09259a4a3806ccd113e226c06b4",
+        "lines_or_sections": "365–431",
+        "supports": "HilbertBasis, square-summable representation, coefficients and HasSum expansion."
+      }
+    ],
+    "findings": [
+      "Separated algebraic basis from complete orthonormal family; clarified indexed l2 rather than implicitly countable sequences and fixed the inner-product convention."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

@@ -1,10 +1,13 @@
 """Regression checks for real glossary failure classes and future-source discovery."""
 import copy
+import hashlib
 import importlib.util
+import io
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 SPEC = importlib.util.spec_from_file_location('glossary_coverage', Path(__file__).resolve().parents[1] / 'scripts/check-glossary-coverage.py')
 cov = importlib.util.module_from_spec(SPEC)
@@ -130,6 +133,138 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(result['reviewed_entries'], 0)
         self.assertEqual(result['pending_source_verification'], ['mass-gap'])
 
+    def bind_review(self):
+        # The authored receipt is immutable; metadata is added after review.
+        receipt = self.root / 'review.json'
+        receipt.write_text(json.dumps({'id': self.entry['id'], 'entry': self.entry,
+            'evidence': {'disposition': 'source-reviewed', 'findings': 'Definition matches the stated interval.',
+                         'sources': [{'path_or_url': 'source.md', 'revision_or_access_date': 'Git revision 1234567',
+                                      'lines_or_sections': 'Definition', 'supports': 'Spectral interval definition',
+                                      'sha256_if_local': hashlib.sha256((self.root / 'source.md').read_bytes()).hexdigest()}]}}))
+        self.entry['review'].update(schema_version=2,
+            content_sha256=cov.entry_fingerprint(self.entry),
+            receipt={'path': 'review.json', 'sha256': hashlib.sha256(receipt.read_bytes()).hexdigest()},
+            source_snapshots=[{'path': 'source.md', 'sha256': hashlib.sha256((self.root / 'source.md').read_bytes()).hexdigest()}])
+
+    def test_evidence_bound_review_counts_only_unchanged_wording_and_source(self):
+        self.bind_review()
+        result = cov.audit_entries([self.entry], self.root)
+        self.assertEqual(result['errors'], [])
+        self.assertEqual(result['evidence_bound_reviews'], 1)
+        self.assertEqual(result['stale_reviews'], [])
+        (self.root / 'source.md').write_text('changed scientific claim')
+        result = cov.audit_entries([self.entry], self.root)
+        self.assertEqual(result['reviewed_entries'], 0)
+        self.assertEqual(result['stale_reviews'], ['mass-gap'])
+
+    def test_wording_edits_require_review_renewal_but_metadata_does_not(self):
+        self.bind_review()
+        self.entry['editorial_review'] = {'date': '2026-10-11', 'scope': 'Style check'}
+        self.assertEqual(cov.review_freshness(self.entry, self.root)['stale'], [])
+        self.entry['html'] = '<p class="entry-definition">A different claim.</p>'
+        self.assertEqual(cov.audit_entries([self.entry], self.root)['reviewed_entries'], 0)
+
+    def test_changed_or_misattributed_receipt_is_rejected(self):
+        self.bind_review()
+        receipt = self.root / 'review.json'
+        receipt.write_text('{}')
+        self.assertIn('invalid-review-evidence', self.codes([self.entry]))
+        self.entry['review']['receipt']['sha256'] = hashlib.sha256(receipt.read_bytes()).hexdigest()
+        self.assertIn('invalid-review-evidence', self.codes([self.entry]))
+
+    def test_missing_primary_snapshot_cannot_count_as_bound_review(self):
+        self.bind_review()
+        self.entry['review']['source_snapshots'] = []
+        self.assertIn('invalid-review-evidence', self.codes([self.entry]))
+        self.assertEqual(cov.audit_entries([self.entry], self.root)['reviewed_entries'], 0)
+
+    def test_updating_snapshot_cannot_renew_an_unchanged_authored_receipt(self):
+        self.bind_review()
+        source = self.root / 'source.md'
+        source.write_text('The source claim has changed.')
+        self.entry['review']['source_snapshots'][0]['sha256'] = hashlib.sha256(source.read_bytes()).hexdigest()
+        result = cov.audit_entries([self.entry], self.root)
+        self.assertEqual(result['reviewed_entries'], 0)
+        self.assertIn('invalid-review-evidence', {e['code'] for e in result['errors']})
+
+    def test_secondary_source_cannot_be_added_without_authored_evidence(self):
+        self.bind_review()
+        (self.root / 'secondary.md').write_text('secondary claim')
+        self.entry['review']['sources'] = ['secondary.md']
+        self.assertIn('invalid-review-evidence', self.codes([self.entry]))
+
+    def test_receipt_with_unresolved_or_empty_evidence_is_rejected(self):
+        self.bind_review()
+        path = self.root / 'review.json'
+        original = json.loads(path.read_text())
+        for change in ['unresolved', 'empty-sources', 'null-review', 'missing-locator']:
+            with self.subTest(change=change):
+                record = copy.deepcopy(original)
+                if change == 'unresolved': record['evidence']['disposition'] = 'unresolved'
+                if change == 'empty-sources': record['evidence']['sources'] = []
+                if change == 'null-review': record['entry']['review'] = None
+                if change == 'missing-locator': record['evidence']['sources'][0].pop('lines_or_sections')
+                path.write_text(json.dumps(record))
+                self.entry['review']['receipt']['sha256'] = hashlib.sha256(path.read_bytes()).hexdigest()
+                self.assertIn('invalid-review-evidence', self.codes([self.entry]))
+
+    def test_authored_secondary_source_requires_snapshot_even_when_not_primary(self):
+        self.bind_review()
+        path = self.root / 'review.json'
+        record = json.loads(path.read_text())
+        source = self.root / 'secondary.md'
+        source.write_text('secondary claim')
+        record['evidence']['sources'].append({
+            'path_or_url': 'secondary.md', 'sha256_if_local': hashlib.sha256(source.read_bytes()).hexdigest(),
+            'revision_or_access_date': 'Git revision 1234567', 'lines_or_sections': 'Second claim', 'supports': 'Second claim'})
+        path.write_text(json.dumps(record))
+        self.entry['review']['receipt']['sha256'] = hashlib.sha256(path.read_bytes()).hexdigest()
+        self.assertIn('invalid-review-evidence', self.codes([self.entry]))
+
+    def test_multiple_scoped_citations_to_same_file_share_one_snapshot(self):
+        self.bind_review()
+        path = self.root / 'review.json'
+        record = json.loads(path.read_text())
+        second = copy.deepcopy(record['evidence']['sources'][0])
+        second['lines_or_sections'] = 'A separate scope paragraph'
+        record['evidence']['sources'].append(second)
+        path.write_text(json.dumps(record))
+        self.entry['review']['receipt']['sha256'] = hashlib.sha256(path.read_bytes()).hexdigest()
+        self.assertEqual(self.codes([self.entry]), set())
+        second['sha256_if_local'] = '0' * 64
+        path.write_text(json.dumps(record))
+        self.entry['review']['receipt']['sha256'] = hashlib.sha256(path.read_bytes()).hexdigest()
+        self.assertIn('invalid-review-evidence', self.codes([self.entry]))
+
+    def test_schema_downgrade_cannot_pass_strict_completion(self):
+        self.bind_review()
+        self.entry['html'] = '<p class="entry-definition">Changed claim.</p>'
+        self.entry['review']['schema_version'] = 1
+        structural = cov.audit_entries([self.entry], self.root)
+        self.assertEqual(structural['unbound_source_reviews'], ['mass-gap'])
+        result = {'hard_findings': len(structural['errors']), 'structural': structural}
+        with patch.object(cov, 'analyze', return_value=result), patch('sys.stdout', new_callable=io.StringIO):
+            self.assertEqual(cov.main(['coverage', '--require-reviewed', '--json']), 1)
+
+    def test_invalid_snapshot_shapes_do_not_crash(self):
+        self.bind_review()
+        for value in [None, [None], [{'path': []}], [{'path': 'source.md', 'sha256': 'bad'}]]:
+            with self.subTest(value=value):
+                self.entry['review']['source_snapshots'] = value
+                self.assertIn('invalid-review-evidence', self.codes([self.entry]))
+
+    def test_review_receipt_path_cannot_escape_repository(self):
+        self.bind_review()
+        self.entry['review']['receipt']['path'] = '../outside.json'
+        self.assertIn('invalid-review-evidence', self.codes([self.entry]))
+
+    def test_completion_check_rejects_pending_reviews_and_structural_errors(self):
+        for hard, pending, expected in [(0, [], 0), (0, ['mass-gap'], 1), (1, [], 1)]:
+            with self.subTest(hard=hard, pending=pending):
+                result = {'hard_findings': hard, 'structural': {'pending_source_verification': pending, 'unbound_source_reviews': []}}
+                with patch.object(cov, 'analyze', return_value=result), patch('sys.stdout', new_callable=io.StringIO):
+                    self.assertEqual(cov.main(['coverage', '--require-reviewed', '--json']), expected)
+
     def test_malformed_entry_fields_report_errors_without_crashing(self):
         self.entry['id'] = []
         self.entry['category']['id'] = []
@@ -160,11 +295,26 @@ class CoverageTests(unittest.TestCase):
         self.assertIn('PhysProof/Analysis/New.lean', result['new_modules'])
         self.assertIn('docs/NEW-MANUAL.md', result['new_documents'])
         self.assertTrue(any(e['code'] == 'unmapped-paper' for e in result['errors']))
+        self.assertTrue(any(e['code'] == 'unmapped-document' for e in result['errors']))
+        self.assertTrue(any(e['code'] == 'new-module-review' for e in result['errors']))
 
     def test_generated_cache_directory_is_not_a_new_paper(self):
         for name in ['__pycache__', 'node_modules', '.cache', 'real-paper']:
             (self.root / 'Papers' / name).mkdir(parents=True)
         self.assertEqual(cov.discover(self.root)['papers'], ['Papers/real-paper'])
+
+    def test_official_root_manuals_and_future_contract_additions_are_discovered(self):
+        manuals = ['AGENTS.md', 'AUTONOMY.md', 'CLAUDE.md', 'DIRECTIVES.md', 'OPERATIONS.md', 'PROTOCOLS.md']
+        for name in manuals:
+            (self.root / name).write_text('Official manual')
+        self.assertEqual(cov.discover(self.root)['documents'], sorted(manuals))
+        (self.root / 'NEW-CONTRACT.md').write_text('New official manual')
+        with patch.object(cov._manual_contract, 'all_docs', return_value=manuals + ['NEW-CONTRACT.md']):
+            inventory = cov.discover(self.root)
+        mapping = {'schema_version': 1, 'papers': {}, 'source_domains': {}, 'documents': {}, 'module_inventory': []}
+        result = cov.audit_mapping(mapping, {'mass-gap'}, inventory, self.root)
+        self.assertEqual(result['new_documents'], sorted(manuals + ['NEW-CONTRACT.md']))
+        self.assertEqual(sum(e['code'] == 'unmapped-document' for e in result['errors']), 7)
 
     def test_corpus_receipt_reports_mentions_without_claiming_semantics(self):
         (self.root / 'JOURNAL').mkdir()

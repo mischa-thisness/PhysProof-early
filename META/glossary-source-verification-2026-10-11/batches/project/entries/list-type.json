@@ -1,0 +1,64 @@
+{
+  "id": "list-type",
+  "entry": {
+    "id": "list-type",
+    "title": "List / Multiset",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect height=\"12\" stroke=\"var(--heading)\" width=\"14\" x=\"10\" y=\"34\"></rect><rect height=\"12\" stroke=\"var(--heading)\" width=\"14\" x=\"30\" y=\"34\"></rect><rect height=\"12\" stroke=\"var(--heading)\" width=\"14\" x=\"50\" y=\"34\"></rect><path d=\"M24 40 h6\" stroke=\"var(--accent2)\"></path><path d=\"M44 40 h6\" stroke=\"var(--accent2)\"></path><path d=\"M64 40 h8 l-3 -3 m3 3 l-3 3\" stroke=\"var(--fg-dim)\"></path><circle cx=\"75\" cy=\"40\" fill=\"var(--fg-dim)\" r=\"1.6\" stroke=\"none\"></circle><text fill=\"var(--fg-dim)\" font-size=\"7\" stroke=\"none\" x=\"17\" y=\"43\">1</text></svg>\n<p class=\"entry-definition\"><code>List α</code> is a finite ordered sequence built from <code>nil</code> and <code>cons</code>. <code>Multiset α</code> identifies lists that differ only by permutation. <code>Finset α</code> is a multiset with no repeated elements.</p>\n<p>A list preserves order and multiplicity. A multiset forgets order but retains repeated occurrences; a finite set forgets both ordering and duplication.</p>\n<p>Intuition: linked train cars illustrate a list; an unordered bag illustrates a multiset. The project chooses the representation according to which distinctions a definition needs.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Data/Multiset/Defs.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Data/Finset/Defs.lean"
+      ],
+      "scope": "Removed unsupported project-wide claim that syntax trees and most finite data are Lists; retained the directly supported combinator distinctions."
+    },
+    "match_terms": [
+      "list type",
+      "Multiset"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Removed unsupported project-wide claim that syntax trees and most finite data are Lists; retained the directly supported combinator distinctions."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "8f7cb4fa6dd34299944ad2b083b8a4b205e69c50893df3b199d130a2fbf0280b",
+        "lines_or_sections": "2948–2968",
+        "supports": "Nil/cons inductive list."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Data/Multiset/Defs.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "06b8ee07ad95f3a667ade18ae4940fdebbb3e8e07814b76fc5cb641bd5e79db8",
+        "lines_or_sections": "68–78",
+        "supports": "Lists quotiented by permutation."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Data/Finset/Defs.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "8e7b190ea5c44889b12839378cfb7eb85eb15ebc7f464f4124cb2ead83c9ac05",
+        "lines_or_sections": "72–78",
+        "supports": "Multisets without duplicates."
+      }
+    ],
+    "findings": [
+      "Confirmed: Removed unsupported project-wide claim that syntax trees and most finite data are Lists; retained the directly supported combinator distinctions."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Removed unsupported project-wide claim that syntax trees and most finite data are Lists; retained the directly supported combinator distinctions.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

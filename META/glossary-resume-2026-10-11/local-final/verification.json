@@ -1,0 +1,96 @@
+{
+  "status": "PASS",
+  "completed_at": "2026-10-11T19:59:00.276269+00:00",
+  "head": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+  "catalog_entries": 624,
+  "source_sha256": "2262a1b572c4eb241c55e356303654039f0c78f5fb386264dd021fa619696b7c",
+  "bundle_sha256": "7d6e711ec504d8bef8aff7353b696f4f51185d92ee9af03c45b98d4b04b00e54",
+  "generation_test_sha256": "4da48768ca558ae5909953f316db30b599450997bc9c142d986896595ddca978",
+  "checks": [
+    {
+      "name": "dashboard-build",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "dashboard",
+      "exit": 0,
+      "log": "dashboard-build.log"
+    },
+    {
+      "name": "glossary-test",
+      "command": [
+        "make",
+        "glossary-test"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "log": "glossary-test.log"
+    },
+    {
+      "name": "dashboard-smoke",
+      "command": [
+        "node",
+        "tests/dashboard-smoke.js"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "log": "dashboard-smoke.log"
+    },
+    {
+      "name": "syntax",
+      "command": [
+        "node",
+        "scripts/validate-dashboard-js.js",
+        "dashboard/dist/index.js"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "log": "syntax.log"
+    },
+    {
+      "name": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "log": "diff-check.log"
+    }
+  ],
+  "build_regenerates": [
+    "shared glossary HTML/index/documentation",
+    "Atlas fallback glossary"
+  ],
+  "full_suite": {
+    "coverage_fixtures": 28,
+    "semantic_fixtures": 8,
+    "coverage_hard_findings": 0,
+    "source_reviewed_entries": 120,
+    "pending_source_verification": 504,
+    "actual_html_routes": 40,
+    "story_routes_with_kv_fixtures": 8,
+    "math_2_0_in_registry": true,
+    "html_paper_api_preserved": true,
+    "runtime_browser_errors": 0
+  },
+  "wilson_action_measure_regression": "wilson-match-regression.json",
+  "smoke_hard_assertions_passed": true,
+  "smoke_soft_warning": "Existing VIZ-D3-02 fallback content when D3 is blocked",
+  "syntax_client_characters": 2838734,
+  "inputs_receipt": "inputs.json",
+  "input_files": 158,
+  "tested_inputs_unchanged": true,
+  "changed_inputs": [],
+  "screenshots": "screenshots/",
+  "supersedes_for_current_source": "../local/verification.json",
+  "preserved_prior_source_and_initial_failure": "../local/",
+  "expected_unavailable_fresh_worktree_metadata": [
+    "surface trust receipt: verification unavailable",
+    "Unified validation local build: False"
+  ],
+  "scope": "Final frozen 624-entry local source/build/runtime verification. The separate ../live receipt observes the previously published 618-entry catalog. Integrator publication of the new definitions remains pending."
+}

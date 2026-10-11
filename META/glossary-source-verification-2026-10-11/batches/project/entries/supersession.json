@@ -1,0 +1,59 @@
+{
+  "id": "supersession",
+  "entry": {
+    "id": "supersession",
+    "title": "supersession",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A supersession is the project’s expanded session-start workflow, combining calibration, core startup, guards and report or dashboard regeneration through the current Makefile target.</p>\n<p>Under the coordination contract, the named integrator owns this global workflow. A worker supplies scoped changes and evidence from its own worktree rather than invoking supersession independently.</p>\n<p>Like an opening inspection, it records the checks that ran; a completed checklist does not guarantee every mathematical statement or physical interpretation is correct.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "Makefile",
+      "sources": [
+        "Makefile",
+        "docs/COORDINATION.md"
+      ],
+      "scope": "Added current integrator ownership to a lifecycle command."
+    },
+    "match_terms": [
+      "proof supersession",
+      "superseded proof"
+    ],
+    "source_references": [
+      "Makefile"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Added current integrator ownership to a lifecycle command."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "Makefile",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "96d2f554fe1a0da873107a51a839ce8814d86d5a2feda8a0f252817f11d427b9",
+        "lines_or_sections": "supersession target; lines 271–303",
+        "supports": "Runs calibration, core startup, guards, regeneration and briefing."
+      },
+      {
+        "path_or_url": "docs/COORDINATION.md",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "dd2d08a75e610d75e21bc0e86b346ab05ce05f94ea9e6cfe111b972fb8b7f04a",
+        "lines_or_sections": "Roles and scope",
+        "supports": "Workers must not run global startup/lifecycle or canonical regeneration."
+      }
+    ],
+    "findings": [
+      "The baseline omitted the newly adopted worker/integrator boundary."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Added current integrator ownership to a lifecycle command.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

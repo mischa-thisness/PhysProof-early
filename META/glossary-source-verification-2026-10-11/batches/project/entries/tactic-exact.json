@@ -1,0 +1,66 @@
+{
+  "id": "tactic-exact",
+  "entry": {
+    "id": "tactic-exact",
+    "title": "exact / apply / refine / exact?",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>exact</code> closes a goal with a term of the required type; <code>apply</code> uses a conclusion matching the goal and creates premise goals; <code>refine</code> supplies a partially constructed term.</p>\n<p class=\"entry-scope\">Explicit <code>?_</code> holes create goals, while ordinary placeholders can be synthesized differently. Search helpers such as exact? and apply? work in the available environment; they do not search every unimported Mathlib file.</p>\n\n<p>Source: <code>AGENTS.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Tactics.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Tactics.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/LibrarySearch.lean"
+      ],
+      "scope": "Compared placeholder and premise generation with implementation; no global unimported-library search is implied."
+    },
+    "match_terms": [
+      "exact tactic",
+      "apply tactic",
+      "refine tactic",
+      "exact? tactic",
+      "apply? tactic"
+    ],
+    "source_references": [
+      "AGENTS.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Compared placeholder and premise generation with implementation; no global unimported-library search is implied."
+    },
+    "code_terms": [
+      "exact?",
+      "apply?"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Tactics.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "3f6b6e0855d14e26d9122fd9dd7af1eec10cb5874628fed96f0e2cbe4b888009",
+        "lines_or_sections": "223–250",
+        "supports": "Exact, apply, refine and refine-prime goal behavior."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/LibrarySearch.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "ec79b5d2a83e5fd8f2c84e3c639f59d129873cfd05f6ca686cb16239297cedc4",
+        "lines_or_sections": "22–74",
+        "supports": "Exact? requires a closing suggestion, whereas apply? may report partial suggestions from the loaded environment."
+      }
+    ],
+    "findings": [
+      "Confirmed: Compared placeholder and premise generation with implementation; no global unimported-library search is implied."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Compared placeholder and premise generation with implementation; no global unimported-library search is implied.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

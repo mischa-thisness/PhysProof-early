@@ -1,0 +1,64 @@
+{
+  "id": "time-lapse",
+  "entry": {
+    "id": "time-lapse",
+    "title": "time-lapse (the atlas over sessions)",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"40\" cy=\"42\" r=\"26\" stroke=\"var(--fg-dim)\" stroke-width=\"1.4\"></circle><path d=\"M40 42 V22\" stroke=\"currentColor\" stroke-width=\"2\"></path><path d=\"M40 42 L54 50\" stroke=\"currentColor\" stroke-width=\"2\"></path><circle cx=\"40\" cy=\"42\" fill=\"currentColor\" r=\"2.5\" stroke=\"none\"></circle><path d=\"M12 72 h56\" stroke=\"var(--fg-dim)\" stroke-width=\"1.6\"></path><path d=\"M12 72 h30\" stroke=\"var(--accent2)\" stroke-width=\"3\"></path><circle cx=\"42\" cy=\"72\" fill=\"var(--accent2)\" r=\"3.5\" stroke=\"none\"></circle><path d=\"M28 12 a26 26 0 0 1 24 0\" stroke=\"var(--warn)\" stroke-width=\"1.6\"></path><path d=\"M52 12 l-4 -3 l4 -3\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"1.6\"></path></svg>\n<p class=\"entry-definition\">The Atlas time-lapse filters the published graph by recorded session information. Declaration birth is inherited from its file’s earliest recorded history, with rename handling and session interpolation when an explicit session label is absent.</p>\n<p>The renderer uses birth and available proof-history fields to vary visibility and status. This is an approximate historical view of the current dataset, not a checkout of every past declaration or proof.</p>\n<p>Intuition: the map grows along a timeline, but a statement added late to an old file can inherit the file’s earlier birthday. Unknown and reconstructed dates should not be read as exact authorship timestamps.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/build-proof-atlas.py",
+      "sources": [
+        "scripts/build-proof-atlas.py",
+        "dashboard/src/atlas/gl/points.js",
+        "dashboard/src/atlas/ui/timeline.js"
+      ],
+      "scope": "Added interpolation/unknown-history limits; current declarations inherit file birth and do not reconstruct exact old source."
+    },
+    "match_terms": [
+      "atlas time-lapse",
+      "atlas time lapse"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Added interpolation/unknown-history limits; current declarations inherit file birth and do not reconstruct exact old source."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/build-proof-atlas.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c878faba39ac0580076fff600eba6f5cebbee334310278add63bb27399732d9d",
+        "lines_or_sections": "1888–1977",
+        "supports": "Oldest-first file history, rename inheritance and session interpolation."
+      },
+      {
+        "path_or_url": "dashboard/src/atlas/gl/points.js",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a20429e563ec66cc182749aff96c2915e7b0b99422ac351652ffef533fe7d911",
+        "lines_or_sections": "91–99",
+        "supports": "Birth/proved fields control visibility and historical status."
+      },
+      {
+        "path_or_url": "dashboard/src/atlas/ui/timeline.js",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "0b128f18f0f13affd84fba10dac44fb8e5c117780c3f1c360b0defe07daa3709",
+        "lines_or_sections": "createTimeline",
+        "supports": "Session slider and playback."
+      }
+    ],
+    "findings": [
+      "Confirmed: Added interpolation/unknown-history limits; current declarations inherit file birth and do not reconstruct exact old source."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Added interpolation/unknown-history limits; current declarations inherit file birth and do not reconstruct exact old source.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

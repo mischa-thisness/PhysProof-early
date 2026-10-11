@@ -1,0 +1,72 @@
+{
+  "id": "permanent-admission",
+  "entry": {
+    "id": "permanent-admission",
+    "title": "permanent admission",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect height=\"44\" rx=\"3\" stroke=\"var(--fg-dim)\" width=\"48\" x=\"16\" y=\"18\"></rect><rect height=\"14\" stroke=\"var(--bad)\" stroke-dasharray=\"3 3\" width=\"16\" x=\"34\" y=\"34\"></rect><line stroke=\"var(--rule)\" x1=\"24\" x2=\"40\" y1=\"28\" y2=\"28\"></line><line stroke=\"var(--rule)\" x1=\"24\" x2=\"56\" y1=\"56\" y2=\"56\"></line><path d=\"M40 10 L40 18\" stroke=\"var(--fg-dim)\"></path><circle cx=\"40\" cy=\"8\" fill=\"var(--warn)\" r=\"3\" stroke=\"none\"></circle></svg>\n<p class=\"entry-definition\">A permanent admission is a project record deliberately preserving a stated gap, commonly tagged <code>permanent-by-design</code>, <code>honest-open-gap</code>, <code>paper-admission</code> or <code>in-verse-elephant-§8</code>. The sorry classifier gives these tags their own permanent category.</p>\n<p>Some such declarations have cheap proofs of their literal propositions; the intended philosophical question lives in accompanying prose. A proof of that weak encoding would not answer the intended question. These markers are not evidence that the literal proposition is mathematically unprovable.</p>\n<p>The collection includes the In-Verse Elephant admissions and admissions in other papers. Follow the applicable preservation policy and revise the corresponding paper before changing what an admission asserts. Intuition: an annotated missing piece records a limitation rather than disguising it as a finished result.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/_sorry_classify.py",
+      "sources": [
+        "scripts/_sorry_classify.py",
+        "AGENTS.md",
+        "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+        "PhysProof/Foundations/Metatheory/ChiangTest.lean"
+      ],
+      "scope": "Removed the false claim that the entire current permanent set has only three entries and the unconditional claim that all consumers exclude it."
+    },
+    "match_terms": [
+      "permanent admission",
+      "permanent admissions"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Removed the false claim that the entire current permanent set has only three entries and the unconditional claim that all consumers exclude it."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/_sorry_classify.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "83dc6b49c681ee2d20c2baa42905774a1ed3b5aa5482d5e06728a70b66ee6257",
+        "lines_or_sections": "67–111, 250–258",
+        "supports": "Normalized tag membership is checked before the other classification buckets."
+      },
+      {
+        "path_or_url": "AGENTS.md",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e4452722855aed8563a7b39684ae8be4984e0d12379300da43074fbbbf3bbf06",
+        "lines_or_sections": "Durable records",
+        "supports": "The In-Verse Elephant admissions remain permanent unless the corresponding paper is explicitly revised."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "9f689fa936e42a74ff7560e78d40f184a251cb7dbdcd66c3c9aa4b13c2a3a502",
+        "lines_or_sections": "125–158, 180–199, 224–249",
+        "supports": "Three local admissions disclose degenerate formal witnesses."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "bb73ea8d5970981004361033e6dd6783fdcb308c8042c64d4ac3e1e074628da3",
+        "lines_or_sections": "390–449, 491–494",
+        "supports": "Additional permanent admissions exist outside HonestGaps."
+      }
+    ],
+    "findings": [
+      "Confirmed: Removed the false claim that the entire current permanent set has only three entries and the unconditional claim that all consumers exclude it."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Removed the false claim that the entire current permanent set has only three entries and the unconditional claim that all consumers exclude it.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "metric-completion",
+  "entry": {
+    "id": "metric-completion",
+    "title": "Completion (of a normed space)",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The <strong>completion</strong> of a metric space is a complete metric space containing a dense isometric copy of the original space. It is unique up to the isometry compatible with that copy. Every Cauchy sequence in the original space then has a limit in the completion.</p>\n<p class=\"entry-scope\">For a pseudometric or general uniform space, the canonical map may identify points that the original uniformity does not separate. Completing an inner-product space preserves its structure and gives a Hilbert space; completing an operator graph is a different construction with a closability requirement.</p>\n<!--P:metric-completion--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Completion adds destinations for Cauchy approximations without changing distances between existing points. It does not make an arbitrary divergent sequence converge.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/UniformSpace/Completion.lean\" target=\"_blank\" rel=\"noopener\">Completion.lean</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/MetricSpace/Completion.lean\" target=\"_blank\" rel=\"noopener\">Completion.lean</a>, <code>PhysProof/Mathlib/HilbertTensorProduct.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/UniformSpace/Completion.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/MetricSpace/Completion.lean",
+        "PhysProof/Mathlib/HilbertTensorProduct.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "metric completion",
+      "normed-space completion",
+      "completion of a normed space"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/UniformSpace/Completion.lean",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/MetricSpace/Completion.lean",
+      "PhysProof/Mathlib/HilbertTensorProduct.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/UniformSpace/Completion.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "4cdfd41e6a622acd2b916475367973c6cadb036b58b794f5b51d0658ff5798d7",
+        "lines_or_sections": "295–329",
+        "supports": "Completion is complete, has a dense canonical map, and warns that the map need not be injective for general uniform spaces."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/MetricSpace/Completion.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "e38cad091f8c24b0cfb866b08380a89fa454698ede53a630d2246fb031c78b37",
+        "lines_or_sections": "14–20, 35–55",
+        "supports": "Metric completion extends the original distance."
+      },
+      {
+        "path_or_url": "PhysProof/Mathlib/HilbertTensorProduct.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "8395ba05405062f8a7f22c231f01aca4389033310253fbc405fcc82114012e65",
+        "lines_or_sections": "143–168, 195–202",
+        "supports": "Completed symmetric/exterior wrappers used in project particle sectors."
+      }
+    ],
+    "findings": [
+      "Qualified the embedding statement to metric/separated spaces, removed dated Fock proof-status claims, and distinguished graph closure."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

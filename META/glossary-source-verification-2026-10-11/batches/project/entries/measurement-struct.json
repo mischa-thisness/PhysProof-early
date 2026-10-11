@@ -1,0 +1,57 @@
+{
+  "id": "measurement-struct",
+  "entry": {
+    "id": "measurement-struct",
+    "title": "Measurement (with uncertainty)",
+    "category": {
+      "id": "sec-data",
+      "title": "Data sources"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A Measurement records a rational central value and nonnegative uncertainty, physical dimension and citation metadata. Its interval is the encoded closed range [v−u,v+u].</p>\n<p class=\"entry-scope\">An uncertainty interval is not automatically guaranteed to contain the true value. Its statistical or systematic interpretation comes from the source; rational literals represent reported numbers, not perfect measurements.</p>\n\n<p>Source: <code>PhysProof/Validation/Measurement.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Validation/Measurement.lean",
+      "sources": [
+        "PhysProof/Validation/Measurement.lean",
+        "https://physics.nist.gov/cuu/Uncertainty/coverage.html"
+      ],
+      "scope": "Rational fields, nonnegative uncertainty, physical dimension and the closed encoded interval are exact; true-value coverage is explicitly not proved."
+    },
+    "match_terms": [
+      "Measurement interval"
+    ],
+    "source_references": [
+      "PhysProof/Validation/Measurement.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Rational fields, nonnegative uncertainty, physical dimension and the closed encoded interval are exact; true-value coverage is explicitly not proved."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Validation/Measurement.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "1dedd62f6e61ad4499addf4637167154bbcd24cbb5b7b8d76fdaee1937940e75",
+        "lines_or_sections": "143–174",
+        "supports": "Rational fields, nonnegative uncertainty, physical dimension and the closed encoded interval are exact; true-value coverage is explicitly not proved."
+      },
+      {
+        "path_or_url": "https://physics.nist.gov/cuu/Uncertainty/coverage.html",
+        "revision_or_access_date": "2026-10-11",
+        "lines_or_sections": "Expanded uncertainty and coverage factor",
+        "supports": "Coverage depends on uncertainty model and coverage factor, so interval disjointness alone is not a fixed significance test."
+      }
+    ],
+    "findings": [
+      "Rational fields, nonnegative uncertainty, physical dimension and the closed encoded interval are exact; true-value coverage is explicitly not proved."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Rational fields, nonnegative uncertainty, physical dimension and the closed encoded interval are exact; true-value coverage is explicitly not proved.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

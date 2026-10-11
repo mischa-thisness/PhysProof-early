@@ -1,0 +1,48 @@
+{
+  "id": "holonomy",
+  "entry": {
+    "id": "holonomy",
+    "title": "Holonomy",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Holonomy is the transformation obtained by parallel transport around a closed loop. For a fixed connection and base point, the transformations from suitable loops form the holonomy group.</p>\n<p class=\"entry-scope\">Curvature controls infinitesimal loop transport under appropriate regularity. PhysProof’s HolonomyIdentification.lean proves a quantitative leading-area expansion for rectangular loops with constant connection coefficients, including a remainder bound. It separately defines the general C1 identification statement; the constant-family theorem is not a proof of that assertion for every varying connection or a classification of holonomy groups.</p>\n<!--P:holonomy--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Carry a direction around a loop and compare it on returning. A change can reveal curvature, but one measured loop does not determine all possible loop transformations.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "holonomy",
+      "holonomies"
+    ],
+    "source_references": [
+      "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "13414f10d0f06853d2ae71976ca45cafc48ce7fe9123e5f9910f0cda7473eccd",
+        "lines_or_sections": "289–302; 460–481; 571–608; 646–670; 704–718",
+        "supports": "Constant-connection commutator/area expansion, constrained edge-transport definition and separately formulated general C1 target."
+      }
+    ],
+    "findings": [
+      "Replaced the general caveat with precise constant-coefficient rectangular-loop scope.",
+      "The general C1 proposition includes actual edge ODE constraints; it must not be replaced by arbitrary bounded edge maps.",
+      "Direct source review delegated to physics reviewer; batch owner inspected the full proposed definition, scope and analogy and independently matched all local source hashes. High-risk Moreva observer/fidelity, Haag–Kastler fields, modular-data scope, Hadamard growth, diagonal spectrum, Nelson premises and operator-closure statements cross-checked by batch owner across the delegated supplements."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "riemann-zeta",
+  "entry": {
+    "id": "riemann-zeta",
+    "title": "Riemann zeta function",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The <strong>Riemann zeta function</strong> is given by $\\zeta(s)=\\sum_{n=1}^{\\infty}n^{-s}$ for $\\operatorname{Re}(s)&gt;1$ and extends meromorphically to the complex plane, with a simple pole of residue 1 at $s=1$.</p>\n<p class=\"entry-scope\">The Dirichlet series formula requires its convergence half-plane; analytic continuation supplies the values elsewhere. Lean’s total function assigns a value even at the pole for formal convenience, which is not a finite analytic value of the meromorphic function there.</p>\n<!--P:riemann-zeta--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A convergent series first defines the function in one region. Analytic continuation extends the same function beyond that region, while the pole remains a genuine singularity.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/NumberTheory/LSeries/RiemannZeta.lean\" target=\"_blank\" rel=\"noopener\">RiemannZeta.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/NumberTheory/LSeries/RiemannZeta.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Riemann zeta function",
+      "zeta function"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/NumberTheory/LSeries/RiemannZeta.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/NumberTheory/LSeries/RiemannZeta.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "811ef56cccde601429456722b12e835a0d36a07eaca6342e953ac7b7769195fb",
+        "lines_or_sections": "12–43, 114–129, 183–207, 224–226",
+        "supports": "Definition through Hurwitz zeta, analyticity away from1, series half-plane and residue-one theorem."
+      }
+    ],
+    "findings": [
+      "Retained convergence and meromorphic scope; explicitly distinguished totalized Lean value from an analytic value at the pole."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

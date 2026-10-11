@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-10-11T19:46:55.902Z",
+  "request_methods": [
+    "GET"
+  ],
+  "api_mocks": false,
+  "route_test_automatically_enumerates_math_2_0": true,
+  "nonstory_routes": 40,
+  "story_routes": 8,
+  "probes": [
+    {
+      "path": "/math-2-0",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "etag": null,
+      "cache_control": "public, max-age=300",
+      "bytes": 216958,
+      "sha256": "6fc2a9e88568d6767fa66ce831f1020ac64069d3851f3ead5f01ed35cd4f3194",
+      "loader_count": 1
+    },
+    {
+      "path": "/glossary-tooltips.js",
+      "status": 200,
+      "content_type": "application/javascript; charset=utf-8",
+      "etag": "W/\"69b17-826a7591\"",
+      "cache_control": "public, max-age=0, must-revalidate",
+      "bytes": 432919,
+      "sha256": "59a7b3d5d754ed3d4143bcacbcfe71cee0058843c0216e816869f67a116c3f5a",
+      "loader_count": 0
+    },
+    {
+      "path": "/glossary",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "etag": null,
+      "cache_control": "public, max-age=300",
+      "bytes": 2020197,
+      "sha256": "ea06dd0ba8d0cb335ac38557e34ae2aa4f3df599243628440df98b9666d21099",
+      "loader_count": 1,
+      "glossary_count": 618
+    }
+  ]
+}

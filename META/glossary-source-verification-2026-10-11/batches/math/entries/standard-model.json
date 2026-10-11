@@ -1,0 +1,55 @@
+{
+  "id": "standard-model",
+  "entry": {
+    "id": "standard-model",
+    "title": "Standard Model / fermion generation",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Standard Model is a quantum gauge theory of strong, weak and electromagnetic interactions, with three fermion generations and a Higgs sector. Its gauge algebra is $\\mathfrak{su}(3)\\oplus\\mathfrak{su}(2)\\oplus\\mathfrak u(1)$.</p>\n<p class=\"entry-scope\">Gravity is not included. The minimal model has15 Weyl fermion components per generation; the right-handed neutrino used in Spin(10) constructions extends that content. PhysProof’s group and charge tables encode selected mathematical ingredients, not a full construction or experimental verification of the interacting Standard Model.</p>\n<!--P:standard-model--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A particle table tells us the symmetry assignments. Predicting scattering and other observations also requires interactions, parameters and a justified calculation.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/GUT/StandardModelGroup.lean</code>, <a href=\"https://math.ucr.edu/home/baez/guts.pdf\" target=\"_blank\" rel=\"noopener\">guts.pdf</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+      "sources": [
+        "https://math.ucr.edu/home/baez/guts.pdf"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Standard Model"
+    ],
+    "source_references": [
+      "PhysProof/Physics/GUT/StandardModelGroup.lean",
+      "https://math.ucr.edu/home/baez/guts.pdf"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "aa2547208f9303a0f146eb93e2e18e88d44fd4b4e2fc06777782c8c019a5678d",
+        "lines_or_sections": "386–465",
+        "supports": "One-generation field and charge tables including optional neutrino."
+      },
+      {
+        "path_or_url": "https://math.ucr.edu/home/baez/guts.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§1 scope and§2 Standard Model",
+        "supports": "Interactions/gravity scope and gauge/representation interpretation; no reliance on dated discovery status."
+      }
+    ],
+    "findings": [
+      "Retained basic physical definition while replacing vague project-context evidence with field definitions and primary exposition."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "iff-propext",
+  "entry": {
+    "id": "iff-propext",
+    "title": "Iff / propext",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"24\" cy=\"28\" r=\"7\" stroke=\"var(--heading)\"></circle><circle cx=\"56\" cy=\"28\" r=\"7\" stroke=\"var(--heading)\"></circle><path d=\"M31 24 h18 M49 24 l-4 -3 M49 24 l-4 3\" stroke=\"var(--accent2)\"></path><path d=\"M49 32 h-18 M31 32 l4 -3 M31 32 l4 3\" stroke=\"var(--accent2)\"></path><path d=\"M40 48 v6\" stroke=\"var(--rule)\"></path><circle cx=\"24\" cy=\"62\" r=\"5\" stroke=\"var(--ok)\"></circle><circle cx=\"56\" cy=\"62\" r=\"5\" stroke=\"var(--ok)\"></circle><path d=\"M29 62 h22\" stroke=\"var(--ok)\"></path></svg>\n<p class=\"entry-definition\">Iff P Q packages an implication in each direction. Propositional extensionality, propext, turns P ↔ Q into equality P = Q, allowing substitution in arbitrary proposition-valued contexts.</p>\n<p>Lean declares propext as an axiom. It is intuitionistically valid and is distinct from Classical.choice; it is not itself the law of excluded middle.</p>\n<p>Two descriptions with equivalent truth conditions can be substituted as propositions, while a proof of one implication alone is insufficient.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Core.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Core.lean"
+      ],
+      "scope": "Removed the false classification of propext as inherently classical."
+    },
+    "match_terms": [
+      "propext",
+      "propositional extensionality",
+      "Iff"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Removed the false classification of propext as inherently classical."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Core.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "f0a289aa3d900902d5ffb534f7793ba91ea5b4eb10e38fa2711fa45dc0183458",
+        "lines_or_sections": "Iff; lines 188–194; propext; lines 1578–1597",
+        "supports": "Iff carries both implications; propext is an axiom explicitly documented as intuitionistically valid."
+      }
+    ],
+    "findings": [
+      "The installed primary source explicitly calls propositional extensionality intuitionistically valid."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Removed the false classification of propext as inherently classical.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

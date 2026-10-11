@@ -1,0 +1,56 @@
+{
+  "id": "ground-state-vacuum",
+  "entry": {
+    "id": "ground-state-vacuum",
+    "title": "Energy eigenstate / ground state / vacuum",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>ground state</strong> is a normalized eigenstate attaining the bottom of a Hamiltonian’s spectrum, when such an eigenstate exists. In a positive-energy relativistic QFT, a <strong>vacuum</strong> is a distinguished invariant state, conventionally assigned zero energy.</p>\n<p class=\"entry-scope\">The spectral infimum need not be attained, and vacuum uniqueness is an additional condition. PhysProof’s WightmanTheory explicitly requires normalization, invariance, uniqueness up to scalar and a positive-energy spectral condition. The simpler isVacuumState predicate in HilbertSpaceQM only requires norm1 and HΩ=0; by itself it does not assert positivity or spectral minimality.</p>\n<!--P:ground-state-vacuum--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A lowest point in the energy spectrum is not automatically an available state. The QFT vacuum comes with invariance and spectral assumptions beyond merely naming a zero-energy vector.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/Quantum/HilbertSpaceQM.lean</code>, <code>PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "sources": [
+        "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "ground state",
+      "energy eigenstate"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "d2dee72c735f28fa250188d7cafc27cad120c6d34c4451d5338afd55a40b2822",
+        "lines_or_sections": "142–145",
+        "supports": "Small vacuum predicate supplies only norm and zero action."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c439412e0c53997fcec5f39dd0fa50863d81975c718e32146a91b6728e6d4056",
+        "lines_or_sections": "469–541, 627–643",
+        "supports": "Full vacuum normalization/invariance/uniqueness and positive-energy spectral condition."
+      }
+    ],
+    "findings": [
+      "Distinguished the simple zero-eigenvector predicate from a ground-state guarantee and full QFT vacuum axioms."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

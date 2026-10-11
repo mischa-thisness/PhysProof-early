@@ -1,0 +1,55 @@
+{
+  "id": "node-temperature",
+  "entry": {
+    "id": "node-temperature",
+    "title": "node temperature (T) — node metric",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Node temperature is the producer’s rate of recorded successful closures per session over its recent-session window, grouped by file.</p>\n<p class=\"entry-scope\">It uses done-status entries and success attempt records, not general edit intensity. The name is metaphorical: it is not thermodynamic temperature or a measure of scientific value.</p>\n\n<p>Source: <code>scripts/compute-universe-metrics.py</code></p>\n",
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "source": "scripts/compute-universe-metrics.py",
+      "sources": [
+        "scripts/compute-universe-metrics.py"
+      ],
+      "scope": "Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication."
+    },
+    "match_terms": [
+      "node temperature",
+      "proof temperature"
+    ],
+    "source_references": [
+      "scripts/compute-universe-metrics.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/compute-universe-metrics.py",
+        "sha256_if_local": "f744ff2e58b845920771c0180f8afa4ca357e5cc39ea2bc22f3cbd735772861a",
+        "revision_or_access_date": "Git revision 48ee95d0d934b59251b297033da35e2d4607a167",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-10",
+      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "source": "scripts/compute-universe-metrics.py",
+      "sources": [
+        "scripts/compute-universe-metrics.py"
+      ],
+      "scope": "Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication."
+    }
+  }
+}

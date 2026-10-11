@@ -1,0 +1,47 @@
+{
+  "id": "wightman-functions",
+  "entry": {
+    "id": "wightman-functions",
+    "title": "Wightman functions (vacuum expectation values)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Wightman n-point distributions are vacuum expectations of ordered field products. Formally Wₙ(x₁,…,xₙ)=⟨Ω,φ(x₁)…φ(xₙ)Ω⟩; the rigorous expression smears fields with test functions on a common invariant domain. PhysProof’s <code>smearedWightmanFunction</code> implements that ordered expectation. Reconstruction from a family of such distributions requires the full relevant axioms; a list of arbitrary correlations does not determine a valid QFT.</p>\n<details><summary>Intuition and limits</summary><p class=\"plain-text\">They record correlations between several field probes. The probes are smeared over spacetime; the analogy is about correlation, not classical ripples or a claim that every point value must be infinite.</p></details>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean"
+    },
+    "match_terms": [
+      "Wightman function",
+      "Wightman functions",
+      "vacuum expectation value",
+      "vacuum expectation values"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c439412e0c53997fcec5f39dd0fa50863d81975c718e32146a91b6728e6d4056",
+        "lines_or_sections": "1060–1099",
+        "supports": "Ordered smeared-field product expectation, not a pointwise function."
+      }
+    ],
+    "findings": [
+      "Replaced infinity-at-every-point and all-predictions assertions with distributional and reconstruction qualifications. Removed stale status counts."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "tainted-node",
+  "entry": {
+    "id": "tainted-node",
+    "title": "tainted node",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A tainted-node finding identifies a declaration or module whose reported result may depend on an admitted gap or a weakened specification, such as a placeholder True field.</p>\n<p class=\"entry-scope\">A True field imposes no meaningful constraint, so it can leave the intended property unmodeled. It does not logically make every theorem about the remaining structure vacuous; each downstream claim needs statement-level review.</p>\n\n<p>Source: <code>scripts/structure-field-audit.py</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/structure-field-audit.py",
+      "sources": [
+        "scripts/structure-field-audit.py"
+      ],
+      "scope": "A True-field scan flags potential statement weakness; co-location and heuristics do not prove every consumer vacuous."
+    },
+    "match_terms": [
+      "tainted node",
+      "tainted-done"
+    ],
+    "source_references": [
+      "scripts/structure-field-audit.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; A True-field scan flags potential statement weakness; co-location and heuristics do not prove every consumer vacuous."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/structure-field-audit.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "6a1b5e2a20af64084998e06a5a38418e149ab4fac241684e6e4017df1daa1267",
+        "lines_or_sections": "FIELD_TRUE_RE and downstream file-based scan",
+        "supports": "A True-field scan flags potential statement weakness; co-location and heuristics do not prove every consumer vacuous."
+      }
+    ],
+    "findings": [
+      "Confirmed: A True-field scan flags potential statement weakness; co-location and heuristics do not prove every consumer vacuous."
+    ],
+    "disposition": "source-verified",
+    "rationale": "A True-field scan flags potential statement weakness; co-location and heuristics do not prove every consumer vacuous.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

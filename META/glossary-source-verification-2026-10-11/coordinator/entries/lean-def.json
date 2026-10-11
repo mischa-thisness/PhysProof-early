@@ -1,0 +1,42 @@
+{
+  "id": "lean-def",
+  "entry": {
+    "id": "lean-def",
+    "title": "def (Lean definition)",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>def</code> introduces a named Lean definition with a value and a type. Its value can be data, a function or a proof of a proposition.</p>\n<p class=\"entry-scope\">Definitions participate in definitional equality, subject to transparency rules during elaboration. <code>noncomputable</code> affects executable code generation; it does not make a definition unavailable to the logic.</p>\n\n<p class=\"entry-references\"><a href=\"https://lean-lang.org/doc/reference/latest/Definitions/Definitions/\" target=\"_blank\" rel=\"noopener\">Lean Language Reference</a></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+      "source": "https://lean-lang.org/doc/reference/latest/Definitions/Definitions/",
+      "sources": [],
+      "scope": "Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication."
+    },
+    "match_terms": [
+      "Lean definition"
+    ],
+    "source_references": [
+      "https://lean-lang.org/doc/reference/latest/Definitions/Definitions/"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://lean-lang.org/doc/reference/latest/Definitions/Definitions/",
+        "revision_or_access_date": "2026-10-11",
+        "lines_or_sections": "Definitions, delta reduction and semireducibility",
+        "supports": "A definition names a typed term; kernel unfolding and elaborator transparency are distinct."
+      }
+    ],
+    "findings": "A definition names a typed term; kernel unfolding and elaborator transparency are distinct.",
+    "disposition": "source-reviewed"
+  }
+}

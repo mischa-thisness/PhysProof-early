@@ -1,0 +1,58 @@
+{
+  "id": "experimental-tension",
+  "entry": {
+    "id": "experimental-tension",
+    "title": "Experimental tension (disjoint intervals)",
+    "category": {
+      "id": "sec-data",
+      "title": "Data sources"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">An experimental tension is a discrepancy between results intended to estimate compatible quantities under stated models. PhysProof can prove that specified encoded intervals are disjoint.</p>\n<p class=\"entry-scope\">Disjoint one-sigma intervals do not imply that one measurement is wrong or that new physics is required. Assess significance, correlations, systematics and model dependence separately.</p>\n\n<p>Source: <code>PhysProof/Validation/Consistency.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Validation/Consistency.lean",
+      "sources": [
+        "PhysProof/Validation/Consistency.lean",
+        "https://physics.nist.gov/cuu/Uncertainty/coverage.html"
+      ],
+      "scope": "Disjointness proves no common encoded value, not experimental error or new physics."
+    },
+    "match_terms": [
+      "experimental tension",
+      "disjoint measurement intervals"
+    ],
+    "source_references": [
+      "PhysProof/Validation/Consistency.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Disjointness proves no common encoded value, not experimental error or new physics."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Validation/Consistency.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "cacf167a77000d8cfec962a85497bf8e1be752364293df1d30392475301ba3dd",
+        "lines_or_sections": "169–202",
+        "supports": "Disjointness proves no common encoded value, not experimental error or new physics."
+      },
+      {
+        "path_or_url": "https://physics.nist.gov/cuu/Uncertainty/coverage.html",
+        "revision_or_access_date": "2026-10-11",
+        "lines_or_sections": "Expanded uncertainty and coverage factor",
+        "supports": "Coverage depends on uncertainty model and coverage factor, so interval disjointness alone is not a fixed significance test."
+      }
+    ],
+    "findings": [
+      "Source comment overclaim not adopted: Consistency.lean 161–164 says at least one measurement is wrong or new physics; the actual theorem only proves interval disjointness. Disjointness proves no common encoded value, not experimental error or new physics."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Disjointness proves no common encoded value, not experimental error or new physics.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

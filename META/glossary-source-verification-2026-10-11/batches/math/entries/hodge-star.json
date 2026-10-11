@@ -1,0 +1,56 @@
+{
+  "id": "hodge-star",
+  "entry": {
+    "id": "hodge-star",
+    "title": "Hodge star operator",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The <strong>Hodge star</strong> uses an orientation and nondegenerate metric to send degree-$k$ exterior forms in dimension $n$ to degree $n-k$. For positive-definite metric its square on degree-$k$ forms is $(-1)^{k(n-k)}$; if the metric has $q$ negative directions, the exponent gains $q$.</p>\n<p class=\"entry-scope\">PhysProof’s inspected implementation uses a chosen orthonormal basis in a real inner-product space and ignores its volume argument. Its displayed square theorem is stated on exterior-basis elements. It does not implement arbitrary supplied orientations or a Lorentzian metric merely because those words occur in surrounding discussion.</p>\n<!--P:hodge-star--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The star replaces a basis set of directions by its complementary directions, with signs fixed by orientation and metric. Repeating the replacement can introduce a sign rather than always returning the original form.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://math.stanford.edu/~conrad/diffgeomPage/handouts/star.pdf\" target=\"_blank\" rel=\"noopener\">star.pdf</a>, <code>PhysProof/Geometry/Riemannian/HodgeStar.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://math.stanford.edu/~conrad/diffgeomPage/handouts/star.pdf",
+      "sources": [
+        "PhysProof/Geometry/Riemannian/HodgeStar.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Hodge star",
+      "Hodge dual"
+    ],
+    "source_references": [
+      "https://math.stanford.edu/~conrad/diffgeomPage/handouts/star.pdf",
+      "PhysProof/Geometry/Riemannian/HodgeStar.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://math.stanford.edu/~conrad/diffgeomPage/handouts/star.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Definition 1.2 and §2, especially formula (2) and square identity, pp.2–4",
+        "supports": "Orientation, nondegenerate quadratic form, complementary degree and signature-dependent square."
+      },
+      {
+        "path_or_url": "PhysProof/Geometry/Riemannian/HodgeStar.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "cc9b5ca3d2b165f7f8e1a6f3be3e304dcb6b6059fb87e25411cfd79acf82db9a",
+        "lines_or_sections": "286–310, 346–382",
+        "supports": "Current definition chooses stdOrthonormalBasis, ignores _vol, and square results have basis-element arguments."
+      }
+    ],
+    "findings": [
+      "Added the actual implementation’s ignored-volume and basis-element scope, keeping Euclidean and indefinite-metric formulas distinct."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

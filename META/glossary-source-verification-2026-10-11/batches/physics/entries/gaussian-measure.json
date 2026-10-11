@@ -1,0 +1,45 @@
+{
+  "id": "gaussian-measure",
+  "entry": {
+    "id": "gaussian-measure",
+    "title": "Gaussian measure / generating functional",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A Gaussian measure has Gaussian distributions under continuous linear observations. In finite dimensions it is characterized by a mean and positive-semidefinite covariance.</p>\n<p class=\"entry-scope\">For a Gaussian probability measure on an infinite-dimensional separable Hilbert space, covariance must satisfy appropriate trace-class conditions. Formal field covariances can instead require a distribution-space realization; an arbitrary positive operator is not enough.</p>\n\n<p>Source: <code>PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean"
+    },
+    "match_terms": [
+      "Gaussian measure",
+      "Gaussian measures"
+    ],
+    "source_references": [
+      "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "5dd0b51909c442996fd5b8b51651114a08035fb79ea85944d543b7a744fc34a7",
+        "lines_or_sections": "352–432; 543–584",
+        "supports": "Finite construction and abstract measure witness with Gaussian characteristic functional."
+      }
+    ],
+    "findings": [
+      "Retained trace-class/distribution-space distinction. Positive covariance fields plus a probability-measure witness do not construct a measure for every positive operator."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

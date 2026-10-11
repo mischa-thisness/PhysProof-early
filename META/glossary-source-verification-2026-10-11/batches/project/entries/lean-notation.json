@@ -1,0 +1,53 @@
+{
+  "id": "lean-notation",
+  "entry": {
+    "id": "lean-notation",
+    "title": "notation / macro / infixl",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Lean notation gives surface syntax for expressions; macros expand syntax before elaboration into kernel terms.</p>\n<p class=\"entry-scope\">A notation is understood through its expansion and elaboration. Changing notation can change the resulting term; the kernel checks that resulting term, not the prettiness or intended meaning of the syntax.</p>\n\n<p>Source: <code>AGENTS.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Notation.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Notation.lean"
+      ],
+      "scope": "Directly checked parser/macro construction; the original scope statement correctly ties meaning to expanded and elaborated terms."
+    },
+    "match_terms": [
+      "Lean notation",
+      "notation command",
+      "infixl",
+      "infixr"
+    ],
+    "source_references": [
+      "AGENTS.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Directly checked parser/macro construction; the original scope statement correctly ties meaning to expanded and elaborated terms."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Notation.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "a288facc33b6c22ff44f060ca9e7b0c846eaa7f3843743c773309e6b85268ebb",
+        "lines_or_sections": "135–161",
+        "supports": "Notation elaboration creates parser syntax and macro rules."
+      }
+    ],
+    "findings": [
+      "Confirmed: Directly checked parser/macro construction; the original scope statement correctly ties meaning to expanded and elaborated terms."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Directly checked parser/macro construction; the original scope statement correctly ties meaning to expanded and elaborated terms.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

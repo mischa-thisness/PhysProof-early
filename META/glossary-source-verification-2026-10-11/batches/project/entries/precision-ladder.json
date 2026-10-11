@@ -1,0 +1,58 @@
+{
+  "id": "precision-ladder",
+  "entry": {
+    "id": "precision-ladder",
+    "title": "Precision ladder",
+    "category": {
+      "id": "sec-data",
+      "title": "Data sources"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A precision ladder compares quoted relative uncertainties, typically σ/|v| on a logarithmic axis, for measurements where that ratio is meaningful.</p>\n<p class=\"entry-scope\">Zero central values, upper limits, asymmetric errors, correlated uncertainties and different confidence conventions need separate treatment. Relative uncertainty is not a uniform statistical significance or proof-strength score.</p>\n\n<p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "dashboard/src/html/validation-report.js",
+      "sources": [
+        "dashboard/src/html/validation-report.js",
+        "https://physics.nist.gov/cuu/Uncertainty/coverage.html"
+      ],
+      "scope": "Confirmed the actual filter and logarithmic ratio; retained cautions on incomparable uncertainty conventions."
+    },
+    "match_terms": [
+      "precision ladder",
+      "relative uncertainty"
+    ],
+    "source_references": [
+      "docs/DASHBOARD-GUIDE.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Confirmed the actual filter and logarithmic ratio; retained cautions on incomparable uncertainty conventions."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "dashboard/src/html/validation-report.js",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "5458c40887684b310f9705313cffb45559048e4bf3e8ad8189a64a4338b79fab",
+        "lines_or_sections": "26–30, 83–105",
+        "supports": "Finite positive uncertainty divided by nonzero absolute value; log10 placement."
+      },
+      {
+        "path_or_url": "https://physics.nist.gov/cuu/Uncertainty/coverage.html",
+        "revision_or_access_date": "2026-10-11",
+        "lines_or_sections": "Relative expanded uncertainty",
+        "supports": "Relative uncertainty uses absolute nonzero central value and depends on the quoted convention."
+      }
+    ],
+    "findings": [
+      "Confirmed: Confirmed the actual filter and logarithmic ratio; retained cautions on incomparable uncertainty conventions."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Confirmed the actual filter and logarithmic ratio; retained cautions on incomparable uncertainty conventions.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

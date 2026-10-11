@@ -1,0 +1,57 @@
+{
+  "id": "logarithm",
+  "entry": {
+    "id": "logarithm",
+    "title": "Logarithm (bits vs nats)",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">For positive real $x$ and base $b&gt;0$ with $b\\ne1$, the <strong>logarithm</strong> $\\log_b x$ is the exponent satisfying $b^{\\log_b x}=x$. Natural logarithms use base $e$; base-two logarithms measure information in bits rather than nats, with $\\log_2 x=\\ln x/\\ln2$.</p>\n<p class=\"entry-scope\">The product law requires its domain conditions. Mathlib extends Real.log to zero and negative arguments by a convention: log 0 = 0 and log x = log |x| for negative x. These totalized values do not make zero or negative numbers ordinary real exponential outputs.</p>\n<!--P:logarithm--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Logarithms turn multiplicative scales into additive ones. Changing the base changes the scale, not the underlying amount being compared.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean\" target=\"_blank\" rel=\"noopener\">Basic.lean</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/SpecialFunctions/Log/Base.lean\" target=\"_blank\" rel=\"noopener\">Base.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/SpecialFunctions/Log/Base.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "logarithm",
+      "logarithms",
+      "natural logarithm"
+    ],
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/SpecialFunctions/Log/Base.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "d6caebfcc45de74cf22aeff92815e30596697c39ddb2bd83927b06dccf14e216",
+        "lines_or_sections": "37–51, 129–138",
+        "supports": "Real logarithm and its totalization; nonzero hypotheses of log_mul."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/SpecialFunctions/Log/Base.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "585f502f8c45eaac27a8d18548104a6125b0738d2e9e6c7c0e4eaa62f2c4366a",
+        "lines_or_sections": "38–47",
+        "supports": "logb is the natural-log ratio."
+      }
+    ],
+    "findings": [
+      "Replaced the loosely cited thermodynamic aside with exact logarithm domain and Lean-totalization limits; Landauer terminology remains in its dedicated entry."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

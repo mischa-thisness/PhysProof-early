@@ -1,0 +1,56 @@
+{
+  "id": "mathlib-debt",
+  "entry": {
+    "id": "mathlib-debt",
+    "title": "Mathlib-debt",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect fill=\"none\" height=\"56\" rx=\"3\" width=\"48\" x=\"16\" y=\"12\"></rect><line stroke=\"var(--fg-dim)\" x1=\"24\" x2=\"56\" y1=\"24\" y2=\"24\"></line><line stroke=\"var(--fg-dim)\" x1=\"24\" x2=\"56\" y1=\"36\" y2=\"36\"></line><line stroke=\"var(--fg-dim)\" x1=\"24\" x2=\"56\" y1=\"48\" y2=\"48\"></line><circle cx=\"30\" cy=\"24\" fill=\"var(--warn)\" r=\"2.6\" stroke=\"none\"></circle><circle cx=\"30\" cy=\"36\" fill=\"var(--warn)\" r=\"2.6\" stroke=\"none\"></circle><circle cx=\"30\" cy=\"48\" fill=\"var(--warn)\" r=\"2.6\" stroke=\"none\"></circle></svg>\n<p class=\"entry-definition\">Mathlib-debt is the project’s historical label for a registry of missing mathematical constructions and their in-house retirement plans. Plans name target files, charter layers and rough work estimates.</p>\n<p>A registry entry records work to do; it does not prove the result or make every consumer depend on it. An admitted axiom appears in #print axioms only when that declaration’s measured dependency closure reaches it.</p>\n<p>The ledger is a labelled unpaid construction obligation, not a receipt showing it has been paid.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Axioms/MathLibDebt.lean",
+      "sources": [
+        "PhysProof/Axioms/MathLibDebt.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Util/CollectAxioms.lean"
+      ],
+      "scope": "Qualified the claim that every ledger entry appears under every axiom report."
+    },
+    "match_terms": [
+      "Mathlib-debt",
+      "Mathlib debt"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Qualified the claim that every ledger entry appears under every axiom report."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Axioms/MathLibDebt.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "db662a890d7d6ace4d73b351e49c93c3845e48ba6194d850b54013a345951db4",
+        "lines_or_sections": "In-House Build Queue banner and current items",
+        "supports": "Records in-house plans under historical names."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Util/CollectAxioms.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "64f340d42f18c51ee83527f03fa69cc26415dd71dcf7fe71031b7760be90007d",
+        "lines_or_sections": "collect",
+        "supports": "Only actually reached declared axioms appear in a declaration closure."
+      }
+    ],
+    "findings": [
+      "Separated the registry of names/plans from actual declared axioms and consumer dependencies."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Qualified the claim that every ledger entry appears under every axiom report.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

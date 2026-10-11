@@ -1,0 +1,45 @@
+{
+  "id": "prop-type-sort",
+  "entry": {
+    "id": "prop-type-sort",
+    "title": "Prop / Type / Sort (universes)",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Lean universes use <code>Sort u</code>; <code>Prop</code> is <code>Sort 0</code> and <code>Type u</code> is <code>Sort (u+1)</code>. A natural number has type Nat, and Nat itself lives in Type 0.</p>\n<p class=\"entry-scope\">Lean’s universes are not cumulative by default. Explicit lifting constructions can move values between suitable sorts; propositions also obey proof irrelevance and restricted elimination rules.</p>\n\n<p class=\"entry-references\"><a href=\"https://lean-lang.org/doc/reference/latest/The-Type-System/Universes/\" target=\"_blank\" rel=\"noopener\">Lean Language Reference</a></p>\n<p class=\"entry-references\"><a href=\"https://lean-lang.org/doc/reference/latest/The-Type-System/Universes/\" target=\"_blank\" rel=\"noopener\">Primary reference 1</a></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+      "source": "https://lean-lang.org/doc/reference/latest/The-Type-System/Universes/",
+      "sources": [],
+      "scope": "Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication."
+    },
+    "match_terms": [
+      "Prop universe",
+      "Type universe",
+      "Sort universe",
+      "universe hierarchy"
+    ],
+    "source_references": [
+      "https://lean-lang.org/doc/reference/latest/The-Type-System/Universes/"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://lean-lang.org/doc/reference/latest/The-Type-System/Universes/",
+        "revision_or_access_date": "2026-10-11",
+        "lines_or_sections": "Universe hierarchy and non-cumulativity",
+        "supports": "Prop is Sort 0 and Type u is Sort (u+1); ordinary Lean universes are not cumulative."
+      }
+    ],
+    "findings": "Prop is Sort 0 and Type u is Sort (u+1); ordinary Lean universes are not cumulative.",
+    "disposition": "source-reviewed"
+  }
+}

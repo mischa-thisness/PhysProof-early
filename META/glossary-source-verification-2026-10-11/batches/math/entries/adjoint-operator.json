@@ -1,0 +1,56 @@
+{
+  "id": "adjoint-operator",
+  "entry": {
+    "id": "adjoint-operator",
+    "title": "adjoint / dagger",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">For a densely defined linear operator $T:D(T)\\subseteq H\\to H$ on a complex Hilbert space, its <strong>adjoint</strong> $T^*$ is characterized by $\\langle y,Tx\\rangle=\\langle T^*y,x\\rangle$ for every $x\\in D(T)$. Its domain consists of precisely those $y$ for which such a representing vector exists; density makes that vector unique.</p>\n<p class=\"entry-scope\">The adjoint domain may differ from the original domain and need not be dense for an arbitrary densely defined operator. The project constructor <code>adjoint</code> requires closability so its result again satisfies the project type’s dense-domain requirement. An adjoint is not generally an inverse.</p>\n<!--P:adjoint-operator--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Move the operator across an inner-product pairing and ask which vectors still permit a representing partner. This characterizes both the adjoint’s action and its permitted inputs.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Analysis/UnboundedOperator/Adjoint.lean</code>, <a href=\"https://www.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe2.pdf\" target=\"_blank\" rel=\"noopener\">schroe2.pdf</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+      "sources": [
+        "https://www.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe2.pdf"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "adjoint operator",
+      "operator adjoint"
+    ],
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+      "https://www.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe2.pdf"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "509cc1f1c42ffaa55062d87a9e4a935ba4a788e849bff30f72999647b64213db",
+        "lines_or_sections": "178–216, 304–358",
+        "supports": "Adjoint-domain Riesz witness, closability requirement of the project adjoint constructor, and symmetric/self-adjoint definitions."
+      },
+      {
+        "path_or_url": "https://www.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe2.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§2.2, equations (2.18)–(2.20), pp. 67–68",
+        "supports": "Independent check of domain-sensitive adjoint and symmetric/self-adjoint distinctions."
+      }
+    ],
+    "findings": [
+      "Distinguished the mathematical adjoint from the project dense-domain constructor. Removed unverified axiom-status claims and made the domain caveat visible."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

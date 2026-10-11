@@ -1,0 +1,57 @@
+{
+  "id": "moreva-2014",
+  "entry": {
+    "id": "moreva-2014",
+    "title": "Moreva 2014 (time from entanglement)",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Moreva and colleagues’ 2014 optical experiment illustrates relational time using entangled photons: an internal observer uses clock-conditioned correlations, while a super-observer tests the stationary global state.</p>\n<p class=\"entry-scope\">The reported stationarity fidelity compares the reconstructed joint state with its initial entangled state, not a reduced state with a fully mixed state. PhysProof’s comments reverse the observer roles and give that different fidelity interpretation. Its 0.85±0.10 and 0.95±0.05 benchmarks are stored inputs; their attribution and uncertainty extraction were not established by the inspected paper text and figure descriptions.</p>\n<!--P:moreva-2014--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Two measurement arrangements ask different questions about the same preparation. Agreement in this optical setup does not decide between all theories of time.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Validation/PageWoottersTimeEmergenceTest.lean</code>, <a href=\"https://arxiv.org/html/1310.4691\" target=\"_blank\" rel=\"noopener\">1310.4691</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+      "sources": [
+        "https://arxiv.org/html/1310.4691"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Moreva 2014"
+    ],
+    "source_references": [
+      "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+      "https://arxiv.org/html/1310.4691"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "9cdee4da8f3893a518895bdf182060caa0c8a7b0fa8f73f01c732e2b3d417911",
+        "lines_or_sections": "212–255; 310–352; 409–425; 510–541",
+        "supports": "Measurement literals and interval proofs; comments reverse observer roles; the ideal ceiling is separately linked to a cosine-amplitude theorem, with its experimental identification left in prose."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/1310.4691",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Observer and super-observer modes; Figure 3 caption; summary and experimental setup",
+        "supports": "Internal clock-conditioned evolution and externally tested global stationarity; fidelity compares the reconstructed global state with the initial entangled state."
+      }
+    ],
+    "findings": [
+      "Found a concrete observer-role and fidelity-object mismatch between the local comments and the primary paper.",
+      "Retained numerical benchmarks only as project inputs requiring further provenance work, not newly source-verified experimental estimates.",
+      "Direct source review delegated to physics reviewer; batch owner inspected the full proposed definition, scope and analogy and independently matched all local source hashes. High-risk Moreva observer/fidelity, Haag–Kastler fields, modular-data scope, Hadamard growth, diagonal spectrum, Nelson premises and operator-closure statements cross-checked by batch owner across the delegated supplements."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

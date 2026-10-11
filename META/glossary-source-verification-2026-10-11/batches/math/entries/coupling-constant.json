@@ -1,0 +1,66 @@
+{
+  "id": "coupling-constant",
+  "entry": {
+    "id": "coupling-constant",
+    "title": "Coupling constant",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A coupling parameter sets interaction strength in a specified model and convention. A renormalized coupling depends on scale; its beta function describes this dependence. For pure $SU(N)$ Yang–Mills at weak coupling, $\\mu\\,dg/d\\mu=-\\beta_0g^3+\\cdots$ with $\\beta_0=11N/(48\\pi^2)$.</p>\n<p class=\"entry-scope\">Matter content and normalization change the coefficients. The project defines this coefficient and constructs a one-loop-shaped function tending to zero. Its RGFlow record does not impose a differential equation relating coupling and betaFunction. The sign with respect to log lattice spacing is opposite to the sign with respect to log energy scale.</p>\n<!--P:coupling-constant--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">An interaction can look different at different resolution scales. A running parameter does not by itself establish confinement or a positive mass gap.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean</code>, <code>PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean</code>, <a href=\"https://pdg.lbl.gov/2025/reviews/rpp2025-rev-qcd.pdf\" target=\"_blank\" rel=\"noopener\">rpp2025-rev-qcd.pdf</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "sources": [
+        "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+        "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-qcd.pdf"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "coupling constant",
+      "coupling constants",
+      "beta function"
+    ],
+    "source_references": [
+      "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-qcd.pdf"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "0ccab3ea1a533c61dc6800d669a5d1d19183d8b72607fb12b062d9306fe3a38e",
+        "lines_or_sections": "185–242",
+        "supports": "Coefficient and existential one-loop asymptotic-freedom statement."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "5a21888b8ce971eb0dfc98b53b0ae6c58afdb1bbe4b8587bcb96d93cb12d0af1",
+        "lines_or_sections": "175–215",
+        "supports": "No coupling/beta differential relation in RGFlow; explicit documented limitation."
+      },
+      {
+        "path_or_url": "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-qcd.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§9.1.1, equation9.3",
+        "supports": "Renormalization energy-scale convention and matter-dependent beta coefficients."
+      }
+    ],
+    "findings": [
+      "Corrected energy-scale versus lattice-spacing sign convention and made the local unconstrained pair explicit."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

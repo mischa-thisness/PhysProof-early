@@ -1,0 +1,83 @@
+{
+  "id": "barbero-immirzi",
+  "entry": {
+    "id": "barbero-immirzi",
+    "title": "Barbero-Immirzi parameter",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Barbero–Immirzi parameter γ is a dimensionless parameter in the real connection formulation used in loop quantum gravity. It affects the scale of geometric spectra; matching black-hole state counting to the Bekenstein–Hawking entropy can select a value within a specified counting prescription.</p>\n<p class=\"entry-scope\">This is not a uniquely measured universal constant fixed independently of those choices. PhysProof records several theoretical literature values as Measurement records with chosen numerical widths and window checks. Meissner’s counting value is approximately0.237533; its source is a calculation, not a laboratory determination with the stored±0.0001 error bar. The project’s Tetrahedron uses such a record as a calibration vertex, and its area formula assumes the supplied γℓP² factor.</p>\n<!--P:barbero-immirzi--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A model parameter can be calibrated by making two theoretical descriptions agree. The result depends on those descriptions and should not be mistaken for a new empirical measurement.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean</code>, <code>PhysProof/Foundations/Pregeometry/SpinNetwork.lean</code>, <code>PhysProof/Foundations/Pregeometry/Triangle.lean</code>, <a href=\"https://arxiv.org/abs/gr-qc/9612030\" target=\"_blank\" rel=\"noopener\">9612030</a>, <a href=\"https://arxiv.org/html/gr-qc/0407052\" target=\"_blank\" rel=\"noopener\">0407052</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
+      "sources": [
+        "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+        "PhysProof/Foundations/Pregeometry/Triangle.lean",
+        "https://arxiv.org/abs/gr-qc/9612030",
+        "https://arxiv.org/html/gr-qc/0407052"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Barbero-Immirzi parameter",
+      "Immirzi parameter"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
+      "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "PhysProof/Foundations/Pregeometry/Triangle.lean",
+      "https://arxiv.org/abs/gr-qc/9612030",
+      "https://arxiv.org/html/gr-qc/0407052"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "1d5d6c1ee65a88ff9803531bc5fa650c524788edac95078223d10e4d4e8b81e5",
+        "lines_or_sections": "209–278",
+        "supports": "Stored theoretical values, widths and interval windows."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "3f8a5ab1bec2648160281dbc2f0ed279778b8dc03266eb33e5a2865c4322e399",
+        "lines_or_sections": "182–198",
+        "supports": "Supplied parameter scales area formula."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Pregeometry/Triangle.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "ffc868347eedfa2023c9545e7f4d644018006b705d3415e80d99c754a4ae3300",
+        "lines_or_sections": "302–320",
+        "supports": "Calibration Measurement field."
+      },
+      {
+        "path_or_url": "https://arxiv.org/abs/gr-qc/9612030",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Abstract",
+        "supports": "Real connection parameter and geometric-spectrum scale."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/gr-qc/0407052",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Equations3,7–8 and black-hole entropy matching discussion",
+        "supports": "Model-dependent counting parameter0.23753295796592."
+      }
+    ],
+    "findings": [
+      "Removed unique physical-fix claim and distinguished theoretical numeric tolerance from experimental uncertainty."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

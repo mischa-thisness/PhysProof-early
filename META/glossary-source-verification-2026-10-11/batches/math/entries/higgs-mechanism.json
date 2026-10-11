@@ -1,0 +1,57 @@
+{
+  "id": "higgs-mechanism",
+  "entry": {
+    "id": "higgs-mechanism",
+    "title": "Higgs mechanism",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Higgs mechanism describes how gauge-field and scalar excitations around a suitable vacuum combine to produce masses for some gauge bosons while retaining a consistent gauge description.</p>\n<p class=\"entry-scope\">Unbroken gauge directions can remain massless. Gauge redundancy does not literally disappear. PhysProof constructs a Standard Model quotient-group equivalence with the stabilizer of a chosen SU(5) vacuum matrix, but its massive-boson count is dimension arithmetic, not a derived mass spectrum; the named Elitzur and FMS results are opaque placeholders.</p>\n<!--P:higgs-mechanism--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A chosen background changes how the coupled fluctuations behave. Counting broken directions helps organize those fluctuations, but the dynamics must still determine their masses.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/GUT/SymmetryBreaking.lean</code>, <a href=\"https://arxiv.org/html/1102.0468\" target=\"_blank\" rel=\"noopener\">1102.0468</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "sources": [
+        "https://arxiv.org/html/1102.0468"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Higgs mechanism"
+    ],
+    "source_references": [
+      "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "https://arxiv.org/html/1102.0468"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "cbf92996f243b5cd0d0118b75ff7afa413c8d0624e7fe8878d8debb28c5bc815",
+        "lines_or_sections": "621–650; 687–716",
+        "supports": "Actual stabilizer equivalence, arithmetic dimension count and opaque Elitzur/FMS statements."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/1102.0468",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Abstract; §§2.1–2.2; gauge-invariant Hamiltonian conclusion near end of§7",
+        "supports": "Gauge redundancy, vacuum expansion and gauge-invariant massive degrees of freedom in a specified classical Abelian model."
+      }
+    ],
+    "findings": [
+      "Preserved the gauge-redundancy qualification while adding exact local progress and limitations.",
+      "No general quantum Higgs-spectrum construction is inferred from a subgroup stabilizer or numerical generator count.",
+      "Direct source review delegated to physics reviewer; batch owner inspected the full proposed definition, scope and analogy and independently matched all local source hashes. High-risk Moreva observer/fidelity, Haag–Kastler fields, modular-data scope, Hadamard growth, diagonal spectrum, Nelson premises and operator-closure statements cross-checked by batch owner across the delegated supplements."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

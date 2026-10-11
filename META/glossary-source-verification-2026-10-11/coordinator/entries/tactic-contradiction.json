@@ -1,0 +1,55 @@
+{
+  "id": "tactic-contradiction",
+  "entry": {
+    "id": "tactic-contradiction",
+    "title": "by_contra / by_cases / exfalso",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>by_contra</code> proves a goal by contradiction; <code>by_cases</code> splits on a proposition and its negation; <code>exfalso</code> replaces a goal by <code>False</code>.</p>\n<p class=\"entry-scope\">Their logical requirements differ. <code>exfalso</code> is constructive, and a case split can use a constructive decidability instance. A contradiction proof must still justify every hypothesis and is not inherently a vacuous closure.</p>\n\n<p>Source: <code>scripts/detect-exfalso-vacuous.py</code></p>\n",
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "source": "scripts/detect-exfalso-vacuous.py",
+      "sources": [
+        "scripts/detect-exfalso-vacuous.py"
+      ],
+      "scope": "Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication."
+    },
+    "match_terms": [
+      "by_contra",
+      "by_cases"
+    ],
+    "source_references": [
+      "scripts/detect-exfalso-vacuous.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/detect-exfalso-vacuous.py",
+        "sha256_if_local": "d56c6651ad2af6e7552b6a46e1ffd3d5fdf8a27fa9eddd5640b20c62bf02c6b2",
+        "revision_or_access_date": "Git revision 48ee95d0d934b59251b297033da35e2d4607a167",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-10",
+      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "source": "scripts/detect-exfalso-vacuous.py",
+      "sources": [
+        "scripts/detect-exfalso-vacuous.py"
+      ],
+      "scope": "Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication."
+    }
+  }
+}

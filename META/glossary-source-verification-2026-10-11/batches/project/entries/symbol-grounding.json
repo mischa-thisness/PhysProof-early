@@ -1,0 +1,59 @@
+{
+  "id": "symbol-grounding",
+  "entry": {
+    "id": "symbol-grounding",
+    "title": "Symbol-grounding problem",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The symbol-grounding problem asks how symbols acquire meaning beyond their formal relations to other symbols. It distinguishes syntactic manipulation from an interpretation connected to use or the world.</p>\n<p class=\"entry-scope\">A program encoded in its own alphabet or a proved detector does not thereby interpret or understand itself. Core AWARENESS A1 is a computational closure predicate, not a solution to grounding.</p>\n\n<p>Source: <code>PhysProof/Foundations/Awareness/Core.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://eprints.soton.ac.uk/250382/",
+      "sources": [
+        "https://eprints.soton.ac.uk/250382/",
+        "PhysProof/Foundations/Awareness/Core.lean"
+      ],
+      "scope": "Checked the foundational definition and the exact A1 predicate; no understanding is inferred from encoding or self-reference."
+    },
+    "match_terms": [
+      "symbol grounding",
+      "symbol-grounding problem",
+      "symbol grounding problem"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/Awareness/Core.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Checked the foundational definition and the exact A1 predicate; no understanding is inferred from encoding or self-reference."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://eprints.soton.ac.uk/250382/",
+        "revision_or_access_date": "2026-10-11",
+        "lines_or_sections": "Harnad 1990, abstract (indexed author-repository record)",
+        "supports": "Distinguishes intrinsic semantic interpretation from syntactic relations or interpretation supplied by users."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Awareness/Core.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e28e86fa7d2e55be61b336c7f2ab4dcc6eff223354b5280ece90904bf6be06fa",
+        "lines_or_sections": "173–175",
+        "supports": "A1 only asserts the existence of code reproducing the alphabetizer operation."
+      }
+    ],
+    "findings": [
+      "Confirmed: Checked the foundational definition and the exact A1 predicate; no understanding is inferred from encoding or self-reference."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Checked the foundational definition and the exact A1 predicate; no understanding is inferred from encoding or self-reference.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

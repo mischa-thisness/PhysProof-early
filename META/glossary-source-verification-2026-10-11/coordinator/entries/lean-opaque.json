@@ -1,0 +1,43 @@
+{
+  "id": "lean-opaque",
+  "entry": {
+    "id": "lean-opaque",
+    "title": "opaque (sealed constant)",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>opaque</code> declares a constant whose implementation does not unfold by the kernel’s definitional reduction. It is distinct from an admitted axiom.</p>\n<p class=\"entry-scope\">Opacity does not establish that a proposition is substantive, satisfiable or scientifically meaningful. An opaque proposition plus an axiom asserting it remains an assumption; hiding the name’s implementation supplies no proof.</p>\n\n<p class=\"entry-references\"><a href=\"https://lean-lang.org/doc/reference/latest/Definitions/Definitions/\" target=\"_blank\" rel=\"noopener\">Lean Language Reference</a></p>\n<p class=\"entry-references\"><a href=\"https://lean-lang.org/doc/reference/latest/Definitions/Definitions/\" target=\"_blank\" rel=\"noopener\">Primary reference 1</a></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+      "source": "https://lean-lang.org/doc/reference/latest/Definitions/Definitions/",
+      "sources": [],
+      "scope": "Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication."
+    },
+    "match_terms": [
+      "opaque constant",
+      "opaque Prop"
+    ],
+    "source_references": [
+      "https://lean-lang.org/doc/reference/latest/Definitions/Definitions/"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://lean-lang.org/doc/reference/latest/Definitions/Definitions/",
+        "revision_or_access_date": "2026-10-11",
+        "lines_or_sections": "Opaque constants",
+        "supports": "No kernel delta reduction of opaque bodies. The declaration must inhabit its type and is distinct from an axiom."
+      }
+    ],
+    "findings": "No kernel delta reduction of opaque bodies. The declaration must inhabit its type and is distinct from an axiom.",
+    "disposition": "source-reviewed"
+  }
+}

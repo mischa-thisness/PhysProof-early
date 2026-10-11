@@ -1,0 +1,47 @@
+{
+  "id": "noether-theorem",
+  "entry": {
+    "id": "noether-theorem",
+    "title": "Noether's theorem",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><strong>Noether’s theorem</strong> relates suitable continuous symmetries of an action to conserved quantities along solutions of its equations of motion. In mechanics, exact infinitesimal configuration symmetry yields a charge formed from conjugate momentum and the symmetry generator.</p>\n<p class=\"entry-scope\">PhysProof’s noether_conservation is an autonomous one-dimensional theorem with C² regularity and an explicit infinitesimal-invariance hypothesis. Its NoetherCharge omits the boundary-term contribution, despite ActionSymmetry carrying a gauge_term field. Thus this theorem should not be advertised as the full quasi-symmetry or general field-current theorem.</p>\n<!--P:noether-theorem--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A symmetry gives a direction in which the action’s first-order change vanishes. Along the equations of motion, that cancellation becomes a zero time derivative of the associated charge.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/Classical/Noether.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Classical/Noether.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Noether's theorem",
+      "Noether’s theorem",
+      "Noether theorem"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Physics/Classical/Noether.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Classical/Noether.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "11f71133c51a06f295e759efe0a319ea5565d207a46ea8bc74f23370f0b3024f",
+        "lines_or_sections": "167–193, 208–233",
+        "supports": "Invariance field, omitted boundary term, and scalar autonomous conservation theorem."
+      }
+    ],
+    "findings": [
+      "Corrected general-current and boundary-term overclaims; replaced source-token counts with inspected hypotheses."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

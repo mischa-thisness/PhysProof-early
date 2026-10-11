@@ -1,0 +1,52 @@
+{
+  "id": "mutation-testing",
+  "entry": {
+    "id": "mutation-testing",
+    "title": "mutation testing",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Mutation testing deliberately changes an input, program or claim and checks whether the intended validation detects that change. Negative controls also check that valid cases remain accepted.</p>\n<p class=\"entry-scope\">Rejecting the planted mutants establishes discrimination on those examples. It does not prove a validator complete for every possible wrong measurement or a detector sound for all inputs.</p>\n\n<p>Source: <code>PhysProof/Validation/MutationTest.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Validation/MutationTest.lean",
+      "sources": [
+        "PhysProof/Validation/MutationTest.lean"
+      ],
+      "scope": "Concrete mutants and admitted weaknesses support bounded discrimination; the glossary is more precise than overbroad legacy metadata."
+    },
+    "match_terms": [
+      "mutation testing",
+      "mutant rejection",
+      "mutation test"
+    ],
+    "source_references": [
+      "PhysProof/Validation/MutationTest.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Concrete mutants and admitted weaknesses support bounded discrimination; the glossary is more precise than overbroad legacy metadata."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Validation/MutationTest.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "861f82680201280ec5781342ebcf33ab9acf0b8969321993bfb4cdca8b056eab",
+        "lines_or_sections": "z_mass_mutant_rejected, alpha_mutant_rejected, proton_unit_mutant_rejected, negative_electron_rejected, alpha_s_5sigma_still_passes",
+        "supports": "Concrete mutants and admitted weaknesses support bounded discrimination; the glossary is more precise than overbroad legacy metadata."
+      }
+    ],
+    "findings": [
+      "Confirmed: Concrete mutants and admitted weaknesses support bounded discrimination; the glossary is more precise than overbroad legacy metadata."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Concrete mutants and admitted weaknesses support bounded discrimination; the glossary is more precise than overbroad legacy metadata.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

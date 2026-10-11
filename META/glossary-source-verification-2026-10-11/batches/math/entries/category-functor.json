@@ -1,0 +1,66 @@
+{
+  "id": "category-functor",
+  "entry": {
+    "id": "category-functor",
+    "title": "Category / functor",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>category</strong> has objects, morphisms between them, identity morphisms and associative composition. A <strong>functor</strong> maps objects and morphisms between categories while preserving identities and composition.</p>\n<p class=\"entry-scope\">A presheaf on a space is a contravariant functor on its open sets: sections restrict from larger opens to smaller ones. A sheaf additionally satisfies unique gluing of compatible local sections; being a functor alone does not supply that condition.</p>\n<!--P:category-functor--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A functor translates objects and arrows while keeping the rules for following arrows intact. A sheaf adds a separate local-to-global consistency rule.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/CategoryTheory/Category/Basic.lean\" target=\"_blank\" rel=\"noopener\">Basic.lean</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/CategoryTheory/Functor/Basic.lean\" target=\"_blank\" rel=\"noopener\">Basic.lean</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Sheaves/Sheaf.lean\" target=\"_blank\" rel=\"noopener\">Sheaf.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/CategoryTheory/Category/Basic.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/CategoryTheory/Functor/Basic.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Sheaves/Sheaf.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "category theory",
+      "functor",
+      "functors"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/CategoryTheory/Category/Basic.lean",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/CategoryTheory/Functor/Basic.lean",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Sheaves/Sheaf.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/CategoryTheory/Category/Basic.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "19e168fe9ea4ed2a2a59667046f0a367a87eec3c7120d0bc8d0114c790a33ad7",
+        "lines_or_sections": "123–135, 226–241",
+        "supports": "Object/morphism, identity/composition and laws."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/CategoryTheory/Functor/Basic.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "4f83e2808a72834b420fca31a8d15a08921bdc4feb1736fa90f58944771e27c1",
+        "lines_or_sections": "34–53",
+        "supports": "Functor fields and preservation laws."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Sheaves/Sheaf.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "06fdd0dda03ebb674c22a81e0a9916b991062ce7ebc2d35079318d1f106d6d39",
+        "lines_or_sections": "46–86",
+        "supports": "Unique gluing and equivalent sheaf formulations."
+      }
+    ],
+    "findings": [
+      "Added the direction of restriction and distinguished a sheaf from an arbitrary functor."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

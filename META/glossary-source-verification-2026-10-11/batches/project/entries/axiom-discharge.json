@@ -1,0 +1,52 @@
+{
+  "id": "axiom-discharge",
+  "entry": {
+    "id": "axiom-discharge",
+    "title": "axiom-discharge",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">An axiom-discharge finding identifies a theorem closed directly by invoking an admitted project axiom. The theorem is valid relative to that assumption, but the assumption has not been proved by its invocation.</p>\n<p class=\"entry-scope\">If the invoked axiom simply is the intended conclusion, relabeling its use as a completed derivation hides the open work. Typed companions and the axiom ledger should preserve the intended unproved claim.</p>\n\n<p>Source: <code>scripts/detect-axiom-discharge.py</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/detect-axiom-discharge.py",
+      "sources": [
+        "scripts/detect-axiom-discharge.py"
+      ],
+      "scope": "Definition and warning accurately distinguish conditional validity from proving an admitted assumption."
+    },
+    "match_terms": [
+      "axiom discharge",
+      "axiom-discharge",
+      "axiom-discharged"
+    ],
+    "source_references": [
+      "scripts/detect-axiom-discharge.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Definition and warning accurately distinguish conditional validity from proving an admitted assumption."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/detect-axiom-discharge.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c08ee28cbaa837a7a68513221e0449c5c11debdd1141176b2ff034c6a320bc6a",
+        "lines_or_sections": "classify_discharge; lines 168–232",
+        "supports": "Recognizes direct invocation, projections, selected eta wrappers and first-tactic application of an axiom."
+      }
+    ],
+    "findings": [
+      "Confirmed: Definition and warning accurately distinguish conditional validity from proving an admitted assumption."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Definition and warning accurately distinguish conditional validity from proving an admitted assumption.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

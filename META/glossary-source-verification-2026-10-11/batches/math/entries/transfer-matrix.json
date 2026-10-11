@@ -1,0 +1,56 @@
+{
+  "id": "transfer-matrix",
+  "entry": {
+    "id": "transfer-matrix",
+    "title": "transfer matrix",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A transfer operator advances a lattice system by one Euclidean time step. When $T=e^{-aH}$ with suitable positive spectral data, the gap between energies corresponding to eigenvalues $\\lambda_0&gt;\\lambda_1&gt;0$ is $a^{-1}\\log(\\lambda_0/\\lambda_1)$.</p>\n<p class=\"entry-scope\">PhysProof’s SpatialLatticeHilbert here is an unrestricted function type, without the claimed L² quotient and completion. Its integral kernel accepts arbitrary measure and temporal action; operator boundedness, integrability and positivity are separate obligations. The exported two-dimensional formulas define selected exponential functions and verify their log-ratio algebra; they do not construct the two largest eigenvalues of the general four-dimensional Wilson operator.</p>\n<!--P:transfer-matrix--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Imagine advancing a stack of lattice slices one slice at a time. Reading physical decay rates from that advance requires a genuine operator and its spectrum, not just numbers shaped like exponentials.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/QFT/Constructive/TransferMatrix.lean</code>, <code>PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "sources": [
+        "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "transfer matrix",
+      "transfer matrices"
+    ],
+    "source_references": [
+      "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "4355a5c2a047b894e2f862e47a4566d5af9868b089765e0c1c84cb3c571296cd",
+        "lines_or_sections": "136–193;354–374;1153–1228",
+        "supports": "Function carrier, arbitrary integral kernel, conditional factorization and selected 2D formulas."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "cd2fdd2f65764a3b25e1e14023400b87f62a282d03ec0ca90b057b688c79775d",
+        "lines_or_sections": "487–503",
+        "supports": "Log-ratio lattice-gap definition."
+      }
+    ],
+    "findings": [
+      "Made absent L² structure and operator identification visible; avoided promoting named 2D eigenvalue functions to a full spectrum theorem."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

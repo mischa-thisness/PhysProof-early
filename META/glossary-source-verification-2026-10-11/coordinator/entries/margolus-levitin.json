@@ -1,0 +1,65 @@
+{
+  "id": "margolus-levitin",
+  "entry": {
+    "id": "margolus-levitin",
+    "title": "Margolus-Levitin / Lloyd bound",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Margolus–Levitin bound gives τ≥πℏ/(2(E−E0)) for orthogonalization under a time-independent Hamiltonian bounded below, with E the initial mean energy.</p>\n<p class=\"entry-scope\">The energy is measured above the ground state. Translating orthogonalizations into useful computer operations adds modeling assumptions; the bound alone is not an implementation-independent throughput measurement.</p>\n\n<p>Source: <code>PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean</code></p>\n<p class=\"entry-references\"><a href=\"https://arxiv.org/abs/2301.10063\" target=\"_blank\" rel=\"noopener\">Primary reference 1</a></p>\n",
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "source": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
+      "sources": [
+        "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
+        "https://arxiv.org/abs/2301.10063"
+      ],
+      "scope": "Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed."
+    },
+    "match_terms": [
+      "Margolus-Levitin",
+      "Margolus-Levitin bound",
+      "Lloyd bound"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
+      "https://arxiv.org/abs/2301.10063"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
+        "sha256_if_local": "29d8102d0bc5cd794647b5df94e393bc11b077cd2b470fbbb10ee7d67b2b5e40",
+        "revision_or_access_date": "Git revision 48ee95d0d934b59251b297033da35e2d4607a167",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      },
+      {
+        "path_or_url": "https://arxiv.org/abs/2301.10063",
+        "revision_or_access_date": "2026-10-10",
+        "lines_or_sections": "Earlier recorded review",
+        "supports": "Inherited citation, not fetched again during the identity comparison."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-10",
+      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "source": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
+      "sources": [
+        "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
+        "https://arxiv.org/abs/2301.10063"
+      ],
+      "scope": "Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed."
+    }
+  }
+}

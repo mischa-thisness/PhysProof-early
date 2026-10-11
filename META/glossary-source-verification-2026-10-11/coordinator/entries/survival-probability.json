@@ -1,0 +1,62 @@
+{
+  "id": "survival-probability",
+  "entry": {
+    "id": "survival-probability",
+    "title": "Quantum survival probability",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [
+      "quantum survival probability",
+      "survival probability",
+      "survival curve",
+      "survival curves",
+      "orthogonalization time",
+      "state orthogonalization"
+    ],
+    "html": "<p class=\"entry-definition\">For a normalized pure initial state $|\\psi\\rangle$ evolving unitarily as $U(t)|\\psi\\rangle$, the survival probability is $P(t)=|\\langle\\psi|U(t)|\\psi\\rangle|^2$: the probability that a test of the initial-state projector succeeds at time $t$. Orthogonalization occurs when this overlap vanishes.</p>\n<p class=\"entry-scope\">For its bounded, self-adjoint, time-independent Hamiltonian model, PhysProof proves $P(t)\\ge\\cos^2(\\Delta E\\,t)$ when $t\\ge0$ and $\\Delta E\\,t\\le\\pi/2$, using $\\hbar=1$. With physical units the angle is $\\Delta E\\,t/\\hbar$. This unitary survival bound is not a decoherence time, a device lifetime, or a noise threshold; open or driven systems need additional assumptions and a suitable theorem.</p>\n<!--P:survival-probability--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The initial state supplies a reference direction. Survival probability measures the squared overlap with that reference after evolution; it need not decrease monotonically. A speed limit restricts how quickly the state can first become orthogonal to the reference.</p></div></details><!--/P-->\n<p>Source: <code>PhysProof/Physics/Quantum/HilbertSpaceQM.lean</code>.</p>\n",
+    "match_terms": [
+      "quantum survival probability",
+      "survival probability",
+      "survival curve",
+      "survival curves",
+      "orthogonalization time",
+      "state orthogonalization"
+    ],
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "b549aedc1b7bbcc47613772c88e6f743178a30b4",
+      "source": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "sources": [],
+      "scope": "Definition, assumptions and project scope compared directly with the cited local definitions and theorem statements, which match revision b549aedc1b7b. Source inspection only; no fresh kernel replay or independent experimental validation is claimed."
+    },
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, visible limitations and intuition reviewed together against the materials guide and cited sources."
+    },
+    "source_references": [
+      "PhysProof/Physics/Quantum/HilbertSpaceQM.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+        "sha256_if_local": "d2dee72c735f28fa250188d7cafc27cad120c6d34c4451d5338afd55a40b2822",
+        "revision_or_access_date": "Git revision b549aedc1b7bbcc47613772c88e6f743178a30b4",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-10",
+      "source_revision": "b549aedc1b7bbcc47613772c88e6f743178a30b4",
+      "source": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "sources": [],
+      "scope": "Definition, assumptions and project scope compared directly with the cited local definitions and theorem statements, which match revision b549aedc1b7b. Source inspection only; no fresh kernel replay or independent experimental validation is claimed."
+    }
+  }
+}

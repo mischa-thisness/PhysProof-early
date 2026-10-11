@@ -1,0 +1,53 @@
+{
+  "id": "universe-metrics",
+  "entry": {
+    "id": "universe-metrics",
+    "title": "universe metrics",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Universe metrics are the dashboard’s measured source and graph statistics together with an explicitly assumed energy scenario: connectivity, entropy-derived effective modes, dependent counts, source compression and assumed power times duration.</p>\n<p class=\"entry-scope\">These quantities are not measurements of physical quantum coherence, standard Kolmogorov complexity or metered electricity. The former Landauer-per-proof interpretation was withdrawn; source and producer fingerprints identify each snapshot.</p>\n\n<p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+      "source": "docs/DASHBOARD-GUIDE.md",
+      "sources": [
+        "scripts/compute-universe-metrics.py"
+      ],
+      "scope": "Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication."
+    },
+    "match_terms": [
+      "universe metrics"
+    ],
+    "source_references": [
+      "docs/DASHBOARD-GUIDE.md",
+      "scripts/compute-universe-metrics.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/DASHBOARD-GUIDE.md",
+        "revision_or_access_date": "Git revision 6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+        "lines_or_sections": "Structure and resources; producer source reviewed in the earlier audit",
+        "supports": "Manual wording still matches the source/graph statistics and assumed energy scenario. No physical-coherence, Kolmogorov-complexity or metered-electricity claim is introduced.",
+        "sha256_if_local": "8fbd4b0e5ebd761d182138e176b22bbb9d78327133faa5b1370c14c287c3e215"
+      },
+      {
+        "path_or_url": "scripts/compute-universe-metrics.py",
+        "revision_or_access_date": "Git revision 6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+        "lines_or_sections": "Structure and resources; producer source reviewed in the earlier audit",
+        "supports": "Manual wording still matches the source/graph statistics and assumed energy scenario. No physical-coherence, Kolmogorov-complexity or metered-electricity claim is introduced.",
+        "sha256_if_local": "f744ff2e58b845920771c0180f8afa4ca357e5cc39ea2bc22f3cbd735772861a"
+      }
+    ],
+    "findings": "Manual wording still matches the source/graph statistics and assumed energy scenario. No physical-coherence, Kolmogorov-complexity or metered-electricity claim is introduced.",
+    "disposition": "source-reviewed"
+  }
+}

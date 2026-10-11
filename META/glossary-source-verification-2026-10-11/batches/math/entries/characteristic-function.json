@@ -1,0 +1,56 @@
+{
+  "id": "characteristic-function",
+  "entry": {
+    "id": "characteristic-function",
+    "title": "Characteristic function (of a measure)",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The <strong>characteristic function</strong> of a probability measure on a real inner-product space is $\\varphi(\\xi)=\\int e^{i\\langle x,\\xi\\rangle}\\,d\\mu(x)$. For a Gaussian with mean $m$ and covariance $C$, it has the form $\\exp(i\\langle\\xi,m\\rangle-\\langle\\xi,C\\xi\\rangle/2)$.</p>\n<p class=\"entry-scope\">PhysProof’s GaussianCharFunctionHolds records this identity. Its inspected unconditional existence theorem is finite-dimensional and assumes a symmetric positive-semidefinite covariance. This does not establish an arbitrary infinite-dimensional free-field measure or an interacting path integral.</p>\n<!--P:characteristic-function--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Instead of a histogram, average a rotating unit complex number at each frequency. A Gaussian makes this average an exponential with mean-dependent phase and covariance-dependent decay.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.lean\" target=\"_blank\" rel=\"noopener\">Basic.lean</a>, <code>PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.lean",
+      "sources": [
+        "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "characteristic function",
+      "characteristic functions"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.lean",
+      "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "c25fa7bec393a7ff980b5ab783a71e777916e0de76334b21907e1c79a199546b",
+        "lines_or_sections": "123–136",
+        "supports": "charFun definition as an integral of a complex exponential."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "5dd0b51909c442996fd5b8b51651114a08035fb79ea85944d543b7a744fc34a7",
+        "lines_or_sections": "198–223, 432–453",
+        "supports": "Gaussian characteristic identity, Dirac example and finite-dimensional positive symmetric covariance existence theorem."
+      }
+    ],
+    "findings": [
+      "Restored general definition before Gaussian example; removed blanket free-field/path-integral identification and unverified file-wide axiom status."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

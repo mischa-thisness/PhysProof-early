@@ -1,0 +1,58 @@
+{
+  "id": "nontrivial-zero",
+  "entry": {
+    "id": "nontrivial-zero",
+    "title": "Nontrivial zeta zero",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>nontrivial zeta zero</strong> is a zero of the Riemann zeta function other than its negative-even-integer trivial zeros. PhysProof packages such a zero inside the critical strip as a complex value with proofs that $0&lt;\\operatorname{Re}(s)&lt;1$ and $\\zeta(s)=0$.</p>\n<p class=\"entry-scope\">The record is a value together with required proofs; its declaration does not construct a zero. The project relates universal critical-line placement of these records to Mathlib’s RiemannHypothesis and separately assumes that hypothesis in a named axiom.</p>\n<!--P:nontrivial-zero--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A record describing a zero is like a form that requires both coordinates and evidence of being a zero. Defining the form is not the same as filling it with a certified value.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Targets/RiemannHypothesis.lean</code>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/NumberTheory/LSeries/RiemannZeta.lean\" target=\"_blank\" rel=\"noopener\">RiemannZeta.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Targets/RiemannHypothesis.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/NumberTheory/LSeries/RiemannZeta.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "nontrivial zeta zero",
+      "nontrivial zeta zeros",
+      "nontrivial zero",
+      "nontrivial zeros"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Targets/RiemannHypothesis.lean",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/NumberTheory/LSeries/RiemannZeta.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Targets/RiemannHypothesis.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "70b8004d512041e2aae61b7bd2fa352cd26bf078206dcd89afcee0e6a5be9a27",
+        "lines_or_sections": "219–227, 864–883, 944",
+        "supports": "Exact record fields, equivalence theorem and separate RH axiom."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/NumberTheory/LSeries/RiemannZeta.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "811ef56cccde601429456722b12e835a0d36a07eaca6342e953ac7b7769195fb",
+        "lines_or_sections": "166–172",
+        "supports": "Standard trivial-zero exclusion in formal RH."
+      }
+    ],
+    "findings": [
+      "Removed stale witness-census assertions and retained the distinction between specifying a carrier and constructing an inhabitant."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "matrix",
+  "entry": {
+    "id": "matrix",
+    "title": "matrix",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">An $m\\times n$ matrix is an array of scalars. Over a field, after choosing bases, it represents a linear map from an $n$-dimensional vector space to an $m$-dimensional one. Matrix multiplication represents composition in the corresponding order.</p>\n<p class=\"entry-scope\">Mathlib’s Matrix row column R uses arbitrary index types; the ordinary finite-matrix algebra requires finite indices for its sums. A square matrix need not be diagonalizable, and an infinite array does not automatically define an everywhere-defined bounded operator on a Hilbert space.</p>\n<!--P:matrix--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Each column records the image of one chosen input basis vector. Multiplying by coordinates combines those column vectors. This finite recipe does not settle convergence or domains for an infinite matrix.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/Defs.lean\" target=\"_blank\" rel=\"noopener\">Defs.lean</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Module/LinearMap/Defs.lean\" target=\"_blank\" rel=\"noopener\">Defs.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/Defs.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Module/LinearMap/Defs.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "matrix",
+      "matrices"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/Defs.lean",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Module/LinearMap/Defs.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/Defs.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "26df3c9532e04422c31a07f9a8bae0a4d0c7ff26cf1544354e4159b11a121b38",
+        "lines_or_sections": "38–90",
+        "supports": "Matrix indexing and distinction between matrix and pointwise function multiplication."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Module/LinearMap/Defs.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "8050eea9ff9cdf23a61364f1c88760c51b1b7f952c91d33192ad93e28d72b476",
+        "lines_or_sections": "72–100",
+        "supports": "Linear maps and their additive/scalar laws."
+      }
+    ],
+    "findings": [
+      "Added finiteness and domain limits; removed the suggestion that diagonalization is available for every square matrix."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

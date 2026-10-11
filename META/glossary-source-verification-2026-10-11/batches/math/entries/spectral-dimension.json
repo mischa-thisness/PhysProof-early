@@ -1,0 +1,57 @@
+{
+  "id": "spectral-dimension",
+  "entry": {
+    "id": "spectral-dimension",
+    "title": "spectral dimension (dimensional reduction)",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The spectral dimension measures diffusion scaling: for positive return probability P(σ), d_s(σ)=−2 d log P(σ)/d log σ. A power law P(σ) proportional to σ^(−d/2) gives d_s=d in its scaling regime.</p>\n<p class=\"entry-scope\">PhysProof’s spectralDimension uses a forward finite difference on an arbitrary real sequence and returns zero when P(t)=0. Its zero-time and constant-sequence identities are proved. The claimed 4-to-2 flow is an opaque placeholder; it is not a proved universal property of spacetime or an automatic consequence of the estimator.</p>\n<!--P:spectral-dimension--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Return frequency helps reveal how widely a walker can spread. Finite size, discretization and a chosen diffusion rule can affect the answer.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean</code>, <a href=\"https://arxiv.org/html/hep-th/0505113\" target=\"_blank\" rel=\"noopener\">0505113</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "sources": [
+        "https://arxiv.org/html/hep-th/0505113"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "spectral dimension",
+      "dimensional reduction"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "https://arxiv.org/html/hep-th/0505113"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "db7b7dabb729da8ab6cb8bf878db8733e32e854e5a27a845bf301ce4fc108a1d",
+        "lines_or_sections": "145–192",
+        "supports": "Finite-difference formula, explicit zero branch, simple identities and opaque dimensional-reduction claim."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/hep-th/0505113",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Diffusion return probability and equations 5–7",
+        "supports": "Logarithmic diffusion scaling, finite-size effects and simulated CDT context."
+      }
+    ],
+    "findings": [
+      "Replaced unconditional 4-to-2 analogy with scale-dependent estimator and exact local totalization.",
+      "Source review delegated to coordinator; local source hashes independently matched, proposed full entry inspected by batch owner. BD and CSG independently cross-checked against local declarations and original papers by both reviewers."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

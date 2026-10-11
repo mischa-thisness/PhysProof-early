@@ -1,0 +1,67 @@
+{
+  "id": "symmetric-antisymmetric",
+  "entry": {
+    "id": "symmetric-antisymmetric",
+    "title": "Symmetric vs antisymmetric (bosons/fermions)",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">In a complex tensor power, <strong>symmetric</strong> tensors are invariant under permutations of the factors, while <strong>antisymmetric</strong> tensors acquire the permutation’s sign. The corresponding completed sectors describe the usual bosonic and fermionic Fock constructions.</p>\n<p class=\"entry-scope\">Over the complex numbers, antisymmetry makes a tensor with two identical one-particle factors zero. This gives Pauli exclusion within that fermionic-state construction; choosing the correct particle statistics is an additional physical input. The project implements algebraic symmetric powers as quotients and fermionic powers through the exterior algebra before completion.</p>\n<!--P:symmetric-antisymmetric--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Swapping two labels leaves a symmetric tensor unchanged and negates an antisymmetric tensor. If two factors were identical, the swap would also leave the tensor unchanged, so antisymmetry forces it to vanish.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/TensorPower/Symmetric.lean\" target=\"_blank\" rel=\"noopener\">Symmetric.lean</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/ExteriorPower/Basic.lean\" target=\"_blank\" rel=\"noopener\">Basic.lean</a>, <code>PhysProof/Physics/QFT/FreeField/FockSpace.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/TensorPower/Symmetric.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/ExteriorPower/Basic.lean",
+        "PhysProof/Physics/QFT/FreeField/FockSpace.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "bosonic symmetry",
+      "fermionic antisymmetry",
+      "symmetric wavefunction",
+      "antisymmetric wavefunction"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/TensorPower/Symmetric.lean",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/ExteriorPower/Basic.lean",
+      "PhysProof/Physics/QFT/FreeField/FockSpace.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/TensorPower/Symmetric.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "af2b334e4bf7057be1d5010ab8d0f19e0672bae0eddb82979572c386e31bf5e6",
+        "lines_or_sections": "13–18, 43–55",
+        "supports": "Symmetric-power quotient identifies permuted tensor factors."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/ExteriorPower/Basic.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "505297b3c6685113f41d9b154bd08ab0b4e149c4d19c31d53a4b9a8a35e5024a",
+        "lines_or_sections": "13–29, 48–56",
+        "supports": "Exterior power and its canonical alternating multilinear map."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e1a6277284fd60d7af20fa22bfcc640305bd5ddb3a63303aa93e8a07ba9db227",
+        "lines_or_sections": "348–365, 1590–1625, 1627–1642, 2460–2493, 2510–2521, 5950–5961",
+        "supports": "Algebraic symmetric/exterior sectors, their Hilbert completions and the lp direct sums used as Fock-space carriers."
+      }
+    ],
+    "findings": [
+      "Made the quotient-versus-subspace presentation explicit and avoided treating the mathematical sign rule alone as a proof of physical spin-statistics."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "bootstrap",
+  "entry": {
+    "id": "bootstrap",
+    "title": "digital-physics bootstrap",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The digital-physics bootstrap is PhysProof’s proposed connection among formal computation, physical information limits and the computation that checks proofs. Its formal capstones contain specific finite-program and finite-spectrum statements rather than a general theorem identifying the universe with a computer.</p>\n<p class=\"entry-scope\">digital_physics_bootstrap uses an assumed finite-spectrum detector correctness equivalence to choose a detector, encoding and fuel for each finite spectrum. There is no formal object identifying that spectrum with a running proof checker. universe_is_typechecker combines a five-element reduction-tag enumeration, nonempty descriptive strings and finite detector correctness. The verified variant does not use its typechecker-soundness premise to connect the detector output to the typechecker verdict.</p>\n<!--P:bootstrap--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A proof checker can itself be studied as a computation. Connecting that computation to a measured physical system requires a specified implementation and correspondence; a diagram that loops back to the checker does not supply them.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Targets/DigitalPhysicsBootstrap.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "digital-physics bootstrap"
+    ],
+    "source_references": [
+      "PhysProof/Targets/DigitalPhysicsBootstrap.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "9edcd91e3337566d274dce87da9486cd0f7418e5545f28ab2dedefd68f7a8d67",
+        "lines_or_sections": "576–637;647–655;690–717;991–1044",
+        "supports": "Exact finite detector capstone, string correspondences and unused soundness premise."
+      }
+    ],
+    "findings": [
+      "Replaced general warning with concrete current capstone content and unresolved physical/checker correspondence."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

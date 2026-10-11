@@ -1,0 +1,63 @@
+{
+  "id": "evidence-flood",
+  "entry": {
+    "id": "evidence-flood",
+    "title": "evidence flood (atlas)",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect fill=\"currentColor\" height=\"12\" stroke=\"none\" width=\"12\" x=\"34\" y=\"34\"></rect><circle cx=\"40\" cy=\"40\" opacity=\"0.7\" r=\"20\" stroke=\"currentColor\"></circle><circle cx=\"40\" cy=\"40\" opacity=\"0.4\" r=\"30\" stroke=\"currentColor\"></circle><circle cx=\"40\" cy=\"40\" opacity=\"0.15\" r=\"38\" stroke=\"currentColor\"></circle><circle cx=\"60\" cy=\"24\" fill=\"currentColor\" opacity=\"0.8\" r=\"3\" stroke=\"none\"></circle><circle cx=\"18\" cy=\"54\" fill=\"currentColor\" opacity=\"0.6\" r=\"3\" stroke=\"none\"></circle><circle cx=\"66\" cy=\"60\" fill=\"currentColor\" opacity=\"0.4\" r=\"3\" stroke=\"none\"></circle></svg>\n<p class=\"entry-definition\">The evidence flood highlights recorded descendants of a selected measurement declaration in the Atlas. It uses the reverse reference graph and can animate that reach outward.</p>\n<p>A reached statement has a path through the published reference data. This does not prove that the measurement validates the statement, that it is central to the statement’s subject, or that each edge is a logical inference.</p>\n<p>Intuition: ripples reveal connections to inspect. The animation proves nothing; source review and theorem hypotheses determine what evidence actually supports a claim.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "dashboard/src/atlas/main.js",
+      "sources": [
+        "dashboard/src/atlas/main.js",
+        "dashboard/src/atlas/graph/traverse.js",
+        "dashboard/src/atlas/gl/points.js"
+      ],
+      "scope": "Kept the graph-reach interpretation and removed step-of-reasoning claim."
+    },
+    "match_terms": [
+      "evidence flood"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Kept the graph-reach interpretation and removed step-of-reasoning claim."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "dashboard/src/atlas/main.js",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "11893b011f3bbfd8c4b24630146baeb476f55efefc731fb6de4cfd4a7cf917a6",
+        "lines_or_sections": "621–653",
+        "supports": "Selecting a measurement highlights descendants and reports reach."
+      },
+      {
+        "path_or_url": "dashboard/src/atlas/graph/traverse.js",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "4163e374b9411faa52d7c54b35d43d0fae2697c86dbd6e578f24daf1ac9246f6",
+        "lines_or_sections": "14–53",
+        "supports": "Reverse graph traversal."
+      },
+      {
+        "path_or_url": "dashboard/src/atlas/gl/points.js",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a20429e563ec66cc182749aff96c2915e7b0b99422ac351652ffef533fe7d911",
+        "lines_or_sections": "58, 233–237",
+        "supports": "Outward pulse direction and color."
+      }
+    ],
+    "findings": [
+      "Confirmed: Kept the graph-reach interpretation and removed step-of-reasoning claim."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Kept the graph-reach interpretation and removed step-of-reasoning claim.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

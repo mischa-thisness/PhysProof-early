@@ -1,0 +1,50 @@
+{
+  "id": "implicit-arguments",
+  "entry": {
+    "id": "implicit-arguments",
+    "title": "implicit / instance / explicit arguments",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Lean binder syntax controls argument-passing: <code>()</code> explicit, <code>{}</code> implicit (solved by <a href=\"#elaboration\">elaboration</a>/unification), <code>[]</code> instance (resolved by <a href=\"#lean-class\">typeclass</a> search), and <code>⦃⦄</code> strict-implicit (deferred until a subsequent explicit argument appears). Implicit and instance binders are filled by the elaborator rather than the caller, which also drives <a href=\"#coercion\">coercion</a> insertion; misconfigured instances are the source of the <a href=\"#instance-diamond\">instance diamond</a> hazard.</p>\n<!--P:implicit-arguments--><details><summary>Intuition and limits</summary><div class=\"plain\"><div aria-hidden=\"true\" class=\"plain-svg\"><svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\">\n<path d=\"M16 22 q-4 4 0 8\" stroke=\"var(--heading)\"></path>\n<path d=\"M28 22 q4 4 0 8\" stroke=\"var(--heading)\"></path>\n<text fill=\"var(--heading)\" font-size=\"7\" stroke=\"none\" text-anchor=\"middle\" x=\"22\" y=\"29\">x</text>\n<text fill=\"var(--fg-dim)\" font-size=\"5\" stroke=\"none\" text-anchor=\"middle\" x=\"22\" y=\"40\">expl</text>\n<path d=\"M36 22 v8 M48 22 v8\" stroke=\"var(--ok)\"></path>\n<text fill=\"var(--ok)\" font-size=\"7\" stroke=\"none\" text-anchor=\"middle\" x=\"42\" y=\"29\">a</text>\n<text fill=\"var(--fg-dim)\" font-size=\"5\" stroke=\"none\" text-anchor=\"middle\" x=\"42\" y=\"40\">impl</text>\n<path d=\"M56 22 v8 M68 22 v8\" stroke=\"var(--accent2)\"></path>\n<path d=\"M58 22 v8 M66 22 v8\" stroke=\"var(--accent2)\"></path>\n<text fill=\"var(--accent2)\" font-size=\"6\" stroke=\"none\" text-anchor=\"middle\" x=\"62\" y=\"29\">i</text>\n<text fill=\"var(--fg-dim)\" font-size=\"5\" stroke=\"none\" text-anchor=\"middle\" x=\"62\" y=\"40\">inst</text>\n<path d=\"M14 54 H70\" stroke=\"var(--rule)\"></path>\n<path d=\"M22 60 v6\" stroke=\"var(--heading)\"></path>\n<path d=\"M42 60 v6\" stroke=\"var(--ok)\" stroke-dasharray=\"2 2\"></path>\n<path d=\"M62 60 v6\" stroke=\"var(--accent2)\" stroke-dasharray=\"2 2\"></path>\n</svg></div><p class=\"plain-text\">Ordering coffee, you say \"large oat latte\" out loud but the barista silently infers the cup size band and that it goes on your usual tab — some details you state, others the system fills in. Lean binders work the same way: <code>(x : α)</code> is <strong>explicit</strong> (you pass it), <code>{x : α}</code> is <strong>implicit</strong> (inferred by unification from later arguments), <code>[inst : C α]</code> is an <strong>instance</strong> argument (found by typeclass search), and <code>⦃x⦄</code> is <em>strict-implicit</em> (held back until something forces it). These braces are why a Mathlib call often looks far shorter than its full signature — the type and the algebraic structure are recovered automatically. In PhysProof this is what keeps a Hilbert-space lemma readable instead of drowning in inferred scalar fields and norms.</p></div></details><!--/P-->\n\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Expr.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Expr.lean"
+      ],
+      "scope": "Explicit, implicit, strict implicit and instance-implicit forms agree with the source. Strict implicits remain unapplied without following explicit arguments."
+    },
+    "match_terms": [
+      "implicit argument",
+      "implicit arguments",
+      "instance argument",
+      "strict-implicit argument"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Explicit, implicit, strict implicit and instance-implicit forms agree with the source. Strict implicits remain unapplied without following explicit arguments."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Expr.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "517126a4dd21436963fa35548e1a1e52d3c5c7c2aa5feecf6cfc78e9272d5945",
+        "lines_or_sections": "BinderInfo documentation and constructors; lines 46–79",
+        "supports": "Explicit, implicit, strict implicit and instance-implicit forms agree with the source. Strict implicits remain unapplied without following explicit arguments."
+      }
+    ],
+    "findings": [
+      "Confirmed: Explicit, implicit, strict implicit and instance-implicit forms agree with the source. Strict implicits remain unapplied without following explicit arguments."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Explicit, implicit, strict implicit and instance-implicit forms agree with the source. Strict implicits remain unapplied without following explicit arguments.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

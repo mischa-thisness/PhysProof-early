@@ -1,0 +1,51 @@
+{
+  "id": "statement-triage",
+  "entry": {
+    "id": "statement-triage",
+    "title": "statement triage",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Statement triage screens unproved declarations for patterns suggesting impossible, circular or weakened claims before expensive proof work begins.</p>\n<p class=\"entry-scope\">Static patterns are advisory. A VALID label means no configured pattern fired, not that the statement has been proved true; historical defect rates describe the audited sample, not a constant current prevalence.</p>\n\n<p>Source: <code>scripts/validate-statements.py</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/validate-statements.py",
+      "sources": [
+        "scripts/validate-statements.py"
+      ],
+      "scope": "The entry correctly treats regex patterns and VALID labels as advisory rather than theorem truth."
+    },
+    "match_terms": [
+      "statement triage",
+      "statement verification"
+    ],
+    "source_references": [
+      "scripts/validate-statements.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The entry correctly treats regex patterns and VALID labels as advisory rather than theorem truth."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/validate-statements.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "76c089203a50cc34a90cb906fc343f7e8203f89a348a9c05e88ac41f583c6440",
+        "lines_or_sections": "check_trivial_conclusion, check_bound_direction, check_missing_hypotheses",
+        "supports": "The entry correctly treats regex patterns and VALID labels as advisory rather than theorem truth."
+      }
+    ],
+    "findings": [
+      "Confirmed: The entry correctly treats regex patterns and VALID labels as advisory rather than theorem truth."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The entry correctly treats regex patterns and VALID labels as advisory rather than theorem truth.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

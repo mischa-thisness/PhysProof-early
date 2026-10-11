@@ -1,0 +1,45 @@
+{
+  "id": "weinberg-angle",
+  "entry": {
+    "id": "weinberg-angle",
+    "title": "Weinberg (weak mixing) angle",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The weak mixing angle describes the neutral electroweak-field mixture that yields the photon and Z boson. In PhysProof’s GUT-normalized inverse-coupling convention, sin²θW=3α₂⁻¹/(5α₁⁻¹+3α₂⁻¹). Equal positive couplings give 3/8. The MZ example evaluates recorded inverse couplings 59.0 and 29.57 to about 0.2312; it does not derive those values by running down from unification. Beyond tree level, quoted weak mixing angles depend on the renormalization convention.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/GUT/CouplingUnification.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/GUT/CouplingUnification.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/GUT/CouplingUnification.lean"
+    },
+    "match_terms": [
+      "Weinberg angle",
+      "weak mixing angle"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Physics/GUT/CouplingUnification.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/GUT/CouplingUnification.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "b4826149f9e103425f5453f38b2b8cc1f7f62ba3b0471ca08509d50ef86822b6",
+        "lines_or_sections": "309–354",
+        "supports": "GUT-normalized formula, equal-positive-coupling theorem and input-value evaluation."
+      }
+    ],
+    "findings": [
+      "Corrected claim that local proof runs3/8 to measured low-energy value. It only evaluates recorded inputs; scheme and normalization matter."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "quantifiers",
+  "entry": {
+    "id": "quantifiers",
+    "title": "Existential / universal quantifier",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">An existential proposition ∃x, P(x) asserts a witness with property P; a universal proposition ∀x, P(x) asserts P for every value of the stated type.</p>\n<p class=\"entry-scope\">Quantifier domains and hypotheses determine the claim. A universal statement over an empty type is vacuous; an existential needs an actual witness. Physics principles have differing logical forms and must be read from their precise statements.</p>\n\n<p>Source: <code>AGENTS.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://lean-lang.org/theorem_proving_in_lean4/Quantifiers-and-Equality/"
+    },
+    "match_terms": [
+      "existential quantifier",
+      "universal quantifier"
+    ],
+    "source_references": [
+      "https://lean-lang.org/theorem_proving_in_lean4/Quantifiers-and-Equality/",
+      "AGENTS.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://lean-lang.org/theorem_proving_in_lean4/Quantifiers-and-Equality/",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Sections4.1 and4.4",
+        "supports": "Universal introduction/elimination and existential witness rules."
+      },
+      {
+        "path_or_url": "AGENTS.md",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e4452722855aed8563a7b39684ae8be4984e0d12379300da43074fbbbf3bbf06",
+        "lines_or_sections": "Statement Verification Protocol, vacuity check",
+        "supports": "Project requirement to inspect domains and inhabitance."
+      }
+    ],
+    "findings": [
+      "Retained empty-domain warning and witness requirement. Existential witnesses may be established nonconstructively; the entry does not assert computable extraction."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

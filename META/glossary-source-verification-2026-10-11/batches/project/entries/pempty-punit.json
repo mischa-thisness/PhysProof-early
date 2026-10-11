@@ -1,0 +1,52 @@
+{
+  "id": "pempty-punit",
+  "entry": {
+    "id": "pempty-punit",
+    "title": "PEmpty / PUnit / PLift",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">PEmpty is an empty sort, PUnit has a canonical single inhabitant, and PLift moves data from a sort into an appropriate type.</p>\n<p class=\"entry-scope\">A universal proposition over an empty carrier is vacuously true; an existential over it is false. A trivial carrier can expose weak specifications, but neither a type’s name nor a lift establishes scientific content.</p>\n\n<p>Source: <code>AGENTS.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean"
+      ],
+      "scope": "Confirmed empty-carrier vacuity and lift behavior without attributing scientific meaning to a trivial carrier."
+    },
+    "match_terms": [
+      "PEmpty",
+      "PUnit",
+      "PLift"
+    ],
+    "source_references": [
+      "AGENTS.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Confirmed empty-carrier vacuity and lift behavior without attributing scientific meaning to a trivial carrier."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "8f7cb4fa6dd34299944ad2b083b8a4b205e69c50893df3b199d130a2fbf0280b",
+        "lines_or_sections": "30–51, 300–318, 856–878",
+        "supports": "Single-constructor PUnit, constructorless PEmpty and PLift into Type."
+      }
+    ],
+    "findings": [
+      "Confirmed: Confirmed empty-carrier vacuity and lift behavior without attributing scientific meaning to a trivial carrier."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Confirmed empty-carrier vacuity and lift behavior without attributing scientific meaning to a trivial carrier.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

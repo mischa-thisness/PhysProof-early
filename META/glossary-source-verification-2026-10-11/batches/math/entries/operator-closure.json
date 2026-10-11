@@ -1,0 +1,59 @@
+{
+  "id": "operator-closure",
+  "entry": {
+    "id": "operator-closure",
+    "title": "operator closure",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">An operator is closed when its graph is closed in $H\\times H$: if $x_n\\to x$ and $Tx_n\\to y$, with $x_n\\in D(T)$, then $x\\in D(T)$ and $Tx=y$. It is closable when the closure of its graph still defines a single-valued operator. That operator, $\\overline T$, is its smallest closed extension.</p>\n<p class=\"entry-scope\">Closing the graph takes limits of both inputs and outputs, not just the input domain. Closedness alone does not imply self-adjointness. PhysProof’s closure constructor is total, but its graph identity, extension and minimality theorems require IsClosable; without that premise the constructor’s fallback action is not the mathematical graph closure. For a closable operator, the source proves that essential self-adjointness is equivalent to self-adjointness of its closure.</p>\n<!--P:operator-closure--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Add all limits of consistent input–output pairs. If the same limiting input could acquire different outputs, there is no single-valued operator closure; the closability condition excludes that ambiguity.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Analysis/UnboundedOperator/Basic.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/Closure.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+      "sources": [
+        "PhysProof/Analysis/UnboundedOperator/Closure.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "operator closure",
+      "closed operator"
+    ],
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+      "PhysProof/Analysis/UnboundedOperator/Closure.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "b524b76ca31ff3ac5473c73e5141a77571e6b301b1e6f42880fdff4481b9be87",
+        "lines_or_sections": "169–226",
+        "supports": "Dense domain, graph, closedness and single-valued graph-closure criterion."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "0729e5185357dc12157dbea95919c9b7fd7534fd26c4fd617d7066addc797e2c",
+        "lines_or_sections": "184–244; 261–328",
+        "supports": "Total-constructor boundary; graph identity, extension, minimality and essential-self-adjointness equivalence under closability."
+      }
+    ],
+    "findings": [
+      "Made the closed-operator definition explicit because that phrase is an automatic match form for this entry.",
+      "Preserved the closability premise throughout and distinguished graph closure from domain closure and from self-adjointness.",
+      "The fallback is a total-definition convention already documented in the source, not a repaired Lean theorem or a claim that arbitrary multivalued relations are operator closures.",
+      "Direct source review delegated to physics reviewer; batch owner inspected the full proposed definition, scope and analogy and independently matched all local source hashes. High-risk Moreva observer/fidelity, Haag–Kastler fields, modular-data scope, Hadamard growth, diagonal spectrum, Nelson premises and operator-closure statements cross-checked by batch owner across the delegated supplements."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

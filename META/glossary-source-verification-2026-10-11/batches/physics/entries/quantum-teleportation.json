@@ -1,0 +1,53 @@
+{
+  "id": "quantum-teleportation",
+  "entry": {
+    "id": "quantum-teleportation",
+    "title": "Quantum teleportation",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Quantum teleportation transfers an unknown quantum state using shared entanglement, a local measurement, classical communication and a conditional correction at the receiver.</p>\n<p class=\"entry-scope\">It transfers the state without creating an additional perfect copy, and the classical message prevents faster-than-light communication. A fidelity benchmark must specify its input ensemble and comparison threshold.</p>\n\n<p>Source: <code>PhysProof/Validation/QuantumInfo/TeleportationTest.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://www.preskill.caltech.edu/ph229/notes/chap4_01.pdf"
+    },
+    "match_terms": [
+      "quantum teleportation",
+      "teleportation fidelity"
+    ],
+    "source_references": [
+      "https://www.preskill.caltech.edu/ph229/notes/chap4_01.pdf",
+      "PhysProof/Validation/QuantumInfo/TeleportationTest.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://www.preskill.caltech.edu/ph229/notes/chap4_01.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Section4.4.2, equations4.82–4.85, printed pp30–32",
+        "supports": "Bell measurement, two-bit message, Pauli correction and consumption of original state."
+      },
+      {
+        "path_or_url": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "5c30c2f3ddfa5af229a5e593452d693f00239e6879ffeaa3adeaaf5360a330ec",
+        "lines_or_sections": "144–152; 203–231",
+        "supports": "Supplied fidelity and interval comparison to classical reference."
+      }
+    ],
+    "findings": [
+      "Retained resource and ensemble requirements. No numerical experimental value is promoted to an independently verified fact by this glossary review."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}
