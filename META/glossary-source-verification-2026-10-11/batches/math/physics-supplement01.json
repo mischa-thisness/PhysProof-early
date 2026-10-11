@@ -1,0 +1,462 @@
+{
+  "reviewer": "Codex physics reviewer /root/tooltip_runtime",
+  "date": "2026-10-11",
+  "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+  "entries": [
+    {
+      "id": "page-wootters",
+      "definition": "The Page–Wootters mechanism describes relational time by conditioning a stationary joint quantum state on a clock subsystem. Under suitable state and Hamiltonian assumptions, the other subsystem evolves relative to that clock.",
+      "limits": "An optical realization illustrates a specified model, not a general cosmological origin of time. PhysProof proves bounds for stored benchmark values and pins an ideal ceiling to a cosine amplitude. Its local observer labels reverse the roles in Moreva’s paper: internal clock correlations reveal evolution, while the external super-observer tests global stationarity.",
+      "intuition": "A clock and the system can be correlated within a stationary joint description. Reading one component selects a conditional description of the other; this does not mean entanglement alone supplies every requirement of a useful clock.",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "9cdee4da8f3893a518895bdf182060caa0c8a7b0fa8f73f01c732e2b3d417911",
+          "lines_or_sections": "212–255; 310–352; 409–425; 510–541",
+          "supports": "Measurement literals and interval proofs; comments reverse observer roles; the ideal ceiling is separately linked to a cosine-amplitude theorem, with its experimental identification left in prose."
+        },
+        {
+          "path_or_url": "https://arxiv.org/html/1310.4691",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "Observer and super-observer modes; Figure 3 caption; summary and experimental setup",
+          "supports": "Internal clock-conditioned evolution and externally tested global stationarity; fidelity compares the reconstructed global state with the initial entangled state."
+        }
+      ],
+      "findings": [
+        "Retained the conditional-state definition and experiment scope; explicitly corrected the source file’s reversed observer labels.",
+        "The ceiling theorem is real formula-level progress, while neither the benchmark inequalities nor that amplitude identity derive the general mechanism."
+      ]
+    },
+    {
+      "id": "moreva-2014",
+      "definition": "Moreva and colleagues’ 2014 optical experiment illustrates relational time using entangled photons: an internal observer uses clock-conditioned correlations, while a super-observer tests the stationary global state.",
+      "limits": "The reported stationarity fidelity compares the reconstructed joint state with its initial entangled state, not a reduced state with a fully mixed state. PhysProof’s comments reverse the observer roles and give that different fidelity interpretation. Its 0.85±0.10 and 0.95±0.05 benchmarks are stored inputs; their attribution and uncertainty extraction were not established by the inspected paper text and figure descriptions.",
+      "intuition": "Two measurement arrangements ask different questions about the same preparation. Agreement in this optical setup does not decide between all theories of time.",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "9cdee4da8f3893a518895bdf182060caa0c8a7b0fa8f73f01c732e2b3d417911",
+          "lines_or_sections": "212–255; 310–352; 409–425; 510–541",
+          "supports": "Measurement literals and interval proofs; comments reverse observer roles; the ideal ceiling is separately linked to a cosine-amplitude theorem, with its experimental identification left in prose."
+        },
+        {
+          "path_or_url": "https://arxiv.org/html/1310.4691",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "Observer and super-observer modes; Figure 3 caption; summary and experimental setup",
+          "supports": "Internal clock-conditioned evolution and externally tested global stationarity; fidelity compares the reconstructed global state with the initial entangled state."
+        }
+      ],
+      "findings": [
+        "Found a concrete observer-role and fidelity-object mismatch between the local comments and the primary paper.",
+        "Retained numerical benchmarks only as project inputs requiring further provenance work, not newly source-verified experimental estimates."
+      ]
+    },
+    {
+      "id": "cubitt-undecidability",
+      "definition": "Cubitt–Pérez-García–Wolf prove that deciding whether certain translationally invariant nearest-neighbour quantum lattice Hamiltonians have a spectral gap in the thermodynamic limit is algorithmically undecidable.",
+      "limits": "The published construction concerns specified two-dimensional families with a strong gapped-or-gapless promise. PhysProof proves an undecidability reduction given a computable halting encoding, but the encoding and its required properties are axioms. A finite spectrum check is a different problem; the local finite-lattice computability theorem also uses an axiom. A spectral gap alone does not determine electrical transport.",
+      "intuition": "Every finite sample can have a well-defined spectrum while no single algorithm correctly classifies the infinite-size behavior of every encoded member of the family.",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Targets/SpectralGapUndecidability.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "f4a74684b9760e71f3d1a734c95cd6f918457ebb25d1c4a930cc28c3a0e5374d",
+          "lines_or_sections": "565–617; 737–761; 840–843; 1171–1215",
+          "supports": "Eventually uniform gap predicate, actual conditional reduction, three encoding axioms, and axiom-backed finite-lattice computability."
+        },
+        {
+          "path_or_url": "https://arxiv.org/abs/1502.04573",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "Version 5 abstract and bibliographic record",
+          "supports": "Undecidability for fixed-local-dimension, translationally invariant nearest-neighbour 2D square-lattice families, with a strong gap/gapless promise."
+        }
+      ],
+      "findings": [
+        "Retained infinite-system scope; replaced vague comparison with exact conditional theorem and encoding-axiom boundary.",
+        "No claim that this source audit reproduced the CPW Hamiltonian construction or established its fit to every local encoding detail."
+      ]
+    },
+    {
+      "id": "pair-correlation",
+      "definition": "Montgomery’s pair-correlation conjecture predicts the statistics of differences between zeta-zero heights after rescaling to mean spacing one. Away from the diagonal, the predicted density is $1-(\\sin(\\pi u)/(\\pi u))^2$, the corresponding GUE bulk two-point density.",
+      "limits": "Montgomery’s original restricted-support result assumed the Riemann hypothesis; later unconditional variants use carefully specified formulations. The full pair-correlation claim remains a conjecture in the cited research. PhysProof’s MontgomeryPairCorrelationHolds is an opaque proposition with a placeholder axiom: its type contains no zero-counting limit or kernel formula.",
+      "intuition": "Compare the distribution of distances between pairs of marks after normalizing their average spacing. A shared statistical pattern does not construct an operator whose spectrum is the zeta zeros, nor is it the same statistic as nearest-neighbour spacing.",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Targets/RiemannHypothesis.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "70b8004d512041e2aae61b7bd2fa352cd26bf078206dcd89afcee0e6a5be9a27",
+          "lines_or_sections": "1081–1104",
+          "supports": "Opaque proposition and axiom-dispatched named result; the conjectural formula appears only in comments."
+        },
+        {
+          "path_or_url": "https://arxiv.org/html/2306.04799",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "§1, equations1.1–1.4 and Theorem1",
+          "supports": "Original RH assumption and restricted Fourier range, contrasted with the authors’ unconditional variant."
+        },
+        {
+          "path_or_url": "https://arxiv.org/html/2503.15449v4",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "§§1–4, normalization and Pair Correlation Conjecture",
+          "supports": "Pair-correlation formulation in terms of vertical differences and multiplicities; current conditional research still assumes PCC."
+        }
+      ],
+      "findings": [
+        "Added mean-spacing normalization and off-diagonal distinction; avoided equating pair correlation with nearest-neighbour spacing.",
+        "Corrected the omission of RH in the original theorem and replaced typed-placeholder rhetoric with the exact absence of a mathematical formula in the opaque type."
+      ]
+    },
+    {
+      "id": "haag-kastler",
+      "definition": "The Haag–Kastler framework describes quantum fields through algebras of observables assigned to spacetime regions. Standard conditions include isotony, commutation for spacelike-separated observables and suitable spacetime covariance; a vacuum representation also carries spectral requirements.",
+      "limits": "PhysProof’s current records are weaker: their inclusion and embedding maps lack injectivity fields, the family called poincareAction lacks group-action laws, and spectralCondition states time-translation invariance rather than positive energy. Its unconditional Wightman-to-net transfer uses construction and gap-transfer axioms. Commutation does not mean absence of correlations.",
+      "intuition": "Each region has a collection of possible measurements; larger regions include more measurements. Agreement of spacelike operations concerns their order of application, not whether their outcomes can be correlated.",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "8b2eacbfce57cbcdaa5778ca7ad38b750866a0570422d586802b37fa65343e58",
+          "lines_or_sections": "255–271; 315–395; 624–634; 736–738; 809–812",
+          "supports": "Exact record fields, weaker spectralCondition and axiom-backed transfer."
+        },
+        {
+          "path_or_url": "https://arxiv.org/html/1803.04993",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "§2.1 and §2.6, especially equations2.23–2.24",
+          "supports": "Smeared fields, local observable algebras, spacelike commutation and the additional status of Haag duality."
+        }
+      ],
+      "findings": [
+        "Added field-level scope instead of implying the record enforces the full conventional axiom package.",
+        "Source mismatch is visible directly in the signatures; no Lean repair is claimed."
+      ]
+    },
+    {
+      "id": "gut-embeddings",
+      "definition": "A grand-unification embedding places an appropriate Standard Model gauge group inside a larger group, with representations that restrict to the desired particle multiplets and charges. In common SU(5) conventions the embedded group is the product SU(3)×SU(2)×U(1) modulo a central six-element subgroup.",
+      "limits": "Global quotients and representation conventions matter. PhysProof’s SU(5) capstone includes an injective map from the quotient, while its Spin(10) inclusion constants are only bare homomorphisms and their commuting-square equality is axiomatized. Mass-gap inputs or axiom-backed companions do not establish a physically complete unified theory. The familiar 16-dimensional chiral-spinor packaging includes a right-handed-neutrino degree of freedom as a model choice, not its observation.",
+      "intuition": "An embedding must preserve the structure of the smaller symmetry inside the larger one. Merely assigning a map or obtaining the desired number of slots does not show that particle charges and interactions fit.",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Targets/GrandUnification.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "0b46e3425fb64085f01d90ed5fb5e88e8e18d348ab9b0ad899636d8e002585d2",
+          "lines_or_sections": "333–366; 405–434; 623–638; 677–700",
+          "supports": "Quotient injectivity in SU5 capstone, conditional mass gap and Spin10 arithmetic/opaque components."
+        },
+        {
+          "path_or_url": "PhysProof/Physics/GUT/Spin10Model.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "df3715e513da1a988db0f7f2877e4664f170307ea42610570326b3b7dc95819d",
+          "lines_or_sections": "209–252; 306–329",
+          "supports": "Bare SU5 and unquotiented Pati–Salam homomorphisms; missing injectivity/kernel conditions and axiomatized commuting square."
+        },
+        {
+          "path_or_url": "https://math.ucr.edu/home/baez/guts.pdf",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "§3.1 pp34–36; §3.2 pp42–45; §4 commuting square of inclusions, pp66–69",
+          "supports": "Central Z6 quotient, representation restriction and SU5/Spin10/Pati–Salam inclusion distinctions."
+        }
+      ],
+      "findings": [
+        "Corrected the raw product injection shorthand to acknowledge its central kernel in standard conventions.",
+        "Removed grep-based closure/count claims and preserved the known source limitation on Spin10 maps."
+      ]
+    },
+    {
+      "id": "anomaly-cancellation",
+      "definition": "Anomaly cancellation is the vanishing of a specified quantum obstruction to a classical symmetry after all relevant contributions are included. Gauge-anomaly cancellation is required for the corresponding gauge description to remain consistent.",
+      "limits": "The anomaly type, dimension, representations and chirality signs must be specified; cancelling a perturbative cubic coefficient is not automatically freedom from every global or mixed anomaly. PhysProof proves arithmetic over recorded coefficients, while the Spin(10) spinor result is an opaque axiom. Its hypercharge-sum identities alone do not derive the quantum anomaly coefficients or their applicability.",
+      "intuition": "Contributions can cancel like signed entries in a ledger, but the physical derivation must first establish which entries and signs belong in that ledger.",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "a725c6d507ff04368876918209f4cfd0d03be986442376a6a3a349be9b879324",
+          "lines_or_sections": "177–209; 229–250; 282–301; 334–370",
+          "supports": "Encoded cubic coefficients, arithmetic cancellation and opaque Spin10 anomaly proposition."
+        },
+        {
+          "path_or_url": "https://arxiv.org/html/0802.0634",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "§7.1 equation7.1; §7.2; §7.3.1",
+          "supports": "Additive fermionic contributions, opposite chirality signs, relevant representations and model-specific cancellation."
+        }
+      ],
+      "findings": [
+        "Retained coefficient-versus-derivation distinction; added anomaly type and chirality scope.",
+        "The local right-handed/left-handed charge arithmetic is not itself a derivation of a mixed gauge-gravitational anomaly."
+      ]
+    },
+    {
+      "id": "higgs-mechanism",
+      "definition": "The Higgs mechanism describes how gauge-field and scalar excitations around a suitable vacuum combine to produce masses for some gauge bosons while retaining a consistent gauge description.",
+      "limits": "Unbroken gauge directions can remain massless. Gauge redundancy does not literally disappear. PhysProof constructs a Standard Model quotient-group equivalence with the stabilizer of a chosen SU(5) vacuum matrix, but its massive-boson count is dimension arithmetic, not a derived mass spectrum; the named Elitzur and FMS results are opaque placeholders.",
+      "intuition": "A chosen background changes how the coupled fluctuations behave. Counting broken directions helps organize those fluctuations, but the dynamics must still determine their masses.",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "cbf92996f243b5cd0d0118b75ff7afa413c8d0624e7fe8878d8debb28c5bc815",
+          "lines_or_sections": "621–650; 687–716",
+          "supports": "Actual stabilizer equivalence, arithmetic dimension count and opaque Elitzur/FMS statements."
+        },
+        {
+          "path_or_url": "https://arxiv.org/html/1102.0468",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "Abstract; §§2.1–2.2; gauge-invariant Hamiltonian conclusion near end of§7",
+          "supports": "Gauge redundancy, vacuum expansion and gauge-invariant massive degrees of freedom in a specified classical Abelian model."
+        }
+      ],
+      "findings": [
+        "Preserved the gauge-redundancy qualification while adding exact local progress and limitations.",
+        "No general quantum Higgs-spectrum construction is inferred from a subgroup stabilizer or numerical generator count."
+      ]
+    },
+    {
+      "id": "gribov-ambiguity",
+      "definition": "Gribov ambiguity occurs when different gauge-equivalent configurations satisfy the same proposed gauge-fixing condition. Under appropriate geometric and regularity assumptions, choosing one representative continuously on every gauge orbit can be obstructed.",
+      "limits": "The gauge group, spacetime, boundary conditions and topology matter. PhysProof distinguishes set-theoretic slices from continuous slices; its no-global-slice theorem assumes an opaque GribovAdmissibleTopology and dispatches to an axiom. It also proves that the topology restriction cannot simply be dropped. This does not justify a blanket assertion about every Abelian or non-Abelian model.",
+      "intuition": "A naming convention can select the same physical situation more than once. Even when one representative can be chosen abstractly, arranging all such choices continuously is a stronger demand.",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "6dfad7151dd894d743294390688adf3185cda371b2f1ac78228ede701793361d",
+          "lines_or_sections": "612–663; 696–741; 769–774",
+          "supports": "Slice predicates, opaque topology premise, no-slice axiom and the counterexample motivating the premise."
+        },
+        {
+          "path_or_url": "https://arxiv.org/html/1202.1491",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "§1.2; §2.2.3",
+          "supports": "Gauge-orbit quotient, residual copies and continuous-gauge obstruction with regularity conditions."
+        }
+      ],
+      "findings": [
+        "Replaced unrestricted obstruction language with explicit topology and regularity scope.",
+        "The source file’s proof boundary is the opaque admissibility premise plus named axiom, not a general construction of the relevant Sobolev orbit bundle."
+      ]
+    },
+    {
+      "id": "instanton",
+      "definition": "An instanton is a finite-action solution of Euclidean field equations; in four-dimensional Yang–Mills theory the term commonly refers to self-dual or anti-self-dual gauge fields.",
+      "limits": "An instanton moduli space consists of the relevant solutions modulo gauge transformations, with boundary or framing conventions specified. PhysProof’s GaugeQuotientSpace quotients all of its ConnectionForm data by gauge equivalence; it imposes no finite-action, Euclidean field-equation or self-duality condition. That quotient alone is therefore not an instanton moduli-space construction.",
+      "intuition": "First select configurations satisfying the instanton equations, then identify descriptions related by gauge transformations. Identifying every configuration before imposing the equations gives a larger space.",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Geometry/FiberBundle/GaugeQuotient.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "9557b7717f9c42213fcd5e65344692e0d6beb78fdff8e6e8ce1ac509086f3834",
+          "lines_or_sections": "113–137",
+          "supports": "Setoid and quotient of all connection forms, with no instanton-equation restriction."
+        },
+        {
+          "path_or_url": "https://arxiv.org/html/hep-th/0509216",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "§1.1 equations1.1–1.7; terminology note at end of instanton discussion",
+          "supports": "Finite-action Euclidean solutions and the self-dual Yang–Mills specialization."
+        }
+      ],
+      "findings": [
+        "Confirmed the baseline solution-space versus all-connections distinction directly in the quotient definition.",
+        "Avoided conflating a formal gauge quotient with a smooth instanton moduli space."
+      ]
+    },
+    {
+      "id": "ccr-car",
+      "definition": "The commutator is $[A,B]=AB-BA$ and the anticommutator is $\\{A,B\\}=AB+BA$. Canonical commutation relations (CCR) govern bosonic creation and annihilation operators; canonical anticommutation relations (CAR) govern fermionic ones.",
+      "limits": "For example, with the chosen inner-product convention, the mixed relation has right-hand side ⟨f,g⟩ times the identity. PhysProof’s bosonic ccr theorem requires a finite-particle state, so its unbounded operators act on the intended domain. The fermionic car theorem holds on the full Fock space using bounded creation and annihilation maps. Arbitrary commutators are not automatically canonical relations.",
+      "intuition": "Changing the order of two operations may produce a difference or a signed sum governed by an algebraic rule. That rule still needs a space on which both compositions are defined.",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "e1a6277284fd60d7af20fa22bfcc640305bd5ddb3a63303aa93e8a07ba9db227",
+          "lines_or_sections": "5282–5335; 7705–7742",
+          "supports": "Actual finite-particle CCR signature and unrestricted fermionic CAR signature, with the domain distinction explained."
+        }
+      ],
+      "findings": [
+        "Added definitions of commutator and anticommutator because those standalone terms are registered match forms.",
+        "Preserved and verified the bosonic/fermionic domain distinction in the actual theorem signatures; no blanket all-state bosonic CCR claim."
+      ]
+    },
+    {
+      "id": "modular-theory",
+      "definition": "Tomita–Takesaki modular theory associates structure to a von Neumann algebra and a cyclic, separating vector. The closure of the antilinear map taking aξ to a*ξ has a polar decomposition into modular conjugation and the square root of a positive modular operator, which generates a modular automorphism group.",
+      "limits": "PhysProof’s StandardModularData explicitly requires a normalized cyclic, separating vector, a nondegenerate spectral calculus, an involutive conjugation and the Tomita-graph identity. These are supplied structural data in Model.lean; defining sigma from them is not, by itself, a proof constructing all such data for every von Neumann algebra and state.",
+      "intuition": "The algebra and reference state together determine this additional flow. It need not be ordinary physical time, and its relation to a physical Hamiltonian depends on the setting.",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Analysis/ModularTheory/Model.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "f52918cef2cefced212394f9bc681a61edfa39a33a06773e1971aed057976232",
+          "lines_or_sections": "27–78",
+          "supports": "Nondegenerate spectral calculus, closed-graph encoding, explicit StandardModularData fields and sigma definition."
+        },
+        {
+          "path_or_url": "https://arxiv.org/html/1803.04993",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "§3.1 equations3.1–3.10; §4.2 equations4.35–4.39",
+          "supports": "Cyclic/separating prerequisites, closure of the Tomita map and modular automorphisms."
+        }
+      ],
+      "findings": [
+        "Replaced vague completion disclaimer with the concrete hypotheses carried by StandardModularData.",
+        "Scope does not deny subsequent in-tree theorems; it distinguishes this input model from existence/construction of its fields."
+      ]
+    },
+    {
+      "id": "hadamard-factorization",
+      "definition": "Hadamard factorization expresses a nonzero entire function of finite order as its zero at the origin, a convergent canonical product over the other zeros with multiplicities, and an exponential of a polynomial. Growth controls the product genus and the polynomial degree.",
+      "limits": "PhysProof’s Factorization.lean first constructs a zero-free entire quotient under an explicit inverse-zero summability hypothesis. Growth.lean then proves a polynomial-exponential factorization and degree bound from a global bound on log(1+‖f(z)‖), with nonnegative exponent, entire-function and nonzero hypotheses. These assumptions cannot be replaced by a merely formal product.",
+      "intuition": "The zeros determine the vanishing factors, while a controlled zero-free factor supplies the remaining information. Convergence and growth ensure that this is an equality of functions, not just a list of roots.",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Analysis/ComplexAnalysis/Hadamard/Factorization.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "68db4358343ea4dc4a675f0e51cd0f7ddd16c2d87a128c40ccefcc55b35653fc",
+          "lines_or_sections": "23–52; 325–330",
+          "supports": "Canonical denominator, summability prerequisites and zero-free entire quotient theorem."
+        },
+        {
+          "path_or_url": "PhysProof/Analysis/ComplexAnalysis/Hadamard/Growth.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "310ff36f80d3b639afd9cd087eb8d5614b0c974b9c2a6e2ac472dd5056e79b20",
+          "lines_or_sections": "389–445",
+          "supports": "Completed growth-qualified factorization with polynomial degree at most floor of the supplied exponent."
+        },
+        {
+          "path_or_url": "https://people.math.harvard.edu/~ctm/home/text/class/harvard/213a/10/html/home/course/course.pdf",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "§3, Theorems3.4 and3.7–3.9, printed pp41–44",
+          "supports": "Canonical product convergence and finite-order Hadamard factorization, including zero-free exponential-polynomial factor."
+        }
+      ],
+      "findings": [
+        "Added the genuine assembly theorem in Growth.lean, which the original single-file citation did not expose.",
+        "Kept the distinction between a finite-order classical theorem and the precise global growth estimate used by the local theorem."
+      ]
+    },
+    {
+      "id": "graph-coloring",
+      "definition": "A proper vertex coloring assigns colors so that adjacent vertices have different colors. For a finitely colorable graph, its chromatic number is the smallest number of colors in a proper coloring.",
+      "limits": "For unit-distance plane coloring, vertices are points of the Euclidean plane and adjacency means distance exactly one. PhysProof’s ProperColoring requires this condition for every such pair. Its separate WeakMeasurableColoring uses an almost-everywhere measure condition and must not be silently substituted for proper coloring. Finite obstruction graphs supply lower bounds; a coloring of the whole plane supplies an upper bound.",
+      "intuition": "Colors separate pairs connected by the specified adjacency rule. On the unit-distance graph, nearby points need not differ unless their distance is exactly one.",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Combinatorics/PlaneColoring/Basic.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "67504c5e0d03ccdf79fc350135833310dbdc0a1c79331be13aaa4174d3d7b52f",
+          "lines_or_sections": "20–50",
+          "supports": "Euclidean plane carrier, everywhere proper coloring, distinct weak measurable coloring and natural-number infimum definition."
+        },
+        {
+          "path_or_url": "PhysProof/Combinatorics/MoserSpindle.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "b2e6b05d1c4a3ba3ffa49f0aeaede26024658b2e192f4e4b2b7808af0799e4a3",
+          "lines_or_sections": "195–221; 319–343",
+          "supports": "Finite-coloring definition and explicit finite unit-distance obstruction."
+        }
+      ],
+      "findings": [
+        "Qualified the finite-number formulation and made the exact-distance rule explicit.",
+        "Distinguished everywhere proper coloring from the separately defined measure-theoretic weakening."
+      ]
+    },
+    {
+      "id": "moser-spindle",
+      "definition": "The Moser spindle is a seven-vertex, eleven-edge unit-distance graph with chromatic number four. It obstructs any three-coloring of the Euclidean plane in which points at distance one must have different colors.",
+      "limits": "PhysProof supplies an explicit edge list, checks absence of a three-coloring and existence of a four-coloring, and proves that its specified plane coordinates give unit length to every listed edge. This finite witness gives a lower bound, not a coloring of the whole plane or its exact chromatic number.",
+      "intuition": "Two linked diamond-shaped pieces force incompatible color choices when only three colors are available. The contradiction concerns this finite configuration, so any plane coloring containing it needs more colors.",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Combinatorics/MoserSpindle.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "b2e6b05d1c4a3ba3ffa49f0aeaede26024658b2e192f4e4b2b7808af0799e4a3",
+          "lines_or_sections": "190–244; 259–343",
+          "supports": "Concrete edge list and coordinates, finite coloring proofs and eleven unit-distance checks assembled into the obstruction."
+        }
+      ],
+      "findings": [
+        "Replaced the baseline vague stated-claims wording with the actual concrete proofs present in source.",
+        "Did not infer current best plane-coloring bounds or a new kernel replay from this source inspection."
+      ]
+    },
+    {
+      "id": "horizontal-lift",
+      "definition": "A horizontal lift of a base path is a path in the bundle’s total space that projects to it and whose velocity lies in the connection’s horizontal subspace. A chosen initial point specifies where the lift starts in its fiber.",
+      "limits": "Existence and uniqueness require the stated regularity and domain conditions. PhysProof proves chart-level ODE results, including interval existence and uniqueness for bounded continuous linear fields. Its TrivConnectionData stores basePath and baseVel separately without a field asserting that one differentiates to the other; that link is additional when interpreting its ODE as the lift of an actual differentiable base path. This does not alone supply general principal-bundle patching.",
+      "intuition": "The connection specifies which motion counts as horizontal while following a route in the base. An algebraic candidate velocity is not yet a solved path with the required derivative.",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "d7c25c196bc1d92a3aa5b478a8bc36f17cc540cc1a2312f55ff759f2f74708d2",
+          "lines_or_sections": "164–207; 241–266; 444–452; 492–515; 1514–1527",
+          "supports": "Independent path/velocity data, genuine derivative conditions and interval-scoped linear ODE existence/uniqueness."
+        }
+      ],
+      "findings": [
+        "Retained progress on actual derivative conditions and added the missing basePath/baseVel linkage in the record.",
+        "No claim that a chart-level linear ODE theorem closes every older bundle-level lift statement."
+      ]
+    },
+    {
+      "id": "parallel-transport",
+      "definition": "Parallel transport uses a connection to carry a vector or fiber element along a specified path by taking the endpoint of the appropriate horizontal lift.",
+      "limits": "The result generally depends on the connection and path. PhysProof’s parallelTransportAlong works in its additive-group bundle setting and takes a named subdivision and chart sequence. Endpoint independence is proved for lifts over that same subdivision; the cited result does not establish independence across arbitrary chart choices or a general non-Abelian SU(N) transport theory.",
+      "intuition": "A rule for maintaining direction along a route determines the endpoint. Choosing a different route can change that endpoint even if the starting and ending base points agree.",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "4acd7e56cf7922567f5d36d383bb3c7df764c672d5d0fee2dfb55809d197b598",
+          "lines_or_sections": "115–217; 220–226",
+          "supports": "Multiplicative wrapper of an additive normed space, named-subdivision lift data, endpoint definition and same-subdivision well-definedness."
+        }
+      ],
+      "findings": [
+        "Added the material common-subdivision/chart restriction present in the proof.",
+        "Retained additive versus non-Abelian scope without denying noncommuting linear ODE work elsewhere in the project."
+      ]
+    },
+    {
+      "id": "holonomy",
+      "definition": "Holonomy is the transformation obtained by parallel transport around a closed loop. For a fixed connection and base point, the transformations from suitable loops form the holonomy group.",
+      "limits": "Curvature controls infinitesimal loop transport under appropriate regularity. PhysProof’s HolonomyIdentification.lean proves a quantitative leading-area expansion for rectangular loops with constant connection coefficients, including a remainder bound. It separately defines the general C1 identification statement; the constant-family theorem is not a proof of that assertion for every varying connection or a classification of holonomy groups.",
+      "intuition": "Carry a direction around a loop and compare it on returning. A change can reveal curvature, but one measured loop does not determine all possible loop transformations.",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+          "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "13414f10d0f06853d2ae71976ca45cafc48ce7fe9123e5f9910f0cda7473eccd",
+          "lines_or_sections": "289–302; 460–481; 571–608; 646–670; 704–718",
+          "supports": "Constant-connection commutator/area expansion, constrained edge-transport definition and separately formulated general C1 target."
+        }
+      ],
+      "findings": [
+        "Replaced the general caveat with precise constant-coefficient rectangular-loop scope.",
+        "The general C1 proposition includes actual edge ODE constraints; it must not be replaced by arbitrary bounded edge maps."
+      ]
+    }
+  ],
+  "scope": "Direct source reading and enumerated primary documentation; no Lean changes, new kernel replay or empirical replication. Proposed rows for the math owner to incorporate."
+}

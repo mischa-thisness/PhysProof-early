@@ -1,0 +1,60 @@
+{
+  "id": "modular-theory",
+  "entry": {
+    "id": "modular-theory",
+    "title": "Tomita–Takesaki modular theory",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Tomita–Takesaki modular theory associates structure to a von Neumann algebra and a cyclic, separating vector. The closure of the antilinear map taking aξ to a*ξ has a polar decomposition into modular conjugation and the square root of a positive modular operator, which generates a modular automorphism group.</p>\n<p class=\"entry-scope\">PhysProof’s StandardModularData explicitly requires a normalized cyclic, separating vector, a nondegenerate spectral calculus, an involutive conjugation and the Tomita-graph identity. These are supplied structural data in Model.lean; defining sigma from them is not, by itself, a proof constructing all such data for every von Neumann algebra and state.</p>\n<!--P:modular-theory--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The algebra and reference state together determine this additional flow. It need not be ordinary physical time, and its relation to a physical Hamiltonian depends on the setting.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Analysis/ModularTheory/Model.lean</code>, <a href=\"https://arxiv.org/html/1803.04993\" target=\"_blank\" rel=\"noopener\">1803.04993</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/ModularTheory/Model.lean",
+      "sources": [
+        "https://arxiv.org/html/1803.04993"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Tomita–Takesaki",
+      "modular theory",
+      "Tomita operator",
+      "modular operator"
+    ],
+    "source_references": [
+      "PhysProof/Analysis/ModularTheory/Model.lean",
+      "https://arxiv.org/html/1803.04993"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/ModularTheory/Model.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "f52918cef2cefced212394f9bc681a61edfa39a33a06773e1971aed057976232",
+        "lines_or_sections": "27–78",
+        "supports": "Nondegenerate spectral calculus, closed-graph encoding, explicit StandardModularData fields and sigma definition."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/1803.04993",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§3.1 equations3.1–3.10; §4.2 equations4.35–4.39",
+        "supports": "Cyclic/separating prerequisites, closure of the Tomita map and modular automorphisms."
+      }
+    ],
+    "findings": [
+      "Replaced vague completion disclaimer with the concrete hypotheses carried by StandardModularData.",
+      "Scope does not deny subsequent in-tree theorems; it distinguishes this input model from existence/construction of its fields.",
+      "Direct source review delegated to physics reviewer; batch owner inspected the full proposed definition, scope and analogy and independently matched all local source hashes. High-risk Moreva observer/fidelity, Haag–Kastler fields, modular-data scope and Hadamard growth statements cross-checked by batch owner."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

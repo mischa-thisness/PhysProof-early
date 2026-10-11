@@ -6,10 +6,10 @@
       "path": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
       "line": 307,
       "sha256": "509cc1f1c42ffaa55062d87a9e4a935ba4a788e849bff30f72999647b64213db",
-      "claim": "The Laplacian on C\u2080\u221e(\u211d) has many self-adjoint extensions corresponding to boundary conditions.",
+      "claim": "The Laplacian on C₀∞(ℝ) has many self-adjoint extensions corresponding to boundary conditions.",
       "problem": "The standard whole-line Laplacian on compactly supported smooth functions is essentially self-adjoint. The non-self-adjoint minimal operator has a unique self-adjoint extension, not many.",
       "proposed_correction": "Keep symmetry versus self-adjointness distinction, but use the momentum operator on a bounded interval with compactly supported smooth initial domain for extension multiplicity, or say the whole-line Laplacian is not itself self-adjoint on that small domain but has a unique self-adjoint closure.",
-      "evidence": "Gerald Teschl, Mathematical Methods in Quantum Mechanics, second edition, \u00a72.2 interval differential-operator example and chapter 7 free Schr\u00f6dinger operator; local predicate IsSymmetric unaffected.",
+      "evidence": "Gerald Teschl, Mathematical Methods in Quantum Mechanics, second edition, §2.2 interval differential-operator example and chapter 7 free Schrödinger operator; local predicate IsSymmetric unaffected.",
       "status": "Read-only finding for integrator; no Lean modification."
     },
     {
@@ -17,7 +17,7 @@
       "line": 265,
       "sha256": "5afaa58af2f1d265cf8b3a6d6f31c4c426a1ee2eb1806f56a483b1cc84368f32",
       "claim": "Glossary previously attributed local triviality and smoothness to the core PrincipalBundle record.",
-      "problem": "API scope distinction, not a false source claim: the source documents a separate LocallyTrivialPrincipalBundle in LocalTriviality.lean, with open cover and continuous equivariant charts (298\u2013325, 593\u2013607). Core LocalSection alone does not assert continuity.",
+      "problem": "API scope distinction, not a false source claim: the source documents a separate LocallyTrivialPrincipalBundle in LocalTriviality.lean, with open cover and continuous equivariant charts (298–325, 593–607). Core LocalSection alone does not assert continuity.",
       "proposed_correction": "Preserve current core API but describe it as topological fiber-torsor/division data; add local triviality and required regularity hypotheses when a theorem needs them.",
       "evidence": "Direct inspection of fields/definition at the recorded revision and line. Corresponding glossary receipt cites independent mathematical definitions where needed.",
       "status": "Glossary/API scope correction only; source already documents the richer companion API. No Lean defect alleged."
@@ -46,10 +46,10 @@
       "path": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
       "line": 611,
       "sha256": "ba415ec8c78943742b73dffc202ff7f5ceca47dd778170585a20d0de823502f3",
-      "claim": "A uniform codeBound on level-m prefix program indices captures the standard notion of effective Martin-L\u00f6f test.",
-      "problem": "The record has no uniform c.e. open enumeration; the fixed bound is on the minimal natural-number program index. Standard Levin\u2013Schnorr uses optimal prefix-free description LENGTH. The comparison is not established by this definition or the one-direction theorem.",
+      "claim": "A uniform codeBound on level-m prefix program indices captures the standard notion of effective Martin-Löf test.",
+      "problem": "The record has no uniform c.e. open enumeration; the fixed bound is on the minimal natural-number program index. Standard Levin–Schnorr uses optimal prefix-free description LENGTH. The comparison is not established by this definition or the one-direction theorem.",
       "proposed_correction": "Document EffectiveMLTest as a restricted coded-prefix test model; proving equivalence with standard ML tests requires a new effective-open-test interface and prefix-free bit-length complexity.",
-      "evidence": "Direct definitions620\u2013635 and AlgorithmicInfo/KolmogorovComplexity158\u2013181; Alexander Shen Algorithmic Information Theory, sections28\u201329 and Theorem30.",
+      "evidence": "Direct definitions620–635 and AlgorithmicInfo/KolmogorovComplexity158–181; Alexander Shen Algorithmic Information Theory, sections28–29 and Theorem30.",
       "status": "Read-only source-comment finding; glossary explicitly distinguishes the model. No Lean change."
     },
     {
@@ -59,7 +59,7 @@
       "claim": "fieldMap in WightmanQFT supplies the operator-valued tempered distribution needed for Wightman fields.",
       "problem": "The fieldMap is a plain map from test functions to operators linear in the state. The inspected record does not require linearity or distributional continuity in the test function. These are extra regularity requirements for the standard Wightman framework.",
       "proposed_correction": "Document the missing test-function regularity, or extend the interface with the appropriate linearity and tempered-continuity requirements before using standard distributional reconstruction results.",
-      "evidence": "Direct read of complete WightmanQFT fields461\u2013741, especially649\u2013657.",
+      "evidence": "Direct read of complete WightmanQFT fields461–741, especially649–657.",
       "status": "Read-only API-scope finding for integrator; no Lean changes."
     },
     {
@@ -67,9 +67,9 @@
       "line": 136,
       "sha256": "173b55e0451762921a7193322c9e2f48e00331964fce8dee41152e5cbbcb4581",
       "claim": "The named local interface implements the standard benincasa-dowker-action construction.",
-      "problem": "The present local function differs: orderIntervalCount counts k-element subsets inside each open interval, and benincasaDowkerAction sums them over x\u2264y. A two-element chain evaluates to 6 for this implemented polynomial, but that is not a verification of the standard BD action. The continuum-limit result is an opaque placeholder, with no limit equation in its type.",
+      "problem": "The present local function differs: orderIntervalCount counts k-element subsets inside each open interval, and benincasaDowkerAction sums them over x≤y. A two-element chain evaluates to 6 for this implemented polynomial, but that is not a verification of the standard BD action. The continuum-limit result is an opaque placeholder, with no limit equation in its type.",
       "proposed_correction": "Keep the scoped current construction explicit; implement the standard mathematical definition and assumptions separately before claiming the published classification or continuum interpretation.",
-      "evidence": "https://arxiv.org/html/1001.2725; Equations 13\u201314 and definition of N_i immediately following",
+      "evidence": "https://arxiv.org/html/1001.2725; Equations 13–14 and definition of N_i immediately following",
       "status": "Confirmed by independent coordinator and batch-owner source reads; no Lean edits."
     },
     {
@@ -77,7 +77,7 @@
       "line": 274,
       "sha256": "e22ecec8aaeab2491d619c0c1cb619eabaf42dc025e09159d89cdd11dbb1c2fb",
       "claim": "The named local interface implements the standard classical-sequential-growth construction.",
-      "problem": "PhysProof\u2019s TransitionRule requires only nonnegative weights. Its BellCausality equates individual weights when restricted orders agree; GeneralCovariance requires relabeling invariance. These are not the full normalized, ratio-based and path-independent conditions of the published classification. RideoutSorkinClassificationHolds is an opaque placeholder discharged by an axiom.",
+      "problem": "PhysProof’s TransitionRule requires only nonnegative weights. Its BellCausality equates individual weights when restricted orders agree; GeneralCovariance requires relabeling invariance. These are not the full normalized, ratio-based and path-independent conditions of the published classification. RideoutSorkinClassificationHolds is an opaque placeholder discharged by an axiom.",
       "proposed_correction": "Keep the scoped current construction explicit; implement the standard mathematical definition and assumptions separately before claiming the published classification or continuum interpretation.",
       "evidence": "https://arxiv.org/html/gr-qc/9904062; Section 3: discrete general covariance, Bell causality, Markov sum rule",
       "status": "Confirmed by independent coordinator and batch-owner source reads; no Lean edits."
@@ -86,20 +86,20 @@
       "path": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
       "line": 217,
       "sha256": "0ccab3ea1a533c61dc6800d669a5d1d19183d8b72607fb12b062d9306fe3a38e",
-      "claim": "dg/d(log a)=\u2212\u03b2\u2080g\u00b3 with g(a) decreasing as a\u21920.",
-      "problem": "For a lattice spacing a inversely proportional to energy scale, dg/dlog(a) has the opposite sign to \u03bcdg/d\u03bc. The displayed one-loop function has positive derivative with respect to log(a).",
+      "claim": "dg/d(log a)=−β₀g³ with g(a) decreasing as a→0.",
+      "problem": "For a lattice spacing a inversely proportional to energy scale, dg/dlog(a) has the opposite sign to μdg/dμ. The displayed one-loop function has positive derivative with respect to log(a).",
       "proposed_correction": "State the negative beta function with respect to log energy scale, or change sign when using log spacing. RGFlow currently has no differential-relation field.",
-      "evidence": "PDG2025QCD\u00a79.1.1eq9.3 and local function atContinuumLimit201\u2013215.",
+      "evidence": "PDG2025QCD§9.1.1eq9.3 and local function atContinuumLimit201–215.",
       "status": "Read-only source-comment finding; no Lean changes."
     },
     {
       "path": "PhysProof/Foundations/Awareness/Separation.lean",
       "line": 152,
       "sha256": "b69b9be03d601f1d990b0b50d5a8379939b7644ed99148b6a0b57b67302f5fde",
-      "claim": "A1\u2227A3 is semidecidable and finite A2/A4 checks are executable.",
+      "claim": "A1∧A3 is semidecidable and finite A2/A4 checks are executable.",
       "problem": "The code proves reassociation; A1 has an arbitrary universal physical-state quantifier and both functions/alphabet lack effectiveness conditions. A2/A4 Decidable instances are explicitly noncomputable real comparison.",
       "proposed_correction": "Remove unqualified algorithmic claims or add a concrete effective model and prove the intended semidecision procedure.",
-      "evidence": "Core77\u2013105,173\u2013174,209\u2013210,233\u2013234;Separation162\u2013190.",
+      "evidence": "Core77–105,173–174,209–210,233–234;Separation162–190.",
       "status": "Read-only source-comment finding; no Lean changes."
     },
     {
@@ -107,10 +107,90 @@
       "line": 931,
       "sha256": "4355a5c2a047b894e2f862e47a4566d5af9868b089765e0c1c84cb3c571296cd",
       "claim": "All integrals converge absolutely for compact G and finite lattice since the kernel is bounded by1.",
-      "problem": "partitionFunction accepts an arbitrary measure, arbitrary temporalAction and arbitrary real \u03b2 without measurability, integrability, action-sign or finite-measure hypotheses. Compactness alone does not supply these assumptions.",
+      "problem": "partitionFunction accepts an arbitrary measure, arbitrary temporalAction and arbitrary real β without measurability, integrability, action-sign or finite-measure hypotheses. Compactness alone does not supply these assumptions.",
       "proposed_correction": "Qualify the comment as conditional on the intended finite Haar measure, measurable bounded action and relevant parameter assumptions; totalized integral definition is not a convergence proof.",
-      "evidence": "Direct declaration910\u2013940; no additional hypotheses in the definition.",
+      "evidence": "Direct declaration910–940; no additional hypotheses in the definition.",
       "status": "Read-only source-comment finding; no Lean changes."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+      "line": 407,
+      "sha256": "df4eceef81a0b26ed2b8a740b06e78901197fa3ca0a83af071762c3e053f1d61",
+      "claim": "cluster_expansion_convergence is the full convergent connected-cluster expansion of log Z.",
+      "problem": "pressure at356 is only a Finset sum of absolute activities. The theorem407–423 bounds it using sizeFunction_nonneg; it does not use kp_bound or define log Z, connected clusters or an infinite series. The distance449 is constant1.",
+      "proposed_correction": "Describe this result as a finite activity estimate; reserve convergence/correlation-decay claims for actual cluster coefficients, partition function identity and analytic estimates.",
+      "evidence": "Direct source356–424,449–454,490–537 and583–607; standard expansion Fernández–Procacci Section2 equations2.2,2.7.",
+      "status": "Read-only finding for integrator; glossary scope corrected. No Lean modification."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+      "line": 240,
+      "sha256": "df4eceef81a0b26ed2b8a740b06e78901197fa3ca0a83af071762c3e053f1d61",
+      "claim": "The local incompatibility relation and kp_bound directly model standard hard-core Kotecký–Preiss convergence.",
+      "problem": "The record requires self-compatibility. Standard hard-core KP includes each polymer itself in the incompatibility sum. A one-polymer model with no incompatible pairs allows arbitrary activity and zero sizeFunction in this record, so the usual convergence criterion cannot simply be imported.",
+      "proposed_correction": "Distinguish the current off-diagonal finite bound from hard-core KP; a strengthened API needs self-exclusion or a mathematically proved translation with the corresponding self-activity restriction.",
+      "evidence": "Local229–299; Fernández–Procacci https://webspace.science.uu.nl/~ferna107/papers/ferpro07.pdf Section2 equations2.12–2.18 explicitly includes self-incompatibility.",
+      "status": "Read-only finding for integrator; glossary scope corrected. No Lean modification."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
+      "line": 609,
+      "sha256": "0c892e913ed948e14838f33ad67c756b93647f6829da3c06594bb4cf30d0ea10",
+      "claim": "Measurability alone ensures the reflection pairing integral is well-defined as a physical finite form.",
+      "problem": "The Lean Bochner integral is totalized; a nonintegrable product may yield0. The predicate requires only nonnegative real part and does not itself assume reflection-invariance or reality.",
+      "proposed_correction": "Specify an integrable positive-time observable domain and conditions giving a Hermitian sesquilinear pairing, or state clearly that this predicate alone is insufficient for reconstruction.",
+      "evidence": "Direct definition609–618; separate ReflectionPositive record and OSHilbertSpace construction should retain their own precise scope.",
+      "status": "Read-only finding for integrator; glossary scope corrected. No Lean modification."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+      "line": 161,
+      "sha256": "0b69826567b0a95cca0fa74a08a042c3ef86b1682a7c980fe17480c88744a2ee",
+      "claim": "Glossary may identify OSTheory with the full standard Osterwalder–Schrader system.",
+      "problem": "The existing proof shows all positive-degree Schwinger functions vanish from its all-function linearity and covariance, and every OSTheory equals the trivial one. Its hasMassGap predicate therefore reduces to0<Δ.",
+      "proposed_correction": "Keep this known record limitation visible in glossary and downstream interpretations; substantive OS reconstruction requires a correctly restricted test-function space and full axioms.",
+      "evidence": "Direct proof161–244 and OsterwalderSchrader400–500.",
+      "status": "Existing explicitly proved source limitation, not a newly discovered hidden defect. No Lean edits; do not generalize to standard OS or standalone ReflectionPositive."
+    },
+    {
+      "path": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
+      "line": 188,
+      "sha256": "94e57ec69b14bdb9206ec9cce60389f129a0d3dfc10392cfc76550734a360f6f",
+      "claim": "Mathlib complex inner product is linear in the first argument.",
+      "problem": "The pinned Mathlib inner_smul_left conjugates the scalar; inner_smul_right is linear. The source comment reverses its convention.",
+      "proposed_correction": "Say conjugate-linear in the first argument and linear in the second; squared norms remain unchanged by swapping conjugate overlap convention.",
+      "evidence": "Mathlib/Analysis/InnerProductSpace/Defs.lean248–252 at Git revision0c154d67103f74be3a0f2c509f72ccbf5be9f2a7.",
+      "status": "Read-only finding for integrator; glossary scope corrected. No Lean modification."
+    },
+    {
+      "path": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+      "line": 212,
+      "sha256": "9cdee4da8f3893a518895bdf182060caa0c8a7b0fa8f73f01c732e2b3d417911",
+      "claim": "Moreva external observer sees oscillatory evolution while the internal observer sees stationary reduced-state fidelity to a fully mixed state.",
+      "problem": "Moreva states the reverse observer roles. Its Figure3b fidelity compares the reconstructed global joint state to the initial entangled state. Extraction of stored0.85±0.10 and0.95±0.05 was not established from the inspected primary paper.",
+      "proposed_correction": "Correct observer labels and fidelity object, then separately document the exact numerical extraction or relabel the benchmarks as unverified project inputs. Preserve historical names through explicit migration if they are API consumers.",
+      "evidence": "Local212–255,310–352; primary https://arxiv.org/html/1310.4691 observer/super-observer discussion,Figure3caption,experimental setup. Independently read by physics reviewer and batch owner.",
+      "status": "Read-only finding for integrator; glossary scope corrected. No Lean modification."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 394,
+      "sha256": "15aa94cce29e93b0e7fd1b7e303c5a92c95f04c7f8b8699811db036c071c8c45",
+      "claim": "LocCovQFTTheory carries full observable-algebra Einstein causality.",
+      "problem": "LocCovQFT assigns bare types and functions. einsteinCausality concludes push f1 a1=push f1 a1; there is no multiplication or commutation test. Source already documents this placeholder. Base geometry also uses opaque defaults.",
+      "proposed_correction": "Describe a structural interface, preserving the distinction from BFV observable-algebra functors; implement algebra and genuine causal/geometric conditions in a separately scoped proof change.",
+      "evidence": "Direct306–436; BFV primary https://arxiv.org/html/math-ph/0112041 Section2.2 and Definition2.1.",
+      "status": "Documented API limitation; no claim that source conceals the placeholder. Glossary corrected, no Lean edit."
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 176,
+      "sha256": "9d89d80925d5c9c33bb6968683f52ec503308eabfd89d62c884449212dd99b30",
+      "claim": "The record’s first differentiability plus totalized second-derivative equation gives a full nonzero physical WDW state.",
+      "problem": "There is no twice-differentiability or nonzero/normalization premise, so the record does not establish those physical or analytic conditions. Separate comments conflate HΨ=0 with H=0.",
+      "proposed_correction": "Keep the record’s exact fields visible; require the necessary derivative regularity and physical-state conditions for a stronger ODE interpretation, and distinguish the kernel of a constraint operator from the zero operator.",
+      "evidence": "Direct176–204,217–231; Kiefer–Sandhöfer https://arxiv.org/html/0804.0672 Sections2–3 and appendix Hamiltonian constraint.",
+      "status": "Read-only finding for integrator; glossary scope corrected. No Lean modification."
     }
   ]
 }

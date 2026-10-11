@@ -1,0 +1,61 @@
+{
+  "id": "graph-coloring",
+  "entry": {
+    "id": "graph-coloring",
+    "title": "Graph coloring / chromatic number",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A proper vertex coloring assigns colors so that adjacent vertices have different colors. For a finitely colorable graph, its chromatic number is the smallest number of colors in a proper coloring.</p>\n<p class=\"entry-scope\">For unit-distance plane coloring, vertices are points of the Euclidean plane and adjacency means distance exactly one. PhysProof’s ProperColoring requires this condition for every such pair. Its separate WeakMeasurableColoring uses an almost-everywhere measure condition and must not be silently substituted for proper coloring. Finite obstruction graphs supply lower bounds; a coloring of the whole plane supplies an upper bound.</p>\n<!--P:graph-coloring--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Colors separate pairs connected by the specified adjacency rule. On the unit-distance graph, nearby points need not differ unless their distance is exactly one.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Combinatorics/PlaneColoring/Basic.lean</code>, <code>PhysProof/Combinatorics/MoserSpindle.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Combinatorics/PlaneColoring/Basic.lean",
+      "sources": [
+        "PhysProof/Combinatorics/MoserSpindle.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "graph coloring",
+      "graph colouring",
+      "chromatic number",
+      "plane coloring",
+      "plane colouring"
+    ],
+    "source_references": [
+      "PhysProof/Combinatorics/PlaneColoring/Basic.lean",
+      "PhysProof/Combinatorics/MoserSpindle.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Combinatorics/PlaneColoring/Basic.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "67504c5e0d03ccdf79fc350135833310dbdc0a1c79331be13aaa4174d3d7b52f",
+        "lines_or_sections": "20–50",
+        "supports": "Euclidean plane carrier, everywhere proper coloring, distinct weak measurable coloring and natural-number infimum definition."
+      },
+      {
+        "path_or_url": "PhysProof/Combinatorics/MoserSpindle.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "b2e6b05d1c4a3ba3ffa49f0aeaede26024658b2e192f4e4b2b7808af0799e4a3",
+        "lines_or_sections": "195–221; 319–343",
+        "supports": "Finite-coloring definition and explicit finite unit-distance obstruction."
+      }
+    ],
+    "findings": [
+      "Qualified the finite-number formulation and made the exact-distance rule explicit.",
+      "Distinguished everywhere proper coloring from the separately defined measure-theoretic weakening.",
+      "Direct source review delegated to physics reviewer; batch owner inspected the full proposed definition, scope and analogy and independently matched all local source hashes. High-risk Moreva observer/fidelity, Haag–Kastler fields, modular-data scope and Hadamard growth statements cross-checked by batch owner."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

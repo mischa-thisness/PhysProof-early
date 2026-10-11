@@ -1,0 +1,46 @@
+{
+  "id": "lattice-gauge",
+  "entry": {
+    "id": "lattice-gauge",
+    "title": "lattice gauge theory",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Lattice gauge theory assigns group elements to oriented edges, with inverse elements for reversed transport. Ordered products around plaquettes enter a gauge-invariant Wilson action; the lattice provides a regulator for studying a gauge theory.</p>\n<p class=\"entry-scope\">PhysProof’s inspected lattice module uses integer-coordinate site labels and an explicitly supplied finite plaquette set. It proves conjugation covariance and Wilson-action invariance assuming a conjugation-invariant trace. These algebraic results do not by themselves give a finite periodic lattice, a constructed continuum quantum field theory or restored Poincaré symmetry; those require additional measure and limit arguments.</p>\n<!--P:lattice-gauge--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Each edge records transport between nearby sites. Multiplying around a small loop detects curvature; refining the grid is a further analytic problem, not a consequence of drawing the loops.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "lattice gauge theory",
+      "lattice gauge"
+    ],
+    "source_references": [
+      "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "cd2fdd2f65764a3b25e1e14023400b87f62a282d03ec0ca90b057b688c79775d",
+        "lines_or_sections": "245–321;367–470",
+        "supports": "Actual site carrier, gauge configurations, Wilson action and invariance hypotheses."
+      }
+    ],
+    "findings": [
+      "Replaced generic project-context source with the actual algebra and separated gauge invariance from continuum restoration."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "bell-theorem",
+  "entry": {
+    "id": "bell-theorem",
+    "title": "Bell's theorem / Tsirelson bound",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Bell’s theorem excludes local hidden-variable models satisfying the stated statistical independence assumptions from reproducing all quantum correlations. In the CHSH form, the classical bound is2 while suitable quantum measurements attain $2\\sqrt2$.</p>\n<p class=\"entry-scope\">PhysProof proves a CHSH inequality for measurable local responses bounded by1 under one setting-independent probability measure, then a contradiction with four supplied singlet-correlation values. Its quantumCorrelation_singlet is the defined cosine formula. The declaration named tsirelson_bound proves a square-root identity and that the quantum value exceeds2; that declaration does not prove the universal operator upper bound. Experimental tests and their loophole analysis are additional evidence.</p>\n<!--P:bell-theorem--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Correlated local instructions have a numerical ceiling under the model’s assumptions. Four ideal quantum correlations cross that ceiling; identifying the ideal setup with a laboratory requires separate analysis.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/Quantum/BellTheorem.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Quantum/BellTheorem.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Bell's theorem",
+      "Bell theorem",
+      "Bell’s theorem"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Quantum/BellTheorem.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/BellTheorem.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "3a01220ce112bfe7c12d3dc018f59f009511308add8a9daec5a40bc2d151ccb9",
+        "lines_or_sections": "125–159;270–301;340–417",
+        "supports": "Shared measure/locality hypotheses, CHSH inequality, defined cosine correlations and scope of tsirelson_bound."
+      }
+    ],
+    "findings": [
+      "Replaced indirect NonlocalRealism anchor and distinguished the local arithmetic Tsirelson declaration from a universal quantum bound."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

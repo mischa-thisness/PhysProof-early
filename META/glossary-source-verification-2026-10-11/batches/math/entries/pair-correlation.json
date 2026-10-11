@@ -1,0 +1,67 @@
+{
+  "id": "pair-correlation",
+  "entry": {
+    "id": "pair-correlation",
+    "title": "Montgomery pair correlation",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Montgomery’s pair-correlation conjecture predicts the statistics of differences between zeta-zero heights after rescaling to mean spacing one. Away from the diagonal, the predicted density is $1-(\\sin(\\pi u)/(\\pi u))^2$, the corresponding GUE bulk two-point density.</p>\n<p class=\"entry-scope\">Montgomery’s original restricted-support result assumed the Riemann hypothesis; later unconditional variants use carefully specified formulations. The full pair-correlation claim remains a conjecture in the cited research. PhysProof’s MontgomeryPairCorrelationHolds is an opaque proposition with a placeholder axiom: its type contains no zero-counting limit or kernel formula.</p>\n<!--P:pair-correlation--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Compare the distribution of distances between pairs of marks after normalizing their average spacing. A shared statistical pattern does not construct an operator whose spectrum is the zeta zeros, nor is it the same statistic as nearest-neighbour spacing.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Targets/RiemannHypothesis.lean</code>, <a href=\"https://arxiv.org/html/2306.04799\" target=\"_blank\" rel=\"noopener\">2306.04799</a>, <a href=\"https://arxiv.org/html/2503.15449v4\" target=\"_blank\" rel=\"noopener\">2503.15449v4</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Targets/RiemannHypothesis.lean",
+      "sources": [
+        "https://arxiv.org/html/2306.04799",
+        "https://arxiv.org/html/2503.15449v4"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Montgomery pair correlation",
+      "pair-correlation conjecture"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Targets/RiemannHypothesis.lean",
+      "https://arxiv.org/html/2306.04799",
+      "https://arxiv.org/html/2503.15449v4"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Targets/RiemannHypothesis.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "70b8004d512041e2aae61b7bd2fa352cd26bf078206dcd89afcee0e6a5be9a27",
+        "lines_or_sections": "1081–1104",
+        "supports": "Opaque proposition and axiom-dispatched named result; the conjectural formula appears only in comments."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/2306.04799",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§1, equations1.1–1.4 and Theorem1",
+        "supports": "Original RH assumption and restricted Fourier range, contrasted with the authors’ unconditional variant."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/2503.15449v4",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§§1–4, normalization and Pair Correlation Conjecture",
+        "supports": "Pair-correlation formulation in terms of vertical differences and multiplicities; current conditional research still assumes PCC."
+      }
+    ],
+    "findings": [
+      "Added mean-spacing normalization and off-diagonal distinction; avoided equating pair correlation with nearest-neighbour spacing.",
+      "Corrected the omission of RH in the original theorem and replaced typed-placeholder rhetoric with the exact absence of a mathematical formula in the opaque type.",
+      "Direct source review delegated to physics reviewer; batch owner inspected the full proposed definition, scope and analogy and independently matched all local source hashes. High-risk Moreva observer/fidelity, Haag–Kastler fields, modular-data scope and Hadamard growth statements cross-checked by batch owner."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

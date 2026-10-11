@@ -1,0 +1,58 @@
+{
+  "id": "gribov-ambiguity",
+  "entry": {
+    "id": "gribov-ambiguity",
+    "title": "Gribov ambiguity",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Gribov ambiguity occurs when different gauge-equivalent configurations satisfy the same proposed gauge-fixing condition. Under appropriate geometric and regularity assumptions, choosing one representative continuously on every gauge orbit can be obstructed.</p>\n<p class=\"entry-scope\">The gauge group, spacetime, boundary conditions and topology matter. PhysProof distinguishes set-theoretic slices from continuous slices; its no-global-slice theorem assumes an opaque GribovAdmissibleTopology and dispatches to an axiom. It also proves that the topology restriction cannot simply be dropped. This does not justify a blanket assertion about every Abelian or non-Abelian model.</p>\n<!--P:gribov-ambiguity--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A naming convention can select the same physical situation more than once. Even when one representative can be chosen abstractly, arranging all such choices continuously is a stronger demand.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Geometry/FiberBundle/GaugeTransformation.lean</code>, <a href=\"https://arxiv.org/html/1202.1491\" target=\"_blank\" rel=\"noopener\">1202.1491</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "sources": [
+        "https://arxiv.org/html/1202.1491"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Gribov ambiguity",
+      "Gribov copies"
+    ],
+    "source_references": [
+      "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "https://arxiv.org/html/1202.1491"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "6dfad7151dd894d743294390688adf3185cda371b2f1ac78228ede701793361d",
+        "lines_or_sections": "612–663; 696–741; 769–774",
+        "supports": "Slice predicates, opaque topology premise, no-slice axiom and the counterexample motivating the premise."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/1202.1491",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§1.2; §2.2.3",
+        "supports": "Gauge-orbit quotient, residual copies and continuous-gauge obstruction with regularity conditions."
+      }
+    ],
+    "findings": [
+      "Replaced unrestricted obstruction language with explicit topology and regularity scope.",
+      "The source file’s proof boundary is the opaque admissibility premise plus named axiom, not a general construction of the relevant Sobolev orbit bundle.",
+      "Direct source review delegated to physics reviewer; batch owner inspected the full proposed definition, scope and analogy and independently matched all local source hashes. High-risk Moreva observer/fidelity, Haag–Kastler fields, modular-data scope and Hadamard growth statements cross-checked by batch owner."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

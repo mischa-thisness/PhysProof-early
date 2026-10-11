@@ -1,0 +1,48 @@
+{
+  "id": "parallel-transport",
+  "entry": {
+    "id": "parallel-transport",
+    "title": "Parallel transport",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Parallel transport uses a connection to carry a vector or fiber element along a specified path by taking the endpoint of the appropriate horizontal lift.</p>\n<p class=\"entry-scope\">The result generally depends on the connection and path. PhysProof’s parallelTransportAlong works in its additive-group bundle setting and takes a named subdivision and chart sequence. Endpoint independence is proved for lifts over that same subdivision; the cited result does not establish independence across arbitrary chart choices or a general non-Abelian SU(N) transport theory.</p>\n<!--P:parallel-transport--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A rule for maintaining direction along a route determines the endpoint. Choosing a different route can change that endpoint even if the starting and ending base points agree.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "parallel transport",
+      "parallelTransport"
+    ],
+    "source_references": [
+      "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "4acd7e56cf7922567f5d36d383bb3c7df764c672d5d0fee2dfb55809d197b598",
+        "lines_or_sections": "115–217; 220–226",
+        "supports": "Multiplicative wrapper of an additive normed space, named-subdivision lift data, endpoint definition and same-subdivision well-definedness."
+      }
+    ],
+    "findings": [
+      "Added the material common-subdivision/chart restriction present in the proof.",
+      "Retained additive versus non-Abelian scope without denying noncommuting linear ODE work elsewhere in the project.",
+      "Direct source review delegated to physics reviewer; batch owner inspected the full proposed definition, scope and analogy and independently matched all local source hashes. High-risk Moreva observer/fidelity, Haag–Kastler fields, modular-data scope and Hadamard growth statements cross-checked by batch owner."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}
