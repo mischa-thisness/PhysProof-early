@@ -1,12 +1,12 @@
 {
   "generated": "2026-10-10T19:41:10.160210",
   "stats": {
-    "total": 10,
-    "open": 9,
+    "total": 9,
+    "open": 8,
     "orphaned": 1,
-    "total_sorry_tokens": 10,
-    "done": 650,
-    "done_historical": 821,
+    "total_sorry_tokens": 9,
+    "done": 651,
+    "done_historical": 822,
     "provenance_census": {
       "present": 667,
       "axiomatized": 2,
@@ -15,7 +15,7 @@
       "unverifiable": 0
     },
     "vacuous": 3,
-    "ready": 9,
+    "ready": 8,
     "blocked": 0,
     "stuck": 0,
     "permanent": 32,
@@ -94,7 +94,7 @@
         "done_tokens": 4
       }
     },
-    "done_scanner_raw": 664,
+    "done_scanner_raw": 665,
     "done_source": "classify-proof-kind.py (s837, prop-2026-08-12-011)"
   },
   "sorrys": [
@@ -33996,7 +33996,7 @@
       "name": "theorem coulomb_selfadjoint_realization_unconditional",
       "kind": "theorem",
       "decl_name": "coulomb_selfadjoint_realization_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "Agreement with the fixed Coulomb action, including the test-function domain.",
@@ -34006,8 +34006,8 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 6,
-      "last_attempt": "2026-10-09T17:02:39.179341",
-      "last_attempt_notes": "[partial] constructive: Hardy bound, Fourier kinetic core, graph perturbation and real-shift Neumann inverse: Constructed and proved coulomb_realization_exists_unique for every real charge at isolated source d247d73e7825bfd8b6663b7c7497b6a740fde227; full 8979-job build, 28 new pure-kernel guards and four-module replay passed against imported environments. Original named sorry unchanged: shared-definition extraction required to remove import cycle, proposed as prop-2026-10-09-001. Main integration pending; no public bootstrap claimed.",
+      "last_attempt": "2026-10-11T09:05:18.675639",
+      "last_attempt_notes": "Closed 2026-10-11 by prop-2026-10-09-001 wiring: exact coulomb_realization_exists_unique Z (CoulombRealization.lean, Codex s935); assert_pure_kernel green; full build 9003 jobs. hZ binder now unused: the result holds for every real Z.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -34062,7 +34062,7 @@
           "timestamp": "2026-10-09T17:02:39.179341"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempts": 0,

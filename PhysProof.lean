@@ -234,6 +234,7 @@ import PhysProof.Physics.Classical.Maxwell
 import PhysProof.Physics.Quantum.HilbertSpaceQM
 import PhysProof.Physics.Quantum.SchrodingerEquation
 import PhysProof.Physics.Quantum.HydrogenForm
+import PhysProof.Physics.Quantum.CoulombAction
 import PhysProof.Physics.Quantum.CoulombDomain
 import PhysProof.Physics.Quantum.CoulombSchwartzOperator
 import PhysProof.Physics.Quantum.CoulombGreen

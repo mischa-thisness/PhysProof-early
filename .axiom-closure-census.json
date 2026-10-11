@@ -1,10 +1,10 @@
 {
  "query_scope": "declaring-module-v1",
- "generated": "2026-10-11T00:50:51.304761+00:00",
- "lean_max_mtime": 1791679521.86253,
+ "generated": "2026-10-11T15:07:30.908988+00:00",
+ "lean_max_mtime": 1791730992.0616012,
  "scanned": 29524,
- "pure": 28972,
- "impure_count": 552,
+ "pure": 28973,
+ "impure_count": 551,
  "impure": {
   "PhysProof.Awareness.sun_alphabetization_closure_open": {
    "module": "PhysProof.Foundations.Awareness.Sun",
@@ -531,12 +531,6 @@
    "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftGap",
    "axioms": [
     "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
-   ]
-  },
-  "PhysProof.HydrogenForm.coulomb_selfadjoint_realization_unconditional": {
-   "module": "PhysProof.Physics.Quantum.HydrogenForm",
-   "axioms": [
-    "sorryAx"
    ]
   },
   "PhysProof.InformationThermodynamics.a1_selfmodel_regress_unpriced_open": {
@@ -4040,7 +4034,6 @@
    "PhysProof.Cognition.smm_convergence_unexhibited",
    "PhysProof.Constructive.uv_stability",
    "PhysProof.GridAreaLaw.uniform_area_law_unconditional",
-   "PhysProof.HydrogenForm.coulomb_selfadjoint_realization_unconditional",
    "PhysProof.InformationThermodynamics.a1_selfmodel_regress_unpriced_open",
    "PhysProof.InformationThermodynamics.quantum_exact_cost_open",
    "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_unconditional",
@@ -7332,6 +7325,10 @@
    "pure": 28,
    "impure": 0
   },
+  "PhysProof.Physics.Quantum.CoulombAction": {
+   "pure": 3,
+   "impure": 0
+  },
   "PhysProof.Physics.Quantum.CoulombCharge": {
    "pure": 4,
    "impure": 0
@@ -7481,8 +7478,8 @@
    "impure": 0
   },
   "PhysProof.Physics.Quantum.HydrogenForm": {
-   "pure": 7,
-   "impure": 1
+   "pure": 5,
+   "impure": 0
   },
   "PhysProof.Physics.Quantum.IdentityChannelCapacity": {
    "pure": 44,
@@ -8077,5 +8074,5 @@
    "impure": 2
   }
  },
- "olean_max_mtime": 1791679719.1735144
+ "olean_max_mtime": 1791731093.366428
 }

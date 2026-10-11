@@ -1,4 +1,4 @@
-import PhysProof.Physics.Quantum.HydrogenForm
+import PhysProof.Physics.Quantum.CoulombAction
 import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
 
 /-!
