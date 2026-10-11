@@ -14,14 +14,24 @@
   description = "Codex private configuration file"
   path = '''(^|/)\.codex/(config\.toml|auth\.json)$'''
 
-[allowlist]
-  description = "Public tokens and content hashes"
+[[allowlists]]
+  description = "Public tokens"
   # Cloudflare Web Analytics beacon token (public tracking ID, not a secret)
   # Equivalent to Google Analytics measurement ID - safe to commit.
-  # Bare SHA-1 and SHA-256 hex digests: build receipts and evidence records
-  # name files by content hash under keys such as "evidence_key".
   regexes = [
     '''1bdcf9e4c8474019a89b508e0f635c6d''',
-    '''^[0-9a-f]{40}$''',
-    '''^[0-9a-f]{64}$''',
+  ]
+
+[[allowlists]]
+  description = "Generated research records"
+  # META/ receipts, workflow results and notes name things by content hash
+  # ("evidence_key": <sha256>) and by key-like identifiers ("key":
+  # "layer2-..."), which the heuristic generic-api-key rule reads as secrets:
+  # every finding in the last 1,500 commits was one of these. Only that one
+  # heuristic is skipped here; the format-specific rules (GitHub, Anthropic,
+  # OpenAI, Cloudflare, AWS, private keys, ...) still scan these paths.
+  targetRules = ["generic-api-key"]
+  paths = [
+    '''(^|/)META/''',
+    '''(^|/)\.validation-axiom-evidence\.json$''',
   ]

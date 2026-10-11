@@ -52,12 +52,22 @@ class GitleaksConfigTests(unittest.TestCase):
     def test_codex_tracked_hooks_still_commit(self):
         self.assertEqual(self.protect({".codex/hooks.json": '{"hooks": {}}\n'}), 0)
 
-    def test_content_hash_receipts_still_commit(self):
-        digest = "ab" * 32
+    def test_research_records_still_commit(self):
+        """The false positives seen in 1,500 commits: hashes and key-like ids in META/."""
+        digest = secrets.token_hex(32)
         receipt = (f'{{"evidence_key": "{digest}",\n'
                    f' "journal-push-perkey-refactor-spec.md": "{digest}",\n'
+                   f' "key": "layer2-scope-review1",\n'
                    f' "commit": "{"cd" * 20}"}}\n')
         self.assertEqual(self.protect({"META/run/receipt.json": receipt}), 0)
+        self.assertEqual(self.protect({".validation-axiom-evidence.json": receipt}), 0)
+
+    def test_generic_rule_still_applies_outside_research_records(self):
+        digest = secrets.token_hex(32)
+        self.assertEqual(self.protect({"config/settings.toml": f'api_key = "{digest}"\n'}), 1)
+
+    def test_format_specific_rules_still_scan_research_records(self):
+        self.assertEqual(self.protect({"META/run/transcript.md": f'token = "{self.fake_token()}"\n'}), 1)
 
     def test_allowlist_only_config_was_blind(self):
         """Control: the pre-2026-10-11 config (allowlist only) passed a token."""
