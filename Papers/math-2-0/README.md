@@ -314,7 +314,9 @@ too, were checked only in scratch probes.
   field; `igp24_transitive_groups_degree24` is
   `witness_level: definitional`. Both commits were rebased onto main as it
   stood at publication (after the HydrogenForm closure and the lifecycle
-  root-module commits); no Lean file of theirs overlaps these.
+  root-module commits); the only Lean file both sides touch is
+  `PhysProof.lean` (separate import lines; the rebase was clean and the full
+  build passed).
 - Status: the masthead, the dateline and the seven modules' docstrings went
   from "draft" to V1.0, and each module's `@dashboard` links now start with
   the companion paper (`TaoMath2.lean`'s `url` points at it, as

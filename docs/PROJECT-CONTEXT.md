@@ -73,8 +73,9 @@ s888, D3 of `prop-2026-08-26-001`).
 (s306) through *Math 2.0, Compiled* (V1.0, 2026-10-11), plus three October 2026
 papers of other kinds (the research synthesis *The Heritable Whole*, the research
 manuscript *Compassionate Intelligence* and the applications guide *From Proof to
-Prototype*) — full index in the `papers-index` skill; invoke it when the
-papers are in scope.
+Prototype*) — full index in the `papers-index` skill (the three October papers
+so far only in its `.agents/skills/` copy); invoke it when the papers are in
+scope.
 
 Real, long-term open-source research. Every line typechecks. Every `sorry`
 is intentional and documented. Honesty is the highest discipline — see **Core Principles**.
