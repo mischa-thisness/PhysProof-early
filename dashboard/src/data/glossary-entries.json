@@ -98,18 +98,30 @@
       "title": "Project vocabulary"
     },
     "aliases": [],
-    "html": "<p class=\"entry-definition\">Slide 18 of T. Tao’s <em>Math 2.0</em> lecture (Caltech, 9 October 2026) draws the “Math 1.0” problem-solving ecosystem as a cycle captioned “Open problems are solved in a renewable cycle”, and slide 19 warns that indiscriminate use of AI to solve problems in a non-renewable fashion damages the field. The smallest model of the cycle, in <code>PhysProof/Foundations/ProofEconomy/Renewal.lean</code>, keeps a pool of promising open problems, solves a fraction s of the pool each step and adds r follow-up problems per problem solved, so the pool is multiplied by 1 − s(1 − r) each step (<code>pool</code>, <code>harvest</code>); the model and its parameters are the companion paper’s modelling choices, not Tao’s. With renewal credited per solved problem and an undiscounted infinite-horizon total, the harvests sum to P₀/(1 − r) whenever 0 &lt; s(1 − r) &lt; 2, so the speed s cancels (<code>lifetime_yield_eq</code>, <code>lifetime_yield_independent_of_speed</code>); the sum counts solved problems only where 0 ≤ s ≤ 1 and s(1 − r) ≤ 1 (<code>physical_iff</code>). The cancellation is a conservation identity, not a property of the geometric series (<code>conservation</code>). Under the file’s stated hypotheses, discounting the total makes speed help (<code>discounted_yield_strictMono_speed</code>); crediting renewal instead to attempting, at a fixed rate per open problem per step (the paper’s reading of slide 16), makes speed hurt for the undiscounted total (<code>attempt_lifetime_yield_strictAnti_speed</code>).</p>\n<p class=\"entry-scope\">These are theorems about a model, not measurements of mathematics. Which kind of renewal operates, and at what rate, are empirical premises the model does not settle, and reading AI capability as harvest speed is a modelling choice. See the companion paper <a href=\"/math-2-0\" target=\"_blank\">Math 2.0, Compiled</a>.</p>\n\n<p>Source: <code>PhysProof/Foundations/ProofEconomy/Renewal.lean</code></p>\n",
-    "review": null,
+    "html": "<p class=\"entry-definition\">A renewable cycle of mathematical problems replenishes a pool of open problems as work produces further questions. PhysProof models this by solving a fraction $s$ of a pool $P_t$ each step and adding $r$ follow-ups per problem solved: $P_{t+1}=[1-s(1-r)]P_t$. For fixed $r$, an undiscounted infinite-horizon harvest sums to $P_0/(1-r)$ when $0&lt;s(1-r)&lt;2$, independently of the admissible speed $s$.</p>\n<p class=\"entry-scope\">This is a model developed for <a href=\"/math-2-0\">Math 2.0, Compiled</a>, not a measured law of research. For $P_0&gt;0$, nonnegative harvests no larger than the pool, and a nonnegative pool at every step, require $0\\leq s\\leq1$ and $s(1-r)\\leq1$; convergence alone permits alternating negative pools. A negative $r$ represents net loss of further problems, not a literal negative count of new questions. The speed cancellation assumes fixed renewal per solution and no other inflow. Discounting future harvests or adding renewal from attempts changes the comparison. The model does not measure whether AI changes speed, renewal, the initial stock or the value of the problems.</p>\n<!--P:renewable-cycle--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Solving a problem can suggest more questions, so the supply need not behave like a fixed checklist. The formula tracks one stipulated replenishment rule. It does not establish how real mathematical ideas are generated or valued.</p></div></details><!--/P-->\n<p>Reviewed source: <code>PhysProof/Foundations/ProofEconomy/Renewal.lean</code>; <code>PhysProof/Foundations/Metatheory/TaoMath2.lean</code>. Declarations: <code>renewalRatio</code>, <code>pool_succ</code>, <code>harvest_hasSum</code>, <code>lifetime_yield_independent_of_speed</code>, <code>physical_iff</code>, <code>capability_drops_out</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Foundations/ProofEconomy/Renewal.lean",
+      "sources": [
+        "PhysProof/Foundations/Metatheory/TaoMath2.lean",
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    },
     "match_terms": [
       "renewable cycle",
-      "renewal model"
+      "renewal model",
+      "problem-renewal model"
     ],
     "source_references": [
-      "PhysProof/Foundations/ProofEconomy/Renewal.lean"
+      "PhysProof/Foundations/ProofEconomy/Renewal.lean",
+      "PhysProof/Foundations/Metatheory/TaoMath2.lean",
+      "META/glossary-resume-2026-10-11/content/source-review.json"
     ],
     "editorial_review": {
       "date": "2026-10-11",
-      "scope": "Definition and surrounding prose screened against the cited Lean file and the companion paper for internal consistency, stated hypotheses, misleading analogies and overclaim. Independent source verification is not recorded; no fresh kernel replay is implied."
+      "scope": "Definition, visible qualifications, analogy and explicit matching phrases reviewed together; formal model results kept separate from empirical claims and still-open targets."
     }
   },
   {
@@ -120,18 +132,29 @@
       "title": "Project vocabulary"
     },
     "aliases": [],
-    "html": "<p class=\"entry-definition\">In T. Tao’s account of verification (Mastodon thread of 25 July 2025), a blue team builds something (in his examples, a secure system, code, or speculative ideas for a math problem) and a red team looks for its flaws; given the unreliability and opacity of AI tools, he suggests they may be better put to work on the red team, and that blue-team use of AI should only be permitted up to the red team’s capability to catch and correct the errors it generates. <code>PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean</code> models the blue team’s vulnerabilities as the union of its members’ flaws and the red team’s findings as the union of its members’ finds (<code>blueVuln</code>, <code>redFound</code>). Adding a builder leaves the uncaught flaws unchanged exactly when the red team finds every flaw the builder adds that the blue team did not already have (<code>blue_insert_residual_eq_iff'</code>). Tao’s rule, that the red team catches all of the new builder’s flaws, is a sufficient condition, stronger than that one (<code>blue_insert_safe_of_covered</code>), and it is also necessary when the builder’s flaws are new (<code>blue_insert_residual_eq_iff_of_fresh</code>).</p>\n<p class=\"entry-scope\">The model is set algebra with no costs: in it, adding a reviewer never enlarges the uncaught flaws (<code>residual_antitone_red</code>), while replacing a reliable reviewer can (<code>replace_can_hurt</code>). It counts a found flaw as corrected and requires all flaws, not almost all, to be caught. Calling the two teams dual has more than one formal reading (<code>red_blue_dual</code>, <code>blue_strength_eq_biInter</code>). See the companion paper <a href=\"/math-2-0\" target=\"_blank\">Math 2.0, Compiled</a>.</p>\n\n<p>Source: <code>PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean</code></p>\n",
-    "review": null,
+    "html": "<p class=\"entry-definition\">A blue team constructs a system or proposal; a red team tries to find its flaws. In PhysProof’s set model, the blue team contributes a union of vulnerabilities and the red team a union of findings. The residual is the vulnerabilities minus the findings. Adding a builder leaves that residual unchanged exactly when the red team already finds every vulnerability newly introduced by that builder.</p>\n<p class=\"entry-scope\">The set model summarized here has no review costs, interaction effects or attention limits, and treats a found flaw as corrected. Covering all of the new builder’s flaws is sufficient; only flaws absent from the existing blue team are necessary to cover for an unchanged residual. Adding reviewers can only shrink the residual in this model, but replacing reviewers can enlarge it. These set identities do not establish that any real reviewer is reliable or that every finding is actionable.</p>\n<!--P:red-team-blue-team--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The builder’s list of possible mistakes is compared with the reviewers’ list of detectable mistakes. Adding a reviewer extends the second list only in this simplified model; real review also consumes time and requires deciding whether a reported problem is valid.</p></div></details><!--/P-->\n<p>Reviewed source: <code>PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean</code>. Declarations: <code>blueVuln</code>, <code>redFound</code>, <code>residual</code>, <code>blue_insert_residual_eq_iff'</code>, <code>blue_insert_safe_of_covered</code>, <code>blue_insert_residual_eq_iff_of_fresh</code>, <code>residual_antitone_red</code>, <code>replace_can_hurt</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean",
+      "sources": [
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    },
     "match_terms": [
       "red team",
-      "blue team"
+      "blue team",
+      "red-team review",
+      "blue-team construction"
     ],
     "source_references": [
-      "PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean"
+      "PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean",
+      "META/glossary-resume-2026-10-11/content/source-review.json"
     ],
     "editorial_review": {
       "date": "2026-10-11",
-      "scope": "Definition and surrounding prose screened against the cited Lean file and the companion paper for internal consistency, stated hypotheses, misleading analogies and overclaim. Independent source verification is not recorded; no fresh kernel replay is implied."
+      "scope": "Definition, visible qualifications, analogy and explicit matching phrases reviewed together; formal model results kept separate from empirical claims and still-open targets."
     }
   },
   {
@@ -6495,17 +6518,30 @@
       "title": "Information & computation"
     },
     "aliases": [],
-    "html": "<p class=\"entry-definition\">Filter precision is the fraction of a filter’s accepted items that are good. If a fraction p of the candidates is good, and the filter passes a good candidate with probability c and a bad one with probability ε, the precision is p·c / (p·c + (1 − p)·ε): <code>precision</code> in <code>PhysProof/Foundations/ProofEconomy/FilterPrecision.lean</code>. The one identity answers two questions. Read as verification: a sound filter (ε = 0, c &gt; 0) makes its output all good for every nonzero base rate p, so the precision of what it accepts says nothing about p (<code>sound_filter_erases_base_rate</code>), while the fraction of attempts it accepts, p·c, still determines p (<code>sound_acceptRate_injective</code>). Read as reporting: if successes are always reported and failures with probability q, then for a true success rate strictly between 0 and 1 the observed rate equals the true rate exactly when q = 1 (<code>reportedRate_eq_iff_full</code>), and any known q &gt; 0 still lets the true rate be recovered (<code>reportedRate_injOn</code>).</p>\n<p class=\"entry-scope\">These are elementary identities about a stated model in which each item passes independently with the stated probabilities. Whether a real verifier, referee or report stream fits that model is an empirical premise the file does not settle. Introduced with the companion paper <a href=\"/math-2-0\" target=\"_blank\">Math 2.0, Compiled</a>; related: <a href=\"#proof-indigestion\">proof indigestion</a>.</p>\n\n<p>Source: <code>PhysProof/Foundations/ProofEconomy/FilterPrecision.lean</code></p>\n",
-    "review": null,
+    "html": "<p class=\"entry-definition\">Filter precision is the probability that an accepted item is good. If the input good fraction is $p$, good items pass with conditional probability $c$, and bad items pass with conditional probability $\\varepsilon$, then precision is $pc/[pc+(1-p)\\varepsilon]$, provided the acceptance probability in the denominator is positive. These quantities are probabilities in $[0,1]$ when the formula is read statistically.</p>\n<p class=\"entry-scope\">With a sound filter ($\\varepsilon=0$), $p&gt;0$ and $c&gt;0$, precision is one and therefore cannot distinguish different positive input success rates. The acceptance rate $pc$ determines $p$ only when $c$ is fixed and known, and measuring it requires the attempt count. The formula is a conditional-probability identity, not an assumption that successive items are independent; independent attempts enter the module’s separate repeated-search model. With no accepted items, statistical precision is undefined even though Lean’s totalized division returns zero. In the reporting model, success reports are complete and failure reports occur at rate $q$: for $0&lt;p&lt;1$, the reported rate equals $p$ exactly at $q=1$, while known $q&gt;0$ permits recovery of $p$.</p>\n<!--P:filter-precision--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A flawless pile of accepted answers shows that the filter worked on that pile. It does not reveal how many failed attempts came before it. The attempt count and the filter’s known tendency to accept good answers answer a different question.</p></div></details><!--/P-->\n<p>Reviewed source: <code>PhysProof/Foundations/ProofEconomy/FilterPrecision.lean</code>; <code>PhysProof/Foundations/Metatheory/TaoMath2.lean</code>. Declarations: <code>precision</code>, <code>acceptRate</code>, <code>precision_sound</code>, <code>sound_acceptRate_injective</code>, <code>reportedRate_eq_iff_full</code>, <code>reportedRate_injOn</code>, <code>one_filter_two_questions</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
+      "sources": [
+        "PhysProof/Foundations/Metatheory/TaoMath2.lean",
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    },
     "match_terms": [
-      "filter precision"
+      "filter precision",
+      "false-pass rate",
+      "false pass rate"
     ],
     "source_references": [
-      "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean"
+      "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
+      "PhysProof/Foundations/Metatheory/TaoMath2.lean",
+      "META/glossary-resume-2026-10-11/content/source-review.json"
     ],
     "editorial_review": {
       "date": "2026-10-11",
-      "scope": "Definition and surrounding prose screened against the cited Lean file and the companion paper for internal consistency, stated hypotheses, misleading analogies and overclaim. Independent source verification is not recorded; no fresh kernel replay is implied."
+      "scope": "Definition, visible qualifications, analogy and explicit matching phrases reviewed together; formal model results kept separate from empirical claims and still-open targets."
     }
   },
   {
@@ -14318,6 +14354,227 @@
     "source_references": [
       "META/s936-glossary-audit/hydrogen-source-review.json",
       "https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1"
+    ]
+  },
+  {
+    "id": "wilson-plaquette",
+    "title": "Wilson plaquette and plaquette action",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A plaquette is an elementary closed loop around one lattice square. Its holonomy $U_p$ is the ordered product of link variables, using inverses for reversed links. For $SU(N)$ with $N\\geq1$, the normalized Wilson plaquette action is $s_p(U)=1-\\operatorname{Re}\\operatorname{tr}(U_p)/N$. The Wilson action sums these contributions over the chosen plaquettes; unitarity gives $0\\leq s_p\\leq2$.</p>\n<p class=\"entry-scope\">The reviewed source proves the trace bounds and factorization of the finite Gibbs weight. Plaquettes sharing links are generally dependent: factorizing the weight does not factorize the probability measure. A general oriented edge four-tuple need not be a closed lattice loop; <code>WilsonPlaquetteGraph</code> supplies genuine torus plaquettes and proves the closed-loop correspondence. The formal zero-matrix-size case uses totalized division and is not a physical $SU(0)$ gauge model. These results do not supply an infinite-volume limit, correlation decay or a mass gap.</p>\n<!--P:wilson-plaquette--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Multiply the link transformations around a square and compare the result with doing nothing. The trace yields a local action contribution. Neighboring squares reuse links, so local contributions cannot automatically be treated as independent random variables.</p></div></details><!--/P-->\n<p>Reviewed source: <code>PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean</code>; <code>PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean</code>; <code>PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean</code>. Declarations: <code>plaqHolonomy</code>, <code>plaqAction_eq_trace</code>, <code>plaqAction_nonneg</code>, <code>plaqAction_le_two</code>, <code>plaqAction_N_zero</code>, <code>exp_neg_wilsonGibbsAction_eq_prod</code>, <code>plaqTuple_isClosed</code>.</p>\n",
+    "match_terms": [
+      "Wilson plaquette",
+      "Wilson plaquettes",
+      "plaquette",
+      "plaquettes",
+      "Wilson action",
+      "plaquette action",
+      "Wilson–Gibbs action"
+    ],
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
+      "sources": [
+        "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+        "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    },
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Definition, visible qualifications, analogy and explicit matching phrases reviewed together; formal model results kept separate from empirical claims and still-open targets."
+    },
+    "source_references": [
+      "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
+      "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+      "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
+      "META/glossary-resume-2026-10-11/content/source-review.json"
+    ]
+  },
+  {
+    "id": "gibbs-measure",
+    "title": "Gibbs measure and Gibbs weight",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A finite-volume Gibbs measure weights configurations $U$ by $e^{-\\beta S(U)}$ relative to a base measure $\\mu$, then normalizes: $d\\nu=Z^{-1}e^{-\\beta S}d\\mu$, where the <a href=\"#partition-function\">partition function</a> is $Z=\\int e^{-\\beta S}\\,d\\mu$ and must satisfy $0&lt;Z&lt;\\infty$. In the Wilson construction, the base is product Haar probability on finitely many $SU(N)$ links and $S$ is the Wilson action.</p>\n<p class=\"entry-scope\">The reviewed construction proves integrability, positivity of $Z$ and total mass one using a continuous action on a compact configuration space with a probability base measure. It permits any real $\\beta$ mathematically; the separate activation estimates assume $\\beta\\geq0$. Here $\\beta$ is the parameter multiplying the normalized lattice action; its physical interpretation depends on conventions. Finite-volume normalization establishes neither a thermodynamic or continuum limit nor uniqueness, clustering or a mass gap in such a limit.</p>\n<!--P:gibbs-measure--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Start with a reference distribution over configurations, change their weights using the action, and divide by the total weight. This creates a probability distribution once that total is finite and nonzero; it does not show how correlations behave as the lattice grows.</p></div></details><!--/P-->\n<p>Reviewed source: <code>PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean</code>; <code>PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean</code>. Declarations: <code>partitionZ</code>, <code>gibbsDensity_integrable</code>, <code>partitionZ_pos</code>, <code>gibbsMeasure</code>, <code>gibbsMeasure_isProbability</code>, <code>wilsonGibbs_isProbability</code>, <code>activationProbability_plaqAction_le_uniform</code>.</p>\n",
+    "match_terms": [
+      "Gibbs measure",
+      "Gibbs measures",
+      "Gibbs weight",
+      "Gibbs weights",
+      "Gibbs density",
+      "Wilson–Gibbs measure",
+      "Wilson–Gibbs"
+    ],
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+      "sources": [
+        "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    },
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Definition, visible qualifications, analogy and explicit matching phrases reviewed together; formal model results kept separate from empirical claims and still-open targets."
+    },
+    "source_references": [
+      "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+      "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
+      "META/glossary-resume-2026-10-11/content/source-review.json"
+    ]
+  },
+  {
+    "id": "plaquette-adjacency-graph",
+    "title": "Plaquette adjacency graph on a periodic lattice",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">On the periodic $d$-dimensional lattice of side $L\\geq1$, sites have coordinates in $(\\mathbb Z/L\\mathbb Z)^d$. A plaquette is a site together with a coordinate plane $\\mu&lt;\\nu$. The plaquette adjacency graph joins distinct plaquettes when they share a link. The reviewed construction counts $L^d\\binom d2$ plaquettes and bounds the number through any link by $2(d-1)$. For $d\\geq2$, each plaquette has at most $4[2(d-1)-1]$ neighbors, uniformly in $L$.</p>\n<p class=\"entry-scope\">The degree bound is 20 in four dimensions and is attained on the reviewed side-three example. Small periodic lattices can identify candidate links or plaquettes, so the statements are upper bounds rather than a universal exact degree formula. The graph records shared-link dependence, not probabilistic independence. Combining its degree with a scalar activation bound is only a smallness estimate; it does not construct a joint activation measure, prove domination or establish correlation decay or a mass gap.</p>\n<!--P:plaquette-adjacency-graph--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Make each square a graph vertex and connect two vertices when the squares use a common link. Counting how many squares can touch a link limits the graph’s degree even as the periodic lattice becomes larger. Further probabilistic arguments are needed to turn this count into a decay theorem.</p></div></details><!--/P-->\n<p>Reviewed source: <code>PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean</code>. Declarations: <code>TorusPlaq</code>, <code>plaqGraph</code>, <code>card_torusPlaquettes_eq</code>, <code>card_plaqsThrough_le</code>, <code>degree_le</code>, <code>degree_four_three</code>, <code>degree_weight_lt_one_of_lt</code>.</p>\n",
+    "match_terms": [
+      "plaquette adjacency graph",
+      "plaquette graph",
+      "plaquette-graph degree",
+      "periodic lattice",
+      "torus lattice",
+      "torus plaquette",
+      "torus plaquettes",
+      "link–plaquette incidence"
+    ],
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
+      "sources": [
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    },
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Definition, visible qualifications, analogy and explicit matching phrases reviewed together; formal model results kept separate from empirical claims and still-open targets."
+    },
+    "source_references": [
+      "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
+      "META/glossary-resume-2026-10-11/content/source-review.json"
+    ]
+  },
+  {
+    "id": "edge-isoperimetric-inequality",
+    "title": "Edge isoperimetric inequality on the open grid",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">An edge isoperimetric inequality relates a region’s size to the number of graph edges crossing from it to its complement. For a region $A$ in the open $L\\times L$ square grid, PhysProof proves $2\\min(|A|,|A^c|)\\leq b(A)^2$, where $b(A)$ counts nearest-neighbor crossing edges once. Combining this with finite-dimensional entropy bounds gives $S(A)\\leq(\\log q/2)b(A)^2$ for every normalized pure grid state with local dimension $q$.</p>\n<p class=\"entry-scope\">The constant is uniform in lattice size, but the entropy bound is quadratic in the boundary. It uses no Hamiltonian, ground-state or gap assumption and does not prove the open linear <a href=\"#entanglement-area-law\">entanglement area-law</a> target. The region’s complement is taken within the finite open grid; edges to a hypothetical exterior are not counted. The nontrivial quantum interpretation has $q\\geq2$; $q=1$ has zero entropy, and a normalized state is an explicit hypothesis.</p>\n<!--P:edge-isoperimetric-inequality--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">If both a region and its complement contain many sites, enough crossing edges are needed to separate them. This geometric estimate limits the entropy by the square of the boundary. A linear entropy bound for a restricted class of states requires additional mathematics.</p></div></details><!--/P-->\n<p>Reviewed source: <code>PhysProof/Targets/GridIsoperimetry.lean</code>; <code>PhysProof/Targets/GridCircuitBoundary.lean</code>; <code>PhysProof/Physics/Quantum/GridEntropy.lean</code>. Declarations: <code>two_mul_min_card_le_crossing_sq</code>, <code>two_mul_min_card_le_boundary_sq</code>, <code>vonNeumannEntropy_le_half_log_boundary_sq</code>, <code>isoperimetry_equality_two_by_two</code>.</p>\n",
+    "match_terms": [
+      "edge isoperimetric inequality",
+      "edge-isoperimetric inequality",
+      "edge isoperimetry",
+      "grid isoperimetry",
+      "boundary-squared entropy law",
+      "boundary-squared entropy bound"
+    ],
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Targets/GridIsoperimetry.lean",
+      "sources": [
+        "PhysProof/Targets/GridCircuitBoundary.lean",
+        "PhysProof/Physics/Quantum/GridEntropy.lean",
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    },
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Definition, visible qualifications, analogy and explicit matching phrases reviewed together; formal model results kept separate from empirical claims and still-open targets."
+    },
+    "source_references": [
+      "PhysProof/Targets/GridIsoperimetry.lean",
+      "PhysProof/Targets/GridCircuitBoundary.lean",
+      "PhysProof/Physics/Quantum/GridEntropy.lean",
+      "META/glossary-resume-2026-10-11/content/source-review.json"
+    ]
+  },
+  {
+    "id": "living-network",
+    "title": "Living network of mathematical results",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A living network of mathematical results records which results are present and which premises each one requires. In PhysProof’s model, a result is supported when it is present and all its premises are supported, using the least inductively generated support predicate. Adding results preserves existing support. Removing a result withdraws support from exactly the previously supported results whose dependency chains reach it, including the removed result itself.</p>\n<p class=\"entry-scope\">These properties depend on one fixed premise set per result, with no alternative derivations, conflicts or negative information. A dependency cycle supplies no support in this model, even if other premises are grounded. A real result with an independent proof can survive removal of a premise used by another proof. Support here means derivability under the recorded dependency rule; it does not validate a statement’s meaning or truth, or replace an audit of actual Lean dependencies.</p>\n<!--P:living-network--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Think of a sheet of formulas, each with one fixed list of inputs. Removing an input breaks exactly its dependent formulas. The model does not give a cell a second formula that could rescue it, and it does not check whether the formulas describe the intended mathematics.</p></div></details><!--/P-->\n<p>Reviewed source: <code>PhysProof/Foundations/ProofEconomy/LivingNetwork.lean</code>. Declarations: <code>Supported</code>, <code>Supported.mono</code>, <code>supported_diff_iff</code>, <code>retraction_iff</code>, <code>no_circular_support</code>.</p>\n",
+    "match_terms": [
+      "living network",
+      "living networks",
+      "network retraction",
+      "inductive support"
+    ],
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Foundations/ProofEconomy/LivingNetwork.lean",
+      "sources": [
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    },
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Definition, visible qualifications, analogy and explicit matching phrases reviewed together; formal model results kept separate from empirical claims and still-open targets."
+    },
+    "source_references": [
+      "PhysProof/Foundations/ProofEconomy/LivingNetwork.lean",
+      "META/glossary-resume-2026-10-11/content/source-review.json"
+    ]
+  },
+  {
+    "id": "proof-length-frontier",
+    "title": "Proof-length frontier and proof budget",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A proof-length budget $k$ allows proof strings with at most $k$ symbols in a fixed proof system. Its reach is the statements with such a proof; its proof-length frontier consists of provable statements beyond that budget. Over a finite alphabet, only finitely many strings fit any fixed budget. Thus, if infinitely many distinct statements are provable, infinitely many remain beyond every finite budget, and some larger budget always reaches a new statement.</p>\n<p class=\"entry-scope\">This is a counting theorem about the chosen encoding, not a measurement of research difficulty, value or AI capability. Longer shortest proofs may merely accompany longer statements. Increasing the budget enlarges the reach and shrinks the frontier; the reach need not grow at every step. An unbounded budget schedule reaches each provable statement at some time in this abstract model, but unbounded future budgets are a hypothesis, and no effective proof-search procedure or time bound is supplied. The finite-alphabet assumption is essential to the counting direction.</p>\n<!--P:proof-length-frontier--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">There are only finitely many messages of bounded length over a finite alphabet. If the system has infinitely many distinct outputs, some require longer messages. This observation does not say whether those outputs are interesting or difficult relative to their own size.</p></div></details><!--/P-->\n<p>Reviewed source: <code>PhysProof/Foundations/ProofEconomy/Frontier.lean</code>. Declarations: <code>Provable</code>, <code>ProvableWithin</code>, <code>reach_mono</code>, <code>frontier_antitone</code>, <code>provableWithin_finite</code>, <code>frontier_infinite</code>, <code>difficulty_unbounded_iff_infinite</code>, <code>schedule_eventually_reaches</code>, <code>natConcl_infinite_not_unbounded</code>, <code>echo_provableWithin_iff</code>.</p>\n",
+    "match_terms": [
+      "proof-length frontier",
+      "proof-length budget",
+      "shortest-proof length",
+      "shortest proof length",
+      "unbounded proof length"
+    ],
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Foundations/ProofEconomy/Frontier.lean",
+      "sources": [
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    },
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Definition, visible qualifications, analogy and explicit matching phrases reviewed together; formal model results kept separate from empirical claims and still-open targets."
+    },
+    "source_references": [
+      "PhysProof/Foundations/ProofEconomy/Frontier.lean",
+      "META/glossary-resume-2026-10-11/content/source-review.json"
     ]
   }
 ]

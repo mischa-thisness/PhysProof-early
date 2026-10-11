@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-10-11T20:00:44.723667+00:00",
+  "session_id": "938",
+  "investigation_id": "glossary-audit-2026-10-10",
+  "phase": "final local branch snapshot; integrator publication pending",
+  "checkout_head": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+  "input_sha256": {
+    "dashboard/src/data/glossary-entries.json": "2262a1b572c4eb241c55e356303654039f0c78f5fb386264dd021fa619696b7c",
+    "dashboard/src/data/glossary-coverage.json": "48197f8354ea5e8c2d9a0c962a4e6fc7d46570d55e6d19da7787127c6f5fd82e",
+    "dashboard/src/html/glossary.js": "7db3ee972e7f839802d3f7ba024b0cfb5a8321bbd24e6c396e268b801a677cf3"
+  },
+  "artifact_sha256": {
+    "META/glossary-resume-2026-10-11/coverage-final.json": "bffb626a5747b45816e299c350b991d8a3867b4a482dbb3dc7951ffc099a9383",
+    "META/glossary-resume-2026-10-11/coverage-final-notes.md": "62ce1f73fa9ca127714ee67fba8f74e2057785341da4807a0f9eabeb6d61f342",
+    "META/glossary-resume-2026-10-11/match-terms.json": "409cae2249bd4ab73ca759a0489295eea7e5679c68e799b0e91914e69f2e0659",
+    "META/glossary-resume-2026-10-11/code-terms.json": "1754cdf1494f6b121b80ee30d948ffc8670736d11209a6ab1144694fa3058aa6",
+    "META/glossary-resume-2026-10-11/coverage-map-check.json": "6fbb0ccc6bf74d0c74524db38499e22da9ebc43d663bf2385391f5a92e196d02",
+    "META/glossary-resume-2026-10-11/module-coverage-review.json": "e1fbcea073fe0f28f49c57296940f4f499b00164c1eb615c1e1b489d3e2f6e97"
+  },
+  "handoff_sha256": {
+    "META/glossary-resume-2026-10-11/README.md": "2826ea30b47c5e017d03f2e3562f9b4dd85a44aae6d4b8bf6ce5422106f4eef5",
+    "META/glossary-resume-2026-10-11/journal.md": "bc71c5200a53def27c19e59bfaaf21a6ef250ed2bcd2e4ab771e3332aea3a2ed",
+    "META/glossary-resume-2026-10-11/HANDOFF.md": "3290c3fffb4e61e607847863889ca8284eff74618a5d1c330e3dc4f0641d64f4",
+    "META/glossary-resume-2026-10-11/continuity-records.json": "f315f125d38d8e63e3f8352eb0294486d76d9ff4ba0319052265278aa6dcb170",
+    "META/glossary-resume-2026-10-11/continuity-check.json": "241825a9a9cbd63c3ae58109e9524e64628d1e3af96281df094bcf6ee77e1fc1",
+    "META/glossary-resume-2026-10-11/content/source-review.json": "e2c5c1f9d7cde0ae922d72991ad55f66c195a353a6b5ef39d4e7db94e518f114",
+    "META/glossary-resume-2026-10-11/content/final-review.json": "f554905a9b2fb0b0d56ce7a434d0f3e0c66e3c0d1a09332a90146b5dafcb5194",
+    "META/glossary-resume-2026-10-11/local-final/verification.json": "3ead0a9a2eeb8baec684fcb80dff564b3c9972095d1bd4ae59dba78bf4d33e82",
+    "JOURNAL/continuity/f75f1067-31c7-4406-a69a-7c747bc0c062.json": "ce0ea9721c9c6825604b7db3d43a38b882cc68290b46910a80eb1d0edd6e8b10",
+    "JOURNAL/continuity/dff14f9b-8c52-4512-a99f-6d7e93e6aa68.json": "d38d5dd1892a33fd335f0a55a88ee6926fdaa3e8f82e47921a1e553786c048d5",
+    "JOURNAL/continuity/5890a446-3a69-478a-9071-a868040ddf8e.json": "e2259b1b312931ee03e65254848e0df34eefa1ab510e8d709a8d7e3e8e51bf03"
+  },
+  "counts": {
+    "entries": 624,
+    "prose_forms": 1550,
+    "code_only_forms": 15,
+    "papers": 50,
+    "source_domains": 75,
+    "modules": 696,
+    "manuals": 45,
+    "required_distinct_concepts": 329,
+    "source_review_records": 120,
+    "editorial_review_records": 624,
+    "pending_source_verification": 504,
+    "hard_findings": 0,
+    "advisory_categories": 1,
+    "corpus_files": 1362,
+    "concepts_mentioned": 566,
+    "concepts_without_mention": 58,
+    "prose_occurrences": 77368
+  },
+  "validation": {
+    "coverage_gate": "pass",
+    "generated_content_freshness": "pass",
+    "strict_semantic_links": "pass",
+    "all_scanned_file_hashes_rechecked": true,
+    "coverage_fixture_count": 28,
+    "semantic_fixture_count": 8,
+    "final_runtime_receipt": "META/glossary-resume-2026-10-11/local-final/verification.json"
+  },
+  "limits": "Authored concept mappings and lexical matches are bounded coverage evidence. Code-only forms, META documents and continuity JSON are outside the selected prose corpus; handoff documents and records are separately hashed. Source inspection, editor review, compilation and publication are distinct claims."
+}

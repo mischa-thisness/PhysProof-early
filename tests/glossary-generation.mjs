@@ -14,7 +14,8 @@ const embedded = JSON.parse(GLOSSARY_HTML.match(/<script type="application\/json
 assert.deepEqual(embedded, GLOSSARY_INDEX, 'standalone search and popup registry must use the same source');
 for (const entry of GLOSSARY_INDEX) {
   assert.ok(entry.popup_definition.trim(), entry.id + ' has a complete popup definition');
-  assert.ok(!entry.popup_definition.includes('<p'), entry.id + ' popup is plain text');
+  // Inequalities such as 0<p<1 are plain text, not paragraph markup.
+  assert.doesNotMatch(entry.popup_definition, /<\/?p(?:\s[^<>]*)?>/i, entry.id + ' popup is plain text');
   assert.ok(!entry.popup_definition.includes('Intuition and limits'), entry.id + ' definition excludes the analogy controls');
   assert.equal(entry.definition, [...entry.popup_definition].slice(0, 350).join(''));
   const authored = source.find(e => e.id === entry.id);

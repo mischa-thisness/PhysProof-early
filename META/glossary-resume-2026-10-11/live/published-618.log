@@ -1,0 +1,18 @@
+{
+  "status": "FAIL",
+  "phase": "deployed",
+  "heartbeats": 753,
+  "continuity": {
+    "sessions": 25,
+    "investigations": 6,
+    "followups": 96,
+    "decisions": 54,
+    "events": 1167
+  },
+  "views": [],
+  "failures": [
+    "changed_heartbeat_bodies in public data",
+    "Error: /api/session/938 status 404\n    at getJson (file:///home/mischa/.codex/worktrees/glossary-final-review/PhysProof/META/glossary-resume-2026-10-11/live/live-public-content-probe.mjs:36:27)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///home/mischa/.codex/worktrees/glossary-final-review/PhysProof/META/glossary-resume-2026-10-11/live/live-public-content-probe.mjs:69:19"
+  ],
+  "output": "/home/mischa/.codex/worktrees/glossary-final-review/PhysProof/META/glossary-resume-2026-10-11/live/published-618"
+}
