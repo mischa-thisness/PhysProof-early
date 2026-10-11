@@ -18,15 +18,22 @@ The session 936 [content audit](../META/s936-glossary-audit/content-review.json)
 
 The session 938 [followup audit](../META/glossary-resume-2026-10-11/README.md) reviews the later Math 2.0 entries, adds six concepts from newly integrated modules, and refreshes the module inventory. Its source comparisons, local build and real public reader checks have separate receipts. The integrator handoff distinguishes the published catalog from the followup branch awaiting publication.
 
-New papers, source directories, modules and top-level manuals fail the coverage
+New papers, source directories, modules and current manuals fail the coverage
 gate until their terminology has been reviewed and the concept map or module
 inventory updated. A module inventory entry acknowledges that review; it is
 not proof that every declaration has a separate glossary entry. Existing
 technical vocabulary can cover new material when the map names the relevant
 concepts and explains the scope.
+Manual discovery uses the official reading contract, including root-level
+manuals such as `AGENTS.md`, `OPERATIONS.md` and `PROTOCOLS.md`, plus `docs/*.md`.
 
 Version-2 source-review records bind the reader-facing entry and its matching
 forms to an immutable authored receipt and the inspected local source hashes.
+The receipt must contain a completed source-review disposition, findings and
+scoped evidence for every claimed source. Every local evidence file must have
+the same hash in the receipt and the review snapshots; updating a hash alone
+cannot renew a review. Review date, revision, sources and scope must also agree
+with the authored receipt.
 Changing the wording or a source makes the review stale; altering its receipt
 fails the integrity check. The generator labels stale reviews as needing
 renewal. These are identity checks, not automated judgments of mathematical
@@ -36,7 +43,8 @@ identities agree, retaining the original review date and explicitly recording
 that this is not a new semantic reading.
 
 Use `python3 scripts/check-glossary-coverage.py --gate --require-reviewed`
-for a completion check that also fails on pending or stale reviews. The ordinary
+for a completion check that requires current version-2 evidence for every
+entry. Pending, stale and unbound legacy reviews all fail this check. The ordinary
 gate keeps that backlog visible without conflating incomplete source review
 with malformed glossary data. Run `make glossary-test` after the dashboard
 build to check generated definitions, matching, reader interactions and routes.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "audited_on": "2026-10-11",
-  "scope": "Explicit minimum concept mappings for every current paper/essay, Lean source directory and top-level manual. The module list is a discovery baseline, not a per-theorem semantic review. New modules, manuals, papers and source domains fail the coverage gate until their terminology is reviewed and the inventory or concept map is updated.",
+  "scope": "Explicit minimum concept mappings for every current paper/essay, Lean source directory and official manual (root manuals and docs/*.md). The module list is a discovery baseline, not a per-theorem semantic review. New modules, manuals, papers and source domains fail the coverage gate until their terminology is reviewed and the inventory or concept map is updated.",
   "papers": {
     "Papers/aware-sun": {
       "terms": [
@@ -1177,6 +1177,96 @@
     }
   },
   "documents": {
+    "AGENTS.md": {
+      "terms": [
+        "directives",
+        "worktree-isolation",
+        "path-claim",
+        "coordination-integrator",
+        "verified-handoff",
+        "formal-proof-axiom",
+        "sorry-keyword",
+        "conditional-form",
+        "witness-depth",
+        "reproducibility",
+        "permanent-admission"
+      ],
+      "scope": "Shared agent contract, ownership, proof honesty, statement verification and evidenced handoff."
+    },
+    "AUTONOMY.md": {
+      "terms": [
+        "autonomy-levels",
+        "proposal-queue",
+        "governance-state",
+        "directives",
+        "meta-review",
+        "drift-detection",
+        "coordination-integrator",
+        "path-claim"
+      ],
+      "scope": "Initiative and approval governance, with current directives and assigned role boundaries."
+    },
+    "CLAUDE.md": {
+      "terms": [
+        "sorry-db",
+        "proof-kind",
+        "permanent-admission",
+        "source-revision",
+        "verification-receipt",
+        "provenance",
+        "coordination-integrator",
+        "path-claim",
+        "worktree-isolation"
+      ],
+      "scope": "Shared routing and dated generated state; the snapshot does not certify the current checkout."
+    },
+    "DIRECTIVES.md": {
+      "terms": [
+        "directives",
+        "charter",
+        "reproducibility",
+        "verification-receipt",
+        "testable-prediction",
+        "coordination-integrator",
+        "path-claim",
+        "verified-handoff",
+        "heartbeat",
+        "session-capsule"
+      ],
+      "scope": "Standing research and operational instructions, connected records and integration authority."
+    },
+    "OPERATIONS.md": {
+      "terms": [
+        "session",
+        "journal",
+        "heartbeat",
+        "session-capsule",
+        "live-feed",
+        "coordination-integrator",
+        "path-claim",
+        "verified-handoff",
+        "release-audit",
+        "verification-receipt"
+      ],
+      "scope": "Lifecycle, dashboard and publication, distinguishing worker submissions and local checks from integration and public readback."
+    },
+    "PROTOCOLS.md": {
+      "terms": [
+        "honest-count",
+        "proof-kind",
+        "conditional-form",
+        "axiom-discharge",
+        "warrant-empty",
+        "inhabitation-only",
+        "witness-depth",
+        "confidence",
+        "effort-protocol",
+        "parallel-session",
+        "plain-language-gloss",
+        "analogy-fidelity"
+      ],
+      "scope": "Proof quality taxonomy, witness adequacy, effort, file confidence, plain-language disclosure and parallel work."
+    },
     "docs/ARC-289-299-RETROSPECTIVE.md": {
       "terms": [
         "session",
@@ -1236,6 +1326,18 @@
         "elaboration"
       ],
       "scope": "Required vocabulary for coercion display patterns; maps concepts, not every incidental word."
+    },
+    "docs/COORDINATION.md": {
+      "terms": [
+        "coordination-integrator",
+        "path-claim",
+        "verified-handoff",
+        "worktree-isolation",
+        "source-revision",
+        "provenance",
+        "session-capsule"
+      ],
+      "scope": "Explicit worker/integrator ownership, same-host path reservations, exact-tip handoffs, attributed source evidence and separate integration/publication states. Claims do not provide a distributed lock or authenticate role assertions."
     },
     "docs/COWORK-PROJECT-INSTRUCTIONS.md": {
       "terms": [
@@ -1365,9 +1467,13 @@
     },
     "docs/PLAIN-LANGUAGE-PROTOCOL.md": {
       "terms": [
-        "confidence"
+        "plain-language-gloss",
+        "analogy-fidelity",
+        "journal",
+        "heartbeat",
+        "live-feed"
       ],
-      "scope": "Required vocabulary for plain language protocol; maps concepts, not every incidental word."
+      "scope": "Analogical explanation and its authored fidelity rating, required low-score caveats and per-surface disclosure. This rating is distinct from file confidence."
     },
     "docs/POST-PUBLICATION-PLAN.md": {
       "terms": [
@@ -1531,18 +1637,6 @@
         "lattice-gauge"
       ],
       "scope": "Required vocabulary for yang mills construction; maps concepts, not every incidental word."
-    },
-    "docs/COORDINATION.md": {
-      "terms": [
-        "coordination-integrator",
-        "path-claim",
-        "verified-handoff",
-        "worktree-isolation",
-        "source-revision",
-        "provenance",
-        "session-capsule"
-      ],
-      "scope": "Explicit worker/integrator ownership, same-host path reservations, exact-tip handoffs, attributed source evidence and separate integration/publication states. Claims do not provide a distributed lock or authenticate role assertions."
     }
   },
   "module_inventory": [

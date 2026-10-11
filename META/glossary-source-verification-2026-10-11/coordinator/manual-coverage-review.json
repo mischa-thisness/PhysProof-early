@@ -1,0 +1,116 @@
+{
+  "reviewers": [
+    "Independent project/glossary reviewer",
+    "Codex glossary coordinator"
+  ],
+  "findings": "Official root manuals had been omitted from discovery. The plain-language protocol had incorrectly been represented only by file confidence. Replaced that mapping and added distinct PLG and analogy-fidelity entries. These are authored minimum coverage requirements, not automated semantic completeness.",
+  "documents": {
+    "AGENTS.md": {
+      "terms": [
+        "directives",
+        "worktree-isolation",
+        "path-claim",
+        "coordination-integrator",
+        "verified-handoff",
+        "formal-proof-axiom",
+        "sorry-keyword",
+        "conditional-form",
+        "witness-depth",
+        "reproducibility",
+        "permanent-admission"
+      ],
+      "scope": "Shared agent contract, ownership, proof honesty, statement verification and evidenced handoff.",
+      "sha256": "e4452722855aed8563a7b39684ae8be4984e0d12379300da43074fbbbf3bbf06"
+    },
+    "AUTONOMY.md": {
+      "terms": [
+        "autonomy-levels",
+        "proposal-queue",
+        "governance-state",
+        "directives",
+        "meta-review",
+        "drift-detection",
+        "coordination-integrator",
+        "path-claim"
+      ],
+      "scope": "Initiative and approval governance, with current directives and assigned role boundaries.",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774"
+    },
+    "CLAUDE.md": {
+      "terms": [
+        "sorry-db",
+        "proof-kind",
+        "permanent-admission",
+        "source-revision",
+        "verification-receipt",
+        "provenance",
+        "coordination-integrator",
+        "path-claim",
+        "worktree-isolation"
+      ],
+      "scope": "Shared routing and dated generated state; the snapshot does not certify the current checkout.",
+      "sha256": "14de0a8bd036c61e9f8bad798d119c6cfc78148d58866ec92211875203e5c82e"
+    },
+    "DIRECTIVES.md": {
+      "terms": [
+        "directives",
+        "charter",
+        "reproducibility",
+        "verification-receipt",
+        "testable-prediction",
+        "coordination-integrator",
+        "path-claim",
+        "verified-handoff",
+        "heartbeat",
+        "session-capsule"
+      ],
+      "scope": "Standing research and operational instructions, connected records and integration authority.",
+      "sha256": "6871a0b3add26c63ed92ca7b70f688d08058ffbcd3414a77073c948c8182bad1"
+    },
+    "OPERATIONS.md": {
+      "terms": [
+        "session",
+        "journal",
+        "heartbeat",
+        "session-capsule",
+        "live-feed",
+        "coordination-integrator",
+        "path-claim",
+        "verified-handoff",
+        "release-audit",
+        "verification-receipt"
+      ],
+      "scope": "Lifecycle, dashboard and publication, distinguishing worker submissions and local checks from integration and public readback.",
+      "sha256": "e8e60e9532f75e4b880898b942cc1f5147749b9dc076f67181280fe36aa02aa9"
+    },
+    "PROTOCOLS.md": {
+      "terms": [
+        "honest-count",
+        "proof-kind",
+        "conditional-form",
+        "axiom-discharge",
+        "warrant-empty",
+        "inhabitation-only",
+        "witness-depth",
+        "confidence",
+        "effort-protocol",
+        "parallel-session",
+        "plain-language-gloss",
+        "analogy-fidelity"
+      ],
+      "scope": "Proof quality taxonomy, witness adequacy, effort, file confidence, plain-language disclosure and parallel work.",
+      "sha256": "ba12df4be8dd514d329f14d1d7b76544a98a3cddfd0d1735d50e93de8fee8e42"
+    },
+    "docs/PLAIN-LANGUAGE-PROTOCOL.md": {
+      "terms": [
+        "plain-language-gloss",
+        "analogy-fidelity",
+        "journal",
+        "heartbeat",
+        "live-feed"
+      ],
+      "scope": "Analogical explanation and its authored fidelity rating, required low-score caveats and per-surface disclosure. This rating is distinct from file confidence.",
+      "sha256": "1703465495f48e991a5f2cb8246694594cc0d80a2c50a079092d02b967abe25a"
+    }
+  }
+}

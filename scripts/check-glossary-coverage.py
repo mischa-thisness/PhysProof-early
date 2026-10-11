@@ -14,6 +14,7 @@ from collections import Counter, defaultdict
 from datetime import date
 import hashlib
 from html.parser import HTMLParser
+import importlib.util
 import json
 from pathlib import Path
 import re
@@ -22,10 +23,19 @@ import unicodedata
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
+_manual_spec = importlib.util.spec_from_file_location("glossary_manual_contract", ROOT / "scripts/mandatory_docs.py")
+_manual_contract = importlib.util.module_from_spec(_manual_spec)
+_manual_spec.loader.exec_module(_manual_contract)
 ENTRY_PATH = "dashboard/src/data/glossary-entries.json"
 MAP_PATH = "dashboard/src/data/glossary-coverage.json"
 GLOSSARY_PATH = "dashboard/src/html/glossary.js"
 STALENESS_SESSIONS = 60
+ACCEPTED_REVIEW_DISPOSITIONS = {
+    "source-reviewed", "new-source-reviewed-concept", "source-verified",
+    "corrected-source-verified", "source-reviewed-retained",
+    "corrected-and-source-reviewed", "inherited-source-review-with-identity-check",
+    "source-review-renewed-after-policy-delta",
+}
 KNOWN_NON_SLUGS = {"anchor"}  # shell.js route-comment placeholder, not a link
 H3_ID_RE = re.compile(r'<h3\s+id="([^"]+)"')
 UI_REF_RE = re.compile(r'glossary#([a-z0-9][a-z0-9-]*)')
@@ -144,7 +154,11 @@ def discover(root: Path = ROOT) -> dict[str, list[str]]:
                     if p.is_dir() and not p.name.startswith(".") and p.name not in {"__pycache__", "node_modules"}) if (root / "Papers").exists() else []
     papers += sorted(p.relative_to(root).as_posix() for p in (root / "dashboard/src/assets").glob("*.js")
                      if p.stem.endswith(("-paper", "-essay")))
-    docs = sorted(p.relative_to(root).as_posix() for p in (root / "docs").glob("*.md"))
+    # Reuse the reading contract so root-level manuals cannot silently fall
+    # outside the glossary audit. Include the supplied root's docs for fixtures
+    # and callers auditing another checkout; existence is checked in that root.
+    docs = sorted({p for p in _manual_contract.all_docs() if (root / p).is_file()} |
+                  {p.relative_to(root).as_posix() for p in (root / "docs").glob("*.md")})
     return {"papers": papers, "domains": domains, "modules": modules, "documents": docs}
 
 
@@ -189,6 +203,8 @@ def review_freshness(entry: dict, root: Path = ROOT) -> dict:
     elif fingerprint != entry_fingerprint(entry):
         result["stale"].append("entry wording or matching forms changed after review")
     receipt = review.get("receipt")
+    authored_sources = {}
+    authored_local = {}
     if not isinstance(receipt, dict):
         result["errors"].append("review requires an authored receipt path and sha256")
     else:
@@ -201,9 +217,43 @@ def review_freshness(entry: dict, root: Path = ROOT) -> dict:
             result["errors"].append("authored review receipt changed")
         else:
             try:
-                evidence = json.loads((root / path).read_text())
-                if evidence.get("id") != entry.get("id") or entry_fingerprint(evidence.get("entry", {})) != fingerprint:
+                record = json.loads((root / path).read_text())
+                if record.get("id") != entry.get("id") or entry_fingerprint(record.get("entry", {})) != fingerprint:
                     result["errors"].append("authored receipt does not bind the reviewed entry")
+                authored_review = record.get("entry", {}).get("review")
+                if not isinstance(authored_review, dict) or any(
+                    authored_review.get(key) != review.get(key)
+                    for key in ("date", "source_revision", "source", "sources", "scope")
+                ):
+                    result["errors"].append("review metadata differs from authored receipt")
+                evidence = record.get("evidence")
+                if not isinstance(evidence, dict) or evidence.get("disposition") not in ACCEPTED_REVIEW_DISPOSITIONS or not evidence.get("findings"):
+                    result["errors"].append("receipt requires a completed authored source-review disposition and findings")
+                sources = evidence.get("sources") if isinstance(evidence, dict) else None
+                if not isinstance(sources, list) or not sources:
+                    result["errors"].append("receipt requires scoped source evidence")
+                    sources = []
+                for source in sources:
+                    if not isinstance(source, dict):
+                        result["errors"].append("invalid authored source evidence")
+                        continue
+                    source_path = source.get("path_or_url")
+                    if (not isinstance(source_path, str) or not safe_source(root, source_path)
+                            or not source.get("lines_or_sections") or not source.get("supports")
+                            or not source.get("revision_or_access_date")):
+                        result["errors"].append("authored sources require a valid path, locator, support and revision/date")
+                        continue
+                    # One file can support several separately cited sections.
+                    # Their inspected bytes must still agree.
+                    if source_path in authored_sources and source.get("sha256_if_local") != authored_sources[source_path].get("sha256_if_local"):
+                        result["errors"].append("conflicting authored source hashes: " + source_path)
+                    authored_sources[source_path] = source
+                    if not source_path.startswith("https://"):
+                        source_digest = source.get("sha256_if_local")
+                        if not isinstance(source_digest, str) or not re.fullmatch(r"[0-9a-f]{64}", source_digest):
+                            result["errors"].append("authored local source requires sha256: " + source_path)
+                        else:
+                            authored_local[source_path] = source_digest
             except (ValueError, AttributeError, TypeError):
                 result["errors"].append("review receipt must contain the entry ID and reviewed entry")
     snapshots = review.get("source_snapshots")
@@ -224,11 +274,18 @@ def review_freshness(entry: dict, root: Path = ROOT) -> dict:
             result["errors"].append("snapshot requires sha256: " + path)
         else:
             seen.add(path)
+            if authored_local.get(path) != digest:
+                result["errors"].append("source snapshot differs from authored evidence: " + path)
             if hashlib.sha256((root / path).read_bytes()).hexdigest() != digest:
                 result["stale"].append("source changed: " + path)
-    primary = review.get("source")
-    if isinstance(primary, str) and not primary.startswith("https://") and primary not in seen:
-        result["errors"].append("primary local source lacks an inspected snapshot")
+    if seen != set(authored_local):
+        result["errors"].append("source snapshots must cover every authored local source")
+    secondary = review.get("sources", [])
+    if not isinstance(secondary, list):
+        secondary = []  # audit_entries separately reports malformed metadata.
+    for source in [review.get("source")] + secondary:
+        if not isinstance(source, str) or source not in authored_sources:
+            result["errors"].append("review source lacks authored evidence: " + str(source))
     return result
 
 
@@ -241,7 +298,7 @@ def audit_entries(entries: object, root: Path = ROOT) -> dict:
         return {"errors": [{"code": "entries-type", "term": "", "detail": "entries must be an array"}],
                 "warnings": [], "reviewed_entries": 0, "unreviewed_entries": [],
                 "pending_source_verification": [], "editorial_reviewed_entries": 0, "match_terms": 0, "code_terms": 0,
-                "stale_reviews": [], "evidence_bound_reviews": 0}
+                "stale_reviews": [], "evidence_bound_reviews": 0, "unbound_source_reviews": []}
     ids = Counter(e.get("id") for e in entries if isinstance(e, dict) and isinstance(e.get("id"), str))
     anchors = set(ids)
     template = root / "dashboard/src/html/glossary-template.html"
@@ -266,6 +323,7 @@ def audit_entries(entries: object, root: Path = ROOT) -> dict:
     unreviewed = []
     stale_reviews = []
     bound_reviews = 0
+    unbound_reviews = []
     editorial_reviewed = 0
     categories: dict[str, str] = {}
     for i, entry in enumerate(entries):
@@ -368,16 +426,20 @@ def audit_entries(entries: object, root: Path = ROOT) -> dict:
                 unreviewed.append(str(id))
             elif freshness["bound"]:
                 bound_reviews += 1
+            else:
+                unbound_reviews.append(str(id))
     for term, targets in sorted(matches.items()):
         if len(targets) > 1:
             error("ambiguous-match-term", ", ".join(sorted(targets)), term)
     if unreviewed:
         warnings.append({"code": "pending-source-verification", "detail": f"{len(unreviewed)} entries have no valid source-verification record; editorial review is counted separately"})
+    if unbound_reviews:
+        warnings.append({"code": "unbound-source-review", "detail": f"{len(unbound_reviews)} legacy reviews lack authored evidence binding; strict completion rejects them"})
     return {"errors": errors, "warnings": warnings, "reviewed_entries": len(entries) - len(unreviewed),
             "unreviewed_entries": unreviewed, "pending_source_verification": unreviewed,
             "editorial_reviewed_entries": editorial_reviewed, "match_terms": len(prose_terms),
             "code_terms": len(code_terms), "stale_reviews": stale_reviews,
-            "evidence_bound_reviews": bound_reviews}
+            "evidence_bound_reviews": bound_reviews, "unbound_source_reviews": unbound_reviews}
 
 
 def audit_mapping(mapping: object, ids: set[str], inventory: dict, root: Path = ROOT) -> dict:
@@ -519,6 +581,7 @@ def render_report(a: dict) -> str:
     lines = ["Glossary coverage:", f"  entries: {a['glossary_entries']} | UI anchor refs: {a['ui_anchor_refs']}",
              f"  inventory: {len(a['inventory']['papers'])} paper/essay sources; {len(a['inventory']['domains'])} source domains; {len(a['inventory']['modules'])} Lean modules; {len(a['inventory']['documents'])} current manuals",
              f"  review records: {a['structural']['reviewed_entries']} source; {a['structural']['editorial_reviewed_entries']} editorial; {len(a['structural']['pending_source_verification'])} pending source verification",
+             f"  evidence binding: {a['structural']['evidence_bound_reviews']} current; {len(a['structural']['unbound_source_reviews'])} legacy records need binding for strict completion",
              f"  findings: {a['hard_findings']} hard; {a['advisory_findings']} advisory"]
     for slug, paths in a["missing_ui_links"].items():
         lines.append(f"  HARD broken UI glossary link #{slug}: {', '.join(paths)}")
@@ -554,7 +617,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--corpus", action="store_true")
-    parser.add_argument("--require-reviewed", action="store_true", help="fail if any entry has pending or stale source review")
+    parser.add_argument("--require-reviewed", action="store_true", help="require a current evidence-bound source review for every entry")
     parser.add_argument("--output", type=Path, help="save the complete JSON receipt")
     args = parser.parse_args(argv[1:])
     if args.self_test:
@@ -569,7 +632,7 @@ def main(argv: list[str]) -> int:
         args.output.write_text(json.dumps(a, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps(a, indent=2, ensure_ascii=False) if args.json else render_summary(a) if args.summary else render_report(a))
     return int(((args.gate or args.require_reviewed) and a["hard_findings"] > 0) or
-               (args.require_reviewed and bool(a["structural"]["pending_source_verification"])))
+               (args.require_reviewed and bool(a["structural"]["pending_source_verification"] or a["structural"]["unbound_source_reviews"])))
 
 
 if __name__ == "__main__":

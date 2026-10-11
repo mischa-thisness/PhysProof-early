@@ -1,0 +1,147 @@
+{
+  "completed_at": "2026-10-11T23:17:46.068261+00:00",
+  "candidate_parent_revision": "bd5afb3d353607b67cf0882d7235ee1a43d45ab0",
+  "main_baseline": "963bdabae3dca4ce63947ce2e2f60d264e09b49f",
+  "source_scope": "Final candidate source bytes are bound below; the parent revision precedes the commit containing these glossary edits and this receipt. No external exact-commit replay is claimed.",
+  "checks": [
+    {
+      "id": "dashboard-build",
+      "command": "npm run build (dashboard)",
+      "exit_code": 0,
+      "log": {
+        "path": "META/glossary-source-verification-2026-10-11/coordinator/dashboard-build-final.log",
+        "sha256": "93b749d08927138dc46a221d1f761175ed60173319f60befedd716ba7d4997c6"
+      }
+    },
+    {
+      "id": "glossary",
+      "command": "make glossary-test",
+      "exit_code": 0,
+      "log": {
+        "path": "META/glossary-source-verification-2026-10-11/coordinator/glossary-test-final.log",
+        "sha256": "fdd2b28694aa90fd0dd6fce7e180cc7248f95219e1a0ab0cdfb62db586b174b9"
+      }
+    },
+    {
+      "id": "coverage",
+      "command": "python3 scripts/check-glossary-coverage.py --gate --require-reviewed --corpus",
+      "exit_code": 0,
+      "log": {
+        "path": "META/glossary-source-verification-2026-10-11/coordinator/coverage-final.log",
+        "sha256": "56411eccbea2b4118aa99a7b0944ea6c680b0e08210382ea837bacf64d03af4a"
+      }
+    },
+    {
+      "id": "syntax",
+      "command": "node scripts/validate-dashboard-js.js",
+      "exit_code": 0,
+      "log": {
+        "path": "META/glossary-source-verification-2026-10-11/coordinator/syntax-final.log",
+        "sha256": "b012f20655c9ca738986c3d69b1a32e840f2976e538c50d6ba61996051fc7413"
+      }
+    },
+    {
+      "id": "dashboard-smoke",
+      "command": "node tests/dashboard-smoke.js",
+      "exit_code": 0,
+      "log": {
+        "path": "META/glossary-source-verification-2026-10-11/coordinator/dashboard-smoke-final.log",
+        "sha256": "583fe52dd8eb411cb40654afb2c8c819be8f0c6e6c39f06f966101054b293199"
+      }
+    },
+    {
+      "id": "full-lean-build",
+      "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "log": {
+        "path": "META/glossary-source-verification-2026-10-11/coordinator/lean-build-final.log",
+        "sha256": "92e7f54824be48d26449e5894c17694a4d3b02e6a06333e5bb53be41dac6af2b"
+      }
+    }
+  ],
+  "diff_check_exit_code": 0,
+  "coverage": {
+    "entries": 629,
+    "evidence_bound_reviews": 629,
+    "pending_reviews": 0,
+    "stale_reviews": 0,
+    "unbound_legacy_reviews": 0,
+    "hard_findings": 0,
+    "advisory_findings": 0,
+    "inventory": {
+      "papers": 50,
+      "domains": 75,
+      "modules": 696,
+      "documents": 52
+    },
+    "prose_forms": 1569,
+    "code_forms": 15,
+    "corpus_files": 1363,
+    "lexical_occurrences": 78517,
+    "terms_without_corpus_mention": 59
+  },
+  "regression_counts": {
+    "coverage_tests": 42,
+    "semantic_fixtures": 8,
+    "full_definitions": 629,
+    "reading_routes": 40,
+    "story_routes": 8
+  },
+  "full_build": {
+    "jobs": 9013,
+    "linter_errors": 0,
+    "declarations": 19191,
+    "automatically_generated": 20924,
+    "cache": "Independent reflink cache; repeated full wrapper build after all batch merges, not a fresh compilation of every theorem or independent kernel replay.",
+    "lean_source_edits_by_this_task": false
+  },
+  "warnings": [
+    "Dashboard smoke: existing soft D3 fallback-content warning; all hard assertions passed.",
+    "Dashboard build retains existing validation-domain fallback warnings and the unified-validation catalogue reports no matching catalogue-specific full-build receipt. This is separate from the successful wrapper build logged here.",
+    "The coordination chat reports baseline make-test failures in fresh-worktree docs-gate-selftest and header-stats C3. This glossary task does not claim a new global make-test or honesty-suite result; those remain integrator checks."
+  ],
+  "visual_review": {
+    "inspected": [
+      "screenshots/paper-mobile.png",
+      "screenshots/materials-prose-desktop.png"
+    ],
+    "finding": "Mobile popup fits the 390 px viewport; desktop popup retains full qualifications and readable wrapping. Close and full-entry controls are visible.",
+    "screenshots": {
+      "META/glossary-source-verification-2026-10-11/coordinator/screenshots/compassionate-plain-language-desktop.png": "5ce0224f8139ed8832baad869f2cd9dd4af6855ad550a064a393537835860bc8",
+      "META/glossary-source-verification-2026-10-11/coordinator/screenshots/materials-prose-desktop.png": "2ae9e9234d7e617d412b43b241b1a0e645429583d1a729487ba5419e80cfe0ca",
+      "META/glossary-source-verification-2026-10-11/coordinator/screenshots/paper-desktop.png": "7968b72b28a0d4355edf5b94b0ef966d3eae7d33fd57844552c4d32fbf2d40b2",
+      "META/glossary-source-verification-2026-10-11/coordinator/screenshots/paper-mobile.png": "6294b9ac358178d0695157c09af4cc52175005f176dbdac8890a901cd418a994"
+    }
+  },
+  "input_sha256": {
+    "dashboard/src/data/glossary-entries.json": "a37c481904e1b5ff6c0fdc47651ef82422ad76d8514ff1aca2472301e3fa7022",
+    "dashboard/src/data/glossary-coverage.json": "5cc71836268aba843eaf7dea996f28f9c69dba05206cb95f647422271e2c54d8",
+    "dashboard/src/html/glossary.js": "2a216905c3c2dfd8a63eb4f207bc75f8fd4f4b65974da38aa38378aaf3e5b756",
+    "dashboard/src/html/glossary-template.html": "f7d19457a5e05b4ef08ceea75348fbaaf0e74df09f323bc2d48820dc0594062e",
+    "dashboard/src/lib/glossary-index.js": "26e304324b33d7f7cae36c36b06641baf0b55ca00034128bbd76c8a017c4cb36",
+    "dashboard/src/lib/glossary-tooltips.js": "c8871bb94c6a4b84878efa7fb3974992f2de8f8e74f6e6f3cf6393c99327efa1",
+    "dashboard/src/atlas/data/gloss.gen.js": "edb0c9c9541ea2e89d10dc3d67996c26fc470a13a6757163553d62152ee94809",
+    "docs/DASHBOARD-GLOSSARY.md": "bf2c433a725dfb788b81eda74bd2e0fb345b887b2f7d1e02516afa1e9c6c39ae",
+    "docs/generated/dashboard-glossary.md": "ba2020a0d979ca6f1b3d514d57f13ef19b022765df302ba1cb292bb39352d2c8",
+    "scripts/build-glossary.py": "253fcb51505060bd0e8165fab1cbd98f270894495caeda432ec78ec69f1569e9",
+    "scripts/check-glossary-coverage.py": "c18b513a1a765aefdcbe1267a2f19c548cc45f4c78b65ce19739c3f16843222a",
+    "scripts/mandatory_docs.py": "724905e54784984cbc9a9c40c6f9777cdd1a084e39d2b0ffc333b67acee86124",
+    "tests/test_glossary_coverage.py": "bbdfcf9166c67211d084a7fb3f9ca7433bb191d403472a6f58af96a2d7c97845",
+    "tests/glossary-generation.mjs": "fc579826f32edc460f7bc3cd99e3e2bc26b5ec2fb81b37a54d1910c6df3fab63",
+    "tests/glossary-tooltips.mjs": "58356a51802b86144fdedfb0559ef14990eb4ae38886a1ee330973cb52fe0291",
+    "tests/glossary-tooltips-pages.mjs": "cd6f2b437755ae9b5c73660ae281f3d6012b93b52d9d7272e9423735a2f302f8",
+    "dashboard/dist/index.js": "75fd751229701b63b8234c2654cf8145cc01e324557021b95c4d8d515ccc2881"
+  },
+  "publication": "Not deployed by this worker; assigned Claude integrator retains main/publication ownership. Public baseline readback is separate.",
+  "remaining_scope_requests": [
+    {
+      "path": "docs/DASHBOARD-GUIDE.md",
+      "owner_task": "codex-coordination-c6-hydrogen-2026-10-11",
+      "request": "Apply the exact glossary-contract correction in coordinator/dashboard-guide-followup.md after resolving the existing owner claim."
+    },
+    {
+      "path": "integrator-owned canonical reports and public deployment",
+      "request": "Regenerate canonical aggregates as appropriate, run integration/honesty and deploy gates, publish from canonical checkout, and verify 629-entry public readback at the exact integrated revision."
+    }
+  ]
+}
