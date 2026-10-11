@@ -43,6 +43,27 @@ if grep -q '^\s*minify.*false' "$PROJECT_DIR/dashboard/esbuild.config.mjs" 2>/de
     exit 1
 fi
 
+# BEGIN WORKER ORDERING CHECK (2026-10-11)
+# The Worker upload below replaces the live dashboard code, and push-dashboard's
+# ordering guard (s920 P2) used to run only for the data sync, after that
+# upload. A deploy from a checkout behind the live revision (a main checkout
+# that has not pulled, or main while the site runs an unmerged branch) swapped
+# in older code first and only then had its data push refused: on 2026-10-11 a
+# deploy from the stale main checkout would have removed /math-2-0. Ask the
+# same guard before any work, and again just before the upload, because
+# another seat can publish while this one builds.
+worker_ordering_check() {
+    if ! (cd "$PROJECT_DIR" && DASHBOARD_ORDER_CHECK_ONLY=1 REQUIRE_DASHBOARD_SYNC=1 \
+            PHYSPROOF_DASH_URL="${PHYSPROOF_DASH_URL:-https://${DOMAIN}}" \
+            bash "$PROJECT_DIR/scripts/push-dashboard.sh"); then
+        echo "  ❌ ABORT ($1): the live dashboard is not at HEAD or an ancestor of HEAD, so this deploy would replace newer live code. Nothing was uploaded."
+        exit 1
+    fi
+}
+# END WORKER ORDERING CHECK
+echo "-> Ordering check (live revision vs HEAD)..."
+worker_ordering_check "before the build"
+
 # BEGIN SOURCE ATLAS PREFLIGHT
 # Validate compiler freshness and the paired axiom census before publishing
 # any code. A previous atlas is not evidence for the current Lean checkout.
@@ -431,6 +452,7 @@ if [ -z "$CF_ANALYTICS_TOKEN" ]; then
 fi
 
 # ── Deploy worker ──
+worker_ordering_check "before the Worker upload"
 echo "-> Deploying $WORKER_NAME to account $ACCOUNT_ID..."
 
 # Write auth headers to temp file to avoid exposing the credential in ps aux

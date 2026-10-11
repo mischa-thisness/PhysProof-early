@@ -21,6 +21,11 @@
 #                                 after HTTP 200 and the publish record, write
 #                                 this push's nonce to <path>, so a caller can
 #                                 tell its own publish from a concurrent one.
+#   DASHBOARD_ORDER_CHECK_ONLY=1  run only the P2 ordering guard against the
+#                                 live revision and exit 0 (ordered) or 1
+#                                 (refused or unreadable). No sync key, lock,
+#                                 refresh, build or POST. deploy-dashboard.sh
+#                                 uses it before the Worker upload.
 # Exit codes: 0 synced (or skipped by configuration); 1 refused or failed,
 # including "pushed but not live" from the fidelity check (P7); 64
 # PUBLISH_LOCK_WAIT is not a non-negative integer; 75 another publish held
@@ -42,6 +47,7 @@ SYNC_KEY="${PHYSPROOF_SYNC_KEY:-}"
 # the credential checks, the ordering guard and the POST. The freshness
 # self-test and the checker's fresh tier use it.
 PAYLOAD_OUT="${DASHBOARD_PAYLOAD_OUT:-}"
+ORDER_CHECK_ONLY="${DASHBOARD_ORDER_CHECK_ONLY:-0}"
 if [ -n "$PAYLOAD_OUT" ]; then
     case "$PAYLOAD_OUT" in
         /*) ;;
@@ -66,7 +72,7 @@ if [ -z "$PAYLOAD_OUT" ]; then
         skip_dashboard_sync
     fi
 
-    if [ -z "$SYNC_KEY" ]; then
+    if [ -z "$SYNC_KEY" ] && [ "$ORDER_CHECK_ONLY" != "1" ]; then
         echo "⚠ PHYSPROOF_SYNC_KEY not set. Skipping dashboard sync."
         skip_dashboard_sync
     fi
@@ -95,7 +101,9 @@ if ! [[ "$PUBLISH_LOCK_WAIT" =~ ^[0-9]+$ ]]; then
     echo "push-dashboard.sh: PUBLISH_LOCK_WAIT must be a non-negative integer (got '$PUBLISH_LOCK_WAIT')." >&2
     exit 64
 fi
-if command -v flock >/dev/null 2>&1; then
+if [ "$ORDER_CHECK_ONLY" = "1" ]; then
+    :  # read-only check below; no store is written, so no lock is taken
+elif command -v flock >/dev/null 2>&1; then
     exec 9>.dashboard-publish.lock
     if ! flock -n 9; then
         echo "-> Another dashboard publish holds .dashboard-publish.lock; waiting up to ${PUBLISH_LOCK_WAIT}s..."
@@ -260,6 +268,23 @@ revision_guard() {
     return 1
 }
 # END revision-guard
+
+# Order-check-only mode (2026-10-11). A caller that publishes something else
+# first (deploy-dashboard.sh uploads the Worker, i.e. the dashboard code, long
+# before it calls this script for the data) asks the same question here, and
+# fails closed like the authoritative check before the POST below.
+if [ "$ORDER_CHECK_ONLY" = "1" ]; then
+    if ! read_live_revision; then
+        if [ "${ALLOW_REVISION_REGRESS:-0}" = "1" ]; then
+            echo "  ⚠ Ordering check could not read the live revision; continuing (ALLOW_REVISION_REGRESS=1)." >&2
+            exit 0
+        fi
+        echo "  ❌ Ordering check could not read the live revision, so it cannot tell whether publishing HEAD would roll the dashboard back. Retry, or set ALLOW_REVISION_REGRESS=1." >&2
+        exit 1
+    fi
+    revision_guard "$LIVE_REVISION" "Ordering check" || exit 1
+    exit 0
+fi
 
 # Fail fast: a push the ordering guard would refuse is refused before the
 # refresh rewrites ~25 stores. The authoritative check runs again right before
