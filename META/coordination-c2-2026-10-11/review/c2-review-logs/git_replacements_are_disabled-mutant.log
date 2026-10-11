@@ -1,0 +1,15 @@
+test_replace_ref_cannot_forge_committed_evidence_bytes (__main__.Ownership.test_replace_ref_cannot_forge_committed_evidence_bytes) ... FAIL
+
+======================================================================
+FAIL: test_replace_ref_cannot_forge_committed_evidence_bytes (__main__.Ownership.test_replace_ref_cannot_forge_committed_evidence_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/git_replacements_are_disabled-mutant/tests/test-coordination.py", line 554, in test_replace_ref_cannot_forge_committed_evidence_bytes
+    with self.assertRaisesRegex(c.CoordinationError, "Evidence bytes differ"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CoordinationError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.057s
+
+FAILED (failures=1)

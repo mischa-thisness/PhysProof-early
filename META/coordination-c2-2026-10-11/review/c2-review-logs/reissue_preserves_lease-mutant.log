@@ -1,0 +1,15 @@
+test_reissue_rotates_token_without_extending_lease_or_changing_owner (__main__.Ownership.test_reissue_rotates_token_without_extending_lease_or_changing_owner) ... FAIL
+
+======================================================================
+FAIL: test_reissue_rotates_token_without_extending_lease_or_changing_owner (__main__.Ownership.test_reissue_rotates_token_without_extending_lease_or_changing_owner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/reissue_preserves_lease-mutant/tests/test-coordination.py", line 349, in test_reissue_rotates_token_without_extending_lease_or_changing_owner
+    self.assertEqual(replacement[key], row[key], key)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1791762714.5503423 != 1791762714.489309 : expires_at
+
+----------------------------------------------------------------------
+Ran 1 test in 0.103s
+
+FAILED (failures=1)

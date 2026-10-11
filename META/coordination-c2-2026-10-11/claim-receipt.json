@@ -1,0 +1,46 @@
+{
+  "command": [
+    "python3",
+    "scripts/coordination.py",
+    "claim",
+    "--task",
+    "codex-coordination-c2-hardening-2026-10-11",
+    "--owner",
+    "codex",
+    "--base",
+    "963bdabae3dca4ce63947ce2e2f60d264e09b49f",
+    "--ttl",
+    "21600",
+    "--scope",
+    "scripts/coordination.py",
+    "--scope",
+    "tests/test-coordination.py",
+    "--scope",
+    "docs/COORDINATION.md",
+    "--scope",
+    "META/coordination-c2-2026-10-11/"
+  ],
+  "exit_code": 0,
+  "result": {
+    "task": "codex-coordination-c2-hardening-2026-10-11",
+    "owner": "codex",
+    "worktree": "/home/mischa/.codex/worktrees/coordination-c2-hardening/PhysProof",
+    "base": "963bdabae3dca4ce63947ce2e2f60d264e09b49f",
+    "branch": "codex/coordination-c2-hardening",
+    "scopes": [
+      "META/coordination-c2-2026-10-11",
+      "docs/COORDINATION.md",
+      "scripts/coordination.py",
+      "tests/test-coordination.py"
+    ],
+    "dependencies": [],
+    "session_id": null,
+    "state": "active",
+    "created_at": "2026-10-11T23:12:48.639728+00:00",
+    "heartbeat_at": "2026-10-11T23:12:48.639738+00:00",
+    "expires_at": 1791781968.6397412,
+    "history": [],
+    "evidence": []
+  },
+  "recorded_at": "2026-10-11T23:12:48.657030+00:00"
+}

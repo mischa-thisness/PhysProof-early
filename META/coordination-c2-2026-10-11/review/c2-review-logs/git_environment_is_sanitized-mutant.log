@@ -1,0 +1,25 @@
+test_explicit_root_ignores_poisoned_git_environment (__main__.Ownership.test_explicit_root_ignores_poisoned_git_environment) ... ERROR
+
+======================================================================
+ERROR: test_explicit_root_ignores_poisoned_git_environment (__main__.Ownership.test_explicit_root_ignores_poisoned_git_environment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/git_environment_is_sanitized-mutant/tests/test-coordination.py", line 533, in test_explicit_root_ignores_poisoned_git_environment
+    registry = c.Registry(self.root)
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/git_environment_is_sanitized-mutant/scripts/coordination.py", line 271, in __init__
+    self.root, self.common = identity(cwd)
+                             ~~~~~~~~^^^^^
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/git_environment_is_sanitized-mutant/scripts/coordination.py", line 63, in identity
+    root = Path(git(cwd, "rev-parse", "--show-toplevel")).resolve()
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/git_environment_is_sanitized-mutant/scripts/coordination.py", line 50, in git
+    return git_bytes(cwd, *args).decode().strip()
+           ~~~~~~~~~^^^^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/git_environment_is_sanitized-mutant/scripts/coordination.py", line 45, in git_bytes
+    raise CoordinationError(p.stderr.decode(errors="replace").strip() or "Git command failed")
+coordination.CoordinationError: fatal: gitfile does not point to a valid repository: /home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/git_environment_is_sanitized-mutant/tmp/physproof-coordination-unit-o2_xhjmr/other/.git
+
+----------------------------------------------------------------------
+Ran 1 test in 0.044s
+
+FAILED (errors=1)

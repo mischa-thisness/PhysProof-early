@@ -1,0 +1,63 @@
+{
+  "checked_at": "2026-10-11T23:26:27.158222+00:00",
+  "origin_main": "963bdabae3dca4ce63947ce2e2f60d264e09b49f",
+  "coordinator": {
+    "task": "glossary-source-verification-2026-10-11",
+    "owner": "Codex glossary coordinator",
+    "state": "submitted",
+    "head": "54b8dfeb3c534c0ba684453047eadc0c9f038630",
+    "branch": "codex/glossary-source-verification",
+    "evidence": [
+      {
+        "path": "META/glossary-source-verification-2026-10-11/coordinator/final-verification.json",
+        "sha256": "5d650035e4c4b6e86ef7309699f09bb00851c1c5d25a37203f1bf14bf063ccc5"
+      }
+    ]
+  },
+  "gate": {
+    "task": "glossary-source-verification-gate-2026-10-11",
+    "owner": "Codex glossary coordinator",
+    "state": "submitted",
+    "head": "54b8dfeb3c534c0ba684453047eadc0c9f038630"
+  },
+  "remote_branch_head": "54b8dfeb3c534c0ba684453047eadc0c9f038630",
+  "ancestry_checks": [
+    {
+      "task": "glossary-source-math-2026-10-11",
+      "head": "6a3c2672a77cdf3d53b84411835213d902fca55d",
+      "command": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "6a3c2672a77cdf3d53b84411835213d902fca55d",
+        "54b8dfeb3c534c0ba684453047eadc0c9f038630"
+      ],
+      "exit_code": 0
+    },
+    {
+      "task": "glossary-source-physics-2026-10-11",
+      "head": "8e053a6f0067f4965f3ab0f61638c4510119896e",
+      "command": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "8e053a6f0067f4965f3ab0f61638c4510119896e",
+        "54b8dfeb3c534c0ba684453047eadc0c9f038630"
+      ],
+      "exit_code": 0
+    },
+    {
+      "task": "glossary-source-project-2026-10-11",
+      "head": "72c61026183555d32a54c082cd55cd3991fdacb1",
+      "command": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "72c61026183555d32a54c082cd55cd3991fdacb1",
+        "54b8dfeb3c534c0ba684453047eadc0c9f038630"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "note": "Read-only verification by C2 coordinator. Earlier lookup used incorrect glossary-review task prefix; corrected to actual glossary-source task IDs. No glossary files or claims changed."
+}

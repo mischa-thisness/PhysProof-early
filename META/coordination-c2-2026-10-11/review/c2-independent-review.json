@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "scope": "Read-only C2 source/docs review; synthetic fixture mutations outside the checkout only",
+  "source_hashes": {
+    "scripts/coordination.py": "5552f51d5695043feb778dfb5ab62294115d9f837ddbb3450c3a52f2e76f01ee",
+    "tests/test-coordination.py": "948e4331ecf2c54974fe5dbcba119c8f281bffcbbaadd39e2fe41c8fa1510923",
+    "tests/test-coordination-dispositions.py": "a53e13aa52821d2d52ee45c57dc21cc8b2527ae7a01c8eb12906e47b0bcf79c1",
+    "docs/COORDINATION.md": "eb4dc84eff4b994c52f2897d0fda92a830b9af2049dd3402fd2550d0b3da26b3"
+  },
+  "independent_probes": {
+    "command": "python3 /home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-probes.py",
+    "exit_code": 0,
+    "tests": 4,
+    "cases": [
+      "binary literal-path receipt exact hash",
+      "staged receipt hidden by restored working bytes refused with registry unchanged",
+      "HEAD moves after blob read refused with registry unchanged",
+      "branch moves after blob read refused with registry unchanged"
+    ],
+    "log": "c2-review-probes.log",
+    "log_sha256": "7a8a3fa0c0ff6c5298c0334c71959f02b5d4c5132f796bc08546e3af5e268ef9",
+    "source_sha256": "5552f51d5695043feb778dfb5ab62294115d9f837ddbb3450c3a52f2e76f01ee"
+  },
+  "findings": [],
+  "pending": [],
+  "mutation_review": {
+    "path": "c2-mutation-review.json",
+    "sha256": "6013d2bd57eb4643b75b26f7aeb1d66a7a8d5f25c4523746d7f990c1e130e44b",
+    "baseline_controls_passed": 10,
+    "mutants_detected": 10,
+    "note": "Removing the dispatch submitted-state guard changes the expected refusal diagnostic, while the independent audit validator still refuses later. The audit previous-state and terminal-row state mutants accept malformed data and are caught by the tests."
+  },
+  "documents_reviewed": [
+    "META/claude-project/codex-coordination-verification-2026-10-11.md problems 10-12",
+    "META/claude-project/c1-integration-review-2026-10-11.md items 1-7",
+    "META/coordination-handshake-2026-10-11/codex-ack.md C2 scope",
+    "docs/COORDINATION.md current C2 changes"
+  ],
+  "review_conclusions": [
+    "Schema version remains 1; renew/reissue and receipt/role fields are validated optional extensions, preserving legacy rows/readers.",
+    "Reissue requires exact recorded worktree and named branch; preserves state, submission, heartbeat and expiry; it is a same-user cooperative assertion, not user authentication.",
+    "Evidence is a regular committed blob at a pinned HEAD, validated byte-for-byte including literal pathspec-looking names; staged or working differences are refused even outside owned scopes.",
+    "All Git helpers strip inherited GIT_* and ignore local replacement objects; text and binary reads share this path.",
+    "Finite positive timeout bounds registry lock contention for readers and writers, not total CLI runtime; timed-out operations preserve registry bytes.",
+    "Detached integrators record detached@full-SHA; owner operations still require named branch.",
+    "Documentation accurately distinguishes local recovery evidence from strict committed submission evidence, and preserves same-host cooperative and filesystem race limitations."
+  ],
+  "resolved_findings": [
+    {
+      "finding": "Git replacement refs can reinterpret pinned object contents.",
+      "resolution": "Central --no-replace-objects adopted; independent replacement-flag mutant was detected by the focused regression."
+    },
+    {
+      "finding": "Isolated copied C1 test setup could not read its historical source blob because the mirror had no Git history.",
+      "resolution": "Review harness redirects only the test module historical source-blob lookup to the read-only original history; imported implementation and fixture operations remain isolated. Initial setup logs retained; corrected baseline controls pass."
+    }
+  ],
+  "limits": [
+    "No production registry, token files, private configuration or credentials were inspected.",
+    "No production source, docs or tests edited by this reviewer; mutations ran only in copied scripts and synthetic repositories outside the checkout.",
+    "This review does not claim cross-machine locking, arbitrary-writer fencing, total-command deadlines, universal hook adoption, or deployment validation."
+  ],
+  "artifacts": [
+    {
+      "path": "c2-review-probes.py",
+      "sha256": "e393834966cbbb3b8ab6cc26546475ece12ba952b74d7cfb1a67fb102251ac02"
+    },
+    {
+      "path": "c2-review-probes.log",
+      "sha256": "7a8a3fa0c0ff6c5298c0334c71959f02b5d4c5132f796bc08546e3af5e268ef9"
+    },
+    {
+      "path": "c2-mutation-review.py",
+      "sha256": "da52aff582b72bab933b193ad591eb9dcb7312a4c29b90b0d5f293d8fcc69cac"
+    },
+    {
+      "path": "c2-mutation-review.json",
+      "sha256": "6013d2bd57eb4643b75b26f7aeb1d66a7a8d5f25c4523746d7f990c1e130e44b"
+    }
+  ],
+  "publication_redactions": {
+    "synthetic_fixture_tokens": 1,
+    "log": "c2-review-logs/lock_acquisition_is_nonblocking-mutant.log",
+    "note": "A final artifact audit found a synthetic fixture token in a timeout traceback; redacted before publication and refreshed the hash chain. No live claim token was exposed."
+  },
+  "publication_log_normalization": {
+    "files": 5,
+    "lines": 5,
+    "note": "Removed trailing whitespace emitted by unittest on five failed-mutant lines; each affected run records its input hash and transformation, alongside final log hash."
+  }
+}
