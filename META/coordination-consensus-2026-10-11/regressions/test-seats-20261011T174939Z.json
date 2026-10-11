@@ -1,0 +1,66 @@
+{
+  "name": "test-seats",
+  "kind": "regression",
+  "command": [
+    "/usr/bin/python3",
+    "tests/test-seats.py",
+    "-v"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+  "started_at": "2026-10-11T17:49:42.852220+00:00",
+  "finished_at": "2026-10-11T17:50:17.619827+00:00",
+  "duration_seconds": 34.768,
+  "exit_code": 0,
+  "test_count": 4,
+  "skipped_count": 0,
+  "stdout": "META/coordination-consensus-2026-10-11/regressions/test-seats-20261011T174939Z.stdout.txt",
+  "stderr": "META/coordination-consensus-2026-10-11/regressions/test-seats-20261011T174939Z.stderr.txt",
+  "sources_before": [
+    {
+      "path": "scripts/coordination.py",
+      "bytes": 17193,
+      "sha256": "bbbe20e84ca3ba84fa39e6235c4e63e6c4fbe90b08c23cda2265e7fc6d84bae6",
+      "git_blob": "8e623eabf7b527676b6f5065fd278a4745966cf6",
+      "head_blob": "e0bd08bc29e1df19f939758fb2586ce21a7c2ae9"
+    },
+    {
+      "path": "scripts/seats.py",
+      "bytes": 14843,
+      "sha256": "17e1382d2806191ef6a4cc1da531ae14f050871280b0350d5b2ba47dad74f7ce",
+      "git_blob": "03a6fcdbe9308b49cb1b04a20de4fd7ecc178084",
+      "head_blob": "03a6fcdbe9308b49cb1b04a20de4fd7ecc178084"
+    },
+    {
+      "path": "tests/test-seats.py",
+      "bytes": 8218,
+      "sha256": "67c61202eef1b9ec5f0a2cb1d9a9d34833c4dc0367c2fa980539674b1d806b12",
+      "git_blob": "c3e05b82864d596dd1ee3df65303e35a3d56e5d5",
+      "head_blob": "c3e05b82864d596dd1ee3df65303e35a3d56e5d5"
+    }
+  ],
+  "sources_after": [
+    {
+      "path": "scripts/coordination.py",
+      "bytes": 17193,
+      "sha256": "bbbe20e84ca3ba84fa39e6235c4e63e6c4fbe90b08c23cda2265e7fc6d84bae6",
+      "git_blob": "8e623eabf7b527676b6f5065fd278a4745966cf6",
+      "head_blob": "e0bd08bc29e1df19f939758fb2586ce21a7c2ae9"
+    },
+    {
+      "path": "scripts/seats.py",
+      "bytes": 14843,
+      "sha256": "17e1382d2806191ef6a4cc1da531ae14f050871280b0350d5b2ba47dad74f7ce",
+      "git_blob": "03a6fcdbe9308b49cb1b04a20de4fd7ecc178084",
+      "head_blob": "03a6fcdbe9308b49cb1b04a20de4fd7ecc178084"
+    },
+    {
+      "path": "tests/test-seats.py",
+      "bytes": 8218,
+      "sha256": "67c61202eef1b9ec5f0a2cb1d9a9d34833c4dc0367c2fa980539674b1d806b12",
+      "git_blob": "c3e05b82864d596dd1ee3df65303e35a3d56e5d5",
+      "head_blob": "c3e05b82864d596dd1ee3df65303e35a3d56e5d5"
+    }
+  ],
+  "inputs_unchanged": true,
+  "passed": true
+}

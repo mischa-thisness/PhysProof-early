@@ -1,0 +1,65 @@
+test_allowlist_only_config_was_blind (__main__.GitleaksConfigTests.test_allowlist_only_config_was_blind)
+Control: the pre-2026-10-11 config (allowlist only) passed a token. ... ok
+test_builtin_rules_are_active (__main__.GitleaksConfigTests.test_builtin_rules_are_active) ... ok
+test_codex_private_config_is_refused_whatever_it_holds (__main__.GitleaksConfigTests.test_codex_private_config_is_refused_whatever_it_holds) ... ok
+test_codex_tracked_hooks_still_commit (__main__.GitleaksConfigTests.test_codex_tracked_hooks_still_commit) ... ok
+test_format_specific_rules_still_scan_research_records (__main__.GitleaksConfigTests.test_format_specific_rules_still_scan_research_records) ... ok
+test_hex_shaped_secrets_are_refused (__main__.GitleaksConfigTests.test_hex_shaped_secrets_are_refused)
+The dashboard sync key is 64 hex (openssl rand -hex 32), in META/ too. ... 
+  test_hex_shaped_secrets_are_refused (__main__.GitleaksConfigTests.test_hex_shaped_secrets_are_refused) (path='config/settings.toml')
+The dashboard sync key is 64 hex (openssl rand -hex 32), in META/ too. ... FAIL
+  test_hex_shaped_secrets_are_refused (__main__.GitleaksConfigTests.test_hex_shaped_secrets_are_refused) (path='scripts/sync.sh')
+The dashboard sync key is 64 hex (openssl rand -hex 32), in META/ too. ... FAIL
+  test_hex_shaped_secrets_are_refused (__main__.GitleaksConfigTests.test_hex_shaped_secrets_are_refused) (path='META/run/source-commit.log')
+The dashboard sync key is 64 hex (openssl rand -hex 32), in META/ too. ... FAIL
+  test_hex_shaped_secrets_are_refused (__main__.GitleaksConfigTests.test_hex_shaped_secrets_are_refused) (path='META/run/receipt.min.json')
+The dashboard sync key is 64 hex (openssl rand -hex 32), in META/ too. ... FAIL
+test_hook_does_not_print_the_secret (__main__.GitleaksConfigTests.test_hook_does_not_print_the_secret)
+A refused commit's output is often saved (META/*/source-commit.log). ... ok
+test_research_records_still_commit (__main__.GitleaksConfigTests.test_research_records_still_commit)
+The generic rule's false positives in 1,500 commits: hashes and ids in META/. ... ok
+
+======================================================================
+FAIL: test_hex_shaped_secrets_are_refused (__main__.GitleaksConfigTests.test_hex_shaped_secrets_are_refused) (path='config/settings.toml')
+The dashboard sync key is 64 hex (openssl rand -hex 32), in META/ too.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof/tests/test-gitleaks-config.py", line 99, in test_hex_shaped_secrets_are_refused
+    self.assertEqual(self.protect({rel: text}), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_hex_shaped_secrets_are_refused (__main__.GitleaksConfigTests.test_hex_shaped_secrets_are_refused) (path='scripts/sync.sh')
+The dashboard sync key is 64 hex (openssl rand -hex 32), in META/ too.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof/tests/test-gitleaks-config.py", line 99, in test_hex_shaped_secrets_are_refused
+    self.assertEqual(self.protect({rel: text}), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_hex_shaped_secrets_are_refused (__main__.GitleaksConfigTests.test_hex_shaped_secrets_are_refused) (path='META/run/source-commit.log')
+The dashboard sync key is 64 hex (openssl rand -hex 32), in META/ too.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof/tests/test-gitleaks-config.py", line 99, in test_hex_shaped_secrets_are_refused
+    self.assertEqual(self.protect({rel: text}), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_hex_shaped_secrets_are_refused (__main__.GitleaksConfigTests.test_hex_shaped_secrets_are_refused) (path='META/run/receipt.min.json')
+The dashboard sync key is 64 hex (openssl rand -hex 32), in META/ too.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof/tests/test-gitleaks-config.py", line 99, in test_hex_shaped_secrets_are_refused
+    self.assertEqual(self.protect({rel: text}), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.452s
+
+FAILED (failures=4)

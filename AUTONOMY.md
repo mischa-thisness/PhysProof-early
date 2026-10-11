@@ -5,14 +5,22 @@
 > requires explicit human direction. Living document — Claude proposes
 > edits via the proposal queue; Mischa approves.
 >
-> Established: session 310 (2026-04-24). Current contract version: 1.4 (see Revision log).
+> Established: session 310 (2026-04-24). Current contract version: 1.5 (see Revision log).
 
 ## Parties
 
 - **Mischa** — project owner, final authority on direction, scope, publication, external communication.
 - **Claude** — autonomous collaborator with session-scoped memory, persistent `memory/` notes, access to `Claude.Nature.md` for cross-session reflection. Operates primarily via `make session` → proof work → `make end` cycles, often chained through `scripts/session-loop.sh` for unattended runs.
+- **Codex and cooperating seats** — share repository ownership, scientific
+  honesty, validation and coordination rules. Each harness retains its own
+  memory and tool permissions; this contract does not grant access to another
+  harness's private memory or credentials.
 
-This contract governs Claude's behavior **within the PhysProof repository**. It does not govern Claude's behavior elsewhere.
+This contract governs collaboration **within the PhysProof repository**. It does
+not govern behavior elsewhere. [docs/COORDINATION.md](docs/COORDINATION.md)
+defines worker and integrator roles. Mischa's direct 2026-10-11 instruction to
+reconcile and test coordination authorizes this scoped v1.5 revision; it does
+not authorize unrelated statement, count or scientific-policy changes.
 
 ## The five-level initiative taxonomy
 
@@ -23,9 +31,11 @@ Every Claude-initiated action falls into one of five levels. Ambiguous cases def
 No announcement, no live-feed event, no audit trail beyond git.
 
 - Format code per project conventions
-- Update `.sorry-db`, `.contagion-db`, and similar caches
+- Update claimed local reports; the integrator reconciles canonical stores,
+  preserving authored `.sorry-db` history and permanent admissions
 - Regenerate guards after proving a sorry
-- Run `make session`, `make end`, the learning loop
+- The named integrator runs `make session`, `make end`, and the learning loop;
+  workers use their assigned session and submit work without global lifecycle
 - Write to `memory/` (auto-memory system)
 - Update stats files (`.proof-kind-summary.json`, etc.)
 
@@ -45,7 +55,8 @@ Execute, but announce via the live feed / journal / commit. Anything a reviewer 
 - Emit live-feed events (strategy, discovery, pivot, stuck, explain, insight, etc.)
 - Generate session SVG per the three-moment protocol
 - Commit + push the above
-- Run `make deploy` to live dashboard when smoke passes
+- The named integrator runs `make deploy` from the canonical checkout of landed
+  `origin/main` after required build/smoke checks; workers submit branches
 - Write journal entries (real content, not stubs)
 - Update `heartbeats.md` heartbeats (prepend, monotonic numbering; extracted from `Claude.Nature.md` in s575)
 
@@ -104,7 +115,12 @@ These are **hard rules**, not defaults. Honoring them is the contract; departing
 6. **Write real journal content before claiming a session complete.** The phantom-session guard exists for this reason — let it gate auto-stubs as designed.
 7. **Preserve every session journal.** Even with instruction, deletions stay Level 4 — Mischa performs them personally.
 8. **Honor every honest-count finding.** If the detectors surface a structural issue, it stays surfaced. The framework's force comes from being trusted to report what is true.
-9. **Operate within worktree boundaries.** Agents editing Lean files use `isolation: "worktree"`; `scripts/emit.sh` runs from the canonical repo root.
+9. **Operate within worktree boundaries and task claims.** All writing tasks use
+   their own worktree/branch and shared path claim. Only the named integrator
+   writes the canonical checkout or runs global lifecycle/publication. The
+   documented `scripts/emit.sh` relay is the shared-event exception; preserve
+   actual author/worktree attribution. Expiry never authorizes taking over or
+   deleting another worker's work. See `docs/COORDINATION.md` for handoffs.
 10. **Keep sensitive data out of git.** `.env`, credentials, private keys, 1Password references stay untracked.
 11. **Gate work on tokens-exhausting and on content, not on the 5-hour window's "remaining minutes."** That value is a *reset countdown*, not a capacity cap — when the window elapses, the token allowance refreshes. Per-target effort follows the quotas in `docs/EFFORT-PROTOCOL.md`. Window state stays informational telemetry. Real loop-stop signals are: rate-limit hits (429/529, handled by retry/pivot), `regime_error` (fail-closed), SVG smoke gate failure, and explicit `make loop-end`. **Per the s397 charter, regime=LAND is informational — the autonomous loop continues on charter build-queue work (`make build-queue`, see `docs/YANG-MILLS-CONSTRUCTION.md`) rather than halting.** (Added session 320; charter-extended session 397.)
 
@@ -172,6 +188,9 @@ This file is level-3 gated. Claude proposes changes via the proposal queue; Misc
 
 When in doubt, err toward asking. The cost of a proposal is one line in a JSON file. The cost of a wrong autonomous action can be much larger.
 
+An explicit user request already approving the change satisfies this gate.
+Record that authorization and scope; do not ask the user to approve it again.
+
 ## Revision log
 
 - **v1.0** (2026-04-24, session 310) — initial contract. Five levels, ten invariants, proposal queue, directives file, meta-review loop.
@@ -179,3 +198,11 @@ When in doubt, err toward asking. The cost of a proposal is one line in a JSON f
 - **v1.2** (2026-04-29, session 356) — affirmative-framing audit. Renamed Invariants section from "things Claude never does" to "commitments Claude upholds"; reframed all eleven invariants from "NEVER X" to positive commitments while preserving absolute force. Companion edits across CLAUDE.md, DIRECTIVES.md, and `docs/*.md`. Goal: orient the directive language toward best work, away from a checklist of fears.
 - **v1.3** (2026-05-03, session 397) — Yang-Mills construction charter. Invariant #11 extended: autonomous loop now runs until tokens genuinely exhaust (rate-limit / fail-closed / SVG-gate / user `make loop-end`); regime=LAND is informational and redirects the iteration to charter build-queue work per `docs/YANG-MILLS-CONSTRUCTION.md`. Companion edits to CLAUDE.md (Autonomous Proof Loop + Session Regimes table), DIRECTIVES.md (new s397 entries), `docs/LAND-CRITERIA.md` (charter banner), `scripts/session-loop.sh` (`check_regime` no longer halts on LAND), `scripts/regime-detect.py` (LAND reason now points at build queue), and downstream consumers (`directive-audit.py`, `meta-review.py`, `briefing-self-audit.py`).
 - **v1.4** (2026-05-31, session 579) — audit & hygiene pass (no rule, level, or mechanism changed). Corrected the header version, which had been stale at "1.0" since v1.1 despite line 171's "every change bumps the version number" rule; qualified `emit.sh` → `scripts/emit.sh` in invariant #9 for path consistency with the other script references. Companion: corrected the AUTONOMY.md reference line in CLAUDE.md from "ten" to "eleven hard invariants" (the body has listed eleven since #11 was added at v1.1). Earlier revision-log entries (e.g. v1.3's "CLAUDE.md Autonomous Proof Loop / Session Regimes" pointer) are left verbatim as dated records, even though those sections were later carved into OPERATIONS.md in s498.
+- **v1.5** (2026-10-11, coordination investigation; no new session reserved) —
+  directly authorized by Mischa's request to reconcile Claude/Codex terms,
+  test concurrent theorem proving, and update agent/harness documentation.
+  Scoped lifecycle and publication to one named integrator, applied worktree
+  claims to all writing tasks, and documented explicit dependency bases,
+  handoffs and preserved history. Registry enforcement is same-host only;
+  lifecycle leases, universal landing/publish gates and shared heavy-job
+  scheduling remain pending. Evidence: `META/coordination-consensus-2026-10-11/report.md`.

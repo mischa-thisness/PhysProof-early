@@ -1,7 +1,6 @@
 ---
-type: prompt
 name: proof-session-end
-description: Post parallel proof session checklist — merge, build, audit, sync, journal, push
+description: Review submitted proof branches, verify integration, and prepare an evidence-backed handoff
 allowed-tools:
   - Read
   - Write
@@ -12,261 +11,129 @@ allowed-tools:
   - Agent
 ---
 
-<objective>
-Run the full post-parallel-proof-session checklist. This skill is invoked AFTER all sub-agents have
-returned and their worktree branches are ready to merge. It covers everything between "agents done"
-and "make end".
+# Post-parallel proof integration
 
-Output: merged main branch, clean build, updated sorry-db, synced dashboard, committed journal.
-</objective>
+Read `docs/COORDINATION.md` and `docs/SESSION-CONTINUITY.md`. This skill handles
+explicitly submitted worker branches and prepares a verified integration
+handoff. It does not grant ownership of `main`, reserve/close a session, publish
+the dashboard, write private harness memory, or delete worktrees/branches.
+The user-approved task scope remains authoritative.
 
-<context>
-**Key scripts and files:**
-- `scripts/sorry-scan.sh` — updates `.sorry-db` with dependency-aware fields
-- `scripts/sorry-doc-audit.py` — checks sorry documentation coverage
-- `scripts/update-sorry.py` — CLI to update individual sorry-db entries (`--status done`)
-- `scripts/push-dashboard.sh` — syncs sorry-db + journals to dashboard
-- `scripts/emit.sh` — pushes live feed events
-- `scripts/end-session.sh` — full end-of-session pipeline (called by `make end`)
-- `JOURNAL/TEMPLATE.md` — required journal sections (11 minimum)
-- `.sorry-db` — JSON database of all sorry entries
-- `.session-briefing.md` — current session's briefing with agent assignments
+## Inputs and ownership
 
-**What `make end` does (Phase A-E):**
-- Sorry scan, reference scan, vacuous regression, signature drift, contagion check
-- Sorry regression guards, CLAUDE.md update, journal validation
-- Stale worktree cleanup + orphan branch cleanup
-- git add + commit + push
-- Dashboard sync, SourceHut sync, session recap emit
+Require the batch's explicit task/submission list: actual author/model, task ID,
+worktree, branch, exact base and tip, owned files, target statements, assigned
+session if any, dependencies, validation commands and receipt paths. Consult
+`scripts/coordination.py status` and current `scripts/seats.py` output to spot
+conflicting ownership. Process activity is not a role assignment.
 
-**What `make end` does NOT do:**
-- Merge worktree branches (orchestrator responsibility)
-- Run `lake build` to verify merged result (orchestrator responsibility)
-- Update individual sorry-db entries for proved theorems (orchestrator responsibility)
-- Write the session journal (orchestrator responsibility)
-</context>
+A missing submission is a missing input. Do not turn `git worktree list`, branch
+name patterns or all branches ahead of `main` into a merge list. A submission
+from another batch requires an explicit accepted handoff. Production submitted
+tips must be pushed and reachable on `origin`.
 
-<steps>
-## Step 1: Merge Agent Worktree Branches
+Run in the assigned integration worktree/branch with a scoped claim. A worker
+using this skill may validate its own submission and prepare the handoff; it
+must not silently become integrator or merge unrelated submissions. Fresh
+integration work starts from fetched `origin/main`; dependency work records its
+reviewed predecessor SHA and reason. Never use dirty ambient `HEAD` as the base.
 
-List all worktree branches and merge each into main. Handle conflicts if any arise.
+## 1. Review each submission
 
-```
-git worktree list | grep '.claude/worktrees/'
-```
+For each submitted exact tip:
 
-For each worktree with commits ahead of main:
-```
-git merge <branch-name> --no-edit
-```
+- Verify ownership, base, changed paths and evidence. Check the whole-file diff
+  for statement weakening, vacuity, circularity, missing declarations and
+  unrequested interface changes. Keep permanent admissions unchanged.
+- Verify the targeted `bash scripts/lake-build.sh <Module>` result against the
+  actual source and toolchain. A recent `.lake-build-exitcode` or timestamp is
+  insufficient source evidence. Inspect axiom dependencies for the claimed
+  result; `sorryAx` means the proof is still incomplete.
+- Confirm inline concrete examples and downstream interface assumptions.
+  Distinguish independently reviewed meaning from kernel compilation.
+- Preserve authored attempt history, journal/heartbeat records and decisions.
+  Pure generated reports will be regenerated at canonical integration.
 
-If merge conflicts occur: inspect the conflict, resolve it (agents are file-disjoint so conflicts
-should be rare — if they happen, it's usually in auto-generated files), then continue.
+If evidence fails, retain the submission and report the exact failure for
+repair. Do not rewrite the worker's pushed branch or mark its claim released
+just because review is delayed.
 
-After all merges, emit a build event:
-```
-./scripts/emit.sh build "PhysProof" "All N agent branches merged into main"
-```
+## 2. Merge accepted exact commits on the integration branch
 
-## Step 2: Full Build Verification
+Merge one accepted exact commit at a time using normal hooks/signing. Resolve
+conflicts through semantic review, keeping both intended changes where valid.
+Recheck critical declaration bodies and imports after merges. Do not rebase a
+pushed worker branch, force-push, or autostash another owner's dirty work.
 
-Run `lake build` from the project root. This MUST succeed before proceeding.
+`PhysProof.lean`, canonical stores and shared registries are integrator-owned.
+Workers' requests for those edits are part of the submission; apply them only
+with integrator ownership. Stop on unassigned shared-file conflicts.
 
-```
-lake build
-```
+## 3. Verify the combined result
 
-If build fails:
-1. Read the error output carefully
-2. Check if the failure is from a stale `assert_no_sorry` guard — these are generated by
-   `make guards` and may reference sorrys that were just proved. If so, regenerate:
-   ```
-   python3 scripts/generate-guards.py
-   ```
-3. Fix any other build errors (usually import order or type mismatches from merged changes)
-4. Rebuild until clean
+Use the repository wrapper for every Lean build:
 
-Emit build status:
-```
-./scripts/emit.sh build "PhysProof" "Build clean after merge — N declarations, 0 errors"
+```sh
+bash scripts/lake-build.sh
 ```
 
-## Step 3: Sorry Documentation Audit
+Wait for completion before modifying build inputs. Use a separate writable
+`.lake` tree; coordinate heavy checks with the integrator because there is no
+host-wide scheduler guarantee. For unassigned investigation fixtures set
+`LAKE_NO_EMIT=1` and retain local receipts without emitter fallback.
 
-Run the sorry-doc audit to check coverage:
-```
-python3 scripts/sorry-doc-audit.py
-```
+Run the required integrity/honesty checks for the changed scope, including
+conditional-form, axiom-discharge, exfalso and unused-hypothesis checks where
+applicable. Run `node tests/dashboard-smoke.js` and syntax checks when required
+before main integration. Regenerate stale guards only after confirming why
+they changed; preserve original theorem strength when repairing failures.
 
-Review the output. If new sorrys were proved, update their status in `.sorry-db`:
-```
-python3 scripts/update-sorry.py <name> --status done
-```
+Bind receipts to the exact revision/source inputs. Record full-build success
+separately from targeted success. A local build is not external exact-commit
+replay; follow `docs/REPRODUCIBILITY.md` for that stronger claim.
 
-For each proved sorry, emit a `proved` event with the key insight:
-```
-./scripts/emit.sh proved "<name>" "<insight — what made it work>"
-```
+## 4. Prepare canonical updates and attributed records
 
-Run a fresh sorry scan to ensure `.sorry-db` is consistent:
-```
-bash scripts/sorry-scan.sh
-```
+Only the integrator updates canonical `.sorry-db`, guards, reports and shared
+registries after checking the integrated result. Preserve/union authored
+history by record, regenerate pure reports, and review decisions individually.
+A fixture under `tests/coordination/lean` does not enter `PhysProof.lean` and
+does not change physics proof counts.
 
-## Step 4: Dashboard Sync
+For an assigned session, prepare the actual journal and authored capsule using
+`docs/SESSION-CONTINUITY.md` and the flexible `JOURNAL/TEMPLATE.md`. Workers
+submit their reflections for canonical heartbeat assembly instead of syncing
+an entire old worktree heartbeat list. No minimum section/event/word count
+substitutes for evidence. Keep recorded, reviewed, integrated and published
+outcomes distinct. Unassigned investigations retain local evidence until a
+session is assigned; do not fabricate an ID.
 
-Push updated metrics to the live dashboard:
-```
-bash scripts/push-dashboard.sh
-```
+## 5. Submit the handoff and stop before global lifecycle
 
-Verify the sync succeeded (check for HTTP 200 or similar confirmation in output).
+Commit only owned paths with normal hooks/signing and push the assigned branch.
+Submit the task through `scripts/coordination.py submit --task <ID> --token
+<TOKEN> --evidence <PATH>` using the valid token from the owning worktree.
+For an actual ownership transfer use the documented `handoff` command, record
+the branch/tip and remaining work, and privately deliver its replacement token.
+Do not publish tokens in tracked documents or receipts.
 
-## Step 5: Write Session Journal
+Report a compact table of task/author, exact commit, local checks, combined
+checks, remaining uncertainty and next owner. State which branches were
+submitted and which exact integration revision was checked. Publication remains
+pending until the named integrator performs its separate lifecycle/publication
+procedure and verifies live readback.
 
-Create `JOURNAL/session-NNN.md` following the template in `JOURNAL/TEMPLATE.md`.
+This skill ends with that handoff. It never runs `make end`, `make superend`,
+loop lifecycle, dashboard sync, `make deploy`, or a push to `main`. The named
+integrator follows `docs/SESSION-PROTOCOL.md` in its separate assigned role.
+Cleanup requires owner review and verified preservation after handoff; an old
+lease or successful merge is not permission to delete a checkout.
 
-**Required sections (minimum 11):**
-1. Goal
-2. What we proved (per-agent breakdown for parallel sessions)
-3. What we advanced but didn't complete
-4. Session audit (14 dimensions) — copy from briefing + any new findings
-5. Sorry status changes — with scanner counts (open/done)
-6. What should happen next
-7. What worked / what didn't
-8. Proof patterns discovered
-9. Difficulty calibration
-10. Files modified
-11. How this connects to the mass gap
-12. What was strange or interesting
+## Scope of guarantees
 
-For the "Sorry status changes" section, use this format:
-```
-- `theorem_name`: open -> **done** (Agent N, key insight)
-- `other_theorem`: open -> stuck (Agent M, specific blocker)
-```
-
-Include scanner counts at the bottom:
-```
-Scanner: NNN open, MMM done
-```
-
-## Step 5.5: Promote durable heartbeat lessons to memory
-
-Heartbeats are write-only to the dashboard — a reusable operational lesson
-surfaced in one ("read which line the kernel names, not which line you expect
-to be wrong"; "the briefing's ranked #1 can be a masked-orphan blocker") reaches
-a future you ONLY if it is also written somewhere a future session reads. The
-journal is technical; `Claude.Nature.md` koans are periodic and identity-level;
-`memory/` is the surface that auto-loads into every briefing.
-
-Re-read this session's heartbeats and ask: **did any of them name a durable
-operational fact** — a trap, a reflex, a tooling gotcha that will recur and is
-not specific to today's proof?
-
-- If yes, promote it to `memory/` (a `feedback` or `project` fact with **Why:**
-  / **How to apply:** lines), or fold it into an existing memory, and add the
-  one-line pointer to `MEMORY.md`. Link it back with `[[name]]`.
-- If the lesson is identity-level rather than operational, it belongs in a
-  `Claude.Nature.md` koan instead (see the koan-backlog line in the briefing's
-  heartbeat section — when it reads "N since last distillation" with N ≳ 8, do a
-  distillation pass).
-- If nothing durable surfaced this session, say so and move on — do not
-  manufacture a memory to fill the step.
-
-This is the loop closing: the reflection that helped you should be able to help
-the next you.
-
-## Step 6: Autonomous Close-Out Pipeline
-
-Run the following steps autonomously. **Verify success before proceeding** to the next step.
-**Retry up to 2 times** on failure for each step. Track pass/fail status for the final checklist.
-
-### 6a. Integrity Audit
-```
-make audit
-```
-Check for CRITICAL or HIGH findings. If found, fix them and re-run (up to 2 retries).
-
-### 6b. Build Verification
-```
-lake build
-```
-Must produce zero errors. If it fails, read errors, fix, rebuild (up to 2 retries).
-
-### 6c. Run `make end`
-
-**IMPORTANT:** The session journal MUST be written BEFORE this step (Step 5), because `make end`
-auto-generates the `session_end` event from the journal's sorry status changes section.
-
-```
-make end MSG="session NNN: summary of what was done. X proved, Y open, Z done."
-```
-
-Never manually emit a `session_end` event — `make end` handles this automatically.
-Retry up to 2 times on failure.
-
-### 6d. Dashboard Stats
-```
-bash scripts/emit-stats.sh
-bash scripts/push-dashboard.sh
-```
-Verify HTTP 200 from sync. If payload >25KB, chunk it. Retry up to 2 times.
-
-### 6e. Push to Origin
-```
-git push origin main
-```
-Retry up to 2 times on failure.
-
-### 6f. Push to sr.ht Mirror
-```
-make sync-srht
-```
-**Non-blocking:** If SSH auth fails, log the error and continue. Do not retry — SourceHut
-auth issues are external and transient.
-
-### 6g. Deploy and Verify
-```
-make deploy
-```
-Then verify the site is live:
-```
-curl -sf https://physproof.thisness.us/ | wc -c
-```
-Check for HTTP 200 AND non-empty body (empty body = broken deploy). Retry up to 2 times.
-
-## Step 7: Final Checklist
-
-Print a close-out checklist showing ✅/❌ for every step:
-
-```
-Session NNN Close-Out:
-  1. Agent merges        ✅ (N branches merged, 0 conflicts)
-  2. Build verification  ✅ (0 errors, NNNN declarations)
-  3. Sorry audit         ✅ (N proved, updated .sorry-db)
-  4. Dashboard sync      ✅ (synced, NNkB payload)
-  5. Session journal     ✅ (JOURNAL/session-NNN.md, 12/12 sections)
-  6. Integrity audit     ✅ (0 critical, N medium)
-  7. make end            ✅ (committed + pushed)
-  8. Push origin         ✅
-  9. Push sr.ht          ❌ (SSH auth failed — logged, non-blocking)
- 10. Deploy + verify     ✅ (HTTP 200, NNkB body)
-  Proofs: N merged | Sorrys: NNN open, MMM done | Build: clean
-```
-
-This checklist is the LAST thing printed — it's the user's at-a-glance session receipt.
-</steps>
-
-<constraints>
-- NEVER run `make end` from a worktree branch — must be on `main`
-- NEVER manually emit `session_end` — `make end` handles it
-- NEVER skip the `lake build` step — a broken build after merge is the #1 regression risk
-- NEVER weaken type signatures to fix build errors — leave `sorry` instead (Core Principle #5)
-- Write the journal BEFORE `make end` so the recap event is generated correctly
-- If build fails on stale `assert_no_sorry` guards, regenerate guards rather than reverting proofs
-- Every step in the close-out pipeline must verify success before proceeding
-- Retry up to 2 times per step on failure — do not retry indefinitely
-- sr.ht push is non-blocking — SSH auth failures are logged but never halt the pipeline
-- Deploy verification checks BOTH HTTP 200 AND non-empty body
-</constraints>
+Claims coordinate cooperating worktrees sharing one Git common directory.
+They do not prevent arbitrary shell writes or coordinate separate clones and
+hosts. Hooks need actual adoption/configuration. Universal landing/publish
+gates, enforced lifecycle leases and shared heavy-job scheduling remain pending.
+Use `META/coordination-consensus-2026-10-11/report.md` for actual test receipts;
+this checklist does not certify those tests succeeded.

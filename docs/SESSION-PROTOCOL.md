@@ -1,7 +1,20 @@
 # Session Protocol
 
 Reference document for session lifecycle, close-out protocol, journal requirements, and workflow automation.
-Read at session start and end.
+Read at session start and end for lifecycle work. The named integrator alone
+runs the global lifecycle and publication procedures below. Workers use
+[COORDINATION.md](COORDINATION.md), their own worktree/path claim and assigned
+session, then submit verified branches. A planner or proof worker does not
+acquire the integrator role by invoking a skill or observing a loop process.
+Unassigned investigations keep local receipts and use `LAKE_NO_EMIT=1`; they
+do not invoke emitter fallback or reserve a session independently.
+
+Catch up the canonical checkout using fast-forward-only updates. Preserve
+foreign dirty work and diverged history for review. Integrate accepted exact
+commits on an integration branch, run the required build/smoke checks, and
+advance `main` only as its named owner. Publication uses landed `origin/main`
+from the canonical checkout. Universal lifecycle/publish gates remain pending;
+these role rules are cooperative policy, not a claim that every command is fenced.
 
 ## Connected record contract (session 916 onward)
 
@@ -25,17 +38,17 @@ Current config: Lean v4.30.0-rc1, Mathlib (rev 0c154d67, +1189 commits from v4.2
 ```bash
 lake update
 lake exe cache get   # download Mathlib oleans (critical — compiling from source takes hours)
-lake build           # verify everything links
+bash scripts/lake-build.sh           # verify everything links
 ```
 
 ### Workflow Commands
 
 ```bash
 # Build everything
-lake build
+bash scripts/lake-build.sh
 
 # Build a single file (fast iteration)
-lake build PhysProof.Analysis.UnboundedOperator.Basic
+bash scripts/lake-build.sh PhysProof.Analysis.UnboundedOperator.Basic
 
 # Check a single file without building dependencies
 lake env lean PhysProof/Analysis/UnboundedOperator/Basic.lean
@@ -44,9 +57,9 @@ lake env lean PhysProof/Analysis/UnboundedOperator/Basic.lean
 lake env lean --run Mathlib/Tactic/Find.lean  # or use LeanSearch web tool
 
 # Run all tests
-lake build PhysProof.Test
+bash scripts/lake-build.sh PhysProof.Test
 
-# Session lifecycle
+# Session lifecycle — named integrator only
 make session               # prepare new Claude Code session (build + scan + integrity + briefing)
 make end                   # wrap up session (scan + commit + push)
 make superend              # EVERYTHING: end + full integrity suite + calibrate + regen + deploy + verify
@@ -99,7 +112,7 @@ make stratification        # classify axioms by epistemic level, compute per-nod
 make conditional-form      # detect conditional-form theorems inflating done count
 make benchmark             # extract all @experiment benchmarks to data/experiment-benchmark.json
 
-# Dashboard & publishing
+# Dashboard & publishing — named integrator only
 make regenerate            # refresh all: references + narratives + metrics + diagrams + sync
 make research              # enrich Lean /- REFERENCES -/ blocks via scholarly APIs (Crossref, S2, arXiv)
 make deploy                # deploy dashboard to physproof.thisness.us
@@ -122,7 +135,7 @@ Prepares a session briefing (`.session-briefing.md`) using the v2 composer
 
 0. **Freshness check** — `freshness-watchdog.py --repair` auto-repairs stale strategy index, dead daemons, oversized activity log
 0c. **Governance opening (session 311)** — auto-wired Step 0c runs 4 governance scripts in parallel (<5s total): `temporal-check.sh` (writes `.temporal-state.json`), `proposal-queue.py list`, `extract-heartbeat-signals.py`, then `governance-state.py` (consumes `.temporal-state.json`). State files are picked up by `compose-briefing.py` for the Governance + Temporal capsules. Manual form: `make governance-full`.
-1. **Build** — `lake build` with caching (skips if no `.lean` files changed)
+1. **Build** — `bash scripts/lake-build.sh`; Lake checks source dependencies. A recent wrapper timestamp/exit code alone is not source-bound verification.
 2. **Sorry scan** — updates `.sorry-db` with dependency-aware `blocks/blocked_by` fields
 3. **Stats** — sorry counts from `.sorry-db`
 4. **Integrity checks** run in parallel waves (Wave 1 read-only, Wave 2 build-dependent, Wave 3 lint), all writing to `$TMPDIR_SESSION/*.out` / `*.md`; per-check inventory + dimension count in **[docs/AUDIT-PROTOCOL.md](AUDIT-PROTOCOL.md)**.
@@ -150,9 +163,9 @@ The v2 briefing's first 10KB (the BRIEF layer) contains the load-bearing signal 
 
 Then skim build/sorry stats to confirm reality, then drop into whichever investigative section is relevant for the play you pick. You do not need to read all ~80KB every session, but all of it is there if you need long-chain reasoning across the last 20 sessions.
 
-- Restate intent before non-trivial changes. Wait for confirmation.
-- Validate before marking tasks complete (show `lake build` output).
-- After parallel sessions, explicitly run sync pipeline and confirm dashboard is updated.
+- State goal, approach and files before non-trivial changes. Existing user authorization of that scope satisfies confirmation.
+- Validate before marking tasks complete (show `bash scripts/lake-build.sh` output).
+- After parallel sessions, workers submit exact commits and receipts; the integrator performs canonical sync/publication and verifies live readback.
 
 ### `make end MSG="session NNN: what was done"`
 
@@ -168,7 +181,7 @@ Pipeline:
 
   Read-only checks skip if no `.lean` files changed since `make session` (via `.session-scan-stamp`) or `--warm` flag.
 - **Phase B (parallel artifacts):** sorry regression guards, CLAUDE.md + README.md update, journal completeness validation, sorry documentation coverage, **named journal diagnostics** (placeholders, author review, plain-language gloss), **emission compliance recording** (tracks activity/thinking/SVG event counts vs protocol targets)
-- **Phase C (cleanup):** stale worktree removal + orphan branch cleanup + activity log rotation
+- **Phase C (preservation):** retain worktrees and branches for explicit owner-reviewed cleanup after handoff; activity log rotation. Age alone does not authorize deletion.
 - **Phase D (commit):** `git add` + `git commit` + `git push origin main`. **Phantom-session guard (session 247)**: if the journal is a fresh auto-stub and `NEW_PROOFS == 0`, Phase D is SKIPPED (no commit, no push) so the next start-session reuses the session number. Override with `ALLOW_PHANTOM_COMMIT=1`.
 - **Phase E (parallel sync + emit):** dashboard sync, SourceHut sync, session recap emit, proved events, **retrospective recording** (target prediction accuracy, difficulty calibration accuracy)
 
@@ -194,21 +207,27 @@ Additionally runs the **structural audits block** (session 311-wired, session 30
 
 ### Autonomous Close-Out Protocol
 
-The session close-out runs autonomously with retry up to 2 times on failure:
+The named integrator runs session closeout from the canonical checkout after
+reviewed integration. Workers end at an evidence-backed submission and do not
+execute this table. Confirm ownership, source revision, clean/owned inputs and
+current remote history before any global mutation. Retry up to two times only
+when a failure is transient and retry preserves those conditions; stop and
+report ownership, divergence or verification failures rather than escalating
+to force-push, autostash or deletion.
 
 | Step | Command | Verify | On failure |
 |------|---------|--------|------------|
 | 1. Integrity audit | `make audit` | Exit 0, no CRITICAL findings | Fix issues, re-run |
-| 2. Build verification | `lake build` | Zero errors | Read errors, fix, rebuild |
+| 2. Build verification | `bash scripts/lake-build.sh` | Zero errors | Read errors, fix, rebuild |
 | 3. Journal generation | Write `JOURNAL/session-NNN.md` | Authored outcome capsule, evidence, real journal and valid gloss; no placeholders | Author the missing evidence or content |
 | 4. Run `make end` | `make end MSG="session NNN: ..."` | Exit 0 | Read error, fix, retry |
-| 5. Dashboard stats | `emit.sh --stats` + `push-dashboard.sh` | HTTP 200 | Retry sync |
-| 6. Push origin | `git push origin main` | Exit 0 | Retry |
+| 5. Dashboard stats | Canonical regeneration + `push-dashboard.sh` | Fresh inputs match live readback | Inspect mismatch, repair and retry |
+| 6. Push origin | `git push origin main` | Exact reviewed revision reachable | Fetch and review divergence; no forced retry |
 | 7. Push sr.ht mirror | `make sync-srht` | Exit 0 | If SSH auth fails, **log and continue** (non-blocking) |
-| 8. Deploy + verify | `make deploy` then `curl -sf https://physproof.thisness.us/` | HTTP 200 + non-empty body | Retry deploy |
+| 8. Deploy + verify | `make deploy` from landed main, then live readback | Intended code revision, data and affected route verified | Inspect mismatch before retry |
 | 9. Final checklist | Print results | All steps accounted for | N/A |
 
-Steps 1-3 must complete BEFORE step 4. Step 7 is non-blocking. Step 8 checks both HTTP status AND body content.
+Steps 1–3 complete before step 4. Step 7 failure remains an explicit missing mirror receipt. Step 8 verifies intended code/data, not merely an HTTP response. Transport success does not establish exact-source publication.
 
 **Final checklist format:**
 ```
@@ -220,7 +239,7 @@ Session NNN Close-Out:
   5. Dashboard stats     ✅ (synced, 18KB payload)
   6. Push origin         ✅
   7. Push sr.ht          ❌ (SSH auth failed — logged, non-blocking)
-  8. Deploy + verify     ✅ (HTTP 200, 42KB body)
+  8. Deploy + verify     ✅ (intended revision and affected live data read back)
   Proofs: 5 merged | Sorrys: 107 open, 398 done | Build: clean
 ```
 
@@ -395,14 +414,19 @@ The three-act arrangement below is a useful reading structure, not a mandatory h
 
 | Event | Hook | What it does |
 |-------|------|-------------|
-| `SessionStart` | `prune-worktrees.sh` | Remove worktrees >24h old, clean orphan branches |
+| `SessionStart` | `prune-worktrees.sh` | Inspect adopted hook behavior; preserve claimed/unfinished work and require owner-reviewed cleanup |
 | `PreToolUse` (Task\|Agent) | `enforce-briefing-ingestion.js` | Block subagent launches until briefing ingested + stats emitted |
 | `PostToolUse` (Write\|Edit) | HTML readability check | Verify `.html` files are readable UTF-8 (no syntax validation) |
 | `PostToolUse` (Write\|Edit) | Lean env check | Verify Lean toolchain is accessible after `.lean` edits |
 | `PreToolUse` (Bash) | `sorry-db-guard.sh` | Block `update-sorry.py --status done` unless last `scripts/lake-build.sh` run succeeded recently (≤10m) |
 | `Stop` | `mid-session-checkpoint.sh` | Warn if 2+ hours elapsed with 0 commits/0 emits |
 
-### Git hooks (`.git/hooks/pre-commit`, untracked — guard scripts are tracked)
+### Git hooks
+
+Inspect `git config --show-origin --get core.hooksPath` in the actual checkout;
+tracked `.githooks` and legacy `.git/hooks` installations may differ. A branch
+containing a fix does not establish that a running seat uses it. Preserve normal
+hooks/signing and report hook adoption separately from test success.
 
 | Guard | Trigger | Behaviour |
 |-------|---------|-----------|

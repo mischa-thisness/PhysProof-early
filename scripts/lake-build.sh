@@ -8,9 +8,9 @@
 #
 # Concurrent build protection: uses a lockfile (.lake-build.lock) so that
 # only one `lake build` runs at a time. If another build is already running,
-# this script waits for it to finish and reuses its exit code + log output,
-# avoiding redundant CPU/RAM usage from duplicate compilations.
-# Target-aware caching: cached output is only reused if the build target matches.
+# this script waits for it to finish, then asks Lake to check the current
+# dependency graph. Lake's incremental cache decides what needs rebuilding;
+# a recent wrapper result cannot establish that source inputs are unchanged.
 # If the lock is still held after LAKE_LOCK_WAIT seconds, the script exits 75
 # (EX_TEMPFAIL) — it never runs an unlocked concurrent build (the stampede
 # from sessions 187/251/253 is exactly what the lock exists to prevent).
@@ -38,8 +38,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 # Default the log (and its .target/.exit sidecars) to the PROJECT ROOT, not
 # the caller's cwd: the lock is project-wide, so two invocations from different
-# directories must share one log or the lock-waiter cache-reuse path below
-# reads a stale/missing log and exit sidecar. LAKE_BUILD_LOG still overrides.
+# directories must share one log and its status sidecars. LAKE_BUILD_LOG
+# still overrides.
 LOG_FILE="${LAKE_BUILD_LOG:-$PROJECT_ROOT/.last-build-output}"
 LOCK_FILE="$PROJECT_ROOT/.lake-build.lock"
 
@@ -54,8 +54,7 @@ BUILD_START=$(date +%s)
 
 # ── Concurrent build protection ──────────────────────────────────────
 # Uses flock(1) to serialize lake build invocations. If another build is
-# already running, we wait (with periodic status messages) then reuse its
-# output if the build artifacts are fresh enough.
+# already running, wait for it before checking the current sources with Lake.
 
 if [ "${LAKE_NO_LOCK:-}" != "1" ]; then
     LOCK_WAIT="${LAKE_LOCK_WAIT:-600}"
@@ -81,68 +80,23 @@ if [ "${LAKE_NO_LOCK:-}" != "1" ]; then
             # Lock acquired — the other build finished
             WAIT_ELAPSED=$(( $(date +%s) - WAIT_START ))
             echo "lake-build.sh: lock acquired after ${WAIT_ELAPSED}s wait." >&2
-
-            # If the log file was updated recently (within last 30s), the previous
-            # build just finished — reuse its result instead of rebuilding.
-            # Also verify the target argument matches to avoid reusing output
-            # from a different module build.
-            TARGET_FILE="${LOG_FILE}.target"
-            CURRENT_TARGET="$*"
-            if [ -f "$LOG_FILE" ]; then
-                LOG_AGE=$(( $(date +%s) - $(stat -c %Y "$LOG_FILE" 2>/dev/null || echo 0) ))
-                PREV_TARGET=""
-                [ -f "$TARGET_FILE" ] && PREV_TARGET=$(cat "$TARGET_FILE" 2>/dev/null || echo "")
-                # Reuse requires the REAL exit code the lock-holder persisted
-                # to ${LOG_FILE}.exit (written under the lock, after the
-                # build). When the sidecar is missing or junk — a log
-                # predating it, or a holder that died mid-build — REBUILD
-                # instead of inferring PASS/FAIL from a grep on the log:
-                # gating callers (superend Phase 0) consume this exit code,
-                # and the grep heuristic misreads a killed build's truncated
-                # log as PASS (and a quoted "error:" in a passing log as
-                # FAIL). A redundant rebuild is cheap (lake is incremental).
-                PREV_EXIT=$(cat "${LOG_FILE}.exit" 2>/dev/null || true)
-                if [ "$LOG_AGE" -lt 30 ] && [ "$CURRENT_TARGET" = "$PREV_TARGET" ] \
-                    && [[ "${PREV_EXIT:-}" =~ ^[0-9]+$ ]]; then
-                    echo "lake-build.sh: reusing output from build that just finished (${LOG_AGE}s ago, target='${CURRENT_TARGET:-full}')." >&2
-                    cat "$LOG_FILE"
-                    BUILD_EXIT="$PREV_EXIT"
-                    # Mark this invocation as a cache reuse so the summary event distinguishes it.
-                    CACHED=1
-                    CACHE_AGE=$LOG_AGE
-                    # Release lock and skip to emit
-                    exec 9>&-
-                    # Jump past the build step
-                    SKIP_BUILD=true
-                elif [ "$LOG_AGE" -lt 30 ] && [ "$CURRENT_TARGET" = "$PREV_TARGET" ]; then
-                    echo "lake-build.sh: exit-code sidecar missing for the just-finished build — rebuilding instead of guessing from the log." >&2
-                elif [ "$LOG_AGE" -lt 30 ]; then
-                    echo "lake-build.sh: previous build was for '${PREV_TARGET:-full}', current target is '${CURRENT_TARGET:-full}' — rebuilding." >&2
-                fi
-            fi
         fi
     fi
 fi
 
-# Run lake build (unless we're reusing a previous result)
-if [ "${SKIP_BUILD:-}" != "true" ]; then
-    # Record the target argument so cached output can be matched; clear any
-    # stale exit sidecar so a crash mid-build can't be misread as the
-    # previous build's result.
-    printf '%s' "$*" > "${LOG_FILE}.target"
-    rm -f "${LOG_FILE}.exit"
-    python3 "$SCRIPT_DIR/build-status.py" start --pid "$$" --log "$LOG_FILE" --target "$*" || true
-    lake build ${VERBOSE_FLAG:+"$VERBOSE_FLAG"} "$@" 2>&1 | tee "$LOG_FILE"
-    BUILD_EXIT=${PIPESTATUS[0]}
-    python3 "$SCRIPT_DIR/build-status.py" finish --pid "$$" --exit-code "$BUILD_EXIT" || true
+# Always invoke Lake, including after waiting and when SKIP_BUILD was inherited
+# from a lifecycle caller. Only Lake knows whether its dependency inputs match.
+# Clear the exit sidecar before the check so a crash cannot preserve an old pass.
+printf '%s' "$*" > "${LOG_FILE}.target"
+rm -f "${LOG_FILE}.exit"
+python3 "$SCRIPT_DIR/build-status.py" start --pid "$$" --log "$LOG_FILE" --target "$*" || true
+lake build ${VERBOSE_FLAG:+"$VERBOSE_FLAG"} "$@" 2>&1 | tee "$LOG_FILE"
+BUILD_EXIT=${PIPESTATUS[0]}
+python3 "$SCRIPT_DIR/build-status.py" finish --pid "$$" --exit-code "$BUILD_EXIT" || true
+printf '%s' "$BUILD_EXIT" > "${LOG_FILE}.exit"
 
-    # Persist the real exit code for lock-waiters, before releasing the lock
-    # so a reuser never sees the finished log without it.
-    printf '%s' "$BUILD_EXIT" > "${LOG_FILE}.exit"
-
-    # Release lock
-    [ "${LAKE_NO_LOCK:-}" != "1" ] && exec 9>&- || true
-fi
+# Release lock
+[ "${LAKE_NO_LOCK:-}" != "1" ] && exec 9>&- || true
 
 # --- Refresh the verified-clean stamp (s826) ---
 # `.build-clean-stamp` is the marker `closeout-build-guard.sh` reads to decide
@@ -217,13 +171,7 @@ build_err_sample() {
 
 STATUS=$([ "$BUILD_EXIT" -eq 0 ] && echo "pass" || echo "fail")
 
-if [ "${CACHED:-0}" = "1" ]; then
-    if [ "$BUILD_EXIT" -eq 0 ]; then
-        MSG="CACHED ${ELAPSED}s · prev build ${CACHE_AGE}s ago · ${LINES} lines · ${WARNINGS} warn · ${SORRYS} sorry${REASON_TAG}"
-    else
-        MSG="CACHED FAIL ${ELAPSED}s · prev build ${CACHE_AGE}s ago · ${ERRORS} errors · $(build_err_sample)${REASON_TAG}"
-    fi
-elif [ "$BUILD_EXIT" -eq 0 ]; then
+if [ "$BUILD_EXIT" -eq 0 ]; then
     MSG="PASS ${ELAPSED}s · ${LINES} lines · ${WARNINGS} warn · ${SORRYS} sorry${REASON_TAG}"
 else
     MSG="FAIL ${ELAPSED}s · ${ERRORS} errors · $(build_err_sample)${REASON_TAG}"

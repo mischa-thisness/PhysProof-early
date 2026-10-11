@@ -1,0 +1,42 @@
+{
+  "verified_source_commit": "6369a3114e442ff2416f9dc17dad0c020f018241",
+  "verified_source_tree": "3f53d8d0bb5bec7b8414f60b6b628cbc97df1f22",
+  "signature_status": "G",
+  "bound_at": "2026-10-11T17:57:00.809692+00:00",
+  "proof_source_hashes_match_commit": true,
+  "proof_sources": {
+    "tests/coordination/lean/CoordinationProofs/Audit.lean": {
+      "sha256": "69df130bdcb4651a85f8dd4bf950830e2a8a1c6e1a2143190fccb1e6aabdd9ba",
+      "git_blob": "c9f32cdbd929dd49638d7b3a925a24f825e61853"
+    },
+    "tests/coordination/lean/CoordinationProofs/Claude.lean": {
+      "sha256": "dc0bc2406036048305e5555b456760335b569f9c099d0e2ea4a82d644bdfd8e1",
+      "git_blob": "b50b659e6752d24ee4b24bd93dbb559a569bdc93"
+    },
+    "tests/coordination/lean/CoordinationProofs/ClaudeMapAdd.lean": {
+      "sha256": "d3c00079a2764b48f349cd29c6866267cf1e3a2b34af965a149879ba16032147",
+      "git_blob": "88497132633837b62829e7232da2178b74ad46c8"
+    },
+    "tests/coordination/lean/CoordinationProofs/Codex.lean": {
+      "sha256": "5dc4b319c9e648d79a41e01ff4b75618594b53c7249152c3f21bf91f1fed2cdd",
+      "git_blob": "e5299dd8fdb56a8c06642c9bed188aa1f6d2d1ac"
+    },
+    "tests/coordination/lean/CoordinationProofs/CodexDouble.lean": {
+      "sha256": "6e89ead04092057082c880bef227d0a26252520c3baf976cd4bda8437ac293de",
+      "git_blob": "c37d2d502f72c6d78cf259522ccb9ae392371cf2"
+    },
+    "tests/coordination/lean/CoordinationProofs/Common.lean": {
+      "sha256": "3bfcaea634e144b0e02c7f53450051bf1052e75fa05b74be1f72bc063d039577",
+      "git_blob": "50e973a07fbf769e6a09652a42f437a132926d73"
+    },
+    "tests/coordination/lean/CoordinationProofs.lean": {
+      "sha256": "f46211ded026a5241e31ab20ae1ad432800b0cb97eec7062e6705a1c07c92b4e",
+      "git_blob": "ab322fff10aac9d11bfd9ce243ab21340ed31347"
+    }
+  },
+  "full_build_physics_source_hashes_match_commit": true,
+  "physics_sources_count": 695,
+  "physics_and_build_config_diff_from_base_empty": true,
+  "base": "4aa758583a6147e4c037ccdf8da75bb2008b8057",
+  "scope": "Bind earlier dirty-input/source-hash receipts to the final signed source commit; not a fresh public bootstrap or hosted CI run."
+}

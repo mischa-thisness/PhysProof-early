@@ -1,0 +1,52 @@
+{
+  "name": "test-lake-build-concurrency",
+  "kind": "regression",
+  "command": [
+    "/usr/bin/python3",
+    "tests/test-lake-build-concurrency.py",
+    "-v"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+  "started_at": "2026-10-11T17:50:22.123184+00:00",
+  "finished_at": "2026-10-11T17:50:23.269673+00:00",
+  "duration_seconds": 1.146,
+  "exit_code": 0,
+  "test_count": 4,
+  "skipped_count": 0,
+  "stdout": "META/coordination-consensus-2026-10-11/regressions/test-lake-build-concurrency-20261011T174939Z.stdout.txt",
+  "stderr": "META/coordination-consensus-2026-10-11/regressions/test-lake-build-concurrency-20261011T174939Z.stderr.txt",
+  "sources_before": [
+    {
+      "path": "scripts/lake-build.sh",
+      "bytes": 9546,
+      "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "git_blob": "55a5316605c2641063ca49b47a951c8a4ebf9bd1",
+      "head_blob": "55a5316605c2641063ca49b47a951c8a4ebf9bd1"
+    },
+    {
+      "path": "tests/test-lake-build-concurrency.py",
+      "bytes": 4213,
+      "sha256": "ae91cf1415a9af026fba9c3cbd721171ba212eb13c4b40931c2c6c7677fd77a7",
+      "git_blob": "f541c92bf4042f9b8fe0f0e494a0c83a39b594e2",
+      "head_blob": "f541c92bf4042f9b8fe0f0e494a0c83a39b594e2"
+    }
+  ],
+  "sources_after": [
+    {
+      "path": "scripts/lake-build.sh",
+      "bytes": 9546,
+      "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "git_blob": "55a5316605c2641063ca49b47a951c8a4ebf9bd1",
+      "head_blob": "55a5316605c2641063ca49b47a951c8a4ebf9bd1"
+    },
+    {
+      "path": "tests/test-lake-build-concurrency.py",
+      "bytes": 4213,
+      "sha256": "ae91cf1415a9af026fba9c3cbd721171ba212eb13c4b40931c2c6c7677fd77a7",
+      "git_blob": "f541c92bf4042f9b8fe0f0e494a0c83a39b594e2",
+      "head_blob": "f541c92bf4042f9b8fe0f0e494a0c83a39b594e2"
+    }
+  ],
+  "inputs_unchanged": true,
+  "passed": true
+}

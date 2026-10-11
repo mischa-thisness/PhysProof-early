@@ -1,0 +1,20 @@
+You are the independent Claude proof worker in a real Codex/Claude concurrency acceptance test. The user authorized this proof collaboration. Another Codex worker is proving a different lemma concurrently, without sharing its proof. You have no tools in this request. Return ONLY a fenced Lean 4 source file, no reasoning or prose. Version leanprover/lean4:v4.30.0-rc1, using Std only. File CoordinationProofs/Claude.lean imports CoordinationProofs.Common. In namespace CoordinationProofs prove exactly:
+
+theorem totalCost_replicate (n c : Nat) : totalCost (List.replicate n c) = n * c := by
+  ...
+
+Use genuine induction/Lean proof, no sorry, axiom declarations, native_decide, unchecked evaluation, altered statement or conclusion assumed. Include #check, #print axioms and a concrete example totalCost (List.replicate 4 7) = 28 proved using the lemma. The fixed Common module is:
+
+import Std
+
+/- A test-only finite cost model. This package is not imported by PhysProof.lean. -/
+namespace CoordinationProofs
+
+def totalCost : List Nat → Nat
+  | [] => 0
+  | x :: xs => x + totalCost xs
+
+#check totalCost
+example : totalCost [2, 3, 5] = 10 := rfl
+
+end CoordinationProofs

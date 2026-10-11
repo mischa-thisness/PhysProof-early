@@ -1,0 +1,66 @@
+{
+  "name": "test-coordination-cleanup",
+  "kind": "regression",
+  "command": [
+    "/usr/bin/python3",
+    "tests/test-coordination-cleanup.py",
+    "-v"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+  "started_at": "2026-10-11T17:50:21.568776+00:00",
+  "finished_at": "2026-10-11T17:50:22.089395+00:00",
+  "duration_seconds": 0.521,
+  "exit_code": 0,
+  "test_count": 1,
+  "skipped_count": 0,
+  "stdout": "META/coordination-consensus-2026-10-11/regressions/test-coordination-cleanup-20261011T174939Z.stdout.txt",
+  "stderr": "META/coordination-consensus-2026-10-11/regressions/test-coordination-cleanup-20261011T174939Z.stderr.txt",
+  "sources_before": [
+    {
+      "path": "scripts/end-session.sh",
+      "bytes": 107790,
+      "sha256": "56b74518ceff3dc83bb15c00b6c04af9660c867a27e982a77ebdad928d3e7a4b",
+      "git_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35",
+      "head_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35"
+    },
+    {
+      "path": "scripts/superend-session.sh",
+      "bytes": 48754,
+      "sha256": "204835a462133e3e9258e6dd145e9782f47d5bf61a6aa87990d4606036b012a8",
+      "git_blob": "d7ddefa1e92a924e6826a4752f1cc60983864470",
+      "head_blob": "d7ddefa1e92a924e6826a4752f1cc60983864470"
+    },
+    {
+      "path": "tests/test-coordination-cleanup.py",
+      "bytes": 2303,
+      "sha256": "8977636d510928c38bb7c5d2927a8157eab52167433843a43572cc974e78ef5c",
+      "git_blob": "33263cc9c330707931ea9a54eff84a372b3451e0",
+      "head_blob": "33263cc9c330707931ea9a54eff84a372b3451e0"
+    }
+  ],
+  "sources_after": [
+    {
+      "path": "scripts/end-session.sh",
+      "bytes": 107790,
+      "sha256": "56b74518ceff3dc83bb15c00b6c04af9660c867a27e982a77ebdad928d3e7a4b",
+      "git_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35",
+      "head_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35"
+    },
+    {
+      "path": "scripts/superend-session.sh",
+      "bytes": 48754,
+      "sha256": "204835a462133e3e9258e6dd145e9782f47d5bf61a6aa87990d4606036b012a8",
+      "git_blob": "d7ddefa1e92a924e6826a4752f1cc60983864470",
+      "head_blob": "d7ddefa1e92a924e6826a4752f1cc60983864470"
+    },
+    {
+      "path": "tests/test-coordination-cleanup.py",
+      "bytes": 2303,
+      "sha256": "8977636d510928c38bb7c5d2927a8157eab52167433843a43572cc974e78ef5c",
+      "git_blob": "33263cc9c330707931ea9a54eff84a372b3451e0",
+      "head_blob": "33263cc9c330707931ea9a54eff84a372b3451e0"
+    }
+  ],
+  "inputs_unchanged": true,
+  "passed": true
+}

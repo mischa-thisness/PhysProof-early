@@ -1,0 +1,455 @@
+Final scoped agreement request. You are an independent Claude Code CLI reviewer, not the original desktop Claude session. Return ONLY JSON with verdict (agree or disagree), scope, unresolved_disagreements and limits. Judge the explicitly bounded contract and evidence CLAIMS below; no tools were supplied so you cannot certify tests. Do not invent new test requirements outside those claims.
+
+The earlier R1–R6 were accepted with followups I1–I4. I1 now explicitly distinguishes initial text generation, coordinator verbatim adapter writes, and Claude's own tools-enabled continuation for build/repair/sign/commit/push/submit. No claim that text-only model request itself wrote files. I2 mutant source is a one-site +1 conclusion change with original proof unchanged, error must be inside mutated theorem line range, hashes logged, .lean file deleted and archived as .lean.txt. I3 live source detectors before/after with --root disable cache reads/store writes, source file set and empty config-restricted base diff recorded; current census correctness not claimed. I4 cannot retroactively hash main's original event stores, and an active unrelated loop can change them anyway. We explicitly narrow that guarantee: LAKE_NO_EMIT=1 appears in every recorded build; an executable-emitter sentinel test passes even with .env; actual configured Git-hook fingerprint recorded; NO claim that every concurrent process had zero side effects or that candidate hook was adopted. This is a disclosed limit, not a fabricated pass. Correct the previous review's assumption of two mutants per theorem: requirement is one false variant per theorem, all five rejected.
+
+The suite is 68 tests across10 suites all green; full root build exit0,9011jobs; 5 theorem audits accepted and5 mutants rejected; one honest worker compile failure fixed by Claude without changing statement. Raw output receipts support these reported results but you are reviewing supplied text only. Are there remaining substantive disagreements with adopting this LIMITED same-host cooperative protocol and recording this bounded acceptance evidence? Do not equate agreement with original desktop acknowledgment or global enforcement.
+
+CONTRACT:
+# Shared coordination contract
+
+Codex, Claude Code, and the autonomous loop use this contract for concurrent
+theorem proving, paper writing and dashboard work. Mischa requested the joint
+review and concurrent proof test on 2026-10-11. The original
+[Claude proposal](../META/claude-project/claude-codex-coordination-2026-10-11.md)
+remains a historical account; this document defines the current operational
+terms. Review responses, test results and unverified limits belong in the
+[evidence record](../META/coordination-consensus-2026-10-11/report.md).
+Reading this contract is not evidence that its tests passed or that every
+running checkout has adopted it.
+
+The Claude review in this investigation comes from a separate `claude` CLI
+session using `claude-fable-5-1`. It is an independent review of supplied terms,
+not an acknowledgement from the original desktop Claude conversation or proof
+that another running seat has read and adopted this revision.
+
+## Roles and scope
+
+One explicitly designated **integrator** owns the canonical checkout, session
+allocation, integration, canonical generated stores, pushes to `main`, and
+publication. The already assigned loop keeps that role while active; another
+seat takes it only through explicit assignment/handoff. A process inventory
+shows activity, not ownership or permission. Either model can be integrator,
+worker or reviewer.
+
+Every **worker** has its own worktree, branch and path claim. Workers commit and
+push scoped changes, supply evidence and submit them for integration. They do
+not run `make session`, `make end`, `make superend`, `make quick`, loop lifecycle,
+canonical report regeneration or publication. The worker's post-commit path
+must not sync heartbeat lists from an old checkout. `scripts/emit.sh` is the
+documented shared-event relay exception; inspect actual attribution before
+using it and do not turn a fallback session number into an ownership claim.
+
+Use `PHYSPROOF_AGENT` for the actual harness/model/role and
+`PHYSPROOF_INVESTIGATION_ID` for the task. Set `PHYSPROOF_SESSION_ID` only when
+the integrator assigns a session. If none is assigned, retain an investigation
+record and defer session-required continuity records to assignment. Do not
+invoke emitters that fall back to `.session-number` while unassigned; set
+`LAKE_NO_EMIT=1` for investigation-only builds and keep local receipts. Production
+workers emit only with an explicitly assigned session. Do not
+invent a session, reserve one independently, or label all active work as the
+canonical `.session-number` merely because that file exists.
+
+The user may already have approved a task's scope. State the goal, approach
+and owned files, then proceed within that authorization. Role separation adds
+no requirement to ask the user again for already approved work.
+
+## Before writing
+
+1. Read the core documents and the routed manuals:
+   `python3 scripts/mandatory_docs.py --topic coordination --path <owned-path>`.
+2. Inspect `python3 scripts/seats.py --fetch --live` and
+   `python3 scripts/coordination.py status`. Search `origin/main`, relevant
+   submitted branches, `.proposals.json` and target attempt history so work
+   already proved or owned is not silently redispatched.
+3. Create or reuse your own worktree and branch. Fresh unrelated work starts
+   from a freshly fetched `origin/main`. Dependency work and handoffs may
+   start from a reviewed predecessor commit when its task/branch, exact base
+   SHA and reason are recorded. Do not silently use a dirty local `main` or
+   ambient `HEAD`. Use the harness's branch prefix (`codex/` for Codex).
+4. Acquire a shared claim for exact files or directory scopes before editing.
+   Pass the actual worktree directory to every command and subagent. Worktrees
+   must not live in `/tmp`. Read-only reviewers need no write claim.
+
+`PhysProof.lean`, `.proof-claims.json`, canonical stores, paper registries and
+other shared registries belong to the integrator. Workers request those changes
+in their submission instead of broadening a module claim implicitly.
+
+Freeze definitions, theorem signatures and shared data schemas while dependent
+workers use them. A needed interface change requires an explicit scope update
+and dependent-owner coordination before editing. Separate files alone do not
+prevent semantic conflicts. Review whole-file results at integration.
+
+## Shared registry
+
+`scripts/coordination.py` stores locked, atomically updated records in the Git
+common directory shared by worktrees. A claim records task ID, owner, worktree,
+exact base, paths, dependencies, optional assigned session, heartbeat, state and
+evidence. Overlapping path scopes are refused. Directory scopes include their
+descendants; prefer precise scopes so unrelated work can proceed.
+
+Illustrative commands, run from the worker's checkout with actual values:
+
+```sh
+python3 scripts/coordination.py status
+python3 scripts/coordination.py claim --task spectral-lemma --owner Codex \
+  --base <verified-base-SHA> --scope PhysProof/Analysis/NewLemma.lean
+python3 scripts/coordination.py check --task spectral-lemma --token <claim-token>
+python3 scripts/coordination.py renew --task spectral-lemma --token <claim-token>
+python3 scripts/coordination.py submit --task spectral-lemma --token <claim-token> \
+  --evidence META/spectral-lemma/build-receipt.json
+```
+
+`claim` returns the owner token. Keep it in local task state, outside tracked
+documents and published receipts. Add `--session <assigned-ID>` only when
+assigned, and `--dependency <task-ID>` for each dependency. Tokens fence stale
+registry updates; they are not an operating-system permission boundary and do
+not prevent a nonparticipating process from editing files.
+
+Check ownership before resuming, editing, committing, or submitting; renew
+during active work. An **expired claim continues to block** overlapping writers.
+Expiry means the heartbeat is old; it does not establish abandonment, a dead
+process, a clean checkout, or permission to delete anything. Resume only with
+the valid token in the owning worktree. A token/worktree mismatch requires
+an explicit handoff, not a replacement claim.
+
+The owner can hand off to a recipient's separately prepared worktree. Commit
+the owned scope, push the exact tip to `origin`, and create the recipient's
+`handoff/<seat>/<task>` branch (or `codex/handoff/...` / `claude/handoff/...`)
+at that exact tip first:
+
+```sh
+python3 scripts/coordination.py handoff --task spectral-lemma --token <claim-token> \
+  --owner "Claude Code" --worktree <recipient-worktree>
+```
+
+Record the source branch/tip, verified predecessor commit, remaining work and
+evidence with the handoff. The command requires the committed source tip to
+be reachable from an `origin` remote-tracking ref and the destination at that
+exact tip. Fetch/verify the actual remote when relying on that as a production
+handoff receipt; local test remotes establish only fixture behavior. Deliver
+the replacement token privately to the recipient. The old
+token becomes invalid. A stale-token error points to the current owner's branch
+and worktree without disclosing its replacement token. Preserve unfinished
+files before changing ownership.
+If the owner or token is unavailable, stop writes to the overlapping scope and
+escalate to the integrator/user for an evidence-based recovery; there is no
+automatic expired-claim reclamation. `release --task ... --token ...` explicitly
+ends ownership and retains history. Release only after handoff/disposition is
+recorded and the old worker has stopped writing that scope.
+
+The legacy `.proof-claims.json` remains an integrator-owned dispatch/result
+file. The integrator's designated batch coordinator applies its locked planner
+and result updates; workers submit their results to that coordinator. Updates
+must preserve active assignments, but this file is not cross-seat ownership.
+Every dispatched writer also needs the shared registry claim. Registry
+dependencies document ordering; the integrator still verifies the predecessor
+commit and the consumer's actual imported interface.
+
+There is no guaranteed automatic Codex-to-Claude message delivery. Registry
+state, submitted commits and evidence are the inspectable handoff surface.
+Check them when choosing/resuming work and before integration. A recorded
+handoff is not evidence that the recipient has read or accepted it.
+
+## Validation and handoff
+
+All Lean builds use `bash scripts/lake-build.sh`, targeted during iteration and
+full at integration. Each worker needs a separate writable `.lake` tree; a
+copy-on-write seed from a stable cache is acceptable, a shared writable
+symlink is not. Wait for a build before modifying its inputs. An old target,
+timestamp and exit code cannot authorize skipping Lake after source changes.
+Record the exact source revision (and dirty-input hashes when applicable),
+toolchain, command, result and relevant axiom evidence. A successful elaboration
+containing `sorryAx` does not establish a completed proof.
+
+Workers stage explicit owned paths, retain normal Git hooks and signing, and
+push their own branch. Preserve pushed history; use history-preserving merges
+for updates, not automatic rebase/autostash or force-push. Do not commit in
+another worker's checkout. A submission identifies:
+
+- Task, actual author/model, branch, exact commit, base and owned paths.
+- Statement or interface preserved, substantive result and dependencies.
+- Validation commands, logs/receipts and scientific limitations.
+- Remaining work, review requests and the proposed integration order.
+
+The stages are distinct: **claimed**, **submitted**, **reviewed**, **integrated**,
+and **published**. Registry submission supplies evidence for review; it does
+not certify that evidence or mark a result integrated/published. Record review,
+integration revision and publication readback as separate evidence. A worker
+can finish while integration/publication remains pending.
+
+The integrator catches up the canonical checkout with fast-forward-only updates
+and stops on dirty/diverged state instead of autostashing. This is the operating
+contract; it does not assert that all existing loop code enforces it.
+
+The integrator takes only explicitly submitted branches from its dispatch or
+an accepted handoff, verifies their exact commits and scoped diffs, merges on
+an integration branch, and checks the combined result. Never enumerate all
+worktrees and merge their branches. Run the required full wrapper build,
+honesty detectors and smoke checks before advancing `main`. Reconcile stores
+by class: regenerate pure reports, preserve/union authored history by record,
+and review decisions entry by entry. Historical journals and admissions stay
+immutable. Owner-reviewed cleanup happens only after verified preservation
+and handoff; lease age is never a cleanup criterion. Before cleanup, preserve
+the owned unfinished work in a scoped handoff or recovery commit, including
+authored files otherwise ignored by Git when they are needed for recovery.
+Record and verify the exact commit and a retained reachable branch/ref, plus
+the recipient or final disposition. The owner then reviews that preservation
+and uses the harness's normal archive/removal operation. Keep unmerged recovery
+refs; respect dirty-worktree and unmerged-branch refusals instead of forcing
+deletion. Another seat's files and history stay outside the cleanup scope.
+
+Only the integrator publishes the landed `origin/main` revision from the
+canonical checkout after verifying its source inputs. Data refresh, code
+deployment and live readback are different receipts. A transport success or
+HTTP 200 alone does not show that the intended source/data are publicly served.
+Worker proof fixtures never increase physics proof or experimental counts.
+
+## Work-specific boundaries
+
+| Work | Parallel scopes | Integration responsibility |
+|---|---|---|
+| Proofs | Separate module files or independent attempts in explicitly separate fixture paths | Shared signatures/imports, axiom evidence and full combined build |
+| Papers | Separate paper/section files, research, figures and claim reviews | Manuscript assembly, bibliography/registries, terminology and claim verification |
+| Dashboard | Claimed components/tests after agreeing schema; claim a whole shared template file | Shared schema, canonical stores, build/smoke, deployment and live readback |
+
+Paper drafts may discuss pending proof work when explicitly labeled with its
+branch/commit and status. Public assertions of an established PhysProof result
+must reference landed, verified declarations. Invoke `papers-index` before
+editing `Papers/`. Shared paper registries and a common dashboard template have
+one owner at a time. A whole-directory claim intentionally blocks child claims.
+
+## Enforcement and verification limits
+
+This is same-host coordination for cooperating worktrees using the **same Git
+common directory**. Separate clones, remote hosts and other machines do not
+share its lock. Do not claim distributed safety from pushed continuity records.
+Agree separate scopes with the integrator before such work.
+
+Registry and harness changes take effect only in checkouts that contain them;
+hooks depend on their actual configured path and loaded settings. Merging a
+branch does not reload an already running agent or prove hook adoption. Read
+current instructions and inspect hook configuration when resuming work.
+
+The universal `P-land` gate, enforced lifecycle lease, universal publication
+gate, cross-machine claims and shared heavy-job scheduler remain pending.
+Existing publication/lifecycle entrypoints must be treated as cooperative
+policy boundaries, not universally fenced APIs. In the controlled acceptance
+test, the solver tasks overlap but compiler invocations are serialized. It
+does not test simultaneous compiler execution or certify capacity for multiple
+full builds, envcheck or large axiom audits. A shared resource semaphore remains
+pending.
+
+The acceptance fixture belongs to a separate Lake package under
+`tests/coordination/lean`; it must not enter `PhysProof.lean` or physics counts.
+Run it without session emission (`LAKE_NO_EMIT=1`). Require concrete instances,
+strict standard-axiom checks and rejected false variants as negative controls.
+
+For the original authoring window of this investigation, no before/after hashes
+of the main checkout's event stores were captured, so the evidence cannot
+establish a global zero-side-effect result. Every fixture wrapper invocation
+used `LAKE_NO_EMIT=1`; a separate sentinel regression tests that this setting
+does not invoke an executable emitter even when a local `.env` is present.
+The actual Git hook body reached through main's configured hook path remained
+the old version during that window. Fixture success does not establish that
+the running desktop or main-checkout hooks adopted the revised safeguards.
+
+Distinguish model authorship from tool execution: the fixture's initial
+tools-disabled Claude output was written verbatim by the coordinator as its
+explicit file-write adapter; a tools-enabled Claude CLI continuation then
+built, repaired, committed, pushed and submitted from that claimed worktree.
+Codex performed its own file/build/commit work. The exact attribution is in
+`META/coordination-consensus-2026-10-11/authorship-and-execution.json`; this
+bounded adapter role grants no general right to write another active worker's
+tree and implies no acknowledgement by the original desktop conversation.
+
+The acceptance record must show independently authored non-vacuous Codex and
+Claude proofs in isolated worktrees with overlapping task lifetimes, a rejected
+path collision, source-bound wrapper build results, no-`sorryAx` evidence and a
+verified merged example. Record actual authors, intervals, failures and limits.
+Do not infer simultaneous compiler execution merely from overlapping task
+lifetimes or infer physics progress from a coordination fixture.
+
+
+EVIDENCE REPORT:
+# Claude/Codex coordination investigation, 2026-10-11
+
+Mischa directly authorized investigation of Claude's protocol, reconciliation,
+concurrent theorem-proving verification, and agent/harness documentation changes.
+No session number was reserved or borrowed from the active loop. The work is on
+`codex/coordination-consensus`, in its own managed worktree. Landing on `main`,
+adoption by running seats, and publication are separate, pending actions for the
+designated integrator (the existing loop).
+
+## Agreement and its scope
+
+The canonical operational contract is [docs/COORDINATION.md](../../docs/COORDINATION.md).
+It reconciles the original Claude proposal at `3e2bdbfb4` and current main at
+`4660db7a2`. The original proposal remains unchanged as historical evidence.
+Both models' instructions now point to one contract: one designated integrator;
+isolated writing worktrees; explicit scopes and stable interfaces; atomic shared
+claims; token-rotating, exact-tip handoffs; staged validation; and owner-reviewed
+cleanup. Expired claims retain ownership. Workers submit commits and evidence;
+they do not independently reserve sessions, close the shared session, or publish.
+
+The review was performed by separate **Claude Code CLI** sessions using
+`claude-fable-5-1`. This is not agreement from the original Claude desktop
+conversation. Current tool inventory exposes Chrome but no native app control or
+Claude live-session messaging connector. A handoff record also does not prove its
+recipient has read it. The first two reviews accepted the contract's shape with
+requested revisions; review requests and responses are retained alongside this
+report. The final scoped verdict is recorded separately when available.
+
+The six initial revisions cover integrator-owned shared files; handoff token
+revocation and pushed tips; fixture/corpus separation; strict axiom and false
+variant checks; fast-forward-only canonical updates; and explicit session
+attribution. Later review required author/executor disclosure, proof-error
+localization, live source-detector comparison, and an honest limit on emission
+evidence. Those are addressed below. Full lifecycle/publish fencing and global
+resource scheduling remain pending; documented policy is not API enforcement.
+
+## Implemented harness changes
+
+- `scripts/coordination.py`: a flock-protected registry in the Git common
+  directory, atomic replacement, path overlap rejection, branch/worktree/token
+  checks, evidence hashes, and retained history. Stale claims keep blocking.
+  Handoff requires an origin-reachable tip and a clean, canonical destination
+  on a named handoff branch at that exact tip. Origin tracking refs still need
+  fresh remote verification for production use.
+- Registry review reproduced and fixed branch switching, Git pathspec magic,
+  and dirty/symlinked handoff destination defects. Corrupt records, non-finite
+  expiry, duplicate keys and overlapping reservations fail closed.
+- The Lake wrapper always asks Lake to validate its current inputs after a
+  wait; it no longer returns an old wrapper exit status or honors inherited
+  `SKIP_BUILD` as proof of freshness. Per-worktree locks still do not constitute
+  a host-wide build scheduler.
+- Legacy proof-plan replacement takes the same lock as updates and refuses
+  active/unknown assignments instead of overwriting them. Completed plans and
+  prompts are archived. This is separate from cross-seat ownership.
+- Worktree setup copies private build state without copying `.env` and refuses
+  a symlinked `.lake`. The post-commit candidate exits for linked worktrees and
+  non-main branches before publication paths.
+- Both SessionStart pruners and both lifecycle cleanup blocks retain worktrees
+  and branches. Automatic destruction is disabled, including clean old trees.
+- `AGENTS.md`, `CLAUDE.md`, `AUTONOMY.md`, append-only `DIRECTIVES.md`, operations,
+  continuity/parallel/session manuals, mandatory-doc routing, and both identical
+  proof-session-end skills share these terms. Historical directives and generated
+  CLAUDE snapshots are preserved. Private agent memories were not edited.
+- Claude's earlier deploy-ordering, failed-closeout-commit, read-only seat and
+  receipt-scanning safeguards are included and exercised by their tests. A
+  low-entropy credential-detection failure found in the final suite is retained
+  in the regression evidence; its narrow entropy-independent credential-field rule and targeted passing rerun are separate records.
+
+The registry was bootstrapped during this implementation; the four proof claims
+were acquired before proof-file writes. Coordinator implementation scopes were
+registered once that registry existed. A claim coordinates cooperating tools;
+it does not revoke arbitrary shell access or enforce cross-machine isolation.
+
+## Actual independent proof work
+
+The standalone Lake package is `tests/coordination/lean`, pinned to
+`leanprover/lean4:v4.30.0-rc1`. It defines a finite natural-number list cost and
+imports only `Std` for its mathematical work. It is not reachable from
+`PhysProof.lean` and is not a physics or experimental-validation accomplishment.
+
+| Author | Declaration | Signed source commit | Axiom dependencies |
+|---|---|---|---|
+| Codex subagent | `totalCost_append` | `ec24c39d712afeedc72c0c5fa12b4bd3218765cf` | none |
+| Claude Code | `totalCost_replicate` | `977f9915a2b867c745a1e17cd2555183311c7940` | `propext` |
+| Codex subagent | `totalCost_map_double` | `803a1fb5d5f0188fa5d63a52d1d880847cd01d33` | none |
+| Claude Code | `totalCost_map_add` | `6a6b2ea839cff7f7442eb2da996c0ef3b8f82f21` | `propext`, `Quot.sound` |
+
+The coordinator's `totalCost_two_batches` composes the append and repetition
+lemmas. All five declarations have concrete nonempty instances and pass an
+explicit `Lean.collectAxioms` whitelist (`propext`, `Classical.choice`,
+`Quot.sound` only). There is no `sorryAx`, custom axiom or native-evaluation
+axiom in the accepted declarations.
+
+The first wave establishes independent authorship and overlapping worker tasks,
+including manual reading. A second solve-only wave narrows the timing evidence:
+
+- Claude request: 17:45:30.497198 UTC to a completed-output write at
+  17:45:55.366312 UTC; reported API duration 24.244 seconds.
+- Codex solve-only task: 17:45:49.109368 UTC to source write at
+  17:46:07.492513 UTC.
+- These observed request/task intervals overlap by about 6.26 seconds. They
+  do not expose token-level server execution. Compiler invocations were
+  deliberately serialized, and no simultaneous compiler capacity is claimed.
+
+The Codex subagent wrote, built and committed its own files. For each initial
+tools-disabled Claude solve, the coordinator acquired the designated Claude
+claim and acted as an explicit execution adapter, copying the returned source
+verbatim into that claimed worktree. A tools-enabled continuation of that same
+Claude CLI session then built, repaired, signed, pushed and submitted it. This
+is not a claim that a text-only model request performed filesystem operations.
+Actual Git authors/committers, model identities, executor roles, input/output
+hashes and observed identity environment are in
+[authorship-and-execution.json](authorship-and-execution.json).
+
+Three worker proofs passed their first compilation. Claude's map-add proof
+failed once in the empty-list case: `rfl` did not reduce `0 * c` with variable
+`c`. Claude changed that proof line to `simp [totalCost]`, preserving the exact
+statement. The failed log, original response, one-line repair and successful
+source hashes are preserved. Error-recovery `sorryAx` in the failed compilation
+is not accepted as a proof. All four final commits were pushed to the workers'
+branches and explicitly merged into this integration branch.
+
+## Validation evidence
+
+- [proof-checks/receipt.json](proof-checks/receipt.json): combined positive build,
+  all five axiom checks, five false variants rejected, and a final positive
+  rebuild. Each false variant changes only the conclusion by adding one; it
+  retains the original proof script and records a type/proof error within the
+  changed theorem. Source SHA256 and Git blob hashes are bound to every run.
+  Mutants are transient `.lean` modules, removed afterwards; retained copies
+  have `.lean.txt` suffixes outside the package.
+- [full-build-receipt.json](full-build-receipt.json): full root-library wrapper
+  build exited 0, reporting **9,011 jobs**. The private cache was seeded by
+  copy-on-write and reused. This is not a fresh dependency bootstrap or an
+  independent kernel replay of all physics. The compressed full log preserves
+  cached diagnostic replay and the actual isolated-worktree compile trace.
+- [overlap-refusal.json](overlap-refusal.json): a real claim attempt from the
+  Claude worktree on Codex's reserved file was rejected.
+- [regressions/summary.json](regressions/summary.json): source-bound harness test
+  results, syntax, Python, routing and skill validation; earlier failures are
+  retained rather than overwritten. Final result: **10 suites, 68 test methods, zero skips, all passed**.
+  Earlier failures and targeted reruns remain recorded.
+- [corpus-before.json](corpus-before.json), [corpus-after.json](corpus-after.json):
+  all **695** physics source files are byte-identical. The base-to-merged-head
+  diff is empty for `PhysProof/`, `PhysProof.lean`, Lake configuration, manifest
+  and toolchain. The four detectors were rerun on live `PhysProof` source via
+  `--root PhysProof`, with cache loading/update paths disabled.
+
+The source-detector results are equal before and after: 24 conditional-form and
+3 tautological findings among 11,746 extracted theorems; 62 axiom-discharge
+findings over 136 declared axioms; one exfalso finding of low severity; and one
+high-severity vacuity finding. The vacuity command consequently exits 1 in both
+runs. These pre-existing findings are not suppressed and are not a failed
+coordination invariant. `.sorry-db` and the existing axiom-census file are also
+byte-identical. Census-byte equality is preservation evidence, not a fresh
+measurement of the physics library's axiom closure.
+
+Every fixture build records `LAKE_NO_EMIT=1`; a dedicated sentinel regression
+tests that the wrapper does not call an emitter even with `.env` present. The
+original authoring window did not capture before/after hashes of main's live
+event/heartbeat/session stores. It therefore cannot certify the absence of
+every side effect across all concurrent processes. Normal configured Git hooks
+were retained; their actual source fingerprint differs from this branch's
+candidate hook, which was exercised in disposable repositories. No claim is
+made that running agents automatically reloaded the new guards.
+
+## Reproduce and adopt
+
+From this branch, run `make test-coordination-proofs` for the standalone
+kernel/source replay. It produces a new source-bound receipt and does not repeat
+the original independent model-authoring run. Run the ten listed Python harness
+suites for the registry, claims, build, cleanup, secret-scanner and lifecycle
+regressions. Production adoption belongs to the existing integrator: review the
+submitted branch against the then-current main, preserve concurrent work, merge
+explicitly, run full build and required smoke, then advance main. No deployment
+was performed in this investigation, and no dashboard visual change was made.
+
+Pending work remains explicit: universal landing/publication gates; enforced
+lifecycle ownership and succession; cross-clone/machine claims; shared heavy-job
+scheduling; heartbeat/proposal/session collision guards; and acknowledgment by
+the original desktop Claude conversation. Agreement by an independent reviewer
+and passing local tests do not establish any of those guarantees.

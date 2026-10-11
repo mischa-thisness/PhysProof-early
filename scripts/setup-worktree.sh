@@ -2,13 +2,20 @@
 # setup-worktree.sh — Prepare a worktree for parallel proof work
 #
 # Called by sub-agents at the start of their work.
-# Sets up the .lake build cache so `lake build` works without
+# Sets up the .lake build cache so the build wrapper works without
 # re-downloading or re-compiling Mathlib.
 #
 # Usage (from worktree root):
 #   bash scripts/setup-worktree.sh
 
 set -euo pipefail
+
+# A worker needs its own writable build state. This includes dangling links:
+# they must not turn into a copy destination outside the worker's checkout.
+if [ -L .lake ]; then
+    echo "Refusing shared or symlinked .lake; preserve it and prepare a private cache." >&2
+    exit 1
+fi
 
 # Find the main repo root via git's common dir (shared .git for all worktrees)
 GIT_COMMON=$(git rev-parse --git-common-dir 2>/dev/null || echo "")
@@ -45,11 +52,9 @@ else
     fi
 fi
 
-# Copy .env for emit.sh (dashboard credentials)
-if [ -f "$MAIN_ROOT/.env" ] && [ ! -f .env ]; then
-    cp "$MAIN_ROOT/.env" .env
-    echo "  ✅ .env copied (emit.sh will work)"
-fi
+# Worker worktrees do not need publishing credentials. emit.sh routes activity
+# to the canonical checkout; publication belongs to the integrator. Preserve
+# any existing local .env, but never distribute the primary checkout's copy.
 
 # Copy .sorry-db for reference
 if [ -f "$MAIN_ROOT/.sorry-db" ] && [ ! -f .sorry-db ]; then
@@ -58,4 +63,4 @@ if [ -f "$MAIN_ROOT/.sorry-db" ] && [ ! -f .sorry-db ]; then
 fi
 
 echo ""
-echo "Worktree ready. Run 'lake build PhysProof.Module.Name' to verify."
+echo "Worktree ready. Run 'bash scripts/lake-build.sh PhysProof.Module.Name' to verify."

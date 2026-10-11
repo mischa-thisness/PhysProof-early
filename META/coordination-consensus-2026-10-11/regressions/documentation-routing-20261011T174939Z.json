@@ -1,0 +1,192 @@
+{
+  "name": "documentation-routing",
+  "kind": "documentation",
+  "command": [
+    "/usr/bin/python3",
+    "-c",
+    "import importlib.util\nfrom pathlib import Path\nspec=importlib.util.spec_from_file_location(\"mandatory_docs\",\"scripts/mandatory_docs.py\")\nm=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\nassert m.CORE == [\"AGENTS.md\",\"DIRECTIVES.md\",\"AUTONOMY.md\",\"docs/SESSION-CONTINUITY.md\"]\nfor topic in [\"coordination\",\"proof\",\"parallel\",\"lifecycle\",\"papers\",\"dashboard\"]:\n    paths=m.session_tier(topics=[topic]); assert \"docs/COORDINATION.md\" in paths,topic\n    assert len(paths)==len(set(paths)),topic\n    assert all(m.resolve(p).is_file() for p in paths),topic\nassert \"docs/COORDINATION.md\" in m.agent_tier(topics=[])\nfor path in [\"docs/COORDINATION.md\",\"docs/PARALLEL-SESSIONS.md\",\"scripts/coordination.py\",\"PhysProof/Example.lean\",\"Papers/example/main.tex\",\"dashboard/src/main.js\"]:\n    assert \"docs/COORDINATION.md\" in m.session_tier(topics=[],paths=[path]),path\nassert Path(\".agents/skills/proof-session-end/SKILL.md\").read_bytes()==Path(\".claude/skills/proof-session-end/SKILL.md\").read_bytes()\nprint(\"PASS: six topic routes, six path routes, agent route, unchanged core, existing documents, deduplication and matching skills\")\n"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+  "started_at": "2026-10-11T17:50:25.990549+00:00",
+  "finished_at": "2026-10-11T17:50:26.055018+00:00",
+  "duration_seconds": 0.064,
+  "exit_code": 0,
+  "test_count": null,
+  "skipped_count": 0,
+  "stdout": "META/coordination-consensus-2026-10-11/regressions/documentation-routing-20261011T174939Z.stdout.txt",
+  "stderr": "META/coordination-consensus-2026-10-11/regressions/documentation-routing-20261011T174939Z.stderr.txt",
+  "sources_before": [
+    {
+      "path": ".agents/skills/proof-session-end/SKILL.md",
+      "bytes": 6978,
+      "sha256": "0c0f5f1a7cb4bcfd7daa3a18af13947630c7c267c9e77028e9c43e5a0cba1baa",
+      "git_blob": "b313d09b44aec766ce88722f50f034bf4d834ed1",
+      "head_blob": "40ca81e8e8e5758bb768db6a703dd4ce7afbf7fd"
+    },
+    {
+      "path": ".claude/skills/proof-session-end/SKILL.md",
+      "bytes": 6978,
+      "sha256": "0c0f5f1a7cb4bcfd7daa3a18af13947630c7c267c9e77028e9c43e5a0cba1baa",
+      "git_blob": "b313d09b44aec766ce88722f50f034bf4d834ed1",
+      "head_blob": "d9862aa79e887d1fc05c738e5c422adbce7102f0"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 10336,
+      "sha256": "72c6b6cb8b5b1f5c5d7ffb95ffd32b59d2153a08a116c67b4189f3cf62071721",
+      "git_blob": "f1e64e7ab984ffad084a3d997cb5db184cf8d473",
+      "head_blob": "04d4ff0aae6f444cddb04a528164680703b3d742"
+    },
+    {
+      "path": "AUTONOMY.md",
+      "bytes": 14882,
+      "sha256": "141e6ccd2ac8550b0837f12c744d29ddd6a0b4ab93e92744be6bf551d64901a9",
+      "git_blob": "a3a93efaacefd5c9dd3f1a2aab9f7cafeb2b8700",
+      "head_blob": "a9810d62492929294c0b6975b0eaa4dfddea5731"
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 2709,
+      "sha256": "508fbf58c9afc17aaf226d6b34a57d603e26bf0108c1a53d7c7f14e62c4bc740",
+      "git_blob": "a100bc934d224189230961c46244d5df73b37949",
+      "head_blob": "c42070146aaa839fcb00c26408a939458c179245"
+    },
+    {
+      "path": "DIRECTIVES.md",
+      "bytes": 33092,
+      "sha256": "6871a0b3add26c63ed92ca7b70f688d08058ffbcd3414a77073c948c8182bad1",
+      "git_blob": "578ba6e1b5bf059f82d919a8a52e894df90ac95b",
+      "head_blob": "8ab482b8729cd0e2957feb789800ab8e838b5789"
+    },
+    {
+      "path": "OPERATIONS.md",
+      "bytes": 27678,
+      "sha256": "d00db41f2f5af697552d5ab488fd735caf54c083d8bbb171d4400afdb3a79000",
+      "git_blob": "6b9c2c67539a972c8187859ae62a06d6c5ff7ca2",
+      "head_blob": "4219a2834d2dba84fb7017942edb82cecbe61690"
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "bytes": 13736,
+      "sha256": "deb22ebf0e9ed63301406c0ea0926fdcc42637ec47b12d6ba2f4d4ed474332f1",
+      "git_blob": "2a5e35e615253396d6ba454cb1c7170c759e0aa3",
+      "head_blob": null
+    },
+    {
+      "path": "docs/PARALLEL-SESSIONS.md",
+      "bytes": 10803,
+      "sha256": "465a9104ebde3c43e51c5a951bdba8326589811beed0932f73bb6b4c53c93fb0",
+      "git_blob": "88d5541febcc1e26aa51ac72da0785ca54932b91",
+      "head_blob": "e81b4f4f0db838efb9d26a661ee0e21203c54c85"
+    },
+    {
+      "path": "docs/SESSION-CONTINUITY.md",
+      "bytes": 10739,
+      "sha256": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e",
+      "git_blob": "1a4811909bfc5bd3269a5835b7dc91dfc293f057",
+      "head_blob": "ba32c33da8fd3405e4ab5dc835d43cd34ba31f94"
+    },
+    {
+      "path": "docs/SESSION-PROTOCOL.md",
+      "bytes": 34696,
+      "sha256": "0cec567eaaaf78e416af6076a40fbec66c8dc3c1d11e7a6dfabcacf57ae1bddd",
+      "git_blob": "07a3f6184b6897c5029920c0a6f7cdd20cbbb9db",
+      "head_blob": "ca319d9cbdb2a9bd19005aeba6f6e0f6ebc84120"
+    },
+    {
+      "path": "scripts/mandatory_docs.py",
+      "bytes": 6289,
+      "sha256": "724905e54784984cbc9a9c40c6f9777cdd1a084e39d2b0ffc333b67acee86124",
+      "git_blob": "aa4e320ff63163dc3c30b94fe1a19594dad0b2cb",
+      "head_blob": "bf7c1ca03a6c86b6c49c11e10ba4e07b39e46d52"
+    }
+  ],
+  "sources_after": [
+    {
+      "path": ".agents/skills/proof-session-end/SKILL.md",
+      "bytes": 6978,
+      "sha256": "0c0f5f1a7cb4bcfd7daa3a18af13947630c7c267c9e77028e9c43e5a0cba1baa",
+      "git_blob": "b313d09b44aec766ce88722f50f034bf4d834ed1",
+      "head_blob": "40ca81e8e8e5758bb768db6a703dd4ce7afbf7fd"
+    },
+    {
+      "path": ".claude/skills/proof-session-end/SKILL.md",
+      "bytes": 6978,
+      "sha256": "0c0f5f1a7cb4bcfd7daa3a18af13947630c7c267c9e77028e9c43e5a0cba1baa",
+      "git_blob": "b313d09b44aec766ce88722f50f034bf4d834ed1",
+      "head_blob": "d9862aa79e887d1fc05c738e5c422adbce7102f0"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 10336,
+      "sha256": "72c6b6cb8b5b1f5c5d7ffb95ffd32b59d2153a08a116c67b4189f3cf62071721",
+      "git_blob": "f1e64e7ab984ffad084a3d997cb5db184cf8d473",
+      "head_blob": "04d4ff0aae6f444cddb04a528164680703b3d742"
+    },
+    {
+      "path": "AUTONOMY.md",
+      "bytes": 14882,
+      "sha256": "141e6ccd2ac8550b0837f12c744d29ddd6a0b4ab93e92744be6bf551d64901a9",
+      "git_blob": "a3a93efaacefd5c9dd3f1a2aab9f7cafeb2b8700",
+      "head_blob": "a9810d62492929294c0b6975b0eaa4dfddea5731"
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 2709,
+      "sha256": "508fbf58c9afc17aaf226d6b34a57d603e26bf0108c1a53d7c7f14e62c4bc740",
+      "git_blob": "a100bc934d224189230961c46244d5df73b37949",
+      "head_blob": "c42070146aaa839fcb00c26408a939458c179245"
+    },
+    {
+      "path": "DIRECTIVES.md",
+      "bytes": 33092,
+      "sha256": "6871a0b3add26c63ed92ca7b70f688d08058ffbcd3414a77073c948c8182bad1",
+      "git_blob": "578ba6e1b5bf059f82d919a8a52e894df90ac95b",
+      "head_blob": "8ab482b8729cd0e2957feb789800ab8e838b5789"
+    },
+    {
+      "path": "OPERATIONS.md",
+      "bytes": 27678,
+      "sha256": "d00db41f2f5af697552d5ab488fd735caf54c083d8bbb171d4400afdb3a79000",
+      "git_blob": "6b9c2c67539a972c8187859ae62a06d6c5ff7ca2",
+      "head_blob": "4219a2834d2dba84fb7017942edb82cecbe61690"
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "bytes": 13736,
+      "sha256": "deb22ebf0e9ed63301406c0ea0926fdcc42637ec47b12d6ba2f4d4ed474332f1",
+      "git_blob": "2a5e35e615253396d6ba454cb1c7170c759e0aa3",
+      "head_blob": null
+    },
+    {
+      "path": "docs/PARALLEL-SESSIONS.md",
+      "bytes": 10803,
+      "sha256": "465a9104ebde3c43e51c5a951bdba8326589811beed0932f73bb6b4c53c93fb0",
+      "git_blob": "88d5541febcc1e26aa51ac72da0785ca54932b91",
+      "head_blob": "e81b4f4f0db838efb9d26a661ee0e21203c54c85"
+    },
+    {
+      "path": "docs/SESSION-CONTINUITY.md",
+      "bytes": 10739,
+      "sha256": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e",
+      "git_blob": "1a4811909bfc5bd3269a5835b7dc91dfc293f057",
+      "head_blob": "ba32c33da8fd3405e4ab5dc835d43cd34ba31f94"
+    },
+    {
+      "path": "docs/SESSION-PROTOCOL.md",
+      "bytes": 34696,
+      "sha256": "0cec567eaaaf78e416af6076a40fbec66c8dc3c1d11e7a6dfabcacf57ae1bddd",
+      "git_blob": "07a3f6184b6897c5029920c0a6f7cdd20cbbb9db",
+      "head_blob": "ca319d9cbdb2a9bd19005aeba6f6e0f6ebc84120"
+    },
+    {
+      "path": "scripts/mandatory_docs.py",
+      "bytes": 6289,
+      "sha256": "724905e54784984cbc9a9c40c6f9777cdd1a084e39d2b0ffc333b67acee86124",
+      "git_blob": "aa4e320ff63163dc3c30b94fe1a19594dad0b2cb",
+      "head_blob": "bf7c1ca03a6c86b6c49c11e10ba4e07b39e46d52"
+    }
+  ],
+  "inputs_unchanged": true,
+  "passed": true
+}

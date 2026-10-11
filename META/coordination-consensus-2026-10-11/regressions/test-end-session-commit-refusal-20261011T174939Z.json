@@ -1,0 +1,52 @@
+{
+  "name": "test-end-session-commit-refusal",
+  "kind": "regression",
+  "command": [
+    "/usr/bin/python3",
+    "tests/test-end-session-commit-refusal.py",
+    "-v"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+  "started_at": "2026-10-11T17:50:17.657071+00:00",
+  "finished_at": "2026-10-11T17:50:17.935447+00:00",
+  "duration_seconds": 0.278,
+  "exit_code": 0,
+  "test_count": 4,
+  "skipped_count": 0,
+  "stdout": "META/coordination-consensus-2026-10-11/regressions/test-end-session-commit-refusal-20261011T174939Z.stdout.txt",
+  "stderr": "META/coordination-consensus-2026-10-11/regressions/test-end-session-commit-refusal-20261011T174939Z.stderr.txt",
+  "sources_before": [
+    {
+      "path": "scripts/end-session.sh",
+      "bytes": 107790,
+      "sha256": "56b74518ceff3dc83bb15c00b6c04af9660c867a27e982a77ebdad928d3e7a4b",
+      "git_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35",
+      "head_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35"
+    },
+    {
+      "path": "tests/test-end-session-commit-refusal.py",
+      "bytes": 3512,
+      "sha256": "025f34e8af24c0bf83a45a46a4d1a537f6fd711e43388f97d9423d2cf4175e9a",
+      "git_blob": "cf67723aceaca337cc6b690a884980c43ea0b764",
+      "head_blob": "cf67723aceaca337cc6b690a884980c43ea0b764"
+    }
+  ],
+  "sources_after": [
+    {
+      "path": "scripts/end-session.sh",
+      "bytes": 107790,
+      "sha256": "56b74518ceff3dc83bb15c00b6c04af9660c867a27e982a77ebdad928d3e7a4b",
+      "git_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35",
+      "head_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35"
+    },
+    {
+      "path": "tests/test-end-session-commit-refusal.py",
+      "bytes": 3512,
+      "sha256": "025f34e8af24c0bf83a45a46a4d1a537f6fd711e43388f97d9423d2cf4175e9a",
+      "git_blob": "cf67723aceaca337cc6b690a884980c43ea0b764",
+      "head_blob": "cf67723aceaca337cc6b690a884980c43ea0b764"
+    }
+  ],
+  "inputs_unchanged": true,
+  "passed": true
+}

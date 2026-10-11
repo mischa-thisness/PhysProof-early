@@ -14,6 +14,14 @@ set -u
 REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)"
 [ -z "$REPO_ROOT" ] && exit 0
 
+# Branch commits are handoffs, not publication. Even a linked worktree on
+# main is not the canonical publisher. Compare Git administrative directories
+# instead of relying on vendor-specific worktree names or caller cwd.
+HOOK_GIT_DIR="$(git rev-parse --absolute-git-dir 2>/dev/null)" || exit 0
+HOOK_COMMON_DIR="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)" || exit 0
+[ "$HOOK_GIT_DIR" = "$HOOK_COMMON_DIR" ] || exit 0
+[ "$(git symbolic-ref --quiet --short HEAD 2>/dev/null)" = "main" ] || exit 0
+
 CHANGED="$(git diff-tree --no-commit-id --name-only -r HEAD 2>/dev/null)"
 
 # --- Claude.Nature.md (pointer-stub since s575) ---

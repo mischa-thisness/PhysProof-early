@@ -1,0 +1,66 @@
+{
+  "name": "test-proof-claims-concurrency",
+  "kind": "regression",
+  "command": [
+    "/usr/bin/python3",
+    "tests/test-proof-claims-concurrency.py",
+    "-v"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+  "started_at": "2026-10-11T17:50:23.293940+00:00",
+  "finished_at": "2026-10-11T17:50:25.036661+00:00",
+  "duration_seconds": 1.743,
+  "exit_code": 0,
+  "test_count": 5,
+  "skipped_count": 0,
+  "stdout": "META/coordination-consensus-2026-10-11/regressions/test-proof-claims-concurrency-20261011T174939Z.stdout.txt",
+  "stderr": "META/coordination-consensus-2026-10-11/regressions/test-proof-claims-concurrency-20261011T174939Z.stderr.txt",
+  "sources_before": [
+    {
+      "path": "scripts/_statement_repairs.py",
+      "bytes": 784,
+      "sha256": "31ea1b6dd795577976aa81889d2590cf5b473b7674dbc451ed5244d057e358dd",
+      "git_blob": "9cb2125ba667a3495275d558771257abf991ffa4",
+      "head_blob": "9cb2125ba667a3495275d558771257abf991ffa4"
+    },
+    {
+      "path": "scripts/meta-orchestrator.py",
+      "bytes": 61270,
+      "sha256": "9b27aa41f5096d2eb229660db341c575a99805d477c897a435c19eb5f877315f",
+      "git_blob": "ef42396c01e791e00547cde774349bbe79c49547",
+      "head_blob": "ef42396c01e791e00547cde774349bbe79c49547"
+    },
+    {
+      "path": "tests/test-proof-claims-concurrency.py",
+      "bytes": 7190,
+      "sha256": "55eff504a6a5bbc000b101e5f59d451164cc14232074363944bc5006d2e9fefe",
+      "git_blob": "cd98c1e26e8480a8e30f29dd07dd5068f563f5f1",
+      "head_blob": "cd98c1e26e8480a8e30f29dd07dd5068f563f5f1"
+    }
+  ],
+  "sources_after": [
+    {
+      "path": "scripts/_statement_repairs.py",
+      "bytes": 784,
+      "sha256": "31ea1b6dd795577976aa81889d2590cf5b473b7674dbc451ed5244d057e358dd",
+      "git_blob": "9cb2125ba667a3495275d558771257abf991ffa4",
+      "head_blob": "9cb2125ba667a3495275d558771257abf991ffa4"
+    },
+    {
+      "path": "scripts/meta-orchestrator.py",
+      "bytes": 61270,
+      "sha256": "9b27aa41f5096d2eb229660db341c575a99805d477c897a435c19eb5f877315f",
+      "git_blob": "ef42396c01e791e00547cde774349bbe79c49547",
+      "head_blob": "ef42396c01e791e00547cde774349bbe79c49547"
+    },
+    {
+      "path": "tests/test-proof-claims-concurrency.py",
+      "bytes": 7190,
+      "sha256": "55eff504a6a5bbc000b101e5f59d451164cc14232074363944bc5006d2e9fefe",
+      "git_blob": "cd98c1e26e8480a8e30f29dd07dd5068f563f5f1",
+      "head_blob": "cd98c1e26e8480a8e30f29dd07dd5068f563f5f1"
+    }
+  ],
+  "inputs_unchanged": true,
+  "passed": true
+}

@@ -393,3 +393,45 @@ Mischa is now driving sessions remotely from a MacOS Claude Code Desktop App poi
 **SUPERSEDED** note + date (currently: the emission-target, autonomous-loop, and
 xdg-open entries) and kept verbatim per the preserve-don't-delete contract. This
 section collects directives fully retired with no active replacement — none yet.*
+
+
+## Coordination revision — active 2026-10-11
+
+- [2026-10-11, direct user instruction; coordination investigation, no new
+  session reserved] **Reconcile Claude Code and Codex coordination, test
+  concurrent theorem proving, and update the shared agent/harness context.**
+  Mischa asked: “investigate and revise your coordination terms accordingly,
+  come to concensus and test and verify conncurrent therom proving. update
+  agents.md, and anyother harness and context documentation”. This authorizes
+  the scoped contract revision in `AUTONOMY.md` v1.5 and
+  [docs/COORDINATION.md](docs/COORDINATION.md), registry/harness safeguards and
+  an independently authored concurrent proof fixture. It does not authorize
+  unrelated Lean statement/count changes or revisions to permanent admissions.
+  The evidence record is `META/coordination-consensus-2026-10-11/report.md`;
+  instructions are not evidence of successful tests or deployed enforcement.
+
+  **Superseded in part for concurrent work:** s615's deployment of the current
+  branch, the general auto-deploy instruction, s613's direct worker heartbeat
+  publication, and historical “always use main” guidance now apply through the
+  named integrator. `main` is the published branch. Workers use claimed paths
+  in isolated worktrees, push their own branches and submit evidence. The
+  integrator alone allocates sessions, updates canonical stores, integrates
+  reviewed submissions, pushes `main`, and publishes landed `origin/main` from
+  the canonical checkout after build/smoke checks and source verification.
+  Catch up with fast-forward-only updates; preserve dirty work and divergence
+  for review. No automatic autostash/rebase of pushed worker branches.
+
+  Fresh work starts from fetched `origin/main`; an explicitly reviewed
+  dependency/handoff may start from its recorded exact predecessor commit.
+  Production handoffs name the branch/tip and require that tip reachable on
+  `origin`. Shared registry claims fence cooperating writers on the same Git
+  common directory; expiry never grants takeover/deletion. An unassigned
+  investigation uses local evidence without emission fallback or a fabricated
+  session. The s916 single-coordinator and immutable-record rules continue.
+
+  Adopt only the bounded implemented mechanisms and verified receipts. The
+  universal landing/publish gates, enforced lifecycle lease, cross-machine
+  claims and shared heavy-job scheduler remain pending; this authorization
+  record does not claim that they exist or that running hooks have reloaded.
+  The original proposal and all preceding directive text remain historical
+  evidence, with this entry specifying the current operational precedence.

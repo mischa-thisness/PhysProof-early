@@ -1,0 +1,38 @@
+{
+  "name": "skill-claude",
+  "kind": "documentation",
+  "command": [
+    "/usr/bin/python3",
+    "/home/mischa/.codex/skills/.system/skill-creator/scripts/quick_validate.py",
+    ".claude/skills/proof-session-end"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+  "started_at": "2026-10-11T17:50:26.207531+00:00",
+  "finished_at": "2026-10-11T17:50:26.287779+00:00",
+  "duration_seconds": 0.08,
+  "exit_code": 0,
+  "test_count": null,
+  "skipped_count": 0,
+  "stdout": "META/coordination-consensus-2026-10-11/regressions/skill-claude-20261011T174939Z.stdout.txt",
+  "stderr": "META/coordination-consensus-2026-10-11/regressions/skill-claude-20261011T174939Z.stderr.txt",
+  "sources_before": [
+    {
+      "path": ".claude/skills/proof-session-end/SKILL.md",
+      "bytes": 6978,
+      "sha256": "0c0f5f1a7cb4bcfd7daa3a18af13947630c7c267c9e77028e9c43e5a0cba1baa",
+      "git_blob": "b313d09b44aec766ce88722f50f034bf4d834ed1",
+      "head_blob": "d9862aa79e887d1fc05c738e5c422adbce7102f0"
+    }
+  ],
+  "sources_after": [
+    {
+      "path": ".claude/skills/proof-session-end/SKILL.md",
+      "bytes": 6978,
+      "sha256": "0c0f5f1a7cb4bcfd7daa3a18af13947630c7c267c9e77028e9c43e5a0cba1baa",
+      "git_blob": "b313d09b44aec766ce88722f50f034bf4d834ed1",
+      "head_blob": "d9862aa79e887d1fc05c738e5c422adbce7102f0"
+    }
+  ],
+  "inputs_unchanged": true,
+  "passed": true
+}
