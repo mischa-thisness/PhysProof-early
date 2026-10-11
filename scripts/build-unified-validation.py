@@ -327,9 +327,19 @@ def build(root=ROOT):
 
 
 def local_path(root, path):
-    """Keep evidence paths portable and inside the checkout, including symlinks."""
-    result = (root / path).resolve()
-    if not result.is_relative_to(root.resolve()):
+    """Use the reader's path policy before any receipt-writer filesystem access."""
+    root = root.resolve()
+    relative = Path(path)
+    if relative.is_absolute():
+        try:
+            relative = relative.relative_to(root)
+        except ValueError as error:
+            raise ValueError(f'Evidence path must be inside the checkout: {path}') from error
+    if safe_evidence_path(root, relative.as_posix()) is None:
+        raise ValueError(f'Evidence path must be inside the checkout without traversal, '
+                         f'symlinks, Git metadata or environment files: {path}')
+    result = root / relative
+    if not result.is_relative_to(root):
         raise ValueError(f'Evidence path must be inside the checkout: {path}')
     return result
 
@@ -358,19 +368,24 @@ def record_build(root, receipt_path, log_path=Path('.last-build-output'),
     log = local_path(root, log_path)
     saved = local_path(root, saved_log_path or destination.parent / 'lean-build.log')
     checkpoint_file = local_path(root, checkpoint_path)
-    index = root / RECEIPT_INDEX
-    if destination in (saved, log, checkpoint_file, index):
+    index = local_path(root, RECEIPT_INDEX)
+    build_lock_path = local_path(root, '.lake-build.lock')
+    lock_path = local_path(root, '.state/cache/validation-build-receipts.lock')
+    exit_file = local_path(root, Path(str(log) + '.exit'))
+    target_file = local_path(root, Path(str(log) + '.target'))
+    if destination in (saved, log, checkpoint_file, index, build_lock_path, lock_path,
+                       exit_file, target_file):
         raise ValueError('Receipt, log, checkpoint and index paths must be distinct')
     if destination.exists() or destination.is_symlink():
         raise ValueError(f'Refusing to overwrite a retained receipt: {destination}')
     if saved != log and (saved.exists() or saved.is_symlink()):
         raise ValueError(f'Refusing to overwrite a retained log: {saved}')
-    if saved in (checkpoint_file, index):
+    if saved in (checkpoint_file, index, build_lock_path, lock_path, exit_file, target_file):
         raise ValueError('Retained log must be distinct from the checkpoint and index')
 
     # Cooperate with the wrapper lock: an unfinished build cannot inherit an
     # earlier success sidecar, and its log cannot change while we retain it.
-    with (root / '.lake-build.lock').open('a') as build_lock:
+    with build_lock_path.open('a') as build_lock:
         try:
             fcntl.flock(build_lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
         except BlockingIOError as error:
@@ -382,7 +397,6 @@ def record_build(root, receipt_path, log_path=Path('.last-build-output'),
         source_hash = fingerprint(root)
         if checkpoint.get('source_fingerprint') != source_hash:
             raise ValueError('Sources changed since the build checkpoint')
-        exit_file, target_file = Path(str(log) + '.exit'), Path(str(log) + '.target')
         if exit_file.read_text().strip() != '0':
             raise ValueError('The last wrapper build did not succeed')
         if target_file.read_text().strip():
@@ -404,7 +418,6 @@ def record_build(root, receipt_path, log_path=Path('.last-build-output'),
 
         # Serialize index appenders independently of atomic replacement of the
         # JSON file. Failures before a complete receipt never change the index.
-        lock_path = root / '.state/cache/validation-build-receipts.lock'
         lock_path.parent.mkdir(parents=True, exist_ok=True)
         with lock_path.open('a') as index_lock:
             fcntl.flock(index_lock, fcntl.LOCK_EX)

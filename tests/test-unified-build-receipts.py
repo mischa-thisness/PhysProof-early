@@ -4,6 +4,7 @@ import fcntl
 import importlib.util
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -175,6 +176,88 @@ class BuildReceipts(unittest.TestCase):
 
     def test_evidence_cannot_escape_checkout(self):
         self.assert_rejected('inside the checkout', saved_log_path='../outside.log')
+
+    def test_writer_rejects_reader_forbidden_paths_before_writes(self):
+        for path in (Path('.git/run/build.json'), Path('META/../escape/build.json'),
+                     Path('META/.env/build.json')):
+            with self.subTest(path=path):
+                before = {p.relative_to(self.root): p.read_bytes()
+                          for p in self.root.rglob('*') if p.is_file()}
+                with self.assertRaisesRegex(ValueError, 'inside the checkout'):
+                    unified.record_build(self.root, path)
+                self.assertEqual(before, {p.relative_to(self.root): p.read_bytes()
+                                         for p in self.root.rglob('*') if p.is_file()})
+                self.assertFalse((self.root / '.lake-build.lock').exists())
+
+    def test_absolute_in_checkout_receipt_remains_readable(self):
+        self.receipt = self.root / self.receipt
+        receipt = self.record()
+        self.assertEqual(receipt['log'], 'META/new-evidence/lean-build.log')
+        self.assertTrue(unified.build_receipt(self.root, unified.fingerprint(self.root))[2])
+
+    def test_symlinked_index_parent_cannot_write_outside_checkout(self):
+        outside = tempfile.TemporaryDirectory()
+        self.addCleanup(outside.cleanup)
+        external = Path(outside.name) / 'data'
+        shutil.move(self.root / 'data', external)
+        (self.root / 'data').symlink_to(external, target_is_directory=True)
+        before = (external / unified.RECEIPT_INDEX.name).read_bytes()
+        self.assert_rejected('inside the checkout')
+        self.assertEqual((external / unified.RECEIPT_INDEX.name).read_bytes(), before)
+        self.assertFalse((self.root / '.lake-build.lock').exists())
+
+    def test_symlinked_index_leaf_is_not_replaced_or_read(self):
+        index = self.root / unified.RECEIPT_INDEX
+        retained = self.root / 'retained-index.json'
+        index.rename(retained)
+        index.symlink_to(retained)
+        before = retained.read_bytes()
+        self.assert_rejected('inside the checkout')
+        self.assertTrue(index.is_symlink())
+        self.assertEqual(retained.read_bytes(), before)
+
+    def test_symlinked_lock_paths_cannot_create_external_locks(self):
+        for relative, directory in (('.state/cache', True), ('.lake-build.lock', False),
+                                    ('.state/cache/validation-build-receipts.lock', False)):
+            with self.subTest(relative=relative):
+                outside = tempfile.TemporaryDirectory()
+                self.addCleanup(outside.cleanup)
+                external = Path(outside.name) / 'target'
+                if directory:
+                    external.mkdir()
+                alias = self.root / relative
+                alias.parent.mkdir(parents=True, exist_ok=True)
+                if alias.exists():
+                    alias.rmdir()  # Empty fixture cache directory only.
+                alias.symlink_to(external, target_is_directory=directory)
+                self.assert_rejected('inside the checkout')
+                if directory:
+                    self.assertEqual(list(external.iterdir()), [])
+                else:
+                    self.assertFalse(external.exists())
+                alias.unlink()
+
+    def test_checkpoint_and_sidecar_aliases_rejected_before_retaining_evidence(self):
+        for relative in (unified.CHECKPOINT, Path(str(self.log) + '.exit'),
+                         Path(str(self.log) + '.target')):
+            with self.subTest(relative=relative):
+                original = self.root / relative
+                retained = original.with_name(original.name + '.retained')
+                original.rename(retained)
+                original.symlink_to(retained)
+                self.assert_rejected('inside the checkout')
+                original.unlink()
+                retained.rename(original)
+
+    def test_begin_build_rejects_aliased_checkpoint_without_overwriting(self):
+        checkpoint = self.root / unified.CHECKPOINT
+        retained = checkpoint.with_name('retained-checkpoint.json')
+        checkpoint.rename(retained)
+        checkpoint.symlink_to(retained)
+        before = retained.read_bytes()
+        with self.assertRaisesRegex(ValueError, 'inside the checkout'):
+            unified.begin_build(self.root)
+        self.assertEqual(retained.read_bytes(), before)
 
     def test_default_cli_requires_new_receipt_before_writing_anything(self):
         result = subprocess.run(['python3', str(SCRIPT), '--record-build'],
