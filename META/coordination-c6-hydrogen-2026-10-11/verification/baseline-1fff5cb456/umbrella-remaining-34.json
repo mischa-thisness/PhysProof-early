@@ -1,0 +1,39 @@
+{
+  "name": "umbrella-remaining-34",
+  "argv": [
+    "python3",
+    "tests/test-deploy-ordering-guard.py"
+  ],
+  "effective_argv": [
+    "bwrap",
+    "--die-with-parent",
+    "--bind",
+    "/",
+    "/",
+    "--dev-bind",
+    "/dev",
+    "/dev",
+    "--bind",
+    "/home",
+    "/home",
+    "--bind",
+    "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/wrangler-home",
+    "/home/mischa/.wrangler",
+    "--",
+    "python3",
+    "tests/test-deploy-ordering-guard.py"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/isolated-checkout",
+  "started_at": "2026-10-11T22:28:33.801766+00:00",
+  "finished_at": "2026-10-11T22:28:35.229066+00:00",
+  "duration_seconds": 1.427,
+  "exit_code": 0,
+  "timed_out": false,
+  "stdout": "umbrella-remaining-34.stdout.txt",
+  "stderr": "umbrella-remaining-34.stderr.txt",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "bf71d5bbb032ea696c818c7f463640fd7d1daaa003ebbff6e794bc2de6fca26c",
+  "unittest_counts": [
+    13
+  ]
+}

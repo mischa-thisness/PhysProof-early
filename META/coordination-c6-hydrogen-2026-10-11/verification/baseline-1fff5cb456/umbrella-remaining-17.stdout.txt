@@ -1,0 +1,37 @@
+Step 1: first close-out records the true window
+    |   Emission: 94/100 (EXCELLENT) | window since session_start at 10:00, past session_end at 10:30 | ratio 100% | 13 activity, 10 thinking, 1 SVG -- gaps: 2 more activity events
+  ok   summary carries window provenance
+  ok   record written with 13 manual events (got 13)
+  ok   record stores window_since
+Step 2: a second close-out measures an EMPTY post-close-out window
+    |   Emission record for session 999 KEPT: existing 94/100 (13 activity, window since session_start at 10:00, past session_end at 10:30) outranks this run's 0/100 (0 activity, window since session_start at 10:35); --force-record replaces it
+    |   Emission: 0/100 (POOR) | window since session_start at 10:35 | ratio 0% | 0 activity, 0 thinking, 0 SVG -- gaps: 15 more activity events, 3 more thinking events, no SVGs ⚠ ratio 0% < 10% floor
+  ok   exit 0
+  ok   says the record was KEPT
+  ok   names both windows' start times
+  ok   names the incoming window too
+  ok   DB still holds the true record (manual_activity=13, score=94)
+  ok   DB score unchanged
+Step 3: a later window with SOME activity (2 < 13) is still outranked
+    |   Emission record for session 999 KEPT: existing 94/100 (13 activity, window since session_start at 10:00, past session_end at 10:30) outranks this run's 18/100 (2 activity, window since session_start at 10:35); --force-record replaces it
+    |   Emission: 18/100 (POOR) | window since session_start at 10:35 | ratio 100% | 2 activity, 2 thinking, 0 SVG -- gaps: 13 more activity events, 1 more thinking events, no SVGs ⚠ 1/1 cognitive events missing a plain-language analogy
+  ok   KEPT again
+  ok   incoming window reported as 2 activity
+  ok   DB manual_activity still 13
+Step 4: --force-record replaces it
+    |   Emission record for session 999 written (window since session_start at 10:35)
+    |   Emission Compliance: Current session
+    |   ==================================================
+  ok   says written
+  ok   DB now holds the forced 2-activity window
+  ok   DB window_since updated
+  ok   report score line carries provenance
+Step 5: a window running past session_end is labelled as such
+    |   Emission: 25/100 (LOW) | window since session_start at 10:35, past session_end at 10:50 | ratio 100% | 3 activity, 3 thinking, 0 SVG -- gaps: 12 more activity events, no SVGs ⚠ 1/1 cognitive events missing a plain-language analogy
+  ok   label names the session_end the window ran past
+Step 6: an empty-activity window with NO prior record is still written (nothing to keep)
+  ok   written
+Guard: the real DB was never touched
+  ok   real .emission-compliance.json checksum unchanged
+
+record-guard: 19 passed, 0 failed

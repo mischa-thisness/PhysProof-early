@@ -1,0 +1,49 @@
+{
+  "argv": [
+    "npm",
+    "ci",
+    "--no-audit",
+    "--no-fund",
+    "--registry=https://registry.npmjs.org"
+  ],
+  "effective_argv": [
+    "bwrap",
+    "--die-with-parent",
+    "--bind",
+    "/",
+    "/",
+    "--dev-bind",
+    "/dev",
+    "/dev",
+    "--bind",
+    "/home",
+    "/home",
+    "--bind",
+    "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/wrangler-home",
+    "/home/mischa/.wrangler",
+    "--",
+    "npm",
+    "ci",
+    "--no-audit",
+    "--no-fund",
+    "--registry=https://registry.npmjs.org"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/pinned-dependencies/dashboard",
+  "started_at": "2026-10-11T22:29:18.321788+00:00",
+  "finished_at": "2026-10-11T22:29:24.623898+00:00",
+  "duration_seconds": 6.302,
+  "exit_code": 0,
+  "sources_before": {
+    "package.json": "c70f4f0aad2cae851056636b86a4e400cd00e4417d50909cd90723ff020cd145",
+    "package-lock.json": "9d2778c3b89ba2e0f58ca30f01c8863914606506774326e7253bd096e032e424"
+  },
+  "sources_after": {
+    "package.json": "c70f4f0aad2cae851056636b86a4e400cd00e4417d50909cd90723ff020cd145",
+    "package-lock.json": "9d2778c3b89ba2e0f58ca30f01c8863914606506774326e7253bd096e032e424"
+  },
+  "stdout": "npm-ci-dashboard.stdout.txt",
+  "stderr": "npm-ci-dashboard.stderr.txt",
+  "stdout_sha256": "cd1ac36527877ca53e47bb58b54d50c329417edea82ca9ec38b841922f497a3d",
+  "stderr_sha256": "78913808bceabfde1f8c6e57fe5be681502835ed6298e93c6f8038f3d6ad5ee0",
+  "credential_isolation": "Explicit empty user/global npm configs, isolated npm cache; host Wrangler directory hidden; no credentials inherited. PUPPETEER_SKIP_DOWNLOAD=true uses existing installed/cache browser later."
+}

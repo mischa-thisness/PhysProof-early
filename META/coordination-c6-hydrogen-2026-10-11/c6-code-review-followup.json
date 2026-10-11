@@ -1,0 +1,98 @@
+{
+  "reviewer": "Codex independent subagent protocol_review",
+  "reviewed_at_utc": "2026-10-11T22:30:12.115169+00:00",
+  "baseline_commit": "1fff5cb456f9deceb70bc915f54ddb87990d99eb",
+  "source_state": "Uncommitted root-agent fix atop baseline; source hashes bind the reviewed bytes.",
+  "source_sha256": {
+    "scripts/_input_fingerprint.py": "7c419977efa2f9fd160f74ec31d2f607fc81ae84788adf971029fa5272d77361",
+    "scripts/build-progress-observatory.py": "249951a9525d9b7474b337ea3b681f5bc0e8c34ce2b103a5f58a97fd1ea533bd",
+    "scripts/build-unified-validation.py": "5e4c300a9151c499f72a3ac09b3f14c973e0ea4e5997fb5d9c833a680b59df40",
+    "scripts/check-dashboard-freshness.py": "365cc063113fa35b84e4c5a514265081787e5329c3da5730d74cfc4c3a4a8121",
+    "scripts/dashboard-freshness/sandbox.py": "67f450168e639ab2d780b16950cda7e06dc3353b70f95ee716230b5066ec2376",
+    "tests/dashboard-freshness-check.py": "c420546f1a0cba3cacbf66a12d96ae7b3019118325bb72345b77f9e4870c17e7",
+    "tests/test-freshness-producer-keys.py": "216e97a31d355db707b492241e5f69cadad161e460889fb96c2e7441ed6c1981",
+    "tests/test-progress-observatory.py": "bd009097b7bd2c50d9dd34d0cd1048985194b1196c08ab85c6ae3586eccb3eef",
+    "tests/test-unified-build-receipts.py": "296a6243aada8792059ccc554551e040e48b5b70d7e05e84a9fcd6f8c8c098c6",
+    "tests/test-unified-validation.py": "5b43b430428331edd6f90cfbf001e0990783364ab71b58250012b7747158bff9"
+  },
+  "finding_followup": {
+    "id": "C6-RECEIPT-PATH-1",
+    "status": "resolved_by_reviewed_fix",
+    "assessment": "All configurable evidence paths, fixed receipt index and both locks, plus log sidecars, now use the reader path policy before opens or mkdir. Supported absolute in-checkout destinations convert to portable relative paths. The three original failures reject before any fixture or external-target changes. No additional actionable findings identified in the bounded re-review."
+  },
+  "checks": [
+    {
+      "case": "relative_positive_control",
+      "reader_accepts_recorded_receipt": true
+    },
+    {
+      "case": "tampered_log_control",
+      "reader_rejects": true
+    },
+    {
+      "case": "receipt_index_parent_symlink",
+      "rejected": true,
+      "error": "Evidence path must be inside the checkout without traversal, symlinks, Git metadata or environment files: data/validation-build-receipts.json",
+      "fixture_and_external_targets_unchanged": true
+    },
+    {
+      "case": "git_metadata_destination",
+      "rejected": true,
+      "error": "Evidence path must be inside the checkout without traversal, symlinks, Git metadata or environment files: .git/run/build.json",
+      "fixture_and_external_targets_unchanged": true
+    },
+    {
+      "case": "lock_parent_symlink",
+      "rejected": true,
+      "error": "Evidence path must be inside the checkout without traversal, symlinks, Git metadata or environment files: .state/cache/validation-build-receipts.lock",
+      "fixture_and_external_targets_unchanged": true
+    },
+    {
+      "case": "absolute_in_checkout_positive_control",
+      "reader_accepts_recorded_receipt": true
+    },
+    {
+      "case": "forbidden_path_META/../escape/build.json",
+      "rejected": true,
+      "error": "Evidence path must be inside the checkout without traversal, symlinks, Git metadata or environment files: META/../escape/build.json",
+      "fixture_and_external_targets_unchanged": true
+    },
+    {
+      "case": "forbidden_path_META/.env/build.json",
+      "rejected": true,
+      "error": "Evidence path must be inside the checkout without traversal, symlinks, Git metadata or environment files: META/.env/build.json",
+      "fixture_and_external_targets_unchanged": true
+    },
+    {
+      "case": "forbidden_path_META/.env.local/build.json",
+      "rejected": true,
+      "error": "Evidence path must be inside the checkout without traversal, symlinks, Git metadata or environment files: META/.env.local/build.json",
+      "fixture_and_external_targets_unchanged": true
+    },
+    {
+      "case": "sidecar_alias_.last-build-output.exit",
+      "rejected": true,
+      "error": "Evidence path must be inside the checkout without traversal, symlinks, Git metadata or environment files: <disposable>/sidecar-9/.last-build-output.exit",
+      "fixture_and_external_targets_unchanged": true
+    },
+    {
+      "case": "sidecar_alias_.last-build-output.target",
+      "rejected": true,
+      "error": "Evidence path must be inside the checkout without traversal, symlinks, Git metadata or environment files: <disposable>/sidecar-10/.last-build-output.target",
+      "fixture_and_external_targets_unchanged": true
+    }
+  ],
+  "syntax_checks": {
+    "python_ast_parsed": 10,
+    "json_parsed": 2
+  },
+  "probe_command": "PYTHONDONTWRITEBYTECODE=1 python3 ../c6-path-followup-probe.py",
+  "probe_script_sha256": "76c5d715341fcc77d1d4d42dda6c48e60326d7c47f5c75309058f197c38a91ac",
+  "harness_adjustment": "An initial probe stopped at the positive fixture because filesystem-assigned log mtimes preceded checkpoint created_ns. This successful run sets explicit synthetic wrapper sidecar/log mtimes to checkpoint + 1000000 ns; production code was not changed for the fixture.",
+  "limitations": [
+    "Synthetic receipt probes simulate local wrapper evidence and do not run Lean.",
+    "No full umbrella build, dashboard smoke, independent exact-commit replay, commit, integration or publication performed by this reviewer.",
+    "Cooperative filesystem policy is not a defense against a hostile process racing path replacement; no such broader guarantee is claimed."
+  ],
+  "original_review_preserved": "c6-code-review.json"
+}

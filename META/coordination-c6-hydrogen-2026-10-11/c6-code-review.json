@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex independent review subagent",
+  "recorded_at": "2026-10-11T22:26:33.274258+00:00",
+  "reviewed_commit": "1fff5cb456f9deceb70bc915f54ddb87990d99eb",
+  "base_commit": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+  "scope": [
+    "scripts/_input_fingerprint.py",
+    "scripts/build-progress-observatory.py",
+    "scripts/build-unified-validation.py",
+    "scripts/check-dashboard-freshness.py",
+    "scripts/dashboard-freshness/manifest.json",
+    "scripts/dashboard-freshness/sandbox.py",
+    "tests/dashboard-freshness-check.py",
+    "tests/test-freshness-producer-keys.py",
+    "tests/test-progress-observatory.py",
+    "tests/test-unified-build-receipts.py",
+    "tests/test-unified-validation.py",
+    "data/progress-evidence.json"
+  ],
+  "findings": [
+    {
+      "id": "C6-RECEIPT-PATH-1",
+      "priority": "P2",
+      "confidence": 1.0,
+      "title": "Apply the evidence path policy to every receipt-writer path before writing",
+      "path": "scripts/build-unified-validation.py",
+      "lines": [
+        357,
+        361
+      ],
+      "additional_locations": [
+        [
+          407,
+          431
+        ],
+        [
+          329,
+          334
+        ]
+      ],
+      "problem": "record_build checks resolved containment for configurable paths, but its fixed receipt index and index-lock paths bypass that check. The newly added index update follows parent-directory symlinks outside the checkout. The writer also accepts a .git receipt destination that the new reader always rejects. Successful recording can therefore both violate the checkout boundary and produce unusable evidence.",
+      "reproductions": [
+        {
+          "setup": "Disposable source tree and synthetic successful full-build log/sidecars after begin_build; data/ is a symlink to a disposable sibling directory.",
+          "call": "record_build(root, Path(\"META/run/build.json\"))",
+          "observed": "Returns success and writes validation-build-receipts.json in the sibling directory; build_receipt(root, fingerprint(root))[2] is false."
+        },
+        {
+          "setup": "Disposable source tree and synthetic build; .state/cache is a symlink to a disposable sibling directory.",
+          "call": "record_build(root, Path(\"META/run/build.json\"))",
+          "observed": "Returns success and creates validation-build-receipts.lock in the sibling directory."
+        },
+        {
+          "setup": "Disposable source tree and synthetic build; .git is a plain fixture metadata directory.",
+          "call": "record_build(root, Path(\".git/run/build.json\"))",
+          "observed": "Returns success, writes and registers receipt, but build_receipt(root, fingerprint(root))[2] is false."
+        }
+      ],
+      "introduced_by_branch": "The baseline writer had fixed receipt/log outputs and no index append/index lock. C6 introduces both those unchecked writes and configurable receipt destinations.",
+      "recommended_change": "Use a consistent strict evidence-path policy for receipt, input/saved log, checkpoint, index, both locks and log sidecars before opening or creating paths. Preserve intentionally supported absolute paths inside the checkout by converting them safely to repository-relative paths; reject forbidden metadata/credential components, traversal and symlink aliases. Add synthetic writer-side negative regressions and retain positive controls.",
+      "evidence_file": "c6-receipt-path-probe-results.json"
+    }
+  ],
+  "bounded_nonissues": [
+    "Reader-side indexed receipt/log collection rejects traversal, symlinks, .git and .env path components; the identified mismatch is on the writer side.",
+    "Normal synthetic full-build receipt was accepted; mutating its retained log caused rejection.",
+    "Current source binding includes all PhysProof Lean modules, the root import, selected Lake configuration, manifest and toolchain bytes. Missing inputs do not produce an available Progress build label.",
+    "The receipt reader requires an integer zero exit and a full wrapper command; a successful targeted build or boolean false exit does not qualify.",
+    "Progress consumes the same receipt reader; the freshness manifest compares the complete Build evidence object and the sandbox collector carries indexed evidence/logs.",
+    "Raw success sidecars remain partial evidence, with no revision/replay/publication assertion. Retained local-build evidence is explicitly distinct from independent exact-commit replay.",
+    "Authored Progress annotations improve source locators and limits and remove a purported pending decision; this branch changes no Lean library statements or proofs."
+  ],
+  "validation_limits": [
+    "Review of changed source/tests plus disposable synthetic path probes; no real Lean build was run for these probes.",
+    "Full umbrella and dashboard smoke are assigned to the separate validation worker.",
+    "Historical receipt hashes were inspected separately; matching bytes do not independently establish that the historical compiler invocation occurred.",
+    "No live coordination registry, tokens, secrets or credential configuration was inspected; no production source file was changed."
+  ],
+  "recommendation": "Correct C6-RECEIPT-PATH-1 before relying on the new writer boundary, then rerun the focused receipt/freshness suites and review the bounded fix."
+}

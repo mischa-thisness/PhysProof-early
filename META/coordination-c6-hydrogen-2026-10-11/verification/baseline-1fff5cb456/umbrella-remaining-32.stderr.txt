@@ -1,0 +1,38 @@
+test_control_current_root_passes_and_keys_the_cache_on_it (__main__.AtlasStageOneRootModule.test_control_current_root_passes_and_keys_the_cache_on_it) ... ok
+test_root_module_moves_the_inputs_sha (__main__.AtlasStageOneRootModule.test_root_module_moves_the_inputs_sha) ... ok
+test_unbuilt_root_edit_fails_stage_one_as_stale (__main__.AtlasStageOneRootModule.test_unbuilt_root_edit_fails_stage_one_as_stale) ... [atlas] STALE ilean: PhysProof.lean
+[atlas] 1 stale / 0 missing ileans — run scripts/lake-build.sh, or pass --allow-stale
+ok
+test_control_current_record_does_not_trigger (__main__.AutosyncTrigger.test_control_current_record_does_not_trigger) ... ok
+test_failed_identity_check_republishes (__main__.AutosyncTrigger.test_failed_identity_check_republishes) ... ok
+test_root_only_commit_triggers (__main__.AutosyncTrigger.test_root_only_commit_triggers) ... ok
+test_submodule_commit_still_triggers (__main__.AutosyncTrigger.test_submodule_commit_still_triggers) ... ok
+test_unknown_or_unreadable_record_triggers (__main__.AutosyncTrigger.test_unknown_or_unreadable_record_triggers) ... ok
+test_unreadable_head_gives_no_identity_verdict (__main__.AutosyncTrigger.test_unreadable_head_gives_no_identity_verdict) ... ok
+test_agrees_with_the_pill_derivation (__main__.BuildInputsNewerThan.test_agrees_with_the_pill_derivation) ... ok
+test_cli_lists_and_fails_closed (__main__.BuildInputsNewerThan.test_cli_lists_and_fails_closed) ... ok
+test_control_nothing_newer (__main__.BuildInputsNewerThan.test_control_nothing_newer) ... ok
+test_each_input_kind_is_seen_alone (__main__.BuildInputsNewerThan.test_each_input_kind_is_seen_alone) ... ok
+test_control_no_warning (__main__.CloseoutBuildGuard.test_control_no_warning) ... ok
+test_every_build_input_change_warns_and_names_it (__main__.CloseoutBuildGuard.test_every_build_input_change_warns_and_names_it) ... ok
+test_unanswerable_check_warns (__main__.CloseoutBuildGuard.test_unanswerable_check_warns) ... ok
+test_control_regenerates_as_clean (__main__.DocFreshnessGuard.test_control_regenerates_as_clean) ... ok
+test_no_build_input_change_regenerates_as_clean (__main__.DocFreshnessGuard.test_no_build_input_change_regenerates_as_clean) ... ok
+test_unanswerable_check_never_regenerates_as_clean (__main__.DocFreshnessGuard.test_unanswerable_check_never_regenerates_as_clean) ... ok
+test_dirty_flags (__main__.PushDashboardIdentity.test_dirty_flags) ... ok
+test_dirty_flags_are_unknown_when_git_fails (__main__.PushDashboardIdentity.test_dirty_flags_are_unknown_when_git_fails) ... ok
+test_record_carries_the_root_and_autosync_reads_it (__main__.PushDashboardIdentity.test_record_carries_the_root_and_autosync_reads_it) ... ok
+test_control_clean (__main__.SessionLibCheckLeanChanges.test_control_clean) ... ok
+test_every_build_input_is_a_change (__main__.SessionLibCheckLeanChanges.test_every_build_input_is_a_change) ... ok
+test_missing_stamp_and_unanswerable_check_assume_changes (__main__.SessionLibCheckLeanChanges.test_missing_stamp_and_unanswerable_check_assume_changes) ... ok
+test_control_cache_hit (__main__.StartSessionBuildCache.test_control_cache_hit) ... ok
+test_every_build_input_change_rebuilds (__main__.StartSessionBuildCache.test_every_build_input_change_rebuilds) ... ok
+test_control_not_behind (__main__.WatchdogBehindHead.test_control_not_behind) ... ok
+test_root_only_commit_is_behind (__main__.WatchdogBehindHead.test_root_only_commit_is_behind) ... ok
+test_submodule_commit_is_behind (__main__.WatchdogBehindHead.test_submodule_commit_is_behind) ... ok
+test_unknown_root_is_behind (__main__.WatchdogBehindHead.test_unknown_root_is_behind) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 3.111s
+
+OK

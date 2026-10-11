@@ -1,0 +1,75 @@
+[
+  {
+    "pid": 3719955,
+    "ppid": 3719902,
+    "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/final-checkout/dashboard",
+    "argv": [
+      "node",
+      "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/final-checkout/dashboard/node_modules/.bin/wrangler",
+      "dev",
+      "--port",
+      "8787"
+    ],
+    "observed_at": "2026-10-11T22:34:33.076009+00:00"
+  },
+  {
+    "pid": 3719966,
+    "ppid": 3719955,
+    "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/final-checkout/dashboard",
+    "argv": [
+      "/usr/bin/node",
+      "--no-warnings",
+      "--experimental-vm-modules",
+      "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/final-checkout/dashboard/node_modules/wrangler/wrangler-dist/cli.js",
+      "dev",
+      "--port",
+      "8787"
+    ],
+    "observed_at": "2026-10-11T22:34:33.076194+00:00"
+  },
+  {
+    "pid": 3720028,
+    "ppid": 3719966,
+    "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/final-checkout/dashboard",
+    "argv": [
+      "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/final-checkout/dashboard/node_modules/wrangler/node_modules/@esbuild/linux-x64/bin/esbuild",
+      "--service=0.27.3",
+      "--ping"
+    ],
+    "observed_at": "2026-10-11T22:34:33.076232+00:00"
+  },
+  {
+    "pid": 3720148,
+    "ppid": 3719966,
+    "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/final-checkout/dashboard",
+    "argv": [
+      "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/final-checkout/dashboard/node_modules/@cloudflare/workerd-linux-64/bin/workerd",
+      "serve",
+      "--binary",
+      "--experimental",
+      "--socket-addr=entry=localhost:8787",
+      "--external-addr=loopback=127.0.0.1:39451",
+      "--control-fd=3",
+      "-"
+    ],
+    "observed_at": "2026-10-11T22:34:33.076267+00:00"
+  },
+  {
+    "pid": 3720199,
+    "ppid": 3719966,
+    "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/final-checkout/dashboard",
+    "argv": [
+      "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/final-checkout/dashboard/node_modules/@cloudflare/workerd-linux-64/bin/workerd",
+      "serve",
+      "--binary",
+      "--experimental",
+      "--socket-addr=entry=127.0.0.1:0",
+      "--external-addr=loopback=127.0.0.1:39553",
+      "--control-fd=3",
+      "-",
+      "--inspector-addr=localhost:0",
+      "--debug-port=127.0.0.1:0"
+    ],
+    "observed_at": "2026-10-11T22:34:33.076301+00:00"
+  }
+]

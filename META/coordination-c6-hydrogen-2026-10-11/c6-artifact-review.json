@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-11T22:40:37.861083+00:00",
+  "reviewer": "Codex independent documentation/integration reviewer",
+  "source_commit": "3c55ba59cd598247ebc228f3dccf6393bbb28b0e",
+  "status": "pass_after_two_reference_repairs",
+  "findings": [],
+  "resolved_findings": [
+    {
+      "id": "C6-ARTIFACT-1",
+      "file": "validation.json",
+      "field": "final_dashboard_checks.summary",
+      "original": "final-3c55ba59cd/summary.json",
+      "corrected": "verification/final-3c55ba59cd/summary.json",
+      "resolution_verified": true
+    },
+    {
+      "id": "C6-ARTIFACT-2",
+      "file": "old-writer-negative-controls.json",
+      "field": "log",
+      "original": "absolute path outside submitted repository",
+      "corrected": "old-writer-negative-controls.log",
+      "resolution_verified": true,
+      "validation_artifact_hash_refreshed_and_matches": true
+    }
+  ],
+  "reviewed_inputs": [
+    {
+      "path": "submission.md",
+      "sha256": "56a243fd643f61ba302568faa6f608a239b43e5e6d90c84455de1cac37435b36"
+    },
+    {
+      "path": "validation.json",
+      "sha256": "a5bdbce145a25546b1f52fa2219b5f23fcafadf6462a7c9c91d8d99f9dab8a6c"
+    },
+    {
+      "path": "review.json",
+      "sha256": "ec7c253c95d4f22404abe5a8b0e0bc055dd57e8ae7a6477b057f18d52372e53d"
+    },
+    {
+      "path": "scope.json",
+      "sha256": "19dca8118422195981e6355cee15324d1d79c9b852b9262ba8cad7ab6b85c766"
+    },
+    {
+      "path": "claim-receipt.json",
+      "sha256": "4a6fc72352702ec3c22caabad90beb39b148d0b3ec04ef05789a55e688a1cf49"
+    },
+    {
+      "path": "source-preservation.json",
+      "sha256": "a402585f238a6097cda943ca76dd49f14cdd6030cb8b17208e9080d4bc95335e"
+    },
+    {
+      "path": "fixed-regressions.json",
+      "sha256": "50bc3c4fb24f41c66a729c0ebab80abf621031033d432f9afa0a1008dc427c39"
+    },
+    {
+      "path": "old-writer-negative-controls.json",
+      "sha256": "e0e78aa208e1c0882ebea2b26dece2f93dbc8c452101cff069eafffb6f4d05c7"
+    },
+    {
+      "path": "verification/index.json",
+      "sha256": "dfdb0773df1cdc46f27ff4b1ee5da8914edd6417c7b1112cdf72cfc2e7d6e3b6"
+    },
+    {
+      "path": "verification/manifest.json",
+      "sha256": "a3f408b9a6f51c1d03c435d11cd4029b25e95cb87e96b692d2050d73ed164bfa"
+    }
+  ],
+  "checks": {
+    "verification_manifest_files": 243,
+    "all_manifest_hashes_and_sizes_match": true,
+    "no_unindexed_or_missing_bundle_files": true,
+    "hashed_log_references_checked": 291,
+    "unique_hashed_outputs": 146,
+    "all_log_reference_hashes_match": true,
+    "submission_markdown_local_links_resolve": true,
+    "review_artifact_hashes_match": true,
+    "validation_artifact_hashes_match": true,
+    "final_source_manifest_blob_identities_match_exact_commit": 14276,
+    "intentional_fingerprint_omissions": [
+      {
+        "path": ".hyperresearch/config.toml",
+        "mode": "100644"
+      },
+      {
+        "path": "META/s911-process-metrics/probes/verify/PhysProof",
+        "mode": "120000"
+      },
+      {
+        "path": "META/s919-scope/prose2/dashboard-glossary/EDITS.md",
+        "mode": "120000"
+      }
+    ],
+    "fingerprint_omission_reason": "Verifier source deliberately skips config.toml and symlinks. These files were not read or dereferenced by this reviewer.",
+    "final_source_manifest_and_build_before_after_hashes_match": true,
+    "source_commit_and_tree_match_git": true,
+    "only_two_owned_paths_changed_since_1fff": true,
+    "current_changes_since_source_commit_only_new_receipt_directory": true,
+    "affected_test_counts": [
+      30,
+      10,
+      31,
+      9,
+      59
+    ],
+    "affected_test_total": 139,
+    "affected_suite_logs_all_OK": true,
+    "old_writer_negative_control_exit": 1,
+    "old_writer_negative_control_expected_failures": 2,
+    "baseline_umbrella_entries": 56,
+    "baseline_initial_passes": 53,
+    "baseline_initial_failures": 3,
+    "heartbeat_prerequisite_resolved_by_real_producer": true,
+    "remaining_baseline_failures": [
+      "docs-gate-selftest requires absent ignored .emit-stats-done",
+      "header-stats-regression C3 refreshLiveActivity is not defined"
+    ],
+    "final_commit_checks": [
+      {
+        "name": "test-unified-build-receipts",
+        "exit_code": 0,
+        "unittest_counts": [
+          30
+        ]
+      },
+      {
+        "name": "test-unified-validation",
+        "exit_code": 0,
+        "unittest_counts": [
+          10
+        ]
+      },
+      {
+        "name": "npm-build",
+        "exit_code": 0,
+        "unittest_counts": []
+      },
+      {
+        "name": "dashboard-smoke",
+        "exit_code": 0,
+        "unittest_counts": []
+      }
+    ],
+    "final_browser_assertions_passed": 16,
+    "final_browser_soft_warnings": 1,
+    "final_dependency_versions": {
+      "esbuild": "0.25.12",
+      "wrangler": "4.94.0",
+      "puppeteer": "23.11.1"
+    },
+    "dependency_package_and_lock_bytes_match_source_commit": true,
+    "retained_log_whitespace_policy": {
+      "full_staged_exit": 2,
+      "authored_files_excluding_verbatim_verification_logs_exit": 0,
+      "finding": "Four diagnostic excerpt lines in retained umbrella-remaining-16.stdout.txt have trailing spaces. Raw output is retained unchanged so its hash remains valid."
+    }
+  },
+  "scope_assessment": "Submission correctly limits broad umbrella results to 1fff baseline and final affected/build/smoke results to fixed source3c55. It explicitly preserves both remaining baseline failures,20 canonical merge conflicts, historical Lean build/closure limits and local smoke API/CDN interception. Sourcefixreview includes cooperative filesystem limits. Final submission identity will be recorded by Git and registry after evidence-only commit.",
+  "limitations": [
+    "Read-only artifact/hash/source-identity audit; no test rerun, Lean build, integration, push or publication performed by this reviewer.",
+    "Result applies to hashed inputs listed above. Additional source changes or edits to these inputs require corresponding receipt refresh.",
+    "Two remaining baseline failures are not resolved or waived by this artifact pass."
+  ]
+}

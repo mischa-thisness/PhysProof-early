@@ -1,0 +1,128 @@
+{
+  "runs": [
+    {
+      "name": "heartbeat-producer",
+      "argv": [
+        "python3",
+        "scripts/extract-heartbeats.py"
+      ],
+      "effective_argv": [
+        "bwrap",
+        "--die-with-parent",
+        "--bind",
+        "/",
+        "/",
+        "--dev-bind",
+        "/dev",
+        "/dev",
+        "--bind",
+        "/home",
+        "/home",
+        "--bind",
+        "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/wrangler-home",
+        "/home/mischa/.wrangler",
+        "--",
+        "python3",
+        "scripts/extract-heartbeats.py"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/isolated-checkout",
+      "head": "1fff5cb456f9deceb70bc915f54ddb87990d99eb",
+      "started_at": "2026-10-11T22:31:27.445436+00:00",
+      "finished_at": "2026-10-11T22:31:27.567151+00:00",
+      "duration_seconds": 0.122,
+      "exit_code": 0,
+      "stdout": "heartbeat-producer.stdout.txt",
+      "stderr": "heartbeat-producer.stderr.txt",
+      "stdout_sha256": "c41c26264958858a85d674a007159601d9a4d1421973661cfb2444ab9add6392",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stats_flag_exists": false
+    },
+    {
+      "name": "freshness-selftest-with-produced-heartbeats",
+      "argv": [
+        "python3",
+        "scripts/check-doc-freshness.py",
+        "--self-test"
+      ],
+      "effective_argv": [
+        "bwrap",
+        "--die-with-parent",
+        "--bind",
+        "/",
+        "/",
+        "--dev-bind",
+        "/dev",
+        "/dev",
+        "--bind",
+        "/home",
+        "/home",
+        "--bind",
+        "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/wrangler-home",
+        "/home/mischa/.wrangler",
+        "--",
+        "python3",
+        "scripts/check-doc-freshness.py",
+        "--self-test"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/isolated-checkout",
+      "head": "1fff5cb456f9deceb70bc915f54ddb87990d99eb",
+      "started_at": "2026-10-11T22:31:27.567365+00:00",
+      "finished_at": "2026-10-11T22:31:28.007299+00:00",
+      "duration_seconds": 0.44,
+      "exit_code": 0,
+      "stdout": "freshness-selftest-with-produced-heartbeats.stdout.txt",
+      "stderr": "freshness-selftest-with-produced-heartbeats.stderr.txt",
+      "stdout_sha256": "681ddc55e41384dddc1dba2243e57b90a3e232f80ffd3d8091112d8d05d91d3b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stats_flag_exists": false
+    },
+    {
+      "name": "make-test-with-produced-heartbeats",
+      "argv": [
+        "make",
+        "test"
+      ],
+      "effective_argv": [
+        "bwrap",
+        "--die-with-parent",
+        "--bind",
+        "/",
+        "/",
+        "--dev-bind",
+        "/dev",
+        "/dev",
+        "--bind",
+        "/home",
+        "/home",
+        "--bind",
+        "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/wrangler-home",
+        "/home/mischa/.wrangler",
+        "--",
+        "make",
+        "test"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/isolated-checkout",
+      "head": "1fff5cb456f9deceb70bc915f54ddb87990d99eb",
+      "started_at": "2026-10-11T22:31:28.007479+00:00",
+      "finished_at": "2026-10-11T22:31:30.265775+00:00",
+      "duration_seconds": 2.258,
+      "exit_code": 2,
+      "stdout": "make-test-with-produced-heartbeats.stdout.txt",
+      "stderr": "make-test-with-produced-heartbeats.stderr.txt",
+      "stdout_sha256": "d2700065be445700546f1e5809933f265a2cc3c441cd3e71fb78d43974896fed",
+      "stderr_sha256": "e30300269f0bd825c4223110c5735f683fbdfbac66d43389a7742b229eb53b43",
+      "stats_flag_exists": false
+    }
+  ],
+  "source_inputs": {
+    "scripts/extract-heartbeats.py": "253be3ad343d485e11fd7604d8a01ae1ca48a6d63037778c21dd79d9538d8011",
+    "scripts/_heartbeat_re.py": "2c17564a6c0a224bb4a4e0f6dc8c3ee4cfe1ed1400fbfe377f1f54d09e8da4ca",
+    "scripts/plg_lib.py": "9912c4e57093f445f564b35ad109a896476080c9997d146980c1231358ce8dd6",
+    "heartbeats.md": "cbddf6283ee83f549c4bbdf177bf9d510f0dfddfaba72f2e2fee97c9baf6f834",
+    "scripts/check-doc-freshness.py": "44b5d4b2bd2e5d2ad21956e2357158e511c0f09fc474ee5e0ce3bedba36a2e61",
+    "Makefile": "a8bd28066a30ecc26a716e163db629c9cca20caf8c42a674b4a3472d6542f2ef"
+  },
+  "generated_heartbeat_sha256": "59611fa3aa1b0f4fa00fb418f6b920701c3f6bfc9caf6d5de886cab53ef0f69c",
+  "generated_heartbeat_count": 753,
+  "conclusion": "Real producer resolves freshness selftest prerequisite; make test still fails the unchanged dispatch-gate requirement. No .emit-stats-done flag created."
+}

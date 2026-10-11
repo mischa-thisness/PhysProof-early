@@ -1,0 +1,35 @@
+test_absolute_in_checkout_receipt_remains_readable (__main__.BuildReceipts.test_absolute_in_checkout_receipt_remains_readable) ... ok
+test_active_wrapper_build_cannot_add_evidence (__main__.BuildReceipts.test_active_wrapper_build_cannot_add_evidence) ... ok
+test_begin_build_rejects_aliased_checkpoint_without_overwriting (__main__.BuildReceipts.test_begin_build_rejects_aliased_checkpoint_without_overwriting) ... ok
+test_changed_build_configuration_cannot_add_evidence (__main__.BuildReceipts.test_changed_build_configuration_cannot_add_evidence) ... ok
+test_changed_source_cannot_add_evidence (__main__.BuildReceipts.test_changed_source_cannot_add_evidence) ... ok
+test_checkpoint_and_sidecar_aliases_rejected_before_retaining_evidence (__main__.BuildReceipts.test_checkpoint_and_sidecar_aliases_rejected_before_retaining_evidence) ... ok
+test_default_cli_requires_new_receipt_before_writing_anything (__main__.BuildReceipts.test_default_cli_requires_new_receipt_before_writing_anything) ... ok
+test_duplicate_record_does_not_touch_log_receipt_or_index (__main__.BuildReceipts.test_duplicate_record_does_not_touch_log_receipt_or_index) ... ok
+test_empty_log_cannot_add_evidence (__main__.BuildReceipts.test_empty_log_cannot_add_evidence) ... ok
+test_evidence_cannot_escape_checkout (__main__.BuildReceipts.test_evidence_cannot_escape_checkout) ... ok
+test_existing_log_is_immutable (__main__.BuildReceipts.test_existing_log_is_immutable) ... ok
+test_existing_receipt_is_immutable (__main__.BuildReceipts.test_existing_receipt_is_immutable) ... ok
+test_explicit_checkpoint_is_create_only (__main__.BuildReceipts.test_explicit_checkpoint_is_create_only) ... ok
+test_explicit_wrapper_log_can_be_retained_without_any_rewrite (__main__.BuildReceipts.test_explicit_wrapper_log_can_be_retained_without_any_rewrite) ... ok
+test_failed_build_cannot_add_evidence (__main__.BuildReceipts.test_failed_build_cannot_add_evidence) ... ok
+test_index_collision_does_not_recreate_missing_receipt (__main__.BuildReceipts.test_index_collision_does_not_recreate_missing_receipt) ... ok
+test_invalid_checkpoint_cannot_add_evidence (__main__.BuildReceipts.test_invalid_checkpoint_cannot_add_evidence) ... ok
+test_invalid_exit_code_cannot_add_evidence (__main__.BuildReceipts.test_invalid_exit_code_cannot_add_evidence) ... ok
+test_invalid_index_preserves_all_evidence (__main__.BuildReceipts.test_invalid_index_preserves_all_evidence) ... ok
+test_missing_exit_sidecar_cannot_add_evidence (__main__.BuildReceipts.test_missing_exit_sidecar_cannot_add_evidence) ... ok
+test_new_success_retains_full_log_and_registers_after_validation (__main__.BuildReceipts.test_new_success_retains_full_log_and_registers_after_validation) ... ok
+test_old_log_or_old_sidecars_cannot_add_evidence (__main__.BuildReceipts.test_old_log_or_old_sidecars_cannot_add_evidence) ... ok
+test_reader_requires_un_targeted_wrapper_command (__main__.BuildReceipts.test_reader_requires_un_targeted_wrapper_command) ... ok
+test_record_uses_explicit_checkpoint (__main__.BuildReceipts.test_record_uses_explicit_checkpoint) ... ok
+test_symlinked_index_leaf_is_not_replaced_or_read (__main__.BuildReceipts.test_symlinked_index_leaf_is_not_replaced_or_read) ... ok
+test_symlinked_index_parent_cannot_write_outside_checkout (__main__.BuildReceipts.test_symlinked_index_parent_cannot_write_outside_checkout) ... ok
+test_symlinked_lock_paths_cannot_create_external_locks (__main__.BuildReceipts.test_symlinked_lock_paths_cannot_create_external_locks) ... ok
+test_targeted_build_cannot_add_full_build_evidence (__main__.BuildReceipts.test_targeted_build_cannot_add_full_build_evidence) ... ok
+test_touched_root_or_configuration_after_log_cannot_add_evidence (__main__.BuildReceipts.test_touched_root_or_configuration_after_log_cannot_add_evidence) ... ok
+test_writer_rejects_reader_forbidden_paths_before_writes (__main__.BuildReceipts.test_writer_rejects_reader_forbidden_paths_before_writes) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.096s
+
+OK

@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-11T22:26:05.631901+00:00",
+  "author": "Codex independent documentation/integration reviewer",
+  "claim_id": "codex-coordination-c6-hydrogen-2026-10-11",
+  "scope": "Read-only audit of authored docs, Progress annotations, append-only continuity/journal, historical source/build evidence and exact-pin integration preview. Source/code regressions are reviewed separately. Evidence file is outside the Git worktree.",
+  "worktree": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/PhysProof",
+  "base_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+  "reviewed_revision": "1fff5cb456f9deceb70bc915f54ddb87990d99eb",
+  "pinned_main_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+  "status": "no_blocking_documentation_findings; integration_requires_canonical_state_preservation_and_fresh_integrator_gates",
+  "findings": [],
+  "source_integrity": {
+    "branch_changed_path_count": 160,
+    "canonical_excluded_path_count": 35,
+    "canonical_excluded_paths": [
+      ".axiom-closure-census.json",
+      ".axiom-dependency-matrix.json",
+      ".axiom-discharge-report.json",
+      ".axiom-stratification.json",
+      ".conclusion-defeq-report.json",
+      ".conditional-form-report.json",
+      ".conjunct-independence-report.json",
+      ".construction-tautology-report.json",
+      ".dimensional-consistency-report.json",
+      ".effort-summary.json",
+      ".emission-analytics.json",
+      ".empirical-slack-report.json",
+      ".exfalso-vacuous-report.json",
+      ".honesty-self-test.json",
+      ".kernel-trust-report.json",
+      ".measurement-hygiene-report.json",
+      ".module-import-graph.json",
+      ".orphan-premise-report.json",
+      ".phantom-enforcement-report.json",
+      ".progress-observatory.json",
+      ".proof-kind-summary.json",
+      ".references-db",
+      ".rigor-suite.json",
+      ".session-continuity.json",
+      ".signature-drift.json",
+      ".signature-registry",
+      ".sorry-db",
+      ".trust-weighted.json",
+      ".unfalsifiable-prediction-report.json",
+      ".validation-axiom-evidence.json",
+      "dashboard/src/data/unified-validation.json",
+      "data/experiment-benchmark.json",
+      "data/validation-build-receipts.json",
+      "data/validation-omnibus.json",
+      "JOURNAL/session-938.md"
+    ],
+    "owned_existing_branch_path_count": 125,
+    "lean_or_pin_changes_from_base": [],
+    "head_vs_pinned_main_lean_or_pin_changes": [],
+    "hydrogen_hash_bindings": [
+      {
+        "path": "PhysProof/Computable/HydrogenDiracEnclosure.lean",
+        "sha256": "7412926a423b522a132e16c4fe67c03e442c0c26c465dcf11834a954de505d89",
+        "matches_recorded_hash": true,
+        "matches_pinned_main": true
+      },
+      {
+        "path": "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean",
+        "sha256": "2010dd4c195bd984bd67ea1211872c82109120fe910f966671badb40b21f61c4",
+        "matches_recorded_hash": true,
+        "matches_pinned_main": true
+      },
+      {
+        "path": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+        "sha256": "99760de3b216477898e1fadd7c48f906ef8568acc6f915b0554e972bb1ae8bad",
+        "matches_recorded_hash": true,
+        "matches_pinned_main": true
+      },
+      {
+        "path": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+        "sha256": "f58ba12c2824349be89f6b0d7b00ca2bd5d94455a527c780cc822c90ebcaa7f9",
+        "matches_recorded_hash": true,
+        "matches_pinned_main": true
+      },
+      {
+        "path": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+        "sha256": "79053c1101f7ddaa7ad8bd34a1075714a6ec1d204ac914bdfcf4969da500fe3b",
+        "matches_recorded_hash": true,
+        "matches_pinned_main": true
+      },
+      {
+        "path": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+        "sha256": "ff434e8c2e26f1bb10453122a0842d94751618c4ce6e1a96b1cfb166a34bf520",
+        "matches_recorded_hash": true,
+        "matches_pinned_main": true
+      },
+      {
+        "path": "PhysProof/Validation/Unified.lean",
+        "sha256": "9c6a377118082a2c3a21f7b76e809af7836ac4f3e8298410c101147fe7505959",
+        "matches_recorded_hash": true,
+        "matches_pinned_main": true
+      },
+      {
+        "path": "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean",
+        "sha256": "3b9b49a3da4e52ae82572cd24baf7a27560114bd94f20952073337644c2f8654",
+        "matches_recorded_hash": true,
+        "matches_pinned_main": true
+      },
+      {
+        "path": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
+        "sha256": "16bffde6a538542b1103da0b296190c722ea672be963da95328f9f87e532d837",
+        "matches_recorded_hash": true,
+        "matches_pinned_main": true
+      }
+    ]
+  },
+  "documentation": {
+    "documents": [
+      {
+        "path": "README.md",
+        "sha256": "e1fb0b88821ab807d38a62dbf0657d5f4d827467ce17ac855bed37786c7613dc"
+      },
+      {
+        "path": "ROADMAP.md",
+        "sha256": "d74e2bd0d5940c94f48d2104b58f07bfd895ed99541fe696670cebbef8f3b732"
+      },
+      {
+        "path": "OPERATIONS.md",
+        "sha256": "cd12baf98d4253a12ab1bde053f018239afb27667f4dbe54562dcb6846ff1b22"
+      },
+      {
+        "path": "docs/VALIDATION-AS-PROOF.md",
+        "sha256": "2bd54f3f7284d03503361bc0f12e6ed0bdbb96d05abf98283f78769a50582ccd"
+      },
+      {
+        "path": "docs/ARCHITECTURE.md",
+        "sha256": "7c607ceef5526c01c7159175a7eacd9295a36394ea5674bf12ab0dd95d8b3c86"
+      },
+      {
+        "path": "docs/QUICKSTART.md",
+        "sha256": "2f81dce41a63ef2e5d76f06c50ab90d3d84fbfd7595bfdb53430586367676eab"
+      },
+      {
+        "path": "docs/AUDIT-PROTOCOL.md",
+        "sha256": "d2088abfd0d103b44064eff415251f5fe03dca2165359c54303d74fcec7d1378"
+      },
+      {
+        "path": "docs/PITCHES.md",
+        "sha256": "204be555428f7770e18c12d4c33cd39d9670919525567290a093dc44b5a32894"
+      },
+      {
+        "path": "docs/DASHBOARD-GUIDE.md",
+        "sha256": "b188cf56dd9c45814c24743f78041e0c96e0127bed7f248803d42add836fb6e9"
+      }
+    ],
+    "scientific_boundaries": [
+      {
+        "evidence": "docs/VALIDATION-AS-PROOF.md:48-80; PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean:45-81,110-175",
+        "conclusion": "Specified displayed finite-mass law; calibrated -5.148 to -5.142 MHz shift and required 1.067167 to 1.067171 GHz delta26-ratio*delta12 combination are supported by unchanged theorem statements. No controlled physical remainder, isolated Lamb shift or extra independent observation is claimed."
+      },
+      {
+        "evidence": "docs/ARCHITECTURE.md:209-213; PhysProof/Physics/Quantum/HydrogenForm.lean:49-62",
+        "conclusion": "Proved nonrelativistic Coulomb realization is distinguished from the open relativistic Coulomb-Dirac operator/spectrum bridge."
+      },
+      {
+        "evidence": "docs/QUICKSTART.md:13-14; PhysProof/Targets/YangMillsMassGap.lean:495-559; PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:65-72",
+        "conclusion": "Introductory Yang-Mills construction debt and ItFromBit compiled-evaluator trust qualifications agree with source."
+      },
+      {
+        "evidence": "README.md:32-40; OPERATIONS.md:166-188; docs/VALIDATION-AS-PROOF.md:41-53",
+        "conclusion": "Benchmark rows, registered comparisons, authored audits, measured proof dependence and physical confirmation remain distinct."
+      }
+    ]
+  },
+  "progress_annotations": {
+    "annotation_sha256": "ad72ea88d93877111a260a3a8160c0a688e83ba6c1a04a2f9b1ff2fa23bb5042",
+    "matches_review_after_hash": true,
+    "reviewed_revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+    "reference_count": 55,
+    "current_reference_count": 45,
+    "historical_reference_count": 10,
+    "all_recorded_source_hashes_match": true,
+    "all_current_references_match_head_and_main": true,
+    "limits": "This confirms source bindings and reviews changed prose; it is not a fresh theorem build, new kernel closure measurement, or a semantic proof of all 55 annotations.",
+    "individual_reference_evidence": "META/hydrogen-recoil-936/finish-2026-10-11/progress-review.json at reviewed_revision; all 55 recorded source hashes independently recomputed against their exact recorded revisions."
+  },
+  "history": {
+    "session_938_original_bytes_preserved_as_prefix": true,
+    "journal_integration": "Canonical journal is excluded from worker claim; integrator may append the reviewed Codex followup while retaining all newer existing history, without duplicating the old prefix.",
+    "new_continuity_records": [
+      {
+        "path": "JOURNAL/continuity/s938-codex-hydrogen-finite-mass-handoff.json",
+        "id": "s938-codex-hydrogen-finite-mass-handoff",
+        "kind": "followup",
+        "author": "Codex",
+        "recorded_at": "2026-10-11T19:48:02.574705Z",
+        "missing_evidence": []
+      },
+      {
+        "path": "JOURNAL/continuity/s938-codex-hydrogen-finite-mass-outcome.json",
+        "id": "s938-codex-hydrogen-finite-mass-outcome",
+        "kind": "session",
+        "author": "Codex",
+        "recorded_at": "2026-10-11T19:48:02.530981Z",
+        "missing_evidence": []
+      },
+      {
+        "path": "JOURNAL/continuity/s938-codex-validation-docs-outcome.json",
+        "id": "s938-codex-validation-docs-outcome",
+        "kind": "session",
+        "author": "Codex",
+        "recorded_at": "2026-10-11T21:12:15.503749Z",
+        "missing_evidence": []
+      },
+      {
+        "path": "JOURNAL/continuity/s938-codex-validation-publication-decision.json",
+        "id": "s938-codex-validation-publication-decision",
+        "kind": "decision",
+        "author": "Codex",
+        "recorded_at": "2026-10-11T21:12:15.548998Z",
+        "missing_evidence": []
+      },
+      {
+        "path": "JOURNAL/continuity/s938-codex-validation-publication-followup.json",
+        "id": "s938-codex-validation-publication-followup",
+        "kind": "followup",
+        "author": "Codex",
+        "recorded_at": "2026-10-11T21:12:15.599796Z",
+        "missing_evidence": []
+      }
+    ],
+    "existing_meta_records_modified": []
+  },
+  "historical_validation": {
+    "receipt_path": "META/hydrogen-recoil-936/finish-2026-10-11/fresh-build.json",
+    "receipt_sha256": "3843ec538633bae364a72f4f125a1da1f76ee2a20210af1ebea4bbe5f0e1e3ed",
+    "log_sha256_matches": true,
+    "exit_sidecar": "0",
+    "target_sidecar": "",
+    "scope": "Local source-tree evidence, not an independent exact-commit replay.",
+    "log_has_9013_job_success": true,
+    "log_has_six_linter_zero_error_summary": true,
+    "uncached_walk_log_matches": true,
+    "uncached_walk_roots": 8,
+    "uncached_walk_scope": "Fresh local uncached proof-term dependency walk after the full rebuild; excludes the three standard Lean axioms. It does not establish a new independent kernel replay, experimental confirmation of axioms or publication.",
+    "new_full_build_run_by_this_reviewer": false,
+    "new_live_publication_verification": false
+  },
+  "integration_preview": {
+    "command": [
+      "git",
+      "merge-tree",
+      "--write-tree",
+      "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "1fff5cb456f9deceb70bc915f54ddb87990d99eb"
+    ],
+    "exit_code": 1,
+    "result_tree": "99196857dc4ed389edb5318c5026926f45f77cee",
+    "stdout_sha256": "eec9fdcd6078b82873cad2d85314d0cd6dfe60122dfe332fd9e43b86f6983b88",
+    "conflict_count": 20,
+    "conflict_paths": [
+      ".axiom-closure-census.json",
+      ".axiom-dependency-matrix.json",
+      ".axiom-discharge-report.json",
+      ".axiom-stratification.json",
+      ".conclusion-defeq-report.json",
+      ".conditional-form-report.json",
+      ".effort-summary.json",
+      ".emission-analytics.json",
+      ".exfalso-vacuous-report.json",
+      ".honesty-self-test.json",
+      ".module-import-graph.json",
+      ".progress-observatory.json",
+      ".proof-kind-summary.json",
+      ".references-db",
+      ".session-continuity.json",
+      ".signature-drift.json",
+      ".signature-registry",
+      ".sorry-db",
+      ".trust-weighted.json",
+      "data/experiment-benchmark.json"
+    ],
+    "all_conflicts_in_canonical_excluded_set": true,
+    "authored_docs_or_progress_or_journal_conflicts": [],
+    "mutations": "Only merge-tree object creation authorized by parent; no checkout, ref, index, main or resolution changes."
+  },
+  "recommended_integrator_policy": [
+    "Re-pin and inspect main immediately before integration; the old clean source/docs preview at 41dc624df is immutable history, not a clean-merge promise for current main.",
+    "Preserve main for all 35 excluded canonical paths. Keep shared histories, attempts and decisions intact; regenerate only derived reports through their producers, not by hand-merging worker snapshots.",
+    "Integrate the 125 owned branch paths plus the new C6 receipt directory after code review and current regression gates. Union the five new continuity files by immutable ID; review the excluded journal append separately.",
+    "Append a new followup for s938-validation-refresh-publication identifying Claude Code as the currently designated integrator under the newer handshake. Preserve the historical open question and its dated context.",
+    "Retain all old successful and failed logs/receipts. Reconcile receipt-index entries individually if adopting an unchanged historical receipt; a new build uses new receipt and log destinations.",
+    "Run integration wrapper build and smoke/gates on the final merged source, regenerate canonical reports, then separately record branch submission, landing, pushes, publication and exact-revision live freshness. Historical full-build and pre-publication evidence does not substitute for these gates."
+  ],
+  "limitations": [
+    "No production source edits, live registry/token reads, credentials, config or environment files accessed.",
+    "The source and document review applies to exact reviewed_revision; later code fixes require the parent to bind final receipt hashes and rerun their relevant tests.",
+    "No independent literature/physical experimental audit, new Lean build, replay, integration, push or publication was performed."
+  ]
+}

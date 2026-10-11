@@ -1,0 +1,53 @@
+{
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "tests/test-unified-build-receipts.py"
+      ],
+      "exit_code": 0,
+      "log": "test-unified-build-receipts.log",
+      "log_sha256": "4b20cd8a2483e6c45ae672216a34743bd4c23f58c566eba4e2d547dca39b0cb0"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-unified-validation.py"
+      ],
+      "exit_code": 0,
+      "log": "test-unified-validation.log",
+      "log_sha256": "61fb5b13fbf23f1c27be69fe2587cc4ae28aa7db2a52925a1eb4335b168a12d0"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-progress-observatory.py"
+      ],
+      "exit_code": 0,
+      "log": "test-progress-observatory.log",
+      "log_sha256": "244ba79c85f3ece4146cb7ca3c8e66d88e70de84177fe964dd317f689a458d12"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-freshness-producer-keys.py"
+      ],
+      "exit_code": 0,
+      "log": "test-freshness-producer-keys.log",
+      "log_sha256": "979559887b57a96e2e68d9d480570515f33fc8885619031489c0fd9145d00669"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/dashboard-freshness-check.py"
+      ],
+      "exit_code": 0,
+      "log": "dashboard-freshness-check.log",
+      "log_sha256": "95507a81e8f6106a65c54516c1823002c49b729269bae2e389604632d4b2ad05"
+    }
+  ],
+  "source_sha256": {
+    "scripts/build-unified-validation.py": "5e4c300a9151c499f72a3ac09b3f14c973e0ea4e5997fb5d9c833a680b59df40",
+    "tests/test-unified-build-receipts.py": "296a6243aada8792059ccc554551e040e48b5b70d7e05e84a9fcd6f8c8c098c6"
+  }
+}

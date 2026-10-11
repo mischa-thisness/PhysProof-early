@@ -1,0 +1,39 @@
+{
+  "name": "freshness-selftest-with-produced-heartbeats",
+  "argv": [
+    "python3",
+    "scripts/check-doc-freshness.py",
+    "--self-test"
+  ],
+  "effective_argv": [
+    "bwrap",
+    "--die-with-parent",
+    "--bind",
+    "/",
+    "/",
+    "--dev-bind",
+    "/dev",
+    "/dev",
+    "--bind",
+    "/home",
+    "/home",
+    "--bind",
+    "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/wrangler-home",
+    "/home/mischa/.wrangler",
+    "--",
+    "python3",
+    "scripts/check-doc-freshness.py",
+    "--self-test"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/isolated-checkout",
+  "head": "1fff5cb456f9deceb70bc915f54ddb87990d99eb",
+  "started_at": "2026-10-11T22:31:27.567365+00:00",
+  "finished_at": "2026-10-11T22:31:28.007299+00:00",
+  "duration_seconds": 0.44,
+  "exit_code": 0,
+  "stdout": "freshness-selftest-with-produced-heartbeats.stdout.txt",
+  "stderr": "freshness-selftest-with-produced-heartbeats.stderr.txt",
+  "stdout_sha256": "681ddc55e41384dddc1dba2243e57b90a3e232f80ffd3d8091112d8d05d91d3b",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stats_flag_exists": false
+}

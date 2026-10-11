@@ -1,0 +1,32 @@
+{
+  "origin_main": "edb70d1cda4e95de2db7a077acc4b6959c375bd2",
+  "comparisons": {
+    "scripts/check-doc-freshness.py": {
+      "baseline_sha256": "44b5d4b2bd2e5d2ad21956e2357158e511c0f09fc474ee5e0ce3bedba36a2e61",
+      "origin_main_sha256": "44b5d4b2bd2e5d2ad21956e2357158e511c0f09fc474ee5e0ce3bedba36a2e61",
+      "identical": true
+    },
+    "Makefile": {
+      "baseline_sha256": "a8bd28066a30ecc26a716e163db629c9cca20caf8c42a674b4a3472d6542f2ef",
+      "origin_main_sha256": "96d2f554fe1a0da873107a51a839ce8814d86d5a2feda8a0f252817f11d427b9",
+      "identical": false
+    },
+    ".claude/hooks/enforce-briefing-ingestion.js": {
+      "baseline_sha256": "d3d149f3565902b22026460a59c4e96d59ef5d3a6ca9950a6625487e725fd3cf",
+      "origin_main_sha256": "d3d149f3565902b22026460a59c4e96d59ef5d3a6ca9950a6625487e725fd3cf",
+      "identical": true
+    },
+    "tests/header-stats-regression.mjs": {
+      "baseline_sha256": "c430467837cfd6690ea906790b0e26c4780a4651843c9100cb173e8e3e14ca7f",
+      "origin_main_sha256": "c430467837cfd6690ea906790b0e26c4780a4651843c9100cb173e8e3e14ca7f",
+      "identical": true
+    },
+    "scripts/deploy-dashboard.sh": {
+      "baseline_sha256": "ea26e762124a1efabd9c6d0961f563be08750eafec7445ae46a4f0ceaa9967b3",
+      "origin_main_sha256": "ea26e762124a1efabd9c6d0961f563be08750eafec7445ae46a4f0ceaa9967b3",
+      "identical": true
+    }
+  },
+  "clean_clone_heartbeats_json_present": false,
+  "clean_clone_stats_flag_present": false
+}
