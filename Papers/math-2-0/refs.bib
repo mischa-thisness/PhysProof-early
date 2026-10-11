@@ -1,0 +1,205 @@
+% Citation ledger for Papers/math-2-0/index.html (Draft 0.2, 2026-10-11).
+% Every entry is cited inline in the paper. Sources FETCHED while the paper was
+% written: the slides PDF and the summary page (read in full), six Mastodon threads
+% (public API, quotations checked against the posts), the ETP arXiv abstract page, the
+% Crossref bibliographic record for Hulpke 2005, and the OEIS A002106 entry (its data
+% section); the arXiv record for SchmidtWingberg1998 was checked per
+% Validation/Math2Test.lean. Entries marked "not read" or "not fetched" are cited only through the
+% summary page or through earlier records in this repository; identifiers in them are
+% the ones those sources give. No number from a source not read is used. The
+% toy-model numbers of Tao2026Simpson are model constants, never Measurements. The law
+% counts of PhysProofETPLawCount are the output of an exact Python enumeration, not
+% kernel-checked. Thread titles below are our descriptive labels unless a note credits the
+% summary page (Tao2026ETPCase's title is the page's label; Tao2026Ocean's is adapted from it) or
+% Tao ("a variant of Simpson's paradox" is his phrase); none is a title Tao gave a thread.
+% Hume1739 is cited in section 12 as the classical source of the is/ought distinction;
+% it was not re-read for this paper.
+
+@misc{Tao2026Math2,
+  author       = {Tao, Terence},
+  title        = {Math 2.0},
+  howpublished = {AIM Public Lecture Series, California Institute of Technology, 9 October 2026. Slides, 27 pp.},
+  url          = {https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf},
+  year         = {2026},
+  note         = {Read in full. PDF metadata: compiled 2026-10-10. Video and transcript not available at the time of writing}
+}
+
+@misc{Tao2026Views,
+  author       = {Tao, Terence},
+  title        = {Terence Tao on AI in mathematics (and beyond): a living summary},
+  howpublished = {tao-web},
+  url          = {https://teorth.github.io/tao-web/ai-views.html},
+  year         = {2026},
+  note         = {Last updated 9 October 2026; read in full on 2026-10-11. Per its header, compiled and drafted by an AI assistant and reviewed and corrected by Tao}
+}
+
+@misc{Tao2025RedBlue,
+  author       = {Tao, Terence},
+  title        = {Red team and blue team (Mastodon thread, posts 1/3--3/3)},
+  url          = {https://mathstodon.xyz/@tao/114915604830689046},
+  year         = {2025},
+  note         = {Posted 2025-07-25; fetched through the Mastodon API on 2026-10-11}
+}
+
+@misc{Tao2026Simpson,
+  author       = {Tao, Terence},
+  title        = {A variant of Simpson's paradox (Mastodon thread, posts 1/4--4/4)},
+  url          = {https://mathstodon.xyz/@tao/117169038028698262},
+  year         = {2026},
+  note         = {Posted 2026-08-27; fetched 2026-10-11. "A variant of Simpson's paradox" is Tao's own phrase in post 1/4. The toy model's numbers are, in Tao's words, artificial and exaggerated}
+}
+
+@misc{Tao2026NonRenewable,
+  author       = {Tao, Terence},
+  title        = {The irreversible costs of answering a question, IGP24 included (Mastodon thread, posts 1/3--3/3)},
+  url          = {https://mathstodon.xyz/@tao/117204929023813310},
+  year         = {2026},
+  note         = {Posted 2026-09-03 UTC (2026-09-02 in the summary page's dating); fetched 2026-10-11. Tao's wording there is that pre-AI-era open problems have become something resembling a non-renewable resource; the summary page labels the thread "On open problems as a non-renewable resource"}
+}
+
+@misc{Tao2026ETPCase,
+  author       = {Tao, Terence},
+  title        = {The Equational Theories Project as a case study (Mastodon thread, posts 1/3--3/3)},
+  url          = {https://mathstodon.xyz/@tao/117230983266837293},
+  year         = {2026},
+  note         = {Posted 2026-09-07; fetched 2026-10-11. The title is the summary page's label for this thread, not ours and not Tao's. Post 3/3 gives the estimates of 3 billion implications at order five and about 40 billion for pairs of order-four laws, checked in the paper only under one reading of what was counted}
+}
+
+@misc{Tao2026Ocean,
+  author       = {Tao, Terence},
+  title        = {The scarcity of promising problems among infinitely many (Mastodon thread, posts 1/4--4/4)},
+  url          = {https://mathstodon.xyz/@tao/117237320796901560},
+  year         = {2026},
+  note         = {Posted 2026-09-08; fetched 2026-10-11. The title is adapted from the summary page's label for this thread, "Drinking water beside an ocean: scarcity among infinitely many problems"; that label is the page's, not Tao's}
+}
+
+@misc{Tao2026BoundedGaps,
+  author       = {Tao, Terence},
+  title        = {A counterfactual history of bounded gaps between primes (Mastodon thread)},
+  year         = {2026},
+  note         = {Posted 2026-09-05 per the summary page. Not fetched; cited only through the summary page's paraphrase}
+}
+
+@misc{Tao2026Priority,
+  author       = {Tao, Terence},
+  title        = {Priority to the first exposition of a result (Mastodon posts)},
+  year         = {2026},
+  note         = {Posted 2026-08-06 per the summary page. Not fetched; cited only through the summary page's paraphrase}
+}
+
+@misc{Tao2026FollowUp,
+  author       = {Tao, Terence},
+  title        = {What a Math 1.0 breakthrough generates and autonomous results do not (Mastodon thread, posts 1/4--4/4; descriptive title ours)},
+  url          = {https://mathstodon.xyz/@tao/117395267721642920},
+  year         = {2026},
+  note         = {Posted 2026-10-06; fetched 2026-10-11}
+}
+
+@misc{Tao2026ICM,
+  author        = {Tao, Terence},
+  title         = {Mathematics in the age of AI},
+  year          = {2026},
+  eprint        = {2608.16753},
+  archivePrefix = {arXiv},
+  note          = {ICM 2026 public lecture, 24 July 2026. Compiled earlier as Proof Indigestion, Compiled; not re-read for this paper}
+}
+
+@misc{Bolan2025ETP,
+  author        = {Bolan, Matthew and Breitner, Joachim and Brox, Jose and Carlini, Nicholas and Carneiro, Mario and van Doorn, Floris and others},
+  title         = {The Equational Theories Project: Advancing Collaborative Mathematical Research at Scale},
+  year          = {2025},
+  eprint        = {2512.07087},
+  archivePrefix = {arXiv},
+  doi           = {10.48550/arXiv.2512.07087},
+  note          = {34 authors including Tao. Abstract read: 22 028 942 edges between 4694 laws}
+}
+
+@article{Hulpke2005,
+  author  = {Hulpke, Alexander},
+  title   = {Constructing transitive permutation groups},
+  journal = {Journal of Symbolic Computation},
+  volume  = {39},
+  number  = {1},
+  pages   = {1--30},
+  year    = {2005},
+  doi     = {10.1016/j.jsc.2004.08.002},
+  note    = {Bibliographic record checked through Crossref on 2026-10-11; the paper itself was not read. Cited as the classification behind the degree-24 count; the count 25000 is taken from OEIS A002106, not from this paper}
+}
+
+@misc{OEISA002106,
+  author       = {{OEIS Foundation Inc.}},
+  title        = {A002106: Number of transitive permutation groups of degree n},
+  howpublished = {The On-Line Encyclopedia of Integer Sequences},
+  url          = {https://oeis.org/A002106},
+  note         = {The entry's data give 25000 for n = 24, read on 2026-10-11 (the entry's data section, not the separately published b-file)}
+}
+
+@misc{SchmidtWingberg1998,
+  author        = {Schmidt, Alexander and Wingberg, Kay},
+  title         = {Safarevic's theorem on solvable groups as Galois groups},
+  year          = {1998},
+  eprint        = {math/9809211},
+  archivePrefix = {arXiv},
+  note          = {Cited as background for Shafarevich's theorem (every finite solvable group is a Galois group over the rationals; 1954, with a gap at the prime 2 repaired in 1989). arXiv record checked on 2026-10-11 per Validation/Math2Test.lean; the paper itself was not read. Nothing in the paper depends on it beyond the stated caveat for the solvable IGP24 candidates}
+}
+
+@misc{NSWCohomology,
+  author       = {Neukirch, J{\"u}rgen and Schmidt, Alexander and Wingberg, Kay},
+  title        = {Cohomology of Number Fields},
+  howpublished = {Grundlehren der mathematischen Wissenschaften 323, Springer},
+  note         = {Chapter IX, cited as the textbook proof of Shafarevich's theorem on solvable groups as Galois groups over the rationals. Not read; the edition and the chapter attribution were not checked against the text. Background only}
+}
+
+@misc{PhysProofETPLawCount,
+  author       = {Mischa and Claude},
+  title        = {etp-law-count.py: counting equational laws on magmas by order},
+  howpublished = {PhysProof repository, Papers/math-2-0/etp-law-count.py},
+  year         = {2026},
+  note         = {Exact Python enumeration, up to renaming variables and swapping sides, trivial laws excluded except x = x. Output for orders 0 to 5: 2, 5, 39, 364, 4284, 57882; orders 0 to 4 sum to the ETP's 4694. Not kernel-checked}
+}
+
+@misc{Abouzaid2026FirstProof,
+  author        = {Abouzaid and Srivastava and Ward and Williams},
+  title         = {First Proof Second Batch},
+  year          = {2026},
+  eprint        = {2606.18119},
+  archivePrefix = {arXiv},
+  note          = {Cited through its records in PhysProof/Validation/ProofEconomyTest.lean; not re-read}
+}
+
+@misc{KlowdenTao2026,
+  author        = {Klowden and Tao, Terence},
+  title         = {Mathematical Methods and Human Thought in the Age of AI},
+  year          = {2026},
+  eprint        = {2603.26524},
+  archivePrefix = {arXiv},
+  note          = {Cited only through the summary page; not read}
+}
+
+@book{Hume1739,
+  author    = {Hume, David},
+  title     = {A Treatise of Human Nature},
+  year      = {1739--1740},
+  note      = {Book III, Part I, Section I (Book III appeared in 1740): the is/ought gap, cited in section 12. Not re-read for this paper; cited as the classical source of the distinction}
+}
+
+@misc{PhysProofProofIndigestion,
+  author = {Mischa and Claude},
+  title  = {Proof Indigestion, Compiled},
+  year   = {2026},
+  url    = {https://physproof.thisness.us/proof-indigestion}
+}
+
+@misc{PhysProofExtractable,
+  author = {Mischa and Claude},
+  title  = {The Extractable Fraction, Compiled},
+  year   = {2026},
+  url    = {https://physproof.thisness.us/extractable-fraction}
+}
+
+@misc{PhysProofInVerse,
+  author = {Mischa and Claude},
+  title  = {The In-Verse Elephant, Compiled},
+  year   = {2026},
+  url    = {https://physproof.thisness.us/in-verse}
+}
