@@ -1,0 +1,47 @@
+{
+  "id": "positive-semidefinite",
+  "entry": {
+    "id": "positive-semidefinite",
+    "title": "positive semidefinite",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A Hermitian matrix, or a self-adjoint operator on its domain, is <strong>positive semidefinite</strong> when $\\langle x,Tx\\rangle\\ge0$ for every permitted vector $x$. For a finite complex matrix this is equivalently nonnegativity of the Hermitian quadratic form $x^*Tx$.</p>\n<p class=\"entry-scope\">The condition allows a nontrivial kernel. It constrains the quadratic form, not the direction of Tx, and it does not by itself provide a strictly positive uniform lower bound.</p>\n<!--P:positive-semidefinite--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A nonnegative quadratic form never gives a negative value when tested on a vector. The output vector itself can still point in a different direction from the input.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/PosDef.lean\" target=\"_blank\" rel=\"noopener\">PosDef.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/PosDef.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "positive semidefinite",
+      "positive-semidefinite",
+      "positive semidefiniteness"
+    ],
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/PosDef.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/Matrix/PosDef.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "74c8ae228e460c007d34cfd2e3fc37403d9edf0d9fc3b3a30ec5cba721701685",
+        "lines_or_sections": "53–76",
+        "supports": "PosSemidef requires Hermitian symmetry and nonnegative quadratic form; nonnegative diagonal examples."
+      }
+    ],
+    "findings": [
+      "Replaced general project-context citation with the defining primary matrix source and distinguished semidefinite, definite, and uniformly positive."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

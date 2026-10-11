@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-11",
+  "revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+  "findings": [
+    {
+      "path": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+      "line": 307,
+      "sha256": "509cc1f1c42ffaa55062d87a9e4a935ba4a788e849bff30f72999647b64213db",
+      "claim": "The Laplacian on C\u2080\u221e(\u211d) has many self-adjoint extensions corresponding to boundary conditions.",
+      "problem": "The standard whole-line Laplacian on compactly supported smooth functions is essentially self-adjoint. The non-self-adjoint minimal operator has a unique self-adjoint extension, not many.",
+      "proposed_correction": "Keep symmetry versus self-adjointness distinction, but use the momentum operator on a bounded interval with compactly supported smooth initial domain for extension multiplicity, or say the whole-line Laplacian is not itself self-adjoint on that small domain but has a unique self-adjoint closure.",
+      "evidence": "Gerald Teschl, Mathematical Methods in Quantum Mechanics, second edition, \u00a72.2 interval differential-operator example and chapter 7 free Schr\u00f6dinger operator; local predicate IsSymmetric unaffected.",
+      "status": "Read-only finding for integrator; no Lean modification."
+    }
+  ]
+}

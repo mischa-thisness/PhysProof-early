@@ -1,0 +1,46 @@
+{
+  "id": "operator-spectrum",
+  "entry": {
+    "id": "operator-spectrum",
+    "title": "spectrum / resolvent set",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">For a densely defined operator $T$ on a complex Hilbert space, the <strong>resolvent set</strong> consists of $z$ for which $T-zI:D(T)\\to H$ is bijective and its inverse, viewed as a map into $H$, is bounded. The <strong>spectrum</strong> is the complement of the resolvent set.</p>\n<p class=\"entry-scope\">The point spectrum consists of eigenvalues; the full spectrum can also contain values with no eigenvector. For a closed operator, bijectivity already implies boundedness of that inverse by the closed graph theorem. A real spectrum alone does not imply a mass gap.</p>\n<!--P:operator-spectrum--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The spectrum records where solving the shifted equation fails to yield a bounded inverse. Failure is broader than finding a nonzero vector killed by the shift.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Analysis/UnboundedOperator/Spectrum.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "operator spectrum",
+      "resolvent set"
+    ],
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/Spectrum.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a6da6c2886cceab29c632eebd3db4f77509986a0baace69fa1a68d78d54b1f3a",
+        "lines_or_sections": "171–258",
+        "supports": "shiftByScalar, resolventSet, spectrum, point/continuous/residual spectra and closed_bijective_boundedInverse."
+      }
+    ],
+    "findings": [
+      "Kept inverse boundedness explicit and separated eigenvalues, general spectrum, and mass-gap hypotheses."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

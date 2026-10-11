@@ -1,0 +1,46 @@
+{
+  "id": "hilbert-schmidt-operator",
+  "entry": {
+    "id": "hilbert-schmidt-operator",
+    "title": "Hilbert-Schmidt operator",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A bounded operator $T$ on a Hilbert space is <strong>Hilbert–Schmidt</strong> if, for an orthonormal Hilbert basis $(e_i)$, the family $\\|Te_i\\|^2$ is summable. Its Hilbert–Schmidt norm is the square root of that sum; the condition and sum are independent of the chosen orthonormal basis.</p>\n<p class=\"entry-scope\">Every Hilbert–Schmidt operator is compact, but compactness alone does not imply this summability. The project’s IsHilbertSchmidt uses a general HilbertBasis and Summable; the separate helper named hilbertSchmidtNormSq is currently restricted to finite bases.</p>\n<!--P:hilbert-schmidt-operator--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The squared strengths of all basis-direction outputs must have a finite total. Checking each output separately is weaker, and the norm is the square root of the total.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Analysis/HilbertSchmidt.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/HilbertSchmidt.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Hilbert-Schmidt operator",
+      "Hilbert-Schmidt operators"
+    ],
+    "source_references": [
+      "PhysProof/Analysis/HilbertSchmidt.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/HilbertSchmidt.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "0fd450fc5228e4eadc5feca52260f71243bb5f30739dab03f6125b22e6e47c57",
+        "lines_or_sections": "174–191, 207–229, 283–305",
+        "supports": "Actual infinite-index summability predicate, finite-basis norm helper and compactness theorem. General basis independence is the standard mathematical definition described in the source; the helper theorem inspected has finite-basis scope."
+      }
+    ],
+    "findings": [
+      "Exposed the finite scope of the named norm helper rather than attributing the general norm theorem to it. Preserved summability rather than relying on totalized tsum alone."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}
