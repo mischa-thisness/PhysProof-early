@@ -1,0 +1,57 @@
+{
+  "id": "a4-empirical-coupling",
+  "entry": {
+    "id": "a4-empirical-coupling",
+    "title": "A4 empirical coupling / anchoring",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Core A4 requires every listed benchmark entry to satisfy $|\\mathrm{predicted}-\\mathrm{measured}|\\le\\varepsilon\\,\\mathrm{errorBound}$. The interval version requires each encoded measurement interval to lie inside its corresponding theory window.</p>\n<p class=\"entry-scope\">The core entry permits arbitrary real inputs, and errorBound has no nonnegativity field there. Benchmark nonemptiness prevents an empty list but does not establish independence or provenance. The interval record names its measurement source; broad supplied windows, precise derived predictions and physical measurements remain different evidence claims.</p>\n<!--P:a4-empirical-coupling--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A test suite compares proposed outputs with a declared reference. Passing says exactly what those comparisons say; it does not certify how the reference was obtained.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/Awareness/Core.lean</code>, <code>PhysProof/Foundations/Awareness/Empirical.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Awareness/Core.lean",
+      "sources": [
+        "PhysProof/Foundations/Awareness/Empirical.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "empirical coupling",
+      "empirical anchoring",
+      "A4 empirical coupling"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/Awareness/Core.lean",
+      "PhysProof/Foundations/Awareness/Empirical.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Awareness/Core.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e28e86fa7d2e55be61b336c7f2ab4dcc6eff223354b5280ece90904bf6be06fa",
+        "lines_or_sections": "135–149;213–234",
+        "supports": "Core benchmark data and absolute-deviation predicate."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Awareness/Empirical.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "210d37b72cdc9d123d7a80182eaa1edbd1296c2d6299de334642284f72a2a964",
+        "lines_or_sections": "116–170",
+        "supports": "Rydberg supplied sanity window and interval-containment A4."
+      }
+    ],
+    "findings": [
+      "Made missing core error-bound sign condition and fixed-input provenance limitations explicit."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

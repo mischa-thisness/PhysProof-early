@@ -1,0 +1,57 @@
+{
+  "id": "myrheim-meyer-dimension",
+  "entry": {
+    "id": "myrheim-meyer-dimension",
+    "title": "Myrheim-Meyer dimension",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Myrheim–Meyer estimator infers dimension from the fraction of distinct comparable pairs in a causal set sampled from a suitable Minkowski interval. If R is the number of related pairs among N points, the ordering fraction is 2R/[N(N−1)].</p>\n<p class=\"entry-scope\">The expected-pair ratio E[R]/E[N]² uses a different normalization: Γ(d+1)Γ(d/2)/[4Γ(3d/2)], half the large-N ordering fraction. It is 1/4 in two dimensions, versus ordering fraction 1/2. PhysProof’s two named dimension results are opaque placeholder axioms, with no implemented estimator or convergence statement in their types. Fluctuations and manifold assumptions remain essential.</p>\n<!--P:myrheim-meyer-dimension--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A narrow queue has more comparable pairs than a broad crowd. That comparison is only a guide; dimension inference needs a specified statistical model and consistent counting convention.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/Pregeometry/Sprinkling.lean</code>, <a href=\"https://arxiv.org/html/1903.11544\" target=\"_blank\" rel=\"noopener\">1903.11544</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "sources": [
+        "https://arxiv.org/html/1903.11544"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Myrheim-Meyer dimension",
+      "Myrheim-Meyer estimator"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "https://arxiv.org/html/1903.11544"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "f8133d5d128d5bf4055a0ca12bc8ad906aebecdc8e895376be56d70f9d352425",
+        "lines_or_sections": "117–129; 178–197; 227–267; 271–317",
+        "supports": "Finite injection and density label; induced causal order; opaque expected-count and dimension propositions."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/1903.11544",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Sections 3 and 4.1, equations 14–18",
+        "supports": "Poisson embedding and statistical continuum approximation; comparable-pair ordering fraction and its normalization."
+      }
+    ],
+    "findings": [
+      "Corrected normalization ambiguity, distinguished two-element chains from links, and avoided calling an opaque Prop the intended mathematical type.",
+      "Source review delegated to coordinator; local source hashes independently matched, proposed full entry inspected by batch owner. BD and CSG independently cross-checked against local declarations and original papers by both reviewers."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "su2-irrep",
+  "entry": {
+    "id": "su2-irrep",
+    "title": "SU(2) spin-j irreducible representation",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Finite-dimensional irreducible unitary representations of $SU(2)$ are labeled by $j=0,\\tfrac12,1,\\ldots$, have dimension $2j+1$, and angular-momentum Casimir $j(j+1)$ in units $\\hbar=1$. The tensor product of spins $j_1,j_2$ contains spins $|j_1-j_2|$ through $j_1+j_2$ in unit steps.</p>\n<p class=\"entry-scope\">PhysProof encodes twice-spin as a natural number and proves the dimension-sum identity for its admissible range. Its ClebschGordanEquivariantIso is an opaque type, with inhabitation supplied by an axiom: this does not yet state or construct the full equivariant isomorphism in concrete representation data.</p>\n<!--P:su2-irrep--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The label fixes the possible measurements of one spin component, not a finite set of all possible orientations of a classical top.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://www.math.ucdavis.edu/~bxn/introduction_to_qss-lecture4-su2.pdf\" target=\"_blank\" rel=\"noopener\">introduction_to_qss-lecture4-su2.pdf</a>, <code>PhysProof/Algebra/LieGroup/SU2Irreps.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://www.math.ucdavis.edu/~bxn/introduction_to_qss-lecture4-su2.pdf",
+      "sources": [
+        "PhysProof/Algebra/LieGroup/SU2Irreps.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "SU(2) representation",
+      "SU(2) irreducible representation",
+      "spin-j representation"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://www.math.ucdavis.edu/~bxn/introduction_to_qss-lecture4-su2.pdf",
+      "PhysProof/Algebra/LieGroup/SU2Irreps.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://www.math.ucdavis.edu/~bxn/introduction_to_qss-lecture4-su2.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "slides3–4,9–12",
+        "supports": "Projective rotations lift to SU(2); spin labels, magnetic eigenvalues, finite irreducibles and Clebsch–Gordan series."
+      },
+      {
+        "path_or_url": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "2652453a46421b5e0c9668eb6f7d5f3084d6f05712d61656d5f51669e6ddd0a3",
+        "lines_or_sections": "110–183;242–280;332–388",
+        "supports": "Twice-spin formulas, dimension identity and opaque axiom-supplied type."
+      }
+    ],
+    "findings": [
+      "Corrected classical-top tilts analogy and strengthened distinction between dimension equality and actual representation decomposition."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

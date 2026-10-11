@@ -1,0 +1,56 @@
+{
+  "id": "partition-function",
+  "entry": {
+    "id": "partition-function",
+    "title": "Partition function",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">In a canonical ensemble, $Z(\\beta)=\\sum_i e^{-\\beta E_i}$ normalizes the Gibbs weights, with $\\beta=1/(k_BT)$. When the sum and its derivatives are justified, $\\langle E\\rangle=-\\partial_\\beta\\log Z$ for temperature-independent energy levels.</p>\n<p class=\"entry-scope\">Continuous-state versions require a specified measure and finite normalization. PhysProof’s lattice partitionFunction integrates products of exponential kernels for a supplied measure and temporalAction. Its definition alone assumes neither integrability nor normalization, and a totalized Lean integral does not certify either.</p>\n<!--P:partition-function--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Z is a weighted tally of states. Thermodynamic derivatives are meaningful only after the weights, ensemble and convergence conditions have been specified.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://fb15.pages.uni-marburg.de/ag-von-domaros/teaching/fecomp/canonical-ensemble.html\" target=\"_blank\" rel=\"noopener\">canonical-ensemble.html</a>, <code>PhysProof/Physics/QFT/Constructive/TransferMatrix.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://fb15.pages.uni-marburg.de/ag-von-domaros/teaching/fecomp/canonical-ensemble.html",
+      "sources": [
+        "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "partition function",
+      "partition functions"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://fb15.pages.uni-marburg.de/ag-von-domaros/teaching/fecomp/canonical-ensemble.html",
+      "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://fb15.pages.uni-marburg.de/ag-von-domaros/teaching/fecomp/canonical-ensemble.html",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§7.1.3 and§7.2.1",
+        "supports": "Canonical normalization and thermodynamic derivative formulas."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "4355a5c2a047b894e2f862e47a4566d5af9868b089765e0c1c84cb3c571296cd",
+        "lines_or_sections": "899–940",
+        "supports": "Actual periodic-time integral with unrestricted supplied action and measure."
+      }
+    ],
+    "findings": [
+      "Removed every-quantity-without-conditions phrasing and automatic convergence assertion for arbitrary temporalAction."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

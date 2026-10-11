@@ -61,6 +61,56 @@
       "proposed_correction": "Document the missing test-function regularity, or extend the interface with the appropriate linearity and tempered-continuity requirements before using standard distributional reconstruction results.",
       "evidence": "Direct read of complete WightmanQFT fields461\u2013741, especially649\u2013657.",
       "status": "Read-only API-scope finding for integrator; no Lean changes."
+    },
+    {
+      "path": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 136,
+      "sha256": "173b55e0451762921a7193322c9e2f48e00331964fce8dee41152e5cbbcb4581",
+      "claim": "The named local interface implements the standard benincasa-dowker-action construction.",
+      "problem": "The present local function differs: orderIntervalCount counts k-element subsets inside each open interval, and benincasaDowkerAction sums them over x\u2264y. A two-element chain evaluates to 6 for this implemented polynomial, but that is not a verification of the standard BD action. The continuum-limit result is an opaque placeholder, with no limit equation in its type.",
+      "proposed_correction": "Keep the scoped current construction explicit; implement the standard mathematical definition and assumptions separately before claiming the published classification or continuum interpretation.",
+      "evidence": "https://arxiv.org/html/1001.2725; Equations 13\u201314 and definition of N_i immediately following",
+      "status": "Confirmed by independent coordinator and batch-owner source reads; no Lean edits."
+    },
+    {
+      "path": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "line": 274,
+      "sha256": "e22ecec8aaeab2491d619c0c1cb619eabaf42dc025e09159d89cdd11dbb1c2fb",
+      "claim": "The named local interface implements the standard classical-sequential-growth construction.",
+      "problem": "PhysProof\u2019s TransitionRule requires only nonnegative weights. Its BellCausality equates individual weights when restricted orders agree; GeneralCovariance requires relabeling invariance. These are not the full normalized, ratio-based and path-independent conditions of the published classification. RideoutSorkinClassificationHolds is an opaque placeholder discharged by an axiom.",
+      "proposed_correction": "Keep the scoped current construction explicit; implement the standard mathematical definition and assumptions separately before claiming the published classification or continuum interpretation.",
+      "evidence": "https://arxiv.org/html/gr-qc/9904062; Section 3: discrete general covariance, Bell causality, Markov sum rule",
+      "status": "Confirmed by independent coordinator and batch-owner source reads; no Lean edits."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 217,
+      "sha256": "0ccab3ea1a533c61dc6800d669a5d1d19183d8b72607fb12b062d9306fe3a38e",
+      "claim": "dg/d(log a)=\u2212\u03b2\u2080g\u00b3 with g(a) decreasing as a\u21920.",
+      "problem": "For a lattice spacing a inversely proportional to energy scale, dg/dlog(a) has the opposite sign to \u03bcdg/d\u03bc. The displayed one-loop function has positive derivative with respect to log(a).",
+      "proposed_correction": "State the negative beta function with respect to log energy scale, or change sign when using log spacing. RGFlow currently has no differential-relation field.",
+      "evidence": "PDG2025QCD\u00a79.1.1eq9.3 and local function atContinuumLimit201\u2013215.",
+      "status": "Read-only source-comment finding; no Lean changes."
+    },
+    {
+      "path": "PhysProof/Foundations/Awareness/Separation.lean",
+      "line": 152,
+      "sha256": "b69b9be03d601f1d990b0b50d5a8379939b7644ed99148b6a0b57b67302f5fde",
+      "claim": "A1\u2227A3 is semidecidable and finite A2/A4 checks are executable.",
+      "problem": "The code proves reassociation; A1 has an arbitrary universal physical-state quantifier and both functions/alphabet lack effectiveness conditions. A2/A4 Decidable instances are explicitly noncomputable real comparison.",
+      "proposed_correction": "Remove unqualified algorithmic claims or add a concrete effective model and prove the intended semidecision procedure.",
+      "evidence": "Core77\u2013105,173\u2013174,209\u2013210,233\u2013234;Separation162\u2013190.",
+      "status": "Read-only source-comment finding; no Lean changes."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 931,
+      "sha256": "4355a5c2a047b894e2f862e47a4566d5af9868b089765e0c1c84cb3c571296cd",
+      "claim": "All integrals converge absolutely for compact G and finite lattice since the kernel is bounded by1.",
+      "problem": "partitionFunction accepts an arbitrary measure, arbitrary temporalAction and arbitrary real \u03b2 without measurability, integrability, action-sign or finite-measure hypotheses. Compactness alone does not supply these assumptions.",
+      "proposed_correction": "Qualify the comment as conditional on the intended finite Haar measure, measurable bounded action and relevant parameter assumptions; totalized integral definition is not a convergence proof.",
+      "evidence": "Direct declaration910\u2013940; no additional hypotheses in the definition.",
+      "status": "Read-only source-comment finding; no Lean changes."
     }
   ]
 }

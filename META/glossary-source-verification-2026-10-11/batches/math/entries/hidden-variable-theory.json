@@ -1,0 +1,47 @@
+{
+  "id": "hidden-variable-theory",
+  "entry": {
+    "id": "hidden-variable-theory",
+    "title": "Local hidden-variable theory",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A local hidden-variable model represents correlations using shared variables and response laws that depend only on the local measurement setting. Bell constraints also require a setting-independent distribution of those shared variables.</p>\n<p class=\"entry-scope\">PhysProof’s LocalHiddenVariableModel uses one probability measure for all settings and measurable responses bounded by1. These are the assumptions behind its CHSH bound; they do not include every hidden-variable proposal. The mathematical contradiction with selected ideal quantum correlations is distinct from assessing experimental loopholes or uncertainty.</p>\n<!--P:hidden-variable-theory--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Two observers may carry correlated instructions prepared together. Under the model’s locality and independence assumptions, those instructions cannot reproduce every quantum correlation.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/Quantum/BellTheorem.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Quantum/BellTheorem.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "local hidden-variable theory",
+      "local hidden variables",
+      "measurement independence"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Quantum/BellTheorem.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/BellTheorem.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "3a01220ce112bfe7c12d3dc018f59f009511308add8a9daec5a40bc2d151ccb9",
+        "lines_or_sections": "125–159;195–198;270–300;397–417",
+        "supports": "Local responses, common setting-independent measure, CHSH and four-correlation impossibility."
+      }
+    ],
+    "findings": [
+      "Verified the exact model assumptions; retained measurement-independence scope and avoided refuting all hidden-variable theories."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}
