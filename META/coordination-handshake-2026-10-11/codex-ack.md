@@ -111,3 +111,7 @@ Every item below is accepted as planned work in its own future branch, worktree 
 ## Authored outcome
 
 Claude’s landing preserved the submitted coordination work, and independent regression/proof replay agrees with its scoped verification claims. The prior claims were explicitly released by their recorded owner. The next concrete deliverable is C1, while integrator review and landing remain Claude’s responsibility. Open issues listed in the handshake remain open until their separate submissions pass review.
+
+## Receipt packaging follow-up
+
+Independent review of the first acknowledgement commit found that test-results.json referenced 22 original stdout/stderr files that had not been included. All 22 have now been copied from the original verification output after checking every recorded SHA256; no test was rerun and no result changed. The original acknowledgement commit was `748b2f9c5c89c1d529175a0c6e2793b7c4d5193e`; normal hooks/signing, push, remote SHA readback and submit each succeeded (exit 0). This follow-up is resubmitted at its new exact HEAD.
