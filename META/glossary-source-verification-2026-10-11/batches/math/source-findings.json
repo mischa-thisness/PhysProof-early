@@ -11,6 +11,36 @@
       "proposed_correction": "Keep symmetry versus self-adjointness distinction, but use the momentum operator on a bounded interval with compactly supported smooth initial domain for extension multiplicity, or say the whole-line Laplacian is not itself self-adjoint on that small domain but has a unique self-adjoint closure.",
       "evidence": "Gerald Teschl, Mathematical Methods in Quantum Mechanics, second edition, \u00a72.2 interval differential-operator example and chapter 7 free Schr\u00f6dinger operator; local predicate IsSymmetric unaffected.",
       "status": "Read-only finding for integrator; no Lean modification."
+    },
+    {
+      "path": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
+      "line": 265,
+      "sha256": "5afaa58af2f1d265cf8b3a6d6f31c4c426a1ee2eb1806f56a483b1cc84368f32",
+      "claim": "PrincipalBundle supplies a locally trivial smooth principal bundle.",
+      "problem": "Core record does not supply local trivializations or smoothness; LocalSection at307 does not assert continuity. Uses left MulAction rather than right action.",
+      "proposed_correction": "Preserve current core API but describe it as topological fiber-torsor/division data; add local triviality and required regularity hypotheses when a theorem needs them.",
+      "evidence": "Direct inspection of fields/definition at the recorded revision and line. Corresponding glossary receipt cites independent mathematical definitions where needed.",
+      "status": "Read-only integration finding; glossary scope corrected, no Lean changes."
+    },
+    {
+      "path": "PhysProof/Geometry/Riemannian/HodgeStar.lean",
+      "line": 298,
+      "sha256": "cc9b5ca3d2b165f7f8e1a6f3be3e304dcb6b6059fb87e25411cfd79acf82db9a",
+      "claim": "The supplied volume argument specifies the orientation of hodgeStar.",
+      "problem": "_vol is ignored; construction uses stdOrthonormalBasis. Current square theorem is on exterior-basis elements.",
+      "proposed_correction": "Document chosen-basis orientation and restricted theorem scope; an orientation-sensitive API requires a separate mathematical implementation.",
+      "evidence": "Direct inspection of fields/definition at the recorded revision and line. Corresponding glossary receipt cites independent mathematical definitions where needed.",
+      "status": "Read-only integration finding; glossary scope corrected, no Lean changes."
+    },
+    {
+      "path": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 122,
+      "sha256": "c99f471617c444d1d6004a231a52507018aa5fdd086d85ea7e7932ebd6748f38",
+      "claim": "SimplicialMesh is a complete simplicial mesh.",
+      "problem": "Record has vertices, number of simplices and edge lengths but no incidence data; source comment acknowledges this.",
+      "proposed_correction": "Keep limitations visible whenever using this carrier as geometry; do not infer a simplicial complex or continuum convergence from the record alone.",
+      "evidence": "Direct inspection of fields/definition at the recorded revision and line. Corresponding glossary receipt cites independent mathematical definitions where needed.",
+      "status": "Read-only integration finding; glossary scope corrected, no Lean changes."
     }
   ]
 }

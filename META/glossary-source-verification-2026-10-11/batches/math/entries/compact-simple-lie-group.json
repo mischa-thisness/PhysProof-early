@@ -1,0 +1,56 @@
+{
+  "id": "compact-simple-lie-group",
+  "entry": {
+    "id": "compact-simple-lie-group",
+    "title": "Compact simple Lie group",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>compact simple Lie group</strong>, in the convention used here, is a compact connected Lie group whose Lie algebra is nonabelian and simple. A finite central subgroup is allowed; “simple” here does not mean simple as an abstract group.</p>\n<p class=\"entry-scope\">Groups with the same simple Lie algebra can differ by finite central quotients, so a Lie-algebra classification alone is not a list of unique global groups. PhysProof’s HasDynkinType currently does not refer to G in its defining body: its declared classification axiom asserts an abstract root-system existence condition, not a classification tied to the input group.</p>\n<!--P:compact-simple-lie-group--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The Lie algebra identifies a family of local symmetry rules, while central quotients change global identifications. The project’s current root-system label still needs a mathematical link back to the particular group.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec17.pdf\" target=\"_blank\" rel=\"noopener\">mit18_755_s24_lec17.pdf</a>, <code>PhysProof/Algebra/LieGroup/CompactSimple.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec17.pdf",
+      "sources": [
+        "PhysProof/Algebra/LieGroup/CompactSimple.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "compact simple Lie group",
+      "compact simple Lie groups"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec17.pdf",
+      "PhysProof/Algebra/LieGroup/CompactSimple.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec17.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§43.1, Corollary 43.5 and footnote 24, pp.231–232",
+        "supports": "Compact semisimple groups, finite central quotients, and simple Lie-group versus abstract-group convention."
+      },
+      {
+        "path_or_url": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "ea444a8387abcd06736d4a15e10c65118432739768ec57c137354a530d153e83",
+        "lines_or_sections": "245–281, 793–810, 849–864",
+        "supports": "Actual compact/connected/simple/no-small-subgroups class and group-independent HasDynkinType body with named axiom."
+      }
+    ],
+    "findings": [
+      "Corrected global-group versus Dynkin-type classification conflation and preserved the directly inspected degenerate-statement limitation. Removed unsupported claim that merely stating Yang–Mills requires proving the classification."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}
