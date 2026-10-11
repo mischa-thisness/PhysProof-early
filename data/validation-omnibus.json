@@ -1,16 +1,16 @@
 {
-  "generated": "2026-10-10T19:04:46.416171+00:00",
+  "generated": "2026-10-11T17:41:25.900607+00:00",
   "module": "PhysProof/Validation/Omnibus.lean",
   "registered_predictions": 249,
   "registered_refutations": 88,
   "registered_band_claims": 60,
   "skipped_predictions": [],
-  "experiments_total": 356,
+  "experiments_total": 359,
   "experiments_covered": 261,
-  "experiments_uncovered": 95,
-  "coverage_pct": 73.3,
+  "experiments_uncovered": 98,
+  "coverage_pct": 72.7,
   "uncovered_by_reason": {
-    "no TestablePrediction instance": 91,
+    "no TestablePrediction instance": 94,
     "refutation-only": 4
   },
   "uncovered": [
@@ -132,6 +132,21 @@
     {
       "lean_def": "langNetMatrixEffect",
       "source_file": "LanguageOfThoughtTest.lean",
+      "reason": "no TestablePrediction instance"
+    },
+    {
+      "lean_def": "etp_implication_edges",
+      "source_file": "Math2Test.lean",
+      "reason": "no TestablePrediction instance"
+    },
+    {
+      "lean_def": "etp_equational_laws",
+      "source_file": "Math2Test.lean",
+      "reason": "no TestablePrediction instance"
+    },
+    {
+      "lean_def": "igp24_transitive_groups_degree24",
+      "source_file": "Math2Test.lean",
       "reason": "no TestablePrediction instance"
     },
     {
