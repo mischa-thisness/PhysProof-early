@@ -1,0 +1,61 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+12:46PM INF 0 commits scanned.
+12:46PM INF scanned ~89017 bytes (89.02 KB) in 12.1ms
+12:46PM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 4 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  sorry-db-guard: WARN                                  ║
+  ╚══════════════════════════════════════════════════════════╝
+
+  Staged 7 .lean file(s), but `.sorry-db` is NOT staged, and a
+  fresh scan would change the catalogue (normalized sha256
+  be459fd1 → 641ce7e0).
+  Your working-tree .sorry-db was NOT modified by this check.
+
+  To refresh honestly (scan + classifier — NEVER the scan alone, which
+  strips the 26 permanent-by-design proof_kind tags):
+      bash scripts/sorry-scan.sh && python3 scripts/classify-proof-kind.py
+      git add .sorry-db && git commit --amend --no-edit
+
+  Or, if the drift is intended noise, proceed as-is — `make end` runs
+  the full scan+classify pipeline at close-out.
+
+  Bypass switches:
+      SKIP_SORRY_DB_GUARD=1 git commit ...   # skip this check
+      git commit --no-verify                  # skip all hooks
+      STRICT=1                                # escalates this WARN
+                                              # to a BLOCK in shell env
+
+✅ Pre-commit checks passed - proceeding with commit
+[codex/experimental-validation-2026-10-09 0702c1575] Prove the signed finite-mass hydrogen correction and measured remainder
+ 23 files changed, 1648 insertions(+), 13 deletions(-)
+ create mode 100644 META/hydrogen-recoil-936/UncachedRecoilAudit.lean
+ create mode 100644 META/hydrogen-recoil-936/binding-certificates.txt
+ create mode 100644 META/hydrogen-recoil-936/build.json
+ create mode 100644 META/hydrogen-recoil-936/enclosures.json
+ create mode 100644 META/hydrogen-recoil-936/final-proof-review.json
+ create mode 100644 META/hydrogen-recoil-936/generate-enclosures.py
+ create mode 100644 META/hydrogen-recoil-936/implementation-review.md
+ create mode 100644 META/hydrogen-recoil-936/independent-model-review.md
+ create mode 100644 META/hydrogen-recoil-936/lean-build.log
+ create mode 100644 META/hydrogen-recoil-936/plan.md
+ create mode 100644 META/hydrogen-recoil-936/readback.py
+ create mode 100644 META/hydrogen-recoil-936/research-recoil.md
+ create mode 100644 META/hydrogen-recoil-936/technical-journal.md
+ create mode 100644 META/hydrogen-recoil-936/uncached-closure.log
+ create mode 100644 PhysProof/Computable/HydrogenRecoilEnclosure.lean
+ create mode 100644 PhysProof/Physics/Quantum/CoulombFiniteMass.lean
+ create mode 100644 PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean

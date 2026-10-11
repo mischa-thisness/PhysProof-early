@@ -1,0 +1,423 @@
+{
+  "checked_at": "2026-10-10T04:18:31.219056+00:00",
+  "commit": "725406f9046234de30014c1762b2f0e960550289",
+  "publish": {
+    "nonce": "ab30397c9391498385bae7e88fd32119",
+    "git_hash_full": "725406f9046234de30014c1762b2f0e960550289",
+    "physproof_tree": "88febc8551b9fe3e7fea289aa274538077e08af1",
+    "tree_dirty": false,
+    "seat": "legion-cachy",
+    "refresh_started_at": "2026-10-10T04:16:53.180130+00:00",
+    "refresh_finished_at": "2026-10-10T04:17:50.262666+00:00"
+  },
+  "counts": {
+    "rows": 356,
+    "registered": 261,
+    "reviewed": 16,
+    "source_audited": 9,
+    "predictions": 249,
+    "bands": 60,
+    "refutations": 87,
+    "domains": {
+      "information_theory": 47,
+      "other": 74,
+      "condensed_matter": 28,
+      "cosmology_gravity": 42,
+      "particle_physics": 88,
+      "quantum_info": 43,
+      "quantum_gravity": 34
+    }
+  },
+  "hub": {
+    "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+    "file": "PhysProof/Validation/Unified.lean",
+    "line": 110
+  },
+  "module_graph_stats": {
+    "node_count": 679,
+    "edge_count": 1536,
+    "external_count": 419,
+    "total_bytes": 20333670,
+    "avg_bytes_per_module": 29946.5,
+    "root_count": 118,
+    "leaf_count": 60,
+    "max_fan_in": 230,
+    "max_fan_out": 88,
+    "subareas": {
+      "Algebra": 6,
+      "Analysis": 126,
+      "Axioms": 2,
+      "Bridge": 1,
+      "CategoryTheory": 1,
+      "Combinatorics": 10,
+      "Computable": 2,
+      "Foundations": 213,
+      "Geometry": 53,
+      "Interactive": 1,
+      "root": 1,
+      "Mathlib": 7,
+      "Physics": 123,
+      "Targets": 18,
+      "Topology": 2,
+      "Util": 5,
+      "Validation": 100,
+      "Wheeler": 8
+    },
+    "top_external_imports": [
+      [
+        "Mathlib.Util.AssertNoSorry",
+        298
+      ],
+      [
+        "Mathlib",
+        50
+      ],
+      [
+        "Mathlib.Tactic",
+        50
+      ],
+      [
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        23
+      ],
+      [
+        "Mathlib.Analysis.CStarAlgebra.Classes",
+        22
+      ],
+      [
+        "Mathlib.Analysis.VonNeumannAlgebra.Basic",
+        21
+      ],
+      [
+        "Mathlib.Data.Real.StarOrdered",
+        15
+      ],
+      [
+        "Mathlib.Analysis.CStarAlgebra.Module.Constructions",
+        15
+      ],
+      [
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        14
+      ],
+      [
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+        11
+      ],
+      [
+        "Mathlib.Analysis.InnerProductSpace.StarOrder",
+        11
+      ],
+      [
+        "Mathlib.Analysis.SpecialFunctions.Exp",
+        11
+      ],
+      [
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        11
+      ],
+      [
+        "Mathlib.Algebra.Order.Ring.Star",
+        10
+      ],
+      [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        10
+      ],
+      [
+        "Mathlib.Analysis.Convolution",
+        9
+      ],
+      [
+        "Mathlib.MeasureTheory.Function.L2Space",
+        9
+      ],
+      [
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        9
+      ],
+      [
+        "Mathlib.Data.Real.Sqrt",
+        8
+      ],
+      [
+        "Mathlib.Analysis.SpecialFunctions.Log.Base",
+        8
+      ],
+      [
+        "Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap",
+        8
+      ],
+      [
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+        8
+      ],
+      [
+        "Mathlib.Analysis.Real.Pi.Bounds",
+        8
+      ],
+      [
+        "Mathlib.Topology.Algebra.Module.Basic",
+        7
+      ],
+      [
+        "Mathlib.Data.Real.Basic",
+        7
+      ],
+      [
+        "Mathlib.Computability.TuringMachine.Computable",
+        7
+      ],
+      [
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        7
+      ],
+      [
+        "Mathlib.Analysis.Calculus.LineDeriv.Basic",
+        6
+      ],
+      [
+        "Mathlib.Analysis.Matrix.Spectrum",
+        6
+      ],
+      [
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+        6
+      ],
+      [
+        "Mathlib.Tactic.Linarith",
+        6
+      ],
+      [
+        "Mathlib.Logic.Function.Basic",
+        6
+      ],
+      [
+        "Mathlib.LinearAlgebra.Matrix.Hermitian",
+        6
+      ],
+      [
+        "Mathlib.Algebra.Ring.IsFormallyReal",
+        5
+      ],
+      [
+        "Mathlib.MeasureTheory.Measure.MeasureSpace",
+        5
+      ],
+      [
+        "Mathlib.Analysis.Calculus.Deriv.Mul",
+        5
+      ],
+      [
+        "Mathlib.LinearAlgebra.Matrix.Kronecker",
+        5
+      ],
+      [
+        "Mathlib.Tactic.NormNum",
+        5
+      ],
+      [
+        "Mathlib.Computability.Halting",
+        5
+      ],
+      [
+        "Mathlib.Data.List.Basic",
+        5
+      ]
+    ],
+    "top_fan_in": [
+      [
+        "PhysProof.Util.AssertPureKernel",
+        230
+      ],
+      [
+        "PhysProof.Validation.TestablePrediction",
+        85
+      ],
+      [
+        "PhysProof.Linter",
+        56
+      ],
+      [
+        "PhysProof.Validation.Falsifiability",
+        33
+      ],
+      [
+        "PhysProof.Foundations.Awareness.Core",
+        23
+      ],
+      [
+        "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+        18
+      ],
+      [
+        "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+        13
+      ],
+      [
+        "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+        11
+      ],
+      [
+        "PhysProof.Foundations.Awareness.PhysProof",
+        10
+      ],
+      [
+        "PhysProof.Util.AssertNotAxiom",
+        9
+      ],
+      [
+        "PhysProof.Analysis.UnboundedOperator.Spectrum",
+        9
+      ],
+      [
+        "PhysProof.Validation.ParticleZooTest",
+        9
+      ],
+      [
+        "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+        9
+      ],
+      [
+        "PhysProof.Geometry.FiberBundle.Connection",
+        8
+      ],
+      [
+        "PhysProof.Algebra.LieGroup.CompactSimple",
+        8
+      ],
+      [
+        "PhysProof.Foundations.ItFromBit.GapDetector",
+        8
+      ],
+      [
+        "PhysProof.Foundations.ItFromBit.ItFromBit",
+        8
+      ],
+      [
+        "PhysProof.Validation.FundamentalConstantsTest",
+        8
+      ],
+      [
+        "PhysProof.Analysis.UnboundedOperator.Adjoint",
+        7
+      ],
+      [
+        "PhysProof.Foundations.InformationTheory.ShannonEntropy",
+        7
+      ]
+    ],
+    "top_fan_out": [
+      [
+        "PhysProof.Validation.Omnibus",
+        88
+      ],
+      [
+        "PhysProof.Targets.PregeometryTarget",
+        18
+      ],
+      [
+        "PhysProof.Targets.GrandUnification",
+        12
+      ],
+      [
+        "PhysProof.Interactive.Explore",
+        10
+      ],
+      [
+        "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+        10
+      ],
+      [
+        "PhysProof.Foundations.Metatheory.SchmidhuberCompiled",
+        9
+      ],
+      [
+        "PhysProof.Foundations.Metatheory.TegmarkIPAM",
+        9
+      ],
+      [
+        "PhysProof.Targets.ConstructiveProofChain",
+        9
+      ],
+      [
+        "PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit",
+        8
+      ],
+      [
+        "PhysProof.Foundations.Awareness.Rich",
+        8
+      ],
+      [
+        "PhysProof.Targets.DigitalPhysicsBootstrap",
+        8
+      ],
+      [
+        "PhysProof.Targets.MassGapFromLattice",
+        8
+      ],
+      [
+        "PhysProof.Targets.YangMillsMassGap",
+        8
+      ],
+      [
+        "PhysProof.Wheeler.Catalogue",
+        8
+      ],
+      [
+        "PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit",
+        7
+      ],
+      [
+        "PhysProof.Combinatorics.PlaneColoring.Seven",
+        7
+      ],
+      [
+        "PhysProof.Foundations.Metatheory.CommonModelCompiled",
+        7
+      ],
+      [
+        "PhysProof.Foundations.Metatheory.CompressionIntelligence",
+        7
+      ],
+      [
+        "PhysProof.Foundations.Metatheory.PvsNPCompiled",
+        7
+      ],
+      [
+        "PhysProof.Physics.QFT.Constructive.WickRotation",
+        7
+      ]
+    ]
+  },
+  "atlas_hash": "edaad46085b8",
+  "atlas_counts": {
+    "clusters": 87,
+    "decls": 16878,
+    "edges": 55543,
+    "maxDepth": 55,
+    "moduleEdges": 2156,
+    "modules": 679,
+    "nodes": 17093,
+    "plates": 23,
+    "regions": 13,
+    "starEdges": 96915,
+    "stars": 192
+  },
+  "new_curated_chain": [
+    "coulomb_dirac_quantization",
+    "coulomb_dirac_polynomial_witness",
+    "hydrogen_dirac_enclosure",
+    "hydrogen_2026_test",
+    "unified_validation"
+  ],
+  "progress_gain_status": "verified",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean": "3b9b49a3da4e52ae82572cd24baf7a27560114bd94f20952073337644c2f8654",
+    "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean": "16bffde6a538542b1103da0b296190c722ea672be963da95328f9f87e532d837",
+    "PhysProof/Computable/HydrogenDiracEnclosure.lean": "2010dd4c195bd984bd67ea1211872c82109120fe910f966671badb40b21f61c4",
+    "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean": "04d1b3cc32ff8c52fb4689447184715403ea35355afb254b667986dfb31264d7",
+    "PhysProof/Validation/Unified.lean": "30738578fe997a4fbc2e9f7fd11fcd8980ee3f1708cf2290a638aaa4982b2a05"
+  },
+  "scope": "Live bytes and graph/catalogue agreement; not an independent physics experiment or proof replay."
+}

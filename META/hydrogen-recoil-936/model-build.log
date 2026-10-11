@@ -1,0 +1,98 @@
+⚠ [1569/1570] Replayed PhysProof.Physics.Quantum.CoulombDiracQuantization
+info: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:64:0: PhysProof.CoulombDirac.RadialPolynomialSystem (a E gamma kappa lambda : ℝ) (p q : ℝ[X]) : Prop
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:83:52: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  simp only [coeff_add, coeff_sub, coeff_C_mul, mul_assoc, coeff_X_mul,
+  ̵  ̵ ̵ ̵coeff_derivative, hpz, hqz,
+  ̲  ̲ ̲ ̲mul_zero, add_zero, z̵e̵r̵o̵_̵a̵d̵d̵,̵ ̵coeff_zero] at ft gt
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:202:74: This simp argument is unused:
+  map_sub
+
+Hint: Omit it from the simp argument list.
+  simp only [derivative_C, derivative_one, mul_zero, zero_add, map_add, map_s̵u̵b̵,̵ ̵m̵a̵p̵_̵neg, map_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:204:29: This simp argument is unused:
+  derivative_one
+
+Hint: Omit it from the simp argument list.
+  simp only [derivative_C, d̵e̵r̵i̵v̵a̵t̵i̵v̵e̵_̵o̵n̵e̵,̵ ̵mul_zero, zero_add, map_add, map_sub, map_neg, map_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:204:45: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [derivative_C, derivative_one, m̵u̵l̵_̵zero,̵ ̵z̵e̵r̵o̵_add, map_add, map_sub, map_neg, map_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:204:55: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  simp only [derivative_C, derivative_one, mul_zero, z̵e̵r̵o̵_̵a̵d̵d̵,̵ ̵map_add, map_sub, map_neg, map_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:215:0: PhysProof.CoulombDirac.polynomial_quantization {a E gamma kappa lambda : ℝ} {p q : ℝ[X]} {N : ℕ}
+  (hs : RadialPolynomialSystem a E gamma kappa lambda p q) (hp : p.natDegree ≤ N) (hq : q.natDegree ≤ N)
+  (hlead : p.coeff N ≠ 0) : E ^ 2 + lambda ^ 2 = 1 ∧ a * E = lambda * (↑N + gamma)
+info: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:216:0: PhysProof.CoulombDirac.energy_from_quantization {a E lambda d : ℝ} (hE : 0 ≤ E) (hd : 0 < d)
+  (hshell : E ^ 2 + lambda ^ 2 = 1) (hq : a * E = lambda * d) : E = d / √(d ^ 2 + a ^ 2)
+✖ [1570/1570] Building PhysProof.Physics.Quantum.CoulombFiniteMass (2.2s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/PhysProof/Physics/Quantum/CoulombFiniteMass.lean -o /home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/build/lib/lean/PhysProof/Physics/Quantum/CoulombFiniteMass.olean -i /home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/build/lib/lean/PhysProof/Physics/Quantum/CoulombFiniteMass.ilean -c /home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/build/ir/PhysProof/Physics/Quantum/CoulombFiniteMass.c --setup /home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/build/ir/PhysProof/Physics/Quantum/CoulombFiniteMass.setup.json --json
+error: PhysProof/Physics/Quantum/CoulombFiniteMass.lean:33:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
+error: PhysProof/Physics/Quantum/CoulombFiniteMass.lean:36:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'reducedMass', which is 'noncomputable'
+error: PhysProof/Physics/Quantum/CoulombFiniteMass.lean:41:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
+error: PhysProof/Physics/Quantum/CoulombFiniteMass.lean:45:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'quadraticEnergy', which is 'noncomputable'
+error: PhysProof/Physics/Quantum/CoulombFiniteMass.lean:49:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
+warning: PhysProof/Physics/Quantum/CoulombFiniteMass.lean:63:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: PhysProof/Physics/Quantum/CoulombFiniteMass.lean:114:6: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: PhysProof/Physics/Quantum/CoulombFiniteMass.lean:110:72: unsolved goals
+b1 b2 p q y : ℝ
+ht : b1 - b2 ≠ 0
+hd : b1 + y * b1 ^ 2 - (b2 + y * b2 ^ 2) ≠ 0
+hd' : -b2 - b2 ^ 2 * y + y * b1 ^ 2 + b1 ≠ 0
+⊢ -(b2 * 81) + b2 * y * p ^ 2 * (-b2 - b2 ^ 2 * y + y * b1 ^ 2 + b1)⁻¹ * 27 +
+                              b2 * y * q ^ 2 * (-b2 - b2 ^ 2 * y + y * b1 ^ 2 + b1)⁻¹ * 54 +
+                            b2 * p * (-b2 - b2 ^ 2 * y + y * b1 ^ 2 + b1)⁻¹ * 27 +
+                          b2 * q * (-b2 - b2 ^ 2 * y + y * b1 ^ 2 + b1)⁻¹ * 54 +
+                        b2 * b1 * (-b2 - b2 ^ 2 * y + y * b1 ^ 2 + b1)⁻¹ * 81 +
+                      b2 ^ 2 * y * b1 * (-b2 - b2 ^ 2 * y + y * b1 ^ 2 + b1)⁻¹ * 81 -
+                    b2 ^ 2 * (-b2 - b2 ^ 2 * y + y * b1 ^ 2 + b1)⁻¹ * 81 -
+                  b2 ^ 3 * y * (-b2 - b2 ^ 2 * y + y * b1 ^ 2 + b1)⁻¹ * 81 -
+                y * p ^ 2 * b1 * (-b2 - b2 ^ 2 * y + y * b1 ^ 2 + b1)⁻¹ * 27 -
+              y * q ^ 2 * b1 * (-b2 - b2 ^ 2 * y + y * b1 ^ 2 + b1)⁻¹ * 54 +
+            p * 27 -
+          p * b1 * (-b2 - b2 ^ 2 * y + y * b1 ^ 2 + b1)⁻¹ * 27 +
+        q * 54 -
+      q * b1 * (-b2 - b2 ^ 2 * y + y * b1 ^ 2 + b1)⁻¹ * 54 =
+    b2 * y * p ^ 2 * (-b2 - b2 ^ 2 * y + y * b1 ^ 2 + b1)⁻¹ * 27 +
+                      b2 * y * q ^ 2 * (-b2 - b2 ^ 2 * y + y * b1 ^ 2 + b1)⁻¹ * 54 -
+                    b2 * y * b1 ^ 2 * (-b2 - b2 ^ 2 * y + y * b1 ^ 2 + b1)⁻¹ * 81 -
+                  b2 ^ 2 * y * p * (-b2 - b2 ^ 2 * y + y * b1 ^ 2 + b1)⁻¹ * 27 -
+                b2 ^ 2 * y * q * (-b2 - b2 ^ 2 * y + y * b1 ^ 2 + b1)⁻¹ * 54 +
+              b2 ^ 2 * y * b1 * (-b2 - b2 ^ 2 * y + y * b1 ^ 2 + b1)⁻¹ * 81 +
+            y * p * b1 ^ 2 * (-b2 - b2 ^ 2 * y + y * b1 ^ 2 + b1)⁻¹ * 27 -
+          y * p ^ 2 * b1 * (-b2 - b2 ^ 2 * y + y * b1 ^ 2 + b1)⁻¹ * 27 +
+        y * q * b1 ^ 2 * (-b2 - b2 ^ 2 * y + y * b1 ^ 2 + b1)⁻¹ * 54 -
+      y * q ^ 2 * b1 * (-b2 - b2 ^ 2 * y + y * b1 ^ 2 + b1)⁻¹ * 54
+info: PhysProof/Physics/Quantum/CoulombFiniteMass.lean:116:0: PhysProof.CoulombFiniteMass.quadraticEnergy_eq_binding (a rho : ℝ) (N : ℕ) (k : ℝ) (ha : 0 < a) (hr : 0 < rho) :
+  quadraticEnergy rho (CoulombDirac.energy a N k) = 1 + rho - reducedMass rho * a ^ 2 * binding (a ^ 2) rho N k
+info: PhysProof/Physics/Quantum/CoulombFiniteMass.lean:117:0: PhysProof.CoulombFiniteMass.angular_centroid_cancels (x rho : ℝ) :
+  (angularShift x rho 6 1 1 + 2 * angularShift x rho 6 1 (-2)) / 3 = 0
+error: PhysProof/Physics/Quantum/CoulombFiniteMass.lean:121:0: assert_pure_kernel failed: 'PhysProof.CoulombFiniteMass.ratio_shift_identity' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.Quantum.CoulombFiniteMass
+error: build failed

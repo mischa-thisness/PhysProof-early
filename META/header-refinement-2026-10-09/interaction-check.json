@@ -1,0 +1,57 @@
+{
+  "stateSha256": "847a3c1a83d16328b6e920b6b02452a4426f5475f11919b68a949448418cd772",
+  "cpuSlowdown": 4,
+  "checks": [
+    "Offscreen cards are culled; positions and accessible list size remain complete",
+    "Static mode stops SMIL and spinner timers",
+    "All filters keep SVG identity and viewport; filtering still matches data",
+    "Filters defer all style writes on culled cards",
+    "Keyboard reveal applies the latest deferred filter before painting",
+    "Selection defers hidden opacity writes without losing selected state",
+    "Repeated selection makes no graph DOM writes",
+    "Colour-mode selection styles the card and preserves its corner chip",
+    "End reveals, scrolls to, and focuses the final node",
+    "Home returns to the first node without losing the graph",
+    "Home reveals the first card after a graph refresh at the bottom",
+    "Scroll reveals lower cards and culls the old viewport",
+    "Motion toggles preserve SVG and viewport",
+    "Reduced motion wins over the saved motion setting",
+    "Hidden/visible round trip keeps Motion off paused",
+    "Search focus preserves the SVG",
+    "A pointer selection renders its inspector only once",
+    "Phone list releases graph runtime and timers",
+    "Touch pinch changes the graph once per frame, leaving control icons alone",
+    "Pinch viewport survives filter and motion changes",
+    "All lenses rebuild their own runtime without missing cards",
+    "Leaving the graph disposes runtime, observers and spinner",
+    "No uncaught browser errors"
+  ],
+  "measurement": {
+    "nodes": 481,
+    "elements": 9906,
+    "renderMs": [
+      1261.5999999940395,
+      1110.9000000059605,
+      1086.5999999940395,
+      1087.5,
+      1058.8999999761581
+    ],
+    "selectionMs": [
+      50.10000002384186,
+      4.199999988079071,
+      3.800000011920929,
+      3.0999999940395355,
+      2.0999999940395355
+    ],
+    "selectionMutations": 19,
+    "filterMs": [
+      43.70000001788139,
+      32.099999994039536,
+      32.400000005960464,
+      30.599999994039536,
+      30.5
+    ],
+    "filterReplacedSvg": false
+  },
+  "errors": []
+}

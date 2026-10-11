@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "completed_at": "2026-10-10T19:32:33.540544+00:00",
+  "tested_head": "3854b6dcb632821309194901b9caaef7b1891c69",
+  "current_head": "3854b6dcb632821309194901b9caaef7b1891c69",
+  "catalog_entries": 615,
+  "local_routes_with_one_loader": 39,
+  "story_routes_with_scoped_kv_fixture": 8,
+  "paper_html_api_preserved_and_idempotent": true,
+  "checks": [
+    {
+      "name": "runtime-pages-release615",
+      "exit": 0,
+      "log": "runtime-pages-release615.log"
+    },
+    {
+      "name": "dashboard-smoke-release615",
+      "exit": 0,
+      "log": "dashboard-smoke-release615.log"
+    }
+  ],
+  "input_hash_receipt": "browser-validation-inputs-release615.json",
+  "tested_inputs_unchanged": true,
+  "changed_inputs": [],
+  "screenshots": "screenshots-release615/",
+  "smoke_soft_warning": "VIZ-D3-02 fallback content when D3 is blocked; all hard assertions passed",
+  "prior_generation_and_fixture_receipts": [
+    "glossary-generation-615.log",
+    "runtime-fixtures-615.log",
+    "code-only-vocabulary-615.json"
+  ],
+  "scope": "Local615 built Worker, scoped browser/API fixtures. The immutable611publication contract receipts remain applicable because those paper sources were not changed. No production deployment is implied."
+}

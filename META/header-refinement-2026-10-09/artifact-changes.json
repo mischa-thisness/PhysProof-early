@@ -1,0 +1,141 @@
+{
+  "before_sha256": "ad11e8e6fe688c6f5f8bf7db67d79b415593a8d5ac2e1c24f0b3ada837a8ef75",
+  "after_sha256": "1f27409653515b0b269a451e9c0a2b47665b3d2aa0152d7eee81ac74ac291934",
+  "changes": [
+    {
+      "file": "html/client-app.js",
+      "before": "  // s920 (C3): the dot sits in a .pp-live-dot holder so refreshLiveDot (30 s\n  // ticker, idle lite polls) can recompute it in place; isRecent above is the\n  // same rule as ppLiveRecent.\n  var liveDot = '<span class=\"pp-live-dot\">' + ppLiveDotHtml(isRecent) + '</span>';\n",
+      "after": "  // Keep the color cycle in phase across header refreshes.\n"
+    },
+    {
+      "file": "html/client-app.js",
+      "before": "    if (n.id === 'live') label = liveDot + label;\n",
+      "after": ""
+    },
+    {
+      "file": "html/client-app.js",
+      "before": "    var cls = 'nav-link' + (n.id && n.id === currentView ? ' active' : '') + (n.icon ? ' nav-link-icon' : '');",
+      "after": "    var cls = 'nav-link' + (n.id && n.id === currentView ? ' active' : '') + (n.icon ? ' nav-link-icon' : '') + (n.id === 'live' && isRecent ? ' is-live' : '');"
+    },
+    {
+      "file": "html/client-app.js",
+      "before": "    var style = n.icon ? ' style=\"gap:5px\"' : '';",
+      "after": "    var style = n.icon ? ' style=\"gap:5px\"' : n.id === 'live' ? ' style=\"animation-delay:-' + (Date.now() % 12000) + 'ms\"' : '';"
+    },
+    {
+      "file": "html/client-app.js",
+      "before": "    + '<div class=\"pp-subtitle\">Formalizing foundational physics in <a href=\"#\" onclick=\"openModal(&apos;wheeler-essay-modal&apos;,this);return false\" title=\"Wheeler&apos;s \\\\u0022It from Bit\\\\u0022 and computational type theory\" style=\"color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)\">computational</a> type theory <span class=\"strachey-wrap\" id=\"strachey-wrap\"><span class=\"strachey-dots\">&middot;&middot;&middot;</span><div class=\"strachey-tooltip\" id=\"strachey-tooltip\"><button class=\"tooltip-close\" id=\"strachey-tooltip-close\" aria-label=\"Close\">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class=\"strachey-attr\">&mdash; <a href=\"https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html\" target=\"_blank\" rel=\"noopener noreferrer\">Christopher Strachey</a></div></div></span> toward a tractable, constructive <button type=\"button\" class=\"itfrombit-trigger\" id=\"itfrombit-trigger\" aria-haspopup=\"dialog\" onclick=\"openSurfaceDialog(&apos;itfrombit-tooltip&apos;,this)\" style=\"cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--amber)\" title=\"The Living Proof: click to see how this project demonstrates It from Bit\">\\\\u201cit from bit\\\\u201d</span></div>'\n",
+      "after": ""
+    },
+    {
+      "file": "html/client-app.js",
+      "before": "    + '</nav>'\n    + '</div>'\n    + '<div id=\"stats-inline\"",
+      "after": "    + '</nav>'\n    + '<div class=\"pp-subtitle\">Formalizing foundational physics in <a href=\"#\" onclick=\"openModal(&apos;wheeler-essay-modal&apos;,this);return false\" title=\"Wheeler&apos;s \\\\u0022It from Bit\\\\u0022 and computational type theory\" style=\"color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)\">computational</a> type theory <span class=\"strachey-wrap\" id=\"strachey-wrap\"><span class=\"strachey-dots\">&middot;&middot;&middot;</span><div class=\"strachey-tooltip\" id=\"strachey-tooltip\"><button class=\"tooltip-close\" id=\"strachey-tooltip-close\" aria-label=\"Close\">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class=\"strachey-attr\">&mdash; <a href=\"https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html\" target=\"_blank\" rel=\"noopener noreferrer\">Christopher Strachey</a></div></div></span> toward a tractable, constructive <button type=\"button\" class=\"itfrombit-trigger\" id=\"itfrombit-trigger\" aria-haspopup=\"dialog\" onclick=\"openSurfaceDialog(&apos;itfrombit-tooltip&apos;,this)\" style=\"cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--amber)\" title=\"The Living Proof: click to see how this project demonstrates It from Bit\">\\\\u201cit from bit\\\\u201d</button></div>'\n    + '</div>'\n    + '<div id=\"stats-inline\""
+    },
+    {
+      "file": "html/client-app.js",
+      "before": "function initSpinner() {\n  var el = document.getElementById('claude-spinner');\n  if (!el) return;\n  var frames = ['\\u00b7', '\\u2722', '\\u2733', '\\u2217', '\\u273b', '\\u273d'];\n  var colors = ['var(--phase-1)', 'var(--phase-2)', 'var(--phase-3)', 'var(--phase-4)', 'var(--edge-critical)', 'var(--phase-5)'];\n  var i = 0;\n  if (window._claudeSpinnerTimer) clearInterval(window._claudeSpinnerTimer);\n  window._claudeSpinnerTimer = setInterval(function() {\n    i = (i + 1) % frames.length;\n    el.textContent = frames[i];\n    el.style.color = colors[i];\n  }, 140);\n}\n\n",
+      "after": ""
+    },
+    {
+      "file": "html/client-app.js",
+      "before": "  initSpinner();\n",
+      "after": ""
+    },
+    {
+      "file": "html/client-app.js",
+      "before": "function ppLiveDotHtml(on) {\n  return on\n    ? '<span id=\"claude-spinner\" style=\"font-size:13px;margin-right:2px;margin-left:-2px;vertical-align:middle\" class=\"claude-spinner\">\u00b7</span>'\n    : '<span style=\"color:var(--text-muted);font-size:10px;margin-right:2px;margin-left:-2px;vertical-align:middle\">&bull;</span>';\n}\nfunction refreshLiveDot() {\n  try {\n    if (!appData) return;\n    var on = ppLiveRecent();\n    if (on === isSessionLive) return;\n    isSessionLive = on;\n    var holder = document.querySelector('#header .pp-live-dot');\n    if (!holder) return;\n    holder.innerHTML = ppLiveDotHtml(on);\n    if (on) {\n      if (document.hidden) window._claudeSpinnerPaused = true; // resumed by the visibilitychange handler\n      else initSpinner();\n    } else {\n      if (window._claudeSpinnerTimer) { clearInterval(window._claudeSpinnerTimer); window._claudeSpinnerTimer = null; }\n      window._claudeSpinnerPaused = false;\n    }\n  } catch (_) {}\n}\n\n",
+      "after": "function refreshLiveActivity() {\n  try {\n    if (!appData) return;\n    var on = ppLiveRecent();\n    if (on === isSessionLive) return;\n    isSessionLive = on;\n    var link = document.querySelector('#header [data-nav=\"live\"]');\n    if (!link) return;\n    link.style.animationDelay = '-' + (Date.now() % 12000) + 'ms';\n    link.classList.toggle('is-live', on);\n  } catch (_) {}\n}\n\n"
+    },
+    {
+      "file": "html/client-app.js",
+      "before": "  refreshLiveDot();",
+      "after": "  refreshLiveActivity();"
+    },
+    {
+      "file": "html/client-app.js",
+      "before": "// Nav live dot: lit while the newer of the last data sync and the last\n// activity (any event POST, the stats daemon's telemetry included) is under\n// two minutes old. renderHeader draws it; refreshLiveDot (30 s ticker, lite\n// polls) recomputes it in place, so a quiet tab does not stay lit.",
+      "after": "// Live colors cycle while the newer of the last data sync and the last\n// activity (including telemetry) is under two minutes old. The 30 s ticker\n// and lite polls stop the animation when a tab becomes quiet."
+    },
+    {
+      "file": "html/client-app.js",
+      "before": "    if (window._claudeSpinnerTimer) { clearInterval(window._claudeSpinnerTimer); window._claudeSpinnerPaused = true; }\n",
+      "after": ""
+    },
+    {
+      "file": "html/client-app.js",
+      "before": "    if (window._claudeSpinnerPaused) { window._claudeSpinnerPaused = false; initSpinner(); }\n",
+      "after": ""
+    },
+    {
+      "file": "styles/base.js",
+      "before": ".claude-spinner { display: inline-block; width: 13px; text-align: center; font-weight: bold; line-height: 13px; vertical-align: middle; }\n",
+      "after": ""
+    },
+    {
+      "file": "styles/design-system.js",
+      "before": ".pp-header { align-items:center; gap:14px 24px; margin-bottom:14px; }",
+      "after": ".pp-header { align-items:center; gap:4px 24px; margin-bottom:8px; }"
+    },
+    {
+      "file": "styles/design-system.js",
+      "before": ".pp-header-left { display:flex!important; align-items:center!important; gap:16px!important; flex:1 1 360px!important; }",
+      "after": ".pp-header-left { display:flex!important; align-items:center!important; gap:10px!important; flex:1 1 260px!important; }"
+    },
+    {
+      "file": "styles/design-system.js",
+      "before": "font-size:34px; line-height:1.1; font-weight:600; letter-spacing:-.035em; align-items:center!important;",
+      "after": "font-size:30px; line-height:1.1; font-weight:600; letter-spacing:-.035em; align-items:center!important;"
+    },
+    {
+      "file": "styles/design-system.js",
+      "before": ".pp-subtitle { font-size:13px; line-height:1.35; max-width:52ch; color:var(--text2); }",
+      "after": ".pp-subtitle { flex:1 1 100%; margin:0; font-size:13px; line-height:1.35; color:var(--text2); }"
+    },
+    {
+      "file": "styles/design-system.js",
+      "before": "width:62px; flex:0 0 62px!important;",
+      "after": "width:30px; flex:0 0 30px!important;"
+    },
+    {
+      "file": "styles/design-system.js",
+      "before": ".pp-logo-col .logo-wrap { position:relative; width:100%; height:100%; min-height:64px; }",
+      "after": ".pp-logo-col .logo-wrap { position:relative; width:100%; height:38px; min-height:38px; }"
+    },
+    {
+      "file": "styles/design-system.js",
+      "before": "  .pp-subtitle { max-width:38ch; }\n",
+      "after": ""
+    },
+    {
+      "file": "styles/design-system.js",
+      "before": "  .pp-logo-col { width:52px; flex-basis:52px!important; }",
+      "after": "  .pp-logo-col { width:30px; flex-basis:30px!important; }"
+    },
+    {
+      "file": "styles/design-system.js",
+      "before": "  .pp-subtitle { font-size:12px!important; max-width:54ch; }",
+      "after": "  .pp-subtitle { font-size:12px!important; }"
+    },
+    {
+      "file": "styles/design-system.js",
+      "before": "#stats-inline { width:100%; min-width:0; border-top:1px solid var(--border); padding-top:8px; }",
+      "after": "#stats-inline { width:100%; min-width:0; padding-top:0; }"
+    },
+    {
+      "file": "styles/design-system.js",
+      "before": "  #stats-inline { padding-top:6px; }",
+      "after": "  #stats-inline { padding-top:0; }"
+    },
+    {
+      "file": "styles/design-system.js",
+      "before": ".nav-link.active::after { content:''; height:4px; width:4px; border-radius:50%; background:currentColor; margin-left:7px; }\n",
+      "after": ".nav-link.active::after { content:''; height:4px; width:4px; border-radius:50%; background:currentColor; margin-left:7px; }\n/* Recent activity colors the Live label and border without changing its size. */\n.nav-link[data-nav=\"live\"].is-live { border-color:currentColor; animation:live-nav-rainbow 12s linear infinite; }\n@keyframes live-nav-rainbow {\n  0%,100% { color:var(--red); }\n  16.667% { color:color-mix(in srgb,var(--red),var(--amber)); }\n  33.333% { color:var(--amber); }\n  50% { color:var(--green); }\n  66.667% { color:var(--blue); }\n  83.333% { color:var(--purple); }\n}\n@media (prefers-reduced-motion:reduce) {\n  .nav-link[data-nav=\"live\"].is-live { animation:none; color:var(--accent); }\n}\n"
+    },
+    {
+      "file": "styles/design-system.js",
+      "before": "  .pp-logo-col .logo-wrap { min-height:30px; }",
+      "after": "  .pp-logo-col .logo-wrap { height:30px; min-height:30px; }"
+    }
+  ]
+}

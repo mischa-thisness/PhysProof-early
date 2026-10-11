@@ -1,0 +1,101 @@
+{
+  "before_sha256": "5f0465094f9b627eb3977bf5724a8b367bf4ee0a68e30c47e23aff563f5b3605",
+  "after_sha256": "ad11e8e6fe688c6f5f8bf7db67d79b415593a8d5ac2e1c24f0b3ada837a8ef75",
+  "changes": [
+    {
+      "anchor": "    + '<div class=\"sidebar-mascot\" id=\"sidebar-mascot\"></div>'\n",
+      "removed_bytes": 63,
+      "added_bytes": 0
+    },
+    {
+      "anchor": "  // Load mascot SVG inline (preserves animations, no white background)\n  var mascotEl = d",
+      "removed_bytes": 4776,
+      "added_bytes": 3
+    },
+    {
+      "anchor": "  var mascotEl = document.getElementById('sidebar-mascot');\n",
+      "removed_bytes": 60,
+      "added_bytes": 0
+    },
+    {
+      "anchor": "    if (mascotEl) mascotEl.style.display = '';\n",
+      "removed_bytes": 47,
+      "added_bytes": 0
+    },
+    {
+      "anchor": "  if (mascotEl) mascotEl.style.display = 'none';\n",
+      "removed_bytes": 49,
+      "added_bytes": 0
+    },
+    {
+      "anchor": "  // Chips are now compact: each row needs to fit within ~22px to pack two\n  // rows + 4px",
+      "removed_bytes": 129,
+      "added_bytes": 70
+    },
+    {
+      "anchor": "  // Structure:\n  //   [lens-icon (standalone, spans both rows)]  [stack:\n  //            ",
+      "removed_bytes": 485,
+      "added_bytes": 0
+    },
+    {
+      "anchor": "  // Camera-lens icon (52x52) \\u2014 realistic stack:\n  //   housing (anodized) -> focus r",
+      "removed_bytes": 6973,
+      "added_bytes": 45
+    },
+    {
+      "anchor": "  setupLensMouseTracking();\n",
+      "removed_bytes": 28,
+      "added_bytes": 0
+    },
+    {
+      "anchor": "// Per-lens center symbol drawn inside the camera-aperture. Symbols are\n// stroke-based (u",
+      "removed_bytes": 6133,
+      "added_bytes": 0
+    },
+    {
+      "anchor": "  var icon = document.querySelector('#graph-controls .lens-icon');\n  if (icon) icon.classL",
+      "removed_bytes": 203,
+      "added_bytes": 0
+    },
+    {
+      "anchor": "    // Stop the mascot animation loops when navigating away \\u2014 the sidebar mascot\n    ",
+      "removed_bytes": 578,
+      "added_bytes": 0
+    },
+    {
+      "anchor": "    // re-fetches the mascot (a fresh rAF set), and re-binds every node handler",
+      "removed_bytes": 79,
+      "added_bytes": 38
+    },
+    {
+      "anchor": "    // place: keep the shell/controls/legend/mascot DOM and only rebuild the #graph-svg",
+      "removed_bytes": 87,
+      "added_bytes": 80
+    },
+    {
+      "anchor": "/* Single-row layout:  [lens-icon (52x52)]  [Lens | Color | Filter | Overlay | Story]\n   T",
+      "removed_bytes": 166,
+      "added_bytes": 73
+    },
+    {
+      "anchor": "/* Lens icon \\u2014 base color matches the sysmetrics widget (#a68ee7 violet).\n   Per-COLO",
+      "removed_bytes": 2411,
+      "added_bytes": 0
+    },
+    {
+      "anchor": ".sidebar-mascot { position: fixed; bottom: 32px; right: 0; width: 386px; pointer-events: n",
+      "removed_bytes": 248,
+      "added_bytes": 0
+    },
+    {
+      "anchor": ".graph-wrap .graph-controls svg.lens-icon { width:32px!important; height:32px!important; c",
+      "removed_bytes": 141,
+      "added_bytes": 0
+    },
+    {
+      "anchor": "  .sidebar-mascot { width: 300px; }\n",
+      "removed_bytes": 36,
+      "added_bytes": 0
+    }
+  ]
+}

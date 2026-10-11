@@ -1,0 +1,5 @@
+# Session 936 orientation
+
+Codex read the fresh core, full briefing in untruncated tiles after an oversized read was truncated, the self-audit, the target, and the dashboard guide. The automatic transcript report still marks AGENTS.md absent despite a direct complete read in this chat. This is a retained instrument discrepancy, not a claimed compliance pass. The self-audit's numerical event and section floors are superseded by DIRECTIVES and SESSION-CONTINUITY. Its narrative predates the isolated grid completion: exact receipts, not that historical summary, determine the current proof state.
+
+Plan: integrate the reviewed no-Lean validation producer repair and eight additive grid modules; run the full main build, actual validation sandbox, scoped and whole-project replay; record the crossing-entropy answer and its restricted circuit consequence; publish the reflection, journal and SVG; verify the exact published bytes, then continue the loop. The original Coulomb wrapper stays pending prop-2026-10-09-001. No live QFT/geometry statement migration or public count definition changes are included.

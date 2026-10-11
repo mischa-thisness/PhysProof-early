@@ -1,0 +1,45 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+9:53PM INF 0 commits scanned.
+9:53PM INF scanned ~129610 bytes (129.61 KB) in 15ms
+9:53PM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 3 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+🔍 Dashboard source staged — validating + building the bundle...
+  Source checks (shell.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  Source checks (client-app.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  esbuild config: minify is true
+  Build output: V8 syntax OK (2,174,328 chars of client JS)
+  Build output: no known bad patterns
+  ✅ All pre-deploy validation checks passed
+  ✅ dashboard bundle builds clean
+  ✅ dashboard prose carries no stale project statistic
+✅ Pre-commit checks passed - proceeding with commit
+[codex/experimental-validation-2026-10-09 d7d70d901] Derive and test the hydrogen Coulomb-Dirac correction from radial equations
+ 26 files changed, 2344 insertions(+), 588 deletions(-)
+ create mode 100644 META/hydrogen-correction-936/UncachedHydrogenAudit.lean
+ create mode 100644 META/hydrogen-correction-936/build.json
+ create mode 100644 META/hydrogen-correction-936/enclosures.json
+ create mode 100644 META/hydrogen-correction-936/generate-enclosures.py
+ create mode 100644 META/hydrogen-correction-936/lean-build.log
+ create mode 100644 META/hydrogen-correction-936/plan.md
+ create mode 100644 META/hydrogen-correction-936/polynomial-witness-build.log
+ create mode 100644 META/hydrogen-correction-936/polynomial-witness-notes.md
+ create mode 100644 META/hydrogen-correction-936/polynomial-witness-receipt.json
+ create mode 100644 META/hydrogen-correction-936/research.md
+ create mode 100644 META/hydrogen-correction-936/review.md
+ create mode 100644 META/hydrogen-correction-936/uncached-closure-final.log
+ create mode 100644 PhysProof/Computable/HydrogenDiracEnclosure.lean
+ create mode 100644 PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean
+ create mode 100644 PhysProof/Physics/Quantum/CoulombDiracQuantization.lean

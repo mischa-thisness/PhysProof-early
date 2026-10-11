@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "author": "Codex",
+  "session_id": "936",
+  "recorded_at": "2026-10-09T23:56:35.955542+00:00",
+  "source_commit": "d558cd5f94e2acbc56dc0f920175136fc1f3cda9",
+  "checks": [
+    {
+      "name": "browser smoke",
+      "exit_code": 0,
+      "result": "All hard assertions pass; one existing soft D3 fallback warning",
+      "log": "premerge-smoke.log.gz"
+    },
+    {
+      "name": "SVG desktop/mobile strict smoke",
+      "exit_code": 0,
+      "result": "Both clean; layout sketches and mobile twin required; rendered visually inspected",
+      "log": "svg-smoke.log.gz"
+    },
+    {
+      "name": "validation evidence regression",
+      "exit_code": 0,
+      "result": "5 tests pass",
+      "log": "validation-unit.log.gz"
+    },
+    {
+      "name": "publication prerequisites",
+      "exit_code": 0,
+      "result": "18 tests pass",
+      "log": "publication-prerequisites.log.gz"
+    }
+  ],
+  "logs": {
+    "premerge-smoke.log.gz": "ce316a2062b2eae846d8023d510a03e750d97cc58d252fc02f687f9a713e0d84",
+    "svg-smoke.log.gz": "3a4bce2680263fe87790b96ff5369408654cbd752ba387846d0ba8722751f991",
+    "validation-unit.log.gz": "d3dd4ec01b001d54e776c43d9ed9fabdd1a6f6cdb39d62eaae86f026937e2589",
+    "publication-prerequisites.log.gz": "a95acb69c3f69c42e1720886c7344ac37d7a9acf1a701bbd281b130e619c23e8"
+  },
+  "notes": [
+    "Browser smoke ran against the premerge canonical dashboard; the integration contains no dashboard rendering changes. An isolated smoke invocation failed because that worktree has no Puppeteer installation; canonical smoke supplied the gate.",
+    "The broad startup 19-linter diagnostic reported1456 findings; the full integration six-linter gate reports zero errors. These are distinct configured checks.",
+    "Generated historical activity lines retain their trailing whitespace; authored source/SVG/journal diff checks pass."
+  ]
+}

@@ -1,0 +1,78 @@
+⚠ [1569/1579] Replayed PhysProof.Physics.Quantum.CoulombDiracQuantization
+info: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:64:0: PhysProof.CoulombDirac.RadialPolynomialSystem (a E gamma kappa lambda : ℝ) (p q : ℝ[X]) : Prop
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:83:52: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  simp only [coeff_add, coeff_sub, coeff_C_mul, mul_assoc, coeff_X_mul,
+  ̵  ̵ ̵ ̵coeff_derivative, hpz, hqz,
+  ̲  ̲ ̲ ̲mul_zero, add_zero, z̵e̵r̵o̵_̵a̵d̵d̵,̵ ̵coeff_zero] at ft gt
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:202:74: This simp argument is unused:
+  map_sub
+
+Hint: Omit it from the simp argument list.
+  simp only [derivative_C, derivative_one, mul_zero, zero_add, map_add, map_s̵u̵b̵,̵ ̵m̵a̵p̵_̵neg, map_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:204:29: This simp argument is unused:
+  derivative_one
+
+Hint: Omit it from the simp argument list.
+  simp only [derivative_C, d̵e̵r̵i̵v̵a̵t̵i̵v̵e̵_̵o̵n̵e̵,̵ ̵mul_zero, zero_add, map_add, map_sub, map_neg, map_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:204:45: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [derivative_C, derivative_one, m̵u̵l̵_̵zero,̵ ̵z̵e̵r̵o̵_add, map_add, map_sub, map_neg, map_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:204:55: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  simp only [derivative_C, derivative_one, mul_zero, z̵e̵r̵o̵_̵a̵d̵d̵,̵ ̵map_add, map_sub, map_neg, map_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:215:0: PhysProof.CoulombDirac.polynomial_quantization {a E gamma kappa lambda : ℝ} {p q : ℝ[X]} {N : ℕ}
+  (hs : RadialPolynomialSystem a E gamma kappa lambda p q) (hp : p.natDegree ≤ N) (hq : q.natDegree ≤ N)
+  (hlead : p.coeff N ≠ 0) : E ^ 2 + lambda ^ 2 = 1 ∧ a * E = lambda * (↑N + gamma)
+info: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:216:0: PhysProof.CoulombDirac.energy_from_quantization {a E lambda d : ℝ} (hE : 0 ≤ E) (hd : 0 < d)
+  (hshell : E ^ 2 + lambda ^ 2 = 1) (hq : a * E = lambda * d) : E = d / √(d ^ 2 + a ^ 2)
+⚠ [1570/1579] Replayed PhysProof.Physics.Quantum.CoulombFiniteMass
+warning: PhysProof/Physics/Quantum/CoulombFiniteMass.lean:63:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: PhysProof/Physics/Quantum/CoulombFiniteMass.lean:116:0: PhysProof.CoulombFiniteMass.quadraticEnergy_eq_binding (a rho : ℝ) (N : ℕ) (k : ℝ) (ha : 0 < a) (hr : 0 < rho) :
+  quadraticEnergy rho (CoulombDirac.energy a N k) = 1 + rho - reducedMass rho * a ^ 2 * binding (a ^ 2) rho N k
+info: PhysProof/Physics/Quantum/CoulombFiniteMass.lean:117:0: PhysProof.CoulombFiniteMass.angular_centroid_cancels (x rho : ℝ) :
+  (angularShift x rho 6 1 1 + 2 * angularShift x rho 6 1 (-2)) / 3 = 0
+ℹ [1577/1579] Replayed PhysProof.Physics.Quantum.CoulombDiracPolynomialWitness
+info: PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean:116:0: PhysProof.CoulombDirac.laguerre_to_radial {N : ℕ} {a E gamma kappa lambda b t : ℝ} {H : ℝ[X]}
+  (hL : LaguerreRadial N gamma lambda H) (h1 : (E + 1) * t = lambda) (h2 : E - 1 = -lambda * t)
+  (h3 : a * t = b - ↑N - gamma) (h4 : a = t * (b + ↑N + gamma)) (hb : b ^ 2 - ↑N ^ 2 - 2 * ↑N * gamma - kappa ^ 2 = 0) :
+  RadialPolynomialSystem a E gamma kappa lambda (upperPolynomial N b kappa H) (lowerPolynomial N b kappa t H)
+info: PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean:117:0: PhysProof.CoulombDirac.finiteLaguerre_equation {N : ℕ} (hN : SupportedRadialDegree N) (g l : ℝ) :
+  LaguerreRadial N g l (finiteLaguerre N g l)
+info: PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean:291:0: PhysProof.CoulombDirac.finitePolynomialLevel {a kappa : ℝ} {N : ℕ} (ha : 0 < a) (hak : a ^ 2 < kappa ^ 2)
+  (hN : SupportedRadialDegree N) (hbranch : 0 < N ∨ kappa < 0) : RegularPolynomialLevel a N kappa
+info: PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean:292:0: PhysProof.CoulombDirac.hydrogen_four_levels_exist {a : ℝ} (ha : 0 < a) (ha1 : a < 1) :
+  Nonempty (RegularPolynomialLevel a 0 (-1)) ∧
+    Nonempty (RegularPolynomialLevel a 1 (-1)) ∧
+      Nonempty (RegularPolynomialLevel a 5 1) ∧ Nonempty (RegularPolynomialLevel a 4 (-2))
+ℹ [1578/1579] Replayed PhysProof.Computable.HydrogenDiracEnclosure
+info: PhysProof/Computable/HydrogenDiracEnclosure.lean:195:0: PhysProof.CoulombDirac.transitionRatio_bounds {x : ℝ} (hx : couplingBox x) :
+  29629804946397 / 100000000000000 ≤ transitionRatio x ∧ transitionRatio x ≤ 29629804946488 / 100000000000000
+info: PhysProof/Computable/HydrogenDiracEnclosure.lean:196:0: PhysProof.CoulombDirac.centroid_scale_cancels (a scale : ℝ) (ha : 0 < a) (hx : couplingBox (a ^ 2)) :
+  scale * ((energy a 5 1 + 2 * energy a 4 2) / 3 - energy a 1 1) =
+    transitionRatio (a ^ 2) * (scale * (energy a 1 1 - energy a 0 1))
+ℹ [1579/1579] Built PhysProof.Computable.HydrogenRecoilEnclosure (12s)
+info: PhysProof/Computable/HydrogenRecoilEnclosure.lean:184:0: PhysProof.CoulombFiniteMass.transitionRatio_lt_dirac {x rho : ℝ} (hx : CoulombDirac.couplingBox x) (hr : 0 < rho) :
+  transitionRatio x rho < CoulombDirac.transitionRatio x
+info: PhysProof/Computable/HydrogenRecoilEnclosure.lean:185:0: PhysProof.CoulombFiniteMass.transitionRatio_bounds {x rho : ℝ} (hx : CoulombDirac.couplingBox x)
+  (hr : massRatioBox rho) :
+  29629804737761 / 100000000000000 ≤ transitionRatio x rho ∧ transitionRatio x rho ≤ 29629804737852 / 100000000000000
+Build completed successfully (1579 jobs).

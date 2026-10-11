@@ -1,0 +1,54 @@
+⚠ [1569/1570] Replayed PhysProof.Physics.Quantum.CoulombDiracQuantization
+info: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:64:0: PhysProof.CoulombDirac.RadialPolynomialSystem (a E gamma kappa lambda : ℝ) (p q : ℝ[X]) : Prop
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:83:52: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  simp only [coeff_add, coeff_sub, coeff_C_mul, mul_assoc, coeff_X_mul,
+  ̵  ̵ ̵ ̵coeff_derivative, hpz, hqz,
+  ̲  ̲ ̲ ̲mul_zero, add_zero, z̵e̵r̵o̵_̵a̵d̵d̵,̵ ̵coeff_zero] at ft gt
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:176:74: This simp argument is unused:
+  map_sub
+
+Hint: Omit it from the simp argument list.
+  simp only [derivative_C, derivative_one, mul_zero, zero_add, map_add, map_s̵u̵b̵,̵ ̵m̵a̵p̵_̵neg, map_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:178:29: This simp argument is unused:
+  derivative_one
+
+Hint: Omit it from the simp argument list.
+  simp only [derivative_C, d̵e̵r̵i̵v̵a̵t̵i̵v̵e̵_̵o̵n̵e̵,̵ ̵mul_zero, zero_add, map_add, map_sub, map_neg, map_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:178:45: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [derivative_C, derivative_one, m̵u̵l̵_̵zero,̵ ̵z̵e̵r̵o̵_add, map_add, map_sub, map_neg, map_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:178:55: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  simp only [derivative_C, derivative_one, mul_zero, z̵e̵r̵o̵_̵a̵d̵d̵,̵ ̵map_add, map_sub, map_neg, map_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:189:0: PhysProof.CoulombDirac.polynomial_quantization {a E gamma kappa lambda : ℝ} {p q : ℝ[X]} {N : ℕ}
+  (hs : RadialPolynomialSystem a E gamma kappa lambda p q) (hp : p.natDegree ≤ N) (hq : q.natDegree ≤ N)
+  (hlead : p.coeff N ≠ 0) : E ^ 2 + lambda ^ 2 = 1 ∧ a * E = lambda * (↑N + gamma)
+info: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:190:0: PhysProof.CoulombDirac.energy_from_quantization {a E lambda d : ℝ} (hE : 0 ≤ E) (hd : 0 < d)
+  (hshell : E ^ 2 + lambda ^ 2 = 1) (hq : a * E = lambda * d) : E = d / √(d ^ 2 + a ^ 2)
+⚠ [1570/1570] Built PhysProof.Computable.HydrogenDiracEnclosure (3.8s)
+warning: PhysProof/Computable/HydrogenDiracEnclosure.lean:55:43: unused variable `hlo`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: PhysProof/Computable/HydrogenDiracEnclosure.lean:193:0: PhysProof.CoulombDirac.transitionRatio_bounds {x : ℝ} (hx : couplingBox x) :
+  29629804946397 / 100000000000000 ≤ transitionRatio x ∧ transitionRatio x ≤ 29629804946488 / 100000000000000
+info: PhysProof/Computable/HydrogenDiracEnclosure.lean:194:0: PhysProof.CoulombDirac.centroid_scale_cancels (a scale : ℝ) (ha : 0 < a) (hx : couplingBox (a ^ 2)) :
+  scale * ((energy a 5 1 + 2 * energy a 4 2) / 3 - energy a 1 1) =
+    transitionRatio (a ^ 2) * (scale * (energy a 1 1 - energy a 0 1))
+Build completed successfully (1570 jobs).

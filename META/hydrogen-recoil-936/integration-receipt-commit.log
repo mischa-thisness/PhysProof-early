@@ -1,0 +1,38 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+1:06PM INF 0 commits scanned.
+1:06PM INF scanned ~16244 bytes (16.24 KB) in 5.06ms
+1:06PM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+🔍 Dashboard source staged — validating + building the bundle...
+  Source checks (shell.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  Source checks (client-app.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  esbuild config: minify is true
+  Build output: V8 syntax OK (2,179,485 chars of client JS)
+  Build output: no known bad patterns
+  ✅ All pre-deploy validation checks passed
+  ✅ dashboard bundle builds clean
+  ✅ dashboard prose carries no stale project statistic
+✅ Pre-commit checks passed - proceeding with commit
+[codex/experimental-validation-2026-10-09 abbe530bb] Record the reachable hydrogen aggregate and freshness regression check
+ 10 files changed, 230 insertions(+), 4 deletions(-)
+ create mode 100644 META/hydrogen-recoil-936/idempotent-omnibus.json
+ create mode 100644 META/hydrogen-recoil-936/integration-catalogue-tests.log
+ create mode 100644 META/hydrogen-recoil-936/integration-source-gates.log
+ create mode 100644 META/hydrogen-recoil-936/integration/build.json
+ create mode 100644 META/hydrogen-recoil-936/integration/lean-build.log
+ create mode 100644 META/hydrogen-recoil-936/omnibus-freshness-rebuild.json
+ create mode 100644 META/hydrogen-recoil-936/progress-integration-review.json
+ create mode 100644 META/hydrogen-recoil-936/relocation-uncached-closure.log

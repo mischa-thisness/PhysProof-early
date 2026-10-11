@@ -1,0 +1,507 @@
+diff --git a/dashboard/src/html/client-app.js b/dashboard/src/html/client-app.js
+index 2bafbff1f..184f8f053 100644
+--- a/dashboard/src/html/client-app.js
++++ b/dashboard/src/html/client-app.js
+@@ -8151,7 +8151,6 @@ function renderGraphView() {
+     + '<div class="detail-panel" id="detail-panel">'
+     + '<div class="detail-empty">Click a node to inspect</div>'
+     + '</div>'
+-    + '<div class="sidebar-mascot" id="sidebar-mascot"></div>'
+     + '</div>'
+     + '</div>';
+ 
+@@ -8185,123 +8184,6 @@ function renderGraphView() {
+   // this view) and the header stats row, whose pills read it (s920 C1).
+   if (window.requestIdleCallback) window.requestIdleCallback(function() { loadIntelData(); }, { timeout: 3000 });
+   else setTimeout(loadIntelData, 400);
+-
+-  // Load mascot SVG inline (preserves animations, no white background)
+-  var mascotEl = document.getElementById('sidebar-mascot');
+-  if (mascotEl) {
+-    fetch('/mascot.svg').then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then(function(svg) {
+-      mascotEl.innerHTML = typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(svg, {USE_PROFILES: {svg: true, svgFilters: true}}) : '';
+-      initMascotInteractions(mascotEl);
+-    }).catch(function() { /* mascot SVG optional */ });
+-  }
+-}
+-
+-function initMascotInteractions(container) {
+-  var svgEl = container.querySelector('svg');
+-  if (!svgEl) return;
+-
+-  // Idempotent: cancel any prior mascot loops + mousemove listener before
+-  // starting new ones. renderGraphView() can run again (e.g. a 30s data push),
+-  // and without this each run would spawn a SECOND pair of 60fps rAF loops on
+-  // the now-detached old mascot DOM — an unbounded CPU leak. Mirrors the
+-  // window._sbAnim / _nodeSpinnerTimer clear-before-start idiom used elsewhere.
+-  if (window._mascotRAF) {
+-    cancelAnimationFrame(window._mascotRAF.w);
+-    cancelAnimationFrame(window._mascotRAF.t);
+-  }
+-  if (window._mascotMouseHandler) {
+-    document.removeEventListener('mousemove', window._mascotMouseHandler);
+-  }
+-  window._mascotRAF = { w: 0, t: 0 };
+-
+-  // --- Whiskers follow mouse ---
+-  var wLeft = svgEl.querySelectorAll('.whiskers-left line');
+-  var wRight = svgEl.querySelectorAll('.whiskers-right line');
+-  // Store original positions
+-  var wlOrig = [], wrOrig = [];
+-  wLeft.forEach(function(l) {
+-    wlOrig.push({ x2: parseFloat(l.getAttribute('x2')), y2: parseFloat(l.getAttribute('y2')) });
+-  });
+-  wRight.forEach(function(l) {
+-    wrOrig.push({ x2: parseFloat(l.getAttribute('x2')), y2: parseFloat(l.getAttribute('y2')) });
+-  });
+-
+-  var mouseX = 0.5, mouseY = 0.5; // normalized 0-1
+-  var _lastMX = -1, _lastMY = -1;
+-  window._mascotMouseHandler = function(e) {
+-    mouseX = e.clientX / window.innerWidth;
+-    mouseY = e.clientY / window.innerHeight;
+-  };
+-  document.addEventListener('mousemove', window._mascotMouseHandler);
+-
+-  function updateWhiskers() {
+-    // Only touch the DOM when the cursor actually moved — the whiskers are a
+-    // pure function of cursor position, so an idle cursor costs ~nothing.
+-    if (mouseX !== _lastMX || mouseY !== _lastMY) {
+-      _lastMX = mouseX; _lastMY = mouseY;
+-      var dx = (mouseX - 0.5) * 24;  // -12 to +12 px offset
+-      var dy = (mouseY - 0.5) * 14;  // -7 to +7 px offset
+-      wLeft.forEach(function(l, i) {
+-        if (wlOrig[i]) {
+-          l.setAttribute('x2', (wlOrig[i].x2 + dx * 1.2).toFixed(1));
+-          l.setAttribute('y2', (wlOrig[i].y2 + dy).toFixed(1));
+-        }
+-      });
+-      wRight.forEach(function(l, i) {
+-        if (wrOrig[i]) {
+-          l.setAttribute('x2', (wrOrig[i].x2 + dx * 1.2).toFixed(1));
+-          l.setAttribute('y2', (wrOrig[i].y2 + dy).toFixed(1));
+-        }
+-      });
+-    }
+-    window._mascotRAF.w = requestAnimationFrame(updateWhiskers);
+-  }
+-  window._mascotRAF.w = requestAnimationFrame(updateWhiskers);
+-
+-  // --- Tail sine-wave warp ---
+-  var tailPaths = svgEl.querySelectorAll('.tail path');
+-  var tailOrig = [];
+-  tailPaths.forEach(function(p) {
+-    tailOrig.push(p.getAttribute('d'));
+-  });
+-
+-  function warpPoint(x, y, t, baseX, baseY) {
+-    // Distance from tail base determines warp amplitude
+-    var dist = Math.sqrt((x - baseX) * (x - baseX) + (y - baseY) * (y - baseY));
+-    var factor = Math.min(dist / 120, 1);  // 0 at base, 1 at tip
+-    var wave = Math.sin(t * 2.5 + dist * 0.03) * factor * 3;
+-    return { x: x + wave * 0.4, y: y + wave };
+-  }
+-
+-  function warpPath(d, t, baseX, baseY) {
+-    // Literal char classes — \d / \. cook away inside the HTML_BODY template
+-    // literal (the cooked regex never matched, so the tail never warped).
+-    return d.replace(/(-?[0-9]+[.]?[0-9]*),(-?[0-9]+[.]?[0-9]*)/g, function(m, xs, ys) {
+-      var x = parseFloat(xs), y = parseFloat(ys);
+-      var w = warpPoint(x, y, t, baseX, baseY);
+-      return w.x.toFixed(1) + ',' + w.y.toFixed(1);
+-    });
+-  }
+-
+-  var tailBaseX = 460, tailBaseY = 438;
+-  var _tailLast = 0;
+-  function animateTail() {
+-    // Throttle to ~30fps: the sine warp is slow and the per-frame regex over
+-    // each tail path 'd' (warpPath) is the costly part — halving the rate is
+-    // imperceptible and halves the work.
+-    var now = Date.now();
+-    if (now - _tailLast >= 32) {
+-      _tailLast = now;
+-      var t = now / 1000;
+-      tailPaths.forEach(function(p, i) {
+-        if (tailOrig[i]) {
+-          p.setAttribute('d', warpPath(tailOrig[i], t, tailBaseX, tailBaseY));
+-        }
+-      });
+-    }
+-    window._mascotRAF.t = requestAnimationFrame(animateTail);
+-  }
+-  window._mascotRAF.t = requestAnimationFrame(animateTail);
+ }
+ 
+ // Content signature of the data that drives the graph SVG: per-node id + status
+@@ -12208,13 +12090,10 @@ var DETAIL_SECTIONS = [
+ function renderDetail() {
+   var panel = document.getElementById("detail-panel");
+   if (!panel) return;
+-  var mascotEl = document.getElementById('sidebar-mascot');
+   if (!selectedNode) {
+     panel.innerHTML = '<div class="detail-empty">Click a node to inspect</div>';
+-    if (mascotEl) mascotEl.style.display = '';
+     return;
+   }
+-  if (mascotEl) mascotEl.style.display = 'none';
+   // On demand: a node is open, so the literature list and the plain-language
+   // gloss are now on screen. No-op once loaded / in flight; re-renders this
+   // panel when it lands.
+@@ -13877,19 +13756,10 @@ function renderLegend() {
+ function renderGraphControls() {
+   var el = document.getElementById('graph-controls');
+   if (!el) return;
+-  // Chips are now compact: each row needs to fit within ~22px to pack two
+-  // rows + 4px gap into the 52px lens-height budget.
++  // Compact controls wrap together across the available graph width.
+   var groupStyle = 'display:flex;gap:3px;align-items:center;padding:2px 7px 2px 5px;border-radius:5px;background:color-mix(in srgb, var(--bg3) 55%, transparent);border:1px solid var(--border);';
+   var labelStyle = 'font-size:10px;color:var(--text2);font-weight:700;letter-spacing:0.1em;margin-right:4px;text-transform:uppercase;';
+   var btnStyle = 'font-size:10px;padding:2px 7px;border-radius:3px;cursor:pointer;font-family:inherit;line-height:1.3;transition:background 120ms,border-color 120ms;';
+-  // Structure:
+-  //   [lens-icon (standalone, spans both rows)]  [stack:
+-  //                                                 [row 1: Lens chip | Color | Filter]
+-  //                                                 [row 2: Overlay | Story]
+-  //                                              ]
+-  // Total height = lens height (52px). No dedicated icon slot inside the
+-  // Lens chip — the button row carries the choices, the icon carries the
+-  // visual identity + mouse tracking.
+   var html = '';
+   // --- Lens selector (primary control - amber) ---
+   var lensChoices = [
+@@ -13900,107 +13770,7 @@ function renderGraphControls() {
+     {k:'cluster',  label:'Cluster',  title:'~30 fine-grained topic clusters from Lean file paths.'},
+     {k:'frontier', label:'Frontier', title:'Only open/stuck nodes + 1-hop context. Active surface, no noise.'}
+   ];
+-  // Camera-lens icon (52x52) — realistic stack:
+-  //   housing (anodized) -> focus ring (knurled) -> coating ring -> glass with
+-  //   specular highlight -> 5 fixed pentagon aperture blades -> per-lens center
+-  //   symbol. No rotating polygon. The whole lens body parallax-shifts toward
+-  //   the cursor (small magnitude); the pupil/symbol shifts further so it reads
+-  //   as a deeper layer. Anti-reflective coating + glass tint follow COLOR mode
+-  //   via currentColor. FILTER active -> blades dashed + green dot pulses.
+-  var lensColorClass = 'color-' + ((typeof GRAPH_COLOR_MODE === 'string' && GRAPH_COLOR_MODE) ? GRAPH_COLOR_MODE : 'status');
+-  var anyFilterActive = !!(GRAPH_FILTERS && (GRAPH_FILTERS.hideProved || GRAPH_FILTERS.onlyFrontier || GRAPH_FILTERS.axiomOnly));
+-  var lensFilterClass = anyFilterActive ? ' has-filter' : '';
+-  var lensIcon = '<svg class="lens-icon ' + lensColorClass + lensFilterClass + '" viewBox="0 0 32 32" aria-label="Lens" role="img">'
+-    + '<defs>'
+-    // Housing: dark anodized metal with subtle highlight upper-left.
+-    + '<radialGradient id="lensHousing" cx="0.35" cy="0.3" r="0.85">'
+-    +   '<stop offset="0%" style="stop-color:#3d3742"/>'
+-    +   '<stop offset="55%" style="stop-color:#1a1820"/>'
+-    +   '<stop offset="100%" style="stop-color:#06060a"/>'
+-    + '</radialGradient>'
+-    // Focus ring: brushed-metal feel with directional gradient.
+-    + '<linearGradient id="lensFocus" x1="0" y1="0" x2="0" y2="1">'
+-    +   '<stop offset="0%" style="stop-color:#22202a"/>'
+-    +   '<stop offset="48%" style="stop-color:#3d3a47"/>'
+-    +   '<stop offset="100%" style="stop-color:#15131a"/>'
+-    + '</linearGradient>'
+-    // Glass: deep tinted optic with darker center, brighter near upper-left.
+-    + '<radialGradient id="lensGlass" cx="0.35" cy="0.3" r="0.85">'
+-    +   '<stop offset="0%" style="stop-color:color-mix(in srgb, currentColor 35%, white);stop-opacity:0.55"/>'
+-    +   '<stop offset="35%" style="stop-color:color-mix(in srgb, currentColor 55%, black);stop-opacity:0.85"/>'
+-    +   '<stop offset="100%" style="stop-color:#040408;stop-opacity:0.97"/>'
+-    + '</radialGradient>'
+-    // Anti-reflective coating ring — narrow band of currentColor at the glass edge.
+-    + '<radialGradient id="lensCoating" cx="0.5" cy="0.5" r="0.5">'
+-    +   '<stop offset="78%" style="stop-color:currentColor;stop-opacity:0"/>'
+-    +   '<stop offset="92%" style="stop-color:currentColor;stop-opacity:0.55"/>'
+-    +   '<stop offset="100%" style="stop-color:currentColor;stop-opacity:0.18"/>'
+-    + '</radialGradient>'
+-    // Specular catch-light — bright streak in the upper-left of the glass.
+-    + '<radialGradient id="lensSpec" cx="0.32" cy="0.28" r="0.32">'
+-    +   '<stop offset="0%" style="stop-color:white;stop-opacity:0.92"/>'
+-    +   '<stop offset="55%" style="stop-color:white;stop-opacity:0.22"/>'
+-    +   '<stop offset="100%" style="stop-color:white;stop-opacity:0"/>'
+-    + '</radialGradient>'
+-    + '</defs>'
+-    // === Body-shift: whole lens parallaxes with cursor (smaller travel). ===
+-    + '<g class="lens-body-shift" transform="translate(0 0)">'
+-    // Outer housing
+-    +   '<circle cx="16" cy="16" r="15.6" fill="url(#lensHousing)" stroke="#000" stroke-width="0.45" stroke-opacity="0.85"/>'
+-    // Outer rim highlight
+-    +   '<circle cx="16" cy="16" r="14.9" fill="none" stroke="white" stroke-width="0.35" stroke-opacity="0.07"/>'
+-    // Focus ring (knurled) -- the knurl ticks are added below
+-    +   '<circle cx="16" cy="16" r="13.6" fill="url(#lensFocus)"/>'
+-    // Knurl ticks: 36 short radial lines on the focus ring
+-    +   '<g stroke="#000" stroke-width="0.3" stroke-opacity="0.65">'
+-    +     _lensKnurl(11.9, 13.5, 36)
+-    +   '</g>'
+-    // Knurl highlight ticks (lighter on top edge of each tick)
+-    +   '<g stroke="white" stroke-width="0.18" stroke-opacity="0.18">'
+-    +     _lensKnurl(12.0, 12.7, 36)
+-    +   '</g>'
+-    // Inner ring shadow (gap between focus ring and glass)
+-    +   '<circle cx="16" cy="16" r="11.9" fill="#0a0a10" stroke="#000" stroke-width="0.45" stroke-opacity="0.7"/>'
+-    // Glass element (large radial gradient — gives depth)
+-    +   '<circle cx="16" cy="16" r="11.4" fill="url(#lensGlass)"/>'
+-    // Anti-reflective coating ring (currentColor band at glass edge)
+-    +   '<circle cx="16" cy="16" r="11.4" fill="url(#lensCoating)" class="lens-iris-fill"/>'
+-    // 5 fixed pentagon aperture blades — drawn as dark wedges with hairlines.
+-    // Pentagon vertices at radius 4.6 around center (16,16):
+-    //   v1 (16, 11.4)  v2 (20.37, 14.58)  v3 (18.7, 19.78)
+-    //   v4 (13.3, 19.78)  v5 (11.63, 14.58)
+-    +   '<g class="lens-aperture-blades" stroke="rgba(255,255,255,0.05)" stroke-width="0.28" stroke-linejoin="round">'
+-    // The dark pentagon "opening" (where the symbol sits)
+-    +     '<polygon points="16,11.4 20.37,14.58 18.7,19.78 13.3,19.78 11.63,14.58" fill="#020205" fill-opacity="0.92"/>'
+-    // 5 blade-divider lines extending from each pentagon vertex outward
+-    +     '<line x1="16"    y1="11.4"  x2="16"    y2="6.5"  stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
+-    +     '<line x1="20.37" y1="14.58" x2="25.0"  y2="11.05" stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
+-    +     '<line x1="18.7"  y1="19.78" x2="22.0"  y2="24.5"  stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
+-    +     '<line x1="13.3"  y1="19.78" x2="10.0"  y2="24.5"  stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
+-    +     '<line x1="11.63" y1="14.58" x2="7.0"   y2="11.05" stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
+-    // Subtle pentagon outline — picks up coating tint on the inside edge.
+-    +     '<polygon points="16,11.4 20.37,14.58 18.7,19.78 13.3,19.78 11.63,14.58" fill="none" stroke="currentColor" stroke-width="0.35" stroke-opacity="0.55"/>'
+-    +   '</g>'
+-    // Specular catch-light over the upper-left of the glass.
+-    +   '<ellipse cx="11.5" cy="10.8" rx="3.6" ry="1.9" fill="url(#lensSpec)" transform="rotate(-30 11.5 10.8)"/>'
+-    // Pupil-track group: JS updates transform="translate(x y)" on mousemove
+-    // (larger travel than body-shift). Inner group hosts the breathing scale.
+-    +   '<g class="lens-pupil-track" transform="translate(0 0)">'
+-    +     '<g class="lens-pupil-breathe">'
+-    +       _lensCenterSymbol(GRAPH_LENS)
+-    +     '</g>'
+-    +   '</g>'
+-    // Tiny secondary glints — small bright spots on the glass surface.
+-    +   '<circle class="lens-glint" cx="12.5" cy="12.5" r="0.55" fill="white" opacity="0.92"/>'
+-    +   '<circle cx="14.4" cy="11.4" r="0.28" fill="white" opacity="0.65"/>'
+-    +   '<circle cx="20.4" cy="20.6" r="0.35" fill="white" opacity="0.4"/>'
+-    + '</g>'
+-    // Filter indicator dot stays at SVG root (not in body-shift) so it doesn't move.
+-    + '<circle class="lens-filter-dot" cx="25.0" cy="25.0" r="1.4"/>'
+-    + '</svg>';
+-  // Emit standalone lens icon first, then open a single row with all chips.
+-  html += lensIcon
+-       + '<div class="graph-controls-row">'
++  html += '<div class="graph-controls-row">'
+        + '<div style="' + groupStyle + '" title="Layout lens — choose how nodes are grouped"><span style="' + labelStyle + '">Lens</span>';
+   lensChoices.forEach(function(c) {
+     var act = GRAPH_LENS === c.k;
+@@ -14073,112 +13843,6 @@ function renderGraphControls() {
+   html += '<button onclick="clearGraphSearch()" title="Clear search" style="font-family:inherit;font-size:10px;padding:3px 8px;border:1px solid var(--border);border-radius:3px;background:var(--bg2);color:var(--text2);cursor:pointer">clear</button>';
+   html += '</div>'; // close single row
+   el.innerHTML = html;
+-  setupLensMouseTracking();
+-}
+-
+-// Per-lens center symbol drawn inside the camera-aperture. Symbols are
+-// stroke-based (use currentColor) so they pick up the COLOR-mode tint.
+-function _lensCenterSymbol(lens) {
+-  var sw = 'stroke-width="1.35" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+-  switch (lens) {
+-    case 'layer':
+-      // 3 stacked horizontal lines = computation / bridge / physics layers
+-      return '<line x1="11.5" y1="13" x2="20.5" y2="13" ' + sw + '/>'
+-           + '<line x1="11.5" y1="16" x2="20.5" y2="16" ' + sw + '/>'
+-           + '<line x1="11.5" y1="19" x2="20.5" y2="19" ' + sw + '/>';
+-    case 'track':
+-      // 4 vertical parallel lines = parallel build tracks
+-      return '<line x1="12.2" y1="11.5" x2="12.2" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+-           + '<line x1="14.7" y1="11.5" x2="14.7" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+-           + '<line x1="17.3" y1="11.5" x2="17.3" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+-           + '<line x1="19.8" y1="11.5" x2="19.8" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>';
+-    case 'pillar':
+-      // 4 columns under a cap: attack-pillars
+-      return '<line x1="11"   y1="11.5" x2="21"   y2="11.5" stroke-width="1.4" stroke="currentColor" stroke-linecap="round"/>'
+-           + '<line x1="12.5" y1="11.5" x2="12.5" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+-           + '<line x1="15"   y1="11.5" x2="15"   y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+-           + '<line x1="17.5" y1="11.5" x2="17.5" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+-           + '<line x1="20"   y1="11.5" x2="20"   y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+-           + '<line x1="11"   y1="20.5" x2="21"   y2="20.5" stroke-width="1.4" stroke="currentColor" stroke-linecap="round"/>';
+-    case 'cluster':
+-      // Three small dotted clusters = grouped nodes
+-      return '<circle cx="13" cy="13.5" r="0.9" fill="currentColor"/>'
+-           + '<circle cx="15.2" cy="12.2" r="0.9" fill="currentColor"/>'
+-           + '<circle cx="14.2" cy="15.1" r="0.9" fill="currentColor"/>'
+-           + '<circle cx="19" cy="14.2" r="0.9" fill="currentColor"/>'
+-           + '<circle cx="20.3" cy="16.5" r="0.9" fill="currentColor"/>'
+-           + '<circle cx="17.5" cy="19.5" r="0.9" fill="currentColor"/>'
+-           + '<circle cx="15.5" cy="20" r="0.9" fill="currentColor"/>'
+-           + '<circle cx="13" cy="18.5" r="0.9" fill="currentColor"/>';
+-    case 'frontier':
+-      // Sun on horizon = the work-frontier
+-      return '<circle cx="16" cy="14.6" r="2.4" fill="currentColor"/>'
+-           + '<line x1="11" y1="19.6" x2="21" y2="19.6" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+-           + '<line x1="13" y1="21.4" x2="19" y2="21.4" stroke-width="1.0" stroke="currentColor" stroke-linecap="round" opacity="0.55"/>';
+-    case 'phase':
+-    default:
+-      // Clock-like dial = phase-progression (0-9 sub-phases sweeping clockwise)
+-      return '<circle cx="16" cy="16" r="3.2" stroke-width="1.2" stroke="currentColor" fill="none"/>'
+-           + '<line x1="16" y1="16" x2="16" y2="13.4"  stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+-           + '<line x1="16" y1="16" x2="17.7" y2="17.2" stroke-width="1.05" stroke="currentColor" stroke-linecap="round"/>'
+-           + '<circle cx="16" cy="16" r="0.6" fill="currentColor"/>';
+-  }
+-}
+-
+-// Knurl ticks for the focus ring: N short radial lines from r1 to r2 around
+-// (16, 16), evenly spaced in angle. Returns an SVG fragment of <line> tags.
+-function _lensKnurl(r1, r2, n) {
+-  var s = '';
+-  for (var i = 0; i < n; i++) {
+-    var a = (i / n) * Math.PI * 2;
+-    var c = Math.cos(a), si = Math.sin(a);
+-    s += '<line x1="' + (16 + r1 * c).toFixed(2) + '" y1="' + (16 + r1 * si).toFixed(2)
+-       + '" x2="' + (16 + r2 * c).toFixed(2) + '" y2="' + (16 + r2 * si).toFixed(2) + '"/>';
+-  }
+-  return s;
+-}
+-
+-// Mouse tracking for the lens — installed once, idempotent on re-render.
+-// Single document mousemove listener; rAF-throttled; updates two SVG transforms:
+-//   .lens-body-shift  : whole lens parallaxes a small amount toward the cursor
+-//   .lens-pupil-track : pupil/symbol shifts further (additive parallax depth)
+-// Composes with the CSS breathing scale on the inner pupil group.
+-var _lensMouseRaf = null;
+-var _lensMouseLastEvt = null;
+-function setupLensMouseTracking() {
+-  if (typeof window === 'undefined') return;
+-  if (window.__lensMouseInstalled) return;
+-  window.__lensMouseInstalled = true;
+-  document.addEventListener('mousemove', function(e) {
+-    _lensMouseLastEvt = e;
+-    if (_lensMouseRaf) return;
+-    _lensMouseRaf = requestAnimationFrame(function() {
+-      _lensMouseRaf = null;
+-      var icon = document.querySelector('svg.lens-icon');
+-      if (!icon || !_lensMouseLastEvt) return;
+-      var pupil = icon.querySelector('.lens-pupil-track');
+-      var body  = icon.querySelector('.lens-body-shift');
+-      var rect = icon.getBoundingClientRect();
+-      if (!rect.width) return;
+-      var cx = rect.left + rect.width / 2;
+-      var cy = rect.top + rect.height / 2;
+-      var dx = _lensMouseLastEvt.clientX - cx;
+-      var dy = _lensMouseLastEvt.clientY - cy;
+-      var dist = Math.sqrt(dx*dx + dy*dy);
+-      var nx = dist > 0.1 ? dx / dist : 0;
+-      var ny = dist > 0.1 ? dy / dist : 0;
+-      // Pupil: 4 SVG units, saturates fast (60px) — pronounced look-toward effect.
+-      if (pupil) {
+-        var sP = Math.min(1, dist / 60);
+-        pupil.setAttribute('transform', 'translate(' + (nx * 4.0 * sP).toFixed(2) + ' ' + (ny * 4.0 * sP).toFixed(2) + ')');
+-      }
+-      // Body: 1.6 SVG units, saturates slower (220px) — subtle parallax shift.
+-      if (body) {
+-        var sB = Math.min(1, dist / 220);
+-        body.setAttribute('transform', 'translate(' + (nx * 1.6 * sB).toFixed(2) + ' ' + (ny * 1.6 * sB).toFixed(2) + ')');
+-      }
+-    });
+-  }, { passive: true });
+ }
+ 
+ function setGraphLens(lens) {
+@@ -14216,8 +13880,6 @@ function toggleGraphFilter(key) {
+     var label = b.getAttribute('data-label') + (on ? ' ✓' : '');
+     if (b.textContent !== label) b.textContent = label;
+   });
+-  var icon = document.querySelector('#graph-controls .lens-icon');
+-  if (icon) icon.classList.toggle('has-filter', !!(GRAPH_FILTERS.hideProved || GRAPH_FILTERS.onlyFrontier || GRAPH_FILTERS.axiomOnly));
+   _applyGraphFilterOpacity();
+ }
+ // Session 308: per-node dimming via <g data-id="..."> wrappers at shell.js:5996.
+@@ -20592,18 +20254,6 @@ function renderCurrentView() {
+     disposeGraphRuntime();
+     var stale = document.getElementById('welcome-card');
+     if (stale) stale.remove();
+-    // Stop the mascot animation loops when navigating away — the sidebar mascot
+-    // and its SVG are destroyed by the next view's render, so the rAF loops would
+-    // otherwise keep running on detached nodes until the user returns to /graph.
+-    if (window._mascotRAF) {
+-      cancelAnimationFrame(window._mascotRAF.w);
+-      cancelAnimationFrame(window._mascotRAF.t);
+-      window._mascotRAF = null;
+-    }
+-    if (window._mascotMouseHandler) {
+-      document.removeEventListener('mousemove', window._mascotMouseHandler);
+-      window._mascotMouseHandler = null;
+-    }
+   }
+   if (currentView === 'graph') {
+     // Remove any stale "living-lighthouse" hero panel that may have been
+@@ -21040,9 +20690,9 @@ async function fetchData(retries) {
+     renderStats();
+     // On a data push to the (desktop) graph view, do NOT run the full
+     // renderCurrentView() -> renderGraphView() path: that rebuilds content.innerHTML,
+-    // re-fetches the mascot (a fresh rAF set), and re-binds every node handler — the
++    // and re-binds every node handler — the
+     // visible "blink", lost hover/selection, and accumulated work. Instead refresh in
+-    // place: keep the shell/controls/legend/mascot DOM and only rebuild the #graph-svg
++    // place: keep the shell/controls/legend DOM and only rebuild the #graph-svg
+     // when the underlying node data actually changed. Mobile (<=1023) still falls
+     // through to the full path so its list view stays fresh (the SVG is display:none).
+     var _isDesktopGraph = false;
+diff --git a/dashboard/src/styles/base.js b/dashboard/src/styles/base.js
+index 5f2609b1b..0e743e16f 100644
+--- a/dashboard/src/styles/base.js
++++ b/dashboard/src/styles/base.js
+@@ -208,44 +208,13 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
+ .graph-wrap::-webkit-scrollbar-track { background: transparent; }
+ .graph-wrap::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+ .graph-wrap svg { width: 100%; min-width: 320px; display: block; }
+-/* Single-row layout:  [lens-icon (52x52)]  [Lens | Color | Filter | Overlay | Story]
+-   The search bar sits on a second line below #graph-controls. Total 2 lines. */
++/* Graph controls and search wrap together across the available width. */
+ .graph-controls { display: flex; flex-direction: row; gap: 10px; align-items: center; padding: 5px 10px; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, color-mix(in srgb, var(--bg2) 80%, transparent), var(--bg1)); position: sticky; top: 0; z-index: 5; }
+ .graph-controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1 1 auto; min-width: 0; }
+ .graph-controls button:hover { border-color: color-mix(in srgb, var(--text2) 35%, transparent) !important; background: color-mix(in srgb, var(--bg3) 70%, var(--bg2)) !important; }
+ .graph-controls select:hover { border-color: color-mix(in srgb, var(--text2) 35%, transparent); }
+ @media (max-width: 720px) { .graph-controls { padding: 4px 8px; gap: 8px; } .graph-controls-row { gap: 5px; } }
+-/* Lens icon — base color matches the sysmetrics widget (#a68ee7 violet).
+-   Per-COLOR-mode classes still override when the user picks a non-default
+-   palette, but the default + status mode read as the sysmetrics tint. */
+-.graph-wrap svg.lens-icon, svg.lens-icon { width: 52px !important; min-width: 0 !important; height: 52px !important; flex-shrink: 0; margin-right: 8px; color: #a68ee7; display: block; overflow: visible; filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 38%, transparent)); cursor: pointer; }
+-.lens-icon.color-status   { color: #a68ee7; }
+-.lens-icon.color-kind     { color: var(--cyan); }
+-.lens-icon.color-trust    { color: var(--blue, #4588e8); }
+-.lens-icon.color-heat     { color: var(--red); }
+-.lens-icon.color-recency  { color: var(--green); }
+-/* Body-shift: whole lens parallaxes a small amount toward cursor.
+-   Pupil-track: sits on top of body-shift and travels further, so the
+-   center symbol shows additional parallax depth relative to the body. */
+-.lens-icon .lens-body-shift     { transition: transform 140ms cubic-bezier(.2,.7,.3,1); }
+-.lens-icon .lens-pupil-track    { transition: transform 90ms cubic-bezier(.2,.7,.3,1); }
+-.lens-icon .lens-pupil-breathe  { transform-origin: 16px 16px; transform-box: view-box; animation: lens-breathe 3.6s ease-in-out infinite; }
+-.lens-icon .lens-glint          { animation: lens-glint 4.2s ease-in-out infinite; }
+-.lens-icon .lens-iris-fill      { animation: lens-iris-fill 3.6s ease-in-out infinite; }
+-.lens-icon.has-filter .lens-aperture-blades { stroke-dasharray: 1.6 1.1; }
+-.lens-icon.has-filter .lens-filter-dot { fill: var(--green); opacity: 0.95; animation: lens-filter-pulse 1.6s ease-in-out infinite; }
+-.lens-icon .lens-filter-dot { fill: currentColor; opacity: 0; transition: opacity 200ms; }
+-@keyframes lens-breathe       { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.82); } }
+-@keyframes lens-iris-fill     { 0%, 100% { opacity: 0.20; } 50% { opacity: 0.45; } }
+-@keyframes lens-glint         { 0%, 80%, 100% { opacity: 0.85; } 40% { opacity: 0.30; } }
+-@keyframes lens-filter-pulse  { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.45; } }
+-@media (prefers-reduced-motion: reduce) {
+-  .lens-icon .lens-pupil-breathe, .lens-icon .lens-glint, .lens-icon .lens-iris-fill, .lens-icon .lens-filter-dot { animation: none; }
+-  .lens-icon .lens-pupil-track, .lens-icon .lens-body-shift { transition: none; }
+-}
+ .detail-panel { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); flex-shrink: 0; overflow-y: auto; max-height: 100%; }
+-.sidebar-mascot { position: fixed; bottom: 32px; right: 0; width: 386px; pointer-events: none; z-index: 0; display: flex; justify-content: center; }
+-.sidebar-mascot svg { width: 160%; max-width: none; display: block; height: auto; opacity: 0.85; }
+ .detail-panel::-webkit-scrollbar { width: 4px; }
+ .detail-panel::-webkit-scrollbar-track { background: transparent; }
+ .detail-panel::-webkit-scrollbar-thumb { background: var(--border3); border-radius: 2px; }
+diff --git a/dashboard/src/styles/design-system.js b/dashboard/src/styles/design-system.js
+index 616f91681..90fef226a 100644
+--- a/dashboard/src/styles/design-system.js
++++ b/dashboard/src/styles/design-system.js
+@@ -104,7 +104,6 @@ export const APP_DESIGN_CSS = String.raw`
+ .graph-controls button[aria-pressed] { color:var(--text2)!important; background:var(--bg1)!important; border-color:var(--border2)!important; }
+ .graph-controls button[aria-pressed="true"] { color:var(--accent)!important; background:var(--accent-soft)!important; border-color:var(--accent)!important; }
+ .graph-controls select { min-height:32px; font-size:12px!important; border-radius:5px; }
+-.graph-wrap .graph-controls svg.lens-icon { width:32px!important; height:32px!important; color:var(--accent); filter:none; margin-right:0; }
+ .graph-wrap > svg text { font-family:var(--font-ui); }
+ .graph-search-bar { background:var(--bg1); padding:8px 12px; }
+ #graph-search { font:14px var(--font-ui)!important; min-height:36px; border-radius:var(--radius-sm); }
+diff --git a/dashboard/src/styles/responsive.js b/dashboard/src/styles/responsive.js
+index c83ed6b0a..22268db1f 100644
+--- a/dashboard/src/styles/responsive.js
++++ b/dashboard/src/styles/responsive.js
+@@ -253,7 +253,6 @@ export const RESPONSIVE_CSS = `
+   #stickbug-canvas, .stickbug-speech { display: none !important; }
+   .search-bar input { width: 150px; }
+   .main-3col { grid-template-columns: 1fr 300px; }
+-  .sidebar-mascot { width: 300px; }
+   .pp-stats { margin-left: 0; }
+ }
+ 

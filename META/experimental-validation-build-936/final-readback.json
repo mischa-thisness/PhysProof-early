@@ -1,0 +1,98 @@
+{
+  "checked_at": "2026-10-10T02:54:54.349889+00:00",
+  "source_commit": "bec2ff230cfdf3e14de52a199a9448770d4faab6",
+  "checks": {
+    "intelligence": {
+      "url": "https://physproof.thisness.us/api/intelligence",
+      "sha256": "ad31284428a4cb4a17cd5919150d7b1d0ae41128858edc5d51f5889910b5584d",
+      "publish": {
+        "nonce": "0ee704b987714d228202b2a8231fe02b",
+        "git_hash_full": "bec2ff230cfdf3e14de52a199a9448770d4faab6",
+        "physproof_tree": "f5bad203246995694bfd959d1ba1dbc24d70fcc4",
+        "tree_dirty": false,
+        "seat": "legion-cachy",
+        "refresh_started_at": "2026-10-10T02:51:26.637872+00:00",
+        "refresh_finished_at": "2026-10-10T02:52:10.695221+00:00"
+      },
+      "axiom_matrix_stats": {
+        "total_axioms": 133,
+        "total_experiments": 356,
+        "axioms_with_experiment_coverage": 0,
+        "coverage_pct": 0,
+        "axioms_with_any_usage": 73,
+        "reachable_coverage_pct": 54.9,
+        "dead_axioms": 60,
+        "reserved_axioms": 73,
+        "by_level": {
+          "kernel": {
+            "count": 0,
+            "covered": 0
+          },
+          "mathlib-debt": {
+            "count": 2,
+            "covered": 0
+          },
+          "physics": {
+            "count": 131,
+            "covered": 0
+          },
+          "placeholder": {
+            "count": 0,
+            "covered": 0
+          }
+        },
+        "coverage_basis": "measured Lean axiom closures of registered validation witnesses; checked receipt reuse permitted",
+        "coverage_scope": "registered witnesses only; proof dependence is not experimental confirmation",
+        "experiments_with_witness": 265,
+        "experiments_without_witness": 91,
+        "registered_witnesses_measured": 395,
+        "evidence_status": "current"
+      }
+    },
+    "unified-validation": {
+      "url": "https://physproof.thisness.us/api/unified-validation",
+      "sha256": "caca62d7c54f3b43aec26b42d919ad6a0c847e3578815598ef70022e45223495",
+      "exact_local_match": true,
+      "counts": {
+        "rows": 356,
+        "registered": 261,
+        "reviewed": 16,
+        "predictions": 249,
+        "bands": 60,
+        "refutations": 86,
+        "domains": {
+          "information_theory": 47,
+          "other": 74,
+          "condensed_matter": 28,
+          "cosmology_gravity": 42,
+          "particle_physics": 88,
+          "quantum_info": 43,
+          "quantum_gravity": 34
+        }
+      },
+      "hub": {
+        "name": "PhysProof.unified_validation_expanded",
+        "file": "PhysProof/Validation/Unified.lean",
+        "line": 92
+      },
+      "verification": {
+        "local_build": true,
+        "receipt": "META/experimental-validation-build-936/build.json",
+        "checked_at": "2026-10-10T02:22:05.863268+00:00",
+        "scope": "Local full Lean build; no independent replay attested."
+      },
+      "source_fingerprint": "23be0835182cfae70185b6e12b870b4d1453a037a6a4dd3c215373c5c311eb35"
+    }
+  },
+  "full_freshness_exit_code": 0,
+  "logs": [
+    {
+      "path": "META/experimental-validation-build-936/final-live-freshness.log",
+      "sha256": "ee0972e7def37fb17413e69f83e87d466c22f29ee8433c80a08a517dda7f55f1"
+    },
+    {
+      "path": "META/experimental-validation-build-936/final-data-push.log",
+      "sha256": "387d040311ea3059e761e083418150882179b698df1242507072325981c8b6a6"
+    }
+  ]
+}

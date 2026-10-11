@@ -1,0 +1,58 @@
+{
+  "before_sha256": "1f27409653515b0b269a451e9c0a2b47665b3d2aa0152d7eee81ac74ac291934",
+  "after_sha256": "b6c8ade8b7178d3a6e5abb80d6d58925d2fd89a0aaca9c6a41fce07a233c4778",
+  "changes": [
+    {
+      "before": ".pp-stats { margin:0!important; gap:8px; align-items:stretch; }",
+      "after": ".pp-stats { margin:0!important; gap:4px; align-items:stretch; }"
+    },
+    {
+      "before": "align-content:flex-start; align-items:center; gap:5px; min-width:0; padding:8px 10px;",
+      "after": "align-content:flex-start; align-items:center; gap:2px 4px; min-width:0; padding:4px 6px;"
+    },
+    {
+      "before": "flex-basis:100%; margin:0 0 3px!important; padding:0!important;",
+      "after": "flex-basis:100%; margin:0!important; padding:0!important;"
+    },
+    {
+      "before": ".pp-metric-proof .pp-metric-heading { flex:0 0 auto; max-width:80px; margin:0 8px 0 0!important; }",
+      "after": ".pp-metric-proof .pp-metric-heading { flex:0 0 auto; max-width:72px; margin:0 4px 0 0!important; }"
+    },
+    {
+      "before": ".pp-stats .pp-stats-extra { display:grid; grid-template-columns:1.75fr .9fr 1.1fr; gap:8px; width:100%; }",
+      "after": ".pp-stats .pp-stats-extra { display:grid; grid-template-columns:1.75fr .9fr 1.1fr; gap:4px; width:100%; }"
+    },
+    {
+      "before": ".pp-stat { align-items:center; gap:6px; }",
+      "after": ".pp-stat { align-items:center; gap:4px; }"
+    },
+    {
+      "before": ".pp-metric-group .pp-stat-clickable { min-height:28px; padding:3px 6px; }",
+      "after": ".pp-metric-group .pp-stat-clickable { min-height:24px; padding:1px 4px; }"
+    },
+    {
+      "before": "  .pp-metric-proof .pp-metric-heading { flex-basis:100%; max-width:none; margin-bottom:3px!important; }\n",
+      "after": ""
+    },
+    {
+      "before": "  body:has(.sc-live) .pp-stats .pp-stats-extra.expanded { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }",
+      "after": "  body:has(.sc-live) .pp-stats .pp-stats-extra.expanded { display:grid; grid-template-columns:1.75fr .9fr 1.1fr; }"
+    },
+    {
+      "before": "  .pp-stats .pp-stats-extra.expanded { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }",
+      "after": "  .pp-stats .pp-stats-extra.expanded { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }\n  .pp-stats-extra.expanded .pp-metric-physics { grid-column:1 / -1; }"
+    },
+    {
+      "before": "  .pp-metric-group .pp-stat-clickable { min-height:36px; padding:5px 8px; }",
+      "after": "  .pp-metric-group .pp-stat-clickable { min-height:28px; padding:3px 4px; }"
+    },
+    {
+      "before": "@media (min-width:1024px) and (max-width:1279px) {",
+      "after": "/* Expanded compact stats keep the collapse control beside the group title. */\n@media (max-width:1279px) {\n  .pp-stats:has(.pp-stats-extra.expanded) { position:relative; }\n  .pp-stats:has(.pp-stats-extra.expanded) .pp-stats-toggle { position:absolute; top:3px; right:6px; z-index:1; min-height:24px; padding:0 4px; }\n  .pp-stats:has(.pp-stats-extra.expanded) .pp-metric-proof .pp-metric-heading { min-height:24px; padding-right:44px!important; }\n}\n@media (min-width:1024px) and (max-width:1279px) {"
+    },
+    {
+      "before": ".pp-metric-proof { width:100%; }",
+      "after": ".pp-metric-proof { width:100%; }\n.pp-metric-proof .hardnow-decl { max-width:18ch; }"
+    }
+  ]
+}

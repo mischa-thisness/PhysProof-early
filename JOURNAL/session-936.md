@@ -58,6 +58,13 @@ Main source `d558cd5f94e2acbc56dc0f920175136fc1f3cda9` passes the full 8,989-job
 
 The authored heartbeat's label, session, title and exact body match the [public readback](../META/s936-grid-heartbeat-readback.json). Both SVG viewports pass strict smoke with layout sketches and the required mobile twin and were rendered for visual inspection. This heartbeat receipt does not establish full dashboard publication.
 
+
+## Codex followup: Honest Ledger source audit (2026-10-10 UTC)
+
+The [nine-record source audit](../META/ledger-evidence-audit-2026-10-09/README.md) is integrated into main at `3c2285bbbf`. It explains all five false flags and four selected passing checks through exact statements, source hashes and primary-source notes. These source audits remain separate from the ten physical-bound trail reviews, and no Lean statement or scientific input changed. The integration preserved 227 unrelated pending files and the existing session-936 README updates.
+
+The cached full build passed 8989 jobs; nine evidence-boundary tests and 83 browser assertions passed, with zero browser runtime errors. Dashboard smoke passed every hard assertion. Normal publication stopped before upload because copied compiler artifacts were older than the worktree's source timestamps. A fresh build of the project modules is running; publication and a current build receipt are not inferred from the earlier cached run. A separate followup will record the actual public result.
+
 ## Codex followup: Ledger publication verified (2026-10-10 UTC)
 
 Integrated the concurrent published hydrogen release with the final Ledger audit refinements and published signed source a93c6d7fc through the normal deployment. The catalogue has 356 rows, 16 reviewed derivation trails and 10 source audits covering all six false flags. The unchanged Lean source passed the full 8996-job wrapper build; ten generator tests and 83 browser assertions passed. Production passed 16 core browser checks, 11 API routes and full header freshness with zero stale, mismatched, regressed or inconclusive values. Exact Worker bytes, catalogue, five derivation-source files, Atlas and Progress agree. Evidence: META/ledger-publication-integration-2026-10-10/{deployment.json,publication-readback.json,source-and-graph-readback.json,deployment-freshness.json}. Independent replay remains attributed to the earlier hydrogen proof commit; physical scope limits remain explicit.

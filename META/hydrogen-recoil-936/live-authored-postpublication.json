@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-10T19:35:28.665326+00:00",
+  "author": "Codex independent preservation reviewer",
+  "session_id": "936",
+  "source_revision": "e32458f1792e402ebd2407f7849dda99d841872c",
+  "user_agent": "physproof-freshness-check/1",
+  "requests": {
+    "continuity": {
+      "url": "https://physproof.thisness.us/api/session-continuity",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sat, 10 Oct 2026 19:35:27 GMT",
+        "Content-Type": "application/json"
+      },
+      "sha256": "2f89911a7898b12d20393c8b40b0369aee33b7061c3e6ac0770edf3f34ed35c5",
+      "bytes": 1041310
+    },
+    "heartbeats": {
+      "url": "https://physproof.thisness.us/api/heartbeats",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sat, 10 Oct 2026 19:35:28 GMT",
+        "ETag": "\"hb2904282-32efb408\"",
+        "Content-Type": "application/json"
+      },
+      "sha256": "774c3d092d6d84a9bc25203fe0e07225fd9c6ca1e0954696ecbc3b62905fc5f8",
+      "bytes": 2921688
+    }
+  },
+  "published_continuity_source_revision": "e32458f1792e402ebd2407f7849dda99d841872c",
+  "preservation_passed": true,
+  "comparison": {
+    "authored_record_count_before": 199,
+    "authored_record_count_live": 203,
+    "missing_authored_records": [],
+    "different_authored_records": [],
+    "event_count_before": 1086,
+    "event_count_live": 1086,
+    "missing_events": [],
+    "different_events": [],
+    "heartbeat_count_before": 750,
+    "heartbeat_count_live": 750,
+    "missing_or_changed_heartbeat_entry_objects": 0
+  },
+  "local_input_coverage": {
+    "all_current_local_items_present_identically": true,
+    "missing_records": [],
+    "different_records": [],
+    "missing_events": [],
+    "different_events": [],
+    "missing_or_changed_heartbeat_entry_objects": 0
+  },
+  "historical_conflicts": {
+    "policy": "Authored payloads are compared after removing only computed report metadata. Existing disagreement/conflict annotations are preserved history, not a copy failure.",
+    "before_warning_counts": {
+      "session_conflict": 2,
+      "decision_conflict": 5,
+      "investigation_conflict": 1,
+      "followup_conflict": 7
+    },
+    "live_warning_counts": {
+      "session_conflict": 2,
+      "decision_conflict": 5,
+      "investigation_conflict": 1,
+      "followup_conflict": 7
+    },
+    "computed_fields_excluded": [
+      "conflict",
+      "effective_status",
+      "evidence_valid",
+      "followup_ids",
+      "match_status",
+      "matched_event_ids",
+      "matched_record_ids",
+      "record_path",
+      "subject_key"
+    ]
+  },
+  "source_hash_summary": {
+    "path": "META/hydrogen-recoil-936/live-authored-postpublication-hashes.json",
+    "sha256": "1900cad04dba31f375c7aaee3a18186714546d745ddc9c3530841496ebd10f5a",
+    "file_count": 1297,
+    "aggregate_source_hash": "db87e1b036b9f6e23a44423f91e505cf2f6ed6609a779309310ff9a6dcf3b597"
+  },
+  "scope": "Read-only live GET requests and create-only preservation receipts. No source edits, lifecycle or publication action. Content hashes preserve exact authored object identity without reproducing authored bodies in this receipt."
+}

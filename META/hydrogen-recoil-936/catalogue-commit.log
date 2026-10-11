@@ -1,0 +1,37 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+1:01PM INF 0 commits scanned.
+1:01PM INF scanned ~119293 bytes (119.29 KB) in 22.7ms
+1:01PM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+🔍 Dashboard source staged — validating + building the bundle...
+  Source checks (shell.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  Source checks (client-app.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  esbuild config: minify is true
+  Build output: V8 syntax OK (2,179,485 chars of client JS)
+  Build output: no known bad patterns
+  ✅ All pre-deploy validation checks passed
+  ✅ dashboard bundle builds clean
+  ✅ dashboard prose carries no stale project statistic
+✅ Pre-commit checks passed - proceeding with commit
+[codex/experimental-validation-2026-10-09 d682bab15] Bind the finite-mass catalogue and Progress to the checked source
+ 14 files changed, 2362 insertions(+), 564 deletions(-)
+ create mode 100644 META/hydrogen-recoil-936/heartbeat-readback.json
+ create mode 100644 META/hydrogen-recoil-936/heartbeat.md
+ create mode 100644 META/hydrogen-recoil-936/progress-relocation-review.json
+ create mode 100644 META/hydrogen-recoil-936/progress-review.json
+ create mode 100644 META/hydrogen-recoil-936/relocation/build.json
+ create mode 100644 META/hydrogen-recoil-936/relocation/lean-build.log
+ create mode 100644 META/hydrogen-recoil-936/removed-stale-artifacts.json

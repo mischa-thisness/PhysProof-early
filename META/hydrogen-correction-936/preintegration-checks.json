@@ -1,0 +1,43 @@
+[
+  {
+    "name": "yaml-lint",
+    "command": [
+      "bash",
+      "scripts/dashboard-yaml-lint.sh"
+    ],
+    "exit_code": 0,
+    "log": "META/hydrogen-correction-936/yaml-lint.log",
+    "sha256": "9aa3c9043179dd940d9d24be1e1322e37094175cdf0e010bd6c46ef19e43bb4d"
+  },
+  {
+    "name": "architecture",
+    "command": [
+      "python3",
+      "scripts/check-architecture-layers.py",
+      "--gate"
+    ],
+    "exit_code": 0,
+    "log": "META/hydrogen-correction-936/architecture.log",
+    "sha256": "aa51fbe58b4d4e722bbba30584b0e90d39dd3304a6bcc32ba523d358ad80b6e4"
+  },
+  {
+    "name": "bound-ratchet",
+    "command": [
+      "python3",
+      "scripts/check-bound-widening.py"
+    ],
+    "exit_code": 0,
+    "log": "META/hydrogen-correction-936/bound-ratchet.log",
+    "sha256": "bba8456da857694d3ff7a42d66ff0945582e707b131c3fada7fac6963e61af66"
+  },
+  {
+    "name": "catalogue-tests",
+    "command": [
+      "python3",
+      "tests/test-unified-validation.py"
+    ],
+    "exit_code": 0,
+    "log": "META/hydrogen-correction-936/catalogue-tests.log",
+    "sha256": "eabb2209d3d6ae302216ebd4fa91ef7d6bc1fb7aab5dc0fe7aff0c99aecd6c9f"
+  }
+]
