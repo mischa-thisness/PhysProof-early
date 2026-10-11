@@ -1,0 +1,45 @@
+{
+  "id": "self-verification-chain",
+  "entry": {
+    "id": "self-verification-chain",
+    "title": "Self-verification chain / kernel-BF bridge",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The self-verification chain is PhysProof’s intended connection from a formal typechecker through encoded machine execution to a Brainfuck program reproducing the checker’s verdict. In the inspected source, <code>self_verification_chain</code> remains admitted. Its conclusion allows an unconstrained input containing the answer, and a separate theorem demonstrates that an echo program satisfies that conclusion without simulating a checker. The two <code>*_simulable</code> results assert only existence of halting runs. A meaningful simulation needs a pinned input encoding and output-correctness relation; the current unrestricted <code>VEnv</code> cannot inject into finite byte lists, so an appropriate restricted environment type is also required.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/Metatheory/Soundness.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/Metatheory/Soundness.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Metatheory/Soundness.lean"
+    },
+    "match_terms": [
+      "self-verification chain",
+      "kernel-BF bridge"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Foundations/Metatheory/Soundness.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Metatheory/Soundness.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "f50e8c1cc62ebaea86e8b51e675307373b30a02370e7da0bb8368a208056850a",
+        "lines_or_sections": "436–505; 574–605; 637–675; 750–771",
+        "supports": "Weak halting statements, open chain, explicit echo counterexample and unencodable environment type."
+      }
+    ],
+    "findings": [
+      "Updated to include already-proved statement degeneracy and cardinality obstruction, not merely a missing implementation. Removed camera analogy suggesting meaningful closure already exists."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

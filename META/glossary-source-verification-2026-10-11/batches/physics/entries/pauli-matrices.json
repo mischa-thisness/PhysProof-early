@@ -1,0 +1,56 @@
+{
+  "id": "pauli-matrices",
+  "entry": {
+    "id": "pauli-matrices",
+    "title": "Pauli matrices",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Pauli matrices X, Y and Z are three Hermitian two-by-two matrices whose squares are the identity. They represent qubit spin observables and, together with the identity, span all two-by-two complex matrices.</p>\n<p class=\"entry-scope\">Tensor products of Pauli matrices describe multi-qubit observables. Outcomes and correlation bounds also require a specified state and measurement arrangement.</p>\n\n<p>Source: <code>PhysProof/Physics/Quantum/Pauli.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Quantum/Pauli.lean"
+    },
+    "match_terms": [
+      "Pauli matrices",
+      "Pauli matrix",
+      "Pauli X",
+      "Pauli Y",
+      "Pauli Z"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Quantum/Pauli.lean",
+      "PhysProof/Physics/Quantum/MerminGHZ.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/Pauli.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "2820b8a26acacf2a91b5bfa77ec4147c27c74460706a848b77db97b4217b4874",
+        "lines_or_sections": "101–129; 137–189; 197–229",
+        "supports": "Explicit matrices, involutions, commutation and Hermiticity."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "885d8f834e03b9eb9f5878ca865688f4ca99e8722dde318620f6b17b418ae8cd",
+        "lines_or_sections": "250–307",
+        "supports": "Tensor-product observables and specified GHZ state."
+      }
+    ],
+    "findings": [
+      "Retained statement; identity plus X,Y,Z span is verified directly from their four explicit matrix entries (off-diagonal coefficients (b+c)/2 and (c−b)/(2i), diagonal coefficients (a+d)/2 and (a−d)/2). This is elementary source-based algebra, not a claim of a new Lean theorem."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

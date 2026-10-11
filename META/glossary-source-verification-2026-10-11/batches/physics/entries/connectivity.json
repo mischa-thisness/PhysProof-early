@@ -1,0 +1,46 @@
+{
+  "id": "connectivity",
+  "entry": {
+    "id": "connectivity",
+    "title": "connected components / connectivity",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Vertices belong to one connected component when a path joins them. For a finite undirected graph, the multiplicity of zero in its Laplacian spectrum equals the number of connected components.</p>\n<p class=\"entry-scope\">For at least two vertices, λ₂ denotes the second eigenvalue including multiplicity: it is positive exactly for a connected graph. Removing zero eigenvalues before selecting a value instead computes the first positive eigenvalue.</p>\n\n<p>Source: <code>scripts/compute-universe-metrics.py</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/compute-universe-metrics.py"
+    },
+    "match_terms": [
+      "connected component",
+      "connected components",
+      "graph connectivity"
+    ],
+    "source_references": [
+      "scripts/compute-universe-metrics.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/compute-universe-metrics.py",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "f744ff2e58b845920771c0180f8afa4ca357e5cc39ea2bc22f3cbd735772861a",
+        "lines_or_sections": "552–605",
+        "supports": "Exact component traversal, zero multiplicity assignment and second eigenvalue versus first positive selection."
+      }
+    ],
+    "findings": [
+      "Retained multiplicity-sensitive λ₂ definition, including at-least-two-vertices domain. Source uses exact component count but floating-point nonzero eigenvalues."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "superdense-coding",
+  "entry": {
+    "id": "superdense-coding",
+    "title": "Superdense coding",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Superdense coding uses a shared entangled pair to encode two classical bits into local operations on one qubit, which is then transmitted and jointly measured with the other half.</p>\n<p class=\"entry-scope\">The two-bit capacity includes the pre-shared entanglement resource. It does not mean an isolated qubit directly carries two independently readable classical bits without assistance.</p>\n\n<p>Source: <code>PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://www.preskill.caltech.edu/ph229/notes/chap4_01.pdf"
+    },
+    "match_terms": [
+      "superdense coding",
+      "dense coding"
+    ],
+    "source_references": [
+      "https://www.preskill.caltech.edu/ph229/notes/chap4_01.pdf",
+      "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://www.preskill.caltech.edu/ph229/notes/chap4_01.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Section4.4.1, printed pp28–29",
+        "supports": "Two classical bits using shared entanglement, local operation and transmission of one half."
+      },
+      {
+        "path_or_url": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "b766f03bef61453e491b744a94cc68d715efe9c682a124d28dcf943c9d0109cc",
+        "lines_or_sections": "61–110",
+        "supports": "Measured capacity band; logarithmic reference derivations; restricted-analyzer bound separate."
+      }
+    ],
+    "findings": [
+      "Retained pre-shared entanglement accounting; actual experiment capacity and ideal two-bit protocol are distinct."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

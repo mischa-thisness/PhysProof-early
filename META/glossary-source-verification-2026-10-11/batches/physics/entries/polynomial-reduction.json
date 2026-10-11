@@ -1,0 +1,55 @@
+{
+  "id": "polynomial-reduction",
+  "entry": {
+    "id": "polynomial-reduction",
+    "title": "Polynomial-time reduction",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A polynomial-time many-one reduction maps instances of one decision problem to another in polynomial time, with membership preserved in both directions.</p>\n<p class=\"entry-scope\">Such a reduction transfers an efficient solver for the target to the source. It does not by itself prove either problem hard; NP-hardness requires reductions from every problem in NP, typically by composition.</p>\n\n<p>Source: <code>PhysProof/Foundations/Complexity/CookLevin/Model.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Complexity/CookLevin/TimedTableau.lean"
+    },
+    "match_terms": [
+      "polynomial-time reduction",
+      "polynomial reduction",
+      "many-one reduction",
+      "Karp reduction"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/Complexity/CookLevin/TimedTableau.lean",
+      "PhysProof/Foundations/Complexity/QMA.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Complexity/CookLevin/TimedTableau.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "33d6dba676896ffc78c45409394aba56e0a9a2d530e2abebc5d387324f7e8f3c",
+        "lines_or_sections": "69–86",
+        "supports": "Reduction has an actual timed machine, finite alphabet and iff correctness; NP-hardness quantifies over NP languages."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Complexity/QMA.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "4fb53969735853813698bc16358240dd3d708d9c1acd634efe03a530557d6f2a",
+        "lines_or_sections": "162–171",
+        "supports": "Promise reductions separately preserve yes and no sets."
+      }
+    ],
+    "findings": [
+      "Retained many-one iff and complexity-transfer scope. Source uses actual machine-time evidence, not merely a map with a complexity label."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

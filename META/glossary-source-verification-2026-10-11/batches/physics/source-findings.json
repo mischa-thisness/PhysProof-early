@@ -1,0 +1,660 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-10-11",
+  "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+  "purpose": "Implementation and interpretation limitations found or confirmed while reviewing the glossary; these remain separate from glossary wording corrections.",
+  "findings": [
+    {
+      "id": "physics-001",
+      "title": "Wightman record is narrower than the standard field-distribution package",
+      "glossary_entries": [
+        "wightman",
+        "wightman-functions"
+      ],
+      "status": "source limitation recorded; Lean unchanged",
+      "inspected_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "c439412e0c53997fcec5f39dd0fa50863d81975c718e32146a91b6728e6d4056",
+          "lines_or_sections": "461–739; 1060–1092",
+          "supports": "Local common domain, covariance, spectral-condition and smeared-product fields."
+        },
+        {
+          "path_or_url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "Section 3, axioms and problem statement",
+          "supports": "Textbook field-theory requirements and separate mass-gap target."
+        },
+        {
+          "path_or_url": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "c439412e0c53997fcec5f39dd0fa50863d81975c718e32146a91b6728e6d4056",
+          "lines_or_sections": "1060–1099",
+          "supports": "Ordered smeared-field product expectation, not a pointwise function."
+        }
+      ],
+      "finding": "The inspected WightmanTheory record supplies a common domain, covariance, spectrum/locality and vacuum data, but does not require continuity or linearity of the fieldMap in its test-function argument or vacuum cyclicity. The bosonic commutator locality requirement is also a specific case. Its named correlation functions cannot automatically be advertised as the full standard tempered-distribution framework.",
+      "separate_followup": "Cross-review which downstream reconstruction claims need these missing conditions, then design explicit additional fields or narrower names without silently strengthening existing claims.",
+      "scope_limit": "Source inspection at the pinned revision. This ledger neither repairs the theorem nor claims a new kernel replay. Existing in-source warnings remain attributed to that source."
+    },
+    {
+      "id": "physics-002",
+      "title": "FineGrainingAxiom assumes squared-coefficient proportionality",
+      "glossary_entries": [
+        "envariance"
+      ],
+      "status": "source limitation recorded; Lean unchanged",
+      "inspected_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "45f6f11207efc427d16b30f3cec2f0984bcc9312a39b7e5040cd6a9378364614",
+          "lines_or_sections": "185–225; 982–1018; 1055–1109",
+          "supports": "Envariance definition, equal-coefficient argument, and explicit squared-coefficient proportionality premise."
+        }
+      ],
+      "finding": "FineGrainingAxiom includes an existential c with prob i = c * coefficient i ^ 2 for every i. born_rule_from_envariance then derives c=1 from normalization. This is not an independent derivation of fine-graining additivity/continuity from envariance alone.",
+      "separate_followup": "Keep the conditional normalization theorem, and separately formalize any intended argument establishing the proportionality premise.",
+      "scope_limit": "Source inspection at the pinned revision. This ledger neither repairs the theorem nor claims a new kernel replay. Existing in-source warnings remain attributed to that source."
+    },
+    {
+      "id": "physics-003",
+      "title": "Local discord is an entropy-bound proxy, not standard optimized discord",
+      "glossary_entries": [
+        "quantum-discord"
+      ],
+      "status": "source limitation recorded; Lean unchanged",
+      "inspected_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "1643bf6d62eb381d5fab5495b38f71779a466a59fc58360ce66e042d58c74100",
+          "lines_or_sections": "302–365",
+          "supports": "Implemented sSup and subtraction use joint entropy, not optimized conditional entropy."
+        },
+        {
+          "path_or_url": "https://arxiv.org/html/quant-ph/0105072v3",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "Equations 7–12 and minimization paragraph",
+          "supports": "Standard one-sided measurement-dependent discord."
+        }
+      ],
+      "finding": "classicalCorrelation takes a supremum over nonnegative r bounded by joint von Neumann entropy with an orthonormal-basis probability witness. It does not compute outcome-conditioned state entropy. quantumDiscord subtracts this from joint entropy, not I(S:F). The nearby standard-discord prose does not match the expression.",
+      "separate_followup": "Rename/narrow the proxy or construct genuine marginal/conditional states and the optimized classical-correlation functional before transferring standard discord or spectrum-broadcast interpretations.",
+      "scope_limit": "Source inspection at the pinned revision. This ledger neither repairs the theorem nor claims a new kernel replay. Existing in-source warnings remain attributed to that source."
+    },
+    {
+      "id": "physics-004",
+      "title": "Constructor no-cloning theorem uses a direct product",
+      "glossary_entries": [
+        "no-cloning"
+      ],
+      "status": "source limitation recorded; Lean unchanged",
+      "inspected_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "f1445b02543e499e3da9b50f36d0a71eeba9a1a6ce483c9c28fadc8e4cae00ba",
+          "lines_or_sections": "258–293",
+          "supports": "Direct-product additive-inner-product obstruction; not tensor copying."
+        },
+        {
+          "path_or_url": "https://www.preskill.caltech.edu/ph229/notes/chap4_01.pdf",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "Section 4.5.2, equations 4.108–4.111",
+          "supports": "Tensor-product unitary cloning obstruction for distinct nonorthogonal pure states."
+        }
+      ],
+      "finding": "quantum_no_cloning_from_constructors prohibits x↦(x,x) for a map preserving the additive direct-product inner product. Physical cloning uses a tensor-product output and multiplicative product-state inner products. This theorem does not establish the standard quantum no-cloning theorem.",
+      "separate_followup": "Retain the actual direct-product impossibility result and formalize a separate tensor-product cloning statement with state/domain hypotheses.",
+      "scope_limit": "Source inspection at the pinned revision. This ledger neither repairs the theorem nor claims a new kernel replay. Existing in-source warnings remain attributed to that source."
+    },
+    {
+      "id": "physics-005",
+      "title": "Information-medium task fields do not enforce the named tasks",
+      "glossary_entries": [
+        "information-medium"
+      ],
+      "status": "source limitation recorded; Lean unchanged",
+      "inspected_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "f1445b02543e499e3da9b50f36d0a71eeba9a1a6ce483c9c28fadc8e4cae00ba",
+          "lines_or_sections": "153–228; 258–293; 327–336",
+          "supports": "InformationMedium fields, classical witness, direct-product no-copy result and unary-encoding theorem."
+        }
+      ],
+      "finding": "The distinguishable field only asks for some possible task, without relating its output to the two attributes. The copyable field likewise asks for some possible task on S×S, without a blank-to-duplicate specification. permutable permits individual attribute-to-attribute transformations rather than a simultaneous permutation. classicalMedium satisfies these weak fields with universal-set/constant/identity constructions.",
+      "separate_followup": "Specify relational measurement/copy/permutation tasks before using the structure to certify physical information media.",
+      "scope_limit": "Source inspection at the pinned revision. This ledger neither repairs the theorem nor claims a new kernel replay. Existing in-source warnings remain attributed to that source."
+    },
+    {
+      "id": "physics-006",
+      "title": "Constructor repeatability and approximation are not supplied by the task carrier",
+      "glossary_entries": [
+        "constructor-task"
+      ],
+      "status": "source limitation recorded; Lean unchanged",
+      "inspected_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Foundations/ConstructorTheory/Task.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "a981ad9c34c2bd5b1288f798c668db381cc3a99e305fb5639b920d4a2bd87883",
+          "lines_or_sections": "165–183; 238–310",
+          "supports": "One input/output attribute pair, transform, repeatability placeholder and possibility definition."
+        }
+      ],
+      "finding": "The local task framework uses input/output attributes and exact transformations. Repeatability is carried by ConstructorRetainsAbility.placeholder; the generic carrier does not formalize arbitrarily accurate repeatable physical constructors.",
+      "separate_followup": "Separate the exact abstract-task algebra from a future approximate physical realizability and repeatability model.",
+      "scope_limit": "Source inspection at the pinned revision. This ledger neither repairs the theorem nor claims a new kernel replay. Existing in-source warnings remain attributed to that source."
+    },
+    {
+      "id": "physics-007",
+      "title": "Two-dimensional SU(2) benchmark uses integer spin labels only",
+      "glossary_entries": [
+        "yang-mills-2d"
+      ],
+      "status": "source limitation recorded; Lean unchanged",
+      "inspected_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "fc20c66fff0eb3fa995eae63a9ded478672cde4c7c8c34c69170c448add92ee4",
+          "lines_or_sections": "166–179; 211–242; 308–365; 400–405",
+          "supports": "Integer-index Casimir, transfer weights, gap normalization and partition sum."
+        }
+      ],
+      "finding": "The character-series benchmark sums over j:ℕ with Casimir j(j+1), a chosen heat weight and a resulting first modeled gap g². A full SU(2) irreducible list includes half-integer spins; convention and representation content must be checked before interpreting this as the complete standard SU(2) heat-kernel spectrum.",
+      "separate_followup": "Document the represented sector/normalization or extend the index and rederive the numerical gap in the intended convention.",
+      "scope_limit": "Source inspection at the pinned revision. This ledger neither repairs the theorem nor claims a new kernel replay. Existing in-source warnings remain attributed to that source."
+    },
+    {
+      "id": "physics-008",
+      "title": "Theorem name freeScalarField_isWightman overstates its conclusion",
+      "glossary_entries": [
+        "free-field"
+      ],
+      "status": "source limitation recorded; Lean unchanged",
+      "inspected_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "71c41712767699fc7be2b86c5772bee9c03115ce2251417bad3cb8415b6e51f2",
+          "lines_or_sections": "284–372; 746–864; 1015; 1311; 1448–1520",
+          "supports": "Mass shell, Fock construction, domain issues and actual theorem conclusion."
+        }
+      ],
+      "finding": "At the inspected revision freeScalarField_isWightman proves isNontrivial, not the construction of the WightmanTheory record itself. The file also records an obstruction to unrestricted additivity of its totalized operators.",
+      "separate_followup": "Audit downstream prose and preserve common-domain operator conditions; inspect the separately defined freeScalarField record and any stronger distribution/cyclicity requirements before attributing them to this theorem.",
+      "scope_limit": "Source inspection at the pinned revision. This ledger neither repairs the theorem nor claims a new kernel replay. Existing in-source warnings remain attributed to that source."
+    },
+    {
+      "id": "physics-009",
+      "title": "Coarse-graining structure lacks projector/rank constraints",
+      "glossary_entries": [
+        "quantum-boltzmann-entropy"
+      ],
+      "status": "source limitation recorded; Lean unchanged",
+      "inspected_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "53877175f3a3b7367bcc4681b05280a0df346145742a085e204cf34e36193e47",
+          "lines_or_sections": "106–116; 189–204; 290–338",
+          "supports": "Actual weak coarsegraining record, weighted logarithms and conditional positivity."
+        }
+      ],
+      "finding": "CoarseGraining supplies Hermitian matrices summing to identity and separate natural dimensions. It does not require positivity, idempotence, pairwise orthogonality or agreement between the dimension field and rank. Consequently the trace weights are not automatically probabilities, and declared dimensions need not be macrospace dimensions. Later nonnegativity assumptions are material.",
+      "separate_followup": "Strengthen or rename the carrier and prove normalization/nonnegativity for actual projector families before applying standard quantum Boltzmann entropy interpretations.",
+      "scope_limit": "Source inspection at the pinned revision. This ledger neither repairs the theorem nor claims a new kernel replay. Existing in-source warnings remain attributed to that source."
+    },
+    {
+      "id": "physics-010",
+      "title": "Periodic-and-BB-safe capstone does not place the actual period inside a safe window",
+      "glossary_entries": [
+        "boltzmann-brain"
+      ],
+      "status": "source limitation recorded; Lean unchanged",
+      "inspected_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "8f1c72a667ceb08c28031a07666a2912263e399b80f29ac2207fd0a970c8c2c6",
+          "lines_or_sections": "101–135",
+          "supports": "Capstone proves independent numerical window, not inclusion of actual period."
+        },
+        {
+          "path_or_url": "PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "b3ca5a46c4f7a181fbdd24736290509e571afa09cdee352bd3b987ccc1bb61cf",
+          "lines_or_sections": "112–146",
+          "supports": "Assumed rate/count model and conditional safe-period inequality."
+        }
+      ],
+      "finding": "The combined result pairs recurrence/entropy-periodicity and a positive period with an independent numerical inequality 10^10 < exp(10^66). It does not assert that its constructed period lies between those quantities. FineTuning contains a separate conditional ΓTV < N_oo implication assuming a period bound.",
+      "separate_followup": "Keep the numerical nonempty-window result separate from an actual model-period/production-rate estimate.",
+      "scope_limit": "Source inspection at the pinned revision. This ledger neither repairs the theorem nor claims a new kernel replay. Existing in-source warnings remain attributed to that source."
+    },
+    {
+      "id": "physics-011",
+      "title": "de Sitter thermodynamic quantities are supplied algebraic definitions",
+      "glossary_entries": [
+        "de-sitter"
+      ],
+      "status": "source limitation recorded; Lean unchanged",
+      "inspected_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "bbfa7873b44e840863663275c9e1958ccd6459833da8f3721e4758346b5d2ae9",
+          "lines_or_sections": "90–136",
+          "supports": "Positive H/G model; thermodynamic quantities are definitions and algebraic identities."
+        }
+      ],
+      "finding": "The source sets positive H and G and defines horizon radius/area, entropy and temperature by standard expressions. The displayed identities are algebra on these definitions, not a construction of a de Sitter spacetime or derivation of Gibbons–Hawking thermodynamics from a state.",
+      "separate_followup": "Preserve the algebraic role in downstream claims and add geometric/quantum-state bridges separately.",
+      "scope_limit": "Source inspection at the pinned revision. This ledger neither repairs the theorem nor claims a new kernel replay. Existing in-source warnings remain attributed to that source."
+    },
+    {
+      "id": "physics-012",
+      "title": "Spin(10) interface contains axiomatized representation and weak homomorphism data",
+      "glossary_entries": [
+        "spin10-gut"
+      ],
+      "status": "source limitation recorded; Lean unchanged",
+      "inspected_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Physics/GUT/Spin10Model.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "df3715e513da1a988db0f7f2877e4664f170307ea42610570326b3b7dc95819d",
+          "lines_or_sections": "135–143; 183–203; 215–252; 306–329",
+          "supports": "Axiomatized group, arithmetic branching dimensions, weak maps and assumed square."
+        },
+        {
+          "path_or_url": "https://arxiv.org/html/0904.1556v2",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "Sections 3.2–3.5, Theorems 2–7",
+          "supports": "Mathematical Spin(10) representation and subgroup framework."
+        }
+      ],
+      "finding": "The inspected model has explicit axioms and dimension arithmetic. Its bare group homomorphisms do not establish injectivity, correct kernel or the full subgroup embedding; the source itself flags degenerate statement shapes. The commuting square is supplied as an assumption.",
+      "separate_followup": "Cross-review representation/subgroup claims against actual kernels and embeddings before stating a derived unification result.",
+      "scope_limit": "Source inspection at the pinned revision. This ledger neither repairs the theorem nor claims a new kernel replay. Existing in-source warnings remain attributed to that source."
+    },
+    {
+      "id": "physics-013",
+      "title": "Bloch source packages periodic functions and band data",
+      "glossary_entries": [
+        "bloch-theorem"
+      ],
+      "status": "source limitation recorded; Lean unchanged",
+      "inspected_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Physics/CondensedMatter/BlochTheory.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "809f044aae9c85321ab5c1b88d3e74567b7fd74a6d44ff1f416afdf96b0f834f",
+          "lines_or_sections": "174–245",
+          "supports": "BlochWave and ordered BandStructure records; direct and global gap predicates."
+        }
+      ],
+      "finding": "The relevant records supply a periodic factor and ordered energy-band data. These structures are not a spectral-decomposition theorem for an arbitrary periodic Schrödinger operator.",
+      "separate_followup": "Distinguish examples and supplied Bloch data from an analytic Floquet–Bloch decomposition result with operator/domain hypotheses.",
+      "scope_limit": "Source inspection at the pinned revision. This ledger neither repairs the theorem nor claims a new kernel replay. Existing in-source warnings remain attributed to that source."
+    },
+    {
+      "id": "physics-014",
+      "title": "Brainfuck register simulation has a byte-bounded trace hypothesis",
+      "glossary_entries": [
+        "turing-machine",
+        "register-machine-model"
+      ],
+      "status": "source limitation recorded; Lean unchanged",
+      "inspected_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Foundations/ItFromBit/RegisterMachine.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "5e128d298adcf925fb37c91397bfec0185bb03d102a41fa71b0f8a4c93b146f6",
+          "lines_or_sections": "134–203",
+          "supports": "Concrete register-machine operational model."
+        },
+        {
+          "path_or_url": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "24b7324258587c2e916fd0053b850e4271cd1078e7ac03ac7567187b658111bd",
+          "lines_or_sections": "4433–4473",
+          "supports": "Actual simulation hypotheses, byte trace bound and corrected initial-state form."
+        },
+        {
+          "path_or_url": "PhysProof/Foundations/ItFromBit/RegisterMachine.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "5e128d298adcf925fb37c91397bfec0185bb03d102a41fa71b0f8a4c93b146f6",
+          "lines_or_sections": "134–229",
+          "supports": "Natural-number registers, inc/decBranch/halt rules and fuel-bounded run."
+        },
+        {
+          "path_or_url": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "24b7324258587c2e916fd0053b850e4271cd1078e7ac03ac7567187b658111bd",
+          "lines_or_sections": "4433–4450",
+          "supports": "Byte-bound conditions required by compiler simulation."
+        }
+      ],
+      "finding": "The zero-initialized simulation requires at most 256 instructions and register values below 256 throughout the trace, plus well-formed reference and final-counter conditions. Its capstone establishes halting of compiled execution. This theorem alone is not unrestricted Turing completeness or a general final-register equivalence statement.",
+      "separate_followup": "State the bounded simulation explicitly and separately develop an unbounded encoding/output-correctness theorem for an unrestricted universality claim.",
+      "scope_limit": "Source inspection at the pinned revision. This ledger neither repairs the theorem nor claims a new kernel replay. Existing in-source warnings remain attributed to that source."
+    },
+    {
+      "id": "physics-015",
+      "title": "Coding/interpreter interfaces are weaker than their standard effective counterparts",
+      "glossary_entries": [
+        "prefix-free-code",
+        "universal-interpreter",
+        "kolmogorov-invariance"
+      ],
+      "status": "source limitation recorded; Lean unchanged",
+      "inspected_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "7794d55d93331e929f751c0d45c3e7f0e24b0d0960311db52aad2a9eb6630a52",
+          "lines_or_sections": "188–212; 302–325",
+          "supports": "Kraft witness and evaluation-only interpreter record."
+        },
+        {
+          "path_or_url": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "a33caf6aacea5f663b47c1903788908f1732404d0a52bbad834f67184c5ed61b",
+          "lines_or_sections": "158–181; 344–364; 406–417",
+          "supports": "Evaluation-only record, conditional simulation and additive-bound theorem."
+        },
+        {
+          "path_or_url": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "a33caf6aacea5f663b47c1903788908f1732404d0a52bbad834f67184c5ed61b",
+          "lines_or_sections": "344–364; 406–417",
+          "supports": "Two bounded-overhead simulations assumed, attainable outputs required."
+        },
+        {
+          "path_or_url": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "1a39d57a4b852e853358fbbea8103661a7d257fadc33aa949607df955f306517",
+          "lines_or_sections": "274–296; 438–445",
+          "supports": "Least-index complexity and uncomputability without additive optimality."
+        }
+      ],
+      "finding": "The inspected PrefixFreeSet carries a Kraft-style length budget rather than an actual no-prefix relation. UniversalInterpreter carries an evaluation function without effectiveness or universality. Bounded-overhead simulation is supplied as a hypothesis, and the local cost uses numerical indices rather than automatically using bit lengths.",
+      "separate_followup": "Use explicit codewords, decoders, computability and simulation witnesses wherever standard algorithmic-probability or Kolmogorov-optimality interpretations require them.",
+      "scope_limit": "Source inspection at the pinned revision. This ledger neither repairs the theorem nor claims a new kernel replay. Existing in-source warnings remain attributed to that source."
+    },
+    {
+      "id": "physics-016",
+      "title": "Local Jacobson equation requires thermodynamic premises and further conservation input",
+      "glossary_entries": [
+        "jacobson-equation-of-state"
+      ],
+      "status": "source limitation recorded; Lean unchanged",
+      "inspected_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "df105907226abf83c8466a896a3dde0f1c42273a5fd6637a3e3bd32267821a26",
+          "lines_or_sections": "587–633; 793–837",
+          "supports": "Clausius hypothesis, Ricci–stress relation with undetermined metric multiple, zero-model example."
+        },
+        {
+          "path_or_url": "https://arxiv.org/html/gr-qc/9504004v2",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "Equations 1–6 and local-equilibrium argument",
+          "supports": "Horizon assumptions; Bianchi identity and stress conservation fix cosmological integration constant."
+        }
+      ],
+      "finding": "The source theorem obtains Ricci=8πGT+f g from supplied local Clausius/horizon assumptions. The additional Bianchi/conservation argument fixing the scalar term is a separate step of the primary derivation, not supplied merely by naming a local equation of state.",
+      "separate_followup": "Preserve the local conditional statement and expose any conservation/geometric hypotheses when advertising the full Einstein equation.",
+      "scope_limit": "Source inspection at the pinned revision. This ledger neither repairs the theorem nor claims a new kernel replay. Existing in-source warnings remain attributed to that source."
+    },
+    {
+      "id": "physics-017",
+      "title": "Minisuperspace solution is not a static-universe conclusion",
+      "glossary_entries": [
+        "wdw-minisuperspace"
+      ],
+      "status": "source limitation recorded; Lean unchanged",
+      "inspected_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "9d89d80925d5c9c33bb6968683f52ec503308eabfd89d62c884449212dd99b30",
+          "lines_or_sections": "125–133; 176–197; 228–275; 285–305",
+          "supports": "Chosen potential/ODE record, elementary lemmas, opaque conceptual bridges."
+        }
+      ],
+      "finding": "The Wheeler–DeWitt module supplies a minisuperspace potential and a differential equation with additional placeholder bridges. A Hamiltonian constraint on a wavefunction does not imply a cosmological expansion rate H=0. The prior glossary phrasing conflated these symbols/claims.",
+      "separate_followup": "Keep the corrected constraint interpretation and separately inspect each placeholder bridge before deriving cosmological observations.",
+      "scope_limit": "Source inspection at the pinned revision. This ledger neither repairs the theorem nor claims a new kernel replay. Existing in-source warnings remain attributed to that source."
+    },
+    {
+      "id": "physics-018",
+      "title": "GUT numerical comparisons do not implement full running or decay mechanisms",
+      "glossary_entries": [
+        "weinberg-angle",
+        "proton-decay"
+      ],
+      "status": "source limitation recorded; Lean unchanged",
+      "inspected_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Physics/GUT/CouplingUnification.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "b4826149f9e103425f5453f38b2b8cc1f7f62ba3b0471ca08509d50ef86822b6",
+          "lines_or_sections": "309–354",
+          "supports": "GUT-normalized formula, equal-positive-coupling theorem and input-value evaluation."
+        },
+        {
+          "path_or_url": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "6daf3b712bcfe0acd88a5454825264ff6b56ade846433ebfc0a1c2e06d432005",
+          "lines_or_sections": "612–650",
+          "supports": "Physical prediction prose, demoted dimension example, stipulated lifetime scaling."
+        }
+      ],
+      "finding": "The weak-angle comparison evaluates supplied inverse-coupling values rather than deriving their renormalization-group flow from a unified boundary. The proton-decay section uses a supplied M⁴ scaling/benchmark inequality rather than an EFT operator and matrix-element calculation.",
+      "separate_followup": "Require explicit running equations, threshold conventions and decay dynamics for stronger predictive interpretations.",
+      "scope_limit": "Source inspection at the pinned revision. This ledger neither repairs the theorem nor claims a new kernel replay. Existing in-source warnings remain attributed to that source."
+    },
+    {
+      "id": "physics-019",
+      "title": "Self-verification conclusion admits an echo witness and current environments cannot be encoded faithfully",
+      "glossary_entries": [
+        "self-verification-chain"
+      ],
+      "status": "source limitation recorded; Lean unchanged",
+      "inspected_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Foundations/Metatheory/Soundness.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "f50e8c1cc62ebaea86e8b51e675307373b30a02370e7da0bb8368a208056850a",
+          "lines_or_sections": "436–505; 574–605; 637–675; 750–771",
+          "supports": "Weak halting statements, open chain, explicit echo counterexample and unencodable environment type."
+        }
+      ],
+      "finding": "The source already proves self_verification_chain_conclusion_degenerate by supplying the correct verdict as input to a fixed echo program. It also proves no injective VEnv→List UInt8 because VEnv contains a powerset-sized field. The capstone remains sorry; merely filling its present proof hole would not establish the intended checker simulation.",
+      "separate_followup": "Redesign the statement around an independently defined, effective input encoding and a countable/restricted environment, then prove same-output simulation. Preserve the existing degeneracy certificate.",
+      "scope_limit": "Source inspection at the pinned revision. This ledger neither repairs the theorem nor claims a new kernel replay. Existing in-source warnings remain attributed to that source."
+    },
+    {
+      "id": "physics-020",
+      "title": "Approximation record and diagonal bridge do not certify arbitrary physical computability",
+      "glossary_entries": [
+        "computable-real",
+        "prediction-equivalence"
+      ],
+      "status": "source limitation recorded; Lean unchanged",
+      "inspected_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "b55fe647945f6b33fe6103f3e9dff3f3dd432ed0e3339a3e9d082bee2f8cffac",
+          "lines_or_sections": "163–197; 412–434",
+          "supports": "Approximation function, rational convergence modulus, examples and real-limit error theorem."
+        },
+        {
+          "path_or_url": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "08349766b970793a6d94c7863bbdd2a9769f538287e661176de22ce0aded34ad",
+          "lines_or_sections": "131–153; 213–249; 354–376",
+          "supports": "Finite rational matrix input, approximation-of-own-limit theorem and diagonal-entry FiniteSpectrum bridge."
+        }
+      ],
+      "finding": "ComputableReal stores an arbitrary rational sequence with a convergence modulus, without a Computable field. The prediction theorem bounds its selected sequence around its own limit. computable_physics_complete_bridge identifies scaled diagonal entries, not eigenvalues; spectral agreement uses additional hypotheses.",
+      "separate_followup": "Track executability/effectiveness and spectral agreement as distinct obligations; replace the diagonal-entry bridge only with a proved eigenvalue approximation construction.",
+      "scope_limit": "Source inspection at the pinned revision. This ledger neither repairs the theorem nor claims a new kernel replay. Existing in-source warnings remain attributed to that source."
+    },
+    {
+      "id": "physics-021",
+      "title": "Local Bennett existential is satisfied by a precomputed initial state",
+      "glossary_entries": [
+        "reversible-computation"
+      ],
+      "status": "source limitation recorded; Lean unchanged",
+      "inspected_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Foundations/ReversibleComputation.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "d7740a3d42807fb9a1d1eba1556fc45f123accbf629aa093650f719ded049907",
+          "lines_or_sections": "165–204; 224–238; 260–318",
+          "supports": "Bijective gates, machine field and explicitly degenerate Bennett existential."
+        },
+        {
+          "path_or_url": "https://www.cs.princeton.edu/courses/archive/fall04/cos576/papers/bennett73.html",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "Bennett1973 abstract, reproduced primary paper",
+          "supports": "Forward computation with history, copy output, reverse history; logical versus thermodynamic reversibility."
+        }
+      ],
+      "finding": "bennett_reversibility chooses init=f and an empty list of steps, exactly as its source warning states. It therefore proves neither a reversible simulation algorithm nor physical zero dissipation. Bijective finite gates in the same file are separate genuine results.",
+      "separate_followup": "Formulate an effective machine simulation with independently encoded input and legal steps; retain the existing weak theorem only under a precise name/scope.",
+      "scope_limit": "Source inspection at the pinned revision. This ledger neither repairs the theorem nor claims a new kernel replay. Existing in-source warnings remain attributed to that source."
+    },
+    {
+      "id": "physics-022",
+      "title": "Josephson AC theorem differentiates supplied linear phase; header is stale",
+      "glossary_entries": [
+        "josephson-effect"
+      ],
+      "status": "source limitation recorded; Lean unchanged",
+      "inspected_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sources": [
+        {
+          "path_or_url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=31547",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "Josephson voltage standards, SectionII, equation1 and printed p1658",
+          "supports": "Current-phase relation and voltage-driven oscillation frequency in junction model."
+        },
+        {
+          "path_or_url": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "4c4412479ed0c603d94f6978d66baff3f56139dbf5acb40dbc4cd4585b977947",
+          "lines_or_sections": "100–145; 152–182",
+          "supports": "Single-valuedness algebra and derivative of an explicitly defined linear phase."
+        }
+      ],
+      "finding": "The current body contains josephsonPhase_hasDerivAt and josephson_ac_voltage for a defined linear phase under constant V. Header prose still says AC is out of scope. The result is valid kinematic calculus, not a microscopic junction derivation.",
+      "separate_followup": "Align the header with the existing derivative theorem and keep physical assumptions explicit. No source text was changed in this batch.",
+      "scope_limit": "Source inspection at the pinned revision. This ledger neither repairs the theorem nor claims a new kernel replay. Existing in-source warnings remain attributed to that source."
+    },
+    {
+      "id": "physics-023",
+      "title": "Several validation input records retain source/precision caveats",
+      "glossary_entries": [
+        "glueball",
+        "superconductivity",
+        "quantum-hall-effect"
+      ],
+      "status": "source limitation recorded; Lean unchanged",
+      "inspected_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "sources": [
+        {
+          "path_or_url": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "9460da400f9990a26249117b99af6cd499ca561d6f824addbb003f3185e78a17",
+          "lines_or_sections": "218–275; 305–323",
+          "supports": "Lattice theory input masses and documented string-tension citation defect."
+        },
+        {
+          "path_or_url": "https://arxiv.org/abs/hep-lat/0510074",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "Abstract",
+          "supports": "Numerical anisotropic-lattice glueball calculation."
+        },
+        {
+          "path_or_url": "https://journals.aps.org/pr/abstract/10.1103/PhysRev.108.1175",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "Bardeen–Cooper–Schrieffer1957 abstract",
+          "supports": "Pair-correlated superconducting phase and Meissner effect within conventional microscopic model."
+        },
+        {
+          "path_or_url": "https://www.nist.gov/ncnr/flux-lattice-superconductors-and-melting",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "Opening research description",
+          "supports": "Small-field Meissner expulsion and type-II vortex/pinning qualifications."
+        },
+        {
+          "path_or_url": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "619d14314a5905532e8aa815df8b9d79fbb12ed19ce07a7d018bea9d5a78e77b",
+          "lines_or_sections": "185–208; 224–240",
+          "supports": "Gap/temperature benchmark inputs, with existing source-value provenance caveats."
+        },
+        {
+          "path_or_url": "https://www.nist.gov/programs-projects/integer-and-fractional-quantum-hall-effect",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null,
+          "lines_or_sections": "Summary; Integer Quantum Hall Effect; Fractional Quantum Hall Effect",
+          "supports": "Two-dimensional carrier systems, magnetic fields and interaction-sensitive fractional states."
+        },
+        {
+          "path_or_url": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+          "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+          "sha256_if_local": "a166d8fa808a86b3130730daf0ed6469ce64bc20b6e3511923aa75ca2dda919e",
+          "lines_or_sections": "198–245; 256–259",
+          "supports": "Ratio benchmark and definition-unfolding quantization statement, not a microscopic/topological proof."
+        }
+      ],
+      "finding": "The glueball string-tension scale and conventional-superconductor summary values have in-source provenance caveats. qhe_resistance encodes zero uncertainty with a precision-rounding comment even though the record refers to empirical accuracy. The glossary review does not resolve these historical data issues.",
+      "separate_followup": "Use the existing experimental-validation ledgers for a separate value/uncertainty/source audit; do not treat interval arithmetic or a glossary source-review flag as independent validation of these inputs.",
+      "scope_limit": "Source inspection at the pinned revision. This ledger neither repairs the theorem nor claims a new kernel replay. Existing in-source warnings remain attributed to that source."
+    }
+  ]
+}

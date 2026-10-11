@@ -1,0 +1,52 @@
+{
+  "id": "mutual-information",
+  "entry": {
+    "id": "mutual-information",
+    "title": "Mutual information",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Mutual information measures the dependence between two systems: I(A:B)=S(A)+S(B)−S(AB), with Shannon entropy classically and von Neumann entropy for quantum states.</p>\n<p class=\"entry-scope\">Its definition requires a specified joint state or distribution and, beyond finite dimensions, care about infinite entropies. A fragment-information profile or abstract oracle must not be mistaken for a constructed physical environment.</p>\n\n<p>Source: <code>PhysProof/Foundations/QuantumDarwinism/Redundancy.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean"
+    },
+    "match_terms": [
+      "mutual information"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
+      "https://arxiv.org/html/quant-ph/0105072v3"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "3de41c27938b334fbbf776c303abee27ffdda3c3b9cbab5f7e2ec7195ce78d8b",
+        "lines_or_sections": "202–254",
+        "supports": "Entropy profile fields and S(A)+S(B)−S(AB) definition."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/quant-ph/0105072v3",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Equations7–12",
+        "supports": "Standard quantum mutual information versus measurement-based classical correlations."
+      }
+    ],
+    "findings": [
+      "Retained finite-entropy and constructed-state qualifications; local fragment entropies are supplied profiles with inequalities, not derived reduced states."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

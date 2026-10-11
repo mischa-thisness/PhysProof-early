@@ -1,0 +1,46 @@
+{
+  "id": "information-medium",
+  "entry": {
+    "id": "information-medium",
+    "title": "Information medium / copyability divide",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">In constructor theory, an information medium is characterized by the information-processing tasks possible on its attributes, including suitable copying and permutations. PhysProof’s <code>InformationMedium</code> is a preliminary task structure: its measurement and copy fields require some possible tasks but do not specify that they distinguish the given attributes or duplicate them. Its named no-cloning result concerns an inner-product-preserving direct-product map, not the standard tensor-product quantum theorem. The finite-spectrum result establishes properties of a binary membership encoding; it is not a physical measurement or storage construction.</p>\n<details><summary>Intuition and limits</summary><p class=\"plain-text\">A specification saying “a tool exists” is weaker than one saying what the tool must accomplish. The stronger operational requirements matter when interpreting the structure as an information medium.</p></details>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/ConstructorTheory/InformationMedium.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/ConstructorTheory/InformationMedium.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean"
+    },
+    "match_terms": [
+      "information medium",
+      "information media",
+      "copyability divide"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "f1445b02543e499e3da9b50f36d0a71eeba9a1a6ce483c9c28fadc8e4cae00ba",
+        "lines_or_sections": "153–228; 258–293; 327–336",
+        "supports": "InformationMedium fields, classical witness, direct-product no-copy result and unary-encoding theorem."
+      }
+    ],
+    "findings": [
+      "Replaced claims of physical distinguishability/copying with literal field scope. Copy and measurement tasks lack relational requirements; the named no-cloning result uses direct products, not tensor products."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}
