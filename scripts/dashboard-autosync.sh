@@ -38,7 +38,9 @@
 #   (git-dir = git-common-dir); branch main; .env present. Linked worktrees fire the same hooks (shared hooksPath,
 #   memory worktree_session_side_effects); they never publish from here.
 # Trigger (any):
-#   HEAD:PhysProof differs from .dashboard-last-sync.json physproof_tree; a
+#   HEAD:PhysProof or HEAD:PhysProof.lean differs from what
+#   .dashboard-last-sync.json shipped (physproof_tree, physproof_root; see
+#   scripts/_tree_identity.py); a
 #   JOURNAL/continuity/*.json record newer than that record; ROADMAP.md or
 #   heartbeats.md newer than it; no publish record on this seat yet.
 # Pacing:
@@ -166,12 +168,23 @@ trigger_reason() {
     if [ ! -f "$RECORD" ]; then
         echo "no publish record on this seat yet"; return 0
     fi
-    local shipped head newer f
-    shipped=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1])).get("physproof_tree") or "")' "$RECORD" 2>/dev/null) || shipped=""
-    head=$(git -C "$ROOT" rev-parse HEAD:PhysProof 2>/dev/null) || head=""
-    if [ -n "$head" ] && [ "$head" != "$shipped" ]; then
-        echo "HEAD:PhysProof ${head:0:10} differs from the shipped tree ${shipped:0:10}"; return 0
-    fi
+    local behind rc newer f
+    # Lean-source identity: HEAD:PhysProof and HEAD:PhysProof.lean against
+    # what the record shipped, judged by scripts/_tree_identity.py (the module
+    # push-dashboard.sh records them with). Comparing HEAD:PhysProof alone
+    # missed a commit whose only Lean change was to the root module: its
+    # imports decide what is built and censused, and the tree object does not
+    # cover it. Exit 3 is "current"; 4 (HEAD unreadable) gives no verdict, as
+    # an unreadable HEAD did before; anything else (1 is a crash, 2 is Python
+    # unable to open the helper) is a failed check, which republishes rather
+    # than reading as current.
+    rc=0
+    behind=$(python3 "$ROOT/scripts/_tree_identity.py" behind "$RECORD" --root "$ROOT" 2>/dev/null) || rc=$?
+    case "$rc" in
+        0) echo "$behind"; return 0 ;;
+        3|4) ;;
+        *) echo "Lean-source identity check failed (exit $rc)"; return 0 ;;
+    esac
     if [ -d "$ROOT/JOURNAL/continuity" ]; then
         newer=$(find "$ROOT/JOURNAL/continuity" -maxdepth 1 -name '*.json' -newer "$RECORD" -print 2>/dev/null | head -1)
         if [ -n "$newer" ]; then

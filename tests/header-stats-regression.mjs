@@ -185,7 +185,13 @@ test('C4: the sync pill title names the published revision and dirty flag', () =
   h.context.appData.lastSync = iso(3);
   h.context.appData.state.git_hash = '50f5f1589';
   const text = h.render('renderStats', 'stats-inline');
-  assert.match(text, /title="Last state synchronization\. It carried the tree at commit 50f5f1589, with uncommitted changes under PhysProof\//);
+  // tree_dirty alone was measured over PhysProof/ and is worded as measured.
+  assert.match(text, /title="Last state synchronization\. It carried the tree at commit 50f5f1589, with uncommitted changes under PhysProof\/\. /);
+  // source_dirty (2026-10-11) covers PhysProof.lean too and wins when present.
+  const h2 = harness([], {}, { publish: { tree_dirty: false, source_dirty: true, git_hash_full: '50f5f1589674f48ff9809d2718bbdab00e9d2a68' } });
+  h2.context.appData.lastSync = iso(3);
+  h2.context.appData.state.git_hash = '50f5f1589';
+  assert.match(h2.render('renderStats', 'stats-inline'), /It carried the tree at commit 50f5f1589, with uncommitted changes under PhysProof\/ or to PhysProof\.lean\. /);
 });
 test('C4: the last-sync report bands on the data sync, never on telemetry', () => {
   const h = harness([], {}, { publish: { tree_dirty: false, seat: 'seat-a' } });
@@ -198,7 +204,7 @@ test('C4: the last-sync report bands on the data sync, never on telemetry', () =
   assert.match(body, /mreport-glance-val" style="color:var\(--red\)">[^<]+<\/div><div class="mreport-glance-label">Last data sync<\/div><div class="mreport-glance-sub">stale/);
   assert.match(body, /Last telemetry/);
   assert.match(body, /<code>abcdef123<\/code>/);
-  assert.match(body, /no uncommitted changes under PhysProof\//);
+  assert.match(body, /no uncommitted changes under PhysProof\/ &middot; seat-a/, 'a tree_dirty-only publish is worded as measured');
   assert.doesNotMatch(body, /max\(state\.synced_at, state\.lastActivity\)/, 'the old max() formula is gone');
   assert.match(body, /stamped by the worker/);
 });

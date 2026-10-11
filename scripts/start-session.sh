@@ -269,22 +269,23 @@ echo "   Doc freshness: $([ "$DOC_DRIFT" -eq 0 ] && echo "fresh" || echo "${DOC_
 
 echo "-> [1/10] Building project..."
 
-# Warm start: skip build if loop state says last build was clean and no .lean changes
+# BEGIN build-cache block (exercised by tests/test-root-module-lifecycle.py)
+# Warm start: skip build if loop state says last build was clean and no build
+# input changed. Both legs ask check_lean_changes (_session-lib.sh), whose input
+# set is _build_status.py's and includes PhysProof.lean: this leg used to keep
+# its own find over PhysProof/, lakefile.* and lean-toolchain, so pulling a
+# root-only commit (an added import) skipped the build and the newly imported
+# module was never compiled.
 BUILD_CACHED=false
 if $WARM_START && [ "$LOOP_BUILD_CLEAN" = "true" ] && ! check_lean_changes .build-clean-stamp; then
     BUILD_CACHED=true
-    echo "   Warm start — build skipped (loop state: clean, no .lean changes)"
+    echo "   Warm start — build skipped (loop state: clean, no build-input changes)"
 fi
-if [ -f .build-clean-stamp ]; then
-    STAMP_MTIME=$(stat -c %Y .build-clean-stamp 2>/dev/null || stat -f %m .build-clean-stamp 2>/dev/null || echo 0)
-    NEWEST_LEAN=$(find PhysProof/ -name '*.lean' -newer .build-clean-stamp -print -quit 2>/dev/null || true)
-    LAKEFILE_CHANGED=$(find . -maxdepth 1 -name 'lakefile.*' -newer .build-clean-stamp -print -quit 2>/dev/null || true)
-    TOOLCHAIN_CHANGED=$(find . -maxdepth 1 -name 'lean-toolchain' -newer .build-clean-stamp -print -quit 2>/dev/null || true)
-    if [ -z "$NEWEST_LEAN" ] && [ -z "$LAKEFILE_CHANGED" ] && [ -z "$TOOLCHAIN_CHANGED" ]; then
-        BUILD_CACHED=true
-        echo "   Build cache hit — no .lean/lakefile/toolchain changes since last clean build"
-    fi
+if [ "$BUILD_CACHED" = false ] && [ -f .build-clean-stamp ] && ! check_lean_changes .build-clean-stamp; then
+    BUILD_CACHED=true
+    echo "   Build cache hit — no build-input changes since last clean build"
 fi
+# END build-cache block
 
 if [ "$BUILD_CACHED" = false ]; then
     BUILD_EXIT=0

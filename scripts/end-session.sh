@@ -883,8 +883,9 @@ echo "-> Phase B: Documentation + artifacts..."
 # landed verbatim in CLAUDE.md ("Build completed successfully") and on
 # the live dashboard. "clean" is only honest when .build-clean-stamp
 # (touched by start-session.sh after a verified clean build) is still
-# fresh relative to every .lean/lakefile/toolchain file; otherwise the
-# status is genuinely unknown and both surfaces should say so.
+# fresh relative to every build input (check_lean_changes: _build_status.py's
+# set, PhysProof.lean included); otherwise the status is genuinely unknown
+# and both surfaces should say so.
 derive_build_status() {
     if check_lean_changes .build-clean-stamp; then
         echo unknown
@@ -896,7 +897,7 @@ DERIVED_BUILD_STATUS=$(derive_build_status)
 if [ "$DERIVED_BUILD_STATUS" = "clean" ]; then
     CLAUDE_BUILD_STATUS=clean
 else
-    CLAUDE_BUILD_STATUS="Build not verified at session end (.lean files changed after the last verified clean build — run \`lake build\`)."
+    CLAUDE_BUILD_STATUS="Build not verified at session end (build inputs changed after the last verified clean build — run \`lake build\`)."
 fi
 echo "  Build status (derived from .build-clean-stamp): $DERIVED_BUILD_STATUS"
 

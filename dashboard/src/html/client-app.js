@@ -4544,10 +4544,14 @@ function showStatTip(which) {
     var laSt = (appData && appData.state) || {};
     var laPub = (laSt.sorry_db && laSt.sorry_db.publish) || null;
     var laRev = laSt.git_hash || ((laPub && laPub.git_hash_full) ? String(laPub.git_hash_full).slice(0, 9) : '');
-    var laDirty = laPub ? laPub.tree_dirty : null;
+    // source_dirty covers PhysProof/ and PhysProof.lean; older publishes carry only
+    // tree_dirty, measured over PhysProof/, and are worded as measured.
+    var laSrc = !!laPub && typeof laPub.source_dirty === 'boolean';
+    var laDirty = laPub ? (laSrc ? laPub.source_dirty : laPub.tree_dirty) : null;
+    var laScope = laSrc ? 'under PhysProof/ or to PhysProof.lean' : 'under PhysProof/';
     var laEsc = (typeof esc === 'function') ? esc : function(x) { return String(x || ''); };
     var laRevHtml = laRev ? '<code>' + laEsc(laRev) + '</code>' : '&mdash;';
-    var laDirtySub = laDirty === true ? 'uncommitted changes under PhysProof/' : (laDirty === false ? 'no uncommitted changes under PhysProof/' : 'dirty flag not published');
+    var laDirtySub = laDirty === true ? 'uncommitted changes ' + laScope : (laDirty === false ? 'no uncommitted changes ' + laScope : 'dirty flag not published');
     var laSeat = (laPub && laPub.seat) ? laEsc(String(laPub.seat)) : '';
     renderMetricReport('last-activity-modal', {
       accentColor: 'var(--text2)',
@@ -7617,8 +7621,12 @@ function renderStats() {
     var _pubSt = appData.state || {};
     var _pubRec = (_pubSt.sorry_db && _pubSt.sorry_db.publish) || null;
     var _pubRev = _pubSt.git_hash || ((_pubRec && _pubRec.git_hash_full) ? String(_pubRec.git_hash_full).slice(0, 9) : '');
+    // source_dirty (PhysProof/ and PhysProof.lean) when present, else tree_dirty as measured.
+    var _pubSrc = !!_pubRec && typeof _pubRec.source_dirty === 'boolean';
+    var _pubDirty = _pubRec ? (_pubSrc ? _pubRec.source_dirty : _pubRec.tree_dirty) : null;
+    var _pubScope = _pubSrc ? 'under PhysProof/ or to PhysProof.lean' : 'under PhysProof/';
     var _pubTree = _pubRev
-      ? ' It carried the tree at commit ' + _pubRev + ((_pubRec && _pubRec.tree_dirty === true) ? ', with uncommitted changes under PhysProof/' : ((_pubRec && _pubRec.tree_dirty === false) ? ', with no uncommitted changes under PhysProof/' : '')) + '.'
+      ? ' It carried the tree at commit ' + _pubRev + (_pubDirty === true ? ', with uncommitted changes ' + _pubScope : (_pubDirty === false ? ', with no uncommitted changes ' + _pubScope : '')) + '.'
       : '';
     var _ageCol = (typeof ppAgeBandColor === 'function') ? ppAgeBandColor(latestTime) : '';
     extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;last-activity&apos;)" title="' + esc('Last state synchronization.' + _pubTree + ' Individual analysis reports carry their own generation times; live events do not refresh those reports. Click for the report.') + '" style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px;color:var(--text2)">⧖ <span data-reltime="' + esc(latestTime) + '" data-age-band="1"' + (_ageCol ? ' style="color:' + _ageCol + '"' : '') + '>' + relTime(latestTime) + '</span></div></div>';

@@ -13,7 +13,7 @@ function ledgerSource(file, line, label) {
 function ledgerReceipt(label, generated, provenance) {
   var pub = provenance || (typeof intelData !== 'undefined' && intelData && intelData.publish) || {};
   return '<p class="ledger-receipt">' + esc(label) + ' · ' + esc(generated || 'generation time not recorded')
-    + (pub.git_hash_full ? ' · published source ' + esc(pub.git_hash_full.slice(0,12)) + (pub.tree_dirty ? ' + uncommitted edits' : '') : '')
+    + (pub.git_hash_full ? ' · published source ' + esc(pub.git_hash_full.slice(0,12)) + ((typeof pub.source_dirty === 'boolean' ? pub.source_dirty : pub.tree_dirty) ? ' + uncommitted edits' : '') : '')
     + '. This describes the loaded record; it is not a fresh build receipt. <a href="/api/intelligence">Inspect data</a>.</p>';
 }
 function ledgerWaiting(view, title, key) {

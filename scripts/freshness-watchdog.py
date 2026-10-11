@@ -25,6 +25,8 @@ from datetime import datetime
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _tree_identity import behind_reason as _source_behind  # noqa: E402
 
 # Components to check
 CHECKS = [
@@ -290,8 +292,9 @@ def _check_dashboard_publish():
 
     RED     the freshness verdict for the publish now on record failed
             (FIDELITY / STALE / REGRESSED or an instrument failure);
-    YELLOW  no record, the last verified sync's PhysProof tree differs from
-            HEAD:PhysProof, the last sync is more than 6 h old, or the last
+    YELLOW  no record, the last sync's Lean source (the HEAD:PhysProof tree
+            or the PhysProof.lean blob, scripts/_tree_identity.py) differs
+            from HEAD's, the last sync is more than 6 h old, or the last
             sync has no verdict / an inconclusive one;
     GREEN   otherwise.
     """
@@ -341,17 +344,13 @@ def _check_dashboard_publish():
         elif verified_this_sync:
             verdict_note = 'inconclusive' if inconclusive else 'verified'
 
-    head_tree = None
-    try:
-        out = subprocess.run(['git', 'rev-parse', 'HEAD:PhysProof'], cwd=PROJECT_ROOT,
-                             capture_output=True, text=True, timeout=10)
-        head_tree = out.stdout.strip() if out.returncode == 0 else None
-    except (OSError, subprocess.SubprocessError):
-        head_tree = None
-    shipped_tree = record.get('physproof_tree')
-    if head_tree and shipped_tree != head_tree:
-        return 'YELLOW', (f'Dashboard is behind HEAD: last sync {when} shipped PhysProof tree '
-                          f'{str(shipped_tree)[:10]}, HEAD has {head_tree[:10]}'), None
+    # HEAD:PhysProof and HEAD:PhysProof.lean against what the record shipped,
+    # judged by scripts/_tree_identity.py (shared with push-dashboard.sh and
+    # dashboard-autosync.sh). The tree object alone does not cover the root
+    # module, so a commit that only changed its imports read as not behind.
+    behind = _source_behind(record, PROJECT_ROOT)
+    if behind:
+        return 'YELLOW', f'Dashboard is behind HEAD: last sync {when}; {behind}', None
     if age_h > 6:
         return 'YELLOW', f'Dashboard last synced {when} ({verdict_note})', None
     if verdict_note == 'inconclusive':

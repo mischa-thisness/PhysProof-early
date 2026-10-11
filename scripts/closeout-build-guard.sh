@@ -99,18 +99,20 @@ if [ ! -f .build-clean-stamp ]; then
     echo "   clean. Run: bash scripts/lake-build.sh"
     [ "$STRICT_BUILD" = "1" ] && FAIL=1
 else
-    NEWER=$(find PhysProof/ -name '*.lean' -newer .build-clean-stamp -print -quit 2>/dev/null || true)
-    LAKEFILE=$(find . -maxdepth 1 -name 'lakefile.*' -newer .build-clean-stamp -print -quit 2>/dev/null || true)
-    TOOLCHAIN=$(find . -maxdepth 1 -name 'lean-toolchain' -newer .build-clean-stamp -print -quit 2>/dev/null || true)
-    if [ -n "$NEWER$LAKEFILE$TOOLCHAIN" ]; then
+    # The build-input set is _build_status.py's, the one the dashboard pill
+    # and end-session's derive_build_status use; it includes PhysProof.lean,
+    # which this leg's own find over PhysProof/ used to miss (an import added
+    # to the root, never built, shipped with no warning).
+    NEWER=$(python3 scripts/_build_status.py --root . --newer-than .build-clean-stamp 2>/dev/null) \
+        || NEWER="(the build inputs could not be compared with .build-clean-stamp)"
+    if [ -n "$NEWER" ]; then
         echo ""
         echo "⚠  WARN: this close-out ships a build that was not re-verified"
         echo "   after the session's own edits."
         echo ""
         echo "   Changed after the last verified clean build:"
-        [ -n "$NEWER" ]     && echo "     $NEWER"
-        [ -n "$LAKEFILE" ]  && echo "     $LAKEFILE"
-        [ -n "$TOOLCHAIN" ] && echo "     $TOOLCHAIN"
+        echo "$NEWER" | head -5 | sed 's/^/     /'
+        [ "$(echo "$NEWER" | wc -l)" -gt 5 ] && echo "     … and $(( $(echo "$NEWER" | wc -l) - 5 )) more"
         echo ""
         echo "   CLAUDE.md will correctly say 'Build not verified at session end'."
         echo "   To ship a verified-clean close-out: bash scripts/lake-build.sh"

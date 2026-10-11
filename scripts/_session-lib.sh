@@ -7,7 +7,7 @@
 #   sysmetrics_stop     — Kill sysmetrics + inverter daemons via PID files
 #   git_add_tracked     — Stage all tracked + known files (no hardcoded lists)
 #   emit_pipeline       — Non-blocking pipeline event emission for dashboard viewers
-#   check_lean_changes  — Check if .lean files changed since a stamp file
+#   check_lean_changes  — Check if a build input changed since a stamp file
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
@@ -150,17 +150,22 @@ emit_pipeline() {
 # ── Lean change detection ────────────────────────────────────────────
 
 check_lean_changes() {
-    # Returns 0 (true) if .lean files changed since the given stamp file.
+    # Returns 0 (true) if a build input changed since the given stamp file.
     # Returns 1 (false) if no changes detected.
+    #
+    # The input set is _build_status.py's (PhysProof/**/*.lean, PhysProof.lean,
+    # lakefile.*, lake-manifest.json, lean-toolchain), the one the dashboard
+    # build pill judges the same stamp against. This used to be its own find
+    # over PhysProof/, lakefile.* and lean-toolchain, which missed the root
+    # module: an import added to PhysProof.lean, never built, still read as
+    # clean here while the pill said unknown (review of 2026-10-11).
     local stamp_file="$1"
     [ ! -f "$stamp_file" ] && return 0  # no stamp = assume changes
 
-    local lean_changed lakefile_changed toolchain_changed
-    lean_changed=$(find "$PROJECT_DIR/PhysProof/" -name '*.lean' -newer "$stamp_file" -print -quit 2>/dev/null || true)
-    lakefile_changed=$(find "$PROJECT_DIR" -maxdepth 1 -name 'lakefile.*' -newer "$stamp_file" -print -quit 2>/dev/null || true)
-    toolchain_changed=$(find "$PROJECT_DIR" -maxdepth 1 -name 'lean-toolchain' -newer "$stamp_file" -print -quit 2>/dev/null || true)
-
-    [ -n "$lean_changed" ] || [ -n "$lakefile_changed" ] || [ -n "$toolchain_changed" ]
+    local changed
+    changed=$(python3 "$SCRIPT_DIR/_build_status.py" --root "$PROJECT_DIR" \
+                  --newer-than "$stamp_file" 2>/dev/null) || return 0  # cannot tell = assume changes
+    [ -n "$changed" ]
 }
 
 # ── Loop state ───────────────────────────────────────────────────────

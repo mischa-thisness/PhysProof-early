@@ -201,7 +201,14 @@ async function main() {
   context.appData = { lastSync: synced.synced_at, state: { git_hash: '50f5f1589', synced_at: synced.synced_at, sorry_db: { publish: { git_hash_full: fullHead, tree_dirty: true } } } };
   const pubHTML = context.renderRoadmap(synced, continuity, null);
   assert.ok(pubHTML.includes('The same sync published the tree at commit'), 'same sync stamp says so');
-  assert.ok(pubHTML.includes('/commit/' + fullHead) && pubHTML.includes(', with uncommitted changes under PhysProof/'), 'full revision and dirty flag');
+  // A publish without source_dirty measured tree_dirty over PhysProof/ only and is worded so.
+  assert.ok(pubHTML.includes('/commit/' + fullHead) && pubHTML.includes(', with uncommitted changes under PhysProof/.'), 'full revision and dirty flag');
+  assert.ok(!pubHTML.includes('PhysProof.lean'), 'a tree_dirty-only publish makes no claim about the root module');
+  // 2026-10-11: source_dirty covers PhysProof/ and PhysProof.lean and wins when present.
+  context.appData.state.sorry_db.publish = { git_hash_full: fullHead, tree_dirty: false, source_dirty: true };
+  assert.ok(context.renderRoadmap(synced, continuity, null).includes(', with uncommitted changes under PhysProof/ or to PhysProof.lean.'), 'source_dirty names the root module');
+  context.appData.state.sorry_db.publish = { git_hash_full: fullHead, tree_dirty: true, source_dirty: false };
+  assert.ok(!context.renderRoadmap(synced, continuity, null).includes('uncommitted changes'), 'a clean source_dirty overrides tree_dirty');
   context.appData = { lastSync: '2026-10-06T05:00:00Z', state: { git_hash: '50f5f1589', synced_at: '2026-10-06T05:00:00Z', sorry_db: { stats: {} } } };
   const laterHTML = context.renderRoadmap(synced, continuity, null);
   assert.ok(laterHTML.includes('The latest data sync (2026-10-06 05:00 UTC) published the tree at commit') && laterHTML.includes('/commit/50f5f1589'), 'a later sync is named with its own stamp');

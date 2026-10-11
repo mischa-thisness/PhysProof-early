@@ -1504,20 +1504,20 @@ def _git_out(*args):
     except Exception:
         return None
 
-def _tree_dirty():
-    try:
-        _r = subprocess.run(['git', 'status', '--porcelain', '--', 'PhysProof'],
-                            capture_output=True, text=True, timeout=60)
-        return bool(_r.stdout.strip()) if _r.returncode == 0 else None
-    except Exception:
-        return None  # unknown, never reported as clean
+# Which Lean source this publish carries: the HEAD:PhysProof tree, the
+# HEAD:PhysProof.lean blob (the root module's imports decide what is built and
+# censused, and the tree object does not cover it), tree_dirty (PhysProof/
+# only, the meaning deployed clients word) and source_dirty (PhysProof/ and
+# PhysProof.lean). scripts/_tree_identity.py also judges them in
+# dashboard-autosync.sh and freshness-watchdog.py. Both dirty flags are None
+# (unknown, never reported as clean) when git status fails.
+from _tree_identity import publish_fields as _source_identity
 
 import uuid as _uuid, socket as _socket
 publish = {
     'nonce': _uuid.uuid4().hex,
     'git_hash_full': _git_out('rev-parse', 'HEAD'),
-    'physproof_tree': _git_out('rev-parse', 'HEAD:PhysProof'),
-    'tree_dirty': _tree_dirty(),
+    **_source_identity('.'),
     'seat': _socket.gethostname(),
     'refresh_started_at': os.environ.get('REFRESH_STARTED_AT'),
     'refresh_finished_at': os.environ.get('REFRESH_FINISHED_AT'),
@@ -1698,8 +1698,12 @@ record = {
     'tree_fingerprint': meta.get('tree_fingerprint'),
     'synced_at_local': datetime.datetime.now(datetime.timezone.utc).isoformat(),
     # Context beyond the agreed keys, for humans and the watchdog.
+    # physproof_root: the root module's blob beside the tree; autosync and the
+    # watchdog compare both (scripts/_tree_identity.py).
+    'physproof_root': meta.get('physproof_root'),
     'git_hash_full': meta.get('git_hash_full'),
     'tree_dirty': meta.get('tree_dirty'),
+    'source_dirty': meta.get('source_dirty'),
     'seat': meta.get('seat'),
     'refresh_started_at': meta.get('refresh_started_at'),
     'refresh_finished_at': meta.get('refresh_finished_at'),

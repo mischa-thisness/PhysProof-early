@@ -57,3 +57,10 @@ omission exists elsewhere. These sites are not fixed here:
 The reviewer also noted pre-existing looseness that predates this fix: a 1e-3 s
 lean tolerance against the census's 1e-6 s, an older olean rule, and no
 `.ilean` check.
+
+## Follow-up (2026-10-11)
+
+The six lifecycle sites listed above, and the two siblings named in the same
+findings (`doc-freshness-guard.sh`, `freshness-watchdog.py`), now include the
+root module. See [../lifecycle-root-module/README.md](../lifecycle-root-module/README.md).
+`_input_fingerprint.py` is still unchanged, for the reason given above.

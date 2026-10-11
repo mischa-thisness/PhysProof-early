@@ -288,7 +288,11 @@ function rmPublishedTree(r) {
   var head=rmRevision(pub && pub.git_hash_full) || rmRevision(st.git_hash);
   if(!head) return '';
   var same=r && r.synced_at && st.synced_at && r.synced_at===st.synced_at;
-  var dirty=pub && pub.tree_dirty===true ? ', with uncommitted changes under PhysProof/' : '';
+  // source_dirty (PhysProof/ and PhysProof.lean) when the publish carries it; older
+  // publishes measured tree_dirty over PhysProof/ only and are worded so.
+  var src=pub && typeof pub.source_dirty==='boolean';
+  var dirty=src ? (pub.source_dirty ? ', with uncommitted changes under PhysProof/ or to PhysProof.lean' : '')
+    : (pub && pub.tree_dirty===true ? ', with uncommitted changes under PhysProof/' : '');
   return ' '+(same ? 'The same sync published the tree at commit ' : 'The latest data sync ('+rmEsc(rmDate(st.synced_at)||'at an unrecorded time')+') published the tree at commit ')+rmCommitLink(head)+dirty+'.';
 }
 function rmLoad(force,soft) {

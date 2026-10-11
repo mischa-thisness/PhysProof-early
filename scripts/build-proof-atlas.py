@@ -327,6 +327,25 @@ def lean_files():
     return out
 
 
+ROOT_MODULE = "PhysProof.lean"
+
+
+def freshness_files(files):
+    """Stage 1's compiler-freshness set: `files` plus the root module.
+
+    PhysProof.lean's import list decides which modules `import PhysProof`
+    sees, so axiom-closure-census.py includes it in lean_max_mtime and in
+    ilean_freshness. Without it here an unbuilt root edit passed this gate,
+    and the run then failed later as "axiom census refresh did not produce a
+    current complete pair" (exit 1) instead of naming the stale PhysProof.ilean
+    (exit 3, rebuild). It is checked whatever --modules-prefix selects, as the
+    census key does not depend on the selection. Stage 2 still parses `files`
+    only, as before (the root holds imports and build-time assertions, no
+    declarations)."""
+    root = [ROOT_MODULE] if os.path.isfile(os.path.join(ROOT, ROOT_MODULE)) else []
+    return root + [f for f in files if f != ROOT_MODULE]
+
+
 def module_selected(mod, prefixes):
     if not prefixes:
         return True
@@ -369,9 +388,10 @@ def stage1_freshness(A):
     census_mod = import_script("axiom_closure_census", "axiom-closure-census.py")
     lean_max = census_mod.lean_max_mtime()
     files = [f for f in lean_files() if module_selected(file_to_module(f), args.modules_prefix)]
+    checked = freshness_files(files)
     ilean_of = lambda rel: os.path.join(ILEAN_ROOT, rel[:-5] + ".ilean")  # noqa: E731
     stale, missing, ilean_max = [], [], 0.0
-    for rel in files:
+    for rel in checked:
         ip = ilean_of(rel)
         try:
             im = os.path.getmtime(ip)
@@ -382,7 +402,8 @@ def stage1_freshness(A):
         if im < os.path.getmtime(os.path.join(ROOT, rel)):
             stale.append(rel)
     A.stale, A.missing = stale, missing
-    A.report["stage1"] = {"leanFiles": len(files), "staleIleans": stale, "missingIleans": missing,
+    A.report["stage1"] = {"leanFiles": len(files), "rootModuleChecked": ROOT_MODULE in checked,
+                          "staleIleans": stale, "missingIleans": missing,
                           "leanMaxMtime": lean_max, "ileanMaxMtime": ilean_max}
     if (stale or missing) and not args.allow_stale:
         for rel in stale:
@@ -433,7 +454,7 @@ def stage1_freshness(A):
         head = "?"
     A.report["stage1"]["gitHead"] = head
     extra = [head.encode(), ("prefix=%s stars=%s" % (",".join(args.modules_prefix or []), args.stars)).encode()]
-    sha = compute_inputs_sha(files, ilean_of, extra)
+    sha = compute_inputs_sha(checked, ilean_of, extra)
     A.inputs_sha = sha
     A.files = files
     A.ilean_of = ilean_of

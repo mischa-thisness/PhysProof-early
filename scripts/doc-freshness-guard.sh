@@ -19,8 +19,9 @@
 #   3. Check: check-doc-freshness.py (numeric drift + session-count lag).
 #      On drift, one regeneration attempt of CLAUDE.md + README via
 #      update-claude-context.sh — but only when .build-clean-stamp proves
-#      a clean build newer than every .lean source (the same cache logic
-#      start-session.sh uses), so the hook never triggers a 2-minute build.
+#      a clean build newer than every build input (_build_status.py's set,
+#      root module included; the same cache logic start-session.sh uses),
+#      so the hook never triggers a 2-minute build.
 #   4. Still drifting -> BLOCK with exact fix instructions.
 #
 # Bypass (sparingly): SKIP_DOC_FRESHNESS=1 git commit ...   or --no-verify
@@ -56,8 +57,15 @@ freshness_ok() {
 if ! freshness_ok; then
     CAN_REGEN=false
     if [ -f .build-clean-stamp ]; then
-        NEWER_LEAN=$(find PhysProof/ -name '*.lean' -newer .build-clean-stamp -print -quit 2>/dev/null || true)
-        [ -z "$NEWER_LEAN" ] && CAN_REGEN=true
+        # _build_status.py's input set (PhysProof.lean, lakefile.*,
+        # lake-manifest.json and lean-toolchain as well as PhysProof/**):
+        # BUILD_STATUS=clean below is only honest when none moved. The old
+        # find over PhysProof/ alone let a root-only edit regenerate
+        # CLAUDE.md as 'Build completed successfully'.
+        if NEWER_INPUTS=$(python3 scripts/_build_status.py --root . --newer-than .build-clean-stamp 2>/dev/null) \
+                && [ -z "$NEWER_INPUTS" ]; then
+            CAN_REGEN=true
+        fi
     fi
     if $CAN_REGEN; then
         echo "  drift detected — regenerating CLAUDE.md + README (build-clean stamp is current)..."

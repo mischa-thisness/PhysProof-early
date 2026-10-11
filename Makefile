@@ -533,6 +533,7 @@ test: test-bound-widening honesty-self-test
 	@python3 tests/push-dashboard-prerequisites.py
 	@python3 tests/dashboard-freshness-check.py
 	@python3 tests/test-census-contract-root-module.py
+	@python3 tests/test-root-module-lifecycle.py
 	@node tests/sync-universe-metrics.mjs
 	@node tests/progress-api.mjs
 	@node tests/progress-rendering.js

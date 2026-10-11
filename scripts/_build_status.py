@@ -26,8 +26,18 @@ It answers only {'clean', 'broken', 'unknown'}, the set the client documents
   failure overrides it. A failure older than the stamp (for example a stale
   root sidecar beside superend's private-log clean build) does not override.
 
+The same input set answers the lifecycle's "is .build-clean-stamp still
+current?" question (inputs_newer_than / --newer-than). Before 2026-10-11 the
+shell callers kept their own `find PhysProof/ ...` lists, which left out
+PhysProof.lean and lake-manifest.json, so a root-only edit (an added import:
+the newly imported module has never been compiled) still read as a cache hit.
+
 Usage:
   python3 scripts/_build_status.py [--root DIR] [--json]
+  python3 scripts/_build_status.py [--root DIR] --newer-than FILE
+      Print the build inputs (repo-relative, one per line) whose mtime is
+      after FILE's; print nothing when FILE is still current. Exit 2 when
+      FILE cannot be read: callers treat that as "changed".
 """
 import argparse
 import json
@@ -58,6 +68,25 @@ def _newest_input_mtime(root):
         except FileNotFoundError:
             continue
     return newest
+
+
+def inputs_newer_than(root, reference):
+    """Build inputs (repo-relative, sorted) whose mtime is after `reference`'s.
+
+    The comparison get_build_status() makes against the clean stamp, applied
+    file by file so a caller can name what moved. Raises OSError when
+    `reference` cannot be stat'ed.
+    """
+    root = Path(root)
+    verified = Path(reference).stat().st_mtime
+    newer = []
+    for path in _build_inputs(root):
+        try:
+            if path.stat().st_mtime > verified:
+                newer.append(path.relative_to(root).as_posix())
+        except FileNotFoundError:
+            continue
+    return sorted(newer)
 
 
 def get_build_status(root, now=None):
@@ -115,7 +144,18 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n', 1)[0])
     ap.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
     ap.add_argument('--json', action='store_true')
+    ap.add_argument('--newer-than', type=Path, metavar='FILE',
+                    help='print the build inputs newer than FILE (exit 2 if FILE is unreadable)')
     args = ap.parse_args(argv)
+    if args.newer_than is not None:
+        try:
+            newer = inputs_newer_than(args.root, args.newer_than)
+        except OSError as exc:
+            print(f'cannot read {args.newer_than}: {exc}', file=sys.stderr)
+            return 2
+        for rel in newer:
+            print(rel)
+        return 0
     status, age = get_build_status(args.root)
     if args.json:
         print(json.dumps({'build_status': status, 'evidence_age_s': age}))
