@@ -538,6 +538,7 @@ test: test-bound-widening honesty-self-test
 	@python3 tests/test-deploy-ordering-guard.py
 	@python3 tests/test-prune-worktrees-safety.py
 	@python3 tests/test-seats.py
+	@python3 tests/test-end-session-commit-refusal.py
 	@python3 tests/test-freshness-producer-keys.py
 	@node tests/sync-universe-metrics.mjs
 	@node tests/progress-api.mjs
