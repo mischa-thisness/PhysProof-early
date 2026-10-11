@@ -121,7 +121,7 @@ checks their committed receipt bytes before applying the 504 replacements.
 The final signed submission, receipt hashes and registry evidence identify the
 candidate to merge. The candidate is not a production deployment receipt.
 
-All 871 candidate files fall within the union of the five recorded glossary
+All 872 candidate files fall within the union of the five recorded glossary
 claims. The coordinator and gate claims submit the same final coordinator
 commit; the shared registry records its exact SHA after commit and remote
 readback. The three child submissions are:
