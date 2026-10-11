@@ -1,0 +1,80 @@
+{
+  "name": "test-deploy-ordering-guard",
+  "kind": "regression",
+  "command": [
+    "/usr/bin/python3",
+    "tests/test-deploy-ordering-guard.py",
+    "-v"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+  "started_at": "2026-10-11T17:49:40.327969+00:00",
+  "finished_at": "2026-10-11T17:49:42.010448+00:00",
+  "duration_seconds": 1.682,
+  "exit_code": 0,
+  "test_count": 13,
+  "skipped_count": 0,
+  "stdout": "META/coordination-consensus-2026-10-11/regressions/test-deploy-ordering-guard-20261011T174939Z.stdout.txt",
+  "stderr": "META/coordination-consensus-2026-10-11/regressions/test-deploy-ordering-guard-20261011T174939Z.stderr.txt",
+  "sources_before": [
+    {
+      "path": "scripts/dashboard-autosync.sh",
+      "bytes": 21092,
+      "sha256": "0da0b977846ca9640dfdb3b04676307377cbed3228a27bf223146ffcc4e2cb9c",
+      "git_blob": "e895d7cb196b261da75f531d509c864a293c6e23",
+      "head_blob": "e895d7cb196b261da75f531d509c864a293c6e23"
+    },
+    {
+      "path": "scripts/deploy-dashboard.sh",
+      "bytes": 55246,
+      "sha256": "ea26e762124a1efabd9c6d0961f563be08750eafec7445ae46a4f0ceaa9967b3",
+      "git_blob": "88f11cbd290991da328b23db3232db81603bd933",
+      "head_blob": "88f11cbd290991da328b23db3232db81603bd933"
+    },
+    {
+      "path": "scripts/push-dashboard.sh",
+      "bytes": 94010,
+      "sha256": "747f6279c3ec930f58fd7b77f487a57cd0f6ab8f5364d6024fd78235209fd5a0",
+      "git_blob": "8dba4d322f9d150f4c53b70d303b43dd52527147",
+      "head_blob": "8dba4d322f9d150f4c53b70d303b43dd52527147"
+    },
+    {
+      "path": "tests/test-deploy-ordering-guard.py",
+      "bytes": 8370,
+      "sha256": "f1e0af471d106477801a65f26a89df8458e95f32c661742acd99fbcdaed5ccef",
+      "git_blob": "2d7c7338a66d11d67fb5461b8e9c3c2b2accfdb1",
+      "head_blob": "2d7c7338a66d11d67fb5461b8e9c3c2b2accfdb1"
+    }
+  ],
+  "sources_after": [
+    {
+      "path": "scripts/dashboard-autosync.sh",
+      "bytes": 21092,
+      "sha256": "0da0b977846ca9640dfdb3b04676307377cbed3228a27bf223146ffcc4e2cb9c",
+      "git_blob": "e895d7cb196b261da75f531d509c864a293c6e23",
+      "head_blob": "e895d7cb196b261da75f531d509c864a293c6e23"
+    },
+    {
+      "path": "scripts/deploy-dashboard.sh",
+      "bytes": 55246,
+      "sha256": "ea26e762124a1efabd9c6d0961f563be08750eafec7445ae46a4f0ceaa9967b3",
+      "git_blob": "88f11cbd290991da328b23db3232db81603bd933",
+      "head_blob": "88f11cbd290991da328b23db3232db81603bd933"
+    },
+    {
+      "path": "scripts/push-dashboard.sh",
+      "bytes": 94010,
+      "sha256": "747f6279c3ec930f58fd7b77f487a57cd0f6ab8f5364d6024fd78235209fd5a0",
+      "git_blob": "8dba4d322f9d150f4c53b70d303b43dd52527147",
+      "head_blob": "8dba4d322f9d150f4c53b70d303b43dd52527147"
+    },
+    {
+      "path": "tests/test-deploy-ordering-guard.py",
+      "bytes": 8370,
+      "sha256": "f1e0af471d106477801a65f26a89df8458e95f32c661742acd99fbcdaed5ccef",
+      "git_blob": "2d7c7338a66d11d67fb5461b8e9c3c2b2accfdb1",
+      "head_blob": "2d7c7338a66d11d67fb5461b8e9c3c2b2accfdb1"
+    }
+  ],
+  "inputs_unchanged": true,
+  "passed": true
+}

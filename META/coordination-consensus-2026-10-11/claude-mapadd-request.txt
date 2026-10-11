@@ -1,0 +1,20 @@
+You are an independent Claude proof author in a synchronized concurrent proof-generation test. A Codex worker starts its different proof while this request runs. There are no tools or document-reading steps in this solve-only request. Return ONLY a fenced Lean source file, no private reasoning or prose. Lean 4.30.0-rc1, Std only. Module CoordinationProofs/ClaudeMapAdd.lean imports CoordinationProofs.Common. Prove exactly in namespace CoordinationProofs:
+
+theorem totalCost_map_add (xs : List Nat) (c : Nat) :
+  totalCost (xs.map (fun x => x + c)) = totalCost xs + xs.length * c := by
+  ...
+
+Use induction and genuine proof, no sorry, axiom, native_decide, altered statement or conclusion assumed. Include #check, #print axioms, concrete nonempty example from lemma. Do not use any other worker lemma. The only available project source is Common:
+import Std
+
+/- A test-only finite cost model. This package is not imported by PhysProof.lean. -/
+namespace CoordinationProofs
+
+def totalCost : List Nat → Nat
+  | [] => 0
+  | x :: xs => x + totalCost xs
+
+#check totalCost
+example : totalCost [2, 3, 5] = 10 := rfl
+
+end CoordinationProofs

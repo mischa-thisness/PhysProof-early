@@ -1,0 +1,66 @@
+{
+  "name": "test-worker-harness-boundaries",
+  "kind": "regression",
+  "command": [
+    "/usr/bin/python3",
+    "tests/test-worker-harness-boundaries.py",
+    "-v"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+  "started_at": "2026-10-11T17:50:25.073882+00:00",
+  "finished_at": "2026-10-11T17:50:25.473463+00:00",
+  "duration_seconds": 0.4,
+  "exit_code": 0,
+  "test_count": 6,
+  "skipped_count": 0,
+  "stdout": "META/coordination-consensus-2026-10-11/regressions/test-worker-harness-boundaries-20261011T174939Z.stdout.txt",
+  "stderr": "META/coordination-consensus-2026-10-11/regressions/test-worker-harness-boundaries-20261011T174939Z.stderr.txt",
+  "sources_before": [
+    {
+      "path": ".githooks/post-commit",
+      "bytes": 3478,
+      "sha256": "1bd2b7ef6c4545763fbf8253dda20bf87133943419106cfb27d2c93965426222",
+      "git_blob": "c23eded9515af3173b78f3db44e898f001ee17e0",
+      "head_blob": "c23eded9515af3173b78f3db44e898f001ee17e0"
+    },
+    {
+      "path": "scripts/setup-worktree.sh",
+      "bytes": 2485,
+      "sha256": "fcbc3c7de7b2020711db63ac1316af45eb02be67380473336ff8980efefe4852",
+      "git_blob": "81e7a2d5ff5ce9c8cb8550096f52ed96466befaf",
+      "head_blob": "b1d6d33eeaeab7f6d1937863bf97d7be9d8f8b21"
+    },
+    {
+      "path": "tests/test-worker-harness-boundaries.py",
+      "bytes": 5772,
+      "sha256": "84ea35d9d1cfe5c6ce8ed57c055845ea8b864beb17a70d62b48c0c686c4baf3a",
+      "git_blob": "6fc94ab6150094f4e092887ced25b40f31e87385",
+      "head_blob": "de8a337c4b32eeb0ccc687e6266df32620c552af"
+    }
+  ],
+  "sources_after": [
+    {
+      "path": ".githooks/post-commit",
+      "bytes": 3478,
+      "sha256": "1bd2b7ef6c4545763fbf8253dda20bf87133943419106cfb27d2c93965426222",
+      "git_blob": "c23eded9515af3173b78f3db44e898f001ee17e0",
+      "head_blob": "c23eded9515af3173b78f3db44e898f001ee17e0"
+    },
+    {
+      "path": "scripts/setup-worktree.sh",
+      "bytes": 2485,
+      "sha256": "fcbc3c7de7b2020711db63ac1316af45eb02be67380473336ff8980efefe4852",
+      "git_blob": "81e7a2d5ff5ce9c8cb8550096f52ed96466befaf",
+      "head_blob": "b1d6d33eeaeab7f6d1937863bf97d7be9d8f8b21"
+    },
+    {
+      "path": "tests/test-worker-harness-boundaries.py",
+      "bytes": 5772,
+      "sha256": "84ea35d9d1cfe5c6ce8ed57c055845ea8b864beb17a70d62b48c0c686c4baf3a",
+      "git_blob": "6fc94ab6150094f4e092887ced25b40f31e87385",
+      "head_blob": "de8a337c4b32eeb0ccc687e6266df32620c552af"
+    }
+  ],
+  "inputs_unchanged": true,
+  "passed": true
+}

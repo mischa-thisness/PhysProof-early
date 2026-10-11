@@ -1,0 +1,67 @@
+{
+  "name": "diff-whitespace",
+  "kind": "diff",
+  "command": [
+    "git",
+    "diff",
+    "--check"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+  "started_at": "2026-10-11T17:54:45.842161+00:00",
+  "finished_at": "2026-10-11T17:54:45.858690+00:00",
+  "duration_seconds": 0.017,
+  "exit_code": 0,
+  "test_count": null,
+  "skipped_count": 0,
+  "stdout": "META/coordination-consensus-2026-10-11/regressions/diff-whitespace-20261011T175444Z.stdout.txt",
+  "stderr": "META/coordination-consensus-2026-10-11/regressions/diff-whitespace-20261011T175444Z.stderr.txt",
+  "sources_before": [
+    {
+      "path": ".gitleaks.toml",
+      "bytes": 2745,
+      "sha256": "6d277d506741414001a268cad7c4ef81b2e15c902f5956309ca1aa9478b7e5e0",
+      "git_blob": "10a47fcefef153745e533fcba390243af1dff279",
+      "head_blob": "44108a9526f07fd7af6c0a7cfe853565f0b98528"
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "bytes": 15922,
+      "sha256": "056c9c9c8c267e1de3588f2103cdca71e37e4ad29d72f78cc346bf023a75e580",
+      "git_blob": "5e8e420179151dd06a260554a31468127cbabec7",
+      "head_blob": null
+    },
+    {
+      "path": "tests/test-gitleaks-config.py",
+      "bytes": 7394,
+      "sha256": "e6f62a723a209da4415e6c1cdde0510c93b88e67f527a81867a473cfeeb8215a",
+      "git_blob": "9eefeaa7eecd7a5239538ff11eac72175d9c54f6",
+      "head_blob": "ad20ab44d22eac4dd756a1d68f3dcd48b818a3a0"
+    }
+  ],
+  "sources_after": [
+    {
+      "path": ".gitleaks.toml",
+      "bytes": 2745,
+      "sha256": "6d277d506741414001a268cad7c4ef81b2e15c902f5956309ca1aa9478b7e5e0",
+      "git_blob": "10a47fcefef153745e533fcba390243af1dff279",
+      "head_blob": "44108a9526f07fd7af6c0a7cfe853565f0b98528"
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "bytes": 15922,
+      "sha256": "056c9c9c8c267e1de3588f2103cdca71e37e4ad29d72f78cc346bf023a75e580",
+      "git_blob": "5e8e420179151dd06a260554a31468127cbabec7",
+      "head_blob": null
+    },
+    {
+      "path": "tests/test-gitleaks-config.py",
+      "bytes": 7394,
+      "sha256": "e6f62a723a209da4415e6c1cdde0510c93b88e67f527a81867a473cfeeb8215a",
+      "git_blob": "9eefeaa7eecd7a5239538ff11eac72175d9c54f6",
+      "head_blob": "ad20ab44d22eac4dd756a1d68f3dcd48b818a3a0"
+    }
+  ],
+  "inputs_unchanged": true,
+  "targeted_rerun": true,
+  "passed": true
+}

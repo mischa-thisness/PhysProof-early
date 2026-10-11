@@ -1,0 +1,21 @@
+{
+  "worker": "Codex",
+  "task": "consensus-20261011-codex-append",
+  "solver_started_at_utc": "2026-10-11T17:40:35.010201+00:00",
+  "status": "proved",
+  "source_written_at_utc": "2026-10-11T17:43:09.384464+00:00",
+  "source_sha256": "5dc4b319c9e648d79a41e01ff4b75618594b53c7249152c3f21bf91f1fed2cdd",
+  "reasoning_summary": "Structural induction on the first list, using the recursive definition of totalCost, zero-addition in the empty case, and congruence plus associativity of natural-number addition in the cons case. No premise assumes the conclusion.",
+  "solver_finished_at_utc": "2026-10-11T17:43:21.434423+00:00",
+  "build_finished_at_utc": "2026-10-11T17:43:21.434432+00:00",
+  "build_command": "LAKE_NO_EMIT=1 LAKE_BUILD_LOG=/home/mischa/.codex/worktrees/coordination-proof-codex/codex-build.log bash ../../../scripts/lake-build.sh CoordinationProofs.Codex",
+  "build_cwd": "tests/coordination/lean",
+  "build_exit_code": 0,
+  "axioms": [],
+  "build_log_sha256": "dc5c56a773a251a0e5e24e9e6fe7483359dede633a406f7809c1e6d2bd7de3d6",
+  "commit": "ec24c39d712afeedc72c0c5fa12b4bd3218765cf",
+  "signature_status": "G",
+  "pushed_branch": "origin/codex/coordination-proof-codex",
+  "push_finished_at_utc": "2026-10-11T17:44:05.210318+00:00",
+  "hook_result": "Normal signed commit passed pre-commit checks; sorry-db guard warned about existing catalogue drift and did not modify .sorry-db."
+}

@@ -1,0 +1,843 @@
+{
+  "detect-conditional-form.py": {
+    "command": [
+      "python3",
+      "scripts/detect-conditional-form.py",
+      "--root",
+      "PhysProof",
+      "--json"
+    ],
+    "exit_code": 0,
+    "data": {
+      "conditional_form": [
+        {
+          "name": "pvmRepresentsC_not_unique_of_dyadic_twin",
+          "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+          "line": 822,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 2/3 elements from hypotheses: F, pvmRepresentsC_congr_pvm h hrep, hne",
+          "self_annotated": false,
+          "counted_as_done": false
+        },
+        {
+          "name": "stones_theorem",
+          "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+          "line": 2825,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 3/3 elements from hypotheses: \u03a6, h_reverse_sa, h_forward_gen",
+          "self_annotated": true,
+          "counted_as_done": false
+        },
+        {
+          "name": "universal_approximation_certified",
+          "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+          "line": 189,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 2/2 elements from hypotheses: approx, h\u03b5_bound",
+          "self_annotated": true,
+          "counted_as_done": false
+        },
+        {
+          "name": "state_to_measurement_closure_via_A2_A3",
+          "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
+          "line": 230,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 2/2 elements from hypotheses: hA2, hA3",
+          "self_annotated": true,
+          "counted_as_done": false
+        },
+        {
+          "name": "common_optimum_of_faithfulProxy",
+          "file": "PhysProof/Foundations/ProofEconomy/Goodhart.lean",
+          "line": 210,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 2/3 elements from hypotheses: x, hx, hf x hx hmax",
+          "self_annotated": true,
+          "counted_as_done": false
+        },
+        {
+          "name": "isTransport_endpoint",
+          "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+          "line": 700,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 9/10 elements from hypotheses: T, C, A, g, hT, hC, ...",
+          "self_annotated": true,
+          "counted_as_done": false
+        },
+        {
+          "name": "cpt_theorem",
+          "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+          "line": 387,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 4/4 elements from hypotheses: \u0398, h_vac, h_dom, h_intertwine",
+          "self_annotated": true,
+          "counted_as_done": false
+        },
+        {
+          "name": "cpt_implies_equal_masses",
+          "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+          "line": 1718,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 2/2 elements from hypotheses: \u0398, h_intertwine",
+          "self_annotated": true,
+          "counted_as_done": false
+        },
+        {
+          "name": "wightman_to_haagKastler",
+          "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+          "line": 624,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 2/2 elements from hypotheses: hk, h_gap",
+          "self_annotated": true,
+          "counted_as_done": false
+        },
+        {
+          "name": "OS_reconstruction",
+          "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+          "line": 1521,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 6/6 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt",
+          "self_annotated": true,
+          "counted_as_done": false
+        },
+        {
+          "name": "OS_massGap_implies_Wightman_massGap",
+          "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+          "line": 1591,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 6/6 elements from hypotheses: H_space, hnag, hips, hcs, qft, hgap",
+          "self_annotated": true,
+          "counted_as_done": false
+        },
+        {
+          "name": "OSReconstructionWithMassGapProperty.exists_pos_gap",
+          "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+          "line": 1973,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 2/3 elements from hypotheses: \u0394, h\u0394, h.qft_hasMassGap",
+          "self_annotated": true,
+          "counted_as_done": false
+        },
+        {
+          "name": "yang_mills_continuum_limit",
+          "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+          "line": 319,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 5/5 elements from hypotheses: \u0394, h\u0394, gap, hgap_pos, hgap_tendsto",
+          "self_annotated": true,
+          "counted_as_done": false
+        },
+        {
+          "name": "transferMatrix_positive",
+          "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+          "line": 354,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 2/2 elements from hypotheses: A, h_factor",
+          "self_annotated": true,
+          "counted_as_done": false
+        },
+        {
+          "name": "hydrogen_hamiltonian_selfadjoint",
+          "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+          "line": 409,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 6/6 elements from hypotheses: H_hilb, hnag, hips, hcs, T, hT",
+          "self_annotated": true,
+          "counted_as_done": false
+        },
+        {
+          "name": "lattice_to_wightman",
+          "file": "PhysProof/Targets/MassGapFromLattice.lean",
+          "line": 1618,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 9/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
+          "self_annotated": true,
+          "counted_as_done": false
+        },
+        {
+          "name": "os_reconstruction_with_mass_gap",
+          "file": "PhysProof/Targets/MassGapFromOS.lean",
+          "line": 559,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 6/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
+          "self_annotated": true,
+          "counted_as_done": false
+        },
+        {
+          "name": "neural_extends_bf_gap_detection",
+          "file": "PhysProof/Targets/NeuralVerification.lean",
+          "line": 1111,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 6/6 elements from hypotheses: m, W\u2081, b\u2081, W\u2082, b\u2082, h_approx",
+          "self_annotated": true,
+          "counted_as_done": false
+        },
+        {
+          "name": "berryKeatingConjecture",
+          "file": "PhysProof/Targets/RiemannHypothesis.lean",
+          "line": 328,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 5/5 elements from hypotheses: H, hnag, hips, hcs, \u27e8bk\u27e9",
+          "self_annotated": true,
+          "counted_as_done": false
+        },
+        {
+          "name": "atoms_form_crystals",
+          "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
+          "line": 198,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 2/2 elements from hypotheses: \u0394_qcd, _hgap",
+          "self_annotated": true,
+          "counted_as_done": false
+        },
+        {
+          "name": "spectral_gap_hierarchy",
+          "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
+          "line": 251,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 2/2 elements from hypotheses: hgap_qcd, hgap_band",
+          "self_annotated": true,
+          "counted_as_done": false
+        },
+        {
+          "name": "spectral_gap_halting_reduction",
+          "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+          "line": 633,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 3/3 elements from hypotheses: encode, h_comp, h_halting",
+          "self_annotated": true,
+          "counted_as_done": false
+        },
+        {
+          "name": "yang_mills_existence_and_mass_gap",
+          "file": "PhysProof/Targets/YangMillsMassGap.lean",
+          "line": 267,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 10/10 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
+          "self_annotated": true,
+          "counted_as_done": false
+        },
+        {
+          "name": "yang_mills_3d_mass_gap",
+          "file": "PhysProof/Targets/YangMillsMassGap.lean",
+          "line": 736,
+          "classification": "CONDITIONAL-FORM",
+          "reason": "Anonymous constructor with 9/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
+          "self_annotated": true,
+          "counted_as_done": false
+        }
+      ],
+      "tautological": [
+        {
+          "name": "multivariate_continuous_to_shallow_relu_uat_axiom",
+          "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+          "line": 971,
+          "classification": "TAUTOLOGICAL",
+          "reason": "Forwards 6 hypotheses to `ShallowRelu.approx_of_continuous` with existential conclusion",
+          "self_annotated": false,
+          "counted_as_done": false
+        },
+        {
+          "name": "polynomial_haystack_is_finite",
+          "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+          "line": 463,
+          "classification": "TAUTOLOGICAL",
+          "reason": "Forwards 3 hypotheses to `bounded_search_is_finite` with existential conclusion",
+          "self_annotated": false,
+          "counted_as_done": false
+        },
+        {
+          "name": "gribov_no_global_gauge",
+          "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+          "line": 769,
+          "classification": "TAUTOLOGICAL",
+          "reason": "Forwards 3 hypotheses to `gribov_no_global_gauge_axiom` with existential conclusion",
+          "self_annotated": false,
+          "counted_as_done": false
+        }
+      ],
+      "stats": {
+        "total_theorems": 11746,
+        "conditional_count": 24,
+        "tautological_count": 3,
+        "done_counted": 0,
+        "done_counted_undisclosed": 0,
+        "done_counted_allowlisted": 0
+      },
+      "undisclosed": [],
+      "allowlisted": [],
+      "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+    },
+    "stderr": ""
+  },
+  "detect-axiom-discharge.py": {
+    "command": [
+      "python3",
+      "scripts/detect-axiom-discharge.py",
+      "--root",
+      "PhysProof",
+      "--json"
+    ],
+    "exit_code": 0,
+    "data": {
+      "total_axioms": 136,
+      "total_findings": 62,
+      "findings": [
+        {
+          "theorem": "killingForm_negative_definite",
+          "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+          "line": 343,
+          "axiom": "KillingFormNegativeDefinite.placeholder",
+          "axiom_location": "PhysProof/Algebra/LieGroup/CompactSimple.lean:328",
+          "proof_preview": "KillingFormNegativeDefinite.placeholder G"
+        },
+        {
+          "theorem": "simply_connected",
+          "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+          "line": 1239,
+          "axiom": "su_n_simply_connected_axiom",
+          "axiom_location": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:1236",
+          "proof_preview": "su_n_simply_connected_axiom n _hn"
+        },
+        {
+          "theorem": "psu_simple",
+          "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+          "line": 2789,
+          "axiom": "psu_simple_axiom",
+          "axiom_location": "PhysProof/Algebra/LieGroup/SOConnectivity.lean:2776",
+          "proof_preview": "psu_simple_axiom n hn"
+        },
+        {
+          "theorem": "son_simple",
+          "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+          "line": 3174,
+          "axiom": "son_simple_axiom",
+          "axiom_location": "PhysProof/Algebra/LieGroup/SOConnectivity.lean:3164",
+          "proof_preview": "son_simple_axiom n hn"
+        },
+        {
+          "theorem": "clebschGordanDecomp_unconditional",
+          "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+          "line": 386,
+          "axiom": "clebschGordan_equivariant_iso_inhabited_axiom",
+          "axiom_location": "PhysProof/Algebra/LieGroup/SU2Irreps.lean:366",
+          "proof_preview": "clebschGordan_equivariant_iso_inhabited_axiom j1 j2"
+        },
+        {
+          "theorem": "cameron_martin_withDensity",
+          "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+          "line": 875,
+          "axiom": "cameron_martin_withDensity_axiom",
+          "axiom_location": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:849",
+          "proof_preview": "cameron_martin_withDensity_axiom \u03bc k"
+        },
+        {
+          "theorem": "spectralPVM_exists",
+          "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+          "line": 580,
+          "axiom": "spectralPVM_exists_axiom",
+          "axiom_location": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean:565",
+          "proof_preview": "spectralPVM_exists_axiom T"
+        },
+        {
+          "theorem": "margolus_levitin_action_lower_bound",
+          "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
+          "line": 212,
+          "axiom": "margolus_levitin_action_lower_bound_axiom",
+          "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1957",
+          "proof_preview": "margolus_levitin_action_lower_bound_axiom e"
+        },
+        {
+          "theorem": "bdAction_continuum_limit",
+          "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+          "line": 314,
+          "axiom": "BDActionContinuumLimitHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean:312",
+          "proof_preview": "BDActionContinuumLimitHolds.placeholder"
+        },
+        {
+          "theorem": "cdtPhaseStructure",
+          "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+          "line": 300,
+          "axiom": "CdtPhaseStructureHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean:298",
+          "proof_preview": "CdtPhaseStructureHolds.placeholder                                                                                                          "
+        },
+        {
+          "theorem": "cdtSpectralDimensionReduction",
+          "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+          "line": 323,
+          "axiom": "CdtSpectralDimensionReductionHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean:321",
+          "proof_preview": "CdtSpectralDimensionReductionHolds.placeholder"
+        },
+        {
+          "theorem": "rideoutSorkinClassification",
+          "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+          "line": 305,
+          "axiom": "RideoutSorkinClassificationHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean:303",
+          "proof_preview": "RideoutSorkinClassificationHolds.placeholder"
+        },
+        {
+          "theorem": "spontaneous_dimensional_reduction",
+          "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+          "line": 186,
+          "axiom": "SpontaneousDimensionalReductionHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean:175",
+          "proof_preview": "SpontaneousDimensionalReductionHolds.placeholder"
+        },
+        {
+          "theorem": "law_without_law",
+          "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+          "line": 255,
+          "axiom": "LawWithoutLawHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean:243",
+          "proof_preview": "LawWithoutLawHolds.placeholder                                                                                                        opaque"
+        },
+        {
+          "theorem": "bit_count_determines_dimension",
+          "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+          "line": 276,
+          "axiom": "BitCountDeterminesDimensionHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean:264",
+          "proof_preview": "BitCountDeterminesDimensionHolds.placeholder"
+        },
+        {
+          "theorem": "hauptvermutung",
+          "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+          "line": 164,
+          "axiom": "HauptvermutungHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:151",
+          "proof_preview": "HauptvermutungHolds.placeholder C M\u2081 M\u2082                                                                                      opaque Malament"
+        },
+        {
+          "theorem": "malament_theorem",
+          "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+          "line": 190,
+          "axiom": "MalamentTheoremHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:176",
+          "proof_preview": "MalamentTheoremHolds.placeholder M\u2081 M\u2082 f                                                                                                   o"
+        },
+        {
+          "theorem": "kleitman_rothschild_statement",
+          "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+          "line": 216,
+          "axiom": "KleitmanRothschildHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:203",
+          "proof_preview": "KleitmanRothschildHolds.placeholder n"
+        },
+        {
+          "theorem": "cheeger_muller_schrader",
+          "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+          "line": 422,
+          "axiom": "CheegerMullerSchraderHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean:411",
+          "proof_preview": "CheegerMullerSchraderHolds.placeholder                                                                           opaque ReggeParallelsWilson"
+        },
+        {
+          "theorem": "regge_parallels_wilson",
+          "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+          "line": 447,
+          "axiom": "ReggeParallelsWilsonHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean:430",
+          "proof_preview": "ReggeParallelsWilsonHolds.placeholder"
+        },
+        {
+          "theorem": "volumeOperator_selfAdjoint",
+          "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+          "line": 374,
+          "axiom": "VolumeOperatorSelfAdjointHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean:365",
+          "proof_preview": "VolumeOperatorSelfAdjointHolds.placeholder                                                                                                  "
+        },
+        {
+          "theorem": "spinNetwork_from_triangulation",
+          "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+          "line": 401,
+          "axiom": "SpinNetworkFromTriangulationHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean:387",
+          "proof_preview": "SpinNetworkFromTriangulationHolds.placeholder                                                                                               "
+        },
+        {
+          "theorem": "spinNetwork_holonomy",
+          "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+          "line": 424,
+          "axiom": "SpinNetworkHolonomyHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean:410",
+          "proof_preview": "SpinNetworkHolonomyHolds.placeholder"
+        },
+        {
+          "theorem": "spinfoamBoundary",
+          "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+          "line": 265,
+          "axiom": "SpinfoamBoundaryHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:251",
+          "proof_preview": "SpinfoamBoundaryHolds.placeholder                                                                                               opaque Barre"
+        },
+        {
+          "theorem": "barrettCraneAmplitude",
+          "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+          "line": 295,
+          "axiom": "BarrettCraneAmplitudeHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:278",
+          "proof_preview": "BarrettCraneAmplitudeHolds.placeholder                                                                             opaque EPRLAmplitudeHolds"
+        },
+        {
+          "theorem": "EPRLAmplitude",
+          "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+          "line": 322,
+          "axiom": "EPRLAmplitudeHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:303",
+          "proof_preview": "EPRLAmplitudeHolds.placeholder                                                               opaque SpinfoamReggeLimitHolds : Prop"
+        },
+        {
+          "theorem": "spinfoamReggeLimit",
+          "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+          "line": 353,
+          "axiom": "SpinfoamReggeLimitHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:334",
+          "proof_preview": "SpinfoamReggeLimitHolds.placeholder                                                                                opaque SpinfoamPartitionF"
+        },
+        {
+          "theorem": "spinfoamPartitionFunction_exists",
+          "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+          "line": 383,
+          "axiom": "SpinfoamPartitionFunctionHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:365",
+          "proof_preview": "SpinfoamPartitionFunctionHolds.placeholder                                                                                                  "
+        },
+        {
+          "theorem": "spinfoam_cosmological_constant",
+          "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+          "line": 404,
+          "axiom": "SpinfoamCosmologicalConstantHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:392",
+          "proof_preview": "SpinfoamCosmologicalConstantHolds.placeholder                                                                                   opaque Spinf"
+        },
+        {
+          "theorem": "spinfoamComposition",
+          "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+          "line": 428,
+          "axiom": "SpinfoamCompositionHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:416",
+          "proof_preview": "SpinfoamCompositionHolds.placeholder"
+        },
+        {
+          "theorem": "sprinklingExpectedCount",
+          "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+          "line": 242,
+          "axiom": "SprinklingExpectedCountHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:236",
+          "proof_preview": "SprinklingExpectedCountHolds.placeholder"
+        },
+        {
+          "theorem": "myrheimMeyerDimension",
+          "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+          "line": 298,
+          "axiom": "MyrheimMeyerDimensionHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:296",
+          "proof_preview": "MyrheimMeyerDimensionHolds.placeholder                                                               opaque MyrheimMeyer2dHolds : Prop"
+        },
+        {
+          "theorem": "myrheimMeyer_2d",
+          "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+          "line": 316,
+          "axiom": "MyrheimMeyer2dHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:306",
+          "proof_preview": "MyrheimMeyer2dHolds.placeholder"
+        },
+        {
+          "theorem": "mera_entanglement_area_law",
+          "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+          "line": 291,
+          "axiom": "MeraEntanglementAreaLawHolds.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean:279",
+          "proof_preview": "MeraEntanglementAreaLawHolds.placeholder"
+        },
+        {
+          "theorem": "bond_dimension_is_bekenstein",
+          "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+          "line": 337,
+          "axiom": "BondIsBekenstein.placeholder",
+          "axiom_location": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean:328",
+          "proof_preview": "BondIsBekenstein.placeholder _"
+        },
+        {
+          "theorem": "gribov_no_global_gauge",
+          "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+          "line": 769,
+          "axiom": "gribov_no_global_gauge_axiom",
+          "axiom_location": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:696",
+          "proof_preview": "gribov_no_global_gauge_axiom \u03c4 h\u03c4 hG"
+        },
+        {
+          "theorem": "anomaly_cancels_spin10_spinor",
+          "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+          "line": 369,
+          "axiom": "Spin10SpinorAnomalyFreeHolds.placeholder",
+          "axiom_location": "PhysProof/Physics/GUT/AnomalyCancellation.lean:362",
+          "proof_preview": "Spin10SpinorAnomalyFreeHolds.placeholder"
+        },
+        {
+          "theorem": "patiSalam_spin_isomorphism",
+          "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+          "line": 643,
+          "axiom": "PatiSalamSpinIsomorphismHolds.placeholder",
+          "axiom_location": "PhysProof/Physics/GUT/PatiSalam.lean:641",
+          "proof_preview": "PatiSalamSpinIsomorphismHolds.placeholder"
+        },
+        {
+          "theorem": "baez_huerta_commutative",
+          "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+          "line": 327,
+          "axiom": "baez_huerta_commutative_axiom",
+          "axiom_location": "PhysProof/Physics/GUT/Spin10Model.lean:306",
+          "proof_preview": "baez_huerta_commutative_axiom"
+        },
+        {
+          "theorem": "elitzur_theorem_statement",
+          "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+          "line": 690,
+          "axiom": "ElitzurTheoremHolds.placeholder",
+          "axiom_location": "PhysProof/Physics/GUT/SymmetryBreaking.lean:688",
+          "proof_preview": "ElitzurTheoremHolds.placeholder                                                                                                             "
+        },
+        {
+          "theorem": "fms_mechanism_statement",
+          "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+          "line": 715,
+          "axiom": "FmsMechanismHolds.placeholder",
+          "axiom_location": "PhysProof/Physics/GUT/SymmetryBreaking.lean:713",
+          "proof_preview": "FmsMechanismHolds.placeholder                                                                                                               "
+        },
+        {
+          "theorem": "BargmannHallWightmanProperty.feeds_wightman_reconstruction",
+          "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+          "line": 1434,
+          "axiom": "wightman_reconstruction_antiunitary_axiom",
+          "axiom_location": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean:1291",
+          "proof_preview": "wightman_reconstruction_antiunitary_axiom qft     (BargmannHallWightmanProperty.feeds_jost_point qft hForwardTube)"
+        },
+        {
+          "theorem": "wilsonAction_classical_limit",
+          "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+          "line": 282,
+          "axiom": "WilsonActionClassicalLimitHolds.placeholder",
+          "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:280",
+          "proof_preview": "WilsonActionClassicalLimitHolds.placeholder                                                                                                 "
+        },
+        {
+          "theorem": "continuum_limit_implies_poincare",
+          "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+          "line": 311,
+          "axiom": "ContinuumLimitImpliesPoincareHolds.placeholder",
+          "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:308",
+          "proof_preview": "ContinuumLimitImpliesPoincareHolds.placeholder"
+        },
+        {
+          "theorem": "it_from_bit_handles_continuous_symmetries",
+          "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+          "line": 536,
+          "axiom": "ItFromBitHandlesContinuousSymmetriesHolds.placeholder",
+          "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:533",
+          "proof_preview": "ItFromBitHandlesContinuousSymmetriesHolds.placeholder                                                            example : hypercubicGroupOr"
+        },
+        {
+          "theorem": "verlinde_entropic_gravity",
+          "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+          "line": 743,
+          "axiom": "VerlindeEntropicGravityHolds.placeholder",
+          "axiom_location": "PhysProof/Physics/Quantum/JacobsonDerivation.lean:733",
+          "proof_preview": "VerlindeEntropicGravityHolds.placeholder"
+        },
+        {
+          "theorem": "wdw_vs_stone",
+          "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+          "line": 231,
+          "axiom": "WdwVsStoneHolds.placeholder",
+          "axiom_location": "PhysProof/Physics/Quantum/WheelerDeWitt.lean:229",
+          "proof_preview": "WdwVsStoneHolds.placeholder                                                                           opaque PageWoottersMechanismHolds : Pr"
+        },
+        {
+          "theorem": "page_wootters_mechanism",
+          "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+          "line": 251,
+          "axiom": "PageWoottersMechanismHolds.placeholder",
+          "axiom_location": "PhysProof/Physics/Quantum/WheelerDeWitt.lean:239",
+          "proof_preview": "PageWoottersMechanismHolds.placeholder                                                                                                      "
+        },
+        {
+          "theorem": "hartle_hawking_no_boundary",
+          "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+          "line": 274,
+          "axiom": "HartleHawkingNoBoundaryHolds.placeholder",
+          "axiom_location": "PhysProof/Physics/Quantum/WheelerDeWitt.lean:272",
+          "proof_preview": "HartleHawkingNoBoundaryHolds.placeholder"
+        },
+        {
+          "theorem": "bousso_covariant_entropy_bound",
+          "file": "PhysProof/Targets/HolographicEntropy.lean",
+          "line": 210,
+          "axiom": "BoussoBoundHolds.placeholder",
+          "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:194",
+          "proof_preview": "BoussoBoundHolds.placeholder                                                                                                                "
+        },
+        {
+          "theorem": "casini_bekenstein_from_relative_entropy",
+          "file": "PhysProof/Targets/HolographicEntropy.lean",
+          "line": 245,
+          "axiom": "CasiniBoundHolds.placeholder",
+          "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:228",
+          "proof_preview": "CasiniBoundHolds.placeholder                                                                                                                "
+        },
+        {
+          "theorem": "holographic_principle",
+          "file": "PhysProof/Targets/HolographicEntropy.lean",
+          "line": 272,
+          "axiom": "HolographicPrincipleHolds.placeholder",
+          "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:258",
+          "proof_preview": "HolographicPrincipleHolds.placeholder                                                                                              opaque En"
+        },
+        {
+          "theorem": "entanglement_is_geometry",
+          "file": "PhysProof/Targets/HolographicEntropy.lean",
+          "line": 291,
+          "axiom": "EntanglementIsGeometryHolds.placeholder",
+          "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:281",
+          "proof_preview": "EntanglementIsGeometryHolds.placeholder"
+        },
+        {
+          "theorem": "pregeometry_thesis",
+          "file": "PhysProof/Targets/PregeometryTarget.lean",
+          "line": 185,
+          "axiom": "PregeometryThesisHolds.placeholder",
+          "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:133",
+          "proof_preview": "PregeometryThesisHolds.placeholder"
+        },
+        {
+          "theorem": "bits_to_geometry",
+          "file": "PhysProof/Targets/PregeometryTarget.lean",
+          "line": 202,
+          "axiom": "BitsToGeometryHolds.placeholder",
+          "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:140",
+          "proof_preview": "BitsToGeometryHolds.placeholder"
+        },
+        {
+          "theorem": "geometry_to_gravity",
+          "file": "PhysProof/Targets/PregeometryTarget.lean",
+          "line": 213,
+          "axiom": "GeometryToGravityHolds.placeholder",
+          "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:145",
+          "proof_preview": "GeometryToGravityHolds.placeholder"
+        },
+        {
+          "theorem": "gravity_to_matter",
+          "file": "PhysProof/Targets/PregeometryTarget.lean",
+          "line": 224,
+          "axiom": "GravityToMatterHolds.placeholder",
+          "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:150",
+          "proof_preview": "GravityToMatterHolds.placeholder"
+        },
+        {
+          "theorem": "the_bootstrap",
+          "file": "PhysProof/Targets/PregeometryTarget.lean",
+          "line": 241,
+          "axiom": "BootstrapHolds.placeholder",
+          "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:156",
+          "proof_preview": "BootstrapHolds.placeholder"
+        },
+        {
+          "theorem": "universe_bit_count_bound",
+          "file": "PhysProof/Targets/PregeometryTarget.lean",
+          "line": 261,
+          "axiom": "UniverseBitCountBoundHolds.placeholder",
+          "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:161",
+          "proof_preview": "UniverseBitCountBoundHolds.placeholder"
+        },
+        {
+          "theorem": "montgomeryPairCorrelation",
+          "file": "PhysProof/Targets/RiemannHypothesis.lean",
+          "line": 1101,
+          "axiom": "MontgomeryPairCorrelationHolds.placeholder",
+          "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:1099",
+          "proof_preview": "MontgomeryPairCorrelationHolds.placeholder                                                                                                  "
+        },
+        {
+          "theorem": "connesTraceFormula",
+          "file": "PhysProof/Targets/RiemannHypothesis.lean",
+          "line": 1129,
+          "axiom": "ConnesTraceFormulaHolds.placeholder",
+          "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:1127",
+          "proof_preview": "ConnesTraceFormulaHolds.placeholder"
+        },
+        {
+          "theorem": "finite_lattice_gap_decidable",
+          "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+          "line": 1212,
+          "axiom": "finite_lattice_gap_decidable_axiom",
+          "axiom_location": "PhysProof/Targets/SpectralGapUndecidability.lean:1208",
+          "proof_preview": "finite_lattice_gap_decidable_axiom L _hL"
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  "detect-exfalso-vacuous.py": {
+    "command": [
+      "python3",
+      "scripts/detect-exfalso-vacuous.py",
+      "--root",
+      "PhysProof",
+      "--json"
+    ],
+    "exit_code": 0,
+    "data": {
+      "total_findings": 1,
+      "high_severity": 0,
+      "findings": [
+        {
+          "name": "K_auxInterp_one",
+          "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+          "line": 290,
+          "severity": "low",
+          "self_indicted": false,
+          "proof_preview": "by |   unfold kolmogorovComplexity |   split |   \u00b7 next h => |     exfalso |     obtain \u27e8p, hp\u27e9 := h |     simp [auxInterp] at hp |   \u00b7 rfl |  | /-- **What this proves (narrower than its name):** there is no function | `"
+        }
+      ]
+    },
+    "stderr": ""
+  },
+  "detect-vacuous.py": {
+    "command": [
+      "python3",
+      "scripts/detect-vacuous.py",
+      "--root",
+      "PhysProof",
+      "--json"
+    ],
+    "exit_code": 1,
+    "data": {
+      "total": 1,
+      "by_severity": {
+        "high": 1
+      },
+      "by_pattern": {
+        "exists_true": 1
+      },
+      "findings": [
+        {
+          "file": "PhysProof/Linter.lean",
+          "line": 119,
+          "decl_name": "hasTrueExistsBody",
+          "kind": "def",
+          "pattern": "exists_true",
+          "detail": "\u2203 _ : Nat, True",
+          "severity": "high",
+          "sig_text": "private def hasTrueExistsBody (ty : Expr) : MetaM Bool := do"
+        }
+      ]
+    },
+    "stderr": ""
+  }
+}

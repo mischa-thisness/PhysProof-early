@@ -1,0 +1,1789 @@
+{
+  "schema_version": 1,
+  "run_id": "20261011T174939Z",
+  "started_at": "2026-10-11T17:49:39.773370+00:00",
+  "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+  "head_at_start": "2f8118c08cf186891bd57eaec0bb9c846c56730b",
+  "scope": "Temporary-fixture regressions and static checks; no live Lean/full build, publication or lifecycle execution.",
+  "checks": [
+    {
+      "name": "test-gitleaks-config",
+      "kind": "regression",
+      "command": [
+        "/usr/bin/python3",
+        "tests/test-gitleaks-config.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:49:39.787123+00:00",
+      "finished_at": "2026-10-11T17:49:40.302816+00:00",
+      "duration_seconds": 0.516,
+      "exit_code": 1,
+      "test_count": 8,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/test-gitleaks-config-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/test-gitleaks-config-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": ".githooks/pre-commit",
+          "bytes": 4740,
+          "sha256": "b49c5a32388dcdc1abc8c4ffd42d601c8bfad9be61a568509ae79965c0ec1960",
+          "git_blob": "6a7c3fdfa2fee9fb30e00f8f53dc6cb41c2cbf25",
+          "head_blob": "6a7c3fdfa2fee9fb30e00f8f53dc6cb41c2cbf25"
+        },
+        {
+          "path": ".gitignore",
+          "bytes": 8981,
+          "sha256": "afad6a8e666826961752bfd49cad3604ca55737ddcc78acb0dbcc3a855b09f87",
+          "git_blob": "3d460c31c005cd56290664b27692461f3ec3db90",
+          "head_blob": "3d460c31c005cd56290664b27692461f3ec3db90"
+        },
+        {
+          "path": ".gitleaks.toml",
+          "bytes": 2096,
+          "sha256": "2d9fd91eda69bd26657d2e7620dd1c364a062d0df947a3a73f9c430600d46c24",
+          "git_blob": "44108a9526f07fd7af6c0a7cfe853565f0b98528",
+          "head_blob": "44108a9526f07fd7af6c0a7cfe853565f0b98528"
+        },
+        {
+          "path": "tests/test-gitleaks-config.py",
+          "bytes": 5914,
+          "sha256": "3293fd65c2c733c3d24ca1f5e934a63e3a10601a280ee2d8beed9ed4b08516b8",
+          "git_blob": "ad20ab44d22eac4dd756a1d68f3dcd48b818a3a0",
+          "head_blob": "ad20ab44d22eac4dd756a1d68f3dcd48b818a3a0"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": ".githooks/pre-commit",
+          "bytes": 4740,
+          "sha256": "b49c5a32388dcdc1abc8c4ffd42d601c8bfad9be61a568509ae79965c0ec1960",
+          "git_blob": "6a7c3fdfa2fee9fb30e00f8f53dc6cb41c2cbf25",
+          "head_blob": "6a7c3fdfa2fee9fb30e00f8f53dc6cb41c2cbf25"
+        },
+        {
+          "path": ".gitignore",
+          "bytes": 8981,
+          "sha256": "afad6a8e666826961752bfd49cad3604ca55737ddcc78acb0dbcc3a855b09f87",
+          "git_blob": "3d460c31c005cd56290664b27692461f3ec3db90",
+          "head_blob": "3d460c31c005cd56290664b27692461f3ec3db90"
+        },
+        {
+          "path": ".gitleaks.toml",
+          "bytes": 2096,
+          "sha256": "2d9fd91eda69bd26657d2e7620dd1c364a062d0df947a3a73f9c430600d46c24",
+          "git_blob": "44108a9526f07fd7af6c0a7cfe853565f0b98528",
+          "head_blob": "44108a9526f07fd7af6c0a7cfe853565f0b98528"
+        },
+        {
+          "path": "tests/test-gitleaks-config.py",
+          "bytes": 5914,
+          "sha256": "3293fd65c2c733c3d24ca1f5e934a63e3a10601a280ee2d8beed9ed4b08516b8",
+          "git_blob": "ad20ab44d22eac4dd756a1d68f3dcd48b818a3a0",
+          "head_blob": "ad20ab44d22eac4dd756a1d68f3dcd48b818a3a0"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": false
+    },
+    {
+      "name": "test-deploy-ordering-guard",
+      "kind": "regression",
+      "command": [
+        "/usr/bin/python3",
+        "tests/test-deploy-ordering-guard.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:49:40.327969+00:00",
+      "finished_at": "2026-10-11T17:49:42.010448+00:00",
+      "duration_seconds": 1.682,
+      "exit_code": 0,
+      "test_count": 13,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/test-deploy-ordering-guard-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/test-deploy-ordering-guard-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": "scripts/dashboard-autosync.sh",
+          "bytes": 21092,
+          "sha256": "0da0b977846ca9640dfdb3b04676307377cbed3228a27bf223146ffcc4e2cb9c",
+          "git_blob": "e895d7cb196b261da75f531d509c864a293c6e23",
+          "head_blob": "e895d7cb196b261da75f531d509c864a293c6e23"
+        },
+        {
+          "path": "scripts/deploy-dashboard.sh",
+          "bytes": 55246,
+          "sha256": "ea26e762124a1efabd9c6d0961f563be08750eafec7445ae46a4f0ceaa9967b3",
+          "git_blob": "88f11cbd290991da328b23db3232db81603bd933",
+          "head_blob": "88f11cbd290991da328b23db3232db81603bd933"
+        },
+        {
+          "path": "scripts/push-dashboard.sh",
+          "bytes": 94010,
+          "sha256": "747f6279c3ec930f58fd7b77f487a57cd0f6ab8f5364d6024fd78235209fd5a0",
+          "git_blob": "8dba4d322f9d150f4c53b70d303b43dd52527147",
+          "head_blob": "8dba4d322f9d150f4c53b70d303b43dd52527147"
+        },
+        {
+          "path": "tests/test-deploy-ordering-guard.py",
+          "bytes": 8370,
+          "sha256": "f1e0af471d106477801a65f26a89df8458e95f32c661742acd99fbcdaed5ccef",
+          "git_blob": "2d7c7338a66d11d67fb5461b8e9c3c2b2accfdb1",
+          "head_blob": "2d7c7338a66d11d67fb5461b8e9c3c2b2accfdb1"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": "scripts/dashboard-autosync.sh",
+          "bytes": 21092,
+          "sha256": "0da0b977846ca9640dfdb3b04676307377cbed3228a27bf223146ffcc4e2cb9c",
+          "git_blob": "e895d7cb196b261da75f531d509c864a293c6e23",
+          "head_blob": "e895d7cb196b261da75f531d509c864a293c6e23"
+        },
+        {
+          "path": "scripts/deploy-dashboard.sh",
+          "bytes": 55246,
+          "sha256": "ea26e762124a1efabd9c6d0961f563be08750eafec7445ae46a4f0ceaa9967b3",
+          "git_blob": "88f11cbd290991da328b23db3232db81603bd933",
+          "head_blob": "88f11cbd290991da328b23db3232db81603bd933"
+        },
+        {
+          "path": "scripts/push-dashboard.sh",
+          "bytes": 94010,
+          "sha256": "747f6279c3ec930f58fd7b77f487a57cd0f6ab8f5364d6024fd78235209fd5a0",
+          "git_blob": "8dba4d322f9d150f4c53b70d303b43dd52527147",
+          "head_blob": "8dba4d322f9d150f4c53b70d303b43dd52527147"
+        },
+        {
+          "path": "tests/test-deploy-ordering-guard.py",
+          "bytes": 8370,
+          "sha256": "f1e0af471d106477801a65f26a89df8458e95f32c661742acd99fbcdaed5ccef",
+          "git_blob": "2d7c7338a66d11d67fb5461b8e9c3c2b2accfdb1",
+          "head_blob": "2d7c7338a66d11d67fb5461b8e9c3c2b2accfdb1"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "test-prune-worktrees-safety",
+      "kind": "regression",
+      "command": [
+        "/usr/bin/python3",
+        "tests/test-prune-worktrees-safety.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:49:42.029703+00:00",
+      "finished_at": "2026-10-11T17:49:42.835140+00:00",
+      "duration_seconds": 0.805,
+      "exit_code": 0,
+      "test_count": 4,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/test-prune-worktrees-safety-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/test-prune-worktrees-safety-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": ".claude/hooks/prune-worktrees.sh",
+          "bytes": 827,
+          "sha256": "aa63add4b79d13dcec57a2d5867e888ea46bffa29e9ba1b6be370c6eb5ddf1db",
+          "git_blob": "1aaf2d67a6df91a94db172cbcf05c3e19970857c",
+          "head_blob": "e934ca89c45aa36ebe93d2a64f134daf627963f7"
+        },
+        {
+          "path": ".codex/hooks/prune-worktrees.sh",
+          "bytes": 827,
+          "sha256": "aa63add4b79d13dcec57a2d5867e888ea46bffa29e9ba1b6be370c6eb5ddf1db",
+          "git_blob": "1aaf2d67a6df91a94db172cbcf05c3e19970857c",
+          "head_blob": "e934ca89c45aa36ebe93d2a64f134daf627963f7"
+        },
+        {
+          "path": "tests/test-prune-worktrees-safety.py",
+          "bytes": 10673,
+          "sha256": "8628bcf7b919b3066dfaeac1fcad4c2d705cf9bbe394657bd4edea28881d296b",
+          "git_blob": "20415fa1fbe20f9db1ee8bbe8cc3933cd79b03ac",
+          "head_blob": "5fdbed85ff5d00d965e7b44801f339ae3c0fcc03"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": ".claude/hooks/prune-worktrees.sh",
+          "bytes": 827,
+          "sha256": "aa63add4b79d13dcec57a2d5867e888ea46bffa29e9ba1b6be370c6eb5ddf1db",
+          "git_blob": "1aaf2d67a6df91a94db172cbcf05c3e19970857c",
+          "head_blob": "e934ca89c45aa36ebe93d2a64f134daf627963f7"
+        },
+        {
+          "path": ".codex/hooks/prune-worktrees.sh",
+          "bytes": 827,
+          "sha256": "aa63add4b79d13dcec57a2d5867e888ea46bffa29e9ba1b6be370c6eb5ddf1db",
+          "git_blob": "1aaf2d67a6df91a94db172cbcf05c3e19970857c",
+          "head_blob": "e934ca89c45aa36ebe93d2a64f134daf627963f7"
+        },
+        {
+          "path": "tests/test-prune-worktrees-safety.py",
+          "bytes": 10673,
+          "sha256": "8628bcf7b919b3066dfaeac1fcad4c2d705cf9bbe394657bd4edea28881d296b",
+          "git_blob": "20415fa1fbe20f9db1ee8bbe8cc3933cd79b03ac",
+          "head_blob": "5fdbed85ff5d00d965e7b44801f339ae3c0fcc03"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "test-seats",
+      "kind": "regression",
+      "command": [
+        "/usr/bin/python3",
+        "tests/test-seats.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:49:42.852220+00:00",
+      "finished_at": "2026-10-11T17:50:17.619827+00:00",
+      "duration_seconds": 34.768,
+      "exit_code": 0,
+      "test_count": 4,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/test-seats-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/test-seats-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": "scripts/coordination.py",
+          "bytes": 17193,
+          "sha256": "bbbe20e84ca3ba84fa39e6235c4e63e6c4fbe90b08c23cda2265e7fc6d84bae6",
+          "git_blob": "8e623eabf7b527676b6f5065fd278a4745966cf6",
+          "head_blob": "e0bd08bc29e1df19f939758fb2586ce21a7c2ae9"
+        },
+        {
+          "path": "scripts/seats.py",
+          "bytes": 14843,
+          "sha256": "17e1382d2806191ef6a4cc1da531ae14f050871280b0350d5b2ba47dad74f7ce",
+          "git_blob": "03a6fcdbe9308b49cb1b04a20de4fd7ecc178084",
+          "head_blob": "03a6fcdbe9308b49cb1b04a20de4fd7ecc178084"
+        },
+        {
+          "path": "tests/test-seats.py",
+          "bytes": 8218,
+          "sha256": "67c61202eef1b9ec5f0a2cb1d9a9d34833c4dc0367c2fa980539674b1d806b12",
+          "git_blob": "c3e05b82864d596dd1ee3df65303e35a3d56e5d5",
+          "head_blob": "c3e05b82864d596dd1ee3df65303e35a3d56e5d5"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": "scripts/coordination.py",
+          "bytes": 17193,
+          "sha256": "bbbe20e84ca3ba84fa39e6235c4e63e6c4fbe90b08c23cda2265e7fc6d84bae6",
+          "git_blob": "8e623eabf7b527676b6f5065fd278a4745966cf6",
+          "head_blob": "e0bd08bc29e1df19f939758fb2586ce21a7c2ae9"
+        },
+        {
+          "path": "scripts/seats.py",
+          "bytes": 14843,
+          "sha256": "17e1382d2806191ef6a4cc1da531ae14f050871280b0350d5b2ba47dad74f7ce",
+          "git_blob": "03a6fcdbe9308b49cb1b04a20de4fd7ecc178084",
+          "head_blob": "03a6fcdbe9308b49cb1b04a20de4fd7ecc178084"
+        },
+        {
+          "path": "tests/test-seats.py",
+          "bytes": 8218,
+          "sha256": "67c61202eef1b9ec5f0a2cb1d9a9d34833c4dc0367c2fa980539674b1d806b12",
+          "git_blob": "c3e05b82864d596dd1ee3df65303e35a3d56e5d5",
+          "head_blob": "c3e05b82864d596dd1ee3df65303e35a3d56e5d5"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "test-end-session-commit-refusal",
+      "kind": "regression",
+      "command": [
+        "/usr/bin/python3",
+        "tests/test-end-session-commit-refusal.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:50:17.657071+00:00",
+      "finished_at": "2026-10-11T17:50:17.935447+00:00",
+      "duration_seconds": 0.278,
+      "exit_code": 0,
+      "test_count": 4,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/test-end-session-commit-refusal-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/test-end-session-commit-refusal-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": "scripts/end-session.sh",
+          "bytes": 107790,
+          "sha256": "56b74518ceff3dc83bb15c00b6c04af9660c867a27e982a77ebdad928d3e7a4b",
+          "git_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35",
+          "head_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35"
+        },
+        {
+          "path": "tests/test-end-session-commit-refusal.py",
+          "bytes": 3512,
+          "sha256": "025f34e8af24c0bf83a45a46a4d1a537f6fd711e43388f97d9423d2cf4175e9a",
+          "git_blob": "cf67723aceaca337cc6b690a884980c43ea0b764",
+          "head_blob": "cf67723aceaca337cc6b690a884980c43ea0b764"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": "scripts/end-session.sh",
+          "bytes": 107790,
+          "sha256": "56b74518ceff3dc83bb15c00b6c04af9660c867a27e982a77ebdad928d3e7a4b",
+          "git_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35",
+          "head_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35"
+        },
+        {
+          "path": "tests/test-end-session-commit-refusal.py",
+          "bytes": 3512,
+          "sha256": "025f34e8af24c0bf83a45a46a4d1a537f6fd711e43388f97d9423d2cf4175e9a",
+          "git_blob": "cf67723aceaca337cc6b690a884980c43ea0b764",
+          "head_blob": "cf67723aceaca337cc6b690a884980c43ea0b764"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "test-coordination",
+      "kind": "regression",
+      "command": [
+        "/usr/bin/python3",
+        "tests/test-coordination.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:50:17.969755+00:00",
+      "finished_at": "2026-10-11T17:50:21.530516+00:00",
+      "duration_seconds": 3.561,
+      "exit_code": 0,
+      "test_count": 18,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/test-coordination-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/test-coordination-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": "scripts/coordination.py",
+          "bytes": 17193,
+          "sha256": "bbbe20e84ca3ba84fa39e6235c4e63e6c4fbe90b08c23cda2265e7fc6d84bae6",
+          "git_blob": "8e623eabf7b527676b6f5065fd278a4745966cf6",
+          "head_blob": "e0bd08bc29e1df19f939758fb2586ce21a7c2ae9"
+        },
+        {
+          "path": "tests/test-coordination.py",
+          "bytes": 11781,
+          "sha256": "e400621e6019cbf99aa3b3e49742c2cef8432a1ec3b9014b4501441cbb643dee",
+          "git_blob": "754bc0f8c1ebcb050767af5bd987012cd7103440",
+          "head_blob": "d9613aa0ad3605228f6ee3908eee4b522c975610"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": "scripts/coordination.py",
+          "bytes": 17193,
+          "sha256": "bbbe20e84ca3ba84fa39e6235c4e63e6c4fbe90b08c23cda2265e7fc6d84bae6",
+          "git_blob": "8e623eabf7b527676b6f5065fd278a4745966cf6",
+          "head_blob": "e0bd08bc29e1df19f939758fb2586ce21a7c2ae9"
+        },
+        {
+          "path": "tests/test-coordination.py",
+          "bytes": 11781,
+          "sha256": "e400621e6019cbf99aa3b3e49742c2cef8432a1ec3b9014b4501441cbb643dee",
+          "git_blob": "754bc0f8c1ebcb050767af5bd987012cd7103440",
+          "head_blob": "d9613aa0ad3605228f6ee3908eee4b522c975610"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "test-coordination-cleanup",
+      "kind": "regression",
+      "command": [
+        "/usr/bin/python3",
+        "tests/test-coordination-cleanup.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:50:21.568776+00:00",
+      "finished_at": "2026-10-11T17:50:22.089395+00:00",
+      "duration_seconds": 0.521,
+      "exit_code": 0,
+      "test_count": 1,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/test-coordination-cleanup-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/test-coordination-cleanup-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": "scripts/end-session.sh",
+          "bytes": 107790,
+          "sha256": "56b74518ceff3dc83bb15c00b6c04af9660c867a27e982a77ebdad928d3e7a4b",
+          "git_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35",
+          "head_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35"
+        },
+        {
+          "path": "scripts/superend-session.sh",
+          "bytes": 48754,
+          "sha256": "204835a462133e3e9258e6dd145e9782f47d5bf61a6aa87990d4606036b012a8",
+          "git_blob": "d7ddefa1e92a924e6826a4752f1cc60983864470",
+          "head_blob": "d7ddefa1e92a924e6826a4752f1cc60983864470"
+        },
+        {
+          "path": "tests/test-coordination-cleanup.py",
+          "bytes": 2303,
+          "sha256": "8977636d510928c38bb7c5d2927a8157eab52167433843a43572cc974e78ef5c",
+          "git_blob": "33263cc9c330707931ea9a54eff84a372b3451e0",
+          "head_blob": "33263cc9c330707931ea9a54eff84a372b3451e0"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": "scripts/end-session.sh",
+          "bytes": 107790,
+          "sha256": "56b74518ceff3dc83bb15c00b6c04af9660c867a27e982a77ebdad928d3e7a4b",
+          "git_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35",
+          "head_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35"
+        },
+        {
+          "path": "scripts/superend-session.sh",
+          "bytes": 48754,
+          "sha256": "204835a462133e3e9258e6dd145e9782f47d5bf61a6aa87990d4606036b012a8",
+          "git_blob": "d7ddefa1e92a924e6826a4752f1cc60983864470",
+          "head_blob": "d7ddefa1e92a924e6826a4752f1cc60983864470"
+        },
+        {
+          "path": "tests/test-coordination-cleanup.py",
+          "bytes": 2303,
+          "sha256": "8977636d510928c38bb7c5d2927a8157eab52167433843a43572cc974e78ef5c",
+          "git_blob": "33263cc9c330707931ea9a54eff84a372b3451e0",
+          "head_blob": "33263cc9c330707931ea9a54eff84a372b3451e0"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "test-lake-build-concurrency",
+      "kind": "regression",
+      "command": [
+        "/usr/bin/python3",
+        "tests/test-lake-build-concurrency.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:50:22.123184+00:00",
+      "finished_at": "2026-10-11T17:50:23.269673+00:00",
+      "duration_seconds": 1.146,
+      "exit_code": 0,
+      "test_count": 4,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/test-lake-build-concurrency-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/test-lake-build-concurrency-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": "scripts/lake-build.sh",
+          "bytes": 9546,
+          "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+          "git_blob": "55a5316605c2641063ca49b47a951c8a4ebf9bd1",
+          "head_blob": "55a5316605c2641063ca49b47a951c8a4ebf9bd1"
+        },
+        {
+          "path": "tests/test-lake-build-concurrency.py",
+          "bytes": 4213,
+          "sha256": "ae91cf1415a9af026fba9c3cbd721171ba212eb13c4b40931c2c6c7677fd77a7",
+          "git_blob": "f541c92bf4042f9b8fe0f0e494a0c83a39b594e2",
+          "head_blob": "f541c92bf4042f9b8fe0f0e494a0c83a39b594e2"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": "scripts/lake-build.sh",
+          "bytes": 9546,
+          "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+          "git_blob": "55a5316605c2641063ca49b47a951c8a4ebf9bd1",
+          "head_blob": "55a5316605c2641063ca49b47a951c8a4ebf9bd1"
+        },
+        {
+          "path": "tests/test-lake-build-concurrency.py",
+          "bytes": 4213,
+          "sha256": "ae91cf1415a9af026fba9c3cbd721171ba212eb13c4b40931c2c6c7677fd77a7",
+          "git_blob": "f541c92bf4042f9b8fe0f0e494a0c83a39b594e2",
+          "head_blob": "f541c92bf4042f9b8fe0f0e494a0c83a39b594e2"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "test-proof-claims-concurrency",
+      "kind": "regression",
+      "command": [
+        "/usr/bin/python3",
+        "tests/test-proof-claims-concurrency.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:50:23.293940+00:00",
+      "finished_at": "2026-10-11T17:50:25.036661+00:00",
+      "duration_seconds": 1.743,
+      "exit_code": 0,
+      "test_count": 5,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/test-proof-claims-concurrency-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/test-proof-claims-concurrency-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": "scripts/_statement_repairs.py",
+          "bytes": 784,
+          "sha256": "31ea1b6dd795577976aa81889d2590cf5b473b7674dbc451ed5244d057e358dd",
+          "git_blob": "9cb2125ba667a3495275d558771257abf991ffa4",
+          "head_blob": "9cb2125ba667a3495275d558771257abf991ffa4"
+        },
+        {
+          "path": "scripts/meta-orchestrator.py",
+          "bytes": 61270,
+          "sha256": "9b27aa41f5096d2eb229660db341c575a99805d477c897a435c19eb5f877315f",
+          "git_blob": "ef42396c01e791e00547cde774349bbe79c49547",
+          "head_blob": "ef42396c01e791e00547cde774349bbe79c49547"
+        },
+        {
+          "path": "tests/test-proof-claims-concurrency.py",
+          "bytes": 7190,
+          "sha256": "55eff504a6a5bbc000b101e5f59d451164cc14232074363944bc5006d2e9fefe",
+          "git_blob": "cd98c1e26e8480a8e30f29dd07dd5068f563f5f1",
+          "head_blob": "cd98c1e26e8480a8e30f29dd07dd5068f563f5f1"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": "scripts/_statement_repairs.py",
+          "bytes": 784,
+          "sha256": "31ea1b6dd795577976aa81889d2590cf5b473b7674dbc451ed5244d057e358dd",
+          "git_blob": "9cb2125ba667a3495275d558771257abf991ffa4",
+          "head_blob": "9cb2125ba667a3495275d558771257abf991ffa4"
+        },
+        {
+          "path": "scripts/meta-orchestrator.py",
+          "bytes": 61270,
+          "sha256": "9b27aa41f5096d2eb229660db341c575a99805d477c897a435c19eb5f877315f",
+          "git_blob": "ef42396c01e791e00547cde774349bbe79c49547",
+          "head_blob": "ef42396c01e791e00547cde774349bbe79c49547"
+        },
+        {
+          "path": "tests/test-proof-claims-concurrency.py",
+          "bytes": 7190,
+          "sha256": "55eff504a6a5bbc000b101e5f59d451164cc14232074363944bc5006d2e9fefe",
+          "git_blob": "cd98c1e26e8480a8e30f29dd07dd5068f563f5f1",
+          "head_blob": "cd98c1e26e8480a8e30f29dd07dd5068f563f5f1"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "test-worker-harness-boundaries",
+      "kind": "regression",
+      "command": [
+        "/usr/bin/python3",
+        "tests/test-worker-harness-boundaries.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:50:25.073882+00:00",
+      "finished_at": "2026-10-11T17:50:25.473463+00:00",
+      "duration_seconds": 0.4,
+      "exit_code": 0,
+      "test_count": 6,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/test-worker-harness-boundaries-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/test-worker-harness-boundaries-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": ".githooks/post-commit",
+          "bytes": 3478,
+          "sha256": "1bd2b7ef6c4545763fbf8253dda20bf87133943419106cfb27d2c93965426222",
+          "git_blob": "c23eded9515af3173b78f3db44e898f001ee17e0",
+          "head_blob": "c23eded9515af3173b78f3db44e898f001ee17e0"
+        },
+        {
+          "path": "scripts/setup-worktree.sh",
+          "bytes": 2485,
+          "sha256": "fcbc3c7de7b2020711db63ac1316af45eb02be67380473336ff8980efefe4852",
+          "git_blob": "81e7a2d5ff5ce9c8cb8550096f52ed96466befaf",
+          "head_blob": "b1d6d33eeaeab7f6d1937863bf97d7be9d8f8b21"
+        },
+        {
+          "path": "tests/test-worker-harness-boundaries.py",
+          "bytes": 5772,
+          "sha256": "84ea35d9d1cfe5c6ce8ed57c055845ea8b864beb17a70d62b48c0c686c4baf3a",
+          "git_blob": "6fc94ab6150094f4e092887ced25b40f31e87385",
+          "head_blob": "de8a337c4b32eeb0ccc687e6266df32620c552af"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": ".githooks/post-commit",
+          "bytes": 3478,
+          "sha256": "1bd2b7ef6c4545763fbf8253dda20bf87133943419106cfb27d2c93965426222",
+          "git_blob": "c23eded9515af3173b78f3db44e898f001ee17e0",
+          "head_blob": "c23eded9515af3173b78f3db44e898f001ee17e0"
+        },
+        {
+          "path": "scripts/setup-worktree.sh",
+          "bytes": 2485,
+          "sha256": "fcbc3c7de7b2020711db63ac1316af45eb02be67380473336ff8980efefe4852",
+          "git_blob": "81e7a2d5ff5ce9c8cb8550096f52ed96466befaf",
+          "head_blob": "b1d6d33eeaeab7f6d1937863bf97d7be9d8f8b21"
+        },
+        {
+          "path": "tests/test-worker-harness-boundaries.py",
+          "bytes": 5772,
+          "sha256": "84ea35d9d1cfe5c6ce8ed57c055845ea8b864beb17a70d62b48c0c686c4baf3a",
+          "git_blob": "6fc94ab6150094f4e092887ced25b40f31e87385",
+          "head_blob": "de8a337c4b32eeb0ccc687e6266df32620c552af"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "syntax-.githooks_pre-commit",
+      "kind": "syntax",
+      "command": [
+        "bash",
+        "-n",
+        ".githooks/pre-commit"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:50:25.494157+00:00",
+      "finished_at": "2026-10-11T17:50:25.496425+00:00",
+      "duration_seconds": 0.002,
+      "exit_code": 0,
+      "test_count": null,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/syntax-.githooks_pre-commit-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/syntax-.githooks_pre-commit-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": ".githooks/pre-commit",
+          "bytes": 4740,
+          "sha256": "b49c5a32388dcdc1abc8c4ffd42d601c8bfad9be61a568509ae79965c0ec1960",
+          "git_blob": "6a7c3fdfa2fee9fb30e00f8f53dc6cb41c2cbf25",
+          "head_blob": "6a7c3fdfa2fee9fb30e00f8f53dc6cb41c2cbf25"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": ".githooks/pre-commit",
+          "bytes": 4740,
+          "sha256": "b49c5a32388dcdc1abc8c4ffd42d601c8bfad9be61a568509ae79965c0ec1960",
+          "git_blob": "6a7c3fdfa2fee9fb30e00f8f53dc6cb41c2cbf25",
+          "head_blob": "6a7c3fdfa2fee9fb30e00f8f53dc6cb41c2cbf25"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "syntax-.githooks_post-commit",
+      "kind": "syntax",
+      "command": [
+        "bash",
+        "-n",
+        ".githooks/post-commit"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:50:25.506236+00:00",
+      "finished_at": "2026-10-11T17:50:25.508771+00:00",
+      "duration_seconds": 0.003,
+      "exit_code": 0,
+      "test_count": null,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/syntax-.githooks_post-commit-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/syntax-.githooks_post-commit-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": ".githooks/post-commit",
+          "bytes": 3478,
+          "sha256": "1bd2b7ef6c4545763fbf8253dda20bf87133943419106cfb27d2c93965426222",
+          "git_blob": "c23eded9515af3173b78f3db44e898f001ee17e0",
+          "head_blob": "c23eded9515af3173b78f3db44e898f001ee17e0"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": ".githooks/post-commit",
+          "bytes": 3478,
+          "sha256": "1bd2b7ef6c4545763fbf8253dda20bf87133943419106cfb27d2c93965426222",
+          "git_blob": "c23eded9515af3173b78f3db44e898f001ee17e0",
+          "head_blob": "c23eded9515af3173b78f3db44e898f001ee17e0"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "syntax-.claude_hooks_prune-worktrees.sh",
+      "kind": "syntax",
+      "command": [
+        "bash",
+        "-n",
+        ".claude/hooks/prune-worktrees.sh"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:50:25.520099+00:00",
+      "finished_at": "2026-10-11T17:50:25.522887+00:00",
+      "duration_seconds": 0.003,
+      "exit_code": 0,
+      "test_count": null,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/syntax-.claude_hooks_prune-worktrees.sh-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/syntax-.claude_hooks_prune-worktrees.sh-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": ".claude/hooks/prune-worktrees.sh",
+          "bytes": 827,
+          "sha256": "aa63add4b79d13dcec57a2d5867e888ea46bffa29e9ba1b6be370c6eb5ddf1db",
+          "git_blob": "1aaf2d67a6df91a94db172cbcf05c3e19970857c",
+          "head_blob": "e934ca89c45aa36ebe93d2a64f134daf627963f7"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": ".claude/hooks/prune-worktrees.sh",
+          "bytes": 827,
+          "sha256": "aa63add4b79d13dcec57a2d5867e888ea46bffa29e9ba1b6be370c6eb5ddf1db",
+          "git_blob": "1aaf2d67a6df91a94db172cbcf05c3e19970857c",
+          "head_blob": "e934ca89c45aa36ebe93d2a64f134daf627963f7"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "syntax-.codex_hooks_prune-worktrees.sh",
+      "kind": "syntax",
+      "command": [
+        "bash",
+        "-n",
+        ".codex/hooks/prune-worktrees.sh"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:50:25.535658+00:00",
+      "finished_at": "2026-10-11T17:50:25.538841+00:00",
+      "duration_seconds": 0.003,
+      "exit_code": 0,
+      "test_count": null,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/syntax-.codex_hooks_prune-worktrees.sh-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/syntax-.codex_hooks_prune-worktrees.sh-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": ".codex/hooks/prune-worktrees.sh",
+          "bytes": 827,
+          "sha256": "aa63add4b79d13dcec57a2d5867e888ea46bffa29e9ba1b6be370c6eb5ddf1db",
+          "git_blob": "1aaf2d67a6df91a94db172cbcf05c3e19970857c",
+          "head_blob": "e934ca89c45aa36ebe93d2a64f134daf627963f7"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": ".codex/hooks/prune-worktrees.sh",
+          "bytes": 827,
+          "sha256": "aa63add4b79d13dcec57a2d5867e888ea46bffa29e9ba1b6be370c6eb5ddf1db",
+          "git_blob": "1aaf2d67a6df91a94db172cbcf05c3e19970857c",
+          "head_blob": "e934ca89c45aa36ebe93d2a64f134daf627963f7"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "syntax-scripts_push-dashboard.sh",
+      "kind": "syntax",
+      "command": [
+        "bash",
+        "-n",
+        "scripts/push-dashboard.sh"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:50:25.554063+00:00",
+      "finished_at": "2026-10-11T17:50:25.559118+00:00",
+      "duration_seconds": 0.005,
+      "exit_code": 0,
+      "test_count": null,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/syntax-scripts_push-dashboard.sh-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/syntax-scripts_push-dashboard.sh-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": "scripts/push-dashboard.sh",
+          "bytes": 94010,
+          "sha256": "747f6279c3ec930f58fd7b77f487a57cd0f6ab8f5364d6024fd78235209fd5a0",
+          "git_blob": "8dba4d322f9d150f4c53b70d303b43dd52527147",
+          "head_blob": "8dba4d322f9d150f4c53b70d303b43dd52527147"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": "scripts/push-dashboard.sh",
+          "bytes": 94010,
+          "sha256": "747f6279c3ec930f58fd7b77f487a57cd0f6ab8f5364d6024fd78235209fd5a0",
+          "git_blob": "8dba4d322f9d150f4c53b70d303b43dd52527147",
+          "head_blob": "8dba4d322f9d150f4c53b70d303b43dd52527147"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "syntax-scripts_deploy-dashboard.sh",
+      "kind": "syntax",
+      "command": [
+        "bash",
+        "-n",
+        "scripts/deploy-dashboard.sh"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:50:25.575353+00:00",
+      "finished_at": "2026-10-11T17:50:25.580727+00:00",
+      "duration_seconds": 0.005,
+      "exit_code": 0,
+      "test_count": null,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/syntax-scripts_deploy-dashboard.sh-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/syntax-scripts_deploy-dashboard.sh-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": "scripts/deploy-dashboard.sh",
+          "bytes": 55246,
+          "sha256": "ea26e762124a1efabd9c6d0961f563be08750eafec7445ae46a4f0ceaa9967b3",
+          "git_blob": "88f11cbd290991da328b23db3232db81603bd933",
+          "head_blob": "88f11cbd290991da328b23db3232db81603bd933"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": "scripts/deploy-dashboard.sh",
+          "bytes": 55246,
+          "sha256": "ea26e762124a1efabd9c6d0961f563be08750eafec7445ae46a4f0ceaa9967b3",
+          "git_blob": "88f11cbd290991da328b23db3232db81603bd933",
+          "head_blob": "88f11cbd290991da328b23db3232db81603bd933"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "syntax-scripts_dashboard-autosync.sh",
+      "kind": "syntax",
+      "command": [
+        "bash",
+        "-n",
+        "scripts/dashboard-autosync.sh"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:50:25.595444+00:00",
+      "finished_at": "2026-10-11T17:50:25.599453+00:00",
+      "duration_seconds": 0.004,
+      "exit_code": 0,
+      "test_count": null,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/syntax-scripts_dashboard-autosync.sh-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/syntax-scripts_dashboard-autosync.sh-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": "scripts/dashboard-autosync.sh",
+          "bytes": 21092,
+          "sha256": "0da0b977846ca9640dfdb3b04676307377cbed3228a27bf223146ffcc4e2cb9c",
+          "git_blob": "e895d7cb196b261da75f531d509c864a293c6e23",
+          "head_blob": "e895d7cb196b261da75f531d509c864a293c6e23"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": "scripts/dashboard-autosync.sh",
+          "bytes": 21092,
+          "sha256": "0da0b977846ca9640dfdb3b04676307377cbed3228a27bf223146ffcc4e2cb9c",
+          "git_blob": "e895d7cb196b261da75f531d509c864a293c6e23",
+          "head_blob": "e895d7cb196b261da75f531d509c864a293c6e23"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "syntax-scripts_end-session.sh",
+      "kind": "syntax",
+      "command": [
+        "bash",
+        "-n",
+        "scripts/end-session.sh"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:50:25.614097+00:00",
+      "finished_at": "2026-10-11T17:50:25.621232+00:00",
+      "duration_seconds": 0.007,
+      "exit_code": 0,
+      "test_count": null,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/syntax-scripts_end-session.sh-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/syntax-scripts_end-session.sh-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": "scripts/end-session.sh",
+          "bytes": 107790,
+          "sha256": "56b74518ceff3dc83bb15c00b6c04af9660c867a27e982a77ebdad928d3e7a4b",
+          "git_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35",
+          "head_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": "scripts/end-session.sh",
+          "bytes": 107790,
+          "sha256": "56b74518ceff3dc83bb15c00b6c04af9660c867a27e982a77ebdad928d3e7a4b",
+          "git_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35",
+          "head_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "syntax-scripts_superend-session.sh",
+      "kind": "syntax",
+      "command": [
+        "bash",
+        "-n",
+        "scripts/superend-session.sh"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:50:25.635636+00:00",
+      "finished_at": "2026-10-11T17:50:25.640833+00:00",
+      "duration_seconds": 0.005,
+      "exit_code": 0,
+      "test_count": null,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/syntax-scripts_superend-session.sh-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/syntax-scripts_superend-session.sh-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": "scripts/superend-session.sh",
+          "bytes": 48754,
+          "sha256": "204835a462133e3e9258e6dd145e9782f47d5bf61a6aa87990d4606036b012a8",
+          "git_blob": "d7ddefa1e92a924e6826a4752f1cc60983864470",
+          "head_blob": "d7ddefa1e92a924e6826a4752f1cc60983864470"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": "scripts/superend-session.sh",
+          "bytes": 48754,
+          "sha256": "204835a462133e3e9258e6dd145e9782f47d5bf61a6aa87990d4606036b012a8",
+          "git_blob": "d7ddefa1e92a924e6826a4752f1cc60983864470",
+          "head_blob": "d7ddefa1e92a924e6826a4752f1cc60983864470"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "syntax-scripts_lake-build.sh",
+      "kind": "syntax",
+      "command": [
+        "bash",
+        "-n",
+        "scripts/lake-build.sh"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:50:25.653645+00:00",
+      "finished_at": "2026-10-11T17:50:25.656405+00:00",
+      "duration_seconds": 0.003,
+      "exit_code": 0,
+      "test_count": null,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/syntax-scripts_lake-build.sh-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/syntax-scripts_lake-build.sh-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": "scripts/lake-build.sh",
+          "bytes": 9546,
+          "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+          "git_blob": "55a5316605c2641063ca49b47a951c8a4ebf9bd1",
+          "head_blob": "55a5316605c2641063ca49b47a951c8a4ebf9bd1"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": "scripts/lake-build.sh",
+          "bytes": 9546,
+          "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+          "git_blob": "55a5316605c2641063ca49b47a951c8a4ebf9bd1",
+          "head_blob": "55a5316605c2641063ca49b47a951c8a4ebf9bd1"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "syntax-scripts_setup-worktree.sh",
+      "kind": "syntax",
+      "command": [
+        "bash",
+        "-n",
+        "scripts/setup-worktree.sh"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:50:25.667257+00:00",
+      "finished_at": "2026-10-11T17:50:25.669636+00:00",
+      "duration_seconds": 0.002,
+      "exit_code": 0,
+      "test_count": null,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/syntax-scripts_setup-worktree.sh-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/syntax-scripts_setup-worktree.sh-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": "scripts/setup-worktree.sh",
+          "bytes": 2485,
+          "sha256": "fcbc3c7de7b2020711db63ac1316af45eb02be67380473336ff8980efefe4852",
+          "git_blob": "81e7a2d5ff5ce9c8cb8550096f52ed96466befaf",
+          "head_blob": "b1d6d33eeaeab7f6d1937863bf97d7be9d8f8b21"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": "scripts/setup-worktree.sh",
+          "bytes": 2485,
+          "sha256": "fcbc3c7de7b2020711db63ac1316af45eb02be67380473336ff8980efefe4852",
+          "git_blob": "81e7a2d5ff5ce9c8cb8550096f52ed96466befaf",
+          "head_blob": "b1d6d33eeaeab7f6d1937863bf97d7be9d8f8b21"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "python-compilation",
+      "kind": "syntax",
+      "command": [
+        "/usr/bin/python3",
+        "-c",
+        "import pathlib,sys; [compile(pathlib.Path(p).read_bytes(), p, \"exec\") for p in sys.argv[1:]]; print(\"PASS: compiled\",len(sys.argv)-1,\"Python sources without executing them\")",
+        "scripts/coordination.py",
+        "scripts/seats.py",
+        "scripts/meta-orchestrator.py",
+        "scripts/mandatory_docs.py",
+        "scripts/_statement_repairs.py",
+        "tests/run-coordination-proofs.py",
+        "tests/test-gitleaks-config.py",
+        "tests/test-deploy-ordering-guard.py",
+        "tests/test-prune-worktrees-safety.py",
+        "tests/test-seats.py",
+        "tests/test-end-session-commit-refusal.py",
+        "tests/test-coordination.py",
+        "tests/test-coordination-cleanup.py",
+        "tests/test-lake-build-concurrency.py",
+        "tests/test-proof-claims-concurrency.py",
+        "tests/test-worker-harness-boundaries.py"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:50:25.760634+00:00",
+      "finished_at": "2026-10-11T17:50:25.848199+00:00",
+      "duration_seconds": 0.088,
+      "exit_code": 0,
+      "test_count": null,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/python-compilation-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/python-compilation-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": "scripts/_statement_repairs.py",
+          "bytes": 784,
+          "sha256": "31ea1b6dd795577976aa81889d2590cf5b473b7674dbc451ed5244d057e358dd",
+          "git_blob": "9cb2125ba667a3495275d558771257abf991ffa4",
+          "head_blob": "9cb2125ba667a3495275d558771257abf991ffa4"
+        },
+        {
+          "path": "scripts/coordination.py",
+          "bytes": 17193,
+          "sha256": "bbbe20e84ca3ba84fa39e6235c4e63e6c4fbe90b08c23cda2265e7fc6d84bae6",
+          "git_blob": "8e623eabf7b527676b6f5065fd278a4745966cf6",
+          "head_blob": "e0bd08bc29e1df19f939758fb2586ce21a7c2ae9"
+        },
+        {
+          "path": "scripts/mandatory_docs.py",
+          "bytes": 6289,
+          "sha256": "724905e54784984cbc9a9c40c6f9777cdd1a084e39d2b0ffc333b67acee86124",
+          "git_blob": "aa4e320ff63163dc3c30b94fe1a19594dad0b2cb",
+          "head_blob": "bf7c1ca03a6c86b6c49c11e10ba4e07b39e46d52"
+        },
+        {
+          "path": "scripts/meta-orchestrator.py",
+          "bytes": 61270,
+          "sha256": "9b27aa41f5096d2eb229660db341c575a99805d477c897a435c19eb5f877315f",
+          "git_blob": "ef42396c01e791e00547cde774349bbe79c49547",
+          "head_blob": "ef42396c01e791e00547cde774349bbe79c49547"
+        },
+        {
+          "path": "scripts/seats.py",
+          "bytes": 14843,
+          "sha256": "17e1382d2806191ef6a4cc1da531ae14f050871280b0350d5b2ba47dad74f7ce",
+          "git_blob": "03a6fcdbe9308b49cb1b04a20de4fd7ecc178084",
+          "head_blob": "03a6fcdbe9308b49cb1b04a20de4fd7ecc178084"
+        },
+        {
+          "path": "tests/run-coordination-proofs.py",
+          "bytes": 5341,
+          "sha256": "36e0971e97a3bee9a1eef4952107878af2518ee6ce186e1725e0311582835900",
+          "git_blob": "b259a477e821ede7872668c77409144a873c2aaf",
+          "head_blob": null
+        },
+        {
+          "path": "tests/test-coordination-cleanup.py",
+          "bytes": 2303,
+          "sha256": "8977636d510928c38bb7c5d2927a8157eab52167433843a43572cc974e78ef5c",
+          "git_blob": "33263cc9c330707931ea9a54eff84a372b3451e0",
+          "head_blob": "33263cc9c330707931ea9a54eff84a372b3451e0"
+        },
+        {
+          "path": "tests/test-coordination.py",
+          "bytes": 11781,
+          "sha256": "e400621e6019cbf99aa3b3e49742c2cef8432a1ec3b9014b4501441cbb643dee",
+          "git_blob": "754bc0f8c1ebcb050767af5bd987012cd7103440",
+          "head_blob": "d9613aa0ad3605228f6ee3908eee4b522c975610"
+        },
+        {
+          "path": "tests/test-deploy-ordering-guard.py",
+          "bytes": 8370,
+          "sha256": "f1e0af471d106477801a65f26a89df8458e95f32c661742acd99fbcdaed5ccef",
+          "git_blob": "2d7c7338a66d11d67fb5461b8e9c3c2b2accfdb1",
+          "head_blob": "2d7c7338a66d11d67fb5461b8e9c3c2b2accfdb1"
+        },
+        {
+          "path": "tests/test-end-session-commit-refusal.py",
+          "bytes": 3512,
+          "sha256": "025f34e8af24c0bf83a45a46a4d1a537f6fd711e43388f97d9423d2cf4175e9a",
+          "git_blob": "cf67723aceaca337cc6b690a884980c43ea0b764",
+          "head_blob": "cf67723aceaca337cc6b690a884980c43ea0b764"
+        },
+        {
+          "path": "tests/test-gitleaks-config.py",
+          "bytes": 5914,
+          "sha256": "3293fd65c2c733c3d24ca1f5e934a63e3a10601a280ee2d8beed9ed4b08516b8",
+          "git_blob": "ad20ab44d22eac4dd756a1d68f3dcd48b818a3a0",
+          "head_blob": "ad20ab44d22eac4dd756a1d68f3dcd48b818a3a0"
+        },
+        {
+          "path": "tests/test-lake-build-concurrency.py",
+          "bytes": 4213,
+          "sha256": "ae91cf1415a9af026fba9c3cbd721171ba212eb13c4b40931c2c6c7677fd77a7",
+          "git_blob": "f541c92bf4042f9b8fe0f0e494a0c83a39b594e2",
+          "head_blob": "f541c92bf4042f9b8fe0f0e494a0c83a39b594e2"
+        },
+        {
+          "path": "tests/test-proof-claims-concurrency.py",
+          "bytes": 7190,
+          "sha256": "55eff504a6a5bbc000b101e5f59d451164cc14232074363944bc5006d2e9fefe",
+          "git_blob": "cd98c1e26e8480a8e30f29dd07dd5068f563f5f1",
+          "head_blob": "cd98c1e26e8480a8e30f29dd07dd5068f563f5f1"
+        },
+        {
+          "path": "tests/test-prune-worktrees-safety.py",
+          "bytes": 10673,
+          "sha256": "8628bcf7b919b3066dfaeac1fcad4c2d705cf9bbe394657bd4edea28881d296b",
+          "git_blob": "20415fa1fbe20f9db1ee8bbe8cc3933cd79b03ac",
+          "head_blob": "5fdbed85ff5d00d965e7b44801f339ae3c0fcc03"
+        },
+        {
+          "path": "tests/test-seats.py",
+          "bytes": 8218,
+          "sha256": "67c61202eef1b9ec5f0a2cb1d9a9d34833c4dc0367c2fa980539674b1d806b12",
+          "git_blob": "c3e05b82864d596dd1ee3df65303e35a3d56e5d5",
+          "head_blob": "c3e05b82864d596dd1ee3df65303e35a3d56e5d5"
+        },
+        {
+          "path": "tests/test-worker-harness-boundaries.py",
+          "bytes": 5772,
+          "sha256": "84ea35d9d1cfe5c6ce8ed57c055845ea8b864beb17a70d62b48c0c686c4baf3a",
+          "git_blob": "6fc94ab6150094f4e092887ced25b40f31e87385",
+          "head_blob": "de8a337c4b32eeb0ccc687e6266df32620c552af"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": "scripts/_statement_repairs.py",
+          "bytes": 784,
+          "sha256": "31ea1b6dd795577976aa81889d2590cf5b473b7674dbc451ed5244d057e358dd",
+          "git_blob": "9cb2125ba667a3495275d558771257abf991ffa4",
+          "head_blob": "9cb2125ba667a3495275d558771257abf991ffa4"
+        },
+        {
+          "path": "scripts/coordination.py",
+          "bytes": 17193,
+          "sha256": "bbbe20e84ca3ba84fa39e6235c4e63e6c4fbe90b08c23cda2265e7fc6d84bae6",
+          "git_blob": "8e623eabf7b527676b6f5065fd278a4745966cf6",
+          "head_blob": "e0bd08bc29e1df19f939758fb2586ce21a7c2ae9"
+        },
+        {
+          "path": "scripts/mandatory_docs.py",
+          "bytes": 6289,
+          "sha256": "724905e54784984cbc9a9c40c6f9777cdd1a084e39d2b0ffc333b67acee86124",
+          "git_blob": "aa4e320ff63163dc3c30b94fe1a19594dad0b2cb",
+          "head_blob": "bf7c1ca03a6c86b6c49c11e10ba4e07b39e46d52"
+        },
+        {
+          "path": "scripts/meta-orchestrator.py",
+          "bytes": 61270,
+          "sha256": "9b27aa41f5096d2eb229660db341c575a99805d477c897a435c19eb5f877315f",
+          "git_blob": "ef42396c01e791e00547cde774349bbe79c49547",
+          "head_blob": "ef42396c01e791e00547cde774349bbe79c49547"
+        },
+        {
+          "path": "scripts/seats.py",
+          "bytes": 14843,
+          "sha256": "17e1382d2806191ef6a4cc1da531ae14f050871280b0350d5b2ba47dad74f7ce",
+          "git_blob": "03a6fcdbe9308b49cb1b04a20de4fd7ecc178084",
+          "head_blob": "03a6fcdbe9308b49cb1b04a20de4fd7ecc178084"
+        },
+        {
+          "path": "tests/run-coordination-proofs.py",
+          "bytes": 5341,
+          "sha256": "36e0971e97a3bee9a1eef4952107878af2518ee6ce186e1725e0311582835900",
+          "git_blob": "b259a477e821ede7872668c77409144a873c2aaf",
+          "head_blob": null
+        },
+        {
+          "path": "tests/test-coordination-cleanup.py",
+          "bytes": 2303,
+          "sha256": "8977636d510928c38bb7c5d2927a8157eab52167433843a43572cc974e78ef5c",
+          "git_blob": "33263cc9c330707931ea9a54eff84a372b3451e0",
+          "head_blob": "33263cc9c330707931ea9a54eff84a372b3451e0"
+        },
+        {
+          "path": "tests/test-coordination.py",
+          "bytes": 11781,
+          "sha256": "e400621e6019cbf99aa3b3e49742c2cef8432a1ec3b9014b4501441cbb643dee",
+          "git_blob": "754bc0f8c1ebcb050767af5bd987012cd7103440",
+          "head_blob": "d9613aa0ad3605228f6ee3908eee4b522c975610"
+        },
+        {
+          "path": "tests/test-deploy-ordering-guard.py",
+          "bytes": 8370,
+          "sha256": "f1e0af471d106477801a65f26a89df8458e95f32c661742acd99fbcdaed5ccef",
+          "git_blob": "2d7c7338a66d11d67fb5461b8e9c3c2b2accfdb1",
+          "head_blob": "2d7c7338a66d11d67fb5461b8e9c3c2b2accfdb1"
+        },
+        {
+          "path": "tests/test-end-session-commit-refusal.py",
+          "bytes": 3512,
+          "sha256": "025f34e8af24c0bf83a45a46a4d1a537f6fd711e43388f97d9423d2cf4175e9a",
+          "git_blob": "cf67723aceaca337cc6b690a884980c43ea0b764",
+          "head_blob": "cf67723aceaca337cc6b690a884980c43ea0b764"
+        },
+        {
+          "path": "tests/test-gitleaks-config.py",
+          "bytes": 5914,
+          "sha256": "3293fd65c2c733c3d24ca1f5e934a63e3a10601a280ee2d8beed9ed4b08516b8",
+          "git_blob": "ad20ab44d22eac4dd756a1d68f3dcd48b818a3a0",
+          "head_blob": "ad20ab44d22eac4dd756a1d68f3dcd48b818a3a0"
+        },
+        {
+          "path": "tests/test-lake-build-concurrency.py",
+          "bytes": 4213,
+          "sha256": "ae91cf1415a9af026fba9c3cbd721171ba212eb13c4b40931c2c6c7677fd77a7",
+          "git_blob": "f541c92bf4042f9b8fe0f0e494a0c83a39b594e2",
+          "head_blob": "f541c92bf4042f9b8fe0f0e494a0c83a39b594e2"
+        },
+        {
+          "path": "tests/test-proof-claims-concurrency.py",
+          "bytes": 7190,
+          "sha256": "55eff504a6a5bbc000b101e5f59d451164cc14232074363944bc5006d2e9fefe",
+          "git_blob": "cd98c1e26e8480a8e30f29dd07dd5068f563f5f1",
+          "head_blob": "cd98c1e26e8480a8e30f29dd07dd5068f563f5f1"
+        },
+        {
+          "path": "tests/test-prune-worktrees-safety.py",
+          "bytes": 10673,
+          "sha256": "8628bcf7b919b3066dfaeac1fcad4c2d705cf9bbe394657bd4edea28881d296b",
+          "git_blob": "20415fa1fbe20f9db1ee8bbe8cc3933cd79b03ac",
+          "head_blob": "5fdbed85ff5d00d965e7b44801f339ae3c0fcc03"
+        },
+        {
+          "path": "tests/test-seats.py",
+          "bytes": 8218,
+          "sha256": "67c61202eef1b9ec5f0a2cb1d9a9d34833c4dc0367c2fa980539674b1d806b12",
+          "git_blob": "c3e05b82864d596dd1ee3df65303e35a3d56e5d5",
+          "head_blob": "c3e05b82864d596dd1ee3df65303e35a3d56e5d5"
+        },
+        {
+          "path": "tests/test-worker-harness-boundaries.py",
+          "bytes": 5772,
+          "sha256": "84ea35d9d1cfe5c6ce8ed57c055845ea8b864beb17a70d62b48c0c686c4baf3a",
+          "git_blob": "6fc94ab6150094f4e092887ced25b40f31e87385",
+          "head_blob": "de8a337c4b32eeb0ccc687e6266df32620c552af"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "documentation-routing",
+      "kind": "documentation",
+      "command": [
+        "/usr/bin/python3",
+        "-c",
+        "import importlib.util\nfrom pathlib import Path\nspec=importlib.util.spec_from_file_location(\"mandatory_docs\",\"scripts/mandatory_docs.py\")\nm=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\nassert m.CORE == [\"AGENTS.md\",\"DIRECTIVES.md\",\"AUTONOMY.md\",\"docs/SESSION-CONTINUITY.md\"]\nfor topic in [\"coordination\",\"proof\",\"parallel\",\"lifecycle\",\"papers\",\"dashboard\"]:\n    paths=m.session_tier(topics=[topic]); assert \"docs/COORDINATION.md\" in paths,topic\n    assert len(paths)==len(set(paths)),topic\n    assert all(m.resolve(p).is_file() for p in paths),topic\nassert \"docs/COORDINATION.md\" in m.agent_tier(topics=[])\nfor path in [\"docs/COORDINATION.md\",\"docs/PARALLEL-SESSIONS.md\",\"scripts/coordination.py\",\"PhysProof/Example.lean\",\"Papers/example/main.tex\",\"dashboard/src/main.js\"]:\n    assert \"docs/COORDINATION.md\" in m.session_tier(topics=[],paths=[path]),path\nassert Path(\".agents/skills/proof-session-end/SKILL.md\").read_bytes()==Path(\".claude/skills/proof-session-end/SKILL.md\").read_bytes()\nprint(\"PASS: six topic routes, six path routes, agent route, unchanged core, existing documents, deduplication and matching skills\")\n"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:50:25.990549+00:00",
+      "finished_at": "2026-10-11T17:50:26.055018+00:00",
+      "duration_seconds": 0.064,
+      "exit_code": 0,
+      "test_count": null,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/documentation-routing-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/documentation-routing-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": ".agents/skills/proof-session-end/SKILL.md",
+          "bytes": 6978,
+          "sha256": "0c0f5f1a7cb4bcfd7daa3a18af13947630c7c267c9e77028e9c43e5a0cba1baa",
+          "git_blob": "b313d09b44aec766ce88722f50f034bf4d834ed1",
+          "head_blob": "40ca81e8e8e5758bb768db6a703dd4ce7afbf7fd"
+        },
+        {
+          "path": ".claude/skills/proof-session-end/SKILL.md",
+          "bytes": 6978,
+          "sha256": "0c0f5f1a7cb4bcfd7daa3a18af13947630c7c267c9e77028e9c43e5a0cba1baa",
+          "git_blob": "b313d09b44aec766ce88722f50f034bf4d834ed1",
+          "head_blob": "d9862aa79e887d1fc05c738e5c422adbce7102f0"
+        },
+        {
+          "path": "AGENTS.md",
+          "bytes": 10336,
+          "sha256": "72c6b6cb8b5b1f5c5d7ffb95ffd32b59d2153a08a116c67b4189f3cf62071721",
+          "git_blob": "f1e64e7ab984ffad084a3d997cb5db184cf8d473",
+          "head_blob": "04d4ff0aae6f444cddb04a528164680703b3d742"
+        },
+        {
+          "path": "AUTONOMY.md",
+          "bytes": 14882,
+          "sha256": "141e6ccd2ac8550b0837f12c744d29ddd6a0b4ab93e92744be6bf551d64901a9",
+          "git_blob": "a3a93efaacefd5c9dd3f1a2aab9f7cafeb2b8700",
+          "head_blob": "a9810d62492929294c0b6975b0eaa4dfddea5731"
+        },
+        {
+          "path": "CLAUDE.md",
+          "bytes": 2709,
+          "sha256": "508fbf58c9afc17aaf226d6b34a57d603e26bf0108c1a53d7c7f14e62c4bc740",
+          "git_blob": "a100bc934d224189230961c46244d5df73b37949",
+          "head_blob": "c42070146aaa839fcb00c26408a939458c179245"
+        },
+        {
+          "path": "DIRECTIVES.md",
+          "bytes": 33092,
+          "sha256": "6871a0b3add26c63ed92ca7b70f688d08058ffbcd3414a77073c948c8182bad1",
+          "git_blob": "578ba6e1b5bf059f82d919a8a52e894df90ac95b",
+          "head_blob": "8ab482b8729cd0e2957feb789800ab8e838b5789"
+        },
+        {
+          "path": "OPERATIONS.md",
+          "bytes": 27678,
+          "sha256": "d00db41f2f5af697552d5ab488fd735caf54c083d8bbb171d4400afdb3a79000",
+          "git_blob": "6b9c2c67539a972c8187859ae62a06d6c5ff7ca2",
+          "head_blob": "4219a2834d2dba84fb7017942edb82cecbe61690"
+        },
+        {
+          "path": "docs/COORDINATION.md",
+          "bytes": 13736,
+          "sha256": "deb22ebf0e9ed63301406c0ea0926fdcc42637ec47b12d6ba2f4d4ed474332f1",
+          "git_blob": "2a5e35e615253396d6ba454cb1c7170c759e0aa3",
+          "head_blob": null
+        },
+        {
+          "path": "docs/PARALLEL-SESSIONS.md",
+          "bytes": 10803,
+          "sha256": "465a9104ebde3c43e51c5a951bdba8326589811beed0932f73bb6b4c53c93fb0",
+          "git_blob": "88d5541febcc1e26aa51ac72da0785ca54932b91",
+          "head_blob": "e81b4f4f0db838efb9d26a661ee0e21203c54c85"
+        },
+        {
+          "path": "docs/SESSION-CONTINUITY.md",
+          "bytes": 10739,
+          "sha256": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e",
+          "git_blob": "1a4811909bfc5bd3269a5835b7dc91dfc293f057",
+          "head_blob": "ba32c33da8fd3405e4ab5dc835d43cd34ba31f94"
+        },
+        {
+          "path": "docs/SESSION-PROTOCOL.md",
+          "bytes": 34696,
+          "sha256": "0cec567eaaaf78e416af6076a40fbec66c8dc3c1d11e7a6dfabcacf57ae1bddd",
+          "git_blob": "07a3f6184b6897c5029920c0a6f7cdd20cbbb9db",
+          "head_blob": "ca319d9cbdb2a9bd19005aeba6f6e0f6ebc84120"
+        },
+        {
+          "path": "scripts/mandatory_docs.py",
+          "bytes": 6289,
+          "sha256": "724905e54784984cbc9a9c40c6f9777cdd1a084e39d2b0ffc333b67acee86124",
+          "git_blob": "aa4e320ff63163dc3c30b94fe1a19594dad0b2cb",
+          "head_blob": "bf7c1ca03a6c86b6c49c11e10ba4e07b39e46d52"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": ".agents/skills/proof-session-end/SKILL.md",
+          "bytes": 6978,
+          "sha256": "0c0f5f1a7cb4bcfd7daa3a18af13947630c7c267c9e77028e9c43e5a0cba1baa",
+          "git_blob": "b313d09b44aec766ce88722f50f034bf4d834ed1",
+          "head_blob": "40ca81e8e8e5758bb768db6a703dd4ce7afbf7fd"
+        },
+        {
+          "path": ".claude/skills/proof-session-end/SKILL.md",
+          "bytes": 6978,
+          "sha256": "0c0f5f1a7cb4bcfd7daa3a18af13947630c7c267c9e77028e9c43e5a0cba1baa",
+          "git_blob": "b313d09b44aec766ce88722f50f034bf4d834ed1",
+          "head_blob": "d9862aa79e887d1fc05c738e5c422adbce7102f0"
+        },
+        {
+          "path": "AGENTS.md",
+          "bytes": 10336,
+          "sha256": "72c6b6cb8b5b1f5c5d7ffb95ffd32b59d2153a08a116c67b4189f3cf62071721",
+          "git_blob": "f1e64e7ab984ffad084a3d997cb5db184cf8d473",
+          "head_blob": "04d4ff0aae6f444cddb04a528164680703b3d742"
+        },
+        {
+          "path": "AUTONOMY.md",
+          "bytes": 14882,
+          "sha256": "141e6ccd2ac8550b0837f12c744d29ddd6a0b4ab93e92744be6bf551d64901a9",
+          "git_blob": "a3a93efaacefd5c9dd3f1a2aab9f7cafeb2b8700",
+          "head_blob": "a9810d62492929294c0b6975b0eaa4dfddea5731"
+        },
+        {
+          "path": "CLAUDE.md",
+          "bytes": 2709,
+          "sha256": "508fbf58c9afc17aaf226d6b34a57d603e26bf0108c1a53d7c7f14e62c4bc740",
+          "git_blob": "a100bc934d224189230961c46244d5df73b37949",
+          "head_blob": "c42070146aaa839fcb00c26408a939458c179245"
+        },
+        {
+          "path": "DIRECTIVES.md",
+          "bytes": 33092,
+          "sha256": "6871a0b3add26c63ed92ca7b70f688d08058ffbcd3414a77073c948c8182bad1",
+          "git_blob": "578ba6e1b5bf059f82d919a8a52e894df90ac95b",
+          "head_blob": "8ab482b8729cd0e2957feb789800ab8e838b5789"
+        },
+        {
+          "path": "OPERATIONS.md",
+          "bytes": 27678,
+          "sha256": "d00db41f2f5af697552d5ab488fd735caf54c083d8bbb171d4400afdb3a79000",
+          "git_blob": "6b9c2c67539a972c8187859ae62a06d6c5ff7ca2",
+          "head_blob": "4219a2834d2dba84fb7017942edb82cecbe61690"
+        },
+        {
+          "path": "docs/COORDINATION.md",
+          "bytes": 13736,
+          "sha256": "deb22ebf0e9ed63301406c0ea0926fdcc42637ec47b12d6ba2f4d4ed474332f1",
+          "git_blob": "2a5e35e615253396d6ba454cb1c7170c759e0aa3",
+          "head_blob": null
+        },
+        {
+          "path": "docs/PARALLEL-SESSIONS.md",
+          "bytes": 10803,
+          "sha256": "465a9104ebde3c43e51c5a951bdba8326589811beed0932f73bb6b4c53c93fb0",
+          "git_blob": "88d5541febcc1e26aa51ac72da0785ca54932b91",
+          "head_blob": "e81b4f4f0db838efb9d26a661ee0e21203c54c85"
+        },
+        {
+          "path": "docs/SESSION-CONTINUITY.md",
+          "bytes": 10739,
+          "sha256": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e",
+          "git_blob": "1a4811909bfc5bd3269a5835b7dc91dfc293f057",
+          "head_blob": "ba32c33da8fd3405e4ab5dc835d43cd34ba31f94"
+        },
+        {
+          "path": "docs/SESSION-PROTOCOL.md",
+          "bytes": 34696,
+          "sha256": "0cec567eaaaf78e416af6076a40fbec66c8dc3c1d11e7a6dfabcacf57ae1bddd",
+          "git_blob": "07a3f6184b6897c5029920c0a6f7cdd20cbbb9db",
+          "head_blob": "ca319d9cbdb2a9bd19005aeba6f6e0f6ebc84120"
+        },
+        {
+          "path": "scripts/mandatory_docs.py",
+          "bytes": 6289,
+          "sha256": "724905e54784984cbc9a9c40c6f9777cdd1a084e39d2b0ffc333b67acee86124",
+          "git_blob": "aa4e320ff63163dc3c30b94fe1a19594dad0b2cb",
+          "head_blob": "bf7c1ca03a6c86b6c49c11e10ba4e07b39e46d52"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "skill-agents",
+      "kind": "documentation",
+      "command": [
+        "/usr/bin/python3",
+        "/home/mischa/.codex/skills/.system/skill-creator/scripts/quick_validate.py",
+        ".agents/skills/proof-session-end"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:50:26.135003+00:00",
+      "finished_at": "2026-10-11T17:50:26.196048+00:00",
+      "duration_seconds": 0.061,
+      "exit_code": 0,
+      "test_count": null,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/skill-agents-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/skill-agents-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": ".agents/skills/proof-session-end/SKILL.md",
+          "bytes": 6978,
+          "sha256": "0c0f5f1a7cb4bcfd7daa3a18af13947630c7c267c9e77028e9c43e5a0cba1baa",
+          "git_blob": "b313d09b44aec766ce88722f50f034bf4d834ed1",
+          "head_blob": "40ca81e8e8e5758bb768db6a703dd4ce7afbf7fd"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": ".agents/skills/proof-session-end/SKILL.md",
+          "bytes": 6978,
+          "sha256": "0c0f5f1a7cb4bcfd7daa3a18af13947630c7c267c9e77028e9c43e5a0cba1baa",
+          "git_blob": "b313d09b44aec766ce88722f50f034bf4d834ed1",
+          "head_blob": "40ca81e8e8e5758bb768db6a703dd4ce7afbf7fd"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "skill-claude",
+      "kind": "documentation",
+      "command": [
+        "/usr/bin/python3",
+        "/home/mischa/.codex/skills/.system/skill-creator/scripts/quick_validate.py",
+        ".claude/skills/proof-session-end"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:50:26.207531+00:00",
+      "finished_at": "2026-10-11T17:50:26.287779+00:00",
+      "duration_seconds": 0.08,
+      "exit_code": 0,
+      "test_count": null,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/skill-claude-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/skill-claude-20261011T174939Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": ".claude/skills/proof-session-end/SKILL.md",
+          "bytes": 6978,
+          "sha256": "0c0f5f1a7cb4bcfd7daa3a18af13947630c7c267c9e77028e9c43e5a0cba1baa",
+          "git_blob": "b313d09b44aec766ce88722f50f034bf4d834ed1",
+          "head_blob": "d9862aa79e887d1fc05c738e5c422adbce7102f0"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": ".claude/skills/proof-session-end/SKILL.md",
+          "bytes": 6978,
+          "sha256": "0c0f5f1a7cb4bcfd7daa3a18af13947630c7c267c9e77028e9c43e5a0cba1baa",
+          "git_blob": "b313d09b44aec766ce88722f50f034bf4d834ed1",
+          "head_blob": "d9862aa79e887d1fc05c738e5c422adbce7102f0"
+        }
+      ],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "diff-whitespace",
+      "kind": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:50:26.298202+00:00",
+      "finished_at": "2026-10-11T17:50:26.327606+00:00",
+      "duration_seconds": 0.029,
+      "exit_code": 0,
+      "test_count": null,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/diff-whitespace-20261011T174939Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/diff-whitespace-20261011T174939Z.stderr.txt",
+      "sources_before": [],
+      "sources_after": [],
+      "inputs_unchanged": true,
+      "passed": true
+    },
+    {
+      "name": "test-lake-build-concurrency",
+      "kind": "regression",
+      "command": [
+        "/usr/bin/python3",
+        "tests/test-lake-build-concurrency.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:53:20.972643+00:00",
+      "finished_at": "2026-10-11T17:53:21.565822+00:00",
+      "duration_seconds": 0.593,
+      "exit_code": 0,
+      "test_count": 5,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/test-lake-build-concurrency-20261011T175320Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/test-lake-build-concurrency-20261011T175320Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": "scripts/lake-build.sh",
+          "bytes": 9546,
+          "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+          "git_blob": "55a5316605c2641063ca49b47a951c8a4ebf9bd1",
+          "head_blob": "55a5316605c2641063ca49b47a951c8a4ebf9bd1"
+        },
+        {
+          "path": "tests/test-lake-build-concurrency.py",
+          "bytes": 4763,
+          "sha256": "92f40c51dd3d1186a6f4546e8c88c5cef3f2b73aae3009afc69e882e9b841275",
+          "git_blob": "0bc8089b6e748cd088fb7ac7b9472a36d3fd4c84",
+          "head_blob": "f541c92bf4042f9b8fe0f0e494a0c83a39b594e2"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": "scripts/lake-build.sh",
+          "bytes": 9546,
+          "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+          "git_blob": "55a5316605c2641063ca49b47a951c8a4ebf9bd1",
+          "head_blob": "55a5316605c2641063ca49b47a951c8a4ebf9bd1"
+        },
+        {
+          "path": "tests/test-lake-build-concurrency.py",
+          "bytes": 4763,
+          "sha256": "92f40c51dd3d1186a6f4546e8c88c5cef3f2b73aae3009afc69e882e9b841275",
+          "git_blob": "0bc8089b6e748cd088fb7ac7b9472a36d3fd4c84",
+          "head_blob": "f541c92bf4042f9b8fe0f0e494a0c83a39b594e2"
+        }
+      ],
+      "inputs_unchanged": true,
+      "targeted_rerun": true,
+      "passed": true
+    },
+    {
+      "name": "targeted-python-compilation",
+      "kind": "syntax",
+      "command": [
+        "/usr/bin/python3",
+        "-c",
+        "import pathlib,sys; [compile(pathlib.Path(p).read_bytes(), p, \"exec\") for p in sys.argv[1:]]; print(\"PASS: compiled\", len(sys.argv)-1, \"Python sources\")",
+        "tests/run-coordination-proofs.py",
+        "tests/test-lake-build-concurrency.py"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:53:21.570428+00:00",
+      "finished_at": "2026-10-11T17:53:21.594812+00:00",
+      "duration_seconds": 0.024,
+      "exit_code": 0,
+      "test_count": null,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/targeted-python-compilation-20261011T175320Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/targeted-python-compilation-20261011T175320Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": "tests/run-coordination-proofs.py",
+          "bytes": 5956,
+          "sha256": "6d387bffd5a909dc50740bc98d58b4ccc98abbbe98d8c2183e5e9cd48fa77780",
+          "git_blob": "1fba206b007fbaadcf31a485334f5047c2307d89",
+          "head_blob": null
+        },
+        {
+          "path": "tests/test-lake-build-concurrency.py",
+          "bytes": 4763,
+          "sha256": "92f40c51dd3d1186a6f4546e8c88c5cef3f2b73aae3009afc69e882e9b841275",
+          "git_blob": "0bc8089b6e748cd088fb7ac7b9472a36d3fd4c84",
+          "head_blob": "f541c92bf4042f9b8fe0f0e494a0c83a39b594e2"
+        }
+      ],
+      "sources_after": [
+        {
+          "path": "tests/run-coordination-proofs.py",
+          "bytes": 5956,
+          "sha256": "6d387bffd5a909dc50740bc98d58b4ccc98abbbe98d8c2183e5e9cd48fa77780",
+          "git_blob": "1fba206b007fbaadcf31a485334f5047c2307d89",
+          "head_blob": null
+        },
+        {
+          "path": "tests/test-lake-build-concurrency.py",
+          "bytes": 4763,
+          "sha256": "92f40c51dd3d1186a6f4546e8c88c5cef3f2b73aae3009afc69e882e9b841275",
+          "git_blob": "0bc8089b6e748cd088fb7ac7b9472a36d3fd4c84",
+          "head_blob": "f541c92bf4042f9b8fe0f0e494a0c83a39b594e2"
+        }
+      ],
+      "inputs_unchanged": true,
+      "targeted_rerun": true,
+      "passed": true
+    },
+    {
+      "name": "diff-whitespace",
+      "kind": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+      "started_at": "2026-10-11T17:53:21.597310+00:00",
+      "finished_at": "2026-10-11T17:53:21.610003+00:00",
+      "duration_seconds": 0.013,
+      "exit_code": 0,
+      "test_count": null,
+      "skipped_count": 0,
+      "stdout": "META/coordination-consensus-2026-10-11/regressions/diff-whitespace-20261011T175320Z.stdout.txt",
+      "stderr": "META/coordination-consensus-2026-10-11/regressions/diff-whitespace-20261011T175320Z.stderr.txt",
+      "sources_before": [
+        {
+          "path": "docs/COORDINATION.md",
+          "bytes": 15317,
+          "sha256": "606a0f23ac250b7b898a918ee215bb494f9a2bd44435ce3c75b9276ee896a2ae",
+          "git_blob": "378f48f0395c24c0416697fa8bd42fdff31a4af7",
+          "head_blob": null
+        }
+      ],
+      "sources_after": [
+        {
+          "path": "docs/COORDINATION.md",
+          "bytes": 15317,
+          "sha256": "606a0f23ac250b7b898a918ee215bb494f9a2bd44435ce3c75b9276ee896a2ae",
+          "git_blob": "378f48f0395c24c0416697fa8bd42fdff31a4af7",
+          "head_blob": null
+        }
+      ],
+      "inputs_unchanged": true,
+      "targeted_rerun": true,
+      "passed": true
+    }
+  ],
+  "finished_at": "2026-10-11T17:53:21.610155+00:00",
+  "head_at_end": "a3791423be6bd89d8013216b4016b965f8f852a2",
+  "regression_suites": 10,
+  "regression_test_count": 68,
+  "skipped_test_count": 0,
+  "all_passed": false,
+  "tool_versions": {
+    "python": "Python 3.14.7",
+    "git": "git version 2.56.0",
+    "bash": "GNU bash, version 5.3.20(1)-release (x86_64-pc-linux-gnu)\nCopyright (C) 2025 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\n\nThis is free software; you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.",
+    "gitleaks": "version is set by build process"
+  },
+  "aggregate_policy": "Latest check per name; all earlier attempts and their receipts remain preserved.",
+  "regression_test_executions": 72
+}

@@ -1,0 +1,19 @@
+test_a_refused_check_stops_the_deploy (__main__.DeployCallsTheCheckBeforeUploading.test_a_refused_check_stops_the_deploy) ... ok
+test_autosync_never_inherits_check_only_mode (__main__.DeployCallsTheCheckBeforeUploading.test_autosync_never_inherits_check_only_mode) ... ok
+test_call_sites_are_unconditional_statements (__main__.DeployCallsTheCheckBeforeUploading.test_call_sites_are_unconditional_statements) ... ok
+test_check_runs_before_the_store_refresh_and_before_the_upload (__main__.DeployCallsTheCheckBeforeUploading.test_check_runs_before_the_store_refresh_and_before_the_upload) ... ok
+test_diverged_live_is_refused (__main__.OrderCheckOnly.test_diverged_live_is_refused) ... ok
+test_empty_history_has_nothing_to_protect (__main__.OrderCheckOnly.test_empty_history_has_nothing_to_protect) ... ok
+test_live_is_an_ancestor (__main__.OrderCheckOnly.test_live_is_an_ancestor) ... ok
+test_live_is_head (__main__.OrderCheckOnly.test_live_is_head) ... ok
+test_missing_dashboard_url_fails_when_sync_is_required (__main__.OrderCheckOnly.test_missing_dashboard_url_fails_when_sync_is_required) ... ok
+test_override_still_publishes_over_a_newer_live_revision (__main__.OrderCheckOnly.test_override_still_publishes_over_a_newer_live_revision) ... ok
+test_stale_checkout_is_refused (__main__.OrderCheckOnly.test_stale_checkout_is_refused) ... ok
+test_unknown_live_commit_is_refused (__main__.OrderCheckOnly.test_unknown_live_commit_is_refused) ... ok
+test_unreadable_history_is_reported_apart_from_a_refusal (__main__.OrderCheckOnly.test_unreadable_history_is_reported_apart_from_a_refusal)
+3, not 1: a broken live Worker must not block the deploy that fixes it. ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.627s
+
+OK
