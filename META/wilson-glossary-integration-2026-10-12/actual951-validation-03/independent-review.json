@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex next_unit_scout",
+  "reviewed_at": "2026-10-12T13:40:18.945747+00:00",
+  "verdict": "PASS",
+  "source_commit": "75408f340d31d6248a8447423aef02114c57f742",
+  "readiness_sha256": "12f157d5186942a60c62f1a27b4bd961c07e518b5d7c579886cc707483e346c6",
+  "readiness_path": "META/wilson-glossary-integration-2026-10-12/actual951-validation-03/readiness.json",
+  "actual_session_observed": 951,
+  "configured_runner_sha256": "2812fc7ffb7b79adcd15db6a9c11272027476dcf6d6a2b03662d5bc7289ddef6",
+  "verified": {
+    "artifact_count": 58,
+    "exact_artifact_inventory_and_all_hashes": true,
+    "six_command_receipts_exits_and_lossless_logs": true,
+    "all_six_glossary_sources_match_signed_worker_and_integration": true,
+    "strategy_source_and_generator_inputs_match_actual951": true,
+    "source_worker_guard_input_signatures_and_ancestry": true,
+    "runner_diff_only_CONFIG_from_static_reviewed_template": true,
+    "strict_coverage": {
+      "entries": 631,
+      "library_modules": 717,
+      "current_source_reviews": 631,
+      "editorial_reviews": 631,
+      "hard_findings": 0,
+      "advisory_findings": 0
+    },
+    "lean_sources_unchanged": 718,
+    "explicit_build_inputs_unchanged": 6,
+    "original_index_and_full_tracked_inventory_restored": true,
+    "only_restored_output": "dashboard/src/data/unified-validation.json",
+    "root_META_claim_active": true,
+    "exact_eleven_output_aux_claim_active_session951": true,
+    "worker_fixed_submission_verified": true
+  },
+  "findings": [],
+  "nonblocking_observations": [
+    "Dashboard smoke passed all hard assertions with one retained soft D3-blocked fallback warning.",
+    "Standard build retained pre-existing surface-receipt unavailable, classifier-domain and Node module-type notices; no glossary check failure."
+  ],
+  "prior_attempts": [
+    {
+      "attempt": "01",
+      "status": "failed before generation",
+      "cause": "Missing private esbuild dependency; no checks completed and no tracked changes; setup receipts and failure preserved."
+    },
+    {
+      "attempt": "02",
+      "status": "six checks passed but overall readiness refused",
+      "cause": "Root unrelated plg-confidence-metric.py --help invocation changed tracked .plg-confidence.json. Runner detected unexpected change and refused restoration/readiness. Root preserved before/after/interference evidence, restored exact invocation output and the sole claimed generated fingerprint, and committed evidence before03. This review does not claim continuous immutability across02."
+    }
+  ],
+  "scope": "Independent read-only source, retained command/log and all artifact-hash review of completed attempt03. No reviewer test reruns/compiler/cache/worktree mutations. Local combined dashboard validation only; no new Lean compilation or theorem, canonical landing, deployment or public readback inferred. Earlier failed attempts are retained, not promoted to PASS."
+}

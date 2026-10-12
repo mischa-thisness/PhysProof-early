@@ -1,0 +1,26 @@
+{
+  "command": [
+    "python3",
+    "scripts/check-glossary-coverage.py",
+    "--gate",
+    "--require-reviewed",
+    "--corpus",
+    "--output",
+    "META/wilson-glossary-integration-2026-10-12/actual951-validation-03/strict-coverage-report.json"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-integration/PhysProof",
+  "started_at": "2026-10-12T13:38:36.897821+00:00",
+  "finished_at": "2026-10-12T13:38:39.264220+00:00",
+  "exit": 0,
+  "log_sha256": "50a7a549f09c0556f51bb2e907554be840a36494c3bd56915ab08e4a23ce977b",
+  "source_commit": "75408f340d31d6248a8447423aef02114c57f742",
+  "actual_session_observed": 951,
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex loop integrator",
+    "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-integration-2026-10-12",
+    "PHYSPROOF_SESSION_ID": "951",
+    "SESSION_ID": null,
+    "LAKE_NO_EMIT": "1",
+    "GLOSSARY_SCREENSHOT_DIR": "/home/mischa/.codex/worktrees/wilson-glossary-integration/PhysProof/META/wilson-glossary-integration-2026-10-12/actual951-validation-03/screenshots"
+  }
+}
