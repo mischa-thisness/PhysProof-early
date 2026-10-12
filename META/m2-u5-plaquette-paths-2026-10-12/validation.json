@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-12T06:53:24.900058+00:00",
+  "author": "Codex plaquette-path proof worker",
+  "investigation_id": "m2-u5-plaquette-paths-2026-10-12",
+  "session_id": "940",
+  "branch": "codex/m2-plaquette-paths",
+  "source_base_commit": "0588314e7f16b6ea5715821c46eae2223cd4c31b",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean",
+  "source_sha256": "ffb6b6da1ac432623e88b9e75767ae3356f8b83ca8863e07ca41ec6d90bfe860",
+  "validation": {
+    "command": "bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonPlaquettePaths",
+    "environment": {
+      "PHYSPROOF_AGENT": "Codex plaquette-path proof worker",
+      "PHYSPROOF_INVESTIGATION_ID": "m2-u5-plaquette-paths-2026-10-12",
+      "PHYSPROOF_SESSION_ID": "940"
+    },
+    "exit_code": 0,
+    "jobs": 3310,
+    "new_module_build_seconds": 3.7,
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "log_path": "META/m2-u5-plaquette-paths-2026-10-12/build-final.log.gz",
+    "log_compression": "gzip",
+    "log_uncompressed_sha256": "b8b418ff04f93bf13e6da279cb4950334d8013411480646c3082a365b2e25076",
+    "log_compressed_sha256": "28bd26dd5ecbe0385a2a52123d3bfc85c1c0af0bd8d75e5ff66d0bd101683b28",
+    "pure_kernel_guards_passed": 13,
+    "new_module_warnings": 0,
+    "earlier_attempts": [
+      {
+        "attempt": 1,
+        "result": "failure",
+        "cause": "Local elaboration/API issues in zero-length sums, summability comparison, zero-tail sum, and imported path decidability."
+      },
+      {
+        "attempt": 2,
+        "result": "failure",
+        "cause": "The stationary-path finite-set filter needed an explicit proof."
+      },
+      {
+        "attempt": 3,
+        "result": "failure",
+        "cause": "Local omit placement before declaration documentation needed correction."
+      }
+    ],
+    "full_build": "not run by worker; integrator owns full integration build",
+    "controls": [
+      "length-zero count 1 and weight q",
+      "zero weight",
+      "empty tail at vertex-count cutoff",
+      "backtrack is not simple",
+      "actual d=2,L=3 length-two walk count 16 and simple-path count 12",
+      "beta=1/160 inside sufficient interval"
+    ]
+  },
+  "review": {
+    "reviewer": "Codex startup_review subagent",
+    "kind": "independent read-only source review",
+    "source_sha256": "ffb6b6da1ac432623e88b9e75767ae3356f8b83ca8863e07ca41ec6d90bfe860",
+    "outcome": "PASS for mathematical scope and statement preservation; source binding supplied by this receipt"
+  },
+  "scope": "Combinatorial U5 subunit only. No activation-law domination, connection-event probability, covariance bound, correlation decay, continuum limit, mass gap, or completed M2 claim.",
+  "initial_claim_session_id": null,
+  "session_assignment": "Parent explicitly assigned session 940 before cache setup and compilation."
+}
