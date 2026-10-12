@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-12T09:23:29.087524+00:00",
+  "task": "wilson-open-path-selection-2026-10-12",
+  "owner": "Codex open-path-selection proof worker",
+  "branch": "codex/wilson-open-path-selection",
+  "source_base": "86192e22ad97e3716143be1189d078cb75adf01a",
+  "reviewed_m2_dependency": "16759614285ae07d57cebde17e5ee43b9292b48b",
+  "dependency_merge": "37118d74f4b4635899bd4c16d939b69ea2f974f2",
+  "dependency_reason": "Parent explicitly approved reviewed M2 merge for the genuine continuous-nonconstant full-support variance theorem. Gauge-law predecessor provides all-real-beta actual measure transport.",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonOpenPathSelection.lean",
+  "source_sha256": "57fba6f991a7c11150fa0e4a04f66b603c60ab52b4c1cd9f20b46f8992459220",
+  "assigned_session": 944,
+  "chronology": "Claim, source preparation, approved dependency merge, private cache copy and sole target build all explicitly assigned 944. SESSION_ID unset and LAKE_NO_EMIT=1. Compiler clearance limited to one attempt; it passed, slot then released.",
+  "builds": [
+    {
+      "attempt": 1,
+      "command_record": "build-01.command.json",
+      "session_id": 944,
+      "source_snapshot": "build-01.source.lean.txt",
+      "source_sha256": "57fba6f991a7c11150fa0e4a04f66b603c60ab52b4c1cd9f20b46f8992459220",
+      "exit_code": 0,
+      "exit_record": "build-01.log.exit",
+      "full_log": "build-01.log.gz",
+      "raw_log_sha256": "06571efb0e83af7d1ad1422badec42d618d25bf1a5bcd8bd97be172f36bc01b8",
+      "compressed_log_sha256": "37e4d32195eba82d8b7edb791750de76a977e087e4341d243f652acfb297a80f",
+      "full_console_log": "build-01.console.log.gz",
+      "raw_console_sha256": "06571efb0e83af7d1ad1422badec42d618d25bf1a5bcd8bd97be172f36bc01b8",
+      "compressed_console_sha256": "37e4d32195eba82d8b7edb791750de76a977e087e4341d243f652acfb297a80f"
+    }
+  ],
+  "final_build": {
+    "exit": 0,
+    "jobs": 3373,
+    "actual_module_seconds": 1.7,
+    "no_sorry_guards": 5,
+    "pure_kernel_guards": 15,
+    "printed_standard_axiom_closures": 3,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "own_warnings": 0,
+    "own_errors": 0
+  },
+  "repairs": [],
+  "scope": "Actual endpoint gauge covariance for all lattice walks, and full-torus SU(2) distinct-endpoint trace expectation zero at every real beta, with true integrability and positive variance.",
+  "controls": [
+    "Actual d4,L4 forward/backward/forward path at beta 1/320 has mean zero and positive variance.",
+    "The affine observable 1+open trace is not gauge invariant and has actual mean one.",
+    "Closed backtrack and empty path have mean one.",
+    "Side length one has no distinct endpoint pair.",
+    "Explicit negative beta instance; generic theorem also covers beta zero."
+  ],
+  "existing_statements_modified": false,
+  "root_import_modified": false,
+  "compiler_slot_released": true,
+  "independent_review": {
+    "reviewer": "Codex /root/next_unit_scout",
+    "status": "PASS",
+    "source_sha256": "57fba6f991a7c11150fa0e4a04f66b603c60ab52b4c1cd9f20b46f8992459220",
+    "source_commit": "778cd2f666d73301e69f39c737bb1eccf7ca06b4",
+    "scope": "Full final source and unchanged mathematical scope; signed commit/source/snapshot identity; complete gzip/raw log hashes, exact target and exit; actual module timing and build success, all guards and standard axiom closures; explicit session 944 environment and scoped submission prose. No reviewer edits/compiler/cache.",
+    "received_at": "2026-10-12T09:25:26.460014+00:00"
+  },
+  "full_build": "Integrator owns full integration build and publication.",
+  "source_commit": "778cd2f666d73301e69f39c737bb1eccf7ca06b4",
+  "source_commit_session": 944,
+  "git_identity": "mischa <github+mischa@thisness.us>",
+  "public_signing_fingerprint": "BF1D15B97643FB92777EABF40603BC876BB7E4B0",
+  "hooks": "Normal secret/bound/coordination/catalogue hooks passed. Catalogue freshness emitted its documented warning without modifying .sorry-db; canonical regeneration remains integrator-owned."
+}
