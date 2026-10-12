@@ -1,0 +1,69 @@
+{
+  "base": "bb1167daa860990402218a9ae6890ef711cd80aa",
+  "assigned_session": 952,
+  "scope": "One actual module concept review, separate from the immutable earlier 21-module review. No new theorem or kernel replay is claimed.",
+  "modules": [
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+      "sha256": "8e7e40e4a220625c02d15ee0128f1c382028adbd1d4097e78e8ddf1771eed5e8",
+      "reviewed_sections": "Entire module: finite action/aggregate identity and integrability, derivative, actual torus first-edge geometry, Haar anchor, strict response, signed existential conclusions, empty-family and concrete coupling controls, guards.",
+      "anchors": [
+        {
+          "declaration": "meanAction_eq_card_sub_aggregate",
+          "line": 43
+        },
+        {
+          "declaration": "hasDerivAt_aggregate",
+          "line": 55
+        },
+        {
+          "declaration": "four_plaq_first_isolated",
+          "line": 83
+        },
+        {
+          "declaration": "four_plaqExpectation_zero",
+          "line": 102
+        },
+        {
+          "declaration": "fullPlaquetteReading_zero",
+          "line": 121
+        },
+        {
+          "declaration": "fullPlaquetteReading_strictMono",
+          "line": 128
+        },
+        {
+          "declaration": "fullPlaquetteReading_pos",
+          "line": 139
+        },
+        {
+          "declaration": "fullPlaquetteReading_neg",
+          "line": 144
+        },
+        {
+          "declaration": "exists_positive_full_plaquette",
+          "line": 161
+        },
+        {
+          "declaration": "exists_negative_full_plaquette",
+          "line": 173
+        },
+        {
+          "declaration": "empty_aggregate_not_strictMono",
+          "line": 205
+        }
+      ],
+      "glossary_ids": [
+        "wilson-plaquette",
+        "gibbs-measure",
+        "probability-expectation",
+        "correlation"
+      ],
+      "hypotheses": "The mean identity and derivative hold for finite link types, finite plaquette families and every real beta. Strict monotonicity and signed existential conclusions specialize to the actual normalized SU(2) full Wilson law on dimension four, side four.",
+      "findings": "Each integral uses the same full-action normalized probability law; finite-sum integrability is supplied. The derivative of the aggregate expectation equals the variance of the full action. Genuine side-four geometry yields termwise Haar zero. The imported proved nonconstant action has positive variance for every real beta, giving strict aggregate response. Together these give a positive aggregate for positive beta, a negative aggregate for negative beta, and zero exactly at zero beta. A nonzero signed finite sum gives at least one genuine plaquette of the same sign.",
+      "limits_and_falsifiers": "The empty-family theorem refutes strictness for arbitrary finite actions. Aggregate sign does not prove the sign of each summand or identify its location. No all-rectangle positivity, M1 interface change, generic-rank sign, volume-uniform sign theorem, continuum limit or mass gap follows. The separately submitted spatial-symmetry module is outside this coverage snapshot.",
+      "concrete_controls": "The actual family has 1536 plaquettes; beta=1/320 and -1/320 instantiate the two aggregate signs, zero coupling is not positive, and the positive existential is instantiated at 1/320.",
+      "disposition": "conceptually-reviewed"
+    }
+  ]
+}

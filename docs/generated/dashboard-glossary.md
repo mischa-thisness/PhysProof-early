@@ -278,10 +278,10 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected the claim that 
 <p class="entry-definition">The Living Proof is PhysProof’s strategic framing for developing Yang–Mills, Grand Unified Proof, the computation bootstrap, Riemann and AWARENESS together.</p>
 <p class="entry-scope">It names a research strategy and a practice of inspecting the project’s own evidence. It is not a theorem that physical reality is computation or that every strategic pillar is proved.</p>
 
-<p>Source: <code>docs/STRATEGY.md</code></p>
+<p>Source: <code>docs/LIVING-PROOF.md</code></p>
 
 
-Source reviewed 2026-10-12 at revision 78278af5f0ee · Actual session951 local-source renewal after re-reading STRATEGY and the unchanged Living Proof definition and scope. Exact previous/current comparison changes only generated AUTO-STATE content; all authored text is byte-identical. No external refresh, compiler run or public-result claim.
+Source reviewed 2026-10-12 at revision 5aeacede90d4 · Read the stable Living Proof note against its strategy provenance. Retained the exact five-strand definition, research-practice scope and matching forms. The current review binds the entire stable note; changing it invalidates this review. Evolving strategy status is related context, not a current source dependency. No new theorem, external refresh or kernel replay is claimed.
 
 ## Constructive proof chain (10-step DAG) {#constructive-proof-chain}
 
