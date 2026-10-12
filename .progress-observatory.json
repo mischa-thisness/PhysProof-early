@@ -1,44 +1,35 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-12T15:19:15.688223+00:00",
-  "source_revision": "c70fe8426c933ed3bdd1a30c1359f0400aa81dfe",
+  "generated_at": "2026-10-12T15:56:03.900700+00:00",
+  "source_revision": "5f83959786830ab6391f9a7cdc5ec1fb358c3dc2",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "s952-codex-wilson-sign-outcome",
-        "session_id": "952",
-        "title": "The actual full-action plaquette aggregate has the coupling sign",
-        "outcome": "On the full SU(2) periodic four-dimensional torus of side length 4, the aggregate of 1,536 plaquette expectations strictly increases for every real beta, is zero at beta = 0 and has the coupling sign. Its derivative equals action variance; actual nonconstancy and Haar support give strictness. At nonzero beta at least one actual plaquette has the same sign. Worker targets passed in session 951; the private full build passed 9,035 jobs with 719 source bindings in session 952.",
+        "id": "s953-codex-wilson-spatial-outcome",
+        "session_id": "953",
+        "title": "Spatial symmetry gives every unit plaquette the coupling sign on the fixed torus",
+        "outcome": "Actual affine symmetry preserves the full finite Wilson law and makes every genuine unit-plaquette expectation equal. For SU(2), dimension 4, side 4, the exact 1536 identity proves individual strict monotonicity and positive/negative/zero coupling signs. Worker and private 9036-job validation belong to 952. The separately reviewed stable Living Proof glossary repair is included without changing Lean statements.",
         "author": "Codex loop integrator",
-        "recorded_at": "2026-10-12T14:45:55.969352+00:00",
-        "record_path": "JOURNAL/continuity/s952-codex-wilson-sign-outcome.json",
-        "investigation_id": "wilson-sign-integration-2026-10-12",
+        "recorded_at": "2026-10-12T15:38:46.807842+00:00",
+        "record_path": "JOURNAL/continuity/s953-codex-wilson-spatial-outcome.json",
+        "investigation_id": "wilson-spatial-integration-2026-10-12",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [
       {
-        "id": "s951-codex-glossary-publication-followup",
+        "id": "s952-codex-wilson-sign-publication-followup",
         "author": "Codex loop integrator",
-        "recorded_at": "2026-10-12T14:45:55.969352+00:00",
-        "summary": "The preceding glossary session 951 shipped commit 71f73b530561680e04f5aa019e540bbde030c904. Its canonical wrapper completed 9,034 jobs on 718 unchanged Lean files and six inputs; that cached build is not described as a fresh compilation. All 28 deployment freshness rows passed. The journal and both SVGs match shipped Git bytes exactly, and the glossary JavaScript response matches the captured compiled Worker bytes. The glossary HTML passes the explicitly recorded transport comparison: only the approved complete Cloudflare JavaScript-detection insertion is removed, and every remaining byte matches the compiled Worker. Raw HTML equality is reported separately and is not claimed. The raw, expected, inserted and normalized bytes and response headers are preserved. This byte comparison does not audit the external challenge script. Separate browser evidence verifies the public glossary and runtime under a distinct, narrowly specified policy for the exact identified Cloudflare insertions; it also reports raw HTML mismatches explicitly. The successful broad route check is reused byte-for-byte from the otherwise failed previous attempt; only the new-term check ran again. The broad route suite retains its browser and KV fixtures; the new-term checks use a browser-only prose trigger fixture and test hover, keyboard and touch interactions. Earlier fixture, browser transport and blocked-request assertion failures remain preserved, alongside the original raw HTML mismatch; their failed verdicts have not been rewritten. The first blocked-request failure did not record request paths. A subsequent one-load diagnostic identified the Cloudflare request used to define the later classification policy. Every non-read request remains aborted in the final browser checks.",
-        "status": "verified",
-        "evidence_valid": true,
-        "conflict": false
-      },
-      {
-        "id": "s952-codex-wilson-sign-answer",
-        "author": "Codex loop integrator",
-        "recorded_at": "2026-10-12T14:45:55.969352+00:00",
-        "summary": "The bounded mathematical question is answered by fixed signed submission a3da6101e1fc0318048f99a41f508526977b4a2c and the actual session 952 private full build of 9,035 jobs. Actual SU(2) aggregate signs on the four-dimensional torus of side length 4 hold for all real beta using strict action response and termwise Haar zero. Existential same-sign witnesses are established, without promoting the conclusion to every plaquette or rectangle. Canonical publication remains separate.",
-        "status": "answered",
+        "recorded_at": "2026-10-12T15:38:46.807842+00:00",
+        "summary": "The preceding session 952 aggregate-sign integration shipped c70fe8426c933ed3bdd1a30c1359f0400aa81dfe. Its canonical wrapper completed 9,035 jobs with 719 source files and six bound inputs. Its final full freshness check exited 2 after a DNS resolution failure; no final deployment acknowledgement or all-28 pass was captured. A separate readback verified the journal, desktop/mobile SVGs and aggregate-sign Lean source against the shipped Git bytes. This byte identity does not repair the failed full-publication check. These are predecessor facts, not a canonical 953 or spatial publication verdict.\n\nThe 952 closeout guard generator separately rejected stale contagion metadata before its kernel query or any guard source writes. Warm closeout skipped contagion refresh while rescanning the sorry database; its later up-to-date label was not a passed guard check. The original failure and read-only diagnosis are preserved. This journal does not infer that every closeout gate passed or that this diagnostic has been repaired. The subsequent session 953 contagion gate passed, while the explicitly source-only guard check exited 1 with 459 of 463 declarations guarded and 24 skipped. That limited view left four lexical candidates awaiting the kernel skip set: Connection.parallelTransport_const_loop, Connection.holonomyGroup_one_mem, WickRotation.wick_rotation_wightman_to_schwinger, and WickRotation.massGap_equivalence. This source-only finding does not establish four newly unguarded proved results or a failed kernel-aware coverage check. Both actual check logs are retained. A later kernel-aware check, after the fresh 719-module predecessor replay, queried collectAxioms and passed: all 459 guardable declarations are guarded, with 28 poisoned or unresolved declarations skipped. Its actual 50-name sorry-dependency set contains the four candidates above, accounting for the difference without adding guards or changing any of the 719 Lean sources. The earlier source-only exit 1 remains preserved as its own limited result. The kernel-aware pass concerns this predecessor guard inventory; it is neither the new 720-source spatial build nor a final publication verdict.",
+        "status": "revised",
         "evidence_valid": true,
         "conflict": false
       }
     ],
-    "latest_session": "952",
+    "latest_session": "953",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1448,7 +1439,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "c70fe8426c933ed3bdd1a30c1359f0400aa81dfe",
+      "to_revision": "5f83959786830ab6391f9a7cdc5ec1fb358c3dc2",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1460,7 +1451,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "c70fe8426c933ed3bdd1a30c1359f0400aa81dfe",
+          "to_revision": "5f83959786830ab6391f9a7cdc5ec1fb358c3dc2",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1618,19 +1609,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "c70fe8426c933ed3bdd1a30c1359f0400aa81dfe",
+      "revision": "5f83959786830ab6391f9a7cdc5ec1fb358c3dc2",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "6218097bc71e73c196d2469c79551b42d4a5f775ad3895462ca4448baad66f79"
+      "fingerprint": "0bba23ef8f6300e7406f91ba499b42181a15063ce1a416fa213441ba0084abfc"
     },
     "replay": {
       "status": "stale",
       "revision": null,
-      "recorded_at": "2026-10-12T14:21:01Z",
-      "detail": "Environment replay: CLEAN (718 modules verified); replay verified artifacts since rebuilt (receipt fingerprint 11f335cd75bf, current 0b72dfe684d1).",
-      "fingerprint": "11f335cd75bf0632231437dc674f6cfae8185fac069eb52ef8138731f5e4e5f6",
-      "current_fingerprint": "0b72dfe684d155d3976118d4b3f0cf681601c2ebd6627ab76dd75f04fc67827b"
+      "recorded_at": "2026-10-12T15:28:53Z",
+      "detail": "Environment replay: CLEAN (719 modules verified); replay verified artifacts since rebuilt (receipt fingerprint 0b72dfe684d1, current 32ef90b95279).",
+      "fingerprint": "0b72dfe684d155d3976118d4b3f0cf681601c2ebd6627ab76dd75f04fc67827b",
+      "current_fingerprint": "32ef90b95279c42d0afbc0dafeb0ef2101c3e6b747b360563d3273038406063f"
     },
     "publication": {
       "status": "stale",
@@ -1646,7 +1637,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-12T14:52:22.962208+00:00",
+      "recorded_at": "2026-10-12T15:40:42.588321+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1656,20 +1647,20 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 719,
+      "modules_measured": 720,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 8380
+      "excluded_unresolved_consumers": 8398
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
-    "review_lag_commits": 201,
+    "review_lag_commits": 218,
     "fingerprints": {
-      "lean_sources": "6218097bc71e73c196d2469c79551b42d4a5f775ad3895462ca4448baad66f79",
-      "census": "14e609695a7110eee995cd5e29f8f8619554a1144287494827803b5f4db33d62",
+      "lean_sources": "0bba23ef8f6300e7406f91ba499b42181a15063ce1a416fa213441ba0084abfc",
+      "census": "4c8339696c42c453fe309b47b039c89656b815435dbaf2d8d0cfeda17c67cc8f",
       "annotations": "0e3feb9accb86c0c066dd18745771ca515d7eecf5ef9c7fec7f77f9587d3e018"
     }
   }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T14:57:48.134706+00:00",
+  "generated": "2026-10-12T15:46:16.265047+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -4102,7 +4102,7 @@
   ],
   "skipped_external": {
     "distinct_symbols": 285,
-    "total_occurrences": 9511,
+    "total_occurrences": 9535,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
@@ -4123,7 +4123,7 @@
       ],
       [
         "Fin",
-        369
+        372
       ],
       [
         "NormedAddCommGroup",
@@ -4187,7 +4187,7 @@
       ],
       [
         "\u03b1",
-        107
+        108
       ],
       [
         "Bool",
@@ -4228,8 +4228,8 @@
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 116,
-    "total_occurrences": 3202,
+    "distinct_symbols": 117,
+    "total_occurrences": 3240,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -4242,7 +4242,7 @@
       ],
       [
         "ConfigSpace",
-        147
+        156
       ],
       [
         "K",
@@ -4251,6 +4251,10 @@
       [
         "Stmt",
         90
+      ],
+      [
+        "Site",
+        63
       ],
       [
         "State",
@@ -4281,7 +4285,7 @@
         50
       ],
       [
-        "Site",
+        "TorusPlaq",
         49
       ],
       [
@@ -4295,10 +4299,6 @@
       [
         "Activation",
         38
-      ],
-      [
-        "TorusPlaq",
-        37
       ],
       [
         "Q",
@@ -4317,19 +4317,19 @@
         33
       ],
       [
+        "Edge",
+        33
+      ],
+      [
         "SourceSpinBasis",
         32
       ],
       [
-        "Edge",
-        32
+        "GaugeGroup",
+        30
       ],
       [
         "SchwartzSpace4",
-        29
-      ],
-      [
-        "GaugeGroup",
         29
       ],
       [
@@ -4412,15 +4412,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 718,
-    "declarations_parsed": 19079,
+    "files_scanned": 719,
+    "declarations_parsed": 19123,
     "prop_valued_defs": 121,
     "prop_def_unfoldings": 140,
-    "definition_sites": 4524,
-    "producer_symbols": 1616,
-    "theorems_with_premises": 7420,
+    "definition_sites": 4534,
+    "producer_symbols": 1617,
+    "theorems_with_premises": 7448,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 3202,
+    "data_alias_premises_skipped": 3240,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 82,

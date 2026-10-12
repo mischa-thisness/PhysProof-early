@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T14:57:42.369277+00:00",
+  "generated": "2026-10-12T15:46:09.575647+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -10588,6 +10588,23 @@
       "reading": "advertised as 15 components but only 13 distinct values are supplied"
     },
     {
+      "name": "spatialConfigEquiv",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean",
+      "line": 99,
+      "assigned_fields": 3,
+      "distinct_values": 2,
+      "duplicates": [
+        {
+          "value": "measurable_pi_lambda _ fun e => measurable_pi_apply _",
+          "fields": [
+            "measurable_toFun",
+            "measurable_invFun"
+          ]
+        }
+      ],
+      "reading": "advertised as 3 components but only 2 distinct values are supplied"
+    },
+    {
       "name": "basisCode",
       "file": "PhysProof/Physics/Quantum/IdentityChannelCapacity.lean",
       "line": 157,
@@ -10623,8 +10640,8 @@
     }
   ],
   "stats": {
-    "files_scanned": 718,
-    "declarations_scanned": 17408,
+    "files_scanned": 719,
+    "declarations_scanned": 17445,
     "predicates_with_arity_ge_3": 126,
     "arity_earned": 1,
     "arity_partially_earned": 0,
@@ -10632,7 +10649,7 @@
     "predicates_with_suspicious_pairs": 9,
     "theorem_conjunctions_seen": 445,
     "theorem_conjunctions_flagged": 17,
-    "instance_duplicate_components": 45,
-    "total_findings": 71
+    "instance_duplicate_components": 46,
+    "total_findings": 72
   }
 }
