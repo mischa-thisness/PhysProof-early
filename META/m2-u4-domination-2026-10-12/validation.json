@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-12T06:46:11.668606+00:00",
+  "task": "m2-u4-domination-2026-10-12",
+  "author": "Codex activation-domination proof worker",
+  "git_author": "mischa <github+mischa@thisness.us>",
+  "session_id": 940,
+  "session_note": "Coordinator explicitly assigned session940 after the source build and source commit. Earlier builds remain unassigned: session environment was explicitly unset, LAKE_NO_EMIT=1, and no emitter invoked. Evidence commit, branch push and submission use the assigned session940. Initial atomic claim session_id remains null because the claim preceded assignment.",
+  "investigation_id": "m2-u4-domination-2026-10-12",
+  "worktree": "/home/mischa/.codex/worktrees/s940-activated-domination/PhysProof",
+  "branch": "codex/m2-u4-activated-domination",
+  "base": "0588314e7f16b6ea5715821c46eae2223cd4c31b",
+  "base_reason": "Explicit reviewed dependency predecessor: U3 joint law plus root import and passed integrator full build. Parent authorized this base while publishing session939.",
+  "source_commit": "0aafb2f3caf5602a78449ee2b0641a25da3d5294",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonActivatedDomination.lean",
+  "source_sha256": "cef012eb747e1980036829998364e51e942b4e65764197fe57b8584c5170e0ee",
+  "source_commit_signature": "G (git log --format=%G?)",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "lake_manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex activation-domination proof worker' PHYSPROOF_INVESTIGATION_ID=m2-u4-domination-2026-10-12 LAKE_NO_EMIT=1 LAKE_BUILD_LOG=META/m2-u4-domination-2026-10-12/build-04.log bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonActivatedDomination",
+  "result": "Build completed successfully (3297 jobs).",
+  "build_input_binding": "Build04 input source SHA256 matches signed source commit; no source edits after successful build.",
+  "logs": [
+    {
+      "path": "META/m2-u4-domination-2026-10-12/build-01.log",
+      "sha256": "4cf1e80e1e31408230b1b4e9ef65919302991124ab781fb50b21f928ff2fc312",
+      "exit_code": 1,
+      "target": "PhysProof.Physics.QFT.Constructive.WilsonActivatedDomination",
+      "input_source_sha256": "13fc43227800ede40a17009d330917036c873e5c5d073b2ff2b601ef3af539f6"
+    },
+    {
+      "path": "META/m2-u4-domination-2026-10-12/build-02.log",
+      "sha256": "0cc0692a552b9dc60847ef74276aec897a3056eab154a32229fa15c6f81733f3",
+      "exit_code": 1,
+      "target": "PhysProof.Physics.QFT.Constructive.WilsonActivatedDomination",
+      "input_source_sha256": "a19b2e246492a1c54d1f47c093357fba437a6aab88dda9c79315b5b1da52f335"
+    },
+    {
+      "path": "META/m2-u4-domination-2026-10-12/build-03.log",
+      "sha256": "00984a1ffeafea43e2f6eb07beeff13df3712a9bea828ee7ad036441aaf414d8",
+      "exit_code": 1,
+      "target": "PhysProof.Physics.QFT.Constructive.WilsonActivatedDomination",
+      "input_source_sha256": "7f2b7d20177c8ec0ee2846a97ee7c71cbdb2282e47212920f2fd52cece8b71c9"
+    },
+    {
+      "path": "META/m2-u4-domination-2026-10-12/build-04.log",
+      "sha256": "f40cbfdc86c9e408a134e17858ce5dc21331aa4d4db52cff9710c63bc3c41ceb",
+      "exit_code": 0,
+      "target": "PhysProof.Physics.QFT.Constructive.WilsonActivatedDomination",
+      "input_source_sha256": "cef012eb747e1980036829998364e51e942b4e65764197fe57b8584c5170e0ee"
+    }
+  ],
+  "assert_pure_kernel_guards": 25,
+  "assert_no_sorry_guards": 7,
+  "printed_axioms": {
+    "activatedJoint_single_plaquette": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "activatedJoint_prescribed_cylinder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "activatedJoint_prescribed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "activatedJoint_prescribed_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "controls": [
+    "Zero outside-cylinder mass implies zero prescribed-cylinder mass without division.",
+    "At beta=0 any nonempty R subset P has activation-event mass zero.",
+    "R empty event mass equals one, including actual SU2 Fin8 empty P.",
+    "Empty measurable link event has mass zero.",
+    "SU2 anchor identity attains scalar bound; centerFlip0 activity zero, pointwise only.",
+    "Duplicate anchor list.toFinset yields exponent1.",
+    "Concrete distinct anchor and shifted anchor use kernel decide; pair event exponent2.",
+    "q(1/32) <= 1/16."
+  ],
+  "preserved_statements": "All pre-existing Lean files and statements unchanged; one new module only.",
+  "cache": "Private .lake seeded by setup-worktree.sh after parent compiler clearance; directory checked not symlink; no compiler/cache write before clearance.",
+  "review": {
+    "reviewer": "Codex read-only source reviewer /root/startup_review",
+    "result": "PASS",
+    "source_sha256": "cef012eb747e1980036829998364e51e942b4e65764197fe57b8584c5170e0ee",
+    "compile_run_by_reviewer": false
+  },
+  "scope_limits": [
+    "Proves actual conditional finite-cylinder and prescribed-set event inequalities, not stochastic domination for every increasing event.",
+    "No independence of integrated activation marks asserted.",
+    "No two-copy mark/link swap, covariance comparison, correlation decay or mass gap.",
+    "Positive pointwise density is not claimed to imply positive Haar probability.",
+    "Targeted worker build only; full integrated build, independent whole-project replay, generated stores/smoke and publication remain integrator responsibilities."
+  ],
+  "integration_request": "Add import PhysProof.Physics.QFT.Constructive.WilsonActivatedDomination to PhysProof.lean; perform full integrated build, generated-store refresh and applicable lifecycle checks.",
+  "validation_session_id": null
+}
