@@ -1,0 +1,13 @@
+# Wilson expectation integration handoff
+
+The registry binds the fixed signed commit containing this receipt. Combined private full build was performed under actually assigned session 945; worker target builds remain 944. The later journal assignment is recorded separately after actual reservation.
+
+Fixed reviewed worker tips: open-path 45999ba5a338cb771087a2e805d04bf7dc284a68 and response 098b4c4fe85fba88d9175ab4e24f804c75d1fa76. Reviewed predecessor symmetry 146b50ba419a5cd81852be18899369cd55e915a6 supplies actual gauge-law invariance. Normal merges assemble both submissions, followed by pushed lifecycle main 45e05d8184f007a19af034032c8efba660ba8e46. No worker history was rebased. Root adds exactly two imports; all 713 source hashes remain unchanged by the lifecycle merge.
+
+Actual distinct-endpoint SU2 walks have zero mean with positive variance under the full Wilson law, all real beta. Closed backtrack and empty paths have mean one; affine non-invariant readings also have mean one. Fixed bounded measurable observables satisfy derivative of normalized expectation equals minus covariance with action; the concrete full four-dimensional side-four SU2 action gives strict negative derivative for all real beta. Original statements, interfaces, M1 criteria and permanent admissions are preserved. No general Elitzur, general covariance sign, uniform susceptibility, continuum or mass-gap claim.
+
+Full private wrapper passed 9029 jobs, actually compiling OpenPath 7.4s, Response 21s and root 32s. The six root linters reported 0 errors in 19598 declarations, with only the inherited long-line warning. Ten no-sorry guards, 32 pure-kernel guards and 7 standard-only printed closures pass. All 713 sources, 7 explicit inputs, complete compressed/raw logs, fixed tip bytes and invocation chronology were independently reviewed. Four honesty scanners have no new-module finding; dashboard smoke passed all hard checks with one existing soft fallback warning. Canonical compilation, push and exact public readback remain distinct later stages.
+
+Validation and final-review.md retain precise hashes and stage attribution. Publication evidence for the predecessor is appended only after exact readback; strict journal/artwork gates are required before this integration commit.
+
+Actual session 946 was allocated after verified session 945 publication. Its authored journal, desktop/mobile artwork and continuity records pass strict SVG and content checks. Independent editorial review verified the scoped closed-backtrack controls, theorem links and predecessor-only publication receipts. The combined build remains assigned 945; worker builds remain 944.

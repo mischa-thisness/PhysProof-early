@@ -1,0 +1,64 @@
+{
+  "author": "Codex loop integrator",
+  "investigation_id": "wilson-expectation-integration-2026-10-12",
+  "session_id": 945,
+  "started_at": "2026-10-12T09:53:42.992150+00:00",
+  "completed_at": "2026-10-12T09:54:39.752030+00:00",
+  "assignment_chronology": "Combined private build under actually assigned 945; future journal session is not reserved by this receipt. Worker target builds remain 944.",
+  "integration_parent": "0556cf3bc0d28e30f3624b6b081c74d8b57f05cd",
+  "reviewed_predecessor": "146b50ba419a5cd81852be18899369cd55e915a6",
+  "worker_tips": {
+    "open_path": "45999ba5a338cb771087a2e805d04bf7dc284a68",
+    "response": "098b4c4fe85fba88d9175ab4e24f804c75d1fa76"
+  },
+  "source_files": 713,
+  "manifest_sha256": "404f3a3c4095d6fcd0e1f793fea76a75fc2b198703708423806a2d9061e5fb8d",
+  "input_hashes": {
+    "PhysProof.lean": "ca85ff6221835b320701baf57c05fff1b94ea91d83038f11c53505b00e67c833",
+    "PhysProof/Physics/QFT/Constructive/WilsonOpenPathSelection.lean": "57fba6f991a7c11150fa0e4a04f66b603c60ab52b4c1cd9f20b46f8992459220",
+    "PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean": "328233af953d22544d6ce793736c4907615a51778f33b833801364d857d12fbe",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+  },
+  "command": "env -u SESSION_ID PHYSPROOF_AGENT=\"Codex loop integrator\" PHYSPROOF_INVESTIGATION_ID=wilson-expectation-integration-2026-10-12 PHYSPROOF_COORDINATION_ROLE=integrator PHYSPROOF_SESSION_ID=945 LAKE_NO_EMIT=1 PARALLEL_WORKERS=1 bash scripts/lake-build.sh",
+  "exit_code": 0,
+  "jobs": 9029,
+  "root_lint": [
+    "19598",
+    "6"
+  ],
+  "log_sha256": "16c02ffcc4003b574caa0de7f3a5066afcc2d7985b0f0bc7a995b9273ef5027c",
+  "gzip_sha256": "3bc2cf2c189fc549086a6bc498f095a68b1583280c8a739842b4b35d0da5e4c6",
+  "guards": {
+    "pure_kernel": 32,
+    "no_sorry": 10,
+    "printed_standard_only_closures": 7
+  },
+  "scope": "Full local private integration using a stable canonical reflink cache, with no artifact copy back to canonical. Canonical build, source push, public readback and a fresh whole-project replay are separate stages.",
+  "boundary": "Distinct-endpoint SU2 path selection and nonzero individual variance; fixed-observable all-real-coupling response; strict derivative only for the concrete full action. No general Elitzur, M1 interface, area law, thermodynamic or continuum claim.",
+  "independent_review": "PASS: all 713 source hashes, seven explicit inputs, exact fixed worker bytes, complete gzip/raw hashes, real Built lines, guards/closures, four scanners and actual 945 invocation chronology independently checked by Codex startup_review.",
+  "actual_compilations": {
+    "WilsonOpenPathSelection": "7.4s",
+    "WilsonGibbsResponse": "21s",
+    "PhysProof": "32s"
+  },
+  "honesty_scanners": "Four source-scoped scans have no new-module findings; inherited findings remain.",
+  "dashboard_smoke": {
+    "exit_code": 0,
+    "scope": "All hard assertions passed against published predecessor; one existing soft fallback warning.",
+    "log": "META/wilson-expectation-integration-2026-10-12/dashboard-smoke.log"
+  },
+  "after_lifecycle_merge": {
+    "head": "224256067a70869ef68045e41528da269455d1f2",
+    "merged_source": "45e05d8184f007a19af034032c8efba660ba8e46",
+    "all_713_lean_hashes_unchanged": true,
+    "history": "Normal signed merge after actual source push. No pushed history rebased."
+  },
+  "journal_assignment": {
+    "session_id": 946,
+    "observed_at": "2026-10-12T10:15:29.506925+00:00",
+    "source": "Actual canonical allocation after successful session 945 publication. Combined private build remains assigned 945; workers remain 944."
+  }
+}

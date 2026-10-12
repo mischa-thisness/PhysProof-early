@@ -1,0 +1,33 @@
+{
+  "id": "s945-codex-symmetry-publication-followup",
+  "kind": "followup",
+  "subject": {
+    "kind": "investigation",
+    "id": "wilson-symmetry-integration-2026-10-12"
+  },
+  "status": "verified",
+  "summary": "Symmetry source shipped as 45e05d8184f007a19af034032c8efba660ba8e46. Canonical wrapper actually compiled both new modules and root, passing 9027 jobs with 711 matching source hashes and current interface artifacts. Full deployment freshness passed 28 rows; journal, both SVGs and both Lean sources match public bytes. This is integrated local build and verified publication, not hosted CI or an external bootstrap.",
+  "evidence": [
+    {
+      "label": "Canonical build receipt",
+      "path": "META/wilson-expectation-integration-2026-10-12/canonical-945-receipt.json"
+    },
+    {
+      "label": "Exact five-item public-byte readback",
+      "path": "META/wilson-expectation-integration-2026-10-12/s945-public-byte-readback.json"
+    },
+    {
+      "label": "Full deployment freshness",
+      "path": "META/wilson-expectation-integration-2026-10-12/s945-deploy-full-freshness.json"
+    },
+    {
+      "label": "Actual deployment completion",
+      "path": "META/wilson-expectation-integration-2026-10-12/s945-loop-publication-result.log"
+    }
+  ],
+  "schema_version": 1,
+  "author": "Codex loop integrator",
+  "session_id": "946",
+  "investigation_id": "wilson-expectation-integration-2026-10-12",
+  "recorded_at": "2026-10-12T10:15:29.658787Z"
+}

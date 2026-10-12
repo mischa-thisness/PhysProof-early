@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 840" role="img" aria-labelledby="title desc">
+<!-- LAYOUT viewport=mobile canvas=460x840
+ (22,34,338.8,22,"Zero mean, real fluctuations")
+ (22,61,307.5,13,"Actual finite Wilson laws / every real beta")
+ (24,113,325.6,16,"Distinct endpoints force cancellation")
+ (24,140,224.4,12,"SU(2), 4D side-four torus; a != b.")
+ (50,179,7.2,13,"a")
+ (189,179,7.2,13,"b")
+ (236,183,102.9,17,"E[path] = 0")
+ (236,216,121.6,17,"Var[path] > 0")
+ (24,272,307.5,13,"The endpoint gauge pairs opposite readings.")
+ (24,301,300.3,13,"At beta = 1/320 the path still fluctuates.")
+ (24,337,270.6,12,"Add 1 to the reading: its mean becomes 1.")
+ (24,369,277.2,12,"Closed backtracks and empty paths: mean 1.")
+ (24,449,290.4,16,"Changing coupling changes the law")
+ (24,477,231.0,15,"d E[F] / d beta = -Cov(F, S)")
+ (159,616,26.4,12,"beta")
+ (58,511,72.6,12,"mean action")
+ (230,537,99.0,15,"F = action S")
+ (230,567,115.5,15,"derivative < 0")
+ (230,595,115.0,11,"schematic, not data")
+ (24,656,290.4,12,"Strict sign: full 4D side-four SU(2) action.")
+ (24,689,303.6,12,"A one-link flip changes action from 0 to >= 2.")
+ (22,752,328.9,13,"Fixed observables; no general covariance sign.")
+ (22,782,321.8,13,"Finite volume; no sampling-convergence claim.")
+ (22,819,296.5,11,"Open-path selection and normalized Gibbs response")
+-->
+<title id="title">Open-path fluctuations and normalized Gibbs response</title><desc id="desc">A forward-backward-forward SU2 path on the four-dimensional side-four torus has distinct endpoints, zero mean and positive variance under the actual full Wilson law. Changing coupling differentiates a fixed expectation into minus covariance with the action. The concrete full action has strictly negative response. The drawn descending curve is schematic, not numerical data.</desc><rect width="460" height="840" fill="#101827"/><g font-family="Arial, sans-serif"><text x="22" y="34" font-size="22" fill="#f4f7fc">Zero mean, real fluctuations</text><text x="22" y="61" font-size="13" fill="#c6d1e4">Actual finite Wilson laws / every real beta</text><rect x="12" y="84" width="436" height="315" rx="10" fill="#182740"/><text x="24" y="113" font-size="16" fill="#f4f7fc">Distinct endpoints force cancellation</text><text x="24" y="140" font-size="12" fill="#c6d1e4">SU(2), 4D side-four torus; a != b.</text><g data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonOpenPathSelection.lean" data-lean-line="177" style="cursor:pointer"><title>control_openPath: a real repeated-link path</title><path d="M54 194h140m-9 -6l9 6l-9 6" stroke="#7ce4dc" stroke-width="3" fill="none"/><path d="M194 211h-140m9 -6l-9 6l9 6" stroke="#c6d1e4" stroke-width="2" fill="none"/><path d="M54 228h140m-9 -6l9 6l-9 6" stroke="#7ce4dc" stroke-width="3" fill="none"/><circle cx="54" cy="194" r="6" fill="#ffd580"/><circle cx="194" cy="194" r="6" fill="#ffd580"/><text x="50" y="179" font-size="13" fill="#ffd580">a</text><text x="189" y="179" font-size="13" fill="#ffd580">b</text></g><text x="236" y="183" font-size="17" fill="#7ce4dc">E[path] = 0</text><text x="236" y="216" font-size="17" fill="#ffd580">Var[path] &gt; 0</text><text x="24" y="272" font-size="13" fill="#f4f7fc">The endpoint gauge pairs opposite readings.</text><text x="24" y="301" font-size="13" fill="#f4f7fc">At beta = 1/320 the path still fluctuates.</text><text x="24" y="337" font-size="12" fill="#c6d1e4">Add 1 to the reading: its mean becomes 1.</text><text x="24" y="369" font-size="12" fill="#c6d1e4">Closed backtracks and empty paths: mean 1.</text><rect x="12" y="419" width="436" height="295" rx="10" fill="#182740"/><text x="24" y="449" font-size="16" fill="#f4f7fc">Changing coupling changes the law</text><text x="24" y="477" font-size="15" fill="#7ce4dc">d E[F] / d beta = -Cov(F, S)</text><g data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean" data-lean-line="250" style="cursor:pointer"><title>Concrete full-action derivative is strictly negative</title><path d="M48 521v75h150" stroke="#c6d1e4" stroke-width="2" fill="none"/><path d="M60 531C88 535 115 576 188 582" stroke="#ffb3d1" stroke-width="4" fill="none"/><text x="159" y="616" font-size="12" fill="#c6d1e4">beta</text><text x="58" y="511" font-size="12" fill="#c6d1e4">mean action</text></g><text x="230" y="537" font-size="15" fill="#ffd580">F = action S</text><text x="230" y="567" font-size="15" fill="#ffb3d1">derivative &lt; 0</text><text x="230" y="595" font-size="11" fill="#c6d1e4">schematic, not data</text><text x="24" y="656" font-size="12" fill="#f4f7fc">Strict sign: full 4D side-four SU(2) action.</text><text x="24" y="689" font-size="12" fill="#f4f7fc">A one-link flip changes action from 0 to &gt;= 2.</text><text x="22" y="752" font-size="13" fill="#f4f7fc">Fixed observables; no general covariance sign.</text><text x="22" y="782" font-size="13" fill="#f4f7fc">Finite volume; no sampling-convergence claim.</text><text x="22" y="819" font-size="11" fill="#c6d1e4">Open-path selection and normalized Gibbs response</text></g></svg>
