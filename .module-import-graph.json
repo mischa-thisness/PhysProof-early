@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T07:37:54.643853+00:00",
+  "generated": "2026-10-12T08:10:03.880492+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -493,9 +493,11 @@
     "PhysProof.Physics.QFT.Constructive.TransferMatrix",
     "PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit",
     "PhysProof.Physics.QFT.Constructive.WickRotation",
+    "PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectionBound",
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectivity",
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedDomination",
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure",
+    "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap",
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedTwoCopy",
     "PhysProof.Physics.QFT.Constructive.WilsonConfiguration",
     "PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure",
@@ -4566,6 +4568,14 @@
       "to": "PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration"
     },
     {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectionBound",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectivity"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectionBound",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonActivatedTwoCopy"
+    },
+    {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectivity",
       "to": "PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure"
     },
@@ -4580,6 +4590,10 @@
     {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure",
       "to": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonActivatedTwoCopy"
     },
     {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonActivatedTwoCopy",
@@ -7023,11 +7037,11 @@
     }
   ],
   "stats": {
-    "node_count": 701,
-    "edge_count": 1579,
+    "node_count": 703,
+    "edge_count": 1582,
     "external_count": 430,
-    "total_bytes": 20985353,
-    "avg_bytes_per_module": 29936.3,
+    "total_bytes": 21030350,
+    "avg_bytes_per_module": 29915.1,
     "root_count": 123,
     "leaf_count": 60,
     "max_fan_in": 241,
@@ -7045,7 +7059,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 7,
-      "Physics": 132,
+      "Physics": 134,
       "Targets": 19,
       "Topology": 2,
       "Util": 5,
@@ -7475,8 +7489,8 @@
     "PhysProof.Physics.QFT.Constructive.RenormalizationGroupStatementAudit",
     "PhysProof.Physics.QFT.Constructive.SymmetryRecovery",
     "PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit",
-    "PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectivity",
-    "PhysProof.Physics.QFT.Constructive.WilsonActivatedTwoCopy",
+    "PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectionBound",
+    "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
