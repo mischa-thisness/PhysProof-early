@@ -1,0 +1,27 @@
+{
+  "id": "s947-codex-wilson-block-l2-decision",
+  "kind": "decision",
+  "decision_id": "s947-wilson-block-l2",
+  "text": "Does this actual block average realize L2 projection with exact variance loss equal to the squared residual, equality precisely for almost-everywhere fixed observables, and concrete saturation and strict-loss controls?",
+  "status": "open",
+  "falsifier": "Failure of genuine L2 membership or integrability, an incorrect residual identity, a proper retained observable losing its positive variance, or a whole-block zero-mean path retaining nonzero conditional-mean variance. No claim about mixing or variance reduction of stationary random sample updates is admitted.",
+  "evidence": [
+    {
+      "label": "Authored journal",
+      "path": "JOURNAL/session-947.md"
+    },
+    {
+      "label": "Combined full build receipt",
+      "path": "META/wilson-block-integration-2026-10-12/validation.json"
+    },
+    {
+      "label": "Source and scanner review",
+      "path": "META/wilson-block-integration-2026-10-12/source-scanner-review.md"
+    }
+  ],
+  "schema_version": 1,
+  "author": "Codex loop integrator",
+  "session_id": "947",
+  "investigation_id": "wilson-block-integration-2026-10-12",
+  "recorded_at": "2026-10-12T10:49:20.294622Z"
+}
