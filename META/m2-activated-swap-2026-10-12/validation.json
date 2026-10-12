@@ -1,0 +1,69 @@
+{
+  "task": "m2-activated-swap-2026-10-12",
+  "owner": "Codex activation-swap proof worker",
+  "session": null,
+  "build_session": null,
+  "source_commit_session": null,
+  "branch": "codex/m2-activated-swap",
+  "dependency_task": "m2-two-copy-union-2026-10-12",
+  "base_commit": "7c5cf13f25ccf96212a595ebcea113bc3964a057",
+  "source_commit": "789af3e21581e1772fb0ae5a52d83fc832f44fde",
+  "source_file": "PhysProof/Physics/QFT/Constructive/WilsonActivatedSwap.lean",
+  "source_sha256": "e3fe54c4ac860db1ab5d7bd3eb6eb8320f01350bb62bb023071609f037e77d10",
+  "build_command": "env -u PHYSPROOF_SESSION_ID -u SESSION_ID PHYSPROOF_AGENT='Codex activation-swap proof worker' PHYSPROOF_INVESTIGATION_ID=m2-activated-swap-2026-10-12 LAKE_NO_EMIT=1 LAKE_BUILD_LOG=META/m2-activated-swap-2026-10-12/build-03.log bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap",
+  "build_success_jobs": 3299,
+  "no_sorry_guards": 7,
+  "pure_kernel_guards": 31,
+  "printed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "printed_declarations": [
+    "measurePreserving_swapBlock",
+    "unionWeight_swapBlock",
+    "unionJoint_swapBlock_restrict",
+    "anchor_cut_changes_density"
+  ],
+  "source_warnings": 0,
+  "source_errors": 0,
+  "actual_author": "mischa <github+mischa@thisness.us>",
+  "signature": "normal configured GPG signing; source commit verified good",
+  "validation_scope": "Targeted unassigned investigation build; integration/full build and publication belong to integrator",
+  "builds": [
+    {
+      "attempt": 1,
+      "session": null,
+      "session_environment": "PHYSPROOF_SESSION_ID and SESSION_ID unset",
+      "emission": "LAKE_NO_EMIT=1",
+      "log": "META/m2-activated-swap-2026-10-12/build-01.log",
+      "log_sha256": "c3cac540087dce677b5852811a5c03e155a0ff867479a93cedd70a60e7bdeea0",
+      "exit_code": 1,
+      "source_sha256": "8f6e6909576393aa0294ca45c589325de66d8470bc2ae1198db806d7605c82f4",
+      "target": "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap"
+    },
+    {
+      "attempt": 2,
+      "session": null,
+      "session_environment": "PHYSPROOF_SESSION_ID and SESSION_ID unset",
+      "emission": "LAKE_NO_EMIT=1",
+      "log": "META/m2-activated-swap-2026-10-12/build-02.log",
+      "log_sha256": "fc71f9ce1e0be2f998e8c6731402ed58d3de66c556fa301b99d110778113bdfa",
+      "exit_code": 1,
+      "source_sha256": "6aed9a749703987f0c6e720d07dbb06ce57ae091539fe9c90352ceffb3eaed9b",
+      "target": "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap"
+    },
+    {
+      "attempt": 3,
+      "session": null,
+      "session_environment": "PHYSPROOF_SESSION_ID and SESSION_ID unset",
+      "emission": "LAKE_NO_EMIT=1",
+      "log": "META/m2-activated-swap-2026-10-12/build-03.log",
+      "log_sha256": "7318082f708ca8cce91d4a7492cec850983ee12dc61352cb1d2f5a396a6da8cf",
+      "exit_code": 0,
+      "source_sha256": "e3fe54c4ac860db1ab5d7bd3eb6eb8320f01350bb62bb023071609f037e77d10",
+      "target": "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap"
+    }
+  ],
+  "environment_provenance": "Executed tool commands and contemporaneous worker/coordinator messages; raw Lake stdout does not record environment."
+}
