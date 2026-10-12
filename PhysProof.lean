@@ -356,6 +356,8 @@ import PhysProof.Physics.QFT.Constructive.HaarMomentDerivative
 import PhysProof.Physics.QFT.Constructive.PlaquettePositivity
 import PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds
 import PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure
+import PhysProof.Physics.QFT.Constructive.WilsonActivatedDomination
+import PhysProof.Physics.QFT.Constructive.WilsonPlaquettePaths
 import PhysProof.Physics.QFT.Constructive.TransferMatrix
 import PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit
 import PhysProof.Physics.QFT.Constructive.ContinuumLimit

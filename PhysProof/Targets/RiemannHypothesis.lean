@@ -1237,8 +1237,13 @@ end PhysProof.RiemannHypothesis
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof.RiemannHypothesis
+-- s940 (2026-10-12): the historical skip reasons below are superseded by
+-- current dependency analysis. Restore only the no-sorry regression checks;
+-- axioms and conditional hypotheses in these declarations remain unchanged.
 -- assert_no_sorry berryKeatingConjecture  -- skip: conditional form, type sig references BerryKeatingOperator → SpectralMeasure transitively sorry-dependent (spectralPVM cluster, unaffected by compact_simple_classification axiom refactor)
+assert_no_sorry berryKeatingConjecture
 -- assert_no_sorry spectralBridge  -- skip: conditional form, same spectralPVM cluster dependency
+assert_no_sorry spectralBridge
 -- Session 250: _unconditional companion closed via the then-axiom
 -- berry_keating_operator_existence_axiom. Session 919: re-proved from the
 -- diagonal witness, pure kernel (assert_pure_kernel in the validation block).

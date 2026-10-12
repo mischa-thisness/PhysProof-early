@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "session_id": "940",
+  "author": "Codex loop integrator",
+  "recorded_at": "2026-10-12T07:01:13.444599+00:00",
+  "worker_tips": {
+    "conditional": "8d6c502e148086adf9e0372124b5324bfee873b6",
+    "paths": "55ebe843d983d621e74d3f3020a8eb4117912e93"
+  },
+  "integration_parent": "6fdef066b9b91334b5289692146db820bb418d9e",
+  "inputs_sha256": {
+    "PhysProof.lean": "dbea6a892fe7fab6b9a8f075f86b8a931f4103f8663ac0cba1ea0fe000669c44",
+    "PhysProof/Physics/QFT/Constructive/WilsonActivatedDomination.lean": "cef012eb747e1980036829998364e51e942b4e65764197fe57b8584c5170e0ee",
+    "PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean": "ffb6b6da1ac432623e88b9e75767ae3356f8b83ca8863e07ca41ec6d90bfe860",
+    "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean": "4ee1b6c2d6ba21f222de71250209d8de7fff16aff477caab14c74d8a105235b7",
+    "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean": "41677503842ca650a1d45f8d1ce21bbec413ae41a062e1d4299ae93df46a9242",
+    "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean": "0f73b78966ecfd217c9d78036186d3d2d8827a40f9fa197c6a89fade37f9bbd3",
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean": "7bd905c92b34ffae633aaa9776a12fc4e9a0acf32e5f6c814cd12db1121fcdb2",
+    "PhysProof/Targets/RiemannHypothesis.lean": "cf94699a6fb5cefa6e67e31a2a6c6ab96498627c2f95ca8c91c8380b0c134b55",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788"
+  },
+  "lean_source_manifest_sha256": "0983e8d01e05f553b943f0bb8250de1c25aa297c9618d8fd3f1a8d1a901b8168",
+  "lean_source_files": 700,
+  "command": "PHYSPROOF_AGENT=\"Codex loop integrator\" PHYSPROOF_SESSION_ID=940 PHYSPROOF_INVESTIGATION_ID=m2-comparison-s940 LAKE_QUIET=1 LAKE_BUILD_LOG=META/s940-integration/full-build.log bash scripts/lake-build.sh",
+  "exit_code": 0,
+  "result": "info: PhysProof.lean:1328:0: -- Found 0 errors in 19275 declarations (plus 20956 automatically generated ones) in PhysProof with 6 linters\n-- All linting checks passed!\nBuild completed successfully (9016 jobs).",
+  "full_log_gzip": "META/s940-integration/full-build.log.gz",
+  "full_log_sha256": "fc4c68c6604ba78319f0cdad1fc5f6e7580a4675562ff01b4705659d00eb1bca",
+  "gzip_sha256": "771cdedbaf8e8113eeabf5a1fedcc18036c71b187d634f0d3a559a83f5bdf280",
+  "scope": "Full local integration build using private reflinked cache; root imports both new modules and twelve restored no-sorry checks compile. Not fresh external bootstrap, hosted CI or fresh whole-project kernel replay.",
+  "dashboard_smoke": {
+    "command": "node tests/dashboard-smoke.js",
+    "checkout": "/home/mischa/projects/PhysProof",
+    "source_commit": "c8408cf8d5837abea73c27303929c1e22f23a3e1",
+    "exit_code": 0,
+    "result": "All hard assertions passed; one soft D3 fallback warning. No authored dashboard code changes.",
+    "log": "META/s940-integration/dashboard-smoke.log"
+  },
+  "honesty_review": {
+    "reviewer": "Codex startup/source reviewer",
+    "result": "Final sources, receipt bindings, journal/road scope and twelve guard-only additions reviewed. Both U4/U5 remain open; no signature weakening. SVG degree/start/cutoff clarification incorporated.",
+    "scanners": "No new-module conditional-form, axiom-discharge or exfalso findings. Four low-confidence unused-hypothesis flags are false positives: linarith uses the three beta hypotheses; omega uses the path-length bound.",
+    "new_guards": "25+13 pure-kernel and 7 no-sorry; four U4 printed closures standard-three only."
+  },
+  "svg_checks": "Both strict sketch/contrast checks passed; desktop twin requirement passed. Both rendered and visually inspected.",
+  "guard_restoration": {
+    "restored": 12,
+    "files": 5,
+    "command": "python3 scripts/generate-guards.py --check --refresh-kernel",
+    "exit_code": 0,
+    "result": "459/459 guardable declarations guarded; 28 skipped; fresh kernel query found50 sorry-dependent declarations.",
+    "log": "META/s940-integration/guard-postcheck.log",
+    "query_receipt": "META/s940-integration/fresh-kernel-sorry-query.json"
+  }
+}

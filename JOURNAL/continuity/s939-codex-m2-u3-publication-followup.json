@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "s939-codex-m2-u3-publication-followup",
+  "kind": "followup",
+  "author": "Codex loop integrator",
+  "session_id": "940",
+  "investigation_id": "m2-comparison-s940",
+  "subject": {
+    "kind": "event",
+    "session_id": "939",
+    "target": "M2-U3-joint-measure",
+    "type": "milestone"
+  },
+  "status": "verified",
+  "summary": "Session 939 source and lifecycle landed at c8408cf8d5837abea73c27303929c1e22f23a3e1. The loop publication command completed successfully and its full live/shipped/fresh header check passed with no stale, fidelity, regression or inconclusive rows. Exact public bytes matched the new Lean module, session journal and desktop/mobile SVGs; heartbeat 730 matched the local structured entry. This establishes publication/readback, not external bootstrap or hosted CI.",
+  "evidence": [
+    {
+      "label": "Exact public source, journal and SVG readback",
+      "path": "META/s940-integration/s939-public-byte-readback.json"
+    },
+    {
+      "label": "Heartbeat 730 public readback",
+      "path": "META/s940-integration/s939-heartbeat-readback.json"
+    },
+    {
+      "label": "Successful loop publication log",
+      "path": "META/s940-integration/s939-publication-result.log"
+    },
+    {
+      "label": "Full deployment freshness receipt",
+      "path": "META/s940-integration/s939-deploy-full-freshness.json"
+    }
+  ],
+  "recorded_at": "2026-10-12T06:47:53.990915Z"
+}

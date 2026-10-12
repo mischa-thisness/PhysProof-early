@@ -4893,19 +4893,29 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry StronglyContUnitaryGroup.generator
 assert_no_sorry StronglyContUnitaryGroup.generator_isSymmetric
+-- s940 (2026-10-12): the historical skip reasons below are superseded by
+-- current dependency analysis. Restore only the no-sorry regression checks;
+-- axioms and conditional hypotheses in these declarations remain unchanged.
 -- assert_no_sorry spectralUnitaryGroup_inner_continuous  -- skip reason STALE
+assert_no_sorry spectralUnitaryGroup_inner_continuous
 -- (2026-06-11 audit): the former h_bound_ev sorry is gone — the proof is now a
 -- one-liner from spectralUnitaryGroup_strong_continuity. Guard left disabled only
 -- because re-enabling needs a build-checked pass over transitive imports; candidate
 -- for re-enable next build session.
 -- assert_no_sorry spectralUnitaryGroup_map_add  -- skip: transitive via integralBounded_comp
+assert_no_sorry spectralUnitaryGroup_map_add
 -- assert_no_sorry spectralUnitaryGroup_map_zero  -- skip: transitive via integralBounded_one (deleted s905; reason stale)
+assert_no_sorry spectralUnitaryGroup_map_zero
 -- assert_no_sorry spectralUnitaryGroup_strong_continuity  -- skip: transitive via inner_continuous
+assert_no_sorry spectralUnitaryGroup_strong_continuity
 -- assert_no_sorry spectralUnitaryOp_inner_preserving  -- skip: transitive via integralBounded
+assert_no_sorry spectralUnitaryOp_inner_preserving
 -- assert_no_sorry spectralUnitaryOp_surjective  -- skip: transitive via integralBounded
+assert_no_sorry spectralUnitaryOp_surjective
 assert_no_sorry adjointDomain_antitone_of_extension
 assert_no_sorry stones_theorem_reverse  -- SORRY-FREE: symmetry + Ran(A±i)=H
 -- assert_no_sorry stones_theorem  -- skip: needs stones_theorem_forward_borel (spectral calculus)
+assert_no_sorry stones_theorem
 assert_no_sorry stones_theorem_unconditional  -- s250 case split; pure kernel since s913
 -- Remaining sorrys: NONE (stale "2 tokens" claim corrected 2026-06-11 audit).
 --   inner_continuous is fully proved; spectralGenerator_extends_borel is conditional

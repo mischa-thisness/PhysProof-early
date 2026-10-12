@@ -496,13 +496,15 @@
           "id": "U4-swap-comparison",
           "what": "Prove conditional activation domination and the duplicated-system swap covariance comparison for separated gauge-invariant observables.",
           "verify": "Covariance bounded by an actual connection probability; no FKG/BK application without its premises.",
-          "status": "open"
+          "status": "open",
+          "notes": "Session 940 adds the conditional-event subunit in WilsonActivatedDomination.lean at fixed worker tip 8d6c502e148086adf9e0372124b5324bfee873b6: actual single-plaquette and prescribed-set bounds, retaining arbitrary measurable link event and fixed outside marks; zero conditioning mass handled without division; distinct-cardinality controls. Target build 3297 jobs, independent source review, 25 pure-kernel and 7 no-sorry guards. The actual two-copy union law, mark-plus-link swap and covariance-to-connection comparison remain open; the full U4 unit remains open."
         },
         {
           "id": "U5-path-tail",
           "what": "Port verified path enumeration and sum the geometric tail at the proved graph degree.",
           "verify": "Explicit positive beta interval and a volume-uniform exponential bound.",
-          "status": "open"
+          "status": "open",
+          "notes": "Session 940 adds the combinatorial subunit in WilsonPlaquettePaths.lean: actual graph walk/path enumeration, degree-power upper bound, distinct tuple support cardinality, explicit summability and geometric path-weight tail. Degree 20 with doubled scalar 1-exp(-4 beta) gives sufficient 0 <= beta < 1/80 uniformly over nonzero torus side length. Target build 3310 jobs and independent source review; concrete 2D side-three controls distinguish 16 two-step walks from 12 simple paths. This does not yet bound the actual connection probability or covariance, so the ingredient remains open."
         },
         {
           "id": "U6-M2-consumer",
