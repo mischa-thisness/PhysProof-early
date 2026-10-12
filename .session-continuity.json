@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-12T13:12:56.334492Z",
-  "source_revision": "f35038c04e984a9bef4e07126c72431504142364",
+  "generated_at": "2026-10-12T14:07:03.561874Z",
+  "source_revision": "71f73b530561680e04f5aa019e540bbde030c904",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -4072,6 +4072,86 @@
           "recorded_at": "2026-10-12T12:35:49.004296+00:00",
           "evidence_valid": true,
           "record_path": "JOURNAL/continuity/s950-codex-wilson-tower-outcome.json",
+          "conflict": false
+        }
+      ]
+    },
+    "951": {
+      "id": "s951-codex-wilson-glossary-outcome",
+      "kind": "session",
+      "title": "Reviewed Wilson vocabulary and source-bound glossary coverage",
+      "outcome": "Final renewed worker 528acf74bc48956db5589aa2789670769b56f83c and integration 5c4e9a558627c7f3741ab19e2ef6bd623796a79b have independent source/evidence PASS. Both bind the same six glossary outputs and the actual session951 STRATEGY source (d64651f5e1b55df7f4894b05ec17408ee6005864bedf05fd78764c42f21fd832). Strict coverage reports 631 entries, 717 library modules, no hard findings or advisories and current reviewed source bindings. Generation, semantics, the full standard dashboard build and local browser/smoke checks passed; their original command attribution and disclosed warnings remain in the receipts. This is explanatory maintenance with zero new Lean theorems and zero new experimental counts. Canonical integration, the post-closeout STRATEGY recheck and glossary publication remain later stages.",
+      "changes": [
+        "Conditional expectation and heat bath distinguish observable averages from random samples.",
+        "Covariance matching and 21 conceptual module reviews are explicit; 16 prior reviews and the new STRATEGY renewal preserve history.",
+        "Antiunitary wording includes surjectivity; no Lean theorem or experiment count is added."
+      ],
+      "uncertainty": "Private validation is not publication. Whole-file STRATEGY binding requires a post-closeout check and can legitimately become stale at another startup. No new mixing, continuum, gap or all-rectangle claim.",
+      "next_decision": "Complete exact canonical source/freshness verification and publication before describing this glossary candidate as public.",
+      "evidence": [
+        {
+          "label": "Authored glossary journal",
+          "path": "JOURNAL/session-951.md"
+        },
+        {
+          "label": "Actual allocation and exact source/evidence bindings",
+          "path": "META/wilson-glossary-integration-2026-10-12/actual-951-record-installation.json"
+        },
+        {
+          "label": "Final integration readiness",
+          "path": "META/wilson-glossary-integration-2026-10-12/actual951-validation-03/readiness.json"
+        },
+        {
+          "label": "Independent final integration review",
+          "path": "META/wilson-glossary-integration-2026-10-12/actual951-validation-03/independent-review.json"
+        }
+      ],
+      "schema_version": 1,
+      "author": "Codex loop integrator",
+      "session_id": "951",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "recorded_at": "2026-10-12T13:40:59.651524+00:00",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s951-codex-wilson-glossary-outcome.json",
+      "conflict": false,
+      "records": [
+        {
+          "id": "s951-codex-wilson-glossary-outcome",
+          "kind": "session",
+          "title": "Reviewed Wilson vocabulary and source-bound glossary coverage",
+          "outcome": "Final renewed worker 528acf74bc48956db5589aa2789670769b56f83c and integration 5c4e9a558627c7f3741ab19e2ef6bd623796a79b have independent source/evidence PASS. Both bind the same six glossary outputs and the actual session951 STRATEGY source (d64651f5e1b55df7f4894b05ec17408ee6005864bedf05fd78764c42f21fd832). Strict coverage reports 631 entries, 717 library modules, no hard findings or advisories and current reviewed source bindings. Generation, semantics, the full standard dashboard build and local browser/smoke checks passed; their original command attribution and disclosed warnings remain in the receipts. This is explanatory maintenance with zero new Lean theorems and zero new experimental counts. Canonical integration, the post-closeout STRATEGY recheck and glossary publication remain later stages.",
+          "changes": [
+            "Conditional expectation and heat bath distinguish observable averages from random samples.",
+            "Covariance matching and 21 conceptual module reviews are explicit; 16 prior reviews and the new STRATEGY renewal preserve history.",
+            "Antiunitary wording includes surjectivity; no Lean theorem or experiment count is added."
+          ],
+          "uncertainty": "Private validation is not publication. Whole-file STRATEGY binding requires a post-closeout check and can legitimately become stale at another startup. No new mixing, continuum, gap or all-rectangle claim.",
+          "next_decision": "Complete exact canonical source/freshness verification and publication before describing this glossary candidate as public.",
+          "evidence": [
+            {
+              "label": "Authored glossary journal",
+              "path": "JOURNAL/session-951.md"
+            },
+            {
+              "label": "Actual allocation and exact source/evidence bindings",
+              "path": "META/wilson-glossary-integration-2026-10-12/actual-951-record-installation.json"
+            },
+            {
+              "label": "Final integration readiness",
+              "path": "META/wilson-glossary-integration-2026-10-12/actual951-validation-03/readiness.json"
+            },
+            {
+              "label": "Independent final integration review",
+              "path": "META/wilson-glossary-integration-2026-10-12/actual951-validation-03/independent-review.json"
+            }
+          ],
+          "schema_version": 1,
+          "author": "Codex loop integrator",
+          "session_id": "951",
+          "investigation_id": "wilson-glossary-integration-2026-10-12",
+          "recorded_at": "2026-10-12T13:40:59.651524+00:00",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s951-codex-wilson-glossary-outcome.json",
           "conflict": false
         }
       ]
@@ -8581,6 +8661,58 @@
         "s949-codex-wilson-tower-decision"
       ],
       "conflict": false
+    },
+    {
+      "id": "s950-codex-tower-publication-followup",
+      "kind": "followup",
+      "subject": {
+        "kind": "investigation",
+        "id": "wilson-tower-integration-2026-10-12"
+      },
+      "status": "verified",
+      "summary": "The preceding Tower integration shipped as f35038c04e984a9bef4e07126c72431504142364. Its canonical full wrapper passed 9,034 jobs with 718 exact sources and six matching inputs. All 28 full deployment freshness rows passed; exact public bytes matched its journal, desktop/mobile artwork and Tower module. These certify predecessor publication, not publication of this glossary change.",
+      "evidence": [
+        {
+          "label": "s950-public-byte-readback.json",
+          "path": "META/wilson-glossary-integration-2026-10-12/s950-public-byte-readback.json"
+        },
+        {
+          "label": "s950-deploy-full-freshness.json",
+          "path": "META/wilson-glossary-integration-2026-10-12/s950-deploy-full-freshness.json"
+        },
+        {
+          "label": "s950-loop-publication-result.log",
+          "path": "META/wilson-glossary-integration-2026-10-12/s950-loop-publication-result.log"
+        },
+        {
+          "label": "canonical-950-receipt.json",
+          "path": "META/wilson-glossary-integration-2026-10-12/canonical-950-receipt.json"
+        },
+        {
+          "label": "canonical-950-build.log.gz",
+          "path": "META/wilson-glossary-integration-2026-10-12/canonical-950-build.log.gz"
+        },
+        {
+          "label": "canonical-950-build.exit",
+          "path": "META/wilson-glossary-integration-2026-10-12/canonical-950-build.exit"
+        },
+        {
+          "label": "s950-source-manifest.json",
+          "path": "META/wilson-glossary-integration-2026-10-12/s950-source-manifest.json"
+        }
+      ],
+      "schema_version": 1,
+      "author": "Codex loop integrator",
+      "session_id": "951",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "recorded_at": "2026-10-12T13:40:59.651524+00:00",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s950-codex-tower-publication-followup.json",
+      "subject_key": "{\"id\":\"wilson-tower-integration-2026-10-12\",\"kind\":\"investigation\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
+      "matched_record_ids": [],
+      "conflict": false
     }
   ],
   "decisions": [
@@ -10535,6 +10667,42 @@
       "recorded_at": "2026-10-12T12:35:49.004296+00:00",
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/s950-codex-wilson-next-decision.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "id": "s951-codex-glossary-publication-decision",
+      "kind": "decision",
+      "decision_id": "s951-glossary-publication",
+      "status": "open",
+      "text": "Does the canonical glossary retain the exact reviewed STRATEGY and six glossary sources through closeout, then publish those exact bytes with full freshness and reader checks?",
+      "falsifier": "Any bound source hash changes after document refill or journal hooks, strict review coverage is pending, the normal bundle/browser gates fail, or public bytes differ from the pushed candidate. No new mathematical writing authorization follows from this decision.",
+      "evidence": [
+        {
+          "label": "Authored glossary journal",
+          "path": "JOURNAL/session-951.md"
+        },
+        {
+          "label": "Actual allocation and exact source/evidence bindings",
+          "path": "META/wilson-glossary-integration-2026-10-12/actual-951-record-installation.json"
+        },
+        {
+          "label": "Final integration readiness",
+          "path": "META/wilson-glossary-integration-2026-10-12/actual951-validation-03/readiness.json"
+        },
+        {
+          "label": "Independent final integration review",
+          "path": "META/wilson-glossary-integration-2026-10-12/actual951-validation-03/independent-review.json"
+        }
+      ],
+      "schema_version": 1,
+      "author": "Codex loop integrator",
+      "session_id": "951",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "recorded_at": "2026-10-12T13:40:59.651524+00:00",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s951-codex-glossary-publication-decision.json",
       "effective_status": "open",
       "conflict": false,
       "followup_ids": []
@@ -34347,6 +34515,471 @@
       "event_id": "2ccd921c-c30c-46b0-bf00-798d69b431be",
       "session_id": "951",
       "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "build",
+      "target": "951",
+      "message": "session start: build clean (47482 lines, 0 sorry)",
+      "timestamp": "2026-10-12T13:13:22.153715+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "fe5114c0-a2b3-4d30-b62a-c0d2e874f4f7",
+      "session_id": "951",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "session_951",
+      "message": "session 951: briefing ingested; specific strategy events to follow as work begins",
+      "timestamp": "2026-10-12T13:14:43.147113+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "cf2e779c-4bfc-4b6e-b499-7b29cf1d9d4d",
+      "session_id": "951",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_start",
+      "target": "session_951",
+      "message": "briefing ingested — session 951 active",
+      "timestamp": "2026-10-12T13:14:44.044079+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "ac28d78d-3901-45b8-a362-13c7850009c6",
+      "session_id": "951",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "figure",
+      "target": "session_951_briefing",
+      "message": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 122\" font-family=\"ui-monospace,Menlo,monospace\" role=\"img\" aria-label=\"NEXT GAP: horizontalLift_exists_unconditional. carrying a frame around a loop rotates it — that twist is the field\"><defs><linearGradient id=\"pn8b93fa\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#16203f\"/><stop offset=\"1\" stop-color=\"#0a0f1f\"/></linearGradient><linearGradient id=\"br8b93fa\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#8b93fa\"/><stop offset=\"1\" stop-color=\"#fabc8b\"/></linearGradient><radialGradient id=\"gl8b93fa\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#fabc8b\" stop-opacity=\"0.32\"/><stop offset=\"1\" stop-color=\"#fabc8b\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"900\" height=\"122\" rx=\"4\" fill=\"url(#pn8b93fa)\"/><ellipse cx=\"745\" cy=\"58\" rx=\"154\" ry=\"54\" fill=\"url(#gl8b93fa)\"/><rect width=\"900\" height=\"4\" rx=\"2\" fill=\"url(#br8b93fa)\"/><g opacity=\"0.95\"><circle cx=\"743\" cy=\"64\" r=\"32.2\" fill=\"#ffffff\" opacity=\"0.16\"/><circle cx=\"743\" cy=\"64\" r=\"36\" fill=\"none\" stroke=\"#8b93fa\" stroke-width=\"2\" opacity=\"0.7\"/><polyline points=\"749,25 754,29 749,32\" fill=\"none\" stroke=\"#8b93fa\" stroke-width=\"1.1\" opacity=\"0.7\"/><circle cx=\"779\" cy=\"64\" r=\"2.4\" fill=\"#8b93fa\" opacity=\"0.9\"/><line x1=\"779\" y1=\"64\" x2=\"805\" y2=\"64\" stroke=\"#8b93fa\" stroke-width=\"1.5\" opacity=\"0.85\"/><polyline points=\"801,67 805,64 801,61\" fill=\"none\" stroke=\"#8b93fa\" stroke-width=\"1.5\" opacity=\"0.85\"/><line x1=\"779\" y1=\"64\" x2=\"799\" y2=\"47\" stroke=\"#fabc8b\" stroke-width=\"1.7\" opacity=\"0.95\"/><polyline points=\"798,51 799,47 794,47\" fill=\"none\" stroke=\"#fabc8b\" stroke-width=\"1.7\" opacity=\"0.95\"/><path d=\"M805 64 A26 26 0 0 0 799 47\" fill=\"none\" stroke=\"#fabc8b\" stroke-width=\"1\" opacity=\"0.6\"/><text x=\"711\" y=\"69\" fill=\"#8b93fa\" font-size=\"8\" opacity=\"0.7\">C</text><text x=\"807\" y=\"54\" fill=\"#fabc8b\" font-size=\"9\" opacity=\"0.95\">θ</text></g><g><rect x=\"14\" y=\"9\" width=\"58\" height=\"17\" rx=\"8\" fill=\"#7f93c8\" opacity=\"0.16\"/><text x=\"21\" y=\"19\" fill=\"#7f93c8\" font-size=\"9\" font-weight=\"700\" letter-spacing=\"0.04em\">NEXT GAP</text></g><text x=\"80\" y=\"19\" fill=\"#5b6aa0\" font-size=\"8.5\">session 951 · build CLEAN · 99% proved</text><text x=\"14\" y=\"40\" fill=\"#e8edff\" font-size=\"14\" font-weight=\"600\">horizontalLift_exists_unconditional</text><text x=\"14\" y=\"79\" fill=\"#ffffff\" font-size=\"10\" font-style=\"italic\" opacity=\"0.95\">carrying a frame around a loop rotates it — that twist is the field</text><text x=\"14\" y=\"101\" font-size=\"9\" data-lean-file=\"PhysProof/Geometry/FiberBundle/Connection.lean\" data-lean-line=\"1599\" style=\"cursor:pointer\" text-decoration=\"underline\" fill=\"#8fb4ff\">Connection.lean:1599 ↗</text></svg>",
+      "timestamp": "2026-10-12T13:14:45.107555+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "figure",
+      "depth": 2,
+      "event_id": "3b0570c8-ce4d-45d3-add8-7c80c397eb67",
+      "session_id": "951",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "glossary-publication",
+      "message": "Complete the submitted glossary repair against actual session951 STRATEGY, preserve earlier source reviews, validate the standard frontend build and browser interactions, then require exact reviewed source plus strict coverage after closeout before publishing.",
+      "timestamp": "2026-10-12T13:18:25.010396+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "60fd884c-5554-4bfc-a0fd-32e7dc68242d",
+      "session_id": "951",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "calibration",
+      "target": "s951-publication-state",
+      "message": "The new briefing describes Tower canonical publication as pending. Exact evidence now supersedes that snapshot: f35038c04 deployed, all28 full freshness rows passed, and four public artifacts matched at13:08:32 UTC. The new718 replay is running separately; no completed718 replay claim yet.",
+      "timestamp": "2026-10-12T13:18:25.787881+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "1708b5e7-0a73-4c81-8081-8c6f059dd0f2",
+      "session_id": "951",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "insight",
+      "target": "source-review-after-generation",
+      "message": "The existing closeout glossary audit precedes generated document refill. A passing earlier audit cannot certify the source that is later deployed. The scoped opt-in publication guard will check the reviewed STRATEGY hash and strict current source coverage after the normal deployment build. No glossary review is inferred from unchanged concept wording alone.",
+      "timestamp": "2026-10-12T13:18:26.628056+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "e51e26d5-ed6f-46a0-914a-094b3debb05a",
+      "session_id": "951",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 3s · 47482 lines · 5291 warn · 0 sorry",
+      "timestamp": "2026-10-12T13:45:43.588290+00:00",
+      "git_hash": "a52010dfe",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "153bac94-edc1-46c1-b87a-94000b74210e",
+      "session_id": "951",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 560g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-12T13:48:12.000814+00:00",
+      "git_hash": "a52010dfe",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "a209ce98-0623-4c40-bdbd-2d3ecf7685b5",
+      "session_id": "951",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_a",
+      "message": "end: scan complete — 9 open, 651 done honest (+0), 665 raw, 8 ready",
+      "timestamp": "2026-10-12T13:48:16.461563+00:00",
+      "git_hash": "a52010dfe",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "62a1bde8-ab46-4ffc-a247-02b347ff2301",
+      "session_id": "951",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_d",
+      "message": "end: pushed 71f73b530 to Forgejo",
+      "timestamp": "2026-10-12T13:48:50.698994+00:00",
+      "git_hash": "71f73b530",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "7d0fd260-914a-4001-a978-15870039ef8a",
+      "session_id": "951",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_end",
+      "target": "951",
+      "message": "session complete. 9 open, 651 done",
+      "timestamp": "2026-10-12T13:48:50.756932+00:00",
+      "git_hash": "71f73b530",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "95d466c4-2080-4fcd-9bbd-3a6272466cc6",
+      "session_id": "951",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "complete",
+      "message": "session 951 complete: +0 proofs, 651 done, 453s",
+      "timestamp": "2026-10-12T13:54:01.862295+00:00",
+      "git_hash": "71f73b530",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "8b6d8d2c-d8e7-4cbc-afa8-c3e04490ad17",
+      "session_id": "951",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "calibration",
+      "target": "loop_iter_14",
+      "message": "[auto] iteration 13 closed (3 manual cognitive events, floor 10): session 951: source-reviewed glossary expansion and exact-source publication guard",
+      "timestamp": "2026-10-12T14:03:04.987641+00:00",
+      "git_hash": "71f73b530",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 1,
+      "event_id": "e281d902-e819-4b22-b225-53b9ae61827f",
+      "session_id": "951",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "regime",
+      "message": "PROOF: all-pillars-shaped campaign: pillar=riemann has 1 blocker(s); see release-audit.py --what-blocks riemann",
+      "timestamp": "2026-10-12T14:03:07.445499+00:00",
+      "git_hash": "71f73b530",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "20712ea1-9e8c-4136-94b1-132bf8f758f3",
+      "session_id": "951",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_start",
+      "target": "session_952",
+      "message": "session 952 starting",
+      "timestamp": "2026-10-12T14:03:08.608515+00:00",
+      "git_hash": "71f73b530",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "62b6a5e9-e3b2-4dd5-89e9-584d983bf8f7",
+      "session_id": "952",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "axle:session/952",
+      "message": "AXLE advisory oracle ACTIVE — disprove pre-flight + sorry2lemma available (local build stays the gate)",
+      "timestamp": "2026-10-12T14:03:09.501002+00:00",
+      "git_hash": "71f73b530",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "74120e21-dc16-4db0-912b-e26af97401a9",
+      "session_id": "952",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "build",
+      "message": "session 952: build clean",
+      "timestamp": "2026-10-12T14:03:12.586575+00:00",
+      "git_hash": "71f73b530",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "3ceeb96a-0144-45d0-9eb9-017959934d9a",
+      "session_id": "952",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 560g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-12T14:04:31.962582+00:00",
+      "git_hash": "71f73b530",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "14f85d8e-1983-48fc-a9d8-4cd6e7b343b7",
+      "session_id": "952",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "integrity",
+      "message": "session 952: all checks complete (0 failures)",
+      "timestamp": "2026-10-12T14:04:42.435980+00:00",
+      "git_hash": "71f73b530",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "9da61bb6-dc95-49fd-b647-6aaf8b544e60",
+      "session_id": "952",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_952",
+      "message": "compose start",
+      "timestamp": "2026-10-12T14:04:42.637101+00:00",
+      "git_hash": "71f73b530",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "82cb0ee6-a094-4590-9f62-442017b1560c",
+      "session_id": "952",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_952",
+      "message": "warming helpers in parallel (QW-12)",
+      "timestamp": "2026-10-12T14:04:42.637489+00:00",
+      "git_hash": "71f73b530",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "c5237555-e320-4446-b486-14baf3fe8592",
+      "session_id": "952",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_952",
+      "message": "tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)",
+      "timestamp": "2026-10-12T14:04:44.370076+00:00",
+      "git_hash": "71f73b530",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "1999a5aa-00e9-4c76-b06e-be0ffcb46afc",
+      "session_id": "952",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_952",
+      "message": "tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)",
+      "timestamp": "2026-10-12T14:06:12.070739+00:00",
+      "git_hash": "71f73b530",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "3eadb05b-2846-42b3-adc3-38d937956122",
+      "session_id": "952",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_952",
+      "message": "tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)",
+      "timestamp": "2026-10-12T14:06:12.161720+00:00",
+      "git_hash": "71f73b530",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "38ce2f61-b5a9-4fab-ba68-cfd0b5da06a9",
+      "session_id": "952",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_952",
+      "message": "tier: REFERENCE (koans · docs · intelligence · history · git · index)",
+      "timestamp": "2026-10-12T14:06:12.313259+00:00",
+      "git_hash": "71f73b530",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "e7284ad2-f234-4b23-8718-ecf25f6883b0",
+      "session_id": "952",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_952",
+      "message": "tier: SELF-AUDIT (blind spots · instructions)",
+      "timestamp": "2026-10-12T14:06:16.842666+00:00",
+      "git_hash": "71f73b530",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "26397ae1-ac25-4b19-8a1a-5e1845ed932e",
+      "session_id": "952",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_952",
+      "message": "REFERENCE tier → .session-briefing.reference.md (100KB, lazy)",
+      "timestamp": "2026-10-12T14:06:16.844035+00:00",
+      "git_hash": "71f73b530",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "43529b20-bcc4-40ff-9272-69363cb4ad15",
+      "session_id": "952",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_952",
+      "message": "SELF-AUDIT tier → .session-briefing.self-audit.md (1KB, lazy)",
+      "timestamp": "2026-10-12T14:06:16.844386+00:00",
+      "git_hash": "71f73b530",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "ce8ff294-39e1-4b59-a223-b476318dbf78",
+      "session_id": "952",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_952",
+      "message": "compose complete · 164KB · 47 sections",
+      "timestamp": "2026-10-12T14:06:16.848701+00:00",
+      "git_hash": "71f73b530",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "de59b927-fefa-451c-9e0e-9b1d01c970e6",
+      "session_id": "952",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "briefing",
+      "message": "session 952: briefing written (164KB)",
+      "timestamp": "2026-10-12T14:06:16.861738+00:00",
+      "git_hash": "71f73b530",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "3572f754-8176-4cf7-aadc-f7b672d8083e",
+      "session_id": "952",
+      "investigation_id": "wilson-glossary-integration-2026-10-12",
       "agent": "Codex loop integrator",
       "attribution": "explicit"
     }
