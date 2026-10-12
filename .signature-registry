@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T05:29:18.296006",
+  "generated": "2026-10-12T06:02:38.141203",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -136750,6 +136750,138 @@
       "signature": "theorem weighted_not_plainHaar {\u03b2 : \u211d} (h\u03b2 : 0 < \u03b2) : (\u2200\u1d50 U \u2202wilsonGibbs properAction \u03b2, 0 < (wilsonGibbs properAction \u03b2)[originObservable | outsideSigma properBlock] U) \u2227 (\u2200 U : ConfigSpace 2 (Edge 2 4), (\u222b V, originObservable (replaceBlock properBlock U V) \u2202configMeasure 2 (Edge 2 4)) = 0)",
       "hash": "47adb92eb0824e35",
       "length": 292,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean::memLp_two_of_bound": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+      "line": 34,
+      "name": "memLp_two_of_bound",
+      "kind": "theorem",
+      "signature": "theorem memLp_two_of_bound (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (\u03b2 : \u211d) {F : ConfigSpace N E \u2192 \u211d} (hF : Measurable F) {M : \u211d} (hbound : \u2200 U, |F U| \u2264 M) : MemLp F 2 (wilsonGibbs P \u03b2)",
+      "hash": "e8c7205b7119eb02",
+      "length": 176,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean::heatBath_ae_eq_condExpL2": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+      "line": 42,
+      "name": "heatBath_ae_eq_condExpL2",
+      "kind": "theorem",
+      "signature": "theorem heatBath_ae_eq_condExpL2 (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (B : Finset E) (\u03b2 : \u211d) {F : ConfigSpace N E \u2192 \u211d} (hF : Measurable F) {M : \u211d} (hM : 0 \u2264 M) (hbound : \u2200 U, |F U| \u2264 M) : heatBath P B \u03b2 F =\u1d50[wilsonGibbs P \u03b2] condExpL2 \u211d \u211d (outsideSigma_le B) ((memLp_two_of_bound P \u03b2 hF hbound).toLp F)",
+      "hash": "818075f122758fa3",
+      "length": 297,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean::integral_mul_heatBath_eq_sq": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+      "line": 53,
+      "name": "integral_mul_heatBath_eq_sq",
+      "kind": "theorem",
+      "signature": "theorem integral_mul_heatBath_eq_sq (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (B : Finset E) (\u03b2 : \u211d) {F : ConfigSpace N E \u2192 \u211d} (hF : Measurable F) {M : \u211d} (hM : 0 \u2264 M) (hbound : \u2200 U, |F U| \u2264 M) : (\u222b U, F U * heatBath P B \u03b2 F U \u2202wilsonGibbs P \u03b2) = \u222b U, (heatBath P B \u03b2 F U) ^ 2 \u2202wilsonGibbs P \u03b2",
+      "hash": "43e25dbe72246e26",
+      "length": 283,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean::covariance_heatBath_eq_variance": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+      "line": 64,
+      "name": "covariance_heatBath_eq_variance",
+      "kind": "theorem",
+      "signature": "theorem covariance_heatBath_eq_variance (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (B : Finset E) (\u03b2 : \u211d) {F : ConfigSpace N E \u2192 \u211d} (hF : Measurable F) {M : \u211d} (hM : 0 \u2264 M) (hbound : \u2200 U, |F U| \u2264 M) : covariance F (heatBath P B \u03b2 F) (wilsonGibbs P \u03b2) = variance (heatBath P B \u03b2 F) (wilsonGibbs P \u03b2)",
+      "hash": "72d933065690996c",
+      "length": 287,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean::integrable_residual_sq": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+      "line": 82,
+      "name": "integrable_residual_sq",
+      "kind": "theorem",
+      "signature": "theorem integrable_residual_sq (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (B : Finset E) (\u03b2 : \u211d) {F : ConfigSpace N E \u2192 \u211d} (hF : Measurable F) {M : \u211d} (hbound : \u2200 U, |F U| \u2264 M) : Integrable (fun U => (F U - heatBath P B \u03b2 F U) ^ 2) (wilsonGibbs P \u03b2)",
+      "hash": "8767ca8ad0234ac4",
+      "length": 238,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean::variance_decomposition": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+      "line": 91,
+      "name": "variance_decomposition",
+      "kind": "theorem",
+      "signature": "theorem variance_decomposition (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (B : Finset E) (\u03b2 : \u211d) {F : ConfigSpace N E \u2192 \u211d} (hF : Measurable F) {M : \u211d} (hM : 0 \u2264 M) (hbound : \u2200 U, |F U| \u2264 M) : variance F (wilsonGibbs P \u03b2) = variance (heatBath P B \u03b2 F) (wilsonGibbs P \u03b2) + \u222b U, (F U - heatBath P B \u03b2 F U) ^ 2 \u2202wilsonGibbs P \u03b2",
+      "hash": "55e91f991fbc308a",
+      "length": 312,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean::variance_heatBath_le": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+      "line": 110,
+      "name": "variance_heatBath_le",
+      "kind": "theorem",
+      "signature": "theorem variance_heatBath_le (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (B : Finset E) (\u03b2 : \u211d) {F : ConfigSpace N E \u2192 \u211d} (hF : Measurable F) {M : \u211d} (hM : 0 \u2264 M) (hbound : \u2200 U, |F U| \u2264 M) : variance (heatBath P B \u03b2 F) (wilsonGibbs P \u03b2) \u2264 variance F (wilsonGibbs P \u03b2)",
+      "hash": "f19d60cfedc5c20f",
+      "length": 255,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean::variance_heatBath_eq_iff": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+      "line": 118,
+      "name": "variance_heatBath_eq_iff",
+      "kind": "theorem",
+      "signature": "theorem variance_heatBath_eq_iff (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (B : Finset E) (\u03b2 : \u211d) {F : ConfigSpace N E \u2192 \u211d} (hF : Measurable F) {M : \u211d} (hM : 0 \u2264 M) (hbound : \u2200 U, |F U| \u2264 M) : variance (heatBath P B \u03b2 F) (wilsonGibbs P \u03b2) = variance F (wilsonGibbs P \u03b2) \u2194 F =\u1d50[wilsonGibbs P \u03b2] heatBath P B \u03b2 F",
+      "hash": "58fafdb949ffe727",
+      "length": 300,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean::variance_heatBath_empty": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+      "line": 137,
+      "name": "variance_heatBath_empty",
+      "kind": "theorem",
+      "signature": "theorem variance_heatBath_empty (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (\u03b2 : \u211d) (F : ConfigSpace N E \u2192 \u211d) : variance (heatBath P \u2205 \u03b2 F) (wilsonGibbs P \u03b2) = variance F (wilsonGibbs P \u03b2)",
+      "hash": "6e727ad7ba7a1b0f",
+      "length": 176,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean::variance_heatBath_univ": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+      "line": 144,
+      "name": "variance_heatBath_univ",
+      "kind": "theorem",
+      "signature": "theorem variance_heatBath_univ (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (\u03b2 : \u211d) (F : ConfigSpace N E \u2192 \u211d) : variance (heatBath P Finset.univ \u03b2 F) (wilsonGibbs P \u03b2) = 0",
+      "hash": "c34e3ce957f0e096",
+      "length": 158,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean::proper_block_retains_variance": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+      "line": 154,
+      "name": "proper_block_retains_variance",
+      "kind": "theorem",
+      "signature": "theorem proper_block_retains_variance (\u03b2 : \u211d) : variance (heatBath (torusPlaquettes 4 4) retainedBlock \u03b2 fourOriginObservable) (wilsonGibbs (torusPlaquettes 4 4) \u03b2) = variance fourOriginObservable (wilsonGibbs (torusPlaquettes 4 4) \u03b2) \u2227 0 < variance (heatBath (torusPlaquettes 4 4) retainedBlock \u03b2 fourOriginObservable) (wilsonGibbs (torusPlaquettes 4 4) \u03b2)",
+      "hash": "28cf490e6cf26a11",
+      "length": 357,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean::killed_openPath_variance": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+      "line": 166,
+      "name": "killed_openPath_variance",
+      "kind": "theorem",
+      "signature": "theorem killed_openPath_variance : 0 < variance (loopObservable (N := 2) controlPath) (wilsonGibbs (torusPlaquettes 4 4) (1 / 320)) \u2227 (\u2200 U : ConfigSpace 2 (Edge 4 4), heatBath (torusPlaquettes 4 4) Finset.univ (1 / 320) (loopObservable controlPath) U = 0) \u2227 variance (heatBath (torusPlaquettes 4 4) Finset.univ (1 / 320) (loopObservable (N := 2) controlPath)) (wilsonGibbs (torusPlaquettes 4 4) (1 / 320)) = 0",
+      "hash": "a149bc2124f5c8ad",
+      "length": 409,
       "truncated": false,
       "reached_body": true
     },

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-12T11:29:35.588304Z",
-  "source_revision": "cdeda2f82705b468a4643987e0f7893b10dffffd",
+  "generated_at": "2026-10-12T12:02:54.270558Z",
+  "source_revision": "2f49f8652ac895bcc5c44a822e5adaf96155311d",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -3862,6 +3862,76 @@
           "recorded_at": "2026-10-12T10:49:20.140771Z",
           "evidence_valid": true,
           "record_path": "JOURNAL/continuity/s947-codex-wilson-block-outcome.json",
+          "conflict": false
+        }
+      ]
+    },
+    "948": {
+      "id": "s948-codex-wilson-l2-outcome",
+      "kind": "session",
+      "title": "Actual block averaging is L2 projection with an exact variance budget",
+      "outcome": "Bounded measurable real observables under the actual finite Wilson probability have an almost-everywhere L2 projection identification, exact variance decomposition into averaged variance plus squared residual, and equality precisely for almost-everywhere fixed observables. The combined private full wrapper passed 9032 jobs with 716 matching source hashes, six no-sorry guards, twelve pure-kernel guards and four standard-only printed closures.",
+      "changes": [
+        "Root imports the unchanged reviewed L2 consumer.",
+        "A proper full-action block retains positive variance; a whole-block open-path control loses its positive variance on averaging."
+      ],
+      "uncertainty": "Canonical L2 compilation and publication remain later stages. The variance bound concerns the averaged observable, not stationary random sample updates. No uniform strict factor, mixing, spectral gap, thermodynamic or continuum claim.",
+      "next_decision": "Integrate a genuine measurable output transition kernel with an exact observable bridge, outside retention, reversibility and stationarity.",
+      "evidence": [
+        {
+          "label": "Authored journal",
+          "path": "JOURNAL/session-948.md"
+        },
+        {
+          "label": "Combined full build receipt",
+          "path": "META/wilson-l2-integration-2026-10-12/validation.json"
+        },
+        {
+          "label": "Independent source and receipt review",
+          "path": "META/wilson-l2-integration-2026-10-12/final-review.md"
+        }
+      ],
+      "schema_version": 1,
+      "author": "Codex loop integrator",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "recorded_at": "2026-10-12T11:28:08.264022Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s948-codex-wilson-l2-outcome.json",
+      "conflict": false,
+      "records": [
+        {
+          "id": "s948-codex-wilson-l2-outcome",
+          "kind": "session",
+          "title": "Actual block averaging is L2 projection with an exact variance budget",
+          "outcome": "Bounded measurable real observables under the actual finite Wilson probability have an almost-everywhere L2 projection identification, exact variance decomposition into averaged variance plus squared residual, and equality precisely for almost-everywhere fixed observables. The combined private full wrapper passed 9032 jobs with 716 matching source hashes, six no-sorry guards, twelve pure-kernel guards and four standard-only printed closures.",
+          "changes": [
+            "Root imports the unchanged reviewed L2 consumer.",
+            "A proper full-action block retains positive variance; a whole-block open-path control loses its positive variance on averaging."
+          ],
+          "uncertainty": "Canonical L2 compilation and publication remain later stages. The variance bound concerns the averaged observable, not stationary random sample updates. No uniform strict factor, mixing, spectral gap, thermodynamic or continuum claim.",
+          "next_decision": "Integrate a genuine measurable output transition kernel with an exact observable bridge, outside retention, reversibility and stationarity.",
+          "evidence": [
+            {
+              "label": "Authored journal",
+              "path": "JOURNAL/session-948.md"
+            },
+            {
+              "label": "Combined full build receipt",
+              "path": "META/wilson-l2-integration-2026-10-12/validation.json"
+            },
+            {
+              "label": "Independent source and receipt review",
+              "path": "META/wilson-l2-integration-2026-10-12/final-review.md"
+            }
+          ],
+          "schema_version": 1,
+          "author": "Codex loop integrator",
+          "session_id": "948",
+          "investigation_id": "wilson-l2-integration-2026-10-12",
+          "recorded_at": "2026-10-12T11:28:08.264022Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s948-codex-wilson-l2-outcome.json",
           "conflict": false
         }
       ]
@@ -8107,6 +8177,114 @@
       "matched_event_ids": [],
       "matched_record_ids": [],
       "conflict": false
+    },
+    {
+      "id": "s948-codex-wilson-l2-answer",
+      "kind": "followup",
+      "subject": {
+        "kind": "decision",
+        "id": "s947-wilson-block-l2"
+      },
+      "status": "answered",
+      "summary": "The bounded actual heat bath is identified almost everywhere with L2 conditional projection. The exact variance loss is the integral of the squared residual, and equality is equivalent to being almost everywhere fixed. Both positive-variance saturation for a proper full-action block and complete loss for a whole-block open path are compiled. Genuine L2 membership and integrability precede the identities. Private full validation passes; canonical integration and publication remain separate.",
+      "evidence": [
+        {
+          "label": "Authored journal",
+          "path": "JOURNAL/session-948.md"
+        },
+        {
+          "label": "Combined full build receipt",
+          "path": "META/wilson-l2-integration-2026-10-12/validation.json"
+        },
+        {
+          "label": "Independent source and receipt review",
+          "path": "META/wilson-l2-integration-2026-10-12/final-review.md"
+        }
+      ],
+      "schema_version": 1,
+      "author": "Codex loop integrator",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "recorded_at": "2026-10-12T11:28:08.316896Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s948-codex-wilson-l2-answer.json",
+      "subject_key": "{\"id\":\"s947-wilson-block-l2\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "s947-codex-wilson-block-l2-decision"
+      ],
+      "conflict": false
+    },
+    {
+      "id": "s947-codex-block-publication-followup",
+      "kind": "followup",
+      "subject": {
+        "kind": "investigation",
+        "id": "wilson-block-integration-2026-10-12"
+      },
+      "status": "verified",
+      "summary": "Block and conditional-expectation integration shipped as cdeda2f82705b468a4643987e0f7893b10dffffd. The canonical wrapper actually compiled the two modules and root, passing 9031 jobs with unchanged source hashes. Full deployment freshness passed 28 rows and exact public bytes match its journal, both SVGs and both Lean modules. No hosted CI or external bootstrap claim.",
+      "evidence": [
+        {
+          "label": "Canonical build receipt",
+          "path": "META/wilson-l2-integration-2026-10-12/canonical-947-receipt.json"
+        },
+        {
+          "label": "Five-item exact public readback",
+          "path": "META/wilson-l2-integration-2026-10-12/s947-public-byte-readback.json"
+        },
+        {
+          "label": "Full deployment freshness",
+          "path": "META/wilson-l2-integration-2026-10-12/s947-deploy-full-freshness.json"
+        },
+        {
+          "label": "Actual deployment success",
+          "path": "META/wilson-l2-integration-2026-10-12/s947-loop-publication-result.log"
+        }
+      ],
+      "schema_version": 1,
+      "author": "Codex loop integrator",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "recorded_at": "2026-10-12T11:28:08.434404Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s947-codex-block-publication-followup.json",
+      "subject_key": "{\"id\":\"wilson-block-integration-2026-10-12\",\"kind\":\"investigation\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
+      "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "id": "s948-codex-kernel-private-validation-followup",
+      "kind": "followup",
+      "subject": {
+        "kind": "decision",
+        "id": "s948-wilson-block-kernel"
+      },
+      "status": "revised",
+      "summary": "The mathematical construction in this decision is already answered at fixed signed worker commit 8ce6eb6462b66543fe14f3b815257672a3f7c9c8, independently reviewed and validated in the combined private 9033-job build with 717 source hashes. Worker target builds ran in session 946; final submission and combined private validation ran in 947. The remaining acceptance step is canonical integration, compilation and publication with exact public readback. This followup preserves the original question while correcting its apparent mathematical uncertainty; no stationarity, reversibility, outside-retention or measurability claim is deferred as an unproved hypothesis.",
+      "evidence": [
+        {
+          "label": "Journal distinguishes the prepared kernel result and remaining publication stage",
+          "path": "JOURNAL/session-948.md"
+        }
+      ],
+      "author": "Codex loop integrator",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-continuity-2026-10-12",
+      "recorded_at": "2026-10-12T11:30:34.580828Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s948-codex-kernel-private-validation-followup.json",
+      "subject_key": "{\"id\":\"s948-wilson-block-kernel\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "s948-codex-wilson-next-decision"
+      ],
+      "conflict": false
     }
   ],
   "decisions": [
@@ -9942,9 +10120,45 @@
       "recorded_at": "2026-10-12T10:49:20.294622Z",
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/s947-codex-wilson-block-l2-decision.json",
-      "effective_status": "open",
+      "effective_status": "answered",
       "conflict": false,
-      "followup_ids": []
+      "followup_ids": [
+        "s948-codex-wilson-l2-answer"
+      ]
+    },
+    {
+      "id": "s948-codex-wilson-next-decision",
+      "kind": "decision",
+      "decision_id": "s948-wilson-block-kernel",
+      "text": "Can the actual randomized block update be bundled as a measurable Markov kernel whose integral is heatBath, whose output retains the outside links, and which is reversible and stationary under the actual Wilson probability?",
+      "status": "open",
+      "falsifier": "Unproved joint measurability, use of a zero-kernel fallback, confusion between the auxiliary fresh-configuration law and the actual output law, or failure of exact outside retention, observable integration, reversibility or the empty/full/zero-coupling controls.",
+      "evidence": [
+        {
+          "label": "Authored journal",
+          "path": "JOURNAL/session-948.md"
+        },
+        {
+          "label": "Combined full build receipt",
+          "path": "META/wilson-l2-integration-2026-10-12/validation.json"
+        },
+        {
+          "label": "Independent source and receipt review",
+          "path": "META/wilson-l2-integration-2026-10-12/final-review.md"
+        }
+      ],
+      "schema_version": 1,
+      "author": "Codex loop integrator",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "recorded_at": "2026-10-12T11:28:08.381465Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s948-codex-wilson-next-decision.json",
+      "effective_status": "revised",
+      "conflict": false,
+      "followup_ids": [
+        "s948-codex-kernel-private-validation-followup"
+      ]
     }
   ],
   "events": [
@@ -32222,6 +32436,561 @@
       "event_id": "3bbff0ef-0d5a-4b47-82a4-31a772652a40",
       "session_id": "948",
       "investigation_id": "wilson-block-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "build",
+      "target": "948",
+      "message": "session start: build clean (47369 lines, 0 sorry)",
+      "timestamp": "2026-10-12T11:29:55.136067+00:00",
+      "git_hash": "cdeda2f82",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "7a60d6c2-1ba8-4c62-926c-70fc04f8fb98",
+      "session_id": "948",
+      "investigation_id": "wilson-block-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "session_948",
+      "message": "session 948: briefing ingested; specific strategy events to follow as work begins",
+      "timestamp": "2026-10-12T11:30:05.909183+00:00",
+      "git_hash": "cdeda2f82",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "3107c9c3-a935-4af1-ac75-447c4aaf56f0",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_start",
+      "target": "session_948",
+      "message": "briefing ingested — session 948 active",
+      "timestamp": "2026-10-12T11:30:06.667756+00:00",
+      "git_hash": "cdeda2f82",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "03be5f4b-9f59-4477-a06a-da7fde7db559",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "figure",
+      "target": "session_948_briefing",
+      "message": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 122\" font-family=\"ui-monospace,Menlo,monospace\" role=\"img\" aria-label=\"NEXT GAP: horizontalLift_exists_unconditional. carrying a frame around a loop rotates it — that twist is the field\"><defs><linearGradient id=\"pn8b93fa\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#16203f\"/><stop offset=\"1\" stop-color=\"#0a0f1f\"/></linearGradient><linearGradient id=\"br8b93fa\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#8b93fa\"/><stop offset=\"1\" stop-color=\"#fabc8b\"/></linearGradient><radialGradient id=\"gl8b93fa\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#fabc8b\" stop-opacity=\"0.32\"/><stop offset=\"1\" stop-color=\"#fabc8b\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"900\" height=\"122\" rx=\"4\" fill=\"url(#pn8b93fa)\"/><ellipse cx=\"745\" cy=\"58\" rx=\"154\" ry=\"54\" fill=\"url(#gl8b93fa)\"/><rect width=\"900\" height=\"4\" rx=\"2\" fill=\"url(#br8b93fa)\"/><g opacity=\"0.95\"><circle cx=\"743\" cy=\"64\" r=\"32.2\" fill=\"#ffffff\" opacity=\"0.16\"/><circle cx=\"743\" cy=\"64\" r=\"36\" fill=\"none\" stroke=\"#8b93fa\" stroke-width=\"2\" opacity=\"0.7\"/><polyline points=\"749,25 754,29 749,32\" fill=\"none\" stroke=\"#8b93fa\" stroke-width=\"1.1\" opacity=\"0.7\"/><circle cx=\"779\" cy=\"64\" r=\"2.4\" fill=\"#8b93fa\" opacity=\"0.9\"/><line x1=\"779\" y1=\"64\" x2=\"805\" y2=\"64\" stroke=\"#8b93fa\" stroke-width=\"1.5\" opacity=\"0.85\"/><polyline points=\"801,67 805,64 801,61\" fill=\"none\" stroke=\"#8b93fa\" stroke-width=\"1.5\" opacity=\"0.85\"/><line x1=\"779\" y1=\"64\" x2=\"799\" y2=\"47\" stroke=\"#fabc8b\" stroke-width=\"1.7\" opacity=\"0.95\"/><polyline points=\"798,51 799,47 794,47\" fill=\"none\" stroke=\"#fabc8b\" stroke-width=\"1.7\" opacity=\"0.95\"/><path d=\"M805 64 A26 26 0 0 0 799 47\" fill=\"none\" stroke=\"#fabc8b\" stroke-width=\"1\" opacity=\"0.6\"/><text x=\"711\" y=\"69\" fill=\"#8b93fa\" font-size=\"8\" opacity=\"0.7\">C</text><text x=\"807\" y=\"54\" fill=\"#fabc8b\" font-size=\"9\" opacity=\"0.95\">θ</text></g><g><rect x=\"14\" y=\"9\" width=\"58\" height=\"17\" rx=\"8\" fill=\"#7f93c8\" opacity=\"0.16\"/><text x=\"21\" y=\"19\" fill=\"#7f93c8\" font-size=\"9\" font-weight=\"700\" letter-spacing=\"0.04em\">NEXT GAP</text></g><text x=\"80\" y=\"19\" fill=\"#5b6aa0\" font-size=\"8.5\">session 948 · build CLEAN · 99% proved</text><text x=\"14\" y=\"40\" fill=\"#e8edff\" font-size=\"14\" font-weight=\"600\">horizontalLift_exists_unconditional</text><text x=\"14\" y=\"79\" fill=\"#ffffff\" font-size=\"10\" font-style=\"italic\" opacity=\"0.95\">carrying a frame around a loop rotates it — that twist is the field</text><text x=\"14\" y=\"101\" font-size=\"9\" data-lean-file=\"PhysProof/Geometry/FiberBundle/Connection.lean\" data-lean-line=\"1599\" style=\"cursor:pointer\" text-decoration=\"underline\" fill=\"#8fb4ff\">Connection.lean:1599 ↗</text></svg>",
+      "timestamp": "2026-10-12T11:30:07.554630+00:00",
+      "git_hash": "cdeda2f82",
+      "branch": "main",
+      "channel": "figure",
+      "depth": 2,
+      "event_id": "2437a00b-9e4f-4f3b-b9b0-c665f3ae3118",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "wilson-block-l2",
+      "message": "Codex session 948 will integrate the reviewed actual Wilson L2 projection and exact variance decomposition. Preserve the area-law port-route decision, actual session 946 proof receipts, and the distinction between private validation, canonical compilation, replay and publication.",
+      "timestamp": "2026-10-12T11:30:08.675989+00:00",
+      "git_hash": "cdeda2f82",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "8712d728-1eac-4cf0-bc30-c7dbbe3acb5f",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "verification",
+      "target": "wilson-block-publication",
+      "message": "Session 947 shipped cdeda2f82705b468a4643987e0f7893b10dffffd. All 28 full freshness rows passed; public journal, both SVGs and both block Lean modules match the exact shipped bytes. The current background replay still checks that 715-source predecessor.",
+      "timestamp": "2026-10-12T11:30:09.568839+00:00",
+      "git_hash": "cdeda2f82",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "1ebd1e66-73f5-4223-a009-b1daf14d6afd",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "explain",
+      "target": "wilson-block-l2",
+      "message": "Holding the outside links fixed, average over possible replacements inside the block. The squared error left by that average is exactly the variance removed. A random equilibrium update is different: its distribution, and hence its sample variance, is preserved.",
+      "timestamp": "2026-10-12T11:30:10.378172+00:00",
+      "git_hash": "cdeda2f82",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 1,
+      "event_id": "8df1eddc-7de0-482b-976c-d12883a9d2f1",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "insight",
+      "target": "wilson-block-l2",
+      "message": "A proper block can leave a nonconstant observable entirely determined by the outside links. Its positive variance survives averaging, so a universal strict contraction factor would be false even for the actual full four-dimensional Wilson action.",
+      "timestamp": "2026-10-12T11:30:11.204105+00:00",
+      "git_hash": "cdeda2f82",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "61e9ba5a-5284-49f0-987c-59d5c8dc8e34",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "calibration",
+      "target": "glossary-coverage",
+      "message": "The recurring glossary warning is an accumulating backlog: hard inventory findings rose from 3 in session 940 to 18 in 947. Read-only review found missing covariance matching and no conditional-expectation or heat-bath term. Adding paths alone would hide a real reader gap.",
+      "timestamp": "2026-10-12T11:37:52.483119+00:00",
+      "git_hash": "cdeda2f82",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "2fcda696-5f26-4533-a824-e37b1e0291da",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "wilson-glossary",
+      "message": "Prepare a separate reviewed glossary patch against the exact 21-module Wilson candidate tree while proof publication proceeds. Compare stale cited-source revisions, preserve historical evidence, add precise reader terms and test generation and popups. No Lean statements or public-number decisions change.",
+      "timestamp": "2026-10-12T11:37:53.357836+00:00",
+      "git_hash": "cdeda2f82",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "9034e497-2d3a-4410-83b9-d0e116086a69",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 31s · 47412 lines · 5291 warn · 0 sorry",
+      "timestamp": "2026-10-12T11:38:33.416364+00:00",
+      "git_hash": "7d1f952c5",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "59cf0ddc-2f6a-46a4-b437-8c0bcab33604",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "verification",
+      "target": "wilson-block-l2",
+      "message": "The actual canonical wrapper passed exactly 9032 jobs, compiling the L2 module and root. All 716 source files and six build inputs match the reviewed manifest; all ilean artifacts are current. Six root linters report zero errors in 19679 declarations. Publication remains pending.",
+      "timestamp": "2026-10-12T11:40:26.084777+00:00",
+      "git_hash": "7d1f952c5",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "3c550fd6-1a1e-4334-a6be-af33931dcfd5",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "verification",
+      "target": "wilson-block-replay",
+      "message": "Fresh kernel replay accepted all 715 predecessor modules at 11:38:01 UTC. The L2 source landed only after that completed. This replay certifies the predecessor tree; the new L2 result has its separate actual canonical build and compiled axiom guards.",
+      "timestamp": "2026-10-12T11:40:26.921341+00:00",
+      "git_hash": "7d1f952c5",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "6add41ae-87da-4581-b4e3-446437d61397",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 560g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-12T11:44:02.539419+00:00",
+      "git_hash": "7d1f952c5",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "f7c427dc-aabf-47a6-9a9a-1ee5b14ec470",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_a",
+      "message": "end: scan complete — 9 open, 651 done honest (+0), 665 raw, 8 ready",
+      "timestamp": "2026-10-12T11:44:06.927565+00:00",
+      "git_hash": "7d1f952c5",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "671dd680-c9eb-4175-b181-698e57459493",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "stuck",
+      "target": "glossary_coverage_gap",
+      "message": "check-glossary-coverage flagged 19 coverage defect(s); inspect /tmp/physproof-end-GW3CpB/glossary-coverage-end.log and update the authoritative glossary entries or coverage mapping",
+      "timestamp": "2026-10-12T11:44:08.093404+00:00",
+      "git_hash": "7d1f952c5",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "fc504c30-7ee4-46c6-9744-226f3409b091",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_d",
+      "message": "end: pushed 2f49f8652 to Forgejo",
+      "timestamp": "2026-10-12T11:44:41.326496+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "158444c5-f9b2-4c56-ae1a-de4ea786f3d5",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_end",
+      "target": "948",
+      "message": "session complete. 9 open, 651 done",
+      "timestamp": "2026-10-12T11:44:41.371878+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "a1b58f60-b926-4b77-b439-edb37351da65",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "complete",
+      "message": "session 948 complete: +0 proofs, 651 done, 570s",
+      "timestamp": "2026-10-12T11:49:57.371765+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "460816b3-3350-4b79-bf78-71291fb9f35a",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "calibration",
+      "target": "loop_iter_11",
+      "message": "[auto] iteration 10 closed (6 manual cognitive events, floor 10): session 948: L2 projection and exact variance loss for actual Wilson block averaging",
+      "timestamp": "2026-10-12T11:58:31.868076+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 1,
+      "event_id": "c8404f7e-34ef-49f4-b228-22c0075ba18b",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "regime",
+      "message": "PROOF: all-pillars-shaped campaign: pillar=riemann has 1 blocker(s); see release-audit.py --what-blocks riemann",
+      "timestamp": "2026-10-12T11:58:34.059825+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "f71f5f0a-449d-430e-8366-ff7da1a58c66",
+      "session_id": "948",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_start",
+      "target": "session_949",
+      "message": "session 949 starting",
+      "timestamp": "2026-10-12T11:58:35.173704+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "aef1ad8e-9a2d-4824-b563-7fdb9835f00b",
+      "session_id": "949",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "axle:session/949",
+      "message": "AXLE advisory oracle ACTIVE — disprove pre-flight + sorry2lemma available (local build stays the gate)",
+      "timestamp": "2026-10-12T11:58:35.907708+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "1c460b9a-e576-4a72-a39c-7f58da74f9ef",
+      "session_id": "949",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "build",
+      "message": "session 949: build clean",
+      "timestamp": "2026-10-12T11:58:38.465439+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "c0def513-5c44-4f4d-bcd7-dd61ebd2484a",
+      "session_id": "949",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 560g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-12T11:59:58.474371+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "04223750-d290-4fb0-a5bc-f697d71ef868",
+      "session_id": "949",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "integrity",
+      "message": "session 949: all checks complete (0 failures)",
+      "timestamp": "2026-10-12T12:00:12.211502+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "1732f7d4-92fe-4b44-b9a3-2d6640dbd9e3",
+      "session_id": "949",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_949",
+      "message": "compose start",
+      "timestamp": "2026-10-12T12:00:12.439695+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "24687527-037b-4e0f-9d84-a0be096cc8d8",
+      "session_id": "949",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_949",
+      "message": "warming helpers in parallel (QW-12)",
+      "timestamp": "2026-10-12T12:00:12.441006+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "438a500e-019c-4bbb-91e9-9caa67729596",
+      "session_id": "949",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_949",
+      "message": "tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)",
+      "timestamp": "2026-10-12T12:00:14.848342+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "4f2b8913-49a2-460c-9181-7e8a6200df4f",
+      "session_id": "949",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_949",
+      "message": "tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)",
+      "timestamp": "2026-10-12T12:01:53.889664+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "f683e5e4-c788-4afc-830e-425d1c3c4cba",
+      "session_id": "949",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_949",
+      "message": "tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)",
+      "timestamp": "2026-10-12T12:01:54.019662+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "c0d7b5a5-2ef2-4b4c-aec1-5e169d2992ca",
+      "session_id": "949",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_949",
+      "message": "tier: REFERENCE (koans · docs · intelligence · history · git · index)",
+      "timestamp": "2026-10-12T12:01:54.204340+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "3bb1b942-cc37-4d06-bd32-f0dee4fe701c",
+      "session_id": "949",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_949",
+      "message": "tier: SELF-AUDIT (blind spots · instructions)",
+      "timestamp": "2026-10-12T12:01:59.900053+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "cc62d3fb-41cc-4b8d-a2e2-86acce146034",
+      "session_id": "949",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_949",
+      "message": "SELF-AUDIT tier → .session-briefing.self-audit.md (1KB, lazy)",
+      "timestamp": "2026-10-12T12:01:59.900112+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "3031b958-c4ef-4c53-af21-61ca16968ba0",
+      "session_id": "949",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_949",
+      "message": "REFERENCE tier → .session-briefing.reference.md (100KB, lazy)",
+      "timestamp": "2026-10-12T12:01:59.900173+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "ec736421-21d7-4e9a-ba17-2d15b50a645f",
+      "session_id": "949",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_949",
+      "message": "compose complete · 163KB · 47 sections",
+      "timestamp": "2026-10-12T12:01:59.902802+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "2d07604f-b777-4369-98c7-98b22e2b1902",
+      "session_id": "949",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "briefing",
+      "message": "session 949: briefing written (163KB)",
+      "timestamp": "2026-10-12T12:01:59.925612+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "7531644e-82d7-4824-a4e8-adff1d7d3607",
+      "session_id": "949",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
       "agent": "Codex loop integrator",
       "attribution": "explicit"
     }
