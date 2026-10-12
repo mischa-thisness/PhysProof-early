@@ -1,0 +1,57 @@
+{
+  "id": "s951-codex-glossary-publication-followup",
+  "kind": "followup",
+  "subject": {
+    "kind": "decision",
+    "id": "s951-glossary-publication"
+  },
+  "status": "verified",
+  "summary": "The preceding glossary session 951 shipped commit 71f73b530561680e04f5aa019e540bbde030c904. Its canonical wrapper completed 9,034 jobs on 718 unchanged Lean files and six inputs; that cached build is not described as a fresh compilation. All 28 deployment freshness rows passed. The journal and both SVGs match shipped Git bytes exactly, and the glossary JavaScript response matches the captured compiled Worker bytes. The glossary HTML passes the explicitly recorded transport comparison: only the approved complete Cloudflare JavaScript-detection insertion is removed, and every remaining byte matches the compiled Worker. Raw HTML equality is reported separately and is not claimed. The raw, expected, inserted and normalized bytes and response headers are preserved. This byte comparison does not audit the external challenge script. Separate browser evidence verifies the public glossary and runtime under a distinct, narrowly specified policy for the exact identified Cloudflare insertions; it also reports raw HTML mismatches explicitly. The successful broad route check is reused byte-for-byte from the otherwise failed previous attempt; only the new-term check ran again. The broad route suite retains its browser and KV fixtures; the new-term checks use a browser-only prose trigger fixture and test hover, keyboard and touch interactions. Earlier fixture, browser transport and blocked-request assertion failures remain preserved, alongside the original raw HTML mismatch; their failed verdicts have not been rewritten. The first blocked-request failure did not record request paths. A subsequent one-load diagnostic identified the Cloudflare request used to define the later classification policy. Every non-read request remains aborted in the final browser checks.",
+  "evidence": [
+    {
+      "label": "Predecessor v2 public readback",
+      "path": "META/wilson-sign-integration-2026-10-12/s951-public-byte-readback-v2.json"
+    },
+    {
+      "label": "Predecessor full28 freshness",
+      "path": "META/wilson-sign-integration-2026-10-12/s951-deploy-full-freshness.json"
+    },
+    {
+      "label": "Predecessor canonical build receipt, losslessly compressed",
+      "path": "META/wilson-sign-integration-2026-10-12/canonical-951-receipt.json.gz"
+    },
+    {
+      "label": "Transport verifier",
+      "path": "META/wilson-sign-integration-2026-10-12/verify-glossary-html-transport-951.py"
+    },
+    {
+      "label": "Final scoped browser checks",
+      "path": "META/wilson-sign-integration-2026-10-12/public-glossary-951-checks-v6/summary.json"
+    },
+    {
+      "label": "Preserved initial raw mismatch",
+      "path": "META/wilson-sign-integration-2026-10-12/glossary951-readback-investigation/capture.json"
+    },
+    {
+      "label": "Preserved failed browser attempt",
+      "path": "META/wilson-sign-integration-2026-10-12/public-glossary-951-checks-v2/summary.json"
+    },
+    {
+      "label": "Preserved failed browser attempt",
+      "path": "META/wilson-sign-integration-2026-10-12/public-glossary-951-checks-v3/summary.json"
+    },
+    {
+      "label": "Preserved failed browser attempt",
+      "path": "META/wilson-sign-integration-2026-10-12/public-glossary-951-checks-v4/summary.json"
+    },
+    {
+      "label": "Preserved failed browser attempt",
+      "path": "META/wilson-sign-integration-2026-10-12/public-glossary-951-checks-v5/summary.json"
+    }
+  ],
+  "schema_version": 1,
+  "author": "Codex loop integrator",
+  "session_id": "952",
+  "investigation_id": "wilson-sign-integration-2026-10-12",
+  "recorded_at": "2026-10-12T14:45:55.969352+00:00"
+}

@@ -1,0 +1,117 @@
+{
+  "recorded_at": "2026-10-12T14:25:34.355657+00:00",
+  "verdict": "FAIL",
+  "publication_session": 951,
+  "public_source_commit": "71f73b530561680e04f5aa019e540bbde030c904",
+  "byte_readback_sha256": "b81c37c1d0780f6d21c0aee108b4e4045f146af7ae0d229ff1ce0c98cdd53558",
+  "compiled_bundle": {
+    "path": "dashboard/dist/index.js",
+    "sha256": "c731e523cc5eb72357471a13391fcb9502968fccf35dcdf176ad69cc56baba10",
+    "bytes": 15554632,
+    "scope": "Local compiled bundle captured after deployment acknowledgement; not a Git source blob."
+  },
+  "checks": [
+    {
+      "started_at": "2026-10-12T14:20:27.954333+00:00",
+      "command": [
+        "node",
+        "/home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/glossary-tooltips-pages-public-951-v3.mjs",
+        "--url",
+        "https://physproof.thisness.us"
+      ],
+      "cwd": "/home/mischa/projects/PhysProof",
+      "publication_session": 951,
+      "actual_session_observed": "952",
+      "source_commit_observed": "71f73b530561680e04f5aa019e540bbde030c904",
+      "public_source_commit": "71f73b530561680e04f5aa019e540bbde030c904",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex public glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "glossary-public-readback-951",
+        "PHYSPROOF_SESSION_ID": null,
+        "SESSION_ID": null,
+        "LAKE_NO_EMIT": "1",
+        "GLOSSARY_SCREENSHOT_DIR": "/home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/public-glossary-951-checks-v3/existing-suite-screenshots"
+      },
+      "repository_suite_sha256": "cd6f2b437755ae9b5c73660ae281f3d6012b93b52d9d7272e9423735a2f302f8",
+      "private_suite_changes": "Atlas bin/detail fixtures restricted to atlasManifest.hash; imports/root resolved to exact canonical files; every existing assertion preserved",
+      "test_source_sha256": "ae954544582fc689177be752f480e87181ac7280738efdadc22f417549e1f240",
+      "scope": "Actual public HTTP route/loader checks; browser API state/journal/heartbeat, exact-hash Atlas fixtures, and local bundled Worker story/paper KV fixtures remain scoped fixtures; unmatched actual same-origin Atlas preloads continue to the live server, with third-party assets blocked. No general live-data or CDN claim.",
+      "finished_at": "2026-10-12T14:20:40.459163+00:00",
+      "exit_code": 0,
+      "log_sha256": "883170c6b039eea4008aa387a57f652dc3f4d83ce78b26a7a7b5d5c1726c808e",
+      "reused": true,
+      "reuse_provenance": {
+        "previous_summary_path": "/home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/public-glossary-951-checks-v3/summary.json",
+        "previous_summary_sha256": "0f0b7d44b63859d3ffb3a000200463119f2aa8a37b834ce249e79c99e1d68c3f",
+        "previous_overall_verdict": "FAIL",
+        "reused_check": "existing-suite",
+        "reused_check_exit_code": 0,
+        "reused_receipt_sha256": "1ebfd9436176b576922b7db6fa420a0a957615442f287d758ef55d241b17c840",
+        "all_previous_artifact_hashes_verified": true,
+        "previous_failed_new_terms_retained": true,
+        "scope": "Reuse only the already successful broad suite; no repeat of48 live routes/interactions. Prior new-term failure remains unchanged."
+      }
+    },
+    {
+      "started_at": "2026-10-12T14:25:32.474891+00:00",
+      "command": [
+        "node",
+        "/home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/browser-new-terms-public-951-v4.mjs",
+        "--output-dir",
+        "/home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/public-glossary-951-checks-v4/new-terms"
+      ],
+      "cwd": "/home/mischa/projects/PhysProof",
+      "publication_session": 951,
+      "actual_session_observed": "952",
+      "source_commit_observed": "71f73b530561680e04f5aa019e540bbde030c904",
+      "public_source_commit": "71f73b530561680e04f5aa019e540bbde030c904",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex public glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "glossary-public-readback-951",
+        "PHYSPROOF_SESSION_ID": null,
+        "SESSION_ID": null,
+        "LAKE_NO_EMIT": "1",
+        "GLOSSARY_SCREENSHOT_DIR": "/home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/public-glossary-951-checks-v4/existing-suite-screenshots"
+      },
+      "repository_suite_sha256": "cd6f2b437755ae9b5c73660ae281f3d6012b93b52d9d7272e9423735a2f302f8",
+      "private_suite_changes": "Atlas bin/detail fixtures restricted to atlasManifest.hash; imports/root resolved to exact canonical files; every existing assertion preserved",
+      "test_source_sha256": "1090d3b6c24a11f199f892e85ae59f0c1c369111acb1f7b4eea5682572ddb5ff",
+      "scope": "Actual public glossary HTML with raw equality or exact browser-only JSD plus optional literal beacon (0..2-second Date lag), and raw-exact runtime; browser-only prose triggers for conditional expectation, heat-bath and covariances; no same-origin response or KV fixtures.",
+      "finished_at": "2026-10-12T14:25:34.344741+00:00",
+      "exit_code": 1,
+      "log_sha256": "7a861b06e82a6caca3fe58140af6f1c358ce36d816097bc242c5da9703189617"
+    }
+  ],
+  "reused_broad_suite": {
+    "previous_summary_path": "/home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/public-glossary-951-checks-v3/summary.json",
+    "previous_summary_sha256": "0f0b7d44b63859d3ffb3a000200463119f2aa8a37b834ce249e79c99e1d68c3f",
+    "previous_overall_verdict": "FAIL",
+    "reused_check": "existing-suite",
+    "reused_check_exit_code": 0,
+    "reused_receipt_sha256": "1ebfd9436176b576922b7db6fa420a0a957615442f287d758ef55d241b17c840",
+    "all_previous_artifact_hashes_verified": true,
+    "previous_failed_new_terms_retained": true,
+    "scope": "Reuse only the already successful broad suite; no repeat of48 live routes/interactions. Prior new-term failure remains unchanged."
+  },
+  "new_executions": [
+    "new-terms"
+  ],
+  "curl_transport_verifier_sha256": "2a38000c89dc09aae06e9122ced2af3a058192d70a6b533216cf06198a2900f6",
+  "browser_transport_verifier_sha256": "336c0fdeaf98e9922cb545581440920461c184f7adab34e7d319f13927f14503",
+  "artifacts": {
+    "reuse-provenance.json": "831af290d473c44bca4b8dc926f25c2681dccc2fba74d5c83a88e575c5b2b619",
+    "new-terms.log": "7a861b06e82a6caca3fe58140af6f1c358ce36d816097bc242c5da9703189617",
+    "new-terms.json": "ac3f7b12e9e000da0774e22b8a8236c114062fcd947caec887be10b2326320d3",
+    "reused-existing-suite/existing-suite.log": "883170c6b039eea4008aa387a57f652dc3f4d83ce78b26a7a7b5d5c1726c808e",
+    "reused-existing-suite/existing-suite.json": "1ebfd9436176b576922b7db6fa420a0a957615442f287d758ef55d241b17c840",
+    "new-terms/load-0.public.html": "5dea7abb69b2460f69b5cab5151c2ee56e845f9add2d35d3190d677704762bec",
+    "new-terms/load-0.headers.json": "ad207a26f6f2f07f908eb24a11e97379f71324ca5b546a4e37afe9af43690f73",
+    "new-terms/interaction-receipt.json": "01afeba900015840ebaf5347f1c1a9b67248f79255dd3210a8c3e977d34ea490",
+    "reused-existing-suite/existing-suite-screenshots/paper-desktop.png": "2645931fb119e9e7101873a0631feec3d860c039b330cb5bfe5352fc84277172",
+    "reused-existing-suite/existing-suite-screenshots/compassionate-plain-language-desktop.png": "5ce0224f8139ed8832baad869f2cd9dd4af6855ad550a064a393537835860bc8",
+    "reused-existing-suite/existing-suite-screenshots/materials-prose-desktop.png": "2ae9e9234d7e617d412b43b241b1a0e645429583d1a729487ba5419e80cfe0ca",
+    "reused-existing-suite/existing-suite-screenshots/paper-mobile.png": "1282da79da35cdc0641f832a6de8c13a2dbd4c1bc5c8daa26a2954a375c8abe8"
+  },
+  "source_evidence_unchanged": true,
+  "scope": "Read-only post-publication review: broad suite reused byte-for-byte from its successful v3 check; only new-terms executes now. Browser HTML permits only exact observed JSD plus optional literal Cloudflare beacon, with raw mismatch reported; completed curl readback policy is unchanged. External Cloudflare scripts are not audited. Disclosed scoped fixtures; no publication, Lean replay or external-source review."
+}

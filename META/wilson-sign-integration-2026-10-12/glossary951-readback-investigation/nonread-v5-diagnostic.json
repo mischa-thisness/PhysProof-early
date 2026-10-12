@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-10-12T14:40:40.424Z",
+  "finished_at": "2026-10-12T14:40:49.593Z",
+  "verdict": "DIAGNOSTIC_COMPLETE",
+  "failure_name": null,
+  "diagnostic_source_sha256": "dd746aa9c4057e47436542d809ae4a86c847d3ea266c8bb197266d6a35d8e9bc",
+  "prior_v5_interaction_receipt_sha256": "1e45375003eff7fb71bc21bc0460e7f09d0d503bf6da22d146715ffb55711056",
+  "page_loads": 1,
+  "route": "/glossary",
+  "http_status": 200,
+  "attempted_non_read_requests": [
+    {
+      "method": "POST",
+      "path": "/cdn-cgi/challenge-platform/h/g/jsd/oneshot/4df4a60fa397/0.7750864116661879:1791813930:NDf8iN8i6Rkjz7N5QVYsY5fdGechOfkvuODFcywyPMI/a496dc6f6bd943ae",
+      "resourceType": "xhr",
+      "initiator_urls": [
+        "https://physproof.thisness.us/cdn-cgi/challenge-platform/scripts/jsd/main.js"
+      ]
+    }
+  ],
+  "page_error_names": [],
+  "interception_errors": [],
+  "scope": "One actual public page load. Every non-GET/HEAD request is aborted before reporting. Only method, pathname, resource type and sanitized initiator URLs are recorded per request; no request headers, bodies, query values or fragments are retained. External assets follow the v5 blocking policy. No interactions, publication or product changes. This is a diagnostic, not a browser acceptance PASS."
+}

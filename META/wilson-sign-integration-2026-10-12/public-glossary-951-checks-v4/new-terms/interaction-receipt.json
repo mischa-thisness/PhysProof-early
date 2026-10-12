@@ -1,0 +1,38 @@
+{
+  "started_at": "2026-10-12T14:25:32.704Z",
+  "finished_at": "2026-10-12T14:25:34.305Z",
+  "verdict": "FAIL",
+  "failure": "AssertionError [ERR_ASSERTION]: Traceback (most recent call last):\n  File \"/home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/verify-glossary-browser-transport-951-v2.py\", line 72, in <module>\n    result, normalized, insertion = verify(expected, public, request['headers'])\n                                    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/verify-glossary-browser-transport-951-v2.py\", line 39, in verify\n    require(match is not None, 'Unrecognized final HTML insertion')\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/verify-glossary-browser-transport-951-v2.py\", line 17, in require\n    if not ok: raise ValueError(message)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Unrecognized final HTML insertion\n\n\n1 !== 0\n\n    at verifyHTML (file:///home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/browser-new-terms-public-951-v4.mjs:38:10)\n    at load (file:///home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/browser-new-terms-public-951-v4.mjs:85:24)\n    at async file:///home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/browser-new-terms-public-951-v4.mjs:118:52",
+  "publication_session": 951,
+  "public_source_commit": "71f73b530561680e04f5aa019e540bbde030c904",
+  "prior_byte_readback_sha256": "b81c37c1d0780f6d21c0aee108b4e4045f146af7ae0d229ff1ce0c98cdd53558",
+  "curl_transport_verifier_sha256": "2a38000c89dc09aae06e9122ced2af3a058192d70a6b533216cf06198a2900f6",
+  "browser_transport_verifier_sha256": "336c0fdeaf98e9922cb545581440920461c184f7adab34e7d319f13927f14503",
+  "actual_http_sources": [],
+  "interactions": [],
+  "screenshots": {},
+  "page_errors": [],
+  "blocked_requests": [
+    {
+      "kind": "external-asset",
+      "type": "stylesheet",
+      "origin": "https://cdn.jsdelivr.net"
+    },
+    {
+      "kind": "external-asset",
+      "type": "script",
+      "origin": "https://cdn.jsdelivr.net"
+    },
+    {
+      "kind": "external-asset",
+      "type": "script",
+      "origin": "https://cdn.jsdelivr.net"
+    },
+    {
+      "kind": "external-asset",
+      "type": "script",
+      "origin": "https://static.cloudflareinsights.com"
+    }
+  ],
+  "scope": "Actual public glossary HTML and runtime; browser-only trigger sentence with plural covariances. No product response fixtures or KV substitutions. HTML raw mismatch is permitted only for the complete pinned Cloudflare JSD plus optional exact observed beacon, with request-ray binding and 0..2-second Date lag; all underlying Worker bytes must match. Its external challenge script is not audited. External assets blocked; no external CDN availability claim. Public files/server state unmodified."
+}

@@ -1,0 +1,226 @@
+{
+  "checked_at": "2026-10-12T14:28:58.270615+00:00",
+  "scope": "Pure saved-fixture/AST/Node syntax checks only. No new browser execution; v3/v4 failures remain unchanged. Curl verifier/receipt unchanged.",
+  "files": {
+    "verify-glossary-browser-transport-951-v3.py": "977c39ecae713c7a46d1a828ba755708dd9c7946ee54474553a96a85a69d3fb8",
+    "browser-new-terms-public-951-v5.mjs": "88dbec92abb1d827408a42deb40a39f6ae63ad1a9a645d65d4ddd0544739b9da",
+    "check-public-glossary-951-v5.py": "9e91b334a45a79fc1cdb7a46b93fa93199ffd93a13f2324216a2c0c39545cac2"
+  },
+  "beacon_literal_sha256": "5ef06a05ece583123cfed632f1c0a2cfec9290db980de71cce5880000211ff03",
+  "curl_verifier_sha256": "2a38000c89dc09aae06e9122ced2af3a058192d70a6b533216cf06198a2900f6",
+  "completed_curl_readback_sha256": "b81c37c1d0780f6d21c0aee108b4e4045f146af7ae0d229ff1ce0c98cdd53558",
+  "passed": 30,
+  "failed": 0,
+  "tests": [
+    {
+      "case": "raw",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "failure_reason": null
+    },
+    {
+      "case": "observed JSD then beacon",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "failure_reason": null
+    },
+    {
+      "case": "observed beacon then JSD",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "failure_reason": null
+    },
+    {
+      "case": "JSD only",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "failure_reason": null
+    },
+    {
+      "case": "beacon only",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "failure_reason": null
+    },
+    {
+      "case": "beacon only without Date",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "failure_reason": null
+    },
+    {
+      "case": "lag0",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "failure_reason": null
+    },
+    {
+      "case": "lag2",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "failure_reason": null
+    },
+    {
+      "case": "stale3",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Insertion timestamp must lag HTTP Date by only0..2 seconds"
+    },
+    {
+      "case": "future",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Insertion timestamp must lag HTTP Date by only0..2 seconds"
+    },
+    {
+      "case": "duplicate JSD",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Unrecognized or duplicated JSD insertion"
+    },
+    {
+      "case": "duplicate beacon",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Duplicate beacon insertion"
+    },
+    {
+      "case": "JSD beacon JSD",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Beacon must be one complete first or last insertion"
+    },
+    {
+      "case": "beacon JSD beacon",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Duplicate beacon insertion"
+    },
+    {
+      "case": "unknown extra script",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Beacon must be one complete first or last insertion"
+    },
+    {
+      "case": "outside body changed",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Non-insertion HTML bytes differ"
+    },
+    {
+      "case": "final close changed",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Non-insertion HTML bytes differ"
+    },
+    {
+      "case": "insertion moved",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Non-insertion HTML bytes differ"
+    },
+    {
+      "case": "beacon URL changed",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Unrecognized or duplicated JSD insertion"
+    },
+    {
+      "case": "beacon token changed",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Unrecognized or duplicated JSD insertion"
+    },
+    {
+      "case": "beacon integrity changed",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Unrecognized or duplicated JSD insertion"
+    },
+    {
+      "case": "beacon newline omitted",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Unrecognized or duplicated JSD insertion"
+    },
+    {
+      "case": "inter-script whitespace",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Unrecognized or duplicated JSD insertion"
+    },
+    {
+      "case": "JSD function changed",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Unrecognized or duplicated JSD insertion"
+    },
+    {
+      "case": "JSD path changed",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Unrecognized or duplicated JSD insertion"
+    },
+    {
+      "case": "wrong ray",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Insertion ray differs from response cf-ray"
+    },
+    {
+      "case": "beacon missing Cloudflare",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Cloudflare server header required"
+    },
+    {
+      "case": "beacon missing ray",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Cloudflare cf-ray header required"
+    },
+    {
+      "case": "JSD missing Date",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Invalid date value or format \"\""
+    },
+    {
+      "case": "noncanonical timestamp",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Non-canonical insertion timestamp"
+    }
+  ]
+}

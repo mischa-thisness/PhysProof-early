@@ -1,0 +1,44 @@
+{
+  "author": "Codex loop integrator",
+  "investigation_id": "wilson-sign-integration-2026-10-12",
+  "session_id": 952,
+  "started_at": "2026-10-12T14:07:45.565627+00:00",
+  "completed_at": "2026-10-12T14:08:28.235762+00:00",
+  "assignment_chronology": "Combined private build under actually assigned 952. Worker target attempts, review, fixed source push and registry submission occurred in 951. Integration preparation began actual951; root import and this build actual952.",
+  "integration_parent": "bb1167daa860990402218a9ae6890ef711cd80aa",
+  "reviewed_predecessor": "71f73b530561680e04f5aa019e540bbde030c904",
+  "worker_tips": {
+    "full_plaquette_sign": "a3da6101e1fc0318048f99a41f508526977b4a2c"
+  },
+  "source_files": 719,
+  "manifest_sha256": "604011e1e5e63b50f853a89fa8fc14cdf1825219e2d05be40a1109f30f43d43c",
+  "input_hashes": {
+    "PhysProof.lean": "b5d42b0d869b9748396166aad09e1cbdd0034b2d4e79f98eb5c879c8bc37af80",
+    "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean": "8e7e40e4a220625c02d15ee0128f1c382028adbd1d4097e78e8ddf1771eed5e8",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+  },
+  "command": "env -u SESSION_ID PHYSPROOF_AGENT=\"Codex loop integrator\" PHYSPROOF_INVESTIGATION_ID=wilson-sign-integration-2026-10-12 PHYSPROOF_COORDINATION_ROLE=integrator PHYSPROOF_SESSION_ID=952 LAKE_NO_EMIT=1 PARALLEL_WORKERS=1 bash scripts/lake-build.sh",
+  "exit_code": 0,
+  "jobs": 9035,
+  "root_lint": [
+    "19733",
+    "6"
+  ],
+  "log_sha256": "4fc981e0d21d58cbc48d876e323182ba012cced0ace4b7d071221c6defff7af8",
+  "gzip_sha256": "1fbfb2e9b09654865c81330730158130eee720bf3d5577e4b6ce8ff2cc46dfc7",
+  "guards": {
+    "pure_kernel": 13,
+    "no_sorry": 5,
+    "printed_standard_only_closures": 3
+  },
+  "scope": "Full local private integration using a stable reviewed canonical 71f73b5 reflink cache, with no artifact copy back to canonical. Canonical build, source push, public readback and a fresh whole-project replay are separate stages.",
+  "boundary": "Actual full-action SU(2) four-dimensional side-four aggregate, all real beta: strict monotonicity, Haar zero anchor, exact signs and existential same-sign plaquette. No sign for every plaquette, rectangle positivity, M1 closure, volume-uniform or continuum/gap claim.",
+  "actual_built_status_lines": [
+    "\u2139 [9033/9035] Built PhysProof.Physics.QFT.Constructive.WilsonFullPlaquetteSign (6.1s)",
+    "\u26a0 [9034/9035] Built PhysProof (32s)"
+  ],
+  "replayed_status_count": 717
+}
