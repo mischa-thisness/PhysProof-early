@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T07:07:36.809227+00:00",
+  "generated": "2026-10-12T07:37:58.455517+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -1207,6 +1207,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [(anchor_activationWeight_extremes \u03b2).1]   exact mul_pos (Real.exp_pos _) (sub_pos.mpr (Real.one_lt_exp_iff.mpr (by linarith)))"
+    },
+    {
+      "name": "anchor_unionWeight_pos",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonActivatedTwoCopy.lean",
+      "line": 701,
+      "unused": [
+        "h\u03b2"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [(anchor_unionWeight_values \u03b2).1]   exact mul_pos (Real.exp_pos _) (sub_pos.mpr (Real.one_lt_exp_iff.mpr (by linarith)))"
     },
     {
       "name": "approx_of_continuous",
@@ -3609,6 +3621,18 @@
       "proof_preview": "by   rw [uniformPLApprox_zero_eq]         have hMne : M \u2260 0 := ne_of_gt hM   have h_simp : M ^ 2 * (|x| / M) = M * |x| := by     field_simp   rw [h_simp]       "
     },
     {
+      "name": "unionActivity_le_bound",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonActivatedTwoCopy.lean",
+      "line": 87,
+      "unused": [
+        "h\u03b2"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [unionActivity_eq_average]   have hpos : 0 < 1 + activity (2 * \u03b2) ((plaqAction p W.1 + plaqAction p W.2) / 2) := by     unfold activity     linarith [Re"
+    },
+    {
       "name": "unitaryStep",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
       "line": 7347,
@@ -3682,10 +3706,10 @@
     }
   ],
   "stats": {
-    "total_findings": 298,
+    "total_findings": 300,
     "findings_with_3plus": 17,
     "high_confidence": 14,
-    "low_confidence": 284,
+    "low_confidence": 286,
     "high_confidence_3plus": 3
   }
 }

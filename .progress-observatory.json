@@ -1,25 +1,35 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-12T06:48:31.994887+00:00",
-  "source_revision": "c8408cf8d5837abea73c27303929c1e22f23a3e1",
+  "generated_at": "2026-10-12T07:24:48.821551+00:00",
+  "source_revision": "6186f23341000b9cb1c5c7be2df3a2eb46bbca3f",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "s939-codex-m2-u3-outcome",
-        "session_id": "939",
-        "title": "A finite activation label preserves the Wilson measure",
-        "outcome": "Constructed the actual finite SU(N) link/activation law and proved its exact Wilson-Gibbs marginal and probability normalization for nonnegative coupling. The fixed worker submission passes targeted and full local integration builds with only standard axioms in the guarded closure.",
+        "id": "s940-codex-m2-comparison-outcome",
+        "session_id": "940",
+        "title": "Distinct activation sets and actual plaquette paths",
+        "outcome": "Proved conditional prescribed-activation bounds for the actual Wilson joint law and weighted simple-path tails for the actual periodic plaquette graph. Full local integration build and fresh guard coverage check passed.",
         "author": "Codex loop integrator",
-        "recorded_at": "2026-10-12T06:22:16.869120Z",
-        "record_path": "JOURNAL/continuity/s939-codex-m2-u3-outcome.json",
-        "investigation_id": "m2-u3-joint-measure-s939",
+        "recorded_at": "2026-10-12T07:02:05.154081Z",
+        "record_path": "JOURNAL/continuity/s940-codex-m2-comparison-outcome.json",
+        "investigation_id": "m2-comparison-s940",
         "evidence_valid": true,
         "conflict": false
       }
     ],
-    "followups": [],
-    "latest_session": "939",
+    "followups": [
+      {
+        "id": "s939-codex-m2-u3-publication-followup",
+        "author": "Codex loop integrator",
+        "recorded_at": "2026-10-12T06:47:53.990915Z",
+        "summary": "Session 939 source and lifecycle landed at c8408cf8d5837abea73c27303929c1e22f23a3e1. The loop publication command completed successfully and its full live/shipped/fresh header check passed with no stale, fidelity, regression or inconclusive rows. Exact public bytes matched the new Lean module, session journal and desktop/mobile SVGs; heartbeat 730 matched the local structured entry. This establishes publication/readback, not external bootstrap or hosted CI.",
+        "status": "verified",
+        "evidence_valid": true,
+        "conflict": false
+      }
+    ],
+    "latest_session": "940",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1417,7 +1427,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "c8408cf8d5837abea73c27303929c1e22f23a3e1",
+      "to_revision": "6186f23341000b9cb1c5c7be2df3a2eb46bbca3f",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1429,7 +1439,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "c8408cf8d5837abea73c27303929c1e22f23a3e1",
+          "to_revision": "6186f23341000b9cb1c5c7be2df3a2eb46bbca3f",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1587,19 +1597,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "c8408cf8d5837abea73c27303929c1e22f23a3e1",
+      "revision": "6186f23341000b9cb1c5c7be2df3a2eb46bbca3f",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "6044e1dd3f5a27a4817ad9d1cc50c2957368ef6af468bd025d468eea8acb75b6"
+      "fingerprint": "2a80e2588f7155a722edd06fa4524f3bec2c01f0070b0b70b8003b9748fa8a55"
     },
     "replay": {
       "status": "stale",
       "revision": null,
-      "recorded_at": "2026-10-12T06:12:25Z",
-      "detail": "Environment replay: CLEAN (697 modules verified); replay verified artifacts since rebuilt (receipt fingerprint 629e81d186d1, current c3c704fea06e).",
-      "fingerprint": "629e81d186d1178bc70987add1b283e720d5e6586f0942a27fe5e1412b23e1c8",
-      "current_fingerprint": "c3c704fea06efccd102033a5abb9feea4533c911fad0c6102d12acaa1a0b5b53"
+      "recorded_at": "2026-10-12T06:56:32Z",
+      "detail": "Environment replay: CLEAN (698 modules verified); replay verified artifacts since rebuilt (receipt fingerprint c3c704fea06e, current 7d93ea5a727b).",
+      "fingerprint": "c3c704fea06efccd102033a5abb9feea4533c911fad0c6102d12acaa1a0b5b53",
+      "current_fingerprint": "7d93ea5a727be7893fc52f0e5467645a172af01df0ca29740466584e944e9c13"
     },
     "publication": {
       "status": "stale",
@@ -1625,20 +1635,20 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 698,
+      "modules_measured": 700,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 8067
+      "excluded_unresolved_consumers": 8095
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
-    "review_lag_commits": 88,
+    "review_lag_commits": 95,
     "fingerprints": {
-      "lean_sources": "6044e1dd3f5a27a4817ad9d1cc50c2957368ef6af468bd025d468eea8acb75b6",
-      "census": "04b2dc91226c31aa9529c9cfe35b74c058dc5e0fb93a497f763167fbe7a6a47a",
+      "lean_sources": "2a80e2588f7155a722edd06fa4524f3bec2c01f0070b0b70b8003b9748fa8a55",
+      "census": "e462dd4144ce25a7f70537ad2a918ced5be3cb9bbb8abf184a4093c2f6c94818",
       "annotations": "0e3feb9accb86c0c066dd18745771ca515d7eecf5ef9c7fec7f77f9587d3e018"
     }
   }
