@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 840" role="img" aria-labelledby="title desc">
+<!-- LAYOUT viewport=mobile canvas=460x840
+ (24,30,271.7,19,"Two copies, one union mark")
+ (24,55,379.0,13,"The exact density adds three ways to activate a tile.")
+ (24,96,93.0,13,"A: first copy")
+ (24,192,100.1,13,"B: second copy")
+ (24,288,93.0,13,"C = A union B")
+ (137.0,147.0,8.8,16,"p")
+ (217.0,147.0,8.8,16,"r")
+ (297.0,147.0,8.8,16,"s")
+ (137.0,243.0,8.8,16,"p")
+ (217.0,243.0,8.8,16,"r")
+ (297.0,243.0,8.8,16,"s")
+ (137.0,339.0,8.8,16,"p")
+ (217.0,339.0,8.8,16,"r")
+ (297.0,339.0,8.8,16,"s")
+ (24,428,281.6,16,"For each active union plaquette:")
+ (24,460,282.2,19,"g = f(U) + f(V) + f(U) f(V)")
+ (24,491,271.7,13,"First copy only, second only, or both.")
+ (24,523,314.6,13,"An overlap is still one member of the union.")
+ (24,573,308.0,16,"Prescribing R costs at most q2^|R|.")
+ (24,602,246.4,14,"q2 = 1 - exp(-4 beta), beta >= 0")
+ (24,632,314.6,13,"Retains measurable events in both configurations.")
+ (24,660,314.6,13,"No independence of integrated marks assumed.")
+ (24,721,308.0,14,"Actual cluster/path equivalence: proved.")
+ (24,750,300.3,14,"The covariance comparison remains open.")
+ (24,790,290.4,12,"Session 941 / actual product and pushforward")
+ (24,817,204.6,12,"WilsonActivatedTwoCopy.lean:573")
+-->
+<title id="title">The union law counts overlap once</title>
+<desc id="desc">Two actual activation marks collapse to a union mark. Each union plaquette has three possible nonempty assignments across the copies, giving the exact symmetric density factor. A prescribed-set bound and cluster/path equivalence are proved; covariance comparison remains open.</desc>
+<rect width="460" height="840" rx="12" fill="#101b2a"/>
+<rect x="115" y="116" width="52" height="52" rx="5" fill="#1e5147" stroke="#65d3b1"/><rect x="195" y="116" width="52" height="52" rx="5" fill="#1e5147" stroke="#65d3b1"/><rect x="275" y="116" width="52" height="52" rx="5" fill="#101b2a" stroke="#637991"/><rect x="115" y="212" width="52" height="52" rx="5" fill="#101b2a" stroke="#637991"/><rect x="195" y="212" width="52" height="52" rx="5" fill="#594321" stroke="#efd69b"/><rect x="275" y="212" width="52" height="52" rx="5" fill="#594321" stroke="#efd69b"/><rect x="115" y="308" width="52" height="52" rx="5" fill="#244563" stroke="#a6caff"/><rect x="195" y="308" width="52" height="52" rx="5" fill="#244563" stroke="#a6caff"/><rect x="275" y="308" width="52" height="52" rx="5" fill="#244563" stroke="#a6caff"/><path d="M24 396 H436" fill="none" stroke="#67a6dd" stroke-width="2"/><path d="M24 689 H436" fill="none" stroke="#67a6dd" stroke-width="2"/>
+<g font-family="sans-serif"><text x="24" y="30" font-size="19" fill="#edf3fa" >Two copies, one union mark</text>
+<text x="24" y="55" font-size="13" fill="#edf3fa" >The exact density adds three ways to activate a tile.</text>
+<text x="24" y="96" font-size="13" fill="#edf3fa" >A: first copy</text>
+<text x="24" y="192" font-size="13" fill="#edf3fa" >B: second copy</text>
+<text x="24" y="288" font-size="13" fill="#edf3fa" >C = A union B</text>
+<text x="137.0" y="147.0" font-size="16" fill="#edf3fa" >p</text>
+<text x="217.0" y="147.0" font-size="16" fill="#edf3fa" >r</text>
+<text x="297.0" y="147.0" font-size="16" fill="#edf3fa" >s</text>
+<text x="137.0" y="243.0" font-size="16" fill="#edf3fa" >p</text>
+<text x="217.0" y="243.0" font-size="16" fill="#edf3fa" >r</text>
+<text x="297.0" y="243.0" font-size="16" fill="#edf3fa" >s</text>
+<text x="137.0" y="339.0" font-size="16" fill="#edf3fa" >p</text>
+<text x="217.0" y="339.0" font-size="16" fill="#edf3fa" >r</text>
+<text x="297.0" y="339.0" font-size="16" fill="#edf3fa" >s</text>
+<text x="24" y="428" font-size="16" fill="#8ee5c8" >For each active union plaquette:</text>
+<text x="24" y="460" font-size="19" fill="#edf3fa" >g = f(U) + f(V) + f(U) f(V)</text>
+<text x="24" y="491" font-size="13" fill="#edf3fa" >First copy only, second only, or both.</text>
+<text x="24" y="523" font-size="13" fill="#edf3fa" >An overlap is still one member of the union.</text>
+<text x="24" y="573" font-size="16" fill="#8ee5c8" >Prescribing R costs at most q2^|R|.</text>
+<text x="24" y="602" font-size="14" fill="#edf3fa" >q2 = 1 - exp(-4 beta), beta &gt;= 0</text>
+<text x="24" y="632" font-size="13" fill="#edf3fa" >Retains measurable events in both configurations.</text>
+<text x="24" y="660" font-size="13" fill="#edf3fa" >No independence of integrated marks assumed.</text>
+<text x="24" y="721" font-size="14" fill="#edf3fa" >Actual cluster/path equivalence: proved.</text>
+<text x="24" y="750" font-size="14" fill="#efd69b" >The covariance comparison remains open.</text>
+<text x="24" y="790" font-size="12" fill="#edf3fa" >Session 941 / actual product and pushforward</text>
+<text x="24" y="817" font-size="12" fill="#8fb4ff" data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonActivatedTwoCopy.lean" data-lean-line="573" style="cursor:pointer" text-decoration="underline">WilsonActivatedTwoCopy.lean:573</text></g></svg>

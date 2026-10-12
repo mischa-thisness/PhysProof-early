@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "author": "Codex loop integrator",
+  "session_id": "941",
+  "investigation_id": "m2-union-s941",
+  "recorded_at": "2026-10-12T07:29:18.486004+00:00",
+  "id": "s941-codex-m2-union-decision",
+  "kind": "decision",
+  "decision_id": "s941-m2-swap-and-connection",
+  "status": "open",
+  "text": "Construct a coordinate block swap preserving the actual unionJoint restricted to active-plaquette closure, and independently derive the actual link-conditioned connection-probability bound from the simple-path cover and summable tail. Use edist cutoff, distinct tuple cardinality and one starting-support incidence factor. Only then attempt covariance comparison. U4, U5 and M2 remain open.",
+  "falsifier": "An arbitrary block without active-plaquette closure, pointwise density treated as singleton mass, independent integrated-mark assumption, disconnected graph dist=0 used as separation, missing direct-overlap case, extra activation factor for repeated marks, or covariance conclusion assumed as a hypothesis fails acceptance.",
+  "evidence": [
+    {
+      "label": "Next-unit exact scope and controls",
+      "path": "META/s941-integration/next-units.md"
+    },
+    {
+      "label": "Current compiled inputs",
+      "path": "META/s941-integration/validation.json"
+    }
+  ]
+}

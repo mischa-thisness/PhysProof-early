@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "session_id": "941",
+  "author": "Codex loop integrator",
+  "recorded_at": "2026-10-12T07:27:06.320367+00:00",
+  "worker_tips": {
+    "two_copy": "7c5cf13f25ccf96212a595ebcea113bc3964a057",
+    "connectivity": "8f32979d88f9d9efb737a16132fa768f4bf57ec2"
+  },
+  "integration_parent": "5bab42e55b589771a3484391b51afef91f7ee400",
+  "inputs_sha256": {
+    "PhysProof.lean": "fd65d3ba025a92abc590237661fcdb8437eb43c3a9d51dd6815df12e435632e5",
+    "PhysProof/Physics/QFT/Constructive/WilsonActivatedTwoCopy.lean": "a3146d01a8d84ac477ede9f6f888e6134503c118ac60518e7d580e6f82929c54",
+    "PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectivity.lean": "289f43e0aee73d7bee595720a619a24d18985a09101a8fb70c7fccc0869dd145",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+  },
+  "lean_source_manifest_sha256": "580245a39d3e6afcd5fdd1c6aaa503da14578d4f25aabf91cbc18a94e6ae319f",
+  "lean_source_files": 702,
+  "command": "PHYSPROOF_AGENT=\"Codex loop integrator\" PHYSPROOF_SESSION_ID=941 PHYSPROOF_INVESTIGATION_ID=m2-union-s941 PHYSPROOF_COORDINATION_ROLE=integrator LAKE_NO_EMIT=1 LAKE_QUIET=1 LAKE_BUILD_LOG=META/s941-integration/full-build.log bash scripts/lake-build.sh",
+  "exit_code": 0,
+  "result": "Build completed successfully (9018 jobs). Root lint: 0 errors in 19353 declarations, six linters.",
+  "full_log_gzip": "META/s941-integration/full-build.log.gz",
+  "full_log_sha256": "ab210f32521a7be9eefbab2666a4b1b15b05dd5d3b4592e34702f80220d27b0d",
+  "gzip_sha256": "948dcaceb2cad60a6914bb2cf4f997ce37f4b1d4e168438b079be49326a95c7e",
+  "scope": "Full local integration wrapper build with private reflinked cache. Both new modules compiled and root imports them. Not external bootstrap, hosted CI, fresh whole-project replay or publication.",
+  "honesty_review": {
+    "result": "Independent exact final-source and worker-evidence review PASS. Existing statements unchanged. Two-copy36 plus connectivity13 pure-kernel guards and14 no-sorry guards; five two-copy printed closures standard-three only.",
+    "new_module_scanner_findings": {
+      "conditional-form": [],
+      "axiom-discharge": [],
+      "exfalso-vacuous": [],
+      "unused-hypothesis": [
+        {
+          "name": "anchor_unionWeight_pos",
+          "file": "PhysProof/Physics/QFT/Constructive/WilsonActivatedTwoCopy.lean",
+          "line": 701,
+          "unused": [
+            "h\u03b2"
+          ],
+          "total_hypotheses": 1,
+          "confidence": "low",
+          "self_annotated": false,
+          "proof_preview": "by   rw [(anchor_unionWeight_values \u03b2).1]   exact mul_pos (Real.exp_pos _) (sub_pos.mpr (Real.one_lt_exp_iff.mpr (by linarith)))"
+        },
+        {
+          "name": "unionActivity_le_bound",
+          "file": "PhysProof/Physics/QFT/Constructive/WilsonActivatedTwoCopy.lean",
+          "line": 87,
+          "unused": [
+            "h\u03b2"
+          ],
+          "total_hypotheses": 3,
+          "confidence": "low",
+          "self_annotated": false,
+          "proof_preview": "by   rw [unionActivity_eq_average]   have hpos : 0 < 1 + activity (2 * \u03b2) ((plaqAction p W.1 + plaqAction p W.2) / 2) := by     unfold activity     linarith [Re"
+        }
+      ]
+    },
+    "unused_hypothesis_resolution": "Two low-confidence beta flags in unionActivity_le_bound and anchor_unionWeight_pos are false positives: linarith consumes the corresponding beta hypothesis."
+  },
+  "svg_checks": "Desktop and mobile strict sketch/twin/contrast checks passed; rendered and visually inspected; exact source-popup target573 reviewed.",
+  "road_boundary": "U4 and U5 remain open: block swap, covariance comparison and probability path-tail bridge are not yet proved.",
+  "dashboard_smoke": {
+    "command": "node tests/dashboard-smoke.js",
+    "source_commit": "6186f23341000b9cb1c5c7be2df3a2eb46bbca3f",
+    "checkout": "/home/mischa/projects/PhysProof",
+    "exit_code": 0,
+    "result": "All hard assertions passed; one soft D3 fallback warning. No authored dashboard code changed in session941.",
+    "log": "META/s941-integration/dashboard-smoke.log"
+  }
+}
