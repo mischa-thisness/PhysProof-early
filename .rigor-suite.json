@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-11T22:50:37.147309+00:00",
+  "generated": "2026-10-12T06:27:48.381375+00:00",
   "detectors": [
     {
       "key": "dimensional-homogeneity",
@@ -278,10 +278,56 @@
     "newest_generated": "2026-10-11T22:50:37.124969+00:00",
     "files_scanned_min": 696,
     "files_scanned_max": 696,
-    "live_lean_files": 696,
-    "newest_lean_mtime": "2026-10-11T22:46:52.819968+00:00",
-    "stale_detectors": [],
-    "stale_reasons": {},
+    "live_lean_files": 697,
+    "newest_lean_mtime": "2026-10-12T06:24:11.651307+00:00",
+    "stale_detectors": [
+      "conjunct-independence",
+      "construction-tautology",
+      "dimensional-homogeneity",
+      "empirical-slack",
+      "kernel-trust",
+      "measurement-hygiene",
+      "orphan-premise",
+      "phantom-enforcement",
+      "unfalsifiable-prediction"
+    ],
+    "stale_reasons": {
+      "conjunct-independence": [
+        "scanned 696 of 697 live .lean files",
+        "generated before the newest PhysProof .lean edit"
+      ],
+      "construction-tautology": [
+        "scanned 696 of 697 live .lean files",
+        "generated before the newest PhysProof .lean edit"
+      ],
+      "dimensional-homogeneity": [
+        "scanned 696 of 697 live .lean files",
+        "generated before the newest PhysProof .lean edit"
+      ],
+      "empirical-slack": [
+        "scanned 696 of 697 live .lean files",
+        "generated before the newest PhysProof .lean edit"
+      ],
+      "kernel-trust": [
+        "scanned 696 of 697 live .lean files",
+        "generated before the newest PhysProof .lean edit"
+      ],
+      "measurement-hygiene": [
+        "generated before the newest PhysProof .lean edit"
+      ],
+      "orphan-premise": [
+        "scanned 696 of 697 live .lean files",
+        "generated before the newest PhysProof .lean edit"
+      ],
+      "phantom-enforcement": [
+        "scanned 696 of 697 live .lean files",
+        "generated before the newest PhysProof .lean edit"
+      ],
+      "unfalsifiable-prediction": [
+        "scanned 696 of 697 live .lean files",
+        "generated before the newest PhysProof .lean edit"
+      ]
+    },
     "note": "`generated` on this file is when the nine reports were ADDED UP, not when they were produced. Read `oldest_generated` and `stale_detectors` before quoting the headline. The dashboard refresh helper runs `rigor-summary.py --refresh-stale`, which re-runs every detector whose inputs changed before adding up; a plain run re-reads the reports as they are."
   },
   "caveat": "total_findings sums heterogeneous detectors and is not a quality score; `actionable` (critical + high) is the number to read. See docs/RIGOR-DETECTORS.md.",
