@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "session_id": null,
+  "author": "Codex loop integrator",
+  "investigation_id": "m2-final-integration-2026-10-12",
+  "recorded_at": "2026-10-12T08:53:23.564287+00:00",
+  "assignment_chronology": "This complete combined build preceded the actual next-session reservation; both session variables were unset with LAKE_NO_EMIT=1. Planned s944 evidence path is not a reservation. Earlier decay/nondegeneracy builds remain null; their submissions and example builds were assigned 943.",
+  "worker_tips": {
+    "decay": "39ad79b79c8bb533acbc2813890c1b0ccf2fb27a",
+    "nondegeneracy": "6cad1ac393291bd444177f3e2cf6f6c101fd82e8",
+    "example": "4a5e782e542c4fc87979662829f5fd4ea0b96645"
+  },
+  "integration_parent": "cc8305d55a2d1e9bc550fdd08dab0a7988f7e222",
+  "predecessor_rationale": "Start from reviewed example fixed tip containing exact reviewed dependencies, then normal merge fetched origin/main 22549f07ded01abd4e0f393649f27897a908adbb. No pushed worker history was rewritten.",
+  "inputs_sha256": {
+    "PhysProof.lean": "3b6f197f15d5e1245daf8972c6b8a17e63596d60d4c9603ff80672fda2096523",
+    "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecay.lean": "28a7f72bc1b93946dc63f676bfc27e5e162531beb5212cc1d5c7276585612a8e",
+    "PhysProof/Physics/QFT/Constructive/WilsonTorusNondegenerate.lean": "1dd7b0f360d3affbd9ddd7d1edc130c1d3c9a98a4e0938bdf2593cb963393fa0",
+    "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingExample.lean": "6205e2e03f6d5485d644f4a76de5d137153383f64692cbd36545308993c28cec",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+  },
+  "lean_source_manifest_sha256": "800e23ee1314420be7bafcce934d568c7c924e6e9ee06e0906c96db417dc542e",
+  "lean_source_files": 709,
+  "command": "env -u PHYSPROOF_SESSION_ID -u SESSION_ID PHYSPROOF_AGENT='Codex loop integrator' PHYSPROOF_INVESTIGATION_ID=m2-final-integration-2026-10-12 PHYSPROOF_COORDINATION_ROLE=integrator LAKE_NO_EMIT=1 bash scripts/lake-build.sh",
+  "exit_code": 0,
+  "result": "Build completed successfully (9025 jobs). Root six-linter check: zero errors in 19526 declarations. Actual new modules compiled: decay 8.2 s, nondegeneracy 81 s, example 6.4 s; root 32 s.",
+  "full_log_gzip": "META/s944-integration/full-build.log.gz",
+  "full_log_sha256": "0ecb0b6ab18a998a9681f0aadc6ada825a5452c8e2532e7e9ed4bfdab29e4249",
+  "gzip_sha256": "456b5be0bfe3a2b66bd1c8f9fb0d4a1a618cf67b01e507b8923dfb216ac0c20a",
+  "scope": "Full local private integration with stable reflink cache. No external bootstrap, hosted CI, fresh whole-project replay, canonical build or publication claim.",
+  "new_guard_counts": {
+    "pure_kernel": 42,
+    "no_sorry": 15,
+    "printed_standard_only_closures": 10
+  },
+  "honesty_review": {
+    "source_and_worker_evidence": "All three fixed submitted sources and worker receipts independently reviewed PASS. Independent combined review verified all 709 source hashes, seven explicit inputs, manifest, complete compressed/raw log hashes, actual new-module/root builds, all guards and standard-only closures.",
+    "new_module_scanner_findings": {
+      "conditional-form": [],
+      "axiom-discharge": [],
+      "exfalso-vacuous": [],
+      "unused-hypothesis": [
+        {
+          "name": "four_prefactor_le",
+          "file": "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecay.lean",
+          "line": 145,
+          "unused": [
+            "h\u03b2small"
+          ],
+          "total_hypotheses": 2,
+          "confidence": "low",
+          "self_annotated": false,
+          "proof_preview": "by   let q := activationBound (2 * \u03b2)   have hq : q \u2264 1 / 40 := by     have h := activationBound_le_two_mul (2 * \u03b2)     dsimp [q]     linarith   have hden : 0 <"
+        },
+        {
+          "name": "union_activity_pos",
+          "file": "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecay.lean",
+          "line": 107,
+          "unused": [
+            "h\u03b2"
+          ],
+          "total_hypotheses": 1,
+          "confidence": "low",
+          "self_annotated": false,
+          "proof_preview": "by   rw [activationBound_two_mul]   have h : Real.exp (-4 * \u03b2) < 1 := Real.exp_lt_one_iff.mpr (by linarith)   linarith"
+        }
+      ]
+    },
+    "resolution": "Two low-confidence unused-hypothesis findings are tactic-consumption false positives: hbeta in union_activity_pos and hbetasmall in four_prefactor_le are consumed by linarith."
+  },
+  "warnings": "No warning or error in any new module; inherited root long-line warning retained.",
+  "acceptance_boundary": "Independent source review finds U5/U6 and full M2 acceptance met for periodic four-dimensional finite tori with fixed source-support cardinality bound K, actual extended plaquette-graph separation and explicit beta interval. Await actual integration/session assignment for road disposition; no physical-distance, infinite-volume, continuum or Hamiltonian mass-gap claim.",
+  "artwork_review": "Corrected SVG labels passed strict twin/sketch/contrast checks. Previews were regenerated after correction and visually reinspected by root; no clipping. Exact theorem popups at lines 74 and 127.",
+  "integration_assignment": {
+    "session_id": 944,
+    "observed_at": "2026-10-12T09:00:00.424093+00:00",
+    "source": "Actual canonical .session-number reserved by successful session 943 loop resume. Earlier completed combined build remains null-session."
+  },
+  "dashboard_smoke": {
+    "exit_code": 0,
+    "log": "META/s944-integration/dashboard-smoke.log",
+    "scope": "Published predecessor site; all hard checks passed, existing soft D3 fallback warning."
+  },
+  "final_review": "Independent source, full receipt, original road criteria, four immutable records and corrected SVG/PNG review PASS by /root/next_unit_scout; canonical build and publication subsequent."
+}

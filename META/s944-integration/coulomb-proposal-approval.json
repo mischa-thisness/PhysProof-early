@@ -1,0 +1,16 @@
+{
+  "source": ".proposals.json",
+  "source_commit": "22549f07ded01abd4e0f393649f27897a908adbb",
+  "record": {
+    "id": "prop-2026-10-09-001",
+    "created_at": "2026-10-09T22:57:12Z",
+    "expires_at": "2026-11-08T22:57:12Z",
+    "session": 935,
+    "level": 2,
+    "title": "Connect the proved Coulomb realization to the original HydrogenForm target",
+    "rationale": "The concrete Coulomb existence-and-uniqueness construction passed a full 8979-job build, 28 pure-kernel guards and fresh four-module replay at d247d73e7825bfd8b6663b7c7497b6a740fde227. To fill the original unchanged HydrogenForm theorem, move its three shared definitions verbatim into CoulombAction. CoulombDomain imports CoulombAction; HydrogenForm imports CoulombRealization and uses the new theorem. This removes the import cycle, changes no public name, statement or definition body, and closes only the newly stated constructive target, not a permanent admission. Reviewable unapplied patch: META/coulomb-realization-2026-10-09/hydrogen-closure-proposal.patch on codex/free-kinetic-resolvent. AUTONOMY classifies a multi-module refactor/file split as L2; the proved additive companion remains independently usable while this wiring awaits approval.",
+    "status": "approved",
+    "resolved_at": "2026-10-11T15:03:12Z",
+    "resolution_note": "Mischa approved in the Claude project thread 2026-10-11; applied by Claude"
+  }
+}

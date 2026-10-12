@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+<!-- LAYOUT viewport=desktop canvas=900x300
+ (24,30,495.0,18,"Uniform decay; both local readings still fluctuate")
+ (24,49,514.2,11,"Actual periodic 4D Wilson law / source support size <= K / plaquette-graph separation")
+ (25,79,250.3,13,"The same pair carries every witness")
+ (25,197,332.8,11,"Plane 01, other coordinates zero; SU(2), side length 4.")
+ (25,218,244.2,12,"Beta = 1/320: Var(F) > 0, Var(G) > 0.")
+ (435,80,361.9,14,"Constants fixed before rank N and side length L")
+ (435,108,243.1,17,"|Cov(F,G)| <= MF MG (3K/5)")
+ (435,132,327.2,17,"                    x exp(-m log 2)")
+ (435,159,316.8,12,"0 <= beta <= 1/160; |S| <= K; disjoint supports.")
+ (435,181,316.8,12,"m is the actual extended plaquette-graph cutoff.")
+ (435,211,346.5,15,"Concrete separated pair: |Cov(F,G)| <= 1/5")
+ (24,257,393.3,13,"Bounded measurable local F,G / actual finite-volume law")
+ (24,276,411.4,11,"Positive individual variances do not imply nonzero cross covariance.")
+ (24,294,316.8,9,"Session 944 / no continuum limit or Hamiltonian mass gap claimed")
+ (76,121,7.7,14,"F")
+ (177,151,7.7,14,"G")
+ (282,121,54.5,11,"(0,0,0,0)")
+ (282,151,54.5,11,"(2,1,0,0)")
+ (282,180,30.3,11,"m = 1")
+-->
+<title id="title">Uniform decay with two fluctuating observables</title><desc id="desc">Two full plaquette supports in plane 01 of the periodic side-four four-dimensional SU2 lattice, separated by actual incident-plaquette graph distance. Each variance is positive and absolute covariance is at most one fifth at beta one over 320. Uniform constants are chosen before rank and volume.</desc>
+<rect width="900" height="300" fill="#101827"/><g font-family="Arial, sans-serif"><rect x="14" y="61" width="399" height="181" rx="9" fill="#182740"/><path d="M14 244H886" stroke="#7ce4dc"/><path d="M60 100V189" stroke="#61718e" stroke-width="1"/><path d="M110 100V189" stroke="#61718e" stroke-width="1"/><path d="M160 100V189" stroke="#61718e" stroke-width="1"/><path d="M210 100V189" stroke="#61718e" stroke-width="1"/><path d="M260 100V189" stroke="#61718e" stroke-width="1"/><path d="M60 100H260" stroke="#61718e" stroke-width="1"/><path d="M60 130H260" stroke="#61718e" stroke-width="1"/><path d="M60 160H260" stroke="#61718e" stroke-width="1"/><path d="M60 189H260" stroke="#61718e" stroke-width="1"/><path d="M60 100H110V130H60Z" fill="#1d545e" stroke="#7ce4dc" stroke-width="3"/><path d="M160 130H210V160H160Z" fill="#564527" stroke="#ffd580" stroke-width="3"/><text x="24" y="30" font-size="18" fill="#f4f7fc">Uniform decay; both local readings still fluctuate</text>
+<text x="24" y="49" font-size="11" fill="#c6d1e4">Actual periodic 4D Wilson law / source support size &lt;= K / plaquette-graph separation</text>
+<text x="25" y="79" font-size="13" fill="#7ce4dc">The same pair carries every witness</text>
+<text x="25" y="197" font-size="11" fill="#c6d1e4">Plane 01, other coordinates zero; SU(2), side length 4.</text>
+<text x="25" y="218" font-size="12" fill="#ffd580">Beta = 1/320: Var(F) &gt; 0, Var(G) &gt; 0.</text>
+<text x="435" y="80" font-size="14" fill="#7ce4dc">Constants fixed before rank N and side length L</text>
+<text x="435" y="108" font-size="17" fill="#f4f7fc" data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingExample.lean" data-lean-line="127" style="cursor:pointer" text-decoration="underline">|Cov(F,G)| &lt;= MF MG (3K/5)</text>
+<text x="435" y="132" font-size="17" fill="#f4f7fc">                    x exp(-m log 2)</text>
+<text x="435" y="159" font-size="12" fill="#c6d1e4">0 &lt;= beta &lt;= 1/160; |S| &lt;= K; disjoint supports.</text>
+<text x="435" y="181" font-size="12" fill="#c6d1e4">m is the actual extended plaquette-graph cutoff.</text>
+<text x="435" y="211" font-size="15" fill="#ffd580" data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingExample.lean" data-lean-line="74" style="cursor:pointer" text-decoration="underline">Concrete separated pair: |Cov(F,G)| &lt;= 1/5</text>
+<text x="24" y="257" font-size="13" fill="#f4f7fc">Bounded measurable local F,G / actual finite-volume law</text>
+<text x="24" y="276" font-size="11" fill="#c6d1e4">Positive individual variances do not imply nonzero cross covariance.</text>
+<text x="24" y="294" font-size="9" fill="#c6d1e4">Session 944 / no continuum limit or Hamiltonian mass gap claimed</text>
+<text x="76" y="121" font-size="14" fill="#7ce4dc">F</text>
+<text x="177" y="151" font-size="14" fill="#ffd580">G</text>
+<text x="282" y="121" font-size="11" fill="#7ce4dc">(0,0,0,0)</text>
+<text x="282" y="151" font-size="11" fill="#ffd580">(2,1,0,0)</text>
+<text x="282" y="180" font-size="11" fill="#f4f7fc">m = 1</text></g></svg>
