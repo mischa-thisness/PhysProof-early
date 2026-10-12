@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "session_id": "939",
+  "author": "Codex loop integrator",
+  "recorded_at": "2026-10-12T06:21:13.337260+00:00",
+  "worker_tip": "17b7aca031617cb8fa307953e9e48e6c80c66ce2",
+  "integration_parent": "17b7aca031617cb8fa307953e9e48e6c80c66ce2",
+  "uncommitted_build_input": "PhysProof.lean adds only the reviewed WilsonActivatedMeasure import",
+  "inputs_sha256": {
+    "PhysProof.lean": "30fbdc9777443ab1c9b7649cc5e46845e4ae49e2508bf64b6313c392f534f7f3",
+    "PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean": "eacea49f9469fe144325c58aeaa7b3387fc29c346c7764e6047fcc99de4e30a5",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788"
+  },
+  "lean_source_manifest_sha256": "d0eecffcabb8180059a37e80896b6c3a6e36be654d893e072e5b1d554955645f",
+  "lean_source_files": 698,
+  "command": "PHYSPROOF_AGENT=\"Codex loop integrator\" PHYSPROOF_SESSION_ID=939 PHYSPROOF_INVESTIGATION_ID=m2-u3-joint-measure-s939 LAKE_BUILD_LOG=META/s939-integration/full-build.log LAKE_QUIET=1 bash scripts/lake-build.sh",
+  "exit_code": 0,
+  "result": "Build completed successfully (9014 jobs). Root lint: 0 errors in 19218 declarations, six linters. Existing warnings remain.",
+  "full_log_gzip": "META/s939-integration/full-build.log.gz",
+  "full_log_sha256": "adc3ec9c022b6fc03230a0bddb3058380fd08cc6935995f10f36d4949674cea1",
+  "gzip_sha256": "889a1f0234ea19f6fc2042cd3ec631cade92f2a6368c3a5599eab080e918c58f",
+  "scope": "Full local build using a private reflinked cache. Not fresh external bootstrap or fresh kernel replay of the new module. Startup baseline kernel replay is separate.",
+  "dashboard_smoke": {
+    "command": "node tests/dashboard-smoke.js",
+    "checkout": "/home/mischa/projects/PhysProof",
+    "dashboard_source_commit": "5f93a5bf596dff5ba82ecede73d8fe2a150632f4",
+    "exit_code": 0,
+    "result": "All hard assertions passed (1 soft D3 fallback warning). Dashboard sources unchanged in integration.",
+    "log": "META/s939-integration/dashboard-smoke.log"
+  },
+  "honesty_review": {
+    "source_sha256": "eacea49f9469fe144325c58aeaa7b3387fc29c346c7764e6047fcc99de4e30a5",
+    "independent_reviewer": "Codex startup/source reviewer",
+    "result": "No statement weakening, vacuity, circularity or scope expansion found. Exact fiber law and beta/empty/SU2 controls preserved.",
+    "scanners": "No new-file conditional-form, axiom-discharge or exfalso findings. One low-confidence unused-hypothesis finding: anchor_activationWeight_pos.h\u03b2 is consumed by linarith; reviewed false positive.",
+    "standard_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

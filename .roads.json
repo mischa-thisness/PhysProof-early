@@ -488,7 +488,9 @@
           "id": "U3-joint-measure",
           "what": "Construct a finite link/activation joint measure and identify its marginal with the Wilson–Gibbs measure.",
           "verify": "Normalized measure and exact marginal equality, using the positive M1 partition function.",
-          "status": "open"
+          "status": "landed",
+          "landed_session": 939,
+          "notes": "WilsonActivatedMeasure.lean at worker tip 17b7aca031617cb8fa307953e9e48e6c80c66ce2 constructs weighted Haar fibers over the finite activation subsets; exact Wilson marginal, probability normalization, rectangle/fiber formulas and zero-coupling/empty/SU2 pointwise controls. Source review and full integration build pass (9014 jobs); 18 pure-kernel and 6 no-sorry guards. Receipt META/s939-integration/validation.json. No domination, covariance comparison or decay claim."
         },
         {
           "id": "U4-swap-comparison",
