@@ -1,0 +1,174 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+6:09AM INF 0 commits scanned.
+6:09AM INF scanned ~3385136 bytes (3.39 MB) in 3.43s
+6:09AM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+🔍 Dashboard source staged — validating + building the bundle...
+  Source checks (shell.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  Source checks (client-app.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  esbuild config: minify is true
+  Build output: V8 syntax OK (2,646,649 chars of client JS)
+  Build output: no known bad patterns
+  ✅ All pre-deploy validation checks passed
+  ✅ dashboard bundle builds clean
+  ✅ dashboard prose carries no stale project statistic
+✅ Pre-commit checks passed - proceeding with commit
+[codex/wilson-glossary-maintenance de50e1f0b] Review Wilson glossary coverage and conditional averaging concepts
+ 150 files changed, 41147 insertions(+), 165 deletions(-)
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-coverage-report.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-coverage.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-coverage.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-dashboard-smoke.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-dashboard-smoke.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-generation.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-generation.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-js-validation.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-js-validation.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-local-bundle.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-local-bundle.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-new-term-browser-02.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-new-term-browser-02.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-new-term-browser-03.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-new-term-browser-03.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-new-term-browser.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-new-term-browser.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-pages.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-pages.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-preservation.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-preservation.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-semantic.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-semantic.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-syntax.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-syntax.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-tooltips.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/after-tooltips.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/apply-module-review.py
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/author-reviews.py
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/baseline-coverage-report.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/baseline-coverage.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/baseline-coverage.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/baseline-dashboard-smoke.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/baseline-dashboard-smoke.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/baseline-generation.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/baseline-generation.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/baseline-local-bundle.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/baseline-local-bundle.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/baseline-manifest-receipt.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/baseline-semantic.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/baseline-semantic.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/baseline-tooltips.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/baseline-tooltips.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/baseline-tracked-sha256.json.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/browser-new-terms-attempt01.mjs
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/browser-new-terms-attempt02.mjs
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/browser-new-terms.mjs
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/bundle-generator-exclusions.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/candidate-source-sha256.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/check-preservation.py
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/coverage-self-test.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/coverage-self-test.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/entries/berry-keating.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/entries/borel-sigma-algebra.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/entries/characteristic-function.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/entries/conditional-expectation.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/entries/correlation.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/entries/critical-line.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/entries/gaussian-measure.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/entries/hamiltonian.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/entries/heat-bath.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/entries/hilbert-polya.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/entries/living-proof.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/entries/nontrivial-zero.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/entries/one-parameter-unitary-group.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/entries/operator-exponential.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/entries/pair-correlation.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/entries/schrodinger-equation.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/entries/spectral-theorem.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/entries/stones-theorem.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/entries/unitary-operator.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/environment.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/full-bundle-smoke.py
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/generate-glossary.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/generate-glossary.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/initial-audit.md
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/local-dashboard-bundle.mjs
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/local-server.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/matrix-review-corrections.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/module-review-data.py
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/module-review-data.py.initial.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/module-review.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/module-review.json.initial.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/preservation.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/run-check.py
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/scope.md
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/screenshots/conditional-expectation-desktop.png
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/screenshots/heat-bath-mobile-popup.png
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/semantic-self-test.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/semantic-self-test.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/source-diffs/GaussianMeasure.lean.diff
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/source-diffs/RiemannHypothesis.lean.diff
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/source-diffs/STRATEGY.md.diff
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/source-diffs/SpectralTheorem.lean.diff
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/source-diffs/StonesTheorem.lean.diff
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/stale-review-renewals.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/standard-build-pages.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/standard-build-pages.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/standard-build-server.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/standard-build-smoke.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/standard-build-smoke.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/standard-dashboard-build-01.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/standard-dashboard-build-01.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs.py
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/00.before.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/01.before.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/02.before.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/03.before.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/04.before.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/05.before.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/06.before.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/07.before.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/08.before.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/09.before.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/10.before.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/before.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/tracked-before.json.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/00.after.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/00.before.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/01.after.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/01.before.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/02.after.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/02.before.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/03.after.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/03.before.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/04.after.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/04.before.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/05.after.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/05.before.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/06.after.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/06.before.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/07.after.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/07.before.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/08.after.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/08.before.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/08.diff.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/09.after.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/09.before.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/10.after.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/10.before.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/after.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/before.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/restoration.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/tracked-before.json.gz

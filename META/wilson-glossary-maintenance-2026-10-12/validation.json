@@ -1,0 +1,1412 @@
+{
+  "task": "wilson-glossary-maintenance-2026-10-12",
+  "assigned_session": 948,
+  "base": "78bee2df6ca54f629b527875bab91db348977615",
+  "source_commit": "de50e1f0b4638b060efea1f92871332c2b818f08",
+  "source_commit_author": "mischa <github+mischa@thisness.us>",
+  "branch": "codex/wilson-glossary-maintenance",
+  "source_hashes": {
+    "dashboard/src/data/glossary-entries.json": "76c2d2c18b744eced7a97a059e4f32c3646de4871df06da4921fb9c3a5c923e1",
+    "dashboard/src/data/glossary-coverage.json": "ab6037968211c7c14396fd2cb2323c2dc956de1dba255a59abea3f9e15443e79",
+    "dashboard/src/html/glossary-template.html": "39d4a8c7324c88b6b0b79aa1bd4f1e7c2b241303c2ac06d07dcc12077e3e64be",
+    "dashboard/src/html/glossary.js": "caab9a4f9cd994e18e20c583382a583f7e34f7bbf62352c5a2e0ae9859809e14",
+    "dashboard/src/lib/glossary-index.js": "fc4f577d6a56633a331056b4852515d9dd5327f8f5576ce7cb541c74c72d56f2",
+    "docs/generated/dashboard-glossary.md": "45a2c64e10c248b59651c76b1c0e97a2c8139bc49a48b609dfe7cadc7c03033d"
+  },
+  "scope": "Private glossary candidate, no Lean compilation or canonical publication",
+  "conceptual_review": "21 module rows; two new concepts; covariance matching; 16 individually renewed source bindings including antiunitary surjectivity correction",
+  "coverage_before": {
+    "entries": 629,
+    "modules": 717,
+    "hard": 21,
+    "advisory": 17,
+    "current_review_bindings": 613,
+    "pending": 16
+  },
+  "coverage_after": {
+    "entries": 631,
+    "modules": 717,
+    "hard": 0,
+    "advisory": 0,
+    "current_review_bindings": 631,
+    "pending": 0
+  },
+  "commands": [
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/after-coverage.json",
+      "receipt_sha256": "b024df08821d3c7ae632038e36a235d302ebe71fd87cf185424b980abea7e7c9",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/after-coverage.log",
+      "command": [
+        "python3",
+        "scripts/check-glossary-coverage.py",
+        "--gate",
+        "--require-reviewed",
+        "--corpus",
+        "--output",
+        "META/wilson-glossary-maintenance-2026-10-12/after-coverage-report.json"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T11:52:28.330887+00:00",
+      "finished_at": "2026-10-12T11:52:30.980671+00:00",
+      "exit": 0,
+      "log_sha256": "50a7a549f09c0556f51bb2e907554be840a36494c3bd56915ab08e4a23ce977b",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/after-dashboard-smoke.json",
+      "receipt_sha256": "420677e3353bb59c013fd326fab7ade7f3e0d1e4470e57f08ed64142ee221e42",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/after-dashboard-smoke.log",
+      "command": [
+        "node",
+        "tests/dashboard-smoke.js",
+        "--skip-server",
+        "--url",
+        "http://127.0.0.1:18848"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T11:53:55.111720+00:00",
+      "finished_at": "2026-10-12T11:54:06.231185+00:00",
+      "exit": 0,
+      "log_sha256": "e4ae88e7743ac2dc492bdc88b6ba7cab48bdf0ef85f71acc3d215bd5b0aa6c5f",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/after-generation.json",
+      "receipt_sha256": "551a70a327d161ee365dc92fe9d4e3a98cc7bb0943fa57aa120ecb44b301e5c4",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/after-generation.log",
+      "command": [
+        "node",
+        "tests/glossary-generation.mjs"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T11:52:28.333260+00:00",
+      "finished_at": "2026-10-12T11:52:29.244142+00:00",
+      "exit": 0,
+      "log_sha256": "f7190bbefefbfc9b756360999306ff4bebde0f62c6795f5e346698ac552fa01e",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/after-js-validation.json",
+      "receipt_sha256": "c48cc7959cc6a9ccc1cefbd48a91f92512e8033eb38da4ae66e84125b9999b64",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/after-js-validation.log",
+      "command": [
+        "node",
+        "scripts/validate-dashboard-js.js"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T11:53:56.268305+00:00",
+      "finished_at": "2026-10-12T11:53:56.481780+00:00",
+      "exit": 0,
+      "log_sha256": "28ccae037a67f119fece2ea6d4d4353f8a4cb2aa4a866e2577a473fb7ec0eb98",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/after-local-bundle.json",
+      "receipt_sha256": "c3ce71f8dacbc2d110a46fe1c1f301f8139505eb76292a4022e5f89059fad296",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/after-local-bundle.log",
+      "command": [
+        "node",
+        "META/wilson-glossary-maintenance-2026-10-12/local-dashboard-bundle.mjs"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T11:52:36.250272+00:00",
+      "finished_at": "2026-10-12T11:52:36.463314+00:00",
+      "exit": 0,
+      "log_sha256": "dcce8bfcb16a15d58871512b2d594ed0e54545815f31d94504936fb1966a0a1c",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/after-new-term-browser-02.json",
+      "receipt_sha256": "047c0e72adaf2b1e7b0e0b2ec91991bbb5ed02e471fd84901eeb271d7f251193",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/after-new-term-browser-02.log",
+      "command": [
+        "node",
+        "META/wilson-glossary-maintenance-2026-10-12/browser-new-terms.mjs"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T11:53:53.956641+00:00",
+      "finished_at": "2026-10-12T11:54:00.153508+00:00",
+      "exit": 1,
+      "log_sha256": "2d295ac596e563e8803d0a1213e0e58183532d2fa9ae5ef30e0d04ee10496616",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/after-new-term-browser-03.json",
+      "receipt_sha256": "d2d88892e2cd55cd3c845c0563b971335bc442a9165ffb17f82a0b9608536884",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/after-new-term-browser-03.log",
+      "command": [
+        "node",
+        "META/wilson-glossary-maintenance-2026-10-12/browser-new-terms.mjs"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T11:54:43.953550+00:00",
+      "finished_at": "2026-10-12T11:54:51.670936+00:00",
+      "exit": 0,
+      "log_sha256": "6dc7bc8291ef2c96aa8a610102c59d2cb4f10c9fd6b82fbdd40a164f45a1cf60",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/after-new-term-browser.json",
+      "receipt_sha256": "a188c730df7d1bff58cb4ffdfc1d265d16f8dab666dfc8affaf742af00116a72",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/after-new-term-browser.log",
+      "command": [
+        "node",
+        "META/wilson-glossary-maintenance-2026-10-12/browser-new-terms.mjs"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T11:53:36.750175+00:00",
+      "finished_at": "2026-10-12T11:53:36.863308+00:00",
+      "exit": 1,
+      "log_sha256": "af5389f702546cb284c96359c7127ede47a5767e155da37d7c59580a89922be3",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/after-pages.json",
+      "receipt_sha256": "423d5ce34eb1e7eef1b27eddf7e088067fb3e25f89d0b5c5904784409b79233a",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/after-pages.log",
+      "command": [
+        "node",
+        "tests/glossary-tooltips-pages.mjs"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T11:52:36.246713+00:00",
+      "finished_at": "2026-10-12T11:52:43.226484+00:00",
+      "exit": 0,
+      "log_sha256": "b94e62554fc90f5dd63ec9bd36047d1db1c46f4600da81eee69c58c043698113",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/after-preservation.json",
+      "receipt_sha256": "d2b63173ce6678a47e41fd08d923efccface31ffbcd4c334bc89abe4f6e6252a",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/after-preservation.log",
+      "command": [
+        "python3",
+        "META/wilson-glossary-maintenance-2026-10-12/check-preservation.py"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T11:55:12.144367+00:00",
+      "finished_at": "2026-10-12T11:55:12.922611+00:00",
+      "exit": 0,
+      "log_sha256": "91baa5d434d5eec78db197c1c7194923360eea017879060cf473e818f621d365",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/after-semantic.json",
+      "receipt_sha256": "13c6acb10039a3ae9831084c14dd450d42e81a160004ae01c4b81a10ae484f9d",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/after-semantic.log",
+      "command": [
+        "python3",
+        "scripts/check-glossary-semantic.py"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T11:52:28.330905+00:00",
+      "finished_at": "2026-10-12T11:52:28.418549+00:00",
+      "exit": 0,
+      "log_sha256": "85990f57518b2af8b3f47322cc4d371a4657ad07a38d74e57ad3ae0fa184e379",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/after-syntax.json",
+      "receipt_sha256": "5379cf2864393b87792a9eeaeff02ae47fad93aed81c205eecc045bc96b99f6d",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/after-syntax.log",
+      "command": [
+        "node",
+        "--check",
+        "dashboard/src/html/glossary.js"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T11:56:56.999833+00:00",
+      "finished_at": "2026-10-12T11:56:57.038057+00:00",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/after-tooltips.json",
+      "receipt_sha256": "5938bdb2a0a6a725caa3ab23635e9e40bdbae8df9cf616ece611e3ea08482cd6",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/after-tooltips.log",
+      "command": [
+        "node",
+        "tests/glossary-tooltips.mjs"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T11:52:36.246718+00:00",
+      "finished_at": "2026-10-12T11:52:46.025172+00:00",
+      "exit": 0,
+      "log_sha256": "38a51225cef1eabd3f923760bc33bdb8071210ac7eb0cd83e57c36d7745c4cd6",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/baseline-coverage.json",
+      "receipt_sha256": "881bddf9c604f0f2893991065a11033c3e8b1140dea43d51e0807fad33a8469e",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/baseline-coverage.log",
+      "command": [
+        "python3",
+        "scripts/check-glossary-coverage.py",
+        "--gate",
+        "--require-reviewed",
+        "--output",
+        "META/wilson-glossary-maintenance-2026-10-12/baseline-coverage-report.json"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T11:45:22.518786+00:00",
+      "finished_at": "2026-10-12T11:45:23.364863+00:00",
+      "exit": 1,
+      "log_sha256": "70ef7bb95a9ec2452a1b849f328017612398b6bc5c55ac285cc52f06191f5ed6",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/baseline-dashboard-smoke.json",
+      "receipt_sha256": "86412c6162b2f0afd98ef80047516604975682314c9bb997c534c81d6d80bec3",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/baseline-dashboard-smoke.log",
+      "command": [
+        "node",
+        "tests/dashboard-smoke.js",
+        "--skip-server",
+        "--url",
+        "http://127.0.0.1:18848"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T11:47:35.753970+00:00",
+      "finished_at": "2026-10-12T11:47:47.110016+00:00",
+      "exit": 0,
+      "log_sha256": "e4ae88e7743ac2dc492bdc88b6ba7cab48bdf0ef85f71acc3d215bd5b0aa6c5f",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/baseline-generation.json",
+      "receipt_sha256": "fa05b8f2c8cd70ba7b66d70b03e3d625825beac732b3e7ff151166c1649af858",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/baseline-generation.log",
+      "command": [
+        "node",
+        "tests/glossary-generation.mjs"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T11:45:22.511297+00:00",
+      "finished_at": "2026-10-12T11:45:24.109403+00:00",
+      "exit": 0,
+      "log_sha256": "b988698072b036c340c1a1ba427d015a625f7fad7a96222e762c1d3fb3edf032",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/baseline-local-bundle.json",
+      "receipt_sha256": "669cffd55af461bb16670865811024ec81f05946113d38eac3315de70b9a41bd",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/baseline-local-bundle.log",
+      "command": [
+        "node",
+        "META/wilson-glossary-maintenance-2026-10-12/local-dashboard-bundle.mjs"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T11:47:22.035282+00:00",
+      "finished_at": "2026-10-12T11:47:22.225863+00:00",
+      "exit": 0,
+      "log_sha256": "dcce8bfcb16a15d58871512b2d594ed0e54545815f31d94504936fb1966a0a1c",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/baseline-semantic.json",
+      "receipt_sha256": "90f88e4377317c2063d4fd6244fd0b8f176220b224ed85ac7bf6aa4016d64c9c",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/baseline-semantic.log",
+      "command": [
+        "python3",
+        "scripts/check-glossary-semantic.py"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T11:45:22.511651+00:00",
+      "finished_at": "2026-10-12T11:45:22.655872+00:00",
+      "exit": 0,
+      "log_sha256": "85990f57518b2af8b3f47322cc4d371a4657ad07a38d74e57ad3ae0fa184e379",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/baseline-tooltips.json",
+      "receipt_sha256": "a0dde3c6ea21bf3375b4882478a30d33b32c56273d54df574f214e72182f0b12",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/baseline-tooltips.log",
+      "command": [
+        "node",
+        "tests/glossary-tooltips.mjs"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T11:46:27.653200+00:00",
+      "finished_at": "2026-10-12T11:46:37.419232+00:00",
+      "exit": 0,
+      "log_sha256": "44839f0a9d516062a88e70b357affa0d3d5e80b50414d782d164504fb891258a",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/coverage-self-test.json",
+      "receipt_sha256": "50f50add4fd3fdb7b078948a679ec8aea228b491a38a857c9ba169bb03f7db01",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/coverage-self-test.log",
+      "command": [
+        "python3",
+        "scripts/check-glossary-coverage.py",
+        "--self-test"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T11:52:28.336983+00:00",
+      "finished_at": "2026-10-12T11:52:28.518332+00:00",
+      "exit": 0,
+      "log_sha256": "18a02ee28a817e4f186c9e14c1a98c521bb1b70f3113c232fb7bbce6f5b97cec",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/generate-glossary.json",
+      "receipt_sha256": "0c4651cd38cbc2e37e1f97953a7a41e41a676e8ae0ff851cc12ef93bbbd71a28",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/generate-glossary.log",
+      "command": [
+        "python3",
+        "scripts/build-glossary.py"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T11:52:07.034628+00:00",
+      "finished_at": "2026-10-12T11:52:07.323288+00:00",
+      "exit": 0,
+      "log_sha256": "640c5c8b7e4f01662f6ecbcb802011db3a0f6da89695b11b3f8deb4f8fab81aa",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/semantic-self-test.json",
+      "receipt_sha256": "6cca7f96c086048daee10e92f964c7b60738207c8a9e05fe2f5331111ffebb09",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/semantic-self-test.log",
+      "command": [
+        "python3",
+        "scripts/check-glossary-semantic.py",
+        "--self-test"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T11:52:28.338412+00:00",
+      "finished_at": "2026-10-12T11:52:28.373192+00:00",
+      "exit": 0,
+      "log_sha256": "ce19ee2d3ce94f3b66dfc4460ac7071472cc320d0501aab56f22fdc95213b15e",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/source-commit.json",
+      "receipt_sha256": "d9925dd9fb83d01bac7b409ec2e04e22201a8b59a26f3e647a10dd0f34954d1d",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/source-commit.log",
+      "command": [
+        "git",
+        "commit",
+        "-m",
+        "Review Wilson glossary coverage and conditional averaging concepts"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T12:09:32.284337+00:00",
+      "finished_at": "2026-10-12T12:09:59.055130+00:00",
+      "exit": 0,
+      "log_sha256": "f4433f4a2c15f0bf34466015f24eb83cbe08ea9ab29cd689a0d33756e6b03136",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/staged-authored-diff-check.json",
+      "receipt_sha256": "053af001aca03e6c047c4ce6c9bcf0d030adeed9bbcc11ab5c8b6b13d3c8a322",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/staged-authored-diff-check.log",
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check",
+        "--",
+        ".",
+        ":!META/wilson-glossary-maintenance-2026-10-12/source-diffs/*.diff"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T12:09:24.088034+00:00",
+      "finished_at": "2026-10-12T12:09:24.115562+00:00",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/staged-diff-check.json",
+      "receipt_sha256": "8fe811bbcc75d7a1cdef1dff0a40dace42a6d16f29b8a521c2bc52081549348b",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/staged-diff-check.log",
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T12:09:23.979584+00:00",
+      "finished_at": "2026-10-12T12:09:24.007594+00:00",
+      "exit": 2,
+      "log_sha256": "6ef058a00d13ad5370c5f0d776d59bbef5300946dfc223bc38241931d92cde9e",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/standard-build-pages.json",
+      "receipt_sha256": "6194aa07eb99e325557dd74a2d59f2d5916eb247df6312f10aa05fd7b5e478ba",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/standard-build-pages.log",
+      "command": [
+        "node",
+        "tests/glossary-tooltips-pages.mjs"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T12:06:34.631201+00:00",
+      "finished_at": "2026-10-12T12:06:42.423809+00:00",
+      "exit": 0,
+      "log_sha256": "d04cecf4ff54e98c4f59511be8dc4a30aa206c5cfd10cde545100fd773a7e823",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/standard-build-smoke.json",
+      "receipt_sha256": "aff1ad58eacd470086917129c09981bebfbb91666ba4cc7d837cc0a9c163e10d",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/standard-build-smoke.log",
+      "command": [
+        "python3",
+        "META/wilson-glossary-maintenance-2026-10-12/full-bundle-smoke.py"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T12:07:01.401432+00:00",
+      "finished_at": "2026-10-12T12:07:14.744079+00:00",
+      "exit": 0,
+      "log_sha256": "e4ae88e7743ac2dc492bdc88b6ba7cab48bdf0ef85f71acc3d215bd5b0aa6c5f",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    },
+    {
+      "receipt": "META/wilson-glossary-maintenance-2026-10-12/standard-dashboard-build-01.json",
+      "receipt_sha256": "6612524e1b96259a5d266ec266acfd5dc4afd3cf34b7af8d681a291efd8f3930",
+      "log": "META/wilson-glossary-maintenance-2026-10-12/standard-dashboard-build-01.log",
+      "command": [
+        "npm",
+        "--prefix",
+        "dashboard",
+        "run",
+        "build"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof",
+      "started_at": "2026-10-12T12:05:48.275636+00:00",
+      "finished_at": "2026-10-12T12:06:12.117250+00:00",
+      "exit": 0,
+      "log_sha256": "720b650b55fa0cf4eb3ee1eb57b0a95715cad4debfa911cf92b93accfd759a45",
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex Wilson glossary reviewer",
+        "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-maintenance-2026-10-12",
+        "PHYSPROOF_SESSION_ID": "948",
+        "SESSION_ID": null
+      }
+    }
+  ],
+  "artifacts": {
+    "META/wilson-glossary-maintenance-2026-10-12/after-coverage-report.json": {
+      "sha256": "a2fc19bf52045857b8b956922cec85a84ce1e26da87d6add9f47e2883201f088",
+      "bytes": 1041432
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-coverage.json": {
+      "sha256": "b024df08821d3c7ae632038e36a235d302ebe71fd87cf185424b980abea7e7c9",
+      "bytes": 726
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-coverage.log": {
+      "sha256": "50a7a549f09c0556f51bb2e907554be840a36494c3bd56915ab08e4a23ce977b",
+      "bytes": 644
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-dashboard-smoke.json": {
+      "sha256": "420677e3353bb59c013fd326fab7ade7f3e0d1e4470e57f08ed64142ee221e42",
+      "bytes": 627
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-dashboard-smoke.log": {
+      "sha256": "e4ae88e7743ac2dc492bdc88b6ba7cab48bdf0ef85f71acc3d215bd5b0aa6c5f",
+      "bytes": 2328
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-generation.json": {
+      "sha256": "551a70a327d161ee365dc92fe9d4e3a98cc7bb0943fa57aa120ecb44b301e5c4",
+      "bytes": 568
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-generation.log": {
+      "sha256": "f7190bbefefbfc9b756360999306ff4bebde0f62c6795f5e346698ac552fa01e",
+      "bytes": 1115
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-js-validation.json": {
+      "sha256": "c48cc7959cc6a9ccc1cefbd48a91f92512e8033eb38da4ae66e84125b9999b64",
+      "bytes": 571
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-js-validation.log": {
+      "sha256": "28ccae037a67f119fece2ea6d4d4353f8a4cb2aa4a866e2577a473fb7ec0eb98",
+      "bytes": 376
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-local-bundle.json": {
+      "sha256": "c3ce71f8dacbc2d110a46fe1c1f301f8139505eb76292a4022e5f89059fad296",
+      "bytes": 609
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-local-bundle.log": {
+      "sha256": "dcce8bfcb16a15d58871512b2d594ed0e54545815f31d94504936fb1966a0a1c",
+      "bytes": 289
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-new-term-browser-02.json": {
+      "sha256": "047c0e72adaf2b1e7b0e0b2ec91991bbb5ed02e471fd84901eeb271d7f251193",
+      "bytes": 604
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-new-term-browser-02.log": {
+      "sha256": "2d295ac596e563e8803d0a1213e0e58183532d2fa9ae5ef30e0d04ee10496616",
+      "bytes": 921
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-new-term-browser-03.json": {
+      "sha256": "d2d88892e2cd55cd3c845c0563b971335bc442a9165ffb17f82a0b9608536884",
+      "bytes": 604
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-new-term-browser-03.log": {
+      "sha256": "6dc7bc8291ef2c96aa8a610102c59d2cb4f10c9fd6b82fbdd40a164f45a1cf60",
+      "bytes": 255
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-new-term-browser.json": {
+      "sha256": "a188c730df7d1bff58cb4ffdfc1d265d16f8dab666dfc8affaf742af00116a72",
+      "bytes": 604
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-new-term-browser.log": {
+      "sha256": "af5389f702546cb284c96359c7127ede47a5767e155da37d7c59580a89922be3",
+      "bytes": 770
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-pages.json": {
+      "sha256": "423d5ce34eb1e7eef1b27eddf7e088067fb3e25f89d0b5c5904784409b79233a",
+      "bytes": 572
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-pages.log": {
+      "sha256": "b94e62554fc90f5dd63ec9bd36047d1db1c46f4600da81eee69c58c043698113",
+      "bytes": 1358
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-preservation.json": {
+      "sha256": "d2b63173ce6678a47e41fd08d923efccface31ffbcd4c334bc89abe4f6e6252a",
+      "bytes": 607
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-preservation.log": {
+      "sha256": "91baa5d434d5eec78db197c1c7194923360eea017879060cf473e818f621d365",
+      "bytes": 2861
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-semantic.json": {
+      "sha256": "13c6acb10039a3ae9831084c14dd450d42e81a160004ae01c4b81a10ae484f9d",
+      "bytes": 576
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-semantic.log": {
+      "sha256": "85990f57518b2af8b3f47322cc4d371a4657ad07a38d74e57ad3ae0fa184e379",
+      "bytes": 117
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-syntax.json": {
+      "sha256": "5379cf2864393b87792a9eeaeff02ae47fad93aed81c205eecc045bc96b99f6d",
+      "bytes": 584
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-syntax.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-tooltips.json": {
+      "sha256": "5938bdb2a0a6a725caa3ab23635e9e40bdbae8df9cf616ece611e3ea08482cd6",
+      "bytes": 566
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/after-tooltips.log": {
+      "sha256": "38a51225cef1eabd3f923760bc33bdb8071210ac7eb0cd83e57c36d7745c4cd6",
+      "bytes": 1481
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/apply-module-review.py": {
+      "sha256": "7cd1a0a3977c0c5bcb9f4e488b0626f1f238662287bd9fa5bd3ce54e06109a7d",
+      "bytes": 4401
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/author-reviews.py": {
+      "sha256": "b8024410320e9d6c31a960f8478da6e6dfdcc21bd47d82835438bd6c99237432",
+      "bytes": 19612
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/auxiliary-claim-release.json": {
+      "sha256": "2c2255ff8df5aae5475bbb69ede84d39d906966aa56fea7cfcff203fafba0a9f",
+      "bytes": 830
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/baseline-coverage-report.json": {
+      "sha256": "06038a247d48b166b09dd35ba1113b7427b3f85267305cf73c350a9a5b8548d3",
+      "bytes": 63169
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/baseline-coverage.json": {
+      "sha256": "881bddf9c604f0f2893991065a11033c3e8b1140dea43d51e0807fad33a8469e",
+      "bytes": 713
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/baseline-coverage.log": {
+      "sha256": "70ef7bb95a9ec2452a1b849f328017612398b6bc5c55ac285cc52f06191f5ed6",
+      "bytes": 4515
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/baseline-dashboard-smoke.json": {
+      "sha256": "86412c6162b2f0afd98ef80047516604975682314c9bb997c534c81d6d80bec3",
+      "bytes": 627
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/baseline-dashboard-smoke.log": {
+      "sha256": "e4ae88e7743ac2dc492bdc88b6ba7cab48bdf0ef85f71acc3d215bd5b0aa6c5f",
+      "bytes": 2328
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/baseline-generation.json": {
+      "sha256": "fa05b8f2c8cd70ba7b66d70b03e3d625825beac732b3e7ff151166c1649af858",
+      "bytes": 568
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/baseline-generation.log": {
+      "sha256": "b988698072b036c340c1a1ba427d015a625f7fad7a96222e762c1d3fb3edf032",
+      "bytes": 1115
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/baseline-local-bundle.json": {
+      "sha256": "669cffd55af461bb16670865811024ec81f05946113d38eac3315de70b9a41bd",
+      "bytes": 609
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/baseline-local-bundle.log": {
+      "sha256": "dcce8bfcb16a15d58871512b2d594ed0e54545815f31d94504936fb1966a0a1c",
+      "bytes": 289
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/baseline-manifest-receipt.json": {
+      "sha256": "90485855de39322278d015582f26cda2846a5c43f52127c1b522274dc53e2e76",
+      "bytes": 265
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/baseline-semantic.json": {
+      "sha256": "90f88e4377317c2063d4fd6244fd0b8f176220b224ed85ac7bf6aa4016d64c9c",
+      "bytes": 576
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/baseline-semantic.log": {
+      "sha256": "85990f57518b2af8b3f47322cc4d371a4657ad07a38d74e57ad3ae0fa184e379",
+      "bytes": 117
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/baseline-tooltips.json": {
+      "sha256": "a0dde3c6ea21bf3375b4882478a30d33b32c56273d54df574f214e72182f0b12",
+      "bytes": 566
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/baseline-tooltips.log": {
+      "sha256": "44839f0a9d516062a88e70b357affa0d3d5e80b50414d782d164504fb891258a",
+      "bytes": 1481
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/baseline-tracked-sha256.json.gz": {
+      "sha256": "b9abb8fac0e51b2bf639cde15162f442466192adc7a7098632f7e30412739125",
+      "bytes": 782323,
+      "decompressed_sha256": "4f4cfb50882aa9ab41eb4a518bc35623da07947d9288379f8bed07dccf4e4ea2",
+      "decompressed_bytes": 2188568
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/browser-new-terms-attempt01.mjs": {
+      "sha256": "67f63c425bb6c2458d15ed1262c05dfb7ea61465b7431cc843f874652173117b",
+      "bytes": 5282
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/browser-new-terms-attempt02.mjs": {
+      "sha256": "efa1576f011dab04fd44ee897a52ce92a8452410825237212eeca41254ee06c2",
+      "bytes": 5290
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/browser-new-terms.mjs": {
+      "sha256": "345a6cb12780f094dcb7caac3ab42085ab2e3e040cce12b553a32b060f59d7a1",
+      "bytes": 5797
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/bundle-generator-exclusions.json": {
+      "sha256": "46edf32890baad329005f2917e34181ea47728e597629ea9e3510130d27ce0b6",
+      "bytes": 1963
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/candidate-source-sha256.json": {
+      "sha256": "57bc7034cb7842be6f5c025cdc5a96db068995f3690cdea283cbda4c2d8c9eb4",
+      "bytes": 670
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/check-preservation.py": {
+      "sha256": "04a5cc5103a2579618c31ad105145be22c6ded336c21a92c8dd1b545fe49750f",
+      "bytes": 3184
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/coverage-self-test.json": {
+      "sha256": "50f50add4fd3fdb7b078948a679ec8aea228b491a38a857c9ba169bb03f7db01",
+      "bytes": 595
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/coverage-self-test.log": {
+      "sha256": "18a02ee28a817e4f186c9e14c1a98c521bb1b70f3113c232fb7bbce6f5b97cec",
+      "bytes": 144
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/entries/berry-keating.json": {
+      "sha256": "cd239114d83e00da6f261a6bc9ef865bad77e596e103dc05bccb72185f18db49",
+      "bytes": 3326
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/entries/borel-sigma-algebra.json": {
+      "sha256": "0b172071fde197078662f1ea77568b8d3c932c911c56f1fdbd776fc668b025bc",
+      "bytes": 4887
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/entries/characteristic-function.json": {
+      "sha256": "1d550ec661fb25f5a7ba5565d1045bd8bf9eea2653eb4af2db968cdbf1e06cea",
+      "bytes": 5137
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/entries/conditional-expectation.json": {
+      "sha256": "3994bfa7b0e728d4c797a16f5bd961713eec33812893b01a83438499f6f65ac4",
+      "bytes": 5936
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/entries/correlation.json": {
+      "sha256": "5db5ea13947c2c8e8abcae2704f6f360c8bd9faf9c7be0f94a8201ea1b166ee3",
+      "bytes": 4499
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/entries/critical-line.json": {
+      "sha256": "a7e7dcb8b2cf3b7b468c8e20d0f3697c786e8c7436b90dd6928013dd8ac080ac",
+      "bytes": 4505
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/entries/gaussian-measure.json": {
+      "sha256": "0e5f2e80b3f320e852be2131c03f0237fb48f11d7204bb2e4985e6cebfff19ea",
+      "bytes": 3539
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/entries/hamiltonian.json": {
+      "sha256": "f60c0dfc348e14b25072e7c562b374b9f2416596f905b51e069575eb65329ece",
+      "bytes": 5667
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/entries/heat-bath.json": {
+      "sha256": "d5edd07b1d4e99afe0b3256e27daeff5f984a25d3fb505550a283b1e2e1447ce",
+      "bytes": 7131
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/entries/hilbert-polya.json": {
+      "sha256": "ac35a4fd5950c5062010d3cafa63ab21d1462f81f25f4db377ac13ab610c6043",
+      "bytes": 3720
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/entries/living-proof.json": {
+      "sha256": "e841af4cedda235b0da743e431f2c50a56eac24be5bcb0bc91c3fcc387b24156",
+      "bytes": 3164
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/entries/nontrivial-zero.json": {
+      "sha256": "0685aea18be5d8d74c2d346dae45982b341cdafa90e9659637096d3c8f256bc9",
+      "bytes": 4754
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/entries/one-parameter-unitary-group.json": {
+      "sha256": "4cf47044d32947e7c0407310816bb74f15160907748ae890835a5c5e810e42b6",
+      "bytes": 3390
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/entries/operator-exponential.json": {
+      "sha256": "168934880ed14e485bb380d5e16b293e63322c9e4c3f0a11206c0ab8c092ad75",
+      "bytes": 5946
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/entries/pair-correlation.json": {
+      "sha256": "31b6ac43860ec99a8f47ebbc456964eef007d5afebac96b44dfac08224348b22",
+      "bytes": 5245
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/entries/schrodinger-equation.json": {
+      "sha256": "4a380514d2ccb32b21ebf0a42c8c8c975c1ea925b1b3a1b6113581755d734152",
+      "bytes": 4149
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/entries/spectral-theorem.json": {
+      "sha256": "4ec8349d55b6bbf357bf5030230f69c28f73bd06b9d450de3a8f3e7612f21834",
+      "bytes": 6767
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/entries/stones-theorem.json": {
+      "sha256": "aec6dc61f3e08d9925d13894c18e17a60ad7f56b4d382145d5c6562d86733749",
+      "bytes": 4003
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/entries/unitary-operator.json": {
+      "sha256": "15423d2eeae17d4f991abbdb84c75a42da408f0bfd7372c49c5d2c7969083245",
+      "bytes": 4137
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/environment.json": {
+      "sha256": "389bec81a84ab52bc03c4573a50d26afcf38217cf7fc070411d8514b2e674b96",
+      "bytes": 557
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/full-bundle-smoke.py": {
+      "sha256": "9fb5c70eaf28c064b1c556b5741b994c773b2e3af01718a17ca7c575c81d0cd5",
+      "bytes": 1074
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/generate-glossary.json": {
+      "sha256": "0c4651cd38cbc2e37e1f97953a7a41e41a676e8ae0ff851cc12ef93bbbd71a28",
+      "bytes": 567
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/generate-glossary.log": {
+      "sha256": "640c5c8b7e4f01662f6ecbcb802011db3a0f6da89695b11b3f8deb4f8fab81aa",
+      "bytes": 97
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/independent-reviews.json": {
+      "sha256": "bcacf957e1471ee654f4668a9a0dd55132e6fa4b81bdddf7db93c57d6094cfeb",
+      "bytes": 2527
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/initial-audit.md": {
+      "sha256": "e060cbb5f4e586b413415e58e5c61912da1cd269fc70f8c8e13ba3b02552290e",
+      "bytes": 3100
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/local-dashboard-bundle.mjs": {
+      "sha256": "91b1ca9cfed3186d4d08e919c7d0f278774cb914f247c142948f5e1efbfe8a55",
+      "bytes": 1743
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/local-server.log": {
+      "sha256": "8686e93038170f4c2090456e3764cb2db4a523f490a75fb90e15ce57ad4bb709",
+      "bytes": 2149
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/make-validation.py": {
+      "sha256": "153647f1ca103f837bd58f69084f1b6e7a36daa11bedccb7f240d6997b13b6a7",
+      "bytes": 4959
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/matrix-review-corrections.json": {
+      "sha256": "782c39d45456b28480477b6df8b9515ea09595975af0631e8635b52821502f43",
+      "bytes": 664
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/module-review-data.py": {
+      "sha256": "24f1cbdd00797b3cec6ff861714fda8315c771366848fd0f5339c4131074dcb0",
+      "bytes": 11646
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/module-review-data.py.initial.gz": {
+      "sha256": "97cbe0548b31b05e69980d64cc2781f26090e60ffd5a54ff8502b76f84c2fd23",
+      "bytes": 4238,
+      "decompressed_sha256": "5a9dc1cd8d3d5efa85a90fe3989782ff7fef76ebd9dde6c2b84e260367c7e6c6",
+      "decompressed_bytes": 11608
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/module-review.json": {
+      "sha256": "3f30b7eaf6b820c3d636bc304cc65e8f914df5af27ec11c76bb74adc92ea9d9b",
+      "bytes": 27118
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/module-review.json.initial.gz": {
+      "sha256": "6a62c78f425c72eaba7e1d1a388cd858a006c9572119978729d8292e06780de5",
+      "bytes": 6227,
+      "decompressed_sha256": "c1e0ee5ba3b4ac0a565451d1142d5d6381586f31390fb22f61c678eb4a370273",
+      "decompressed_bytes": 27080
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/preservation.json": {
+      "sha256": "91baa5d434d5eec78db197c1c7194923360eea017879060cf473e818f621d365",
+      "bytes": 2861
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/run-check.py": {
+      "sha256": "3e9fc1d24a537b4343092c0c0b8fdfb41eec23818ea2ce78859017b8f58f5c4c",
+      "bytes": 999
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/scope.md": {
+      "sha256": "d0199d8fb7e7bf65fbbe9b21eb7ac8836895cb7c90c344bf15e0d10501370cb8",
+      "bytes": 6782
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/screenshots/conditional-expectation-desktop.png": {
+      "sha256": "2a44461379e67a1aeaff8a547088ff3427a34ca52ea2fa78ae185b2deed310d5",
+      "bytes": 244720
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/screenshots/heat-bath-mobile-popup.png": {
+      "sha256": "6ffaf0d4924e9e92023d784557104441bdfc7f666e722cd99b79704fa505fd2d",
+      "bytes": 106650
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/semantic-self-test.json": {
+      "sha256": "6cca7f96c086048daee10e92f964c7b60738207c8a9e05fe2f5331111ffebb09",
+      "bytes": 595
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/semantic-self-test.log": {
+      "sha256": "ce19ee2d3ce94f3b66dfc4460ac7071472cc320d0501aab56f22fdc95213b15e",
+      "bytes": 27
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/source-commit.json": {
+      "sha256": "d9925dd9fb83d01bac7b409ec2e04e22201a8b59a26f3e647a10dd0f34954d1d",
+      "bytes": 628
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/source-commit.log": {
+      "sha256": "f4433f4a2c15f0bf34466015f24eb83cbe08ea9ab29cd689a0d33756e6b03136",
+      "bytes": 15144
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/source-diffs/GaussianMeasure.lean.diff": {
+      "sha256": "104fcad1664e44d5c0b16e0f3927321ba7056c375713381aec94775036135890",
+      "bytes": 946
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/source-diffs/RiemannHypothesis.lean.diff": {
+      "sha256": "5e2a58332ba62d8439464e31e09d71f48bde0f96f5f5573b1b0610294f64b37a",
+      "bytes": 1313
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/source-diffs/STRATEGY.md.diff": {
+      "sha256": "731ddc62886cd4b623583fe469172f5c4bb95e02c73f5c6d0b4faefcd141b484",
+      "bytes": 5732
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/source-diffs/SpectralTheorem.lean.diff": {
+      "sha256": "4f7cfd27eae2d6f376c14a1c56d4fbfeeaf10d3af53bb62d1c7e8dbbd586b188",
+      "bytes": 1103
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/source-diffs/StonesTheorem.lean.diff": {
+      "sha256": "60cae44bb1b373013f572099981bcf6cefb76b730253124d454cafb8901b4197",
+      "bytes": 2391
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/source-signature.log": {
+      "sha256": "79f22b3085d043377ff4719014daa6bbede7a9c0671b2bd2f73601592f57f85b",
+      "bytes": 197
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/staged-authored-diff-check.json": {
+      "sha256": "053af001aca03e6c047c4ce6c9bcf0d030adeed9bbcc11ab5c8b6b13d3c8a322",
+      "bytes": 665
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/staged-authored-diff-check.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/staged-diff-check.json": {
+      "sha256": "8fe811bbcc75d7a1cdef1dff0a40dace42a6d16f29b8a521c2bc52081549348b",
+      "bytes": 573
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/staged-diff-check.log": {
+      "sha256": "6ef058a00d13ad5370c5f0d776d59bbef5300946dfc223bc38241931d92cde9e",
+      "bytes": 304
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/stale-review-renewals.json": {
+      "sha256": "2ca0ba4756b586a194bbfc0b81e6081e31c5808aa07753e6691a7a702edc749a",
+      "bytes": 7717
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/standard-build-pages.json": {
+      "sha256": "6194aa07eb99e325557dd74a2d59f2d5916eb247df6312f10aa05fd7b5e478ba",
+      "bytes": 572
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/standard-build-pages.log": {
+      "sha256": "d04cecf4ff54e98c4f59511be8dc4a30aa206c5cfd10cde545100fd773a7e823",
+      "bytes": 1358
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/standard-build-server.log": {
+      "sha256": "f1688225dfcdde51bf9e5a580d0b0ba2ff36d3d25e353fc947fdf7abfb8ed02e",
+      "bytes": 773
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/standard-build-smoke.json": {
+      "sha256": "aff1ad58eacd470086917129c09981bebfbb91666ba4cc7d837cc0a9c163e10d",
+      "bytes": 606
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/standard-build-smoke.log": {
+      "sha256": "e4ae88e7743ac2dc492bdc88b6ba7cab48bdf0ef85f71acc3d215bd5b0aa6c5f",
+      "bytes": 2328
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/standard-dashboard-build-01.json": {
+      "sha256": "6612524e1b96259a5d266ec266acfd5dc4afd3cf34b7af8d681a291efd8f3930",
+      "bytes": 587
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/standard-dashboard-build-01.log": {
+      "sha256": "720b650b55fa0cf4eb3ee1eb57b0a95715cad4debfa911cf92b93accfd759a45",
+      "bytes": 3658
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/00.after.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679,
+      "decompressed_sha256": "5848b57f7ce7d09d4c75b18544d1538279dc6c355e39f1441218cc1f838c4dc6",
+      "decompressed_bytes": 243868
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/00.before.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679,
+      "decompressed_sha256": "5848b57f7ce7d09d4c75b18544d1538279dc6c355e39f1441218cc1f838c4dc6",
+      "decompressed_bytes": 243868
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/01.after.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774,
+      "decompressed_sha256": "3248b89b4b5d806ba30bcce2ed3930ac41c20da275e40a9eb5d2a64d5b0e6574",
+      "decompressed_bytes": 29899
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/01.before.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774,
+      "decompressed_sha256": "3248b89b4b5d806ba30bcce2ed3930ac41c20da275e40a9eb5d2a64d5b0e6574",
+      "decompressed_bytes": 29899
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/02.after.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164,
+      "decompressed_sha256": "b737b6d19362b4daeef998c3c145046c49ed7cd04deb9d74bc7e98568e989ad7",
+      "decompressed_bytes": 46715
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/02.before.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164,
+      "decompressed_sha256": "b737b6d19362b4daeef998c3c145046c49ed7cd04deb9d74bc7e98568e989ad7",
+      "decompressed_bytes": 46715
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/03.after.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562,
+      "decompressed_sha256": "4da2cb564cff6bd5678be46aef72cc290af68ef1cbc162a35aa8127d63b72cca",
+      "decompressed_bytes": 18035
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/03.before.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562,
+      "decompressed_sha256": "4da2cb564cff6bd5678be46aef72cc290af68ef1cbc162a35aa8127d63b72cca",
+      "decompressed_bytes": 18035
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/04.after.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200,
+      "decompressed_sha256": "4f7980bab059c9b75b1bd7a9486529ec93041b98fbbd579d588e7b3ebc148311",
+      "decompressed_bytes": 20321
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/04.before.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200,
+      "decompressed_sha256": "4f7980bab059c9b75b1bd7a9486529ec93041b98fbbd579d588e7b3ebc148311",
+      "decompressed_bytes": 20321
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/05.after.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631,
+      "decompressed_sha256": "e43bb3a1a694e385413caffea1b91ed9c6570b3c9cb5416180d463167be511d6",
+      "decompressed_bytes": 5579
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/05.before.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631,
+      "decompressed_sha256": "e43bb3a1a694e385413caffea1b91ed9c6570b3c9cb5416180d463167be511d6",
+      "decompressed_bytes": 5579
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/06.after.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313,
+      "decompressed_sha256": "4c7fbbf5f28b981d50df3986878b1313ed008ad00098e6d915b8c6ce0a71ec16",
+      "decompressed_bytes": 387
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/06.before.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313,
+      "decompressed_sha256": "4c7fbbf5f28b981d50df3986878b1313ed008ad00098e6d915b8c6ce0a71ec16",
+      "decompressed_bytes": 387
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/07.after.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746,
+      "decompressed_sha256": "0606a3bf8c9f79411a19257c4663105c5569a52ffe5cea9b2f1f0c46e4f81f53",
+      "decompressed_bytes": 1277367
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/07.before.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746,
+      "decompressed_sha256": "0606a3bf8c9f79411a19257c4663105c5569a52ffe5cea9b2f1f0c46e4f81f53",
+      "decompressed_bytes": 1277367
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/08.after.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832,
+      "decompressed_sha256": "e38c57265e0c53aa7aadbb137091d4c122485d275af5e1f7b8b9d99658cd19a1",
+      "decompressed_bytes": 926800
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/08.before.gz": {
+      "sha256": "482e9b932f9b9a8737af5914123b6d2eec6e4d45a8911ec0e4fa6bb67c3ec793",
+      "bytes": 90832,
+      "decompressed_sha256": "014e22292c06e90706b95637a5ece9c62a729d8784ebe265f88d763d0cb693a9",
+      "decompressed_bytes": 926800
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/08.diff.gz": {
+      "sha256": "63ba00fc4b0c47ce2efa496bac814829deac707d5c8449449b25df2fdee4f760",
+      "bytes": 327,
+      "decompressed_sha256": "2f00d0ec5842ebe81e4543216dd60d5cc5e0b8eb7c21cc783c83f420c2e15caa",
+      "decompressed_bytes": 586
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/09.after.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370,
+      "decompressed_sha256": "a9169ecf8f6512bc1f15e27cd8ff8a1c60af3255e5443bbbd63308552c206943",
+      "decompressed_bytes": 14361
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/09.before.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370,
+      "decompressed_sha256": "a9169ecf8f6512bc1f15e27cd8ff8a1c60af3255e5443bbbd63308552c206943",
+      "decompressed_bytes": 14361
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/10.after.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020,
+      "decompressed_sha256": "5f7d4cc2c97f683b986608ed2c36a9f7fe9be346badb9dc699e5b7ba21f14841",
+      "decompressed_bytes": 22079
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/10.before.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020,
+      "decompressed_sha256": "5f7d4cc2c97f683b986608ed2c36a9f7fe9be346badb9dc699e5b7ba21f14841",
+      "decompressed_bytes": 22079
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/after.json": {
+      "sha256": "0b816af56d3d933e3bff5c0dd8503c721bb00e45783502a54bd35198a697ef18",
+      "bytes": 2621
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/before.json": {
+      "sha256": "1bb573a499799446f7eb86c8fee3fad24091e419db8b89c4473e1010f30155a1",
+      "bytes": 2266
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/restoration.json": {
+      "sha256": "3e40dfba09a1f5dc71df4aff05442c8da4b564b08ab63dd31a81ea9e0058c8cc",
+      "bytes": 162
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/source-commit-hook/tracked-before.json.gz": {
+      "sha256": "2acedf5acd68484a181291131620f96999276f38b6407e02e3a450ed19706e82",
+      "bytes": 781221,
+      "decompressed_sha256": "015cfe79e834e6cfb5217ee17070e9f99e1f7036d1a976c7b7d8832b07289faf",
+      "decompressed_bytes": 2155176
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/00.after.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679,
+      "decompressed_sha256": "5848b57f7ce7d09d4c75b18544d1538279dc6c355e39f1441218cc1f838c4dc6",
+      "decompressed_bytes": 243868
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/00.before.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679,
+      "decompressed_sha256": "5848b57f7ce7d09d4c75b18544d1538279dc6c355e39f1441218cc1f838c4dc6",
+      "decompressed_bytes": 243868
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/01.after.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774,
+      "decompressed_sha256": "3248b89b4b5d806ba30bcce2ed3930ac41c20da275e40a9eb5d2a64d5b0e6574",
+      "decompressed_bytes": 29899
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/01.before.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774,
+      "decompressed_sha256": "3248b89b4b5d806ba30bcce2ed3930ac41c20da275e40a9eb5d2a64d5b0e6574",
+      "decompressed_bytes": 29899
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/02.after.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164,
+      "decompressed_sha256": "b737b6d19362b4daeef998c3c145046c49ed7cd04deb9d74bc7e98568e989ad7",
+      "decompressed_bytes": 46715
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/02.before.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164,
+      "decompressed_sha256": "b737b6d19362b4daeef998c3c145046c49ed7cd04deb9d74bc7e98568e989ad7",
+      "decompressed_bytes": 46715
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/03.after.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562,
+      "decompressed_sha256": "4da2cb564cff6bd5678be46aef72cc290af68ef1cbc162a35aa8127d63b72cca",
+      "decompressed_bytes": 18035
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/03.before.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562,
+      "decompressed_sha256": "4da2cb564cff6bd5678be46aef72cc290af68ef1cbc162a35aa8127d63b72cca",
+      "decompressed_bytes": 18035
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/04.after.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200,
+      "decompressed_sha256": "4f7980bab059c9b75b1bd7a9486529ec93041b98fbbd579d588e7b3ebc148311",
+      "decompressed_bytes": 20321
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/04.before.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200,
+      "decompressed_sha256": "4f7980bab059c9b75b1bd7a9486529ec93041b98fbbd579d588e7b3ebc148311",
+      "decompressed_bytes": 20321
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/05.after.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631,
+      "decompressed_sha256": "e43bb3a1a694e385413caffea1b91ed9c6570b3c9cb5416180d463167be511d6",
+      "decompressed_bytes": 5579
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/05.before.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631,
+      "decompressed_sha256": "e43bb3a1a694e385413caffea1b91ed9c6570b3c9cb5416180d463167be511d6",
+      "decompressed_bytes": 5579
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/06.after.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313,
+      "decompressed_sha256": "4c7fbbf5f28b981d50df3986878b1313ed008ad00098e6d915b8c6ce0a71ec16",
+      "decompressed_bytes": 387
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/06.before.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313,
+      "decompressed_sha256": "4c7fbbf5f28b981d50df3986878b1313ed008ad00098e6d915b8c6ce0a71ec16",
+      "decompressed_bytes": 387
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/07.after.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746,
+      "decompressed_sha256": "0606a3bf8c9f79411a19257c4663105c5569a52ffe5cea9b2f1f0c46e4f81f53",
+      "decompressed_bytes": 1277367
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/07.before.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746,
+      "decompressed_sha256": "0606a3bf8c9f79411a19257c4663105c5569a52ffe5cea9b2f1f0c46e4f81f53",
+      "decompressed_bytes": 1277367
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/08.after.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832,
+      "decompressed_sha256": "e38c57265e0c53aa7aadbb137091d4c122485d275af5e1f7b8b9d99658cd19a1",
+      "decompressed_bytes": 926800
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/08.before.gz": {
+      "sha256": "482e9b932f9b9a8737af5914123b6d2eec6e4d45a8911ec0e4fa6bb67c3ec793",
+      "bytes": 90832,
+      "decompressed_sha256": "014e22292c06e90706b95637a5ece9c62a729d8784ebe265f88d763d0cb693a9",
+      "decompressed_bytes": 926800
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/08.diff.gz": {
+      "sha256": "63ba00fc4b0c47ce2efa496bac814829deac707d5c8449449b25df2fdee4f760",
+      "bytes": 327,
+      "decompressed_sha256": "2f00d0ec5842ebe81e4543216dd60d5cc5e0b8eb7c21cc783c83f420c2e15caa",
+      "decompressed_bytes": 586
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/09.after.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370,
+      "decompressed_sha256": "a9169ecf8f6512bc1f15e27cd8ff8a1c60af3255e5443bbbd63308552c206943",
+      "decompressed_bytes": 14361
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/09.before.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370,
+      "decompressed_sha256": "a9169ecf8f6512bc1f15e27cd8ff8a1c60af3255e5443bbbd63308552c206943",
+      "decompressed_bytes": 14361
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/10.after.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020,
+      "decompressed_sha256": "5f7d4cc2c97f683b986608ed2c36a9f7fe9be346badb9dc699e5b7ba21f14841",
+      "decompressed_bytes": 22079
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/10.before.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020,
+      "decompressed_sha256": "5f7d4cc2c97f683b986608ed2c36a9f7fe9be346badb9dc699e5b7ba21f14841",
+      "decompressed_bytes": 22079
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/after.json": {
+      "sha256": "0222d61d247e93c084e49b22f864ae853e54e3f7c297391a0ab82766a53f7f9a",
+      "bytes": 2621
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/before.json": {
+      "sha256": "63f750e5817afad743ec83fd0526c1325a0c6247ca8d40db885a707d12a2d040",
+      "bytes": 2266
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/restoration.json": {
+      "sha256": "3e40dfba09a1f5dc71df4aff05442c8da4b564b08ab63dd31a81ea9e0058c8cc",
+      "bytes": 162
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs/standard-build-01/tracked-before.json.gz": {
+      "sha256": "2acedf5acd68484a181291131620f96999276f38b6407e02e3a450ed19706e82",
+      "bytes": 781221,
+      "decompressed_sha256": "015cfe79e834e6cfb5217ee17070e9f99e1f7036d1a976c7b7d8832b07289faf",
+      "decompressed_bytes": 2155176
+    },
+    "META/wilson-glossary-maintenance-2026-10-12/validation-outputs.py": {
+      "sha256": "115ea65cc7f437b2f99fa7a7521030ca2573d3f94a28536c726d1717e792daad",
+      "bytes": 4177
+    }
+  },
+  "preservation": "Six glossary paths and owned META only; prior receipt/history/SVG/Lean bytes preserved; exact 11 auxiliary outputs restored and auxiliary claim released",
+  "known_limits": [
+    "Expected baseline coverage failure retained",
+    "Two new-term browser harness failures retained; third passed without production repairs",
+    "Broad staged diff-check flags three literal Git context spaces in preserved raw STRATEGY diff; authored-source check excluding raw diff evidence passes",
+    "Baseline, scoped-after and normal-bundle smoke share one nonfatal D3-blocked warning",
+    "Normal full build has existing domain classifier fallbacks, Node module-type warning and unavailable local proof verification; no Lean build was run",
+    "Browser/API fixtures are local; no live/publication readback claimed",
+    "Final Tower lifecycle/main merge and append-only STRATEGY review renewal remain pending exact coordinator-supplied base"
+  ]
+}
