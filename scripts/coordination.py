@@ -122,8 +122,9 @@ def evidence_file(root, raw):
     return relative, path
 
 
-def committed_evidence(root, head, raw):
-    relative, path = evidence_file(root, raw)
+def evidence_blob(root, head, raw):
+    """Read a literal regular-file receipt from the pinned tree, without a checkout."""
+    relative = evidence_path(raw)
     entries = git_bytes(root, "--literal-pathspecs", "ls-tree", "-z", "--full-tree",
                         head, "--", relative).split(b"\0")
     entries = [entry for entry in entries if entry]
@@ -133,12 +134,28 @@ def committed_evidence(root, head, raw):
     mode, kind, blob = metadata.decode().split()
     if name != os.fsencode(relative) or mode not in ("100644", "100755") or kind != "blob":
         raise CoordinationError(f"Evidence must be a regular file blob at submitted HEAD: {relative}")
-    committed = git_bytes(root, "cat-file", "blob", blob)
+    return relative, blob, git_bytes(root, "cat-file", "blob", blob)
+
+
+def committed_evidence(root, head, raw):
+    relative, path = evidence_file(root, raw)
+    _, blob, committed = evidence_blob(root, head, relative)
     if path.read_bytes() != committed:
         raise CoordinationError(f"Evidence bytes differ from submitted HEAD: {relative}")
     if dirty_scope(root, [relative]):
         raise CoordinationError(f"Evidence has staged or uncommitted changes: {relative}")
     return dict(path=relative, sha256=hashlib.sha256(committed).hexdigest(), head=head, blob=blob)
+
+
+def verify_submission_evidence(root, head, receipts):
+    """Verify even legacy receipts against submitted objects, never local files."""
+    for receipt in receipts:
+        relative, blob, committed = evidence_blob(root, head, receipt["path"])
+        if (relative != receipt["path"] or
+                hashlib.sha256(committed).hexdigest() != receipt["sha256"] or
+                ("blob" in receipt and receipt["blob"] != blob) or
+                ("head" in receipt and receipt["head"] != head)):
+            raise CoordinationError(f"Evidence receipt differs from submitted HEAD: {relative}")
 
 
 def dirty_scope(root, paths):
@@ -228,6 +245,11 @@ def validate(db):
                     event["action"] != "renew" or
                     not isinstance(event.get("branch"), str) or not event["branch"]):
                 raise CoordinationError("Invalid token reissue audit; preserve it and investigate")
+            if event.get("operation") == "reissue" and ("actor" in event or "cwd" in event):
+                if (not isinstance(event.get("actor"), str) or not event["actor"].strip() or
+                        not isinstance(event.get("cwd"), str) or
+                        not Path(event["cwd"]).is_absolute()):
+                    raise CoordinationError("Invalid token reissue caller; preserve it and investigate")
         if "disposition" in row:
             if (row["state"] != "released" or
                     row["disposition"] not in ("integrated", "recovered") or
@@ -344,10 +366,18 @@ class Registry:
         """Rotate a lost token at its owner location, without renewing its lease."""
         with self.transaction() as db:
             row = self.owner_location(db, task)
+            actor = os.environ.get("PHYSPROOF_AGENT", "").strip()
+            if not actor:
+                raise CoordinationError("Token reissue requires explicit PHYSPROOF_AGENT")
+            caller_cwd = Path.cwd().resolve()
+            if not caller_cwd.is_relative_to(self.root):
+                raise CoordinationError("Run token reissue with the caller cwd inside its recorded worktree; "
+                                        "--root does not authorize another caller location")
             # Schema-1 readers know renew; the extension distinguishes token
             # rotation from heartbeat/expiry renewal and contains no token.
             row["history"].append(dict(at=timestamp(), action="renew", operation="reissue",
-                                       owner=row["owner"], worktree=row["worktree"], branch=row["branch"]))
+                                       owner=row["owner"], worktree=row["worktree"], branch=row["branch"],
+                                       actor=actor, cwd=str(caller_cwd)))
             row["token"] = str(uuid.uuid4())
             return dict(row)
 
@@ -482,6 +512,7 @@ class Registry:
                 tree = git(self.root, "rev-parse", "--verify", f"{head}^{{tree}}")
                 if head != row["head"] or tree != row["tree"]:
                     raise CoordinationError("Submitted head/tree does not match its Git objects")
+                verify_submission_evidence(self.root, head, row["evidence"])
                 main = git(self.root, "rev-parse", "--verify", "refs/remotes/origin/main^{commit}")
                 try:
                     git(self.root, "merge-base", "--is-ancestor", head, main)

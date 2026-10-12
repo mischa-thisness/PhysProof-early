@@ -24,7 +24,7 @@ spec.loader.exec_module(c)
 def isolated_environment():
     env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
     env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
-               GIT_TERMINAL_PROMPT="0")
+               GIT_TERMINAL_PROMPT="0", PHYSPROOF_AGENT="Fixture worker")
     return env
 
 
@@ -55,14 +55,18 @@ class Ownership(unittest.TestCase):
         self.other = Path(self.temp.name) / "other"
         self.run_git("worktree", "add", "-b", "handoff/fixture/other", str(self.other))
         self.a, self.b = c.Registry(self.root), c.Registry(self.other)
+        previous_cwd = Path.cwd()
+        os.chdir(self.root)
+        self.addCleanup(os.chdir, previous_cwd)
 
     def run_git(self, *args):
         return c.git(self.root, *args)
 
-    def cli(self, *args, root=None, script=SCRIPT, env=None, timeout=5):
+    def cli(self, *args, root=None, script=SCRIPT, env=None, timeout=5, cwd=None):
         try:
             return subprocess.run([sys.executable, str(script), "--root", str(root or self.root), *args],
-                                  env=env or self.env, capture_output=True, text=True, timeout=timeout)
+                                  env=env or self.env, cwd=cwd or self.root,
+                                  capture_output=True, text=True, timeout=timeout)
         except subprocess.TimeoutExpired:
             # Do not include a token-bearing argv in unittest's failure output.
             self.fail("Fixture CLI exceeded its bounded subprocess timeout")
@@ -351,6 +355,8 @@ class Ownership(unittest.TestCase):
         event = replacement["history"][-1]
         self.assertEqual((event["action"], event["operation"], event["branch"]),
                          ("renew", "reissue", "main"))
+        self.assertEqual(event["actor"], "Fixture worker")
+        self.assertEqual(event["cwd"], str(self.root))
         self.assertNotIn("token", event)
         for operation in ("check", "renew", "release", "submit", "handoff"):
             with self.subTest(operation=operation), self.assertRaisesRegex(c.CoordinationError, "Stale"):
@@ -508,7 +514,9 @@ class Ownership(unittest.TestCase):
         original = json.loads(path.read_text())
         mutations = (("evidence", "head", "f" * 40), ("evidence", "blob", None),
                      ("evidence", "path", "*.txt"), ("history", "operation", "takeover"),
-                     ("history", "action", "handoff"), ("history", "branch", ""))
+                     ("history", "action", "handoff"), ("history", "branch", ""),
+                     ("history", "actor", " \t"), ("history", "cwd", "relative"),
+                     ("history", "cwd", None))
         for section, field, value in mutations:
             with self.subTest(section=section, field=field):
                 bad = copy.deepcopy(original)
@@ -539,6 +547,107 @@ class Ownership(unittest.TestCase):
         self.assertEqual(json.loads(result.stdout)["head"], self.run_git("rev-parse", "HEAD"))
         self.assertFalse((Path(self.temp.name) / "foreign.index").exists())
         self.assertFalse((Path(self.temp.name) / "foreign-common").exists())
+
+    def test_reissue_requires_actor_and_actual_caller_inside_recorded_worktree(self):
+        self.claim()
+        path = self.a.directory / "registry.json"
+        before = path.read_bytes()
+        for actor in (None, "", " \t"):
+            env = dict(self.env)
+            if actor is None:
+                env.pop("PHYSPROOF_AGENT", None)
+            else:
+                env["PHYSPROOF_AGENT"] = actor
+            result = self.cli("reissue", "--task", "one", env=env)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("PHYSPROOF_AGENT", json.loads(result.stdout)["error"])
+            self.assertTrue(path.read_bytes() == before)
+        prefix_sibling = self.root.with_name(self.root.name + "-sibling")
+        prefix_sibling.mkdir()
+        alias_outside = self.root / "outside-alias"
+        alias_outside.symlink_to(self.other, target_is_directory=True)
+        for caller in (self.other, self.root.parent, prefix_sibling, alias_outside):
+            with self.subTest(caller=caller):
+                result = self.cli("reissue", "--task", "one", root=self.root, cwd=caller)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("caller cwd", json.loads(result.stdout)["error"])
+                self.assertTrue(path.read_bytes() == before)
+        nested = self.root / "nested" / "directory"
+        nested.mkdir(parents=True)
+        result = self.cli("reissue", "--task", "one", root=self.root, cwd=nested)
+        self.assertEqual(result.returncode, 0)
+        event = json.loads(result.stdout)["history"][-1]
+        self.assertEqual(event["cwd"], str(nested))
+        self.assertEqual(event["actor"], "Fixture worker")
+
+    def test_legacy_reissue_audit_without_caller_fields_remains_readable(self):
+        self.claim()
+        self.a.reissue("one")
+        path = self.a.directory / "registry.json"
+        db = json.loads(path.read_text())
+        event = db["tasks"]["one"]["history"][-1]
+        del event["actor"], event["cwd"]
+        path.write_text(json.dumps(db))
+        self.assertEqual(self.a.status()["tasks"][0]["state"], "active")
+
+    def test_submit_rechecks_head_after_reading_evidence(self):
+        row = self.claim()
+        receipt = self.committed_receipt()
+        path = self.a.directory / "registry.json"
+        before = path.read_bytes()
+        read_receipt = c.committed_evidence
+
+        def move_head(*args):
+            result = read_receipt(*args)
+            self.run_git("commit", "--allow-empty", "-qm", "concurrent head advance")
+            return result
+
+        with patch.object(c, "committed_evidence", side_effect=move_head):
+            with self.assertRaisesRegex(c.CoordinationError, "HEAD changed"):
+                self.a.operation("submit", "one", row["token"], evidence=[receipt])
+        self.assertTrue(path.read_bytes() == before)
+
+    def test_submit_rechecks_branch_even_when_head_is_unchanged(self):
+        row = self.claim()
+        receipt = self.committed_receipt()
+        path = self.a.directory / "registry.json"
+        before = path.read_bytes()
+        head = self.run_git("rev-parse", "HEAD")
+        read_receipt = c.committed_evidence
+
+        def change_branch(*args):
+            result = read_receipt(*args)
+            self.run_git("switch", "-c", "concurrent-branch")
+            return result
+
+        with patch.object(c, "committed_evidence", side_effect=change_branch):
+            with self.assertRaisesRegex(c.CoordinationError, "branch main"):
+                self.a.operation("submit", "one", row["token"], evidence=[receipt])
+        self.assertEqual(self.run_git("rev-parse", "HEAD"), head)
+        self.assertTrue(path.read_bytes() == before)
+
+    def test_production_git_helper_strips_inherited_git_variables(self):
+        poison = {"GIT_DIR": str(self.other / ".git"),
+                  "GIT_WORK_TREE": str(self.other),
+                  "GIT_INDEX_FILE": str(Path(self.temp.name) / "foreign.index"),
+                  "GIT_OBJECT_DIRECTORY": str(Path(self.temp.name) / "missing-objects"),
+                  "GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "core.bare",
+                  "GIT_CONFIG_VALUE_0": "true", "GIT_TRACE": "1",
+                  "GIT_OPTIONAL_LOCKS": "1", "GIT_UNKNOWN_FUTURE_VARIABLE": "poison"}
+        run = subprocess.run
+        calls = []
+
+        def inspect_run(*args, **kwargs):
+            calls.append(kwargs["env"])
+            return run(*args, **kwargs)
+
+        with patch.dict(os.environ, poison), patch.object(c.subprocess, "run", side_effect=inspect_run):
+            self.assertEqual(c.identity(self.root)[0], self.root)
+        self.assertTrue(calls)
+        for env in calls:
+            self.assertEqual({k: v for k, v in env.items() if k.startswith("GIT_")},
+                             {"GIT_OPTIONAL_LOCKS": "0"})
+            self.assertEqual(env["PHYSPROOF_AGENT"], "Fixture worker")
 
     def test_replace_ref_cannot_forge_committed_evidence_bytes(self):
         row = self.claim()
