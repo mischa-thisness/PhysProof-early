@@ -1,0 +1,331 @@
+{
+  "generated": "2026-10-12T07:59:03.679377+00:00",
+  "findings": [
+    {
+      "name": "thermodynamic_limit_exists",
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 215,
+      "unused": [
+        "hd",
+        "family",
+        "h\u0394\u2080"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "high",
+      "self_annotated": true,
+      "proof_preview": "by                           exact huniform 1 one_pos"
+    },
+    {
+      "name": "thermodynamic_limit_preserves_OS",
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 243,
+      "unused": [
+        "hd",
+        "family",
+        "h\u0394\u2080"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "high",
+      "self_annotated": true,
+      "proof_preview": "by         exact hOS 1 one_pos"
+    },
+    {
+      "name": "thermodynamic_limit_preserves_gap",
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 265,
+      "unused": [
+        "hd",
+        "h\u0394\u2080",
+        "family"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "high",
+      "self_annotated": true,
+      "proof_preview": "by         exact huniform 1 one_pos"
+    },
+    {
+      "name": "activationProbability_le_uniform",
+      "file": "PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean",
+      "line": 50,
+      "unused": [
+        "h\u03b2",
+        "hs"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold activationProbability   have h := Real.exp_le_exp.mpr (show -2 * \u03b2 \u2264 -\u03b2 * (2 - s) by nlinarith)   linarith"
+    },
+    {
+      "name": "activationBound_nonneg",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonActivatedDomination.lean",
+      "line": 38,
+      "unused": [
+        "h\u03b2"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold activationBound   exact sub_nonneg.mpr (Real.exp_le_one_iff.mpr (by linarith))"
+    },
+    {
+      "name": "anchor_activationWeight_pos",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean",
+      "line": 289,
+      "unused": [
+        "h\u03b2"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [(anchor_activationWeight_extremes \u03b2).1]   exact mul_pos (Real.exp_pos _) (sub_pos.mpr (Real.one_lt_exp_iff.mpr (by linarith)))"
+    },
+    {
+      "name": "anchor_unionWeight_pos",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonActivatedTwoCopy.lean",
+      "line": 701,
+      "unused": [
+        "h\u03b2"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [(anchor_unionWeight_values \u03b2).1]   exact mul_pos (Real.exp_pos _) (sub_pos.mpr (Real.one_lt_exp_iff.mpr (by linarith)))"
+    },
+    {
+      "name": "asymptotic_freedom_SUN",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 229,
+      "unused": [
+        "hN"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by      set \u03b2\u2080 := betaCoefficient_SUN N with h\u03b2\u2080_def   have h\u03b2\u2080 : 0 < \u03b2\u2080 := betaCoefficient_SUN_pos N (Nat.one_le_iff_ne_zero.mpr (by omega))            set cou"
+    },
+    {
+      "name": "cluster_expansion_exponentialDecay",
+      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+      "line": 490,
+      "unused": [
+        "hm"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": true,
+      "proof_preview": "by                                       refine \u27e8max 1 \u2191(X \u222a Y).card,     lt_max_of_lt_left one_pos, ?_\u27e9   have hd1 : d \u2264 1 := _hdist   unfold pressure   calc \u2211"
+    },
+    {
+      "name": "countP_range_zero_eq_one",
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 267,
+      "unused": [
+        "hI"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   induction I with   | zero => omega   | succ n ih =>       rcases Nat.eq_zero_or_pos n with h | h       \u00b7 subst h; decide       \u00b7 rw [List.range_succ, List."
+    },
+    {
+      "name": "couplingRecursion_increment_uniform_bound",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 625,
+      "unused": [
+        "h\u03b3\u2080"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro k   have hrem := rec.remainder_bound k   have hr_le : rec.r k \u2264 rec.C_sf * (rec.g k) ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 (rec.g k)) :=     (abs_le.mp "
+    },
+    {
+      "name": "degree_weight_lt_one_sharp",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
+      "line": 361,
+      "unused": [
+        "hd"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hD : (0 : \u211d) < ((4 * (2 * (d - 1) - 1) : \u2115) : \u211d) := by     have : 0 < 4 * (2 * (d - 1) - 1) := by omega     exact_mod_cast this   have key := Activate"
+    },
+    {
+      "name": "doubledActivation_nonneg",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean",
+      "line": 230,
+      "unused": [
+        "h\u03b2"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold doubledActivation   exact sub_nonneg.mpr (Real.exp_le_one_iff.mpr (by linarith))"
+    },
+    {
+      "name": "doubled_degree_four_lt_one",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean",
+      "line": 239,
+      "unused": [
+        "h\u03b2"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h := doubledActivation_le_four_mul \u03b2   linarith"
+    },
+    {
+      "name": "geometric_cauchy_bound",
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 339,
+      "unused": [
+        "hm"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro L' hLL'         by_cases heq : L = L'   \u00b7 subst heq; simp     apply mul_nonneg     \u00b7 apply div_nonneg hC.le       linarith [Real.exp_lt_one_iff.mpr ("
+    },
+    {
+      "name": "halvingSteps_invSq",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "line": 217,
+      "unused": [
+        "hg"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   simp only [halvingSteps_coupling_in]   rw [inv_div, div_pow, two_pow_sq]"
+    },
+    {
+      "name": "kpMargin_pos",
+      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+      "line": 823,
+      "unused": [
+        "h"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold kpMargin   linarith"
+    },
+    {
+      "name": "kpMargin_resilient",
+      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+      "line": 841,
+      "unused": [
+        "hbound"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold kpMargin   linarith"
+    },
+    {
+      "name": "latticeGapSurvivesContinuumLimit",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "line": 112,
+      "unused": [
+        "hbound"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by                           intro a ha   linarith [huniform a ha]     example : \u2200 (a : \u211d), 0 < a \u2192 0 < (fun a => 1 + a) a :=   latticeGapSurvivesContinuumLimit"
+    },
+    {
+      "name": "latticeMassGap_pos",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "line": 558,
+      "unused": [
+        "hev\u2081"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold LatticeMassGap   rw [neg_div, neg_pos]   apply div_neg_of_neg_of_pos   \u00b7 exact Real.log_neg (by positivity) ((div_lt_one hev\u2080).mpr hratio)   \u00b7 exact"
+    },
+    {
+      "name": "pathCount_eq_zero_of_card_le",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean",
+      "line": 126,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   apply Finset.sum_eq_zero   intro v _   apply Finset.card_eq_zero.mpr   apply Finset.eq_empty_iff_forall_notMem.mpr   intro w hw   obtain \u27e8hwn, hpath\u27e9 := Fi"
+    },
+    {
+      "name": "plaquette_isEmpty_of_le_one",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "line": 346,
+      "unused": [
+        "hd"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "\u27e8fun p => p.distinct (Fin.ext (by have := p.dir1.isLt; have := p.dir2.isLt; omega))\u27e9"
+    },
+    {
+      "name": "rate_bounded_conclusion_still_gameable",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "line": 384,
+      "unused": [
+        "hN"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   set b := betaCoefficient_SUN N with hbdef   have hb : 0 < b := betaCoefficient_SUN_pos N (by omega)   refine \u27e81, one_pos, fun g hg _ => ?_\u27e9   have hstart :"
+    },
+    {
+      "name": "schwinger_two_point_decay",
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 315,
+      "unused": [
+        "h\u0394"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by         obtain \u27e8_, C\u2080, K, _, hK\u27e9 := hgap         refine \u27e8|C\u2080| + 1, by positivity, fun \u03c4 h\u03c4 => ?_\u27e9         let x : EuclideanSpace4 := (WithLp.equiv 2 (Fin 4 \u2192"
+    },
+    {
+      "name": "unionActivity_le_bound",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonActivatedTwoCopy.lean",
+      "line": 87,
+      "unused": [
+        "h\u03b2"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [unionActivity_eq_average]   have hpos : 0 < 1 + activity (2 * \u03b2) ((plaqAction p W.1 + plaqAction p W.2) / 2) := by     unfold activity     linarith [Re"
+    },
+    {
+      "name": "wilsonAction_trivialConfig",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "line": 523,
+      "unused": [
+        "hdim"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   simp only [wilsonAction, plaquetteVariable_trivialConfig, htr_id]   have hdimR : (dimRep : \u211d) \u2260 0 := Nat.cast_ne_zero.mpr (by omega)   simp [hdimR]"
+    }
+  ],
+  "stats": {
+    "total_findings": 26,
+    "findings_with_3plus": 3,
+    "high_confidence": 3,
+    "low_confidence": 23,
+    "high_confidence_3plus": 3
+  }
+}
