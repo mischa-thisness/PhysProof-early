@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" role="img" aria-labelledby="title desc">
+<!-- LAYOUT viewport=mobile canvas=460x820
+ (28,35,328.9,23,"Fluctuations fix the total")
+ (28,64,184.8,16,"Full Wilson SU(2) law")
+ (350,64,39.6,12,"PROVED")
+ (28,94,222.8,15,"Dimension 4 · side length 4")
+ (28,119,255.8,15,"1,536 plaquettes · every real β")
+ (40,174,289.9,17,"S: the full action, nonconstant")
+ (40,203,281.6,16,"A: sum of plaquette expectations")
+ (40,241,240.4,23,"A′(β) = Varβ(S) > 0")
+ (40,278,290.4,16,"The aggregate strictly increases.")
+ (28,340,198.0,18,"A(β) = 1,536 − Eβ[S]")
+ (28,368,321.8,15,"Qualitative signs; no curve is plotted.")
+ (48,423,250.8,19,"β < 0     ⇒     A(β) < 0")
+ (62,490,250.8,19,"β = 0     ⇒     A(0) = 0")
+ (48,557,250.8,19,"β > 0     ⇒     A(β) > 0")
+ (28,612,299.2,17,"A nonzero total has at least one")
+ (28,639,364.7,17,"plaquette expectation of the same sign.")
+ (28,678,246.4,16,"Fluctuations give the slope;")
+ (28,705,281.6,16,"Haar symmetry supplies the zero.")
+ (28,730,283.8,12,"No every-plaquette or rectangle sign claim.")
+ (28,766,115.5,14,"Haar zero:121 ↗")
+ (260,766,161.7,14,"Strict increase:128 ↗")
+ (28,801,169.4,14,"Positive witness:161 ↗")
+ (260,801,169.4,14,"Negative witness:173 ↗")
+-->
+<!-- Hand-composed sign diagram. Mobile scale 360/460 = 0.783; body 15+ units, fine print 12+ units. -->
+<title id="title">Fluctuations determine the aggregate plaquette sign</title>
+<desc id="desc">Actual full Wilson SU(2) probability on the four-dimensional periodic lattice with side length four. For all real beta, the total A of the 1536 normalized plaquette expectations satisfies A prime equals the strictly positive variance of the full action S. Positive variance comes from the previously proved nonconstant actual action and Haar-support argument, not an assumed aggregate sign. Every plaquette has Haar expectation zero, so A(0)=0. A is strictly increasing, negative for negative coupling and positive for positive coupling. At any nonzero coupling at least one genuine plaquette expectation has the same sign. This does not prove every individual plaquette sign or arbitrary rectangle positivity. Schematic sign map, not a numerical curve or a distribution of samples. Fixed volume; no continuum or mass-gap assertion.</desc>
+<rect width="460" height="820" fill="#101827"/>
+<rect x="335" y="45" width="96" height="27" rx="13" fill="#173d37"/>
+<path d="M24 147H436V306H24Z" fill="#18283c"/>
+<path d="M28 391H432V441H28Z" fill="#392333"/>
+<path d="M44 458H416V508H44Z" fill="#373026"/>
+<path d="M28 525H432V575H28Z" fill="#173d37"/>
+<path d="M230 444V454M225 449L230 455L235 449M230 511V521M225 516L230 522L235 516" fill="none" stroke="#cbd5e4" stroke-width="1.8"/>
+<path d="M28 650H432M28 744H432" stroke="#42536b" stroke-width="1"/>
+<g font-family="Arial, sans-serif">
+<text x="28" y="35" font-size="23" fill="#f4f7fc">Fluctuations fix the total</text>
+<text x="28" y="64" font-size="16" fill="#cbd5e4">Full Wilson SU(2) law</text>
+<text x="350" y="64" font-size="12" fill="#83e6d6">PROVED</text>
+<text x="28" y="94" font-size="15" fill="#cbd5e4">Dimension 4 · side length 4</text>
+<text x="28" y="119" font-size="15" fill="#cbd5e4">1,536 plaquettes · every real β</text>
+<text x="40" y="174" font-size="17" fill="#f4f7fc" data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean" data-lean-line="239" style="cursor:pointer" text-decoration="underline">S: the full action, nonconstant</text>
+<text x="40" y="203" font-size="16" fill="#cbd5e4">A: sum of plaquette expectations</text>
+<text x="40" y="241" font-size="23" fill="#83e6d6" data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean" data-lean-line="55" style="cursor:pointer" text-decoration="underline">A′(β) = Varβ(S) &gt; 0</text>
+<text x="40" y="278" font-size="16" fill="#f4f7fc" data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean" data-lean-line="128" style="cursor:pointer" text-decoration="underline">The aggregate strictly increases.</text>
+<text x="28" y="340" font-size="18" fill="#f4f7fc" data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean" data-lean-line="43" style="cursor:pointer" text-decoration="underline">A(β) = 1,536 − Eβ[S]</text>
+<text x="28" y="368" font-size="15" fill="#cbd5e4">Qualitative signs; no curve is plotted.</text>
+<text x="48" y="423" font-size="19" fill="#ffb6cb" data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean" data-lean-line="144" style="cursor:pointer" text-decoration="underline">β &lt; 0     ⇒     A(β) &lt; 0</text>
+<text x="62" y="490" font-size="19" fill="#ffda85" data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean" data-lean-line="121" style="cursor:pointer" text-decoration="underline">β = 0     ⇒     A(0) = 0</text>
+<text x="48" y="557" font-size="19" fill="#83e6d6" data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean" data-lean-line="139" style="cursor:pointer" text-decoration="underline">β &gt; 0     ⇒     A(β) &gt; 0</text>
+<text x="28" y="612" font-size="17" fill="#f4f7fc">A nonzero total has at least one</text>
+<text x="28" y="639" font-size="17" fill="#f4f7fc">plaquette expectation of the same sign.</text>
+<text x="28" y="678" font-size="16" fill="#cbd5e4">Fluctuations give the slope;</text>
+<text x="28" y="705" font-size="16" fill="#cbd5e4">Haar symmetry supplies the zero.</text>
+<text x="28" y="730" font-size="12" fill="#cbd5e4">No every-plaquette or rectangle sign claim.</text>
+<text x="28" y="766" font-size="14" fill="#a8c8ff" data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean" data-lean-line="121" style="cursor:pointer" text-decoration="underline">Haar zero:121 ↗</text>
+<text x="260" y="766" font-size="14" fill="#a8c8ff" data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean" data-lean-line="128" style="cursor:pointer" text-decoration="underline">Strict increase:128 ↗</text>
+<text x="28" y="801" font-size="14" fill="#a8c8ff" data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean" data-lean-line="161" style="cursor:pointer" text-decoration="underline">Positive witness:161 ↗</text>
+<text x="260" y="801" font-size="14" fill="#a8c8ff" data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean" data-lean-line="173" style="cursor:pointer" text-decoration="underline">Negative witness:173 ↗</text>
+</g>
+</svg>

@@ -1,0 +1,29 @@
+{
+  "started_at": "2026-10-12T14:25:32.474891+00:00",
+  "command": [
+    "node",
+    "/home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/browser-new-terms-public-951-v4.mjs",
+    "--output-dir",
+    "/home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/public-glossary-951-checks-v4/new-terms"
+  ],
+  "cwd": "/home/mischa/projects/PhysProof",
+  "publication_session": 951,
+  "actual_session_observed": "952",
+  "source_commit_observed": "71f73b530561680e04f5aa019e540bbde030c904",
+  "public_source_commit": "71f73b530561680e04f5aa019e540bbde030c904",
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex public glossary reviewer",
+    "PHYSPROOF_INVESTIGATION_ID": "glossary-public-readback-951",
+    "PHYSPROOF_SESSION_ID": null,
+    "SESSION_ID": null,
+    "LAKE_NO_EMIT": "1",
+    "GLOSSARY_SCREENSHOT_DIR": "/home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/public-glossary-951-checks-v4/existing-suite-screenshots"
+  },
+  "repository_suite_sha256": "cd6f2b437755ae9b5c73660ae281f3d6012b93b52d9d7272e9423735a2f302f8",
+  "private_suite_changes": "Atlas bin/detail fixtures restricted to atlasManifest.hash; imports/root resolved to exact canonical files; every existing assertion preserved",
+  "test_source_sha256": "1090d3b6c24a11f199f892e85ae59f0c1c369111acb1f7b4eea5682572ddb5ff",
+  "scope": "Actual public glossary HTML with raw equality or exact browser-only JSD plus optional literal beacon (0..2-second Date lag), and raw-exact runtime; browser-only prose triggers for conditional expectation, heat-bath and covariances; no same-origin response or KV fixtures.",
+  "finished_at": "2026-10-12T14:25:34.344741+00:00",
+  "exit_code": 1,
+  "log_sha256": "7a861b06e82a6caca3fe58140af6f1c358ce36d816097bc242c5da9703189617"
+}

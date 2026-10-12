@@ -1,0 +1,25 @@
+file:///home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/browser-new-terms-public-951-v3.mjs:154
+if(failure)throw new Error(failure);
+                 ^
+
+Error: AssertionError [ERR_ASSERTION]: Traceback (most recent call last):
+  File "/home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/verify-glossary-html-transport-951.py", line 61, in <module>
+    result, normalized, insertion = verify(expected, public, request['headers'])
+                                    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/verify-glossary-html-transport-951.py", line 32, in verify
+    require(match is not None, 'Unrecognized final HTML insertion')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/verify-glossary-html-transport-951.py", line 14, in require
+    if not ok: raise ValueError(message)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Unrecognized final HTML insertion
+
+
+1 !== 0
+
+    at verifyHTML (file:///home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/browser-new-terms-public-951-v3.mjs:35:10)
+    at load (file:///home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/browser-new-terms-public-951-v3.mjs:82:24)
+    at async file:///home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/browser-new-terms-public-951-v3.mjs:115:52
+    at file:///home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/browser-new-terms-public-951-v3.mjs:154:18
+
+Node.js v26.11.1
