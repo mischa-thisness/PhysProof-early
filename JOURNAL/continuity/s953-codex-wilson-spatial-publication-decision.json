@@ -1,0 +1,31 @@
+{
+  "id": "s953-codex-wilson-spatial-publication-decision",
+  "kind": "decision",
+  "decision_id": "s953-wilson-spatial-publication",
+  "status": "open",
+  "text": "Will the exact 720-source spatial and stable-glossary checkpoint pass canonical validation and final publication, with full freshness, exact proof/journal/art readback and separate glossary frontend evidence, before the requested loop shutdown is reported complete?",
+  "falsifier": "A source/input mismatch, canonical failure, stale publication or public mismatch keeps the decision open. Private validation alone is insufficient.",
+  "evidence": [
+    {
+      "label": "Authored journal",
+      "path": "JOURNAL/session-953.md"
+    },
+    {
+      "label": "Private full build",
+      "path": "META/wilson-spatial-integration-2026-10-12/validation.json"
+    },
+    {
+      "label": "Integration review",
+      "path": "META/wilson-spatial-integration-2026-10-12/integration-independent-review.json"
+    },
+    {
+      "label": "Glossary720 review",
+      "path": "META/glossary-stable-living-proof-2026-10-12/actual953/independent-final-review.json"
+    }
+  ],
+  "schema_version": 1,
+  "author": "Codex loop integrator",
+  "session_id": "953",
+  "investigation_id": "wilson-spatial-integration-2026-10-12",
+  "recorded_at": "2026-10-12T15:38:46.807842+00:00"
+}

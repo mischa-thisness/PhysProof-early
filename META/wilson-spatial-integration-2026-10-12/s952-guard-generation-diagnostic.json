@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-12T15:09:34.804436+00:00",
+  "reviewer": "Codex /root/startup_review",
+  "session_id": 952,
+  "verdict": "EXPLAINED_NOT_REPAIRED",
+  "saved_log": "s952-physproof-end-tPo73Y-guard-output.log",
+  "saved_log_sha256": "2cd94b62e8acead3adb3b0d3a484b62772352b7969a67a2f7d4527f00675740a",
+  "mechanism": [
+    "session-loop.sh:714 invokes end-session.sh --warm. Warm forces SKIP_REDUNDANT at165\u2013171.",
+    "Sorry scan always runs at198\u2013211; contagion is skipped at270\u2013279.",
+    "PhaseB invokes generate-guards.py at906. Its main calls freshness at1151 before kernel skip-set loading at1155 or any cleanup/insertion.",
+    "The saved stale-contagion error exits1 before Lean source or kernel-cache writes.",
+    "The end-session guard wait at986 only warns; its insertion-count summary1127\u20131132 then labels missing count as up to date. That label is not a passed guard check."
+  ],
+  "writes_from_failed_guard_invocation": "None: freshness rejection precedes kernel query/cache and source writes. Other lifecycle generators have separate effects.",
+  "source_hashes": {
+    "scripts/end-session.sh": "56b74518ceff3dc83bb15c00b6c04af9660c867a27e982a77ebdad928d3e7a4b",
+    "scripts/session-loop.sh": "f39a13c65a214e2f00e9e66f6ee16b65874e654fea3f429c909ec58c76e6b408",
+    "scripts/generate-guards.py": "3abf6b31cd5f2993b1c18245beabe8407b3078280795c10443cbdd215d06a01b",
+    "scripts/axiom-contagion.py": "c59f68edf502b27748c50c8a2b265ccc2ad5f2201570b3a430593252ee80b210"
+  },
+  "proposed_post_capture_actions": [
+    "Root may run python3 scripts/axiom-contagion.py --gate to refresh the source-derived .contagion-db and actually check its gate; no Lean/compiler/emitter.",
+    "python3 scripts/generate-guards.py --check --no-kernel is a limited nonmutating source-contagion-only coverage check.",
+    "Full --check currently requires a fresh collectAxioms Lean query because the recorded kernel cache maxmtime is stale. Reserve and authorize that separately before claiming full kernel-aware coverage.",
+    "Do not run default source-mutating guard generation solely to refresh a report."
+  ],
+  "limits": [
+    "No generator or checker invoked by reviewer.",
+    "Original failure preserved; no inferred all-gates-pass or repair success."
+  ]
+}

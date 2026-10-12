@@ -1,0 +1,19 @@
+-> Loop publish: push 'main' + deploy (s615 directive)...
+   ** WARNING: connection is not using a post-quantum key exchange algorithm.
+   ** This session may be vulnerable to "store now, decrypt later" attacks.
+   ** The server may need to be upgraded. See https://openssh.com/pq.html
+   Everything up-to-date
+   ✓ pushed main to origin
+     ✅ Verified: session 952 present on dashboard
+     ✅ Layer 4 (API): /api/atlas/bin/03bd24e73198 → 200 gzip 550442 bytes (budget 614400)
+     ✅ Layer 4 (API routes): 11 routes OK
+   -> Layer 5: header freshness (live vs shipped vs fresh)...
+   Dashboard freshness (full tier) against https://physproof.thisness.us
+   stat                      live                                shipped                             fresh                               verdict      
+   INSTRUMENT: coverage: live /api/state?include=sessions,events: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+   exit 2 — 0 STALE, 0 FIDELITY, 0 REGRESSED, 0 INCONCLUSIVE, 1 instrument failure(s) (fidelity window 1.25 s)
+     ❌ Layer 5 (header freshness): the check itself failed (exit 2, instrument failure; not a pass)
+   -> ❌ POST-DEPLOY VERIFICATION FAILED
+      The site may be broken. Check https://physproof.thisness.us/ immediately.
+      To rollback: git stash dashboard changes, rebuild, redeploy.
+   !! deploy failed — will retry next iteration (investigate if persistent)

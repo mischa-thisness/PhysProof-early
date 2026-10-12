@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-12T15:03:19.895263+00:00",
+  "reviewer": "Codex /root/startup_review",
+  "session_id": 952,
+  "verdict": "PASS",
+  "scope": "Read-only private full integration evidence review; no compiler, cache mutation, emitter or public request by reviewer.",
+  "integration_head": "183485c750724a739985e1c3c9793548c0dd1235",
+  "reviewed_predecessor": "4e10e46cd4e08ddd6f721cee46455f886e5d0123",
+  "worker_tip": "997868a7149db5d2948b24b28bc746f99528ee79",
+  "validation_sha256": "646abe2d61ba385ae25cda10aa3bfa3b54714137559536992c604d1989afb86e",
+  "source_manifest_sha256": "964044e51dee3053ec10ce2755d4dc0e72407fd42e197b068da6a57af8c66022",
+  "source_count": 720,
+  "exact_current_and_git_inventory_verified": true,
+  "input_hashes": {
+    "PhysProof.lean": "5f4ce35263fc316c7380efc6506758abf881310f4f24513061f0d1d02caff081",
+    "PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean": "6cbdff67893a02ced536987d9947460487750294e6a41b2c97a813e024de0ed1",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+  },
+  "cache_provenance_sha256": "a504d7cf27a6b5613098dcb6fdd98890c24fe5dca34666b77c2e09f41fca8042",
+  "cache_source_manifest_sha256": "826e32c65e0da583a446ba611e90350cfeb17174e260b6e2db38d0ba5c7595f5",
+  "cache_inherited_tracked_lean_count": 1984,
+  "cache_additional_nonlean_inputs": 4,
+  "cache_inherited_library_plus_root_count": 719,
+  "cache_git_inventory_and_hashes_verified": true,
+  "cache_samples_independent_inodes_verified": true,
+  "log_sha256": "075d5648630f7f1f51b1e93870c184e321b6e744b99cdc738eac502e7b8c1001",
+  "gzip_log_sha256": "5d9f497be9a2eb5cff1df87dc07f42cf18d22a4420699f80a5f48a67f5535c28",
+  "actual_build_lines": [
+    "\u2139 [9034/9036] Built PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry (7.1s)",
+    "\u26a0 [9035/9036] Built PhysProof (33s)"
+  ],
+  "jobs": 9036,
+  "root_lint_declarations": 19769,
+  "automatic_declarations": 21084,
+  "root_linters": 6,
+  "root_lint_errors": 0,
+  "guards": {
+    "pure_kernel": 22,
+    "no_sorry": 5,
+    "printed_standard_only_closures": 3
+  },
+  "own_warnings_or_errors": 0,
+  "only_lean_changes": [
+    "PhysProof.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean"
+  ],
+  "root_change": "One new import only.",
+  "normal_integration_and_worker_signatures_verified": true,
+  "worker_ancestor_verified": true,
+  "prior_source_review_sha256": "c066fbcf6382a104e577a34b60f4401d779019b56d95b1d7bb33230c0a7f0a2f",
+  "limits": [
+    "Actual private full build under952 only; canonical build, environment replay and publication remain distinct.",
+    "Inherited dependencies were replayed from an independently copied cache; new spatial module and changed root genuinely compiled.",
+    "Full128143-cache-inode copy audit is recorded by the producer; reviewer independently checked selected inherited samples and complete source/Git inventory.",
+    "Generic symmetry covers all real beta/rank/dimension with nonzero side. Strict individual sign is only actualSU2,d4,L4; no arbitrary rectangle, M1, volume-uniform, continuum or mass-gap conclusion."
+  ]
+}

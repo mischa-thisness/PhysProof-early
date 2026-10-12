@@ -1,0 +1,76 @@
+{
+  "prepared_at": "2026-10-12T14:57:37.624711+00:00",
+  "author": "Codex torus-spatial-symmetry proof worker",
+  "assigned_session": 952,
+  "scope": "Private unnumbered explanatory journal and original hand-composed SVG twins. Not a session allocation, canonical journal install, full integration build, deployment or public readback.",
+  "worker_tip": "997868a7149db5d2948b24b28bc746f99528ee79",
+  "source_sha256": "6cbdff67893a02ced536987d9947460487750294e6a41b2c97a813e024de0ed1",
+  "parent_authorization": "Prepare private spatial journal and desktop/mobile SVG pair after reviewed fixed proof submission; no compiler, emit or sync.",
+  "methods": {
+    "svg": "Hand-composed vector paths, shapes and text; schematic exact transformations, no sampled or invented numerical curve.",
+    "render": [
+      "rsvg-convert --output spatial.png spatial.svg",
+      "rsvg-convert --output spatial.mobile.png spatial.mobile.svg"
+    ],
+    "render_result": "Both commands exited 0 with empty output; PNGs inspected at native 900x300 and 460x820 dimensions. Text fits and arrows depict opposite traversals.",
+    "svg_smoke": "Exact command, explicit952 environment, source hashes and output in svg-smoke-01.json/log; exit0, two SVGs clean, strict twin/sketch/contrast.",
+    "plg": "Actual parse_journal_plg and validate_plg from current worker scripts; valid=true, reasons empty.",
+    "locators": [
+      {
+        "art": "spatial.svg",
+        "file": "PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean",
+        "line": 316,
+        "actual_source_line": "theorem four_plaqExpectation_pos {β : ℝ} (hβ : 0 < β) (p : TorusPlaq 4 4) :"
+      },
+      {
+        "art": "spatial.mobile.svg",
+        "file": "PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean",
+        "line": 316,
+        "actual_source_line": "theorem four_plaqExpectation_pos {β : ℝ} (hβ : 0 < β) (p : TorusPlaq 4 4) :"
+      }
+    ]
+  },
+  "honesty_badge": "KERNEL CHECKED denotes the bound local target and pure-kernel guard evidence only. Global inventory classification and final publication framing must be checked by the integrator; no PROVED/QED badge inferred from a stale .sorry-db.",
+  "visual_review": "Assistant inspected both actual rendered PNGs using view_image; no clipping, overlap or illegible tiny mobile text observed. Independent review requested separately.",
+  "worker_tree_status": "clean at receipt; original source and immutable submitted evidence unchanged",
+  "journal": {
+    "path": "/home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/spatial-journal-draft.md",
+    "sha256": "ec55f6b4b2158d83ffb0efdbe515d466f6dedb3db905039a90baf5e7451108c1"
+  },
+  "files": {
+    "plg-check.json": {
+      "bytes": 1050,
+      "sha256": "05c077c1f489aa0e5441dbcd167b00cc2ff867d49e92b7ebebff00cdae5d47de"
+    },
+    "spatial.mobile.png": {
+      "bytes": 77811,
+      "sha256": "bcf22eb3ff1b49fc485bfb739311b24618d877fa3103304f9204906ca0e4f27c"
+    },
+    "spatial.mobile.svg": {
+      "bytes": 4968,
+      "sha256": "c751089a4cfb814df1b1f6eeaa2504cf8ff62ad6c3199685b74eb2500b92ac5f"
+    },
+    "spatial.png": {
+      "bytes": 65084,
+      "sha256": "eae18fe739a70a2abecc124793e744ba5d9e66ed2de24d2c874a16947ae3d9a3"
+    },
+    "spatial.svg": {
+      "bytes": 5232,
+      "sha256": "7a136796f79404445c429d3b053d4b2c96ba7c5274c85e0bbc8cda5a96e3ee58"
+    },
+    "svg-smoke-01.json": {
+      "bytes": 1057,
+      "sha256": "3f2d7dcf00e7640c419a8ddd2d9738d583d6139f9d8cf78f963d1136b843f13a"
+    },
+    "svg-smoke-01.log": {
+      "bytes": 34,
+      "sha256": "463a7b15f290aff117769f599873411a363de900a20371ecd01804a3e62f4150"
+    }
+  },
+  "pending": [
+    "Independent art/prose review",
+    "Named integrator selects actual future journal session without relabeling source/build chronology",
+    "Normal full integration and public verification for this module",
+    "Final source locator/proof-kind/publication-status recheck before journal installation"
+  ]
+}

@@ -1,0 +1,126 @@
+{
+ "schema_version": 1,
+ "generated": "2026-10-12T15:10:08.187398+00:00",
+ "tier": "full",
+ "url": "https://physproof.thisness.us",
+ "root": "/home/mischa/projects/PhysProof",
+ "rows": [],
+ "instrument_failures": [
+  "coverage: live /api/state?include=sessions,events: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+ ],
+ "notes": [],
+ "shipped_available": true,
+ "checks": [
+  "coverage",
+  "fidelity",
+  "fresh",
+  "isolation",
+  "order"
+ ],
+ "head": "c70fe8426c933ed3bdd1a30c1359f0400aa81dfe",
+ "shipped_unavailable_reason": null,
+ "poll": {
+  "wanted": "e2d597694dd84cf18382ed3ab41e73ea",
+  "landed": true,
+  "attempts": [
+   {
+    "t": 1.25,
+    "nonces": {
+     "state": "e2d597694dd84cf18382ed3ab41e73ea",
+     "intelligence": "e2d597694dd84cf18382ed3ab41e73ea"
+    }
+   }
+  ],
+  "window_s": 1.25,
+  "cap_s": 90.0,
+  "endpoint_failure": null,
+  "settle": [
+   {
+    "t": 0.0,
+    "differing": []
+   }
+  ]
+ },
+ "coverage": null,
+ "order": null,
+ "isolation": {
+  "paths": 32,
+  "changed": [],
+  "sandbox_writes": 30,
+  "undeclared_sandbox_writes": [],
+  "real_counterparts_modified": []
+ },
+ "shipped_record": {
+  "nonce": "e2d597694dd84cf18382ed3ab41e73ea",
+  "response_timestamp": "2026-10-12T15:07:50.173Z",
+  "git_hash": "c70fe8426",
+  "physproof_tree": "fd876a81a32809b716747400395421fc8f8c94a6",
+  "tree_fingerprint": "ecb28f7163d294fa2342e563ad7c0db9edac57081ba929a2026e18c800554080",
+  "synced_at_local": "2026-10-12T15:07:52.179825+00:00",
+  "physproof_root": "e28b8c43dfd100e11eb2ea15d111c642e2da0389",
+  "git_hash_full": "c70fe8426c933ed3bdd1a30c1359f0400aa81dfe",
+  "tree_dirty": false,
+  "source_dirty": false,
+  "seat": "legion-cachy",
+  "refresh_started_at": "2026-10-12T15:06:42.098050+00:00",
+  "refresh_finished_at": "2026-10-12T15:07:29.206831+00:00"
+ },
+ "shipped_materializer": {
+  "routes": "/home/mischa/projects/PhysProof/dashboard/src/api/routes.js",
+  "git_dirty": false,
+  "last_commit": "c1641752a24a0816ba0622da0a37ffd9506a2720"
+ },
+ "fresh": {
+  "sandbox": {
+   "dir": null,
+   "copy_mode": "reflink",
+   "confinement": "bwrap",
+   "entries": 612,
+   "readonly_links": [
+    ".lake"
+   ],
+   "build_s": 1.5,
+   "kept": false
+  },
+  "timings_s": {
+   "rigor-hygiene": 1.13,
+   "rigor-conjunct": 4.0,
+   "rigor-dimensional": 7.57,
+   "rigor-phantom": 7.94,
+   "rigor-unfalsifiable": 8.02,
+   "rigor-tautology": 8.3,
+   "rigor-slack": 10.76,
+   "rigor-kernel-trust": 12.23,
+   "sorry-scan": 9.59,
+   "census": 0.0,
+   "conditional-form": 2.46,
+   "axiom-discharge": 5.58,
+   "exfalso-vacuous": 0.36,
+   "conclusion-defeq": 7.72,
+   "classify": 0.2,
+   "rigor-orphan": 6.1,
+   "effort": 0.06,
+   "experiment-benchmark": 0.39,
+   "stratification": 4.0,
+   "pillars": 0.36,
+   "trust-weighted": 0.05,
+   "references": 0.11,
+   "rigor-summary": 0.07,
+   "honesty": 0.59,
+   "literature": 0.07,
+   "universe": 1.35,
+   "matrix": 51.85,
+   "progress": 9.82,
+   "continuity": 0.16,
+   "heartbeats": 0.11,
+   "emission": 2.28,
+   "roadmap": 0.09
+  },
+  "failed": {}
+ },
+ "counts": {},
+ "advisories": [],
+ "exit_code": 2,
+ "elapsed_s": 207.99,
+ "table": "stat                      live                                shipped                             fresh                               verdict      \nINSTRUMENT: coverage: live /api/state?include=sessions,events: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>\nexit 2 — 0 STALE, 0 FIDELITY, 0 REGRESSED, 0 INCONCLUSIVE, 1 instrument failure(s) (fidelity window 1.25 s)"
+}

@@ -1,0 +1,49 @@
+{
+  "at": "2026-10-12T15:39:11.600700+00:00",
+  "checks": [
+    {
+      "command": "python3 scripts/journal-quality.py --content-gate JOURNAL/session-953.md",
+      "exit": 0
+    },
+    {
+      "command": "python3 scripts/session-record.py check --session 953",
+      "exit": 0
+    },
+    {
+      "command": "python3 scripts/smoke-session-svg.py --strict --require-twin --require-sketch --require-contrast JOURNAL/session-953.svg",
+      "exit": 0
+    }
+  ],
+  "auto_docs": [
+    {
+      "path": "README.md",
+      "before_sha256": "17318c011a53905be7f9e9d518c3cbcee68a3f51f9d90dbc2a93256b4df285fc",
+      "after_sha256": "373f3945df457dc14e9736378e84ccca9e23e7a60d4b6aaf75220c68d7f7ee7a",
+      "authored_bytes_unchanged": true
+    },
+    {
+      "path": "ROADMAP.md",
+      "before_sha256": "e89622e3d3a5cf7cbb2a3f64f57df67315e1192e736a56c495f504aadcc7b97d",
+      "after_sha256": "09fa6fb6f7f1ffa44282fd20aa505aea62db71b3e12d363fd87195134d5b3ef8",
+      "authored_bytes_unchanged": true
+    },
+    {
+      "path": "docs/QUICKSTART.md",
+      "before_sha256": "f2261b9829ad284aead3e656e7d9e8d071acdfeb028300031af0e7e8d9206557",
+      "after_sha256": "93120b0693feaa3163f4dd7bd8510ed4ca2c12548f63d96456abb0aa2c48b251",
+      "authored_bytes_unchanged": true
+    },
+    {
+      "path": "docs/PITCHES.md",
+      "before_sha256": "08aceb6c249861a692a6ac5564f1586c981c4b19595e273f49f8216d72816c54",
+      "after_sha256": "973f8d368055411b819ab966c7f873cf17883f93dc298fbbef19759ec367dc3a",
+      "authored_bytes_unchanged": true
+    },
+    {
+      "path": "docs/STRATEGY.md",
+      "before_sha256": "be5eaeec2373c8379f5f2920368f5fe15d6f0c3a88b2ce8b294ac1a4f1c48151",
+      "after_sha256": "58f133e087922ff33a00aabffee7071ecf8ae603b23d6ac01e7c738e2e83a48c",
+      "authored_bytes_unchanged": true
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "session_id": 953,
+  "started_at": "2026-10-12T15:21:33.522210+00:00",
+  "finished_at": "2026-10-12T15:21:36.051612+00:00",
+  "source_commit": "c70fe8426c933ed3bdd1a30c1359f0400aa81dfe",
+  "source_count": 719,
+  "source_unchanged": true,
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "scripts/axiom-contagion.py",
+        "--gate"
+      ],
+      "exit": 0,
+      "log": "s953-contagion-gate.log",
+      "log_sha256": "df987eb09755eb23d3f9df0d5c196ec351b17ffd3c1105d55d6dd7c2ed11d24b"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/generate-guards.py",
+        "--check",
+        "--no-kernel"
+      ],
+      "exit": 1,
+      "log": "s953-guards-source-check.log",
+      "log_sha256": "95f67658133293c13889ccfd651353998558b72404f481b8753f6795b92b57d6"
+    }
+  ],
+  "scope": "Refresh canonical contagion report and source-only guard coverage; --no-kernel is explicit and is not a fresh collectAxioms or environment-replay result. Retains952 guard-generation failure."
+}
