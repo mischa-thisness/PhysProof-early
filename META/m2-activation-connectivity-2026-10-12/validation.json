@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-12T07:21:55.106794+00:00",
+  "author": "Codex activated-connectivity proof worker",
+  "investigation_id": "m2-activation-connectivity-2026-10-12",
+  "session_id": "941",
+  "initial_claim_session_id": null,
+  "session_assignment": "Parent assigned 941 after source preparation and before cache setup/compilation.",
+  "branch": "codex/m2-activation-connectivity",
+  "source_base_commit": "55ebe843d983d621e74d3f3020a8eb4117912e93",
+  "dependency_task": "m2-u5-plaquette-paths-2026-10-12",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectivity.lean",
+  "source_sha256": "289f43e0aee73d7bee595720a619a24d18985a09101a8fb70c7fccc0869dd145",
+  "validation": {
+    "command": "bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectivity",
+    "environment": {
+      "PHYSPROOF_AGENT": "Codex activated-connectivity proof worker",
+      "PHYSPROOF_INVESTIGATION_ID": "m2-activation-connectivity-2026-10-12",
+      "PHYSPROOF_SESSION_ID": "941",
+      "LAKE_NO_EMIT": "1"
+    },
+    "exit_code": 0,
+    "jobs": 3316,
+    "new_module_build_seconds": 1.0,
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "pure_kernel_guards_passed": 13,
+    "new_module_warnings": 0,
+    "log_path": "META/m2-activation-connectivity-2026-10-12/build-final.log.gz",
+    "log_compression": "gzip",
+    "log_uncompressed_sha256": "6ce33dc171efdaa7e5dc41d7640fd8658cdfa51dc7dfab4a65e5e7b8b839a79f",
+    "log_compressed_sha256": "6059c50c71c41e5ff571b3b790f82379ef2263475cb7cac6b92051f4e6a58b37",
+    "earlier_attempts": [
+      {
+        "attempt": 1,
+        "result": "failure",
+        "cause": "Singleton mark construction needed the explicit tuple argument to mem_torusPlaquettes. The resulting elaboration placeholder was rejected by pure-kernel guards; corrected before final successful build."
+      }
+    ],
+    "controls": [
+      "empty mark connection iff support overlap",
+      "empty mark cluster equals source support",
+      "empty source cluster and empty support connection",
+      "isolated starting-link reachability iff equality",
+      "stationary active plaquette path has length zero and one distinct tuple",
+      "d=2,L=1 actual plaquette has two distinct links and connects them with one mark",
+      "d=2,L=3 nonempty origin mark does not connect an isolated link at [2,2] to [0,0]"
+    ],
+    "full_build": "not run by worker; integrator owns full integration validation"
+  },
+  "scope": "Combinatorial activated connectivity only. No probability union bound, distance estimate, swap invariance, covariance comparison, correlation decay, continuum limit, or mass gap.",
+  "existing_statements": "No existing Lean source or theorem signature was changed; root import is for the integrator.",
+  "review": {
+    "reviewer": "Codex startup_review subagent",
+    "kind": "independent read-only source and evidence review",
+    "source_sha256": "289f43e0aee73d7bee595720a619a24d18985a09101a8fb70c7fccc0869dd145",
+    "outcome": "PASS; no mathematical or scope blocker; source and compressed/uncompressed log hashes independently verified; no reviewer compilation"
+  }
+}
