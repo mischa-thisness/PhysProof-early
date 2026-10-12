@@ -1,0 +1,14 @@
+{
+  "reviewer": "next_unit_scout",
+  "recorded_at": "2026-10-12T14:31:19.546044+00:00",
+  "source_sha256": "65649dc8eca9871e3ac82c99d9c2b663e2273924a24763c0a53d3474f33d1422",
+  "status": "bounded exact-API source PASS, uncompiled",
+  "scope": [
+    "product Haar reindexing direction",
+    "mapDirPair inverse branches",
+    "two-swap permutation construction",
+    "inverse square holonomy and normalized real trace"
+  ],
+  "findings": "Pi.lean:744 takes measure family then index equivalence; piCongrLeft applies inverse index so affineEdge.symm gives correct pullback. Constant-codomain casts reduce. Sorted-pair branches use original strict order. Two swaps give required images without finite enumeration. Reversed square equals inverse at same basepoint; trace conjugate transpose preserves real part. No concrete elaboration blocker identified.",
+  "reviewer_no_compiler_cache_edits": true
+}
