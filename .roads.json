@@ -461,7 +461,7 @@
       "authority": "Mischa explicitly authorized the full OpenAI math integration campaign autonomously in session 920; in-house Yang–Mills charter.",
       "status": "active",
       "created_session": 920,
-      "reverified_session": 942,
+      "reverified_session": 943,
       "non_degeneracy": [
         "Use the constructed Wilson–Gibbs measure, not a freely chosen covariance or independent surrogate.",
         "Show a nonzero separated-observable instance and constants uniform in volume.",
@@ -496,8 +496,9 @@
           "id": "U4-swap-comparison",
           "what": "Prove conditional activation domination and the duplicated-system swap covariance comparison for separated gauge-invariant observables.",
           "verify": "Covariance bounded by an actual connection probability; no FKG/BK application without its premises.",
-          "status": "open",
-          "notes": "Session 940 adds the conditional-event subunit in WilsonActivatedDomination.lean at fixed worker tip 8d6c502e148086adf9e0372124b5324bfee873b6: actual single-plaquette and prescribed-set bounds, retaining arbitrary measurable link event and fixed outside marks; zero conditioning mass handled without division; distinct-cardinality controls. Target build 3297 jobs, independent source review, 25 pure-kernel and 7 no-sorry guards. The actual two-copy union law, mark-plus-link swap and covariance-to-connection comparison remain open; the full U4 unit remains open. Session 941: WilsonActivatedTwoCopy.lean at fixed worker tip 7c5cf13f25ccf96212a595ebcea113bc3964a057 proves actual product/pushforward normalization, exact configuration-pair marginal, symmetric union fiber density, and undivided prescribed-set bounds at activationBound(2*beta), including arbitrary measurable pair-link and fixed outside-union events. Full integration build 9018 jobs and independent review passed. Block-swap invariance and covariance comparison still remain open. Session 942: WilsonActivatedSwap.lean at fixed worker tip 11c7ec8877fee3125c0eabcd795654d51c810ad3 proves measurable involutive coordinate exchange, product-Haar preservation, density invariance on closed active marks and preservation of the actual restricted union law. The SU2 cut-block control changes pointwise density and makes no singleton-mass claim. Full integration wrapper passed 9020 jobs. The cluster-selected swap and covariance comparison remain open; no existing statement was weakened."
+          "status": "landed",
+          "notes": "Session 940 adds the conditional-event subunit in WilsonActivatedDomination.lean at fixed worker tip 8d6c502e148086adf9e0372124b5324bfee873b6: actual single-plaquette and prescribed-set bounds, retaining arbitrary measurable link event and fixed outside marks; zero conditioning mass handled without division; distinct-cardinality controls. Target build 3297 jobs, independent source review, 25 pure-kernel and 7 no-sorry guards. The actual two-copy union law, mark-plus-link swap and covariance-to-connection comparison remain open; the full U4 unit remains open. Session 941: WilsonActivatedTwoCopy.lean at fixed worker tip 7c5cf13f25ccf96212a595ebcea113bc3964a057 proves actual product/pushforward normalization, exact configuration-pair marginal, symmetric union fiber density, and undivided prescribed-set bounds at activationBound(2*beta), including arbitrary measurable pair-link and fixed outside-union events. Full integration build 9018 jobs and independent review passed. Block-swap invariance and covariance comparison still remain open. Session 942: WilsonActivatedSwap.lean at fixed worker tip 11c7ec8877fee3125c0eabcd795654d51c810ad3 proves measurable involutive coordinate exchange, product-Haar preservation, density invariance on closed active marks and preservation of the actual restricted union law. The SU2 cut-block control changes pointwise density and makes no singleton-mass claim. Full integration wrapper passed 9020 jobs. The cluster-selected swap and covariance comparison remain open; no existing statement was weakened. Session 943: WilsonCovarianceComparison.lean at fixed worker tip 1eca6637750d6a9c093f3c08f13434007b5f7d4e constructs the mark-selected cluster exchange as a measurable involution preserving the actual union law, cancels the integrable covariance integrand off connection, and bounds actual Wilson covariance by 2*MF*MG times actual connection probability. The theorem holds for all bounded measurable local observables and includes the separated gauge-invariant case. WilsonTorusGauge.lean at fixed tip 06a334567bebc2fef82fcd7d011820a2de243b2a supplies actual site gauge invariance, locality and separated nonconstant SU2 torus observables. Full local integration passed 9022 jobs with all 706 source hashes bound to the complete log; independent source/evidence review passed. U4 acceptance is fulfilled. U5, U6 and full M2 remain open until explicit exponential and four-dimensional nondegenerate consumers land.",
+          "landed_session": 943
         },
         {
           "id": "U5-path-tail",
@@ -513,7 +514,7 @@
           "status": "open"
         }
       ],
-      "reverified_at": "2026-10-12T07:58:22Z"
+      "reverified_at": "2026-10-12T08:31:34.698794+00:00"
     }
   ]
 }

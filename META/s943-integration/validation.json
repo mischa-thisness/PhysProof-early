@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "session_id": null,
+  "author": "Codex loop integrator",
+  "investigation_id": "m2-covariance-integration-2026-10-12",
+  "recorded_at": "2026-10-12T08:15:37.767650+00:00",
+  "assignment_chronology": "Build executed before next session reservation, with both session environment variables unset and LAKE_NO_EMIT=1. Evidence directory uses planned session943 path only; it is not a session reservation. Worker target builds were explicitly942 after their initial null claims.",
+  "worker_tips": {
+    "covariance": "1eca6637750d6a9c093f3c08f13434007b5f7d4e",
+    "gauge": "06a334567bebc2fef82fcd7d011820a2de243b2a"
+  },
+  "integration_parent": "8fb3a5bb632cffe4dc3e4a1660ae5312b106cbbd",
+  "inputs_sha256": {
+    "PhysProof.lean": "b5ba72bbd6b46e8d5cb466b8455f1fa749f0206a40d0520bdd5dc854c7acb0f4",
+    "PhysProof/Physics/QFT/Constructive/WilsonCovarianceComparison.lean": "30d716ac7ec28438ca0e7e413414f39dc7133ccec26ac0705e4cafebd85149bf",
+    "PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean": "e8dd4b783d5ec5667e49f0287acca70d075458fae87cacacea7ab616213b37ea",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+  },
+  "lean_source_manifest_sha256": "77f10fa89d48a93331758589a9bfebfc0f8d7ceab1a637d24505672c83b7ebd3",
+  "lean_source_files": 706,
+  "command": "env -u PHYSPROOF_SESSION_ID -u SESSION_ID PHYSPROOF_AGENT='Codex loop integrator' PHYSPROOF_INVESTIGATION_ID=m2-covariance-integration-2026-10-12 PHYSPROOF_COORDINATION_ROLE=integrator LAKE_NO_EMIT=1 bash scripts/lake-build.sh",
+  "exit_code": 0,
+  "result": "Build completed successfully (9022 jobs). Root lint:0 errors in19479declarations with6linters. Gauge8.0s, covariance8.1s androot31s genuinely compiled.",
+  "full_log_gzip": "META/s943-integration/full-build.log.gz",
+  "full_log_sha256": "a116ec16a0484b40d75938c3d44364f6ca038f7c4193f005848ac30b913c1511",
+  "gzip_sha256": "82194c1163334720d21e035e8010ede6b114207a6fca0b163040906934e568cf",
+  "scope": "Full local integration wrapper build with private reflink cache. No external bootstrap, hosted CI, fresh whole-project replay or publication claim.",
+  "honesty_review": {
+    "result": "Independent final worker source/evidence and full integration source-manifest/log reviews PASS.49pure-kernel plus13no-sorry guards, eight standard-only printed closures.",
+    "new_module_scanner_findings": {
+      "conditional-form": [],
+      "axiom-discharge": [],
+      "exfalso-vacuous": [],
+      "unused-hypothesis": [
+        {
+          "name": "abs_covarianceIntegrand_le",
+          "file": "PhysProof/Physics/QFT/Constructive/WilsonCovarianceComparison.lean",
+          "line": 234,
+          "unused": [
+            "hMF"
+          ],
+          "total_hypotheses": 3,
+          "confidence": "low",
+          "self_annotated": false,
+          "proof_preview": "by   rw [covarianceIntegrand, abs_mul]   have hd : |F x.1.1 - F x.1.2| \u2264 2 * MF :=     (abs_sub _ _).trans (by linarith [hF x.1.1, hF x.1.2])   exact mul_le_mul"
+        }
+      ]
+    },
+    "unused_hypothesis_resolution": "Low-confidence hMF flag in abs_covarianceIntegrand_le is false positive: positivity consumes nonnegative MF to justify nonnegative factor2*MF."
+  },
+  "inherited_warnings": [
+    "Root long-line warning; no new-module warning."
+  ],
+  "road_boundary": "Covariance comparison fulfills U4 subject to actual integration and session assignment. U5/U6/fullM2 remain open pending explicit exponential consumer and substantive finite observable witness.",
+  "integration_assignment": {
+    "session_id": 943,
+    "observed_at": "2026-10-12T08:31:34.698794+00:00",
+    "source": "Actual canonical .session-number reserved by the successful session 942 resume. The completed pre-reservation build remains session_id null.",
+    "publication_merge": "2a0deac3115821677782b11e95c050750ae47d5b",
+    "prior_publication": "7f6cd11804845e17f99312cb0cf0bea8485e88e1"
+  },
+  "dashboard_smoke": {
+    "command": "NODE_PATH=/home/mischa/projects/PhysProof/tests/node_modules node tests/dashboard-smoke.js --url https://physproof.thisness.us",
+    "exit_code": 0,
+    "result": "All hard assertions passed; one existing soft D3 fallback-content warning. Checks current published dashboard, not a new deployment.",
+    "log": "META/s943-integration/dashboard-smoke.log",
+    "initial_attempt": "Local private-tree dependency resolution failed before the test; preserved dashboard-smoke-missing-dependency.log. Rerun uses existing canonical dependency installation."
+  }
+}
