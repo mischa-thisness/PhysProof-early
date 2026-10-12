@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "task": "wilson-gibbs-response-2026-10-12",
+  "owner": "Codex Wilson Gibbs response proof worker",
+  "source_base": "16759614285ae07d57cebde17e5ee43b9292b48b",
+  "observed_fetched_origin_main": "22549f07ded01abd4e0f393649f27897a908adbb",
+  "base_rationale": "Root explicitly approved reviewed M2 predecessor for actual positive variance API while canonical publication was pending.",
+  "branch": "codex/wilson-gibbs-response",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean",
+  "source_sha256": "328233af953d22544d6ce793736c4907615a51778f33b833801364d857d12fbe",
+  "assigned_session": 944,
+  "chronology": "Claim, source preparation and both targeted builds were explicitly assigned session944. SESSION_ID was unset and LAKE_NO_EMIT=1 in both builds. Future assignments must not relabel them.",
+  "build_inputs": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "builds": [
+    {
+      "attempt": 1,
+      "command_record": "build-01.command.json",
+      "session_id": 944,
+      "source_snapshot": "build-01.source.lean.txt",
+      "source_sha256": "ce1b640d723950ecca7914d4eceaaa4a9bb8b82d114de0aa3f27832ce880ded1",
+      "exit_code": 1,
+      "exit_record": "build-01.log.exit",
+      "full_log": "build-01.log.gz",
+      "raw_log_sha256": "dfbb9d17a6d140a4f7d8f8d92c634f5417088b2b3d5c5b7e4744b0df800a44cf",
+      "compressed_log_sha256": "cfad6bc403df4ae5423936849496be7aefbddc28fbbede2b97c95f204198842d"
+    },
+    {
+      "attempt": 2,
+      "command_record": "build-02.command.json",
+      "session_id": 944,
+      "source_snapshot": "build-02.source.lean.txt",
+      "source_sha256": "328233af953d22544d6ce793736c4907615a51778f33b833801364d857d12fbe",
+      "exit_code": 0,
+      "exit_record": "build-02.log.exit",
+      "full_log": "build-02.log.gz",
+      "raw_log_sha256": "3c1e561f533e07f7db0b99eb46e5b0e2200b7a19049fe9484424bc18dd1451c9",
+      "compressed_log_sha256": "c9faca31c63c8aa30544978bdc695385f3e338195cfa0c794ad35d341e26fe50"
+    }
+  ],
+  "final_build": {
+    "exit": 0,
+    "jobs": 3366,
+    "actual_module_seconds": 19,
+    "no_sorry_guards": 5,
+    "pure_kernel_guards": 17,
+    "printed_standard_axiom_closures": 4,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "own_warnings": 0,
+    "own_errors": 0
+  },
+  "repairs": [
+    "Explicit plaqTuple fourOriginSquare argument to mem_torusPlaquettes in the concrete4D control.",
+    "Local maxRecDepth10000 on only fourAction_centerFlip_ge_two, for actual finite-torus elaboration.",
+    "Two tactic-style warning repairs. No theorem signatures or source definitions changed."
+  ],
+  "proof_scope": [
+    "Generic compact continuous action is bounded by MS from existing exists_abs_le, not by a concrete Wilson cardinality formula.",
+    "Main bounded measurable F is genuinely MemLp2 under actual Gibbs probability; dominated differentiation supplies weighted integrability.",
+    "Empty-action equality is an equality of defined integrals for arbitrary F; it alone does not assert integrability of an arbitrary F.",
+    "Strict response witness is the actual SU2 full torus action in dimension4 side4, at every real beta.",
+    "No singleton mass, arbitrary covariance sign, infinite volume, continuum result or Wilson-loop interface repair."
+  ],
+  "independent_review": {
+    "draft_reviewer": "/root/next_unit_scout",
+    "draft_source_sha256": "ce1b640d723950ecca7914d4eceaaa4a9bb8b82d114de0aa3f27832ce880ded1",
+    "draft_verdict": "Mathematical/API PASS before compilation.",
+    "final_reviewer": "/root/joint_measure",
+    "final_source_sha256": "328233af953d22544d6ce793736c4907615a51778f33b833801364d857d12fbe",
+    "final_verdict": "PASS: complete source mathematical/scope review; both source snapshots, exact commands/environments/exits, gzip and raw hashes including preserved originals, build inputs/toolchain, actual Built3366/3366(19s), all5no-sorry17pure-kernel4standard closures and no own warning/error independently verified; no statement weakening.",
+    "reviewer_mutations": "None: no edits, compiler or cache operations."
+  }
+}
