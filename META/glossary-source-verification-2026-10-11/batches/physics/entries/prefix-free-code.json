@@ -1,0 +1,45 @@
+{
+  "id": "prefix-free-code",
+  "entry": {
+    "id": "prefix-free-code",
+    "title": "prefix-free code",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A prefix-free code is a set of strings in which no distinct codeword is a prefix of another. It allows instantaneous parsing and implies the Kraft bound on codeword lengths.</p>\n<p class=\"entry-scope\">A bound on lengths alone does not make an arbitrary supplied string family prefix-free. Kraft’s converse constructs a code with admissible lengths; inspect whether a local structure carries actual prefix-freeness, only the length bound or both.</p>\n\n<p>Source: <code>PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean"
+    },
+    "match_terms": [
+      "prefix-free code",
+      "prefix code"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "7794d55d93331e929f751c0d45c3e7f0e24b0d0960311db52aad2a9eb6630a52",
+        "lines_or_sections": "188–212; 302–325",
+        "supports": "Kraft witness and evaluation-only interpreter record."
+      }
+    ],
+    "findings": [
+      "Retained distinction between actual prefix relation and length-budget structure; the local PrefixFreeSet carries the latter."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

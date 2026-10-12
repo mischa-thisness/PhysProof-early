@@ -1,0 +1,45 @@
+{
+  "id": "church-turing-deutsch",
+  "entry": {
+    "id": "church-turing-deutsch",
+    "title": "Church-Turing-Deutsch principle",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Church–Turing–Deutsch principle concerns universal simulation of physical processes under a specified notion of simulation and precision. It goes beyond the mathematical Church–Turing thesis.</p>\n<p class=\"entry-scope\">An injection of a countable state carrier into ℕ is a set-theoretic encoding result. It need not be effective and does not establish computable dynamics or a faithful physical simulator.</p>\n\n<p>Source: <code>PhysProof/Wheeler/Simulation.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Wheeler/Simulation.lean"
+    },
+    "match_terms": [
+      "Church-Turing-Deutsch principle",
+      "Church-Turing-Deutsch"
+    ],
+    "source_references": [
+      "PhysProof/Wheeler/Simulation.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Wheeler/Simulation.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "fa16336b020b0d0cb742efcfe9e454dc1e4c941ce5ff4beba72297ef22c9c0d4",
+        "lines_or_sections": "103–141",
+        "supports": "Conditional semiconjugacy orbit theorem and countable-carrier injection, with explicit formalization-gap notes."
+      }
+    ],
+    "findings": [
+      "Retained static/effective/dynamical distinctions and physical principle status. No simulation of actual physical law is constructed by these two results."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

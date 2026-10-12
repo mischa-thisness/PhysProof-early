@@ -1,0 +1,115 @@
+{
+  "id": "finite-mass-correction",
+  "entry": {
+    "id": "finite-mass-correction",
+    "title": "Finite-mass correction in hydrogen",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [
+      "finite-mass correction",
+      "finite-mass corrections",
+      "quadratic mass correction",
+      "displayed finite-mass terms",
+      "finite-mass energy"
+    ],
+    "html": "<p class=\"entry-definition\">A finite-mass correction changes the infinite-nuclear-mass approximation to account for a nucleus with finite inertia. The reviewed hydrogen implementation retains the displayed mass terms of CODATA Eq. 30: a common reduced-mass contribution, a quadratic energy term and an angular term.</p>\n<p class=\"entry-scope\">The supplied finite-mass law is an additional physical model, not a derivation of the full two-body spectrum from the one-body radial equations. Its algebraic connection to the derived one-body energy is proved in the reviewed source. The displayed truncation and later recoil, radiative and nuclear-size contributions are distinct; the arithmetic enclosure does not bound all omitted physics. Its sign theorem applies to the stated model and coupling assumptions.</p>\n<!--P:finite-mass-correction--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Changing the nuclear mass can shift different levels by different amounts. A common rescaling can be calibrated away, while a level-dependent correction can still change a transition ratio. Proving that change for retained terms does not make the truncated formula complete.</p></div></details><!--/P-->\n<p>Reviewed implementation at revision <code>cf254fef2d22</code>: <code>CoulombFiniteMass.quadraticEnergy</code>, <code>CoulombFiniteMass.angularShift</code>, <code>CoulombFiniteMass.transitionRatio_lt_dirac</code>. Source inspection and file hashes are recorded in <code>META/s936-glossary-audit/hydrogen-source-review.json</code>.</p>\n<p class=\"entry-references\"><a href=\"https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1\" target=\"_blank\" rel=\"noopener\">CODATA mass terms and separate recoil contributions</a></p>\n",
+    "match_terms": [
+      "finite-mass correction",
+      "finite-mass corrections",
+      "quadratic mass correction",
+      "displayed finite-mass terms",
+      "finite-mass energy"
+    ],
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "cf254fef2d2228b35102d46bfb21ca3358ecefdc",
+      "source": "META/s936-glossary-audit/hydrogen-source-review.json",
+      "sources": [
+        "https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1"
+      ],
+      "scope": "Fresh comparison of the definition and project scope with the exact local declarations recorded in the source-review evidence, plus CODATA mass-term conventions. This is source inspection; neither new kernel replay nor experimental or publication verification is claimed."
+    },
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, visible scope limits, analogy and matching phrases checked together against the finite-mass source; numerical enclosure, omitted-physics budget and complete-theory claims kept separate."
+    },
+    "source_references": [
+      "META/s936-glossary-audit/hydrogen-source-review.json",
+      "https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+        "sha256_if_local": "79053c1101f7ddaa7ad8bd34a1075714a6ec1d204ac914bdfcf4969da500fe3b",
+        "revision_or_access_date": "Git revision cf254fef2d2228b35102d46bfb21ca3358ecefdc",
+        "lines_or_sections": [
+          {
+            "start": 14,
+            "end": 80
+          }
+        ],
+        "supports": "Earlier direct source inspection retained; exact file hash remains unchanged."
+      },
+      {
+        "path_or_url": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+        "sha256_if_local": "99760de3b216477898e1fadd7c48f906ef8568acc6f915b0554e972bb1ae8bad",
+        "revision_or_access_date": "Git revision cf254fef2d2228b35102d46bfb21ca3358ecefdc",
+        "lines_or_sections": [
+          {
+            "start": 17,
+            "end": 35
+          },
+          {
+            "start": 126,
+            "end": 164
+          }
+        ],
+        "supports": "Earlier direct source inspection retained; exact file hash remains unchanged."
+      },
+      {
+        "path_or_url": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+        "sha256_if_local": "ff434e8c2e26f1bb10453122a0842d94751618c4ce6e1a96b1cfb166a34bf520",
+        "revision_or_access_date": "Git revision cf254fef2d2228b35102d46bfb21ca3358ecefdc",
+        "lines_or_sections": [
+          {
+            "start": 44,
+            "end": 82
+          },
+          {
+            "start": 100,
+            "end": 109
+          }
+        ],
+        "supports": "Earlier direct source inspection retained; exact file hash remains unchanged."
+      },
+      {
+        "path_or_url": "META/s936-glossary-audit/hydrogen-source-review.json",
+        "sha256_if_local": "126df946d592b6e584991d8253ba6190ab139fd67a40a589ebbed70796f44663",
+        "revision_or_access_date": "Git revision cf254fef2d2228b35102d46bfb21ca3358ecefdc",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1",
+        "revision_or_access_date": "2026-10-10",
+        "lines_or_sections": "Earlier recorded review",
+        "supports": "Inherited citation, not fetched again during the identity comparison."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-10",
+      "source_revision": "cf254fef2d2228b35102d46bfb21ca3358ecefdc",
+      "source": "META/s936-glossary-audit/hydrogen-source-review.json",
+      "sources": [
+        "https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1"
+      ],
+      "scope": "Fresh comparison of the definition and project scope with the exact local declarations recorded in the source-review evidence, plus CODATA mass-term conventions. This is source inspection; neither new kernel replay nor experimental or publication verification is claimed."
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "it-from-bit",
+  "entry": {
+    "id": "it-from-bit",
+    "title": "it from bit",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [
+      "finite spectrum",
+      "Brainfuck",
+      "gap detector",
+      "Wheeler"
+    ],
+    "html": "<p class=\"entry-definition\">Wheeler’s philosophical phrase connects physical reality with information. PhysProof’s <code>it_from_bit</code> theorem has a precise, narrower meaning: a finite natural-number spectrum satisfies its stated gap condition exactly when a Brainfuck detector returns <code>[1]</code> on its unary encoding with enough execution fuel.</p><!--P:it-from-bit--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"56\" cy=\"40\" r=\"15\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"56\" cy=\"40\" r=\"15\"/><path d=\"M16 26 h12 M16 40 h12 M16 54 h12\" stroke=\"var(--accent2)\"/><circle cx=\"12\" cy=\"26\" r=\"2.4\" fill=\"var(--accent2)\" stroke=\"none\"/><circle cx=\"12\" cy=\"40\" r=\"2.4\" fill=\"none\" stroke=\"var(--accent2)\"/><circle cx=\"12\" cy=\"54\" r=\"2.4\" fill=\"var(--accent2)\" stroke=\"none\"/><path d=\"M30 40 h8\" stroke=\"var(--heading)\"/><path d=\"M35 36 l4 4 -4 4\" stroke=\"var(--heading)\"/></svg></div><p class=\"plain-text\">A small signal lamp recognizes a particular encoded pattern. The proof checks the lamp and the encoding together; it does not turn the lamp into a model of the whole universe. Fidelity: 95/100.</p></div></details><!--/P--><p><strong>Example.</strong> <code>[0, 2]</code> has gap witness Δ = 2; <code>[0, 1]</code> fails the formal condition. The main detector needs fuel at least 25 times the encoding length plus 1200. A separate 19-instruction detector has its own theorem for valid encodings.</p><p>The scoped build on 2026-10-08 passed the pure-kernel guards. The header’s It from Bit dialog carries the matching source-hash receipt. The Yang–Mills mass gap remains open.</p><p><a href=\"/api/file?path=PhysProof/Foundations/ItFromBit/ItFromBit.lean\" target=\"_blank\" rel=\"noopener\">Theorem, encoding hypotheses and guards</a> · <a href=\"#mass-gap\">Mass gap</a> · <a href=\"#kernel-pure\">Kernel purity</a></p>",
+    "review": {
+      "date": "2026-10-08",
+      "source_revision": "23f55276473459cb8f6e254bb9e7b3355ff48bdf",
+      "source": "PhysProof/Foundations/ItFromBit/ItFromBit.lean"
+    },
+    "match_terms": [
+      "it from bit",
+      "it-from-bit"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/ItFromBit/ItFromBit.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+        "sha256_if_local": "77ea448603e9dbcd4f2d591acea7943764a8dd7fa9c224eb4d1ed6a111364f50",
+        "revision_or_access_date": "Git revision 23f55276473459cb8f6e254bb9e7b3355ff48bdf",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-08",
+      "source_revision": "23f55276473459cb8f6e254bb9e7b3355ff48bdf",
+      "source": "PhysProof/Foundations/ItFromBit/ItFromBit.lean"
+    }
+  }
+}

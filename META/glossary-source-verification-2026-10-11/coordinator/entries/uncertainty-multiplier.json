@@ -1,0 +1,62 @@
+{
+  "id": "uncertainty-multiplier",
+  "entry": {
+    "id": "uncertainty-multiplier",
+    "title": "Uncertainty multiplier and interval certificate",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [
+      "uncertainty multiplier",
+      "uncertainty multipliers",
+      "common interval multiplier",
+      "common uncertainty radius",
+      "CHSH interval certificate",
+      "CHSH certificate"
+    ],
+    "html": "<p class=\"entry-definition\">An uncertainty multiplier $k\\ge0$ rescales an encoded uncertainty $u$ around a recorded value $v$, producing the interval $[v-ku,v+ku]$. A common multiplier applies the same dimensionless scale to every record while preserving each record’s own value and uncertainty.</p>\n<p class=\"entry-scope\">For the ten-record CHSH corpus at the reviewed revision, all scaled intervals lie in $(2,2\\sqrt2]$ exactly when $0\\le k<35/18$; Hensen 2016 reaches the lower boundary at equality. This threshold depends on those records and endpoint conventions. It is deterministic interval arithmetic, not a p-value, a confidence level, independence of experiments, or a guarantee that a true value lies inside an interval.</p>\n<!--P:uncertainty-multiplier--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Expand all error bars together until the first one touches the prohibited edge. That first contact gives this collection’s sharp scaling threshold. It does not reproduce the experiments’ statistical analyses, and changing the records requires recomputing the threshold.</p></div></details><!--/P-->\n<p>Source: <code>PhysProof/Validation/QuantumInfo/CHSHPrediction.lean</code>.</p>\n",
+    "match_terms": [
+      "uncertainty multiplier",
+      "uncertainty multipliers",
+      "common interval multiplier",
+      "common uncertainty radius",
+      "CHSH interval certificate",
+      "CHSH certificate"
+    ],
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "b549aedc1b7bbcc47613772c88e6f743178a30b4",
+      "source": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
+      "sources": [],
+      "scope": "Definition, assumptions and project scope compared directly with the cited local definitions and theorem statements, which match revision b549aedc1b7b. Source inspection only; no fresh kernel replay or independent experimental validation is claimed."
+    },
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, visible limitations and intuition reviewed together against the materials guide and cited sources."
+    },
+    "source_references": [
+      "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
+        "sha256_if_local": "42df54f1e8f798c126b9215c106e542dc78ab7a503e09cee38301f088db0753a",
+        "revision_or_access_date": "Git revision b549aedc1b7bbcc47613772c88e6f743178a30b4",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-10",
+      "source_revision": "b549aedc1b7bbcc47613772c88e6f743178a30b4",
+      "source": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
+      "sources": [],
+      "scope": "Definition, assumptions and project scope compared directly with the cited local definitions and theorem statements, which match revision b549aedc1b7b. Source inspection only; no fresh kernel replay or independent experimental validation is claimed."
+    }
+  }
+}

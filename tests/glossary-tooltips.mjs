@@ -8,6 +8,10 @@ import { createRequire } from 'node:module';
 import puppeteer from 'puppeteer';
 import { createGlossaryMatcher, withGlossaryTooltips, GLOSSARY_TOOLTIP_LOADER } from '../dashboard/src/lib/glossary-tooltips.js';
 import { withChrome } from '../dashboard/src/lib/satellite-chrome.js';
+import { GLOSSARY_INDEX } from '../dashboard/src/lib/glossary-index.js';
+const canonicalMatcher = createGlossaryMatcher(GLOSSARY_INDEX);
+assert.deepEqual(canonicalMatcher.find('file confidence; analogy confidence; confidence score; PLG; plg').map(m => m.id),
+  ['confidence', 'analogy-fidelity', 'plain-language-gloss'], 'file quality, analogy fidelity and generic scores stay distinct; PLG is case-sensitive');
 const rawPaper = '<html><head><title>Own paper</title></head><body><p>mass gap</p></body></html>';
 assert.equal(withGlossaryTooltips(rawPaper), rawPaper.replace('</body>', GLOSSARY_TOOLTIP_LOADER + '</body>'));
 assert.equal(withGlossaryTooltips(withGlossaryTooltips(rawPaper)), withGlossaryTooltips(rawPaper));

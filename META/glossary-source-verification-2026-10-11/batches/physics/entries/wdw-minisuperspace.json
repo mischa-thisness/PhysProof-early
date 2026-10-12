@@ -1,0 +1,46 @@
+{
+  "id": "wdw-minisuperspace",
+  "entry": {
+    "id": "wdw-minisuperspace",
+    "title": "Wheeler-DeWitt minisuperspace / problem of time",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Wheeler–DeWitt equation is a quantum Hamiltonian constraint ĤΨ=0. A minisuperspace model restricts geometry to finitely many variables; PhysProof uses the scale factor a and a chosen equation −Ψ″+U(a)Ψ=0 with U(a)=ka²−Λa⁴/3. This choice suppresses factor-ordering and additional-matter issues. The local potential identities are proved, while Page–Wootters, no-boundary and time-interpretation bridges remain opaque placeholders. ĤΨ=0 does not mean Ĥ is the zero operator or forbid every internal-time description.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/Quantum/WheelerDeWitt.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/Quantum/WheelerDeWitt.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Quantum/WheelerDeWitt.lean"
+    },
+    "match_terms": [
+      "minisuperspace",
+      "Wheeler-DeWitt minisuperspace",
+      "problem of time"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Physics/Quantum/WheelerDeWitt.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "9d89d80925d5c9c33bb6968683f52ec503308eabfd89d62c884449212dd99b30",
+        "lines_or_sections": "125–133; 176–197; 228–275; 285–305",
+        "supports": "Chosen potential/ODE record, elementary lemmas, opaque conceptual bridges."
+      }
+    ],
+    "findings": [
+      "Removed claim HΨ=0 means the Hamiltonian operator is zero or that Stone evolution is categorically forbidden. Added factor-ordering/model qualifications."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

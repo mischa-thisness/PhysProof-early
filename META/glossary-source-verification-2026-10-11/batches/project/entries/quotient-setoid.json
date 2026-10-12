@@ -1,0 +1,57 @@
+{
+  "id": "quotient-setoid",
+  "entry": {
+    "id": "quotient-setoid",
+    "title": "Quotient / Setoid ($\\llbracket\\cdot\\rrbracket$)",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"22\" cy=\"22\" fill=\"currentColor\" r=\"3\" stroke=\"none\"></circle><circle cx=\"34\" cy=\"18\" fill=\"currentColor\" r=\"3\" stroke=\"none\"></circle><circle cx=\"28\" cy=\"32\" fill=\"currentColor\" r=\"3\" stroke=\"none\"></circle><path d=\"M16 14 a14 12 0 0 1 26 4 a12 12 0 0 1 -22 8 Z\" stroke=\"var(--rule)\" stroke-dasharray=\"3 3\"></path><path d=\"M50 30 l8 0\" stroke=\"var(--accent2)\"></path><path d=\"M54 26 l6 4 -6 4\" stroke=\"var(--accent2)\"></path><circle cx=\"68\" cy=\"30\" fill=\"none\" r=\"4\" stroke=\"var(--heading)\"></circle><circle cx=\"68\" cy=\"30\" fill=\"var(--ok)\" r=\"1.6\" stroke=\"none\"></circle></svg>\n<p class=\"entry-definition\">A <code>Setoid α</code> packages an equivalence relation on α. <code>Quotient s</code> identifies related representatives, and <code>Quotient.lift</code> defines a function on classes when the original function gives equal outputs on related inputs.</p>\n<p>For example, clock labels differing by twelve hours can represent the same position. A function on clock positions must be independent of which equivalent label is chosen.</p>\n<p>Quotient constructions occur in mathematical completions and algebraic tensor constructions. The project’s algebraic boson sectors use symmetric powers; their analytic Hilbert/Fock-space properties require further structure and proofs.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Core.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Core.lean",
+        "PhysProof/Physics/QFT/FreeField/FockSpace.lean"
+      ],
+      "scope": "Preserved the general quotient explanation but removed the claim that all Fock-space analytic construction is exactly a quotient of Cauchy sequences or tensor symmetries."
+    },
+    "match_terms": [
+      "quotient type",
+      "Setoid",
+      "Quotient.lift"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Preserved the general quotient explanation but removed the claim that all Fock-space analytic construction is exactly a quotient of Cauchy sequences or tensor symmetries."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Core.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "f0a289aa3d900902d5ffb534f7793ba91ea5b4eb10e38fa2711fa45dc0183458",
+        "lines_or_sections": "1920–2021",
+        "supports": "Setoid quotient and lift respect equivalence."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e1a6277284fd60d7af20fa22bfcc640305bd5ddb3a63303aa93e8a07ba9db227",
+        "lines_or_sections": "345–364",
+        "supports": "Algebraic boson sectors are symmetric powers; this is not a complete Fock-space construction from one simple quotient."
+      }
+    ],
+    "findings": [
+      "Removed an overbroad assertion of completed Fock-space construction."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Preserved the general quotient explanation but removed the claim that all Fock-space analytic construction is exactly a quotient of Cauchy sequences or tensor symmetries.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

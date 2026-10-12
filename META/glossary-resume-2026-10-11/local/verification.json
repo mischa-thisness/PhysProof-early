@@ -1,0 +1,131 @@
+{
+  "status": "PASS",
+  "completed_at": "2026-10-11T19:55:32.034794+00:00",
+  "head": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+  "catalog_entries": 624,
+  "source_sha256": "061857e120e7e4bb8c6e8c340d1a68251ca94c758eb88879ecccac8d7218c5d4",
+  "bundle_sha256": "30461ff9ab442b9f9164672c3d9d05c15d7198acc0f4217e47ac377bd0239e83",
+  "corrected_generation_test_sha256": "4da48768ca558ae5909953f316db30b599450997bc9c142d986896595ddca978",
+  "checks": [
+    {
+      "name": "generation",
+      "command": [
+        "python3",
+        "scripts/build-glossary.py"
+      ],
+      "exit": 0,
+      "log": "generation.log",
+      "cwd": "."
+    },
+    {
+      "name": "atlas-generation",
+      "command": [
+        "node",
+        "scripts/atlas-gloss-gen.mjs"
+      ],
+      "exit": 0,
+      "log": "atlas-generation.log",
+      "cwd": "."
+    },
+    {
+      "name": "dashboard-build",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exit": 0,
+      "log": "dashboard-build.log",
+      "cwd": "dashboard"
+    },
+    {
+      "name": "glossary-test",
+      "command": [
+        "make",
+        "glossary-test"
+      ],
+      "exit": 0,
+      "log": "glossary-test.log",
+      "cwd": "."
+    },
+    {
+      "name": "dashboard-smoke",
+      "command": [
+        "node",
+        "tests/dashboard-smoke.js"
+      ],
+      "exit": 0,
+      "log": "dashboard-smoke.log",
+      "cwd": "."
+    },
+    {
+      "name": "syntax",
+      "command": [
+        "node",
+        "scripts/validate-dashboard-js.js",
+        "dashboard/dist/index.js"
+      ],
+      "exit": 0,
+      "log": "syntax.log",
+      "cwd": "."
+    },
+    {
+      "name": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "log": "diff-check.log",
+      "cwd": "."
+    }
+  ],
+  "full_suite": {
+    "coverage_fixtures": 28,
+    "semantic_fixtures": 8,
+    "coverage_hard_findings": 0,
+    "source_reviewed_entries": 120,
+    "pending_source_verification": 504,
+    "actual_html_routes": 40,
+    "story_routes_with_kv_fixtures": 8,
+    "math_2_0_in_registry": true,
+    "html_paper_api_preserved": true,
+    "runtime_browser_errors": 0
+  },
+  "smoke_hard_assertions_passed": true,
+  "smoke_soft_warning": "Existing VIZ-D3-02 fallback content when D3 is blocked",
+  "syntax_client_characters": 2838704,
+  "inputs_receipt": "inputs.json",
+  "tested_inputs_unchanged": true,
+  "changed_inputs": [],
+  "initial_failed_attempt": {
+    "command": [
+      "make",
+      "glossary-test"
+    ],
+    "exit": 2,
+    "log": "glossary-test-initial.log",
+    "inputs": "inputs-initial.json",
+    "cause": "Naive <p substring assertion misclassified literal formula 0<p<1 as HTML paragraph markup; canonical formula is valid escaped HTML and generated plain text.",
+    "correction": "tests/glossary-generation.mjs recognizes actual opening/attributed/end paragraph tags rather than any <p prefix. No canonical or runtime change was required."
+  },
+  "expected_unavailable_fresh_worktree_metadata": [
+    "surface trust receipt: verification unavailable",
+    "Unified validation local build: False"
+  ],
+  "tracked_diff_paths": [
+    "dashboard/src/data/glossary-coverage.json",
+    "dashboard/src/data/glossary-entries.json",
+    "dashboard/src/html/glossary.js",
+    "dashboard/src/lib/glossary-index.js",
+    "docs/DASHBOARD-GLOSSARY.md",
+    "docs/generated/dashboard-glossary.md",
+    "tests/glossary-generation.mjs"
+  ],
+  "tracked_paths_outside_glossary_scope": [],
+  "incidental_generated_trust_or_metrics_drift": false,
+  "screenshots": "screenshots/",
+  "public_verification": "../live/verification.json",
+  "scope": "Local uncommitted 624-entry glossary output in isolated branch, identified by SHA256. Public 618-entry behavior is a separate GET-only receipt; these new definitions have not been deployed by this agent."
+}

@@ -1,0 +1,71 @@
+{
+  "id": "coordination-integrator",
+  "author": "Codex (GPT-6), glossary source reviewer and coordinating repair agent",
+  "recorded_at": "2026-10-12T00:23:51.486291+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/coordinator/renewals/coordination-policy/coordination-integrator.json",
+    "sha256": "caba0fb15ff9284c522ac7e313051b8ffec838b5dce4c60a9339550b8bb645da"
+  },
+  "entry": {
+    "id": "coordination-integrator",
+    "title": "Project integrator",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [
+      "integrator",
+      "integration owner",
+      "publisher"
+    ],
+    "match_terms": [
+      "project integrator",
+      "named integrator",
+      "assigned integrator",
+      "designated integrator"
+    ],
+    "html": "<p class=\"entry-definition\">The project integrator is the explicitly assigned seat responsible for combining reviewed worker submissions, maintaining the canonical checkout and shared records, and publishing the verified main branch.</p>\n<p class=\"entry-scope\">Under the 2026-10-11 seat policy, the active autonomous loop holds this role; while it is stopped, the Claude thread assigned in the project thread holds it. Restarting the loop returns the role to the loop. A worker’s task authorization does not by itself transfer this role. A running process or a role environment variable is not proof of assignment. Integration, successful checks, branch publication and public readback are distinct outcomes.</p>\n<!--P:coordination-integrator--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">An editor can assemble independently reviewed chapters into one edition. Accepting a chapter does not certify that the printed edition is correct; assembly and final verification still matter.</p></div></details><!--/P-->\n<p>Sources: <code>docs/COORDINATION.md</code> and <code>scripts/coordination.py</code>.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "72557a81c9577cd3c3826f29395f25cd3c78f63f",
+      "source": "docs/COORDINATION.md",
+      "sources": [
+        "scripts/coordination.py"
+      ],
+      "scope": "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits."
+    },
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Definition, operational limits, example fidelity and precise matching forms."
+    },
+    "source_references": [
+      "docs/COORDINATION.md",
+      "scripts/coordination.py"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/COORDINATION.md",
+        "lines_or_sections": "Roles and scope; Integrator dispositions",
+        "supports": "The active loop or explicitly assigned Claude thread owns integration. Committed-receipt verification is distinct from authorization, scientific review and publication.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "3f39c9651d9cceeb0d4a8d9e0159c39faa24a47520f64bac3afcc0dc3a181676"
+      },
+      {
+        "path_or_url": "scripts/coordination.py",
+        "lines_or_sections": "125-158: evidence_blob and verify_submission_evidence; 475-522: integrator disposition",
+        "supports": "Role/actor/authorization are cooperative assertions; integration validates submitted head, tree, receipt blobs and ancestry without merging or publishing.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "282748ecefa6f84306852936edddecf3e16486cb30b4e2254463e10b7e104083"
+      }
+    ],
+    "findings": [
+      "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.",
+      "The active loop or explicitly assigned Claude thread owns integration. Committed-receipt verification is distinct from authorization, scientific review and publication.",
+      "Role/actor/authorization are cooperative assertions; integration validates submitted head, tree, receipt blobs and ancestry without merging or publishing."
+    ],
+    "disposition": "source-reviewed",
+    "limits": "Source comparison only. No new Lean proof, kernel replay, physical validation or publication is claimed."
+  }
+}

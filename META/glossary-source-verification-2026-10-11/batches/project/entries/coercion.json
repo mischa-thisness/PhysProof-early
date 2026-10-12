@@ -1,0 +1,56 @@
+{
+  "id": "coercion",
+  "entry": {
+    "id": "coercion",
+    "title": "coercion ($\\uparrow$, Coe )",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect height=\"22\" rx=\"3\" stroke=\"var(--fg-dim)\" width=\"22\" x=\"14\" y=\"44\"></rect><circle cx=\"56\" cy=\"55\" r=\"11\" stroke=\"var(--heading)\"></circle><text fill=\"var(--fg-dim)\" font-size=\"13\" stroke=\"none\" x=\"22\" y=\"60\">N</text><text fill=\"var(--heading)\" font-size=\"13\" stroke=\"none\" x=\"51\" y=\"60\">R</text><path d=\"M37 55 h7\" stroke=\"var(--accent2)\"></path><path d=\"M44 32 l0 -14 m-5 6 l5 -6 5 6\" stroke=\"var(--ok)\"></path><circle cx=\"44\" cy=\"26\" fill=\"var(--ok)\" r=\"1.6\" stroke=\"none\"></circle></svg>\n<p class=\"entry-definition\">A coercion is a conversion Lean’s elaborator can insert when an expression is used in a compatible expected context. Coe and related classes describe ordinary, dependent, function and sort coercions.</p>\n<p>The up-arrow notation can request a coercion explicitly. Not every type mismatch has a conversion, and a hidden cast may need a separate lemma or normalization step in a proof.</p>\n<p>Like converting units before comparing quantities, it makes the representation change usable; it does not make unrelated quantities interchangeable.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Coe.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Coe.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Term/TermElabM.lean"
+      ],
+      "scope": "Removed the misleading claim that coercions are merely implicit-argument solving."
+    },
+    "match_terms": [
+      "coercion",
+      "coercions"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Removed the misleading claim that coercions are merely implicit-argument solving."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Coe.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "c63e238360e5bfd98481cb8afc6a5df6360766d79f6e2151bc756b4c5bc2d0e2",
+        "lines_or_sections": "Coe, CoeTC, CoeFun and CoeSort; lines 127–153,267–286",
+        "supports": "Typeclass-directed conversions include more than plain Coe."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Term/TermElabM.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "17c0f8fda7129b17a1dc0665d1da87e03b1ae59b02cae5a7f366cbe88afe1a4a",
+        "lines_or_sections": "coercion insertion; lines 1258–1315",
+        "supports": "Elaboration tries supported coercion mechanisms when expected type differs."
+      }
+    ],
+    "findings": [
+      "Coercion synthesis is a distinct elaboration mechanism, and not every mismatch is automatically repaired."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Removed the misleading claim that coercions are merely implicit-argument solving.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

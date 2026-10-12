@@ -1,0 +1,64 @@
+{
+  "id": "lean-inductive",
+  "entry": {
+    "id": "lean-inductive",
+    "title": "inductive (inductive type)",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>inductive</code> declares a type by a finite list of constructors, from which Lean derives a recursor/eliminator implementing structural recursion and induction; it subsumes enumerations, recursive types like <code>Nat</code> and <code>List</code>, and <code>Prop</code>-valued data. Case analysis uses <a href=\"#match-pattern\"><code>match</code></a> or the <a href=\"#tactic-induction\"><code>induction</code> tactic</a>, and a <a href=\"#lean-structure\"><code>structure</code></a> is the single-constructor special case.</p>\n<!--P:lean-inductive--><details><summary>Intuition and limits</summary><div class=\"plain\"><div aria-hidden=\"true\" class=\"plain-svg\"><svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"40\" cy=\"18\" r=\"5\" stroke=\"var(--heading)\"></circle><line stroke=\"var(--rule)\" x1=\"40\" x2=\"22\" y1=\"23\" y2=\"38\"></line><line stroke=\"var(--rule)\" x1=\"40\" x2=\"58\" y1=\"23\" y2=\"38\"></line><circle cx=\"20\" cy=\"44\" r=\"5\" stroke=\"var(--accent2)\"></circle><circle cx=\"60\" cy=\"44\" r=\"5\" stroke=\"var(--accent2)\"></circle><line stroke=\"var(--rule)\" x1=\"60\" x2=\"60\" y1=\"49\" y2=\"60\"></line><circle cx=\"60\" cy=\"66\" r=\"5\" stroke=\"var(--ok)\"></circle><circle cx=\"40\" cy=\"58\" fill=\"currentColor\" r=\"3\" stroke=\"none\"></circle></svg></div><p class=\"plain-text\">An <strong><code>inductive</code></strong> type is like a complete LEGO parts catalogue: it lists every allowed brick (the <strong>constructors</strong>), and every value of the type is built by snapping those bricks together — nothing else exists. This is how Lean defines plain enums, the natural numbers <code>Nat</code> (<code>zero</code> and <code>succ</code>), <code>List</code>, and even logical connectives. Lean auto-generates a <strong>recursor</strong>, which is what lets you do case analysis with <a href=\"#match-pattern\"><code>match</code></a> and proof by <a href=\"#tactic-induction\"><code>induction</code></a>. In PhysProof the <a href=\"#revelephant\">In-Verse Elephant</a> work defines <code>Phenomenon</code> (five named cases) and <code>RevElephantGap</code> as inductives, turning a paper's taxonomy into kernel-checkable data. Where a <a href=\"#lean-structure\"><code>structure</code></a> is one constructor with many fields, an inductive is many constructors.</p></div></details><!--/P-->\n\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Parser/Command.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Parser/Command.lean",
+        "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
+        "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean"
+      ],
+      "scope": "Definition, List/Nat analogy and named taxonomy examples match the inspected source. The taxonomy itself does not prove its philosophical interpretation."
+    },
+    "match_terms": [
+      "inductive type",
+      "inductive types"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Definition, List/Nat analogy and named taxonomy examples match the inspected source. The taxonomy itself does not prove its philosophical interpretation."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Parser/Command.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "6a85f125f30464fe6f6fc1e8d536d9ca19ac8dc9bd2c83bb82759a9c31710a19",
+        "lines_or_sections": "inductive documentation and parser; lines 209–240",
+        "supports": "Declares constructors and recognizes recursive inductive data."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "7930dfd27ddac126127aa3ff49330f1ff997a2e3f687cde45883facc5ef4d5d6",
+        "lines_or_sections": "Phenomenon; lines 142–157",
+        "supports": "Five named constructors and deriving instances."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "8e98923683bdbd42e011dfa4cda3a6d952eeafcfc024adbcd676e3ddcf6d8019",
+        "lines_or_sections": "RevElephantGap; lines 125–146",
+        "supports": "Project taxonomy represented as an inductive."
+      }
+    ],
+    "findings": [
+      "Confirmed: Definition, List/Nat analogy and named taxonomy examples match the inspected source. The taxonomy itself does not prove its philosophical interpretation."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Definition, List/Nat analogy and named taxonomy examples match the inspected source. The taxonomy itself does not prove its philosophical interpretation.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "spin-group-spinor",
+  "entry": {
+    "id": "spin-group-spinor",
+    "title": "Spin(n) group and spinor representation",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">$\\mathrm{Spin}(n)$ is the spin double cover of $SO(n)$, realizable in a Clifford algebra. For $n\\ge3$ it is simply connected; $\\mathrm{Spin}(2)$ is a circle. Spinor representations describe its characteristic action on spinor spaces.</p>\n<p class=\"entry-scope\">PhysProof’s Spin10 is axiomatized as a group with additional structure. SpinorSpace16 is a sixteen-component vector space, and the displayed 16-dimensional branching counts are arithmetic identities; they do not themselves construct a Clifford action or prove a representation branching rule.</p>\n<!--P:spin-group-spinor--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A lifted rotation carries information lost when projected to an ordinary rotation. A list of sixteen components still needs the group action to become the intended spinor representation.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://web.ma.utexas.edu/users/dafr/DiracNotes.pdf\" target=\"_blank\" rel=\"noopener\">DiracNotes.pdf</a>, <code>PhysProof/Physics/GUT/Spin10Model.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://web.ma.utexas.edu/users/dafr/DiracNotes.pdf",
+      "sources": [
+        "PhysProof/Physics/GUT/Spin10Model.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Spin(n)",
+      "spin group",
+      "spinor representation"
+    ],
+    "source_references": [
+      "https://web.ma.utexas.edu/users/dafr/DiracNotes.pdf",
+      "PhysProof/Physics/GUT/Spin10Model.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://web.ma.utexas.edu/users/dafr/DiracNotes.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§2.1, equations2.1.18–2.1.20, page26",
+        "supports": "Clifford construction, double cover, simply connected for n≥3 and circle at n=2."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/GUT/Spin10Model.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "df3715e513da1a988db0f7f2877e4664f170307ea42610570326b3b7dc95819d",
+        "lines_or_sections": "124–203",
+        "supports": "Axiomatized carrier; vector space and explicit dimension-only disclosure."
+      }
+    ],
+    "findings": [
+      "Retained the n≥3 exception and exposed the local axiomatized group and arithmetic-only branching scope."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

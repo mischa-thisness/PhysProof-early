@@ -1,0 +1,54 @@
+{
+  "id": "bit-unit",
+  "entry": {
+    "id": "bit-unit",
+    "title": "Bit",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A bit is a binary digit and also an information unit: selecting between two equally probable alternatives has one bit of surprisal.</p>\n<p class=\"entry-scope\">Logical information units should be distinguished from physical storage. Thermal erasure and entropy-capacity bounds require their physical hypotheses; not every region or operation obeys an unconditional one-line bit-cost rule.</p>\n\n<p>Source: <code>docs/PROJECT-CONTEXT.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean"
+    },
+    "match_terms": [
+      "information bit",
+      "classical bit",
+      "bits of information"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "https://www.preskill.caltech.edu/ph219/chap2_15.pdf"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "1d6d015a44fef440d8aeb081060506bc1d64e7da0569d48a7750c8f688e9db29",
+        "lines_or_sections": "152–158; 264–278",
+        "supports": "Surprisal, bit conversion and fair-coin distribution."
+      },
+      {
+        "path_or_url": "https://www.preskill.caltech.edu/ph219/chap2_15.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Section2.2, pages7–8",
+        "supports": "Classical binary digit versus quantum bit."
+      }
+    ],
+    "findings": [
+      "Retained distinction between unit of information and physical erasure cost."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

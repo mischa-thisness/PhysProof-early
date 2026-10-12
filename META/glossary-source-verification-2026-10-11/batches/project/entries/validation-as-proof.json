@@ -1,0 +1,59 @@
+{
+  "id": "validation-as-proof",
+  "entry": {
+    "id": "validation-as-proof",
+    "title": "Validation as proof",
+    "category": {
+      "id": "sec-data",
+      "title": "Data sources"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Validation as proof makes a specific relation between encoded measurements and stated model bounds machine-checkable, with citations and explicit falsification conditions.</p>\n<p class=\"entry-scope\">The kernel checks the encoded relation. It does not certify the original measurement, uncertainty model, citation accuracy or applicability of the model to the world. A consistency theorem alone does not derive the physical law being tested.</p>\n\n<p>Source: <code>docs/VALIDATION-AS-PROOF.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "docs/VALIDATION-AS-PROOF.md",
+      "sources": [
+        "docs/VALIDATION-AS-PROOF.md",
+        "PhysProof/Validation/TestablePrediction.lean"
+      ],
+      "scope": "The documented strategy expressly separates arithmetic proof from measurement acquisition and model applicability."
+    },
+    "match_terms": [
+      "validation as proof",
+      "validation-as-proof"
+    ],
+    "source_references": [
+      "docs/VALIDATION-AS-PROOF.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The documented strategy expressly separates arithmetic proof from measurement acquisition and model applicability."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/VALIDATION-AS-PROOF.md",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "1ca44580950cb0e1dcdc50e626504b97b271bea93869d5413d4fcf11c0f5b658",
+        "lines_or_sections": "The thesis; Why proof strategy and not testing",
+        "supports": "The documented strategy expressly separates arithmetic proof from measurement acquisition and model applicability."
+      },
+      {
+        "path_or_url": "PhysProof/Validation/TestablePrediction.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577",
+        "lines_or_sections": "132–169",
+        "supports": "Actual class and modus-tollens implementation."
+      }
+    ],
+    "findings": [
+      "The documented strategy expressly separates arithmetic proof from measurement acquisition and model applicability."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The documented strategy expressly separates arithmetic proof from measurement acquisition and model applicability.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

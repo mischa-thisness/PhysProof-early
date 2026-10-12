@@ -1,0 +1,50 @@
+{
+  "id": "testable-prediction-class",
+  "entry": {
+    "id": "testable-prediction-class",
+    "title": "TestablePrediction (typeclass)",
+    "category": {
+      "id": "sec-data",
+      "title": "Data sources"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">TestablePrediction packages a model bound and an external Measurement for a type. Its isConsistent predicate checks containment of the measurement interval in that bound.</p>\n<p class=\"entry-scope\">Generic falsification lemmas concern the encoded implication. They do not certify a citation or measurement, derive the physical law or decide the model’s applicability to the world.</p>\n\n<p>Source: <code>PhysProof/Validation/TestablePrediction.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Validation/TestablePrediction.lean",
+      "sources": [
+        "PhysProof/Validation/TestablePrediction.lean"
+      ],
+      "scope": "The two data fields and derived consistency predicate match the glossary, without deriving the bound or empirical provenance."
+    },
+    "match_terms": [
+      "TestablePrediction.isConsistent"
+    ],
+    "source_references": [
+      "PhysProof/Validation/TestablePrediction.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The two data fields and derived consistency predicate match the glossary, without deriving the bound or empirical provenance."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Validation/TestablePrediction.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577",
+        "lines_or_sections": "132–169",
+        "supports": "The two data fields and derived consistency predicate match the glossary, without deriving the bound or empirical provenance."
+      }
+    ],
+    "findings": [
+      "The two data fields and derived consistency predicate match the glossary, without deriving the bound or empirical provenance."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The two data fields and derived consistency predicate match the glossary, without deriving the bound or empirical provenance.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

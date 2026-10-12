@@ -1,0 +1,55 @@
+{
+  "id": "elaboration",
+  "entry": {
+    "id": "elaboration",
+    "title": "elaboration / unification",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Elaboration is the process that translates Lean 4 surface syntax into fully-explicit kernel <a href=\"#prop-type-sort\">terms</a>, driven by unification of expected against inferred types; it infers <a href=\"#implicit-arguments\">implicit arguments</a>, inserts <a href=\"#coercion\">coercions</a>, and runs typeclass resolution. Unsolved unification constraints surface as <a href=\"#metavariable\">metavariables</a> or as type-mismatch errors; ambiguous typeclass paths can produce an <a href=\"#instance-diamond\">instance diamond</a>.</p>\n<!--P:elaboration--><details><summary>Intuition and limits</summary><div class=\"plain\"><div aria-hidden=\"true\" class=\"plain-svg\"><svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect height=\"20\" rx=\"2\" stroke=\"var(--fg-dim)\" width=\"24\" x=\"10\" y=\"14\"></rect><path d=\"M15 21 h14 M15 27 h9\" stroke=\"var(--fg-dim)\" stroke-width=\"1.4\"></path><path d=\"M38 24 h10\" stroke=\"currentColor\"></path><path d=\"M44 20 l5 4 -5 4\" stroke=\"currentColor\"></path><rect height=\"24\" rx=\"2\" stroke=\"var(--heading)\" width=\"22\" x=\"52\" y=\"12\"></rect><path d=\"M57 19 h12 M57 25 h12 M57 31 h7\" stroke=\"var(--heading)\" stroke-width=\"1.4\"></path><circle cx=\"24\" cy=\"54\" r=\"7\" stroke=\"var(--accent2)\" stroke-dasharray=\"3 3\"></circle><circle cx=\"56\" cy=\"54\" r=\"7\" stroke=\"var(--accent2)\"></circle><path d=\"M40 54 h9\" stroke=\"var(--ok)\"></path><path d=\"M46 50 l4 4 -4 4\" stroke=\"var(--ok)\"></path></svg></div><p class=\"plain-text\">Think of dictating a quick note to a meticulous assistant who fills in everything you left implicit — spelling out the abbreviations, picking the right form to mail it in, matching the address you meant. <strong>Elaboration</strong> is Lean's version of that assistant: it takes the terse surface syntax you type and works it into a fully-typed kernel term, inferring <a href=\"#implicit-arguments\">implicit arguments</a>, inserting <a href=\"#coercion\">coercions</a>, and resolving typeclass instances. Its engine is <strong>unification</strong> — it matches the type it expected against the type it actually got, solving for any unknowns (<a href=\"#metavariable\">metavariables</a>) along the way. When the two types cannot be made to agree, you get the familiar <em>type mismatch</em> error. Every <code>theorem</code> and <code>def</code> in PhysProof passes through elaboration before the kernel ever sees it.</p></div></details><!--/P-->\n\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Term/TermElabM.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Term/TermElabM.lean"
+      ],
+      "scope": "The assistant analogy and listed mechanisms accurately describe elaboration; kernel checking remains a distinct stage."
+    },
+    "match_terms": [
+      "elaborator",
+      "Lean elaboration",
+      "term elaboration",
+      "term unification",
+      "unification algorithm"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The assistant analogy and listed mechanisms accurately describe elaboration; kernel checking remains a distinct stage."
+    },
+    "code_terms": [
+      "elaboration",
+      "unification"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Term/TermElabM.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "17c0f8fda7129b17a1dc0665d1da87e03b1ae59b02cae5a7f366cbe88afe1a4a",
+        "lines_or_sections": "synthetic metavariable kinds; lines 63–86; synthesis/coercion lines 1185–1315",
+        "supports": "Records instance, coercion and tactic holes and checks inferred expected types."
+      }
+    ],
+    "findings": [
+      "Confirmed: The assistant analogy and listed mechanisms accurately describe elaboration; kernel checking remains a distinct stage."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The assistant analogy and listed mechanisms accurately describe elaboration; kernel checking remains a distinct stage.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

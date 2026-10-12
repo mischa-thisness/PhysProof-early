@@ -1,0 +1,45 @@
+{
+  "id": "np-completeness",
+  "entry": {
+    "id": "np-completeness",
+    "title": "NP-completeness (Cook–Levin, 3-SAT)",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A decision problem is NP-complete if it lies in NP and every NP problem polynomial-time many-one reduces to it. Solving one NP-complete problem in polynomial time would imply P=NP.</p>\n<p class=\"entry-scope\">Cook–Levin establishes SAT’s completeness in the standard theory. PhysProof’s machine encodings, local reductions and counting results have their own explicit scope; a partial construction or finite SAT experiment is not a proof of P versus NP.</p>\n\n<p>Source: <code>PhysProof/Foundations/Complexity/CookLevin/Model.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Complexity/CookLevin/Model.lean"
+    },
+    "match_terms": [
+      "NP-complete",
+      "NP-completeness"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/Complexity/CookLevin/Model.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Complexity/CookLevin/Model.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "03359204d6187e2888d894dc40309ebc40d765ce0b3626ad7e595779871585f9",
+        "lines_or_sections": "15–39",
+        "supports": "Finite-alphabet verifier and explicit framed input/certificate encoding."
+      }
+    ],
+    "findings": [
+      "Retained standard reduction definition and partial-local-construction caveat. Existence of verifier record is not a completed Cook–Levin theorem."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

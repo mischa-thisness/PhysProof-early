@@ -1,0 +1,48 @@
+{
+  "id": "p-vs-np",
+  "entry": {
+    "id": "p-vs-np",
+    "title": "P versus NP",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">P consists of decision problems decidable in polynomial time; NP consists of those with polynomially checkable, polynomial-length certificates for yes instances. P⊆NP, and whether equality holds is open.</p>\n<p class=\"entry-scope\">PhysProof states the conjecture and develops machine, verifier, counting and reduction infrastructure. Finite search-versus-checking measurements cannot establish an asymptotic separation, and not all NP search must be brute force.</p>\n\n<p>Source: <code>PhysProof/Foundations/Complexity/PolyTime.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Complexity/PolyTime.lean"
+    },
+    "match_terms": [
+      "P versus NP",
+      "P vs NP",
+      "P≠NP",
+      "P = NP",
+      "P != NP"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/Complexity/PolyTime.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Complexity/PolyTime.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "31c881a43789fd869ba6def6b02c3239b0c9d322b0ce65bea9f8683e5d37bdfa",
+        "lines_or_sections": "258–346",
+        "supports": "Actual TM2 polynomial-time classes, certificate definition and P-subset-NP proof."
+      }
+    ],
+    "findings": [
+      "Retained open conjecture and finite-experiment limitation. Local model robustness to other machine conventions is cited rather than established here."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

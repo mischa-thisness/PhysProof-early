@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "938",
+  "investigation_id": "glossary-audit-2026-10-10",
+  "subject": {
+    "kind": "investigation",
+    "id": "glossary-audit-2026-10-10"
+  },
+  "status": "revised",
+  "summary": "Final wording review clarified the smaller-side isoperimetry analogy, loss of network support rather than deletion of dependent nodes, and the scope of the red/blue set model. A longer Wilson–Gibbs action match now selects the action entry. Regeneration, full glossary reader suite, syntax and all hard dashboard smoke checks pass for canonical SHA256 2262a1b572c4eb241c55e356303654039f0c78f5fb386264dd021fa619696b7c. Counts remain 624 entries, 120 source reviews and 504 pending deeper source reviews. Integrator merge/publication and subsequent live readback remain open as documented in the handoff.",
+  "evidence": [
+    {
+      "label": "Final tested source and commands",
+      "path": "META/glossary-resume-2026-10-11/local-final/verification.json"
+    },
+    {
+      "label": "Exact wording corrections",
+      "path": "META/glossary-resume-2026-10-11/content/final-review.json"
+    },
+    {
+      "label": "Action versus measure match regression",
+      "path": "META/glossary-resume-2026-10-11/local-final/wilson-match-regression.json"
+    },
+    {
+      "label": "Integrator handoff",
+      "path": "META/glossary-resume-2026-10-11/HANDOFF.md"
+    }
+  ],
+  "id": "5890a446-3a69-478a-9071-a868040ddf8e",
+  "recorded_at": "2026-10-11T19:59:26.981761Z"
+}

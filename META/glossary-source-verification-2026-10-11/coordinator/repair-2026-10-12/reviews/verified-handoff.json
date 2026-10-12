@@ -1,0 +1,68 @@
+{
+  "id": "verified-handoff",
+  "author": "Codex (GPT-6), glossary source reviewer and coordinating repair agent",
+  "recorded_at": "2026-10-12T00:23:51.493002+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/coordinator/renewals/coordination-policy/verified-handoff.json",
+    "sha256": "220c64293de97bfc5902ba1c64fb1d4b83ab9648f78edb54d359494896bcc566"
+  },
+  "entry": {
+    "id": "verified-handoff",
+    "title": "Verified worktree handoff",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [
+      "handoff",
+      "ownership transfer"
+    ],
+    "match_terms": [
+      "worktree handoff",
+      "verified handoff"
+    ],
+    "html": "<p class=\"entry-definition\">A verified worktree handoff transfers an owned task to another prepared worktree at the exact committed source tip, with the remaining work and evidence recorded. The project requires that source tip to be reachable on the origin remote before transfer.</p>\n<p class=\"entry-scope\">The registry checks local remote-tracking references, clean owned scopes and matching source/destination commits, then rotates the owner token. A fresh remote check is separate. This transfers ownership; it does not establish recipient acknowledgement, mathematical correctness, a main-branch merge or deployment.</p>\n<!--P:verified-handoff--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Passing a labeled laboratory notebook preserves which experiment and unfinished step the next researcher receives. The transfer itself neither repeats the experiment nor confirms the result.</p></div></details><!--/P-->\n<p>Sources: <code>docs/COORDINATION.md</code> and <code>scripts/coordination.py</code>.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "72557a81c9577cd3c3826f29395f25cd3c78f63f",
+      "source": "docs/COORDINATION.md",
+      "sources": [
+        "scripts/coordination.py"
+      ],
+      "scope": "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits."
+    },
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Definition, operational limits, example fidelity and precise matching forms."
+    },
+    "source_references": [
+      "docs/COORDINATION.md",
+      "scripts/coordination.py"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/COORDINATION.md",
+        "lines_or_sections": "Shared registry; owner handoff procedure",
+        "supports": "Exact committed source tip, origin tracking reachability, prepared destination and explicit transfer; remote freshness and recipient acceptance remain separate.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "3f39c9651d9cceeb0d4a8d9e0159c39faa24a47520f64bac3afcc0dc3a181676"
+      },
+      {
+        "path_or_url": "scripts/coordination.py",
+        "lines_or_sections": "425-448: Registry.operation handoff branch",
+        "supports": "Clean source/destination scopes, matching committed tips and named handoff branch precede ownership rotation. C2b changes reissue/integrate, not handoff guarantees.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "282748ecefa6f84306852936edddecf3e16486cb30b4e2254463e10b7e104083"
+      }
+    ],
+    "findings": [
+      "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.",
+      "Exact committed source tip, origin tracking reachability, prepared destination and explicit transfer; remote freshness and recipient acceptance remain separate.",
+      "Clean source/destination scopes, matching committed tips and named handoff branch precede ownership rotation. C2b changes reissue/integrate, not handoff guarantees."
+    ],
+    "disposition": "source-reviewed",
+    "limits": "Source comparison only. No new Lean proof, kernel replay, physical validation or publication is claimed."
+  }
+}

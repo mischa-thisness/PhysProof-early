@@ -1,0 +1,57 @@
+{
+  "id": "principal-bundle",
+  "entry": {
+    "id": "principal-bundle",
+    "title": "Principal G-bundle",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>principal $G$-bundle</strong> is a locally trivial bundle whose fibers carry a free transitive $G$-action, with trivializations compatible with that action. The usual geometric convention uses a right action; equivalent left-action conventions are also possible.</p>\n<p class=\"entry-scope\">PhysProof’s PrincipalBundle stores a continuous surjective projection, a continuous free transitive left action on fibers and continuous division. Local trivializations are not fields of that core structure, and its LocalSection record does not itself assert continuity. The richer LocallyTrivialPrincipalBundle in LocalTriviality.lean separately supplies an open cover and continuous equivariant charts. Smooth structure and connection data require additional hypotheses; a gauge potential is a local representation of a connection, not the bundle itself.</p>\n<!--P:principal-bundle--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Each fiber resembles the group but has no preferred identity until a local section chooses one. Stitching these local choices together requires the local triviality and regularity conditions, not merely a collection of group-shaped fibers.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Geometry/FiberBundle/PrincipalBundle.lean</code>, <code>PhysProof/Geometry/FiberBundle/LocalTriviality.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
+      "sources": [
+        "PhysProof/Geometry/FiberBundle/LocalTriviality.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "principal bundle",
+      "principal bundles",
+      "principal G-bundle"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
+      "PhysProof/Geometry/FiberBundle/LocalTriviality.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "5afaa58af2f1d265cf8b3a6d6f31c4c426a1ee2eb1806f56a483b1cc84368f32",
+        "lines_or_sections": "265–317, 423–449",
+        "supports": "Inspected all core fields: left MulAction, division continuity, LocalSection without continuity, and separate global Trivialization."
+      },
+      {
+        "path_or_url": "PhysProof/Geometry/FiberBundle/LocalTriviality.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "906fd2e803498851de8d234266d9a3e4ac263df7c4abcd2039d5489865ab8a85",
+        "lines_or_sections": "298–325, 593–607",
+        "supports": "Continuous equivariant local charts and richer locally trivial principal bundle structure."
+      }
+    ],
+    "findings": [
+      "Corrected the declared action convention and made the missing local-triviality/smoothness guarantees visible. Removed file-wide regression guard claims as substitutes for evidence."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

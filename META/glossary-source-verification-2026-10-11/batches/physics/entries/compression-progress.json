@@ -1,0 +1,52 @@
+{
+  "id": "compression-progress",
+  "entry": {
+    "id": "compression-progress",
+    "title": "compression progress",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Compression progress rewards improvement in a compressor’s description of the same data. With C(s,n) the cost assigned by compressor stage s to the first n symbols, PhysProof defines the next reward as C(t,t+1)−C(t+1,t+1). Its accounting and scheduling results apply to supplied cost tables; they do not construct a learner that maximizes future reward or establish a psychological law. This formalizes part of Schmidhuber’s proposed learning-progress criterion.</p>\n<details><summary>Intuition and limits</summary><p class=\"plain-text\">After understanding old notes, a student may describe the same content more briefly. The saved length is the reward; the analogy assumes that the shorter description still captures the data.</p></details>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/InformationTheory/CompressionProgress.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/InformationTheory/CompressionProgress.lean</a></p>\n<p><a href=\"https://arxiv.org/abs/0812.4360v2\" rel=\"noopener\" target=\"_blank\">Source: https://arxiv.org/abs/0812.4360v2</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/InformationTheory/CompressionProgress.lean"
+    },
+    "match_terms": [
+      "compression progress"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Foundations/InformationTheory/CompressionProgress.lean",
+      "https://arxiv.org/abs/0812.4360v2"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/InformationTheory/CompressionProgress.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "ed32505f6b400da4bae497905c82ac7490d460568b0aa0b74d64ec2c76176e41",
+        "lines_or_sections": "235–255; 319–337; 566–582",
+        "supports": "Same-history reward and accounting/schedule results."
+      },
+      {
+        "path_or_url": "https://arxiv.org/abs/0812.4360v2",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Abstract",
+        "supports": "Attributed compression-improvement curiosity proposal."
+      }
+    ],
+    "findings": [
+      "Simplified without losing scope. Arbitrary code-length tables need not correspond to real compressors; no policy-optimization or psychological validation claim."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

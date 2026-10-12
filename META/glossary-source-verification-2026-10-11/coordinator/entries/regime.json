@@ -1,0 +1,54 @@
+{
+  "id": "regime",
+  "entry": {
+    "id": "regime",
+    "title": "session regime",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A session regime is the workflow’s current assessment of the available work, such as proof work, housekeeping or LAND. It informs the next action.</p>\n<p class=\"entry-scope\">Under the standing directive LAND is informational: the autonomous loop continues with charter construction work. It is not itself an instruction to stop; explicit user stop requests and actual failure gates remain separate.</p>\n\n<p>Source: <code>DIRECTIVES.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+      "source": "DIRECTIVES.md",
+      "sources": [
+        "AUTONOMY.md"
+      ],
+      "scope": "Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication."
+    },
+    "match_terms": [
+      "session regime",
+      "regime=LAND"
+    ],
+    "source_references": [
+      "DIRECTIVES.md",
+      "AUTONOMY.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "DIRECTIVES.md",
+        "revision_or_access_date": "Git revision 6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+        "lines_or_sections": "Yang-Mills construction commitment; invariant 11",
+        "supports": "LAND remains an informational workflow classification; actual failures and explicit stop instructions are separate.",
+        "sha256_if_local": "6871a0b3add26c63ed92ca7b70f688d08058ffbcd3414a77073c948c8182bad1"
+      },
+      {
+        "path_or_url": "AUTONOMY.md",
+        "revision_or_access_date": "Git revision 6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+        "lines_or_sections": "Yang-Mills construction commitment; invariant 11",
+        "supports": "LAND remains an informational workflow classification; actual failures and explicit stop instructions are separate.",
+        "sha256_if_local": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774"
+      }
+    ],
+    "findings": "LAND remains an informational workflow classification; actual failures and explicit stop instructions are separate.",
+    "disposition": "source-reviewed"
+  }
+}

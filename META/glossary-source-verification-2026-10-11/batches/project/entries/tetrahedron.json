@@ -1,0 +1,59 @@
+{
+  "id": "tetrahedron",
+  "entry": {
+    "id": "tetrahedron",
+    "title": "Tetrahedron",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A Tetrahedron adds an operational or empirical-reference vertex to a project Triangle grouping. It records how a fourth item relates to the three modeled claims.</p>\n<p class=\"entry-scope\">A calibration parameter, a benchmark literal and an independently reproduced experiment are different evidence. Grouping them in a structure does not supply a new physical validation of every side.</p>\n\n<p>Source: <code>PhysProof/Foundations/TrianglePattern.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
+      "sources": [
+        "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
+        "PhysProof/Foundations/Pregeometry/Triangle.lean"
+      ],
+      "scope": "The definition and empirical/calibration distinction are accurate; replaced an indirect source locator."
+    },
+    "match_terms": [
+      "Tetrahedron pattern",
+      "pregeometric tetrahedron"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/TrianglePattern.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The definition and empirical/calibration distinction are accurate; replaced an indirect source locator."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "79a331077bf180a68cc8664dfaf6260255c24aeb29ab80df70fa46d8f16b2789",
+        "lines_or_sections": "Tetrahedron, canonicalTetrahedron; lines 388–418",
+        "supports": "Extends a triangle by an operational visibility measurement."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Pregeometry/Triangle.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "ffc868347eedfa2023c9545e7f4d644018006b705d3415e80d99c754a4ae3300",
+        "lines_or_sections": "Tetrahedron; lines 302–325",
+        "supports": "Extends a triangle by an operational calibration parameter."
+      }
+    ],
+    "findings": [
+      "TrianglePattern.lean did not define Tetrahedron; verified its actual definitions in the two cited modules."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The definition and empirical/calibration distinction are accurate; replaced an indirect source locator.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

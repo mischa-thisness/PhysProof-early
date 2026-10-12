@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "author": "Codex",
+  "session_id": "938",
+  "investigation_id": "glossary-audit-2026-10-10",
+  "kind": "session",
+  "title": "Glossary popups verified; current vocabulary prepared for integration",
+  "outcome": "Prepared a 624-entry glossary with six new definitions and three source-corrected Math 2.0 entries. The coverage gate, full glossary reader suite, all hard dashboard smoke assertions and 9013-job local Lean build pass. Real public paper, journal and heartbeat popups pass desktop and mobile checks against the separately published 618-entry catalog.",
+  "changes": [
+    "Added explicit vocabulary coverage for 17 newly integrated modules; the inventory now contains all 696 modules and 50 paper/essay sources.",
+    "Recorded 120 source comparisons separately from 624 editorial dispositions and kept 504 deeper source reviews pending.",
+    "Corrected the generation test to accept mathematical inequalities while still rejecting actual paragraph tags."
+  ],
+  "uncertainty": "The 624-entry followup is not published. Main integration, normal honesty checks and publication belong to the integrator. The full build reused local cache artifacts and is not independent kernel replay. Vocabulary mappings are not a proof of universal semantic coverage; 504 entries await deeper source verification.",
+  "next_decision": "The integrator reviews and merges codex/glossary-final-review, runs the normal main verification/publication procedure, and records public readback of the new catalog. Continue source review from the explicit pending queue.",
+  "evidence": [
+    {
+      "label": "Glossary followup and verification scope",
+      "path": "META/glossary-resume-2026-10-11/README.md"
+    },
+    {
+      "label": "Technical journal",
+      "path": "META/glossary-resume-2026-10-11/journal.md"
+    },
+    {
+      "label": "Local browser and generation verification",
+      "path": "META/glossary-resume-2026-10-11/local/verification.json"
+    },
+    {
+      "label": "Published reader verification",
+      "path": "META/glossary-resume-2026-10-11/live/verification.json"
+    },
+    {
+      "label": "Full local build receipt",
+      "path": "META/glossary-resume-2026-10-11/build-receipt.json"
+    },
+    {
+      "label": "Integrator handoff",
+      "path": "META/glossary-resume-2026-10-11/HANDOFF.md"
+    }
+  ],
+  "id": "f75f1067-31c7-4406-a69a-7c747bc0c062",
+  "recorded_at": "2026-10-11T19:55:58.997543Z"
+}

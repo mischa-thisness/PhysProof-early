@@ -1,0 +1,45 @@
+{
+  "id": "regge",
+  "entry": {
+    "id": "regge",
+    "title": "Regge calculus",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Regge calculus describes piecewise-flat simplicial geometry through edge lengths. Curvature is concentrated at codimension-two hinges; in the Euclidean interior convention the deficit is $2\\pi$ minus the sum of incident dihedral angles, and the geometric action sums hinge volumes times deficits.</p>\n<p class=\"entry-scope\">Physical normalization, boundary terms and Lorentzian conventions require separate choices. PhysProof’s SimplicialMesh records edge lengths and a simplex count but no simplex incidence or Euclidean realizability condition; its Hinge accepts an arbitrary angle list. reggeAction computes the declared sum, while the continuum-convergence headline is an opaque proposition supplied by an axiom. Algebraic sum identities do not establish refinement convergence to Einstein gravity.</p>\n<!--P:regge--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Flat simplices can fit together with an angular shortfall around a hinge. That shortfall represents curvature only when the supplied lengths, angles and incidence describe an actual geometric complex.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/Pregeometry/ReggeCalculus.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Regge calculus"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c99f471617c444d1d6004a231a52507018aa5fdd086d85ea7e7932ebd6748f38",
+        "lines_or_sections": "122–159;189–215;241–243;274–307;377–425",
+        "supports": "Simplified mesh, independent angle lists, action definition and axiom-held convergence."
+      }
+    ],
+    "findings": [
+      "Replaced broad project-context source and made geometric compatibility and continuum obligations visible."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

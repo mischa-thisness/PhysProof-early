@@ -1,0 +1,50 @@
+{
+  "id": "normed-space",
+  "entry": {
+    "id": "normed-space",
+    "title": "NormedSpace / $\\Vert\\cdot\\Vert$",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"40\" cy=\"40\" r=\"26\" stroke=\"var(--rule)\"></circle><line stroke=\"var(--heading)\" x1=\"40\" x2=\"40\" y1=\"40\" y2=\"14\"></line><circle cx=\"40\" cy=\"14\" fill=\"currentColor\" r=\"3\" stroke=\"none\"></circle><line stroke=\"var(--heading)\" x1=\"40\" x2=\"58\" y1=\"40\" y2=\"58\"></line><circle cx=\"58\" cy=\"58\" fill=\"currentColor\" r=\"3\" stroke=\"none\"></circle><circle cx=\"40\" cy=\"40\" fill=\"var(--fg-dim)\" r=\"2\" stroke=\"none\"></circle><path d=\"M 44 40 a 4 4 0 0 1 -4 4\" stroke=\"var(--ok)\"></path><text fill=\"var(--fg-dim)\" font-size=\"10\" stroke=\"none\" x=\"42\" y=\"30\">‖v‖</text></svg>\n<p class=\"entry-definition\"><code>NormedSpace 𝕜 E</code> adds a module structure over a normed field compatible with an existing seminorm on E: <code>‖c • v‖ ≤ ‖c‖ * ‖v‖</code>. Over a normed field this yields the usual norm-scaling equality.</p>\n<p>Mathlib permits a <code>SeminormedAddCommGroup</code> carrier here; nondegeneracy is an additional condition. With a genuine norm and completeness, the space is a Banach space. A complete inner-product space is a Hilbert space.</p>\n<p>Intuition: scaling an arrow scales its measured length. A seminorm may assign length zero to a nonzero arrow, so a true distance interpretation requires the stronger normed setting.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Normed/Module/Basic.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Normed/Module/Basic.lean"
+      ],
+      "scope": "Corrected the class-layer description: the norm and triangle inequality already belong to the carrier’s seminormed structure."
+    },
+    "match_terms": [
+      "NormedSpace",
+      "normed space",
+      "normed spaces",
+      "Banach space"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Corrected the class-layer description: the norm and triangle inequality already belong to the carrier’s seminormed structure."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Normed/Module/Basic.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "9c45f0717f106a7979e6f7a2bfa28569d6555ff53da9d9297fd5971d369f11da",
+        "lines_or_sections": "35–55",
+        "supports": "NormedSpace extends Module on an existing SeminormedAddCommGroup with norm_smul_le."
+      }
+    ],
+    "findings": [
+      "Removed implication that this class alone supplies a nondegenerate norm and triangle inequality."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Corrected the class-layer description: the norm and triangle inequality already belong to the carrier’s seminormed structure.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

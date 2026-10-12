@@ -1,0 +1,45 @@
+{
+  "id": "point-spectrum",
+  "entry": {
+    "id": "point-spectrum",
+    "title": "spectrum / point spectrum",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The point spectrum consists of eigenvalues: values λ for which (T−λ)v=0 has a nonzero solution. Continuous and residual spectrum describe other failures of invertibility.</p>\n<p class=\"entry-scope\">An eigenvalue need not be isolated from the rest of the spectrum. The special number-operator spectrum is discrete, but that example does not characterize every operator.</p>\n\n<p>Source: <code>docs/PROJECT-CONTEXT.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean"
+    },
+    "match_terms": [
+      "point spectrum",
+      "point spectra"
+    ],
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/Spectrum.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a6da6c2886cceab29c632eebd3db4f77509986a0baace69fa1a68d78d54b1f3a",
+        "lines_or_sections": "186–239",
+        "supports": "Resolvent, spectrum, eigenvalue, continuous/residual definitions."
+      }
+    ],
+    "findings": [
+      "Definition and nonisolated-eigenvalue warning retained. Replaced generic context pointer in review evidence."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

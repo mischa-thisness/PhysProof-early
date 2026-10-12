@@ -1,0 +1,61 @@
+{
+  "id": "confidence",
+  "entry": {
+    "id": "confidence",
+    "title": "file confidence",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [
+      "confidence score"
+    ],
+    "html": "<p class=\"entry-definition\">File confidence is an authored review score summarizing concerns such as statement quality, proof gaps, assumptions, witness adequacy and documentation.</p>\n<p class=\"entry-scope\">It is a heuristic rating, not a calibrated probability of expert acceptance. Proof-kind classifications also require scope and source evidence; neither score replaces a kernel check or semantic review.</p>\n\n<p>Source: <code>PROTOCOLS.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "bd5afb3d353607b67cf0882d7235ee1a43d45ab0",
+      "source": "PROTOCOLS.md",
+      "sources": [
+        "docs/PLAIN-LANGUAGE-PROTOCOL.md"
+      ],
+      "scope": "Definition retained after comparison with PROTOCOLS File Confidence Rating. Generic confidence-score matching removed because PLG analogy fidelity is a distinct score."
+    },
+    "match_terms": [
+      "file confidence"
+    ],
+    "source_references": [
+      "PROTOCOLS.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The eight axes and authored ratings support a heuristic file-quality score, not a calibrated acceptance probability."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PROTOCOLS.md",
+        "revision_or_access_date": "Git revision bd5afb3d353607b67cf0882d7235ee1a43d45ab0",
+        "sha256_if_local": "ba12df4be8dd514d329f14d1d7b76544a98a3cddfd0d1735d50e93de8fee8e42",
+        "lines_or_sections": "File Confidence Rating; lines 218–252",
+        "supports": "The eight axes and authored ratings support a heuristic file-quality score, not a calibrated acceptance probability."
+      },
+      {
+        "path_or_url": "docs/PLAIN-LANGUAGE-PROTOCOL.md",
+        "sha256_if_local": "1703465495f48e991a5f2cb8246694594cc0d80a2c50a079092d02b967abe25a",
+        "revision_or_access_date": "Git revision bd5afb3d353607b67cf0882d7235ee1a43d45ab0",
+        "lines_or_sections": "16–51: The unit and confidence scale",
+        "supports": "The same generic score phrase can refer to analogy quality rather than file quality."
+      }
+    ],
+    "findings": "PROTOCOLS File Confidence Rating describes an authored eight-axis file assessment, while the plain-language protocol describes a different authored analogy rating. The generic phrase confidence score cannot safely select the file definition without context. Retain it as a search alias only; file confidence remains the automatic phrase. Definition and scope are unchanged.",
+    "disposition": "source-reviewed",
+    "rationale": "The eight axes and authored ratings support a heuristic file-quality score, not a calibrated acceptance probability.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+    "previous_receipt": {
+      "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/confidence.json",
+      "sha256": "15e5057270371b7401038faf95252adba8ccb746c07ca79ea7feb070e139706f"
+    }
+  }
+}

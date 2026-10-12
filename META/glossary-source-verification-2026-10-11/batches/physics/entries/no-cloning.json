@@ -1,0 +1,54 @@
+{
+  "id": "no-cloning",
+  "entry": {
+    "id": "no-cloning",
+    "title": "No-cloning theorem (constructor form)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The quantum no-cloning theorem forbids one deterministic physical operation from perfectly copying every unknown pure state; distinct nonorthogonal states cannot both be copied, while an orthogonal set can. PhysProof’s constructor theorem currently proves that x↦(x,x) cannot preserve the additive inner product on a direct product S×S for nonzero states. That norm obstruction is not the standard tensor-product copying theorem and should not be cited as its formal proof.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/ConstructorTheory/InformationMedium.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/ConstructorTheory/InformationMedium.lean</a></p>\n<p><a href=\"https://www.preskill.caltech.edu/ph229/notes/chap4_01.pdf\" rel=\"noopener\" target=\"_blank\">Source: https://www.preskill.caltech.edu/ph229/notes/chap4_01.pdf</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean"
+    },
+    "match_terms": [
+      "no-cloning theorem",
+      "no cloning theorem",
+      "no-cloning"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
+      "https://www.preskill.caltech.edu/ph229/notes/chap4_01.pdf"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "f1445b02543e499e3da9b50f36d0a71eeba9a1a6ce483c9c28fadc8e4cae00ba",
+        "lines_or_sections": "258–293",
+        "supports": "Direct-product additive-inner-product obstruction; not tensor copying."
+      },
+      {
+        "path_or_url": "https://www.preskill.caltech.edu/ph229/notes/chap4_01.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Section 4.5.2, equations 4.108–4.111",
+        "supports": "Tensor-product unitary cloning obstruction for distinct nonorthogonal pure states."
+      }
+    ],
+    "findings": [
+      "Explicitly distinguished local direct-product result from standard quantum cloning theorem."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

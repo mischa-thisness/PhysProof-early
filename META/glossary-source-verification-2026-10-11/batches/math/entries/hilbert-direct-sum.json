@@ -1,0 +1,56 @@
+{
+  "id": "hilbert-direct-sum",
+  "entry": {
+    "id": "hilbert-direct-sum",
+    "title": "Direct sum (of Hilbert spaces)",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The <strong>Hilbert direct sum</strong> $\\bigoplus_i H_i$ consists of families $(x_i)$ with $\\sum_i\\|x_i\\|^2$ finite. Its inner product is the sum of the component inner products. If every component is complete, the direct sum is complete.</p>\n<p class=\"entry-scope\">This Hilbert sum allows infinitely many nonzero components when their squared norms are summable; the algebraic direct sum allows only finite support. PhysProof forms Fock spaces as <code>lp</code> sums of completed particle-number sectors.</p>\n<!--P:hilbert-direct-sum--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Each component is a separate room, and a vector has one component in each room. The sum-of-squares condition controls the whole collection; it does not literally represent a fixed amount of physical energy.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/l2Space.lean\" target=\"_blank\" rel=\"noopener\">l2Space.lean</a>, <code>PhysProof/Physics/QFT/FreeField/FockSpace.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/l2Space.lean",
+      "sources": [
+        "PhysProof/Physics/QFT/FreeField/FockSpace.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Hilbert direct sum",
+      "direct sum of Hilbert spaces"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/l2Space.lean",
+      "PhysProof/Physics/QFT/FreeField/FockSpace.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/l2Space.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "4c0ae7ee924606528019f34c96638f770a11b09259a4a3806ccd113e226c06b4",
+        "lines_or_sections": "13–75, 98–116",
+        "supports": "Hilbert direct sums and square-summable sequence spaces, with summed inner product and completeness inherited from complete fibers."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e1a6277284fd60d7af20fa22bfcc640305bd5ddb3a63303aa93e8a07ba9db227",
+        "lines_or_sections": "348–365, 1590–1625, 1627–1642, 2460–2493, 2510–2521, 5950–5961",
+        "supports": "Algebraic symmetric/exterior sectors, their Hilbert completions and the lp direct sums used as Fock-space carriers."
+      }
+    ],
+    "findings": [
+      "Removed unsupported grep-based proof certification and separated Hilbert and algebraic direct sums."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

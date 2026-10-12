@@ -1,0 +1,51 @@
+{
+  "id": "inhabitation-only",
+  "entry": {
+    "id": "inhabitation-only",
+    "title": "Inhabitation-only proof",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">An inhabitation-only audit finding identifies a purported substantive closure whose witness merely inhabits a permissive type while leaving the intended mathematical or physical content unestablished.</p>\n<p class=\"entry-scope\">An existence proof can be mathematically meaningful. The concern is a mismatch between the intended claim and a type admitting a cheap or degenerate witness; review the specific statement and audit evidence.</p>\n\n<p>Source: <code>scripts/classify-proof-kind.py</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/classify-proof-kind.py",
+      "sources": [
+        "scripts/classify-proof-kind.py"
+      ],
+      "scope": "The full entry correctly identifies intended-claim mismatch without condemning meaningful existence proofs."
+    },
+    "match_terms": [
+      "inhabitation-only",
+      "inhabitation only"
+    ],
+    "source_references": [
+      "scripts/classify-proof-kind.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The full entry correctly identifies intended-claim mismatch without condemning meaningful existence proofs."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/classify-proof-kind.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "23976f7cc43e7e83c1fb30343e290428e515c7f51137ee44673b13673174a87d",
+        "lines_or_sections": "_inhabitation_only_names and summary meanings; lines 187–199,669–677",
+        "supports": "Uses a curated constant-witness/non-failing-statement registry, not blanket detection of all existence proofs."
+      }
+    ],
+    "findings": [
+      "Confirmed: The full entry correctly identifies intended-claim mismatch without condemning meaningful existence proofs."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The full entry correctly identifies intended-claim mismatch without condemning meaningful existence proofs.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

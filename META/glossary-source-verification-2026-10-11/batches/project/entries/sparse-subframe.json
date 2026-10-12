@@ -1,0 +1,56 @@
+{
+  "id": "sparse-subframe",
+  "entry": {
+    "id": "sparse-subframe",
+    "title": "Sparse subframe / J-space",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><line stroke=\"var(--fg-dim)\" x1=\"12\" x2=\"60\" y1=\"68\" y2=\"20\"></line><line stroke=\"var(--fg-dim)\" x1=\"12\" x2=\"70\" y1=\"68\" y2=\"44\"></line><path d=\"M34 46 L54 38 L54 51 Z\" fill=\"currentColor\" opacity=\"0.25\" stroke=\"none\"></path><line stroke=\"var(--fg-dim)\" x1=\"12\" x2=\"44\" y1=\"68\" y2=\"10\"></line><circle cx=\"66\" cy=\"14\" fill=\"var(--accent2)\" r=\"3.5\" stroke=\"none\"></circle><path d=\"M66 14 L52 30\" stroke=\"var(--accent2)\" stroke-dasharray=\"3 3\"></path><circle cx=\"12\" cy=\"68\" fill=\"currentColor\" r=\"2.5\" stroke=\"none\"></circle></svg>\n<p class=\"entry-definition\">A sparse subframe in this project is the set of nonnegative combinations of at most <code>k</code> vectors from a chosen family. <code>JSpace</code> is the union of these finite-support cones; it is nonempty because it contains zero.</p>\n<p>Extending the vocabulary while preserving every old vector can only enlarge this set and decrease distance to it. The distance function is 1-Lipschitz. A separate theorem, assuming two orthogonal unit vectors, constructs a vector whose arbitrarily small squared-norm component determines its entire chosen linear readout.</p>\n<p>The mathematical model supports analysis of a verbalizable-representation lens. It does not prove that an actual language model has a conscious workspace or that every low-energy component carries meaning. Intuition: a restricted palette of vector directions permits some mixtures, and adding directions expands the available mixtures.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "sources": [
+        "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+        "https://transformer-circuits.pub/2026/workspace/index.html"
+      ],
+      "scope": "Separated the exact sparse-cone model from empirical language-model claims; made vocabulary preservation and orthogonal-unit-vector assumptions visible."
+    },
+    "match_terms": [
+      "sparse subframe",
+      "sparse subframes",
+      "J-space"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Separated the exact sparse-cone model from empirical language-model claims; made vocabulary preservation and orthogonal-unit-vector assumptions visible."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "850b90a4592b58609035c80fed787d5b0a216044b7df8cf8ca49b5f191d99b51",
+        "lines_or_sections": "150–181, 236–312, 490–510",
+        "supports": "At-most-k nonnegative finite combinations; vocabulary extension keeps old vectors; Lipschitz distance and small readout-component witness."
+      },
+      {
+        "path_or_url": "https://transformer-circuits.pub/2026/workspace/index.html",
+        "revision_or_access_date": "2026-10-11",
+        "lines_or_sections": "Formalization of the J-space appendix",
+        "supports": "Source model uses unions of token-vector cones as a representational lens."
+      }
+    ],
+    "findings": [
+      "Confirmed: Separated the exact sparse-cone model from empirical language-model claims; made vocabulary preservation and orthogonal-unit-vector assumptions visible."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Separated the exact sparse-cone model from empirical language-model claims; made vocabulary preservation and orthogonal-unit-vector assumptions visible.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

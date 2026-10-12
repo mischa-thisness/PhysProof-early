@@ -1,0 +1,66 @@
+{
+  "id": "schnorr-theorem",
+  "entry": {
+    "id": "schnorr-theorem",
+    "title": "Schnorr's theorem (randomness = incompressibility)",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The <strong>Levin–Schnorr characterization</strong> says that an infinite binary sequence is Martin-Löf random for fair-coin measure exactly when there is a constant $c$ such that each length-$n$ prefix has prefix-free Kolmogorov complexity at least $n-c$, using an optimal prefix-free description machine.</p>\n<p class=\"entry-scope\">This uses shortest description length, not the smallest natural-number program index. PhysProof’s K_bits currently uses the latter; its incompressible_implies_effective_random proves an implication for its restricted coded-test model. That statement is not the full standard Levin–Schnorr equivalence.</p>\n<!--P:schnorr-theorem--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Standard randomness means no prefix can be compressed by an unbounded number of bits. The constant may depend on the sequence and chosen optimal machine, but not on prefix length.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://www.lirmm.fr/~ashen/uppsala-notes.pdf\" target=\"_blank\" rel=\"noopener\">uppsala-notes.pdf</a>, <code>PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean</code>, <code>PhysProof/Foundations/Probability/MartinLofRandomness.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://www.lirmm.fr/~ashen/uppsala-notes.pdf",
+      "sources": [
+        "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+        "PhysProof/Foundations/Probability/MartinLofRandomness.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Schnorr's theorem",
+      "Schnorr’s theorem",
+      "Schnorr theorem"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://www.lirmm.fr/~ashen/uppsala-notes.pdf",
+      "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+      "PhysProof/Foundations/Probability/MartinLofRandomness.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://www.lirmm.fr/~ashen/uppsala-notes.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§34 and Theorem30, pp.26,29",
+        "supports": "Optimal prefix-free complexity and exact randomness characterization."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a33caf6aacea5f663b47c1903788908f1732404d0a52bbad834f67184c5ed61b",
+        "lines_or_sections": "158–181",
+        "supports": "Interpreter only stores eval; complexity is Nat.find program index, with zero fallback."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "ba415ec8c78943742b73dffc202ff7f5ceca47dd778170585a20d0de823502f3",
+        "lines_or_sections": "325–332, 463–477, 620–685",
+        "supports": "K_bits, incompressibility, restricted tests and one-direction theorem body."
+      }
+    ],
+    "findings": [
+      "Separated the established bit-length theorem from the inspected program-index surrogate; removed claims of full equivalence established by the local backward implication."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

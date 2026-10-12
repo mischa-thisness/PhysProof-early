@@ -1,0 +1,60 @@
+{
+  "id": "tactic-linarith",
+  "entry": {
+    "id": "tactic-linarith",
+    "title": "linarith / nlinarith / polyrith",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>linarith</code> searches for a contradiction from linear arithmetic hypotheses and reconstructs a proof. <code>nlinarith</code> preprocesses additional nonlinear consequences before using this approach.</p>\n<p>Success depends on the supported forms and available hypotheses; these tactics do not decide arbitrary nonlinear arithmetic. In the pinned Mathlib source, <code>polyrith</code> is unavailable because its external service shut down. Historical descriptions of that tactic should not be read as current usage instructions.</p>\n<p>Intuition: the search proposes a combination of known inequalities, and the proof reconstruction checks that the proposed combination justifies the result.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/Linarith/Frontend.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/Linarith/Frontend.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/Polyrith.lean"
+      ],
+      "scope": "Checked available tactics against the pinned Mathlib implementation, including the explicit unsupported-polyrith error."
+    },
+    "match_terms": [
+      "linarith",
+      "nlinarith",
+      "polyrith"
+    ],
+    "source_references": [
+      "AGENTS.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Checked available tactics against the pinned Mathlib implementation, including the explicit unsupported-polyrith error."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/Linarith/Frontend.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "09683e656a3cd1c4ab3600274ba2741671f77d3a0b3eb50b1f917c043508b159",
+        "lines_or_sections": "12–101",
+        "supports": "Linear unsatisfiability certificate search and proof reconstruction; nonlinear preprocessing."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/Polyrith.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "9625a3fdad4bcfedf69f7d8993800d1807fd8ff85add4f230a810e94a6b3ffcd",
+        "lines_or_sections": "13–22, 54–58",
+        "supports": "Pinned implementation always rejects polyrith because its external backend is defunct."
+      }
+    ],
+    "findings": [
+      "Removed unsupported current polyrith capability; the implementation throws an error unconditionally."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Checked available tactics against the pinned Mathlib implementation, including the explicit unsupported-polyrith error.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

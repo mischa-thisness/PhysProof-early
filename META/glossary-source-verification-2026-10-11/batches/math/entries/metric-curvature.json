@@ -1,0 +1,47 @@
+{
+  "id": "metric-curvature",
+  "entry": {
+    "id": "metric-curvature",
+    "title": "Metric / curvature",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A smooth nondegenerate metric measures tangent-vector inner products. Its unique torsion-free metric-compatible connection is the Levi-Civita connection; the Riemann tensor measures its curvature. Vanishing curvature means local flatness, not necessarily a globally Euclidean or Minkowski manifold.</p>\n<p class=\"entry-scope\">Curvature describes infinitesimal transport around loops. Global topology can still matter when local curvature vanishes. Gauge curvature is likewise curvature of a connection, but need not arise from a spacetime metric.</p>\n<!--P:metric-curvature--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Local rulers and clocks specify a metric; comparing their transport detects curvature. A global loop can also carry topological information, so one loop’s result is not a complete curvature test.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://arxiv.org/html/gr-qc/9712019\" target=\"_blank\" rel=\"noopener\">9712019</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://arxiv.org/html/gr-qc/9712019",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Riemann curvature",
+      "Riemann tensor",
+      "metric tensor"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://arxiv.org/html/gr-qc/9712019"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://arxiv.org/html/gr-qc/9712019",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§3 equations3.25–3.31,3.67,3.105–3.107;§4 equation4.59",
+        "supports": "Metric-compatible torsion-free connection, curvature/local flatness and Einstein equation."
+      }
+    ],
+    "findings": [
+      "Qualified flatness as local and replaced exact finite-loop rotation equals Riemann-tensor assertion."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

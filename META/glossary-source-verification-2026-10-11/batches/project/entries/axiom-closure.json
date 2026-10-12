@@ -1,0 +1,60 @@
+{
+  "id": "axiom-closure",
+  "entry": {
+    "id": "axiom-closure",
+    "title": "axiom closure (what a proof ultimately rests on)",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">An axiom closure is the set of admitted axioms reached through a declaration’s type and value dependencies in a loaded Lean environment. The command #print axioms reports this dependency information.</p>\n<p>The report can use axiom data exported with imported modules. It is tied to that environment and build, and is distinct from source patterns, compiler reference graphs and independent replay. It reports dependencies of this declaration, not mathematically indispensable assumptions.</p>\n<p>Like tracing the ingredients recorded for a recipe and its subrecipes, it describes this construction rather than every possible way to make the result.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Util/CollectAxioms.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Util/CollectAxioms.lean",
+        "scripts/axiom-closure-census.py"
+      ],
+      "scope": "Expanded proof-term wording to include the declaration type and made cached dependencies explicit."
+    },
+    "match_terms": [
+      "axiom closure",
+      "axiom-closure",
+      "transitive axiom closure"
+    ],
+    "source_references": [
+      "docs/REPRODUCIBILITY.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Expanded proof-term wording to include the declaration type and made cached dependencies explicit."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Util/CollectAxioms.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "64f340d42f18c51ee83527f03fa69cc26415dd71dcf7fe71031b7760be90007d",
+        "lines_or_sections": "collect; lines 30–73 and exportedAxiomsExt",
+        "supports": "Traverses both types and values, with imported cached dependencies."
+      },
+      {
+        "path_or_url": "scripts/axiom-closure-census.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "ac7e278b12ba9827741c3949e164f7b389635b60aa061ad63a531e4b1cc8f23a",
+        "lines_or_sections": "Cache and Refusals; lines 37–71",
+        "supports": "Build freshness and cached results constrain interpretation."
+      }
+    ],
+    "findings": [
+      "The collector traverses types as well as proof bodies and may use module-export caches."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Expanded proof-term wording to include the declaration type and made cached dependencies explicit.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

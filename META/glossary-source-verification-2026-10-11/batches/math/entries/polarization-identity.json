@@ -1,0 +1,56 @@
+{
+  "id": "polarization-identity",
+  "entry": {
+    "id": "polarization-identity",
+    "title": "Polarization identity",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The <strong>polarization identity</strong> recovers an inner product from its induced norm. With the conjugate-linear-first complex convention, $\\langle x,y\\rangle=(\\|x+y\\|^2-\\|x-y\\|^2+i\\|x-iy\\|^2-i\\|x+iy\\|^2)/4$.</p>\n<p class=\"entry-scope\">The signs depend on the inner-product convention. The identity uses a norm induced by an inner product, not an arbitrary norm. PhysProof applies it to orthogonal projections to recover off-diagonal pairings from four diagonal spectral measurements.</p>\n<!--P:polarization-identity--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Lengths of four suitable combinations contain the missing cross-term and phase information. A single pair of lengths would not supply the full complex inner product.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Basic.lean\" target=\"_blank\" rel=\"noopener\">Basic.lean</a>, <code>PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Basic.lean",
+      "sources": [
+        "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "polarization identity",
+      "polarisation identity"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Basic.lean",
+      "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Basic.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "5b95dccc6230b9251744b12292942814523bf36b7cb41bd50c31d00a99296f3e",
+        "lines_or_sections": "521–543",
+        "supports": "Real/imaginary polarization formulas and full inner_eq_sum_norm_sq_div_four."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "608fa6ae945c8b4c01a0ca9bd84695ae327bf04b023cc7e30c50eade0bec85c5",
+        "lines_or_sections": "1291–1338",
+        "supports": "Projection polarization and measurable-band scalarPVMMeasure_polarization."
+      }
+    ],
+    "findings": [
+      "Checked the complex signs against Mathlib and the project application; removed source-grep claims masquerading as kernel replay."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

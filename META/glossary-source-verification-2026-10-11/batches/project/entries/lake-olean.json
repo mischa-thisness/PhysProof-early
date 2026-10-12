@@ -1,0 +1,74 @@
+{
+  "id": "lake-olean",
+  "entry": {
+    "id": "lake-olean",
+    "title": "lake / olean / typecheck",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Lake is Lean’s build tool. Compilation elaborates source and checks declarations, producing artifacts such as <code>.olean</code> files that can be reused by later builds.</p>\n<p class=\"entry-scope\">A successful build can include admitted axioms and <code>sorry</code>. Cache reuse, absence of local tokens, transitive axiom inspection and independent exact-commit replay are separate evidence. PhysProof builds run through <code>bash scripts/lake-build.sh</code>.</p>\n\n<p>Source: <code>docs/REPRODUCIBILITY.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/lake/Lake/Build/Module.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/lake/Lake/Build/Module.lean",
+        "scripts/lake-build.sh",
+        "docs/REPRODUCIBILITY.md"
+      ],
+      "scope": "Matched the build/artifact description to Lake implementation and preserved explicit limitations about caches and admitted proof dependencies."
+    },
+    "match_terms": [
+      "olean",
+      "typecheck",
+      "typechecking",
+      "Lake build tool",
+      "Lake package manager",
+      "Lake build"
+    ],
+    "source_references": [
+      "docs/REPRODUCIBILITY.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Matched the build/artifact description to Lake implementation and preserved explicit limitations about caches and admitted proof dependencies."
+    },
+    "code_terms": [
+      "Lake"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/lake/Lake/Build/Module.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "189c701ff4b9af9a448b99bf622836b94fc935abf1b0d2995091efebc5de3e8b",
+        "lines_or_sections": "849–875",
+        "supports": "Lake builds dependencies, compiles Lean modules and records output artifacts."
+      },
+      {
+        "path_or_url": "scripts/lake-build.sh",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+        "lines_or_sections": "1–32, 55–75",
+        "supports": "Project wrapper and lock/cache policy."
+      },
+      {
+        "path_or_url": "docs/REPRODUCIBILITY.md",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a9f4a0b775499bd512456104e0d7a6096edb99639cb52fab884dd057ca56308e",
+        "lines_or_sections": "Exact-commit verification procedure",
+        "supports": "Independent replay and cache freshness are separate evidence."
+      }
+    ],
+    "findings": [
+      "Confirmed: Matched the build/artifact description to Lake implementation and preserved explicit limitations about caches and admitted proof dependencies."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Matched the build/artifact description to Lake implementation and preserved explicit limitations about caches and admitted proof dependencies.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

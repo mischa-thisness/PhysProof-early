@@ -1,0 +1,59 @@
+{
+  "id": "sorry-transitive",
+  "entry": {
+    "id": "sorry-transitive",
+    "title": "sorry-transitive",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A declaration is sorry-transitive when its proof dependencies reach Lean’s admitted <code>sorryAx</code>, even if its own source contains no <code>sorry</code> token.</p>\n<p class=\"entry-scope\">A <code>collectAxioms</code> result describes a particular loaded environment and build. Source grep, a dashboard label and independent kernel replay are distinct kinds of evidence.</p>\n\n<p>Source: <code>docs/REPRODUCIBILITY.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/classify-proof-kind.py",
+      "sources": [
+        "scripts/classify-proof-kind.py",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Util/CollectAxioms.lean"
+      ],
+      "scope": "The definition correctly distinguishes indirect sorry dependence from tokens in the consumer and distinguishes source inspection from replay."
+    },
+    "match_terms": [
+      "sorry-transitive",
+      "transitive sorryAx"
+    ],
+    "source_references": [
+      "docs/REPRODUCIBILITY.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The definition correctly distinguishes indirect sorry dependence from tokens in the consumer and distinguishes source inspection from replay."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/classify-proof-kind.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "23976f7cc43e7e83c1fb30343e290428e515c7f51137ee44673b13673174a87d",
+        "lines_or_sections": "_sorry_transitive_names; lines 200–260",
+        "supports": "Reads module/name pairs with sorryAx from the loaded-environment census."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Util/CollectAxioms.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "64f340d42f18c51ee83527f03fa69cc26415dd71dcf7fe71031b7760be90007d",
+        "lines_or_sections": "collect and collectAxioms",
+        "supports": "Traverses declaration types and values; imported results can come from exported caches."
+      }
+    ],
+    "findings": [
+      "Confirmed: The definition correctly distinguishes indirect sorry dependence from tokens in the consumer and distinguishes source inspection from replay."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The definition correctly distinguishes indirect sorry dependence from tokens in the consumer and distinguishes source inspection from replay.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

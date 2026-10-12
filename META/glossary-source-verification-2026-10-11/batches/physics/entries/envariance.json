@@ -1,0 +1,45 @@
+{
+  "id": "envariance",
+  "entry": {
+    "id": "envariance",
+    "title": "Envariance (environment-assisted invariance)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A joint state Ψ of system and environment is envariant under a system unitary U when some environment unitary V restores it: (U⊗V)Ψ=Ψ. PhysProof formalizes this symmetry and an equal-coefficient probability argument. Its general Born-rule theorem assumes FineGrainingAxiom, including pᵢ=cαᵢ², and uses normalization to obtain c=1. It therefore does not derive squared-amplitude probabilities from symmetry alone or independently prove a fine-graining/continuity argument.</p>\n<details><summary>Intuition and limits</summary><p class=\"plain-text\">One partner can undo the other’s transformation of an entangled pair. The restored joint state expresses a symmetry; a probability conclusion needs additional premises.</p></details>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/QuantumDarwinism/Envariance.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/QuantumDarwinism/Envariance.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean"
+    },
+    "match_terms": [
+      "envariance",
+      "environment-assisted invariance"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Foundations/QuantumDarwinism/Envariance.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "45f6f11207efc427d16b30f3cec2f0984bcc9312a39b7e5040cd6a9378364614",
+        "lines_or_sections": "185–225; 982–1018; 1055–1109",
+        "supports": "Envariance definition, equal-coefficient argument, and explicit squared-coefficient proportionality premise."
+      }
+    ],
+    "findings": [
+      "Removed false claim that local proof constructs rational fine-graining then continuity extension. FineGrainingAxiom directly assumes proportionality to squared Schmidt coefficients."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

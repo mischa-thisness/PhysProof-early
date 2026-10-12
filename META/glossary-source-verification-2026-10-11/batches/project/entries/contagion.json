@@ -1,0 +1,59 @@
+{
+  "id": "contagion",
+  "entry": {
+    "id": "contagion",
+    "title": "contagion",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Contagion tracks declarations depending on admitted or unproved material, including transitive uses of sorryAx that may not be visible in a consumer’s source.</p>\n<p class=\"entry-scope\">Source-level dependency estimates and kernel axiom-closure reports have different scopes. Replacing a sorry with a named axiom changes its labeling, not whether the mathematical obligation has been proved.</p>\n\n<p>Source: <code>docs/REPRODUCIBILITY.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/axiom-contagion.py",
+      "sources": [
+        "scripts/axiom-contagion.py",
+        "scripts/axiom-closure-census.py"
+      ],
+      "scope": "The entry correctly separates source graph estimates from loaded-environment closure evidence."
+    },
+    "match_terms": [
+      "proof contagion",
+      "dependency contagion"
+    ],
+    "source_references": [
+      "docs/REPRODUCIBILITY.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The entry correctly separates source graph estimates from loaded-environment closure evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/axiom-contagion.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c59f68edf502b27748c50c8a2b265ccc2ad5f2201570b3a430593252ee80b210",
+        "lines_or_sections": "find_sorry_definitions and source graph; lines 1–140",
+        "supports": "Source detector tracks uses of sorry-valued definitions and separately reads kernel-sorry data."
+      },
+      {
+        "path_or_url": "scripts/axiom-closure-census.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "ac7e278b12ba9827741c3949e164f7b389635b60aa061ad63a531e4b1cc8f23a",
+        "lines_or_sections": "QUERY; lines 100–140",
+        "supports": "Measures loaded-environment axiom dependencies, including sorryAx."
+      }
+    ],
+    "findings": [
+      "Confirmed: The entry correctly separates source graph estimates from loaded-environment closure evidence."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The entry correctly separates source graph estimates from loaded-environment closure evidence.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

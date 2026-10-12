@@ -1,0 +1,52 @@
+{
+  "id": "sorry-db",
+  "entry": {
+    "id": "sorry-db",
+    "title": "sorry-db",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [
+      "admission",
+      "sorry",
+      "proof obligation",
+      "ledger"
+    ],
+    "html": "<p class=\"entry-definition\">The sorry database is a ledger of tracked proof obligations and their history. A closed record stays in the ledger with its classification and evidence. Its closure total does not count every theorem in the library.</p>\n<!--P:sorry-db--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"14\" y=\"10\" width=\"52\" height=\"60\" rx=\"3\" stroke=\"var(--fg-dim)\"/><circle cx=\"24\" cy=\"22\" r=\"2.4\" fill=\"var(--ok)\" stroke=\"none\"/><line x1=\"32\" y1=\"22\" x2=\"56\" y2=\"22\"/><circle cx=\"24\" cy=\"34\" r=\"2.4\" fill=\"var(--warn)\" stroke=\"none\"/><line x1=\"32\" y1=\"34\" x2=\"56\" y2=\"34\"/><circle cx=\"24\" cy=\"46\" r=\"2.4\" fill=\"var(--bad)\" stroke=\"none\"/><line x1=\"32\" y1=\"46\" x2=\"50\" y2=\"46\"/><circle cx=\"24\" cy=\"58\" r=\"2.4\" fill=\"currentColor\" stroke=\"none\"/><line x1=\"32\" y1=\"58\" x2=\"56\" y2=\"58\"/></svg></div><p class=\"plain-text\">Think of a repair ledger: completed jobs keep their receipts beside the original request. The analogy does not certify the specification or capture every theorem. Fidelity: 97/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> For example, closing one tracked obligation updates its record; adding an untracked helper theorem does not add a closure.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/23f55276473459cb8f6e254bb9e7b3355ff48bdf/item/scripts/classify-proof-kind.py\" rel=\"noopener\" target=\"_blank\">Authoritative source: scripts/classify-proof-kind.py</a></p><p>Related: <a href=\"#sorry-db\">obligation ledger</a> · <a href=\"#honest-count\">honest count</a> · <a href=\"#proof-kind\">proof kinds</a> · <a href=\"#effort-protocol\">effort protocol</a>.</p>",
+    "review": {
+      "date": "2026-10-08",
+      "source_revision": "23f55276473459cb8f6e254bb9e7b3355ff48bdf",
+      "source": "scripts/classify-proof-kind.py"
+    },
+    "match_terms": [
+      "sorry-db",
+      "sorry database"
+    ],
+    "source_references": [
+      "scripts/classify-proof-kind.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/classify-proof-kind.py",
+        "sha256_if_local": "23976f7cc43e7e83c1fb30343e290428e515c7f51137ee44673b13673174a87d",
+        "revision_or_access_date": "Git revision 23f55276473459cb8f6e254bb9e7b3355ff48bdf",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-08",
+      "source_revision": "23f55276473459cb8f6e254bb9e7b3355ff48bdf",
+      "source": "scripts/classify-proof-kind.py"
+    }
+  }
+}

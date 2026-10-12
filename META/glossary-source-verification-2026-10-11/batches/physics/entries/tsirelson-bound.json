@@ -1,0 +1,54 @@
+{
+  "id": "tsirelson-bound",
+  "entry": {
+    "id": "tsirelson-bound",
+    "title": "Tsirelson bound",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">For the CHSH correlation expression with two binary measurements per party, quantum theory bounds its absolute expectation by 2√2; local hidden-variable models obey the smaller bound 2.</p>\n<p class=\"entry-scope\">The bound concerns this particular correlation scenario and its operator assumptions. It is not a universal ceiling for every Bell expression.</p>\n\n<p>Source: <code>PhysProof/Physics/Quantum/PauliCHSH.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Quantum/PauliCHSH.lean"
+    },
+    "match_terms": [
+      "Tsirelson bound",
+      "Tsirelson’s bound",
+      "Tsirelson's bound"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "PhysProof/Physics/Quantum/TsirelsonBound.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "3dc0d5f7d64ad61976a317ef154ed50a4edabb1d78bc34ce9bdb10f77d3b45c3",
+        "lines_or_sections": "244–275; 328–359",
+        "supports": "Self-adjoint involutive cross-commuting observables, ceiling and matching norm lower bound."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/TsirelsonBound.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "fd58eb53e8b2447d7e19f9494ca1f279ffc9904e474f702fa2affed7eca96e4d",
+        "lines_or_sections": "chsh_tsirelson_ceiling",
+        "supports": "Abstract CHSH operator theorem underlying the concrete instance."
+      }
+    ],
+    "findings": [
+      "Retained CHSH-specific scope. Norm is2sqrt2 for this instance; a state expectation is bounded via the operator norm, not automatically equal to it."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

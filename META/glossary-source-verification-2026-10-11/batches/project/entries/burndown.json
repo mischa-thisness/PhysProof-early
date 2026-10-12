@@ -1,0 +1,55 @@
+{
+  "id": "burndown",
+  "entry": {
+    "id": "burndown",
+    "title": "burndown",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><path d=\"M14 14 V66 H70\" stroke=\"var(--fg-dim)\" stroke-width=\"1.6\"></path><path d=\"M18 22 L30 34 L40 28 L50 46 L62 60\" stroke=\"currentColor\"></path><circle cx=\"18\" cy=\"22\" fill=\"currentColor\" r=\"2.6\" stroke=\"none\"></circle><circle cx=\"30\" cy=\"34\" fill=\"currentColor\" r=\"2.6\" stroke=\"none\"></circle><circle cx=\"40\" cy=\"28\" fill=\"var(--warn)\" r=\"2.6\" stroke=\"none\"></circle><circle cx=\"50\" cy=\"46\" fill=\"currentColor\" r=\"2.6\" stroke=\"none\"></circle><circle cx=\"62\" cy=\"60\" fill=\"var(--ok)\" r=\"2.6\" stroke=\"none\"></circle></svg>\n<p class=\"entry-definition\">A burndown chart plots a recorded remaining-work measure over time, such as open proof gaps. Its interpretation depends on the counter’s definition, sampling times and retained history.</p>\n<p>New scaffolding, corrected statements or better detection can increase the count. A falling count can also reflect changes of scope, so it is not an independent proof-quality measure.</p>\n<p>Intuition: read the line as a history of the recorded workload, with the underlying snapshots and definitions available for inspection.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/proof-metrics.sh",
+      "sources": [
+        "scripts/proof-metrics.sh",
+        "docs/SESSION-CONTINUITY.md"
+      ],
+      "scope": "Removed guaranteed one-point-per-close and inevitable-trajectory-to-zero claims."
+    },
+    "match_terms": [
+      "burndown"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Removed guaranteed one-point-per-close and inevitable-trajectory-to-zero claims."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/proof-metrics.sh",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "86e0e8e7dbfca9cf8938fd1c8754d901f21a055e70ff4b80391e8a990626f09e",
+        "lines_or_sections": "metrics snapshot construction and history append",
+        "supports": "Snapshots record proof metrics and retain a bounded history."
+      },
+      {
+        "path_or_url": "docs/SESSION-CONTINUITY.md",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e",
+        "lines_or_sections": "Immutable historical records and evidence-linked followups",
+        "supports": "Recorded historical observations must not be treated as quality floors."
+      }
+    ],
+    "findings": [
+      "Confirmed: Removed guaranteed one-point-per-close and inevitable-trajectory-to-zero claims."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Removed guaranteed one-point-per-close and inevitable-trajectory-to-zero claims.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

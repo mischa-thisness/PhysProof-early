@@ -1,0 +1,46 @@
+{
+  "id": "soundness-completeness",
+  "entry": {
+    "id": "soundness-completeness",
+    "title": "Soundness vs completeness (of detectors)",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A detector is sound if every reported positive is correct and complete if it finds every true positive within its stated domain. A formal logic uses analogous notions relative to a specified semantics.</p>\n<p class=\"entry-scope\">Prioritizing soundness reduces false alarms but can miss defects. PhysProof’s static heuristics and finite mutation tests do not establish universal soundness or completeness; an all-clear result is limited to what they check.</p>\n\n<p>Source: <code>scripts/test-honesty-detectors.py</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/test-honesty-detectors.py"
+    },
+    "match_terms": [
+      "soundness",
+      "completeness of detectors",
+      "soundness and completeness"
+    ],
+    "source_references": [
+      "scripts/test-honesty-detectors.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/test-honesty-detectors.py",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "154b025fa80552ad8c092494ae4def767410b4bab8fd66412c11c3c25687eb6a",
+        "lines_or_sections": "1–23; 40–45; 345–386",
+        "supports": "Finite planted positive/negative fixtures and comparison logic."
+      }
+    ],
+    "findings": [
+      "Retained formal definitions and finite-test limitation; passing every fixture is not a soundness/completeness theorem over all Lean sources."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

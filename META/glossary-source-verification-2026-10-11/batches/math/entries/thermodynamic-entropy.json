@@ -1,0 +1,57 @@
+{
+  "id": "thermodynamic-entropy",
+  "entry": {
+    "id": "thermodynamic-entropy",
+    "title": "Thermodynamic entropy / second law",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Thermodynamic entropy is an equilibrium state function used to express reversible heat relations and the second law. In the thermodynamic description, the total entropy of an isolated system does not decrease.</p>\n<p class=\"entry-scope\">A subsystem can lose entropy by transferring it to its surroundings. Statistical, Shannon, von Neumann and coarse-grained Boltzmann entropies are related but require a specified state and model; they are not interchangeable by name. PhysProof’s SQB is a particular finite coarse-grained formula, not a universal monotonicity theorem for every system.</p>\n<!--P:thermodynamic-entropy--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Entropy tracks how a specified thermodynamic process changes the available ways to realize a state. The system boundary and surroundings matter when deciding what should increase.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://www.ocw.mit.edu/ans7870/16/16.unified/thermoF03/chapter_7.htm\" target=\"_blank\" rel=\"noopener\">chapter_7.htm</a>, <code>PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://www.ocw.mit.edu/ans7870/16/16.unified/thermoF03/chapter_7.htm",
+      "sources": [
+        "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "thermodynamic entropy",
+      "second law of thermodynamics",
+      "second law"
+    ],
+    "source_references": [
+      "https://www.ocw.mit.edu/ans7870/16/16.unified/thermoF03/chapter_7.htm",
+      "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://www.ocw.mit.edu/ans7870/16/16.unified/thermoF03/chapter_7.htm",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§2 entropy as a state variable;§3 second law",
+        "supports": "Equilibrium/state-function and combined system-surroundings scope."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "53877175f3a3b7367bcc4681b05280a0df346145742a085e204cf34e36193e47",
+        "lines_or_sections": "189–203",
+        "supports": "The explicitly chosen quantum Boltzmann entropy formula."
+      }
+    ],
+    "findings": [
+      "Replaced universal disorder/erasure interpretation with thermodynamic scope and a concrete local entropy definition."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

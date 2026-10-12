@@ -1,0 +1,67 @@
+{
+  "id": "lie-group-algebra",
+  "entry": {
+    "id": "lie-group-algebra",
+    "title": "Lie group / Lie algebra",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>Lie group</strong> is a smooth manifold with smooth group multiplication and inversion. For a finite-dimensional real Lie group, its <strong>Lie algebra</strong> can be identified with the tangent space at the identity, equipped with the bracket induced by left-invariant vector fields.</p>\n<p class=\"entry-scope\">The Lie algebra describes infinitesimal structure; it does not by itself determine a group’s global topology. PhysProof’s SU2Irreps uses twice-spin natural-number labels, and its named equivariant Clebsch–Gordan existence interface still relies on a declared axiom at the inspected revision.</p>\n<!--P:lie-group-algebra--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A group describes finite symmetry motions; its Lie algebra describes their infinitesimal directions and how those directions fail to commute. Locally similar motion rules can belong to globally different groups.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LieGroup.lean\" target=\"_blank\" rel=\"noopener\">LieGroup.lean</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LeftInvariantDerivation.lean\" target=\"_blank\" rel=\"noopener\">LeftInvariantDerivation.lean</a>, <code>PhysProof/Algebra/LieGroup/SU2Irreps.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LieGroup.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LeftInvariantDerivation.lean",
+        "PhysProof/Algebra/LieGroup/SU2Irreps.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Lie group",
+      "Lie groups",
+      "Lie algebra",
+      "Lie algebras"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LieGroup.lean",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LeftInvariantDerivation.lean",
+      "PhysProof/Algebra/LieGroup/SU2Irreps.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LieGroup.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "2ecc19306d5132c15b9bd988324aa6fc4ce39574648d5b6878bef76a1a8162c0",
+        "lines_or_sections": "58–80",
+        "supports": "Smooth group operations define LieGroup."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LeftInvariantDerivation.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "9ba4115ead3056d5a417ae8bb49329c14ef4a76b285c22ea928e4a5b2a805a2d",
+        "lines_or_sections": "13–28, 42–49",
+        "supports": "Lie algebra via left-invariant derivations and precise finite-dimensional real tangent-space interpretation."
+      },
+      {
+        "path_or_url": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "2652453a46421b5e0c9668eb6f7d5f3084d6f05712d61656d5f51669e6ddd0a3",
+        "lines_or_sections": "112–130, 350–374",
+        "supports": "Twice-spin encoding and explicit Clebsch–Gordan equivariant-isomorphism inhabitation axiom."
+      }
+    ],
+    "findings": [
+      "Kept infinitesimal/global distinction, checked the twice-spin encoding and retained the actual axiom limitation without claiming a kernel replay."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

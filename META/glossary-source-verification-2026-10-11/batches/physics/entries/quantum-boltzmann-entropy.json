@@ -1,0 +1,44 @@
+{
+  "id": "quantum-boltzmann-entropy",
+  "entry": {
+    "id": "quantum-boltzmann-entropy",
+    "title": "Quantum Boltzmann entropy / Past Hypothesis",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">For genuine mutually orthogonal macrostate projectors, quantum Boltzmann entropy can be written ∑ₐpₐ log dₐ, the expected logarithmic macrospace dimension. It is different from Shannon entropy of the weights. PhysProof uses this formula, but its Coarsegraining record currently imposes only Hermiticity and a sum-to-identity condition; it does not require projectors or connect the dimension labels to ranks. Probability and macrospace interpretations therefore need additional conditions. A zero value alone does not identify a physical big bang.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean"
+    },
+    "match_terms": [
+      "quantum Boltzmann entropy"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "53877175f3a3b7367bcc4681b05280a0df346145742a085e204cf34e36193e47",
+        "lines_or_sections": "106–116; 189–204; 290–338",
+        "supports": "Actual weak coarsegraining record, weighted logarithms and conditional positivity."
+      }
+    ],
+    "findings": [
+      "Added missing projector/dimension-link conditions in local structure. Hermitian matrices summing to identity alone need not be orthogonal projections or positive."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

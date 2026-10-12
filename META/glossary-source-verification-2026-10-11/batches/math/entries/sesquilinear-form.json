@@ -1,0 +1,56 @@
+{
+  "id": "sesquilinear-form",
+  "entry": {
+    "id": "sesquilinear-form",
+    "title": "Sesquilinear form",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>sesquilinear form</strong> on a complex vector space is additive in each argument, conjugate-linear in one argument and linear in the other. This project uses the conjugate-linear-first convention. For example, $B(x,y)=\\langle x,Ty\\rangle$ is such a form when $T$ is complex-linear.</p>\n<p class=\"entry-scope\">A sesquilinear form need not be Hermitian or positive. In the inspected PVMIntegration interface, sesquilinearFormOfBounded requires both a bounded function and an explicit convergence hypothesis; boundedness alone is not the supplied proof of that convergence.</p>\n<!--P:sesquilinear-form--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Scaling the first input scales the answer by the conjugated scalar, while scaling the second uses the scalar itself. Symmetry and positivity are extra properties, not part of sesquilinearity.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Defs.lean\" target=\"_blank\" rel=\"noopener\">Defs.lean</a>, <code>PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Defs.lean",
+      "sources": [
+        "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "sesquilinear form",
+      "sesquilinearity"
+    ],
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Defs.lean",
+      "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Defs.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "a023749056eb8415f074b7b0a66bc21dc3f1491db27c78b64997be21d48c3013",
+        "lines_or_sections": "104–117",
+        "supports": "Mathlib inner-product conjugate-linear-first and additive conventions."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "0ede4ae5b678070e394e14f4f681a196a1f5116325ed3fc65b35a25fb2c4db98",
+        "lines_or_sections": "183–205",
+        "supports": "Bounded-form constructor retains an explicit convergence hypothesis and returns a conjugate-linear/linear form."
+      }
+    ],
+    "findings": [
+      "Made the form’s algebraic requirements explicit, separated positivity, and checked the actual convergence binder rather than retired construction prose."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

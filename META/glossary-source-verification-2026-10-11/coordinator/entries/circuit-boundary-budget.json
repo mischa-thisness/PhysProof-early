@@ -1,0 +1,90 @@
+{
+  "id": "circuit-boundary-budget",
+  "entry": {
+    "id": "circuit-boundary-budget",
+    "title": "Circuit boundary entropy budget",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [
+      "circuit boundary entropy budget",
+      "circuit boundary theorem",
+      "boundary entropy bound",
+      "entanglement budget",
+      "crossing-gate theorem",
+      "crossing gate",
+      "crossing gates",
+      "nearest-neighbor unitary gate",
+      "nearest-neighbor unitary gates"
+    ],
+    "html": "<p class=\"entry-definition\">A circuit boundary entropy budget limits the entanglement generated across a chosen cut by a specified sequence of local unitary gates. In PhysProof’s square-grid model, a pure computational-basis product input and local dimension $q$ give $S(A) \\le 2N_{\\mathrm{cross}}\\ln q$, where $N_{\\mathrm{cross}}$ counts uses of nearest-neighbor gates crossing the cut.</p>\n<p class=\"entry-scope\">If each edge is used at most $D$ times, the theorem gives $S(A) \\le 2D\\ln(q)|\\partial A|$. Here $D$ is a per-edge use bound, not an assumed parallel circuit depth. The entropy uses natural logarithms; division by $\\ln 2$ converts nats to bits. This is an upper bound on the actual prepared state, not an expected entropy, a saturation claim, or a derivation of preparation from a spectral gap.</p>\n<!--P:circuit-boundary-budget--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A gate acting only inside one side of a cut cannot create entanglement between the two sides. Count the gates that join the sides and add their proved allowances. A one-bit Bell pair shows nonzero entanglement without attaining the two-bit allowance per crossing qubit gate.</p></div></details><!--/P-->\n<p>Source: <code>PhysProof/Targets/GridCircuitBoundary.lean</code>, <code>PhysProof/Physics/Quantum/GridEdgeCircuit.lean</code>, <code>PhysProof/Physics/Quantum/GridBellGate.lean</code>.</p>\n",
+    "match_terms": [
+      "circuit boundary entropy budget",
+      "circuit boundary theorem",
+      "boundary entropy bound",
+      "entanglement budget",
+      "crossing-gate theorem",
+      "crossing gate",
+      "crossing gates",
+      "nearest-neighbor unitary gate",
+      "nearest-neighbor unitary gates"
+    ],
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "b549aedc1b7bbcc47613772c88e6f743178a30b4",
+      "source": "PhysProof/Targets/GridCircuitBoundary.lean",
+      "sources": [
+        "PhysProof/Physics/Quantum/GridEdgeCircuit.lean",
+        "PhysProof/Physics/Quantum/GridBellGate.lean"
+      ],
+      "scope": "Definition, assumptions and project scope compared directly with the cited local definitions and theorem statements, which match revision b549aedc1b7b. Source inspection only; no fresh kernel replay or independent experimental validation is claimed."
+    },
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, visible limitations and intuition reviewed together against the materials guide and cited sources."
+    },
+    "source_references": [
+      "PhysProof/Targets/GridCircuitBoundary.lean",
+      "PhysProof/Physics/Quantum/GridEdgeCircuit.lean",
+      "PhysProof/Physics/Quantum/GridBellGate.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/GridBellGate.lean",
+        "sha256_if_local": "5b7f1fcfbde27d8e1e782516fef4256bfdbb6b622c29176b3611be47966f44bd",
+        "revision_or_access_date": "Git revision b549aedc1b7bbcc47613772c88e6f743178a30b4",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/GridEdgeCircuit.lean",
+        "sha256_if_local": "cca39a45b4d0ea62a4d0f86940ac2116274e30c37e96da04772112f51e402731",
+        "revision_or_access_date": "Git revision b549aedc1b7bbcc47613772c88e6f743178a30b4",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      },
+      {
+        "path_or_url": "PhysProof/Targets/GridCircuitBoundary.lean",
+        "sha256_if_local": "c8222dc43bda7ba948273ef0d456ac56a55fabeed51ecbfc26117b93b60d12e6",
+        "revision_or_access_date": "Git revision b549aedc1b7bbcc47613772c88e6f743178a30b4",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-10",
+      "source_revision": "b549aedc1b7bbcc47613772c88e6f743178a30b4",
+      "source": "PhysProof/Targets/GridCircuitBoundary.lean",
+      "sources": [
+        "PhysProof/Physics/Quantum/GridEdgeCircuit.lean",
+        "PhysProof/Physics/Quantum/GridBellGate.lean"
+      ],
+      "scope": "Definition, assumptions and project scope compared directly with the cited local definitions and theorem statements, which match revision b549aedc1b7b. Source inspection only; no fresh kernel replay or independent experimental validation is claimed."
+    }
+  }
+}

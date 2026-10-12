@@ -1,0 +1,51 @@
+{
+  "id": "effort-protocol",
+  "entry": {
+    "id": "effort-protocol",
+    "title": "effort protocol",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [
+      "effort",
+      "tokens",
+      "difficulty",
+      "attempt"
+    ],
+    "html": "<p class=\"entry-definition\">The effort protocol requires statement checks, varied proof attempts and an evidence-backed account of what remains open. Effort expectations depend on the target’s difficulty tier.</p>\n<!--P:effort-protocol--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 70 L20 12\" stroke=\"var(--fg-dim)\"/><circle cx=\"20\" cy=\"60\" r=\"3\" fill=\"var(--ok)\" stroke=\"none\"/><circle cx=\"20\" cy=\"48\" r=\"3\" fill=\"var(--ok)\" stroke=\"none\"/><circle cx=\"20\" cy=\"36\" r=\"3\" fill=\"var(--ok)\" stroke=\"none\"/><circle cx=\"20\" cy=\"24\" r=\"3\" fill=\"var(--warn)\" stroke=\"none\"/><path d=\"M20 36 L34 30 L34 22 L26 22\" stroke=\"var(--rule)\"/><path d=\"M48 24 L62 24 L62 16 M55 24 L55 32\" stroke=\"var(--bad)\"/><circle cx=\"55\" cy=\"24\" r=\"11\" stroke=\"var(--bad)\"/></svg></div><p class=\"plain-text\">A climbing plan changes with the route: inspect the rock, try a sound approach and record where it fails. Time spent does not make a false statement true. Fidelity: 94/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> Before retrying a stubborn goal, check that its hypotheses are inhabitable and its conclusion was not assumed. Consult the current protocol for tier-specific thresholds.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/23f55276473459cb8f6e254bb9e7b3355ff48bdf/item/docs/EFFORT-PROTOCOL.md\" rel=\"noopener\" target=\"_blank\">Authoritative source: docs/EFFORT-PROTOCOL.md</a></p><p>Related: <a href=\"#sorry-db\">obligation ledger</a> · <a href=\"#honest-count\">honest count</a> · <a href=\"#proof-kind\">proof kinds</a> · <a href=\"#effort-protocol\">effort protocol</a>.</p>",
+    "review": {
+      "date": "2026-10-08",
+      "source_revision": "23f55276473459cb8f6e254bb9e7b3355ff48bdf",
+      "source": "docs/EFFORT-PROTOCOL.md"
+    },
+    "match_terms": [
+      "effort protocol"
+    ],
+    "source_references": [
+      "docs/EFFORT-PROTOCOL.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/EFFORT-PROTOCOL.md",
+        "sha256_if_local": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+        "revision_or_access_date": "Git revision 23f55276473459cb8f6e254bb9e7b3355ff48bdf",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-08",
+      "source_revision": "23f55276473459cb8f6e254bb9e7b3355ff48bdf",
+      "source": "docs/EFFORT-PROTOCOL.md"
+    }
+  }
+}

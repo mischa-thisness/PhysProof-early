@@ -1,0 +1,53 @@
+{
+  "id": "reversible-computation",
+  "entry": {
+    "id": "reversible-computation",
+    "title": "reversible computation (Bennett)",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A reversible computation uses injective or bijective state transformations so preceding states can be recovered. Bennett’s simulation method retains sufficient history to reverse a computation.</p>\n<p class=\"entry-scope\">Logical reversibility avoids the universal erasure cost for forgotten information, but does not guarantee zero physical dissipation or unlimited speed. PhysProof’s combinatorial gates and weak existential packaging must be distinguished from a full reversible-machine simulation.</p>\n\n<p>Source: <code>PhysProof/Foundations/ReversibleComputation.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/ReversibleComputation.lean"
+    },
+    "match_terms": [
+      "reversible computation",
+      "reversible computing"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/ReversibleComputation.lean",
+      "https://www.cs.princeton.edu/courses/archive/fall04/cos576/papers/bennett73.html"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/ReversibleComputation.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "d7740a3d42807fb9a1d1eba1556fc45f123accbf629aa093650f719ded049907",
+        "lines_or_sections": "165–204; 224–238; 260–318",
+        "supports": "Bijective gates, machine field and explicitly degenerate Bennett existential."
+      },
+      {
+        "path_or_url": "https://www.cs.princeton.edu/courses/archive/fall04/cos576/papers/bennett73.html",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Bennett1973 abstract, reproduced primary paper",
+        "supports": "Forward computation with history, copy output, reverse history; logical versus thermodynamic reversibility."
+      }
+    ],
+    "findings": [
+      "Retained definition; checked that local Bennett witness uses init=f and zero steps. No full machine simulation or zero-heat conclusion inferred."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

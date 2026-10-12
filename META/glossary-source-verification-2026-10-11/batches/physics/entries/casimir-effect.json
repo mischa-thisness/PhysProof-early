@@ -1,0 +1,53 @@
+{
+  "id": "casimir-effect",
+  "entry": {
+    "id": "casimir-effect",
+    "title": "Casimir effect",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Casimir effect is a force associated with changes in quantum-field fluctuations caused by geometry and material boundaries. In an ideal parallel-plate vacuum model, its magnitude depends strongly on plate separation.</p>\n<p class=\"entry-scope\">Real comparisons require material response, geometry, temperature and experimental uncertainties. Encoding a measured force and checking an interval does not prove the full field-theoretic calculation.</p>\n\n<p>Source: <code>PhysProof/Validation/CondensedMatter/CasimirQHETest.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://arxiv.org/html/0902.4022v1"
+    },
+    "match_terms": [
+      "Casimir effect",
+      "Casimir force"
+    ],
+    "source_references": [
+      "https://arxiv.org/html/0902.4022v1",
+      "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://arxiv.org/html/0902.4022v1",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "SectionsII–III; IV.B, equation85",
+        "supports": "Material/temperature-dependent Lifshitz force and sphere-plate to pressure geometry conversion."
+      },
+      {
+        "path_or_url": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a166d8fa808a86b3130730daf0ed6469ce64bc20b6e3511923aa75ca2dda919e",
+        "lines_or_sections": "170–195; 249–264",
+        "supports": "Hand-entered ratios and uncertainties; interval/arithmetic theorems."
+      }
+    ],
+    "findings": [
+      "Retained geometry, material and uncertainty qualifications. Source benchmark ratios are not a field-theory derivation and were not independently validated as exact source values in this term review."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

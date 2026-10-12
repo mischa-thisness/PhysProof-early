@@ -1,0 +1,46 @@
+{
+  "id": "riesz-representation",
+  "entry": {
+    "id": "riesz-representation",
+    "title": "Riesz representation theorem",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The <strong>Hilbert-space Riesz representation theorem</strong> says that every continuous linear functional $\\varphi$ has a unique representing vector $v$ with $\\varphi(x)=\\langle v,x\\rangle$ and $\\|\\varphi\\|=\\|v\\|$, using the conjugate-linear-first convention.</p>\n<p class=\"entry-scope\">The Hilbert space must be complete and the functional continuous. Over the complex numbers the correspondence from representing vectors to linear functionals is conjugate-linear. This theorem is distinct from the Riesz–Markov representation theorem that represents suitable functionals by measures.</p>\n<!--P:riesz-representation--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A bounded scalar reading of a Hilbert-space vector can be made by pairing it with one uniquely determined vector. Riesz representation does not prove boundedness of a proposed reading for you.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Dual.lean\" target=\"_blank\" rel=\"noopener\">Dual.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Dual.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Riesz representation theorem",
+      "Riesz representation"
+    ],
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Dual.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Dual.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "26e8e9002c7f599d472f26aad25d57ff899cc8f0907cb3fe43fe0748f9b4ac1d",
+        "lines_or_sections": "60–76, 130–154",
+        "supports": "toDualMap is a conjugate-linear isometry; completeness upgrades it to the surjective toDual equivalence."
+      }
+    ],
+    "findings": [
+      "Specified the Hilbert-space version, continuity/completeness hypotheses and conjugate-linearity; avoided conflating it with measure representation."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

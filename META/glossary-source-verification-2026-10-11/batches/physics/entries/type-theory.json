@@ -1,0 +1,55 @@
+{
+  "id": "type-theory",
+  "entry": {
+    "id": "type-theory",
+    "title": "Type theory / dependent type / propositions-as-types",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Type theory assigns types to expressions and gives rules for constructing and checking them. Lean uses dependent type theory, where a type can depend on a value, such as a vector type indexed by its length. Propositions are types whose inhabitants count as proofs: a proof of P → Q maps proofs of P to proofs of Q, and a proof of P ∧ Q contains both. A <code>sorry</code> supplies an admitted term of the requested proposition; it does not establish that proposition from justified premises.</p>\n<p><a href=\"https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/\" rel=\"noopener\" target=\"_blank\">Source: https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/AGENTS.md\" rel=\"noopener\" target=\"_blank\">Source: AGENTS.md</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/"
+    },
+    "match_terms": [
+      "type theory",
+      "dependent type",
+      "dependent types",
+      "propositions-as-types"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/",
+      "AGENTS.md"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Sections3.1–3.3",
+        "supports": "Propositions as types, implication functions, conjunction constructors."
+      },
+      {
+        "path_or_url": "AGENTS.md",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e4452722855aed8563a7b39684ae8be4984e0d12379300da43074fbbbf3bbf06",
+        "lines_or_sections": "Core Principles5; Statement Verification Protocol",
+        "supports": "Proof checking versus intended statement and typed admissions."
+      }
+    ],
+    "findings": [
+      "Replaced long units analogy with precise type/proof relation; proof checking is relative to assumptions and does not validate physical premises."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

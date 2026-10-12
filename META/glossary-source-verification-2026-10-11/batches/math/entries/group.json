@@ -1,0 +1,48 @@
+{
+  "id": "group",
+  "entry": {
+    "id": "group",
+    "title": "Group",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>group</strong> is a set with an associative binary operation, an identity element and an inverse for every element. Commutativity is an additional property, defining an abelian group.</p>\n<p class=\"entry-scope\">Topology, smoothness, compactness and simplicity are separate conditions. A group action represents transformations of another object; it need not identify every group element with a distinct transformation unless the action is faithful.</p>\n<!--P:group--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Symmetry operations can be composed, doing nothing is available, and every operation can be undone. The order can matter, as it does for rotations about different axes.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Group/Defs.lean\" target=\"_blank\" rel=\"noopener\">Defs.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Group/Defs.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "symmetry group",
+      "group theory",
+      "finite group",
+      "abelian group"
+    ],
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Group/Defs.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Group/Defs.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "42339420f399c0d4307be675b6459d62f2fad343b50eb63ea17a38fd9ea325f5",
+        "lines_or_sections": "1150–1172",
+        "supports": "Group extends the monoid/division/inverse structure with inverse cancellation."
+      }
+    ],
+    "findings": [
+      "Replaced a broad physics-group assertion with algebraic definition and explicit extra structures; avoided confusing groups with faithful actions."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

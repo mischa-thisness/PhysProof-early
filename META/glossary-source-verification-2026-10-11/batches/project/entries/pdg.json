@@ -1,0 +1,58 @@
+{
+  "id": "pdg",
+  "entry": {
+    "id": "pdg",
+    "title": "PDG",
+    "category": {
+      "id": "sec-data",
+      "title": "Data sources"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Particle Data Group publishes evaluated particle properties and reviews in the Review of Particle Physics. A value must be identified by edition, observable, units and uncertainty convention.</p>\n<p class=\"entry-scope\">PhysProof encodes selected cited values as input data. A theorem about those literals establishes a formal relation, not that the original experiment or reference was independently verified.</p>\n\n<p>Source: <code>PhysProof/Validation/ParticleZooTest.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://pdg.lbl.gov/",
+      "sources": [
+        "https://pdg.lbl.gov/",
+        "PhysProof/Validation/ParticleZooTest.lean"
+      ],
+      "scope": "Checked the official publication identity and project data pattern; preserved the limitation that formal literal arithmetic does not independently verify the source experiment."
+    },
+    "match_terms": [
+      "PDG",
+      "Particle Data Group"
+    ],
+    "source_references": [
+      "PhysProof/Validation/ParticleZooTest.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Checked the official publication identity and project data pattern; preserved the limitation that formal literal arithmetic does not independently verify the source experiment."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://pdg.lbl.gov/",
+        "revision_or_access_date": "2026-10-11",
+        "lines_or_sections": "Review of Particle Physics; particle listings; previous editions",
+        "supports": "Official PDG evaluated listings and editioned reviews."
+      },
+      {
+        "path_or_url": "PhysProof/Validation/ParticleZooTest.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "9f54f61bea27dcdc538a55509357e32a6cce120afc668a57b8cbec592fa80e7b",
+        "lines_or_sections": "Measurement definitions and source fields",
+        "supports": "Project inputs are selected encoded data with citations."
+      }
+    ],
+    "findings": [
+      "Confirmed: Checked the official publication identity and project data pattern; preserved the limitation that formal literal arithmetic does not independently verify the source experiment."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Checked the official publication identity and project data pattern; preserved the limitation that formal literal arithmetic does not independently verify the source experiment.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

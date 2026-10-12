@@ -1,0 +1,44 @@
+{
+  "id": "native-decide",
+  "entry": {
+    "id": "native-decide",
+    "title": "native_decide / proof by reflection",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>native_decide</code> proves a decidable proposition through compiled evaluation. Its trust boundary includes the native computation mechanism supplied by the toolchain.</p>\n<p class=\"entry-scope\">Inspect <code>#print axioms</code> on the exact compiled declaration to see its additional trust dependencies. This is different from kernel-reduced <code>decide</code>, source grep and an independent checker replay.</p>\n\n<p>Source: <code>docs/REPRODUCIBILITY.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://lean-lang.org/doc/reference/latest/ValidatingProofs/"
+    },
+    "match_terms": [
+      "native_decide"
+    ],
+    "source_references": [
+      "https://lean-lang.org/doc/reference/latest/ValidatingProofs/"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://lean-lang.org/doc/reference/latest/ValidatingProofs/",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Native computation, lines190–204 in accessed manual",
+        "supports": "Native evaluation and compiler/library implementation trust; axiom reporting."
+      }
+    ],
+    "findings": [
+      "Retained toolchain-relative trust boundary without pinning an axiom name that differs across Lean releases. Source grep is not equivalent to exact-declaration axiom inspection."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

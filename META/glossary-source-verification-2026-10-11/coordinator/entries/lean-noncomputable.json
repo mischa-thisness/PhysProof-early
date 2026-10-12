@@ -1,0 +1,47 @@
+{
+  "id": "lean-noncomputable",
+  "entry": {
+    "id": "lean-noncomputable",
+    "title": "noncomputable",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>noncomputable</code> allows a definition that depends on constructions for which Lean does not generate executable code, such as a classical choice implementation.</p>\n<p class=\"entry-scope\">The marker is not proof that the mathematical object is inherently uncomputable. For example √2 has effective rational approximations even when a particular real-number definition uses noncomputable library operations.</p>\n\n<p class=\"entry-references\"><a href=\"https://lean-lang.org/doc/reference/latest/Definitions/Modifiers/\" target=\"_blank\" rel=\"noopener\">Lean Language Reference</a></p>\n<p class=\"entry-references\"><a href=\"https://lean-lang.org/doc/reference/latest/Definitions/Recursive-Definitions/\" target=\"_blank\" rel=\"noopener\">Primary reference 1</a></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+      "source": "https://lean-lang.org/doc/reference/latest/Definitions/Modifiers/",
+      "sources": [],
+      "scope": "Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication."
+    },
+    "match_terms": [
+      "noncomputable definition",
+      "noncomputable keyword",
+      "Lean noncomputable"
+    ],
+    "source_references": [
+      "https://lean-lang.org/doc/reference/latest/Definitions/Modifiers/"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "code_terms": [
+      "noncomputable"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://lean-lang.org/doc/reference/latest/Definitions/Modifiers/",
+        "revision_or_access_date": "2026-10-11",
+        "lines_or_sections": "noncomputable modifier",
+        "supports": "The modifier exempts a definition from code generation, not from the logic and not by proving inherent mathematical uncomputability."
+      }
+    ],
+    "findings": "The modifier exempts a definition from code generation, not from the logic and not by proving inherent mathematical uncomputability.",
+    "disposition": "source-reviewed"
+  }
+}

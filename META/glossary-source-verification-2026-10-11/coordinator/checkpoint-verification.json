@@ -1,0 +1,47 @@
+{
+  "status": "local-checkpoint",
+  "not_publication": true,
+  "checks": [
+    {
+      "command": "npm run build (dashboard)",
+      "exit_code": 0,
+      "log": "dashboard-build-initial.log"
+    },
+    {
+      "command": "make glossary-test",
+      "exit_code": 0,
+      "log": "glossary-test-initial.log",
+      "coverage_fixtures": 34
+    },
+    {
+      "command": "python3 scripts/check-glossary-coverage.py --self-test",
+      "exit_code": 0,
+      "coverage_fixtures": 35,
+      "scope": "additional CLI completion regression after initial browser run"
+    },
+    {
+      "command": "node tests/dashboard-smoke.js",
+      "exit_code": 0,
+      "log": "dashboard-smoke-initial.log",
+      "soft_warnings": 1
+    }
+  ],
+  "inputs_sha256": {
+    "scripts/check-glossary-coverage.py": "a376c65a7f2a8e9b4c70ddb8a26774f0675d9d78c3bf2bc9ea7af422d3a2caa8",
+    "scripts/build-glossary.py": "2d4255db4c92da4053ed2018bf22f602c650e1f2563b30d6a26327ad8dcea9c3",
+    "tests/test_glossary_coverage.py": "e629cab9b08348676c6f327e1985940f05f7377655ea03f5eb42ebb172f161dd",
+    "dashboard/src/data/glossary-entries.json": "965f162a61a2f929f570dec326b595e7e7f229e40f041a108510d1379e1f39a9",
+    "dashboard/src/data/glossary-coverage.json": "d8c5138deb9b580b75add297d6c1b6581717bef912e2213a20c86c7a11640994",
+    "dashboard/src/html/glossary.js": "3bce7878d09576f583fd61dee3a04a2f6ae7cc062dc51bb4790f3d9c273b2105",
+    "dashboard/src/lib/glossary-index.js": "80aae625aae79699b42590f26bffd4cb9f8757c2cc1b17b38c751c4f3b1dc693",
+    "docs/generated/dashboard-glossary.md": "6ea3280a1fc5114c30e704f320d647504222d0b6ca4a481f952d1c199f680b05",
+    "docs/DASHBOARD-GLOSSARY.md": "952a75ad5cf97140dee29105986159eef4fb5a55d8fa7c93d01b87d46692fb05"
+  },
+  "source_audit": {
+    "entries": 627,
+    "review_records": 123,
+    "pending": 504,
+    "new_review_records": 3,
+    "earlier_reviews": "refreshed when sources changed; unchanged sources retain earlier review dates"
+  }
+}

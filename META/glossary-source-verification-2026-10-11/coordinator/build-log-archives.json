@@ -1,0 +1,32 @@
+{
+  "source_commit": "4000072d47c133911619a7d2657d3417796a64a2",
+  "reason": "Verbatim Lean diagnostics contain intentional whitespace. Lossless gzip packaging preserves all bytes and hashes while keeping raw diagnostic whitespace out of the source diff check. The original raw logs remain at the recorded source commit.",
+  "archives": [
+    {
+      "original_path": "META/glossary-source-verification-2026-10-11/coordinator/lean-build.log",
+      "archive_path": "META/glossary-source-verification-2026-10-11/coordinator/lean-build.log.gz",
+      "uncompressed_sha256": "1948741482a4b6159f0203bbec38b93093f6b98f3cce97a8367d32d3913a2a55",
+      "archive_sha256": "d572423c97ed74416454471601add3f4dc317b63a03d69aff48772942f16fcd0",
+      "uncompressed_bytes": 5722352,
+      "archive_bytes": 438190
+    },
+    {
+      "original_path": "META/glossary-source-verification-2026-10-11/coordinator/lean-build-integrated.log",
+      "archive_path": "META/glossary-source-verification-2026-10-11/coordinator/lean-build-integrated.log.gz",
+      "uncompressed_sha256": "37409f97351feffe618af4d72dcd6b124afef1c534ccc1ada87a8e10209f00e2",
+      "archive_sha256": "c965781e01b53cdbd0f16263bcea8dba0c2e6c48c23212f1df384333e5287f29",
+      "uncompressed_bytes": 5722648,
+      "archive_bytes": 438286
+    },
+    {
+      "original_path": "META/glossary-source-verification-2026-10-11/coordinator/lean-build-final.log",
+      "archive_path": "META/glossary-source-verification-2026-10-11/coordinator/lean-build-final.log.gz",
+      "uncompressed_sha256": "92e7f54824be48d26449e5894c17694a4d3b02e6a06333e5bb53be41dac6af2b",
+      "archive_sha256": "38902674b2b61d373e7c894160c9c136e49fdc494a48a40c5a01bfccc8ab30a5",
+      "uncompressed_bytes": 5722337,
+      "archive_bytes": 438394
+    }
+  ],
+  "source_or_test_changes": false,
+  "verification": "Each archive was decompressed and byte-compared with the original before replacing the current raw file. Receipt paths and compressed/uncompressed hashes are explicit."
+}

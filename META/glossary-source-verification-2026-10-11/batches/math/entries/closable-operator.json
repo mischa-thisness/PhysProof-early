@@ -1,0 +1,56 @@
+{
+  "id": "closable-operator",
+  "entry": {
+    "id": "closable-operator",
+    "title": "operator closure / closable",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A densely defined linear operator is <strong>closable</strong> if the closure of its graph is still the graph of a single-valued operator. Equivalently in a Hilbert space, if $x_n\\to0$ and $Tx_n\\to y$, then $y=0$. Its operator closure is the resulting closed extension.</p>\n<p class=\"entry-scope\">Taking the graph closure is not automatically safe: a nonzero limit y above zero would make the closed relation multivalued. Closedness or closability alone does not establish self-adjointness.</p>\n<!--P:closable-operator--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Add all genuine limiting input-output pairs. Closability says this completion never assigns two outputs to the same input; it is not interpolation or an arbitrary extension.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Analysis/UnboundedOperator/Basic.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/Closure.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+      "sources": [
+        "PhysProof/Analysis/UnboundedOperator/Closure.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "closable operator",
+      "closability"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+      "PhysProof/Analysis/UnboundedOperator/Closure.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "b524b76ca31ff3ac5473c73e5141a77571e6b301b1e6f42880fdff4481b9be87",
+        "lines_or_sections": "172–224",
+        "supports": "Dense-domain operator data and graph, closedness and closability definitions; the type also admits bounded operators."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "0729e5185357dc12157dbea95919c9b7fd7534fd26c4fd617d7066addc797e2c",
+        "lines_or_sections": "180–239",
+        "supports": "Single-valuedness criterion, closure construction and the closability hypothesis of closure_graph."
+      }
+    ],
+    "findings": [
+      "Removed regression-guard claims presented as fresh kernel verification; clarified single-valued closure and its limits."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

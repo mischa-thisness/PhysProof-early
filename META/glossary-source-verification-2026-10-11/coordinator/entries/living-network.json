@@ -1,0 +1,65 @@
+{
+  "id": "living-network",
+  "entry": {
+    "id": "living-network",
+    "title": "Living network of mathematical results",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A living network of mathematical results records which results are present and which premises each one requires. In PhysProof’s model, a result is supported when it is present and all its premises are supported, using the least inductively generated support predicate. Adding results preserves existing support. Removing a result withdraws support from exactly the previously supported results whose dependency chains reach it, including the removed result itself.</p>\n<p class=\"entry-scope\">These properties depend on one fixed premise set per result, with no alternative derivations, conflicts or negative information. A dependency cycle supplies no support in this model, even if other premises are grounded. A real result with an independent proof can survive removal of a premise used by another proof. Support here means derivability under the recorded dependency rule; it does not validate a statement’s meaning or truth, or replace an audit of actual Lean dependencies.</p>\n<!--P:living-network--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Think of a sheet of formulas, each with one fixed list of inputs. Removing an input breaks exactly its dependent formulas. The model does not give a cell a second formula that could rescue it, and it does not check whether the formulas describe the intended mathematics.</p></div></details><!--/P-->\n<p>Reviewed source: <code>PhysProof/Foundations/ProofEconomy/LivingNetwork.lean</code>. Declarations: <code>Supported</code>, <code>Supported.mono</code>, <code>supported_diff_iff</code>, <code>retraction_iff</code>, <code>no_circular_support</code>.</p>\n",
+    "match_terms": [
+      "living network",
+      "living networks",
+      "network retraction",
+      "inductive support"
+    ],
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Foundations/ProofEconomy/LivingNetwork.lean",
+      "sources": [
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    },
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Definition, visible qualifications, analogy and explicit matching phrases reviewed together; formal model results kept separate from empirical claims and still-open targets."
+    },
+    "source_references": [
+      "PhysProof/Foundations/ProofEconomy/LivingNetwork.lean",
+      "META/glossary-resume-2026-10-11/content/source-review.json"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "META/glossary-resume-2026-10-11/content/source-review.json",
+        "sha256_if_local": "e2c5c1f9d7cde0ae922d72991ad55f66c195a353a6b5ef39d4e7db94e518f114",
+        "revision_or_access_date": "Git revision 87d6d9e4a339b244b6c828cc16175f4758bd300b",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/ProofEconomy/LivingNetwork.lean",
+        "sha256_if_local": "82b532dc1548044bf4de8be6140e2c88cfe155989c64c13a0bdad51a43f3783b",
+        "revision_or_access_date": "Git revision 87d6d9e4a339b244b6c828cc16175f4758bd300b",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Foundations/ProofEconomy/LivingNetwork.lean",
+      "sources": [
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    }
+  }
+}

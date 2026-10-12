@@ -1,0 +1,44 @@
+{
+  "id": "halting-problem",
+  "entry": {
+    "id": "halting-problem",
+    "title": "Halting problem",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The halting problem asks whether a given program halts on a given input. No total computable procedure solves it for every program-input pair in a universal effective model.</p>\n<p class=\"entry-scope\">Reductions from halting establish many other undecidability results. Not every undecidable problem has the same degree of unsolvability or is reducible back to halting; stronger undecidability degrees exist.</p>\n\n<p>Source: <code>docs/PROJECT-CONTEXT.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Halting.html"
+    },
+    "match_terms": [
+      "halting problem"
+    ],
+    "source_references": [
+      "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Halting.html"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Halting.html",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "ComputablePred.halting_problem, halting_problem_re and halting_problem_not_re",
+        "supports": "Halting is recursively enumerable but not computably decidable; its complement is not r.e."
+      }
+    ],
+    "findings": [
+      "Retained universal-model scope and warning that undecidability degrees differ."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "reflection-positivity",
+  "entry": {
+    "id": "reflection-positivity",
+    "title": "reflection positivity",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Reflection positivity requires the time-reflected Euclidean pairing to be positive semidefinite on suitable observables supported at positive time: schematically $\\langle\\Theta F,F\\rangle\\ge0$. Quotienting its null directions and completing produces a Hilbert-space candidate.</p>\n<p class=\"entry-scope\">Full Osterwalder–Schrader reconstruction needs the remaining axioms and appropriate regularity, not positivity alone. PhysProof’s OSTheory reflection_positivity field tests only the two-point Schwinger function with real coefficients; it is not the full interacting all-orders condition. Its standalone measure predicate uses a totalized integral over measurable functionals without an integrability premise, so that predicate alone does not establish a finite sesquilinear Hilbert-space pairing. Moreover, OSTheoryCollapse proves that the all-function linearity and translation-covariance fields force every positive-degree Schwinger function to vanish. This is a defect of that record; it does not apply to the standard OS axioms or the separate ReflectionPositive Hilbert-space construction.</p>\n<!--P:reflection-positivity--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Reflect a positive-time observable and pair it with itself. Nonnegative results are the starting point for a norm, but zero-length directions and analytic conditions must still be handled.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean</code>, <a href=\"https://doi.org/10.1007/bf01645738\" target=\"_blank\" rel=\"noopener\">bf01645738</a>.</p>\n<p class=\"entry-references\">Additional source: <code>PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
+      "sources": [
+        "https://doi.org/10.1007/bf01645738",
+        "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "reflection positivity",
+      "reflection-positive"
+    ],
+    "source_references": [
+      "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
+      "https://doi.org/10.1007/bf01645738",
+      "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "0c892e913ed948e14838f33ad67c756b93647f6829da3c06594bb4cf30d0ea10",
+        "lines_or_sections": "400–500;597–619",
+        "supports": "Two-point-only record field and standalone totalized integral predicate."
+      },
+      {
+        "path_or_url": "https://doi.org/10.1007/bf01645738",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Abstract: necessary and sufficient Euclidean conditions",
+        "supports": "Reconstruction concerns a system of axioms, not positivity alone."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "0b69826567b0a95cca0fa74a08a042c3ef86b1682a7c980fe17480c88744a2ee",
+        "lines_or_sections": "161–244",
+        "supports": "Existing theorem: all positive-degree Schwinger functions vanish, OSTheory is subsingleton and its mass-gap predicate is positivity of Δ."
+      }
+    ],
+    "findings": [
+      "Exposed two-point restriction and missing integrability rather than identifying the record with the full OS axiom system.",
+      "Independent physics crosscheck located the existing OSTheoryCollapse proof; batch owner read its statement/proof and added this stronger carrier defect explicitly without generalizing it to other reflection-positive APIs."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

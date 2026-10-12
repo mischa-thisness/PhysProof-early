@@ -1,0 +1,66 @@
+{
+  "id": "intertwiner",
+  "entry": {
+    "id": "intertwiner",
+    "title": "intertwiner",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">An intertwiner is a linear map T between representations ρ and σ satisfying Tρ(g)=σ(g)T for every group element g. At a spin-network vertex, compatible invariant tensors couple the incident representations, with duals determined by orientation.</p>\n<p class=\"entry-scope\">Contrary to the earlier glossary wording, the present SpinNetwork and Spinfoam records do not store intertwiners. The named volume-operator self-adjointness result is an opaque placeholder and does not supply the missing intertwiner spaces or an operator acting on them.</p>\n<!--P:intertwiner--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A translator intertwines two actions when acting before translation agrees with translating before the corresponding action. This is an algebraic compatibility rule, not a traffic-flow law.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/Pregeometry/SpinNetwork.lean</code>, <code>PhysProof/Foundations/Pregeometry/SpinfoamModel.lean</code>, <a href=\"https://arxiv.org/html/gr-qc/9602046\" target=\"_blank\" rel=\"noopener\">9602046</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "sources": [
+        "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+        "https://arxiv.org/html/gr-qc/9602046"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "intertwiner",
+      "intertwiners"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "https://arxiv.org/html/gr-qc/9602046"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "3f8a5ab1bec2648160281dbc2f0ed279778b8dc03266eb33e5a2865c4322e399",
+        "lines_or_sections": "138–174; 194–277; 329–381",
+        "supports": "SpinNetwork lacks an intertwiner/admissibility field; areaEigenvalue is a list formula; areaSpectrum_discrete is a lower bound; volume self-adjointness is opaque."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "3823cc6782e44730ea80246eeea9d9ec2235a540a1fe7aad26fc1490f2547adf",
+        "lines_or_sections": "233–245",
+        "supports": "Spinfoam fields are complex and faceLabel only."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/gr-qc/9602046",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Section IV.2, invariant tensors and extended spin networks; abstract",
+        "supports": "Representation labels and intertwining tensors; kinematical operator spectrum scope."
+      }
+    ],
+    "findings": [
+      "Fixed factually false field inventory and broadened definition beyond SU(2)-invariant tensors alone.",
+      "Source review delegated to coordinator; local source hashes independently matched, proposed full entry inspected by batch owner. BD and CSG independently cross-checked against local declarations and original papers by both reviewers."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

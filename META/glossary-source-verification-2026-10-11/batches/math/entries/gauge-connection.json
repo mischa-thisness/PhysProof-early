@@ -1,0 +1,57 @@
+{
+  "id": "gauge-connection",
+  "entry": {
+    "id": "gauge-connection",
+    "title": "Connection / gauge potential",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>connection</strong> on a smooth principal bundle specifies equivariant horizontal directions complementary to vertical fiber directions. Equivalently, a suitable Lie-algebra-valued connection form represents this splitting; choosing a local section gives a local gauge potential.</p>\n<p class=\"entry-scope\">PhysProof’s ConnectionForm uses coordinate-only TangentData, an identity adjointAction and a placeholder smoothness predicate. These declared interfaces do not themselves give the full smooth geometric connection. Later lift, transport and holonomy modules have additional, separately stated assumptions.</p>\n<!--P:gauge-connection--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A connection says which changes count as carrying fiber data without an internal twist while moving along the base. Choosing a local frame turns that geometric rule into a gauge potential.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://math.stanford.edu/~ralph/fiber.pdf\" target=\"_blank\" rel=\"noopener\">fiber.pdf</a>, <code>PhysProof/Geometry/FiberBundle/Connection.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://math.stanford.edu/~ralph/fiber.pdf",
+      "sources": [
+        "PhysProof/Geometry/FiberBundle/Connection.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "gauge connection",
+      "gauge potential",
+      "connection form"
+    ],
+    "source_references": [
+      "https://math.stanford.edu/~ralph/fiber.pdf",
+      "PhysProof/Geometry/FiberBundle/Connection.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://math.stanford.edu/~ralph/fiber.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§2.5, Definition1.21 and pp.35–37",
+        "supports": "Equivariant splitting and local connection forms."
+      },
+      {
+        "path_or_url": "PhysProof/Geometry/FiberBundle/Connection.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "cab03d758e4a900311433ac5cac4d91c72435f9c0554291680a4acf88379549a",
+        "lines_or_sections": "155–183, 232–271",
+        "supports": "Coordinate tangent carrier, identity adjoint action and form record."
+      }
+    ],
+    "findings": [
+      "Made the core placeholder interface visible without implying richer companion modules do not exist."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

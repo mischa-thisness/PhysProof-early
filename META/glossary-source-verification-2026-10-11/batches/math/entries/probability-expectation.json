@@ -1,0 +1,56 @@
+{
+  "id": "probability-expectation",
+  "entry": {
+    "id": "probability-expectation",
+    "title": "Probability distribution / expectation",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>probability measure</strong> has total mass one. For an integrable real-valued random variable $X$, its <strong>expectation</strong> is the integral $\\mathbb E[X]=\\int X\\,d\\mu$; in a discrete model this is the probability-weighted sum of its values.</p>\n<p class=\"entry-scope\">A finite signed expectation requires integrability; some nonnegative variables instead have an extended expectation equal to infinity. Mathlib’s Bochner integral is totalized to zero when integrability fails, so the expression alone does not certify a meaningful finite expectation. A subprobability law requires explicit normalization before being called a probability measure.</p>\n<!--P:probability-expectation--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A weighted average combines outcomes with their probabilities. Total probability and integrability are separate checks; neither follows from merely writing an integral.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean\" target=\"_blank\" rel=\"noopener\">Probability.lean</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean\" target=\"_blank\" rel=\"noopener\">Basic.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "probability distribution",
+      "expectation value"
+    ],
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "34bdbdb79e43624ab484bcf99165cf3e1922a761d9b42c71d4a6bc75ec0031a4",
+        "lines_or_sections": "59–74",
+        "supports": "IsProbabilityMeasure requires μ(univ)=1."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "f075726f5a8e8357b23cc95e0938ae9790a49801e6e6f48c9e9e9b6bcd606ec3",
+        "lines_or_sections": "152–164, 199–207",
+        "supports": "Bochner integral definition and integral_undef."
+      }
+    ],
+    "findings": [
+      "Added integrability and totalization scope; removed a broad Solomonoff characterization from the probability definition rather than treating it as a normalized law."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

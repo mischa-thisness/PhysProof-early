@@ -1,0 +1,53 @@
+{
+  "id": "boltzmann-brain",
+  "entry": {
+    "id": "boltzmann-brain",
+    "title": "Boltzmann brain",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A Boltzmann brain is a hypothetical observer-like fluctuation in cosmological probability models. Whether such fluctuations dominate depends on assumed rates, measures and long-time dynamics. PhysProof proves periodicity and a nonempty numerical window, but its periodic_and_BB_safe capstone does not prove that the model’s actual period lies in that window. A separate count lemma bounds fluctuations when a suitable period inequality and positive rate/volume are supplied.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean"
+    },
+    "match_terms": [
+      "Boltzmann brain",
+      "Boltzmann brains"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean",
+      "PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "8f1c72a667ceb08c28031a07666a2912263e399b80f29ac2207fd0a970c8c2c6",
+        "lines_or_sections": "101–135",
+        "supports": "Capstone proves independent numerical window, not inclusion of actual period."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "b3ca5a46c4f7a181fbdd24736290509e571afa09cdee352bd3b987ccc1bb61cf",
+        "lines_or_sections": "112–146",
+        "supports": "Assumed rate/count model and conditional safe-period inequality."
+      }
+    ],
+    "findings": [
+      "Made capstone limitation explicit: positivity of a period plus nonempty window does not put that period inside it."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

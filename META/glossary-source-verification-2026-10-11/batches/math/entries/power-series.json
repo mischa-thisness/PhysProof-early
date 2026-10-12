@@ -1,0 +1,57 @@
+{
+  "id": "power-series",
+  "entry": {
+    "id": "power-series",
+    "title": "Power series / radius of convergence",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>power series</strong> is an expression $\\sum_{n=0}^{\\infty}a_n(z-z_0)^n$. For scalar real or complex coefficients it converges absolutely inside its radius of convergence and diverges outside; behavior at boundary points must be checked separately.</p>\n<p class=\"entry-scope\">A formal power series is algebraic data and need not converge anywhere except its center. For operator applications, the coefficients’ space and topology matter. An analytic vector additionally requires that every operator iterate exists and the factorial-weighted norm series is summable at some positive radius.</p>\n<!--P:power-series--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">It is an infinite polynomial whose useful domain depends on convergence. The boundary is not one uniform verdict: different boundary points can behave differently.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Analytic/ConvergenceRadius.lean\" target=\"_blank\" rel=\"noopener\">ConvergenceRadius.lean</a>, <code>PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Analytic/ConvergenceRadius.lean",
+      "sources": [
+        "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "power series",
+      "radius of convergence",
+      "radii of convergence"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Analytic/ConvergenceRadius.lean",
+      "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Analytic/ConvergenceRadius.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "c6563d472d483e8f8c9f9c1712a166aecf100c4c07e5e6a28d32b7e656bdd55f",
+        "lines_or_sections": "210–240",
+        "supports": "Convergence-radius estimates and absolute summability strictly inside the radius."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "d53541f2e51df5b11914532012ccd37d9ea2184dcfc3e1b17f641541dbee6aed",
+        "lines_or_sections": "195–231",
+        "supports": "Precise orbit/domain/summability requirements for analytic vectors."
+      }
+    ],
+    "findings": [
+      "Restored an actual definition, distinguished formal series from convergent sums and corrected the analogy’s blanket boundary failure."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

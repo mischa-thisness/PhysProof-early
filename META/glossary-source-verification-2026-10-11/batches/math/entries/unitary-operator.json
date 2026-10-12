@@ -1,0 +1,47 @@
+{
+  "id": "unitary-operator",
+  "entry": {
+    "id": "unitary-operator",
+    "title": "unitary operator",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>unitary operator</strong> on a complex Hilbert space is a surjective complex-linear map preserving inner products. Equivalently, its adjoint is its inverse: $U^*U=UU^*=I$. It preserves norms and inner-product transition amplitudes.</p>\n<p class=\"entry-scope\">Complex linearity is essential: a conjugate-linear norm-preserving map is antiunitary, not unitary. Stone’s theorem concerns strongly continuous one-parameter groups, including their composition law; it does not apply to an arbitrary time-indexed family or assert differentiability on every vector.</p>\n<!--P:unitary-operator--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A unitary transformation preserves Hilbert-space geometry and has a unitary reverse. The rotation analogy describes preservation of geometry, not a requirement that every unitary transformation be an ordinary spatial rotation.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "unitary operator",
+      "unitary operators",
+      "unitarity"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "68298fff5d6ebf20db04bee008fe75fc447b6705919971b8bc1ead0ba15bcbf6",
+        "lines_or_sections": "211–291",
+        "supports": "UnitaryOp stores a continuous complex-linear map, inner-product preservation, and surjectivity; StronglyContUnitaryGroup adds identity, group law and strong continuity."
+      }
+    ],
+    "findings": [
+      "Added complex linearity to the isometry characterization; replaced “smooth family” wording with the correct group and continuity requirements."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

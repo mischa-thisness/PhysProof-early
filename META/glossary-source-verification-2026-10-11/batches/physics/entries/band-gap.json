@@ -1,0 +1,45 @@
+{
+  "id": "band-gap",
+  "entry": {
+    "id": "band-gap",
+    "title": "Band gap",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A band gap is an energy interval absent from a crystal’s electronic band spectrum. Its location relative to occupied states matters for transport and insulating behavior.</p>\n<p class=\"entry-scope\">PhysProof’s finite-spectrum model shares a predicate with its mass-gap interface. A definitional identification in that model does not equate semiconductor band physics with a relativistic vacuum mass gap.</p>\n\n<p>Source: <code>PhysProof/Physics/CondensedMatter/BandGap.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/CondensedMatter/BandGap.lean"
+    },
+    "match_terms": [
+      "band gap",
+      "band-gap"
+    ],
+    "source_references": [
+      "PhysProof/Physics/CondensedMatter/BandGap.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/CondensedMatter/BandGap.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "82ad3d53d354b51944faa9bbf7a0ee4f09346c4b67bb03bc81dc5490ad4b29e2",
+        "lines_or_sections": "1042–1108",
+        "supports": "HasBandGap alias, finite-matrix spectral measure and minimum-positive-eigenvalue construction."
+      }
+    ],
+    "findings": [
+      "Retained physical distinction from relativistic mass gap. Local open-chain result is existential finite-spectrum separation above zero, not a thermodynamic-limit electronic insulating gap."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "martin-lof-randomness",
+  "entry": {
+    "id": "martin-lof-randomness",
+    "title": "Martin-Löf randomness",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">An infinite binary sequence is <strong>Martin-Löf random</strong> for fair-coin measure when it avoids every effectively null test: every uniformly computably enumerable sequence of open sets $U_n$ with measure at most $2^{-n}$ has some level that does not contain the sequence.</p>\n<p class=\"entry-scope\">PhysProof’s MLTest lacks effective openness and makes MLRandom false for every sequence via singleton tests. EffectiveMLTest adds a bounded program-index condition on prefixes; it does not encode standard effective openness. Its name alone therefore does not establish equivalence with the standard mathematical notion.</p>\n<!--P:martin-lof-randomness--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A random sequence escapes every uniformly algorithmically generated shrinking exceptional set. Allowing a tailor-made singleton test for every sequence would reject all sequences and destroy this distinction.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://www.lirmm.fr/~ashen/uppsala-notes.pdf\" target=\"_blank\" rel=\"noopener\">uppsala-notes.pdf</a>, <code>PhysProof/Foundations/Probability/MartinLofRandomness.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://www.lirmm.fr/~ashen/uppsala-notes.pdf",
+      "sources": [
+        "PhysProof/Foundations/Probability/MartinLofRandomness.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Martin-Löf randomness",
+      "Martin-Lof randomness",
+      "Martin-Löf random"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://www.lirmm.fr/~ashen/uppsala-notes.pdf",
+      "PhysProof/Foundations/Probability/MartinLofRandomness.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://www.lirmm.fr/~ashen/uppsala-notes.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§§28–29, pp.19–20",
+        "supports": "Algorithmic covers, effectively null sets and Martin-Löf randomness."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "ba415ec8c78943742b73dffc202ff7f5ceca47dd778170585a20d0de823502f3",
+        "lines_or_sections": "206–299, 608–635",
+        "supports": "MLTest fields, singleton counterexample and actual EffectiveMLTest coding condition."
+      }
+    ],
+    "findings": [
+      "Standard definition directly checked; rejected the source-comment claim that a bounded prefix-index witness already captures standard effective tests."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

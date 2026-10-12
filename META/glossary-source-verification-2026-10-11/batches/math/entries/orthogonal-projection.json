@@ -1,0 +1,46 @@
+{
+  "id": "orthogonal-projection",
+  "entry": {
+    "id": "orthogonal-projection",
+    "title": "orthogonal projection",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">An <strong>orthogonal projection</strong> on a Hilbert space is a bounded linear operator $P$ with $P^2=P$ and $P=P^*$. It separates a vector into its component in a closed subspace and its perpendicular remainder.</p>\n<p class=\"entry-scope\">Idempotence alone defines a projection that may be oblique; self-adjointness is the orthogonality condition. The project’s projection-valued measures use this bounded, everywhere-defined projection structure.</p>\n<!--P:orthogonal-projection--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Projecting onto a plane drops the perpendicular component; projecting an already projected vector changes nothing. In a Hilbert space the same decomposition works for any closed linear subspace.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "orthogonal projection",
+      "orthogonal projections"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "608fa6ae945c8b4c01a0ca9bd84695ae327bf04b023cc7e30c50eade0bec85c5",
+        "lines_or_sections": "145–174",
+        "supports": "OrthogonalProjection structure stores a continuous linear map, idempotence and the adjoint pairing identity."
+      }
+    ],
+    "findings": [
+      "Specified boundedness and closed subspace; kept the analogy consistent with orthogonal rather than arbitrary projections."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "tactic-have",
+  "entry": {
+    "id": "tactic-have",
+    "title": "have / show / suffices (tactic)",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><line stroke=\"var(--fg-dim)\" x1=\"16\" x2=\"16\" y1=\"14\" y2=\"70\"></line><rect height=\"12\" rx=\"2\" stroke=\"var(--ok)\" width=\"40\" x=\"22\" y=\"16\"></rect><path d=\"M27 22 L31 26 L37 19\" stroke=\"var(--ok)\"></path><rect height=\"12\" rx=\"2\" stroke=\"var(--rule)\" width=\"40\" x=\"22\" y=\"34\"></rect><path d=\"M28 40 L56 40\" stroke=\"var(--accent2)\"></path><rect height=\"12\" rx=\"2\" stroke=\"var(--heading)\" width=\"40\" x=\"22\" y=\"52\"></rect><circle cx=\"68\" cy=\"58\" fill=\"var(--bad)\" r=\"3\" stroke=\"none\"></circle></svg>\n<p class=\"entry-definition\"><code>have h : P := pf</code> establishes a local fact <code>h : P</code>. <code>show Q</code> selects the first goal whose target unifies with <code>Q</code> and replaces its displayed target by the unified form. <code>suffices h : R</code> allows the proof to proceed by showing that <code>R</code> suffices, then proving <code>R</code>.</p>\n<p>The sufficing proposition need not be strictly stronger: the proof must supply the relevant implication to the original goal. A mismatched type does not become equal merely because it is restated; conversion tactics may leave further equality obligations.</p>\n<p>Intuition: intermediate facts are scaffolding for a proof. Each plank must itself be supported, and changing the work plan does not discharge the remaining obligations.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Tactics.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Tactics.lean"
+      ],
+      "scope": "Distinguished goal selection/unification from mere relabeling and sufficiency from a strictly stronger proposition."
+    },
+    "match_terms": [
+      "have tactic",
+      "show tactic",
+      "suffices tactic"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Distinguished goal selection/unification from mere relabeling and sufficiency from a strictly stronger proposition."
+    },
+    "code_terms": [
+      "suffices"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Tactics.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "3f6b6e0855d14e26d9122fd9dd7af1eec10cb5874628fed96f0e2cbe4b888009",
+        "lines_or_sections": "528–531, 809–873",
+        "supports": "Show selects a unifying goal; have and suffices macros introduce the specified obligations."
+      }
+    ],
+    "findings": [
+      "Corrected show semantics and the claim that suffices always selects a stronger claim."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Distinguished goal selection/unification from mere relabeling and sufficiency from a strictly stronger proposition.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

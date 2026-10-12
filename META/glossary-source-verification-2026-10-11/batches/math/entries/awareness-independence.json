@@ -1,0 +1,57 @@
+{
+  "id": "awareness-independence",
+  "entry": {
+    "id": "awareness-independence",
+    "title": "AWARENESS independence / irredundancy of A1–A4",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The project’s awareness-independence theorem proves that none of the four core AWARENESS conditions follows from the conjunction of the other three, over the declared PhysicalAwareSystem carrier at ε=0.03.</p>\n<p class=\"entry-scope\">Four explicit countermodels respectively change the interpreter, temperature, classifier or benchmark to fail just one condition. These include Unit-state systems, constant functions and a negative temperature input. The theorem establishes formal irredundancy of these predicates on that carrier, not physical realizability, completeness or a uniquely necessary definition of awareness.</p>\n<!--P:awareness-independence--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Four separate requirements can each exclude a different toy example. That proves none is logically redundant in the model, not that the list exhausts the phenomenon being studied.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/Awareness/Independence.lean</code>, <code>PhysProof/Foundations/Awareness/Core.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Awareness/Independence.lean",
+      "sources": [
+        "PhysProof/Foundations/Awareness/Core.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "AWARENESS independence",
+      "awareness conditions independent",
+      "irredundancy of A1–A4"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Foundations/Awareness/Independence.lean",
+      "PhysProof/Foundations/Awareness/Core.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Awareness/Independence.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "55f7da26c0a1b6f12902c6b393a58860bbd6662205c7045a8bbd2ef9ceb6273f",
+        "lines_or_sections": "104–328",
+        "supports": "All four countermodels, proofs and fixed-tolerance omnibus."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Awareness/Core.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e28e86fa7d2e55be61b336c7f2ab4dcc6eff223354b5280ece90904bf6be06fa",
+        "lines_or_sections": "77–105;127–157;249–254",
+        "supports": "Permissive carrier and conjunctive predicate."
+      }
+    ],
+    "findings": [
+      "Added exact tolerance and carrier scope, avoiding rhetoric that irredundancy proves why exactly four physical conditions are needed."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

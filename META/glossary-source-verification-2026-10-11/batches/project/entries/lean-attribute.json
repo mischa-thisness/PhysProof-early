@@ -1,0 +1,66 @@
+{
+  "id": "lean-attribute",
+  "entry": {
+    "id": "lean-attribute",
+    "title": "@[simp] / @[ext] / attributes",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><path d=\"M22 14 h30 l14 14 v30 a3 3 0 0 1 -3 3 h-41 a3 3 0 0 1 -3 -3 v-41 a3 3 0 0 1 3 -3 z\" stroke=\"var(--heading)\"></path><circle cx=\"30\" cy=\"24\" fill=\"currentColor\" r=\"3\" stroke=\"none\"></circle><path d=\"M24 40 h32\" stroke=\"var(--fg-dim)\"></path><path d=\"M24 48 h22\" stroke=\"var(--fg-dim)\"></path><path d=\"M52 56 l5 5 8 -10\" stroke=\"var(--ok)\"></path></svg>\n<p class=\"entry-definition\">An attribute invokes registered behavior associated with a declaration. For example, <code>@[simp]</code> registers simplification rules, <code>@[ext]</code> supports extensionality reasoning and <code>@[instance]</code> registers typeclass instances.</p>\n<p>These attributes guide elaboration and automation. Some attribute handlers also generate auxiliary declarations; any generated logical declarations must meet Lean’s checking rules. An attribute label is not itself a proof of the intended scientific claim.</p>\n<p>Intuition: routing labels tell tools which facts to use. Poorly chosen rules can make proof search slower or simplification less useful, even when each registered theorem is valid.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Attributes.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Attributes.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/Ext.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Tactics.lean"
+      ],
+      "scope": "Confirmed the named simp/ext/instance routing behavior; attributes may also run handlers that generate auxiliary declarations, so metadata is not the whole general mechanism."
+    },
+    "match_terms": [
+      "Lean attribute",
+      "@[simp]",
+      "@[ext]",
+      "@[instance]"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Confirmed the named simp/ext/instance routing behavior; attributes may also run handlers that generate auxiliary declarations, so metadata is not the whole general mechanism."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Attributes.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "c0deb8f125e66fd0f0971d25d5dcaf893b111f918dc30f165ce2547aabbfec59",
+        "lines_or_sections": "49–69",
+        "supports": "Attribute parsing resolves a registered implementation."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/Ext.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "74a0558d3c19fd2d3dbc7fb1ab708a8d2168fbff44955683435f30a5338bd96a",
+        "lines_or_sections": "27–68",
+        "supports": "Extensionality registration and theorem generation."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Tactics.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "3f6b6e0855d14e26d9122fd9dd7af1eec10cb5874628fed96f0e2cbe4b888009",
+        "lines_or_sections": "623–688",
+        "supports": "Simplifier rule-set use."
+      }
+    ],
+    "findings": [
+      "Confirmed: Confirmed the named simp/ext/instance routing behavior; attributes may also run handlers that generate auxiliary declarations, so metadata is not the whole general mechanism."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Confirmed the named simp/ext/instance routing behavior; attributes may also run handlers that generate auxiliary declarations, so metadata is not the whole general mechanism.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

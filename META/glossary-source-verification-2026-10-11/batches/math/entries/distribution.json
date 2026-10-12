@@ -1,0 +1,75 @@
+{
+  "id": "distribution",
+  "entry": {
+    "id": "distribution",
+    "title": "Distribution (generalized function)",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>distribution</strong> on an open Euclidean set is a continuous linear functional on its smooth compactly supported test functions, with the test-function topology. A tempered distribution instead acts continuously on Schwartz test functions, which decay rapidly with all derivatives.</p>\n<p class=\"entry-scope\">The test-function space and topology are part of the definition. PhysProof has both real-valued Schwartz duals and a real-linear complex-valued variant; the latter must not be described as complex-linear on complex tests without the corresponding bridge. General distributions need not be tempered or ordinary pointwise functions.</p>\n<!--P:distribution--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Probe a generalized function with a smooth test function and receive a scalar response. This describes objects such as point evaluation without treating them as ordinary functions with finite pointwise values.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Distribution/Distribution.lean\" target=\"_blank\" rel=\"noopener\">Distribution.lean</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Distribution/TestFunction.lean\" target=\"_blank\" rel=\"noopener\">TestFunction.lean</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Distribution/TemperedDistribution.lean\" target=\"_blank\" rel=\"noopener\">TemperedDistribution.lean</a>, <code>PhysProof/Analysis/Distribution/TemperedDistribution.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Distribution/Distribution.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Distribution/TestFunction.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Distribution/TemperedDistribution.lean",
+        "PhysProof/Analysis/Distribution/TemperedDistribution.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "generalized function",
+      "generalized functions",
+      "distribution theory"
+    ],
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Distribution/Distribution.lean",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Distribution/TestFunction.lean",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Distribution/TemperedDistribution.lean",
+      "PhysProof/Analysis/Distribution/TemperedDistribution.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Distribution/Distribution.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "37eb02964579e53d23385967f337425f3c859de5632d48aecd15bca52e2e4d8e",
+        "lines_or_sections": "13–26, 80–94",
+        "supports": "Distributions as continuous linear functionals; equivalence of real-test and complex-test presentations."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Distribution/TestFunction.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "058e514d9c985cbccd2c6ce438da6710f5a90d680831cfa25be8686dee062234",
+        "lines_or_sections": "14–45",
+        "supports": "Smooth compact-support test functions and their LF topology."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Distribution/TemperedDistribution.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "556946dedfb8271619bb106ecd2ff2f6a29ff9bb784fd8aadfea964489e70e74",
+        "lines_or_sections": "15–28, 48–56",
+        "supports": "Tempered distributions are continuous functionals on Schwartz space."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/Distribution/TemperedDistribution.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c11f51127332587121101d7c508d8527ae674a9a4ac0c6473ab9ac60071d7d91",
+        "lines_or_sections": "169–192",
+        "supports": "Project real and complex-valued Schwartz dual definitions and their scalar conventions."
+      }
+    ],
+    "findings": [
+      "Replaced generic project-context evidence with direct distribution definitions; distinguished general versus tempered and real-linear versus complex-linear conventions."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

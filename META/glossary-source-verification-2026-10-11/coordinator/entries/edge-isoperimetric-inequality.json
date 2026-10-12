@@ -1,0 +1,87 @@
+{
+  "id": "edge-isoperimetric-inequality",
+  "entry": {
+    "id": "edge-isoperimetric-inequality",
+    "title": "Edge isoperimetric inequality on the open grid",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">An edge isoperimetric inequality relates a region’s size to the number of graph edges crossing from it to its complement. For a region $A$ in the open $L\\times L$ square grid, PhysProof proves $2\\min(|A|,|A^c|)\\leq b(A)^2$, where $b(A)$ counts nearest-neighbor crossing edges once. Combining this with finite-dimensional entropy bounds gives $S(A)\\leq(\\log q/2)b(A)^2$ for every normalized pure grid state with local dimension $q$.</p>\n<p class=\"entry-scope\">The constant is uniform in lattice size, but the entropy bound is quadratic in the boundary. It uses no Hamiltonian, ground-state or gap assumption and does not prove the open linear <a href=\"#entanglement-area-law\">entanglement area-law</a> target. The region’s complement is taken within the finite open grid; edges to a hypothetical exterior are not counted. The nontrivial quantum interpretation has $q\\geq2$; $q=1$ has zero entropy, and a normalized state is an explicit hypothesis.</p>\n<!--P:edge-isoperimetric-inequality--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">If both a region and its complement contain many sites, enough crossing edges are needed to separate them. This geometric estimate limits the entropy by the square of the boundary. A linear entropy bound for a restricted class of states requires additional mathematics.</p></div></details><!--/P-->\n<p>Reviewed source: <code>PhysProof/Targets/GridIsoperimetry.lean</code>; <code>PhysProof/Targets/GridCircuitBoundary.lean</code>; <code>PhysProof/Physics/Quantum/GridEntropy.lean</code>. Declarations: <code>two_mul_min_card_le_crossing_sq</code>, <code>two_mul_min_card_le_boundary_sq</code>, <code>vonNeumannEntropy_le_half_log_boundary_sq</code>, <code>isoperimetry_equality_two_by_two</code>.</p>\n",
+    "match_terms": [
+      "edge isoperimetric inequality",
+      "edge-isoperimetric inequality",
+      "edge isoperimetry",
+      "grid isoperimetry",
+      "boundary-squared entropy law",
+      "boundary-squared entropy bound"
+    ],
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Targets/GridIsoperimetry.lean",
+      "sources": [
+        "PhysProof/Targets/GridCircuitBoundary.lean",
+        "PhysProof/Physics/Quantum/GridEntropy.lean",
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    },
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Definition, visible qualifications, analogy and explicit matching phrases reviewed together; formal model results kept separate from empirical claims and still-open targets."
+    },
+    "source_references": [
+      "PhysProof/Targets/GridIsoperimetry.lean",
+      "PhysProof/Targets/GridCircuitBoundary.lean",
+      "PhysProof/Physics/Quantum/GridEntropy.lean",
+      "META/glossary-resume-2026-10-11/content/source-review.json"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "META/glossary-resume-2026-10-11/content/source-review.json",
+        "sha256_if_local": "e2c5c1f9d7cde0ae922d72991ad55f66c195a353a6b5ef39d4e7db94e518f114",
+        "revision_or_access_date": "Git revision 87d6d9e4a339b244b6c828cc16175f4758bd300b",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/GridEntropy.lean",
+        "sha256_if_local": "af093781be4a653f1eed8571d23fe80db29e1c1936ad47a88e4d4f0c790382d4",
+        "revision_or_access_date": "Git revision 87d6d9e4a339b244b6c828cc16175f4758bd300b",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      },
+      {
+        "path_or_url": "PhysProof/Targets/GridCircuitBoundary.lean",
+        "sha256_if_local": "c8222dc43bda7ba948273ef0d456ac56a55fabeed51ecbfc26117b93b60d12e6",
+        "revision_or_access_date": "Git revision 87d6d9e4a339b244b6c828cc16175f4758bd300b",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      },
+      {
+        "path_or_url": "PhysProof/Targets/GridIsoperimetry.lean",
+        "sha256_if_local": "c0d5042b1a0d155a3383380964e72bbec58bca9d7e00a70ee8560f8ea8e7a4b2",
+        "revision_or_access_date": "Git revision 87d6d9e4a339b244b6c828cc16175f4758bd300b",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Targets/GridIsoperimetry.lean",
+      "sources": [
+        "PhysProof/Targets/GridCircuitBoundary.lean",
+        "PhysProof/Physics/Quantum/GridEntropy.lean",
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    }
+  }
+}

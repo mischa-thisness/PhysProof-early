@@ -1,0 +1,47 @@
+{
+  "id": "modesty-audit",
+  "entry": {
+    "id": "modesty-audit",
+    "title": "modesty audit",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><line stroke=\"var(--heading)\" x1=\"40\" x2=\"40\" y1=\"14\" y2=\"24\"></line><line stroke=\"currentColor\" x1=\"18\" x2=\"62\" y1=\"24\" y2=\"24\"></line><line stroke=\"var(--fg-dim)\" x1=\"18\" x2=\"12\" y1=\"24\" y2=\"40\"></line><line stroke=\"var(--fg-dim)\" x1=\"18\" x2=\"24\" y1=\"24\" y2=\"40\"></line><path d=\"M12 40 a6 6 0 0 0 12 0\" stroke=\"var(--ok)\"></path><line stroke=\"var(--fg-dim)\" x1=\"62\" x2=\"56\" y1=\"24\" y2=\"46\"></line><line stroke=\"var(--fg-dim)\" x1=\"62\" x2=\"68\" y1=\"24\" y2=\"46\"></line><path d=\"M56 46 a6 6 0 0 0 12 0\" stroke=\"var(--warn)\"></path><circle cx=\"18\" cy=\"36\" fill=\"currentColor\" r=\"3\" stroke=\"none\"></circle><circle cx=\"62\" cy=\"40\" fill=\"var(--warn)\" r=\"2\" stroke=\"none\"></circle><line stroke=\"var(--rule)\" x1=\"36\" x2=\"44\" y1=\"58\" y2=\"58\"></line></svg>\n<p class=\"entry-definition\">The modesty audit is a static check for selected stale under-claims: retired axioms narrated as live, completed proof work narrated as sorry-bodied, and obsolete axiom-discharge wording.</p>\n<p>It scans configured current prose/code-comment surfaces and excludes historical records. Nearby qualifications and reasoned allowlist entries affect findings; source patterns do not establish every statement’s proof status.</p>\n<p>It helps find an old label on a repaired component, while leaving the actual repair and its evidence to be checked.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/detect-modesty-drift.py",
+      "sources": [
+        "scripts/detect-modesty-drift.py"
+      ],
+      "scope": "Replaced claims of definitive underclaim detection with heuristic scope."
+    },
+    "match_terms": [
+      "modesty audit"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Replaced claims of definitive underclaim detection with heuristic scope."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/detect-modesty-drift.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "3bc2acb88a9d1880e1916cc16482dc752fe0eadc8abecdf963dd2b34e91994e3",
+        "lines_or_sections": "check_dead_axioms, check_sorry_advertising, check_stale_discharge; module contract",
+        "supports": "Three static heuristics target old axiom/sorry/discharge narration, with allowlist and historical-surface exclusions."
+      }
+    ],
+    "findings": [
+      "Removed historical count claims and the implication that every warning establishes successful strengthening."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Replaced claims of definitive underclaim detection with heuristic scope.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

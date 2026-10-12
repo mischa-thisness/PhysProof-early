@@ -1,0 +1,43 @@
+{
+  "id": "lean-partial",
+  "entry": {
+    "id": "lean-partial",
+    "title": "partial (partial definition)",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <code>partial</code> definition allows recursive computation without a termination proof in the ordinary total-definition framework. Its return type must be inhabited, and its executable implementation can diverge.</p>\n<p class=\"entry-scope\">In logic it is treated through an opaque constant rather than usable unfolding equations. One can reason abstractly about the constant, but the partial implementation alone does not supply its defining equation as a theorem or prove inherent undecidability. The separate <code>partial_fixpoint</code> mechanism can supply defining equations and must not be conflated with ordinary <code>partial</code>.</p>\n\n<p class=\"entry-references\"><a href=\"https://lean-lang.org/doc/reference/latest/Definitions/Recursive-Definitions/\" target=\"_blank\" rel=\"noopener\">Lean Language Reference</a></p>\n<p class=\"entry-references\"><a href=\"https://lean-lang.org/doc/reference/latest/Definitions/Recursive-Definitions/\" target=\"_blank\" rel=\"noopener\">Primary reference 1</a></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+      "source": "https://lean-lang.org/doc/reference/latest/Definitions/Recursive-Definitions/",
+      "sources": [],
+      "scope": "Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication."
+    },
+    "match_terms": [
+      "partial def",
+      "partial definition"
+    ],
+    "source_references": [
+      "https://lean-lang.org/doc/reference/latest/Definitions/Recursive-Definitions/"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://lean-lang.org/doc/reference/latest/Definitions/Recursive-Definitions/",
+        "revision_or_access_date": "2026-10-11",
+        "lines_or_sections": "Partial functions with nonempty codomains; Partial and Unsafe Definitions",
+        "supports": "Ordinary partial functions are opaque in logic with inhabited codomain; distinguish them from partial_fixpoint recursion with equations."
+      }
+    ],
+    "findings": "Ordinary partial functions are opaque in logic with inhabited codomain; distinguish them from partial_fixpoint recursion with equations.",
+    "disposition": "source-reviewed"
+  }
+}

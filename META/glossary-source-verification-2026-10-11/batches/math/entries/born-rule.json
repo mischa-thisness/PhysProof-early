@@ -1,0 +1,56 @@
+{
+  "id": "born-rule",
+  "entry": {
+    "id": "born-rule",
+    "title": "Born rule",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Born rule assigns measurement probabilities from the quantum state. For a normalized pure state and projector P the probability is $\\|P\\psi\\|^2$; for a density operator it is $\\operatorname{tr}(\\rho P)$. A general measurement uses positive effects summing to the identity.</p>\n<p class=\"entry-scope\">PhysProof’s raw bornProbability is an inner-product square; interpreting it as a probability requires normalized state and outcome data. The algorithmic-probability theorem assumes a computable measure already agreeing with the squared amplitudes. The envariance result assumes FineGrainingAxiom, whose field explicitly states that probabilities are proportional to squared Schmidt coefficients, then obtains the constant1 by normalization. These are conditional comparisons and normalization results, not assumption-free derivations of the Born rule.</p>\n<!--P:born-rule--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Project a unit state onto an outcome subspace and square the resulting length. A proof that normalized weights already proportional to squared amplitudes have constant1 confirms the normalization, not why the squared-amplitude law applies physically.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/Probability/BornRuleFromBits.lean</code>, <code>PhysProof/Foundations/QuantumDarwinism/Envariance.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
+      "sources": [
+        "PhysProof/Foundations/QuantumDarwinism/Envariance.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Born rule",
+      "Born probabilities"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
+      "PhysProof/Foundations/QuantumDarwinism/Envariance.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "94e57ec69b14bdb9206ec9cce60389f129a0d3dfc10392cfc76550734a360f6f",
+        "lines_or_sections": "183–223;297–309;312–366",
+        "supports": "Raw squared overlap and assumed-measure dominance theorem."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "45f6f11207efc427d16b30f3cec2f0984bcc9312a39b7e5040cd6a9378364614",
+        "lines_or_sections": "991–1038;1055–1120",
+        "supports": "Explicit probability-squared-coefficient proportionality premise and normalization proof."
+      }
+    ],
+    "findings": [
+      "Sharpened generic fine-graining caveat to the exact proportionality hypothesis that carries the conclusion’s form."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

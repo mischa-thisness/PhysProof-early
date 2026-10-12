@@ -1,0 +1,76 @@
+{
+  "id": "check-eval-print",
+  "entry": {
+    "id": "check-eval-print",
+    "title": "#check / #eval / #print axioms",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>#check</code> displays a term’s type, <code>#eval</code> executes compiled code, and <code>#print axioms</code> reports axioms reached through a declaration’s dependency closure.</p>\n<p class=\"entry-scope\">These commands answer different questions. A dependency report limited to the accepted axioms does not establish the adequacy of a specification, empirical accuracy, or that a different checkout was independently replayed.</p>\n\n<p>Source: <code>docs/REPRODUCIBILITY.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/BuiltinCommand.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/BuiltinCommand.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/BuiltinEvalCommand.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Print.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Util/CollectAxioms.lean"
+      ],
+      "scope": "The entry properly separates type inspection, execution and dependency reporting; no proof or empirical truth is inferred from evaluation."
+    },
+    "match_terms": [
+      "#print axioms",
+      "#check",
+      "#eval"
+    ],
+    "source_references": [
+      "docs/REPRODUCIBILITY.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The entry properly separates type inspection, execution and dependency reporting; no proof or empirical truth is inferred from evaluation."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/BuiltinCommand.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "cfe717d32383b87e0fa308aaa8ce1ffa4bcec1746ed0bf8f5d9bac01f879cdc8",
+        "lines_or_sections": "432–451",
+        "supports": "Type inspection via check."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/BuiltinEvalCommand.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "2f6bdac9d72d21a4354a9821b69e4cc7a0658abb7639ba56e4b3db78b8bae0d6",
+        "lines_or_sections": "228–269",
+        "supports": "Eval executes the elaborated expression."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Print.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "33863acf2e6785041ad10c6809e97cb5e67d0c2975b3ce9fc5600ded967960bb",
+        "lines_or_sections": "244–249",
+        "supports": "Print axioms reports collected dependencies."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Util/CollectAxioms.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "64f340d42f18c51ee83527f03fa69cc26415dd71dcf7fe71031b7760be90007d",
+        "lines_or_sections": "collectAxioms",
+        "supports": "Dependency collection is distinct from independent replay."
+      }
+    ],
+    "findings": [
+      "Confirmed: The entry properly separates type inspection, execution and dependency reporting; no proof or empirical truth is inferred from evaluation."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The entry properly separates type inspection, execution and dependency reporting; no proof or empirical truth is inferred from evaluation.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

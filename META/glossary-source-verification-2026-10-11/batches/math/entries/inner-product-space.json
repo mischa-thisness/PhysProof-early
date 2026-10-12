@@ -1,0 +1,58 @@
+{
+  "id": "inner-product-space",
+  "entry": {
+    "id": "inner-product-space",
+    "title": "inner product space",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">An <strong>inner-product space</strong> is a real or complex vector space with a positive-definite inner product. The induced norm is $\\|x\\|=\\sqrt{\\langle x,x\\rangle}$; in the complex case the diagonal is real and nonnegative. Mathlib uses the convention conjugate-linear in the first slot and linear in the second.</p>\n<p class=\"entry-scope\">Completeness is an additional requirement: a complete inner-product space is a Hilbert space. Mathlib also supports a more general seminormed setting; positive definiteness follows when the ambient norm separates points.</p>\n<!--P:inner-product-space--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The inner product measures length and orthogonality. For real vectors it also gives the usual angle; complex inner products additionally contain phase information.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Defs.lean\" target=\"_blank\" rel=\"noopener\">Defs.lean</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/UniformSpace/Cauchy.lean\" target=\"_blank\" rel=\"noopener\">Cauchy.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Defs.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/UniformSpace/Cauchy.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "inner product space",
+      "inner-product space",
+      "inner product spaces",
+      "inner-product spaces"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Defs.lean",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/UniformSpace/Cauchy.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Defs.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "a023749056eb8415f074b7b0a66bc21dc3f1491db27c78b64997be21d48c3013",
+        "lines_or_sections": "94–156",
+        "supports": "Inner-product conventions, compatibility with the norm, and the positive-definite Core; completeness is separate."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/UniformSpace/Cauchy.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "81fb6745c36e65e6433f75f7b15ca36e003ccfb57c63413778690b88ff012551",
+        "lines_or_sections": "25–38, 178–196, 366–371",
+        "supports": "Cauchy filters/sequences and CompleteSpace: every Cauchy filter converges."
+      }
+    ],
+    "findings": [
+      "Removed unsupported file-grep claims about axiom freedom. Clarified the seminormed Mathlib generality and separated completeness from inner-product structure."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

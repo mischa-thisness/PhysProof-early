@@ -1,0 +1,47 @@
+{
+  "id": "deficit-angle",
+  "entry": {
+    "id": "deficit-angle",
+    "title": "deficit angle",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">For an interior hinge in Euclidean piecewise-flat Regge geometry, the deficit angle is ε=2π−Σθ, where the sum is over incident dihedral angles. It measures curvature concentrated at that codimension-two hinge.</p>\n<p class=\"entry-scope\">PhysProof implements this subtraction and sums hingeArea×deficitAngle in reggeAction. Its Hinge stores an arbitrary angle list with no constraint deriving those angles from the mesh; the mesh also lacks simplex-incidence data. Zero-deficit and additivity identities are proved, while continuum-convergence claims remain opaque placeholders. Boundary and Lorentzian conventions require separate treatment.</p>\n<!--P:deficit-angle--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A missing wedge around the tip of a folded paper cone illustrates positive deficit. The picture does not supply the mesh compatibility conditions or Lorentzian curvature rules.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/Pregeometry/ReggeCalculus.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "deficit angle",
+      "deficit angles"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c99f471617c444d1d6004a231a52507018aa5fdd086d85ea7e7932ebd6748f38",
+        "lines_or_sections": "122–138; 189–198; 241–243; 282–307; 336–355; 386–458",
+        "supports": "Mesh and arbitrary angle-list carriers, deficit definition, volume recipes, algebraic identities and opaque convergence propositions."
+      }
+    ],
+    "findings": [
+      "Limited 2π formula to interior Euclidean hinges; removed false implication that angle lists are verified geometric dihedral angles.",
+      "Source review delegated to coordinator; local source hashes independently matched, proposed full entry inspected by batch owner. BD and CSG independently cross-checked against local declarations and original papers by both reviewers."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

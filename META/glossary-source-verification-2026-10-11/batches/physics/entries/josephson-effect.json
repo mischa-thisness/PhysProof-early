@@ -1,0 +1,55 @@
+{
+  "id": "josephson-effect",
+  "entry": {
+    "id": "josephson-effect",
+    "title": "Josephson effect",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Josephson effect is coherent current transfer across a weak link between superconductors. In the ideal conventional junction model, the phase difference obeys dφ/dt = 2eV/ℏ, relating a constant voltage to an oscillation frequency 2eV/h. PhysProof defines the linear phase φ(t)=φ₀+(2e/ℏ)Vt and proves its derivative and voltage rearrangement. This is a kinematic calculation under that supplied phase model; it does not derive the junction’s microscopic dynamics or experimentally establish its voltage–frequency accuracy.</p>\n<p><a href=\"https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=31547\" rel=\"noopener\" target=\"_blank\">Source: https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=31547</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/CondensedMatter/JosephsonRelation.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/CondensedMatter/JosephsonRelation.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=31547"
+    },
+    "match_terms": [
+      "Josephson effect",
+      "Josephson relation",
+      "AC Josephson",
+      "Josephson junction"
+    ],
+    "source_references": [
+      "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=31547",
+      "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=31547",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Josephson voltage standards, SectionII, equation1 and printed p1658",
+        "supports": "Current-phase relation and voltage-driven oscillation frequency in junction model."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "4c4412479ed0c603d94f6978d66baff3f56139dbf5acb40dbc4cd4585b977947",
+        "lines_or_sections": "100–145; 152–182",
+        "supports": "Single-valuedness algebra and derivative of an explicitly defined linear phase."
+      }
+    ],
+    "findings": [
+      "Made the kinematic constant-voltage assumption explicit. Source header says AC out of scope but current body does contain the derivative theorem; body was used."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "benincasa-dowker-action",
+  "entry": {
+    "id": "benincasa-dowker-action",
+    "title": "Benincasa–Dowker action",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Benincasa–Dowker action assigns dimension-dependent weights to counts of causal-set intervals of specified cardinalities, motivated by continuum scalar curvature.</p>\n<p class=\"entry-scope\">The present local function differs: orderIntervalCount counts k-element subsets inside each open interval, and benincasaDowkerAction sums them over x≤y. A two-element chain evaluates to 6 for this implemented polynomial, but that is not a verification of the standard BD action. The continuum-limit result is an opaque placeholder, with no limit equation in its type.</p>\n<!--P:benincasa-dowker-action--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Counting containers of a given size differs from counting every small selection inside each container. Those two inventories generally produce different weighted totals.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean</code>, <a href=\"https://arxiv.org/html/1001.2725\" target=\"_blank\" rel=\"noopener\">1001.2725</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "sources": [
+        "https://arxiv.org/html/1001.2725"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Benincasa-Dowker action"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "https://arxiv.org/html/1001.2725"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "173b55e0451762921a7193322c9e2f48e00331964fce8dee41152e5cbbcb4581",
+        "lines_or_sections": "124–138; 157–162; 251–278; 311–315; 351–367",
+        "supports": "Subset-count formula, inclusive endpoint sum, local two-chain evaluation and opaque continuum proposition."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/1001.2725",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Equations 13–14 and definition of N_i immediately following",
+        "supports": "Standard BD action counts whole inclusive intervals with i+1 elements, not subsets of every interval."
+      }
+    ],
+    "findings": [
+      "Identified substantive formula mismatch to the cited literature; retained genuine local calculation with explicit scope rather than calling it physical validation.",
+      "Source review delegated to coordinator; local source hashes independently matched, proposed full entry inspected by batch owner. BD and CSG independently cross-checked against local declarations and original papers by both reviewers."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

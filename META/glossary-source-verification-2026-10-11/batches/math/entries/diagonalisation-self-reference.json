@@ -1,0 +1,58 @@
+{
+  "id": "diagonalisation-self-reference",
+  "entry": {
+    "id": "diagonalisation-self-reference",
+    "title": "Gödel / Löb diagonalisation",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>diagonal argument</strong> constructs an object by examining each proposed object at its own index. For example, for $f:A\\to\\mathcal P(A)$, the set $D=\\{a:a\\notin f(a)\\}$ differs from $f(a)$ at $a$ for every $a$, so $f$ cannot be surjective.</p>\n<p class=\"entry-scope\">This logical use of diagonalisation differs from diagonalising a matrix. Self-reference and fixed-point constructions require an appropriate encoding and hypotheses; a common diagonal pattern does not make all incompleteness or computability theorems the same statement.</p>\n<!--P:diagonalisation-self-reference--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A proposed complete list of sets misses the set that reverses the membership decision at each set’s own index. Program fixed points instead use an encoding that allows behavior to refer to its own code.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Logic/Function/Basic.lean\" target=\"_blank\" rel=\"noopener\">Basic.lean</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Computability/PartrecCode.lean\" target=\"_blank\" rel=\"noopener\">PartrecCode.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Logic/Function/Basic.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Computability/PartrecCode.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Gödel diagonalisation",
+      "Gödel diagonalization",
+      "Löb theorem",
+      "Löb’s theorem"
+    ],
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Logic/Function/Basic.lean",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Computability/PartrecCode.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Logic/Function/Basic.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "5dffbb69147f9bf2cfc8de6083b7eab88d0b297762052e5e81d19a77f346dc97",
+        "lines_or_sections": "247–266",
+        "supports": "Lawvere instance and Cantor non-surjectivity proof."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Computability/PartrecCode.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "543fdfc34bbc62e0d2bdff524be58e58abdd4ebded0ca25fac7edf791aadb2df",
+        "lines_or_sections": "1001–1027",
+        "supports": "Computable program transformation fixed points and partial-recursive second recursion theorem."
+      }
+    ],
+    "findings": [
+      "Kept exact diagonal construction; separated matrix terminology and theorem-specific hypotheses."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

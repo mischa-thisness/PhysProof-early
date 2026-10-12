@@ -1,0 +1,40 @@
+{
+  "reviewer": "Independent physics/information reviewer, read-only after frozen submission",
+  "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+  "scope": "High-risk mathematics and pregeometry source comparison; no Lean changes or new kernel replay.",
+  "supplement_crosscheck": {
+    "input_sha256": "cc808329bf2f69aec1cc427d8b7760f77fb7afcb88e830eebbefa89889dbf47b",
+    "terms": [
+      "benincasa-dowker-action",
+      "classical-sequential-growth",
+      "faithful-embedding",
+      "lqg-area-gap",
+      "intertwiner"
+    ],
+    "result": "Principal findings supported; refined image-volume rather than full Alexandrov interval, state-space/surface prerequisites and primary-source locators. Math owner incorporated these into final receipts."
+  },
+  "additional_math_rows": {
+    "count": 18,
+    "sha256": "e43357ea92065ea4dff09b558db08a234aaf4bcde83af6b42da772c32543d800",
+    "handling": "Delivered to the math owner for independent review and durable per-entry incorporation."
+  },
+  "high_risk_findings": [
+    {
+      "concept": "Cluster expansion / KP bound",
+      "finding": "Local convergence theorem bounds finite absolute activities without a log-partition expansion. Irreflexive incompatibility omits the self term present in standard hard-core KP; singleton/no edges permits arbitrary activity. Decay distance is constant one.",
+      "primary": "https://arxiv.org/html/math-ph/0605041",
+      "primary_locator": "Section2 equations2.2–2.15"
+    },
+    {
+      "concept": "OS reflection positivity",
+      "finding": "OSTheory tests S2 only; existing OSTheoryCollapse establishes every record trivial and hasMassGap Δ iff0<Δ. The measure predicate lacks integrability, so nonintegrable Bochner pairings totalize to0. Separate ReflectionPositive quotient completion genuinely exists and must remain distinguished.",
+      "primary": "https://arthurjaffe.net/Assets/pdf/SPDE-QFT-v3.pdf",
+      "primary_locator": "SectionI(i)–(iii), SectionII equationII.4"
+    },
+    {
+      "concept": "Polyakov / Wightman",
+      "finding": "Polyakov ordered product and identity theorem are real, but periodic temporal wrapping is not encoded. Wightman has a real spectral-support condition; this must not be conflated with Haag–Kastler spectralCondition merely repeating invariance."
+    }
+  ],
+  "limits": "These are definition/implementation scope findings. Glossary correction does not repair Lean source or establish physical validity."
+}

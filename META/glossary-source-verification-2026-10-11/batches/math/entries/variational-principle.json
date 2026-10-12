@@ -1,0 +1,47 @@
+{
+  "id": "variational-principle",
+  "entry": {
+    "id": "variational-principle",
+    "title": "Variational / minimal-surface principle",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A variational principle determines candidate configurations by requiring the first variation of a functional to vanish. For an action $S[q]=\\int L(q,\\dot q)\\,dt$, suitable smoothness and fixed-endpoint variations give the Euler–Lagrange equations.</p>\n<p class=\"entry-scope\">Stationarity does not imply a minimum: maxima and saddles can also satisfy the equations. PhysProof proves a scalar autonomous C² version relating the differential equation to stationarity on every interval; it is not automatically a theorem for arbitrary fields, geodesic spaces or quantum path integrals.</p>\n<!--P:variational-principle--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A small allowed deformation causes no first-order change at a stationary configuration. Soap films can illustrate some minimization problems, but do not justify identifying every stationary action with a global minimum.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/Classical/Lagrangian.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Classical/Lagrangian.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "variational principle",
+      "minimal-surface principle",
+      "stationary action"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Physics/Classical/Lagrangian.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Classical/Lagrangian.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "dea1b7365f1f4accedb2938836e3dcb736fbef1805c86d3846f015d14db52f97",
+        "lines_or_sections": "174–245;748–785",
+        "supports": "Action, fixed-endpoint variation and exact C² Euler–Lagrange equivalence."
+      }
+    ],
+    "findings": [
+      "Replaced extremum/instant least-area language by stationarity and removed unrelated blanket applications."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

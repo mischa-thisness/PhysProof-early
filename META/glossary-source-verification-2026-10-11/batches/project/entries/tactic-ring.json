@@ -1,0 +1,60 @@
+{
+  "id": "tactic-ring",
+  "entry": {
+    "id": "tactic-ring",
+    "title": "ring / ring_nf / field_simp",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>ring</code> and <code>ring_nf</code> normalize suitable polynomial expressions using algebraic identities. <code>field_simp</code> clears denominators under appropriate conditions.</p>\n<p class=\"entry-scope\">Denominator nonzero obligations can remain, and the resulting goal need not be a polynomial identity solved by ring. These tactics prove specific algebraic statements, not arbitrary inequalities.</p>\n\n<p>Source: <code>AGENTS.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/Ring/Basic.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/Ring/Basic.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/FieldSimp.lean"
+      ],
+      "scope": "Polynomial normalization is correctly bounded and nonzero denominator conditions are retained."
+    },
+    "match_terms": [
+      "ring tactic",
+      "ring_nf",
+      "field_simp"
+    ],
+    "source_references": [
+      "AGENTS.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Polynomial normalization is correctly bounded and nonzero denominator conditions are retained."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/Ring/Basic.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "0ff9b0206988be30405a54a32a071241dfa2d7d485606a074fc25b8e7bd05c27",
+        "lines_or_sections": "12–60",
+        "supports": "Supported commutative polynomial normal forms."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/FieldSimp.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "dd6a1ba463aa3ec8a206483386295d17074c5ccd628808be173219ae97d16354",
+        "lines_or_sections": "16–62",
+        "supports": "Denominator-clearing machinery."
+      }
+    ],
+    "findings": [
+      "Confirmed: Polynomial normalization is correctly bounded and nonzero denominator conditions are retained."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Polynomial normalization is correctly bounded and nonzero denominator conditions are retained.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "equiv-iso",
+  "entry": {
+    "id": "equiv-iso",
+    "title": "Equiv ($\\simeq$) / $\\simeq_l$ / $\\simeq_i$",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">An Equiv is a bijection packaged with its inverse and inverse laws. Structured equivalences additionally preserve operations or geometry, such as linear equivalences and isometry equivalences.</p>\n<p class=\"entry-scope\">A bare bijection transports set-level data, not arbitrary algebraic or metric properties without the corresponding structure. Lean’s ≃ᵢ denotes an isometry equivalence; a linear isometry equivalence carries additional linear data.</p>\n\n<p>Source: <code>AGENTS.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Logic/Equiv/Defs.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Logic/Equiv/Defs.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/MetricSpace/Isometry.lean"
+      ],
+      "scope": "Confirmed the distinction between a bijection and structured equivalences, including notation."
+    },
+    "match_terms": [
+      "Equiv",
+      "LinearEquiv",
+      "LinearIsometryEquiv",
+      "IsometryEquiv"
+    ],
+    "source_references": [
+      "AGENTS.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Confirmed the distinction between a bijection and structured equivalences, including notation."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Logic/Equiv/Defs.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "d0e3a0fc22ad083c2bc2d70febbf503fbe6b670f516afc5933b9a7cf1bbd03bf",
+        "lines_or_sections": "68–82",
+        "supports": "Map and two-sided inverse."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/MetricSpace/Isometry.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "fdda41e145bfae5178689f953921787fccf32c0508d0f0fee80817d539489236",
+        "lines_or_sections": "354–361",
+        "supports": "IsometryEquiv adds distance preservation and uses ≃ᵢ."
+      }
+    ],
+    "findings": [
+      "Confirmed: Confirmed the distinction between a bijection and structured equivalences, including notation."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Confirmed the distinction between a bijection and structured equivalences, including notation.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

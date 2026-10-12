@@ -1,0 +1,56 @@
+{
+  "id": "proof-lineage",
+  "entry": {
+    "id": "proof-lineage",
+    "title": "proof lineage (the ancestry cone)",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"40\" cy=\"14\" fill=\"var(--warn)\" r=\"5\" stroke=\"none\"></circle><path d=\"M40 19 L28 32 M40 19 L52 32 M28 32 L20 46 M28 32 L36 46 M52 32 L44 46 M52 32 L60 46 M20 46 L16 60 M36 46 L34 60 M44 46 L46 60 M60 46 L64 60\" stroke=\"var(--accent2)\" stroke-width=\"1.6\"></path><circle cx=\"28\" cy=\"32\" fill=\"currentColor\" r=\"3\" stroke=\"none\"></circle><circle cx=\"52\" cy=\"32\" fill=\"currentColor\" r=\"3\" stroke=\"none\"></circle><circle cx=\"20\" cy=\"46\" fill=\"currentColor\" r=\"2.5\" stroke=\"none\"></circle><circle cx=\"36\" cy=\"46\" fill=\"currentColor\" r=\"2.5\" stroke=\"none\"></circle><circle cx=\"44\" cy=\"46\" fill=\"currentColor\" r=\"2.5\" stroke=\"none\"></circle><circle cx=\"60\" cy=\"46\" fill=\"currentColor\" r=\"2.5\" stroke=\"none\"></circle><path d=\"M10 64 h60\" stroke=\"var(--fg-dim)\" stroke-width=\"1.6\"></path></svg>\n<p class=\"entry-definition\">A declaration’s Atlas proof lineage is the set reached by following its recorded dependency-reference edges. The reverse traversal shows recorded descendants that depend on it through one or more such edges.</p>\n<p>The Atlas computes these sets by graph traversal and highlights them. They describe the published reference graph, not all kernel dependencies; facts supplied silently by automation can be absent.</p>\n<p>Intuition: this is a visible family tree of references. A descendant is a candidate to inspect after a change, not proof that every possible change must alter that descendant.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "dashboard/src/atlas/graph/traverse.js",
+      "sources": [
+        "dashboard/src/atlas/graph/traverse.js",
+        "dashboard/src/atlas/main.js"
+      ],
+      "scope": "Removed prediction that every descendant is necessarily affected by every change; a path indicates recorded reference ancestry."
+    },
+    "match_terms": [
+      "proof lineage",
+      "ancestry cone"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Removed prediction that every descendant is necessarily affected by every change; a path indicates recorded reference ancestry."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "dashboard/src/atlas/graph/traverse.js",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "4163e374b9411faa52d7c54b35d43d0fae2697c86dbd6e578f24daf1ac9246f6",
+        "lines_or_sections": "14–53",
+        "supports": "Forward/reverse breadth-first graph traversal."
+      },
+      {
+        "path_or_url": "dashboard/src/atlas/main.js",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "11893b011f3bbfd8c4b24630146baeb476f55efefc731fb6de4cfd4a7cf917a6",
+        "lines_or_sections": "621–653",
+        "supports": "Selection mask and ancestor/descendant selection."
+      }
+    ],
+    "findings": [
+      "Confirmed: Removed prediction that every descendant is necessarily affected by every change; a path indicates recorded reference ancestry."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Removed prediction that every descendant is necessarily affected by every change; a path indicates recorded reference ancestry.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

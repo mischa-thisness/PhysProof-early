@@ -1,0 +1,57 @@
+{
+  "id": "tactic-norm-num",
+  "entry": {
+    "id": "tactic-norm-num",
+    "title": "norm_num / norm_cast / push_cast",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect height=\"56\" rx=\"4\" stroke=\"var(--fg-dim)\" width=\"48\" x=\"16\" y=\"12\"></rect><rect height=\"12\" rx=\"2\" stroke=\"var(--rule)\" width=\"36\" x=\"22\" y=\"18\"></rect><path d=\"M28 24 L33 24\" stroke=\"var(--ok)\"></path><circle cx=\"28\" cy=\"40\" fill=\"currentColor\" r=\"3\" stroke=\"none\"></circle><circle cx=\"40\" cy=\"40\" fill=\"currentColor\" r=\"3\" stroke=\"none\"></circle><circle cx=\"52\" cy=\"40\" fill=\"currentColor\" r=\"3\" stroke=\"none\"></circle><circle cx=\"28\" cy=\"52\" fill=\"currentColor\" r=\"3\" stroke=\"none\"></circle><circle cx=\"40\" cy=\"52\" fill=\"currentColor\" r=\"3\" stroke=\"none\"></circle><circle cx=\"52\" cy=\"52\" fill=\"var(--ok)\" r=\"3\" stroke=\"none\"></circle><path d=\"M30 62 Q40 56 50 62\" stroke=\"var(--accent2)\"></path></svg>\n<p class=\"entry-definition\"><code>norm_num</code> simplifies supported concrete numerical expressions using extensions that produce proofs. <code>norm_cast</code> and <code>push_cast</code> use registered cast lemmas to reorganize coercions between number types.</p>\n<p>For example, a concrete comparison such as <code>(3 : ℕ)^5 &lt; 250</code> can be reduced to checked arithmetic. Cast rewriting requires appropriate lemmas for the source and target types; it does not make every cross-type statement interchangeable.</p>\n<p>Intuition: the calculator supplies a mathematical receipt for its answer. The resulting proof still has the logical dependencies of the lemmas it uses; a numeric-looking goal is not automatically decidable by this tactic.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/NormNum/Core.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/NormNum/Core.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/NormCast.lean"
+      ],
+      "scope": "Replaced universal canonical-position and arithmetic-decision wording with supported numeric evaluation and theorem-driven cast rewrites."
+    },
+    "match_terms": [
+      "norm_num",
+      "norm_cast",
+      "push_cast"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Replaced universal canonical-position and arithmetic-decision wording with supported numeric evaluation and theorem-driven cast rewrites."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/NormNum/Core.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "3670a2e8cd3d1968bc8d62f39c6cfe288da88710a16c665d320c4a20580b29fa",
+        "lines_or_sections": "14–59",
+        "supports": "Extensible proof-producing numeric normalization."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/NormCast.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "c5aa7426a2de06f7600186633a4deafbe127c1e40a8544ed2561964069021655",
+        "lines_or_sections": "26–47",
+        "supports": "Cast normalization composes proved simplification results."
+      }
+    ],
+    "findings": [
+      "Confirmed: Replaced universal canonical-position and arithmetic-decision wording with supported numeric evaluation and theorem-driven cast rewrites."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Replaced universal canonical-position and arithmetic-decision wording with supported numeric evaluation and theorem-driven cast rewrites.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

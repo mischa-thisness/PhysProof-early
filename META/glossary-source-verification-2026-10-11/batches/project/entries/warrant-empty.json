@@ -1,0 +1,59 @@
+{
+  "id": "warrant-empty",
+  "entry": {
+    "id": "warrant-empty",
+    "title": "Warrant-empty proof",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A warrant-empty finding records that a purported result depends on a refuted or inconsistent warrant, so its accepted proof term does not supply the intended evidential support.</p>\n<p class=\"entry-scope\">This is an honesty classification, distinct from an open proof or a merely assumed but unrefuted axiom. The named dependency and contradiction evidence determine the finding.</p>\n\n<p>Source: <code>scripts/classify-proof-kind.py</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/_warrant_lib.py",
+      "sources": [
+        "scripts/_warrant_lib.py",
+        "scripts/classify-proof-kind.py"
+      ],
+      "scope": "The definition accurately separates refuted warrant from unproved but unrefuted premises. Evidence depends on the registry and census."
+    },
+    "match_terms": [
+      "warrant-empty",
+      "warrant empty"
+    ],
+    "source_references": [
+      "scripts/classify-proof-kind.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The definition accurately separates refuted warrant from unproved but unrefuted premises. Evidence depends on the registry and census."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/_warrant_lib.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "8fddf5149a58da34ab179adc3582d4273f1336267e0d36547c4cee6e15bfba40",
+        "lines_or_sections": "artifact_rule; carrier_map; actionable_short_names",
+        "supports": "Joins registered refuted axioms with census carriers, excluding declared refutation artifacts."
+      },
+      {
+        "path_or_url": "scripts/classify-proof-kind.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "23976f7cc43e7e83c1fb30343e290428e515c7f51137ee44673b13673174a87d",
+        "lines_or_sections": "_warrant_empty_names; lines 171–188",
+        "supports": "Consumes the shared registry/census join."
+      }
+    ],
+    "findings": [
+      "Confirmed: The definition accurately separates refuted warrant from unproved but unrefuted premises. Evidence depends on the registry and census."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The definition accurately separates refuted warrant from unproved but unrefuted premises. Evidence depends on the registry and census.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}
