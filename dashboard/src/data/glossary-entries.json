@@ -1285,21 +1285,21 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">The Living Proof is PhysProof’s strategic framing for developing Yang–Mills, Grand Unified Proof, the computation bootstrap, Riemann and AWARENESS together.</p>\n<p class=\"entry-scope\">It names a research strategy and a practice of inspecting the project’s own evidence. It is not a theorem that physical reality is computation or that every strategic pillar is proved.</p>\n\n<p>Source: <code>docs/STRATEGY.md</code></p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "6612b05aa026c3c750817b69ec72bf8bc2691ae0",
       "source": "docs/STRATEGY.md",
       "sources": [],
-      "scope": "Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.",
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "scope": "Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.",
       "schema_version": 2,
       "content_sha256": "a555a4e7806b634789acf3c0ca49130df0bb0d9926cb775d3911f1c7556f91e1",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/coordinator/entries/living-proof.json",
-        "sha256": "01eebad5cfbaee7d4362333795ed706fe580603abf6db9266a23d78392c70c3f"
+        "path": "META/wilson-glossary-maintenance-2026-10-12/entries/living-proof.json",
+        "sha256": "e841af4cedda235b0da743e431f2c50a56eac24be5bcb0bc91c3fcc387b24156"
       },
       "source_snapshots": [
         {
           "path": "docs/STRATEGY.md",
-          "sha256": "4d0b9fb698bcb3775022eaa0ea53404ed874acafe7f347256eeb5419411dcca2"
+          "sha256": "32fe7cb31289f6e9bf91e9562bbbbc7d9f51690e75809d051138973f166dd620"
         }
       ]
     },
@@ -3104,23 +3104,23 @@
       "title": "Mathematical foundations"
     },
     "aliases": [],
-    "html": "<p class=\"entry-definition\">A <strong>unitary operator</strong> on a complex Hilbert space is a surjective complex-linear map preserving inner products. Equivalently, its adjoint is its inverse: $U^*U=UU^*=I$. It preserves norms and inner-product transition amplitudes.</p>\n<p class=\"entry-scope\">Complex linearity is essential: a conjugate-linear norm-preserving map is antiunitary, not unitary. Stone’s theorem concerns strongly continuous one-parameter groups, including their composition law; it does not apply to an arbitrary time-indexed family or assert differentiability on every vector.</p>\n<!--P:unitary-operator--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A unitary transformation preserves Hilbert-space geometry and has a unitary reverse. The rotation analogy describes preservation of geometry, not a requirement that every unitary transformation be an ordinary spatial rotation.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code>.</p>\n",
+    "html": "<p class=\"entry-definition\">A <strong>unitary operator</strong> on a complex Hilbert space is a surjective complex-linear map preserving inner products. Equivalently, its adjoint is its inverse: $U^*U=UU^*=I$. It preserves norms and inner-product transition amplitudes.</p>\n<p class=\"entry-scope\">Complex linearity is essential: a surjective conjugate-linear norm-preserving map is called antiunitary. Stone’s theorem concerns strongly continuous one-parameter groups, including their composition law; it does not apply to an arbitrary time-indexed family or assert differentiability on every vector.</p>\n<!--P:unitary-operator--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A unitary transformation preserves Hilbert-space geometry and has a unitary reverse. The rotation analogy describes preservation of geometry, not a requirement that every unitary transformation be an ordinary spatial rotation.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code>.</p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
       "sources": [],
-      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.",
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "scope": "Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.",
       "schema_version": 2,
-      "content_sha256": "5ee005adb183250df698ae4fa611bcd87647a6bf8c260d32e5a81b1e04165010",
+      "content_sha256": "915a178c49d01d1c8b1752ce583faef9df501a6a5ee2ce83e582c81bfd376c8a",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/unitary-operator.json",
-        "sha256": "310dc10b0ff287968f8746195970be3b9d7a6482f75bae72b063544501674680"
+        "path": "META/wilson-glossary-maintenance-2026-10-12/entries/unitary-operator.json",
+        "sha256": "15423d2eeae17d4f991abbdb84c75a42da408f0bfd7372c49c5d2c7969083245"
       },
       "source_snapshots": [
         {
           "path": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-          "sha256": "68298fff5d6ebf20db04bee008fe75fc447b6705919971b8bc1ead0ba15bcbf6"
+          "sha256": "7bd905c92b34ffae633aaa9776a12fc4e9a0acf32e5f6c814cd12db1121fcdb2"
         }
       ]
     },
@@ -3130,8 +3130,8 @@
       "unitarity"
     ],
     "editorial_review": {
-      "date": "2026-10-11",
-      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+      "date": "2026-10-12",
+      "scope": "Corrected antiunitary surjectivity prerequisite and checked the unilateral-shift counterexample; remaining definition, scope and analogy retained."
     },
     "source_references": [
       "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean"
@@ -3187,33 +3187,33 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">The <strong>spectral theorem</strong> for a self-adjoint operator $T$ on a complex Hilbert space represents it by a unique projection-valued measure on the Borel subsets of the real line: $T=\\int\\lambda\\,dE(\\lambda)$. For unbounded $T$, its domain is determined by finiteness of the spectral second moment.</p>\n<p class=\"entry-scope\">This does not imply a discrete spectrum, a lower energy bound or a positive mass gap. The project’s Borel theorem uses the sign-sensitive predicate RepresentsBW; a weaker scalar predicate alone does not determine the representing measure uniquely.</p>\n<!--P:spectral-theorem--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Finite-dimensional diagonalization separates a matrix into energy directions. The spectral theorem generalizes this to measurable spectral bands without requiring an eigenvector basis.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean</code>.</p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
       "sources": [
         "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
         "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
         "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean"
       ],
-      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.",
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "scope": "Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.",
       "schema_version": 2,
       "content_sha256": "7276bb0882d265c755efaf9c3e72c6372440004c8d249e9843ac41327d33102d",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/spectral-theorem.json",
-        "sha256": "989f3532385d12a1cadc463e9db15e8b170e9ec89040002527c66addb5890165"
+        "path": "META/wilson-glossary-maintenance-2026-10-12/entries/spectral-theorem.json",
+        "sha256": "4ec8349d55b6bbf357bf5030230f69c28f73bd06b9d450de3a8f3e7612f21834"
       },
       "source_snapshots": [
+        {
+          "path": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+          "sha256": "4cd4d47bf41e21d7061e9bc4d0220ab78f5b4458ec41962993d6e185958d30f7"
+        },
         {
           "path": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
           "sha256": "56442933dbd662e6db326f29342f8fa04064b331d8a1df1427c89d6b7dd77bd2"
         },
         {
           "path": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-          "sha256": "c531d1d4eb46f06c3a3b6674a1cd88743dda0d4345132064c5a4a4c76cabd275"
-        },
-        {
-          "path": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
-          "sha256": "4cd4d47bf41e21d7061e9bc4d0220ab78f5b4458ec41962993d6e185958d30f7"
+          "sha256": "0f73b78966ecfd217c9d78036186d3d2d8827a40f9fa197c6a89fade37f9bbd3"
         }
       ]
     },
@@ -3590,28 +3590,28 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">For a bounded operator $A$ on a real or complex Banach space, the <strong>operator exponential</strong> is the operator-norm convergent series $\\exp(A)=\\sum_{n=0}^{\\infty}A^n/n!$. For an unbounded self-adjoint $H$, spectral calculus defines $\\exp(itH)$ for real $t$.</p>\n<p class=\"entry-scope\">The unbounded construction is not a power series converging on every vector. Analytic vectors allow a local series construction with explicit iterated-domain and summability hypotheses. A strongly continuous unitary group need not be differentiable on every vector.</p>\n<!--P:operator-exponential--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">For a bounded generator, successive powers give increasingly small factorial-weighted corrections. Unbounded generators require a separate spectral or domain-controlled construction.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Normed/Algebra/Exponential.lean\" target=\"_blank\" rel=\"noopener\">Exponential.lean</a>, <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean</code>.</p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Normed/Algebra/Exponential.lean",
       "sources": [
         "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
         "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean"
       ],
-      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.",
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "scope": "Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.",
       "schema_version": 2,
       "content_sha256": "6dbd35752badba7b6d22d83b34fa6d5b3ca2be1111c2979377bda988e67872b7",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/operator-exponential.json",
-        "sha256": "bd5d5ed056a7f97d47350ac04e7bdd6f826c3cd137289b071d2f8f2c4e52a8c0"
+        "path": "META/wilson-glossary-maintenance-2026-10-12/entries/operator-exponential.json",
+        "sha256": "168934880ed14e485bb380d5e16b293e63322c9e4c3f0a11206c0ab8c092ad75"
       },
       "source_snapshots": [
         {
-          "path": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-          "sha256": "68298fff5d6ebf20db04bee008fe75fc447b6705919971b8bc1ead0ba15bcbf6"
-        },
-        {
           "path": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
           "sha256": "d53541f2e51df5b11914532012ccd37d9ea2184dcfc3e1b17f641541dbee6aed"
+        },
+        {
+          "path": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+          "sha256": "7bd905c92b34ffae633aaa9776a12fc4e9a0acf32e5f6c814cd12db1121fcdb2"
         }
       ]
     },
@@ -3794,30 +3794,42 @@
       "id": "sec-math",
       "title": "Mathematical foundations"
     },
-    "aliases": [],
+    "aliases": [
+      "covariance"
+    ],
     "html": "<p class=\"entry-definition\">For real random variables with finite second moments, <strong>covariance</strong> is $\\operatorname{Cov}(X,Y)=\\mathbb E[(X-\\mathbb EX)(Y-\\mathbb EY)]=\\mathbb E[XY]-\\mathbb EX\\,\\mathbb EY$. Pearson correlation divides this by the two standard deviations, when both are nonzero.</p>\n<p class=\"entry-scope\">A raw two-point function or connected two-point function is not automatically a normalized correlation coefficient. In a quantum setting the observable ordering and state must also be specified; the classical real-valued covariance formula alone does not settle those conventions.</p>\n<!--P:correlation--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Covariance measures how centered values vary together. Dividing by their separate scales makes the Pearson coefficient dimensionless, but the division is unavailable for a constant variable.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Probability/Moments/Covariance.lean\" target=\"_blank\" rel=\"noopener\">Covariance.lean</a>.</p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
-      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Probability/Moments/Covariance.lean",
-      "sources": [],
-      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.",
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "source": "PhysProof/Physics/QFT/Constructive/WilsonCovarianceComparison.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Probability/Moments/Covariance.lean"
+      ],
+      "scope": "Existing covariance definition and finite-second-moment prerequisite retained; new covariance matching checked against the actual bounded-real Wilson comparison. The pinned Mathlib definition evidence retains its previous revision provenance; no literature refresh or new Lean build.",
       "schema_version": 2,
-      "content_sha256": "cb07a3203625fd1984bb749a9ec2c5de36a67b9ffffa7d412070f028658c9c2e",
+      "content_sha256": "6ec05d37743ce35d7170c72e0569fe9a1237303d16942e37e3636a681c5cdf49",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/correlation.json",
-        "sha256": "1b98414ec06c419b3282935cb70b4f685be49aa9a4e412aa584d752bb9e1088c"
+        "path": "META/wilson-glossary-maintenance-2026-10-12/entries/correlation.json",
+        "sha256": "5db5ea13947c2c8e8abcae2704f6f360c8bd9faf9c7be0f94a8201ea1b166ee3"
       },
-      "source_snapshots": []
+      "source_snapshots": [
+        {
+          "path": "PhysProof/Physics/QFT/Constructive/WilsonCovarianceComparison.lean",
+          "sha256": "30d716ac7ec28438ca0e7e413414f39dc7133ccec26ac0705e4cafebd85149bf"
+        }
+      ]
     },
     "match_terms": [
       "two-point function",
       "two-point functions",
       "connected correlation",
-      "Pearson correlation"
+      "Pearson correlation",
+      "covariance",
+      "covariances"
     ],
     "source_references": [
-      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Probability/Moments/Covariance.lean"
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Probability/Moments/Covariance.lean",
+      "PhysProof/Physics/QFT/Constructive/WilsonCovarianceComparison.lean"
     ],
     "editorial_review": {
       "date": "2026-10-11",
@@ -3834,23 +3846,23 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">The <strong>Borel σ-algebra</strong> of a topological space is the smallest σ-algebra containing its open sets. It is closed under complements and countable unions and specifies the measurable sets of a Borel measure.</p>\n<p class=\"entry-scope\">A Borel measure need not be defined only on Borel sets: it can be extended or completed. Continuous functional calculus uses continuous functions, while Borel functional calculus uses measurable functions; unbounded functions additionally require an operator domain.</p>\n<!--P:borel-sigma-algebra--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Start with open regions and close the collection under countable set operations. This supplies a collection of measurable regions, not a claim that every subset is measurable.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean\" target=\"_blank\" rel=\"noopener\">Basic.lean</a>, <code>PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean</code>.</p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean",
       "sources": [
         "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean"
       ],
-      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.",
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "scope": "Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.",
       "schema_version": 2,
       "content_sha256": "12611574e30fb419bde2bcbafad0bf7e7704507396ae6977a538e7eb99c4e054",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/borel-sigma-algebra.json",
-        "sha256": "0e998607a0e6bf8134906dd7f4d52f8ef94b7797cd4e3b3b5dc2d13cb00614dc"
+        "path": "META/wilson-glossary-maintenance-2026-10-12/entries/borel-sigma-algebra.json",
+        "sha256": "0b172071fde197078662f1ea77568b8d3c932c911c56f1fdbd776fc668b025bc"
       },
       "source_snapshots": [
         {
           "path": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-          "sha256": "c531d1d4eb46f06c3a3b6674a1cd88743dda0d4345132064c5a4a4c76cabd275"
+          "sha256": "0f73b78966ecfd217c9d78036186d3d2d8827a40f9fa197c6a89fade37f9bbd3"
         }
       ]
     },
@@ -3918,23 +3930,23 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">The <strong>characteristic function</strong> of a probability measure on a real inner-product space is $\\varphi(\\xi)=\\int e^{i\\langle x,\\xi\\rangle}\\,d\\mu(x)$. For a Gaussian with mean $m$ and covariance $C$, it has the form $\\exp(i\\langle\\xi,m\\rangle-\\langle\\xi,C\\xi\\rangle/2)$.</p>\n<p class=\"entry-scope\">PhysProof’s GaussianCharFunctionHolds records this identity. Its inspected unconditional existence theorem is finite-dimensional and assumes a symmetric positive-semidefinite covariance. This does not establish an arbitrary infinite-dimensional free-field measure or an interacting path integral.</p>\n<!--P:characteristic-function--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Instead of a histogram, average a rotating unit complex number at each frequency. A Gaussian makes this average an exponential with mean-dependent phase and covariance-dependent decay.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.lean\" target=\"_blank\" rel=\"noopener\">Basic.lean</a>, <code>PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean</code>.</p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.lean",
       "sources": [
         "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean"
       ],
-      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.",
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "scope": "Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.",
       "schema_version": 2,
       "content_sha256": "bef1bf2e6d1351757a7e651d85fda189c975767d8834553e7ffd889d3eacbf7b",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/characteristic-function.json",
-        "sha256": "46b149c3852e336496b07f80cfb63520951bd695cbb7eee4a4cc3eb9bedb0602"
+        "path": "META/wilson-glossary-maintenance-2026-10-12/entries/characteristic-function.json",
+        "sha256": "1d550ec661fb25f5a7ba5565d1045bd8bf9eea2653eb4af2db968cdbf1e06cea"
       },
       "source_snapshots": [
         {
           "path": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-          "sha256": "5dd0b51909c442996fd5b8b51651114a08035fb79ea85944d543b7a744fc34a7"
+          "sha256": "4ee1b6c2d6ba21f222de71250209d8de7fff16aff477caab14c74d8a105235b7"
         }
       ]
     },
@@ -5067,23 +5079,23 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">The <strong>critical line</strong> for the Riemann zeta function is $\\operatorname{Re}(s)=1/2$. The Riemann hypothesis asserts that all nontrivial zeros lie on this line.</p>\n<p class=\"entry-scope\">Assigning real eigenvalues equal to the imaginary parts of zeros does not prove their real parts equal 1/2. PhysProof explicitly proves its stronger Berry–Keating existence property equivalent to the Riemann hypothesis and retains riemann_hypothesis_axiom as an assumption.</p>\n<!--P:critical-line--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The conjecture puts every nontrivial zero on one vertical line. Knowing a point’s height is a real number does not locate its horizontal coordinate.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/NumberTheory/LSeries/RiemannZeta.lean\" target=\"_blank\" rel=\"noopener\">RiemannZeta.lean</a>, <code>PhysProof/Targets/RiemannHypothesis.lean</code>.</p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/NumberTheory/LSeries/RiemannZeta.lean",
       "sources": [
         "PhysProof/Targets/RiemannHypothesis.lean"
       ],
-      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.",
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "scope": "Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.",
       "schema_version": 2,
       "content_sha256": "e47c55147c9ef0617942ddfef1c41951d2bc6eef87a7e08fff9dbd85e02a79de",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/critical-line.json",
-        "sha256": "608c219ec53c820ee4d5744c5cbf0a2f92c792962ca5a9f48b14a93daf612e8e"
+        "path": "META/wilson-glossary-maintenance-2026-10-12/entries/critical-line.json",
+        "sha256": "a7e7dcb8b2cf3b7b468c8e20d0f3697c786e8c7436b90dd6928013dd8ac080ac"
       },
       "source_snapshots": [
         {
           "path": "PhysProof/Targets/RiemannHypothesis.lean",
-          "sha256": "70b8004d512041e2aae61b7bd2fa352cd26bf078206dcd89afcee0e6a5be9a27"
+          "sha256": "cf94699a6fb5cefa6e67e31a2a6c6ab96498627c2f95ca8c91c8380b0c134b55"
         }
       ]
     },
@@ -5109,23 +5121,23 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">A <strong>nontrivial zeta zero</strong> is a zero of the Riemann zeta function other than its negative-even-integer trivial zeros. PhysProof packages such a zero inside the critical strip as a complex value with proofs that $0&lt;\\operatorname{Re}(s)&lt;1$ and $\\zeta(s)=0$.</p>\n<p class=\"entry-scope\">The record is a value together with required proofs; its declaration does not construct a zero. The project relates universal critical-line placement of these records to Mathlib’s RiemannHypothesis and separately assumes that hypothesis in a named axiom.</p>\n<!--P:nontrivial-zero--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A record describing a zero is like a form that requires both coordinates and evidence of being a zero. Defining the form is not the same as filling it with a certified value.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Targets/RiemannHypothesis.lean</code>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/NumberTheory/LSeries/RiemannZeta.lean\" target=\"_blank\" rel=\"noopener\">RiemannZeta.lean</a>.</p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "PhysProof/Targets/RiemannHypothesis.lean",
       "sources": [
         "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/NumberTheory/LSeries/RiemannZeta.lean"
       ],
-      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.",
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "scope": "Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.",
       "schema_version": 2,
       "content_sha256": "3c3127d334768acab52a779f4fdca61e3da4016565b720e12c35e8e4c898d3b7",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/nontrivial-zero.json",
-        "sha256": "68f0ae136783d92e7d330a88f9ffde35943fc6dea093a6da1b3f6369176377a4"
+        "path": "META/wilson-glossary-maintenance-2026-10-12/entries/nontrivial-zero.json",
+        "sha256": "0685aea18be5d8d74c2d346dae45982b341cdafa90e9659637096d3c8f256bc9"
       },
       "source_snapshots": [
         {
           "path": "PhysProof/Targets/RiemannHypothesis.lean",
-          "sha256": "70b8004d512041e2aae61b7bd2fa352cd26bf078206dcd89afcee0e6a5be9a27"
+          "sha256": "cf94699a6fb5cefa6e67e31a2a6c6ab96498627c2f95ca8c91c8380b0c134b55"
         }
       ]
     },
@@ -5189,21 +5201,21 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">The <strong>Hilbert–Pólya idea</strong> seeks a self-adjoint spectral construction whose connection to all nontrivial zeros of $\\zeta$ would force them to have the form $1/2+i\\lambda$, with $\\lambda$ real.</p>\n<p class=\"entry-scope\">Simply putting the imaginary parts of zeros on a diagonal operator proves no critical-line statement: those parts are real regardless of the zeros’ real parts. PhysProof constructs such a weaker diagonal witness; the separate stronger critical-line property is explicitly equivalent to the Riemann hypothesis and remains assumed.</p>\n<!--P:hilbert-polya--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">An operator whose eigenvalues list heights of points does not tell you whether the points share one horizontal coordinate. The missing link is precisely the spectral relation to the full zeros.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Targets/RiemannHypothesis.lean</code>.</p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "PhysProof/Targets/RiemannHypothesis.lean",
       "sources": [],
-      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.",
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "scope": "Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.",
       "schema_version": 2,
       "content_sha256": "37745b2a214e4af7bb631c31ed224651eea46b9ce941240235b9ba332923e497",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/hilbert-polya.json",
-        "sha256": "c7da3f1fd497ae21e10d9ce74ba075180c3c70c91d39095d9f73948fc5477e80"
+        "path": "META/wilson-glossary-maintenance-2026-10-12/entries/hilbert-polya.json",
+        "sha256": "ac35a4fd5950c5062010d3cafa63ab21d1462f81f25f4db377ac13ab610c6043"
       },
       "source_snapshots": [
         {
           "path": "PhysProof/Targets/RiemannHypothesis.lean",
-          "sha256": "70b8004d512041e2aae61b7bd2fa352cd26bf078206dcd89afcee0e6a5be9a27"
+          "sha256": "cf94699a6fb5cefa6e67e31a2a6c6ab96498627c2f95ca8c91c8380b0c134b55"
         }
       ]
     },
@@ -5373,32 +5385,32 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">A quantum <strong>Hamiltonian</strong> represents energy and generates time evolution. A self-adjoint Hamiltonian $H$ defines the unitary group $U(t)=e^{-itH/\\hbar}$ by spectral calculus, with the sign fixed by the Schrödinger convention.</p>\n<p class=\"entry-scope\">The spectrum may contain discrete and continuous parts. For an unbounded H, differentiating the evolution requires a state in its generator domain. Essential self-adjointness concerns uniqueness of a self-adjoint closure of an initial symmetric restriction; it is not an extra condition on an operator already self-adjoint.</p>\n<!--P:hamiltonian--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The Hamiltonian determines how each spectral energy component accumulates phase over time. It need not admit a basis of ordinary energy eigenvectors.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/Quantum/HilbertSpaceQM.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/Adjoint.lean</code>.</p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
       "sources": [
         "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
         "PhysProof/Analysis/UnboundedOperator/Adjoint.lean"
       ],
-      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.",
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "scope": "Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.",
       "schema_version": 2,
       "content_sha256": "16aec77598e6a995c47e26ad0de1e5c693f63d98cdb58a13675c2f90b41dbea6",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/hamiltonian.json",
-        "sha256": "e136a9bd3c2e5fa2f49292cf69a3b997c555dc0c837589e13b851764c7f0ad81"
+        "path": "META/wilson-glossary-maintenance-2026-10-12/entries/hamiltonian.json",
+        "sha256": "f60c0dfc348e14b25072e7c562b374b9f2416596f905b51e069575eb65329ece"
       },
       "source_snapshots": [
         {
-          "path": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-          "sha256": "d2dee72c735f28fa250188d7cafc27cad120c6d34c4451d5338afd55a40b2822"
+          "path": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+          "sha256": "509cc1f1c42ffaa55062d87a9e4a935ba4a788e849bff30f72999647b64213db"
         },
         {
           "path": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-          "sha256": "68298fff5d6ebf20db04bee008fe75fc447b6705919971b8bc1ead0ba15bcbf6"
+          "sha256": "7bd905c92b34ffae633aaa9776a12fc4e9a0acf32e5f6c814cd12db1121fcdb2"
         },
         {
-          "path": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
-          "sha256": "509cc1f1c42ffaa55062d87a9e4a935ba4a788e849bff30f72999647b64213db"
+          "path": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+          "sha256": "d2dee72c735f28fa250188d7cafc27cad120c6d34c4451d5338afd55a40b2822"
         }
       ]
     },
@@ -8284,19 +8296,20 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">Berry–Keating is a proposed spectral approach to the Riemann zeros, motivated by quantizing a classical xp Hamiltonian. A successful spectral identification must imply the full zero location on the critical line.</p>\n<p class=\"entry-scope\">Merely putting the already-real imaginary parts of zeros on a diagonal operator proves no Riemann hypothesis. PhysProof’s weak operator witness, conditional packaging and explicit Riemann-hypothesis assumption must be distinguished from the intended construction.</p>\n\n<p>Source: <code>PhysProof/Targets/RiemannHypothesis.lean</code></p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "PhysProof/Targets/RiemannHypothesis.lean",
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "scope": "Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.",
       "schema_version": 2,
       "content_sha256": "79e8854c4b21c013f2796202fee8a4aea1d0f42212e0c6b6da0b081b29f30b59",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/physics/entries/berry-keating.json",
-        "sha256": "fcd1d687411b57fb15d338f65c1c702b301d9508ec062f4113609e56ccb8ee40"
+        "path": "META/wilson-glossary-maintenance-2026-10-12/entries/berry-keating.json",
+        "sha256": "cd239114d83e00da6f261a6bc9ef865bad77e596e103dc05bccb72185f18db49"
       },
       "source_snapshots": [
         {
           "path": "PhysProof/Targets/RiemannHypothesis.lean",
-          "sha256": "70b8004d512041e2aae61b7bd2fa352cd26bf078206dcd89afcee0e6a5be9a27"
+          "sha256": "cf94699a6fb5cefa6e67e31a2a6c6ab96498627c2f95ca8c91c8380b0c134b55"
         }
       ]
     },
@@ -8635,23 +8648,24 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">The time-dependent Schrödinger equation is iℏ∂tψ=Hψ. For a time-independent self-adjoint Hamiltonian, spectral calculus gives the unitary evolution e^(−itH/ℏ).</p>\n<p class=\"entry-scope\">Strong continuity holds on the Hilbert space; differentiability in the displayed equation requires the generator domain. A module’s conditional hydrogen or norm-preservation lemma must be read with its actual premises.</p>\n\n<p>Source: <code>PhysProof/Physics/Quantum/SchrodingerEquation.lean</code></p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "scope": "Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.",
       "schema_version": 2,
       "content_sha256": "15256a54b1b516a5390b9d0ba744db4520b2312b24e3fa6465a96f23ed0f0332",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/physics/entries/schrodinger-equation.json",
-        "sha256": "45ed61913b277d4ab42c91a3fbdf4caafc8f1bb90593d0a93253a525b7463bd2"
+        "path": "META/wilson-glossary-maintenance-2026-10-12/entries/schrodinger-equation.json",
+        "sha256": "4a380514d2ccb32b21ebf0a42c8c8c975c1ea925b1b3a1b6113581755d734152"
       },
       "source_snapshots": [
         {
-          "path": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-          "sha256": "9ecb30f16567e72cead0a063e788da5e78c4033481cdc5aaf44b27d79b3a77bf"
+          "path": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+          "sha256": "7bd905c92b34ffae633aaa9776a12fc4e9a0acf32e5f6c814cd12db1121fcdb2"
         },
         {
-          "path": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-          "sha256": "68298fff5d6ebf20db04bee008fe75fc447b6705919971b8bc1ead0ba15bcbf6"
+          "path": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+          "sha256": "9ecb30f16567e72cead0a063e788da5e78c4033481cdc5aaf44b27d79b3a77bf"
         }
       ]
     },
@@ -8992,19 +9006,20 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">Stone’s theorem identifies strongly continuous one-parameter unitary groups U(t) with self-adjoint generators H, using a stated sign convention such as U(t)=e^(itH).</p>\n<p class=\"entry-scope\">Strong continuity is weaker than smoothness. The orbit is differentiable on the generator domain; the theorem alone does not imply a positive spectral gap.</p>\n\n<p>Source: <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code></p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "scope": "Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.",
       "schema_version": 2,
       "content_sha256": "c9f8ab331eab29ef8e9c7e287490ef0e4c901dc3becd854e75c551db0b0ae67b",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/physics/entries/one-parameter-unitary-group.json",
-        "sha256": "df97dcc1bb6928b82acf993d21d71a07a8cd703d0fd5bc403095d23793a6ab63"
+        "path": "META/wilson-glossary-maintenance-2026-10-12/entries/one-parameter-unitary-group.json",
+        "sha256": "4cf47044d32947e7c0407310816bb74f15160907748ae890835a5c5e810e42b6"
       },
       "source_snapshots": [
         {
           "path": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-          "sha256": "68298fff5d6ebf20db04bee008fe75fc447b6705919971b8bc1ead0ba15bcbf6"
+          "sha256": "7bd905c92b34ffae633aaa9776a12fc4e9a0acf32e5f6c814cd12db1121fcdb2"
         }
       ]
     },
@@ -9737,19 +9752,20 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">A Gaussian measure has Gaussian distributions under continuous linear observations. In finite dimensions it is characterized by a mean and positive-semidefinite covariance.</p>\n<p class=\"entry-scope\">For a Gaussian probability measure on an infinite-dimensional separable Hilbert space, covariance must satisfy appropriate trace-class conditions. Formal field covariances can instead require a distribution-space realization; an arbitrary positive operator is not enough.</p>\n\n<p>Source: <code>PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean</code></p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "scope": "Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.",
       "schema_version": 2,
       "content_sha256": "8e4a212ac6c14a3f87fcb658892fb70ae7da5062e7058943c22c91d9a7fbfa6c",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/physics/entries/gaussian-measure.json",
-        "sha256": "0e3ac391a6ca8fe497d2495adbe9df518e6b3b26cf6e6634d333debf019072a8"
+        "path": "META/wilson-glossary-maintenance-2026-10-12/entries/gaussian-measure.json",
+        "sha256": "0e5f2e80b3f320e852be2131c03f0237fb48f11d7204bb2e4985e6cebfff19ea"
       },
       "source_snapshots": [
         {
           "path": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-          "sha256": "5dd0b51909c442996fd5b8b51651114a08035fb79ea85944d543b7a744fc34a7"
+          "sha256": "4ee1b6c2d6ba21f222de71250209d8de7fff16aff477caab14c74d8a105235b7"
         }
       ]
     },
@@ -17158,21 +17174,21 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">Stone’s theorem identifies self-adjoint operators on a complex Hilbert space with strongly continuous one-parameter unitary groups. With the convention $U(t)=e^{itA}$, the generator is the limit $(U(t)x-x)/(it)$ on the dense domain where that limit exists.</p>\n<p class=\"entry-scope\">PhysProof defines this difference-quotient domain and states the full equivalence with generator equality in stones_theorem_unconditional. Strong continuity holds for every vector; differentiability requires the generator domain, and arbitrary vectors need not evolve smoothly. This source review checks the statement and its construction route, not a fresh independent replay of every dependency.</p>\n<!--P:stones-theorem--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The entire unitary flow determines its infinitesimal generator, including which vectors admit an instantaneous derivative. A continuous movie need not have a velocity at every state.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code>.</p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
       "sources": [],
-      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.",
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "scope": "Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.",
       "schema_version": 2,
       "content_sha256": "1355d0dd57d36f2cd2cdedf54a573cbeeae2fe8cf70bc9f0de2f46db325b09d0",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/stones-theorem.json",
-        "sha256": "dc740e27858ce3cfee08d0c6978f306c644d65c54c2349dfbbf1ef493997e580"
+        "path": "META/wilson-glossary-maintenance-2026-10-12/entries/stones-theorem.json",
+        "sha256": "aec6dc61f3e08d9925d13894c18e17a60ad7f56b4d382145d5c6562d86733749"
       },
       "source_snapshots": [
         {
           "path": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-          "sha256": "68298fff5d6ebf20db04bee008fe75fc447b6705919971b8bc1ead0ba15bcbf6"
+          "sha256": "7bd905c92b34ffae633aaa9776a12fc4e9a0acf32e5f6c814cd12db1121fcdb2"
         }
       ]
     },
@@ -19315,24 +19331,24 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">Montgomery’s pair-correlation conjecture predicts the statistics of differences between zeta-zero heights after rescaling to mean spacing one. Away from the diagonal, the predicted density is $1-(\\sin(\\pi u)/(\\pi u))^2$, the corresponding GUE bulk two-point density.</p>\n<p class=\"entry-scope\">Montgomery’s original restricted-support result assumed the Riemann hypothesis; later unconditional variants use carefully specified formulations. The full pair-correlation claim remains a conjecture in the cited research. PhysProof’s MontgomeryPairCorrelationHolds is an opaque proposition with a placeholder axiom: its type contains no zero-counting limit or kernel formula.</p>\n<!--P:pair-correlation--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Compare the distribution of distances between pairs of marks after normalizing their average spacing. A shared statistical pattern does not construct an operator whose spectrum is the zeta zeros, nor is it the same statistic as nearest-neighbour spacing.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Targets/RiemannHypothesis.lean</code>, <a href=\"https://arxiv.org/html/2306.04799\" target=\"_blank\" rel=\"noopener\">2306.04799</a>, <a href=\"https://arxiv.org/html/2503.15449v4\" target=\"_blank\" rel=\"noopener\">2503.15449v4</a>.</p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "PhysProof/Targets/RiemannHypothesis.lean",
       "sources": [
         "https://arxiv.org/html/2306.04799",
         "https://arxiv.org/html/2503.15449v4"
       ],
-      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.",
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "scope": "Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.",
       "schema_version": 2,
       "content_sha256": "64bf5422f39fbf945e5e6800c63d44138255fb61dbd934803a96676f8c089194",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/pair-correlation.json",
-        "sha256": "3d5b916037808a1cb17e962accc625e0e69187058ac9d8a69f1ba8baf7922679"
+        "path": "META/wilson-glossary-maintenance-2026-10-12/entries/pair-correlation.json",
+        "sha256": "31b6ac43860ec99a8f47ebbc456964eef007d5afebac96b44dfac08224348b22"
       },
       "source_snapshots": [
         {
           "path": "PhysProof/Targets/RiemannHypothesis.lean",
-          "sha256": "70b8004d512041e2aae61b7bd2fa352cd26bf078206dcd89afcee0e6a5be9a27"
+          "sha256": "cf94699a6fb5cefa6e67e31a2a6c6ab96498627c2f95ca8c91c8380b0c134b55"
         }
       ]
     },
@@ -26616,5 +26632,126 @@
       "docs/PLAIN-LANGUAGE-PROTOCOL.md",
       "scripts/plg_lib.py"
     ]
+  },
+  {
+    "id": "conditional-expectation",
+    "title": "Conditional expectation",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [
+      "conditional mean"
+    ],
+    "match_terms": [
+      "conditional expectation",
+      "conditional expectations",
+      "conditional mean",
+      "conditional means"
+    ],
+    "html": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"10\" y=\"15\" width=\"60\" height=\"50\" rx=\"5\"/><path d=\"M10 40H70M40 15V65\"/><circle cx=\"25\" cy=\"28\" r=\"4\"/><circle cx=\"55\" cy=\"53\" r=\"4\"/></svg>\n<p class=\"entry-definition\">On a probability space, the <strong>conditional expectation</strong> $\\mathbb E[F\\mid\\mathcal G]$ of an integrable real observable $F$ is an integrable, $\\mathcal G$-measurable observable with the same integral as $F$ on every event in the sub-σ-algebra $\\mathcal G$. It is unique up to equality almost everywhere, not necessarily at every input.</p>\n<p class=\"entry-scope\">For the finite-volume Wilson law and a block $B$, $\\mathcal G_B$ contains the information in the links <em>outside</em> $B$. The normalized <a href=\"#heat-bath\">heat-bath</a> average $K_BF$ is a version of this conditional expectation for bounded measurable real $F$, at every real coupling. In $L^2$ it is an <a href=\"#orthogonal-projection\">orthogonal projection</a>, with $\\operatorname{Var}(F)=\\operatorname{Var}(K_BF)+\\mathbb E[(F-K_BF)^2]$. Equality of the two variances holds exactly when $F=K_BF$ almost everywhere. A proper block can retain positive variance, so contraction need not be strict.</p>\n<p class=\"entry-scope\">If $B\\subseteq C$, then $\\mathcal G_C\\subseteq\\mathcal G_B$: averaging more links retains less outside information. The concrete averages satisfy $K_B(K_CF)=K_CF$ pointwise and $K_C(K_BF)=K_CF$ almost everywhere for bounded measurable real $F$. These nested-block identities do not assert arbitrary-block commutation, mixing or a spectral gap.</p>\n<!--P:conditional-expectation--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Keep the outside readings and average over the allowed inside readings with their conditional weights. Two versions can differ on a set of probability zero. The average is an observable; it is not a randomly drawn replacement configuration.</p></div></details><!--/P-->\n<p>Reviewed sources: <code>WilsonBlockConditionalExpectation.lean</code>, <code>WilsonBlockL2.lean</code>, <code>WilsonBlockTower.lean</code>.</p>\n",
+    "source_references": [
+      "PhysProof/Physics/QFT/Constructive/WilsonBlockConditionalExpectation.lean",
+      "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+      "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-12",
+      "scope": "Definition, mathematical prerequisites, explicit examples, original pictograph, analogy and exclusions reviewed together against the actual finite-volume source."
+    },
+    "review": {
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "source": "PhysProof/Physics/QFT/Constructive/WilsonBlockConditionalExpectation.lean",
+      "sources": [
+        "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+        "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean"
+      ],
+      "scope": "Local conceptual review of exact definitions, theorem hypotheses and countercontrols. Bounded real observables, all-real coupling, outside sigma algebra and a.e. qualifications retained. No new compiler run, empirical validation or publication claim.",
+      "schema_version": 2,
+      "content_sha256": "2cc51814d1e20a058997514e599a109344fa7df1fbbd86d7940165ef7ac24eed",
+      "receipt": {
+        "path": "META/wilson-glossary-maintenance-2026-10-12/entries/conditional-expectation.json",
+        "sha256": "3994bfa7b0e728d4c797a16f5bd961713eec33812893b01a83438499f6f65ac4"
+      },
+      "source_snapshots": [
+        {
+          "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockConditionalExpectation.lean",
+          "sha256": "5b5fcdbdf65f9ef5ac1918ed95278ed8c3f23582d214e273d6afbae5b7b7ff6e"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+          "sha256": "474aabcede5def2161c7eef79ab1fd2cecf160000367010ebb49956c0a031ab9"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean",
+          "sha256": "81d4095929f70bce4de404b7205d14761c8edc6d46a332c575fe765d5571a633"
+        }
+      ]
+    }
+  },
+  {
+    "id": "heat-bath",
+    "title": "Heat bath and block resampling",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [
+      "block heat bath"
+    ],
+    "match_terms": [
+      "heat bath",
+      "heat baths",
+      "heat-bath",
+      "heat-baths",
+      "block resampling"
+    ],
+    "html": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"9\" y=\"22\" width=\"23\" height=\"36\" rx=\"4\"/><rect x=\"48\" y=\"22\" width=\"23\" height=\"36\" rx=\"4\"/><path d=\"M33 31H46L41 26M47 49H34L39 54\"/><circle cx=\"20\" cy=\"40\" r=\"5\"/><circle cx=\"59\" cy=\"40\" r=\"5\"/></svg>\n<p class=\"entry-definition\">A <strong>heat-bath update</strong> resamples a chosen block from its conditional equilibrium distribution while holding the outside fixed. In the finite-volume Wilson construction, write $R_B(U,V)$ for inserting fresh links $V$ into block $B$ of $U$. The fresh product-Haar law is weighted by $e^{-\\beta S(R_B(U,V))}$ and divided by its positive finite integral $Z_B(U)$; pushing this law through $R_B$ gives the distribution of the updated configuration.</p>\n<p class=\"entry-scope\">The resulting <a href=\"#stochastic-kernel\">Markov kernel</a> is measurable, reversible and invariant for the actual normalized <a href=\"#gibbs-measure\">Wilson Gibbs measure</a> at every real coupling. Reversibility means the stationary input/output pair law is unchanged by exchanging the pair. Invariance means an equilibrium input gives an equilibrium output; it does not mean each configuration stays fixed or that the update can be deterministically undone. There are finitely many lattice links, but the $SU(N)$ configuration space is continuous.</p>\n<p class=\"entry-scope\">The averaged observable is $K_BF(U)=\\mathbb E[F(U')\\mid U]$, identified with <a href=\"#conditional-expectation\">conditional expectation</a> given the outside links for bounded measurable real $F$. Its variance can decrease. A randomly updated equilibrium sample $U'$ instead retains the original law and hence the original observable variance. An empty block gives the identity update; the whole block draws the actual Gibbs law; at zero coupling the update uses unweighted Haar links. At nonzero coupling plain Haar replacement is not generally the heat bath. Normalization, stationarity and same-block idempotence alone do not prove convergence, a mixing rate, a spectral gap or a continuum limit.</p>\n<!--P:heat-bath--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Hold a frame of outside links in place, draw new inside links with the boundary-dependent Gibbs weights, and insert them. Repeated draws can fluctuate even when their conditional mean is unchanged. The name does not by itself model a physical reservoir or specify a simulation algorithm with a proved mixing time.</p></div></details><!--/P-->\n<p>Reviewed sources: <code>WilsonBlockResampling.lean</code>, <code>WilsonBlockConditionalExpectation.lean</code>, <code>WilsonBlockL2.lean</code>, <code>WilsonBlockKernel.lean</code>.</p>\n",
+    "source_references": [
+      "PhysProof/Physics/QFT/Constructive/WilsonBlockResampling.lean",
+      "PhysProof/Physics/QFT/Constructive/WilsonBlockConditionalExpectation.lean",
+      "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+      "PhysProof/Physics/QFT/Constructive/WilsonBlockKernel.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-12",
+      "scope": "Definition, mathematical prerequisites, explicit examples, original pictograph, analogy and exclusions reviewed together against the actual finite-volume source."
+    },
+    "review": {
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "source": "PhysProof/Physics/QFT/Constructive/WilsonBlockResampling.lean",
+      "sources": [
+        "PhysProof/Physics/QFT/Constructive/WilsonBlockConditionalExpectation.lean",
+        "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+        "PhysProof/Physics/QFT/Constructive/WilsonBlockKernel.lean"
+      ],
+      "scope": "Local conceptual review of exact definitions, theorem hypotheses and countercontrols. Bounded real observables, all-real coupling, outside sigma algebra and a.e. qualifications retained. No new compiler run, empirical validation or publication claim.",
+      "schema_version": 2,
+      "content_sha256": "cda8737522f1a9376b17545f032120892e3ef5122fa436d915b832bb6af4f0b3",
+      "receipt": {
+        "path": "META/wilson-glossary-maintenance-2026-10-12/entries/heat-bath.json",
+        "sha256": "d5edd07b1d4e99afe0b3256e27daeff5f984a25d3fb505550a283b1e2e1447ce"
+      },
+      "source_snapshots": [
+        {
+          "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockResampling.lean",
+          "sha256": "cbf66b6697a07ede9bec2c0273b0f65e2423171bf8bb249b95feb27ae5458ba4"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockConditionalExpectation.lean",
+          "sha256": "5b5fcdbdf65f9ef5ac1918ed95278ed8c3f23582d214e273d6afbae5b7b7ff6e"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+          "sha256": "474aabcede5def2161c7eef79ab1fd2cecf160000367010ebb49956c0a031ab9"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockKernel.lean",
+          "sha256": "e28d36a56d6258fec8a3730e94832c04430b85ebbbb1e549f5272acf9f22dfb9"
+        }
+      ]
+    }
   }
 ]

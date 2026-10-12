@@ -1,0 +1,57 @@
+{
+  "id": "gaussian-measure",
+  "entry": {
+    "id": "gaussian-measure",
+    "title": "Gaussian measure / generating functional",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A Gaussian measure has Gaussian distributions under continuous linear observations. In finite dimensions it is characterized by a mean and positive-semidefinite covariance.</p>\n<p class=\"entry-scope\">For a Gaussian probability measure on an infinite-dimensional separable Hilbert space, covariance must satisfy appropriate trace-class conditions. Formal field covariances can instead require a distribution-space realization; an arbitrary positive operator is not enough.</p>\n\n<p>Source: <code>PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean</code></p>\n",
+    "review": {
+      "source": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "scope": "Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed."
+    },
+    "match_terms": [
+      "Gaussian measure",
+      "Gaussian measures"
+    ],
+    "source_references": [
+      "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "prior_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/physics/entries/gaussian-measure.json",
+    "sha256": "0e3ac391a6ca8fe497d2495adbe9df518e6b3b26cf6e6634d333debf019072a8"
+  },
+  "source_differences": [
+    {
+      "path": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+      "old_sha256": "5dd0b51909c442996fd5b8b51651114a08035fb79ea85944d543b7a744fc34a7",
+      "current_sha256": "4ee1b6c2d6ba21f222de71250209d8de7fff16aff477caab14c74d8a105235b7",
+      "changed": true,
+      "diff": "META/wilson-glossary-maintenance-2026-10-12/source-diffs/GaussianMeasure.lean.diff"
+    }
+  ],
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+        "revision_or_access_date": "Local source reviewed at Git revision 78bee2df6ca54f629b527875bab91db348977615",
+        "sha256_if_local": "4ee1b6c2d6ba21f222de71250209d8de7fff16aff477caab14c74d8a105235b7",
+        "lines_or_sections": "352–432; 543–584",
+        "supports": "Finite construction and abstract measure witness with Gaussian characteristic functional."
+      }
+    ],
+    "findings": "Retained Gaussian linear observations and finite-dimensional positive-semidefinite covariance, with trace-class restrictions in the separable Hilbert realization and separate distribution-space possibilities. A restored Cameron-Martin guard does not justify an arbitrary positive operator covariance or interacting field construction.",
+    "disposition": "source-reviewed-retained",
+    "external_provenance": "Unchanged primary-source citations retain their original review dates and revisions; not newly accessed."
+  }
+}

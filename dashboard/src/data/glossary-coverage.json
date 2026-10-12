@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "audited_on": "2026-10-11",
+  "audited_on": "2026-10-12",
   "scope": "Explicit minimum concept mappings for every current paper/essay, Lean source directory and official manual (root manuals and docs/*.md). The module list is a discovery baseline, not a per-theorem semantic review. New modules, manuals, papers and source domains fail the coverage gate until their terminology is reviewed and the inventory or concept map is updated.",
   "papers": {
     "Papers/aware-sun": {
@@ -1028,9 +1028,14 @@
         "su-n",
         "wilson-plaquette",
         "gibbs-measure",
-        "plaquette-adjacency-graph"
+        "plaquette-adjacency-graph",
+        "correlation",
+        "conditional-expectation",
+        "heat-bath",
+        "stochastic-kernel",
+        "orthogonal-projection"
       ],
-      "scope": "Lattice configurations, plaquette holonomies/actions, normalized Gibbs measures and plaquette adjacency, with analytic limit and correlation-decay obligations kept distinct from finite-volume combinatorics."
+      "scope": "Actual finite-volume lattice configurations, normalized Wilson and activation laws, graph-based covariance decay, gauge transport, Gibbs response, block heat-bath kernels and conditional-expectation/L2/tower identities. The mapped vocabulary is reviewed against 21 added modules in META/wilson-glossary-maintenance-2026-10-12/module-review.json; infinite-volume, continuum, mixing and mass-gap obligations remain distinct."
     },
     "PhysProof/Physics/QFT/FreeField": {
       "terms": [
@@ -2131,10 +2136,31 @@
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
     "PhysProof/Physics/QFT/Constructive/TransferMatrixKernelAudit.lean",
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectionBound.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectivity.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonActivatedDomination.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonActivatedSwap.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonActivatedTwoCopy.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockConditionalExpectation.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockKernel.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockResampling.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean",
     "PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonCovarianceComparison.lean",
     "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonLoopSelection.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonOpenPathSelection.lean",
     "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
     "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecay.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingExample.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTorusNondegenerate.lean",
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
     "PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean",
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean",

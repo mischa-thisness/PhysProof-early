@@ -1,0 +1,38 @@
+[
+  {
+    "exact_call": "execFileSync('python3', [fileURLToPath(new URL('../Papers/heritable-whole/build.py', import.meta.url))], { stdio: 'inherit' });",
+    "reason": "Unrelated paper asset generation"
+  },
+  {
+    "exact_call": "execFileSync('python3', [fileURLToPath(new URL('../Papers/compassionate-intelligence/build_web.py', import.meta.url)), '--check'], { stdio: 'inherit' });",
+    "reason": "Unrelated paper verification (no changes in this task)"
+  },
+  {
+    "exact_call": "execFileSync('python3', [fileURLToPath(new URL('../Papers/materials-technology/build.py', import.meta.url))], { stdio: 'inherit' });",
+    "reason": "Unrelated paper asset generation"
+  },
+  {
+    "exact_call": "execFileSync('node', [fileURLToPath(new URL('../scripts/build-astra-nature.mjs', import.meta.url))], { stdio: 'inherit' });",
+    "reason": "Unrelated paper asset generation"
+  },
+  {
+    "exact_call": "execFileSync('node', [fileURLToPath(new URL('../scripts/build-surface-receipt.mjs', import.meta.url))], { stdio: 'inherit' });",
+    "reason": "Unrelated surface receipt generation"
+  },
+  {
+    "exact_call": "execFileSync('python3', [fileURLToPath(new URL('../scripts/build-glossary.py', import.meta.url))], { stdio: 'inherit' });",
+    "reason": "Run explicitly as scoped glossary generation"
+  },
+  {
+    "exact_call": "execFileSync('python3', [fileURLToPath(new URL('../scripts/build-openai-math-dashboard.py', import.meta.url))], { stdio: 'inherit' });",
+    "reason": "Unrelated research ledger generation"
+  },
+  {
+    "exact_call": "execFileSync('python3', [fileURLToPath(new URL('../scripts/build-unified-validation.py', import.meta.url))], { stdio: 'inherit' });",
+    "reason": "Unrelated validation catalogue generation"
+  },
+  {
+    "exact_call": "execFileSync('node', [fileURLToPath(new URL('../scripts/atlas-gloss-gen.mjs', import.meta.url))], { stdio: 'inherit' });",
+    "reason": "Unchanged curated Atlas fallback checked independently"
+  }
+]

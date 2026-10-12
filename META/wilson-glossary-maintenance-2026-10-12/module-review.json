@@ -1,0 +1,571 @@
+{
+  "base": "78bee2df6ca54f629b527875bab91db348977615",
+  "assigned_session": 948,
+  "scope": "All 21 inventory omissions reviewed individually; mapped concepts are authored reader requirements, not a completeness theorem.",
+  "modules": [
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean",
+      "sha256": "eacea49f9469fe144325c58aeaa7b3387fc29c346c7764e6047fcc99de4e30a5",
+      "reviewed_sections": "Module documentation, selected actual definitions/theorem signatures, relevant proof route and endpoint controls; not an independent kernel replay.",
+      "anchors": [
+        {
+          "declaration": "activatedJoint_fst",
+          "line": 150
+        },
+        {
+          "declaration": "activatedJoint_rectangle",
+          "line": 182
+        },
+        {
+          "declaration": "activatedJoint_isProbability",
+          "line": 171
+        }
+      ],
+      "glossary_ids": [
+        "gibbs-measure",
+        "wilson-plaquette"
+      ],
+      "hypotheses": "Finite edge type and finite plaquette family; beta >= 0 for the probability law and exact Wilson marginal.",
+      "findings": "The actual subset mark has a weighted fiber law and positive partition normalization. Beta zero and empty action retain an empty activation mark.",
+      "limits_and_falsifiers": "A positive pointwise SU(2) density is not positive singleton Haar mass; this construction alone does not imply independent integrated marks.",
+      "disposition": "conceptually-reviewed"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonActivatedDomination.lean",
+      "sha256": "cef012eb747e1980036829998364e51e942b4e65764197fe57b8584c5170e0ee",
+      "reviewed_sections": "Module documentation, selected actual definitions/theorem signatures, relevant proof route and endpoint controls; not an independent kernel replay.",
+      "anchors": [
+        {
+          "declaration": "activatedJoint_single_plaquette",
+          "line": 101
+        },
+        {
+          "declaration": "activatedJoint_prescribed_cylinder",
+          "line": 296
+        },
+        {
+          "declaration": "activatedJoint_prescribed_links",
+          "line": 394
+        }
+      ],
+      "glossary_ids": [
+        "gibbs-measure",
+        "wilson-plaquette"
+      ],
+      "hypotheses": "Beta >= 0, prescribed distinct plaquette subset, measurable link event; outside marks remain explicit.",
+      "findings": "Undivided event bounds retain zero-mass cases and the q^cardinality factor. Repeated plaquettes count once.",
+      "limits_and_falsifiers": "Finite cylinder estimates are not themselves a coupling or increasing-event stochastic domination theorem.",
+      "disposition": "conceptually-reviewed"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonActivatedTwoCopy.lean",
+      "sha256": "a3146d01a8d84ac477ede9f6f888e6134503c118ac60518e7d580e6f82929c54",
+      "reviewed_sections": "Module documentation, selected actual definitions/theorem signatures, relevant proof route and endpoint controls; not an independent kernel replay.",
+      "anchors": [
+        {
+          "declaration": "unionJoint_fst",
+          "line": 160
+        },
+        {
+          "declaration": "unionJoint_rectangle_integral",
+          "line": 358
+        },
+        {
+          "declaration": "unionJoint_prescribed_links",
+          "line": 585
+        }
+      ],
+      "glossary_ids": [
+        "gibbs-measure",
+        "correlation"
+      ],
+      "hypotheses": "Beta >= 0 for product probability and union-mark estimates; arbitrary measurable pair-link event.",
+      "findings": "Two independent complete copies give the actual product Wilson marginal and an exact union-fiber density; q2=1-exp(-4 beta).",
+      "limits_and_falsifiers": "Independence of the copies does not imply independence of integrated plaquette marks within a copy.",
+      "disposition": "conceptually-reviewed"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonActivatedSwap.lean",
+      "sha256": "e3fe54c4ac860db1ab5d7bd3eb6eb8320f01350bb62bb023071609f037e77d10",
+      "reviewed_sections": "Module documentation, selected actual definitions/theorem signatures, relevant proof route and endpoint controls; not an independent kernel replay.",
+      "anchors": [
+        {
+          "declaration": "swapBlock",
+          "line": 33
+        },
+        {
+          "declaration": "measurePreserving_swapUnionBlock_closed",
+          "line": 267
+        }
+      ],
+      "glossary_ids": [
+        "gibbs-measure",
+        "wilson-plaquette"
+      ],
+      "hypotheses": "Fixed link block; beta >= 0; restriction to marks whose active plaquettes lie wholly inside or outside it.",
+      "findings": "Actual tuple links determine closure, including repetitions. Product Haar is preserved; restricted union law is preserved.",
+      "limits_and_falsifiers": "The cut-plaquette countercontrol concerns pointwise density only. It neither assigns singleton mass nor establishes unrestricted union-law invariance.",
+      "disposition": "conceptually-reviewed"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectivity.lean",
+      "sha256": "289f43e0aee73d7bee595720a619a24d18985a09101a8fb70c7fccc0869dd145",
+      "reviewed_sections": "Module documentation, selected actual definitions/theorem signatures, relevant proof route and endpoint controls; not an independent kernel replay.",
+      "anchors": [
+        {
+          "declaration": "Cluster",
+          "line": 48
+        },
+        {
+          "declaration": "active_wholly_inside_or_disjoint",
+          "line": 118
+        },
+        {
+          "declaration": "connected_iff_active_path",
+          "line": 189
+        }
+      ],
+      "glossary_ids": [
+        "plaquette-adjacency-graph",
+        "wilson-plaquette"
+      ],
+      "hypotheses": "Actual finite torus and activation mark, nonzero side length.",
+      "findings": "Clusters contain the source and close along active plaquettes. Connection includes direct support overlap; a disjoint connection has a simple-path witness with n+1 distinct plaquettes.",
+      "limits_and_falsifiers": "No independence assumption, connection probability or decay follows from geometry alone; empty marks can still connect overlapping supports.",
+      "disposition": "conceptually-reviewed"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean",
+      "sha256": "ffb6b6da1ac432623e88b9e75767ae3356f8b83ca8863e07ca41ec6d90bfe860",
+      "reviewed_sections": "Module documentation, selected actual definitions/theorem signatures, relevant proof route and endpoint controls; not an independent kernel replay.",
+      "anchors": [
+        {
+          "declaration": "pathCount_le_pow",
+          "line": 109
+        },
+        {
+          "declaration": "pathWeight_tail_le",
+          "line": 168
+        },
+        {
+          "declaration": "torus_path_tuple_card",
+          "line": 213
+        }
+      ],
+      "glossary_ids": [
+        "plaquette-adjacency-graph"
+      ],
+      "hypotheses": "Finite graph, degree bound D; nonnegative q and D*q < 1 for the geometric tail.",
+      "findings": "Length n simple paths contain n+1 distinct vertices. Torus degree is at most 20 in four dimensions; path weights sum to a geometric majorant.",
+      "limits_and_falsifiers": "Walk repetitions cannot be charged as distinct independent activations. This module alone proves no probability or covariance bound.",
+      "disposition": "conceptually-reviewed"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectionBound.lean",
+      "sha256": "66650e9dad6224cc678fa1a70cac101316cf4df7cffa892400a3b594c2156fc7",
+      "reviewed_sections": "Module documentation, selected actual definitions/theorem signatures, relevant proof route and endpoint controls; not an independent kernel replay.",
+      "anchors": [
+        {
+          "declaration": "SeparatedAt",
+          "line": 52
+        },
+        {
+          "declaration": "unionJoint_connected_le",
+          "line": 123
+        },
+        {
+          "declaration": "unionJoint_connected_overlap",
+          "line": 280
+        }
+      ],
+      "glossary_ids": [
+        "plaquette-adjacency-graph",
+        "gibbs-measure"
+      ],
+      "hypotheses": "Beta >= 0, disjoint supports, extended graph separation cutoff m and D*q2 < 1; measurable pair-link conditioning event.",
+      "findings": "The actual union law obeys a connection tail with starting-touching cardinality and conditioning mass; overlap and zero mass have separate controls.",
+      "limits_and_falsifiers": "Graph separation is not physical distance. This probability estimate alone has no continuum or mass-gap conclusion.",
+      "disposition": "conceptually-reviewed"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonCovarianceComparison.lean",
+      "sha256": "30d716ac7ec28438ca0e7e413414f39dc7133ccec26ac0705e4cafebd85149bf",
+      "reviewed_sections": "Module documentation, selected actual definitions/theorem signatures, relevant proof route and endpoint controls; not an independent kernel replay.",
+      "anchors": [
+        {
+          "declaration": "abs_covariance_le_connection",
+          "line": 294
+        }
+      ],
+      "glossary_ids": [
+        "correlation",
+        "gibbs-measure"
+      ],
+      "hypotheses": "Bounded measurable real F,G, actual support dependence, beta >= 0; no disjointness or gauge-invariance premise.",
+      "findings": "Cluster-selected swap cancels the covariance integrand off connection, giving abs Cov <= 2 MF MG times actual union-connection probability.",
+      "limits_and_falsifiers": "The classical covariance is not Pearson normalization; direct overlap is retained, and positive individual variances do not force cross covariance.",
+      "disposition": "conceptually-reviewed"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecay.lean",
+      "sha256": "28a7f72bc1b93946dc63f676bfc27e5e162531beb5212cc1d5c7276585612a8e",
+      "reviewed_sections": "Module documentation, selected actual definitions/theorem signatures, relevant proof route and endpoint controls; not an independent kernel replay.",
+      "anchors": [
+        {
+          "declaration": "abs_covariance_geometric",
+          "line": 50
+        },
+        {
+          "declaration": "abs_covariance_four_uniform",
+          "line": 169
+        }
+      ],
+      "glossary_ids": [
+        "correlation",
+        "plaquette-adjacency-graph"
+      ],
+      "hypotheses": "Bounded measurable local real observables; disjoint supports, actual SeparatedAt cutoff, small nonnegative beta.",
+      "findings": "The geometric connection bound yields actual covariance decay. In d4, source support card <= K and beta <= 1/160 give factor 3K/5 and rate log 2, uniform in rank and side length.",
+      "limits_and_falsifiers": "Uniformity is conditional on the stated support and separation hypotheses. No physical-distance conversion, infinite-volume limit or mass gap is supplied.",
+      "disposition": "conceptually-reviewed"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingExample.lean",
+      "sha256": "6205e2e03f6d5485d644f4a76de5d137153383f64692cbd36545308993c28cec",
+      "reviewed_sections": "Module documentation, selected actual definitions/theorem signatures, relevant proof route and endpoint controls; not an independent kernel replay.",
+      "anchors": [
+        {
+          "declaration": "four_m2_witness",
+          "line": 74
+        },
+        {
+          "declaration": "m2_four_uniform",
+          "line": 127
+        }
+      ],
+      "glossary_ids": [
+        "correlation",
+        "wilson-plaquette"
+      ],
+      "hypotheses": "Actual SU(2), d4,L4 full plaquettes at beta=1/320 for the concrete witness; general bounded-local hypotheses for the uniform theorem.",
+      "findings": "The same separated gauge-invariant pair has abs covariance <= 1/5 and positive individual variances. Constants are quantified before rank and side; K=0 permits C=0.",
+      "limits_and_falsifiers": "No nonzero or positive cross covariance is asserted. A finite-volume uniform graph-cutoff estimate is not a continuum construction.",
+      "disposition": "conceptually-reviewed"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean",
+      "sha256": "e8dd4b783d5ec5667e49f0287acca70d075458fae87cacacea7ab616213b37ea",
+      "reviewed_sections": "Module documentation, selected actual definitions/theorem signatures, relevant proof route and endpoint controls; not an independent kernel replay.",
+      "anchors": [
+        {
+          "declaration": "siteGauge",
+          "line": 38
+        },
+        {
+          "declaration": "plaqHolonomy_siteGauge",
+          "line": 72
+        },
+        {
+          "declaration": "wilsonGibbsAction_siteGauge",
+          "line": 116
+        }
+      ],
+      "glossary_ids": [
+        "lattice-gauge",
+        "holonomy",
+        "su-n",
+        "wilson-plaquette"
+      ],
+      "hypotheses": "Actual endpoint site gauge, finite torus; nonzero side for the full action.",
+      "findings": "Plaquette holonomy transforms by conjugation, so normalized trace/action are invariant and depend on actual support. Concrete separated plaquettes take both signs.",
+      "limits_and_falsifiers": "Pointwise invariance is distinct from invariance of the probability law; the latter is proved in the subsequent measure module.",
+      "disposition": "conceptually-reviewed"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean",
+      "sha256": "779ba55730ab4b4378c412c21273d2d154c9b39e4cc6ee7a7e0269b3065c985f",
+      "reviewed_sections": "Module documentation, selected actual definitions/theorem signatures, relevant proof route and endpoint controls; not an independent kernel replay.",
+      "anchors": [
+        {
+          "declaration": "measurePreserving_siteGauge_wilsonGibbs",
+          "line": 69
+        },
+        {
+          "declaration": "bounded_integral_siteGauge",
+          "line": 118
+        }
+      ],
+      "glossary_ids": [
+        "lattice-gauge",
+        "gibbs-measure"
+      ],
+      "hypotheses": "Nonzero torus side; every real beta; bounded measurability or the explicit integrability-transport theorem.",
+      "findings": "Left/right Haar invariance and invariant action preserve the actual normalized Wilson law. Side-one repeated links and a gauge moving a configuration are controls.",
+      "limits_and_falsifiers": "Measure preservation does not mean every configuration is fixed, nor a continuum gauge-theory construction.",
+      "disposition": "conceptually-reviewed"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTorusNondegenerate.lean",
+      "sha256": "1dd7b0f360d3affbd9ddd7d1edc130c1d3c9a98a4e0938bdf2593cb963393fa0",
+      "reviewed_sections": "Module documentation, selected actual definitions/theorem signatures, relevant proof route and endpoint controls; not an independent kernel replay.",
+      "anchors": [
+        {
+          "declaration": "variance_wilsonGibbs_pos_of_nonconstant",
+          "line": 38
+        },
+        {
+          "declaration": "fourOriginObservable_variance_pos",
+          "line": 167
+        }
+      ],
+      "glossary_ids": [
+        "correlation",
+        "wilson-plaquette"
+      ],
+      "hypotheses": "Continuous nonconstant real observable on finite-link compact SU(N) configuration space; every real beta.",
+      "findings": "Positive density and open positivity of Haar make variance strictly positive; actual d4 separated local gauge-invariant observables instantiate it.",
+      "limits_and_falsifiers": "Two pointwise values alone are not a positive-measure argument; positive individual variances do not imply a nonzero cross covariance.",
+      "disposition": "conceptually-reviewed"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonLoopSelection.lean",
+      "sha256": "25b3d75e8b4b543d390f4be469a579f535af7ed4950b185ae38f47943fa8ef64",
+      "reviewed_sections": "Module documentation, selected actual definitions/theorem signatures, relevant proof route and endpoint controls; not an independent kernel replay.",
+      "anchors": [
+        {
+          "declaration": "loopExpectation_eq_zero_of_unused_edge",
+          "line": 62
+        }
+      ],
+      "glossary_ids": [
+        "holonomy",
+        "gibbs-measure"
+      ],
+      "hypotheses": "SU(2), oddly traversed link omitted from every action tuple; every real beta.",
+      "findings": "The center flip negates the observable and preserves the sparse-action law. A singleton-action 1x1 positive / 2x1 zero example challenges universal rectangle positivity from that input.",
+      "limits_and_falsifiers": "The omitted-edge premise fails for the full torus action. This is not a refutation of full-action rectangle positivity or a proof of an area law.",
+      "disposition": "conceptually-reviewed"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonOpenPathSelection.lean",
+      "sha256": "57fba6f991a7c11150fa0e4a04f66b603c60ab52b4c1cd9f20b46f8992459220",
+      "reviewed_sections": "Module documentation, selected actual definitions/theorem signatures, relevant proof route and endpoint controls; not an independent kernel replay.",
+      "anchors": [
+        {
+          "declaration": "loopHolonomy_siteGauge",
+          "line": 44
+        },
+        {
+          "declaration": "loopExpectation_openPath_eq_zero",
+          "line": 83
+        },
+        {
+          "declaration": "openPath_variance_pos",
+          "line": 110
+        },
+        {
+          "declaration": "affine_openPath_mean_one",
+          "line": 128
+        }
+      ],
+      "glossary_ids": [
+        "holonomy",
+        "lattice-gauge",
+        "gibbs-measure"
+      ],
+      "hypotheses": "Actual SU(2) walk with distinct endpoints, nonzero torus side; every real beta.",
+      "findings": "Endpoint gauge covariance gives zero full-action open-path mean, genuine integrability and positive variance. Closed immediate backtracks and empty paths have mean one.",
+      "limits_and_falsifiers": "The affine observable 1+open trace is not gauge invariant but has mean one, so not every non-invariant observable has zero mean; no full Elitzur theorem is claimed.",
+      "disposition": "conceptually-reviewed"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean",
+      "sha256": "328233af953d22544d6ce793736c4907615a51778f33b833801364d857d12fbe",
+      "reviewed_sections": "Module documentation, selected actual definitions/theorem signatures, relevant proof route and endpoint controls; not an independent kernel replay.",
+      "anchors": [
+        {
+          "declaration": "hasDerivAt_wilsonGibbs",
+          "line": 145
+        },
+        {
+          "declaration": "hasDerivAt_meanAction",
+          "line": 162
+        },
+        {
+          "declaration": "deriv_meanAction_neg_of_nonconstant",
+          "line": 175
+        }
+      ],
+      "glossary_ids": [
+        "gibbs-measure",
+        "correlation"
+      ],
+      "hypotheses": "Fixed bounded measurable real observable, finite action family; every real beta.",
+      "findings": "Differentiation of numerator and positive normalizer gives derivative of mean = minus covariance with action. Mean action has derivative minus variance, strict for the proved nonconstant action.",
+      "limits_and_falsifiers": "The observable must be independent of beta. Arbitrary cross covariance has no fixed sign; no volume-uniform susceptibility or thermodynamic limit.",
+      "disposition": "conceptually-reviewed"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockResampling.lean",
+      "sha256": "cbf66b6697a07ede9bec2c0273b0f65e2423171bf8bb249b95feb27ae5458ba4",
+      "reviewed_sections": "Module documentation, selected actual definitions/theorem signatures, relevant proof route and endpoint controls; not an independent kernel replay.",
+      "anchors": [
+        {
+          "declaration": "fiberZ_pos",
+          "line": 89
+        },
+        {
+          "declaration": "heatBath",
+          "line": 98
+        },
+        {
+          "declaration": "detailed_balance",
+          "line": 327
+        },
+        {
+          "declaration": "stationary",
+          "line": 343
+        }
+      ],
+      "glossary_ids": [
+        "heat-bath",
+        "gibbs-measure"
+      ],
+      "hypotheses": "Finite links, finite action family, fixed block; bounded measurable real inputs for genuine integral identities; every real beta.",
+      "findings": "Weighted and normalized fresh links are inserted only inside B. Uniform lower normalizer bounds justify detailed balance; same-block averaging is idempotent.",
+      "limits_and_falsifiers": "Auxiliary fresh-link fiber law is distinct from its output pushforward. Sparse whole-plaquette weighted-positive/Haar-zero control is boundary-independent; cut-block control asserts action values only.",
+      "disposition": "conceptually-reviewed"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockConditionalExpectation.lean",
+      "sha256": "5b5fcdbdf65f9ef5ac1918ed95278ed8c3f23582d214e273d6afbae5b7b7ff6e",
+      "reviewed_sections": "Module documentation, selected actual definitions/theorem signatures, relevant proof route and endpoint controls; not an independent kernel replay.",
+      "anchors": [
+        {
+          "declaration": "outsideSigma",
+          "line": 39
+        },
+        {
+          "declaration": "measurable_heatBath_outside",
+          "line": 82
+        },
+        {
+          "declaration": "setIntegral_heatBath_outside",
+          "line": 114
+        },
+        {
+          "declaration": "heatBath_ae_eq_condExp",
+          "line": 142
+        }
+      ],
+      "glossary_ids": [
+        "conditional-expectation",
+        "heat-bath"
+      ],
+      "hypotheses": "Finite links and bounded measurable real F; every real beta under actual Wilson probability.",
+      "findings": "Explicit comap retains outside coordinates, outside measurability and all outside-event integrals prove K_B F equals conditional expectation almost everywhere. A proper block retains positive-variance origin trace.",
+      "limits_and_falsifiers": "Ambient measurability alone would not suffice; the identity is a.e., not an assertion about every version at every configuration.",
+      "disposition": "conceptually-reviewed"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+      "sha256": "474aabcede5def2161c7eef79ab1fd2cecf160000367010ebb49956c0a031ab9",
+      "reviewed_sections": "Module documentation, selected actual definitions/theorem signatures, relevant proof route and endpoint controls; not an independent kernel replay.",
+      "anchors": [
+        {
+          "declaration": "heatBath_ae_eq_condExpL2",
+          "line": 42
+        },
+        {
+          "declaration": "variance_decomposition",
+          "line": 91
+        },
+        {
+          "declaration": "variance_heatBath_eq_iff",
+          "line": 118
+        },
+        {
+          "declaration": "killed_openPath_variance",
+          "line": 166
+        }
+      ],
+      "glossary_ids": [
+        "conditional-expectation",
+        "orthogonal-projection",
+        "heat-bath"
+      ],
+      "hypotheses": "Bounded measurable real F under actual finite Wilson law; every real beta.",
+      "findings": "Actual averaging equals the L2 projection a.e.; exact variance decomposition and equality iff are supported by integrable squared residual. Retained proper-block variance and killed whole-block open mean are concrete controls.",
+      "limits_and_falsifiers": "The averaged observable contracts variance, whereas a stationary random output retains the input distribution and variance. No uniform strict factor or spectral gap follows.",
+      "disposition": "conceptually-reviewed"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockKernel.lean",
+      "sha256": "e28d36a56d6258fec8a3730e94832c04430b85ebbbb1e549f5272acf9f22dfb9",
+      "reviewed_sections": "Module documentation, selected actual definitions/theorem signatures, relevant proof route and endpoint controls; not an independent kernel replay.",
+      "anchors": [
+        {
+          "declaration": "blockKernel_apply",
+          "line": 100
+        },
+        {
+          "declaration": "blockKernel_map_outside",
+          "line": 115
+        },
+        {
+          "declaration": "blockKernel_reversible",
+          "line": 191
+        },
+        {
+          "declaration": "blockKernel_invariant",
+          "line": 206
+        }
+      ],
+      "glossary_ids": [
+        "stochastic-kernel",
+        "heat-bath",
+        "gibbs-measure"
+      ],
+      "hypotheses": "Finite links, arbitrary finite family and block, every real beta; bounded measurability for finite real output integrals.",
+      "findings": "Jointly measurable normalized density gives an actual Markov kernel; exact apply and outside Dirac formulas exclude nonmeasurable-zero fallbacks. Reversibility and stationarity hold for actual Wilson law.",
+      "limits_and_falsifiers": "Finite lattice has a continuous SU(N) state space. Stationary sample update and mean observable are different; no mixing, convergence, gap or arbitrary-block commutation.",
+      "disposition": "conceptually-reviewed"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean",
+      "sha256": "81d4095929f70bce4de404b7205d14761c8edc6d46a332c575fe765d5571a633",
+      "reviewed_sections": "Module documentation, selected actual definitions/theorem signatures, relevant proof route and endpoint controls; not an independent kernel replay.",
+      "anchors": [
+        {
+          "declaration": "outsideSigma_antitone",
+          "line": 52
+        },
+        {
+          "declaration": "heatBath_small_large",
+          "line": 75
+        },
+        {
+          "declaration": "heatBath_large_small_ae",
+          "line": 85
+        },
+        {
+          "declaration": "variance_nested_decomposition",
+          "line": 114
+        },
+        {
+          "declaration": "variance_nested_eq_iff",
+          "line": 142
+        }
+      ],
+      "glossary_ids": [
+        "conditional-expectation",
+        "heat-bath",
+        "orthogonal-projection"
+      ],
+      "hypotheses": "Nested B subset C; bounded measurable real F for the opposite tower and variance; every real beta.",
+      "findings": "Outside sigma order reverses. K_B K_C=K_C pointwise; K_C K_B=K_C a.e. The exact between-scale squared residual gives variance order and equality criterion, with strict-inclusion saturation and strict loss controls.",
+      "limits_and_falsifiers": "Nesting cannot be dropped. No kernel-valued common-null-set assertion, arbitrary-block commutation or repeated-update convergence theorem is inferred.",
+      "disposition": "conceptually-reviewed"
+    }
+  ]
+}

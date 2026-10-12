@@ -1,0 +1,11 @@
+PASS: actual new definitions, scoped search result, three intended match IDs, desktop hover, keyboard tab/Escape and complete scope in popups.
+/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/util/assert.js:18
+        throw new Error(message);
+              ^
+
+Error: No element found for selector: #wilson-review-fixture [data-pp-glossary="heat-bath"]
+    at assert (/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/util/assert.js:18:15)
+    at CdpFrame.tap (/home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/api/Frame.js:837:40)
+    at async file:///home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof/META/wilson-glossary-maintenance-2026-10-12/browser-new-terms.mjs:33:97
+
+Node.js v26.11.1

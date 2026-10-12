@@ -1,0 +1,64 @@
+{
+  "id": "correlation",
+  "entry": {
+    "id": "correlation",
+    "title": "Correlation / two-point function",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [
+      "covariance"
+    ],
+    "html": "<p class=\"entry-definition\">For real random variables with finite second moments, <strong>covariance</strong> is $\\operatorname{Cov}(X,Y)=\\mathbb E[(X-\\mathbb EX)(Y-\\mathbb EY)]=\\mathbb E[XY]-\\mathbb EX\\,\\mathbb EY$. Pearson correlation divides this by the two standard deviations, when both are nonzero.</p>\n<p class=\"entry-scope\">A raw two-point function or connected two-point function is not automatically a normalized correlation coefficient. In a quantum setting the observable ordering and state must also be specified; the classical real-valued covariance formula alone does not settle those conventions.</p>\n<!--P:correlation--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Covariance measures how centered values vary together. Dividing by their separate scales makes the Pearson coefficient dimensionless, but the division is unavailable for a constant variable.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Probability/Moments/Covariance.lean\" target=\"_blank\" rel=\"noopener\">Covariance.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "source": "PhysProof/Physics/QFT/Constructive/WilsonCovarianceComparison.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Probability/Moments/Covariance.lean"
+      ],
+      "scope": "Existing covariance definition and finite-second-moment prerequisite retained; new covariance matching checked against the actual bounded-real Wilson comparison. The pinned Mathlib definition evidence retains its previous revision provenance; no literature refresh or new Lean build."
+    },
+    "match_terms": [
+      "two-point function",
+      "two-point functions",
+      "connected correlation",
+      "Pearson correlation",
+      "covariance",
+      "covariances"
+    ],
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Probability/Moments/Covariance.lean",
+      "PhysProof/Physics/QFT/Constructive/WilsonCovarianceComparison.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "prior_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/correlation.json",
+    "sha256": "1b98414ec06c419b3282935cb70b4f685be49aa9a4e412aa584d752bb9e1088c"
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/WilsonCovarianceComparison.lean",
+        "revision_or_access_date": "Git revision 78bee2df6ca54f629b527875bab91db348977615",
+        "lines_or_sections": "integral_covarianceIntegrand, abs_covariance_le_connection; bounded measurable integrability premises",
+        "supports": "Actual classical real covariance and the factor-two connection comparison, with no Pearson normalization or positive cross-covariance claim.",
+        "sha256_if_local": "30d716ac7ec28438ca0e7e413414f39dc7133ccec26ac0705e4cafebd85149bf"
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Probability/Moments/Covariance.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "dec05ba2b2cc26c0079c12308c87b754f96806d111e595bd5490c206953f6d3a",
+        "lines_or_sections": "14–25, 40–67",
+        "supports": "Definition and covariance_eq_sub under probability and MemLp 2 hypotheses."
+      }
+    ],
+    "findings": "Added explicit covariance/covariances matches to the existing correct definition. Pearson division remains conditional on both standard deviations being nonzero; individual positive variances do not establish nonzero cross covariance.",
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

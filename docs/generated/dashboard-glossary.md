@@ -281,7 +281,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected the claim that 
 <p>Source: <code>docs/STRATEGY.md</code></p>
 
 
-Source review needs renewal · source changed: docs/STRATEGY.md
+Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
 
 ## Constructive proof chain (10-step DAG) {#constructive-proof-chain}
 
@@ -697,12 +697,12 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 ## unitary operator {#unitary-operator}
 
 <p class="entry-definition">A <strong>unitary operator</strong> on a complex Hilbert space is a surjective complex-linear map preserving inner products. Equivalently, its adjoint is its inverse: $U^*U=UU^*=I$. It preserves norms and inner-product transition amplitudes.</p>
-<p class="entry-scope">Complex linearity is essential: a conjugate-linear norm-preserving map is antiunitary, not unitary. Stone’s theorem concerns strongly continuous one-parameter groups, including their composition law; it does not apply to an arbitrary time-indexed family or assert differentiability on every vector.</p>
+<p class="entry-scope">Complex linearity is essential: a surjective conjugate-linear norm-preserving map is called antiunitary. Stone’s theorem concerns strongly continuous one-parameter groups, including their composition law; it does not apply to an arbitrary time-indexed family or assert differentiability on every vector.</p>
 <!--P:unitary-operator--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">A unitary transformation preserves Hilbert-space geometry and has a unitary reverse. The rotation analogy describes preservation of geometry, not a requirement that every unitary transformation be an ordinary spatial rotation.</p></div></details><!--/P-->
 <p class="entry-references">Source review: <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code>.</p>
 
 
-Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
+Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
 
 ## orthogonal projection {#orthogonal-projection}
 
@@ -722,7 +722,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean</code>.</p>
 
 
-Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean
+Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
 
 ## positive semidefinite {#positive-semidefinite}
 
@@ -812,7 +812,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Normed/Algebra/Exponential.lean" target="_blank" rel="noopener">Exponential.lean</a>, <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean</code>.</p>
 
 
-Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
+Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
 
 ## Power series / radius of convergence {#power-series}
 
@@ -862,7 +862,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Probability/Moments/Covariance.lean" target="_blank" rel="noopener">Covariance.lean</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Existing covariance definition and finite-second-moment prerequisite retained; new covariance matching checked against the actual bounded-real Wilson comparison. The pinned Mathlib definition evidence retains its previous revision provenance; no literature refresh or new Lean build.
 
 ## Borel set / $\sigma$-algebra {#borel-sigma-algebra}
 
@@ -872,7 +872,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean" target="_blank" rel="noopener">Basic.lean</a>, <code>PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean</code>.</p>
 
 
-Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean
+Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
 
 ## Measure / integration {#measure-theory}
 
@@ -892,7 +892,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.lean" target="_blank" rel="noopener">Basic.lean</a>, <code>PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean</code>.</p>
 
 
-Source review needs renewal · source changed: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean
+Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
 
 ## Polarization identity {#polarization-identity}
 
@@ -1162,7 +1162,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/NumberTheory/LSeries/RiemannZeta.lean" target="_blank" rel="noopener">RiemannZeta.lean</a>, <code>PhysProof/Targets/RiemannHypothesis.lean</code>.</p>
 
 
-Source review needs renewal · source changed: PhysProof/Targets/RiemannHypothesis.lean
+Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
 
 ## Nontrivial zeta zero {#nontrivial-zero}
 
@@ -1172,7 +1172,7 @@ Source review needs renewal · source changed: PhysProof/Targets/RiemannHypothes
 <p class="entry-references">Source review: <code>PhysProof/Targets/RiemannHypothesis.lean</code>, <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/NumberTheory/LSeries/RiemannZeta.lean" target="_blank" rel="noopener">RiemannZeta.lean</a>.</p>
 
 
-Source review needs renewal · source changed: PhysProof/Targets/RiemannHypothesis.lean
+Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
 
 ## Riemann zeta function {#riemann-zeta}
 
@@ -1192,7 +1192,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Targets/RiemannHypothesis.lean</code>.</p>
 
 
-Source review needs renewal · source changed: PhysProof/Targets/RiemannHypothesis.lean
+Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
 
 ## Hurwitz zeta / residue theorem {#hurwitz-zeta-residue}
 
@@ -1232,7 +1232,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Physics/Quantum/HilbertSpaceQM.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/Adjoint.lean</code>.</p>
 
 
-Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
+Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
 
 ## Energy eigenstate / ground state / vacuum {#ground-state-vacuum}
 
@@ -1891,7 +1891,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Targets/RiemannHypothesis.lean</code></p>
 
 
-Source review needs renewal · source changed: PhysProof/Targets/RiemannHypothesis.lean
+Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
 
 ## Hawking area theorem {#hawking-area-theorem}
 
@@ -1977,7 +1977,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Physics/Quantum/SchrodingerEquation.lean</code></p>
 
 
-Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
+Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
 
 ## Second quantization {#second-quantization}
 
@@ -2058,7 +2058,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code></p>
 
 
-Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
+Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
 
 ## Essential self-adjointness core {#essential-self-adjointness-core}
 
@@ -2234,7 +2234,7 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope comp
 <p>Source: <code>PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean</code></p>
 
 
-Source review needs renewal · source changed: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean
+Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
 
 ## Bravais / reciprocal lattice / Brillouin zone {#bravais-lattice}
 
@@ -3914,7 +3914,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Matched the build/artifac
 <p class="entry-references">Source review: <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code>.</p>
 
 
-Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
+Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
 
 ## lattice gauge theory {#lattice-gauge}
 
@@ -4396,7 +4396,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Targets/RiemannHypothesis.lean</code>, <a href="https://arxiv.org/html/2306.04799" target="_blank" rel="noopener">2306.04799</a>, <a href="https://arxiv.org/html/2503.15449v4" target="_blank" rel="noopener">2503.15449v4</a>.</p>
 
 
-Source review needs renewal · source changed: PhysProof/Targets/RiemannHypothesis.lean
+Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
 
 ## Haag–Kastler axioms {#haag-kastler}
 
@@ -6071,3 +6071,27 @@ Source reviewed 2026-10-11 at revision 88f15150308a · Direct manual and validat
 <p>Sources: <code>docs/PLAIN-LANGUAGE-PROTOCOL.md</code> and <code>scripts/plg_lib.py</code>.</p>
 
 Source reviewed 2026-10-11 at revision 88f15150308a · Direct manual and validator comparison by independent project reviewer and coordinator. Disclosure validation is distinct from scientific evaluation.
+
+## Conditional expectation {#conditional-expectation}
+
+<div aria-hidden="true" class="plain-svg"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="15" width="60" height="50" rx="5"/><path d="M10 40H70M40 15V65"/><circle cx="25" cy="28" r="4"/><circle cx="55" cy="53" r="4"/></svg></div>
+<p class="entry-definition">On a probability space, the <strong>conditional expectation</strong> $\mathbb E[F\mid\mathcal G]$ of an integrable real observable $F$ is an integrable, $\mathcal G$-measurable observable with the same integral as $F$ on every event in the sub-σ-algebra $\mathcal G$. It is unique up to equality almost everywhere, not necessarily at every input.</p>
+<p class="entry-scope">For the finite-volume Wilson law and a block $B$, $\mathcal G_B$ contains the information in the links <em>outside</em> $B$. The normalized <a href="#heat-bath">heat-bath</a> average $K_BF$ is a version of this conditional expectation for bounded measurable real $F$, at every real coupling. In $L^2$ it is an <a href="#orthogonal-projection">orthogonal projection</a>, with $\operatorname{Var}(F)=\operatorname{Var}(K_BF)+\mathbb E[(F-K_BF)^2]$. Equality of the two variances holds exactly when $F=K_BF$ almost everywhere. A proper block can retain positive variance, so contraction need not be strict.</p>
+<p class="entry-scope">If $B\subseteq C$, then $\mathcal G_C\subseteq\mathcal G_B$: averaging more links retains less outside information. The concrete averages satisfy $K_B(K_CF)=K_CF$ pointwise and $K_C(K_BF)=K_CF$ almost everywhere for bounded measurable real $F$. These nested-block identities do not assert arbitrary-block commutation, mixing or a spectral gap.</p>
+<!--P:conditional-expectation--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">Keep the outside readings and average over the allowed inside readings with their conditional weights. Two versions can differ on a set of probability zero. The average is an observable; it is not a randomly drawn replacement configuration.</p></div></details><!--/P-->
+<p>Reviewed sources: <code>WilsonBlockConditionalExpectation.lean</code>, <code>WilsonBlockL2.lean</code>, <code>WilsonBlockTower.lean</code>.</p>
+
+
+Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Local conceptual review of exact definitions, theorem hypotheses and countercontrols. Bounded real observables, all-real coupling, outside sigma algebra and a.e. qualifications retained. No new compiler run, empirical validation or publication claim.
+
+## Heat bath and block resampling {#heat-bath}
+
+<div aria-hidden="true" class="plain-svg"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="22" width="23" height="36" rx="4"/><rect x="48" y="22" width="23" height="36" rx="4"/><path d="M33 31H46L41 26M47 49H34L39 54"/><circle cx="20" cy="40" r="5"/><circle cx="59" cy="40" r="5"/></svg></div>
+<p class="entry-definition">A <strong>heat-bath update</strong> resamples a chosen block from its conditional equilibrium distribution while holding the outside fixed. In the finite-volume Wilson construction, write $R_B(U,V)$ for inserting fresh links $V$ into block $B$ of $U$. The fresh product-Haar law is weighted by $e^{-\beta S(R_B(U,V))}$ and divided by its positive finite integral $Z_B(U)$; pushing this law through $R_B$ gives the distribution of the updated configuration.</p>
+<p class="entry-scope">The resulting <a href="#stochastic-kernel">Markov kernel</a> is measurable, reversible and invariant for the actual normalized <a href="#gibbs-measure">Wilson Gibbs measure</a> at every real coupling. Reversibility means the stationary input/output pair law is unchanged by exchanging the pair. Invariance means an equilibrium input gives an equilibrium output; it does not mean each configuration stays fixed or that the update can be deterministically undone. There are finitely many lattice links, but the $SU(N)$ configuration space is continuous.</p>
+<p class="entry-scope">The averaged observable is $K_BF(U)=\mathbb E[F(U')\mid U]$, identified with <a href="#conditional-expectation">conditional expectation</a> given the outside links for bounded measurable real $F$. Its variance can decrease. A randomly updated equilibrium sample $U'$ instead retains the original law and hence the original observable variance. An empty block gives the identity update; the whole block draws the actual Gibbs law; at zero coupling the update uses unweighted Haar links. At nonzero coupling plain Haar replacement is not generally the heat bath. Normalization, stationarity and same-block idempotence alone do not prove convergence, a mixing rate, a spectral gap or a continuum limit.</p>
+<!--P:heat-bath--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">Hold a frame of outside links in place, draw new inside links with the boundary-dependent Gibbs weights, and insert them. Repeated draws can fluctuate even when their conditional mean is unchanged. The name does not by itself model a physical reservoir or specify a simulation algorithm with a proved mixing time.</p></div></details><!--/P-->
+<p>Reviewed sources: <code>WilsonBlockResampling.lean</code>, <code>WilsonBlockConditionalExpectation.lean</code>, <code>WilsonBlockL2.lean</code>, <code>WilsonBlockKernel.lean</code>.</p>
+
+
+Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Local conceptual review of exact definitions, theorem hypotheses and countercontrols. Bounded real observables, all-real coupling, outside sigma algebra and a.e. qualifications retained. No new compiler run, empirical validation or publication claim.

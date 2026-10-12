@@ -1,0 +1,58 @@
+{
+  "id": "one-parameter-unitary-group",
+  "entry": {
+    "id": "one-parameter-unitary-group",
+    "title": "Stone's theorem (one-parameter unitary group)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Stone’s theorem identifies strongly continuous one-parameter unitary groups U(t) with self-adjoint generators H, using a stated sign convention such as U(t)=e^(itH).</p>\n<p class=\"entry-scope\">Strong continuity is weaker than smoothness. The orbit is differentiable on the generator domain; the theorem alone does not imply a positive spectral gap.</p>\n\n<p>Source: <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code></p>\n",
+    "review": {
+      "source": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "scope": "Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed."
+    },
+    "match_terms": [
+      "one-parameter unitary group",
+      "one parameter unitary group",
+      "strongly continuous unitary group"
+    ],
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "prior_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/physics/entries/one-parameter-unitary-group.json",
+    "sha256": "df97dcc1bb6928b82acf993d21d71a07a8cd703d0fd5bc403095d23793a6ab63"
+  },
+  "source_differences": [
+    {
+      "path": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "old_sha256": "68298fff5d6ebf20db04bee008fe75fc447b6705919971b8bc1ead0ba15bcbf6",
+      "current_sha256": "7bd905c92b34ffae633aaa9776a12fc4e9a0acf32e5f6c814cd12db1121fcdb2",
+      "changed": true,
+      "diff": "META/wilson-glossary-maintenance-2026-10-12/source-diffs/StonesTheorem.lean.diff"
+    }
+  ],
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "revision_or_access_date": "Local source reviewed at Git revision 78bee2df6ca54f629b527875bab91db348977615",
+        "sha256_if_local": "7bd905c92b34ffae633aaa9776a12fc4e9a0acf32e5f6c814cd12db1121fcdb2",
+        "lines_or_sections": "3481–3532, 3678–3697",
+        "supports": "Generator-domain differentiability and equivalence of self-adjoint operators with strongly continuous unitary groups."
+      }
+    ],
+    "findings": "Retained group law, strong continuity, sign convention and generator-domain differentiability. No smoothness on every vector or positive-gap inference. Only no-sorry guard commands changed.",
+    "disposition": "source-reviewed-retained",
+    "external_provenance": "Unchanged primary-source citations retain their original review dates and revisions; not newly accessed."
+  }
+}
