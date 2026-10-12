@@ -1,0 +1,19 @@
+# Stable Living Proof source and aggregate-sign concept coverage
+
+The Living Proof glossary definition now cites a stable authored note instead of the generated status in STRATEGY. Its definition, scope, title and matching forms are preserved. The unchanged whole-file freshness checker binds the entire new note to a new immutable review; historical reviews remain intact. Seven isolated controls show that note, wording, matching and receipt changes still fail freshness, while a STRATEGY status-only change no longer stales this entry.
+
+The coverage map separately records the actual review of WilsonFullPlaquetteSign: integrable finite-action expectations, derivative equal to action variance, and the fixed SU(2), dimension-four, side-four Haar anchor and aggregate/existential signs. Existing expectation and covariance entries cover these concepts. No new variance entry or all-individual/all-rectangle claim is introduced. The older 21-module review remains immutable.
+
+- Assigned session: 952; task `glossary-stable-living-proof-2026-10-12`.
+- Related exact base: `bb1167daa860990402218a9ae6890ef711cd80aa`, containing the reviewed sign source and prior glossary integration. The later spatial-symmetry submission is outside this snapshot.
+- Signed note commit: `5aeacede90d464865cd31f17d47c8a62df72685c`.
+- Signed source commit: `644433266cbde9aca427cab152d1bbb15108af4f`.
+- Owned scope: `docs/LIVING-PROOF.md`, six glossary source/generated files and this META directory. A separate exact eleven-output auxiliary claim permits only incidental normal-generator output and guarded restoration, not authored paper changes.
+
+Normal full dashboard builds and the normal source-commit build hook passed. Generation freshness, semantic checks and both checker self-tests passed. The strict coverage command `python3 scripts/check-glossary-coverage.py --gate --require-reviewed --corpus` found 631 current reviews, 718 leaf modules, zero hard findings and zero advisory findings. This means 719 unchanged Lean files including the root; it does not include a future spatial module. The coverage report's `current_session: 951` is the highest existing journal in the dependency snapshot, as computed by the unchanged checker, not this worker's assigned session.
+
+Existing matching/keyboard/touch and actual local route checks passed. Baseline and final dashboard smoke passed all hard assertions with one pre-existing soft D3 warning. A targeted browser check used the actual compiled Worker HTML and runtime and verified the qualified Living Proof popup, new source text and full-entry navigation on desktop and at 390 pixels. Only the short trigger sentence was a browser fixture. Both screenshots were visually inspected. Its first attempt failed before browser launch because the harness used the CommonJS namespace rather than Puppeteer's default export; the exact failed source/log are retained, and the corrected harness passed without changing product code or assertions.
+
+Startup_review independently passed the stable note's conceptual support. Joint_measure independently passed the aggregate-sign concept matrix and actual coverage/entry/receipt delta. Their scopes are retained in `peer-source-review.json`; final evidence review is separate. `validation.json` binds commands, exits, source hashes, logs, screenshots and lossless snapshots. Every auxiliary generator output was backed up and restored with exact bytes and modes. The authorized actual-952 `.session-number` and `.proof-kind-summary.json` copies remain unstaged with their source and backup hashes; no other canonical store was copied.
+
+No Lean source, theorem signature, checker, runtime or build configuration changed. No compiler, fresh kernel replay, lifecycle, emit, sync or publication command ran. Integration, combined validation and publication remain the integrator's responsibility. The auxiliary scope contains no committed changes and can be released after this handoff.
