@@ -1,44 +1,35 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-12T09:37:37.628165+00:00",
-  "source_revision": "e122042b03b29d3bf4a5b00354c06c8abef15223",
+  "generated_at": "2026-10-12T10:17:39.158843+00:00",
+  "source_revision": "45e05d8184f007a19af034032c8efba660ba8e46",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "s944-codex-m2-final-outcome",
-        "session_id": "944",
-        "title": "Uniform Wilson covariance decay with a fluctuating four-dimensional pair",
-        "outcome": "The declared periodic four-dimensional finite-volume M2 family satisfies its original acceptance criteria. Full local integration passed 9025 jobs with all 709 Lean source hashes bound to the complete log.",
+        "id": "s945-codex-wilson-symmetry-outcome",
+        "session_id": "945",
+        "title": "Sparse Wilson-loop cancellation and actual gauge-law invariance",
+        "outcome": "Combined private integration passed 9027 jobs with 711 exact source hashes, 28 pure-kernel guards, 9 no-sorry guards and six standard-only printed closures. Sparse singleton action has a positive plaquette and zero larger rectangle at positive beta; actual full-torus site gauges preserve the probability law for all real beta.",
         "author": "Codex loop integrator",
-        "recorded_at": "2026-10-12T09:00:00.424093+00:00",
-        "record_path": "JOURNAL/continuity/s944-codex-m2-final-outcome.json",
-        "investigation_id": "m2-final-integration-2026-10-12",
+        "recorded_at": "2026-10-12T09:36:51.355336Z",
+        "record_path": "JOURNAL/continuity/s945-codex-wilson-symmetry-outcome.json",
+        "investigation_id": "wilson-symmetry-integration-2026-10-12",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [
       {
-        "id": "s943-codex-m2-publication-followup",
+        "id": "s944-codex-m2-publication-followup",
         "author": "Codex loop integrator",
-        "recorded_at": "2026-10-12T09:00:00.424093+00:00",
-        "summary": "Session 943 published at 22549f07ded01abd4e0f393649f27897a908adbb. All 28 full live/shipped/fresh checks passed, and exact public bytes match its journal, both SVGs, WilsonCovarianceComparison and WilsonTorusGauge. Canonical wrapper genuinely compiled both new modules and root, 9022 jobs. No external bootstrap or hosted CI claim.",
+        "recorded_at": "2026-10-12T09:37:20.191130Z",
+        "summary": "The finite-volume M2 result shipped as e122042b03b29d3bf4a5b00354c06c8abef15223. Canonical full 9025-job build compiled all three new modules and root; 709 source hashes and ilean freshness checked. Full deployment freshness passed 28/28 rows; journal, desktop/mobile SVG and three Lean module bytes exactly match the shipped commit. This is local integrated build and verified publication, not hosted CI, external bootstrap or fresh whole-project replay.",
         "status": "verified",
         "evidence_valid": true,
         "conflict": false
-      },
-      {
-        "id": "s944-codex-coulomb-narrative-followup",
-        "author": "Codex loop integrator",
-        "recorded_at": "2026-10-12T09:00:00.424093+00:00",
-        "summary": "Read-only recheck corrects the session 943 narrative concern: prop-2026-10-09-001 was explicitly approved on 2026-10-11 and applied by ancestor commit 6ce21a400d3ac9f06651e59acfff5f78c04dd547. A separately approved change 5bc87415f2bb1bdbc691fe1dda21f4314d217017 covers all real Z. Current imports and theorem body use the actual Coulomb realization, with pure-kernel/no-sorry guards. This is source/history verification, not a new compiler replay. The narrative saw only open proposals and a narrow commit window. Historical pending records are preserved. The three overdue manual experiments remain unmeasured at their original windows; no unsupported zero values were entered.",
-        "status": "verified",
-        "evidence_valid": true,
-        "conflict": true
       }
     ],
-    "latest_session": "944",
+    "latest_session": "945",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1436,7 +1427,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "e122042b03b29d3bf4a5b00354c06c8abef15223",
+      "to_revision": "45e05d8184f007a19af034032c8efba660ba8e46",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1448,7 +1439,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "e122042b03b29d3bf4a5b00354c06c8abef15223",
+          "to_revision": "45e05d8184f007a19af034032c8efba660ba8e46",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1606,19 +1597,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "e122042b03b29d3bf4a5b00354c06c8abef15223",
+      "revision": "45e05d8184f007a19af034032c8efba660ba8e46",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "f702834a09d4d24a95f8dff410de7da4ad499a5d895f3bffeae79c2cffb42ade"
+      "fingerprint": "2f176245354ecb7515e21e8a87f1c9a1fd3055655d2ec961aa049df01a12a2b1"
     },
     "replay": {
       "status": "stale",
       "revision": null,
-      "recorded_at": "2026-10-12T06:56:32Z",
-      "detail": "Environment replay: CLEAN (698 modules verified); replay verified artifacts since rebuilt (receipt fingerprint c3c704fea06e, current c4ae4462dc98).",
-      "fingerprint": "c3c704fea06efccd102033a5abb9feea4533c911fad0c6102d12acaa1a0b5b53",
-      "current_fingerprint": "c4ae4462dc98db9284fa2a4574bf9ddec06c7528ab99ec5087e69dfe8bcc140b"
+      "recorded_at": "2026-10-12T09:46:27Z",
+      "detail": "Environment replay: CLEAN (709 modules verified); replay verified artifacts since rebuilt (receipt fingerprint c4ae4462dc98, current 8c30d7f59832).",
+      "fingerprint": "c4ae4462dc98db9284fa2a4574bf9ddec06c7528ab99ec5087e69dfe8bcc140b",
+      "current_fingerprint": "8c30d7f5983296c940ba9d51bc3737c9fa9ef25017d2137cf4f646ebfec24019"
     },
     "publication": {
       "status": "stale",
@@ -1634,7 +1625,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-12T09:10:58.717848+00:00",
+      "recorded_at": "2026-10-12T09:47:34.549560+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1644,20 +1635,20 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 709,
+      "modules_measured": 711,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 8221
+      "excluded_unresolved_consumers": 8252
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
-    "review_lag_commits": 126,
+    "review_lag_commits": 134,
     "fingerprints": {
-      "lean_sources": "f702834a09d4d24a95f8dff410de7da4ad499a5d895f3bffeae79c2cffb42ade",
-      "census": "ec5e1024b5c91101bc8e99d7e06b9d41a79e14aad712eed8a4477fd2d9557430",
+      "lean_sources": "2f176245354ecb7515e21e8a87f1c9a1fd3055655d2ec961aa049df01a12a2b1",
+      "census": "5f58ac5930f11e45075afe9f91c5131882e09be50175d4315a51a47152be6b9d",
       "annotations": "0e3feb9accb86c0c066dd18745771ca515d7eecf5ef9c7fec7f77f9587d3e018"
     }
   }
