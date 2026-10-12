@@ -14,7 +14,7 @@ was frozen at session 307 until the session-789 documentation audit.
 
 **Honest done: <!-- AUTO-STATE:counts:headline -->651 = 560 genuine + 21 specified + 70 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->**, of <!-- AUTO-STATE:counts:total -->865<!-- /AUTO-STATE:counts:total --> tracked declarations. Silent axiom-discharge count: 0.
 
-**Axioms: <!-- AUTO-STATE:axioms -->133 axioms<!-- /AUTO-STATE:axioms -->** at <!-- AUTO-STATE:axioms:levels -->L2 45 · L3 19 · L4 68 · L5 1<!-- /AUTO-STATE:axioms:levels -->. Average trust level <!-- AUTO-STATE:axioms:trust-avg -->1.83<!-- /AUTO-STATE:axioms:trust-avg --> against a ≥ 2.20 target; <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct --> occur in the uncached axiom closures of registered validation witnesses (proof dependence, not experimental confirmation; unregistered rows remain unmeasured).
+**Axioms: <!-- AUTO-STATE:axioms -->133 axioms<!-- /AUTO-STATE:axioms -->** at <!-- AUTO-STATE:axioms:levels -->L2 45 · L3 19 · L4 68 · L5 1<!-- /AUTO-STATE:axioms:levels -->. Average trust level <!-- AUTO-STATE:axioms:trust-avg -->1.83<!-- /AUTO-STATE:axioms:trust-avg --> against a ≥ 2.20 target; <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct --> occur in measured axiom closures of registered validation witnesses (checked receipt reuse permitted; proof dependence is distinct from experimental confirmation, and unregistered rows remain unmeasured).
 
 **Validation benchmark rows: <!-- AUTO-STATE:experiments -->359<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->88<!-- /AUTO-STATE:validation-files --> files in 7 domains** (<!-- AUTO-STATE:experiments-passfail -->352 pass / 6 fail<!-- /AUTO-STATE:experiments-passfail -->). Every physics domain is past the ≥ 20 threshold.
 
@@ -51,7 +51,7 @@ polynomial solutions for all four levels and certified radical enclosures give
 a 4.323419–4.323422 GHz correction, leaving 1.062022–1.062026 GHz unexplained by
 the one-body model.
 
-The next model retains the displayed finite-mass terms of CODATA Eq. (30).
+The finite-mass extension retains the displayed finite-mass terms of CODATA Eq. (30).
 Their algebra follows from a specified energy expression; the physical mass law
 is not derived from the current project axioms. The angular term cancels in the
 1:2 fine-structure centroid, and the remaining term lowers the transition ratio
@@ -66,8 +66,9 @@ showing that the exclusion premise is achievable.
 transitions, including higher-order recoil, radiative and finite-size terms.
 The displayed numerical envelope covers input variation, not a physical
 remainder. A complete comparison also needs the measurement model and covariance.
-A common reduced-mass rescaling cannot repair the ratio. Operator-domain and
-completeness results remain separate. No new benchmark row is counted for these
+A common reduced-mass rescaling cannot repair the ratio. The relativistic
+Dirac operator domain and spectral completeness remain separate obligations;
+the nonrelativistic Coulomb realization is already proved in `HydrogenForm`. No new benchmark row is counted for these
 consequences of existing observations.
 [Radial derivation and source review](META/hydrogen-correction-936/research.md);
 [finite-mass conventions and remaining proof obligations](META/hydrogen-recoil-936/research-recoil.md).

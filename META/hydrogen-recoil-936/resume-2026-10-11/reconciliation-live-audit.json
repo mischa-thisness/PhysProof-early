@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-11T19:47:14.277673+00:00",
+  "author": "Codex research agent",
+  "scope": "Read-only reconciliation and three public JSON readbacks. No source edits, build, generation, publication, or lifecycle commands.",
+  "old_branch_head": "e32458f1792e402ebd2407f7849dda99d841872c",
+  "origin_main": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+  "main_only_commits": 42,
+  "branch_only_commits": 0,
+  "landing_merge": "008b8269f",
+  "source_checks": [
+    {
+      "path": "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean",
+      "sha256": "3b9b49a3da4e52ae82572cd24baf7a27560114bd94f20952073337644c2f8654",
+      "old_worktree_equals_main": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
+      "sha256": "16bffde6a538542b1103da0b296190c722ea672be963da95328f9f87e532d837",
+      "old_worktree_equals_main": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+      "sha256": "79053c1101f7ddaa7ad8bd34a1075714a6ec1d204ac914bdfcf4969da500fe3b",
+      "old_worktree_equals_main": true
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean",
+      "sha256": "2010dd4c195bd984bd67ea1211872c82109120fe910f966671badb40b21f61c4",
+      "old_worktree_equals_main": true
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+      "sha256": "99760de3b216477898e1fadd7c48f906ef8568acc6f915b0554e972bb1ae8bad",
+      "old_worktree_equals_main": true
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "sha256": "f58ba12c2824349be89f6b0d7b00ca2bd5d94455a527c780cc822c90ebcaa7f9",
+      "old_worktree_equals_main": true
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+      "sha256": "ff434e8c2e26f1bb10453122a0842d94751618c4ce6e1a96b1cfb166a34bf520",
+      "old_worktree_equals_main": true
+    },
+    {
+      "path": "PhysProof/Validation/Unified.lean",
+      "sha256": "9c6a377118082a2c3a21f7b76e809af7836ac4f3e8298410c101147fe7505959",
+      "old_worktree_equals_main": true
+    },
+    {
+      "path": "PhysProof/Computable/HydrogenDiracEnclosure.lean",
+      "sha256": "7412926a423b522a132e16c4fe67c03e442c0c26c465dcf11834a954de505d89",
+      "old_worktree_equals_main": true
+    },
+    {
+      "path": "data/validation-trails.json",
+      "sha256": "4d79e75588ea5ae4c5277953a01792d2ff353e53bcf6c6e75ef9a2f2ac514d18",
+      "old_worktree_equals_main": true
+    },
+    {
+      "path": "data/validation-evidence-reviews.json",
+      "sha256": "94d7fad7788637afe683be1907dda3c4a4124a6a6c2c65d2fbe174f889a6a0fa",
+      "old_worktree_equals_main": true
+    },
+    {
+      "path": "data/progress-evidence.json",
+      "sha256": "87144498087db0da795666b89ca0f5b57eecbdb5b1d5cc8f97a135a9a460e765",
+      "old_worktree_equals_main": true
+    }
+  ],
+  "untracked_old_worktree_counts": {
+    "identical_main": 180,
+    "different_main": 1,
+    "not_in_main": 2
+  },
+  "untracked_old_worktree_exceptions": {
+    "different_main": [
+      "JOURNAL/session-936.md"
+    ],
+    "not_in_main": [
+      "META/hydrogen-recoil-936/deployment-full-freshness-failed.json",
+      "META/hydrogen-recoil-936/seats-resume.json"
+    ]
+  },
+  "journal": {
+    "ours_is_strict_prefix_of_main": true,
+    "main_equals_canonical": true,
+    "old_characters": 9024,
+    "main_characters": 14206,
+    "appended_headings": [
+      "## Codex followup: Honest Ledger source audit (2026-10-10 UTC)",
+      "## Codex followup: Ledger publication verified (2026-10-10 UTC)",
+      "## Claude followup: cross-surface sync after the Codex stop (2026-10-11 UTC)",
+      "## Claude followup: Compassionate Decision module integrated (2026-10-11 UTC)"
+    ]
+  },
+  "historical_verification_receipts": [
+    {
+      "path": "META/hydrogen-recoil-936/verification-final/receipt.json",
+      "sha256": "76c77a9fd2166302a7cf66fa18b4b730f2e423addc48196bf371a4847d0139c5",
+      "sha_file_matches": true,
+      "commit": "87cb6529cb3d5eb119eb0c639c8f0d9f33bc5ad8",
+      "passed": true,
+      "steps": 16,
+      "all_step_exits_zero": true,
+      "source_changed": false,
+      "kernel_replay": {
+        "fingerprint": "7955cbcb888834791b9b720c88293ab85755429b4b5b7d1f8e6b4dcc35e724e5",
+        "completed_at": "2026-10-10T19:21:35Z",
+        "verdict": "Environment replay: CLEAN (684 modules verified)",
+        "current_artifact_fingerprint_matches": true,
+        "cached_verdict_used": true,
+        "fresh_origin_commit": "abbe530bb91313628fabf868ca479da9c7e73dcc",
+        "fresh_origin_receipt_sha256": "299b01a1ac082c4006a91bb3921b477c3fbf72518fcbfc105890a8f4e1db7dbe",
+        "result_sha256": "c0075f937cf0729d8acf09543d099d1499aa2f8df6db3a3223115647d534734f"
+      },
+      "limitations": [
+        "Local exact-commit verification with copied dependency, npm and project build caches; bootstrap skipped explicitly.",
+        "No claim of from-source Mathlib rebuild, independent kernel implementation, fresh public bootstrap, hosted CI, or dashboard publication.",
+        "Integrity contains advisory scientific and documentation findings; successful command exit is not a zero-finding claim."
+      ]
+    },
+    {
+      "path": "META/hydrogen-recoil-936/verification-fresh/receipt.json",
+      "sha256": "299b01a1ac082c4006a91bb3921b477c3fbf72518fcbfc105890a8f4e1db7dbe",
+      "sha_file_matches": true,
+      "commit": "abbe530bb91313628fabf868ca479da9c7e73dcc",
+      "passed": true,
+      "steps": 16,
+      "all_step_exits_zero": true,
+      "source_changed": false,
+      "kernel_replay": null,
+      "limitations": [
+        "Local exact-commit verification with copied dependency, npm and project build caches; bootstrap skipped explicitly.",
+        "No claim of from-source Mathlib rebuild, independent kernel implementation, fresh public bootstrap, hosted CI, or dashboard publication.",
+        "Integrity contains advisory scientific and documentation findings; successful command exit is not a zero-finding claim."
+      ]
+    }
+  ],
+  "historical_graph_review": {
+    "path": "META/hydrogen-recoil-936/release-graph-review.json",
+    "sha256": "4374afa46ea221f96901ae7411910538c7c587a064eaccbc405985b01aaefb2b",
+    "revision": "87cb6529cb3d5eb119eb0c639c8f0d9f33bc5ad8",
+    "summary": {
+      "live_modules": 683,
+      "root_reachable_modules": 683,
+      "full_module_graph_modules": 683,
+      "full_module_graph_edges": 1541,
+      "full_graph_matches_source_imports": true,
+      "source_metadata_nodes": 488,
+      "curated_database_nodes": 488,
+      "duplicate_source_metadata_ids": {},
+      "hydrogen_and_unified_ids_checked": 8,
+      "all_target_ids_unique_and_canonical": true,
+      "curated_required_prerequisites_checked": 21,
+      "compiler_modules_checked": 10,
+      "import_cycles": 0,
+      "curated_cycle_components": 3,
+      "baseline_curated_cycle_components": 3,
+      "new_curated_cycles": 0,
+      "curated_missing_live_modules": 205,
+      "baseline_missing_live_modules": 204,
+      "expected_additional_compatibility_shim": "PhysProof/Computable/HydrogenDiracEnclosure.lean",
+      "ghost_curated_module_paths": 0
+    },
+    "limits": "Counts describe the prior release. Nine relevant modules and the shim retain exact source bytes on current main; a fresh full graph or compiler audit was not run."
+  },
+  "historical_freshness_failure": {
+    "path": "META/hydrogen-recoil-936/deployment-full-freshness-failed.json",
+    "sha256": "d6afbb9a2aa4d7cef11af9703ba3a5f81897ffb4d890dd7a211843b8f2076516",
+    "generated": "2026-10-10T19:35:44.305557+00:00",
+    "head": "e32458f1792e402ebd2407f7849dda99d841872c",
+    "counts": {
+      "OK": 27,
+      "STALE": 1
+    },
+    "exit_code": 1,
+    "non_ok_rows": [
+      {
+        "stat": "closed (trust-weighted)",
+        "pill_labels": [
+          "closed (trust-weighted)"
+        ],
+        "verdict": "STALE",
+        "reasons": [
+          "STALE: census_current: shipped True \u2260 fresh False"
+        ],
+        "fields": [
+          {
+            "name": "raw",
+            "live": 650,
+            "shipped": 650,
+            "fresh": 650
+          },
+          {
+            "name": "weighted",
+            "live": 599.8,
+            "shipped": 599.8,
+            "fresh": 599.8
+          },
+          {
+            "name": "ratio",
+            "live": 0.9228,
+            "shipped": 0.9228,
+            "fresh": 0.9228
+          },
+          {
+            "name": "census_current",
+            "live": true,
+            "shipped": true,
+            "fresh": false
+          }
+        ]
+      }
+    ]
+  },
+  "subsequent_checker_repair": {
+    "commit": "77aee43fdfdadf8911e48fb6a024126477527eb2",
+    "followups": [
+      "b30403af12950c729de4508322f9e08cd87f6ab5",
+      "cc33cded1b7917ee2fb8c811d3b70be29b291c2f"
+    ],
+    "receipt": "META/claude-sync-2026-10-10/compassionate-decision/post-fix-full-freshness.json",
+    "receipt_sha256": "1e07bc8f41bbe5ead486613c3c82c6ee2cb1deaa1a078043d154d149d9e4a17b",
+    "generated": "2026-10-11T02:08:09.597575+00:00",
+    "head": "08254104034cef0df8b98e6f156095b368f954c0",
+    "counts": {
+      "OK": 28
+    },
+    "exit_code": 0,
+    "limit": "Historical successful repaired check, not a fresh check of current main or a retroactive passing result for the interrupted deployment."
+  },
+  "public_readbacks": [
+    {
+      "url": "https://physproof.thisness.us/api/intelligence",
+      "user_agent": "physproof-freshness-check/1",
+      "cache_control": "no-cache",
+      "response_sha256": "69b0f2deed7d84f4be8e1f622738e06e29e5f33ff649bd4bf706780986626dcc",
+      "response_bytes": 1542852,
+      "response_saved_at": "2026-10-11T19:44:04.203443+00:00"
+    },
+    {
+      "url": "https://physproof.thisness.us/api/unified-validation",
+      "user_agent": "physproof-freshness-check/1",
+      "cache_control": "no-cache",
+      "response_sha256": "82cd9ac7b7388b44c7624c64c59e12da58967fbe1cb6531fde0ed06ec0310cf4",
+      "response_bytes": 690020,
+      "response_saved_at": "2026-10-11T19:44:04.645763+00:00"
+    },
+    {
+      "url": "https://physproof.thisness.us/api/progress",
+      "user_agent": "physproof-freshness-check/1",
+      "cache_control": "no-cache",
+      "response_sha256": "af4f479b24d591b53f85d24a7969e8a117a30ebe5b3278915f07491f47be3045",
+      "response_bytes": 53684,
+      "response_saved_at": "2026-10-11T19:44:04.956460+00:00"
+    }
+  ],
+  "live_publish": {
+    "nonce": "2e5a66fdfe80407aa728d850a9484112",
+    "git_hash_full": "ca07d59f71084ad4b73c15de88a201e14e88a0ae",
+    "physproof_tree": "27cfa9aa61e236c3d6537c91a12276ed720b356b",
+    "physproof_root": "29d4d2b6ce6de1b3b1d23ca170d136c99c93109b",
+    "tree_dirty": false,
+    "source_dirty": false,
+    "seat": "legion-cachy",
+    "refresh_started_at": "2026-10-11T18:07:35.882425+00:00",
+    "refresh_finished_at": "2026-10-11T18:08:27.403379+00:00"
+  },
+  "unified": {
+    "counts": {
+      "rows": 359,
+      "registered": 261,
+      "reviewed": 16,
+      "source_audited": 10,
+      "predictions": 249,
+      "bands": 60,
+      "refutations": 88,
+      "domains": {
+        "information_theory": 47,
+        "other": 77,
+        "condensed_matter": 28,
+        "cosmology_gravity": 42,
+        "particle_physics": 88,
+        "quantum_info": 43,
+        "quantum_gravity": 34
+      }
+    },
+    "hub": {
+      "name": "PhysProof.unified_validation_with_finite_mass",
+      "file": "PhysProof/Validation/Unified.lean",
+      "line": 123
+    },
+    "top_level_differences_from_main": [
+      "source_fingerprint"
+    ],
+    "all_rows_equal_main": true,
+    "live_source_fingerprint": "6901cad27b4b5a188347f1675c31550e1f344d7a31fdbcb222e03413dcbbdfbe",
+    "main_source_fingerprint": "fea1252c7c4ae052e1b7e9b0f7a5fea854cd400dc0f45177dee31f90ddf4b087",
+    "verification": {
+      "local_build": false,
+      "receipt": "META/claude-sync-2026-10-10/compassionate-decision/build.json",
+      "checked_at": null,
+      "scope": "Source snapshot. No matching local full-build receipt."
+    },
+    "hydrogen_row_equal_main": true,
+    "hydrogen_value_hz": 730690248610790,
+    "hydrogen_uncertainty_hz": 480,
+    "hydrogen_claims": [
+      "PhysProof.hydrogen2026_refutes_leading_band",
+      "PhysProof.hydrogen2026_refutes_dirac_band",
+      "PhysProof.hydrogen_refutes_finite_mass_band"
+    ],
+    "hydrogen_registered": false,
+    "hydrogen_audit_current": true
+  },
+  "progress": {
+    "equals_main_tracked_report": true,
+    "source_revision": "ca07d59f71084ad4b73c15de88a201e14e88a0ae",
+    "reviewed_revision": "d9c07b698a025479c9021510ddaf3b3214dcf306",
+    "scope_gains_status": "stale",
+    "hydrogen_gains": [
+      {
+        "id": "hydrogen-radial-correction",
+        "status": "stale",
+        "source": {
+          "name": "PhysProof.hydrogen_correction_certificate",
+          "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+          "line": 378,
+          "kind": "theorem"
+        }
+      },
+      {
+        "id": "hydrogen-finite-mass-correction",
+        "status": "stale",
+        "source": {
+          "name": "PhysProof.hydrogen_finite_mass_certificate",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+          "line": 171,
+          "kind": "theorem"
+        }
+      }
+    ],
+    "evidence": {
+      "source": {
+        "status": "dirty",
+        "revision": "ca07d59f71084ad4b73c15de88a201e14e88a0ae",
+        "recorded_at": null,
+        "detail": "Working tree differs from this commit.",
+        "lean_source_unchanged": true,
+        "fingerprint": "2e8020a80b9457b01877b34d20a67e18e5f03fa7931b2893ae515e8da1b01220"
+      },
+      "replay": {
+        "status": "partial",
+        "revision": null,
+        "recorded_at": "2026-10-11T17:40:06Z",
+        "detail": "Environment replay: CLEAN (695 modules verified); cache binds compiled artifacts, not a recorded Git revision.",
+        "fingerprint": "a6db7f8c269d47f104931360b94e30c1aa4deddfbdf5ee00147fa2e82923967f",
+        "current_fingerprint": "a6db7f8c269d47f104931360b94e30c1aa4deddfbdf5ee00147fa2e82923967f"
+      },
+      "publication": {
+        "status": "stale",
+        "revision": "631aefbb923840a360d3ee9c0c7ffa8d7587349e",
+        "recorded_at": "2026-10-04T23:26:12.688924+00:00",
+        "reference": {
+          "file": "META/session-continuity-2026-10-04/publication-receipt.json",
+          "line": 1,
+          "name": "Publication receipt"
+        },
+        "detail": "Last separately recorded live verification; generating this payload does not verify its publication."
+      },
+      "build": {
+        "status": "partial",
+        "revision": null,
+        "recorded_at": "2026-10-11T17:41:51.437316+00:00",
+        "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
+      }
+    },
+    "explanation": "Annotation status compares the whole Lean source fingerprint with reviewed_revision. Unrelated later source additions make annotations stale despite unchanged hydrogen files. Rebinding requires full annotation review."
+  },
+  "intelligence": {
+    "benchmark_stats_equal_main": true,
+    "benchmark_shared_fields_equal_main": true,
+    "axiom_matrix_stats_equal_main": true,
+    "axiom_matrix_stats": {
+      "total_axioms": 133,
+      "total_experiments": 359,
+      "axioms_with_experiment_coverage": 0,
+      "coverage_pct": 0,
+      "axioms_with_any_usage": 73,
+      "reachable_coverage_pct": 54.9,
+      "dead_axioms": 60,
+      "reserved_axioms": 73,
+      "by_level": {
+        "kernel": {
+          "count": 0,
+          "covered": 0
+        },
+        "mathlib-debt": {
+          "count": 2,
+          "covered": 0
+        },
+        "physics": {
+          "count": 131,
+          "covered": 0
+        },
+        "placeholder": {
+          "count": 0,
+          "covered": 0
+        }
+      },
+      "coverage_basis": "measured Lean axiom closures of registered validation witnesses; checked receipt reuse permitted",
+      "coverage_scope": "registered witnesses only; proof dependence is not experimental confirmation",
+      "experiments_with_witness": 265,
+      "experiments_without_witness": 94,
+      "registered_witnesses_measured": 397,
+      "evidence_status": "current"
+    },
+    "live_graph_counts": {
+      "node_count": 694,
+      "edge_count": 1566
+    },
+    "main_graph_counts": {
+      "node_count": 696,
+      "edge_count": 1573
+    },
+    "live_trust": {
+      "raw_headline_done": 651,
+      "trust_weighted_done": 600.8,
+      "census_current": true,
+      "census_generated": "2026-10-11T17:48:43.899835+00:00"
+    },
+    "main_tracked_trust": {
+      "raw_headline_done": 651,
+      "trust_weighted_done": 600.8,
+      "census_current": false,
+      "census_generated": "2026-10-11T18:45:06.781093+00:00"
+    }
+  },
+  "limits": [
+    "No current full-tier live freshness run in this subtask; the parent separately reported 58 freshness-checker, six root-census and four producer-key tests passing. These are test-suite results, not current publication verification.",
+    "No physical-law claim was strengthened. CODATA displayed finite-mass terms remain a specified model; project-axiom empirical closure remains zero of 133.",
+    "Historical graph, build and replay receipts bind their recorded sources/artifacts and cannot be relabeled as a new current-main run.",
+    "No merge is required for the old committed branch. Archive only missing owned evidence; preserve newer main sources and immutable journals."
+  ]
+}

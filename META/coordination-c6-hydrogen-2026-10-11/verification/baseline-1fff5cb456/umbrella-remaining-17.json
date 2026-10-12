@@ -1,0 +1,37 @@
+{
+  "name": "umbrella-remaining-17",
+  "argv": [
+    "bash",
+    "tests/emission-compliance-record-guard.sh"
+  ],
+  "effective_argv": [
+    "bwrap",
+    "--die-with-parent",
+    "--bind",
+    "/",
+    "/",
+    "--dev-bind",
+    "/dev",
+    "/dev",
+    "--bind",
+    "/home",
+    "/home",
+    "--bind",
+    "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/wrangler-home",
+    "/home/mischa/.wrangler",
+    "--",
+    "bash",
+    "tests/emission-compliance-record-guard.sh"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/isolated-checkout",
+  "started_at": "2026-10-11T22:26:38.539368+00:00",
+  "finished_at": "2026-10-11T22:26:38.973992+00:00",
+  "duration_seconds": 0.435,
+  "exit_code": 0,
+  "timed_out": false,
+  "stdout": "umbrella-remaining-17.stdout.txt",
+  "stderr": "umbrella-remaining-17.stderr.txt",
+  "stdout_sha256": "f6909b425edca9105c2e66e254b80f2ccff43cd768b797222e3cad1f85609e56",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "unittest_counts": []
+}

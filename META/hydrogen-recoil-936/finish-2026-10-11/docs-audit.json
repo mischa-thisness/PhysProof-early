@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-11T20:04:06.435352+00:00",
+  "author": "Codex research agent",
+  "session_id": "938",
+  "investigation_id": "hydrogen-docs-refresh",
+  "source_revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+  "scope": "Focused current-documentation audit of hydrogen, finite-mass validation, omnibus aggregation, benchmark terminology and axiom-dependency evidence. No new scientific claims, Lean edits, builds, generation, commits or publication by this agent.",
+  "edited_documents": [
+    {
+      "path": "README.md",
+      "sha256_current": "7fe49a2006963c990f79e60e273612140dae9a180534fbffb528fb59507ce8bd",
+      "authored_text_sha256": "f426181fe7c9d5c4c4602d9d419ea97ee1b903c3977d96936fce909597750f15",
+      "auto_state_block_count": 46,
+      "auto_state_equals_head_at_audit": true,
+      "edit_scope": "Authored prose and module map only; parent owns generated values."
+    },
+    {
+      "path": "ROADMAP.md",
+      "sha256_current": "d74e2bd0d5940c94f48d2104b58f07bfd895ed99541fe696670cebbef8f3b732",
+      "authored_text_sha256": "37decd477bf84d160238c3b4f389b6d83ffc8f7071c4eea846f133ed8d11567d",
+      "auto_state_block_count": 18,
+      "auto_state_equals_head_at_audit": true,
+      "edit_scope": "Authored prose and module map only; parent owns generated values."
+    },
+    {
+      "path": "OPERATIONS.md",
+      "sha256_current": "8c73735773f86e1014ed83987c448666199dcdf46a1592d248bd176b16d7b021",
+      "authored_text_sha256": "04e9320f2f510da91a6e11db577e839d12cbf2a75180140fd2adfc80807c199f",
+      "auto_state_block_count": 8,
+      "auto_state_equals_head_at_audit": true,
+      "edit_scope": "Authored prose and module map only; parent owns generated values."
+    },
+    {
+      "path": "docs/VALIDATION-AS-PROOF.md",
+      "sha256_current": "2bd54f3f7284d03503361bc0f12e6ed0bdbb96d05abf98283f78769a50582ccd",
+      "authored_text_sha256": "2bd54f3f7284d03503361bc0f12e6ed0bdbb96d05abf98283f78769a50582ccd",
+      "auto_state_block_count": 0,
+      "auto_state_equals_head_at_audit": true,
+      "edit_scope": "Authored prose and module map only; parent owns generated values."
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256_current": "7c607ceef5526c01c7159175a7eacd9295a36394ea5674bf12ab0dd95d8b3c86",
+      "authored_text_sha256": "4f552c2ef762652a304d19d8fa2df7d9f876359d36ff5c5b1cf2d10e4052b667",
+      "auto_state_block_count": 2,
+      "auto_state_equals_head_at_audit": true,
+      "edit_scope": "Authored prose and module map only; parent owns generated values."
+    },
+    {
+      "path": "docs/QUICKSTART.md",
+      "sha256_current": "0a00f4cafe12ee48fb9b044c86ac225b96f3c13a56a3f40d880d553ebb0408a2",
+      "authored_text_sha256": "5f3d65021bf7f40b98dae023bdbe53122650013060132a4b5d42288eec8b971b",
+      "auto_state_block_count": 6,
+      "auto_state_equals_head_at_audit": true,
+      "edit_scope": "Authored prose and module map only; parent owns generated values."
+    },
+    {
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256_current": "d2088abfd0d103b44064eff415251f5fe03dca2165359c54303d74fcec7d1378",
+      "authored_text_sha256": "59e800566a4e11a0d67b32546930a80c75be4a2e2f75eb7f8516fce16af8e1c0",
+      "auto_state_block_count": 12,
+      "auto_state_equals_head_at_audit": true,
+      "edit_scope": "Authored prose and module map only; parent owns generated values."
+    },
+    {
+      "path": "docs/PITCHES.md",
+      "sha256_current": "204be555428f7770e18c12d4c33cd39d9670919525567290a093dc44b5a32894",
+      "authored_text_sha256": "8543e6f3b75bd352383b2074dd046bac441281f6112f17c069b4c729fc98e1ae",
+      "auto_state_block_count": 10,
+      "auto_state_equals_head_at_audit": true,
+      "edit_scope": "Authored prose and module map only; parent owns generated values."
+    },
+    {
+      "path": "docs/DASHBOARD-GUIDE.md",
+      "sha256_before": "8fbd4b0e5ebd761d182138e176b22bbb9d78327133faa5b1370c14c287c3e215",
+      "sha256_current": "fe0fc060889de89b57ca08eab4e1b3ac801ddc2920f44197ec688d8a222a4ba2",
+      "auto_state_block_count": 0,
+      "edit_scope": "New create-only validation build receipt CLI guidance; no commands executed."
+    }
+  ],
+  "findings_fixed": [
+    {
+      "paths": [
+        "README.md"
+      ],
+      "finding": "Older aggregate theorem name and nine-record audit description; experiment wording implied independent measurements.",
+      "resolution": "Link the finite-mass aggregate, describe the ten selected source audits, add the hydrogen example and label generated corpus counts as benchmark rows."
+    },
+    {
+      "paths": [
+        "docs/ARCHITECTURE.md",
+        "ROADMAP.md",
+        "docs/VALIDATION-AS-PROOF.md"
+      ],
+      "finding": "Nonrelativistic Coulomb realization described as open; relativistic scope not clearly distinguished; new implementation modules and compatibility shim absent from current map.",
+      "resolution": "Describe the proved nonrelativistic realization, retain the open Dirac domain/completeness boundary, and list canonical model/enclosure/test/aggregate paths plus the import-only shim."
+    },
+    {
+      "paths": [
+        "docs/VALIDATION-AS-PROOF.md",
+        "docs/PITCHES.md"
+      ],
+      "finding": "Template prose conflated recorded comparisons with derivation from axioms; advised widening failed bounds; scope descriptions implied every row was an experimental theorem.",
+      "resolution": "Separate measurement, model bound, derived observable, comparison and falsifier. Retain failures, identify calibration and omitted corrections, and distinguish benchmark reference/fit/computation rows."
+    },
+    {
+      "paths": [
+        "OPERATIONS.md"
+      ],
+      "finding": "Claimed omnibus-check was not yet in INTEGRITY_CHECKS; obsolete post-generation instructions, graph-based axiom coverage, and vacuous entries included in headline description.",
+      "resolution": "Document current integrity membership and extractor/generator/extractor flow, measured closure coverage with checked reuse, and current headline exclusions."
+    },
+    {
+      "paths": [
+        "docs/AUDIT-PROTOCOL.md",
+        "docs/QUICKSTART.md"
+      ],
+      "finding": "Heterogeneous row count described as independent experiments; axiom closure text omitted checked receipt reuse.",
+      "resolution": "Use benchmark-row terminology and describe actual evidence reuse."
+    },
+    {
+      "paths": [
+        "docs/DASHBOARD-GUIDE.md"
+      ],
+      "finding": "Current catalogue receipt workflow was undocumented after the recorder required an explicit create-only receipt destination.",
+      "resolution": "Document checkpoint \u2192 successful full wrapper build \u2192 record-build with --receipt, full-log retention, optional same-path --log/--saved-log, custom checkpoint behavior and separate replay/publication evidence."
+    }
+  ],
+  "validation": {
+    "git_diff_check_exit": 0,
+    "source_checks": {
+      "new_aggregate_exists": true,
+      "nonrelativistic_realization_proved": true,
+      "ten_source_review_records": true,
+      "omnibus_check_in_integrity": true,
+      "extractor_generator_extractor": true,
+      "matrix_checked_receipt_reuse": true,
+      "published_compatibility_shim_exists": true,
+      "canonical_enclosure_paths_exist": true,
+      "receipt_cli_begin": true,
+      "receipt_cli_record": true,
+      "receipt_cli_destination": true,
+      "receipt_cli_input_log": true,
+      "receipt_cli_retained_log": true,
+      "receipt_cli_checkpoint": true
+    },
+    "new_local_markdown_links": [
+      {
+        "document": "README.md",
+        "target": "PhysProof/Validation/Unified.lean",
+        "exists": true
+      },
+      {
+        "document": "README.md",
+        "target": "data/validation-evidence-reviews.json",
+        "exists": true
+      },
+      {
+        "document": "README.md",
+        "target": "META/ledger-evidence-audit-2026-10-09/README.md",
+        "exists": true
+      },
+      {
+        "document": "README.md",
+        "target": "docs/REPRODUCIBILITY.md",
+        "exists": true
+      },
+      {
+        "document": "README.md",
+        "target": "docs/YANG-MILLS-CONSTRUCTION.md",
+        "exists": true
+      },
+      {
+        "document": "OPERATIONS.md",
+        "target": "docs/VALIDATION-AS-PROOF.md",
+        "exists": true
+      },
+      {
+        "document": "OPERATIONS.md",
+        "target": "AGENTS.md",
+        "exists": true
+      },
+      {
+        "document": "docs/DASHBOARD-GUIDE.md",
+        "target": "../AGENTS.md",
+        "exists": true
+      }
+    ],
+    "all_auto_state_blocks_preserved_during_authored_pass": true,
+    "note": "Preservation was asserted against the pre-edit text before parent regeneration. Parent may refresh AUTO-STATE blocks and generated files after this handoff."
+  },
+  "reviewed_unchanged": [
+    "CLAUDE.md generated snapshot: parent owns refresh",
+    "docs/generated/dashboard-glossary.md: existing finite-mass entries retain correct model/remainder limitations",
+    "docs/RESEARCH-EXPERIMENTAL-BENCHMARKS.md: explicitly dated session-397 research artifact, left historical",
+    "docs/milestones/* and docs/audit-archive/*: historical snapshots, left unchanged",
+    "Papers/* and JOURNAL/*: no edits"
+  ],
+  "limits": [
+    "This is a focused documentation audit, not a fresh literature review or exhaustive verification of every unrelated claim in all project documents.",
+    "No declaration type, numeric measurement, uncertainty, theory bound, generated counter or review status was changed by this agent.",
+    "Current build, metrics, Progress review, dashboard generation and publication remain the parent/integrator responsibility."
+  ]
+}

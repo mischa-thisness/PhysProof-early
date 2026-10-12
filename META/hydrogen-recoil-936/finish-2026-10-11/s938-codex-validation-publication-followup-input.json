@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "author": "Codex",
+  "session_id": "938",
+  "investigation_id": "hydrogen-docs-refresh",
+  "id": "s938-codex-validation-publication-followup",
+  "kind": "followup",
+  "subject": {
+    "kind": "decision",
+    "id": "s938-validation-refresh-publication"
+  },
+  "status": "open",
+  "summary": "The local work is verified and ready for integration. The pre-publication check has21OK and7INCONCLUSIVE rows, with no fidelity/regression/instrument failure. The remaining action is integrator-owned merge, regeneration and publication, preserving canonical concurrent work. This worker has not taken over that role.",
+  "evidence": [
+    {
+      "label": "Verified closeout and remaining publication work",
+      "path": "META/hydrogen-recoil-936/finish-2026-10-11/HANDOFF.md"
+    },
+    {
+      "label": "Current full local build receipt",
+      "path": "META/hydrogen-recoil-936/finish-2026-10-11/fresh-build.json"
+    },
+    {
+      "label": "Pre-publication live freshness comparison",
+      "path": "META/hydrogen-recoil-936/finish-2026-10-11/live-freshness-before-publication.json"
+    }
+  ]
+}

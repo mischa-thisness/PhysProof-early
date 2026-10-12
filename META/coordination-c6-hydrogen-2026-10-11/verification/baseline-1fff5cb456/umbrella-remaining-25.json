@@ -1,0 +1,39 @@
+{
+  "name": "umbrella-remaining-25",
+  "argv": [
+    "python3",
+    "tests/test-backup-offsite.py"
+  ],
+  "effective_argv": [
+    "bwrap",
+    "--die-with-parent",
+    "--bind",
+    "/",
+    "/",
+    "--dev-bind",
+    "/dev",
+    "/dev",
+    "--bind",
+    "/home",
+    "/home",
+    "--bind",
+    "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/wrangler-home",
+    "/home/mischa/.wrangler",
+    "--",
+    "python3",
+    "tests/test-backup-offsite.py"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/isolated-checkout",
+  "started_at": "2026-10-11T22:26:40.844973+00:00",
+  "finished_at": "2026-10-11T22:26:41.813994+00:00",
+  "duration_seconds": 0.969,
+  "exit_code": 0,
+  "timed_out": false,
+  "stdout": "umbrella-remaining-25.stdout.txt",
+  "stderr": "umbrella-remaining-25.stderr.txt",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "f706ddce297c8c64da172f6325ff74c8cf6e477602313f99287f8d36343d1976",
+  "unittest_counts": [
+    14
+  ]
+}

@@ -1,0 +1,25 @@
+test_detached_integrator_can_audit_integration (mutation_tests.Dispositions.test_detached_integrator_can_audit_integration) ... ERROR
+
+======================================================================
+ERROR: test_detached_integrator_can_audit_integration (mutation_tests.Dispositions.test_detached_integrator_can_audit_integration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/detached_integrator_identity-mutant/tests/test-coordination-dispositions.py", line 443, in test_detached_integrator_can_audit_integration
+    result = self.disposition("integrate")
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/detached_integrator_identity-mutant/tests/test-coordination-dispositions.py", line 115, in disposition
+    return self.registry.disposition(command, "fixture-task", **options)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/detached_integrator_identity-mutant/scripts/coordination.py", line 476, in disposition
+    actor_branch=git(self.root, "symbolic-ref", "--short", "HEAD"),
+                 ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/detached_integrator_identity-mutant/scripts/coordination.py", line 50, in git
+    return git_bytes(cwd, *args).decode().strip()
+           ~~~~~~~~~^^^^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/detached_integrator_identity-mutant/scripts/coordination.py", line 45, in git_bytes
+    raise CoordinationError(p.stderr.decode(errors="replace").strip() or "Git command failed")
+coordination_dispositions.CoordinationError: fatal: ref HEAD is not a symbolic ref
+
+----------------------------------------------------------------------
+Ran 1 test in 0.088s
+
+FAILED (errors=1)

@@ -540,6 +540,8 @@ test: test-bound-widening honesty-self-test
 	@python3 tests/dashboard-freshness-check.py
 	@python3 tests/test-census-contract-root-module.py
 	@python3 tests/test-root-module-lifecycle.py
+	@python3 tests/test-unified-build-receipts.py
+	@python3 tests/test-unified-validation.py
 	@python3 tests/test-gitleaks-config.py
 	@python3 tests/test-deploy-ordering-guard.py
 	@python3 tests/test-prune-worktrees-safety.py

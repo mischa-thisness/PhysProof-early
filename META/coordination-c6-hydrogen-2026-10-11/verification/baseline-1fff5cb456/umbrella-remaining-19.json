@@ -1,0 +1,39 @@
+{
+  "name": "umbrella-remaining-19",
+  "argv": [
+    "python3",
+    "tests/test-axiom-census-cache.py"
+  ],
+  "effective_argv": [
+    "bwrap",
+    "--die-with-parent",
+    "--bind",
+    "/",
+    "/",
+    "--dev-bind",
+    "/dev",
+    "/dev",
+    "--bind",
+    "/home",
+    "/home",
+    "--bind",
+    "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/wrangler-home",
+    "/home/mischa/.wrangler",
+    "--",
+    "python3",
+    "tests/test-axiom-census-cache.py"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/isolated-checkout",
+  "started_at": "2026-10-11T22:26:39.051316+00:00",
+  "finished_at": "2026-10-11T22:26:39.158165+00:00",
+  "duration_seconds": 0.107,
+  "exit_code": 0,
+  "timed_out": false,
+  "stdout": "umbrella-remaining-19.stdout.txt",
+  "stderr": "umbrella-remaining-19.stderr.txt",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "567a14098a1bcd9a738ede67e8907ea721960e9f2e0e466a4bbc21b0beb41263",
+  "unittest_counts": [
+    33
+  ]
+}

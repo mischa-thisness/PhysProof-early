@@ -1,0 +1,41 @@
+{
+  "name": "dashboard-smoke",
+  "argv": [
+    "node",
+    "tests/dashboard-smoke.js"
+  ],
+  "effective_argv": [
+    "bwrap",
+    "--die-with-parent",
+    "--bind",
+    "/",
+    "/",
+    "--dev-bind",
+    "/dev",
+    "/dev",
+    "--bind",
+    "/home",
+    "/home",
+    "--bind",
+    "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/wrangler-home",
+    "/home/mischa/.wrangler",
+    "--",
+    "node",
+    "tests/dashboard-smoke.js"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/final-checkout",
+  "started_at": "2026-10-11T22:34:20.384141+00:00",
+  "finished_at": "2026-10-11T22:34:34.356306+00:00",
+  "duration_seconds": 13.972,
+  "exit_code": 0,
+  "timed_out": false,
+  "stdout": "dashboard-smoke.stdout.txt",
+  "stderr": "dashboard-smoke.stderr.txt",
+  "stdout_sha256": "6b7a095225f4aeb0790cac1d0e68035460ea419c44ed8afb4d9220857375bf4f",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "unittest_counts": [],
+  "passed_assertions": 16,
+  "warnings": 1,
+  "hard_assertions_summary": true,
+  "server_processes_receipt": "smoke-server-processes.json"
+}

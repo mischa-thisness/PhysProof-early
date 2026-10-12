@@ -1,0 +1,41 @@
+{
+  "command": [
+    "python3",
+    "scripts/coordination.py",
+    "claim",
+    "--task",
+    "codex-coordination-c2-disposition-fixtures-2026-10-11",
+    "--owner",
+    "codex",
+    "--base",
+    "963bdabae3dca4ce63947ce2e2f60d264e09b49f",
+    "--scope",
+    "tests/test-coordination-dispositions.py",
+    "--dependency",
+    "codex-coordination-c2-hardening-2026-10-11",
+    "--ttl",
+    "21600"
+  ],
+  "exit_code": 0,
+  "result": {
+    "task": "codex-coordination-c2-disposition-fixtures-2026-10-11",
+    "owner": "codex",
+    "worktree": "/home/mischa/.codex/worktrees/coordination-c2-hardening/PhysProof",
+    "base": "963bdabae3dca4ce63947ce2e2f60d264e09b49f",
+    "branch": "codex/coordination-c2-hardening",
+    "scopes": [
+      "tests/test-coordination-dispositions.py"
+    ],
+    "dependencies": [
+      "codex-coordination-c2-hardening-2026-10-11"
+    ],
+    "session_id": null,
+    "state": "active",
+    "created_at": "2026-10-11T23:14:19.727352+00:00",
+    "heartbeat_at": "2026-10-11T23:14:19.727363+00:00",
+    "expires_at": 1791782059.7273662,
+    "history": [],
+    "evidence": []
+  },
+  "reason": "Existing C1 fixture submits untracked evidence; update fixture to obey the new committed-evidence rule without weakening it."
+}

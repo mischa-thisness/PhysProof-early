@@ -19,7 +19,7 @@
   "sandbox": {
     "dirs": ["PhysProof", "scripts", "data", "docs", "JOURNAL", "Papers", "tests/honesty-fraud-corpus"],
     "globs": ["META/*/publication-receipt.json"],
-    "collectors": ["continuity_evidence"],
+    "collectors": ["continuity_evidence", "validation_build_receipts"],
     "root_files": {
       "max_bytes": 16777216,
       "exclude": ["*.log", ".build-*", ".env", ".env.*", "*.tmp", "*.lock", "*.pid",
@@ -196,10 +196,11 @@
     {"stat": "Progress line", "pill_labels": ["Progress"],
      "fields": [
        {"name": "rendered", "live": "progress:", "fresh": {"store": ".progress-observatory.json", "path": ""}, "transform": "progress_text"},
-       {"name": "source_revision", "live": "progress:source_revision"}
+       {"name": "source_revision", "live": "progress:source_revision"},
+       {"name": "build_evidence", "live": "progress:evidence.build", "fresh": {"store": ".progress-observatory.json", "path": "evidence.build"}}
      ],
      "contracts": [{"name": "progress_revision"}],
-     "inputs": {"sources": ["PhysProof/**/*.lean", "PhysProof.lean", "data/progress-evidence.json", "scripts/build-progress-observatory.py", "scripts/_session_continuity.py", "JOURNAL/continuity/*.json", "META/*/publication-receipt.json"], "files": [".envcheck-result", ".last-build-output.exit"], "head": true}},
+     "inputs": {"sources": ["PhysProof/**/*.lean", "PhysProof.lean", "data/progress-evidence.json", "scripts/build-progress-observatory.py", "scripts/_session_continuity.py", "JOURNAL/continuity/*.json", "META/*/publication-receipt.json"], "files": [".envcheck-result", ".last-build-output.exit"], "validation_build_receipts": true, "head": true}},
     {"stat": "Roadmap page", "pill_labels": ["Roadmap"],
      "fields": [
        {"name": "markdown_sha256", "live": "roadmap:markdown", "fresh": {"file": "ROADMAP.md"}, "transform": "sha256"},

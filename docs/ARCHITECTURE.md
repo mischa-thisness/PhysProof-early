@@ -206,7 +206,10 @@ PhysProof/
 │   │   │   └── Maxwell.lean                    # U(1) gauge theory
 │   │   ├── Quantum/
 │   │   │   ├── HilbertSpaceQM.lean             # States, observables, Born rule
-│   │   │   ├── HydrogenForm.lean               # Energy ≥ −1/2; concrete operator realization stays open
+│   │   │   ├── HydrogenForm.lean               # Energy ≥ −1/2 and unique self-adjoint Coulomb realization
+│   │   │   ├── CoulombDiracQuantization.lean   # Energy derived from coupled radial polynomial equations
+│   │   │   ├── CoulombDiracPolynomialWitness.lean # Nonzero polynomial witnesses for the four hydrogen levels
+│   │   │   ├── CoulombFiniteMass.lean          # Algebra of specified displayed CODATA mass terms
 │   │   │   ├── GridState.lean                  # Local square-grid Hamiltonians and matrix entropy
 │   │   │   ├── SchrodingerEquation.lean        # iℏ∂ψ/∂t = Hψ
 │   │   │   ├── HarmonicOscillator.lean         # Fock space, creation/annihilation
@@ -275,28 +278,35 @@ PhysProof/
 │       ├── GrandUnification.lean                # THE Grand Unified Proof capstone (Phase 9)
 │       └── RiemannHypothesis.lean               # Berry-Keating spectral bridge (Pillar 4)
 │
-│   ├── Validation/                              # 61 files, reorganized into 5 subdirs (April 2026)
+│   ├── Validation/                              # Comparisons, numerical enclosures and registered aggregates
 │   │   ├── Measurement.lean                    # Measurement structure (value ± uncertainty)
 │   │   ├── Consistency.lean                    # consistentWith predicate (interval ⊆ bound)
 │   │   ├── Falsifiability.lean                 # Popper's falsifiability framework
 │   │   ├── TestablePrediction.lean             # Generic theory-vs-experiment typeclass
+│   │   ├── Omnibus.lean                     # Generated prediction, band and refutation registries
+│   │   ├── Unified.lean                     # Aggregate including the finite-mass hydrogen certificate
 │   │   ├── CrossValidation.lean                # Cross-experiment consistency proofs
 │   │   ├── MutationTest.lean                   # Specification strength via deliberate mutation (session 214)
 │   │   ├── ParticleZooTest.lean                # PDG particle masses + Z width + lifetimes (session 214)
 │   │   ├── FundamentalConstantsTest.lean       # CODATA constants + σ-shift detection (session 214)
 │   │   ├── (loose *Test.lean)                  # DigitalTest, LandauerTest, AwarenessTest, SATHardnessTest (s904m: random-3-SAT
 │   │   │                                        #   run as pinned Measurements + a theorem-edged TestablePrediction), + other top-level tests
-│   │   ├── ParticlePhysics/                    # 17 files: QCD, GUT, Higgs, Bell, W/Top quark, electron/muon g-2, Lamb shift, neutrino, CP violation, spectral, ...
-│   │   ├── CondensedMatter/                    # 7 files: Casimir/QHE, superconductor, Josephson, graphene QHE, FQHE, ...
-│   │   ├── QuantumInfo/                        # 5 files: teleportation, super-dense coding, HOM dip, HBT coherence, quantum-algorithm benchmarks
-│   │   ├── QuantumGravity/                     # 8 files: Bekenstein, Bousso bound, Benincasa-Dowker, Immirzi-Barbero, LQC bounce, Myrheim-Meyer, spin network
-│   │   └── CosmologyGravity/                   # 6 files: black-hole shadow, CMB, gravitational wave, precision GR, PTA, ...
+│   │   ├── ParticlePhysics/                    # QCD, particle masses, precision spectra and related tests
+│   │   │   ├── HydrogenDiracEnclosure.lean    # Exact enclosures for the one-body transition ratio
+│   │   │   ├── HydrogenRecoilEnclosure.lean   # Displayed finite-mass ratio and sign enclosures
+│   │   │   ├── Hydrogen2026Test.lean          # Recorded centroid and three approximation refutations
+│   │   │   └── HydrogenRecoilTest.lean        # Radial-model exclusion and omitted-correction budget
+│   │   ├── CondensedMatter/                    # Casimir/QHE, superconductor, Josephson, graphene QHE, FQHE, ...
+│   │   ├── QuantumInfo/                        # teleportation, super-dense coding, HOM dip, HBT coherence, quantum-algorithm benchmarks
+│   │   ├── QuantumGravity/                     # Bekenstein, Bousso bound, Benincasa-Dowker, Immirzi-Barbero, LQC bounce, Myrheim-Meyer, spin network
+│   │   └── CosmologyGravity/                   # black-hole shadow, CMB, gravitational wave, precision GR, PTA, ...
 │   │
 │   ├── Interactive/
 │   │   └── Explore.lean                         # Guided physics REPL: computation, validation, proofs (session 214)
 │   │
 │   ├── Computable/
-│   │   └── HydrogenSpectrum.lean               # Computable hydrogen/HO/box energy levels via #eval (session 214)
+│   │   ├── HydrogenSpectrum.lean               # Computable hydrogen/HO/box energy levels via #eval (session 214)
+│   │   └── HydrogenDiracEnclosure.lean         # Import-only compatibility shim; implementation in Validation/
 │   │
 │   └── Linter.lean                              # Custom compile-time linters: vacuousDecl + sorryInDef + barePropField (session 144). Build also gates impossibleInstance + synTaut + checkUnivs (session 146)
 ```

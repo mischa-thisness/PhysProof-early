@@ -1,0 +1,80 @@
+{
+  "checked_at": "2026-10-11T23:29:44.905571+00:00",
+  "ast_parse": {
+    "exit_code": 0,
+    "files": [
+      "scripts/coordination.py",
+      "tests/test-coordination.py",
+      "tests/test-coordination-dispositions.py"
+    ]
+  },
+  "git_diff_check": {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0
+  },
+  "retained_token_scan": {
+    "tokens_compared": 2,
+    "files_checked": 56,
+    "matches": 0,
+    "note": "Only our privately retained owner tokens were compared in memory; live registry.json and credential files were not read. Values never printed."
+  },
+  "scope_union": [
+    "scripts/coordination.py",
+    "tests/test-coordination.py",
+    "tests/test-coordination-dispositions.py",
+    "docs/COORDINATION.md",
+    "META/coordination-c2-2026-10-11"
+  ],
+  "scope_check": "pass",
+  "owner_checks": [
+    {
+      "command": [
+        "python3",
+        "scripts/coordination.py",
+        "check",
+        "--task",
+        "codex-coordination-c2-hardening-2026-10-11",
+        "--token",
+        "<redacted>"
+      ],
+      "exit_code": 0,
+      "checked_at": "2026-10-11T23:28:08.387096+00:00",
+      "result": {
+        "task": "codex-coordination-c2-hardening-2026-10-11",
+        "state": "active"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/coordination.py",
+        "check",
+        "--task",
+        "codex-coordination-c2-disposition-fixtures-2026-10-11",
+        "--token",
+        "<redacted>"
+      ],
+      "exit_code": 0,
+      "checked_at": "2026-10-11T23:28:08.435923+00:00",
+      "result": {
+        "task": "codex-coordination-c2-disposition-fixtures-2026-10-11",
+        "state": "active"
+      }
+    }
+  ],
+  "limits": "Normal signing and commit hooks still run at commit time. This receipt does not predict their result.",
+  "staged_diff_check": {
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit_code": 0,
+    "initial_result": "Five unittest mutant log lines had trailing whitespace; normalized and transformations bound in mutation receipts."
+  }
+}

@@ -1,10 +1,34 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-11T22:55:56.460138+00:00",
-  "source_revision": "01171784aed073597e0f5fbb2791dda5c745d2ae",
+  "generated_at": "2026-10-11T23:42:46.547931+00:00",
+  "source_revision": "11e133f0ef8accb10a0673192dee2777b7ea32cc",
   "session_activity": {
     "status": "available",
     "items": [
+      {
+        "id": "s938-codex-validation-docs-outcome",
+        "session_id": "938",
+        "title": "Validation docs and dashboard evidence refreshed",
+        "outcome": "Local full build, uncached dependency checks and dashboard checks pass. Source/docs and regenerated reports are prepared on codex/hydrogen-validation-handoff; the public dashboard remains at ca07d59f7.",
+        "author": "Codex",
+        "recorded_at": "2026-10-11T21:12:15.503749Z",
+        "record_path": "JOURNAL/continuity/s938-codex-validation-docs-outcome.json",
+        "investigation_id": "hydrogen-docs-refresh",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s938-codex-hydrogen-finite-mass-outcome",
+        "session_id": "938",
+        "title": "Finite-mass hydrogen milestone integrated; publication followups handed over",
+        "outcome": "The finite-mass certificate, aggregate and graph linkage are already on origin/main. Nine audited Lean files and three authored evidence files are unchanged. The historical full-freshness failure was caused by a root-module omission; main already fixed it, and all 68 existing checker regressions passed on the resumed fresh checkout. The live catalogue contains the hydrogen trail and three refutations.",
+        "author": "Codex",
+        "recorded_at": "2026-10-11T19:48:02.530981Z",
+        "record_path": "JOURNAL/continuity/s938-codex-hydrogen-finite-mass-outcome.json",
+        "investigation_id": "hydrogen-finite-mass",
+        "evidence_valid": true,
+        "conflict": false
+      },
       {
         "id": "f4c38f43-c312-456f-80cb-9c1d2d74bbbc",
         "session_id": "938",
@@ -18,7 +42,26 @@
         "conflict": false
       }
     ],
-    "followups": [],
+    "followups": [
+      {
+        "id": "s938-codex-hydrogen-finite-mass-handoff",
+        "author": "Codex",
+        "recorded_at": "2026-10-11T19:48:02.574705Z",
+        "summary": "The finite-mass comparison is integrated, but deriving a controlled joint omitted-term bound remains open. The branch codex/hydrogen-validation-handoff carries the evidence reconciliation. Before publishing a newer main, the integrator must record its full build without overwriting old receipts, review Progress evidence, regenerate the catalogue and graph, then run smoke and exact-revision live freshness checks. This seat did not publish during the resume under the new single-integrator rules.",
+        "status": "open",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s938-codex-validation-publication-followup",
+        "author": "Codex",
+        "recorded_at": "2026-10-11T21:12:15.599796Z",
+        "summary": "The local work is verified and ready for integration. The pre-publication check has21OK and7INCONCLUSIVE rows, with no fidelity/regression/instrument failure. The remaining action is integrator-owned merge, regeneration and publication, preserving canonical concurrent work. This worker has not taken over that role.",
+        "status": "open",
+        "evidence_valid": true,
+        "conflict": false
+      }
+    ],
     "latest_session": "938",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
@@ -1054,7 +1097,7 @@
           }
         ],
         "limits": [
-          "A non-vacuous, one-body point-nucleus radial polynomial model with external deterministic input intervals. Full operator construction, two-body recoil, radiative and finite-size corrections, covariance and a complete QED remainder remain open. The remaining budget is not an isolated Lamb shift. No extra experimental row or project-axiom discharge is counted."
+          "A non-vacuous, one-body point-nucleus radial polynomial model with external deterministic input intervals. A self-adjoint Coulomb–Dirac operator realization and identification of these radial levels with its spectrum, full two-body recoil, radiative and finite-size corrections, covariance and a complete QED remainder remain open. The remaining budget is not an isolated Lamb shift. No extra experimental row or project-axiom discharge is counted."
         ],
         "status": "stale"
       },
@@ -1402,9 +1445,8 @@
           "file": ".roads.json",
           "line": 361
         },
-        "pending_decision": "prop-2026-08-31-001",
         "limits": [
-          "The registry records an interface-design decision, not a missing positivity proof. Strict positivity is proved for the specified single-plaquette SU(2) construction at β>0 and refuted at β=0; this does not supply positivity for every rectangle or a general WilsonLoopExpectation instance. Movement is compared from before session 914: both recorded prerequisites were already proved then, so this interval has no newly cleared prerequisite for this target."
+          "The road still records an open interface-design unit, not a missing positivity proof. Its historical proposal prop-2026-08-31-001 expired on 2026-10-04; it is not a pending approval. Strict positivity is proved for the specified single-plaquette SU(2) construction at β>0 and refuted at β=0; this does not supply positivity for every rectangle or a general WilsonLoopExpectation instance. Movement is compared from before session 914: both recorded prerequisites were already proved then, so this interval has no newly cleared prerequisite for this target."
         ],
         "cleared_count": 2,
         "remaining_count": 0,
@@ -1418,7 +1460,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "01171784aed073597e0f5fbb2791dda5c745d2ae",
+      "to_revision": "11e133f0ef8accb10a0673192dee2777b7ea32cc",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1430,7 +1472,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "01171784aed073597e0f5fbb2791dda5c745d2ae",
+          "to_revision": "11e133f0ef8accb10a0673192dee2777b7ea32cc",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1588,7 +1630,7 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "01171784aed073597e0f5fbb2791dda5c745d2ae",
+      "revision": "11e133f0ef8accb10a0673192dee2777b7ea32cc",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
@@ -1616,7 +1658,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-11T22:47:47.578677+00:00",
+      "recorded_at": "2026-10-11T23:37:45.639289+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1635,12 +1677,12 @@
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
-    "annotation_revision": "d9c07b698a025479c9021510ddaf3b3214dcf306",
-    "review_lag_commits": 88,
+    "annotation_revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+    "review_lag_commits": 43,
     "fingerprints": {
       "lean_sources": "0ab29733f4389d7341e4f6bf3b5abf7ab7902925d3696739874ad0441a904464",
       "census": "e3226ac3de7b945edce6c18edc5cfc07d477853ee1efb3d2d5f2943c7013b4c1",
-      "annotations": "2a1f0e4412e9786ce7a22aef0a2c3c69dd785f812f6e94d25dc2046f21473318"
+      "annotations": "0e3feb9accb86c0c066dd18745771ca515d7eecf5ef9c7fec7f77f9587d3e018"
     }
   }
 }

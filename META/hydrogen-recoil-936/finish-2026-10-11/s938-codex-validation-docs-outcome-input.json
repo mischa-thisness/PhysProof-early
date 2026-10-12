@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "author": "Codex",
+  "session_id": "938",
+  "investigation_id": "hydrogen-docs-refresh",
+  "id": "s938-codex-validation-docs-outcome",
+  "kind": "session",
+  "title": "Validation docs and dashboard evidence refreshed",
+  "outcome": "Local full build, uncached dependency checks and dashboard checks pass. Source/docs and regenerated reports are prepared on codex/hydrogen-validation-handoff; the public dashboard remains at ca07d59f7.",
+  "changes": [
+    "Corrected nine current documents and re-reviewed all authored Progress references.",
+    "Bound local full-build evidence to retained logs and source/configuration fingerprints; freshness compares the full Build evidence object.",
+    "Regenerated metrics and the 696-module graph/Atlas with current compiler artifacts."
+  ],
+  "uncertainty": "Publication is pending with the designated integrator. Registered coverage is261/359 rows;0/133 project axioms are covered by registered witness dependencies. Existing curated graph gaps and the physical omitted-term obligation remain open.",
+  "next_decision": "Land the branch preserving concurrent coordination work, regenerate on main, then publish and obtain an exact-revision full live freshness pass.",
+  "evidence": [
+    {
+      "label": "Verified closeout and remaining publication work",
+      "path": "META/hydrogen-recoil-936/finish-2026-10-11/HANDOFF.md"
+    },
+    {
+      "label": "Current full local build receipt",
+      "path": "META/hydrogen-recoil-936/finish-2026-10-11/fresh-build.json"
+    },
+    {
+      "label": "Pre-publication live freshness comparison",
+      "path": "META/hydrogen-recoil-936/finish-2026-10-11/live-freshness-before-publication.json"
+    }
+  ]
+}

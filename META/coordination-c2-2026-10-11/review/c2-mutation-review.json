@@ -1,0 +1,357 @@
+{
+  "source_sha256": "5552f51d5695043feb778dfb5ab62294115d9f837ddbb3450c3a52f2e76f01ee",
+  "cases": [
+    {
+      "name": "integrate_requires_submitted",
+      "test": "Dispositions.test_integrate_rejects_active_handoff_with_retained_landed_submission",
+      "baseline": {
+        "command": [
+          "/usr/bin/python3",
+          "-c",
+          "import importlib.util,sys,unittest; from pathlib import Path; s=importlib.util.spec_from_file_location(\"mutation_tests\",sys.argv[1]); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); m.REPO=Path(sys.argv[2]); r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName(sys.argv[3],m)); raise SystemExit(0 if r.wasSuccessful() else 1)",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/integrate_requires_submitted-baseline/tests/test-coordination-dispositions.py",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/PhysProof",
+          "Dispositions.test_integrate_rejects_active_handoff_with_retained_landed_submission"
+        ],
+        "exit_code": 0,
+        "log": "c2-review-logs/integrate_requires_submitted-baseline.log",
+        "log_sha256": "504cd19c50eaf851d8780aa216e2f6389ff479e4c0b763ffdba572038db7ae81",
+        "source_sha256": "5552f51d5695043feb778dfb5ab62294115d9f837ddbb3450c3a52f2e76f01ee",
+        "test_sha256": "a53e13aa52821d2d52ee45c57dc21cc8b2527ae7a01c8eb12906e47b0bcf79c1"
+      },
+      "mutant": {
+        "command": [
+          "/usr/bin/python3",
+          "-c",
+          "import importlib.util,sys,unittest; from pathlib import Path; s=importlib.util.spec_from_file_location(\"mutation_tests\",sys.argv[1]); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); m.REPO=Path(sys.argv[2]); r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName(sys.argv[3],m)); raise SystemExit(0 if r.wasSuccessful() else 1)",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/integrate_requires_submitted-mutant/tests/test-coordination-dispositions.py",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/PhysProof",
+          "Dispositions.test_integrate_rejects_active_handoff_with_retained_landed_submission"
+        ],
+        "exit_code": 1,
+        "log": "c2-review-logs/integrate_requires_submitted-mutant.log",
+        "log_sha256": "c3df6573b326adf9e59cf805f08ca77f4a05a026773f15c5c7cd44d5a259b157",
+        "source_sha256": "47d222a7d97a39a67a368d156fd544e4087ca57f3be22599143289208e3cf5bd",
+        "test_sha256": "a53e13aa52821d2d52ee45c57dc21cc8b2527ae7a01c8eb12906e47b0bcf79c1"
+      },
+      "killed": true
+    },
+    {
+      "name": "audit_requires_previous_submitted",
+      "test": "Dispositions.test_malformed_integrated_audit_and_terminal_mismatch_fail_closed",
+      "baseline": {
+        "command": [
+          "/usr/bin/python3",
+          "-c",
+          "import importlib.util,sys,unittest; from pathlib import Path; s=importlib.util.spec_from_file_location(\"mutation_tests\",sys.argv[1]); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); m.REPO=Path(sys.argv[2]); r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName(sys.argv[3],m)); raise SystemExit(0 if r.wasSuccessful() else 1)",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/audit_requires_previous_submitted-baseline/tests/test-coordination-dispositions.py",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/PhysProof",
+          "Dispositions.test_malformed_integrated_audit_and_terminal_mismatch_fail_closed"
+        ],
+        "exit_code": 0,
+        "log": "c2-review-logs/audit_requires_previous_submitted-baseline.log",
+        "log_sha256": "a8aaa8ee70ccabba73d4fa9c5d69f46e96b26d1de9a270a7506936bcb0619761",
+        "source_sha256": "5552f51d5695043feb778dfb5ab62294115d9f837ddbb3450c3a52f2e76f01ee",
+        "test_sha256": "a53e13aa52821d2d52ee45c57dc21cc8b2527ae7a01c8eb12906e47b0bcf79c1"
+      },
+      "mutant": {
+        "command": [
+          "/usr/bin/python3",
+          "-c",
+          "import importlib.util,sys,unittest; from pathlib import Path; s=importlib.util.spec_from_file_location(\"mutation_tests\",sys.argv[1]); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); m.REPO=Path(sys.argv[2]); r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName(sys.argv[3],m)); raise SystemExit(0 if r.wasSuccessful() else 1)",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/audit_requires_previous_submitted-mutant/tests/test-coordination-dispositions.py",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/PhysProof",
+          "Dispositions.test_malformed_integrated_audit_and_terminal_mismatch_fail_closed"
+        ],
+        "exit_code": 1,
+        "log": "c2-review-logs/audit_requires_previous_submitted-mutant.log",
+        "log_sha256": "99d35b6a805424123b4a587d2f0a9eb51918553f7cb4fe8875f5261509410d9a",
+        "source_sha256": "f3489e64c505e696b69bac469411ab312278c871f9089318c028a161d67d6364",
+        "test_sha256": "a53e13aa52821d2d52ee45c57dc21cc8b2527ae7a01c8eb12906e47b0bcf79c1",
+        "log_normalization": {
+          "trailing_whitespace_lines_normalized": 1,
+          "input_sha256": "8f3d54826df5033e6f9f970709e9b20907fabcccb6a75ecb387a9e2d049c92f4"
+        }
+      },
+      "killed": true
+    },
+    {
+      "name": "disposition_requires_terminal_state",
+      "test": "Dispositions.test_missing_or_misplaced_disposition_extensions_fail_closed",
+      "baseline": {
+        "command": [
+          "/usr/bin/python3",
+          "-c",
+          "import importlib.util,sys,unittest; from pathlib import Path; s=importlib.util.spec_from_file_location(\"mutation_tests\",sys.argv[1]); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); m.REPO=Path(sys.argv[2]); r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName(sys.argv[3],m)); raise SystemExit(0 if r.wasSuccessful() else 1)",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/disposition_requires_terminal_state-baseline/tests/test-coordination-dispositions.py",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/PhysProof",
+          "Dispositions.test_missing_or_misplaced_disposition_extensions_fail_closed"
+        ],
+        "exit_code": 0,
+        "log": "c2-review-logs/disposition_requires_terminal_state-baseline.log",
+        "log_sha256": "6295ee4147fd99b0284bd2443d939164abbb2a108938455023d566f52bd09114",
+        "source_sha256": "5552f51d5695043feb778dfb5ab62294115d9f837ddbb3450c3a52f2e76f01ee",
+        "test_sha256": "a53e13aa52821d2d52ee45c57dc21cc8b2527ae7a01c8eb12906e47b0bcf79c1"
+      },
+      "mutant": {
+        "command": [
+          "/usr/bin/python3",
+          "-c",
+          "import importlib.util,sys,unittest; from pathlib import Path; s=importlib.util.spec_from_file_location(\"mutation_tests\",sys.argv[1]); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); m.REPO=Path(sys.argv[2]); r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName(sys.argv[3],m)); raise SystemExit(0 if r.wasSuccessful() else 1)",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/disposition_requires_terminal_state-mutant/tests/test-coordination-dispositions.py",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/PhysProof",
+          "Dispositions.test_missing_or_misplaced_disposition_extensions_fail_closed"
+        ],
+        "exit_code": 1,
+        "log": "c2-review-logs/disposition_requires_terminal_state-mutant.log",
+        "log_sha256": "587e41f0d3f5549e91cdd886a9e131e0a7432eeec1e62332e1367e9eaa593718",
+        "source_sha256": "acebeebed70a745a1aa3d8827122ea8089055a925d2fe2c0f388be86f7f5d84d",
+        "test_sha256": "a53e13aa52821d2d52ee45c57dc21cc8b2527ae7a01c8eb12906e47b0bcf79c1",
+        "log_normalization": {
+          "trailing_whitespace_lines_normalized": 1,
+          "input_sha256": "d0f29c28011076d462928b116d713799d1843fd4394a088e751dedc2faa7eb24"
+        }
+      },
+      "killed": true
+    },
+    {
+      "name": "submit_requires_committed_evidence",
+      "test": "Ownership.test_submission_rejects_untracked_dirty_and_index_only_evidence",
+      "baseline": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/submit_requires_committed_evidence-baseline/tests/test-coordination.py",
+          "Ownership.test_submission_rejects_untracked_dirty_and_index_only_evidence",
+          "-v"
+        ],
+        "exit_code": 0,
+        "log": "c2-review-logs/submit_requires_committed_evidence-baseline.log",
+        "log_sha256": "8efeb81ee4f11f409f02f354a783b149bc984bffdb8306ad561a7474224d1d41",
+        "source_sha256": "5552f51d5695043feb778dfb5ab62294115d9f837ddbb3450c3a52f2e76f01ee",
+        "test_sha256": "948e4331ecf2c54974fe5dbcba119c8f281bffcbbaadd39e2fe41c8fa1510923"
+      },
+      "mutant": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/submit_requires_committed_evidence-mutant/tests/test-coordination.py",
+          "Ownership.test_submission_rejects_untracked_dirty_and_index_only_evidence",
+          "-v"
+        ],
+        "exit_code": 1,
+        "log": "c2-review-logs/submit_requires_committed_evidence-mutant.log",
+        "log_sha256": "82a9bcc997d394e3b9dea46055554c49126b97bcc3b0088ca392f0e573371402",
+        "source_sha256": "5fc630d8760d346b3559827f02542ca05d618470593677361b8dbd0615109186",
+        "test_sha256": "948e4331ecf2c54974fe5dbcba119c8f281bffcbbaadd39e2fe41c8fa1510923",
+        "log_normalization": {
+          "trailing_whitespace_lines_normalized": 1,
+          "input_sha256": "8a28fdc48b43c9b98140298b6eba5949a39be84a68ef57139d2cc0167ff2c315"
+        }
+      },
+      "killed": true
+    },
+    {
+      "name": "git_environment_is_sanitized",
+      "test": "Ownership.test_explicit_root_ignores_poisoned_git_environment",
+      "baseline": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/git_environment_is_sanitized-baseline/tests/test-coordination.py",
+          "Ownership.test_explicit_root_ignores_poisoned_git_environment",
+          "-v"
+        ],
+        "exit_code": 0,
+        "log": "c2-review-logs/git_environment_is_sanitized-baseline.log",
+        "log_sha256": "b7c0085e419c75da6f7eaa7ba6c76d22d29161e00f6e3e7d7eaceaffbef22b90",
+        "source_sha256": "5552f51d5695043feb778dfb5ab62294115d9f837ddbb3450c3a52f2e76f01ee",
+        "test_sha256": "948e4331ecf2c54974fe5dbcba119c8f281bffcbbaadd39e2fe41c8fa1510923"
+      },
+      "mutant": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/git_environment_is_sanitized-mutant/tests/test-coordination.py",
+          "Ownership.test_explicit_root_ignores_poisoned_git_environment",
+          "-v"
+        ],
+        "exit_code": 1,
+        "log": "c2-review-logs/git_environment_is_sanitized-mutant.log",
+        "log_sha256": "c1c335eb678ad9d9211168255d02e7d4c314484974ab3af560ca98061ddd1e89",
+        "source_sha256": "58e149c5f1411f85f7e6e9ec1ba475f4a2eff87d1cb9ceb240dce6125c6506f7",
+        "test_sha256": "948e4331ecf2c54974fe5dbcba119c8f281bffcbbaadd39e2fe41c8fa1510923"
+      },
+      "killed": true
+    },
+    {
+      "name": "git_replacements_are_disabled",
+      "test": "Ownership.test_replace_ref_cannot_forge_committed_evidence_bytes",
+      "baseline": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/git_replacements_are_disabled-baseline/tests/test-coordination.py",
+          "Ownership.test_replace_ref_cannot_forge_committed_evidence_bytes",
+          "-v"
+        ],
+        "exit_code": 0,
+        "log": "c2-review-logs/git_replacements_are_disabled-baseline.log",
+        "log_sha256": "453d922f5df259f18f159bb7d8954751ac58163e963ff5522702b8b303ce7079",
+        "source_sha256": "5552f51d5695043feb778dfb5ab62294115d9f837ddbb3450c3a52f2e76f01ee",
+        "test_sha256": "948e4331ecf2c54974fe5dbcba119c8f281bffcbbaadd39e2fe41c8fa1510923"
+      },
+      "mutant": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/git_replacements_are_disabled-mutant/tests/test-coordination.py",
+          "Ownership.test_replace_ref_cannot_forge_committed_evidence_bytes",
+          "-v"
+        ],
+        "exit_code": 1,
+        "log": "c2-review-logs/git_replacements_are_disabled-mutant.log",
+        "log_sha256": "621d66af5bd066b3daad7474b3ee21b1870246e4e7df751edbe7ab8399ca5b19",
+        "source_sha256": "a921ae6e70fac4d715ed1a6fbe0a209b3c18c7c3d35b9ed61ad0a16f3d6bdd6a",
+        "test_sha256": "948e4331ecf2c54974fe5dbcba119c8f281bffcbbaadd39e2fe41c8fa1510923"
+      },
+      "killed": true
+    },
+    {
+      "name": "lock_timeout_is_finite",
+      "test": "Ownership.test_lock_timeout_rejects_nonpositive_and_nonfinite_values",
+      "baseline": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/lock_timeout_is_finite-baseline/tests/test-coordination.py",
+          "Ownership.test_lock_timeout_rejects_nonpositive_and_nonfinite_values",
+          "-v"
+        ],
+        "exit_code": 0,
+        "log": "c2-review-logs/lock_timeout_is_finite-baseline.log",
+        "log_sha256": "1f090f1885d3c5c8466f40a0644d3704b5361a3342a3d280f8641653b263fdd3",
+        "source_sha256": "5552f51d5695043feb778dfb5ab62294115d9f837ddbb3450c3a52f2e76f01ee",
+        "test_sha256": "948e4331ecf2c54974fe5dbcba119c8f281bffcbbaadd39e2fe41c8fa1510923"
+      },
+      "mutant": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/lock_timeout_is_finite-mutant/tests/test-coordination.py",
+          "Ownership.test_lock_timeout_rejects_nonpositive_and_nonfinite_values",
+          "-v"
+        ],
+        "exit_code": 1,
+        "log": "c2-review-logs/lock_timeout_is_finite-mutant.log",
+        "log_sha256": "5a23a09e3bf37783bd343346810b27d2a7d0aa8a1a5c6e38791b0554070ef5fc",
+        "source_sha256": "bc0fa78949776f5ae974135858475cd4da5c31d751b08594cb0eb4898a40c527",
+        "test_sha256": "948e4331ecf2c54974fe5dbcba119c8f281bffcbbaadd39e2fe41c8fa1510923",
+        "log_normalization": {
+          "trailing_whitespace_lines_normalized": 1,
+          "input_sha256": "daa82c8c4e2d7c4b0c381d95e50531c1ad457ea1fe5e8cbe0d857f12bfb2f443"
+        }
+      },
+      "killed": true
+    },
+    {
+      "name": "lock_acquisition_is_nonblocking",
+      "test": "Ownership.test_contended_read_and_write_have_bounded_lock_timeout",
+      "baseline": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/lock_acquisition_is_nonblocking-baseline/tests/test-coordination.py",
+          "Ownership.test_contended_read_and_write_have_bounded_lock_timeout",
+          "-v"
+        ],
+        "exit_code": 0,
+        "log": "c2-review-logs/lock_acquisition_is_nonblocking-baseline.log",
+        "log_sha256": "cbbefdcad64efefe8ac70575e303f99bb03b65a4038fef40a164fbaaf0eb3546",
+        "source_sha256": "5552f51d5695043feb778dfb5ab62294115d9f837ddbb3450c3a52f2e76f01ee",
+        "test_sha256": "948e4331ecf2c54974fe5dbcba119c8f281bffcbbaadd39e2fe41c8fa1510923"
+      },
+      "mutant": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/lock_acquisition_is_nonblocking-mutant/tests/test-coordination.py",
+          "Ownership.test_contended_read_and_write_have_bounded_lock_timeout",
+          "-v"
+        ],
+        "exit_code": 1,
+        "log": "c2-review-logs/lock_acquisition_is_nonblocking-mutant.log",
+        "log_sha256": "9c8d5baca9ef1b7812b45ad2c62428ab7bbf6464d566b43b602ce53a36c4ed67",
+        "source_sha256": "7e451d47d550ea88f2cec840da318e7c5c6916ddbda6d9048b6cfdac2940e56b",
+        "test_sha256": "948e4331ecf2c54974fe5dbcba119c8f281bffcbbaadd39e2fe41c8fa1510923",
+        "log_redactions": {
+          "synthetic_fixture_tokens": 1,
+          "marker": "<fixture-token-redacted>",
+          "reason": "TimeoutExpired exception included the synthetic fixture command argv."
+        },
+        "log_normalization": {
+          "trailing_whitespace_lines_normalized": 1,
+          "input_sha256": "9c56c55f7c064e28d55009da55f2a523343a0bcb8bbf9b549c286e4a905dd7bd"
+        }
+      },
+      "killed": true
+    },
+    {
+      "name": "reissue_preserves_lease",
+      "test": "Ownership.test_reissue_rotates_token_without_extending_lease_or_changing_owner",
+      "baseline": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/reissue_preserves_lease-baseline/tests/test-coordination.py",
+          "Ownership.test_reissue_rotates_token_without_extending_lease_or_changing_owner",
+          "-v"
+        ],
+        "exit_code": 0,
+        "log": "c2-review-logs/reissue_preserves_lease-baseline.log",
+        "log_sha256": "21a575f0d1b32313c0be3581a77ddd78035aa28b28bb966964708ccad292050e",
+        "source_sha256": "5552f51d5695043feb778dfb5ab62294115d9f837ddbb3450c3a52f2e76f01ee",
+        "test_sha256": "948e4331ecf2c54974fe5dbcba119c8f281bffcbbaadd39e2fe41c8fa1510923"
+      },
+      "mutant": {
+        "command": [
+          "/usr/bin/python3",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/reissue_preserves_lease-mutant/tests/test-coordination.py",
+          "Ownership.test_reissue_rotates_token_without_extending_lease_or_changing_owner",
+          "-v"
+        ],
+        "exit_code": 1,
+        "log": "c2-review-logs/reissue_preserves_lease-mutant.log",
+        "log_sha256": "0d53e2104718e4aef973888a7fda1e7092ce643f4b101a14285d72d9d93d8247",
+        "source_sha256": "a6af00709232507be7f120713ab7278521e856ee7f91b73a6c0d109248f6aa2e",
+        "test_sha256": "948e4331ecf2c54974fe5dbcba119c8f281bffcbbaadd39e2fe41c8fa1510923"
+      },
+      "killed": true
+    },
+    {
+      "name": "detached_integrator_identity",
+      "test": "Dispositions.test_detached_integrator_can_audit_integration",
+      "baseline": {
+        "command": [
+          "/usr/bin/python3",
+          "-c",
+          "import importlib.util,sys,unittest; from pathlib import Path; s=importlib.util.spec_from_file_location(\"mutation_tests\",sys.argv[1]); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); m.REPO=Path(sys.argv[2]); r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName(sys.argv[3],m)); raise SystemExit(0 if r.wasSuccessful() else 1)",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/detached_integrator_identity-baseline/tests/test-coordination-dispositions.py",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/PhysProof",
+          "Dispositions.test_detached_integrator_can_audit_integration"
+        ],
+        "exit_code": 0,
+        "log": "c2-review-logs/detached_integrator_identity-baseline.log",
+        "log_sha256": "43e9aa6b03bd8c3b54a6fb199c4cf5355eec3fbaa30046231b0cd35977144504",
+        "source_sha256": "5552f51d5695043feb778dfb5ab62294115d9f837ddbb3450c3a52f2e76f01ee",
+        "test_sha256": "a53e13aa52821d2d52ee45c57dc21cc8b2527ae7a01c8eb12906e47b0bcf79c1"
+      },
+      "mutant": {
+        "command": [
+          "/usr/bin/python3",
+          "-c",
+          "import importlib.util,sys,unittest; from pathlib import Path; s=importlib.util.spec_from_file_location(\"mutation_tests\",sys.argv[1]); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); m.REPO=Path(sys.argv[2]); r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName(sys.argv[3],m)); raise SystemExit(0 if r.wasSuccessful() else 1)",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/detached_integrator_identity-mutant/tests/test-coordination-dispositions.py",
+          "/home/mischa/.codex/worktrees/coordination-c2-hardening/PhysProof",
+          "Dispositions.test_detached_integrator_can_audit_integration"
+        ],
+        "exit_code": 1,
+        "log": "c2-review-logs/detached_integrator_identity-mutant.log",
+        "log_sha256": "04437b2f9128cb23e7f626ac87417d14a71f6bd0f653f6039504e8d2e5ff4ff3",
+        "source_sha256": "14759fe715f83ed9365b59b77738b22dbf13a90f8380fadbc0c9df36d4d87506",
+        "test_sha256": "a53e13aa52821d2d52ee45c57dc21cc8b2527ae7a01c8eb12906e47b0bcf79c1"
+      },
+      "killed": true
+    }
+  ],
+  "all_killed": true
+}

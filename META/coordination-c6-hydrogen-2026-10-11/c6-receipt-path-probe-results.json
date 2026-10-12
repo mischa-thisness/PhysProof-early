@@ -1,0 +1,30 @@
+{
+  "probe": "synthetic receipt writer/reader path-policy comparison; no real build executed",
+  "results": [
+    {
+      "case": "normal_positive_control",
+      "accepted": true
+    },
+    {
+      "case": "tampered_log_control",
+      "accepted": false
+    },
+    {
+      "case": "receipt_index_parent_symlink",
+      "writer_returned_success": true,
+      "wrote_index_outside_root": true,
+      "reader_accepts_recorded_receipt": false
+    },
+    {
+      "case": "git_metadata_destination",
+      "writer_returned_success": true,
+      "receipt_written": true,
+      "reader_accepts_recorded_receipt": false
+    },
+    {
+      "case": "lock_parent_symlink",
+      "writer_returned_success": true,
+      "wrote_lock_outside_root": true
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "umbrella-remaining-37",
+  "argv": [
+    "python3",
+    "tests/test-end-session-commit-refusal.py"
+  ],
+  "effective_argv": [
+    "bwrap",
+    "--die-with-parent",
+    "--bind",
+    "/",
+    "/",
+    "--dev-bind",
+    "/dev",
+    "/dev",
+    "--bind",
+    "/home",
+    "/home",
+    "--bind",
+    "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/wrangler-home",
+    "/home/mischa/.wrangler",
+    "--",
+    "python3",
+    "tests/test-end-session-commit-refusal.py"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/isolated-checkout",
+  "started_at": "2026-10-11T22:29:12.121748+00:00",
+  "finished_at": "2026-10-11T22:29:12.202935+00:00",
+  "duration_seconds": 0.081,
+  "exit_code": 0,
+  "timed_out": false,
+  "stdout": "umbrella-remaining-37.stdout.txt",
+  "stderr": "umbrella-remaining-37.stderr.txt",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "98255317dbdec068621cfd1c730ebd962e38b6f8c534b73c2b3cbfc806ea738c",
+  "unittest_counts": [
+    4
+  ]
+}

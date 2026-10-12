@@ -1,0 +1,38 @@
+test_alias_created_after_claim_cannot_validate_or_submit (__main__.Ownership.test_alias_created_after_claim_cannot_validate_or_submit) ... ok
+test_changed_branch_cannot_use_existing_claim (__main__.Ownership.test_changed_branch_cannot_use_existing_claim) ... ok
+test_committed_receipt_and_reissue_audit_corruption_fail_closed (__main__.Ownership.test_committed_receipt_and_reissue_audit_corruption_fail_closed) ... ok
+test_contended_read_and_write_have_bounded_lock_timeout (__main__.Ownership.test_contended_read_and_write_have_bounded_lock_timeout) ... ok
+test_contended_read_and_write_succeed_when_holder_releases (__main__.Ownership.test_contended_read_and_write_succeed_when_holder_releases) ... ok
+test_corruption_fails_closed (__main__.Ownership.test_corruption_fails_closed) ... ok
+test_dependency_and_base_validation (__main__.Ownership.test_dependency_and_base_validation) ... ok
+test_dirty_submission_refused_and_evidence_hashed (__main__.Ownership.test_dirty_submission_refused_and_evidence_hashed) ... ok
+test_duplicate_json_keys_do_not_silently_drop_claims (__main__.Ownership.test_duplicate_json_keys_do_not_silently_drop_claims) ... ok
+test_eight_processes_have_one_winner (__main__.Ownership.test_eight_processes_have_one_winner) ... ok
+test_evidence_paths_are_literal_regular_files_without_aliases (__main__.Ownership.test_evidence_paths_are_literal_regular_files_without_aliases) ... ok
+test_expiry_does_not_reassign_or_destroy (__main__.Ownership.test_expiry_does_not_reassign_or_destroy) ... ok
+test_explicit_root_ignores_poisoned_git_environment (__main__.Ownership.test_explicit_root_ignores_poisoned_git_environment) ... ok
+test_handoff_fences_previous_owner_and_requires_pushed_tip (__main__.Ownership.test_handoff_fences_previous_owner_and_requires_pushed_tip) ... ok
+test_handoff_refuses_dirty_recipient_and_retains_owner (__main__.Ownership.test_handoff_refuses_dirty_recipient_and_retains_owner) ... ok
+test_handoff_refuses_recipient_alias_and_retains_owner (__main__.Ownership.test_handoff_refuses_recipient_alias_and_retains_owner) ... ok
+test_literal_pathspec_filename_is_checked_for_dirt (__main__.Ownership.test_literal_pathspec_filename_is_checked_for_dirt) ... ok
+test_lock_timeout_rejects_nonpositive_and_nonfinite_values (__main__.Ownership.test_lock_timeout_rejects_nonpositive_and_nonfinite_values) ... ok
+test_malformed_fields_fail_closed_without_rewriting (__main__.Ownership.test_malformed_fields_fail_closed_without_rewriting) ... ok
+test_old_schema_reader_accepts_reissue_and_committed_receipt_extensions (__main__.Ownership.test_old_schema_reader_accepts_reissue_and_committed_receipt_extensions) ... ok
+test_overlapping_corrupt_records_fail_closed (__main__.Ownership.test_overlapping_corrupt_records_fail_closed) ... ok
+test_path_escape_alias_and_integrator_paths_refused (__main__.Ownership.test_path_escape_alias_and_integrator_paths_refused) ... ok
+test_reissue_expired_active_claim_does_not_authorize_fresh_work (__main__.Ownership.test_reissue_expired_active_claim_does_not_authorize_fresh_work) ... ok
+test_reissue_expired_submission_preserves_evidence_until_explicit_renewal (__main__.Ownership.test_reissue_expired_submission_preserves_evidence_until_explicit_renewal) ... ok
+test_reissue_refuses_released_claim_and_unknown_task (__main__.Ownership.test_reissue_refuses_released_claim_and_unknown_task) ... ok
+test_reissue_requires_recorded_worktree_and_named_branch (__main__.Ownership.test_reissue_requires_recorded_worktree_and_named_branch) ... ok
+test_reissue_rotates_token_without_extending_lease_or_changing_owner (__main__.Ownership.test_reissue_rotates_token_without_extending_lease_or_changing_owner) ... ok
+test_release_retains_history_and_allows_next_owner (__main__.Ownership.test_release_retains_history_and_allows_next_owner) ... ok
+test_replace_ref_cannot_forge_committed_evidence_bytes (__main__.Ownership.test_replace_ref_cannot_forge_committed_evidence_bytes) ... ok
+test_shared_scope_and_directory_collision (__main__.Ownership.test_shared_scope_and_directory_collision) ... ok
+test_submission_records_exact_committed_bytes_for_literal_colon_paths (__main__.Ownership.test_submission_records_exact_committed_bytes_for_literal_colon_paths) ... ok
+test_submission_rejects_untracked_dirty_and_index_only_evidence (__main__.Ownership.test_submission_rejects_untracked_dirty_and_index_only_evidence) ... ok
+test_wrong_worktree_cannot_release (__main__.Ownership.test_wrong_worktree_cannot_release) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 3.391s
+
+OK

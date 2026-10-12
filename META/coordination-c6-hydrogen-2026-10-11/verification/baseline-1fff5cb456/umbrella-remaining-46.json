@@ -1,0 +1,39 @@
+{
+  "name": "umbrella-remaining-46",
+  "argv": [
+    "python3",
+    "tests/test-emission-identity.py"
+  ],
+  "effective_argv": [
+    "bwrap",
+    "--die-with-parent",
+    "--bind",
+    "/",
+    "/",
+    "--dev-bind",
+    "/dev",
+    "/dev",
+    "--bind",
+    "/home",
+    "/home",
+    "--bind",
+    "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/wrangler-home",
+    "/home/mischa/.wrangler",
+    "--",
+    "python3",
+    "tests/test-emission-identity.py"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/isolated-checkout",
+  "started_at": "2026-10-11T22:29:13.088727+00:00",
+  "finished_at": "2026-10-11T22:29:13.549014+00:00",
+  "duration_seconds": 0.46,
+  "exit_code": 0,
+  "timed_out": false,
+  "stdout": "umbrella-remaining-46.stdout.txt",
+  "stderr": "umbrella-remaining-46.stderr.txt",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "bd5b4963c302ad50af1c5bc5aa030229cb7ab054833ff2fc8d003840a677f7b6",
+  "unittest_counts": [
+    6
+  ]
+}

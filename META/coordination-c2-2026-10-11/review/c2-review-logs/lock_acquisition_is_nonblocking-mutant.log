@@ -1,0 +1,76 @@
+test_contended_read_and_write_have_bounded_lock_timeout (__main__.Ownership.test_contended_read_and_write_have_bounded_lock_timeout) ...
+  test_contended_read_and_write_have_bounded_lock_timeout (__main__.Ownership.test_contended_read_and_write_have_bounded_lock_timeout) (command='status') ... FAIL
+  test_contended_read_and_write_have_bounded_lock_timeout (__main__.Ownership.test_contended_read_and_write_have_bounded_lock_timeout) (command='renew') ... FAIL
+
+======================================================================
+FAIL: test_contended_read_and_write_have_bounded_lock_timeout (__main__.Ownership.test_contended_read_and_write_have_bounded_lock_timeout) (command='status')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/lock_acquisition_is_nonblocking-mutant/tests/test-coordination.py", line 64, in cli
+    return subprocess.run([sys.executable, str(script), "--root", str(root or self.root), *args],
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          env=env or self.env, capture_output=True, text=True, timeout=timeout)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2154, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1268, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['/usr/bin/python3', '/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/lock_acquisition_is_nonblocking-mutant/scripts/coordination.py', '--root', '/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/lock_acquisition_is_nonblocking-mutant/tmp/physproof-coordination-unit-zx5kt04k/repo', '--lock-timeout', '0.15', 'status']' timed out after 3 seconds
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/lock_acquisition_is_nonblocking-mutant/tests/test-coordination.py", line 297, in test_contended_read_and_write_have_bounded_lock_timeout
+    result = self.cli(*args, timeout=3)
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/lock_acquisition_is_nonblocking-mutant/tests/test-coordination.py", line 68, in cli
+    self.fail("Fixture CLI exceeded its bounded subprocess timeout")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Fixture CLI exceeded its bounded subprocess timeout
+
+======================================================================
+FAIL: test_contended_read_and_write_have_bounded_lock_timeout (__main__.Ownership.test_contended_read_and_write_have_bounded_lock_timeout) (command='renew')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/lock_acquisition_is_nonblocking-mutant/tests/test-coordination.py", line 64, in cli
+    return subprocess.run([sys.executable, str(script), "--root", str(root or self.root), *args],
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          env=env or self.env, capture_output=True, text=True, timeout=timeout)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2154, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1268, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['/usr/bin/python3', '/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/lock_acquisition_is_nonblocking-mutant/scripts/coordination.py', '--root', '/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/lock_acquisition_is_nonblocking-mutant/tmp/physproof-coordination-unit-zx5kt04k/repo', 'renew', '--task', 'one', '--token', '<fixture-token-redacted>', '--lock-timeout', '0.15']' timed out after 3 seconds
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/lock_acquisition_is_nonblocking-mutant/tests/test-coordination.py", line 297, in test_contended_read_and_write_have_bounded_lock_timeout
+    result = self.cli(*args, timeout=3)
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/lock_acquisition_is_nonblocking-mutant/tests/test-coordination.py", line 68, in cli
+    self.fail("Fixture CLI exceeded its bounded subprocess timeout")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Fixture CLI exceeded its bounded subprocess timeout
+
+----------------------------------------------------------------------
+Ran 1 test in 6.051s
+
+FAILED (failures=2)

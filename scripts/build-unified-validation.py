@@ -6,10 +6,15 @@ File-local joins prevent an identically named datum elsewhere gaining coverage.
 Neither a name ending in _matches_derived nor a green metadata flag is a review.
 """
 import argparse
+import fcntl
 import hashlib
 import importlib.util
 import json
+import os
 import re
+import shlex
+import tempfile
+import time
 from bisect import bisect_right
 from collections import Counter
 from datetime import datetime, timezone
@@ -36,24 +41,103 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def build_inputs(root):
+    config = 'lakefile.lean' if (root / 'lakefile.lean').exists() else 'lakefile.toml'
+    return sorted(root.glob('PhysProof/**/*.lean')) + [root / p for p in
+        ['PhysProof.lean', config, 'lake-manifest.json', 'lean-toolchain']]
+
+
 def fingerprint(root):
     # A local source-tree receipt, not an independent replay or publication receipt.
-    config = 'lakefile.lean' if (root / 'lakefile.lean').exists() else 'lakefile.toml'
-    files = sorted(root.glob('PhysProof/**/*.lean')) + [root / p for p in
-        ['PhysProof.lean', config, 'lake-manifest.json', 'lean-toolchain']]
+    files = build_inputs(root)
     return hashlib.sha256(''.join(str(p.relative_to(root)) + ':' + sha(p) + '\n'
                                   for p in files).encode()).hexdigest()
 
 
+def safe_evidence_path(root, value):
+    """Only repository-relative evidence, without traversal or symlinks."""
+    if not isinstance(value, str) or not value:
+        return None
+    relative = Path(value)
+    if relative.is_absolute() or '..' in relative.parts:
+        return None
+    if any(part == '.git' or part == '.env' or part.startswith('.env.') for part in relative.parts):
+        return None
+    path = root
+    for part in relative.parts:
+        path = path / part
+        if path.is_symlink():
+            return None
+    return relative.as_posix()
+
+
+def receipt_paths(root):
+    if safe_evidence_path(root, str(RECEIPT_INDEX)) is None:
+        return []
+    try:
+        paths = json.loads((root / RECEIPT_INDEX).read_text()) if (root / RECEIPT_INDEX).exists() else [str(RECEIPT)]
+    except (OSError, ValueError):
+        return []
+    if not isinstance(paths, list):
+        return []
+    return sorted({p for value in paths if (p := safe_evidence_path(root, value)) is not None})
+
+
+def indexed_receipts(root):
+    receipts = []
+    for path in receipt_paths(root):
+        try:
+            receipt = json.loads((root / path).read_text())
+        except (OSError, ValueError):
+            continue
+        if isinstance(receipt, dict):
+            receipts.append((path, receipt))
+    return receipts
+
+
+def receipt_input_paths(root):
+    """Shared producer/checker/sandbox input list; missing paths stay inputs."""
+    paths = set(receipt_paths(root))
+    if safe_evidence_path(root, str(RECEIPT_INDEX)) is not None:
+        paths.add(str(RECEIPT_INDEX))
+    for _, receipt in indexed_receipts(root):
+        if (log := safe_evidence_path(root, receipt.get('log'))) is not None:
+            paths.add(log)
+    return sorted(paths)
+
+
+def full_build_command(command):
+    """Accept a full wrapper receipt, including recorded env/clean prefixes."""
+    if not isinstance(command, str):
+        return False
+    try:
+        lexer = shlex.shlex(command, posix=True, punctuation_chars=';')
+        lexer.whitespace_split = True
+        tokens = list(lexer)
+    except ValueError:
+        return False
+    if ';' in tokens:
+        tokens = tokens[len(tokens) - tokens[::-1].index(';'):]
+    while tokens and re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*=.*', tokens[0]):
+        tokens.pop(0)
+    return tokens == ['bash', 'scripts/lake-build.sh']
+
+
 def build_receipt(root, source_hash):
-    paths = json.loads((root / RECEIPT_INDEX).read_text()) if (root / RECEIPT_INDEX).exists() else [str(RECEIPT)]
-    receipts = [(p, json.loads((root / p).read_text())) for p in paths if (root / p).exists()]
+    receipts = indexed_receipts(root)
     # Preserve historical receipts. Only a successful build of these sources
     # with its retained log bytes may supply the current local-build label.
-    for path, receipt in sorted(receipts, key=lambda p: p[1].get('checked_at', ''), reverse=True):
-        log = root / receipt.get('log', '')
-        if (receipt.get('exit_code') == 0 and receipt.get('source_fingerprint') == source_hash
-                and log.is_file() and sha(log) == receipt.get('log_sha256')):
+    for path, receipt in sorted(receipts, key=lambda p: str(p[1].get('checked_at') or ''), reverse=True):
+        log_path = safe_evidence_path(root, receipt.get('log'))
+        try:
+            matches = (type(receipt.get('exit_code')) is int and receipt['exit_code'] == 0
+                       and full_build_command(receipt.get('command'))
+                       and receipt.get('source_fingerprint') == source_hash
+                       and log_path is not None and (root / log_path).is_file()
+                       and sha(root / log_path) == receipt.get('log_sha256'))
+        except OSError:
+            matches = False
+        if matches:
             return path, receipt, True
     return (*receipts[0], False) if receipts else (None, None, False)
 
@@ -242,48 +326,152 @@ def build(root=ROOT):
         rows=rows)
 
 
-def record_build(root):
-    log = root / '.last-build-output'
-    checkpoint = json.loads((root / CHECKPOINT).read_text())
-    if checkpoint['source_fingerprint'] != fingerprint(root):
-        raise ValueError('Sources changed since the build checkpoint')
-    if log.stat().st_mtime_ns < checkpoint['created_ns']:
-        raise ValueError('The full build predates the checkpoint')
-    if (root / '.last-build-output.exit').read_text().strip() != '0':
-        raise ValueError('The last wrapper build did not succeed')
-    if (root / '.last-build-output.target').read_text().strip():
-        raise ValueError('A full wrapper build is required')
-    inputs = list(root.glob('PhysProof/**/*.lean')) + [root / 'PhysProof.lean']
-    if max(p.stat().st_mtime for p in inputs) > log.stat().st_mtime:
-        raise ValueError('Sources changed after the build log')
-    saved = root / RECEIPT.parent / 'lean-build.log'
-    saved.parent.mkdir(parents=True, exist_ok=True)
-    full_log = log.read_bytes()
-    saved.write_bytes(b'Local full-build log excerpt; the receipt records the full log hash.\n' +
-                     b'\n'.join(full_log.splitlines()[-120:]) + b'\n')
-    receipt = dict(exit_code=0, command='bash scripts/lake-build.sh', author='Codex',
-        checked_at=datetime.now(timezone.utc).isoformat(), source_fingerprint=fingerprint(root),
-        log=str(saved.relative_to(root)), log_sha256=sha(saved),
-        full_log_sha256=hashlib.sha256(full_log).hexdigest(),
-        scope='Local source-tree evidence, not an independent exact-commit replay.')
-    (root / RECEIPT).write_text(json.dumps(receipt, indent=2) + '\n')
+def local_path(root, path):
+    """Use the reader's path policy before any receipt-writer filesystem access."""
+    root = root.resolve()
+    relative = Path(path)
+    if relative.is_absolute():
+        try:
+            relative = relative.relative_to(root)
+        except ValueError as error:
+            raise ValueError(f'Evidence path must be inside the checkout: {path}') from error
+    if safe_evidence_path(root, relative.as_posix()) is None:
+        raise ValueError(f'Evidence path must be inside the checkout without traversal, '
+                         f'symlinks, Git metadata or environment files: {path}')
+    result = root / relative
+    if not result.is_relative_to(root):
+        raise ValueError(f'Evidence path must be inside the checkout: {path}')
+    return result
+
+
+def begin_build(root, checkpoint_path=CHECKPOINT):
+    path = local_path(root, checkpoint_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # The default stamp is disposable local state. An explicitly retained
+    # checkpoint is create-only, just like the receipt it will support.
+    mode = 'w' if path == root.resolve() / CHECKPOINT else 'x'
+    with path.open(mode) as output:
+        output.write(json.dumps(dict(source_fingerprint=fingerprint(root), created_ns=time.time_ns())) + '\n')
+
+
+def record_build(root, receipt_path, log_path=Path('.last-build-output'),
+                 checkpoint_path=CHECKPOINT, saved_log_path=None):
+    """Create a new receipt and then register it, preserving all earlier evidence.
+
+    --log selects the wrapper's input log and its .exit/.target sidecars.
+    Its bytes are copied, create-only, to --saved-log (default: lean-build.log
+    beside the receipt). When both paths are identical the retained input is
+    read in place and never rewritten. This is local build evidence only.
+    """
+    root = root.resolve()
+    destination = local_path(root, receipt_path)
+    log = local_path(root, log_path)
+    saved = local_path(root, saved_log_path or destination.parent / 'lean-build.log')
+    checkpoint_file = local_path(root, checkpoint_path)
+    index = local_path(root, RECEIPT_INDEX)
+    build_lock_path = local_path(root, '.lake-build.lock')
+    lock_path = local_path(root, '.state/cache/validation-build-receipts.lock')
+    exit_file = local_path(root, Path(str(log) + '.exit'))
+    target_file = local_path(root, Path(str(log) + '.target'))
+    if destination in (saved, log, checkpoint_file, index, build_lock_path, lock_path,
+                       exit_file, target_file):
+        raise ValueError('Receipt, log, checkpoint and index paths must be distinct')
+    if destination.exists() or destination.is_symlink():
+        raise ValueError(f'Refusing to overwrite a retained receipt: {destination}')
+    if saved != log and (saved.exists() or saved.is_symlink()):
+        raise ValueError(f'Refusing to overwrite a retained log: {saved}')
+    if saved in (checkpoint_file, index, build_lock_path, lock_path, exit_file, target_file):
+        raise ValueError('Retained log must be distinct from the checkpoint and index')
+
+    # Cooperate with the wrapper lock: an unfinished build cannot inherit an
+    # earlier success sidecar, and its log cannot change while we retain it.
+    with build_lock_path.open('a') as build_lock:
+        try:
+            fcntl.flock(build_lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            raise ValueError('A wrapper build is still running') from error
+        checkpoint = json.loads(checkpoint_file.read_text())
+        created_ns = checkpoint.get('created_ns')
+        if type(created_ns) is not int or created_ns <= 0:
+            raise ValueError('Invalid build checkpoint timestamp')
+        source_hash = fingerprint(root)
+        if checkpoint.get('source_fingerprint') != source_hash:
+            raise ValueError('Sources changed since the build checkpoint')
+        if exit_file.read_text().strip() != '0':
+            raise ValueError('The last wrapper build did not succeed')
+        if target_file.read_text().strip():
+            raise ValueError('A full wrapper build is required')
+        if min(p.stat().st_mtime_ns for p in (log, target_file, exit_file)) < created_ns:
+            raise ValueError('The full build predates the checkpoint')
+        if max(p.stat().st_mtime_ns for p in build_inputs(root)) > log.stat().st_mtime_ns:
+            raise ValueError('Sources changed after the build log')
+        full_log = log.read_bytes()
+        if not full_log:
+            raise ValueError('The wrapper build log is empty')
+        if fingerprint(root) != source_hash:
+            raise ValueError('Sources changed while recording the build')
+        receipt = dict(exit_code=0, command='bash scripts/lake-build.sh', author='Codex',
+            checked_at=datetime.now(timezone.utc).isoformat(), source_fingerprint=source_hash,
+            log=str(saved.relative_to(root)), log_sha256=hashlib.sha256(full_log).hexdigest(),
+            full_log_sha256=hashlib.sha256(full_log).hexdigest(),
+            scope='Local source-tree evidence, not an independent exact-commit replay.')
+
+        # Serialize index appenders independently of atomic replacement of the
+        # JSON file. Failures before a complete receipt never change the index.
+        lock_path.parent.mkdir(parents=True, exist_ok=True)
+        with lock_path.open('a') as index_lock:
+            fcntl.flock(index_lock, fcntl.LOCK_EX)
+            paths = json.loads(index.read_text()) if index.exists() else (
+                [str(RECEIPT)] if (root / RECEIPT).exists() else [])
+            if not isinstance(paths, list) or any(not isinstance(p, str) for p in paths):
+                raise ValueError('Invalid validation build receipt index')
+            relative_destination = str(destination.relative_to(root))
+            if relative_destination in paths:
+                raise ValueError(f'Receipt path is already registered: {relative_destination}')
+            saved.parent.mkdir(parents=True, exist_ok=True)
+            if saved != log:
+                with saved.open('xb') as retained:
+                    retained.write(full_log)
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            with destination.open('x') as retained:
+                retained.write(json.dumps(receipt, indent=2) + '\n')
+            index.parent.mkdir(parents=True, exist_ok=True)
+            temporary = None
+            try:
+                with tempfile.NamedTemporaryFile(mode='w', dir=index.parent, delete=False) as output:
+                    temporary = Path(output.name)
+                    output.write(json.dumps(paths + [relative_destination], indent=2) + '\n')
+                os.replace(temporary, index)
+            finally:
+                if temporary is not None and temporary.exists():
+                    temporary.unlink()
+    return receipt
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--record-build', action='store_true')
-    parser.add_argument('--begin-build', action='store_true')
-    parser.add_argument('--check', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--record-build', action='store_true')
+    mode.add_argument('--begin-build', action='store_true')
+    mode.add_argument('--check', action='store_true')
+    parser.add_argument('--receipt', type=Path, help='New receipt path; required with --record-build')
+    parser.add_argument('--log', type=Path, default=Path('.last-build-output'),
+                        help='Wrapper log, with matching .exit and .target sidecars')
+    parser.add_argument('--saved-log', type=Path,
+                        help='New retained log path (default: lean-build.log beside receipt)')
+    parser.add_argument('--checkpoint', type=Path, default=CHECKPOINT,
+                        help='Source checkpoint written before running the full wrapper build')
     args = parser.parse_args()
+    if args.record_build and args.receipt is None:
+        parser.error('--record-build requires --receipt pointing to a new receipt')
+    if (args.receipt is not None or args.saved_log is not None) and not args.record_build:
+        parser.error('--receipt and --saved-log require --record-build')
     if args.begin_build:
-        import time
-        path = ROOT / CHECKPOINT
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(dict(source_fingerprint=fingerprint(ROOT), created_ns=time.time_ns())))
+        begin_build(ROOT, args.checkpoint)
         print('Recorded source fingerprint for the next full build.')
         raise SystemExit(0)
     if args.record_build:
-        record_build(ROOT)
+        record_build(ROOT, args.receipt, args.log, args.checkpoint, args.saved_log)
     result = build()
     encoded = json.dumps(result, ensure_ascii=False, indent=2) + '\n'
     output = ROOT / OUTPUT

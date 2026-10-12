@@ -1,0 +1,16 @@
+test_malformed_integrated_audit_and_terminal_mismatch_fail_closed (mutation_tests.Dispositions.test_malformed_integrated_audit_and_terminal_mismatch_fail_closed) ...
+  test_malformed_integrated_audit_and_terminal_mismatch_fail_closed (mutation_tests.Dispositions.test_malformed_integrated_audit_and_terminal_mismatch_fail_closed) (field='previous_state') ... FAIL
+
+======================================================================
+FAIL: test_malformed_integrated_audit_and_terminal_mismatch_fail_closed (mutation_tests.Dispositions.test_malformed_integrated_audit_and_terminal_mismatch_fail_closed) (field='previous_state')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/audit_requires_previous_submitted-mutant/tests/test-coordination-dispositions.py", line 335, in test_malformed_integrated_audit_and_terminal_mismatch_fail_closed
+    with self.assertRaises(c.CoordinationError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CoordinationError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.095s
+
+FAILED (failures=1)

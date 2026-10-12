@@ -1,0 +1,39 @@
+{
+  "name": "umbrella-remaining-20",
+  "argv": [
+    "python3",
+    "tests/test-atlas-freshness.py"
+  ],
+  "effective_argv": [
+    "bwrap",
+    "--die-with-parent",
+    "--bind",
+    "/",
+    "/",
+    "--dev-bind",
+    "/dev",
+    "/dev",
+    "--bind",
+    "/home",
+    "/home",
+    "--bind",
+    "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/wrangler-home",
+    "/home/mischa/.wrangler",
+    "--",
+    "python3",
+    "tests/test-atlas-freshness.py"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/isolated-checkout",
+  "started_at": "2026-10-11T22:26:39.159021+00:00",
+  "finished_at": "2026-10-11T22:26:39.364296+00:00",
+  "duration_seconds": 0.205,
+  "exit_code": 0,
+  "timed_out": false,
+  "stdout": "umbrella-remaining-20.stdout.txt",
+  "stderr": "umbrella-remaining-20.stderr.txt",
+  "stdout_sha256": "abdc7b5dd51dfeb667bff04ab0125d73fb7cbdc2f103a1f7475be0cbe9ad22cf",
+  "stderr_sha256": "0c1836c88dfbf5e85d3886cd4f476e29c27688482f7d0e3945e427a3a228f01d",
+  "unittest_counts": [
+    7
+  ]
+}

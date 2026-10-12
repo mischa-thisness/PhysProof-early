@@ -1,0 +1,37 @@
+{
+  "name": "umbrella-remaining-43",
+  "argv": [
+    "node",
+    "tests/roadmap-rendering.js"
+  ],
+  "effective_argv": [
+    "bwrap",
+    "--die-with-parent",
+    "--bind",
+    "/",
+    "/",
+    "--dev-bind",
+    "/dev",
+    "/dev",
+    "--bind",
+    "/home",
+    "/home",
+    "--bind",
+    "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/wrangler-home",
+    "/home/mischa/.wrangler",
+    "--",
+    "node",
+    "tests/roadmap-rendering.js"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/isolated-checkout",
+  "started_at": "2026-10-11T22:29:12.684581+00:00",
+  "finished_at": "2026-10-11T22:29:12.775080+00:00",
+  "duration_seconds": 0.091,
+  "exit_code": 0,
+  "timed_out": false,
+  "stdout": "umbrella-remaining-43.stdout.txt",
+  "stderr": "umbrella-remaining-43.stderr.txt",
+  "stdout_sha256": "a764e236144986a32d360b86a5a19186c4605f52a58c2f361a80af951e96c061",
+  "stderr_sha256": "d320483209378fabdb3a48b86a4d8749fa2a954ced2f5d5e38bae0767a366366",
+  "unittest_counts": []
+}

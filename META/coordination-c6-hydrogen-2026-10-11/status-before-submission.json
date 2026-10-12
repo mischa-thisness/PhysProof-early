@@ -1,0 +1,103 @@
+{
+  "command": [
+    "python3",
+    "/home/mischa/.codex/worktrees/coordination-c1-dispositions/PhysProof/scripts/coordination.py",
+    "--root",
+    "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/PhysProof",
+    "status"
+  ],
+  "exit_code": 0,
+  "recorded_at": "2026-10-11T22:33:03.733130+00:00",
+  "rows": [
+    {
+      "task": "claude-handshake-result-2026-10-11",
+      "owner": "claude",
+      "state": "released"
+    },
+    {
+      "task": "claude-integrator-seat-2026-10-11",
+      "owner": "claude",
+      "state": "released"
+    },
+    {
+      "task": "codex-coordination-c1-dispositions-2026-10-11",
+      "owner": "codex",
+      "state": "released"
+    },
+    {
+      "task": "codex-coordination-c6-hydrogen-2026-10-11",
+      "owner": "codex",
+      "state": "active"
+    },
+    {
+      "task": "codex-handshake-2026-10-11",
+      "owner": "codex",
+      "state": "released"
+    },
+    {
+      "task": "consensus-20261011-claude-mapadd",
+      "owner": "claude-cli",
+      "state": "released"
+    },
+    {
+      "task": "consensus-20261011-claude-replicate",
+      "owner": "claude-cli",
+      "state": "released"
+    },
+    {
+      "task": "consensus-20261011-codex-append",
+      "owner": "codex",
+      "state": "released"
+    },
+    {
+      "task": "consensus-20261011-codex-double",
+      "owner": "codex",
+      "state": "released"
+    },
+    {
+      "task": "consensus-20261011-harness",
+      "owner": "codex-coordinator",
+      "state": "released"
+    },
+    {
+      "task": "consensus-20261011-secret-scan",
+      "owner": "codex-coordinator",
+      "state": "released"
+    },
+    {
+      "task": "glossary-source-math-2026-10-11",
+      "owner": "Codex glossary math reviewer",
+      "state": "active"
+    },
+    {
+      "task": "glossary-source-physics-2026-10-11",
+      "owner": "Codex physics and information source reviewer",
+      "state": "active"
+    },
+    {
+      "task": "glossary-source-project-2026-10-11",
+      "owner": "Codex coverage_guard project source reviewer",
+      "state": "active"
+    },
+    {
+      "task": "glossary-source-verification-2026-10-11",
+      "owner": "Codex glossary coordinator",
+      "state": "active"
+    },
+    {
+      "task": "glossary-source-verification-gate-2026-10-11",
+      "owner": "Codex glossary coordinator",
+      "state": "active"
+    },
+    {
+      "task": "hydrogen-all-z-2026-10-11",
+      "owner": "claude",
+      "state": "submitted"
+    },
+    {
+      "task": "t5",
+      "owner": "claude",
+      "state": "released"
+    }
+  ]
+}

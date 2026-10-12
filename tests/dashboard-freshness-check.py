@@ -175,7 +175,8 @@ def progress_report(rev):
               ("dividends", "landmarks", "scope_gains", "reuse", "frontier", "dead_ends")}
     panels["dividends"]["items"] = [{"status": "verified", "label": "Fixture review", "session": 7,
                                      "retired_axioms": ["a"], "newly_pure": ["x", "y"]}]
-    return dict(schema_version=1, generated_at=iso(), source_revision=rev, evidence={}, methodology={}, **panels)
+    return dict(schema_version=1, generated_at=iso(), source_revision=rev,
+                evidence={'build': {'status': 'unavailable', 'revision': None}}, methodology={}, **panels)
 
 
 def fixture_manifest():
@@ -769,6 +770,23 @@ class FreshnessCheck(Base):
         self.assertEqual(code, 1, self.explain(code, rep))
         self.assertEqual(not_ok(rep), {"Progress line": "FIDELITY"}, self.explain(code, rep))
 
+    def test_progress_build_mismatch_is_detected_with_unchanged_header_and_revision(self):
+        # The actual manifest must compare the build receipt, since neither
+        # header text nor source_revision changes when its log is invalidated.
+        actual = json.loads((ROOT / 'scripts/dashboard-freshness/manifest.json').read_text())
+        row = next(r for r in actual['rows'] if r['stat'] == 'Progress line')
+        field = next(f for f in row['fields'] if f['name'] == 'build_evidence')
+        manifest = fixture_manifest()
+        next(r for r in manifest['rows'] if r['stat'] == 'Progress line')['fields'].append(field)
+        f = self.fixture(manifest=manifest, payload_overrides={
+            'progress.evidence.build': {'status': 'available', 'revision': None,
+                                       'fingerprint': 'formerly-matching-source',
+                                       'reference': {'file': 'META/custom/build.json', 'line': 1}}})
+        code, rep = f.run()
+        self.assertEqual(code, 1, self.explain(code, rep))
+        self.assertEqual(not_ok(rep), {'Progress line': 'STALE'}, self.explain(code, rep))
+        self.assertIn('build_evidence', reasons(rep, 'Progress line'))
+
     def test_head_moved_is_inconclusive_not_stale(self):
         f = self.fixture()
         (f.root / "notes.txt").write_text("a commit that touches no input\n")
@@ -1236,7 +1254,7 @@ class InstrumentMutants(unittest.TestCase):
         (scripts / CHECKER.name).write_text(src.replace(old, new, 1))
         shutil.copytree(ROOT / "scripts" / "dashboard-freshness", scripts / "dashboard-freshness",
                         ignore=shutil.ignore_patterns("__pycache__"))
-        for helper in ("_input_fingerprint.py", "_build_status.py"):
+        for helper in ("_input_fingerprint.py", "build-unified-validation.py", "_build_status.py"):
             shutil.copy2(ROOT / "scripts" / helper, scripts / helper)
         return scripts / CHECKER.name
 

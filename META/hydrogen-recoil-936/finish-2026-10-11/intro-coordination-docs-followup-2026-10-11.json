@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-11T20:33:49.390114+00:00",
+  "session": 938,
+  "investigation": "hydrogen-docs-refresh",
+  "author": "Codex research agent",
+  "scope": "Only QUICKSTART introductory trust/construction claims, README named-integrator boundary, and dashboard guide worktree credentials/publication wording.",
+  "source_revision": "e3591bb7deca185d022934b33219157699f53faf",
+  "comparison_main_revision": "41dc624df7585a3c6bb26ef4c600046144036c07",
+  "status": "complete",
+  "documents": [
+    {
+      "path": "docs/QUICKSTART.md",
+      "before_sha256": "1a9f79e17d1c70e1c090ba6f39e4c03c7e0b42489f2b7e487fba7d775d63c6e0",
+      "after_sha256": "2f81dce41a63ef2e5d76f06c50ab90d3d84fbfd7595bfdb53430586367676eab",
+      "AUTO_STATE_preserved": true
+    },
+    {
+      "path": "README.md",
+      "before_sha256": "41a0253c239057b996d9736ba8a8fffb980e5c172fbc4dec7d1460d18af0dd45",
+      "after_sha256": "e1fb0b88821ab807d38a62dbf0657d5f4d827467ce17ac855bed37786c7613dc",
+      "AUTO_STATE_preserved": true
+    },
+    {
+      "path": "docs/DASHBOARD-GUIDE.md",
+      "before_sha256": "30c15373383d1a550c4d20add7267ee5508ee7a1f199eea85ac6e093d987bfc1",
+      "after_sha256": "b188cf56dd9c45814c24743f78041e0c96e0127bed7f248803d42add836fb6e9",
+      "AUTO_STATE_preserved": true
+    }
+  ],
+  "changes": [
+    {
+      "path": "docs/QUICKSTART.md",
+      "detail": "Replaced unsupported completed-Yang-Mills/in-literature novelty claim with actual conditional theorem and named construction axiom boundary. Replaced blanket zero-axiom ItFromBit claim with finite-spectrum/simulation scope and native_decide trust boundary; no site count claimed."
+    },
+    {
+      "path": "README.md",
+      "detail": "Added one sentence reserving session allocation, global lifecycle, canonical reports, main pushes and publication to the named integrator."
+    },
+    {
+      "path": "docs/DASHBOARD-GUIDE.md",
+      "detail": "Marked deploy as integrator-only, recast worktree credential capability as historical guidance, and replaced present-tense .env-copy instructions with assigned-emitter routing plus dated coordination change."
+    }
+  ],
+  "setup_script_comparison": {
+    "worktree_path": "scripts/setup-worktree.sh",
+    "worktree_sha256": "e358d2a580b780b3334ed51f7120a89798c8711047ad27d424777b74e37cf8f3",
+    "worktree_still_copies_env": true,
+    "main_revision": "41dc624df7585a3c6bb26ef4c600046144036c07",
+    "main_script_sha256": "fcbc3c7de7b2020711db63ac1316af45eb02be67380473336ff8980efefe4852",
+    "main_preserves_existing_env_without_copying_primary": true,
+    "note": "Documentation names the dated change; no scripts were copied or edited and no credential file was read."
+  },
+  "supporting_sources": [
+    {
+      "path": "PhysProof/Targets/YangMillsMassGap.lean",
+      "sha256": "04a560a9c8567aa12fdc5234f64bef74585ef0e5770c37e3bd4efdaa9beee382"
+    },
+    {
+      "path": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+      "sha256": "a016b8da22c660317a711a54d5884ef4118070498192a6a6e0b2a0862960f48f"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "8cb4b7509dc0df0d750741806291da5d9ad60abfcf0dc54dcde6eff4718bef14"
+    },
+    {
+      "path": "scripts/emit.sh",
+      "sha256": "e2ed3f097431353f540b4c98e1e1f7b5882ee43668a0404bc2d6feafd933d093"
+    }
+  ],
+  "validation": {
+    "git_diff_check_exit": 0,
+    "generated_fields_unchanged": true,
+    "prior_receipts_preserved": true,
+    "new_local_source_links_exist": true
+  },
+  "prior_receipts": [
+    {
+      "path": "META/hydrogen-recoil-936/finish-2026-10-11/dashboard-docs-followup.json",
+      "sha256": "2ab45ec07490ae10d9fd698ba50cbc7fa4eb69af384dfedbd138766f16984cd5"
+    },
+    {
+      "path": "META/hydrogen-recoil-936/finish-2026-10-11/docs-audit.json",
+      "sha256": "db3d1a7813fee2fd5155095f631153d18943d2a0982a69e23405ac2e4fa37399"
+    },
+    {
+      "path": "META/hydrogen-recoil-936/finish-2026-10-11/final-doc-scope-review.json",
+      "sha256": "89a7333a0cce9cc440d6297cb3ec7cf70c3bf43f632f42686b654fba8f8975b5"
+    }
+  ],
+  "limits": [
+    "No theorem, Lean source, counts, tools, lifecycle, publication, generated reports or historical receipts changed.",
+    "This is a source-based prose qualification, not a fresh kernel closure or literature novelty audit."
+  ]
+}

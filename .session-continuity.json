@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-11T22:55:56.677827Z",
-  "source_revision": "01171784aed073597e0f5fbb2791dda5c745d2ae",
+  "generated_at": "2026-10-11T23:42:46.748399Z",
+  "source_revision": "11e133f0ef8accb10a0673192dee2777b7ea32cc",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -3032,41 +3032,37 @@
     },
     "938": {
       "schema_version": 1,
-      "kind": "session",
-      "author": "Claude (autonomous loop)",
+      "author": "Codex",
       "session_id": "938",
-      "investigation_id": "m2-wilson-plaquette",
-      "title": "M2 unit U2: every plaquette is bounded and has a fixed number of neighbours",
-      "outcome": "M2 road unit U2 is landed pure-kernel. Each Wilson plaquette term 1 - (1/N) Re tr U_p lies in [0, 2] and exp(-beta S) factorises as exp(-2 beta)^|P| prod (1 + activity) in gibbsMeasure's own sign convention (746ccd0dd). The periodic-lattice plaquettes, matching loopHolonomy_eq_plaqHolonomy, form a graph with at most 2(d - 1) plaquettes per link and degree at most 4(2(d - 1) - 1) for every side L, attained at d = 4 (164f035ef). Full build 9013 jobs; four reviewers passed.",
+      "investigation_id": "hydrogen-docs-refresh",
+      "id": "s938-codex-validation-docs-outcome",
+      "kind": "session",
+      "title": "Validation docs and dashboard evidence refreshed",
+      "outcome": "Local full build, uncached dependency checks and dashboard checks pass. Source/docs and regenerated reports are prepared on codex/hydrogen-validation-handoff; the public dashboard remains at ca07d59f7.",
       "changes": [
-        "Added PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean: action bounds, weight factorisation, measure and partition-function restatements, activation estimates, SU(2) anchor controls.",
-        "Added PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean: torus plaquettes, incidence and degree bounds uniform in L, a d-only beta threshold, kernel-decide checks at d = 2 and d = 4.",
-        "Marked road-2026-10-07-001 unit U2-trace-and-graph landed in session 938."
+        "Corrected nine current documents and re-reviewed all authored Progress references.",
+        "Bound local full-build evidence to retained logs and source/configuration fingerprints; freshness compares the full Build evidence object.",
+        "Regenerated metrics and the 696-module graph/Atlas with current compiler artifacts."
       ],
-      "uncertainty": "No exact-commit receipt or fresh environment replay was recorded for 164f035ef, only a local integrated build. The briefing still ranks uniform_area_law_unconditional first despite its GREEN POSTMORTEM. This is not yet a correlation-decay estimate: U3 to U6 remain.",
-      "next_decision": "M2 unit U3: build the joint link/activation measure from the proved factorisation and prove its marginal is the constructed Wilson-Gibbs measure. The loop ends after this session at Mischa's request.",
+      "uncertainty": "Publication is pending with the designated integrator. Registered coverage is261/359 rows;0/133 project axioms are covered by registered witness dependencies. Existing curated graph gaps and the physical omitted-term obligation remain open.",
+      "next_decision": "Land the branch preserving concurrent coordination work, regenerate on main, then publish and obtain an exact-revision full live freshness pass.",
       "evidence": [
         {
-          "label": "Technical record",
-          "path": "JOURNAL/session-938.md"
+          "label": "Verified closeout and remaining publication work",
+          "path": "META/hydrogen-recoil-936/finish-2026-10-11/HANDOFF.md"
         },
         {
-          "label": "Action bounds and factorisation",
-          "path": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean"
+          "label": "Current full local build receipt",
+          "path": "META/hydrogen-recoil-936/finish-2026-10-11/fresh-build.json"
         },
         {
-          "label": "Torus plaquette graph",
-          "path": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean"
-        },
-        {
-          "label": "M2 construction plan",
-          "path": "docs/M2-PERCOLATION-COMPARISON.md"
+          "label": "Pre-publication live freshness comparison",
+          "path": "META/hydrogen-recoil-936/finish-2026-10-11/live-freshness-before-publication.json"
         }
       ],
-      "id": "f4c38f43-c312-456f-80cb-9c1d2d74bbbc",
-      "recorded_at": "2026-10-11T18:40:03.605452Z",
+      "recorded_at": "2026-10-11T21:12:15.503749Z",
       "evidence_valid": true,
-      "record_path": "JOURNAL/continuity/f4c38f43-c312-456f-80cb-9c1d2d74bbbc.json",
+      "record_path": "JOURNAL/continuity/s938-codex-validation-docs-outcome.json",
       "conflict": false,
       "records": [
         {
@@ -3106,6 +3102,79 @@
           "recorded_at": "2026-10-11T18:40:03.605452Z",
           "evidence_valid": true,
           "record_path": "JOURNAL/continuity/f4c38f43-c312-456f-80cb-9c1d2d74bbbc.json",
+          "conflict": false
+        },
+        {
+          "schema_version": 1,
+          "id": "s938-codex-hydrogen-finite-mass-outcome",
+          "kind": "session",
+          "author": "Codex",
+          "session_id": "938",
+          "investigation_id": "hydrogen-finite-mass",
+          "title": "Finite-mass hydrogen milestone integrated; publication followups handed over",
+          "outcome": "The finite-mass certificate, aggregate and graph linkage are already on origin/main. Nine audited Lean files and three authored evidence files are unchanged. The historical full-freshness failure was caused by a root-module omission; main already fixed it, and all 68 existing checker regressions passed on the resumed fresh checkout. The live catalogue contains the hydrogen trail and three refutations.",
+          "changes": [
+            "Preserved the original 27-OK/1-STALE publication failure beside the later integrated repair and historical 28-OK receipt.",
+            "Recorded current main/live differences and an explicit integrator handoff; no duplicate proof or checker edit was introduced."
+          ],
+          "uncertainty": "Live ca07d59f7 predates main 87d6d9e4a. Main and live catalogue have no matching whole-source build receipt and retain stale hydrogen Progress badges; current integration needs build, evidence review, regeneration and publication by the integrator. The finite-mass law is specified and the controlled omitted-physics remainder is still open.",
+          "next_decision": "The integrator should refresh and verify the current source revision; the next scientific obligation is the controlled joint radiative/recoil/proton-structure remainder in s936-hydrogen-controlled-remainder.",
+          "evidence": [
+            {
+              "label": "Integrator handoff with scientific scope and publication boundaries",
+              "path": "META/hydrogen-recoil-936/resume-2026-10-11/HANDOFF.md"
+            },
+            {
+              "label": "Independent current main and live audit",
+              "path": "META/hydrogen-recoil-936/resume-2026-10-11/reconciliation-live-audit.json"
+            },
+            {
+              "label": "Freshness regressions on current main",
+              "path": "META/hydrogen-recoil-936/resume-2026-10-11/freshness-regressions.log"
+            },
+            {
+              "label": "Retained exact-commit verification",
+              "path": "META/hydrogen-recoil-936/verification-final/independent-summary.json"
+            }
+          ],
+          "recorded_at": "2026-10-11T19:48:02.530981Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s938-codex-hydrogen-finite-mass-outcome.json",
+          "conflict": false
+        },
+        {
+          "schema_version": 1,
+          "author": "Codex",
+          "session_id": "938",
+          "investigation_id": "hydrogen-docs-refresh",
+          "id": "s938-codex-validation-docs-outcome",
+          "kind": "session",
+          "title": "Validation docs and dashboard evidence refreshed",
+          "outcome": "Local full build, uncached dependency checks and dashboard checks pass. Source/docs and regenerated reports are prepared on codex/hydrogen-validation-handoff; the public dashboard remains at ca07d59f7.",
+          "changes": [
+            "Corrected nine current documents and re-reviewed all authored Progress references.",
+            "Bound local full-build evidence to retained logs and source/configuration fingerprints; freshness compares the full Build evidence object.",
+            "Regenerated metrics and the 696-module graph/Atlas with current compiler artifacts."
+          ],
+          "uncertainty": "Publication is pending with the designated integrator. Registered coverage is261/359 rows;0/133 project axioms are covered by registered witness dependencies. Existing curated graph gaps and the physical omitted-term obligation remain open.",
+          "next_decision": "Land the branch preserving concurrent coordination work, regenerate on main, then publish and obtain an exact-revision full live freshness pass.",
+          "evidence": [
+            {
+              "label": "Verified closeout and remaining publication work",
+              "path": "META/hydrogen-recoil-936/finish-2026-10-11/HANDOFF.md"
+            },
+            {
+              "label": "Current full local build receipt",
+              "path": "META/hydrogen-recoil-936/finish-2026-10-11/fresh-build.json"
+            },
+            {
+              "label": "Pre-publication live freshness comparison",
+              "path": "META/hydrogen-recoil-936/finish-2026-10-11/live-freshness-before-publication.json"
+            }
+          ],
+          "recorded_at": "2026-10-11T21:12:15.503749Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s938-codex-validation-docs-outcome.json",
           "conflict": false
         }
       ]
@@ -6767,6 +6836,86 @@
         "s936-codex-materials-technology-investigation"
       ],
       "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "id": "s938-codex-hydrogen-finite-mass-handoff",
+      "kind": "followup",
+      "author": "Codex",
+      "session_id": "938",
+      "investigation_id": "hydrogen-finite-mass",
+      "subject": {
+        "kind": "decision",
+        "id": "s936-hydrogen-controlled-remainder"
+      },
+      "status": "open",
+      "summary": "The finite-mass comparison is integrated, but deriving a controlled joint omitted-term bound remains open. The branch codex/hydrogen-validation-handoff carries the evidence reconciliation. Before publishing a newer main, the integrator must record its full build without overwriting old receipts, review Progress evidence, regenerate the catalogue and graph, then run smoke and exact-revision live freshness checks. This seat did not publish during the resume under the new single-integrator rules.",
+      "evidence": [
+        {
+          "label": "Integrator handoff with scientific scope and publication boundaries",
+          "path": "META/hydrogen-recoil-936/resume-2026-10-11/HANDOFF.md"
+        },
+        {
+          "label": "Independent current main and live audit",
+          "path": "META/hydrogen-recoil-936/resume-2026-10-11/reconciliation-live-audit.json"
+        },
+        {
+          "label": "Freshness regressions on current main",
+          "path": "META/hydrogen-recoil-936/resume-2026-10-11/freshness-regressions.log"
+        },
+        {
+          "label": "Retained exact-commit verification",
+          "path": "META/hydrogen-recoil-936/verification-final/independent-summary.json"
+        }
+      ],
+      "recorded_at": "2026-10-11T19:48:02.574705Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s938-codex-hydrogen-finite-mass-handoff.json",
+      "subject_key": "{\"id\":\"s936-hydrogen-controlled-remainder\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "s936-codex-hydrogen-controlled-remainder"
+      ],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "author": "Codex",
+      "session_id": "938",
+      "investigation_id": "hydrogen-docs-refresh",
+      "id": "s938-codex-validation-publication-followup",
+      "kind": "followup",
+      "subject": {
+        "kind": "decision",
+        "id": "s938-validation-refresh-publication"
+      },
+      "status": "open",
+      "summary": "The local work is verified and ready for integration. The pre-publication check has21OK and7INCONCLUSIVE rows, with no fidelity/regression/instrument failure. The remaining action is integrator-owned merge, regeneration and publication, preserving canonical concurrent work. This worker has not taken over that role.",
+      "evidence": [
+        {
+          "label": "Verified closeout and remaining publication work",
+          "path": "META/hydrogen-recoil-936/finish-2026-10-11/HANDOFF.md"
+        },
+        {
+          "label": "Current full local build receipt",
+          "path": "META/hydrogen-recoil-936/finish-2026-10-11/fresh-build.json"
+        },
+        {
+          "label": "Pre-publication live freshness comparison",
+          "path": "META/hydrogen-recoil-936/finish-2026-10-11/live-freshness-before-publication.json"
+        }
+      ],
+      "recorded_at": "2026-10-11T21:12:15.599796Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s938-codex-validation-publication-followup.json",
+      "subject_key": "{\"id\":\"s938-validation-refresh-publication\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "s938-codex-validation-publication-decision"
+      ],
+      "conflict": false
     }
   ],
   "decisions": [
@@ -8312,7 +8461,9 @@
       "record_path": "JOURNAL/continuity/s936-codex-hydrogen-controlled-remainder.json",
       "effective_status": "open",
       "conflict": false,
-      "followup_ids": []
+      "followup_ids": [
+        "s938-codex-hydrogen-finite-mass-handoff"
+      ]
     },
     {
       "schema_version": 1,
@@ -8332,6 +8483,39 @@
       "effective_status": "open",
       "conflict": false,
       "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "author": "Codex",
+      "session_id": "938",
+      "investigation_id": "hydrogen-docs-refresh",
+      "id": "s938-codex-validation-publication-decision",
+      "kind": "decision",
+      "decision_id": "s938-validation-refresh-publication",
+      "text": "Who is the designated integrator for landing codex/hydrogen-validation-handoff and publishing the refreshed docs/dashboard after the recorded local checks?",
+      "status": "open",
+      "evidence": [
+        {
+          "label": "Verified closeout and remaining publication work",
+          "path": "META/hydrogen-recoil-936/finish-2026-10-11/HANDOFF.md"
+        },
+        {
+          "label": "Current full local build receipt",
+          "path": "META/hydrogen-recoil-936/finish-2026-10-11/fresh-build.json"
+        },
+        {
+          "label": "Pre-publication live freshness comparison",
+          "path": "META/hydrogen-recoil-936/finish-2026-10-11/live-freshness-before-publication.json"
+        }
+      ],
+      "recorded_at": "2026-10-11T21:12:15.548998Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s938-codex-validation-publication-decision.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": [
+        "s938-codex-validation-publication-followup"
+      ]
     }
   ],
   "events": [

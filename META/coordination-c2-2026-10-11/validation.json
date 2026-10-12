@@ -1,0 +1,277 @@
+{
+  "base": "963bdabae3dca4ce63947ce2e2f60d264e09b49f",
+  "source_sha256": {
+    "scripts/coordination.py": "5552f51d5695043feb778dfb5ab62294115d9f837ddbb3450c3a52f2e76f01ee",
+    "tests/test-coordination.py": "948e4331ecf2c54974fe5dbcba119c8f281bffcbbaadd39e2fe41c8fa1510923",
+    "tests/test-coordination-dispositions.py": "a53e13aa52821d2d52ee45c57dc21cc8b2527ae7a01c8eb12906e47b0bcf79c1",
+    "docs/COORDINATION.md": "eb4dc84eff4b994c52f2897d0fda92a830b9af2049dd3402fd2550d0b3da26b3"
+  },
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex C2 verifier",
+    "PHYSPROOF_INVESTIGATION_ID": "codex-coordination-c2-hardening-2026-10-11",
+    "LAKE_NO_EMIT": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/home/mischa/.codex/worktrees/coordination-c2-hardening/scratch",
+    "HOME": "/home/mischa/.codex/worktrees/coordination-c2-hardening/verification-home",
+    "XDG_CONFIG_HOME": "/home/mischa/.codex/worktrees/coordination-c2-hardening/verification-home/config",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_TERMINAL_PROMPT": "0"
+  },
+  "unset_environment": [
+    "PHYSPROOF_SESSION_ID",
+    "PHYSPROOF_COORDINATION_ROLE"
+  ],
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "tests/test-coordination.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c2-hardening/PhysProof",
+      "started_at": "2026-10-11T23:21:58.498410+00:00",
+      "duration_seconds": 3.479,
+      "exit_code": 0,
+      "tests": 33,
+      "environment_overrides": {},
+      "log": "logs/test-coordination.log",
+      "log_sha256": "82f25ee043e2dd078328f2da8be69a2789e0fd7a744de6220cb41977bbc8ce2d",
+      "fixture_identifier_redactions": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-coordination-dispositions.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c2-hardening/PhysProof",
+      "started_at": "2026-10-11T23:22:01.977270+00:00",
+      "duration_seconds": 2.061,
+      "exit_code": 0,
+      "tests": 26,
+      "environment_overrides": {},
+      "log": "logs/test-coordination-dispositions.log",
+      "log_sha256": "ad80010637c303d06c6e5c58b0783d2057deb4a2a5903af2c43c87d4c8de6456",
+      "fixture_identifier_redactions": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-gitleaks-config.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c2-hardening/PhysProof",
+      "started_at": "2026-10-11T23:22:04.038822+00:00",
+      "duration_seconds": 1.352,
+      "exit_code": 0,
+      "tests": 8,
+      "environment_overrides": {},
+      "log": "logs/test-gitleaks-config.log",
+      "log_sha256": "652a847ed6923071f473d6a7cadaa8ab5c74797049bd0d2aef636357d7d618cf",
+      "fixture_identifier_redactions": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-deploy-ordering-guard.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c2-hardening/PhysProof",
+      "started_at": "2026-10-11T23:22:05.391650+00:00",
+      "duration_seconds": 0.564,
+      "exit_code": 0,
+      "tests": 13,
+      "environment_overrides": {},
+      "log": "logs/test-deploy-ordering-guard.log",
+      "log_sha256": "24d987019a29f478f040851b114c622ada5ade86927b1871c34d6df6c1de1db4",
+      "fixture_identifier_redactions": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-prune-worktrees-safety.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c2-hardening/PhysProof",
+      "started_at": "2026-10-11T23:22:05.955751+00:00",
+      "duration_seconds": 0.901,
+      "exit_code": 0,
+      "tests": 4,
+      "environment_overrides": {},
+      "log": "logs/test-prune-worktrees-safety.log",
+      "log_sha256": "abe1cf897c97d364119887965bdc2c608d8216f2520d23d554cb9d02fab18659",
+      "fixture_identifier_redactions": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-seats.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c2-hardening/PhysProof",
+      "started_at": "2026-10-11T23:22:06.857252+00:00",
+      "duration_seconds": 34.82,
+      "exit_code": 0,
+      "tests": 4,
+      "environment_overrides": {},
+      "log": "logs/test-seats.log",
+      "log_sha256": "0f56347790764446bbd57150e5fa606a92b315479c120c26bbc1c5429b002945",
+      "fixture_identifier_redactions": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-end-session-commit-refusal.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c2-hardening/PhysProof",
+      "started_at": "2026-10-11T23:22:41.677399+00:00",
+      "duration_seconds": 0.094,
+      "exit_code": 0,
+      "tests": 4,
+      "environment_overrides": {},
+      "log": "logs/test-end-session-commit-refusal.log",
+      "log_sha256": "02050d4c747db7a1ec0f425d0cc7f2c6f46493be09a06d0f96cc34bd13bb2413",
+      "fixture_identifier_redactions": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-coordination-cleanup.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c2-hardening/PhysProof",
+      "started_at": "2026-10-11T23:22:41.771825+00:00",
+      "duration_seconds": 0.106,
+      "exit_code": 0,
+      "tests": 1,
+      "environment_overrides": {},
+      "log": "logs/test-coordination-cleanup.log",
+      "log_sha256": "212c2e94b63186714746f2482a63bdbb9f50bf47073619779758d4c2cb9218a7",
+      "fixture_identifier_redactions": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-lake-build-concurrency.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c2-hardening/PhysProof",
+      "started_at": "2026-10-11T23:22:41.878273+00:00",
+      "duration_seconds": 0.665,
+      "exit_code": 0,
+      "tests": 5,
+      "environment_overrides": {},
+      "log": "logs/test-lake-build-concurrency.log",
+      "log_sha256": "01ac62e958af92df11f66620d6c69566480f3330a0ff60aa8f4bb4ef527ff4af",
+      "fixture_identifier_redactions": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-proof-claims-concurrency.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c2-hardening/PhysProof",
+      "started_at": "2026-10-11T23:22:42.543609+00:00",
+      "duration_seconds": 0.857,
+      "exit_code": 0,
+      "tests": 5,
+      "environment_overrides": {},
+      "log": "logs/test-proof-claims-concurrency.log",
+      "log_sha256": "153e1b33d221f83b7d222d208a2d01d2c70e9dc6785fa9e9145f476df750b286",
+      "fixture_identifier_redactions": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-worker-harness-boundaries.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c2-hardening/PhysProof",
+      "started_at": "2026-10-11T23:22:43.400729+00:00",
+      "duration_seconds": 0.203,
+      "exit_code": 0,
+      "tests": 6,
+      "environment_overrides": {},
+      "log": "logs/test-worker-harness-boundaries.log",
+      "log_sha256": "6012ad3047633d393aee02e7f6d6fa3e7f22f05160ba6ac2ad544016513d9346",
+      "fixture_identifier_redactions": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-coordination.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c2-hardening/PhysProof",
+      "started_at": "2026-10-11T23:22:43.603942+00:00",
+      "duration_seconds": 3.452,
+      "exit_code": 0,
+      "tests": 33,
+      "environment_overrides": {
+        "GIT_DIR": "/nonexistent-c2-fixture-guard",
+        "GIT_WORK_TREE": "/nonexistent-c2-fixture-guard",
+        "GIT_INDEX_FILE": "/nonexistent-c2-fixture-guard",
+        "GIT_COMMON_DIR": "/nonexistent-c2-fixture-guard",
+        "GIT_CONFIG_COUNT": "1",
+        "GIT_CONFIG_KEY_0": "core.bare",
+        "GIT_CONFIG_VALUE_0": "true"
+      },
+      "log": "logs/test-coordination-poisoned.log",
+      "log_sha256": "7eabed4778bc241e324e12166d5c2011d585394d3b32394db41f5a74acd86742",
+      "fixture_identifier_redactions": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-coordination-dispositions.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-c2-hardening/PhysProof",
+      "started_at": "2026-10-11T23:22:47.056171+00:00",
+      "duration_seconds": 2.083,
+      "exit_code": 0,
+      "tests": 26,
+      "environment_overrides": {
+        "GIT_DIR": "/nonexistent-c2-fixture-guard",
+        "GIT_WORK_TREE": "/nonexistent-c2-fixture-guard",
+        "GIT_INDEX_FILE": "/nonexistent-c2-fixture-guard",
+        "GIT_COMMON_DIR": "/nonexistent-c2-fixture-guard",
+        "GIT_CONFIG_COUNT": "1",
+        "GIT_CONFIG_KEY_0": "core.bare",
+        "GIT_CONFIG_VALUE_0": "true"
+      },
+      "log": "logs/test-coordination-dispositions-poisoned.log",
+      "log_sha256": "b07ef2db7f0a66020e372a266c99247f628f465ac53604651b27b6cfd0250c70",
+      "fixture_identifier_redactions": 0
+    }
+  ],
+  "sources_unchanged": true,
+  "schema_version": 1,
+  "task": "codex-coordination-c2-hardening-2026-10-11",
+  "supporting_task": "codex-coordination-c2-disposition-fixtures-2026-10-11",
+  "branch": "codex/coordination-c2-hardening",
+  "recorded_at": "2026-10-11T23:26:47.562668+00:00",
+  "result": "pass",
+  "unique_regression_tests": 109,
+  "poisoned_environment_repeat_tests": 59,
+  "independent_review": {
+    "path": "review/c2-independent-review.json",
+    "sha256": "cba7fac1e32dc591ecc9f19dbee02887d828e1d1f52f2c67d74cb1cf8628caa6",
+    "probes_passed": 4,
+    "mutation_controls_passed": 10,
+    "mutants_detected": 10
+  },
+  "historical_c1_binding": {
+    "path": "c1-poisoned-environment-binding.json",
+    "sha256": "39664b4cc485c5d3811c558ecd3ce3665e5a4de762c25a9367b7e70be8798064",
+    "provenance_limit": "Historical command, environment and exit are attributed to the original test author; log bytes verified independently. Fresh poisoned-environment C2 runs above have complete execution metadata."
+  },
+  "integration_limits": [
+    "No Lean inputs changed. This receipt does not claim a full project build, umbrella make test, full honesty scan, deployment, or public verification. Those remain with the designated Claude integrator.",
+    "Known baseline failures in docs-gate-selftest and header-stats-regression C3 are reported by the user and C1 integration review; not rerun or independently reclassified here.",
+    "Lock timeout bounds contention, not total command duration. Same-user cooperative ownership does not authenticate arbitrary writers."
+  ]
+}

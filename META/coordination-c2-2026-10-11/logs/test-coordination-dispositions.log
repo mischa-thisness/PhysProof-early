@@ -1,0 +1,31 @@
+test_cli_requires_recovery_reason_and_evidence (__main__.Dispositions.test_cli_requires_recovery_reason_and_evidence) ... ok
+test_concurrent_integrate_and_recover_make_one_terminal_transition (__main__.Dispositions.test_concurrent_integrate_and_recover_make_one_terminal_transition) ... ok
+test_detached_integrator_can_audit_integration (__main__.Dispositions.test_detached_integrator_can_audit_integration) ... ok
+test_detached_integrator_can_audit_recovery (__main__.Dispositions.test_detached_integrator_can_audit_recovery) ... ok
+test_explicit_integrator_can_use_linked_non_main_worktree (__main__.Dispositions.test_explicit_integrator_can_use_linked_non_main_worktree) ... ok
+test_explicit_role_actor_and_authorization_required (__main__.Dispositions.test_explicit_role_actor_and_authorization_required) ... ok
+test_integrate_can_record_landed_submission_after_owner_checkout_is_lost (__main__.Dispositions.test_integrate_can_record_landed_submission_after_owner_checkout_is_lost) ... ok
+test_integrate_preserves_submission_revokes_token_and_frees_scope (__main__.Dispositions.test_integrate_preserves_submission_revokes_token_and_frees_scope) ... ok
+test_integrate_refuses_nonexistent_head_and_wrong_tree (__main__.Dispositions.test_integrate_refuses_nonexistent_head_and_wrong_tree) ... ok
+test_integrate_rejects_active_handoff_with_retained_landed_submission (__main__.Dispositions.test_integrate_rejects_active_handoff_with_retained_landed_submission) ... ok
+test_integrate_requires_exact_remote_ref_and_ancestry (__main__.Dispositions.test_integrate_requires_exact_remote_ref_and_ancestry) ... ok
+test_integrate_requires_submitted_claim (__main__.Dispositions.test_integrate_requires_submitted_claim) ... ok
+test_integrated_task_reports_release_before_stale_token (__main__.Dispositions.test_integrated_task_reports_release_before_stale_token) ... ok
+test_malformed_integrated_audit_and_terminal_mismatch_fail_closed (__main__.Dispositions.test_malformed_integrated_audit_and_terminal_mismatch_fail_closed) ... ok
+test_malformed_recovery_audit_fails_closed (__main__.Dispositions.test_malformed_recovery_audit_fails_closed) ... ok
+test_missing_or_misplaced_disposition_extensions_fail_closed (__main__.Dispositions.test_missing_or_misplaced_disposition_extensions_fail_closed) ... ok
+test_old_reader_accepts_both_disposition_records (__main__.Dispositions.test_old_reader_accepts_both_disposition_records) ... ok
+test_recover_audits_lost_token_and_preserves_dirty_files_and_refs (__main__.Dispositions.test_recover_audits_lost_token_and_preserves_dirty_files_and_refs) ... ok
+test_recover_missing_recorded_branch (__main__.Dispositions.test_recover_missing_recorded_branch) ... ok
+test_recover_missing_worktree (__main__.Dispositions.test_recover_missing_worktree) ... ok
+test_recover_requires_reason_and_valid_local_evidence (__main__.Dispositions.test_recover_requires_reason_and_valid_local_evidence) ... ok
+test_recovered_task_reports_release_before_stale_token (__main__.Dispositions.test_recovered_task_reports_release_before_stale_token) ... ok
+test_recovery_path_errors_name_evidence_and_reject_globs_and_backslashes (__main__.Dispositions.test_recovery_path_errors_name_evidence_and_reject_globs_and_backslashes) ... ok
+test_recovery_preserves_submitted_evidence_and_expiry_never_recovers (__main__.Dispositions.test_recovery_preserves_submitted_evidence_and_expiry_never_recovers) ... ok
+test_role_extension_is_recorded_validated_and_optional_for_old_audits (__main__.Dispositions.test_role_extension_is_recorded_validated_and_optional_for_old_audits) ... ok
+test_unknown_and_terminal_tasks_cannot_be_disposed (__main__.Dispositions.test_unknown_and_terminal_tasks_cannot_be_disposed) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 1.980s
+
+OK
