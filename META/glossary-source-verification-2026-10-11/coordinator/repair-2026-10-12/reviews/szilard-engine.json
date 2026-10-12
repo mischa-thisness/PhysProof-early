@@ -1,0 +1,75 @@
+{
+  "id": "szilard-engine",
+  "author": "Codex (GPT-6), glossary source reviewer and coordinating repair agent",
+  "recorded_at": "2026-10-12T00:23:51.545102+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/szilard-engine.json",
+    "sha256": "d0aa2d5e8d62dc1d30b8af0dccb7abffb856993df9b0ce751af16c41a6226425"
+  },
+  "entry": {
+    "id": "szilard-engine",
+    "title": "Szilard engine",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A Szilard engine uses measurement and feedback to extract work from a thermal reservoir. In the ideal symmetric one-particle cycle, perfect knowledge of which half contains the particle permits reversible isothermal expansion yielding $k_BT\\ln2$.</p>\n<p class=\"entry-scope\">This is an ideal cycle and average-work statement, not a payoff for every individual bit-processing operation. PhysProof stores a rounded theoretical ceiling of 0.693 in W/kT units; dividing that stored value by 0.693 yields 1 by arithmetic. Its separate Landauer comparison uses the stored value 0.99 ± 0.04, which LandauerTest.lean explicitly marks as a known value defect, not a verified experimental interval. Neither theorem derives the thermodynamic cycle or independently validates those input data.</p>\n<!--P:szilard-engine--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The measured side determines how to place the piston and extract work during expansion. Returning the controller and memory to their initial state belongs in the full thermodynamic accounting.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://arxiv.org/html/1402.5907\" target=\"_blank\" rel=\"noopener\">1402.5907</a>, <code>PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean</code>, <code>PhysProof/Validation/LandauerTest.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "72557a81c9577cd3c3826f29395f25cd3c78f63f",
+      "source": "https://arxiv.org/html/1402.5907",
+      "sources": [
+        "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
+        "PhysProof/Validation/LandauerTest.lean"
+      ],
+      "scope": "Corrected the encoded Landauer defect disclosure and its source; preserved the ideal-cycle and arithmetic-only qualifications."
+    },
+    "match_terms": [
+      "Szilard engine",
+      "Szilard ceiling"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Corrected the encoded Landauer defect disclosure and its source; preserved the ideal-cycle and arithmetic-only qualifications."
+    },
+    "source_references": [
+      "https://arxiv.org/html/1402.5907",
+      "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
+      "PhysProof/Validation/LandauerTest.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://arxiv.org/html/1402.5907",
+        "lines_or_sections": "Original-engine discussion, Figure 1 and reversible-limit argument",
+        "supports": "Ideal cycle and reversible average work kBT ln 2; memory accounting.",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
+        "lines_or_sections": "233-238, 254-262",
+        "supports": "Encoded Landauer comparison and arithmetic normalization of the rounded 0.693 ceiling.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "79a331077bf180a68cc8664dfaf6260255c24aeb29ab80df70fa46d8f16b2789"
+      },
+      {
+        "path_or_url": "PhysProof/Validation/LandauerTest.lean",
+        "lines_or_sections": "184-203",
+        "supports": "Explicit known value-defect disclosure for the retained 0.99 +/- 0.04 record; not verified experimental evidence.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "6ece7550c663f05473cb9ff192a1e4d536c8d293e081fba1718f5ec03415fecd"
+      }
+    ],
+    "findings": [
+      "Corrected the encoded Landauer defect disclosure and its source; preserved the ideal-cycle and arithmetic-only qualifications.",
+      "Ideal cycle and reversible average work kBT ln 2; memory accounting.",
+      "Encoded Landauer comparison and arithmetic normalization of the rounded 0.693 ceiling.",
+      "Explicit known value-defect disclosure for the retained 0.99 +/- 0.04 record; not verified experimental evidence."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "limits": "Source comparison only. No new Lean proof, kernel replay, physical validation or publication is claimed."
+  }
+}

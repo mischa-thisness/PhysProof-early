@@ -7,13 +7,19 @@ _coverage_spec=importlib.util.spec_from_file_location('glossary_coverage',ROOT/'
 _coverage=importlib.util.module_from_spec(_coverage_spec)
 _coverage_spec.loader.exec_module(_coverage)
 class Text(HTMLParser):
-    def __init__(self):super().__init__();self.parts=[]
-    def handle_data(self,data):self.parts.append(data)
+    def __init__(self):super().__init__();self.parts=[];self.svg_depth=0
+    def handle_data(self,data):
+        if not self.svg_depth:self.parts.append(data)
     def handle_starttag(self,tag,attrs):
+        if tag=='svg':self.svg_depth+=1
+        if self.svg_depth:return
         if tag in ('p','div','li','ul','ol','br','details','summary'): self.parts.append(' ')
         elif tag=='sub': self.parts.append('_(')
         elif tag=='sup': self.parts.append('^(')
     def handle_endtag(self,tag):
+        if self.svg_depth:
+            if tag=='svg':self.svg_depth-=1
+            return
         if tag in ('sub','sup'): self.parts.append(')')
         elif tag in ('p','div','li','ul','ol','details','summary'): self.parts.append(' ')
 def plain(markup):
@@ -28,6 +34,8 @@ class PopupText(Text):
     def __init__(self):
         super().__init__();self.details=[]
     def handle_starttag(self,tag,attrs):
+        if tag=='svg' or self.svg_depth:
+            super().handle_starttag(tag,attrs);return
         if tag=='details':
             self.details.append({'parent':self.parts,'summary':[],'in_summary':False})
             self.parts=[]
@@ -35,10 +43,13 @@ class PopupText(Text):
             self.details[-1]['in_summary']=True
         super().handle_starttag(tag,attrs)
     def handle_data(self,data):
+        if self.svg_depth:return
         if self.details and self.details[-1]['in_summary']:
             self.details[-1]['summary'].append(data)
         super().handle_data(data)
     def handle_endtag(self,tag):
+        if self.svg_depth:
+            super().handle_endtag(tag);return
         super().handle_endtag(tag)
         if tag=='summary' and self.details:
             self.details[-1]['in_summary']=False
@@ -65,6 +76,34 @@ def script_json(value):
     """JSON safe in HTML script elements as well as generated JS modules."""
     return json.dumps(value,ensure_ascii=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026').replace('\u2028','\\u2028').replace('\u2029','\\u2029')
 
+def wrap_pictograph(markup):
+    """Restore presentation/accessibility around a bare authored leading SVG.
+
+    Normalize generated output only: source-review fingerprints bind the
+    authored entry, including its original pictograph bytes.
+    """
+    leading=re.match(r'\s*(?=<svg(?:\s|/?>))',markup,re.I)
+    if not leading:return markup
+    class Boundary(HTMLParser):
+        def __init__(self):
+            super().__init__();self.depth=0;self.end=None
+            self.lines=[0]+[m.end() for m in re.finditer('\n',markup)]
+        def char_index(self):
+            line,column=self.getpos();return self.lines[line-1]+column
+        def handle_starttag(self,tag,attrs):
+            if tag=='svg' and self.end is None:self.depth+=1
+        def handle_endtag(self,tag):
+            if tag=='svg' and self.end is None:
+                self.depth-=1
+                if self.depth==0:self.end=markup.index('>',self.char_index())+1
+        def handle_startendtag(self,tag,attrs):
+            if tag=='svg' and self.depth==0 and self.end is None:
+                self.end=self.char_index()+len(self.get_starttag_text())
+    boundary=Boundary();boundary.feed(markup);boundary.close()
+    if boundary.end is None:raise ValueError('Leading glossary SVG must be closed')
+    start,end=leading.end(),boundary.end
+    return markup[:start]+'<div aria-hidden="true" class="plain-svg">'+markup[start:end]+'</div>'+markup[end:]
+
 def write_output(path,content):
     if '--check' in sys.argv:
         if not path.exists() or path.read_text()!=content:
@@ -85,13 +124,12 @@ assert len({e['id'] for e in entries})==len(entries)
 categories={e['category']['id']:e['category']['title'] for e in entries}
 index=[];articles=[];doc=['# Dashboard glossary','', 'Generated from `dashboard/src/data/glossary-entries.json`. Source reviews and broader editorial inspection have separate scopes; review notes identify the evidence available for each entry.','']
 for e in entries:
-    body=e['html'].replace('{{integrity-checks}}',str(integrity_count)).replace('{{proof-kind-labels}}',', '.join(labels[:-1])+' and '+labels[-1])
+    body=wrap_pictograph(e['html']).replace('{{integrity-checks}}',str(integrity_count)).replace('{{proof-kind-labels}}',', '.join(labels[:-1])+' and '+labels[-1])
     review=e['review']
     editorial=e.get('editorial_review')
     freshness=_coverage.review_freshness(e)
     if freshness['errors']:
         raise ValueError('Invalid source-review evidence for '+e['id']+': '+'; '.join(freshness['errors']))
-    review_status='pending' if not review else 'stale' if freshness['stale'] else 'source-reviewed'
     if freshness['stale']:
         meta='Source review needs renewal · '+ '; '.join(freshness['stale'])
     elif review:
@@ -103,14 +141,14 @@ for e in entries:
         meta='Legacy entry · wording and analogy fidelity need review'
     title=html.escape(e['title']);id=html.escape(e['id'],quote=True)
     # Keep the authored pictograph visible while intuition prose is collapsed.
-    icon=re.search(r'<div\b[^>]*class="plain-svg"[^>]*>.*?</svg></div>',body,re.S)
+    icon=re.search(r'<div\b[^>]*class="plain-svg"[^>]*>.*?(?:</svg\s*>|<svg\b[^>]*/>)</div>',body,re.S|re.I)
     pictograph=icon.group(0) if icon else ''
     display_body=body.replace(pictograph,'',1) if pictograph else body
     # Keep literal h3/PLAIN markers for existing coverage and Atlas generators.
     articles.append('<article class="glossary-entry" data-entry="'+id+'"><div class="glossary-entry-heading">'+pictograph+'<h3 id="'+id+'">'+title+' <a class="anchor" href="#'+id+'">¶</a></h3><button class="copy-link" data-copy="'+id+'">Copy link</button></div>'+display_body+'<p class="entry-meta">'+html.escape(meta)+'</p></article>')
     definition=definition_text(body)
     index.append({'id':e['id'],'title':e['title'],'category':e['category']['id'],'aliases':e['aliases'],'definition':definition[:350],
-                  'popup_definition':definition,'match_terms':e.get('match_terms',[e['title']]),'code_terms':e.get('code_terms',[]),'review':review,'source_review_status':review_status,'editorial_review':editorial})
+                  'popup_definition':definition,'match_terms':e.get('match_terms',[e['title']]),'code_terms':e.get('code_terms',[])})
     doc.extend(['## '+e['title']+' {#'+e['id']+'}', '',body, '',meta,''])
 nav='<aside class="glossary-categories" aria-label="Glossary categories"><button data-category="">All terms</button>'+''.join('<button data-category="'+html.escape(k)+'">'+html.escape(v)+'</button>' for k,v in categories.items())+'</aside>'
 select='<select id="glossary-category" aria-label="Category"><option value="">All categories</option>'+''.join('<option value="'+html.escape(k)+'">'+html.escape(v)+'</option>' for k,v in categories.items())+'</select>'

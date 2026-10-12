@@ -1,0 +1,85 @@
+{
+  "id": "precision-ladder",
+  "author": "Codex (GPT-6), glossary source reviewer and coordinating repair agent",
+  "recorded_at": "2026-10-12T00:23:51.556427+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/precision-ladder.json",
+    "sha256": "07432c250aea8e6ad80faa3358293482b0b29c2c8516b70a11225a168692b2a9"
+  },
+  "entry": {
+    "id": "precision-ladder",
+    "title": "Precision ladder",
+    "category": {
+      "id": "sec-data",
+      "title": "Data sources"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A precision ladder compares reported relative uncertainties, uncertainty divided by the absolute central value, on a logarithmic axis. PhysProof’s current empirical report presents this comparison as an uncertainty atlas, grouped by domain.</p>\n<p class=\"entry-scope\">A plotted record needs a finite nonzero central value and a finite positive uncertainty. Records without a usable ratio remain available in the list. The displayed uncertainty is not automatically a standard deviation or confidence interval, and smaller relative uncertainty is not a uniform measure of statistical significance or proof strength.</p>\n<p>Sources: <code>dashboard/src/html/client-app.js</code> (older precision-ladder function), <code>dashboard/src/html/validation-report.js</code> (current uncertainty atlas), <code>docs/DASHBOARD-GUIDE.md</code> and <a href=\"https://physics.nist.gov/cuu/Uncertainty/coverage.html\" target=\"_blank\" rel=\"noopener\">NIST uncertainty conventions</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "72557a81c9577cd3c3826f29395f25cd3c78f63f",
+      "source": "dashboard/src/html/client-app.js",
+      "sources": [
+        "dashboard/src/html/validation-report.js",
+        "docs/DASHBOARD-GUIDE.md",
+        "https://physics.nist.gov/cuu/Uncertainty/coverage.html"
+      ],
+      "scope": "Distinguished the older named precision ladder from the current uncertainty atlas; checked ratio eligibility and uncertainty-convention limits."
+    },
+    "match_terms": [
+      "precision ladder",
+      "relative uncertainty"
+    ],
+    "source_references": [
+      "dashboard/src/html/client-app.js",
+      "dashboard/src/html/validation-report.js",
+      "docs/DASHBOARD-GUIDE.md",
+      "https://physics.nist.gov/cuu/Uncertainty/coverage.html"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Distinguished the older named precision ladder from the current uncertainty atlas; checked ratio eligibility and uncertainty-convention limits."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "dashboard/src/html/client-app.js",
+        "lines_or_sections": "2344-2398",
+        "supports": "Named older vzPrecisionLadder implementation; the current empirical route uses evRenderLoaded.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "f46f2d6cc8317b0547bc6685d07cb4b2ed1a30254f8233f5061d8c4197b63fda"
+      },
+      {
+        "path_or_url": "dashboard/src/html/validation-report.js",
+        "lines_or_sections": "26-29, 83-104",
+        "supports": "Finite positive uncertainty and finite nonzero central value; log10 ratio positions and unplottable records retained in the list.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "5458c40887684b310f9705313cffb45559048e4bf3e8ad8189a64a4338b79fab"
+      },
+      {
+        "path_or_url": "docs/DASHBOARD-GUIDE.md",
+        "lines_or_sections": "125-138",
+        "supports": "Names the current empirical report an uncertainty atlas.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "b188cf56dd9c45814c24743f78041e0c96e0127bed7f248803d42add836fb6e9"
+      },
+      {
+        "path_or_url": "https://physics.nist.gov/cuu/Uncertainty/coverage.html",
+        "lines_or_sections": "Expanded uncertainty and coverage factor",
+        "supports": "Distinguishes standard and expanded uncertainty and their confidence conventions.",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null
+      }
+    ],
+    "findings": [
+      "Distinguished the older named precision ladder from the current uncertainty atlas; checked ratio eligibility and uncertainty-convention limits.",
+      "Named older vzPrecisionLadder implementation; the current empirical route uses evRenderLoaded.",
+      "Finite positive uncertainty and finite nonzero central value; log10 ratio positions and unplottable records retained in the list.",
+      "Names the current empirical report an uncertainty atlas.",
+      "Distinguishes standard and expanded uncertainty and their confidence conventions."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "limits": "Source comparison only. No new Lean proof, kernel replay, physical validation or publication is claimed."
+  }
+}
