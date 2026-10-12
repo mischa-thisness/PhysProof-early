@@ -1,0 +1,14 @@
+{
+  "reviewed_at": "2026-10-12T12:55:25.509743+00:00",
+  "reviewer": "Codex independent startup_review agent",
+  "verdict": "PASS",
+  "receipt_sha256": "c5f21ad1761eca9f148d8e158fd56368263dd16f7dc3059d8455199c1aca1638",
+  "driver_sha256": "cead2edf7f1698622bccfa5604b27629fc400173d9d7ec97cdb55371dbb03d0d",
+  "checks": [
+    "718 exact source inventory and all current/committed hashes; six explicit inputs match compiled Tower.",
+    "Raw and compressed logs match receipt hashes and are lossless; full 9034-job success, exit0, empty full-target sidecar.",
+    "Zero project Built lines and zero private compiler commands match receipt; cached validation is not a fresh compilation or replay.",
+    "Cache provenance and identical source manifest verified; sampled source/destination cache artifacts have separate inodes.",
+    "Canonical full completed12:48:27, private full ran12:49:44-12:49:48, resume950 began12:50:12 UTC."
+  ]
+}

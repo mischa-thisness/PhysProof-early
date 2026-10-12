@@ -1,0 +1,65 @@
+{
+  "session_id": 951,
+  "private_head": "7f787893d7b8f0ae947aa7f4d4eb5435443f47b7",
+  "source_commit": "f35038c04e984a9bef4e07126c72431504142364",
+  "claim": {
+    "task": "wilson-glossary-inputs-2026-10-12",
+    "owner": "Codex loop integrator",
+    "state": "active",
+    "session_id": "951",
+    "base": "7f787893d7b8f0ae947aa7f4d4eb5435443f47b7",
+    "branch": "codex/wilson-glossary-integration",
+    "worktree": "/home/mischa/.codex/worktrees/wilson-glossary-integration/PhysProof",
+    "scopes": [
+      "README.md",
+      "ROADMAP.md",
+      "docs/PITCHES.md",
+      "docs/STRATEGY.md"
+    ]
+  },
+  "manifest_sha256": "6f804e3b1cb86fac4ffdc0e992598320435dcf2652fbe97c5f67063ab1d7ac1b",
+  "input_hashes": {
+    "PhysProof.lean": "9c8214f7479c2e7d6eeac9b2544ac29c6f8ca636d6717f2dd999b80b3fa09bbd",
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean": "81d4095929f70bce4de404b7205d14761c8edc6d46a332c575fe765d5571a633",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+  },
+  "before_sha256": {
+    "docs/STRATEGY.md": "0637c215cbf0735f4ce882a5b8f1a12610f8a2023858df4d97b09ab6b2128907",
+    ".session-number": "e0e7b6512af2974d05be2f74f9542c7be20123d9344bb954fdf9479f8c95fc26",
+    ".proof-kind-summary.json": "dc25718eb1966e95afdf15c9726545b2be37cb34d78e2bdad9dd0d9ef0224f88"
+  },
+  "incoming_sha256": {
+    "docs/STRATEGY.md": "d64651f5e1b55df7f4894b05ec17408ee6005864bedf05fd78764c42f21fd832",
+    ".session-number": "bf8828eeab5f5c01d2f917abb47ad29aee68a63de513897e4f609f0348e962dc",
+    ".proof-kind-summary.json": "5cb118b5a72ed94ad7cb132a269026c8d2c6df103b5ffeaf9d5dc111bb7c17d8"
+  },
+  "evidence_sha256": {
+    ".session-loop-state.json": "288eddebd65ef4701ced829fc29a754dd4c1cf977c6b75aedad0d84da5209fc8",
+    "resume-950.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "resume-950.log": "8f74697485ee04ff05b5f4a9971663f5ee50ece4e0018a998b0ac9edbc7eebff",
+    "s950-deploy-full-freshness.json": "22afbe9a7f350834f70f52c0a2ba3f5ea03e1eaea01e96ef47cad7eac72e5909",
+    "s950-publication-capture.json": "0f000deb1f8ba1f29b6fe3546a9bb4c167609be0e9a9cf5cb27204a309663bdf",
+    "s950-loop-publication-result.log": "5d31f5fcfaf1d2cac667066c9d89073449bced6df58c44ff4b6a6ef5f35b5c0f",
+    "s950-public-byte-readback.json": "c4bd2d43dedb2e00dd68a5bd1a2ffc514af2798169e62da3449388f1ea25f33e",
+    "resume-950-start.json": "7c027688dc691cbcbb149654e494aa0f903664b5dfaed73ad9a62cf80bf44cf7",
+    "canonical-950-receipt.json": "82c66432df4e7b3a1ffa3e81a058a48771a12e413611a81a78b32e592ae8a623"
+  },
+  "completed_at": "2026-10-12T13:15:32.538747+00:00",
+  "changed_paths": [
+    ".proof-kind-summary.json",
+    ".session-number",
+    "docs/STRATEGY.md"
+  ],
+  "pending_generated_doc_claim_paths": [
+    "README.md",
+    "ROADMAP.md",
+    "docs/PITCHES.md"
+  ],
+  "all_718_sources_and_six_inputs_unchanged": true,
+  "index_unchanged": true,
+  "strategy_targeted_dry_run_no_change": true,
+  "scope": "Three exact inputs copied after actual951 startup and verified950 publication. No journal, claim, staging, commit, build or canonical mutation. Root may later sign an input-only docs/STRATEGY.md commit; .session-number and .proof-kind-summary.json intentionally remain uncommitted. Default document dry-run paths require separate review/claims before a later journal hook."
+}
