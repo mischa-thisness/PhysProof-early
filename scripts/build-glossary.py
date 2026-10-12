@@ -119,6 +119,12 @@ assert integrity_match, 'Makefile integrity targets not found'
 integrity_count=len(integrity_match.group(1).replace('\\\n',' ').split())
 source=(ROOT/'dashboard/src/data/glossary-entries.json').read_text()
 entries=json.loads(source)
+# Presentation-only heading pictographs, kept outside the reviewed entries so
+# their source-review fingerprints do not change (restored 2026-10-12).
+side_pictograph_path=ROOT/'dashboard/src/data/glossary-pictographs.json'
+side_pictographs=json.loads(side_pictograph_path.read_text())['pictographs'] if side_pictograph_path.exists() else {}
+unknown=sorted(set(side_pictographs)-{e['id'] for e in entries})
+assert not unknown, 'glossary-pictographs.json names unknown entries: '+', '.join(unknown)
 version=hashlib.sha256(source.encode()).hexdigest()[:16]
 assert len({e['id'] for e in entries})==len(entries)
 categories={e['category']['id']:e['category']['title'] for e in entries}
@@ -144,6 +150,9 @@ for e in entries:
     icon=re.search(r'<div\b[^>]*class="plain-svg"[^>]*>.*?(?:</svg\s*>|<svg\b[^>]*/>)</div>',body,re.S|re.I)
     pictograph=icon.group(0) if icon else ''
     display_body=body.replace(pictograph,'',1) if pictograph else body
+    if e['id'] in side_pictographs:
+        assert not pictograph, e['id']+' has an authored pictograph and a side-map pictograph'
+        pictograph='<div aria-hidden="true" class="plain-svg">'+side_pictographs[e['id']]+'</div>'
     # Keep literal h3/PLAIN markers for existing coverage and Atlas generators.
     articles.append('<article class="glossary-entry" data-entry="'+id+'"><div class="glossary-entry-heading">'+pictograph+'<h3 id="'+id+'">'+title+' <a class="anchor" href="#'+id+'">¶</a></h3><button class="copy-link" data-copy="'+id+'">Copy link</button></div>'+display_body+'<p class="entry-meta">'+html.escape(meta)+'</p></article>')
     definition=definition_text(body)
