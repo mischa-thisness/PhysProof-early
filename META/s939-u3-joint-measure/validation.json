@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-12T06:17:27.519043+00:00",
+  "task": "s939-u3-joint-measure",
+  "author": "Codex joint-measure proof worker",
+  "session_id": 939,
+  "investigation_id": "m2-u3-joint-measure-s939",
+  "worktree": "/home/mischa/.codex/worktrees/s939-activated-measure/PhysProof",
+  "branch": "codex/s939-activated-measure",
+  "base": "5f93a5bf596dff5ba82ecede73d8fe2a150632f4",
+  "source_commit": "b71b6adc222b469269041479694e5b1b7aa77dac",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean",
+  "source_sha256": "eacea49f9469fe144325c58aeaa7b3387fc29c346c7764e6047fcc99de4e30a5",
+  "source_commit_signature": "G (git log --format=%G?)",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "lake_manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "command": "PHYSPROOF_AGENT=\"Codex joint-measure proof worker\" PHYSPROOF_SESSION_ID=939 PHYSPROOF_INVESTIGATION_ID=m2-u3-joint-measure-s939 LAKE_QUIET=1 LAKE_NO_EMIT=1 LAKE_BUILD_LOG=META/s939-u3-joint-measure/build-final.log bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure",
+  "result": "Build completed successfully (3296 jobs).",
+  "build_input_binding": "The final build used the source bytes with source_sha256; the signed source commit preserves exactly those bytes. No source edits followed that build.",
+  "logs": [
+    {
+      "path": "META/s939-u3-joint-measure/build-01.log",
+      "sha256": "5c5d952d4d8ea8240401b7f2948df4bd7a111e57c348e9a665134c72aa9436f0",
+      "exit_code": 1,
+      "target": "PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure"
+    },
+    {
+      "path": "META/s939-u3-joint-measure/build-02.log",
+      "sha256": "cf5ee6826c10ad9f523774dcc9c3b11ec1da72d1d6396029f922b413afef4e53",
+      "exit_code": 1,
+      "target": "PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure"
+    },
+    {
+      "path": "META/s939-u3-joint-measure/build-03.log",
+      "sha256": "6b5d52c3fc0f9f0a89604c3afc925b794b80a7e7bd7f7d6b21fa23c6fc702fe9",
+      "exit_code": 0,
+      "target": "PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure"
+    },
+    {
+      "path": "META/s939-u3-joint-measure/build-final.log",
+      "sha256": "91483e72916e2230e2d590b15299b130ee8f706ddb08362fce74c8b07bb87c5e",
+      "exit_code": 0,
+      "target": "PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure"
+    }
+  ],
+  "assert_pure_kernel_guards": 18,
+  "assert_no_sorry_guards": 6,
+  "printed_axioms": {
+    "activatedJoint_fst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "activatedJoint_isProbability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "activatedJoint_rectangle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "controls": [
+    "activatedJoint_zero: exact measure equality to product Haar embedded with empty mark",
+    "activatedJoint_empty: exact measure equality to product Haar embedded with sole empty mark, all real beta",
+    "anchor_activationWeight_extremes: identity active density exp(-2beta)*(exp(2beta)-1), centerFlip active density zero",
+    "anchor_activationWeight_pos: strictly positive active density at identity for beta>0",
+    "Inline SU(2), Fin8, beta=1/32 probability and exact marginal examples"
+  ],
+  "preserved_statements": "All pre-existing Lean files and statements unchanged; one new module only.",
+  "cache": "Private .lake seeded with setup-worktree.sh after integrator released kernel-replay slot; checked directory and not symlink.",
+  "scope_limits": [
+    "Targeted local build only; no full combined build or fresh independent kernel replay of this new module in worker.",
+    "No graph geometry, degree bound, independent domination, covariance comparison, correlation decay, or mass gap.",
+    "No assertion that a pointwise positive density implies a positive Haar-measure event.",
+    "Definitions exist at all beta, but nonnegativity/marginal/probability theorems require beta>=0."
+  ],
+  "integration_request": "Add import PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure to PhysProof.lean; perform integrator full build, honesty/store refresh, smoke and publication verification."
+}
