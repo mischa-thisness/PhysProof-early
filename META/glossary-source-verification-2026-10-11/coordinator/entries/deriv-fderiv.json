@@ -1,0 +1,58 @@
+{
+  "id": "deriv-fderiv",
+  "entry": {
+    "id": "deriv-fderiv",
+    "title": "deriv / fderiv",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>deriv f x</code> is the derivative value in the codomain for a function of one scalar variable. <code>fderiv</code> is the Fréchet derivative, a continuous linear map approximating the function to first order.</p>\n<p class=\"entry-scope\">Mathlib totalizes these operations; rewrite and calculus theorems require differentiability or a <code>HasDerivAt</code>/<code>HasFDerivAt</code> witness. In particular <code>deriv f x</code> is not always a scalar when f is vector-valued.</p>\n\n<p>Source: <code>PhysProof/Physics/Classical/Lagrangian.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "source": "PhysProof/Physics/Classical/Lagrangian.lean",
+      "sources": [
+        "PhysProof/Physics/Classical/Lagrangian.lean"
+      ],
+      "scope": "Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication."
+    },
+    "match_terms": [
+      "Fréchet derivative",
+      "Frechet derivative",
+      "fderiv",
+      "HasDerivAt",
+      "HasFDerivAt"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Classical/Lagrangian.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Classical/Lagrangian.lean",
+        "sha256_if_local": "dea1b7365f1f4accedb2938836e3dcb736fbef1805c86d3846f015d14db52f97",
+        "revision_or_access_date": "Git revision 48ee95d0d934b59251b297033da35e2d4607a167",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-10",
+      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "source": "PhysProof/Physics/Classical/Lagrangian.lean",
+      "sources": [
+        "PhysProof/Physics/Classical/Lagrangian.lean"
+      ],
+      "scope": "Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication."
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "black-hole-horizon",
+  "entry": {
+    "id": "black-hole-horizon",
+    "title": "Black hole / event horizon",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A black-hole event horizon is the boundary of the region unable to send signals to a specified future exterior, usually future null infinity in an asymptotically flat spacetime. It is a global causal boundary.</p>\n<p class=\"entry-scope\">The classical area theorem requires Einstein’s equation, a suitable energy condition and global predictability assumptions. Quantum evaporation is outside its unqualified classical conclusion. A black-hole shadow is not itself the event horizon: PhysProof’s shadow tests compare encoded angular-size intervals, not a proof of the area theorem or a direct measurement of its boundary.</p>\n<!--P:black-hole-horizon--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A one-way causal boundary is defined by where signals can eventually go. Locating it can require the entire future spacetime, unlike seeing an ordinary material surface.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://arxiv.org/html/gr-qc/9912119\" target=\"_blank\" rel=\"noopener\">9912119</a>, <code>PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://arxiv.org/html/gr-qc/9912119",
+      "sources": [
+        "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "black hole",
+      "black holes",
+      "event horizon"
+    ],
+    "source_references": [
+      "https://arxiv.org/html/gr-qc/9912119",
+      "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://arxiv.org/html/gr-qc/9912119",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§2, equations1 and area-theorem assumptions",
+        "supports": "Global horizon definition, null energy condition and strong asymptotic predictability."
+      },
+      {
+        "path_or_url": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "f9564fce15e7f81e7f6e9b741bb3e8632dce8f3983d8c33c69f2d0f062942afa",
+        "lines_or_sections": "154–216",
+        "supports": "Measurement records and shadow interval-containment theorem."
+      }
+    ],
+    "findings": [
+      "Made theorem assumptions and shadow-versus-horizon distinction explicit without independently validating encoded measurements."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

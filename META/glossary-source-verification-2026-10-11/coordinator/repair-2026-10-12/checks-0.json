@@ -1,0 +1,60 @@
+[
+  {
+    "name": "generation",
+    "command": [
+      "node",
+      "tests/glossary-generation.mjs"
+    ],
+    "exit_code": 0,
+    "started_at": "2026-10-12T00:25:42.528944+00:00",
+    "finished_at": "2026-10-12T00:25:43.536578+00:00",
+    "log": "generation.log"
+  },
+  {
+    "name": "coverage-tests",
+    "command": [
+      "python3",
+      "tests/test_glossary_coverage.py"
+    ],
+    "exit_code": 0,
+    "started_at": "2026-10-12T00:25:43.536610+00:00",
+    "finished_at": "2026-10-12T00:25:43.726788+00:00",
+    "log": "coverage-tests.log"
+  },
+  {
+    "name": "strict-corpus-gate",
+    "command": [
+      "python3",
+      "scripts/check-glossary-coverage.py",
+      "--gate",
+      "--require-reviewed",
+      "--corpus"
+    ],
+    "exit_code": 0,
+    "started_at": "2026-10-12T00:25:43.726818+00:00",
+    "finished_at": "2026-10-12T00:25:46.932710+00:00",
+    "log": "strict-corpus-gate.log"
+  },
+  {
+    "name": "semantic",
+    "command": [
+      "python3",
+      "scripts/check-glossary-semantic.py"
+    ],
+    "exit_code": 0,
+    "started_at": "2026-10-12T00:25:46.932745+00:00",
+    "finished_at": "2026-10-12T00:25:47.014124+00:00",
+    "log": "semantic.log"
+  },
+  {
+    "name": "dashboard-js",
+    "command": [
+      "node",
+      "scripts/validate-dashboard-js.js"
+    ],
+    "exit_code": 0,
+    "started_at": "2026-10-12T00:25:47.014143+00:00",
+    "finished_at": "2026-10-12T00:25:47.216614+00:00",
+    "log": "dashboard-js.log"
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "id": "graph-energy",
+  "entry": {
+    "id": "graph-energy",
+    "title": "graph energy $E(G)$",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><line stroke=\"var(--fg-dim)\" stroke-width=\"1.4\" x1=\"12\" x2=\"68\" y1=\"66\" y2=\"66\"></line><rect fill=\"currentColor\" height=\"26\" stroke=\"none\" width=\"7\" x=\"16\" y=\"40\"></rect><rect fill=\"var(--accent2)\" height=\"44\" stroke=\"none\" width=\"7\" x=\"28\" y=\"22\"></rect><rect fill=\"currentColor\" height=\"16\" stroke=\"none\" width=\"7\" x=\"40\" y=\"50\"></rect><rect fill=\"var(--accent2)\" height=\"34\" stroke=\"none\" width=\"7\" x=\"52\" y=\"32\"></rect><path d=\"M19 40 Q31 8 45 50 Q53 64 55 32\" fill=\"none\" stroke=\"var(--heading)\" stroke-width=\"1.6\"></path></svg>\n<p class=\"entry-definition\">Graph energy is the sum of the absolute values of an undirected graph’s adjacency-matrix eigenvalues. PhysProof computes it numerically on the symmetrized curated dependency graph.</p>\n<p>It aggregates the adjacency spectrum into one graph statistic. It is different from the Laplacian’s second eigenvalue and is not a physical energy measurement or a Lean theorem about the project.</p>\n<p>Intuition: one number summarizes the magnitudes in a spectrum. It does not by itself identify a bottleneck, prove robustness or measure scientific importance.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/compute-universe-metrics.py",
+      "sources": [
+        "scripts/compute-universe-metrics.py"
+      ],
+      "scope": "Removed misleading drum-loudness and literal physical-energy interpretation; retained the exact implemented statistic."
+    },
+    "match_terms": [
+      "graph energy"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Removed misleading drum-loudness and literal physical-energy interpretation; retained the exact implemented statistic."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/compute-universe-metrics.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "f744ff2e58b845920771c0180f8afa4ca357e5cc39ea2bc22f3cbd735772861a",
+        "lines_or_sections": "377–406, 612–614",
+        "supports": "Adjacency matrix is symmetrized and graph energy is sum of absolute adjacency eigenvalues."
+      }
+    ],
+    "findings": [
+      "Removed analogy equating eigenvalue magnitude with acoustic loudness and unqualified molecular energy."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Removed misleading drum-loudness and literal physical-energy interpretation; retained the exact implemented statistic.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

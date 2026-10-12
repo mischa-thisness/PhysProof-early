@@ -1,0 +1,75 @@
+{
+  "id": "autonomy-levels",
+  "author": "Codex (GPT-6), glossary source reviewer and coordinating repair agent",
+  "recorded_at": "2026-10-12T00:23:51.459128+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/coordinator/renewals/coordination-policy/autonomy-levels.json",
+    "sha256": "bc4535f32af2f75f2989cc578d1e9633cfe14245977c17008d46a8719c5d0a7a"
+  },
+  "entry": {
+    "id": "autonomy-levels",
+    "title": "autonomy levels",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Autonomy levels classify actions by the initiative or approval normally required under the project collaboration contract. Current user instructions and standing directives determine the authorization for a particular action.</p>\n<p class=\"entry-scope\">DIRECTIVES takes precedence over AUTONOMY defaults, including standing level-2 authorization for infrastructure and tooling. An authorized action should not be re-queued merely because an older taxonomy describes a proposal step. Authorization remains subject to the assigned worker or integrator role and owned scope.</p>\n\n<p>Source: <code>DIRECTIVES.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "72557a81c9577cd3c3826f29395f25cd3c78f63f",
+      "source": "DIRECTIVES.md",
+      "sources": [
+        "AUTONOMY.md",
+        "docs/COORDINATION.md"
+      ],
+      "scope": "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits."
+    },
+    "match_terms": [
+      "autonomy levels",
+      "level-2 authorization"
+    ],
+    "source_references": [
+      "DIRECTIVES.md",
+      "AUTONOMY.md",
+      "docs/COORDINATION.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "DIRECTIVES.md",
+        "lines_or_sections": "Autonomy widened on four axes; Coordination revision",
+        "supports": "Standing L2 tooling authority and current worker/integrator boundaries.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "6871a0b3add26c63ed92ca7b70f688d08058ffbcd3414a77073c948c8182bad1"
+      },
+      {
+        "path_or_url": "AUTONOMY.md",
+        "lines_or_sections": "28-103, 118-123",
+        "supports": "Action taxonomy and claimed-scope/role constraints.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774"
+      },
+      {
+        "path_or_url": "docs/COORDINATION.md",
+        "lines_or_sections": "Roles and scope; Before writing",
+        "supports": "Already approved scope need not be approved again. Caller attribution and receipt verification are cooperative checks, not authentication of authorization.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "3f39c9651d9cceeb0d4a8d9e0159c39faa24a47520f64bac3afcc0dc3a181676"
+      }
+    ],
+    "findings": [
+      "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.",
+      "Standing L2 tooling authority and current worker/integrator boundaries.",
+      "Action taxonomy and claimed-scope/role constraints.",
+      "Already approved scope need not be approved again. Caller attribution and receipt verification are cooperative checks, not authentication of authorization."
+    ],
+    "disposition": "source-reviewed",
+    "limits": "Source comparison only. No new Lean proof, kernel replay, physical validation or publication is claimed."
+  }
+}

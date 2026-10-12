@@ -1,0 +1,46 @@
+{
+  "id": "einselection-pointer-states",
+  "entry": {
+    "id": "einselection-pointer-states",
+    "title": "Einselection (pointer states)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Einselection studies which system states or observables remain robust under an environment interaction. In pure-decoherence models, commuting pointer observables retain their values while coherences can decay.</p>\n<p class=\"entry-scope\">Decoherence suppresses interference in a reduced description. It does not by itself select a unique outcome or solve the measurement problem, and exact robustness depends on the model.</p>\n\n<p>Source: <code>PhysProof/Foundations/QuantumDarwinism/Einselection.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean"
+    },
+    "match_terms": [
+      "einselection",
+      "pointer state",
+      "pointer states"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/QuantumDarwinism/Einselection.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "817f050c6b99619b47aad007dacc8f64f9924254d294935107470f8d371de334",
+        "lines_or_sections": "189–216; 279–315",
+        "supports": "Pointer observable, pure-decoherence model and explicit overlap-decay assumption."
+      }
+    ],
+    "findings": [
+      "Retained robustness/model caveats. Decay follows a stated environmental overlap limit, not an unconditional derivation for all interactions."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

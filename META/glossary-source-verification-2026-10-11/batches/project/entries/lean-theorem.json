@@ -1,0 +1,60 @@
+{
+  "id": "lean-theorem",
+  "entry": {
+    "id": "lean-theorem",
+    "title": "theorem / lemma / example",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A Lean theorem or lemma declares a proof term of a proposition. An <code>example</code> checks a term without exporting a named declaration for reuse.</p>\n<p class=\"entry-scope\">Kernel acceptance means the term has the stated type under its environment and assumptions. It does not certify a specification’s intent or remove admitted axioms and sorry dependencies.</p>\n\n<p>Source: <code>AGENTS.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/MutualDef.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/MutualDef.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Declaration.lean"
+      ],
+      "scope": "The definition correctly limits kernel acceptance to the stated type and environment."
+    },
+    "match_terms": [
+      "Lean theorem",
+      "Lean lemma",
+      "theorem declaration"
+    ],
+    "source_references": [
+      "AGENTS.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The definition correctly limits kernel acceptance to the stated type and environment."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/MutualDef.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "0927d372e82d103046f0495da7c5c1d3154963a7c5a1b74357b727da02450805",
+        "lines_or_sections": "theorem type check at line 1050; example processing",
+        "supports": "Theorems require proposition types; anonymous examples are checked without a reusable user name."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Declaration.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "ca8ef13f4bb13725ebf7bc23c7de72ff1e0af75580a7007f5d3a7c69cc4004de",
+        "lines_or_sections": "Declaration; lines 185–243",
+        "supports": "Stores theorem types and proof values separately from axioms."
+      }
+    ],
+    "findings": [
+      "Confirmed: The definition correctly limits kernel acceptance to the stated type and environment."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The definition correctly limits kernel acceptance to the stated type and environment.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

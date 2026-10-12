@@ -1,0 +1,55 @@
+{
+  "id": "atlas-continent",
+  "entry": {
+    "id": "atlas-continent",
+    "title": "atlas continent (plain-language region)",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><path d=\"M14 40 a26 26 0 0 1 26 -26 L40 40 Z\" fill=\"var(--accent2)\" opacity=\"0.35\" stroke=\"none\"></path><path d=\"M40 14 a26 26 0 0 1 24 16 L40 40 Z\" fill=\"var(--ok)\" opacity=\"0.35\" stroke=\"none\"></path><path d=\"M64 30 a26 26 0 0 1 -6 30 L40 40 Z\" fill=\"var(--warn)\" opacity=\"0.35\" stroke=\"none\"></path><path d=\"M58 60 a26 26 0 0 1 -34 2 L40 40 Z\" fill=\"var(--fg-dim)\" opacity=\"0.35\" stroke=\"none\"></path><path d=\"M24 62 a26 26 0 0 1 -10 -22 L40 40 Z\" fill=\"var(--bad)\" opacity=\"0.25\" stroke=\"none\"></path><circle cx=\"40\" cy=\"40\" r=\"26\" stroke=\"var(--fg-dim)\" stroke-width=\"1.2\"></circle><circle cx=\"40\" cy=\"40\" fill=\"currentColor\" r=\"6\" stroke=\"none\"></circle></svg>\n<p class=\"entry-definition\">An Atlas continent is a curated grouping of source modules into a named region. Path rules assign clusters, and the builder checks that every configured cluster belongs to exactly one region.</p>\n<p>The layout allocates angular share using the square root of declaration count so smaller groups remain visible. Region boundaries are editorial organization; dependency edges freely cross them.</p>\n<p>Intuition: continents are chapter divisions on a mathematical map, not barriers in the mathematics or evidence of completed proofs.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/build-proof-atlas.py",
+      "sources": [
+        "scripts/build-proof-atlas.py",
+        "scripts/atlas-regions.json"
+      ],
+      "scope": "Qualified runtime counts and removed claim that graph-audit necessarily runs every session."
+    },
+    "match_terms": [
+      "atlas continent"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Qualified runtime counts and removed claim that graph-audit necessarily runs every session."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/build-proof-atlas.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c878faba39ac0580076fff600eba6f5cebbee334310278add63bb27399732d9d",
+        "lines_or_sections": "1991–2039, 2211–2228",
+        "supports": "Path-rule assignment enforces unique region mapping; angular area proportional to square root of count."
+      },
+      {
+        "path_or_url": "scripts/atlas-regions.json",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "abd2d04506028db7a7c2d29b69f521d0f0bf102500f7685b9ba6a3e961a9a9e5",
+        "lines_or_sections": "regions and extra_rules",
+        "supports": "Curated region taxonomy."
+      }
+    ],
+    "findings": [
+      "Confirmed: Qualified runtime counts and removed claim that graph-audit necessarily runs every session."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Qualified runtime counts and removed claim that graph-audit necessarily runs every session.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

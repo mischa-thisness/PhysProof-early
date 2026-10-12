@@ -1,0 +1,57 @@
+{
+  "id": "general-relativity",
+  "entry": {
+    "id": "general-relativity",
+    "title": "General relativity / Einstein equations",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">General relativity describes gravity using a Lorentzian spacetime metric. With cosmological constant $\\Lambda$, Einstein’s equation is $R_{\\mu\\nu}-\\tfrac12 Rg_{\\mu\\nu}+\\Lambda g_{\\mu\\nu}=8\\pi G T_{\\mu\\nu}$ in units $c=1$.</p>\n<p class=\"entry-scope\">PhysProof’s Jacobson theorem is an algebraic result at a spacetime point: equality of two symmetric bilinear forms on every null vector implies their difference is proportional to the Minkowski metric. Its Ricci and stress-energy inputs are supplied forms, not a constructed curved metric or a derivation of the full differential Einstein equations from a thermodynamic process.</p>\n<!--P:general-relativity--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Curvature and matter are related by an equation. The familiar rubber-sheet picture illustrates spatial bending but does not model time or derive gravity from an external downward pull.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://arxiv.org/html/gr-qc/9712019\" target=\"_blank\" rel=\"noopener\">9712019</a>, <code>PhysProof/Physics/Quantum/JacobsonDerivation.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://arxiv.org/html/gr-qc/9712019",
+      "sources": [
+        "PhysProof/Physics/Quantum/JacobsonDerivation.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "general relativity",
+      "Einstein field equations",
+      "Einstein equations"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://arxiv.org/html/gr-qc/9712019",
+      "PhysProof/Physics/Quantum/JacobsonDerivation.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://arxiv.org/html/gr-qc/9712019",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§3 equations3.25–3.31,3.67,3.105–3.107;§4 equation4.59",
+        "supports": "Metric-compatible torsion-free connection, curvature/local flatness and Einstein equation."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "df105907226abf83c8466a896a3dde0f1c42273a5fd6637a3e3bd32267821a26",
+        "lines_or_sections": "559–639",
+        "supports": "Actual JacobsonData, null-vector premise and algebraic conclusion."
+      }
+    ],
+    "findings": [
+      "Replaced rubber-sheet explanation with a qualified analogy and separated pointwise algebra from full differential geometry."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

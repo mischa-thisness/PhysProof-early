@@ -1,0 +1,45 @@
+{
+  "id": "functional-calculus",
+  "entry": {
+    "id": "functional-calculus",
+    "title": "Borel functional calculus (unbounded)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Borel functional calculus defines f(T) for a self-adjoint T by integration against its spectral measure. Bounded Borel functions give bounded operators.</p>\n<p class=\"entry-scope\">For an unbounded f, the domain consists of vectors with finite integral of |f|² against their scalar spectral measure. The construction and its domain must be checked in the current source, not inferred from a historical axiom count.</p>\n\n<p>Source: <code>PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean"
+    },
+    "match_terms": [
+      "Borel functional calculus",
+      "unbounded functional calculus"
+    ],
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e255274045b97959534045075ec7c0cba2baecbf8763fd2c49388a0f2070003c",
+        "lines_or_sections": "225–242, 546–564",
+        "supports": "L² integrability domain, measurable symbols and full domain for bounded symbols."
+      }
+    ],
+    "findings": [
+      "Retained precise domain condition. Current Borel implementation supports this definition without obsolete historical integration bottleneck."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

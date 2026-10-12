@@ -1,0 +1,53 @@
+{
+  "id": "strong-subadditivity",
+  "entry": {
+    "id": "strong-subadditivity",
+    "title": "Strong subadditivity",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Strong subadditivity says S(ABC)+S(B)≤S(AB)+S(BC), equivalently I(A;C|B)≥0 for finite-dimensional quantum states. PhysProof’s matrix result uses Lean-QuantumInfo’s theorem; its abstract bridge identifies the compatible marginal entropies. Infinite-dimensional versions require care with possibly infinite entropies. The inequality concerns entropies of states, not the surprise of every individual measurement outcome.</p>\n<details><summary>Intuition and limits</summary><p class=\"plain-text\">Compare two overlapping regions AB and BC with their overlap B and combined region ABC. Their entropies satisfy this inequality even though quantum conditional entropies can be negative.</p></details>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean"
+    },
+    "match_terms": [
+      "strong subadditivity",
+      "strong subadditivity of entropy"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+      "PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "541a1b4df0aa61b51d4dc32ddbeb4480cd75c12930c2b238b3093e63ba6d19cf",
+        "lines_or_sections": "1290–1358",
+        "supports": "Consistent-marginal bridge to matrix entropy theorem."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "4805f1ddd3ffd1c57a1006e28c2a6f1aba1b8e2b5f8216630487d35cdf8e2b72",
+        "lines_or_sections": "183–205",
+        "supports": "Matrix theorem imports Lean-QuantumInfo qcmi_nonneg."
+      }
+    ],
+    "findings": [
+      "Removed stale session history and fresh axiom-closure assertion. Corrected analogy that implied every individual observation reduces surprisal."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

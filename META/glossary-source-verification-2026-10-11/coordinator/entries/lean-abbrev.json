@@ -1,0 +1,43 @@
+{
+  "id": "lean-abbrev",
+  "entry": {
+    "id": "lean-abbrev",
+    "title": "abbrev (reducible abbreviation)",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>abbrev</code> creates a reducible abbreviation that elaboration and simplification can unfold readily. An ordinary <code>def</code> has different default transparency behavior.</p>\n<p class=\"entry-scope\">An ordinary definition is not a sealed opaque constant: kernel definitional equality can unfold it. Reducibility annotations guide elaboration and tactics and must be distinguished from true opacity.</p>\n\n<p class=\"entry-references\"><a href=\"https://lean-lang.org/doc/reference/latest/Definitions/Definitions/\" target=\"_blank\" rel=\"noopener\">Lean Language Reference</a></p>\n<p class=\"entry-references\"><a href=\"https://lean-lang.org/doc/reference/latest/Definitions/Definitions/\" target=\"_blank\" rel=\"noopener\">Primary reference 1</a></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+      "source": "https://lean-lang.org/doc/reference/latest/Definitions/Definitions/",
+      "sources": [],
+      "scope": "Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication."
+    },
+    "match_terms": [
+      "abbrev",
+      "reducible abbreviation"
+    ],
+    "source_references": [
+      "https://lean-lang.org/doc/reference/latest/Definitions/Definitions/"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://lean-lang.org/doc/reference/latest/Definitions/Definitions/",
+        "revision_or_access_date": "2026-10-11",
+        "lines_or_sections": "Abbreviations and reducibility",
+        "supports": "An abbrev is reducible by default; an ordinary def is semireducible, not an opaque constant."
+      }
+    ],
+    "findings": "An abbrev is reducible by default; an ordinary def is semireducible, not an opaque constant.",
+    "disposition": "source-reviewed"
+  }
+}

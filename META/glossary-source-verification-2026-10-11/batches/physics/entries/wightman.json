@@ -1,0 +1,53 @@
+{
+  "id": "wightman",
+  "entry": {
+    "id": "wightman",
+    "title": "Wightman axioms",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Wightman axioms describe relativistic quantum fields as operator-valued distributions on a Hilbert space, with domain and regularity conditions, covariance, positive energy, locality and a cyclic vacuum. A positive mass gap is an additional requirement. PhysProof’s <code>WightmanTheory</code> packages several of these conditions, with bosonic locality; its current record does not explicitly impose every textbook regularity or cyclicity condition. A value of that record alone should not be described as a complete textbook Wightman construction.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean</a></p>\n<p><a href=\"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf\" rel=\"noopener\" target=\"_blank\">Source: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean"
+    },
+    "match_terms": [
+      "Wightman axioms",
+      "Wightman theory"
+    ],
+    "source_references": [
+      "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c439412e0c53997fcec5f39dd0fa50863d81975c718e32146a91b6728e6d4056",
+        "lines_or_sections": "461–739; 1060–1092",
+        "supports": "Local common domain, covariance, spectral-condition and smeared-product fields."
+      },
+      {
+        "path_or_url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Section 3, axioms and problem statement",
+        "supports": "Textbook field-theory requirements and separate mass-gap target."
+      }
+    ],
+    "findings": [
+      "Separated textbook requirements from local record. Local fieldMap is not itself typed as continuous/linear in its test-function argument, and this record does not explicitly carry vacuum cyclicity."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "continuum-limit",
+  "entry": {
+    "id": "continuum-limit",
+    "title": "Continuum limit / scaling limit",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A continuum limit takes a regulator scale, such as lattice spacing $a$, to zero while controlling specified observables and tuning parameters where necessary. A field-theory construction must also establish the required limiting axioms and nontriviality.</p>\n<p class=\"entry-scope\">PhysProof’s ContinuumLimitExists pairs asymptotic freedom with convergence of one abstract real-valued family. Its separate ContinuumMassGap is proved equivalent to positivity of a real number because the gap function can be constant and is not tied to a Wilson-action theory. Thus the named unconditional continuum-gap theorem does not solve the Yang–Mills construction problem.</p>\n<!--P:continuum-limit--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Refining a grid is a starting operation. One must show which quantities converge and retain the intended meaning; a freely chosen convergent sequence cannot stand in for that proof.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "continuum limit",
+      "continuum limits",
+      "scaling limit"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "5a21888b8ce971eb0dfc98b53b0ae6c58afdb1bbe4b8587bcb96d93cb12d0af1",
+        "lines_or_sections": "175–179;239–295;319–339;371–378;415–434",
+        "supports": "Exact predicates, conditional repackaging, constant witness and positivity equivalence."
+      }
+    ],
+    "findings": [
+      "Replaced missing formal definition and fixed-point inevitability with a precise limiting concept; exposed the unconstrained gap witness."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "os-reconstruction",
+  "entry": {
+    "id": "os-reconstruction",
+    "title": "OS reconstruction",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Osterwalder–Schrader reconstruction obtains a relativistic quantum theory from Euclidean correlation functions satisfying the relevant Euclidean invariance, reflection positivity, symmetry, regularity and other required axioms.</p>\n<p class=\"entry-scope\">Reflection positivity alone is insufficient. The needed version and growth or clustering conditions must be stated; formal Wick rotation is not a substitute for the reconstruction theorem.</p>\n\n<p>Source: <code>docs/PROJECT-CONTEXT.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean"
+    },
+    "match_terms": [
+      "OS reconstruction",
+      "Osterwalder-Schrader reconstruction",
+      "Osterwalder-Schrader axioms"
+    ],
+    "source_references": [
+      "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
+      "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "0c892e913ed948e14838f33ad67c756b93647f6829da3c06594bb4cf30d0ea10",
+        "lines_or_sections": "57–73; 211–229; 400–449",
+        "supports": "Stated axiom scheme and actual functional encoding."
+      },
+      {
+        "path_or_url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Section 3, pages 5–6",
+        "supports": "Lorentzian/Euclidean axiom correspondence."
+      }
+    ],
+    "findings": [
+      "Retained full-hypotheses qualification. Local SchwingerFunction is a functional on all real functions, not the continuous dual Schwartz space; a local OSTheory value does not by itself supply the full distributional reconstruction theorem."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

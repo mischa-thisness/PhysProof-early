@@ -1,0 +1,63 @@
+{
+  "id": "lean4lean-typechecker",
+  "entry": {
+    "id": "lean4lean-typechecker",
+    "title": "Lean4Lean verified typechecker (VExpr, VEnv, IsDefEq)",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Lean4Lean is an independently implemented Lean typechecker written in Lean, with associated work formalizing Lean’s metatheory. Independent checking can help detect implementation errors by comparing checkers.</p>\n<p class=\"entry-scope\">This is not a claim that every implementation layer, compiler, imported axiom or hardware component is verified. PhysProof’s ported expression types and local checker model must be distinguished from an actual replay run and its exact input receipt.</p>\n\n<p>Source: <code>PhysProof/Foundations/Metatheory/Soundness.lean</code> · <a href=\"https://arxiv.org/abs/2403.14064\" target=\"_blank\" rel=\"noopener\">Carneiro: Lean4Lean</a></p>\n<p class=\"entry-references\"><a href=\"https://arxiv.org/abs/2403.14064\" target=\"_blank\" rel=\"noopener\">Primary reference 1</a></p>\n",
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "source": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "sources": [
+        "PhysProof/Foundations/Metatheory/Soundness.lean",
+        "https://arxiv.org/abs/2403.14064"
+      ],
+      "scope": "Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed."
+    },
+    "match_terms": [
+      "Lean4Lean typechecker"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "https://arxiv.org/abs/2403.14064"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Metatheory/Soundness.lean",
+        "sha256_if_local": "f50e8c1cc62ebaea86e8b51e675307373b30a02370e7da0bb8368a208056850a",
+        "revision_or_access_date": "Git revision 48ee95d0d934b59251b297033da35e2d4607a167",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      },
+      {
+        "path_or_url": "https://arxiv.org/abs/2403.14064",
+        "revision_or_access_date": "2026-10-10",
+        "lines_or_sections": "Earlier recorded review",
+        "supports": "Inherited citation, not fetched again during the identity comparison."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-10",
+      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "source": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "sources": [
+        "PhysProof/Foundations/Metatheory/Soundness.lean",
+        "https://arxiv.org/abs/2403.14064"
+      ],
+      "scope": "Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed."
+    }
+  }
+}

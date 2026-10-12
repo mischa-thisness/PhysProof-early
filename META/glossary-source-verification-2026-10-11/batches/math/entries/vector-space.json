@@ -1,0 +1,56 @@
+{
+  "id": "vector-space",
+  "entry": {
+    "id": "vector-space",
+    "title": "vector space",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A vector space over a field has vector addition and scalar multiplication satisfying associativity, distributivity, additive-inverse and identity laws. In an algebraic basis, each vector has a unique finite linear expansion.</p>\n<p class=\"entry-scope\">Mathlib expresses a vector space through a field, an additive commutative group and a Module instance. The Module abstraction also covers semiring scalars and additive monoids; that broader generality is not itself a vector space. An inner product and completeness are further structures.</p>\n<!--P:vector-space--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Vectors can be added and rescaled consistently. Coordinate arrows are useful once a basis is chosen, but the vector-space axioms alone do not assign lengths or angles.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Module/Defs.lean\" target=\"_blank\" rel=\"noopener\">Defs.lean</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/PiL2.lean\" target=\"_blank\" rel=\"noopener\">PiL2.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Module/Defs.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/PiL2.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "vector space",
+      "vector spaces"
+    ],
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Module/Defs.lean",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/PiL2.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Module/Defs.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "a16283ef47b3a4442571581eb062c220b257c4c999bb2e3c37d89cca5b1d97fa",
+        "lines_or_sections": "46–77",
+        "supports": "Module laws and generality beyond vector spaces."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "4df49dd497992b022f3d18ee79ea0ae5536be7a452779b4c2400b1d136b7a2bb",
+        "lines_or_sections": "374–390",
+        "supports": "Additional inner-product and finite-coordinate structure of an orthonormal basis."
+      }
+    ],
+    "findings": [
+      "Added the field restriction and distinguished a vector space from the more general Module class; removed unsupported project-context citation."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

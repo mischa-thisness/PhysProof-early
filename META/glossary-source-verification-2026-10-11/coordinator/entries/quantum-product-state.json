@@ -1,0 +1,76 @@
+{
+  "id": "quantum-product-state",
+  "entry": {
+    "id": "quantum-product-state",
+    "title": "Quantum product state",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [
+      "quantum product state",
+      "product state",
+      "product states",
+      "product input",
+      "product inputs",
+      "basis product input",
+      "computational-basis product state"
+    ],
+    "html": "<p class=\"entry-definition\">A quantum product state has the form $\\rho_A \\otimes \\rho_B$ across a specified split. A pure product vector factors as $|\\psi_A\\rangle \\otimes |\\psi_B\\rangle$ and has zero entanglement entropy across that split. PhysProof’s circuit theorem starts with a computational-basis product vector, with one basis label chosen at each grid site.</p>\n<p class=\"entry-scope\">A general separable mixed state can be a mixture of product states without itself being a single product. The zero reduced-entropy statement requires a pure product input: mixed product states may have nonzero local entropy. Establishing the preparation premise for a laboratory device is separate from proving the circuit bound.</p>\n<!--P:quantum-product-state--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Initially, each site is specified separately and there is no cross-cut entanglement to count. The circuit then supplies the interactions that can create it. This does not claim that every unentangled or noisy input is covered by the same initial-state theorem.</p></div></details><!--/P-->\n<p>Source: <code>PhysProof/Physics/Quantum/GridProductGround.lean</code>, <code>PhysProof/Physics/Quantum/GridEdgeCircuit.lean</code>.</p>\n",
+    "match_terms": [
+      "quantum product state",
+      "product state",
+      "product states",
+      "product input",
+      "product inputs",
+      "basis product input",
+      "computational-basis product state"
+    ],
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "b549aedc1b7bbcc47613772c88e6f743178a30b4",
+      "source": "PhysProof/Physics/Quantum/GridProductGround.lean",
+      "sources": [
+        "PhysProof/Physics/Quantum/GridEdgeCircuit.lean"
+      ],
+      "scope": "Definition, assumptions and project scope compared directly with the cited local definitions and theorem statements, which match revision b549aedc1b7b. Source inspection only; no fresh kernel replay or independent experimental validation is claimed."
+    },
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, visible limitations and intuition reviewed together against the materials guide and cited sources."
+    },
+    "source_references": [
+      "PhysProof/Physics/Quantum/GridProductGround.lean",
+      "PhysProof/Physics/Quantum/GridEdgeCircuit.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/GridEdgeCircuit.lean",
+        "sha256_if_local": "cca39a45b4d0ea62a4d0f86940ac2116274e30c37e96da04772112f51e402731",
+        "revision_or_access_date": "Git revision b549aedc1b7bbcc47613772c88e6f743178a30b4",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/GridProductGround.lean",
+        "sha256_if_local": "e0e7950eb9428227afedaa1a64ba22ff3369b165f8b8075a1643ccc1fa723ce8",
+        "revision_or_access_date": "Git revision b549aedc1b7bbcc47613772c88e6f743178a30b4",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-10",
+      "source_revision": "b549aedc1b7bbcc47613772c88e6f743178a30b4",
+      "source": "PhysProof/Physics/Quantum/GridProductGround.lean",
+      "sources": [
+        "PhysProof/Physics/Quantum/GridEdgeCircuit.lean"
+      ],
+      "scope": "Definition, assumptions and project scope compared directly with the cited local definitions and theorem statements, which match revision b549aedc1b7b. Source inspection only; no fresh kernel replay or independent experimental validation is claimed."
+    }
+  }
+}

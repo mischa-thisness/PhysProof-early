@@ -1,0 +1,60 @@
+{
+  "id": "path-claim",
+  "entry": {
+    "id": "path-claim",
+    "title": "Path claim",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [
+      "ownership claim",
+      "shared claim",
+      "file reservation"
+    ],
+    "match_terms": [
+      "path claim",
+      "path claims",
+      "shared registry claim",
+      "shared registry claims"
+    ],
+    "html": "<p class=\"entry-definition\">A path claim reserves specified repository files or directories for one task owner and worktree in the shared coordination registry. Overlapping scopes are rejected, including reservations whose heartbeat has expired.</p>\n<p class=\"entry-scope\">This is cooperative coordination among worktrees sharing one Git common directory. Its token fences registry updates, not arbitrary file writes. It is not a lock across separate clones or machines, and expiration grants no takeover or deletion permission.</p>\n<!--P:path-claim--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A sign-out ledger identifies who is working on a shared drawing. An overdue entry prompts contact with the owner; it does not mean the drawing may be discarded.</p></div></details><!--/P-->\n<p>Sources: <code>docs/COORDINATION.md</code> and <code>scripts/coordination.py</code>.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+      "source": "docs/COORDINATION.md",
+      "sources": [
+        "scripts/coordination.py"
+      ],
+      "scope": "Direct manual and implementation comparison; this does not certify every running harness or remote host."
+    },
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Definition, operational limits, example fidelity and precise matching forms."
+    },
+    "source_references": [
+      "docs/COORDINATION.md",
+      "scripts/coordination.py"
+    ]
+  },
+  "evidence": {
+    "disposition": "new-source-reviewed-concept",
+    "findings": "Claim creation checks literal paths, overlap, current HEAD and ownership. Expired reservations continue to block; the token is not a filesystem capability.",
+    "sources": [
+      {
+        "path_or_url": "docs/COORDINATION.md",
+        "sha256_if_local": "b99903d48b16d3652d370b9093e364bf004e379abfdd1a3c60f2e9d0ebda76aa",
+        "revision_or_access_date": "Git revision 6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+        "lines_or_sections": "Shared registry; claim, owned and operation methods",
+        "supports": "Claim creation checks literal paths, overlap, current HEAD and ownership. Expired reservations continue to block; the token is not a filesystem capability."
+      },
+      {
+        "path_or_url": "scripts/coordination.py",
+        "sha256_if_local": "dc88332ebd9088a1dc260754222fa3a0fa87cf01ee7617b4307f5aa7936a5beb",
+        "revision_or_access_date": "Git revision 6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+        "lines_or_sections": "Shared registry; claim, owned and operation methods",
+        "supports": "Claim creation checks literal paths, overlap, current HEAD and ownership. Expired reservations continue to block; the token is not a filesystem capability."
+      }
+    ]
+  }
+}

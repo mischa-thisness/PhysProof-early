@@ -1,0 +1,45 @@
+{
+  "id": "surprisal",
+  "entry": {
+    "id": "surprisal",
+    "title": "Information content (surprisal)",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">For a positive probability p, surprisal is −log p, in bits for base two or nats for the natural logarithm. Smaller probability gives greater surprisal.</p>\n<p class=\"entry-scope\">At p=0 the information-theoretic value is treated as infinite; totalized real-log library definitions may differ outside their positivity hypotheses. Code lengths also require integer coding or asymptotic conventions.</p>\n\n<p>Source: <code>PhysProof/Foundations/InformationTheory/ShannonEntropy.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean"
+    },
+    "match_terms": [
+      "surprisal",
+      "self-information"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "1d6d015a44fef440d8aeb081060506bc1d64e7da0569d48a7750c8f688e9db29",
+        "lines_or_sections": "152–163",
+        "supports": "Real.log-based totalized definition and entropy relation."
+      }
+    ],
+    "findings": [
+      "Retained p>0 and infinite-information versus totalized-real-log distinction."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

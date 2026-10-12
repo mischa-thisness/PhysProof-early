@@ -1,0 +1,45 @@
+{
+  "id": "phase-transition",
+  "entry": {
+    "id": "phase-transition",
+    "title": "phase transition (random 3-SAT, easy–hard–easy)",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">For random k-SAT, a satisfiability threshold describes a rapid change from mostly satisfiable to mostly unsatisfiable formulas as clause density increases. Sharpness of a size-dependent transition is distinct from existence and value of a limiting density constant.</p>\n<p class=\"entry-scope\">PhysProof proves first-moment bounds and records finite solver experiments. Its 3-SAT limiting-threshold claim remains separate; easy–hard–easy behavior for one solver is not evidence resolving P versus NP.</p>\n\n<p>Source: <code>PhysProof/Foundations/Complexity/RandomSAT.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Complexity/RandomSAT.lean"
+    },
+    "match_terms": [
+      "random 3-SAT phase transition",
+      "satisfiability threshold"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/Complexity/RandomSAT.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "746e891451be3d0e652d16143d7b76ac451fb6fc38c4c9c9cb86c3eec33e45d9",
+        "lines_or_sections": "308–348; 465–481; 518–592",
+        "supports": "With-replacement random model, first moment, separately transcribed distinct-variable constants."
+      }
+    ],
+    "findings": [
+      "Retained sharp-threshold/limiting-constant distinction. Local with-replacement counting bound cannot silently inherit all distinct-variable model constants."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

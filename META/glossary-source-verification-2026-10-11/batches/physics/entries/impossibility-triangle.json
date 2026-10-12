@@ -1,0 +1,44 @@
+{
+  "id": "impossibility-triangle",
+  "entry": {
+    "id": "impossibility-triangle",
+    "title": "Constructor impossibility triangle",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The impossibility triangle groups no-cloning, no-signaling and a mass-gap task statement as three members of a project-defined type.</p>\n<p class=\"entry-scope\">A theorem enumerating these cases establishes the grouping. It does not independently prove all three physical laws, and the four-dimensional Yang–Mills mass gap remains a separate construction problem.</p>\n\n<p>Source: <code>PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean"
+    },
+    "match_terms": [
+      "constructor impossibility triangle"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "04c5c1167df3793cdc756bce4572085e6975c0add0b5983b172c58bdc1a999b5",
+        "lines_or_sections": "186–236",
+        "supports": "Three tagged cases and canonical enumeration."
+      }
+    ],
+    "findings": [
+      "Retained enumeration-versus-independent-physical-proofs distinction."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

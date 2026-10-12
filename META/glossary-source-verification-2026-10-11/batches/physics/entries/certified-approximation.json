@@ -1,0 +1,45 @@
+{
+  "id": "certified-approximation",
+  "entry": {
+    "id": "certified-approximation",
+    "title": "Certified approximation",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A certified approximation bundles a rational approximation, an error radius and a proof that a specified true value lies within that radius.</p>\n<p class=\"entry-scope\">A certificate can propagate analytic approximation error. Measurement uncertainty is empirical input of a different kind, and not every TestablePrediction instance is derived through this structure.</p>\n\n<p>Source: <code>PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean"
+    },
+    "match_terms": [
+      "certified approximation",
+      "certified approximations"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "9302ab217a321bb2de6d5393df005e0c438ee786abb33f77e45e7545cab3a8c1",
+        "lines_or_sections": "118–149",
+        "supports": "Rational value/radius and proof of bound; certified addition."
+      }
+    ],
+    "findings": [
+      "Retained analytic error versus empirical uncertainty distinction; verified radius nonnegativity is an actual field."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

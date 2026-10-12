@@ -1,0 +1,55 @@
+{
+  "id": "release-audit",
+  "entry": {
+    "id": "release-audit",
+    "title": "release audit",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect height=\"56\" rx=\"4\" width=\"40\" x=\"20\" y=\"12\"></rect><line stroke=\"var(--ok)\" x1=\"28\" x2=\"34\" y1=\"24\" y2=\"24\"></line><path d=\"M27 23 l2 2 l4 -5\" stroke=\"var(--ok)\" stroke-width=\"1.8\"></path><line stroke=\"var(--fg-dim)\" stroke-width=\"1.4\" x1=\"38\" x2=\"52\" y1=\"24\" y2=\"24\"></line><path d=\"M27 35 l2 2 l4 -5\" stroke=\"var(--ok)\" stroke-width=\"1.8\"></path><line stroke=\"var(--fg-dim)\" stroke-width=\"1.4\" x1=\"38\" x2=\"52\" y1=\"35\" y2=\"35\"></line><line stroke=\"var(--bad)\" x1=\"28\" x2=\"34\" y1=\"47\" y2=\"47\"></line><line stroke=\"var(--bad)\" stroke-width=\"1.8\" x1=\"28\" x2=\"34\" y1=\"44\" y2=\"50\"></line><line stroke=\"var(--bad)\" stroke-width=\"1.8\" x1=\"34\" x2=\"28\" y1=\"44\" y2=\"50\"></line><line stroke=\"var(--fg-dim)\" stroke-width=\"1.4\" x1=\"38\" x2=\"52\" y1=\"47\" y2=\"47\"></line></svg>\n<p class=\"entry-definition\">The release audit evaluates the configured pillar and release criteria against project ledgers and generated reports, returning blockers and readiness labels.</p>\n<p>Its SHAPED or RELEASE_READY verdict means those configured checks passed on those inputs. It does not certify every theorem, replace a build and semantic review, or authorize a worker to publish.</p>\n<p>It is one reviewed checklist in a release process, not a universal certificate of correctness.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/release-audit.py",
+      "sources": [
+        "scripts/release-audit.py",
+        "docs/COORDINATION.md"
+      ],
+      "scope": "Separated release-readiness criteria from scientific proof and publication authorization."
+    },
+    "match_terms": [
+      "release audit"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Separated release-readiness criteria from scientific proof and publication authorization."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/release-audit.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "615f2e8a41d6eb1b856f900c9713915493b8f2a67c58ea4292ecc6803f1baea2",
+        "lines_or_sections": "_eval_pillar and cmd_version; lines 229–390,493–527",
+        "supports": "Evaluates configured pillar, L5 and upstream criteria against reports."
+      },
+      {
+        "path_or_url": "docs/COORDINATION.md",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "dd2d08a75e610d75e21bc0e86b346ab05ce05f94ea9e6cfe111b972fb8b7f04a",
+        "lines_or_sections": "Validation and handoff",
+        "supports": "Publication additionally requires integrator ownership and integrated checks."
+      }
+    ],
+    "findings": [
+      "Old building-certificate analogy overstated the audit’s scope and omitted current publication ownership."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Separated release-readiness criteria from scientific proof and publication authorization.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

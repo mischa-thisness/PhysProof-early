@@ -1,0 +1,71 @@
+{
+  "id": "path-claim",
+  "author": "Codex (GPT-6), glossary source reviewer and coordinating repair agent",
+  "recorded_at": "2026-10-12T00:23:51.489725+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/coordinator/renewals/coordination-policy/path-claim.json",
+    "sha256": "eebfdd58d709a4c124c9e0a26362dd157ca27a95a1278c1c094c5f696b14f25e"
+  },
+  "entry": {
+    "id": "path-claim",
+    "title": "Path claim",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [
+      "ownership claim",
+      "shared claim",
+      "file reservation"
+    ],
+    "match_terms": [
+      "path claim",
+      "path claims",
+      "shared registry claim",
+      "shared registry claims"
+    ],
+    "html": "<p class=\"entry-definition\">A path claim reserves specified repository files or directories for one task owner and worktree in the shared coordination registry. Overlapping scopes are rejected, including reservations whose heartbeat has expired.</p>\n<p class=\"entry-scope\">This is cooperative coordination among worktrees sharing one Git common directory. Its token fences registry updates, not arbitrary file writes. It is not a lock across separate clones or machines, and expiration grants no takeover or deletion permission.</p>\n<!--P:path-claim--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A sign-out ledger identifies who is working on a shared drawing. An overdue entry prompts contact with the owner; it does not mean the drawing may be discarded.</p></div></details><!--/P-->\n<p>Sources: <code>docs/COORDINATION.md</code> and <code>scripts/coordination.py</code>.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "72557a81c9577cd3c3826f29395f25cd3c78f63f",
+      "source": "docs/COORDINATION.md",
+      "sources": [
+        "scripts/coordination.py"
+      ],
+      "scope": "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits."
+    },
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Definition, operational limits, example fidelity and precise matching forms."
+    },
+    "source_references": [
+      "docs/COORDINATION.md",
+      "scripts/coordination.py"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/COORDINATION.md",
+        "lines_or_sections": "Shared registry; reissue and ownership recovery",
+        "supports": "Unreleased overlapping claims remain blocking even when stale; caller identity/cwd attribution and same-worktree token rotation do not make tokens filesystem capabilities.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "3f39c9651d9cceeb0d4a8d9e0159c39faa24a47520f64bac3afcc0dc3a181676"
+      },
+      {
+        "path_or_url": "scripts/coordination.py",
+        "lines_or_sections": "335-411: owner_location, owned, reissue and claim",
+        "supports": "Literal overlapping scope rejection and named-worktree ownership persist; C2b refuses token reissue from outside the recorded worktree.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "282748ecefa6f84306852936edddecf3e16486cb30b4e2254463e10b7e104083"
+      }
+    ],
+    "findings": [
+      "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.",
+      "Unreleased overlapping claims remain blocking even when stale; caller identity/cwd attribution and same-worktree token rotation do not make tokens filesystem capabilities.",
+      "Literal overlapping scope rejection and named-worktree ownership persist; C2b refuses token reissue from outside the recorded worktree."
+    ],
+    "disposition": "source-reviewed",
+    "limits": "Source comparison only. No new Lean proof, kernel replay, physical validation or publication is claimed."
+  }
+}

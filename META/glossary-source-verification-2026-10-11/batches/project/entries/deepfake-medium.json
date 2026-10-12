@@ -1,0 +1,58 @@
+{
+  "id": "deepfake-medium",
+  "entry": {
+    "id": "deepfake-medium",
+    "title": "Deepfake medium (the charge)",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The deepfake-medium charge questions whether fluent generated content substitutes convincing appearance for meaning, authorship or understanding.</p>\n<p class=\"entry-scope\">A proof checker can verify an encoded statement, and audits can find specified defects. Those practices do not by themselves settle the broader philosophical or empirical charge, nor guarantee that every specification matches its intent.</p>\n\n<p>Source: <code>docs/PROJECT-CONTEXT.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "Papers/chiang-reply/main.tex",
+      "sources": [
+        "Papers/chiang-reply/main.tex",
+        "PhysProof/Foundations/Metatheory/ChiangTest.lean"
+      ],
+      "scope": "Confirmed the phrase as used in the project response; retained the distinction between typed verification, targeted auditing and semantic adequacy."
+    },
+    "match_terms": [
+      "Deepfake medium"
+    ],
+    "source_references": [
+      "docs/PROJECT-CONTEXT.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Confirmed the phrase as used in the project response; retained the distinction between typed verification, targeted auditing and semantic adequacy."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "Papers/chiang-reply/main.tex",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "35653bcad4ba430f98a772a1897714b74b327f7d2f9f72c5700a31975ccd91e1",
+        "lines_or_sections": "Introduction and C3, lines 115–132",
+        "supports": "The project reconstructs an evidential-context critique of fluent machine text."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "bb73ea8d5970981004361033e6dd6783fdcb308c8042c64d4ac3e1e074628da3",
+        "lines_or_sections": "251–266",
+        "supports": "Self-applied verdict is rfl on an authored classifier, not a general semantic reliability theorem."
+      }
+    ],
+    "findings": [
+      "Confirmed: Confirmed the phrase as used in the project response; retained the distinction between typed verification, targeted auditing and semantic adequacy."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Confirmed the phrase as used in the project response; retained the distinction between typed verification, targeted auditing and semantic adequacy.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

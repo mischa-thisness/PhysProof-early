@@ -1,0 +1,88 @@
+{
+  "id": "wilson-plaquette",
+  "entry": {
+    "id": "wilson-plaquette",
+    "title": "Wilson plaquette and plaquette action",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A plaquette is an elementary closed loop around one lattice square. Its holonomy $U_p$ is the ordered product of link variables, using inverses for reversed links. For $SU(N)$ with $N\\geq1$, the normalized Wilson plaquette action is $s_p(U)=1-\\operatorname{Re}\\operatorname{tr}(U_p)/N$. The Wilson action sums these contributions over the chosen plaquettes; unitarity gives $0\\leq s_p\\leq2$.</p>\n<p class=\"entry-scope\">The reviewed source proves the trace bounds and factorization of the finite Gibbs weight. Plaquettes sharing links are generally dependent: factorizing the weight does not factorize the probability measure. A general oriented edge four-tuple need not be a closed lattice loop; <code>WilsonPlaquetteGraph</code> supplies genuine torus plaquettes and proves the closed-loop correspondence. The formal zero-matrix-size case uses totalized division and is not a physical $SU(0)$ gauge model. These results do not supply an infinite-volume limit, correlation decay or a mass gap.</p>\n<!--P:wilson-plaquette--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Multiply the link transformations around a square and compare the result with doing nothing. The trace yields a local action contribution. Neighboring squares reuse links, so local contributions cannot automatically be treated as independent random variables.</p></div></details><!--/P-->\n<p>Reviewed source: <code>PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean</code>; <code>PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean</code>; <code>PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean</code>. Declarations: <code>plaqHolonomy</code>, <code>plaqAction_eq_trace</code>, <code>plaqAction_nonneg</code>, <code>plaqAction_le_two</code>, <code>plaqAction_N_zero</code>, <code>exp_neg_wilsonGibbsAction_eq_prod</code>, <code>plaqTuple_isClosed</code>.</p>\n",
+    "match_terms": [
+      "Wilson plaquette",
+      "Wilson plaquettes",
+      "plaquette",
+      "plaquettes",
+      "Wilson action",
+      "plaquette action",
+      "Wilson–Gibbs action"
+    ],
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
+      "sources": [
+        "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+        "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    },
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Definition, visible qualifications, analogy and explicit matching phrases reviewed together; formal model results kept separate from empirical claims and still-open targets."
+    },
+    "source_references": [
+      "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
+      "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+      "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
+      "META/glossary-resume-2026-10-11/content/source-review.json"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "META/glossary-resume-2026-10-11/content/source-review.json",
+        "sha256_if_local": "e2c5c1f9d7cde0ae922d72991ad55f66c195a353a6b5ef39d4e7db94e518f114",
+        "revision_or_access_date": "Git revision 87d6d9e4a339b244b6c828cc16175f4758bd300b",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+        "sha256_if_local": "5a76f92b26e039fc2627bab046d4ee87c79082930167778dbc048b8cb15016a2",
+        "revision_or_access_date": "Git revision 87d6d9e4a339b244b6c828cc16175f4758bd300b",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
+        "sha256_if_local": "08d8c7cfe9f310bd324c461d6979fa77aeb0a04b5b1764f49661d85fe772bc42",
+        "revision_or_access_date": "Git revision 87d6d9e4a339b244b6c828cc16175f4758bd300b",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
+        "sha256_if_local": "a4e2e81ffa5984356edbec3486ab0e5d6927ba589cf45c183e651271e2da822f",
+        "revision_or_access_date": "Git revision 87d6d9e4a339b244b6c828cc16175f4758bd300b",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
+      "sources": [
+        "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+        "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    }
+  }
+}

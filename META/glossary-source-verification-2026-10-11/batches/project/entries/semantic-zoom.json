@@ -1,0 +1,55 @@
+{
+  "id": "semantic-zoom",
+  "entry": {
+    "id": "semantic-zoom",
+    "title": "semantic zoom (continents, chapters, statements)",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect height=\"26\" rx=\"3\" stroke=\"var(--fg-dim)\" stroke-width=\"1.4\" width=\"26\" x=\"10\" y=\"10\"></rect><circle cx=\"23\" cy=\"23\" fill=\"var(--accent2)\" opacity=\"0.5\" r=\"7\" stroke=\"none\"></circle><rect height=\"26\" rx=\"3\" stroke=\"var(--fg-dim)\" stroke-width=\"1.4\" width=\"26\" x=\"44\" y=\"10\"></rect><circle cx=\"52\" cy=\"18\" fill=\"currentColor\" r=\"2.5\" stroke=\"none\"></circle><circle cx=\"62\" cy=\"22\" fill=\"currentColor\" r=\"2.5\" stroke=\"none\"></circle><circle cx=\"56\" cy=\"30\" fill=\"currentColor\" r=\"2.5\" stroke=\"none\"></circle><rect height=\"26\" rx=\"3\" stroke=\"var(--fg-dim)\" stroke-width=\"1.4\" width=\"26\" x=\"27\" y=\"44\"></rect><circle cx=\"40\" cy=\"57\" fill=\"var(--warn)\" r=\"4\" stroke=\"none\"></circle><path d=\"M40 47 v4 M40 63 v4 M30 57 h4 M46 57 h4\" stroke=\"var(--warn)\" stroke-width=\"1.2\"></path><path d=\"M36 30 L44 22\" stroke=\"var(--rule)\" stroke-width=\"1\"></path><path d=\"M50 40 L44 48\" stroke=\"var(--rule)\" stroke-width=\"1\"></path></svg>\n<p class=\"entry-definition\">Semantic zoom changes the Atlas’s visual detail with camera scale: broad regions, modules and individual declarations receive different labels and marks at different zoom levels.</p>\n<p>Label placement has screen-space budgets and priorities, so not every label is displayed simultaneously. Hovering, selecting and searching provide more detail; screen scale is not a mathematical hierarchy.</p>\n<p>Intuition: a map reveals countries, towns and streets as the reader moves closer, while still making choices about which names fit on the page.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "dashboard/src/atlas/labels.js",
+      "sources": [
+        "dashboard/src/atlas/labels.js",
+        "dashboard/src/atlas/camera.js"
+      ],
+      "scope": "Removed nothing-hidden/every-statement-visible assurances that conflict with finite label budgets."
+    },
+    "match_terms": [
+      "semantic zoom"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Removed nothing-hidden/every-statement-visible assurances that conflict with finite label budgets."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "dashboard/src/atlas/labels.js",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "0514964b56c3efe7438893e7623d7a3dbc90ecb4cf16a4eeab748d0f608bf9ef",
+        "lines_or_sections": "1–30; label selection and screen-space placement",
+        "supports": "Three labeling bands, finite screen budgets and priority ranking."
+      },
+      {
+        "path_or_url": "dashboard/src/atlas/camera.js",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "2d6b91e5322f028e09c278551fcaea2cf9e6aa7935770a2452cf1763c886ea29",
+        "lines_or_sections": "band method",
+        "supports": "Screen-scale band transitions."
+      }
+    ],
+    "findings": [
+      "Confirmed: Removed nothing-hidden/every-statement-visible assurances that conflict with finite label budgets."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Removed nothing-hidden/every-statement-visible assurances that conflict with finite label budgets.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "falsifiability-decomposition",
+  "entry": {
+    "id": "falsifiability-decomposition",
+    "title": "Falsifiability decomposition (semi-decidable vs decidable core)",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The AWARENESS falsifiability decomposition reassociates its four conditions into an existential pair A1∧A3 and a numerical pair A2∧A4. Refuting either numerical condition therefore refutes the conjunction.</p>\n<p class=\"entry-scope\">In the current source, A2/A4 decidability is noncomputable classical real comparison. A1 also quantifies over every physical state, and the alphabet and interpreter have no effective enumeration/evaluation requirements. The reassociation theorem does not prove semidecidability or a terminating test algorithm. Effective coding and checkable relations would need additional assumptions.</p>\n<!--P:falsifiability-decomposition--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Sorting obligations by their logical shape can guide testing, but a finite-looking formula containing arbitrary real numbers or functions need not be executable.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/Awareness/Separation.lean</code>, <code>PhysProof/Foundations/Awareness/Core.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Awareness/Separation.lean",
+      "sources": [
+        "PhysProof/Foundations/Awareness/Core.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "falsifiability decomposition"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/Awareness/Separation.lean",
+      "PhysProof/Foundations/Awareness/Core.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Awareness/Separation.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "b69b9be03d601f1d990b0b50d5a8379939b7644ed99148b6a0b57b67302f5fde",
+        "lines_or_sections": "152–190",
+        "supports": "Reassociation and explicitly noncomputable Decidable definitions."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Awareness/Core.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e28e86fa7d2e55be61b336c7f2ab4dcc6eff223354b5280ece90904bf6be06fa",
+        "lines_or_sections": "77–105;173–174;209–210;233–234",
+        "supports": "Arbitrary states/functions, universal A1 check, existential A3 and real comparisons."
+      }
+    ],
+    "findings": [
+      "Corrected unsupported semidecidability inference and clarified classical decidability versus executable checking."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

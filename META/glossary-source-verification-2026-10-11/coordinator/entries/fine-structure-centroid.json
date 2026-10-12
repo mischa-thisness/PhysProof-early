@@ -1,0 +1,113 @@
+{
+  "id": "fine-structure-centroid",
+  "entry": {
+    "id": "fine-structure-centroid",
+    "title": "Fine-structure centroid",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [
+      "fine-structure centroid",
+      "6P centroid",
+      "P-state centroid",
+      "spectroscopic centroid"
+    ],
+    "html": "<p class=\"entry-definition\">A fine-structure centroid is a specified weighted average of the energies or transition frequencies of resolved fine-structure components. For the reviewed hydrogen 6P comparison, the convention is $(E_{6P_{1/2}}+2E_{6P_{3/2}})/3$. The weights and any prior hyperfine corrections are part of the observable’s definition.</p>\n<p class=\"entry-scope\">For this 1:2 average, the displayed angular mass term cancels because its angular factors are $1$ and $-1/2$. This exact cancellation does not eliminate every recoil, radiative, spin-dependent or hyperfine contribution. Apply nonlinear corrections to each level before averaging: the average of squared bindings need not equal the square of their average.</p>\n<!--P:fine-structure-centroid--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The centroid combines specified spectral components with specified weights. One contribution may balance to zero under those weights while another survives. It is not interchangeable with an arbitrary spectral line or an unweighted average.</p></div></details><!--/P-->\n<p>Reviewed implementation at revision <code>cf254fef2d22</code>: <code>CoulombFiniteMass.angular_centroid_cancels</code>, <code>CoulombFiniteMass.transition26</code>. Source inspection and file hashes are recorded in <code>META/s936-glossary-audit/hydrogen-source-review.json</code>.</p>\n<p class=\"entry-references\"><a href=\"https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1\" target=\"_blank\" rel=\"noopener\">CODATA mass terms and separate recoil contributions</a></p>\n",
+    "match_terms": [
+      "fine-structure centroid",
+      "6P centroid",
+      "P-state centroid",
+      "spectroscopic centroid"
+    ],
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "cf254fef2d2228b35102d46bfb21ca3358ecefdc",
+      "source": "META/s936-glossary-audit/hydrogen-source-review.json",
+      "sources": [
+        "https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1"
+      ],
+      "scope": "Fresh comparison of the definition and project scope with the exact local declarations recorded in the source-review evidence, plus CODATA mass-term conventions. This is source inspection; neither new kernel replay nor experimental or publication verification is claimed."
+    },
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, visible scope limits, analogy and matching phrases checked together against the finite-mass source; numerical enclosure, omitted-physics budget and complete-theory claims kept separate."
+    },
+    "source_references": [
+      "META/s936-glossary-audit/hydrogen-source-review.json",
+      "https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+        "sha256_if_local": "79053c1101f7ddaa7ad8bd34a1075714a6ec1d204ac914bdfcf4969da500fe3b",
+        "revision_or_access_date": "Git revision cf254fef2d2228b35102d46bfb21ca3358ecefdc",
+        "lines_or_sections": [
+          {
+            "start": 14,
+            "end": 80
+          }
+        ],
+        "supports": "Earlier direct source inspection retained; exact file hash remains unchanged."
+      },
+      {
+        "path_or_url": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+        "sha256_if_local": "99760de3b216477898e1fadd7c48f906ef8568acc6f915b0554e972bb1ae8bad",
+        "revision_or_access_date": "Git revision cf254fef2d2228b35102d46bfb21ca3358ecefdc",
+        "lines_or_sections": [
+          {
+            "start": 17,
+            "end": 35
+          },
+          {
+            "start": 126,
+            "end": 164
+          }
+        ],
+        "supports": "Earlier direct source inspection retained; exact file hash remains unchanged."
+      },
+      {
+        "path_or_url": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+        "sha256_if_local": "ff434e8c2e26f1bb10453122a0842d94751618c4ce6e1a96b1cfb166a34bf520",
+        "revision_or_access_date": "Git revision cf254fef2d2228b35102d46bfb21ca3358ecefdc",
+        "lines_or_sections": [
+          {
+            "start": 44,
+            "end": 82
+          },
+          {
+            "start": 100,
+            "end": 109
+          }
+        ],
+        "supports": "Earlier direct source inspection retained; exact file hash remains unchanged."
+      },
+      {
+        "path_or_url": "META/s936-glossary-audit/hydrogen-source-review.json",
+        "sha256_if_local": "126df946d592b6e584991d8253ba6190ab139fd67a40a589ebbed70796f44663",
+        "revision_or_access_date": "Git revision cf254fef2d2228b35102d46bfb21ca3358ecefdc",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1",
+        "revision_or_access_date": "2026-10-10",
+        "lines_or_sections": "Earlier recorded review",
+        "supports": "Inherited citation, not fetched again during the identity comparison."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-10",
+      "source_revision": "cf254fef2d2228b35102d46bfb21ca3358ecefdc",
+      "source": "META/s936-glossary-audit/hydrogen-source-review.json",
+      "sources": [
+        "https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1"
+      ],
+      "scope": "Fresh comparison of the definition and project scope with the exact local declarations recorded in the source-review evidence, plus CODATA mass-term conventions. This is source inspection; neither new kernel replay nor experimental or publication verification is claimed."
+    }
+  }
+}

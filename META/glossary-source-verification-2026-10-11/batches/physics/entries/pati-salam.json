@@ -1,0 +1,45 @@
+{
+  "id": "pati-salam",
+  "entry": {
+    "id": "pati-salam",
+    "title": "Pati-Salam model",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Pati–Salam model uses SU(4)c×SU(2)L×SU(2)R, with a specified quotient where appropriate, organizing leptons with quark color and treating left and right weak sectors separately.</p>\n<p class=\"entry-scope\">Its Lie algebra has dimension 21, compared with SU(5)’s 24. These are different subgroup routes into Spin(10), not a simple sequence in which Pati–Salam is larger than SU(5).</p>\n\n<p>Source: <code>PhysProof/Physics/GUT/PatiSalam.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/GUT/PatiSalam.lean"
+    },
+    "match_terms": [
+      "Pati-Salam",
+      "Pati-Salam model"
+    ],
+    "source_references": [
+      "PhysProof/Physics/GUT/PatiSalam.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/GUT/PatiSalam.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a8b84b0604790f2c5c9bb3efabfad27d966468365aef1f5797c7854907073ea4",
+        "lines_or_sections": "139–154; 603–618; 640–668",
+        "supports": "Product group, dimension21, kernel result and explicit spin-isomorphism placeholder."
+      }
+    ],
+    "findings": [
+      "Retained quotient-convention warning and no larger-than-SU5 sequence. The Spin isomorphism statement remains an opaque placeholder."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

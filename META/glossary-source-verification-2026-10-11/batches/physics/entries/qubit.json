@@ -1,0 +1,45 @@
+{
+  "id": "qubit",
+  "entry": {
+    "id": "qubit",
+    "title": "Qubit",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A qubit is a quantum system with a two-dimensional complex state space. A pure state is a ray represented by α|0⟩+β|1⟩ with |α|²+|β|²=1; mixed states use 2×2 density matrices.</p>\n<p class=\"entry-scope\">The Born rule supplies outcome probabilities for a chosen measurement. Some entangled states and measurement choices violate CHSH; not every pair of qubits or every entangled mixed state does so.</p>\n\n<p>Source: <code>docs/PROJECT-CONTEXT.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://www.preskill.caltech.edu/ph219/chap2_15.pdf"
+    },
+    "match_terms": [
+      "qubit",
+      "qubits"
+    ],
+    "source_references": [
+      "https://www.preskill.caltech.edu/ph219/chap2_15.pdf"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://www.preskill.caltech.edu/ph219/chap2_15.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Sections2.2–2.3, equations2.15,2.56–2.60",
+        "supports": "Two-dimensional state rays, phase, Born probabilities and mixed-state matrix."
+      }
+    ],
+    "findings": [
+      "Retained pure/mixed distinction and no-universal-CHSH claim. Replaced generic project-context source with direct quantum-state source."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

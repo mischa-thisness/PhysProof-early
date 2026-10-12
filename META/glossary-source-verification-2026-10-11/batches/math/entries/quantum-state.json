@@ -1,0 +1,68 @@
+{
+  "id": "quantum-state",
+  "entry": {
+    "id": "quantum-state",
+    "title": "Quantum state / superposition / wavefunction",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>pure quantum state</strong> in the Hilbert-space formulation is a ray, represented by a unit vector up to global phase. Finite-dimensional mixed states are positive trace-one density operators; normal mixed states in infinite dimensions use positive trace-class operators of trace one.</p>\n<p class=\"entry-scope\">PhysProof’s QuantumState stores a unit-vector representative, while its inspected DensityOperator record is finite-dimensional. Superposition coefficients have squared moduli summing to1 when the component vectors are orthonormal; nonorthogonal components add cross terms.</p>\n<!--P:quantum-state--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Different overall phases represent the same pure state. A density operator also describes the statistics of a subsystem of an entangled state, so mixedness is not limited to ignorance about a classical choice.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/Quantum/HilbertSpaceQM.lean</code>, <code>PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean</code>, <a href=\"https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf\" target=\"_blank\" rel=\"noopener\">TQI.2.pdf</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "sources": [
+        "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+        "https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "quantum state",
+      "pure state",
+      "mixed state",
+      "wavefunction",
+      "superposition"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+      "https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "d2dee72c735f28fa250188d7cafc27cad120c6d34c4451d5338afd55a40b2822",
+        "lines_or_sections": "134–140",
+        "supports": "Unit-vector representative and explicit ray caveat."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "541a1b4df0aa61b51d4dc32ddbeb4480cd75c12930c2b238b3093e63ba6d19cf",
+        "lines_or_sections": "178–216",
+        "supports": "Finite-dimensional positive trace-one density record and purity predicate."
+      },
+      {
+        "path_or_url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§2.1.2, Definition2.5 and Example2.8",
+        "supports": "Density-operator states and mixed marginal of a pure entangled state."
+      }
+    ],
+    "findings": [
+      "Specified finite-dimensional project scope and normal-state qualification; checked superposition and mixed-state intuition."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

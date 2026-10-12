@@ -1,0 +1,66 @@
+{
+  "id": "renormalization-group",
+  "entry": {
+    "id": "renormalization-group",
+    "title": "renormalization group / asymptotic freedom",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The renormalization group describes changes of effective couplings and interactions as the observation or cutoff scale changes. Its beta functions describe scale dependence; fixed points and their nearby flow organize possible limiting behavior.</p>\n<p class=\"entry-scope\">For pure SU(N) Yang–Mills theory the perturbative ultraviolet coupling decreases with increasing energy scale; signs reverse when using lattice spacing instead of energy. PhysProof includes explicit logarithmic flows and a CouplingRecursion carrying a recursion and remainder bound. Its named one-loop inhabitant sets the remainder to zero by construction and is not derived from a Wilson measure. Such flows and positivity estimates do not establish the four-dimensional continuum limit or confinement.</p>\n<!--P:renormalization-group--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Zooming changes which details are resolved and therefore the parameters of an effective description. A chosen zoom law is a model until it is connected to the underlying theory.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean</code>, <code>PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean</code>, <a href=\"https://pdg.lbl.gov/2025/reviews/rpp2025-rev-qcd.pdf\" target=\"_blank\" rel=\"noopener\">rpp2025-rev-qcd.pdf</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "sources": [
+        "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+        "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-qcd.pdf"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "renormalization group",
+      "renormalisation group",
+      "RG flow"
+    ],
+    "source_references": [
+      "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-qcd.pdf"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "0ccab3ea1a533c61dc6800d669a5d1d19183d8b72607fb12b062d9306fe3a38e",
+        "lines_or_sections": "185–242;480–553",
+        "supports": "Chosen UV flow, recursion fields and zero-remainder inhabitant with explicit source caveat."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "5a21888b8ce971eb0dfc98b53b0ae6c58afdb1bbe4b8587bcb96d93cb12d0af1",
+        "lines_or_sections": "175–215;239–287",
+        "supports": "Abstract RGFlow and additional limit/gap predicates."
+      },
+      {
+        "path_or_url": "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-qcd.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Section9.1.1 equation9.3",
+        "supports": "Energy-scale beta function and perturbative matter-dependent coefficients."
+      }
+    ],
+    "findings": [
+      "Separated definition/inhabitation from a derived Wilson flow and clarified energy-versus-spacing convention."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

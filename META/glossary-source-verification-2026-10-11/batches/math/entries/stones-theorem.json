@@ -1,0 +1,47 @@
+{
+  "id": "stones-theorem",
+  "entry": {
+    "id": "stones-theorem",
+    "title": "Stone's theorem",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Stone’s theorem identifies self-adjoint operators on a complex Hilbert space with strongly continuous one-parameter unitary groups. With the convention $U(t)=e^{itA}$, the generator is the limit $(U(t)x-x)/(it)$ on the dense domain where that limit exists.</p>\n<p class=\"entry-scope\">PhysProof defines this difference-quotient domain and states the full equivalence with generator equality in stones_theorem_unconditional. Strong continuity holds for every vector; differentiability requires the generator domain, and arbitrary vectors need not evolve smoothly. This source review checks the statement and its construction route, not a fresh independent replay of every dependency.</p>\n<!--P:stones-theorem--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The entire unitary flow determines its infinitesimal generator, including which vectors admit an instantaneous derivative. A continuous movie need not have a velocity at every state.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Stone's theorem",
+      "Stone’s theorem",
+      "Stone theorem"
+    ],
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "68298fff5d6ebf20db04bee008fe75fc447b6705919971b8bc1ead0ba15bcbf6",
+        "lines_or_sections": "276–345;4055–4135;4234–4281;4854–4872",
+        "supports": "Strong continuity, actual generator domain, spectral construction and full equivalence statement."
+      }
+    ],
+    "findings": [
+      "Preserved the full mathematical theorem while removing all-state smoothness and session-specific trust claims."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

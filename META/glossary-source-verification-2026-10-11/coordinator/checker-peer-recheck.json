@@ -1,0 +1,17 @@
+{
+  "reviewer": "Independent project/glossary subagent, read-only after frozen submission",
+  "reviewed_sha256": {
+    "scripts/check-glossary-coverage.py": "45afbc96d5d264be9e652f6b5173c57ccf41ff9d71c46a7a29c707f5a08ef582",
+    "tests/test_glossary_coverage.py": "bbdfcf9166c67211d084a7fb3f9ca7433bb191d403472a6f58af96a2d7c97845"
+  },
+  "regression_tests": 42,
+  "outcomes": {
+    "unchanged_valid_v2": "strict exit0",
+    "changed_source_repin_only": "strict exit1",
+    "secondary_source_without_authored_evidence": "strict exit1",
+    "unresolved_receipt": "strict exit1",
+    "schema_downgrade_after_wording_change": "strict exit1",
+    "six_official_root_manuals": "all discovered; each unmapped manual hard-fails"
+  },
+  "remaining_actionable_findings": []
+}

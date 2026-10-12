@@ -1,0 +1,56 @@
+{
+  "id": "pvm",
+  "entry": {
+    "id": "pvm",
+    "title": "PVM (projection-valued measure)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A projection-valued measure assigns an orthogonal projection to each measurable set, sends the whole space to the identity, and is countably additive in the strong operator topology on disjoint sets.</p>\n<p class=\"entry-scope\">Finite additivity alone is insufficient. The spectral theorem uses a normalized PVM to describe both eigenvalues and continuous spectrum. PhysProof has several PVM interfaces; their measurable-set and domain conventions must be preserved.</p>\n\n<p>Source: <code>PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "source": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "sources": [
+        "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean"
+      ],
+      "scope": "Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication."
+    },
+    "match_terms": [
+      "PVM",
+      "projection-valued measure",
+      "projection valued measure"
+    ],
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+        "sha256_if_local": "608fa6ae945c8b4c01a0ca9bd84695ae327bf04b023cc7e30c50eade0bec85c5",
+        "revision_or_access_date": "Git revision 48ee95d0d934b59251b297033da35e2d4607a167",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-10",
+      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "source": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "sources": [
+        "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean"
+      ],
+      "scope": "Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication."
+    }
+  }
+}

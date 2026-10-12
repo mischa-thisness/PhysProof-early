@@ -1,0 +1,55 @@
+{
+  "id": "spectral-gap-undecidability",
+  "entry": {
+    "id": "spectral-gap-undecidability",
+    "title": "halting problem / spectral-gap undecidability",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Spectral-gap undecidability says no algorithm decides the relevant infinite-lattice gap question for every Hamiltonian in the specified input family. It differs from a gap test for one finite, explicitly encoded spectrum.</p>\n<p class=\"entry-scope\">PhysProof includes a conditional reduction framework in <code>SpectralGapUndecidability.lean</code>; its concrete Cubitt–Pérez-García–Wolf encoding bridge is still supplied by named axioms. The literature theorem is not independently reconstructed in full here.</p>\n\n<p>Source: <code>PhysProof/Targets/SpectralGapUndecidability.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "source": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "sources": [
+        "PhysProof/Targets/SpectralGapUndecidability.lean"
+      ],
+      "scope": "Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication."
+    },
+    "match_terms": [
+      "spectral-gap undecidability",
+      "spectral gap undecidability"
+    ],
+    "source_references": [
+      "PhysProof/Targets/SpectralGapUndecidability.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Targets/SpectralGapUndecidability.lean",
+        "sha256_if_local": "f4a74684b9760e71f3d1a734c95cd6f918457ebb25d1c4a930cc28c3a0e5374d",
+        "revision_or_access_date": "Git revision 48ee95d0d934b59251b297033da35e2d4607a167",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-10",
+      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "source": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "sources": [
+        "PhysProof/Targets/SpectralGapUndecidability.lean"
+      ],
+      "scope": "Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication."
+    }
+  }
+}

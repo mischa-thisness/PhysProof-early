@@ -1,0 +1,56 @@
+{
+  "id": "compact-operator",
+  "entry": {
+    "id": "compact-operator",
+    "title": "compact operator",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>compact linear operator</strong> between normed spaces maps every bounded set to a set with compact closure. Equivalently, every bounded sequence of inputs has a subsequence whose images converge in the target space.</p>\n<p class=\"entry-scope\">Compactness is stronger than boundedness. Finite-rank continuous operators are compact, but compact operators need not have finite rank. Hilbert–Schmidt operators provide one important subclass in the project.</p>\n<!--P:compact-operator--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A compact operator sends a bounded collection into an output set that can be approximated at each tolerance by finitely many nearby outputs. It need not discard all but finitely many directions exactly.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Normed/Operator/Compact.lean\" target=\"_blank\" rel=\"noopener\">Compact.lean</a>, <code>PhysProof/Analysis/HilbertSchmidt.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Normed/Operator/Compact.lean",
+      "sources": [
+        "PhysProof/Analysis/HilbertSchmidt.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "compact operator",
+      "compact operators"
+    ],
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Normed/Operator/Compact.lean",
+      "PhysProof/Analysis/HilbertSchmidt.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Normed/Operator/Compact.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "c04e3d805aeee45c4bc810577600789453344aea6295b2f9897efdc7828f5805",
+        "lines_or_sections": "55–65, 95–101, 134–146",
+        "supports": "Compact-operator definition and compact closure of bounded-set images."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/HilbertSchmidt.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "0fd450fc5228e4eadc5feca52260f71243bb5f30739dab03f6125b22e6e47c57",
+        "lines_or_sections": "283–305",
+        "supports": "Hilbert–Schmidt compactness statement and finite-rank approximants."
+      }
+    ],
+    "findings": [
+      "Replaced the approximation-property aside with the directly sourced compactness definition and finite-rank distinction; no Banach-space approximation equivalence is asserted."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

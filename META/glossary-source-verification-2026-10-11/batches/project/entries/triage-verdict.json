@@ -1,0 +1,50 @@
+{
+  "id": "triage-verdict",
+  "entry": {
+    "id": "triage-verdict",
+    "title": "triage verdict",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A triage verdict records the result of a statement screen, such as no detected red flag, suspicious structure or likely bug. Dependency tools can separately flag reliance on admitted or weakened results.</p>\n<p class=\"entry-scope\">These labels guide investigation. They are not kernel theorems that a statement is true, false or vacuous; a conditional proof can typecheck while remaining dependent on an unproved premise.</p>\n\n<p>Source: <code>scripts/validate-statements.py</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/validate-statements.py",
+      "sources": [
+        "scripts/validate-statements.py"
+      ],
+      "scope": "Verdicts describe configured static evidence; the entry does not turn labels into kernel truth claims."
+    },
+    "match_terms": [
+      "triage verdict"
+    ],
+    "source_references": [
+      "scripts/validate-statements.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Verdicts describe configured static evidence; the entry does not turn labels into kernel truth claims."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/validate-statements.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "76c089203a50cc34a90cb906fc343f7e8203f89a348a9c05e88ac41f583c6440",
+        "lines_or_sections": "verdict-producing checks and result aggregation",
+        "supports": "Verdicts describe configured static evidence; the entry does not turn labels into kernel truth claims."
+      }
+    ],
+    "findings": [
+      "Confirmed: Verdicts describe configured static evidence; the entry does not turn labels into kernel truth claims."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Verdicts describe configured static evidence; the entry does not turn labels into kernel truth claims.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

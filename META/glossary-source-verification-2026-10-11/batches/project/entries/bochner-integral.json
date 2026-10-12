@@ -1,0 +1,60 @@
+{
+  "id": "bochner-integral",
+  "entry": {
+    "id": "bochner-integral",
+    "title": "$\\int$ / MeasureTheory.integral",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Bochner integral integrates functions taking values in a normed vector space. In Mathlib, <code>Integrable f μ</code> combines almost-everywhere strong measurability with a finite integral of the norm.</p>\n<p>The integral is totalized: the current definition returns zero if its completeness or integrability requirements fail. Writing an integral expression therefore does not prove that it converges or represents a physical finite expectation.</p>\n<p>Intuition: integrating vectors adds weighted arrows, but a meaningful limit requires the stated regularity and size conditions.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Function/L1Space/Integrable.lean"
+      ],
+      "scope": "Specified almost-everywhere strong measurability and the actual totalization branches."
+    },
+    "match_terms": [
+      "Bochner integral",
+      "MeasureTheory.integral",
+      "Integrable"
+    ],
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Specified almost-everywhere strong measurability and the actual totalization branches."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "f075726f5a8e8357b23cc95e0938ae9790a49801e6e6f48c9e9e9b6bcd606ec3",
+        "lines_or_sections": "158–163, 203–213",
+        "supports": "Zero defaults for missing completeness or integrability."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Function/L1Space/Integrable.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "b9175c737ba9ee1a56ef9a7348533e4580e5f7ac1a68abff71312b004f8ad551",
+        "lines_or_sections": "50–63",
+        "supports": "Integrability combines almost-everywhere strong measurability and finite norm integral."
+      }
+    ],
+    "findings": [
+      "Confirmed: Specified almost-everywhere strong measurability and the actual totalization branches."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Specified almost-everywhere strong measurability and the actual totalization branches.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

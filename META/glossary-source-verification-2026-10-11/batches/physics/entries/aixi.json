@@ -1,0 +1,53 @@
+{
+  "id": "aixi",
+  "entry": {
+    "id": "aixi",
+    "title": "AIXI / universal artificial intelligence",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">AIXI combines a universal algorithmic environment mixture with expected-reward maximization. It is an uncomputable theoretical agent defined relative to a prior, horizon or discount and reward setup.</p>\n<p class=\"entry-scope\">Optimality claims are relative to that formal decision criterion, not a guarantee of best performance in every environment. PhysProof’s prior-related lemmas do not constitute a runnable AIXI implementation.</p>\n\n<p>Source: <code>PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://arxiv.org/abs/cs/0004001v1"
+    },
+    "match_terms": [
+      "AIXI",
+      "universal artificial intelligence"
+    ],
+    "source_references": [
+      "https://arxiv.org/abs/cs/0004001v1",
+      "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://arxiv.org/abs/cs/0004001v1",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Abstract and horizon-problem statement",
+        "supports": "Universal prior plus decision criterion; uncomputable model."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "7794d55d93331e929f751c0d45c3e7f0e24b0d0960311db52aad2a9eb6630a52",
+        "lines_or_sections": "302–325; 384–388; 420–467",
+        "supports": "Local prior records, not an action-selection implementation."
+      }
+    ],
+    "findings": [
+      "Retained model-relative optimality and implementation limitation; did not adopt source abstract’s strongest intelligence rhetoric."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

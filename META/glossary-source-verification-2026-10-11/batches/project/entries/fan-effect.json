@@ -1,0 +1,57 @@
+{
+  "id": "fan-effect",
+  "entry": {
+    "id": "fan-effect",
+    "title": "fan effect",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The fan effect is an experimentally studied increase in retrieval time as more learned facts share a retrieval cue. Models explain it using assumptions about activation and retrieval.</p>\n<p class=\"entry-scope\">PhysProof’s geometric or finite model concerns its stated variables. It does not derive laboratory reaction times merely from graph shape, and no universal claim that alternative predictions have never been tested is made.</p>\n\n<p>Source: <code>docs/PROJECT-CONTEXT.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3259266/",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3259266/",
+        "Papers/common-model/main.tex"
+      ],
+      "scope": "Confirmed behavioral meaning and separated the orthogonality-based model from observed reaction times."
+    },
+    "match_terms": [
+      "fan effect"
+    ],
+    "source_references": [
+      "docs/PROJECT-CONTEXT.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Confirmed behavioral meaning and separated the orthogonality-based model from observed reaction times."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3259266/",
+        "revision_or_access_date": "2026-10-11",
+        "lines_or_sections": "Introduction and associative-recognition experiments",
+        "supports": "Recognition time increases with the number of learned associations; quantitative models require retrieval assumptions."
+      },
+      {
+        "path_or_url": "Papers/common-model/main.tex",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "953854222d1cc1aef6d2e55c5b8f85c80dd0a2d97975e2bd1daef6d5b56230ab",
+        "lines_or_sections": "Section The fan effect; cue-cosine law and uniform case, lines 336–362",
+        "supports": "The geometric derivation assumes orthonormal cue vectors and is not itself a reaction-time experiment."
+      }
+    ],
+    "findings": [
+      "Confirmed: Confirmed behavioral meaning and separated the orthogonality-based model from observed reaction times."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Confirmed behavioral meaning and separated the orthogonality-based model from observed reaction times.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "bayesian-posterior",
+  "entry": {
+    "id": "bayesian-posterior",
+    "title": "Bayesian posterior",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [
+      "Bayesian posterior",
+      "posterior distribution",
+      "posterior probability",
+      "posterior probabilities"
+    ],
+    "match_terms": [
+      "Bayesian posterior",
+      "posterior distribution",
+      "posterior probability",
+      "posterior probabilities"
+    ],
+    "html": "<p class=\"entry-definition\">A Bayesian posterior is a probability distribution updated after evidence using the prior and likelihood. In a finite model with positive evidence probability, posterior weights are proportional to prior weight times likelihood.</p>\n<p class=\"entry-scope\">Conditioning requires the relevant support conditions. The resulting probabilities depend on the model; a posterior is not automatically an empirically calibrated estimate or proof of the hypothesis.</p>\n<!--P:bayesian-posterior--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 60H68M18 60V42H30V60M34 60V30H46V60M50 60V18H62V60\"/></svg></div><p class=\"plain-text\">New observations change the relative weights on possible explanations. The update follows the model’s rules, so checking the explanations and likelihoods remains necessary.</p></div></details><!--/P-->\n<p>Source: <a href=\"/compassionate-intelligence\">Compassionate Intelligence</a>.</p>",
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy reviewed against the current paper and distinct meanings."
+    },
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "f5b95398485233e86541076072307321640bcf67",
+      "source": "Papers/compassionate-intelligence/paper.md",
+      "sources": [
+        "Papers/compassionate-intelligence/paper.md"
+      ],
+      "scope": "Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "Papers/compassionate-intelligence/paper.md",
+        "sha256_if_local": "673668d4a88d8343df2bf259eeb1f31950e0885d99b73d1a77854df9d5d38c38",
+        "revision_or_access_date": "Git revision f5b95398485233e86541076072307321640bcf67",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-10",
+      "source_revision": "f5b95398485233e86541076072307321640bcf67",
+      "source": "Papers/compassionate-intelligence/paper.md",
+      "sources": [
+        "Papers/compassionate-intelligence/paper.md"
+      ],
+      "scope": "Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted."
+    }
+  }
+}

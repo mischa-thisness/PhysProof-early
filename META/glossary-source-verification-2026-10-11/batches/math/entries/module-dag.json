@@ -1,0 +1,47 @@
+{
+  "id": "module-dag",
+  "entry": {
+    "id": "module-dag",
+    "title": "Module DAG / import-graph-as-space",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>module DAG</strong> is a directed acyclic graph whose vertices are modules and whose edges record direct imports. PhysProof’s ImportLE reverses import reachability: a dependency is below a module that imports it, including reflexive reachability.</p>\n<p class=\"entry-scope\">The local ModuleDAG record only forbids direct self-imports; it does not itself rule out longer cycles or constrain edges to the listed vertices. Valid Lean builds reject cyclic import chains, but that external guarantee is additional to this abstract record. ImportLE is therefore a preorder without further hypotheses.</p>\n<!--P:module-dag--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Draw an arrow from an importing file to a dependency. Following arrows finds dependencies; the reflexive ordering also counts each module as reaching itself.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/Metatheory/SheafOfSorries.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "module DAG",
+      "module import graph",
+      "import graph"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Foundations/Metatheory/SheafOfSorries.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "d0f1631c8592ed5839e6a8bfdc165e1a1e232e3b1a192587fa305501ce968e6d",
+        "lines_or_sections": "124–152",
+        "supports": "Module carrier, fields, self-edge-only condition and exact orientation of ReflTransGen."
+      }
+    ],
+    "findings": [
+      "Corrected the abstract record’s insufficient acyclicity guarantee while distinguishing actual valid-build graphs."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

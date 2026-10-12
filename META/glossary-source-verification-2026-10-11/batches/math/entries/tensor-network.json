@@ -1,0 +1,59 @@
+{
+  "id": "tensor-network",
+  "entry": {
+    "id": "tensor-network",
+    "title": "tensor network (MERA / HaPPY)",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A tensor network represents a tensor or quantum state by contracting shared indices among smaller tensors. Bond dimensions specify the ranges of the contracted indices.</p>\n<p class=\"entry-scope\">PhysProof’s TensorNetwork record supplies a graph and symmetric bond dimensions, but no vertex tensors or contraction. Its HaPPYCode carries an opaque perfection premise, and holographicEntropy is defined from a supplied cut size. These structures alone do not derive a physical spacetime geometry or an entanglement-area law.</p>\n<!--P:tensor-network--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Small tables are joined by summing over matching labels. A wiring diagram records the connections, but calculating the result also requires the tables themselves.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/Pregeometry/TensorNetwork.lean</code>, <a href=\"https://arxiv.org/abs/1306.2164\" target=\"_blank\" rel=\"noopener\">1306.2164</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "sources": [
+        "https://arxiv.org/abs/1306.2164"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "tensor network",
+      "tensor networks",
+      "MERA",
+      "HaPPY code"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "https://arxiv.org/abs/1306.2164"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "33b0bc0c807a466b35f69ee93c93505f8a34eb9e1bd462e441dcd074ec9abfb4",
+        "lines_or_sections": "122–138; 186–242; 275–314",
+        "supports": "Graph/bond data, opaque HaPPY perfection premise and supplied-cut entropy formula."
+      },
+      {
+        "path_or_url": "https://arxiv.org/abs/1306.2164",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Abstract and tensor-network introduction",
+        "supports": "Tensor-network representations, MPS and PEPS."
+      }
+    ],
+    "findings": [
+      "Separated tensor contraction from the local graph-only carrier and a definitionally assigned entropy.",
+      "Source review delegated to coordinator; local source hashes independently matched, proposed full entry inspected by batch owner. BD and CSG independently cross-checked against local declarations and original papers by both reviewers."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "state-vector-realism",
+  "entry": {
+    "id": "state-vector-realism",
+    "title": "State-vector realism (Mad-dog Everettianism)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">In the state-vector-realist program discussed by the cyclic-universe paper, a Hilbert-space state and its Hamiltonian dynamics are treated as fundamental, while spacetime and subsystem structure must be recovered. This is a philosophical and modeling stance, not a Lean theorem or a universal definition shared by all interpretations. PhysProof studies a conditional finite-dimensional model and specified thermodynamic formulas; the physical coarsegraining and state-to-spacetime map remain additional open requirements.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/Papers/quantum-cyclic-universe/index.html\" rel=\"noopener\" target=\"_blank\">Source: Papers/quantum-cyclic-universe/index.html</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "Papers/quantum-cyclic-universe/index.html"
+    },
+    "match_terms": [
+      "state-vector realism",
+      "Mad-dog Everettianism"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "Papers/quantum-cyclic-universe/index.html",
+      "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "Papers/quantum-cyclic-universe/index.html",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "ef6daa3d37e01bea1e95961b1ad09d4fd33d7b8dbd2f311042fd308cd8b3f3ef",
+        "lines_or_sections": "139; 217–224",
+        "supports": "Paper states philosophical framing and missing physical coarsegraining/spacetime interpretation."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "bbfa7873b44e840863663275c9e1958ccd6459833da8f3721e4758346b5d2ae9",
+        "lines_or_sections": "90–136",
+        "supports": "Thermodynamic formulas are stipulated local quantities."
+      }
+    ],
+    "findings": [
+      "Removed claim local identities prove horizon thermodynamics from quantum states; narrowed stance to the version adopted by this paper."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

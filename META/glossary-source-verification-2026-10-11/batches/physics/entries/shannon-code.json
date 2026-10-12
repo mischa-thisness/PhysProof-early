@@ -1,0 +1,44 @@
+{
+  "id": "shannon-code",
+  "entry": {
+    "id": "shannon-code",
+    "title": "Shannon code",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">For positive probabilities, Shannon code lengths are ℓ(i)=ceil(−log₂ pᵢ). Their expected length lies between H and H+1, and the lengths satisfy Kraft’s bound.</p>\n<p class=\"entry-scope\">Kraft-admissible lengths support existence of a prefix code. They are not themselves an explicit codeword construction or a proof that arbitrary words of those lengths are prefix-free.</p>\n\n<p>Source: <code>PhysProof/Foundations/InformationTheory/SourceCoding.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/InformationTheory/SourceCoding.lean"
+    },
+    "match_terms": [
+      "Shannon code"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/InformationTheory/SourceCoding.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "cfec0975f5aa7ca118b4d24aaac6330dbcb9d69881d0f2b9db37963f2327dc71",
+        "lines_or_sections": "114–166; 194–198",
+        "supports": "Ceiling negative log2 length and positivity-dependent Kraft/upper bound."
+      }
+    ],
+    "findings": [
+      "Retained strict positivity and construction limitation."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

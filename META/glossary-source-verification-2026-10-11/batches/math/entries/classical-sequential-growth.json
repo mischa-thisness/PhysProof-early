@@ -1,0 +1,57 @@
+{
+  "id": "classical-sequential-growth",
+  "entry": {
+    "id": "classical-sequential-growth",
+    "title": "classical sequential growth",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Classical sequential growth builds causal sets through stochastic births. The Rideout–Sorkin framework imposes internal temporality, normalized transition probabilities, path independence under natural relabeling, and a Bell-causality condition on relative transition probabilities.</p>\n<p class=\"entry-scope\">PhysProof’s TransitionRule requires only nonnegative weights. Its BellCausality equates individual weights when restricted orders agree; GeneralCovariance requires relabeling invariance. These are not the full normalized, ratio-based and path-independent conditions of the published classification. RideoutSorkinClassificationHolds is an opaque placeholder discharged by an axiom.</p>\n<!--P:classical-sequential-growth--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Events are added one at a time, but assigning positive weights does not yet define a probability process. Normalization and consistency between different birth histories are additional requirements.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean</code>, <a href=\"https://arxiv.org/html/gr-qc/9904062\" target=\"_blank\" rel=\"noopener\">9904062</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "sources": [
+        "https://arxiv.org/html/gr-qc/9904062"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "classical sequential growth",
+      "Rideout-Sorkin"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "https://arxiv.org/html/gr-qc/9904062"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e22ecec8aaeab2491d619c0c1cb619eabaf42dc025e09159d89cdd11dbb1c2fb",
+        "lines_or_sections": "206–212;228–257;274–306",
+        "supports": "Nonnegative transition weights, restricted-order equality, relabeling invariance and opaque classification."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/gr-qc/9904062",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Section 3: discrete general covariance, Bell causality, Markov sum rule",
+        "supports": "Path products, probability ratios and normalization in the actual classification assumptions."
+      }
+    ],
+    "findings": [
+      "Removed quantum-path-integral equivalence and corrected the missing normalization and mismatched Bell/covariance conditions.",
+      "Coordinator supplied direct source review; physics reviewer independently crosschecked these scope and locator refinements. Batch owner inspected the final text and local interval-image formula."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

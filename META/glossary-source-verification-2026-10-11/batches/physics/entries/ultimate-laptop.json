@@ -1,0 +1,52 @@
+{
+  "id": "ultimate-laptop",
+  "entry": {
+    "id": "ultimate-laptop",
+    "title": "ultimate laptop (Lloyd)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Lloyd’s ultimate laptop estimates limiting computation for an idealized one-kilogram, one-liter system using quantum speed and thermodynamic information bounds.</p>\n<p class=\"entry-scope\">These are physical-model ceilings with an interpretation of distinguishable operations and accessible entropy, not achievable hardware specifications. Different geometry, temperature, error and communication constraints change the practical account.</p>\n\n<p>Source: <code>PhysProof/Foundations/InformationThermodynamics/UltimateLaptop.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/InformationThermodynamics/UltimateLaptop.lean"
+    },
+    "match_terms": [
+      "ultimate laptop"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/InformationThermodynamics/UltimateLaptop.lean",
+      "https://arxiv.org/abs/quant-ph/9908043"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/InformationThermodynamics/UltimateLaptop.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c54142b9b090c0701f4809abb2472e1af4923b36be6ccee80f4c493ae432d336",
+        "lines_or_sections": "215–270",
+        "supports": "One-kilogram one-liter model, stipulated ceilings and numerical constants."
+      },
+      {
+        "path_or_url": "https://arxiv.org/abs/quant-ph/9908043",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Abstract",
+        "supports": "Ideal physical limits of computation for specified mass and volume."
+      }
+    ],
+    "findings": [
+      "Retained physical-model ceiling versus engineering specification distinction. Local constants are model inputs, not experimentally achieved performance."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

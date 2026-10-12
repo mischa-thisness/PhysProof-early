@@ -1,0 +1,56 @@
+{
+  "id": "shaped-vs-proven",
+  "entry": {
+    "id": "shaped-vs-proven",
+    "title": "SHAPED vs PROVEN",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><path d=\"M10 62 L30 30 L42 46 L54 22 L70 62 Z\" stroke=\"var(--fg-dim)\"></path><path d=\"M54 22 L60 28 L48 32 Z\" fill=\"var(--ok)\" stroke=\"none\"></path><path d=\"M12 60 C24 50 30 56 40 50 C50 44 58 54 68 48\" stroke=\"var(--accent2)\" stroke-dasharray=\"4 3\" stroke-width=\"1.6\"></path><circle cx=\"54\" cy=\"22\" fill=\"var(--ok)\" r=\"3\" stroke=\"none\"></circle><circle cx=\"40\" cy=\"50\" fill=\"var(--warn)\" r=\"2.4\" stroke=\"none\"></circle></svg>\n<p class=\"entry-definition\">SHAPED is the release audit’s verdict when a pillar has no blockers under the configured criteria and available project records. BLOCKED means at least one configured blocker remains.</p>\n<p>This planning verdict permits specified named gaps and assumptions. It is not a claim that the pillar is proved, sorry-free, or semantically complete. The progress percentage compares current blockers with the maximum previously observed by that report.</p>\n<p>A mapped route is different from reaching the summit, and a map can itself need revision.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/release-audit.py",
+      "sources": [
+        "scripts/release-audit.py",
+        "scripts/pillar-progress.py"
+      ],
+      "scope": "Removed a universal accounting guarantee stronger than the checker."
+    },
+    "match_terms": [
+      "SHAPED vs PROVEN",
+      "shaped-not-proven"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Removed a universal accounting guarantee stronger than the checker."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/release-audit.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "615f2e8a41d6eb1b856f900c9713915493b8f2a67c58ea4292ecc6803f1baea2",
+        "lines_or_sections": "_eval_theorem_blocker, _eval_pillar; lines 152–169,229–390",
+        "supports": "SHAPED means no blockers under configured criteria, not universal completion."
+      },
+      {
+        "path_or_url": "scripts/pillar-progress.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "adb8632c738020327a3f0b99d34b8947e1bd477293add1250e42d326c16dd524",
+        "lines_or_sections": "compute; lines 99–136",
+        "supports": "Uses a retained maximum blocker count and current audit verdict."
+      }
+    ],
+    "findings": [
+      "The checker consults configured scopes and may treat an untracked theorem as assumed proved; no blanket all-gaps guarantee is justified."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Removed a universal accounting guarantee stronger than the checker.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

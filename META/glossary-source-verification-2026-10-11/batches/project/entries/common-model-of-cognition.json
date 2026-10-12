@@ -1,0 +1,57 @@
+{
+  "id": "common-model-of-cognition",
+  "entry": {
+    "id": "common-model-of-cognition",
+    "title": "Common Model of Cognition",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Common Model of Cognition proposes shared architectural features across several cognitive architectures, such as working memory, declarative memory and procedural control.</p>\n<p class=\"entry-scope\">It is a research proposal, not proof that the field agrees on one mind architecture. A formal connectivity or hub theorem about a model does not establish the empirical organization or control of a brain.</p>\n\n<p>Source: <code>PhysProof/Foundations/Cognition/CommonModel.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/2744/0",
+      "sources": [
+        "https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/2744/0",
+        "PhysProof/Foundations/Cognition/CommonModel.lean"
+      ],
+      "scope": "Confirmed the research-proposal definition against the original authors and the finite architecture encoding; hub proofs are not empirical brain validation."
+    },
+    "match_terms": [
+      "Common Model of Cognition"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/Cognition/CommonModel.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Confirmed the research-proposal definition against the original authors and the finite architecture encoding; hub proofs are not empirical brain validation."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/2744/0",
+        "revision_or_access_date": "2026-10-11",
+        "lines_or_sections": "Abstract",
+        "supports": "The proposal begins a shared human-like cognitive architecture research program, not an established universal architecture."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Cognition/CommonModel.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "1fa266064fcc9520be1312e2f9017404b7017cda5264ae17243a667a0a3d4c4d",
+        "lines_or_sections": "212–322; mixedCMC_hub_unique",
+        "supports": "Five module constructors and finite link/modulation models distinguish hub communication from procedural control."
+      }
+    ],
+    "findings": [
+      "Confirmed: Confirmed the research-proposal definition against the original authors and the finite architecture encoding; hub proofs are not empirical brain validation."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Confirmed the research-proposal definition against the original authors and the finite architecture encoding; hub proofs are not empirical brain validation.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

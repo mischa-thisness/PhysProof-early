@@ -1,0 +1,64 @@
+{
+  "id": "killing-form",
+  "entry": {
+    "id": "killing-form",
+    "title": "Killing form",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The <strong>Killing form</strong> of a finite-dimensional Lie algebra is $K(X,Y)=\\operatorname{tr}(\\operatorname{ad}_X\\circ\\operatorname{ad}_Y)$. Over characteristic zero it is nondegenerate exactly for semisimple Lie algebras. For a compact semisimple real Lie algebra it is negative definite.</p>\n<p class=\"entry-scope\">Compactness without semisimplicity gives a negative semidefinite form whose kernel is the Lie-algebra center. Coordinate values depend on the basis and normalization: PhysProof’s inspected Gell-Mann basis gives different diagonal values for its two displayed Cartan directions.</p>\n<!--P:killing-form--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The form measures how two infinitesimal symmetries act through commutators on the whole algebra. Central directions act trivially in this representation and are therefore invisible to it.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Lie/TraceForm.lean\" target=\"_blank\" rel=\"noopener\">TraceForm.lean</a>, <a href=\"https://jde27.uk/lgla/45_killing_2.html\" target=\"_blank\" rel=\"noopener\">45_killing_2.html</a>, <code>PhysProof/Geometry/FiberBundle/KillingForm.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Lie/TraceForm.lean",
+      "sources": [
+        "https://jde27.uk/lgla/45_killing_2.html",
+        "PhysProof/Geometry/FiberBundle/KillingForm.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Killing form"
+    ],
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Lie/TraceForm.lean",
+      "https://jde27.uk/lgla/45_killing_2.html",
+      "PhysProof/Geometry/FiberBundle/KillingForm.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Lie/TraceForm.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "d491d3d7121c7691653ec1750c8bd97fa6dc2e00c4e70ba8e37c121cd48bffb0",
+        "lines_or_sections": "339–349",
+        "supports": "Killing form as the trace form of the adjoint representation."
+      },
+      {
+        "path_or_url": "https://jde27.uk/lgla/45_killing_2.html",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Killing form and Compact groups, timestamps 0:00–6:00",
+        "supports": "Author’s lecture notes: compact-group Killing form is negative semidefinite, kernel is the center, and semisimple case is definite."
+      },
+      {
+        "path_or_url": "PhysProof/Geometry/FiberBundle/KillingForm.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "171533f205dd35dd6782267473934e6c568d5f5467429d93a7dbce64f693acca",
+        "lines_or_sections": "121–157",
+        "supports": "Concrete trace-by-basis definition and differently normalized Cartan diagonal values."
+      }
+    ],
+    "findings": [
+      "Added finite-dimensionality and characteristic-zero assumptions; tied concrete numbers to their actual basis rather than a universal normalization."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "cross-entropy-kl",
+  "entry": {
+    "id": "cross-entropy-kl",
+    "title": "cross-entropy / KL divergence",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect height=\"30\" rx=\"3\" stroke=\"var(--fg-dim)\" width=\"52\" x=\"14\" y=\"40\"></rect><path d=\"M14 48 H66\" stroke=\"var(--rule)\" stroke-width=\"1.4\"></path><path d=\"M40 40 V32 a10 10 0 0 1 20 0\" stroke=\"currentColor\"></path><circle cx=\"50\" cy=\"22\" fill=\"var(--warn)\" r=\"4\" stroke=\"none\"></circle><path d=\"M22 70 V40\" stroke=\"var(--bad)\" stroke-width=\"2.4\"></path><path d=\"M18 56 l4 -4 l4 4\" stroke=\"var(--bad)\"></path></svg>\n<p class=\"entry-definition\">For probability distributions p and q on a finite alphabet, cross-entropy is <code>−∑ pᵢ log qᵢ</code> and KL divergence is <code>∑ pᵢ log(pᵢ/qᵢ)</code>. With suitable support conditions, cross-entropy equals entropy plus KL divergence.</p>\n<p>The project’s finite real-valued implementation proves nonnegativity and zero divergence iff p = q under <code>∀ i, 0 &lt; q.prob i</code>. This hypothesis matters: totalized real logarithms are not the extended-infinite convention for assigning zero model probability to a possible event.</p>\n<p>Intuition: using a mismatched probabilistic model can add an expected coding cost under the stated coding assumptions. Reducing training loss on a sample does not by itself prove convergence to the true distribution.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "sources": [
+        "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean"
+      ],
+      "scope": "Restored positivity assumptions needed because Real.log is totalized; removed blanket source-token verification and training-convergence claims."
+    },
+    "match_terms": [
+      "cross-entropy and KL divergence"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Restored positivity assumptions needed because Real.log is totalized; removed blanket source-token verification and training-convergence claims."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "b952316f1928405b40916c664c1ac6a4642766cbd0c5044b54b0e3628e5fec0d",
+        "lines_or_sections": "120–126, 174–208, 258–289",
+        "supports": "Finite distribution definitions; Gibbs/decomposition/zero iff require full support for q."
+      }
+    ],
+    "findings": [
+      "Added full-support hypothesis found in actual theorem signatures and removed unverified global training interpretation."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Restored positivity assumptions needed because Real.log is totalized; removed blanket source-token verification and training-convergence claims.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "journal",
+  "entry": {
+    "id": "journal",
+    "title": "Session journal",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A session journal is the authored technical record of a work period: its outcome, substantive changes, supporting checks, remaining uncertainty and next decision.</p>\n<p class=\"entry-scope\">PhysProof journals lead with the consequence and link detailed evidence. Historical text remains unchanged; corrections are attributed followups. A journal reports what was checked and does not itself establish a fresh build, kernel replay or verified publication.</p>\n<!--P:journal--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"10\" y=\"18\" width=\"22\" height=\"44\" rx=\"3\"/><path d=\"M16 28H26M16 36H26M16 44H26M34 40H48M42 34L48 40L42 46\"/><circle cx=\"60\" cy=\"40\" r=\"11\"/></svg></div><p class=\"plain-text\">A laboratory notebook connects an observation to the experiment and its limitations. The analogy concerns accountable records, not a claim that writing an observation proves it.</p></div></details><!--/P-->\n<p>Source: <code>docs/SESSION-CONTINUITY.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+      "source": "docs/SESSION-CONTINUITY.md",
+      "sources": [],
+      "scope": "Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication."
+    },
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy written and checked together against the cited workflow manuals."
+    },
+    "match_terms": [
+      "session journal",
+      "session journals",
+      "technical journal",
+      "journal record",
+      "JOURNAL"
+    ],
+    "source_references": [
+      "docs/SESSION-CONTINUITY.md"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/SESSION-CONTINUITY.md",
+        "revision_or_access_date": "Git revision 6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+        "lines_or_sections": "Three purposes; Identity and immutability; Verification and lifecycle",
+        "supports": "Authored record and evidence links do not themselves certify a build or publication; corrections remain append-only.",
+        "sha256_if_local": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e"
+      }
+    ],
+    "findings": "Authored record and evidence links do not themselves certify a build or publication; corrections remain append-only.",
+    "disposition": "source-reviewed"
+  }
+}

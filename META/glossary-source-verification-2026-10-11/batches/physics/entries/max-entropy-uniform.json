@@ -1,0 +1,53 @@
+{
+  "id": "max-entropy-uniform",
+  "entry": {
+    "id": "max-entropy-uniform",
+    "title": "Maximum-entropy principle (uniform maximizes)",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Among distributions on a fixed nonempty alphabet of n symbols, H(p)≤log n, and the uniform distribution attains log n. Equality holds only for the uniform distribution. PhysProof’s named maximization theorem proves the bound and attainment; uniqueness requires the corresponding strictness argument. Additional constraints, such as a prescribed mean energy, generally change which distribution maximizes entropy.</p>\n<details><summary>Intuition and limits</summary><p class=\"plain-text\">A fair die has maximal entropy among distributions on those six faces. This statement is about a fixed set of alternatives without extra constraints.</p></details>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/InformationTheory/ShannonEntropy.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/InformationTheory/ShannonEntropy.lean</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean"
+    },
+    "match_terms": [
+      "maximum-entropy principle",
+      "maximum entropy principle"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "1d6d015a44fef440d8aeb081060506bc1d64e7da0569d48a7750c8f688e9db29",
+        "lines_or_sections": "184–231",
+        "supports": "Uniform entropy, upper bound and maximization theorem."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "b952316f1928405b40916c664c1ac6a4642766cbd0c5044b54b0e3628e5fec0d",
+        "lines_or_sections": "258–287",
+        "supports": "Strict zero-divergence characterization."
+      }
+    ],
+    "findings": [
+      "Removed claim cited maximization theorem itself proves equality iff; that needs separate strictness argument. Removed claim unconstrained uniform rule covers all physical maximum-entropy constraints."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

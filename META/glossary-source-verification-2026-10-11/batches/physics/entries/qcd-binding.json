@@ -1,0 +1,46 @@
+{
+  "id": "qcd-binding",
+  "entry": {
+    "id": "qcd-binding",
+    "title": "QCD / strong-force binding (proton mass)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">QCD describes the strong interaction. Most of a nucleon’s mass comes from strong-interaction dynamics rather than simply adding current-quark masses.</p>\n<p class=\"entry-scope\">A detailed mass decomposition depends on scheme, scale and definitions. Pure Yang–Mills mass-gap results, confinement, quark dynamics and residual nuclear forces are related but distinct; no fixed percentage or full hadron-mass derivation is asserted here.</p>\n\n<p>Source: <code>docs/YANG-MILLS-CONSTRUCTION.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://arxiv.org/abs/1808.08677v2"
+    },
+    "match_terms": [
+      "QCD",
+      "quantum chromodynamics",
+      "strong-force binding"
+    ],
+    "source_references": [
+      "https://arxiv.org/abs/1808.08677v2"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://arxiv.org/abs/1808.08677v2",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Abstract, stated MS-bar scale2GeV and mass decomposition",
+        "supports": "Lattice mass contributions and scale-dependent decomposition."
+      }
+    ],
+    "findings": [
+      "Replaced project-charter citation with relevant numerical QCD research. Retained no universal percentage and no pure-YM/full-QCD identification."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

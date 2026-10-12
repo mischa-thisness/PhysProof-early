@@ -1,0 +1,46 @@
+{
+  "id": "linear-operator",
+  "entry": {
+    "id": "linear-operator",
+    "title": "linear operator",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A linear operator preserves addition and scalar multiplication: $T(ax+by)=aT(x)+bT(y)$. For an unbounded operator, this identity is required on its specified linear domain.</p>\n<p class=\"entry-scope\">An ordinary LinearMap is algebraic data; continuity and a uniform norm bound are additional conditions. An unbounded-operator declaration includes domain information, which is essential to adjoints and self-adjointness. Source inspection for this entry does not certify the axiom closure of any PhysProof module.</p>\n<!--P:linear-operator--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">In finite coordinates a linear operator is determined by the images of basis vectors. It preserves linear combinations, but it can collapse directions; it need not be an invertible deformation of a sheet.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Module/LinearMap/Defs.lean\" target=\"_blank\" rel=\"noopener\">Defs.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Module/LinearMap/Defs.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "linear operator",
+      "linear operators"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Module/LinearMap/Defs.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Module/LinearMap/Defs.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "8050eea9ff9cdf23a61364f1c88760c51b1b7f952c91d33192ad93e28d72b476",
+        "lines_or_sections": "72–100",
+        "supports": "Addition and scalar preservation, bundled LinearMap and semilinear generality."
+      }
+    ],
+    "findings": [
+      "Removed a sorry/axiom-free assertion based on text search of Adjoint.lean. Corrected the geometric analogy to permit noninvertible maps and distinguish algebraic linearity from analytic boundedness."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

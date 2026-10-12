@@ -1,0 +1,58 @@
+{
+  "id": "tactic-omega",
+  "entry": {
+    "id": "tactic-omega",
+    "title": "omega",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>omega</code> handles many Presburger-arithmetic goals over natural numbers and integers, involving addition, order and supported discrete operations.</p>\n<p class=\"entry-scope\">Failure means the tactic did not close the goal. It is not a certified refutation, and general nonlinear arithmetic lies beyond its decision fragment.</p>\n\n<p>Source: <code>AGENTS.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/Omega.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/Omega.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/Omega/Frontend.lean"
+      ],
+      "scope": "The bounded many-goals description avoids asserting complete Presburger decision coverage for this implementation."
+    },
+    "match_terms": [
+      "omega tactic"
+    ],
+    "source_references": [
+      "AGENTS.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The bounded many-goals description avoids asserting complete Presburger decision coverage for this implementation."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/Omega.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "7a81cef2ff724f9f690993d01aef906b200ca11c36f72fb57f9e6e5eaf4ec45e",
+        "lines_or_sections": "11–81",
+        "supports": "Integer linear constraints and supported preprocessing; missing dark/grey shadows explicitly documented."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/Omega/Frontend.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "c21ffea2f0a3da0bd9bc0225101133121b9b672b61d695be2d32bab8679260c1",
+        "lines_or_sections": "43–58",
+        "supports": "Proof-carrying facts and extracted constraints."
+      }
+    ],
+    "findings": [
+      "Confirmed: The bounded many-goals description avoids asserting complete Presburger decision coverage for this implementation."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The bounded many-goals description avoids asserting complete Presburger decision coverage for this implementation.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

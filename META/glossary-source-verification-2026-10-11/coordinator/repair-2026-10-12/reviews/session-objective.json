@@ -1,0 +1,64 @@
+{
+  "id": "session-objective",
+  "author": "Codex (GPT-6), glossary source reviewer and coordinating repair agent",
+  "recorded_at": "2026-10-12T00:23:51.473513+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/session-objective.json",
+    "sha256": "31aced1ae93647e4a5290f390ed7c322a44e1cd5920e18062197906a82fdb346"
+  },
+  "entry": {
+    "id": "session-objective",
+    "title": "session objective",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><path d=\"M14 64 L34 26 L44 44 L52 32 L66 64 Z\" stroke=\"currentColor\"></path><line stroke=\"var(--heading)\" x1=\"34\" x2=\"34\" y1=\"26\" y2=\"12\"></line><path d=\"M34 12 L48 16 L34 20 Z\" fill=\"var(--ok)\" stroke=\"none\"></path><circle cx=\"34\" cy=\"26\" fill=\"var(--accent2)\" r=\"2.5\" stroke=\"none\"></circle><path d=\"M14 64 L66 64\" stroke=\"var(--rule)\"></path><path d=\"M52 32 L57 38\" stroke=\"var(--fg-dim)\" stroke-dasharray=\"2 3\"></path></svg>\n<p class=\"entry-definition\">A session objective states the work the session intends to accomplish and what outcome would count as progress. The briefing derives candidates and fallbacks from current priority, regime and blocker records.</p>\n<p>It is a plan to be revised as evidence changes, not proof that a selected statement is true or a license to reserve a session independently of the integrator.</p>\n<p>Like naming a destination before setting out, it helps explain a change of route without treating the original route as guaranteed.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "72557a81c9577cd3c3826f29395f25cd3c78f63f",
+      "source": "scripts/compose-briefing.py",
+      "sources": [
+        "docs/COORDINATION.md"
+      ],
+      "scope": "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits."
+    },
+    "match_terms": [
+      "session objective"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Removed a historical quota anecdote and stated the current planning role."
+    },
+    "source_references": [
+      "scripts/compose-briefing.py",
+      "docs/COORDINATION.md"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/compose-briefing.py",
+        "lines_or_sections": "757-767, 851-861",
+        "supports": "Primary objective and fallback selection from priorities, regime and blockers.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "e35933ca021c1499a3cc53cbc1c39a8c0f4de7fb8b087e91aca29e28ecdcd5b2"
+      },
+      {
+        "path_or_url": "docs/COORDINATION.md",
+        "lines_or_sections": "Roles and scope",
+        "supports": "A planning objective does not reserve a session. C2/C2b leave explicit integrator assignment intact.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "3f39c9651d9cceeb0d4a8d9e0159c39faa24a47520f64bac3afcc0dc3a181676"
+      }
+    ],
+    "findings": [
+      "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.",
+      "Primary objective and fallback selection from priorities, regime and blockers.",
+      "A planning objective does not reserve a session. C2/C2b leave explicit integrator assignment intact."
+    ],
+    "disposition": "source-reviewed",
+    "limits": "Source comparison only. No new Lean proof, kernel replay, physical validation or publication is claimed."
+  }
+}

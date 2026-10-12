@@ -1,0 +1,61 @@
+{
+  "id": "verified-handoff",
+  "entry": {
+    "id": "verified-handoff",
+    "title": "Verified worktree handoff",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [
+      "handoff",
+      "ownership transfer"
+    ],
+    "match_terms": [
+      "worktree handoff",
+      "verified handoff"
+    ],
+    "html": "<p class=\"entry-definition\">A verified worktree handoff transfers an owned task to another prepared worktree at the exact committed source tip, with the remaining work and evidence recorded. The project requires that source tip to be reachable on the origin remote before transfer.</p>\n<p class=\"entry-scope\">The registry checks local remote-tracking references, clean owned scopes and matching source/destination commits, then rotates the owner token. A fresh remote check is separate. This transfers ownership; it does not establish recipient acknowledgement, mathematical correctness, a main-branch merge or deployment.</p>\n<!--P:verified-handoff--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Passing a labeled laboratory notebook preserves which experiment and unfinished step the next researcher receives. The transfer itself neither repeats the experiment nor confirms the result.</p></div></details><!--/P-->\n<p>Sources: <code>docs/COORDINATION.md</code> and <code>scripts/coordination.py</code>.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "88f15150308a4cf8726525412afe0b5ab51e422a",
+      "source": "docs/COORDINATION.md",
+      "sources": [
+        "scripts/coordination.py"
+      ],
+      "scope": "Direct manual and implementation comparison; this does not certify every running harness or remote host."
+    },
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Definition, operational limits, example fidelity and precise matching forms."
+    },
+    "source_references": [
+      "docs/COORDINATION.md",
+      "scripts/coordination.py"
+    ]
+  },
+  "evidence": {
+    "disposition": "source-review-renewed-after-policy-delta",
+    "findings": "Compared docs/COORDINATION.md before and after main commit 1b243a507. The added Roles and scope paragraph assigns the integrator role to the active loop, or while stopped to one explicitly assigned Claude project thread; restart returns it to the loop. It does not change worker scope, session assignment, registry fencing or handoff guarantees. Re-read the surrounding Roles and scope and Shared registry sections. All other cited source bytes match the previously authored receipt. The project-integrator entry now states the dated seat policy; the other four definitions remain supported.",
+    "sources": [
+      {
+        "path_or_url": "docs/COORDINATION.md",
+        "sha256_if_local": "dd2d08a75e610d75e21bc0e86b346ab05ce05f94ea9e6cfe111b972fb8b7f04a",
+        "revision_or_access_date": "Git revision 88f15150308a4cf8726525412afe0b5ab51e422a",
+        "lines_or_sections": "Roles and scope, lines 18–54; Shared registry and handoff, lines 83–144",
+        "supports": "Compared docs/COORDINATION.md before and after main commit 1b243a507. The added Roles and scope paragraph assigns the integrator role to the active loop, or while stopped to one explicitly assigned Claude project thread; restart returns it to the loop. It does not change worker scope, session assignment, registry fencing or handoff guarantees. Re-read the surrounding Roles and scope and Shared registry sections. All other cited source bytes match the previously authored receipt. The project-integrator entry now states the dated seat policy; the other four definitions remain supported."
+      },
+      {
+        "path_or_url": "scripts/coordination.py",
+        "sha256_if_local": "dc88332ebd9088a1dc260754222fa3a0fa87cf01ee7617b4307f5aa7936a5beb",
+        "revision_or_access_date": "Git revision 88f15150308a4cf8726525412afe0b5ab51e422a",
+        "lines_or_sections": "Owner handoff procedure; operation handoff branch",
+        "supports": "The implementation checks exact committed tips and local origin reachability, and requires a named handoff branch; documentation explicitly distinguishes remote freshness and recipient acceptance."
+      }
+    ],
+    "previous_receipt": {
+      "path": "META/glossary-source-verification-2026-10-11/coordinator/entries/verified-handoff.json",
+      "sha256": "93e2eb0c652d5a6a406be5c186c14a48e0bc8c7b1b8858e76edcc8eef97a332a"
+    }
+  }
+}

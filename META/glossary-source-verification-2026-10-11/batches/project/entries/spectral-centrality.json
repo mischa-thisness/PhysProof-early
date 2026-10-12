@@ -1,0 +1,47 @@
+{
+  "id": "spectral-centrality",
+  "entry": {
+    "id": "spectral-centrality",
+    "title": "spectral centrality (ε) — node metric",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><line stroke=\"var(--fg-dim)\" x1=\"40\" x2=\"14\" y1=\"40\" y2=\"20\"></line><line stroke=\"var(--fg-dim)\" x1=\"40\" x2=\"66\" y1=\"40\" y2=\"18\"></line><line stroke=\"var(--fg-dim)\" x1=\"40\" x2=\"16\" y1=\"40\" y2=\"54\"></line><line stroke=\"var(--fg-dim)\" x1=\"40\" x2=\"40\" y1=\"40\" y2=\"14\"></line><line stroke=\"var(--fg-dim)\" x1=\"40\" x2=\"64\" y1=\"40\" y2=\"58\"></line><line stroke=\"var(--fg-dim)\" x1=\"40\" x2=\"30\" y1=\"40\" y2=\"68\"></line><circle cx=\"14\" cy=\"20\" fill=\"currentColor\" r=\"3.5\" stroke=\"none\"></circle><circle cx=\"66\" cy=\"18\" fill=\"currentColor\" r=\"3.5\" stroke=\"none\"></circle><circle cx=\"16\" cy=\"54\" fill=\"currentColor\" r=\"3.5\" stroke=\"none\"></circle><circle cx=\"40\" cy=\"14\" fill=\"currentColor\" r=\"3.5\" stroke=\"none\"></circle><circle cx=\"64\" cy=\"58\" fill=\"currentColor\" r=\"3.5\" stroke=\"none\"></circle><circle cx=\"30\" cy=\"68\" fill=\"currentColor\" r=\"3.5\" stroke=\"none\"></circle><circle cx=\"40\" cy=\"40\" fill=\"var(--heading)\" r=\"7\" stroke=\"var(--heading)\"></circle></svg>\n<p class=\"entry-definition\">The dashboard’s historical “spectral centrality” value is a degree proxy: a node’s degree divided by the graph’s mean degree. A value of two means twice the average number of recorded undirected connections.</p>\n<p>It is not eigenvector, Katz or Fiedler-vector centrality. High degree identifies a hub by this measure, but does not establish that removing it disconnects the graph; articulation points are tested separately.</p>\n<p>Intuition: an airport with many routes is busy on the map. Whether it is the only bridge between regions is a different question.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/compute-universe-metrics.py",
+      "sources": [
+        "scripts/compute-universe-metrics.py"
+      ],
+      "scope": "Removed the unsupported inference that a high-degree node is probably a cut vertex."
+    },
+    "match_terms": [
+      "spectral centrality"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Removed the unsupported inference that a high-degree node is probably a cut vertex."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/compute-universe-metrics.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "f744ff2e58b845920771c0180f8afa4ca357e5cc39ea2bc22f3cbd735772861a",
+        "lines_or_sections": "620–645",
+        "supports": "Metric equals degree divided by mean degree; articulation tested separately."
+      }
+    ],
+    "findings": [
+      "Removed hub-to-articulation inference from definition and analogy."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Removed the unsupported inference that a high-degree node is probably a cut vertex.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

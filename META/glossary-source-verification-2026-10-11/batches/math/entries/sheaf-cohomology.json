@@ -1,0 +1,66 @@
+{
+  "id": "sheaf-cohomology",
+  "entry": {
+    "id": "sheaf-cohomology",
+    "title": "Sheaf / cohomology",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>sheaf</strong> assigns local data and restriction maps with unique gluing for compatible sections on an open cover. For a sheaf $\\mathcal F$ of abelian groups, <strong>sheaf cohomology</strong> $H^i(X,\\mathcal F)$ is the right-derived functor of global sections; $H^0$ is the global-section group.</p>\n<p class=\"entry-scope\">Higher cohomology records obstructions associated with the global-section functor. It does not mean pairwise-compatible sections of a sheaf can fail to glue. PhysProof’s set-valued Čech construction and proof-bucket correspondences need their own coefficient and scope qualifications.</p>\n<!--P:sheaf-cohomology--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Local choices can fail to be adjustable into a globally consistent choice; cohomology can record that obstruction. Once sections themselves already agree on all overlaps, the sheaf rule guarantees their gluing.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Sheaves/Sheaf.lean\" target=\"_blank\" rel=\"noopener\">Sheaf.lean</a>, <a href=\"https://stacks.math.columbia.edu/tag/01FT\" target=\"_blank\" rel=\"noopener\">01FT</a>, <code>PhysProof/Foundations/Metatheory/SheafOfSorries.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Sheaves/Sheaf.lean",
+      "sources": [
+        "https://stacks.math.columbia.edu/tag/01FT",
+        "PhysProof/Foundations/Metatheory/SheafOfSorries.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "sheaf",
+      "sheaves",
+      "sheaf cohomology"
+    ],
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Sheaves/Sheaf.lean",
+      "https://stacks.math.columbia.edu/tag/01FT",
+      "PhysProof/Foundations/Metatheory/SheafOfSorries.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Sheaves/Sheaf.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "06fdd0dda03ebb674c22a81e0a9916b991062ce7ebc2d35079318d1f106d6d39",
+        "lines_or_sections": "46–86",
+        "supports": "Sheaf unique-gluing property."
+      },
+      {
+        "path_or_url": "https://stacks.math.columbia.edu/tag/01FT",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§21.2, equations21.2.0.1–21.2.0.3",
+        "supports": "Abelian sheaf cohomology via derived global sections."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "d0f1631c8592ed5839e6a8bfdc165e1a1e232e3b1a192587fa305501ce968e6d",
+        "lines_or_sections": "195–256",
+        "supports": "Separate set-cohomology coefficient and proof-kind correspondence definitions."
+      }
+    ],
+    "findings": [
+      "Made abelian-coefficient convention explicit and retained the sheaf gluing axiom instead of an impossible nongluing analogy."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

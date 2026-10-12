@@ -1,0 +1,59 @@
+{
+  "id": "probability-coupling",
+  "entry": {
+    "id": "probability-coupling",
+    "title": "Coupling of probability distributions",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [
+      "probability coupling",
+      "coupling of probability distributions",
+      "coupling argument",
+      "maximal coupling"
+    ],
+    "match_terms": [
+      "probability coupling",
+      "coupling of probability distributions",
+      "coupling argument",
+      "maximal coupling"
+    ],
+    "html": "<p class=\"entry-definition\">A coupling is a joint probability distribution whose marginals are the two laws being compared. For finite laws on the same space, a maximal coupling can make the probability of unequal outcomes equal their total variation distance.</p>\n<p class=\"entry-scope\">The paper constructs couplings to compare complete finite trajectories under explicit conditional error bounds. Choosing a joint mathematical comparison does not assert that two physical systems share a causal connection or an independent error mechanism.</p>\n<!--P:probability-coupling--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M14 24H66M14 40H66M14 56H66\"/><circle cx=\"26\" cy=\"24\" r=\"5\"/><circle cx=\"52\" cy=\"40\" r=\"5\"/><circle cx=\"36\" cy=\"56\" r=\"5\"/></svg></div><p class=\"plain-text\">Two forecast simulations can share random choices so they agree as often as their individual probabilities allow. This is a comparison device; it does not physically connect the weather systems.</p></div></details><!--/P-->\n<p>Source: <a href=\"/compassionate-intelligence\">Compassionate Intelligence</a>.</p>",
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy reviewed against the current paper and distinct meanings."
+    },
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "f5b95398485233e86541076072307321640bcf67",
+      "source": "Papers/compassionate-intelligence/paper.md",
+      "sources": [
+        "Papers/compassionate-intelligence/paper.md"
+      ],
+      "scope": "Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "Papers/compassionate-intelligence/paper.md",
+        "sha256_if_local": "673668d4a88d8343df2bf259eeb1f31950e0885d99b73d1a77854df9d5d38c38",
+        "revision_or_access_date": "Git revision f5b95398485233e86541076072307321640bcf67",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-10",
+      "source_revision": "f5b95398485233e86541076072307321640bcf67",
+      "source": "Papers/compassionate-intelligence/paper.md",
+      "sources": [
+        "Papers/compassionate-intelligence/paper.md"
+      ],
+      "scope": "Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted."
+    }
+  }
+}

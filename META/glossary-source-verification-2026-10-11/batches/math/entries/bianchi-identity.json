@@ -1,0 +1,56 @@
+{
+  "id": "bianchi-identity",
+  "entry": {
+    "id": "bianchi-identity",
+    "title": "Bianchi identity",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The <strong>Bianchi identity</strong> for a connection’s curvature is $d_A F=0$. It is a differential identity following from the curvature construction, distinct from the Yang–Mills field equation $d_A{*F}=0$.</p>\n<p class=\"entry-scope\">PhysProof’s coordinate theorem assumes a smooth gauge field and a bracket with skewness, Jacobi and continuous bilinear realization. Its older bundle covariantExteriorDerivative is instead defined as zero, so the bundle Bianchi proof there is a placeholder identity, not that general differential calculation.</p>\n<!--P:bianchi-identity--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The curvature components cannot vary independently because they arise from one connection. The identity expresses that compatibility, while the field equation imposes additional dynamics.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/Classical/YangMillsClassical.lean</code>, <code>PhysProof/Geometry/FiberBundle/Curvature.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+      "sources": [
+        "PhysProof/Geometry/FiberBundle/Curvature.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Bianchi identity",
+      "Bianchi identities"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Classical/YangMillsClassical.lean",
+      "PhysProof/Geometry/FiberBundle/Curvature.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "14fad2cc4f24ebffe3a4eb3709769c15aa5f9695dafa066bd8a221561c0b6e80",
+        "lines_or_sections": "700–736",
+        "supports": "Genuine coordinate identity and bracket/regularity hypotheses."
+      },
+      {
+        "path_or_url": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "c4e157257a4fa1e0108621a7bded4ffeaa7ab5cc5b4ef89e8bc0bad3db203400",
+        "lines_or_sections": "553–579, 603–615",
+        "supports": "Separate zero-valued placeholder covariant derivative and rfl proof."
+      }
+    ],
+    "findings": [
+      "Distinguished actual coordinate differential theorem from the bundle placeholder and from the dynamical equation."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

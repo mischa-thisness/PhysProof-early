@@ -1,0 +1,47 @@
+{
+  "id": "priority-ranking",
+  "entry": {
+    "id": "priority-ranking",
+    "title": "priority ranking",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><line x1=\"14\" x2=\"58\" y1=\"22\" y2=\"22\"></line><line x1=\"14\" x2=\"50\" y1=\"40\" y2=\"40\"></line><line x1=\"14\" x2=\"42\" y1=\"58\" y2=\"58\"></line><circle cx=\"66\" cy=\"22\" fill=\"currentColor\" r=\"4\" stroke=\"none\"></circle><circle cx=\"66\" cy=\"40\" fill=\"var(--fg-dim)\" r=\"3\" stroke=\"none\"></circle><circle cx=\"66\" cy=\"58\" fill=\"var(--fg-dim)\" r=\"2\" stroke=\"none\"></circle><path d=\"M70 14 L70 66\" stroke=\"var(--accent2)\" stroke-width=\"2.4\"></path><path d=\"M66 18 L70 14 L74 18\" stroke=\"var(--accent2)\"></path></svg>\n<p class=\"entry-definition\">Priority ranking is a heuristic ordering of proof targets. The current scorer combines a persistence-based score with contagion, sketch-progress, statement-triage and estimated unblocking effects.</p>\n<p>The numbers are planning weights, not probabilities of success or theorem truth. A high-ranked target still needs statement verification and a concrete proof plan.</p>\n<p>A work queue can prioritize repairing a foundation used by many other tasks, while remaining uncertain how hard the repair will be.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/contagion-priority.py",
+      "sources": [
+        "scripts/contagion-priority.py"
+      ],
+      "scope": "Removed certainty that ranking selects mathematically ready targets."
+    },
+    "match_terms": [
+      "priority ranking"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Removed certainty that ranking selects mathematically ready targets."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/contagion-priority.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "bb9f754de9729da4d0e9200a527458d03b59d9096996bf9ded1a333a3f487a62",
+        "lines_or_sections": "score_target; lines 101–192",
+        "supports": "Adds persistence base, contagion, sketch, triage and estimated cascade components."
+      }
+    ],
+    "findings": [
+      "Actual base score delegates to persistence_base rather than difficulty alone; cascade is an estimate."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Removed certainty that ranking selects mathematically ready targets.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

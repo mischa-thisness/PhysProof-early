@@ -1,0 +1,58 @@
+{
+  "id": "gauge-theory",
+  "entry": {
+    "id": "gauge-theory",
+    "title": "Gauge theory / gauge symmetry",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>gauge theory</strong> describes fields using local choices of internal frame and transformations between those choices. A connection $A$ compares nearby fibers; in a matrix-valued convention its curvature is $F=dA+A\\wedge A$.</p>\n<p class=\"entry-scope\">For the graded Lie bracket of forms the equivalent formula is F=dA+½[A,A]. The local YangMillsClassical field-strength implementation takes an explicit bracket parameter; its algebraic and differential identities require the stated bracket and smoothness hypotheses. Gauge symmetry alone supplies neither a quantum construction nor a mass gap.</p>\n<!--P:gauge-theory--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Changing a local internal frame changes the coordinates used to describe a field. Curvature measures the mismatch in comparisons around a small loop; an action separately determines dynamics.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/Classical/YangMillsClassical.lean</code>, <a href=\"https://math.stanford.edu/~ralph/fiber.pdf\" target=\"_blank\" rel=\"noopener\">fiber.pdf</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+      "sources": [
+        "https://math.stanford.edu/~ralph/fiber.pdf"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "gauge theory",
+      "gauge theories",
+      "gauge symmetry",
+      "gauge symmetries"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Classical/YangMillsClassical.lean",
+      "https://math.stanford.edu/~ralph/fiber.pdf"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "14fad2cc4f24ebffe3a4eb3709769c15aa5f9695dafa066bd8a221561c0b6e80",
+        "lines_or_sections": "250–272, 700–736",
+        "supports": "Smooth gauge field, explicit bracket curvature components, exact Bianchi assumptions."
+      },
+      {
+        "path_or_url": "https://math.stanford.edu/~ralph/fiber.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§2.5, Definitions1.21–1.22, pp.35–37",
+        "supports": "Principal connection and curvature from equivariant horizontal splitting."
+      }
+    ],
+    "findings": [
+      "Separated local frame redundancy, kinematics and dynamics; preserved bracket convention and formal scope."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

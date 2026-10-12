@@ -1,0 +1,66 @@
+{
+  "id": "lean-class",
+  "entry": {
+    "id": "lean-class",
+    "title": "class / instance (typeclasses)",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect height=\"16\" rx=\"3\" stroke=\"var(--heading)\" width=\"24\" x=\"28\" y=\"12\"></rect><line stroke=\"var(--rule)\" x1=\"40\" x2=\"40\" y1=\"28\" y2=\"40\"></line><line stroke=\"var(--rule)\" x1=\"40\" x2=\"20\" y1=\"40\" y2=\"40\"></line><line stroke=\"var(--rule)\" x1=\"40\" x2=\"60\" y1=\"40\" y2=\"40\"></line><line stroke=\"var(--rule)\" x1=\"20\" x2=\"20\" y1=\"40\" y2=\"54\"></line><line stroke=\"var(--rule)\" x1=\"60\" x2=\"60\" y1=\"40\" y2=\"54\"></line><rect height=\"14\" rx=\"2\" stroke=\"var(--ok)\" width=\"16\" x=\"12\" y=\"54\"></rect><rect height=\"14\" rx=\"2\" stroke=\"var(--fg-dim)\" width=\"16\" x=\"52\" y=\"54\"></rect><path d=\"M16 61 L19 64 L24 58\" stroke=\"var(--ok)\"></path></svg>\n<p class=\"entry-definition\">A Lean typeclass is a type registered for automatic instance search. Most class declarations use record fields; class inductive declarations, such as Nonempty, are also supported. An instance supplies a value that search can use.</p>\n<p>Instance-implicit arguments such as [C α] ask the elaborator to find the required value. Competing instances or different inheritance paths can cause trouble, but multiple candidates alone are not the definition of an instance diamond.</p>\n<p>An interface and a catalogue of available implementations are a useful analogy; the selected implementation and its actual assumptions still matter.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Term/TermElabM.lean",
+        "PhysProof/Validation/TestablePrediction.lean"
+      ],
+      "scope": "Corrected class and instance-diamond overgeneralizations."
+    },
+    "match_terms": [
+      "typeclass",
+      "typeclasses",
+      "type class",
+      "type classes"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Corrected class and instance-diamond overgeneralizations."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "8f7cb4fa6dd34299944ad2b083b8a4b205e69c50893df3b199d130a2fbf0280b",
+        "lines_or_sections": "Inhabited and Nonempty; lines 774–792",
+        "supports": "Exhibits record and inductive typeclasses."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Term/TermElabM.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "17c0f8fda7129b17a1dc0665d1da87e03b1ae59b02cae5a7f366cbe88afe1a4a",
+        "lines_or_sections": "synthesizeInstMVarCore; lines 1185–1255",
+        "supports": "Synthesizes instances and checks the resulting type."
+      },
+      {
+        "path_or_url": "PhysProof/Validation/TestablePrediction.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577",
+        "lines_or_sections": "class TestablePrediction; line 132 onward",
+        "supports": "A project typeclass example."
+      }
+    ],
+    "findings": [
+      "Nonempty disproves the old assertion that every class is a structure; clarified competing instances versus inheritance diamonds."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Corrected class and instance-diamond overgeneralizations.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

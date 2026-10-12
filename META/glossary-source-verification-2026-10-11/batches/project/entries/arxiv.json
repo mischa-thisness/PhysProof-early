@@ -1,0 +1,53 @@
+{
+  "id": "arxiv",
+  "entry": {
+    "id": "arxiv",
+    "title": "arXiv",
+    "category": {
+      "id": "sec-data",
+      "title": "Data sources"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect height=\"38\" rx=\"2\" width=\"52\" x=\"14\" y=\"10\"></rect><line stroke=\"var(--rule)\" x1=\"22\" x2=\"58\" y1=\"20\" y2=\"20\"></line><line stroke=\"var(--rule)\" x1=\"22\" x2=\"58\" y1=\"27\" y2=\"27\"></line><line stroke=\"var(--rule)\" x1=\"22\" x2=\"46\" y1=\"34\" y2=\"34\"></line><circle cx=\"40\" cy=\"8\" fill=\"var(--accent2)\" r=\"3\" stroke=\"none\"></circle><path d=\"M40 11 L40 28\" stroke=\"var(--fg-dim)\"></path><path d=\"M30 60 L50 60\" stroke=\"currentColor\"></path><path d=\"M30 60 L24 70 M50 60 L56 70\" stroke=\"currentColor\"></path><circle cx=\"40\" cy=\"60\" fill=\"var(--ok)\" r=\"2.4\" stroke=\"none\"></circle><path d=\"M40 48 L40 60\" stroke=\"var(--fg-dim)\"></path></svg>\n<p class=\"entry-definition\">arXiv is a moderated, openly accessible archive for research articles. An arXiv identifier locates a submission; adding a version suffix identifies a particular revision.</p>\n<p>For example, <code>arXiv:1502.04573v5</code> identifies the full version of Cubitt, Pérez-García and Wolf’s theoretical spectral-gap undecidability paper. It is a theorem paper, not an experimental measurement report. arXiv hosting is not peer-review endorsement.</p>\n<p>Intuition: an identifier is an address label, not a certificate of correctness. A citation gives readers a source to inspect; verifying that it supports a Lean statement is a separate task.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://info.arxiv.org/about/index.html",
+      "sources": [
+        "https://info.arxiv.org/about/index.html",
+        "https://arxiv.org/abs/1502.04573"
+      ],
+      "scope": "Corrected the implication that an arXiv identifier identifies a measurement or guarantees a formal theorem-to-source bridge."
+    },
+    "match_terms": [
+      "arXiv"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Corrected the implication that an arXiv identifier identifies a measurement or guarantees a formal theorem-to-source bridge."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://info.arxiv.org/about/index.html",
+        "revision_or_access_date": "2026-10-11",
+        "lines_or_sections": "About arXiv; submission moderation and no arXiv peer review",
+        "supports": "Research-sharing archive with moderation rather than peer-review endorsement."
+      },
+      {
+        "path_or_url": "https://arxiv.org/abs/1502.04573",
+        "revision_or_access_date": "2026-10-11",
+        "lines_or_sections": "Title, abstract, submission history and versioned citation",
+        "supports": "Correct ID for theoretical spectral-gap undecidability; explicit v5 reference."
+      }
+    ],
+    "findings": [
+      "Removed bulletin-board immediacy guarantee and measurement/bound conflation; made versioning and review limits explicit."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Corrected the implication that an arXiv identifier identifies a measurement or guarantees a formal theorem-to-source bridge.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

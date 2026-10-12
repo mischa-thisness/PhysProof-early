@@ -1,0 +1,63 @@
+{
+  "id": "compression-intelligence",
+  "entry": {
+    "id": "compression-intelligence",
+    "title": "Compression Is Intelligence (compiled)",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect height=\"48\" rx=\"2\" stroke=\"var(--fg-dim)\" width=\"22\" x=\"10\" y=\"16\"></rect><line stroke=\"var(--fg-dim)\" stroke-width=\"1.4\" x1=\"15\" x2=\"27\" y1=\"24\" y2=\"24\"></line><line stroke=\"var(--fg-dim)\" stroke-width=\"1.4\" x1=\"15\" x2=\"27\" y1=\"31\" y2=\"31\"></line><line stroke=\"var(--fg-dim)\" stroke-width=\"1.4\" x1=\"15\" x2=\"27\" y1=\"38\" y2=\"38\"></line><line stroke=\"var(--fg-dim)\" stroke-width=\"1.4\" x1=\"15\" x2=\"27\" y1=\"45\" y2=\"45\"></line><line stroke=\"var(--fg-dim)\" stroke-width=\"1.4\" x1=\"15\" x2=\"27\" y1=\"52\" y2=\"52\"></line><path d=\"M38 40 L50 40 M46 35 L51 40 L46 45\" stroke=\"currentColor\"></path><rect fill=\"none\" height=\"16\" rx=\"2\" stroke=\"var(--heading)\" width=\"14\" x=\"56\" y=\"32\"></rect><line stroke=\"var(--ok)\" stroke-width=\"2.2\" x1=\"60\" x2=\"66\" y1=\"40\" y2=\"40\"></line></svg>\n<p class=\"entry-definition\">“Compression is intelligence” is a modeling slogan examined by the project, not a theorem identifying compression with understanding. The supporting mathematics concerns entropy, code lengths and predictive distributions.</p>\n<p>For a finite source with positive probabilities, the source-coding theorem constructs Kraft-admissible binary lengths with <code>H_bits ≤ L &lt; H_bits + 1</code>; the converse bounds every such admissible assignment below by entropy. Cross-entropy bounds require the displayed probability-support assumptions.</p>\n<p>The companion module distinguishes these results from semantic understanding, the ideal optimal compressor and agency. Its permanent markers disclose weak literal propositions rather than unresolved proofs of those semantic claims. Intuition: finding regularities can shorten a message without giving the compressor knowledge of what the message means.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "sources": [
+        "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+        "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+        "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean"
+      ],
+      "scope": "Removed the analogy claiming successful compression entails understanding; made units, source support and Kraft assumptions explicit."
+    },
+    "match_terms": [
+      "Compression Is Intelligence"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Removed the analogy claiming successful compression entails understanding; made units, source support and Kraft assumptions explicit."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "0084872ec9e1ccd9dd79ad58b5b73c6cff9c342d5eeca4fac5266a2ad69785c0",
+        "lines_or_sections": "145–191, 341–351, 400–512",
+        "supports": "Classification thesis, stated correspondence and symbolic permanent caveats."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "cfec0975f5aa7ca118b4d24aaac6330dbcb9d69881d0f2b9db37963f2327dc71",
+        "lines_or_sections": "194–219",
+        "supports": "Finite positive source distribution has Kraft-admissible binary lengths with Hb≤L<Hb+1; converse requires admissibility."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "b952316f1928405b40916c664c1ac6a4642766cbd0c5044b54b0e3628e5fec0d",
+        "lines_or_sections": "gibbs_inequality; klDivD_nonneg",
+        "supports": "Cross entropy bound carries positive predicted-probability hypothesis."
+      }
+    ],
+    "findings": [
+      "Confirmed: Removed the analogy claiming successful compression entails understanding; made units, source support and Kraft assumptions explicit."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Removed the analogy claiming successful compression entails understanding; made units, source support and Kraft assumptions explicit.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

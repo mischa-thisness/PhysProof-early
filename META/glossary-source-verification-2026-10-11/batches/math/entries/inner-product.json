@@ -1,0 +1,47 @@
+{
+  "id": "inner-product",
+  "entry": {
+    "id": "inner-product",
+    "title": "inner product / orthogonality",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">An inner product is a positive-definite scalar-valued form with conjugate symmetry and linearity in one slot. With Mathlib’s complex convention it is conjugate-linear in the first slot and linear in the second. The induced norm satisfies $\\|x\\|^2=\\langle x,x\\rangle$, and $x,y$ are orthogonal when $\\langle x,y\\rangle=0$.</p>\n<p class=\"entry-scope\">An ordinary inner product is positive definite: zero squared norm implies the vector is zero. Mathlib’s most general InnerProductSpace class permits a seminormed ambient group; separation comes from the stronger normed-space assumptions in standard Hilbert-space uses. Completeness is an additional requirement. No module axiom-closure claim follows from this definition.</p>\n<!--P:inner-product--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">For real vectors the inner product combines lengths with the angle between them. For complex vectors it also carries phase information, so a literal angle or flashlight-overlap picture captures only part of the structure.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Defs.lean\" target=\"_blank\" rel=\"noopener\">Defs.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Defs.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "inner product",
+      "inner products",
+      "orthogonality"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Defs.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Defs.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "a023749056eb8415f074b7b0a66bc21dc3f1491db27c78b64997be21d48c3013",
+        "lines_or_sections": "94–143",
+        "supports": "Inner-product axioms, conjugate-linear first slot and seminormed generality."
+      }
+    ],
+    "findings": [
+      "Removed grep-based axiom/sorry-free claims; added definiteness, Mathlib’s convention and its seminormed generality; qualified the real-angle analogy."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

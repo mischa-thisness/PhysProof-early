@@ -1,0 +1,56 @@
+{
+  "id": "holographic-entropy",
+  "entry": {
+    "id": "holographic-entropy",
+    "title": "Ryu-Takayanagi / holographic entropy",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">In suitable static holographic theories, the Ryu–Takayanagi prescription relates boundary-region entanglement entropy to the area of a bulk minimal surface anchored on its boundary and homologous to the region, with leading classical-gravity factor $1/(4G)$ in natural units.</p>\n<p class=\"entry-scope\">Covariant, quantum and higher-curvature settings require appropriate extensions. PhysProof’s RTSetup stores only a boundary size and positive Newton constant; ryuTakayanagiEntropy divides an independently supplied real area by4G. Its positivity and subadditivity results follow from supplied area inequalities. They do not construct the surface, calculate a boundary density matrix or prove AdS/CFT.</p>\n<!--P:holographic-entropy--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A special duality can translate an entropy calculation into a geometric one. In the current record, the geometric answer is supplied as a number, so the formal result checks the subsequent arithmetic.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Targets/HolographicEntropy.lean</code>, <a href=\"https://arxiv.org/html/hep-th/0603001\" target=\"_blank\" rel=\"noopener\">0603001</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Targets/HolographicEntropy.lean",
+      "sources": [
+        "https://arxiv.org/html/hep-th/0603001"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Ryu-Takayanagi",
+      "holographic entropy"
+    ],
+    "source_references": [
+      "PhysProof/Targets/HolographicEntropy.lean",
+      "https://arxiv.org/html/hep-th/0603001"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Targets/HolographicEntropy.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "dfd4839dbd1d39eba776565c107b3a1854d02901e1a10543a6b16e43408c9162",
+        "lines_or_sections": "130–181;304–318",
+        "supports": "Minimal setup and supplied-area formula/inequalities."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/hep-th/0603001",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "SectionII equation5 and static minimal-surface prescription",
+        "supports": "Original area formula in an AdS/CFT setting."
+      }
+    ],
+    "findings": [
+      "Kept standard physical scope and added exact local supplied-area boundary."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

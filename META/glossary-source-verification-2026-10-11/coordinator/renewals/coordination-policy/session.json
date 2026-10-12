@@ -1,0 +1,57 @@
+{
+  "id": "session",
+  "entry": {
+    "id": "session",
+    "title": "session",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A numbered work period with an attributed journal, session capsule, activity records and reflective heartbeat. The explicitly assigned integrator reserves its number; cooperating agents use their assigned session ID. Unassigned investigations keep their own receipts without inventing a session.</p>\n<p class=\"entry-scope\">The journal records the outcome, evidence, uncertainty and next decision. Historical records stay immutable; a later correction is an attributed followup. A missing number alone does not establish why a session is absent.</p>\n\n<p>Source: <code>docs/SESSION-CONTINUITY.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "88f15150308a4cf8726525412afe0b5ab51e422a",
+      "source": "docs/SESSION-CONTINUITY.md",
+      "sources": [
+        "docs/COORDINATION.md"
+      ],
+      "scope": "Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication."
+    },
+    "match_terms": [
+      "session continuity"
+    ],
+    "source_references": [
+      "docs/SESSION-CONTINUITY.md",
+      "docs/COORDINATION.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/SESSION-CONTINUITY.md",
+        "revision_or_access_date": "Git revision 88f15150308a4cf8726525412afe0b5ab51e422a",
+        "lines_or_sections": "Identity and immutability; Roles and scope",
+        "supports": "Updated coordinator wording to explicitly assigned integrator; unassigned investigations do not borrow the current session.",
+        "sha256_if_local": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e"
+      },
+      {
+        "path_or_url": "docs/COORDINATION.md",
+        "revision_or_access_date": "Git revision 88f15150308a4cf8726525412afe0b5ab51e422a",
+        "lines_or_sections": "Roles and scope, lines 18–54; Shared registry and handoff, lines 83–144",
+        "supports": "Compared docs/COORDINATION.md before and after main commit 1b243a507. The added Roles and scope paragraph assigns the integrator role to the active loop, or while stopped to one explicitly assigned Claude project thread; restart returns it to the loop. It does not change worker scope, session assignment, registry fencing or handoff guarantees. Re-read the surrounding Roles and scope and Shared registry sections. All other cited source bytes match the previously authored receipt. The project-integrator entry now states the dated seat policy; the other four definitions remain supported.",
+        "sha256_if_local": "dd2d08a75e610d75e21bc0e86b346ab05ce05f94ea9e6cfe111b972fb8b7f04a"
+      }
+    ],
+    "findings": "Compared docs/COORDINATION.md before and after main commit 1b243a507. The added Roles and scope paragraph assigns the integrator role to the active loop, or while stopped to one explicitly assigned Claude project thread; restart returns it to the loop. It does not change worker scope, session assignment, registry fencing or handoff guarantees. Re-read the surrounding Roles and scope and Shared registry sections. All other cited source bytes match the previously authored receipt. The project-integrator entry now states the dated seat policy; the other four definitions remain supported.",
+    "disposition": "source-review-renewed-after-policy-delta",
+    "previous_receipt": {
+      "path": "META/glossary-source-verification-2026-10-11/coordinator/entries/session.json",
+      "sha256": "56f9f9a22aa827d110048c142ae248b2163ef2ff3fc42de4d6b5e62941f209ab"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "proof-length-frontier",
+  "entry": {
+    "id": "proof-length-frontier",
+    "title": "Proof-length frontier and proof budget",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A proof-length budget $k$ allows proof strings with at most $k$ symbols in a fixed proof system. Its reach is the statements with such a proof; its proof-length frontier consists of provable statements beyond that budget. Over a finite alphabet, only finitely many strings fit any fixed budget. Thus, if infinitely many distinct statements are provable, infinitely many remain beyond every finite budget, and some larger budget always reaches a new statement.</p>\n<p class=\"entry-scope\">This is a counting theorem about the chosen encoding, not a measurement of research difficulty, value or AI capability. Longer shortest proofs may merely accompany longer statements. Increasing the budget enlarges the reach and shrinks the frontier; the reach need not grow at every step. An unbounded budget schedule reaches each provable statement at some time in this abstract model, but unbounded future budgets are a hypothesis, and no effective proof-search procedure or time bound is supplied. The finite-alphabet assumption is essential to the counting direction.</p>\n<!--P:proof-length-frontier--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">There are only finitely many messages of bounded length over a finite alphabet. If the system has infinitely many distinct outputs, some require longer messages. This observation does not say whether those outputs are interesting or difficult relative to their own size.</p></div></details><!--/P-->\n<p>Reviewed source: <code>PhysProof/Foundations/ProofEconomy/Frontier.lean</code>. Declarations: <code>Provable</code>, <code>ProvableWithin</code>, <code>reach_mono</code>, <code>frontier_antitone</code>, <code>provableWithin_finite</code>, <code>frontier_infinite</code>, <code>difficulty_unbounded_iff_infinite</code>, <code>schedule_eventually_reaches</code>, <code>natConcl_infinite_not_unbounded</code>, <code>echo_provableWithin_iff</code>.</p>\n",
+    "match_terms": [
+      "proof-length frontier",
+      "proof-length budget",
+      "shortest-proof length",
+      "shortest proof length",
+      "unbounded proof length"
+    ],
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Foundations/ProofEconomy/Frontier.lean",
+      "sources": [
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    },
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Definition, visible qualifications, analogy and explicit matching phrases reviewed together; formal model results kept separate from empirical claims and still-open targets."
+    },
+    "source_references": [
+      "PhysProof/Foundations/ProofEconomy/Frontier.lean",
+      "META/glossary-resume-2026-10-11/content/source-review.json"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "META/glossary-resume-2026-10-11/content/source-review.json",
+        "sha256_if_local": "e2c5c1f9d7cde0ae922d72991ad55f66c195a353a6b5ef39d4e7db94e518f114",
+        "revision_or_access_date": "Git revision 87d6d9e4a339b244b6c828cc16175f4758bd300b",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/ProofEconomy/Frontier.lean",
+        "sha256_if_local": "c1ad6cb0a418d3d9e59af99d4db026217c2b8b7fef97519dd98bfe53bcce777e",
+        "revision_or_access_date": "Git revision 87d6d9e4a339b244b6c828cc16175f4758bd300b",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Foundations/ProofEconomy/Frontier.lean",
+      "sources": [
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    }
+  }
+}

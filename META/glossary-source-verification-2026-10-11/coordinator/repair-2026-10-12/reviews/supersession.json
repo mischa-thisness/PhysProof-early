@@ -1,0 +1,65 @@
+{
+  "id": "supersession",
+  "author": "Codex (GPT-6), glossary source reviewer and coordinating repair agent",
+  "recorded_at": "2026-10-12T00:23:51.453837+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/supersession.json",
+    "sha256": "5e4fbc13da45ce85eeb90eed6ee48f0187978c1efccdd193ca0a7e6a820afd6b"
+  },
+  "entry": {
+    "id": "supersession",
+    "title": "supersession",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A supersession is the project’s expanded session-start workflow, combining calibration, core startup, guards and report or dashboard regeneration through the current Makefile target.</p>\n<p>Under the coordination contract, the named integrator owns this global workflow. A worker supplies scoped changes and evidence from its own worktree rather than invoking supersession independently.</p>\n<p>Like an opening inspection, it records the checks that ran; a completed checklist does not guarantee every mathematical statement or physical interpretation is correct.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "72557a81c9577cd3c3826f29395f25cd3c78f63f",
+      "source": "Makefile",
+      "sources": [
+        "docs/COORDINATION.md"
+      ],
+      "scope": "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits."
+    },
+    "match_terms": [
+      "proof supersession",
+      "superseded proof"
+    ],
+    "source_references": [
+      "Makefile",
+      "docs/COORDINATION.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Added current integrator ownership to a lifecycle command."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "Makefile",
+        "lines_or_sections": "supersession target, 271-303",
+        "supports": "Calibration, core startup, guards and dashboard regeneration; intervening Makefile changes only add test targets.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "d7b4cb5689bd9480694ace656ee0adba860cc337cb902fdb9610aec6f4fd4e55"
+      },
+      {
+        "path_or_url": "docs/COORDINATION.md",
+        "lines_or_sections": "Roles and scope",
+        "supports": "Global lifecycle belongs to the integrator; registry receipt checks add no worker publication authority.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "3f39c9651d9cceeb0d4a8d9e0159c39faa24a47520f64bac3afcc0dc3a181676"
+      }
+    ],
+    "findings": [
+      "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.",
+      "Calibration, core startup, guards and dashboard regeneration; intervening Makefile changes only add test targets.",
+      "Global lifecycle belongs to the integrator; registry receipt checks add no worker publication authority."
+    ],
+    "disposition": "source-reviewed",
+    "limits": "Source comparison only. No new Lean proof, kernel replay, physical validation or publication is claimed."
+  }
+}

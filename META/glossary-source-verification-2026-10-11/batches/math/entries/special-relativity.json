@@ -1,0 +1,49 @@
+{
+  "id": "special-relativity",
+  "entry": {
+    "id": "special-relativity",
+    "title": "Special relativity / Poincaré & Lorentz invariance",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Special relativity uses flat Minkowski spacetime. Lorentz transformations preserve its quadratic interval; adding translations gives Poincaré transformations. A time orientation selects the transformations preserving future-directed causality.</p>\n<p class=\"entry-scope\">PhysProof proves causal-order invariance for maps preserving the Lorentz form and time orientation, and separately for translations. Preserving the form alone permits time reversal and is not enough to preserve the future order. These geometric statements do not by themselves construct a relativistic interacting quantum field theory.</p>\n<!--P:special-relativity--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Observers can assign different time and spatial coordinates to an event pair while agreeing on its interval. Comparing elapsed clock times also requires specifying the observers’ actual paths.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "special relativity",
+      "Lorentz invariance",
+      "Poincaré invariance",
+      "Lorentz covariance",
+      "Poincare invariance"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "38f9f38ba79166dfa0abdb21511ea8f4c48ce4a09072b4a856d734b380c79a20",
+        "lines_or_sections": "105–159;218–235;315–341;349–365",
+        "supports": "Lorentz form, future causal relation, covariance hypotheses and time-reversal counterexample."
+      }
+    ],
+    "findings": [
+      "Retained interval intuition while making the time-orientation condition explicit and removing unexplained RG linkage."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

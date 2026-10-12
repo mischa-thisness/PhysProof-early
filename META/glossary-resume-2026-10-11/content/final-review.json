@@ -1,0 +1,32 @@
+{
+  "recorded_at": "2026-10-11T19:56:37.832149+00:00",
+  "author": "Codex coordinator following final content review",
+  "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+  "previous_source_review": "source-review.json",
+  "catalog_sha256_before": "061857e120e7e4bb8c6e8c340d1a68251ca94c758eb88879ecccac8d7218c5d4",
+  "catalog_sha256_after": "2262a1b572c4eb241c55e356303654039f0c78f5fb386264dd021fa619696b7c",
+  "changes": [
+    {
+      "id": "edge-isoperimetric-inequality",
+      "before": "A grid region with many sites needs enough crossing edges to separate it from the other side.",
+      "after": "If both a region and its complement contain many sites, enough crossing edges are needed to separate them."
+    },
+    {
+      "id": "living-network",
+      "before": "Removing a result removes exactly the previously supported results",
+      "after": "Removing a result withdraws support from exactly the previously supported results"
+    },
+    {
+      "id": "red-team-blue-team",
+      "before": "The model used in <a href=\"/math-2-0\">Math 2.0, Compiled</a> has no review costs, interaction effects or attention limits",
+      "after": "The set model summarized here has no review costs, interaction effects or attention limits"
+    },
+    {
+      "id": "wilson-plaquette",
+      "added_match_term": "Wilson–Gibbs action",
+      "reason": "Longest match distinguishes the Wilson action from the bare Wilson–Gibbs measure form."
+    }
+  ],
+  "journal_correction": "Distinguish positive total acceptance for defined precision from positive accepted-good probability for the sound-filter precision-one result.",
+  "scope": "Wording and lexical ambiguity corrections against the same inspected local sources. Counts remain 624 entries, 120 source-review records, and 504 pending deeper verification. Earlier source-review and local test receipts retain their original hashes; outputs and tests must be regenerated and recorded in a new final receipt."
+}

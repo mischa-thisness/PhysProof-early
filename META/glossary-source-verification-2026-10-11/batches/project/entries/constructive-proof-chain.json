@@ -1,0 +1,50 @@
+{
+  "id": "constructive-proof-chain",
+  "entry": {
+    "id": "constructive-proof-chain",
+    "title": "Constructive proof chain (10-step DAG)",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The constructive proof chain packages the project’s intended sequence of construction steps and their recorded status into a dependency diagram.</p>\n<p class=\"entry-scope\">A reflexivity proof about authored status tags establishes that bookkeeping value. It does not independently certify each referenced proof, its axiom closure or its physical interpretation.</p>\n\n<p>Source: <code>PhysProof/Targets/ConstructiveProofChain.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "sources": [
+        "PhysProof/Targets/ConstructiveProofChain.lean"
+      ],
+      "scope": "Confirmed intended-step bookkeeping and checked the actual theorem statement instead of its historical name; retained limits on certification."
+    },
+    "match_terms": [
+      "constructive proof chain"
+    ],
+    "source_references": [
+      "PhysProof/Targets/ConstructiveProofChain.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Confirmed intended-step bookkeeping and checked the actual theorem statement instead of its historical name; retained limits on certification."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Targets/ConstructiveProofChain.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "66b457c07de6d7945df67243424b38a33d24a1149a72dbcf035ceedf3124c977",
+        "lines_or_sections": "219–236; constructiveProofChain; 528–544",
+        "supports": "ProofStep contains strings, status and indices; three_steps_proved literally asserts provedStepCount=2."
+      }
+    ],
+    "findings": [
+      "Confirmed: Confirmed intended-step bookkeeping and checked the actual theorem statement instead of its historical name; retained limits on certification."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Confirmed intended-step bookkeeping and checked the actual theorem statement instead of its historical name; retained limits on certification.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

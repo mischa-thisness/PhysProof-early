@@ -1,0 +1,34 @@
+{
+  "reviewer": "independent project/glossary subagent",
+  "mode": "read-only after frozen submission 72c61026183555d32a54c082cd55cd3991fdacb1",
+  "reviewed_checker_sha256": "a376c65a7f2a8e9b4c70ddb8a26774f0675d9d78c3bf2bc9ea7af422d3a2caa8",
+  "reviewed_tests_sha256": "e629cab9b08348676c6f327e1985940f05f7377655ea03f5eb42ebb172f161dd",
+  "findings": [
+    {
+      "id": "receipt-snapshot-binding",
+      "finding": "Updating a canonical source hash could incorrectly restore a verified result while the authored receipt stayed unchanged.",
+      "repair": "Require snapshot hashes to equal authored evidence hashes and cover every local evidence source."
+    },
+    {
+      "id": "incomplete-authored-evidence",
+      "finding": "An unresolved receipt with empty sources or null entry review could count as verified.",
+      "repair": "Require an accepted completed disposition, findings, scoped sources and matching review metadata."
+    },
+    {
+      "id": "secondary-source-binding",
+      "finding": "Secondary review sources could lack inspected snapshots.",
+      "repair": "Require every review source in authored evidence and every local evidence source in snapshots."
+    },
+    {
+      "id": "legacy-downgrade",
+      "finding": "Strict completion accepted stale wording after schema downgrade to version1.",
+      "repair": "Strict completion now rejects unbound legacy records."
+    },
+    {
+      "id": "official-root-manuals",
+      "finding": "Six root-level official manuals were absent from discover() and the coverage map.",
+      "repair": "Discovery shares mandatory_docs.all_docs(); authored mappings added separately."
+    }
+  ],
+  "validation": "41 regression tests currently pass, including six new defect regressions. Final combined-tree checks and independent re-review are recorded separately."
+}

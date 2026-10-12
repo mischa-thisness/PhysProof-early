@@ -1,0 +1,64 @@
+{
+  "id": "session",
+  "author": "Codex (GPT-6), glossary source reviewer and coordinating repair agent",
+  "recorded_at": "2026-10-12T00:23:51.449278+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/coordinator/renewals/coordination-policy/session.json",
+    "sha256": "3672fd3f85866c5886828873b853df7dd385f3c159ca4c5c0f3df11a86aa3b71"
+  },
+  "entry": {
+    "id": "session",
+    "title": "session",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A numbered work period with an attributed journal, session capsule, activity records and reflective heartbeat. The explicitly assigned integrator reserves its number; cooperating agents use their assigned session ID. Unassigned investigations keep their own receipts without inventing a session.</p>\n<p class=\"entry-scope\">The journal records the outcome, evidence, uncertainty and next decision. Historical records stay immutable; a later correction is an attributed followup. A missing number alone does not establish why a session is absent.</p>\n\n<p>Source: <code>docs/SESSION-CONTINUITY.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "72557a81c9577cd3c3826f29395f25cd3c78f63f",
+      "source": "docs/SESSION-CONTINUITY.md",
+      "sources": [
+        "docs/COORDINATION.md"
+      ],
+      "scope": "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits."
+    },
+    "match_terms": [
+      "session continuity"
+    ],
+    "source_references": [
+      "docs/SESSION-CONTINUITY.md",
+      "docs/COORDINATION.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/SESSION-CONTINUITY.md",
+        "lines_or_sections": "7-57",
+        "supports": "Distinct record purposes, explicit session assignment and investigation-only receipts.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e"
+      },
+      {
+        "path_or_url": "docs/COORDINATION.md",
+        "lines_or_sections": "Roles and scope",
+        "supports": "The integrator reserves sessions; C2/C2b registry safeguards do not alter this division of work.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "3f39c9651d9cceeb0d4a8d9e0159c39faa24a47520f64bac3afcc0dc3a181676"
+      }
+    ],
+    "findings": [
+      "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.",
+      "Distinct record purposes, explicit session assignment and investigation-only receipts.",
+      "The integrator reserves sessions; C2/C2b registry safeguards do not alter this division of work."
+    ],
+    "disposition": "source-reviewed",
+    "limits": "Source comparison only. No new Lean proof, kernel replay, physical validation or publication is claimed."
+  }
+}

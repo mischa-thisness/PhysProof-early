@@ -1,0 +1,51 @@
+{
+  "id": "declaration",
+  "entry": {
+    "id": "declaration",
+    "title": "Lean declaration",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A Lean declaration introduces a named constant into the environment, such as a definition, theorem, inductive type or axiom. Its type and, when present, value determine its formal role.</p>\n<p class=\"entry-scope\">Source-line counts, declaration counts and tracked proof-obligation closures count different objects. A theorem’s name alone does not state its assumptions or establish its scientific interpretation.</p>\n\n<p>Source: <code>AGENTS.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Declaration.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Declaration.lean"
+      ],
+      "scope": "The declaration datatype distinguishes axioms, definitions, theorems and inductives and exposes types/values; counts and names do not establish scientific interpretation."
+    },
+    "match_terms": [
+      "Lean declaration",
+      "Lean declarations"
+    ],
+    "source_references": [
+      "AGENTS.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The declaration datatype distinguishes axioms, definitions, theorems and inductives and exposes types/values; counts and names do not establish scientific interpretation."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Declaration.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "ca8ef13f4bb13725ebf7bc23c7de72ff1e0af75580a7007f5d3a7c69cc4004de",
+        "lines_or_sections": "Declaration and foldExprM; lines 185–243",
+        "supports": "The declaration datatype distinguishes axioms, definitions, theorems and inductives and exposes types/values; counts and names do not establish scientific interpretation."
+      }
+    ],
+    "findings": [
+      "Confirmed: The declaration datatype distinguishes axioms, definitions, theorems and inductives and exposes types/values; counts and names do not establish scientific interpretation."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The declaration datatype distinguishes axioms, definitions, theorems and inductives and exposes types/values; counts and names do not establish scientific interpretation.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

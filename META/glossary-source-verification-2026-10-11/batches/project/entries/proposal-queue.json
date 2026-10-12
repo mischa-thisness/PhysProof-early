@@ -1,0 +1,50 @@
+{
+  "id": "proposal-queue",
+  "entry": {
+    "id": "proposal-queue",
+    "title": "proposal queue",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The proposal queue records proposed work, its rationale, originating session, authorization level and decision status. Status can change as proposals are decided, withdrawn or expire.</p>\n<p class=\"entry-scope\">It is a managed JSON store, not an immutable append-only historical document. Existing standing authorization must be consulted before treating a proposal as approval-gated.</p>\n\n<p>Source: <code>scripts/proposal-queue.py</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/proposal-queue.py",
+      "sources": [
+        "scripts/proposal-queue.py"
+      ],
+      "scope": "Records remain present while their status/resolution fields mutate; the baseline correctly avoids immutable-record wording."
+    },
+    "match_terms": [
+      "proposal queue"
+    ],
+    "source_references": [
+      "scripts/proposal-queue.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Records remain present while their status/resolution fields mutate; the baseline correctly avoids immutable-record wording."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/proposal-queue.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "afabb910ef88da2866eae8df688e9c9ef6ea4d74a42a319ff917f4e786ee4d6b",
+        "lines_or_sections": "cmd_new, _resolve, cmd_expire; lines 89–216",
+        "supports": "Records remain present while their status/resolution fields mutate; the baseline correctly avoids immutable-record wording."
+      }
+    ],
+    "findings": [
+      "Confirmed: Records remain present while their status/resolution fields mutate; the baseline correctly avoids immutable-record wording."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Records remain present while their status/resolution fields mutate; the baseline correctly avoids immutable-record wording.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

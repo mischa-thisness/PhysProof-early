@@ -1,0 +1,58 @@
+{
+  "id": "resolvent",
+  "entry": {
+    "id": "resolvent",
+    "title": "resolvent & resolvent set",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The resolvent of an operator $T$ at $z$ is the inverse $R(z)=(T-zI)^{-1}$ when $T-zI:D(T)\\to H$ is bijective and that inverse is bounded as a map $H\\to H$. These $z$ form the resolvent set; its complement is the spectrum. The resolvent varies analytically on its open domain.</p>\n<p class=\"entry-scope\">Boundedness, surjectivity and the operator domain all matter: absence of an eigenvector alone does not put a point in the resolvent set. For a self-adjoint operator, the resolvent norm is the reciprocal of the distance to the spectrum; a general nonnormal operator can have a much larger norm. PhysProof explicitly requires an everywhere-defined continuous linear inverse with values in the operator domain and proves the resolvent identity and openness.</p>\n<!--P:resolvent--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The inverse solves an equation with a unique answer for every input. Its norm measures how much the answer can amplify the input, so uniqueness without a uniform bound is insufficient.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Analysis/UnboundedOperator/Spectrum.lean</code>, <a href=\"https://www-fourier.univ-grenoble-alpes.fr/~joye/spectral.pdf\" target=\"_blank\" rel=\"noopener\">spectral.pdf</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
+      "sources": [
+        "https://www-fourier.univ-grenoble-alpes.fr/~joye/spectral.pdf"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "resolvent",
+      "resolvent operator"
+    ],
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
+      "https://www-fourier.univ-grenoble-alpes.fr/~joye/spectral.pdf"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a6da6c2886cceab29c632eebd3db4f77509986a0baace69fa1a68d78d54b1f3a",
+        "lines_or_sections": "169–222; 249–254; 706–739; 858–977",
+        "supports": "Exact bounded-inverse definition, closed-bijection criterion, first identity and open resolvent set."
+      },
+      {
+        "path_or_url": "https://www-fourier.univ-grenoble-alpes.fr/~joye/spectral.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "§2 Definition 2.4 and Proposition 2.1; §4 Corollary 4.1",
+        "supports": "Bounded resolvent, analyticity and self-adjoint norm–distance formula."
+      }
+    ],
+    "findings": [
+      "Replaced the vague project-context pointer with the exact operator-domain and bounded-inverse definitions.",
+      "Preserved the distinction between generic resolvent behavior and the self-adjoint norm–distance equality. Analyticity is cited to the external mathematical source; the local statements inspected here are identity and openness.",
+      "Direct source review delegated to physics reviewer; batch owner inspected the full proposed definition, scope and analogy and independently matched all local source hashes. High-risk Moreva observer/fidelity, Haag–Kastler fields, modular-data scope, Hadamard growth, diagonal spectrum, Nelson premises and operator-closure statements cross-checked by batch owner across the delegated supplements."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

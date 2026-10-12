@@ -1,0 +1,56 @@
+{
+  "id": "lean-deriving",
+  "entry": {
+    "id": "lean-deriving",
+    "title": "deriving (instance derivation)",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Appended as <code>deriving C₁, C₂, ...</code> to a <a href=\"#lean-structure\">structure</a> or <a href=\"#lean-inductive\">inductive</a> declaration, it invokes registered deriving handlers to synthesize the named <a href=\"#lean-class\">type-class</a> instances (e.g. <code>DecidableEq</code>, <code>Repr</code>, <code>Inhabited</code>); a derived <code>DecidableEq</code> in particular supplies the decision procedure that the <a href=\"#tactic-decide\">decide</a> tactic discharges goals with.</p>\n<!--P:lean-deriving--><details><summary>Intuition and limits</summary><div class=\"plain\"><div aria-hidden=\"true\" class=\"plain-svg\"><svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect height=\"16\" rx=\"2\" stroke=\"var(--heading)\" width=\"20\" x=\"30\" y=\"12\"></rect><circle cx=\"40\" cy=\"20\" fill=\"currentColor\" r=\"2.5\" stroke=\"none\"></circle><line stroke=\"var(--fg-dim)\" x1=\"40\" x2=\"40\" y1=\"28\" y2=\"38\"></line><line stroke=\"var(--fg-dim)\" x1=\"22\" x2=\"58\" y1=\"38\" y2=\"38\"></line><line stroke=\"var(--fg-dim)\" x1=\"22\" x2=\"22\" y1=\"38\" y2=\"44\"></line><line stroke=\"var(--fg-dim)\" x1=\"40\" x2=\"40\" y1=\"38\" y2=\"44\"></line><line stroke=\"var(--fg-dim)\" x1=\"58\" x2=\"58\" y1=\"38\" y2=\"44\"></line><rect height=\"12\" rx=\"2\" stroke=\"var(--ok)\" width=\"14\" x=\"15\" y=\"44\"></rect><rect height=\"12\" rx=\"2\" stroke=\"var(--ok)\" width=\"14\" x=\"33\" y=\"44\"></rect><rect height=\"12\" rx=\"2\" stroke=\"var(--ok)\" width=\"14\" x=\"51\" y=\"44\"></rect></svg></div><p class=\"plain-text\">Buy a new appliance and it arrives with the standard plug, manual, and warranty already attached — you didn't have to make those yourself. <strong>deriving</strong> tells Lean to auto-generate the routine instances a type usually needs, such as <code>DecidableEq</code> (a way to test equality), <code>Repr</code> (how to print it), or <code>Inhabited</code> (a default element). Writing those by hand is pure boilerplate, so a single <code>deriving</code> clause on a structure or inductive saves dozens of lines. In PhysProof, deriving <code>DecidableEq</code> is what lets concrete finite objects be checked by the <a href=\"#tactic-decide\">decide</a> tactic.</p></div></details><!--/P-->\n\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Deriving/Basic.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Deriving/Basic.lean",
+        "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean"
+      ],
+      "scope": "The appliance analogy accurately conveys generated boilerplate; deriving can fail when no applicable handler exists."
+    },
+    "match_terms": [
+      "deriving handler",
+      "instance derivation"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The appliance analogy accurately conveys generated boilerplate; deriving can fail when no applicable handler exists."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Deriving/Basic.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "ea3413516534ef94581342a2bbf5b38a088d4a97f5338a46363982cc6df4aa61",
+        "lines_or_sections": "registerDerivingHandler and applyDerivingHandlers; lines 265–302",
+        "supports": "Registered handlers synthesize eligible class instances or report failure."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "7930dfd27ddac126127aa3ff49330f1ff997a2e3f687cde45883facc5ef4d5d6",
+        "lines_or_sections": "Phenomenon deriving; line 157",
+        "supports": "Concrete DecidableEq/Inhabited/Repr example."
+      }
+    ],
+    "findings": [
+      "Confirmed: The appliance analogy accurately conveys generated boilerplate; deriving can fail when no applicable handler exists."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The appliance analogy accurately conveys generated boilerplate; deriving can fail when no applicable handler exists.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

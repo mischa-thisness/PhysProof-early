@@ -1,0 +1,63 @@
+{
+  "id": "superconductivity",
+  "entry": {
+    "id": "superconductivity",
+    "title": "Superconductivity",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Superconductivity is a phase characterized by electrical transport without DC resistance and magnetic-field expulsion under appropriate conditions. Conventional superconductors are commonly modeled through paired electrons and a coherent condensate.</p>\n<p class=\"entry-scope\">Critical temperature, field and current depend on the material. A simple gap or transition-temperature benchmark does not by itself establish a general microscopic theory of superconductivity.</p>\n\n<p>Source: <code>PhysProof/Validation/CondensedMatter/SuperconductorTest.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://journals.aps.org/pr/abstract/10.1103/PhysRev.108.1175"
+    },
+    "match_terms": [
+      "superconductivity",
+      "superconductor",
+      "superconductors",
+      "Meissner effect"
+    ],
+    "source_references": [
+      "https://journals.aps.org/pr/abstract/10.1103/PhysRev.108.1175",
+      "https://www.nist.gov/ncnr/flux-lattice-superconductors-and-melting",
+      "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://journals.aps.org/pr/abstract/10.1103/PhysRev.108.1175",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Bardeen–Cooper–Schrieffer1957 abstract",
+        "supports": "Pair-correlated superconducting phase and Meissner effect within conventional microscopic model."
+      },
+      {
+        "path_or_url": "https://www.nist.gov/ncnr/flux-lattice-superconductors-and-melting",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Opening research description",
+        "supports": "Small-field Meissner expulsion and type-II vortex/pinning qualifications."
+      },
+      {
+        "path_or_url": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "619d14314a5905532e8aa815df8b9d79fbb12ed19ce07a7d018bea9d5a78e77b",
+        "lines_or_sections": "185–208; 224–240",
+        "supports": "Gap/temperature benchmark inputs, with existing source-value provenance caveats."
+      }
+    ],
+    "findings": [
+      "Retained appropriate-conditions qualification: type-II mixed states admit flux and moving vortices can cause resistance. This is not a universal claim of full field expulsion at all fields. The unresolved source values in benchmark comments remain unresolved."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

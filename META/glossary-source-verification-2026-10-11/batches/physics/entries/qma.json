@@ -1,0 +1,45 @@
+{
+  "id": "qma",
+  "entry": {
+    "id": "qma",
+    "title": "QMA (Quantum Merlin–Arthur)",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">QMA is the quantum analogue of polynomial-time verification with a witness: a polynomial-size quantum certificate is checked by a polynomial-time quantum verifier with a bounded completeness–soundness gap.</p>\n<p class=\"entry-scope\">Acceptance probability, witness size, uniformity and the chosen circuit or machine model are part of the definition. The in-tree QMA modules state their encoding and verifier assumptions explicitly.</p>\n\n<p>Source: <code>PhysProof/Foundations/Complexity/QMA.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Complexity/QMA.lean"
+    },
+    "match_terms": [
+      "QMA",
+      "Quantum Merlin–Arthur"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/Complexity/QMA.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Complexity/QMA.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "4fb53969735853813698bc16358240dd3d708d9c1acd634efe03a530557d6f2a",
+        "lines_or_sections": "19–23; 59–80; 115–158",
+        "supports": "Fixed gate set and encoding, witness/ancilla acceptance, uniform size-bounded circuit family, promise gap2/3 versus1/3."
+      }
+    ],
+    "findings": [
+      "Retained explicit model requirements. The local promise class imposes no condition outside disjoint yes/no sets and uses unit complex witnesses."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

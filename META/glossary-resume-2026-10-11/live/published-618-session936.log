@@ -1,0 +1,27 @@
+{
+  "status": "FAIL",
+  "phase": "deployed",
+  "heartbeats": 753,
+  "continuity": {
+    "sessions": 25,
+    "investigations": 6,
+    "followups": 96,
+    "decisions": 54,
+    "events": 1167
+  },
+  "views": [
+    {
+      "kind": "journal",
+      "width": 1440,
+      "runtime": true,
+      "paragraphs": 58,
+      "term": "entanglement",
+      "popup_fits": true
+    }
+  ],
+  "failures": [
+    "changed_heartbeat_bodies in public data",
+    "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#pp-glossary-full')\u001b[22m\n\u001b[2m    - locator resolved to <a target=\"_self\" id=\"pp-glossary-full\" href=\"/glossary#entanglement\">Read the full glossary entry →</a>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    56 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /home/mischa/.codex/worktrees/glossary-final-review/PhysProof/META/glossary-resume-2026-10-11/live/live-public-content-probe.mjs:136:49"
+  ],
+  "output": "/home/mischa/.codex/worktrees/glossary-final-review/PhysProof/META/glossary-resume-2026-10-11/live/published-618-session936"
+}

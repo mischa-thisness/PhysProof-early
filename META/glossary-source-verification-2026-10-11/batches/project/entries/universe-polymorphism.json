@@ -1,0 +1,57 @@
+{
+  "id": "universe-polymorphism",
+  "entry": {
+    "id": "universe-polymorphism",
+    "title": "universe polymorphism / Type*",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\">\n<line stroke=\"var(--rule)\" x1=\"40\" x2=\"40\" y1=\"12\" y2=\"68\"></line>\n<circle cx=\"40\" cy=\"22\" r=\"4\" stroke=\"var(--heading)\"></circle>\n<circle cx=\"40\" cy=\"40\" r=\"4\" stroke=\"var(--ok)\"></circle>\n<circle cx=\"40\" cy=\"58\" r=\"4\" stroke=\"var(--accent2)\"></circle>\n<path d=\"M18 22 H36\" stroke=\"var(--fg-dim)\"></path>\n<path d=\"M18 40 H36\" stroke=\"var(--fg-dim)\"></path>\n<path d=\"M18 58 H36\" stroke=\"var(--fg-dim)\"></path>\n<rect height=\"12\" stroke=\"var(--ok)\" width=\"10\" x=\"8\" y=\"34\"></rect>\n<path d=\"M44 22 H62 M44 40 H62 M44 58 H62\" stroke=\"var(--fg-dim)\" stroke-dasharray=\"2 3\"></path>\n<text fill=\"var(--heading)\" font-size=\"8\" stroke=\"none\" x=\"63\" y=\"42\">u</text>\n</svg>\n<p class=\"entry-definition\">A universe-polymorphic declaration is parameterized by universe levels and can be instantiated at levels satisfying its constraints. Mathlib’s Type* notation introduces fresh universe parameters.</p>\n<p>ULift wraps a type α : Type s into Type (max s r); it is useful for aligning universe levels without changing the represented values. PUnit and PEmpty are Sort-polymorphic counterparts of unit and empty types.</p>\n<p>The same construction can be reused at different type sizes, provided its level constraints fit; a wrapper does not erase those constraints.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/TypeStar.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/TypeStar.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean"
+      ],
+      "scope": "Qualified universe instantiation and corrected a too-simple lower-to-higher description."
+    },
+    "match_terms": [
+      "universe polymorphism",
+      "universe-polymorphic",
+      "ULift"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Qualified universe instantiation and corrected a too-simple lower-to-higher description."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Tactic/TypeStar.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "e73939e8146a2d64c0324599c7870d5d1bfcd144e9e67c577591808d04b3dd65",
+        "lines_or_sections": "Sort* and Type* elaborators; lines 57–63",
+        "supports": "Each variable receives a fresh universe parameter."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "8f7cb4fa6dd34299944ad2b083b8a4b205e69c50893df3b199d130a2fbf0280b",
+        "lines_or_sections": "ULift; lines 914–931",
+        "supports": "ULift α has universe max s r."
+      }
+    ],
+    "findings": [
+      "Type* creates fresh parameters; ULift uses a maximum and need not strictly raise a universe."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Qualified universe instantiation and corrected a too-simple lower-to-higher description.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

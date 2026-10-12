@@ -1,0 +1,55 @@
+{
+  "id": "cnf",
+  "entry": {
+    "id": "cnf",
+    "title": "Conjunctive normal form (CNF)",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A CNF formula is a conjunction of clauses, each a disjunction of literals; a literal is a Boolean variable or its negation. In 3-CNF each clause has at most three literals under a common convention.</p>\n<p class=\"entry-scope\">The exact clause-size and sampling conventions matter. Encodings that introduce auxiliary variables preserve satisfiability when their construction is proved correct; they need not preserve the set of assignments verbatim.</p>\n\n<p>Source: <code>PhysProof/Foundations/Complexity/CookLevin/CNFExpansion.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Complexity/CookLevin/CNFExpansion.lean"
+    },
+    "match_terms": [
+      "CNF",
+      "conjunctive normal form",
+      "3-CNF",
+      "Boolean clause"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/Complexity/CookLevin/CNFExpansion.lean",
+      "PhysProof/Foundations/Complexity/RandomSAT.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Complexity/CookLevin/CNFExpansion.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "345ae07bbcecbc20c4d33e0f712a6bdd62f84c7924dd3537156568d139330e73",
+        "lines_or_sections": "14–26",
+        "supports": "Literal, clause and formula lists with existential-within/universal-across semantics."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "746e891451be3d0e652d16143d7b76ac451fb6fc38c4c9c9cb86c3eec33e45d9",
+        "lines_or_sections": "293–317",
+        "supports": "Exactly-three ordered literals in the separate random model."
+      }
+    ],
+    "findings": [
+      "Retained at-most-three convention as explicitly one common convention, while noting the random model uses exactly three positions. Auxiliary assignments need not be original assignments."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

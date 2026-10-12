@@ -1,0 +1,45 @@
+{
+  "id": "validation-omnibus",
+  "entry": {
+    "id": "validation-omnibus",
+    "title": "Validation omnibus",
+    "category": {
+      "id": "sec-data",
+      "title": "Data sources"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The validation omnibus is a generated Lean registry and aggregate that assembles registered consistency results with their declarations and provenance.</p>\n<p class=\"entry-scope\">Its conjunction proves the listed statements under their recorded dependencies. It does not derive all physics, certify every measurement source, or cover unregistered experiments. Coverage uses an explicit denominator that must be refreshed with the registry.</p>\n\n<p>Source: <code>PhysProof/Validation/Omnibus.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+      "source": "PhysProof/Validation/Omnibus.lean",
+      "sources": [],
+      "scope": "Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication."
+    },
+    "match_terms": [
+      "validation omnibus",
+      "omnibus theorem",
+      "validation_omnibus_conj"
+    ],
+    "source_references": [
+      "PhysProof/Validation/Omnibus.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Validation/Omnibus.lean",
+        "revision_or_access_date": "Git revision 6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+        "lines_or_sections": "Generated-file header and omnibus_consistency conjunction",
+        "supports": "The aggregate contains registered consistency declarations. Changing the registry does not turn their conjunction into independent validation of all physics or all measurements.",
+        "sha256_if_local": "b2a44571bb23cb215cb522d81a861f10c9d5a6542a1c6a650cdb9f41f68fc2ab"
+      }
+    ],
+    "findings": "The aggregate contains registered consistency declarations. Changing the registry does not turn their conjunction into independent validation of all physics or all measurements.",
+    "disposition": "source-reviewed"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "fundamental-constants",
+  "entry": {
+    "id": "fundamental-constants",
+    "title": "Fundamental constants ($c$, $\\hbar$, $G$, $k_B$)",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Physical constants set scales and conversion factors: c connects space and time, ℏ sets a quantum action scale, G sets gravitational coupling and kB relates temperature to energy.</p>\n<p class=\"entry-scope\">In the current SI, c,h,e and kB have exact defining values; G is experimentally determined with uncertainty. ℏ=h/(2π) is not a universal smallest allowed action. PhysProof’s PhysicalConstants module uses value1 conventions with physical dimension tags; its positivity proofs do not measure the constants or establish their SI values.</p>\n<!--P:fundamental-constants--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A conversion factor can be fixed by a unit convention while a dimensionless physical prediction remains testable. Always distinguish such choices from measured parameters.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/PhysicalConstants.lean</code>, <a href=\"https://www.bipm.org/en/measurement-units/si-defining-constants\" target=\"_blank\" rel=\"noopener\">si-defining-constants</a>, <a href=\"https://physics.nist.gov/cuu/Constants/Table/allascii.txt\" target=\"_blank\" rel=\"noopener\">allascii.txt</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/PhysicalConstants.lean",
+      "sources": [
+        "https://www.bipm.org/en/measurement-units/si-defining-constants",
+        "https://physics.nist.gov/cuu/Constants/Table/allascii.txt"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "fundamental constants",
+      "Boltzmann constant",
+      "Planck constant",
+      "Newtonian gravitational constant"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/PhysicalConstants.lean",
+      "https://www.bipm.org/en/measurement-units/si-defining-constants",
+      "https://physics.nist.gov/cuu/Constants/Table/allascii.txt"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/PhysicalConstants.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e800b0acdba20c16836b9d75a43237e989de9fe2714f9eb32a57d9b074b2dbbd",
+        "lines_or_sections": "148–216",
+        "supports": "Unit-valued constants and dimensions."
+      },
+      {
+        "path_or_url": "https://www.bipm.org/en/measurement-units/si-defining-constants",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Defining-constant list and exactness explanation",
+        "supports": "Current exact SI defining constants."
+      },
+      {
+        "path_or_url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "2022CODATA Newtonian constant of gravitation row",
+        "supports": "G retains experimental standard uncertainty."
+      }
+    ],
+    "findings": [
+      "Replaced generic project-context evidence with actual constant definitions and metrological primary sources."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

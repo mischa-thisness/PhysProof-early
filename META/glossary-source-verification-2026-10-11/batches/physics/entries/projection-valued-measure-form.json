@@ -1,0 +1,53 @@
+{
+  "id": "projection-valued-measure-form",
+  "entry": {
+    "id": "projection-valued-measure-form",
+    "title": "Projection-valued / scalar spectral measure",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A normalized projection-valued measure E assigns orthogonal projections to Borel subsets of the spectrum, with E(whole space)=I, multiplicativity under intersections and countable additivity in the strong operator topology. Pairing vectors yields complex measures μₓᵧ(S)=⟨x,E(S)y⟩; μₓₓ is positive. These measures support spectral integration. Current domain-aware PhysProof work uses Borel-grade PVMs; legacy all-subsets records carry stronger requirements.</p>\n<details><summary>Intuition and limits</summary><p class=\"plain-text\">A spectral filter keeps the part of a state associated with a chosen range of values. Pairing the filtered state with another vector turns this operator-valued selection into a scalar measure.</p></details>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean"
+    },
+    "match_terms": [
+      "scalar spectral measure",
+      "scalar spectral measures"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "608fa6ae945c8b4c01a0ca9bd84695ae327bf04b023cc7e30c50eade0bec85c5",
+        "lines_or_sections": "1475–1486",
+        "supports": "Off-diagonal complex measure from projection expectations."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e255274045b97959534045075ec7c0cba2baecbf8763fd2c49388a0f2070003c",
+        "lines_or_sections": "225–242, 546–564",
+        "supports": "Borel-grade integrability domain and unbounded operator."
+      }
+    ],
+    "findings": [
+      "Deleted obsolete claim that stepApprox_convergence remains a private axiom. Stated countable additivity in strong topology and normalized PVM convention."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

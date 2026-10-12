@@ -1,0 +1,53 @@
+{
+  "id": "hawking-area-theorem",
+  "entry": {
+    "id": "hawking-area-theorem",
+    "title": "Hawking area theorem",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Hawking’s classical area theorem gives nondecreasing event-horizon area under its energy and global spacetime assumptions. It is distinct from semiclassical Hawking evaporation.</p>\n<p class=\"entry-scope\">The project’s inequality comparing squared GW150914 masses is a simplified nonspinning proxy. Kerr horizon area also depends on spin, so that arithmetic alone is not an observational test of the full area theorem.</p>\n\n<p>Source: <code>PhysProof/Foundations/Holography/AreaTheorem.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Holography/AreaTheorem.lean"
+    },
+    "match_terms": [
+      "Hawking area theorem",
+      "area theorem"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/Holography/AreaTheorem.lean",
+      "https://arxiv.org/html/gr-qc/9912119v1"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Holography/AreaTheorem.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "2e6112b2cbc80f6477e596198b615a1e0d0939969334126c3efbd24d08a20396",
+        "lines_or_sections": "130–185",
+        "supports": "Arithmetic on specified central masses, not Kerr areas."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/gr-qc/9912119v1",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Section 2, null energy and global predictability; section 4.1",
+        "supports": "Classical area theorem assumptions and semiclassical evaporation exception."
+      }
+    ],
+    "findings": [
+      "Retained proxy caveat and distinction from evaporation. Source explicitly requires null energy and global predictability."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

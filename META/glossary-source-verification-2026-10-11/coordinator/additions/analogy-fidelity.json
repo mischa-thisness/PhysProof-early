@@ -1,0 +1,67 @@
+{
+  "id": "analogy-fidelity",
+  "entry": {
+    "id": "analogy-fidelity",
+    "title": "Analogy fidelity",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [
+      "analogy fidelity",
+      "analogy confidence",
+      "metaphor fidelity",
+      "metaphor confidence",
+      "PLG confidence"
+    ],
+    "match_terms": [
+      "analogy fidelity",
+      "analogy confidence",
+      "metaphor fidelity",
+      "metaphor confidence",
+      "PLG confidence"
+    ],
+    "html": "<p class=\"entry-definition\">Analogy fidelity is an authored assessment of how closely an explanatory metaphor preserves the mathematical or physical relationships it represents. A PLG records this assessment on a 0–100 scale.</p>\n<p class=\"entry-scope\">The project bands are structurally faithful (90–100), good intuition (60–89), evocative but lossy (30–59) and loose mnemonic (0–29). A score below 60 requires a stated limitation. The number is not a calibrated probability, a file-confidence rating or evidence that the associated theorem is proved. A faithful analogy can describe an open problem; a proved theorem can have a weak analogy.</p>\n<!--P:analogy-fidelity--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A subway map can preserve connections while distorting distances. The useful comparison and its distortion should both be stated; the rating does not check the railway itself.</p></div></details><!--/P-->\n<p>Sources: <code>docs/PLAIN-LANGUAGE-PROTOCOL.md</code> and <code>scripts/plg_lib.py</code>.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "88f15150308a4cf8726525412afe0b5ab51e422a",
+      "source": "docs/PLAIN-LANGUAGE-PROTOCOL.md",
+      "sources": [
+        "scripts/plg_lib.py"
+      ],
+      "scope": "Direct manual and validator comparison by independent project reviewer and coordinator. Disclosure validation is distinct from scientific evaluation."
+    },
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Definition, distinctions, example fidelity and precise prose forms."
+    },
+    "source_references": [
+      "docs/PLAIN-LANGUAGE-PROTOCOL.md",
+      "scripts/plg_lib.py"
+    ]
+  },
+  "evidence": {
+    "disposition": "new-source-reviewed-concept",
+    "sources": [
+      {
+        "path_or_url": "docs/PLAIN-LANGUAGE-PROTOCOL.md",
+        "sha256_if_local": "1703465495f48e991a5f2cb8246694594cc0d80a2c50a079092d02b967abe25a",
+        "lines_or_sections": "16–51: PLG fields and confidence bands; 53–74: surface formats",
+        "supports": "Authored analogy assessment and its distinction from proof status; low ratings require a limitation.",
+        "revision_or_access_date": "Git revision 88f15150308a4cf8726525412afe0b5ab51e422a"
+      },
+      {
+        "path_or_url": "scripts/plg_lib.py",
+        "sha256_if_local": "9912c4e57093f445f564b35ad109a896476080c9997d146980c1231358ce8dd6",
+        "lines_or_sections": "46–62: bands; 95–132: validate_plg; 159–224: parsers",
+        "supports": "The validator checks disclosure fields and numeric conversion, not whether the metaphor is scientifically faithful.",
+        "revision_or_access_date": "Git revision 88f15150308a4cf8726525412afe0b5ab51e422a"
+      }
+    ],
+    "reviewers": [
+      "Independent project/glossary reviewer (read-only)",
+      "Codex glossary coordinator"
+    ],
+    "findings": "The previous protocol mapping named file confidence, which measures a different thing. PLG and analogy fidelity need their own definitions. The validator accepts high-rated non-metaphorical text, so a passing structural gate does not establish the analogy’s semantic quality. Bare confidence, fidelity and plain language remain excluded from automatic matching."
+  }
+}

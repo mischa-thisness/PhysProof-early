@@ -1,0 +1,50 @@
+{
+  "id": "worktree-isolation",
+  "entry": {
+    "id": "worktree-isolation",
+    "title": "worktree isolation",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A Git worktree gives a task a separate checkout backed by shared repository history. PhysProof pairs each writing worktree with a branch and a claim for its owned paths.</p>\n<p>Use a separate writable build cache and coordinate shared interfaces. Worktrees still share resources such as Git administration and external services; they do not grant independent authority over integration or publication.</p>\n<p>A separate desk protects local papers, but does not create a separate building or an independent release process.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "docs/COORDINATION.md",
+      "sources": [
+        "docs/COORDINATION.md"
+      ],
+      "scope": "Preserved the limits of isolation and added concrete current constraints."
+    },
+    "match_terms": [
+      "worktree isolation"
+    ],
+    "source_references": [
+      "AGENTS.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Preserved the limits of isolation and added concrete current constraints."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/COORDINATION.md",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "dd2d08a75e610d75e21bc0e86b346ab05ce05f94ea9e6cfe111b972fb8b7f04a",
+        "lines_or_sections": "Before writing; Shared registry; Validation and handoff",
+        "supports": "Separate checkouts share Git administration and need path claims and isolated writable build caches."
+      }
+    ],
+    "findings": [
+      "Current contract requires claims and independent writable caches, beyond separate source files."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Preserved the limits of isolation and added concrete current constraints.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

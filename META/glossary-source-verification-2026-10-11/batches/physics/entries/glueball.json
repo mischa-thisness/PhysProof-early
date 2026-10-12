@@ -1,0 +1,53 @@
+{
+  "id": "glueball",
+  "entry": {
+    "id": "glueball",
+    "title": "Glueball",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A glueball is a bound state made from gauge-field excitations in a confining theory. Pure-gauge lattice calculations predict a spectrum of glueball masses.</p>\n<p class=\"entry-scope\">The recorded lattice values are numerical theory inputs, not direct glueball measurements and not a proof of continuum Yang–Mills existence. Agreement with a positivity bound is a limited consistency check.</p>\n\n<p>Source: <code>PhysProof/Validation/ParticlePhysics/GlueballTest.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean"
+    },
+    "match_terms": [
+      "glueball",
+      "glueballs"
+    ],
+    "source_references": [
+      "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+      "https://arxiv.org/abs/hep-lat/0510074"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "9460da400f9990a26249117b99af6cd499ca561d6f824addbb003f3185e78a17",
+        "lines_or_sections": "218–275; 305–323",
+        "supports": "Lattice theory input masses and documented string-tension citation defect."
+      },
+      {
+        "path_or_url": "https://arxiv.org/abs/hep-lat/0510074",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Abstract",
+        "supports": "Numerical anisotropic-lattice glueball calculation."
+      }
+    ],
+    "findings": [
+      "Retained numerical-theory rather than direct-measurement distinction. Existing source warning on string tension remains unresolved and is not validated by this glossary review."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "abstract-syntax-tree",
+  "entry": {
+    "id": "abstract-syntax-tree",
+    "title": "abstract syntax tree (AST)",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">An abstract syntax tree (AST) represents a program as constructors and their children. A loop node contains its body as a subtree; the length of the outer instruction list counts the loop once.</p>\n<p class=\"entry-scope\">Consequently top-level AST length, total recursive node count, serialized character count and encoded bit length are different measurements. PhysProof’s gap-detector example has 29 top-level nodes and 102 serialized instructions.</p>\n\n<p>Source: <code>PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "source": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+      "sources": [
+        "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean"
+      ],
+      "scope": "Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication."
+    },
+    "match_terms": [
+      "abstract syntax tree",
+      "abstract syntax trees",
+      "AST"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+        "sha256_if_local": "a33caf6aacea5f663b47c1903788908f1732404d0a52bbad834f67184c5ed61b",
+        "revision_or_access_date": "Git revision 48ee95d0d934b59251b297033da35e2d4607a167",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-10",
+      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "source": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+      "sources": [
+        "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean"
+      ],
+      "scope": "Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication."
+    }
+  }
+}

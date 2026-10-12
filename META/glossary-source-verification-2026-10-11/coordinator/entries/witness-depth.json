@@ -1,0 +1,44 @@
+{
+  "id": "witness-depth",
+  "entry": {
+    "id": "witness-depth",
+    "title": "witness depth",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Witness depth distinguishes the literal objects a theorem uses from the richer objects required by its scientific interpretation. A proof can be valid for a small or degenerate witness while leaving the intended physical claim open.</p>\n<p class=\"entry-scope\">Review the statement, its concrete witnesses and its premises. A companion theorem or audit label makes the gap visible but does not itself eliminate it. This semantic question is separate from the current number of proof-kind categories.</p>\n\n<p>Source: <code>docs/WITNESS-DEPTH.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+      "source": "docs/WITNESS-DEPTH.md",
+      "sources": [],
+      "scope": "Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication."
+    },
+    "match_terms": [
+      "witness depth",
+      "witness-depth"
+    ],
+    "source_references": [
+      "docs/WITNESS-DEPTH.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/WITNESS-DEPTH.md",
+        "revision_or_access_date": "Git revision 6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+        "lines_or_sections": "The distinction concretely; Why the four detectors miss it; companion limits",
+        "supports": "Retained the difference between a valid theorem about specified witnesses and its intended scientific interpretation. Detector labels and companions do not close the semantic gap.",
+        "sha256_if_local": "016ae5affe7558141294b306b25daf2fa63784e5171fe96cadd7d266c547e2b1"
+      }
+    ],
+    "findings": "Retained the difference between a valid theorem about specified witnesses and its intended scientific interpretation. Detector labels and companions do not close the semantic gap.",
+    "disposition": "source-reviewed"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "atlas-frontier",
+  "entry": {
+    "id": "atlas-frontier",
+    "title": "frontier (ready to be closed)",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Atlas frontier is a planning filter for selected unfinished or assumption-carrying statuses whose recorded direct dependencies all have a pure-like status. The allowed dependency statuses include definitions, structures, instances and other definition-like categories as well as kernel-pure theorems.</p>\n<p>There are additional restrictions for nodes with no recorded edges. This classification uses the available reference graph and census; it does not prove that all logical prerequisites are shown, the statement is correct, or its proof can be completed today.</p>\n<p>Intuition: the filter marks candidates near the recorded boundary of unfinished work. Each candidate still needs statement and dependency review.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "dashboard/src/atlas/graph/traverse.js",
+      "sources": [
+        "dashboard/src/atlas/graph/traverse.js"
+      ],
+      "scope": "Corrected the prerequisites from exclusively kernel-pure to the implementation’s pure-like status set."
+    },
+    "match_terms": [
+      "atlas frontier"
+    ],
+    "source_references": [
+      "docs/DASHBOARD-GUIDE.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Corrected the prerequisites from exclusively kernel-pure to the implementation’s pure-like status set."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "dashboard/src/atlas/graph/traverse.js",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "4163e374b9411faa52d7c54b35d43d0fae2697c86dbd6e578f24daf1ac9246f6",
+        "lines_or_sections": "72–91",
+        "supports": "OPEN_LIKE eligibility and PURE_LIKE prerequisites include definition-like categories; empty-edge exception."
+      }
+    ],
+    "findings": [
+      "Matched PURE_LIKE/OPEN_LIKE sets rather than claiming all direct dependencies are kernel-pure theorems."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Corrected the prerequisites from exclusively kernel-pure to the implementation’s pure-like status set.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

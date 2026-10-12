@@ -1,0 +1,65 @@
+{
+  "id": "hilbert-tensor-product",
+  "entry": {
+    "id": "hilbert-tensor-product",
+    "title": "Tensor product (of Hilbert spaces)",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The <strong>Hilbert tensor product</strong> of two Hilbert spaces is the completion of their algebraic tensor product for the inner product $\\langle a\\otimes b,c\\otimes d\\rangle=\\langle a,c\\rangle\\langle b,d\\rangle$.</p>\n<p class=\"entry-scope\">General vectors are limits of finite sums of simple tensors and need not factor as a single tensor. In finite dimensions, dimensions multiply. PhysProof’s particle sectors use completed symmetric or exterior powers; these constructions do not alone establish an interacting quantum field theory.</p>\n<!--P:hilbert-tensor-product--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Pairing one basis choice from each factor gives a basis for the finite-dimensional joint space. Superpositions of such pairs include states that cannot be written as one product.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/TensorProduct.lean\" target=\"_blank\" rel=\"noopener\">TensorProduct.lean</a>, <code>PhysProof/Mathlib/HilbertTensorProduct.lean</code>, <code>PhysProof/Physics/QFT/FreeField/FockSpace.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/TensorProduct.lean",
+      "sources": [
+        "PhysProof/Mathlib/HilbertTensorProduct.lean",
+        "PhysProof/Physics/QFT/FreeField/FockSpace.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Hilbert tensor product",
+      "tensor product of Hilbert spaces"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/TensorProduct.lean",
+      "PhysProof/Mathlib/HilbertTensorProduct.lean",
+      "PhysProof/Physics/QFT/FreeField/FockSpace.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/TensorProduct.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "d447a5b721b58b9777aa12940b2c7fa29568897da92232419a29ebab32142a35",
+        "lines_or_sections": "13–38, 64–78",
+        "supports": "Algebraic tensor-product inner product and its pure-tensor formula; the source distinguishes completion as additional work."
+      },
+      {
+        "path_or_url": "PhysProof/Mathlib/HilbertTensorProduct.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "8395ba05405062f8a7f22c231f01aca4389033310253fbc405fcc82114012e65",
+        "lines_or_sections": "143–168, 195–202",
+        "supports": "Project symmetric/exterior wrappers are UniformSpace.Completion."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e1a6277284fd60d7af20fa22bfcc640305bd5ddb3a63303aa93e8a07ba9db227",
+        "lines_or_sections": "348–365, 1590–1625, 1627–1642, 2460–2493, 2510–2521, 5950–5961",
+        "supports": "Algebraic symmetric/exterior sectors, their Hilbert completions and the lp direct sums used as Fock-space carriers."
+      }
+    ],
+    "findings": [
+      "Separated algebraic tensor product from Hilbert completion and removed dated file-wide proof-status claims."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

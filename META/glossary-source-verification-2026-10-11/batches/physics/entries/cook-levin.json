@@ -1,0 +1,61 @@
+{
+  "id": "cook-levin",
+  "entry": {
+    "id": "cook-levin",
+    "title": "Cook–Levin theorem",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Cook–Levin theorem says Boolean satisfiability is NP-complete: every polynomial-time-verifiable decision problem reduces to satisfiability by a polynomial-time transformation preserving its answer, and SAT is itself in NP. In the inspected PhysProof development, <code>originalNP_reduces</code> supplies an actual timed finite-alphabet machine reduction to a specified encoded CNF language. That result establishes its NP-hardness. Membership of that encoded language in NP, a conversion to 3-CNF, and P versus NP are separate claims.</p>\n<p><a href=\"https://www.cs.toronto.edu/~sacook/homepage/1971.pdf\" rel=\"noopener\" target=\"_blank\">Source: https://www.cs.toronto.edu/~sacook/homepage/1971.pdf</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/Complexity/CookLevin/Model.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/Complexity/CookLevin/Model.lean</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/Complexity/CookLevin/TimedTableau.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/Complexity/CookLevin/TimedTableau.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://www.cs.toronto.edu/~sacook/homepage/1971.pdf"
+    },
+    "match_terms": [
+      "Cook–Levin",
+      "Cook–Levin theorem"
+    ],
+    "source_references": [
+      "https://www.cs.toronto.edu/~sacook/homepage/1971.pdf",
+      "PhysProof/Foundations/Complexity/CookLevin/Model.lean",
+      "PhysProof/Foundations/Complexity/CookLevin/TimedTableau.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://www.cs.toronto.edu/~sacook/homepage/1971.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Printed p152, Theorem1 proof, visually inspected scanned page",
+        "supports": "Polynomial construction of CNF A(w), satisfiable iff nondeterministic machine accepts w."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Complexity/CookLevin/Model.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "03359204d6187e2888d894dc40309ebc40d765ce0b3626ad7e595779871585f9",
+        "lines_or_sections": "15–39",
+        "supports": "Explicit encoded finite-alphabet polynomial verifier and certificate bound."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Complexity/CookLevin/TimedTableau.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "33d6dba676896ffc78c45409394aba56e0a9a2d530e2abebc5d387324f7e8f3c",
+        "lines_or_sections": "1–12; 34–86",
+        "supports": "Timed finite-alphabet reduction and originalNP_reduces; SAT membership remains separate."
+      }
+    ],
+    "findings": [
+      "Updated generic growing-tree description to exact inspected theorem boundary. The source proves NP-hardness for an encoded CNF language; no assertion that its NP-membership proof is present."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

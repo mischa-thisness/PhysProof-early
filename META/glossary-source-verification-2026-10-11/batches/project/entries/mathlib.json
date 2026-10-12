@@ -1,0 +1,55 @@
+{
+  "id": "mathlib",
+  "entry": {
+    "id": "mathlib",
+    "title": "Mathlib",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect height=\"52\" rx=\"3\" stroke=\"var(--fg-dim)\" width=\"56\" x=\"12\" y=\"14\"></rect><line stroke=\"var(--rule)\" x1=\"12\" x2=\"68\" y1=\"31\" y2=\"31\"></line><line stroke=\"var(--rule)\" x1=\"12\" x2=\"68\" y1=\"48\" y2=\"48\"></line><rect fill=\"currentColor\" height=\"9\" stroke=\"none\" width=\"5\" x=\"18\" y=\"18\"></rect><rect fill=\"currentColor\" height=\"9\" stroke=\"none\" width=\"5\" x=\"26\" y=\"18\"></rect><rect fill=\"var(--accent2)\" height=\"9\" stroke=\"none\" width=\"5\" x=\"34\" y=\"18\"></rect><rect fill=\"var(--accent2)\" height=\"9\" stroke=\"none\" width=\"5\" x=\"18\" y=\"35\"></rect><rect fill=\"currentColor\" height=\"9\" stroke=\"none\" width=\"5\" x=\"26\" y=\"35\"></rect><rect fill=\"none\" height=\"10\" stroke=\"var(--warn)\" stroke-dasharray=\"2 2\" width=\"5\" x=\"50\" y=\"52\"></rect></svg>\n<p class=\"entry-definition\">Mathlib is the community-developed mathematics library for Lean. PhysProof searches its available declarations first, then develops missing mathematics in this repository under its construction policy.</p>\n<p>Search tactics use the imported environment; they do not automatically search every unimported library file. A missing result may be represented as an explicit unfinished proof or a tracked project assumption, but a library gap does not by itself justify introducing an axiom.</p>\n<p>Intuition: reuse a well-stocked mathematical pantry, while keeping a clear record of ingredients that still have to be established.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "AGENTS.md",
+      "sources": [
+        "AGENTS.md",
+        "lake-manifest.json"
+      ],
+      "scope": "Removed the claim that every missing ingredient automatically becomes an axiom; the policy supports reuse and explicit unfinished work."
+    },
+    "match_terms": [
+      "Mathlib"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Removed the claim that every missing ingredient automatically becomes an axiom; the policy supports reuse and explicit unfinished work."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "AGENTS.md",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e4452722855aed8563a7b39684ae8be4984e0d12379300da43074fbbbf3bbf06",
+        "lines_or_sections": "Core Principles: Mathlib-eager, in-house-committed",
+        "supports": "Search Mathlib first and build missing mathematics in house."
+      },
+      {
+        "path_or_url": "lake-manifest.json",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lines_or_sections": "mathlib package revision",
+        "supports": "Project pins the dependency version."
+      }
+    ],
+    "findings": [
+      "Corrected automatic conversion of all library gaps into Mathlib-debt axioms."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Removed the claim that every missing ingredient automatically becomes an axiom; the policy supports reuse and explicit unfinished work.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

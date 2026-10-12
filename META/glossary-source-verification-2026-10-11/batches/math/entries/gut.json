@@ -1,0 +1,75 @@
+{
+  "id": "gut",
+  "entry": {
+    "id": "gut",
+    "title": "GUT / grand unification",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A grand unified theory places the Standard Model gauge structure in a larger gauge model, such as SU(5) or Spin(10), with specified matter representations and symmetry breaking. These are candidate physical theories; embedding groups alone does not establish the dynamics or empirical predictions.</p>\n<p class=\"entry-scope\">PhysProof proves a concrete Standard Model quotient embedding into SU(5). Its SU(5) capstone takes a mass-gap theory and a symmetry-breaking equivalence as inputs; its so-called unconditional companion obtains the mass-gap component from an imported axiom. The inspected Spin(10) carrier and inclusion are axiomatic, and the bare inclusion homomorphism does not supply injectivity. A Spin(10)16 includes a right-handed-neutrino degree of freedom beyond the minimal15 Weyl fields.</p>\n<!--P:gut--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A larger symmetry can organize several kinds of particles in one mathematical framework. Showing the organization fits is different from proving nature uses it or deriving all of its dynamical consequences.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Targets/GrandUnification.lean</code>, <code>PhysProof/Physics/GUT/GeorgiGlashow.lean</code>, <code>PhysProof/Physics/GUT/Spin10Model.lean</code>, <a href=\"https://math.ucr.edu/home/baez/guts.pdf\" target=\"_blank\" rel=\"noopener\">guts.pdf</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Targets/GrandUnification.lean",
+      "sources": [
+        "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+        "PhysProof/Physics/GUT/Spin10Model.lean",
+        "https://math.ucr.edu/home/baez/guts.pdf"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "GUT",
+      "grand unification",
+      "grand unified theory"
+    ],
+    "source_references": [
+      "PhysProof/Targets/GrandUnification.lean",
+      "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "PhysProof/Physics/GUT/Spin10Model.lean",
+      "https://math.ucr.edu/home/baez/guts.pdf"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Targets/GrandUnification.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "0b46e3425fb64085f01d90ed5fb5e88e8e18d348ab9b0ad899636d8e002585d2",
+        "lines_or_sections": "333–376;623–660",
+        "supports": "Capstone hypotheses and axiom-backed companion."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "6daf3b712bcfe0acd88a5454825264ff6b56ade846433ebfc0a1c2e06d432005",
+        "lines_or_sections": "488–548",
+        "supports": "Concrete quotient embedding and conjugate fundamental action."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/GUT/Spin10Model.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "df3715e513da1a988db0f7f2877e4664f170307ea42610570326b3b7dc95819d",
+        "lines_or_sections": "124–203;229–236",
+        "supports": "Axiomatic Spin10 and unqualified inclusion homomorphism."
+      },
+      {
+        "path_or_url": "https://math.ucr.edu/home/baez/guts.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Sections2–3: Standard Model and grand-unified representations",
+        "supports": "Minimal matter count and right-handed-neutrino extension."
+      }
+    ],
+    "findings": [
+      "Retained genuine SU5 embedding while exposing capstone inputs and stronger-sounding unconditional name."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

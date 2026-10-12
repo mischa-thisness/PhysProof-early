@@ -1,0 +1,66 @@
+{
+  "id": "bounded-unbounded-operator",
+  "entry": {
+    "id": "bounded-unbounded-operator",
+    "title": "bounded vs unbounded operator",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A linear operator $T:D(T)\\to H$ between normed spaces is <strong>bounded</strong> if one finite constant $C$ satisfies $\\|Tx\\|\\le C\\|x\\|$ for every $x\\in D(T)$. It is <strong>unbounded</strong> when no such uniform constant exists. For linear maps this boundedness is equivalent to continuity in the domain’s inherited norm.</p>\n<p class=\"entry-scope\">An arbitrary algebraic linear map on an infinite-dimensional space can be everywhere defined and discontinuous. For symmetric operators on a Hilbert space, however, the Hellinger–Toeplitz theorem says an everywhere-defined operator is bounded. The project type named UnboundedOperator also contains bounded operators.</p>\n<!--P:bounded-unbounded-operator--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A bounded amplifier has one gain limit that works for every allowed input. Checking that each particular output is finite does not establish a uniform gain limit.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Analysis/UnboundedOperator/Basic.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/Adjoint.lean</code>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Normed/Operator/BoundedLinearMaps.lean\" target=\"_blank\" rel=\"noopener\">BoundedLinearMaps.lean</a>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+      "sources": [
+        "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Normed/Operator/BoundedLinearMaps.lean"
+      ],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "bounded operator",
+      "unbounded operator",
+      "unbounded operators"
+    ],
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+      "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+      "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Normed/Operator/BoundedLinearMaps.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "b524b76ca31ff3ac5473c73e5141a77571e6b301b1e6f42880fdff4481b9be87",
+        "lines_or_sections": "172–224",
+        "supports": "Dense-domain operator data and graph, closedness and closability definitions; the type also admits bounded operators."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "509cc1f1c42ffaa55062d87a9e4a935ba4a788e849bff30f72999647b64213db",
+        "lines_or_sections": "540–578",
+        "supports": "Hellinger–Toeplitz statement and proof: everywhere-defined symmetry implies a uniform norm bound."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Normed/Operator/BoundedLinearMaps.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "6f649bf27faf368e08822b070b13a796a0e7d739f6d8f7f5b6d0433454e23c2c",
+        "lines_or_sections": "13–24, 72–107",
+        "supports": "Continuous linear maps and their norm bounds."
+      }
+    ],
+    "findings": [
+      "Separated unboundedness from proper-domain status and highlighted the hypotheses of Hellinger–Toeplitz; removed unsupported proof-status assertions."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

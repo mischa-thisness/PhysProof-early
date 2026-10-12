@@ -1,0 +1,45 @@
+{
+  "id": "constructor-task",
+  "entry": {
+    "id": "constructor-task",
+    "title": "Task / possible vs impossible (constructor theory)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Constructor theory describes tasks by allowed input-to-output transformations and asks which can be performed repeatedly to arbitrarily high accuracy. PhysProof’s current Task is a single pair of input and output attributes, and a Constructor supplies an exact transformation between them. Its repeatability condition uses the opaque ConstructorRetainsAbility proposition with a named placeholder axiom. The local record has no approximation parameter, so its existence is a model-level possibility statement rather than a complete physical realizability criterion.</p>\n<details><summary>Intuition and limits</summary><p class=\"plain-text\">A task states what a machine should do. Establishing that a physical machine can do it repeatedly requires more than writing the input and output specification.</p></details>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/ConstructorTheory/Task.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/ConstructorTheory/Task.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/ConstructorTheory/Task.lean"
+    },
+    "match_terms": [
+      "constructor task",
+      "constructor-theoretic task"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Foundations/ConstructorTheory/Task.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/ConstructorTheory/Task.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a981ad9c34c2bd5b1288f798c668db381cc3a99e305fb5639b920d4a2bd87883",
+        "lines_or_sections": "165–183; 238–310",
+        "supports": "One input/output attribute pair, transform, repeatability placeholder and possibility definition."
+      }
+    ],
+    "findings": [
+      "Separated abstract constructor-theory ambition from actual exact local record; no accuracy parameter in local Task."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "operator-domain",
+  "entry": {
+    "id": "operator-domain",
+    "title": "domain / dense domain",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The <strong>domain</strong> $D(T)$ of a linear operator is the vector subspace on which its action is specified. For an unbounded operator it is part of the mathematical object: an action formula without its domain generally does not determine the operator.</p>\n<p class=\"entry-scope\">PhysProof’s UnboundedOperator explicitly stores a submodule, a proof that it is dense, and a linear map from that submodule to the Hilbert space. Density means approximation in the Hilbert-space norm; it does not mean almost-everywhere membership with respect to a measure. The domain may equal the whole space.</p>\n<!--P:operator-domain--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Two machines can use the same rule on their common inputs yet be different operators because they admit different inputs. Boundary conditions can be part of those admission rules.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Analysis/UnboundedOperator/Basic.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "operator domain",
+      "dense domain",
+      "dense domains"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    },
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/Basic.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "b524b76ca31ff3ac5473c73e5141a77571e6b301b1e6f42880fdff4481b9be87",
+        "lines_or_sections": "172–224",
+        "supports": "Dense-domain operator data and graph, closedness and closability definitions; the type also admits bounded operators."
+      }
+    ],
+    "findings": [
+      "Verified actual domain/domain_dense/toFun fields. Replaced the analogy’s measure-theoretic “almost everywhere” confusion and avoided claiming every domain must be proper."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

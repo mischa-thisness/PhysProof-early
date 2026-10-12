@@ -1,0 +1,47 @@
+{
+  "id": "fabrication-lint",
+  "entry": {
+    "id": "fabrication-lint",
+    "title": "fabrication lint",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><rect height=\"44\" rx=\"2\" stroke=\"currentColor\" width=\"34\" x=\"14\" y=\"12\"></rect><line stroke=\"var(--rule)\" x1=\"20\" x2=\"42\" y1=\"22\" y2=\"22\"></line><line stroke=\"var(--rule)\" x1=\"20\" x2=\"42\" y1=\"30\" y2=\"30\"></line><line stroke=\"var(--bad)\" stroke-dasharray=\"3 3\" x1=\"20\" x2=\"34\" y1=\"38\" y2=\"38\"></line><circle cx=\"58\" cy=\"50\" r=\"12\" stroke=\"var(--bad)\" stroke-width=\"2.2\"></circle><line stroke=\"var(--bad)\" stroke-width=\"2.2\" x1=\"67\" x2=\"74\" y1=\"59\" y2=\"66\"></line><path d=\"M53 45 L63 55 M63 45 L53 55\" stroke=\"var(--bad)\" stroke-width=\"1.6\"></path></svg>\n<p class=\"entry-definition\">The fabrication lint checks eligible identifiers and Lean paths mentioned in current prose against the implementation and repository history it searches. It distinguishes absent names, never-seen paths, moved paths and qualified planning mentions.</p>\n<p>A token match establishes presence in that search universe, not that the cited theorem has the claimed type or is proved. Conversely, an absence finding needs review for renames, qualification and missing dependencies.</p>\n<p>It checks whether a catalogue label points to something; checking what that object actually does is a separate task.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/lint-name-existence.py",
+      "sources": [
+        "scripts/lint-name-existence.py"
+      ],
+      "scope": "Narrowed absence findings to the searched universe and removed fixed integrity-check position."
+    },
+    "match_terms": [
+      "fabrication lint"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Narrowed absence findings to the searched universe and removed fixed integrity-check position."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/lint-name-existence.py",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "476b6c26950b617057a6d424fddaece4f62d345ce5bbe41fd51843f13084723c",
+        "lines_or_sections": "build_token_set, path_ever_existed, scan; lines 348–429,526–674",
+        "supports": "Compares eligible code spans with an implementation token universe; distinguishes planned/advisory/moved cases."
+      }
+    ],
+    "findings": [
+      "Token presence is weaker than declaration-level semantic verification; absent matches are not conclusive fabrication."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Narrowed absence findings to the searched universe and removed fixed integrity-check position.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

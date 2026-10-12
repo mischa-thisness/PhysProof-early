@@ -1,0 +1,74 @@
+{
+  "id": "filter-precision",
+  "entry": {
+    "id": "filter-precision",
+    "title": "filter precision",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Filter precision is the probability that an accepted item is good. If the input good fraction is $p$, good items pass with conditional probability $c$, and bad items pass with conditional probability $\\varepsilon$, then precision is $pc/[pc+(1-p)\\varepsilon]$, provided the acceptance probability in the denominator is positive. These quantities are probabilities in $[0,1]$ when the formula is read statistically.</p>\n<p class=\"entry-scope\">With a sound filter ($\\varepsilon=0$), $p&gt;0$ and $c&gt;0$, precision is one and therefore cannot distinguish different positive input success rates. The acceptance rate $pc$ determines $p$ only when $c$ is fixed and known, and measuring it requires the attempt count. The formula is a conditional-probability identity, not an assumption that successive items are independent; independent attempts enter the module’s separate repeated-search model. With no accepted items, statistical precision is undefined even though Lean’s totalized division returns zero. In the reporting model, success reports are complete and failure reports occur at rate $q$: for $0&lt;p&lt;1$, the reported rate equals $p$ exactly at $q=1$, while known $q&gt;0$ permits recovery of $p$.</p>\n<!--P:filter-precision--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A flawless pile of accepted answers shows that the filter worked on that pile. It does not reveal how many failed attempts came before it. The attempt count and the filter’s known tendency to accept good answers answer a different question.</p></div></details><!--/P-->\n<p>Reviewed source: <code>PhysProof/Foundations/ProofEconomy/FilterPrecision.lean</code>; <code>PhysProof/Foundations/Metatheory/TaoMath2.lean</code>. Declarations: <code>precision</code>, <code>acceptRate</code>, <code>precision_sound</code>, <code>sound_acceptRate_injective</code>, <code>reportedRate_eq_iff_full</code>, <code>reportedRate_injOn</code>, <code>one_filter_two_questions</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
+      "sources": [
+        "PhysProof/Foundations/Metatheory/TaoMath2.lean",
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    },
+    "match_terms": [
+      "filter precision",
+      "false-pass rate",
+      "false pass rate"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
+      "PhysProof/Foundations/Metatheory/TaoMath2.lean",
+      "META/glossary-resume-2026-10-11/content/source-review.json"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Definition, visible qualifications, analogy and explicit matching phrases reviewed together; formal model results kept separate from empirical claims and still-open targets."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "META/glossary-resume-2026-10-11/content/source-review.json",
+        "sha256_if_local": "e2c5c1f9d7cde0ae922d72991ad55f66c195a353a6b5ef39d4e7db94e518f114",
+        "revision_or_access_date": "Git revision 87d6d9e4a339b244b6c828cc16175f4758bd300b",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Metatheory/TaoMath2.lean",
+        "sha256_if_local": "1b93db1ea7559dec12bbd4818d39d38db5e59cb6bbff811938fe8436163ccfe1",
+        "revision_or_access_date": "Git revision 87d6d9e4a339b244b6c828cc16175f4758bd300b",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
+        "sha256_if_local": "fcd061dbba93289356cf057ec9b47161003da8c18a514fcce4ea39d5a698ffd9",
+        "revision_or_access_date": "Git revision 87d6d9e4a339b244b6c828cc16175f4758bd300b",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
+      "sources": [
+        "PhysProof/Foundations/Metatheory/TaoMath2.lean",
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    }
+  }
+}

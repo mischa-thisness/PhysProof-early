@@ -1,0 +1,53 @@
+{
+  "id": "observable-selfadjoint",
+  "entry": {
+    "id": "observable-selfadjoint",
+    "title": "Observable / self-adjoint operator / expectation value",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A sharp quantum observable is represented by a self-adjoint operator and its spectral measure. For a normalized vector in the operator domain, its expectation is ⟨ψ,Aψ⟩; more general expectations use suitable integrability. Outcomes may belong to continuous spectrum. General measurements use POVMs. PhysProof’s <code>Observable</code> in <code>HilbertSpaceQM.lean</code> covers bounded operators; unbounded Hamiltonians require the separate domain-aware framework.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/Quantum/HilbertSpaceQM.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/Quantum/HilbertSpaceQM.lean</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Analysis/UnboundedOperator/Spectrum.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Analysis/UnboundedOperator/Spectrum.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean"
+    },
+    "match_terms": [
+      "quantum observable",
+      "quantum observables"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "PhysProof/Analysis/UnboundedOperator/Spectrum.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "d2dee72c735f28fa250188d7cafc27cad120c6d34c4451d5338afd55a40b2822",
+        "lines_or_sections": "146–192",
+        "supports": "Observable record uses bounded self-adjoint operators and normalized-vector expectation."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a6da6c2886cceab29c632eebd3db4f77509986a0baace69fa1a68d78d54b1f3a",
+        "lines_or_sections": "224–239",
+        "supports": "Continuous spectrum differs from eigenvalues."
+      }
+    ],
+    "findings": [
+      "General definition retained, with explicit bounded local-model qualification added."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

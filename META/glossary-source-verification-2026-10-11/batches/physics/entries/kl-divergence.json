@@ -1,0 +1,47 @@
+{
+  "id": "kl-divergence",
+  "entry": {
+    "id": "kl-divergence",
+    "title": "Kullback–Leibler divergence (Gibbs' inequality)",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">For finite distributions, Dkl(p∥q)=∑ᵢpᵢ log(pᵢ/qᵢ), with the usual zero-mass conventions. It is nonnegative and vanishes exactly when p=q. It is asymmetric and is not a distance metric. PhysProof’s real-valued core results assume full support of q; if q vanishes where p is positive, standard KL is infinite. Natural logarithms give nats, while base-two logarithms give bits.</p>\n<details><summary>Intuition and limits</summary><p class=\"plain-text\">KL is the expected ideal coding penalty for using q when outcomes follow p. It measures mismatch within a specified model, not every kind of scientific error.</p></details>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean"
+    },
+    "match_terms": [
+      "Kullback-Leibler divergence",
+      "KL divergence",
+      "Gibbs' inequality",
+      "Gibbs’ inequality"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "b952316f1928405b40916c664c1ac6a4642766cbd0c5044b54b0e3628e5fec0d",
+        "lines_or_sections": "125–128; 174–204; 242–289; 486–501",
+        "supports": "Full-support Gibbs theorem, equality characterization and asymmetry."
+      }
+    ],
+    "findings": [
+      "Retained directional rather than metric meaning; made zero-support/infinity caveat explicit and removed stale census."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

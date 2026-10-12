@@ -1,0 +1,51 @@
+{
+  "id": "sorry2lemma",
+  "entry": {
+    "id": "sorry2lemma",
+    "title": "sorry2lemma / disprove",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The sorry2lemma workflow attempts to replace an open proof with a justified lemma or finds a counterexample showing that the statement needs repair.</p>\n<p class=\"entry-scope\">A candidate must meet the project’s statement-integrity and integration checks. Builds use scripts/lake-build.sh; a local successful command alone is not the whole landing or publication gate.</p>\n\n<p>Source: <code>AGENTS.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "docs/EFFORT-PROTOCOL.md",
+      "sources": [
+        "docs/EFFORT-PROTOCOL.md"
+      ],
+      "scope": "The glossary appropriately describes candidate proof/counterexample work and requires statement/build/integration checks."
+    },
+    "match_terms": [
+      "sorry2lemma",
+      "AXLE disprove"
+    ],
+    "source_references": [
+      "AGENTS.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The glossary appropriately describes candidate proof/counterexample work and requires statement/build/integration checks."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/EFFORT-PROTOCOL.md",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+        "lines_or_sections": "Brute-force tactic sweep and AXLE sorry2lemma/disprove workflow",
+        "supports": "The glossary appropriately describes candidate proof/counterexample work and requires statement/build/integration checks."
+      }
+    ],
+    "findings": [
+      "Confirmed: The glossary appropriately describes candidate proof/counterexample work and requires statement/build/integration checks."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The glossary appropriately describes candidate proof/counterexample work and requires statement/build/integration checks.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

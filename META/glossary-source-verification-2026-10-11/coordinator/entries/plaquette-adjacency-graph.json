@@ -1,0 +1,69 @@
+{
+  "id": "plaquette-adjacency-graph",
+  "entry": {
+    "id": "plaquette-adjacency-graph",
+    "title": "Plaquette adjacency graph on a periodic lattice",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">On the periodic $d$-dimensional lattice of side $L\\geq1$, sites have coordinates in $(\\mathbb Z/L\\mathbb Z)^d$. A plaquette is a site together with a coordinate plane $\\mu&lt;\\nu$. The plaquette adjacency graph joins distinct plaquettes when they share a link. The reviewed construction counts $L^d\\binom d2$ plaquettes and bounds the number through any link by $2(d-1)$. For $d\\geq2$, each plaquette has at most $4[2(d-1)-1]$ neighbors, uniformly in $L$.</p>\n<p class=\"entry-scope\">The degree bound is 20 in four dimensions and is attained on the reviewed side-three example. Small periodic lattices can identify candidate links or plaquettes, so the statements are upper bounds rather than a universal exact degree formula. The graph records shared-link dependence, not probabilistic independence. Combining its degree with a scalar activation bound is only a smallness estimate; it does not construct a joint activation measure, prove domination or establish correlation decay or a mass gap.</p>\n<!--P:plaquette-adjacency-graph--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Make each square a graph vertex and connect two vertices when the squares use a common link. Counting how many squares can touch a link limits the graph’s degree even as the periodic lattice becomes larger. Further probabilistic arguments are needed to turn this count into a decay theorem.</p></div></details><!--/P-->\n<p>Reviewed source: <code>PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean</code>. Declarations: <code>TorusPlaq</code>, <code>plaqGraph</code>, <code>card_torusPlaquettes_eq</code>, <code>card_plaqsThrough_le</code>, <code>degree_le</code>, <code>degree_four_three</code>, <code>degree_weight_lt_one_of_lt</code>.</p>\n",
+    "match_terms": [
+      "plaquette adjacency graph",
+      "plaquette graph",
+      "plaquette-graph degree",
+      "periodic lattice",
+      "torus lattice",
+      "torus plaquette",
+      "torus plaquettes",
+      "link–plaquette incidence"
+    ],
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
+      "sources": [
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    },
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Definition, visible qualifications, analogy and explicit matching phrases reviewed together; formal model results kept separate from empirical claims and still-open targets."
+    },
+    "source_references": [
+      "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
+      "META/glossary-resume-2026-10-11/content/source-review.json"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "META/glossary-resume-2026-10-11/content/source-review.json",
+        "sha256_if_local": "e2c5c1f9d7cde0ae922d72991ad55f66c195a353a6b5ef39d4e7db94e518f114",
+        "revision_or_access_date": "Git revision 87d6d9e4a339b244b6c828cc16175f4758bd300b",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
+        "sha256_if_local": "a4e2e81ffa5984356edbec3486ab0e5d6927ba589cf45c183e651271e2da822f",
+        "revision_or_access_date": "Git revision 87d6d9e4a339b244b6c828cc16175f4758bd300b",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
+      "sources": [
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    }
+  }
+}

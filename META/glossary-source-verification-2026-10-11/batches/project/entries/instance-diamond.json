@@ -1,0 +1,50 @@
+{
+  "id": "instance-diamond",
+  "entry": {
+    "id": "instance-diamond",
+    "title": "instance resolution / diamonds",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"40\" cy=\"14\" r=\"4\" stroke=\"var(--fg-dim)\"></circle><circle cx=\"18\" cy=\"40\" r=\"4\" stroke=\"var(--accent2)\"></circle><circle cx=\"62\" cy=\"40\" r=\"4\" stroke=\"var(--accent2)\"></circle><circle cx=\"40\" cy=\"66\" r=\"5\" stroke=\"var(--bad)\"></circle><path d=\"M37 17 L21 37 M43 17 L59 37\" stroke=\"var(--rule)\" stroke-width=\"1.4\"></path><path d=\"M20 44 L37 62\" stroke=\"var(--rule)\" stroke-width=\"1.4\"></path><path d=\"M60 44 L43 62\" stroke=\"var(--bad)\" stroke-dasharray=\"3 3\" stroke-width=\"1.4\"></path><path d=\"M30 66 l4 4 -4 4\" stroke=\"var(--bad)\" stroke-width=\"1.4\"></path><path d=\"M50 66 l-4 4 4 4\" stroke=\"var(--bad)\" stroke-width=\"1.4\"></path></svg>\n<p class=\"entry-definition\">An instance diamond consists of different inheritance or construction paths to the same typeclass structure. It becomes problematic when the paths yield structures that are not definitionally equal.</p>\n<p>Mathlib uses compatible inheritance so these paths agree by reduction. If only propositional equality is available, explicit equality or transport may be needed; change by itself requires definitional equality and cannot manufacture it.</p>\n<p>Two routes should arrive at the same interface, not merely similarly labelled interfaces. Making the routes agree is the design task.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Group/Defs.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Group/Defs.lean"
+      ],
+      "scope": "Corrected the proposed remedy for genuinely non-definitional disagreement."
+    },
+    "match_terms": [
+      "instance diamond",
+      "instance diamonds",
+      "instance resolution",
+      "typeclass resolution"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Corrected the proposed remedy for genuinely non-definitional disagreement."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Algebra/Group/Defs.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "42339420f399c0d4307be675b6459d62f2fad343b50eb63ea17a38fd9ea325f5",
+        "lines_or_sections": "library_note forgetful inheritance; lines 407–440",
+        "supports": "Different inheritance paths should commute definitionally; topology example illustrates failures."
+      }
+    ],
+    "findings": [
+      "A change tactic does not bridge genuinely non-definitional instances; removed the unsupported blanket remedy and anecdote."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Corrected the proposed remedy for genuinely non-definitional disagreement.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

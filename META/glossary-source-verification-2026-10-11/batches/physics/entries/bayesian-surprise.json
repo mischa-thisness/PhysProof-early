@@ -1,0 +1,53 @@
+{
+  "id": "bayesian-surprise",
+  "entry": {
+    "id": "bayesian-surprise",
+    "title": "Bayesian surprise (information gain)",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Kullback–Leibler divergence $D_{\\mathrm{KL}}(\\text{posterior} \\,\\|\\, \\text{prior})$ that a single observation induces on a finite set of hypotheses (Itti and Baldi; the S4.3 reward of Schmidhuber's 2009 essay). In <code>PhysProof/Foundations/InformationTheory/BayesMixture.lean</code> it is <code>bayesSurprise</code> for a finite joint and <code>infoGain</code> for a Bayes mixture. Two results, both textbook (Lindley 1956) and labelled so in the file: its expectation under the joint's own outcome law is the <a href=\"#mutual-information\">mutual information</a> (<code>expected_bayesSurprise_eq_mutualInfo</code>), and that expected reward is zero exactly when every hypothesis of positive prior weight gives the same outcome law (<code>boring_iff_live_hypotheses_agree</code>). In <code>CuriosityRewards.lean</code>, a punchline that every hypothesis treats deterministically, and that was not already certain, pays its <a href=\"#surprisal\">surprisal</a> the first time and exactly zero when retold (<code>known_joke_not_funny</code>), while one noisy punchline still pays when retold (<code>retold_noisy_still_informative</code>, a kernel-checked witness); and on one finite mixture an error-type reward (expected surprisal) and an improvement-type reward (expected information gain) rank a noise channel and an informative channel in opposite orders (<code>expected_surprisal_and_expected_infoGain_rank_oppositely</code>, an existential). Every expectation here is the learner's own; none is a claim about the world. See <a href=\"#kl-divergence\">KL divergence</a>, <a href=\"#compression-progress\">compression progress</a> and <a href=\"/learning-curve\" target=\"_blank\">The Steepness of the Learning Curve, Compiled</a>.</p>\n<!--P:bayesian-surprise--><details><summary>Intuition and limits</summary><div class=\"plain\"><div aria-hidden=\"true\" class=\"plain-svg\"><svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><line stroke=\"var(--rule)\" stroke-width=\"1.4\" x1=\"8\" x2=\"72\" y1=\"64\" y2=\"64\"></line><path d=\"M8 50 C 20 46, 28 44, 40 44 C 52 44, 60 46, 72 50\" stroke=\"var(--fg-dim)\"></path><path d=\"M8 63 C 30 62, 36 20, 46 20 C 54 20, 56 62, 72 63\" stroke=\"var(--heading)\"></path><path d=\"M24 34 l10 -8\" stroke=\"var(--ok)\" stroke-width=\"2.4\"></path><path d=\"M29 25 l5 1 -1 5\" stroke=\"var(--ok)\" stroke-width=\"2.4\"></path></svg></div><p class=\"plain-text\">A detective holds a spread of suspicions over several suspects. A new clue arrives and the spread sharpens onto one name: how far the suspicions moved is the <strong>Bayesian surprise</strong> of that clue. A clue every suspect would have left equally moves nothing, however unusual it looks, and a confession the detective already expected moves nothing either. That is the difference from plain surprisal, which scores how unlikely the clue was rather than how much it changed the detective's mind. The analogy bends in that the detective's list of suspects is fixed in advance: the measure says nothing about a culprit who was never on the list, and the averaged result is an average under the detective's own beliefs, not under the world.</p></div></details><!--/P-->\n\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/InformationTheory/BayesMixture.lean"
+    },
+    "match_terms": [
+      "Bayesian surprise",
+      "Bayesian information gain"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Foundations/InformationTheory/BayesMixture.lean",
+      "PhysProof/Foundations/InformationTheory/CuriosityRewards.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/InformationTheory/BayesMixture.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "0a33fe2913f496eaabd9510dbcdccedad278a5c84488d97932d9a4a95a608666",
+        "lines_or_sections": "402–415; 489–525; 711–720",
+        "supports": "Posterior-prior KL, expected mutual information and live-hypothesis characterization."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/InformationTheory/CuriosityRewards.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "f1304ec826f4020651357161e68d98c406ad6897f30e760dea116087976d1665",
+        "lines_or_sections": "947–963; 1366–1380; 1406–1423",
+        "supports": "Deterministic repetition theorem and noisy/alternative-reward controls."
+      }
+    ],
+    "findings": [
+      "Retained learner-own-law and finite-hypothesis scope. The deterministic retelling theorem does not cover arbitrary noisy data; counterexample is explicit."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

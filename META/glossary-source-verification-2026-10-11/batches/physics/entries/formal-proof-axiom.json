@@ -1,0 +1,55 @@
+{
+  "id": "formal-proof-axiom",
+  "entry": {
+    "id": "formal-proof-axiom",
+    "title": "Formal proof / theorem / axiom",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">In Lean, a formal proof is a term with the proposition as its type, checked relative to the kernel’s rules and the declarations it uses. An axiom is an admitted declaration without a proof body; <code>#print axioms</code> exposes transitive axiom dependencies. A well-typed proof can still concern a weak, vacuous or conditional statement. PhysProof’s audits check for such issues, but automated checks do not replace inspection of the theorem’s exact meaning.</p>\n<details><summary>Intuition and limits</summary><p class=\"plain-text\">The kernel checks how the logical pieces fit together. It does not determine whether the chosen premises describe nature or whether the formal statement captures the intended claim.</p></details>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/AGENTS.md\" rel=\"noopener\" target=\"_blank\">Source: AGENTS.md</a></p>\n<p><a href=\"https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/\" rel=\"noopener\" target=\"_blank\">Source: https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "AGENTS.md"
+    },
+    "match_terms": [
+      "formal proof",
+      "formal proofs",
+      "axiom",
+      "axioms"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "AGENTS.md",
+      "https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "AGENTS.md",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e4452722855aed8563a7b39684ae8be4984e0d12379300da43074fbbbf3bbf06",
+        "lines_or_sections": "Core Principles5 and Statement Verification Protocol",
+        "supports": "Project distinction between accepted proof terms and intended scientific content."
+      },
+      {
+        "path_or_url": "https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Chapter12 introduction and axiom discussion",
+        "supports": "Foundational assumptions and computational effects."
+      }
+    ],
+    "findings": [
+      "Removed claim scanners distinguish all genuine from circular proofs. Kernel validity does not establish physical interpretation, premise truth or absence of vacuity."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

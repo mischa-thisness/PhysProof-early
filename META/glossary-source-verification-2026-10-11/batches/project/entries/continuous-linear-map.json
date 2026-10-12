@@ -1,0 +1,68 @@
+{
+  "id": "continuous-linear-map",
+  "entry": {
+    "id": "continuous-linear-map",
+    "title": "ContinuousLinearMap ($\\to_L$)",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A continuous linear map combines linearity with continuity between topological modules. In suitable normed-space settings, continuity is equivalent to a uniform operator-norm bound.</p>\n<p class=\"entry-scope\">The type is more general than only real or complex Hilbert spaces. Existence of a Hilbert-space adjoint needs the appropriate inner-product and completeness hypotheses.</p>\n\n<p>Source: <code>PhysProof/Analysis/UnboundedOperator/Adjoint.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Algebra/Module/LinearMap.lean",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Algebra/Module/LinearMap.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Normed/Operator/ContinuousLinearMap.lean",
+        "PhysProof/Analysis/UnboundedOperator/Adjoint.lean"
+      ],
+      "scope": "Checked the general topological-module definition and the qualified normed/Hilbert-space assertions."
+    },
+    "match_terms": [
+      "ContinuousLinearMap",
+      "continuous linear map",
+      "continuous linear maps"
+    ],
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/Adjoint.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Checked the general topological-module definition and the qualified normed/Hilbert-space assertions."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Algebra/Module/LinearMap.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "603b61ed3a7b8243959d72b29722a619a1de6c94caaccbd3858fb981d878f3c2",
+        "lines_or_sections": "34–54",
+        "supports": "Continuous semilinear structure and ordinary linear notation."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Normed/Operator/ContinuousLinearMap.lean",
+        "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "sha256_if_local": "bb26ac2b8a771841cb6dc83fd8d04865da3e1d66eb68249056a51a0d3b283272",
+        "lines_or_sections": "13–23, 52–64",
+        "supports": "Continuity versus uniform bounds in normed spaces."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "509cc1f1c42ffaa55062d87a9e4a935ba4a788e849bff30f72999647b64213db",
+        "lines_or_sections": "181–234",
+        "supports": "Project adjoint construction uses dense domain and closability assumptions."
+      }
+    ],
+    "findings": [
+      "Confirmed: Checked the general topological-module definition and the qualified normed/Hilbert-space assertions."
+    ],
+    "disposition": "source-verified",
+    "rationale": "Checked the general topological-module definition and the qualified normed/Hilbert-space assertions.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

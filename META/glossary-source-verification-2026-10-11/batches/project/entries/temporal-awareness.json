@@ -1,0 +1,58 @@
+{
+  "id": "temporal-awareness",
+  "entry": {
+    "id": "temporal-awareness",
+    "title": "temporal awareness",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Temporal awareness is the workflow’s recorded time and scheduling context, including timestamps, previous-activity estimates and usage-window telemetry.</p>\n<p>The temporal helper may approximate activity time from the log file’s modification time. A reset countdown is not a measure of remaining intellectual work or authorization to stop.</p>\n<p>It is a clock and a bookmark, not a reliable measurement of progress.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "scripts/temporal-check.sh",
+      "sources": [
+        "scripts/temporal-check.sh",
+        "DIRECTIVES.md"
+      ],
+      "scope": "Qualified the previous-activity estimate with its actual mechanism."
+    },
+    "match_terms": [
+      "temporal awareness"
+    ],
+    "source_references": [
+      "docs/SESSION-CONTINUITY.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Qualified the previous-activity estimate with its actual mechanism."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/temporal-check.sh",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "75c55218efc64254fe94f5f965a4ff03347815a9e07c0839b29ec9f30d48c3e8",
+        "lines_or_sections": "timestamp/activity mtime and gap_class; lines 22–60",
+        "supports": "Uses wall time and an activity-log mtime approximation."
+      },
+      {
+        "path_or_url": "DIRECTIVES.md",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "6871a0b3add26c63ed92ca7b70f688d08058ffbcd3414a77073c948c8182bad1",
+        "lines_or_sections": "Reset cycle vs capacity",
+        "supports": "Reset countdown does not determine the work remaining."
+      }
+    ],
+    "findings": [
+      "The previous record can be an mtime approximation rather than an exact session-end observation."
+    ],
+    "disposition": "corrected-source-verified",
+    "rationale": "Qualified the previous-activity estimate with its actual mechanism.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

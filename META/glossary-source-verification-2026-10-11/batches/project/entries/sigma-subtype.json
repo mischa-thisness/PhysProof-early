@@ -1,0 +1,61 @@
+{
+  "id": "sigma-subtype",
+  "entry": {
+    "id": "sigma-subtype",
+    "title": "$\\Sigma$ / Subtype ($\\{x // p~x\\}$)",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A dependent pair stores a value together with a second value whose type depends on the first. A subtype stores a value together with a proof that it satisfies a predicate.</p>\n<p class=\"entry-scope\">Lean’s <code>Sigma</code> has Type-valued fibers; <code>PSigma</code> allows Sort-valued fibers. <code>Subtype</code> is its own proof-field structure, analogous to a dependent pair rather than literally a Sigma abbreviation.</p>\n\n<p>Source: <code>PhysProof/Foundations/Awareness/Core.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Core.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Core.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean"
+      ],
+      "scope": "The distinction between dependent pairs and Subtype matches the literal declarations."
+    },
+    "match_terms": [
+      "dependent pair",
+      "Sigma type",
+      "Subtype",
+      "PSigma"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/Awareness/Core.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The distinction between dependent pairs and Subtype matches the literal declarations."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Core.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "f0a289aa3d900902d5ffb534f7793ba91ea5b4eb10e38fa2711fa45dc0183458",
+        "lines_or_sections": "Sigma and PSigma; lines 254–312",
+        "supports": "Type-valued versus Sort-valued dependent pairs."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Init/Prelude.lean",
+        "revision_or_access_date": "leanprover/lean4 v4.30.0-rc1 (installed source)",
+        "sha256_if_local": "8f7cb4fa6dd34299944ad2b083b8a4b205e69c50893df3b199d130a2fbf0280b",
+        "lines_or_sections": "Subtype; lines 648–672",
+        "supports": "Subtype is a record with a value and a proof field."
+      }
+    ],
+    "findings": [
+      "Confirmed: The distinction between dependent pairs and Subtype matches the literal declarations."
+    ],
+    "disposition": "source-verified",
+    "rationale": "The distinction between dependent pairs and Subtype matches the literal declarations.",
+    "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+    "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+}

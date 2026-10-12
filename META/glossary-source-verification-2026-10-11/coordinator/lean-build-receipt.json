@@ -1,0 +1,20 @@
+{
+  "command": "LAKE_NO_EMIT=1 PHYSPROOF_AGENT=Codex PHYSPROOF_INVESTIGATION_ID=glossary-source-verification-2026-10-11 bash scripts/lake-build.sh",
+  "exit_code": 0,
+  "commit": "c447a35496249a8d033dad7e642cd094f9bcae78",
+  "lean_source_changes": [],
+  "jobs": 9013,
+  "linters": {
+    "errors": 0,
+    "declarations": 19191,
+    "automatically_generated": 20924
+  },
+  "log": {
+    "path": "META/glossary-source-verification-2026-10-11/coordinator/lean-build.log.gz",
+    "sha256": "d572423c97ed74416454471601add3f4dc317b63a03d69aff48772942f16fcd0",
+    "compression": "gzip",
+    "uncompressed_sha256": "1948741482a4b6159f0203bbec38b93093f6b98f3cce97a8367d32d3913a2a55"
+  },
+  "cache": "Independent reflink copy from the prior verified glossary worktree; Lake replayed cached targets. This is a successful full wrapper build, not fresh compilation of every theorem or independent kernel replay.",
+  "session_emissions": false
+}

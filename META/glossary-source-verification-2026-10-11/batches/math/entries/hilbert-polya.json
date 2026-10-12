@@ -1,0 +1,46 @@
+{
+  "id": "hilbert-polya",
+  "entry": {
+    "id": "hilbert-polya",
+    "title": "Hilbert-Pólya conjecture",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The <strong>Hilbert–Pólya idea</strong> seeks a self-adjoint spectral construction whose connection to all nontrivial zeros of $\\zeta$ would force them to have the form $1/2+i\\lambda$, with $\\lambda$ real.</p>\n<p class=\"entry-scope\">Simply putting the imaginary parts of zeros on a diagonal operator proves no critical-line statement: those parts are real regardless of the zeros’ real parts. PhysProof constructs such a weaker diagonal witness; the separate stronger critical-line property is explicitly equivalent to the Riemann hypothesis and remains assumed.</p>\n<!--P:hilbert-polya--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">An operator whose eigenvalues list heights of points does not tell you whether the points share one horizontal coordinate. The missing link is precisely the spectral relation to the full zeros.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Targets/RiemannHypothesis.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Targets/RiemannHypothesis.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "Hilbert–Pólya",
+      "Hilbert-Polya"
+    ],
+    "source_references": [
+      "PhysProof/Targets/RiemannHypothesis.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Targets/RiemannHypothesis.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "70b8004d512041e2aae61b7bd2fa352cd26bf078206dcd89afcee0e6a5be9a27",
+        "lines_or_sections": "268–295, 710–742, 888–944",
+        "supports": "Weak imaginary-part operator record and diagonal witness; stronger property equivalent to RH and named assumption."
+      }
+    ],
+    "findings": [
+      "Verified the original scope warning against the actual weak operator fields and stronger equivalence; no RH proof claimed."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}

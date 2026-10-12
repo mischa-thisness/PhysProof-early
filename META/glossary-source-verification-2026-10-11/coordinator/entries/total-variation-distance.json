@@ -1,0 +1,57 @@
+{
+  "id": "total-variation-distance",
+  "entry": {
+    "id": "total-variation-distance",
+    "title": "Total variation distance",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [
+      "total variation",
+      "total-variation",
+      "total variation distance"
+    ],
+    "match_terms": [
+      "total variation distance",
+      "total-variation distance",
+      "TV distance"
+    ],
+    "html": "<p class=\"entry-definition\">Total variation distance between two probability laws is the largest difference they assign to the same measurable event. For finite laws P and Q it is one half of the sum of |P(x) − Q(x)|, and lies between zero and one.</p>\n<p class=\"entry-scope\">A small numerical error is not necessarily small total variation: point masses at distinct outputs have distance one even when the outputs are very close in a numerical metric.</p>\n<!--P:total-variation-distance--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 60H68M18 60V42H30V60M34 60V30H46V60M50 60V18H62V60\"/></svg></div><p class=\"plain-text\">Two forecasters can be compared by finding the event on which their probability assignments disagree most. This compares probability laws, not the physical distance between outcomes.</p></div></details><!--/P-->\n<p>Source: <a href=\"/compassionate-intelligence\">Compassionate Intelligence</a>.</p>",
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy reviewed against the current paper and distinct meanings."
+    },
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "f5b95398485233e86541076072307321640bcf67",
+      "source": "Papers/compassionate-intelligence/paper.md",
+      "sources": [
+        "Papers/compassionate-intelligence/paper.md"
+      ],
+      "scope": "Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "Papers/compassionate-intelligence/paper.md",
+        "sha256_if_local": "673668d4a88d8343df2bf259eeb1f31950e0885d99b73d1a77854df9d5d38c38",
+        "revision_or_access_date": "Git revision f5b95398485233e86541076072307321640bcf67",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-10",
+      "source_revision": "f5b95398485233e86541076072307321640bcf67",
+      "source": "Papers/compassionate-intelligence/paper.md",
+      "sources": [
+        "Papers/compassionate-intelligence/paper.md"
+      ],
+      "scope": "Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted."
+    }
+  }
+}

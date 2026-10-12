@@ -1,0 +1,46 @@
+{
+  "id": "symmetric-operator",
+  "entry": {
+    "id": "symmetric-operator",
+    "title": "symmetric operator",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A densely defined linear operator $T$ is <strong>symmetric</strong> if $\\langle Tx,y\\rangle=\\langle x,Ty\\rangle$ for all $x,y\\in D(T)$. Equivalently, $T$ is a restriction of its adjoint: $T\\subseteq T^*$.</p>\n<p class=\"entry-scope\">The adjoint may have a larger domain, but it need not: self-adjoint operators are also symmetric. Symmetry alone therefore does not establish self-adjointness or its full spectral conclusions.</p>\n<!--P:symmetric-operator--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The pairing identity works for every input in the original domain. Self-adjointness additionally checks that the adjoint admits no extra inputs.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Analysis/UnboundedOperator/Adjoint.lean</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+      "sources": [],
+      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence."
+    },
+    "match_terms": [
+      "symmetric operator",
+      "symmetric operators"
+    ],
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/Adjoint.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+        "revision_or_access_date": "Git revision 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "509cc1f1c42ffaa55062d87a9e4a935ba4a788e849bff30f72999647b64213db",
+        "lines_or_sections": "178–216, 304–358",
+        "supports": "Adjoint-domain Riesz witness, closability requirement of the project adjoint constructor, and symmetric/self-adjoint definitions."
+      }
+    ],
+    "findings": [
+      "Analogy now says the adjoint domain may be larger rather than must be larger. Did not repeat the source comment’s incorrect whole-line Laplacian extension example."
+    ],
+    "disposition": "corrected-and-source-reviewed"
+  }
+}
