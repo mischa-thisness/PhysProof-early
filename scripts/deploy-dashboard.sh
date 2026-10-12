@@ -121,6 +121,17 @@ if [ ! -f "$WORKER_FILE" ]; then
     exit 1
 fi
 
+# Optional exact-source glossary gate. Run after the normal generators/build,
+# before credentials or any Worker/data upload. An empty value is an error,
+# not an opt-out. No SKIP_* flag bypasses an explicitly requested review gate.
+if [ "${PHYSPROOF_GLOSSARY_STRATEGY_SHA256+x}" = x ]; then
+    echo "-> Checking reviewed glossary publication inputs..."
+    if ! python3 "$PROJECT_DIR/scripts/check-glossary-publication.py"; then
+        echo "  ❌ Reviewed glossary publication gate FAILED — nothing uploaded."
+        exit 1
+    fi
+fi
+
 # ── Pre-deploy validation ──
 # Two-layer pre-deploy gate:
 #   Layer 1: Static JS validation (syntax, brace balance, escaping bugs)
