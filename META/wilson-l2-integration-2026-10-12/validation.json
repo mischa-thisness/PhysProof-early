@@ -72,5 +72,24 @@
       "l2-art-prep/session-948.svg": "93ac02605768c469f89cdfd779a792c42136e97843aaf3701593ac1ada2990f4",
       "l2-art-prep/session-948.mobile.svg": "872418f3c9538638909cb9676cf50c5537c07e5515e36fe5a58e57aa642ecc48"
     }
+  },
+  "after_block_journal_merge": {
+    "head": "20ce5de92d4e72d196571297cabf176908fd006b",
+    "merged_tip": "96ffb4523a3b92d2bde17c4c6ee74ee01e45ba1e",
+    "all_source_hashes_unchanged": true,
+    "source_count": 716,
+    "scope": "Preserves finalized block journal and predecessor publication evidence. Canonical block publication remains pending."
+  },
+  "after_lifecycle_merge": {
+    "head": "43f49973ac6d3cea82429d3045de3504eaedbef1",
+    "merged_main": "cdeda2f82705b468a4643987e0f7893b10dffffd",
+    "all_source_hashes_unchanged": true,
+    "source_count": 716,
+    "reason": "Normal signed lifecycle merge adds block closeout and reports; all compiled sources and inputs unchanged. Public readback still pending."
+  },
+  "journal_assignment": {
+    "session_id": 948,
+    "observed_at": "2026-10-12T11:28:08.218250+00:00",
+    "source": "Actual canonical allocation after verified session 947 publication. Worker and combined private builds remain 946."
   }
 }

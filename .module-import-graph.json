@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T09:56:37.727050+00:00",
+  "generated": "2026-10-12T12:51:41.883689+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -499,10 +499,17 @@
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure",
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap",
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedTwoCopy",
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation",
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockKernel",
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockL2",
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockResampling",
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockTower",
     "PhysProof.Physics.QFT.Constructive.WilsonConfiguration",
     "PhysProof.Physics.QFT.Constructive.WilsonCovarianceComparison",
     "PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure",
+    "PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse",
     "PhysProof.Physics.QFT.Constructive.WilsonLoopSelection",
+    "PhysProof.Physics.QFT.Constructive.WilsonOpenPathSelection",
     "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds",
     "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph",
     "PhysProof.Physics.QFT.Constructive.WilsonPlaquettePaths",
@@ -4607,6 +4614,34 @@
       "to": "PhysProof.Physics.QFT.Constructive.WilsonActivatedDomination"
     },
     {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonBlockResampling"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockKernel",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonBlockL2"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockL2",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockResampling",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonOpenPathSelection"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockResampling",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockResampling",
+      "to": "PhysProof.Physics.QFT.Constructive.PlaquettePositivity"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockTower",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonBlockKernel"
+    },
+    {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonConfiguration",
       "to": "PhysProof.Analysis.Matrix.UnitaryGroupCompact"
     },
@@ -4635,6 +4670,14 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonTorusNondegenerate"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonLoopSelection",
       "to": "PhysProof.Physics.QFT.Constructive.RectangleHaarPoint"
     },
@@ -4649,6 +4692,14 @@
     {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonLoopSelection",
       "to": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonOpenPathSelection",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonTorusGaugeMeasure"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonOpenPathSelection",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonTorusNondegenerate"
     },
     {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds",
@@ -7116,14 +7167,14 @@
     }
   ],
   "stats": {
-    "node_count": 710,
-    "edge_count": 1600,
-    "external_count": 432,
-    "total_bytes": 21121693,
-    "avg_bytes_per_module": 29748.9,
-    "root_count": 123,
+    "node_count": 717,
+    "edge_count": 1611,
+    "external_count": 437,
+    "total_bytes": 21225118,
+    "avg_bytes_per_module": 29602.7,
+    "root_count": 124,
     "leaf_count": 60,
-    "max_fan_in": 241,
+    "max_fan_in": 242,
     "max_fan_out": 88,
     "subareas": {
       "Algebra": 6,
@@ -7138,7 +7189,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 7,
-      "Physics": 141,
+      "Physics": 148,
       "Targets": 19,
       "Topology": 2,
       "Util": 5,
@@ -7148,7 +7199,7 @@
     "top_external_imports": [
       [
         "Mathlib.Util.AssertNoSorry",
-        308
+        309
       ],
       [
         "Mathlib",
@@ -7291,6 +7342,10 @@
         5
       ],
       [
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        5
+      ],
+      [
         "Mathlib.Analysis.Calculus.Deriv.Mul",
         5
       ],
@@ -7301,16 +7356,12 @@
       [
         "Mathlib.Analysis.SpecificLimits.Basic",
         5
-      ],
-      [
-        "Mathlib.Tactic.NormNum",
-        5
       ]
     ],
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        241
+        242
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -7567,9 +7618,10 @@
     "PhysProof.Physics.QFT.Constructive.RenormalizationGroupStatementAudit",
     "PhysProof.Physics.QFT.Constructive.SymmetryRecovery",
     "PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit",
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockTower",
+    "PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse",
     "PhysProof.Physics.QFT.Constructive.WilsonLoopSelection",
     "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingExample",
-    "PhysProof.Physics.QFT.Constructive.WilsonTorusGaugeMeasure",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
