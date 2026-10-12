@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-12T04:34:18-06:00 -->
+<!-- Last updated: 2026-10-12T05:10:26-06:00 -->
 
 ## Current Project State
 
@@ -50,9 +50,8 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       946 sessions
+       947 sessions
 
 ### Next Priority
-The next integration is an actual block resampling operator, now submitted at fixed tip 64b9fedea2aba858cc81dab240f74ca7b2b5aa2b. Its targeted build passed 3,381 jobs after four retained attempts, with seven no-sorry guards, 31 pure-kernel guards and four standard-only printed closures. Independent source/evidence review passed. It still needs combined and canonical integration validation and publication; this journal does not promote its target build to those later stages.
-
+The direct next consumer is an L2 projection and variance decomposition for this same operator. The intended equation separates an observable's variance into the variance of its conditional mean and the squared residual that averaging removes. A retained outside observable must saturate the variance bound with positive variance; the whole-block open-path control must lose its conditional-mean variance. The block submissions themselves do not establish this extra result. A separate L2 module is now submitted at fixed signed tip 3b692583f5031afddb58f8d38848854418bca9b9, after its first target build passed 3,383 jobs with six no-sorry guards, twelve pure-kernel guards and four standard-only printed closures. Independent source and receipt review passed; combined integration, canonical validation and publication remain later work.
 - …(truncated — see latest journal)
