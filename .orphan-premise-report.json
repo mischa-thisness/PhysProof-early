@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T11:11:53.461382+00:00",
+  "generated": "2026-10-12T11:45:26.251872+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -4190,7 +4190,7 @@
   ],
   "skipped_external": {
     "distinct_symbols": 285,
-    "total_occurrences": 9414,
+    "total_occurrences": 9439,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
@@ -4198,16 +4198,16 @@
         802
       ],
       [
+        "Finset",
+        524
+      ],
+      [
         "Set",
         517
       ],
       [
-        "Finset",
-        507
-      ],
-      [
         "Measurable",
-        377
+        385
       ],
       [
         "Fin",
@@ -4500,13 +4500,13 @@
     ]
   },
   "stats": {
-    "files_scanned": 714,
-    "declarations_parsed": 18999,
+    "files_scanned": 715,
+    "declarations_parsed": 19014,
     "prop_valued_defs": 121,
     "prop_def_unfoldings": 139,
     "definition_sites": 4519,
     "producer_symbols": 1611,
-    "theorems_with_premises": 7373,
+    "theorems_with_premises": 7383,
     "suppressed_declarations": 0,
     "data_alias_premises_skipped": 3181,
     "placeholder_only_symbols": 51,
