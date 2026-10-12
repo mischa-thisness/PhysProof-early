@@ -1,0 +1,569 @@
+{
+  "schema_version": 1,
+  "task": "glossary-stable-living-proof-2026-10-12",
+  "assigned_session": 953,
+  "verdict": "PASS",
+  "recorded_at": "2026-10-12T15:24:47.831642+00:00",
+  "source_commit": "173689fd67438ad0df7c4ffdd00deaef5ed77f56",
+  "source_signature": "G",
+  "authored_source_commit": "f131cbf55bf361361f6299e343337509c05b689d",
+  "canonical_predecessor": "c70fe8426c933ed3bdd1a30c1359f0400aa81dfe",
+  "reviewed_spatial_dependency": "183485c750724a739985e1c3c9793548c0dd1235",
+  "source_files": 720,
+  "source_manifest": {
+    "path": "META/wilson-spatial-integration-2026-10-12/lean-source-manifest.json",
+    "sha256": "964044e51dee3053ec10ce2755d4dc0e72407fd42e197b068da6a57af8c66022"
+  },
+  "source_hashes": {
+    "docs/LIVING-PROOF.md": "15dac054f5c4841188138e96a6e2932241ad52c768b174293cc88bd7f0829dcb",
+    "dashboard/src/data/glossary-entries.json": "c6b6b90405fd5231040f48441463e57dc32151ae70632b83358f2102319a7bf6",
+    "dashboard/src/data/glossary-coverage.json": "d4e0cb7d7c097ab761c61d1e146def10fdf14f63a47c817fa62761063698468d",
+    "dashboard/src/html/glossary-template.html": "c91af82b7c92d9a3ca3eb6a21a0689da6312501f9d3a4d4d4e8921e89439ba17",
+    "dashboard/src/html/glossary.js": "ef7995af1442d1a19e845db970160f7ff6afd7da28768ba6b22f59e8d7a82868",
+    "dashboard/src/lib/glossary-index.js": "9b07ed71f07eb377e62c2866c9189635d6d0dd9aae2dd56801a64ada47595123",
+    "docs/generated/dashboard-glossary.md": "ffd012db783da98c01e7d5ebe964051848014df85e037850b868d8d0a8c6761a"
+  },
+  "prior_720_validation": {
+    "path": "META/glossary-stable-living-proof-2026-10-12/spatial-extension/validation.json",
+    "sha256": "57a6643bb249c4303b223dda9894ad342cabfb233a352c0ead1254aea322de27",
+    "evidence_commit": "ae6ca54ef3ef730760d1c97f0f666413440b0518"
+  },
+  "prior_719_validation": {
+    "path": "META/glossary-stable-living-proof-2026-10-12/validation.json",
+    "sha256": "61c7983b7bab7becddb2b541ff8785dd941f232d096fcf86798b83aa403e3e0f",
+    "evidence_commit": "6b18f822d844812799ab517381307ee5b9e4b442"
+  },
+  "checks": [
+    {
+      "name": "actual953-build",
+      "path": "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/receipt.json",
+      "sha256": "561a41e2061a6cf15bd8ab467f68a2620a5c288e6e46c59498e440de387b6225",
+      "exit_code": 0
+    },
+    {
+      "name": "actual953-freshness",
+      "path": "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/receipt.json",
+      "sha256": "25d47e463de33aec6988e266a72387ff682f4f133a112b14c162c1cf1a8364d4",
+      "exit_code": 0
+    },
+    {
+      "name": "actual953-smoke",
+      "path": "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/receipt.json",
+      "sha256": "1ed69f8788fb75f9374e897fd0c68eb654d99d29eae90c43d12b38e0a36c2cb9",
+      "exit_code": 0
+    },
+    {
+      "name": "actual953-strict-coverage",
+      "path": "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/receipt.json",
+      "sha256": "cee4150eb8068653f9dabb4926bbe3a86fdc2b4f786a5cb93c1f048369e6c1b3",
+      "exit_code": 0
+    }
+  ],
+  "coverage": {
+    "entries": 631,
+    "current_reviews": 631,
+    "leaf_modules": 719,
+    "source_files_with_root": 720,
+    "hard_findings": 0,
+    "advisory_findings": 0,
+    "report_current_session": 952,
+    "session_note": "Unchanged checker reports the latest existing952 journal. Worker explicitly assigned953 after actual startup; no worker journal is created."
+  },
+  "preservation": {
+    "all_720_lean_files_and_six_inputs_unchanged": true,
+    "all_631_entries_and_signed_note_unchanged": true,
+    "all_prior_stage_evidence_unchanged": true,
+    "only_two_authorized_generator_inputs_copied": true,
+    "eleven_auxiliary_outputs_restored_exactly_with_modes": true,
+    "index_and_all_unexpected_tracked_paths_unchanged_by_checks": true
+  },
+  "merge": "Normal signed merge of canonical published952 predecessor after exact backup/temporary restoration of only two previously authorized dirty inputs. The first refusal is retained. Incoming records and generated reports are imported dependency history, not worker-authored changes.",
+  "smoke": "All hard assertions passed; one pre-existing soft D3 warning.",
+  "scope": "Actual953 refreshed UI inputs: normal full bundle, smoke, generation freshness and strict coverage. Earlier source/reader/semantic checks retained unchanged. No Lean/compiler/cache, live emission, public request or lifecycle action.",
+  "artifacts": {
+    "META/glossary-stable-living-proof-2026-10-12/actual953/canonical-merge-diff.txt": {
+      "sha256": "ede4ad4a9c9eff40093f26091368392310d3d75666410ef43524bad6f9927702",
+      "bytes": 3152
+    },
+    "META/glossary-stable-living-proof-2026-10-12/actual953/compiled-ui-inputs.json": {
+      "sha256": "696778afc8b0d14a0f89fade15f4f56ea20bff39d3b5cc2cbeb60e24a5a67d3c",
+      "bytes": 17282
+    },
+    "META/glossary-stable-living-proof-2026-10-12/actual953/coverage.json": {
+      "sha256": "268b8d7600561c513b3d0e971b3d108c44d7ab22781271da7fbce8ca7d9bb3f8",
+      "bytes": 1044996
+    },
+    "META/glossary-stable-living-proof-2026-10-12/actual953/input-0.before-merge": {
+      "sha256": "2649652ba6d846c2bde52e24d1e59cd3a80d9f29477c91d65b3a88468f06eb28",
+      "bytes": 4
+    },
+    "META/glossary-stable-living-proof-2026-10-12/actual953/input-0.before953": {
+      "sha256": "2649652ba6d846c2bde52e24d1e59cd3a80d9f29477c91d65b3a88468f06eb28",
+      "bytes": 4
+    },
+    "META/glossary-stable-living-proof-2026-10-12/actual953/input-0.canonical953": {
+      "sha256": "706716bd6afd3576bf5684cb4437471dbb867c23601697431a0b039c285e5988",
+      "bytes": 4
+    },
+    "META/glossary-stable-living-proof-2026-10-12/actual953/input-0.head-before-merge": {
+      "sha256": "bf8828eeab5f5c01d2f917abb47ad29aee68a63de513897e4f609f0348e962dc",
+      "bytes": 4
+    },
+    "META/glossary-stable-living-proof-2026-10-12/actual953/input-1.before-merge": {
+      "sha256": "ea2ca5880105b7c5fb8a9e15976a8aaa36a96f4f5e76568f7b8330ba6aa3cf03",
+      "bytes": 3145
+    },
+    "META/glossary-stable-living-proof-2026-10-12/actual953/input-1.before953": {
+      "sha256": "14876526ea2298057e9837c2763f909f65544924a29a4294537c8cdd6cead316",
+      "bytes": 3145
+    },
+    "META/glossary-stable-living-proof-2026-10-12/actual953/input-1.canonical953": {
+      "sha256": "d2b430c5850823b072f1aa39ca89e9dc830bddad61d5b943795578da24566b9e",
+      "bytes": 3145
+    },
+    "META/glossary-stable-living-proof-2026-10-12/actual953/input-1.head-before-merge": {
+      "sha256": "c3a825a237cd7b96654e0799417514a98b17b5869f32d7385308bd91f5598cdd",
+      "bytes": 3145
+    },
+    "META/glossary-stable-living-proof-2026-10-12/actual953/input-handoff.json": {
+      "sha256": "2a374752e3dce843742999a403e3040ad33c4d04ada6eb1aa39892b728bbea62",
+      "bytes": 1092
+    },
+    "META/glossary-stable-living-proof-2026-10-12/actual953/lossless-inventory-archives.json": {
+      "sha256": "77ce93966ab52fdbd06141205f24eb4f414bc0e0e8f1e70d56a61a0ec67e9f7c",
+      "bytes": 1643
+    },
+    "META/glossary-stable-living-proof-2026-10-12/actual953/merge-02.log": {
+      "sha256": "50fdb21a5744e86f136e62f22a63704384dbf5c13d7214b5bfbdd60c31935db6",
+      "bytes": 7555
+    },
+    "META/glossary-stable-living-proof-2026-10-12/actual953/merge.log": {
+      "sha256": "5f5938064a789bdc5770190bdbfbcf9163022ae9c553a938383eb8c537cc56df",
+      "bytes": 223
+    },
+    "META/glossary-stable-living-proof-2026-10-12/actual953/premerge-input-restoration.json": {
+      "sha256": "896ecd72d888cde7574267258432f5feccaad3a07a89055e3754ad70fa798429",
+      "bytes": 1024
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/aux-0.after.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/aux-0.before.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/aux-1.after.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/aux-1.before.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/aux-10.after.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/aux-10.before.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/aux-2.after.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/aux-2.before.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/aux-3.after.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/aux-3.before.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/aux-4.after.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/aux-4.before.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/aux-5.after.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/aux-5.before.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/aux-6.after.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/aux-6.before.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/aux-7.after.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/aux-7.before.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/aux-8.after.gz": {
+      "sha256": "f250405b245b5b2bc88633adade37db8c5e18b3a11d243cc8a7f98356fa6ce90",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/aux-8.before.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/aux-9.after.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/aux-9.before.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/command.log": {
+      "sha256": "97ffcf193dc91f7e862988c17a034326d2b3a40a4dd698a5811dc2da76f08973",
+      "bytes": 3661
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/command.log.gz": {
+      "sha256": "4739d0b5ea249dc1301fe4339a0a9609ee2743c385561bd3a16e93b7e97ef576",
+      "bytes": 1217
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/receipt.json": {
+      "sha256": "561a41e2061a6cf15bd8ab467f68a2620a5c288e6e46c59498e440de387b6225",
+      "bytes": 4641
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/tracked-before.json.gz": {
+      "sha256": "2574eec7f01a2a583a587477bf5f8c7be98fe596aeaa5bc655a8a7a6a2818810",
+      "bytes": 839690
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/aux-0.after.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/aux-0.before.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/aux-1.after.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/aux-1.before.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/aux-10.after.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/aux-10.before.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/aux-2.after.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/aux-2.before.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/aux-3.after.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/aux-3.before.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/aux-4.after.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/aux-4.before.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/aux-5.after.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/aux-5.before.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/aux-6.after.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/aux-6.before.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/aux-7.after.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/aux-7.before.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/aux-8.after.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/aux-8.before.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/aux-9.after.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/aux-9.before.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/command.log": {
+      "sha256": "a4fc3288366fbb6651bdab370de7e27ca323deeffe60ae7b3da6eac1c0d69aed",
+      "bytes": 96
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/command.log.gz": {
+      "sha256": "68bbe808904227a1a7247dc9affbdffc024f0c53d9597dfbe06ada6882220a03",
+      "bytes": 108
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/receipt.json": {
+      "sha256": "25d47e463de33aec6988e266a72387ff682f4f133a112b14c162c1cf1a8364d4",
+      "bytes": 4636
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/tracked-before.json.gz": {
+      "sha256": "2574eec7f01a2a583a587477bf5f8c7be98fe596aeaa5bc655a8a7a6a2818810",
+      "bytes": 839690
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/aux-0.after.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/aux-0.before.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/aux-1.after.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/aux-1.before.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/aux-10.after.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/aux-10.before.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/aux-2.after.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/aux-2.before.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/aux-3.after.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/aux-3.before.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/aux-4.after.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/aux-4.before.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/aux-5.after.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/aux-5.before.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/aux-6.after.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/aux-6.before.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/aux-7.after.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/aux-7.before.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/aux-8.after.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/aux-8.before.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/aux-9.after.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/aux-9.before.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/command.log": {
+      "sha256": "013e1558e423e7f31d63090b81d6909244fecf2c14e0ad5a5ec5d2ecb0b2ce88",
+      "bytes": 2407
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/command.log.gz": {
+      "sha256": "643a9e7ee53022691573c3a7e87694fee1228abbea91f78977ba64ada192bec2",
+      "bytes": 1002
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/receipt.json": {
+      "sha256": "1ed69f8788fb75f9374e897fd0c68eb654d99d29eae90c43d12b38e0a36c2cb9",
+      "bytes": 4617
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/tracked-before.json.gz": {
+      "sha256": "2574eec7f01a2a583a587477bf5f8c7be98fe596aeaa5bc655a8a7a6a2818810",
+      "bytes": 839690
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/aux-0.after.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/aux-0.before.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/aux-1.after.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/aux-1.before.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/aux-10.after.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/aux-10.before.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/aux-2.after.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/aux-2.before.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/aux-3.after.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/aux-3.before.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/aux-4.after.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/aux-4.before.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/aux-5.after.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/aux-5.before.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/aux-6.after.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/aux-6.before.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/aux-7.after.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/aux-7.before.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/aux-8.after.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/aux-8.before.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/aux-9.after.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/aux-9.before.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/command.log": {
+      "sha256": "155a2fc240e020c06129a0b592d3cf62ac65c1d8b190a866ecfdf94e1998b708",
+      "bytes": 644
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/command.log.gz": {
+      "sha256": "3dd843da59008bafc1c6de1f6595227d31c75459caf6f6d057c1f013708f9324",
+      "bytes": 386
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/receipt.json": {
+      "sha256": "cee4150eb8068653f9dabb4926bbe3a86fdc2b4f786a5cb93c1f048369e6c1b3",
+      "bytes": 4778
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/tracked-before.json.gz": {
+      "sha256": "2574eec7f01a2a583a587477bf5f8c7be98fe596aeaa5bc655a8a7a6a2818810",
+      "bytes": 839690
+    },
+    "META/glossary-stable-living-proof-2026-10-12/run-check-953.py": {
+      "sha256": "a0e4dfe971f5be516b43fa0d13e6dfedff8e097d68c4e004ef1dc9e6c85e4e7e",
+      "bytes": 3801
+    }
+  }
+}
