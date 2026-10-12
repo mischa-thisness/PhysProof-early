@@ -1,0 +1,59 @@
+{
+  "task": "m2-two-copy-union-2026-10-12",
+  "owner": "Codex two-copy union proof worker",
+  "session": 941,
+  "branch": "codex/m2-two-copy-union",
+  "dependency_task": "m2-u4-domination-2026-10-12",
+  "base_commit": "8d6c502e148086adf9e0372124b5324bfee873b6",
+  "source_commit": "c795e59303827790f8d0275680ffdd1b9d360aa9",
+  "source_file": "PhysProof/Physics/QFT/Constructive/WilsonActivatedTwoCopy.lean",
+  "source_sha256": "a3146d01a8d84ac477ede9f6f888e6134503c118ac60518e7d580e6f82929c54",
+  "build_command": "env PHYSPROOF_AGENT='Codex two-copy union proof worker' PHYSPROOF_SESSION_ID=941 PHYSPROOF_INVESTIGATION_ID=m2-two-copy-union-2026-10-12 LAKE_NO_EMIT=1 LAKE_BUILD_LOG=META/m2-two-copy-union-2026-10-12/build-03.log bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonActivatedTwoCopy",
+  "build_success_jobs": 3298,
+  "no_sorry_guards": 14,
+  "pure_kernel_guards": 36,
+  "printed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "printed_declarations": [
+    "unionJoint_fst",
+    "unionJoint_fiber",
+    "unionJoint_prescribed_cylinder",
+    "unionJoint_prescribed_links",
+    "unionJoint_zero"
+  ],
+  "source_warnings": 0,
+  "source_errors": 0,
+  "actual_author": "mischa <github+mischa@thisness.us>",
+  "signature": "normal configured GPG signing; source commit verified good",
+  "emission": "LAKE_NO_EMIT=1 for all builds during canonical publication",
+  "validation_scope": "Targeted worker build; integration/full build and publication belong to integrator",
+  "builds": [
+    {
+      "attempt": 1,
+      "log": "META/m2-two-copy-union-2026-10-12/build-01.log",
+      "log_sha256": "7594c61d107911b9a565318a0eade8e3c4bfe97a302b819c8524124b3e4cc7a1",
+      "exit_code": 1,
+      "source_sha256": "4f94317455a01997459f9ba3440c7d99d282064cd6b2cf240acfd7ff7fb8a42c",
+      "target": "PhysProof.Physics.QFT.Constructive.WilsonActivatedTwoCopy"
+    },
+    {
+      "attempt": 2,
+      "log": "META/m2-two-copy-union-2026-10-12/build-02.log",
+      "log_sha256": "389dd2b681a6e97274eca25cf3b57aa70a6fafc0aaab09d295a57d8b532204f4",
+      "exit_code": 1,
+      "source_sha256": "2ebe83e27aab04e75234b79c54edffb12b075957a7921ff91c709ca888b1a54e",
+      "target": "PhysProof.Physics.QFT.Constructive.WilsonActivatedTwoCopy"
+    },
+    {
+      "attempt": 3,
+      "log": "META/m2-two-copy-union-2026-10-12/build-03.log",
+      "log_sha256": "ec2b7f1331db6f6266a8c040145d9e9f53f2771a82a7ee7c4027b5681025a282",
+      "exit_code": 0,
+      "source_sha256": "a3146d01a8d84ac477ede9f6f888e6134503c118ac60518e7d580e6f82929c54",
+      "target": "PhysProof.Physics.QFT.Constructive.WilsonActivatedTwoCopy"
+    }
+  ]
+}
