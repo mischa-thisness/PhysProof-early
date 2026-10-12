@@ -1,35 +1,53 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-12T11:29:35.267439+00:00",
-  "source_revision": "cdeda2f82705b468a4643987e0f7893b10dffffd",
+  "generated_at": "2026-10-12T12:02:54.005573+00:00",
+  "source_revision": "2f49f8652ac895bcc5c44a822e5adaf96155311d",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "s947-codex-wilson-block-outcome",
-        "session_id": "947",
-        "title": "The actual weighted block average is conditional expectation given outside links",
-        "outcome": "Actual normalized Wilson block resampling is bounded measurable, stationary, detailed-balanced and idempotent. It agrees almost everywhere with conditional expectation onto the explicit retained-outside sigma algebra. The combined private wrapper passed 9031 jobs with 715 matching source hashes, twelve no-sorry guards, 47 pure-kernel guards and seven standard-only printed closures.",
+        "id": "s948-codex-wilson-l2-outcome",
+        "session_id": "948",
+        "title": "Actual block averaging is L2 projection with an exact variance budget",
+        "outcome": "Bounded measurable real observables under the actual finite Wilson probability have an almost-everywhere L2 projection identification, exact variance decomposition into averaged variance plus squared residual, and equality precisely for almost-everywhere fixed observables. The combined private full wrapper passed 9032 jobs with 716 matching source hashes, six no-sorry guards, twelve pure-kernel guards and four standard-only printed closures.",
         "author": "Codex loop integrator",
-        "recorded_at": "2026-10-12T10:49:20.140771Z",
-        "record_path": "JOURNAL/continuity/s947-codex-wilson-block-outcome.json",
-        "investigation_id": "wilson-block-integration-2026-10-12",
+        "recorded_at": "2026-10-12T11:28:08.264022Z",
+        "record_path": "JOURNAL/continuity/s948-codex-wilson-l2-outcome.json",
+        "investigation_id": "wilson-l2-integration-2026-10-12",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [
       {
-        "id": "s946-codex-expectation-publication-followup",
+        "id": "s948-codex-wilson-l2-answer",
         "author": "Codex loop integrator",
-        "recorded_at": "2026-10-12T10:49:20.439655Z",
-        "summary": "Expectation integration shipped as 6f1b4a083a744b3a967ba4f7f1dfd44f258503f2. The canonical wrapper actually compiled both new modules and root, passing 9029 jobs with unchanged source hashes and current interface artifacts. Full deployment freshness passed 28 rows; exact public bytes match journal, both SVGs and both Lean modules. Local build, branch push and verified publication are distinguished; no hosted CI or external bootstrap claim.",
+        "recorded_at": "2026-10-12T11:28:08.316896Z",
+        "summary": "The bounded actual heat bath is identified almost everywhere with L2 conditional projection. The exact variance loss is the integral of the squared residual, and equality is equivalent to being almost everywhere fixed. Both positive-variance saturation for a proper full-action block and complete loss for a whole-block open path are compiled. Genuine L2 membership and integrability precede the identities. Private full validation passes; canonical integration and publication remain separate.",
+        "status": "answered",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s947-codex-block-publication-followup",
+        "author": "Codex loop integrator",
+        "recorded_at": "2026-10-12T11:28:08.434404Z",
+        "summary": "Block and conditional-expectation integration shipped as cdeda2f82705b468a4643987e0f7893b10dffffd. The canonical wrapper actually compiled the two modules and root, passing 9031 jobs with unchanged source hashes. Full deployment freshness passed 28 rows and exact public bytes match its journal, both SVGs and both Lean modules. No hosted CI or external bootstrap claim.",
         "status": "verified",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s948-codex-kernel-private-validation-followup",
+        "author": "Codex loop integrator",
+        "recorded_at": "2026-10-12T11:30:34.580828Z",
+        "summary": "The mathematical construction in this decision is already answered at fixed signed worker commit 8ce6eb6462b66543fe14f3b815257672a3f7c9c8, independently reviewed and validated in the combined private 9033-job build with 717 source hashes. Worker target builds ran in session 946; final submission and combined private validation ran in 947. The remaining acceptance step is canonical integration, compilation and publication with exact public readback. This followup preserves the original question while correcting its apparent mathematical uncertainty; no stationarity, reversibility, outside-retention or measurability claim is deferred as an unproved hypothesis.",
+        "status": "revised",
         "evidence_valid": true,
         "conflict": false
       }
     ],
-    "latest_session": "947",
+    "latest_session": "948",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1439,7 +1457,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "cdeda2f82705b468a4643987e0f7893b10dffffd",
+      "to_revision": "2f49f8652ac895bcc5c44a822e5adaf96155311d",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1451,7 +1469,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "cdeda2f82705b468a4643987e0f7893b10dffffd",
+          "to_revision": "2f49f8652ac895bcc5c44a822e5adaf96155311d",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1609,19 +1627,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "cdeda2f82705b468a4643987e0f7893b10dffffd",
+      "revision": "2f49f8652ac895bcc5c44a822e5adaf96155311d",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "bc496929ccccb0b646d2b9e3f46a96fbcb206d495c688b74ef2c0ec0b4033375"
+      "fingerprint": "ba52d95a225bba9f90d04d57ac082e1ec8ed79b80f2bf1c04f797a6420029c1b"
     },
     "replay": {
       "status": "stale",
       "revision": null,
-      "recorded_at": "2026-10-12T11:02:32Z",
-      "detail": "Environment replay: CLEAN (713 modules verified); replay verified artifacts since rebuilt (receipt fingerprint 707ba63f8f8b, current d75f482c891c).",
-      "fingerprint": "707ba63f8f8b508f44f290d68bb5b2aba6716fe12564b0c02d6de5b66148910a",
-      "current_fingerprint": "d75f482c891cded5d8e796502438afe703638e155efa67f1eb2436da397d31be"
+      "recorded_at": "2026-10-12T11:38:01Z",
+      "detail": "Environment replay: CLEAN (715 modules verified); replay verified artifacts since rebuilt (receipt fingerprint d75f482c891c, current fc145ed04a06).",
+      "fingerprint": "d75f482c891cded5d8e796502438afe703638e155efa67f1eb2436da397d31be",
+      "current_fingerprint": "fc145ed04a069308d991c1fbb25637e279527a6268bed14b622bd4811fe3d9b0"
     },
     "publication": {
       "status": "stale",
@@ -1637,7 +1655,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-12T11:03:06.698823+00:00",
+      "recorded_at": "2026-10-12T11:38:33.372517+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1647,20 +1665,20 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 715,
+      "modules_measured": 716,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 8318
+      "excluded_unresolved_consumers": 8333
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
-    "review_lag_commits": 152,
+    "review_lag_commits": 160,
     "fingerprints": {
-      "lean_sources": "bc496929ccccb0b646d2b9e3f46a96fbcb206d495c688b74ef2c0ec0b4033375",
-      "census": "a3e5a348962255213af161fb39b2eef738c05ece2aa9dfcb933ae6704503fbd5",
+      "lean_sources": "ba52d95a225bba9f90d04d57ac082e1ec8ed79b80f2bf1c04f797a6420029c1b",
+      "census": "d04c8c7358b1125abaadf57086b1586fec084659cb3548973fd9f362da1986d5",
       "annotations": "0e3feb9accb86c0c066dd18745771ca515d7eecf5ef9c7fec7f77f9587d3e018"
     }
   }
