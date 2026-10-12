@@ -1,53 +1,44 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-12T12:02:54.005573+00:00",
-  "source_revision": "2f49f8652ac895bcc5c44a822e5adaf96155311d",
+  "generated_at": "2026-10-12T12:39:04.409750+00:00",
+  "source_revision": "1959b90152358bd25bb74c431d1c8948f1311cb6",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "s948-codex-wilson-l2-outcome",
-        "session_id": "948",
-        "title": "Actual block averaging is L2 projection with an exact variance budget",
-        "outcome": "Bounded measurable real observables under the actual finite Wilson probability have an almost-everywhere L2 projection identification, exact variance decomposition into averaged variance plus squared residual, and equality precisely for almost-everywhere fixed observables. The combined private full wrapper passed 9032 jobs with 716 matching source hashes, six no-sorry guards, twelve pure-kernel guards and four standard-only printed closures.",
+        "id": "s949-codex-wilson-kernel-outcome",
+        "session_id": "949",
+        "title": "The actual Wilson block update is a reversible measurable probability kernel",
+        "outcome": "The actual output Markov kernel is constructed from a jointly measurable normalized fiber density and measurable block replacement. Its outside projection is Dirac, bounded observable integrals genuinely exist and equal heatBath, and reversibility, stationarity and symmetric stationary pair law hold for every real coupling. Private full validation passed 9033 jobs with 717 matching sources, eight no-sorry guards, 21 pure-kernel guards and five standard-only closures.",
         "author": "Codex loop integrator",
-        "recorded_at": "2026-10-12T11:28:08.264022Z",
-        "record_path": "JOURNAL/continuity/s948-codex-wilson-l2-outcome.json",
-        "investigation_id": "wilson-l2-integration-2026-10-12",
+        "recorded_at": "2026-10-12T12:01:03.954737+00:00",
+        "record_path": "JOURNAL/continuity/s949-codex-wilson-kernel-outcome.json",
+        "investigation_id": "wilson-kernel-integration-2026-10-12",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [
       {
-        "id": "s948-codex-wilson-l2-answer",
+        "id": "s948-codex-l2-publication-followup",
         "author": "Codex loop integrator",
-        "recorded_at": "2026-10-12T11:28:08.316896Z",
-        "summary": "The bounded actual heat bath is identified almost everywhere with L2 conditional projection. The exact variance loss is the integral of the squared residual, and equality is equivalent to being almost everywhere fixed. Both positive-variance saturation for a proper full-action block and complete loss for a whole-block open path are compiled. Genuine L2 membership and integrability precede the identities. Private full validation passes; canonical integration and publication remain separate.",
-        "status": "answered",
-        "evidence_valid": true,
-        "conflict": false
-      },
-      {
-        "id": "s947-codex-block-publication-followup",
-        "author": "Codex loop integrator",
-        "recorded_at": "2026-10-12T11:28:08.434404Z",
-        "summary": "Block and conditional-expectation integration shipped as cdeda2f82705b468a4643987e0f7893b10dffffd. The canonical wrapper actually compiled the two modules and root, passing 9031 jobs with unchanged source hashes. Full deployment freshness passed 28 rows and exact public bytes match its journal, both SVGs and both Lean modules. No hosted CI or external bootstrap claim.",
+        "recorded_at": "2026-10-12T12:01:03.954737+00:00",
+        "summary": "The preceding L2 integration shipped as 2f49f8652ac895bcc5c44a822e5adaf96155311d. Canonical full compilation passed 9032 jobs with 716 unchanged sources and current interfaces. All 28 full deployment freshness rows passed, and four exact public byte comparisons match the journal, both SVGs and new L2 source. This is predecessor publication evidence, not kernel publication, hosted CI or a fresh whole-project replay.",
         "status": "verified",
         "evidence_valid": true,
         "conflict": false
       },
       {
-        "id": "s948-codex-kernel-private-validation-followup",
+        "id": "s949-codex-wilson-kernel-answer",
         "author": "Codex loop integrator",
-        "recorded_at": "2026-10-12T11:30:34.580828Z",
-        "summary": "The mathematical construction in this decision is already answered at fixed signed worker commit 8ce6eb6462b66543fe14f3b815257672a3f7c9c8, independently reviewed and validated in the combined private 9033-job build with 717 source hashes. Worker target builds ran in session 946; final submission and combined private validation ran in 947. The remaining acceptance step is canonical integration, compilation and publication with exact public readback. This followup preserves the original question while correcting its apparent mathematical uncertainty; no stationarity, reversibility, outside-retention or measurability claim is deferred as an unproved hypothesis.",
-        "status": "revised",
+        "recorded_at": "2026-10-12T12:01:03.954737+00:00",
+        "summary": "The mathematical kernel-construction question is answered by fixed submission 8ce6eb6462b66543fe14f3b815257672a3f7c9c8 and reviewed private full validation. Joint measurability and exact applications exclude zero fallbacks; the actual output retains outside information, integrates bounded observables to heatBath and is reversible and stationary under Wilson at every real coupling. The 9033-job private build passed. Canonical validation and publication of this integration remain separate, pending stages.",
+        "status": "answered",
         "evidence_valid": true,
-        "conflict": false
+        "conflict": true
       }
     ],
-    "latest_session": "948",
+    "latest_session": "949",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1457,7 +1448,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "2f49f8652ac895bcc5c44a822e5adaf96155311d",
+      "to_revision": "1959b90152358bd25bb74c431d1c8948f1311cb6",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1469,7 +1460,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "2f49f8652ac895bcc5c44a822e5adaf96155311d",
+          "to_revision": "1959b90152358bd25bb74c431d1c8948f1311cb6",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1627,19 +1618,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "2f49f8652ac895bcc5c44a822e5adaf96155311d",
+      "revision": "1959b90152358bd25bb74c431d1c8948f1311cb6",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "ba52d95a225bba9f90d04d57ac082e1ec8ed79b80f2bf1c04f797a6420029c1b"
+      "fingerprint": "0041bcfe96ad2e90efddb161005a84b18f3c314653cbdb86621624ee7d44e20b"
     },
     "replay": {
       "status": "stale",
       "revision": null,
-      "recorded_at": "2026-10-12T11:38:01Z",
-      "detail": "Environment replay: CLEAN (715 modules verified); replay verified artifacts since rebuilt (receipt fingerprint d75f482c891c, current fc145ed04a06).",
-      "fingerprint": "d75f482c891cded5d8e796502438afe703638e155efa67f1eb2436da397d31be",
-      "current_fingerprint": "fc145ed04a069308d991c1fbb25637e279527a6268bed14b622bd4811fe3d9b0"
+      "recorded_at": "2026-10-12T12:11:46Z",
+      "detail": "Environment replay: CLEAN (716 modules verified); replay verified artifacts since rebuilt (receipt fingerprint fc145ed04a06, current ff52a0adcae0).",
+      "fingerprint": "fc145ed04a069308d991c1fbb25637e279527a6268bed14b622bd4811fe3d9b0",
+      "current_fingerprint": "ff52a0adcae0c0259024a0ac46f871b6371bf6bbb4552c113617d79fdd75e33a"
     },
     "publication": {
       "status": "stale",
@@ -1655,7 +1646,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-12T11:38:33.372517+00:00",
+      "recorded_at": "2026-10-12T12:14:40.540874+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1665,20 +1656,20 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 716,
+      "modules_measured": 717,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 8333
+      "excluded_unresolved_consumers": 8351
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
-    "review_lag_commits": 160,
+    "review_lag_commits": 169,
     "fingerprints": {
-      "lean_sources": "ba52d95a225bba9f90d04d57ac082e1ec8ed79b80f2bf1c04f797a6420029c1b",
-      "census": "d04c8c7358b1125abaadf57086b1586fec084659cb3548973fd9f362da1986d5",
+      "lean_sources": "0041bcfe96ad2e90efddb161005a84b18f3c314653cbdb86621624ee7d44e20b",
+      "census": "a428aff70564b734f8da52795eeba871d8aaf6b7a82f223629bfc3eaa1024427",
       "annotations": "0e3feb9accb86c0c066dd18745771ca515d7eecf5ef9c7fec7f77f9587d3e018"
     }
   }
