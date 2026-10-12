@@ -1,0 +1,33 @@
+{
+  "id": "s946-codex-expectation-publication-followup",
+  "kind": "followup",
+  "subject": {
+    "kind": "investigation",
+    "id": "wilson-expectation-integration-2026-10-12"
+  },
+  "status": "verified",
+  "summary": "Expectation integration shipped as 6f1b4a083a744b3a967ba4f7f1dfd44f258503f2. The canonical wrapper actually compiled both new modules and root, passing 9029 jobs with unchanged source hashes and current interface artifacts. Full deployment freshness passed 28 rows; exact public bytes match journal, both SVGs and both Lean modules. Local build, branch push and verified publication are distinguished; no hosted CI or external bootstrap claim.",
+  "evidence": [
+    {
+      "label": "Canonical build receipt",
+      "path": "META/wilson-block-integration-2026-10-12/canonical-946-receipt.json"
+    },
+    {
+      "label": "Five-item exact public readback",
+      "path": "META/wilson-block-integration-2026-10-12/s946-public-byte-readback.json"
+    },
+    {
+      "label": "Full deployment freshness",
+      "path": "META/wilson-block-integration-2026-10-12/s946-deploy-full-freshness.json"
+    },
+    {
+      "label": "Actual deployment success",
+      "path": "META/wilson-block-integration-2026-10-12/s946-loop-publication-result.log"
+    }
+  ],
+  "schema_version": 1,
+  "author": "Codex loop integrator",
+  "session_id": "947",
+  "investigation_id": "wilson-block-integration-2026-10-12",
+  "recorded_at": "2026-10-12T10:49:20.439655Z"
+}
