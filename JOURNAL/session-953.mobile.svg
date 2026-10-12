@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="820" viewBox="0 0 460 820" role="img" aria-labelledby="title desc">
+<!-- LAYOUT viewport=mobile canvas=460x820 scale=360/460=0.78 body>=14 fine>=11
+  (25, 34, 351, 22, "One average for every square")
+  (25, 63, 308, 14, "Actual periodic lattice; full Wilson law")
+  (39, 95, 113, 12, "KERNEL CHECKED")
+  (25, 141, 249, 17, "1  Reverse the traversal")
+  (95, 253, 12, 20, "W")
+  (293, 253, 35, 20, "W⁻¹")
+  (25, 283, 279, 18, "Re tr(W⁻¹) = Re tr(W)")
+  (25, 325, 206, 17, "2  Relabel all links")
+  (25, 449, 297, 16, "The full Wilson law is unchanged.")
+  (25, 493, 234, 17, "3  Equal means, one sum")
+  (25, 531, 249, 25, "mₚ(β) = mᵩ(β)")
+  (25, 572, 306, 25, "A(β) = 1536 mₚ(β)")
+  (25, 613, 346, 14, "Relabeling picks another square without")
+  (25, 637, 369, 14, "changing its probability-weighted average.")
+  (25, 680, 222, 16, "Fixed SU(2), d = 4, L = 4:")
+  (25, 707, 243, 16, "β > 0 gives mₚ(β) > 0 for every p.")
+  (25, 738, 242, 13, "WilsonTorusSymmetry.lean:316 ↗")
+  (25, 777, 351, 11, "Schematic identities · local target checked in session 952")
+  (25, 798, 286, 11, "Canonical integration and publication pending")
+-->
+<title id="title">One average for every square, portrait layout</title>
+<desc id="desc">Three steps connect a spatial relabeling to individual unit-plaquette positivity: inverse holonomy has the same real trace, the full law is unchanged, and all 1536 unit-plaquette means on the stated fixed torus are equal.</desc>
+<defs>
+  <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#72e0cf"/></marker>
+  <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#ffd58a"/></marker>
+</defs>
+<rect width="460" height="820" rx="16" fill="#101b2d"/>
+<rect x="25" y="76" width="153" height="29" rx="14" fill="#203b3a" stroke="#72e0cf"/>
+<path d="M25 302 H435 M25 465 H435" stroke="#3a506d"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#edf3fb">
+  <text x="25" y="34" font-size="22">One average for every square</text>
+  <text x="25" y="63" font-size="14" fill="#c1cfdf">Actual periodic lattice; full Wilson law</text>
+  <text x="39" y="95" font-size="12" fill="#b3ffeb">KERNEL CHECKED</text>
+  <text x="25" y="141" font-size="17">1  Reverse the traversal</text>
+  <path d="M69 223 V166 H141 V229 H69" fill="none" stroke="#72e0cf" stroke-width="3" marker-end="url(#arrowTeal)"/>
+  <circle cx="69" cy="229" r="5" fill="#edf3fb"/>
+  <path d="M268 229 H340 V166 H268 V223" fill="none" stroke="#ffd58a" stroke-width="3" marker-end="url(#arrowGold)"/>
+  <circle cx="268" cy="229" r="5" fill="#edf3fb"/>
+  <path d="M175 195 H227 M220 188 L227 195 L220 202 M182 188 L175 195 L182 202" stroke="#c1cfdf" stroke-width="2" fill="none"/>
+  <text x="95" y="253" font-size="20" fill="#72e0cf">W</text>
+  <text x="293" y="253" font-size="20" fill="#ffd58a">W⁻¹</text>
+  <text x="25" y="283" font-size="18">Re tr(W⁻¹) = Re tr(W)</text>
+  <text x="25" y="325" font-size="17">2  Relabel all links</text>
+  <path d="M45 351 H153 M45 387 H153 M45 423 H153 M45 351 V423 M81 351 V423 M117 351 V423 M153 351 V423 M279 351 H387 M279 387 H387 M279 423 H387 M279 351 V423 M315 351 V423 M351 351 V423 M387 351 V423" stroke="#6c829c" stroke-width="1.5" fill="none"/>
+  <rect x="45" y="351" width="36" height="36" fill="#214a49" stroke="#72e0cf" stroke-width="2.5"/>
+  <rect x="351" y="387" width="36" height="36" fill="#58412c" stroke="#ffd58a" stroke-width="2.5"/>
+  <path d="M183 387 H249 L241 379 M249 387 L241 395" stroke="#edf3fb" fill="none" stroke-width="2"/>
+  <text x="25" y="449" font-size="16">The full Wilson law is unchanged.</text>
+  <text x="25" y="493" font-size="17">3  Equal means, one sum</text>
+  <text x="25" y="531" font-size="25" fill="#72e0cf">mₚ(β) = mᵩ(β)</text>
+  <text x="25" y="572" font-size="25" fill="#ffd58a">A(β) = 1536 mₚ(β)</text>
+  <text x="25" y="613" font-size="14">Relabeling picks another square without</text>
+  <text x="25" y="637" font-size="14">changing its probability-weighted average.</text>
+  <rect x="14" y="655" width="432" height="93" rx="10" fill="#1c2b41"/>
+  <text x="25" y="680" font-size="16">Fixed SU(2), d = 4, L = 4:</text>
+  <text x="25" y="707" font-size="16" fill="#b3ffeb">β &gt; 0 gives mₚ(β) &gt; 0 for every p.</text>
+  <text x="25" y="738" font-size="13" data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean" data-lean-line="316" style="cursor:pointer" text-decoration="underline" fill="#8fb4ff">WilsonTorusSymmetry.lean:316 ↗</text>
+  <text x="25" y="777" font-size="11" fill="#c1cfdf">Schematic identities · local target checked in session 952</text>
+  <text x="25" y="798" font-size="11" fill="#c1cfdf">Canonical integration and publication pending</text>
+</g>
+</svg>

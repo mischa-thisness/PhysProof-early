@@ -1,0 +1,44 @@
+{
+  "author": "Codex loop integrator",
+  "investigation_id": "wilson-spatial-integration-2026-10-12",
+  "session_id": 952,
+  "started_at": "2026-10-12T14:57:57.584731+00:00",
+  "completed_at": "2026-10-12T14:58:42.391690+00:00",
+  "assignment_chronology": "Worker target attempts, source review, fixed submission, root integration preparation and this private full build all belong to actually assigned session 952. No later journal session has been allocated.",
+  "integration_parent": "183485c750724a739985e1c3c9793548c0dd1235",
+  "reviewed_predecessor": "4e10e46cd4e08ddd6f721cee46455f886e5d0123",
+  "worker_tips": {
+    "torus_spatial_symmetry": "997868a7149db5d2948b24b28bc746f99528ee79"
+  },
+  "source_files": 720,
+  "manifest_sha256": "964044e51dee3053ec10ce2755d4dc0e72407fd42e197b068da6a57af8c66022",
+  "input_hashes": {
+    "PhysProof.lean": "5f4ce35263fc316c7380efc6506758abf881310f4f24513061f0d1d02caff081",
+    "PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean": "6cbdff67893a02ced536987d9947460487750294e6a41b2c97a813e024de0ed1",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+  },
+  "command": "env -u SESSION_ID PHYSPROOF_AGENT=\"Codex loop integrator\" PHYSPROOF_INVESTIGATION_ID=wilson-spatial-integration-2026-10-12 PHYSPROOF_COORDINATION_ROLE=integrator PHYSPROOF_SESSION_ID=952 LAKE_NO_EMIT=1 PARALLEL_WORKERS=1 bash scripts/lake-build.sh",
+  "exit_code": 0,
+  "jobs": 9036,
+  "root_lint": [
+    "19769",
+    "6"
+  ],
+  "log_sha256": "075d5648630f7f1f51b1e93870c184e321b6e744b99cdc738eac502e7b8c1001",
+  "gzip_sha256": "5d9f497be9a2eb5cff1df87dc07f42cf18d22a4420699f80a5f48a67f5535c28",
+  "guards": {
+    "pure_kernel": 22,
+    "no_sorry": 5,
+    "printed_standard_only_closures": 3
+  },
+  "scope": "Full local private integration using independent cache files from the stable sign integration 4e10e46, whose 719 inherited module/root sources and other tracked Lean inputs were checked before and after copying. The new spatial module and changed root must compile. No artifact copy back to canonical. Canonical build, publication and a fresh whole-project replay are separate stages.",
+  "boundary": "Actual affine translation/permutation invariance of product Haar, full action and normalized Wilson law, with genuine plaquette transitivity. For SU(2), dimension4, side4, each unit plaquette expectation is strictly increasing and has the real coupling sign. No arbitrary rectangle positivity, M1 closure, volume-uniform estimate, continuum construction or mass gap claim.",
+  "actual_built_status_lines": [
+    "\u2139 [9034/9036] Built PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry (7.1s)",
+    "\u26a0 [9035/9036] Built PhysProof (33s)"
+  ],
+  "replayed_status_count": 718
+}

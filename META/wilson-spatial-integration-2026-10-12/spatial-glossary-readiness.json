@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "verdict": "PASS",
+  "fixed_tip": "f0cc2bc0b07f28c0c62ffa1bd7316f85a70d3538",
+  "source_files": 720,
+  "source_manifest_sha256": "964044e51dee3053ec10ce2755d4dc0e72407fd42e197b068da6a57af8c66022",
+  "validation": {
+    "path": "META/glossary-stable-living-proof-2026-10-12/actual953/validation.json",
+    "sha256": "b73e4c46eda959b51653ab172c7314daebd5a45fa58c37e00c5e881ce053a6f4"
+  },
+  "independent_review": {
+    "path": "META/glossary-stable-living-proof-2026-10-12/actual953/independent-final-review.json",
+    "sha256": "61a881259e03c4ca3ca2ed26bda61df4807a1ba90d7dc64ae903442afbc88c2c"
+  },
+  "checks": {
+    "strict_coverage": {
+      "path": "META/glossary-stable-living-proof-2026-10-12/checks/actual953-strict-coverage/receipt.json",
+      "sha256": "cee4150eb8068653f9dabb4926bbe3a86fdc2b4f786a5cb93c1f048369e6c1b3",
+      "verdict": "PASS"
+    },
+    "generation_check": {
+      "path": "META/glossary-stable-living-proof-2026-10-12/checks/actual953-freshness/receipt.json",
+      "sha256": "25d47e463de33aec6988e266a72387ff682f4f133a112b14c162c1cf1a8364d4",
+      "verdict": "PASS"
+    },
+    "dashboard_build": {
+      "path": "META/glossary-stable-living-proof-2026-10-12/checks/actual953-build/receipt.json",
+      "sha256": "561a41e2061a6cf15bd8ab467f68a2620a5c288e6e46c59498e440de387b6225",
+      "verdict": "PASS"
+    },
+    "dashboard_smoke": {
+      "path": "META/glossary-stable-living-proof-2026-10-12/checks/actual953-smoke/receipt.json",
+      "sha256": "1ed69f8788fb75f9374e897fd0c68eb654d99d29eae90c43d12b38e0a36c2cb9",
+      "verdict": "PASS"
+    }
+  },
+  "summary": "Stable whole-note Living Proof binding with unchanged definition and scope; exact separate719 and720 concept audits preserved. Normal reviewed spatial and canonical952 merges, actual953 authorized UI inputs, full bundle/smoke/freshness/strict631-current coverage passed. All720 Lean/sixinputs unchanged; no worker compiler or publication. Auxiliary output claim released after exact restoration. The predecessor final-full DNS instrument failure remains distinct from separate public-byte verification."
+}

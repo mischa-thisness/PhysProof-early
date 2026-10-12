@@ -1,0 +1,42 @@
+{
+  "prepared_at": "2026-10-12T15:05:18.446565+00:00",
+  "assigned_session": 952,
+  "kind": "Append-only journal precision and independent art review followup",
+  "initial_receipt": {
+    "path": "preparation-receipt.json",
+    "sha256": "dbc4a974213f2b4d4cc1b2cef0551837090821cd4509b4595d61ebe7b05b8fbd"
+  },
+  "initial_journal": {
+    "path": "spatial-journal-draft.initial.md",
+    "sha256": "ec55f6b4b2158d83ffb0efdbe515d466f6dedb3db905039a90baf5e7451108c1"
+  },
+  "final_journal": {
+    "path": "/home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/spatial-journal-draft.md",
+    "sha256": "6b32d00546776b871fbe31180270e0bdc4b13a7fba94c7e98deace5a9a595cc3"
+  },
+  "unchanged_art": {
+    "spatial.svg": "7a136796f79404445c429d3b053d4b2c96ba7c5274c85e0bbc8cda5a96e3ee58",
+    "spatial.mobile.svg": "c751089a4cfb814df1b1f6eeaa2504cf8ff62ad6c3199685b74eb2500b92ac5f",
+    "spatial.png": "eae18fe739a70a2abecc124793e744ba5d9e66ed2de24d2c874a16947ae3d9a3",
+    "spatial.mobile.png": "bcf22eb3ff1b49fc485bfb739311b24618d877fa3103304f9204906ca0e4f27c"
+  },
+  "independent_review": {
+    "reviewer": "/root/startup_review",
+    "scope": "Read full initial journal and both SVGs; visually inspect both actual rendered PNGs. Scientific and visual PASS for local target-stage scope.",
+    "findings": "Reversal arrows and basepoints, real trace versus matrix distinction, same full law,1536 identity and fixed SU2 d4L4 signs are clear and legible.",
+    "requested_precision": "Avoid arbitrary row permutations and singleton-probability wording in the analogy; use actual coordinate-direction exchange and periodic translation preserving the whole law.",
+    "response": "Applied that recommendation to the analogy opening only; original reviewed bytes retained. No SVG or proof-source change.",
+    "installation_boundary": "Integrator must update later full-build/publication status only against actual evidence."
+  },
+  "plg_recheck": {
+    "valid": true,
+    "reasons": [],
+    "parsed": {
+      "text": "Imagine a tiled board with a probability law over its complete arrangements. Exchanging coordinate directions and translating around the periodic boundary preserves the whole probability law. The square we inspect changes, but its probability-weighted average does not. Walking around a square in the opposite direction changes the internal record, yet the particular real-valued reading used here is unchanged. Once every square has the same average, a positive total across all 1536 squares forces that shared average to be positive.",
+      "confidence": 85,
+      "breaks": "the links carry continuous SU(N) matrices, not ordinary tile colours, and reversing a path inverts a matrix rather than leaving it fixed. The proof uses the real part of its trace. The positive-total input is proved here only for the stated SU(2), four-dimensional, side-four family."
+    }
+  },
+  "compiler": "None",
+  "publication": "None; private preparation only"
+}
