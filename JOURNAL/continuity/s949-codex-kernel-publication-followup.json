@@ -1,0 +1,33 @@
+{
+  "id": "s949-codex-kernel-publication-followup",
+  "kind": "followup",
+  "subject": {
+    "kind": "investigation",
+    "id": "wilson-kernel-integration-2026-10-12"
+  },
+  "status": "verified",
+  "summary": "The preceding kernel integration shipped as 1959b90152358bd25bb74c431d1c8948f1311cb6. Canonical full compilation passed 9033 jobs with 717 unchanged sources and current interfaces. All 28 full deployment freshness rows passed, and four exact public byte comparisons match the journal, both SVGs and new kernel source. This is predecessor publication evidence, not Tower publication, hosted CI or a fresh whole-project replay.",
+  "evidence": [
+    {
+      "label": "Predecessor canonical build receipt",
+      "path": "META/wilson-tower-integration-2026-10-12/canonical-949-receipt.json"
+    },
+    {
+      "label": "Four-item exact predecessor public readback",
+      "path": "META/wilson-tower-integration-2026-10-12/s949-public-byte-readback.json"
+    },
+    {
+      "label": "Full predecessor deployment freshness",
+      "path": "META/wilson-tower-integration-2026-10-12/s949-deploy-full-freshness.json"
+    },
+    {
+      "label": "Predecessor deployment acknowledgement",
+      "path": "META/wilson-tower-integration-2026-10-12/s949-loop-publication-result.log"
+    }
+  ],
+  "schema_version": 1,
+  "author": "Codex loop integrator",
+  "session_id": "950",
+  "investigation_id": "wilson-tower-integration-2026-10-12",
+  "recorded_at": "2026-10-12T12:35:49.004296+00:00"
+}
