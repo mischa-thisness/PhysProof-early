@@ -1,0 +1,39 @@
+# Direction audit after the block operator chain
+
+Read-only audit by the Codex proof worker, reviewed by the loop integrator on 2026-10-12. Source anchors: canonical cdeda2f82705b468a4643987e0f7893b10dffffd and submitted Tower 872ad0514aa565ee19dfb483d98df3c03bf02964. No external literature refresh, new claim, source edit or compiler run was part of this audit. Further proof writing remains paused until the existing publication queue catches up.
+
+## The M1 gap is mathematical
+
+PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:715 defines WilsonLoopExpectation with one W : Nat -> Nat -> Real and strict positivity for every I,J. Existing wilsonW supplies genuine actual integrals and absolute bounds, but that universal sign theorem is not supplied by the present single-plaquette result.
+
+PlaquettePositivity.lean:104 proves plaqExpectation_pos for SU(2), singleton action {p}, a first forward link distinct from the other three links, and positive beta. WilsonLoopSelection.lean supplies an actual positive-coupling singleton-action example with positive 1x1 and zero 2x1 expectation. The unused-edge hypothesis fails for the full torus action. This separates singleton positivity from full-action/all-rectangle positivity; it is not a refutation of the latter.
+
+The historical road labels U4b-iii design-only. Current source reveals a substantive missing sign theorem. A beta field is not an expressivity necessity: a constructor can accept beta and beta > 0 externally while returning the unchanged structure, if it proves every positivity field. Proposal prop-2026-08-31-001 is expired with rejection by silence recorded. It authorizes no interface revision. This dated note supplements rather than rewrites that history.
+
+M2 gives an absolute covariance estimate for bounded measurable local observables with disjoint supports, actual separation and support-size bound K, at 0 <= beta <= 1/160, with constants chosen before rank and volume. It gives neither a covariance sign nor positive Wilson-loop mean. The response formula for an individual observable therefore supplies no individual monotonicity without more mathematics.
+
+## Recommended bounded return toward M1
+
+Fix SU(2), the actual four-dimensional side-four torus, and its full plaquette action. First prove that the sum of all actual plaquette expectations is positive for beta > 0. WilsonGibbsResponse.lean:250 supplies strict negativity of the derivative of expected full action at every real beta. Prove the first-edge nondegeneracy conditions for every actual side-four plaquette; HaarPointExpectation.lean:139 then gives zero Haar expectation of each plaquette and expected action at beta=0 equal to the plaquette count. Since the sum of plaquette expectations is that count minus expected action, strict response gives its positive-coupling sign.
+
+Zero at beta=0 and negative aggregate expectation at beta<0 are natural controls from the same argument. Individual full-action plaquette positivity additionally requires actual lattice translation and coordinate-plane symmetries of product Haar, the action and expectations. No existing Wilson theorem supplies that transitivity; site-gauge invariance does not replace it. Aggregate positivity is a separately usable intermediate result. Individual positivity would cover this full-action 1x1 case, not all rectangle sizes or closure of the old interface.
+
+## Alternative consumer: repeated sampling
+
+The completed block, conditional, L2, kernel and Tower chain does not yet give a quantitative repeated-update estimate. Repeating one proper block cannot approach global averaging for every observable, because the retained origin plaquette has positive variance and is fixed by that update.
+
+A separate candidate is a complete single-link sweep and finite-volume minorization. From the proved action range, a proposed conservative constant is epsilon = exp(-2 * abs(beta) * card(P) * (card(E)+1)), followed by a target bound abs(Q^n F(U) - mu(F)) <= 2*M*(1-epsilon)^n. This is an unproved target, not a present result: density comparison, composition, Haar minorization, comparison with the actual law and iteration would need formal proofs. At beta=0 the complete sweep should give product Haar exactly; an incomplete sweep missing an observable's links must retain the existing obstruction. Volume deterioration prevents a volume-uniform dynamics-gap or physical mass-gap claim.
+
+For the construction road, full-action positivity addresses the missing sign information most directly. A quantitative sampler theorem is appropriate only when sampling convergence is deliberately chosen as the next consumer. No next writing unit is authorized by this note.
+
+## Coordinator source followup during session 948
+
+Read-only inspection confirms a short analytical bridge worth testing after the publication queue clears. Mathlib `Analysis/Calculus/Deriv/MeanValue.lean:454` supplies `strictAnti_of_deriv_neg`; the actual `WilsonGibbsResponse.fourAction_response_neg` at line 250 supplies its hypothesis for every real coupling. This would make the mean full SU2 side-four, four-dimensional action strictly decreasing without a separate differentiability hypothesis (Mathlib derives that from a nonzero derivative).
+
+The still-unwritten lattice step is to establish the first forward edge differs from the other three for every actual side-four torus plaquette. `HaarPointExpectation.plaqExpectation_haar_zero` at line 139 can then identify the zero-coupling baseline. `wilsonGibbsAction_eq_sum_plaqAction` expresses the action as a sum of one minus each plaquette observable, so the baseline is the cardinality of the actual plaquette Finset. Finite-sum integration must carry genuine integrability, rather than rely on default integrals. The resulting aggregate expectation is cardinality minus mean action, hence the proposed positive/zero/negative sign controls around zero coupling. Exact numerical plaquette cardinality is unnecessary.
+
+A finite positive sum would additionally furnish existence of at least one positive plaquette expectation. It would not establish positivity of every plaquette: that still requires lattice symmetry, and no statement about all rectangles follows. These are source-based proof plans only; no new Lean file, proof attempt, build or claim of completion was made in this followup.
+
+## Independent source scout in actual session 949
+
+A second read-only scout confirmed the bounded target `StrictMono A`, where A(beta) is the sum of full-action plaquette expectations for actual SU2, dimension four and side length four. This is an uncompiled plan, not a theorem or an attempt record. For a plaquette tuple from (x, mu < nu), first-edge inequalities against entries one and three follow from distinct directions. Entry two differs because shift x nu cannot equal x in ZMod4: evaluate at nu and cancel x nu, contradicting 1 != 0. The restriction matters at side length one. `mem_torusPlaquettes` exposes the tuple; HaarPointExpectation.plaqExpectation_haar_zero accepts arbitrary action families, so the full torus action is admissible. Genuine integrable_plaqObservable and integral_finset_sum yield expectedAction = cardP - A(beta), with A(0)=0 termwise. WilsonGibbsResponse.fourAction_response_neg and Mathlib strictAnti_of_deriv_neg give StrictMono A and signs at positive, zero and negative beta. Controls at 1/320,0,-1/320 would be non-vacuous. A positive finite sum supplies at least one positive plaquette using Finset.exists_lt_of_sum_lt without assuming every summand nonnegative. card_torusPlaquettes_four gives1536 if a concrete count is useful. No individual-transitivity theorem was found; no all-individual or all-rectangle conclusion is authorized by this plan. No source code, proof probe, compiler, cache or census changed in the scout.
