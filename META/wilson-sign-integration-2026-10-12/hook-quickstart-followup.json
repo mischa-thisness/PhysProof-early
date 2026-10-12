@@ -1,0 +1,11 @@
+{
+  "recorded_at": "2026-10-12T14:48:46.764091+00:00",
+  "session": 952,
+  "commit": "c40ef2b622d26f84a1bb64205181609fca5720d5",
+  "path": "docs/QUICKSTART.md",
+  "claim": "wilson-sign-hook-quickstart-2026-10-12",
+  "before_sha256": "d9f121555e5e556cb3fe5a65d1201c3f1a750afe6b4a7b41d82003f0b92b06c4",
+  "after_sha256": "f2261b9829ad284aead3e656e7d9e8d071acdfeb028300031af0e7e8d9206557",
+  "authored_bytes_unchanged": true,
+  "finding": "Normal journal commit hook additionally regenerated the journal inventory count (895 to 896) in QUICKSTART after the earlier dry-run. Exact-path pre-push check stopped before network push or registry submission. The original signed commit and prior four-path claim are preserved. A separate explicit claim covers this additional hook output; this followup records the scope correction without pretending it preceded the hook."
+}
