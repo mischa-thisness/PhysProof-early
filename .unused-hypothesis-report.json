@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T06:27:52.109346+00:00",
+  "generated": "2026-10-12T07:07:36.809227+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -1185,6 +1185,18 @@
       "proof_preview": "by   have h\u03c1up := S\u1d65\u2099_subadditivity \u03c1   have h\u03c3up := S\u1d65\u2099_subadditivity \u03c3   have h\u03c1low := S\u1d65\u2099_triangle_ineq_one_way \u03c1.SWAP   have h\u03c3low := S\u1d65\u2099_triangle_ineq_one_"
     },
     {
+      "name": "activationBound_nonneg",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonActivatedDomination.lean",
+      "line": 38,
+      "unused": [
+        "h\u03b2"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold activationBound   exact sub_nonneg.mpr (Real.exp_le_one_iff.mpr (by linarith))"
+    },
+    {
       "name": "anchor_activationWeight_pos",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean",
       "line": 289,
@@ -1711,6 +1723,30 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   set \u03b5 : \u211d := (1 - \u03b3) / 2 with h\u03b5   have h\u03b50 : 0 < \u03b5 := by rw [h\u03b5]; linarith   refine \u27e82, fun s t => if s = 0 then 1 + \u03b5 * t else 0, ?_, ?_, ?_, ?_\u27e9   \u00b7 int"
+    },
+    {
+      "name": "doubledActivation_nonneg",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean",
+      "line": 230,
+      "unused": [
+        "h\u03b2"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold doubledActivation   exact sub_nonneg.mpr (Real.exp_le_one_iff.mpr (by linarith))"
+    },
+    {
+      "name": "doubled_degree_four_lt_one",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean",
+      "line": 239,
+      "unused": [
+        "h\u03b2"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h := doubledActivation_le_four_mul \u03b2   linarith"
     },
     {
       "name": "drop_run",
@@ -2733,6 +2769,18 @@
       "proof_preview": "by   simp only [pairBits, natBits, List.length_append, List.length_replicate,     List.length_singleton, Polynomial.eval_add, Polynomial.eval_mul,     Polynomia"
     },
     {
+      "name": "pathCount_eq_zero_of_card_le",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean",
+      "line": 126,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   apply Finset.sum_eq_zero   intro v _   apply Finset.card_eq_zero.mpr   apply Finset.eq_empty_iff_forall_notMem.mpr   intro w hw   obtain \u27e8hwn, hpath\u27e9 := Fi"
+    },
+    {
       "name": "period_pos",
       "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean",
       "line": 140,
@@ -3634,10 +3682,10 @@
     }
   ],
   "stats": {
-    "total_findings": 294,
+    "total_findings": 298,
     "findings_with_3plus": 17,
     "high_confidence": 14,
-    "low_confidence": 280,
+    "low_confidence": 284,
     "high_confidence_3plus": 3
   }
 }

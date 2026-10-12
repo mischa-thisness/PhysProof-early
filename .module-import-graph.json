@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T06:27:48.325392+00:00",
+  "generated": "2026-10-12T07:07:32.825218+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -493,11 +493,13 @@
     "PhysProof.Physics.QFT.Constructive.TransferMatrix",
     "PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit",
     "PhysProof.Physics.QFT.Constructive.WickRotation",
+    "PhysProof.Physics.QFT.Constructive.WilsonActivatedDomination",
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure",
     "PhysProof.Physics.QFT.Constructive.WilsonConfiguration",
     "PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure",
     "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds",
     "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph",
+    "PhysProof.Physics.QFT.Constructive.WilsonPlaquettePaths",
     "PhysProof.Physics.QFT.FreeField.FockSpace",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.FreeField.ScalarField",
@@ -4562,6 +4564,10 @@
       "to": "PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration"
     },
     {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonActivatedDomination",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure"
+    },
+    {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure",
       "to": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds"
     },
@@ -4612,6 +4618,10 @@
     {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph",
       "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonPlaquettePaths",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph"
     },
     {
       "from": "PhysProof.Physics.QFT.FreeField.FockSpace",
@@ -6999,11 +7009,11 @@
     }
   ],
   "stats": {
-    "node_count": 697,
-    "edge_count": 1574,
-    "external_count": 429,
-    "total_bytes": 20887996,
-    "avg_bytes_per_module": 29968.4,
+    "node_count": 699,
+    "edge_count": 1576,
+    "external_count": 430,
+    "total_bytes": 20929550,
+    "avg_bytes_per_module": 29942.1,
     "root_count": 123,
     "leaf_count": 60,
     "max_fan_in": 241,
@@ -7021,7 +7031,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 7,
-      "Physics": 128,
+      "Physics": 130,
       "Targets": 19,
       "Topology": 2,
       "Util": 5,
@@ -7182,11 +7192,11 @@
         5
       ],
       [
-        "Mathlib.Tactic.NormNum",
+        "Mathlib.Analysis.SpecificLimits.Basic",
         5
       ],
       [
-        "Mathlib.Computability.Halting",
+        "Mathlib.Tactic.NormNum",
         5
       ]
     ],
@@ -7451,8 +7461,8 @@
     "PhysProof.Physics.QFT.Constructive.RenormalizationGroupStatementAudit",
     "PhysProof.Physics.QFT.Constructive.SymmetryRecovery",
     "PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit",
-    "PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure",
-    "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph",
+    "PhysProof.Physics.QFT.Constructive.WilsonActivatedDomination",
+    "PhysProof.Physics.QFT.Constructive.WilsonPlaquettePaths",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",

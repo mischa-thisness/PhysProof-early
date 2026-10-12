@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-12T00:29:59-06:00 -->
+<!-- Last updated: 2026-10-12T01:07:56-06:00 -->
 
 ## Current Project State
 
@@ -50,8 +50,7 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       939 sessions
+       940 sessions
 
 ### Next Priority
-U4 remains open: prove conditional activation domination and a duplicated-system swap comparison. The first tractable step is a cylinder-event inequality for the actual joint law, retaining arbitrary measurable link conditioning and fixed marks outside the queried set. A later cluster swap must exchange both links and activation labels between the two replicas. Its union-activation estimate uses `1 - exp(-4β)`, so the direct degree-20 route has sufficient threshold β < 1/80; the single-copy β < 1/40 estimate cannot silently serve both copies. These are next-unit planning observations, recorded in the [scout handoff](../META/s939-integration/next-unit.md), not new compiled comparison theorems. Covariance decay, the connection comparison, the path tail, a Hamiltonian mass gap and the continuum limit are not proved here.
-- …(truncated — see latest journal)
+(check latest journal)
