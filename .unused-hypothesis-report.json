@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T08:40:47.815732+00:00",
+  "generated": "2026-10-12T09:16:22.588248+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -1989,6 +1989,18 @@
       "proof_preview": "by   simp only [ForwardAdjacent] at *   omega"
     },
     {
+      "name": "four_prefactor_le",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecay.lean",
+      "line": 145,
+      "unused": [
+        "h\u03b2small"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   let q := activationBound (2 * \u03b2)   have hq : q \u2264 1 / 40 := by     have h := activationBound_le_two_mul (2 * \u03b2)     dsimp [q]     linarith   have hden : 0 <"
+    },
+    {
       "name": "fuelCostMin_le",
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean",
       "line": 1165,
@@ -3645,6 +3657,18 @@
       "proof_preview": "by   rw [unionActivity_eq_average]   have hpos : 0 < 1 + activity (2 * \u03b2) ((plaqAction p W.1 + plaqAction p W.2) / 2) := by     unfold activity     linarith [Re"
     },
     {
+      "name": "union_activity_pos",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecay.lean",
+      "line": 107,
+      "unused": [
+        "h\u03b2"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [activationBound_two_mul]   have h : Real.exp (-4 * \u03b2) < 1 := Real.exp_lt_one_iff.mpr (by linarith)   linarith"
+    },
+    {
       "name": "unitaryStep",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
       "line": 7347,
@@ -3718,10 +3742,10 @@
     }
   ],
   "stats": {
-    "total_findings": 301,
+    "total_findings": 303,
     "findings_with_3plus": 17,
     "high_confidence": 14,
-    "low_confidence": 287,
+    "low_confidence": 289,
     "high_confidence_3plus": 3
   }
 }
