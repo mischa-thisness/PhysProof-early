@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-11T23:42:46.547931+00:00",
-  "source_revision": "11e133f0ef8accb10a0673192dee2777b7ea32cc",
+  "generated_at": "2026-10-12T01:46:59.291164+00:00",
+  "source_revision": "d4d12d847aba2d3b1df65b978f35a51e34e927cf",
   "session_activity": {
     "status": "available",
     "items": [
@@ -14,6 +14,18 @@
         "recorded_at": "2026-10-11T21:12:15.503749Z",
         "record_path": "JOURNAL/continuity/s938-codex-validation-docs-outcome.json",
         "investigation_id": "hydrogen-docs-refresh",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "f75f1067-31c7-4406-a69a-7c747bc0c062",
+        "session_id": "938",
+        "title": "Glossary popups verified; current vocabulary prepared for integration",
+        "outcome": "Prepared a 624-entry glossary with six new definitions and three source-corrected Math 2.0 entries. The coverage gate, full glossary reader suite, all hard dashboard smoke assertions and 9013-job local Lean build pass. Real public paper, journal and heartbeat popups pass desktop and mobile checks against the separately published 618-entry catalog.",
+        "author": "Codex",
+        "recorded_at": "2026-10-11T19:55:58.997543Z",
+        "record_path": "JOURNAL/continuity/f75f1067-31c7-4406-a69a-7c747bc0c062.json",
+        "investigation_id": "glossary-audit-2026-10-10",
         "evidence_valid": true,
         "conflict": false
       },
@@ -51,6 +63,24 @@
         "status": "open",
         "evidence_valid": true,
         "conflict": false
+      },
+      {
+        "id": "dff14f9b-8c52-4512-a99f-6d7e93e6aa68",
+        "author": "Codex",
+        "recorded_at": "2026-10-11T19:55:59.047390Z",
+        "summary": "Handoff on codex/glossary-final-review: local 624-entry catalog, 696-module inventory and reader tests pass; public baseline remains 618 entries. Unfinished: integrator merge, normal main build/honesty/smoke checks, publication from main and new public readback receipt. The 504 entries still marked pending deeper source verification remain an explicit review queue. No deployment or direct KV/Worker upload was performed by this seat.",
+        "status": "open",
+        "evidence_valid": true,
+        "conflict": true
+      },
+      {
+        "id": "5890a446-3a69-478a-9071-a868040ddf8e",
+        "author": "Codex",
+        "recorded_at": "2026-10-11T19:59:26.981761Z",
+        "summary": "Final wording review clarified the smaller-side isoperimetry analogy, loss of network support rather than deletion of dependent nodes, and the scope of the red/blue set model. A longer Wilson–Gibbs action match now selects the action entry. Regeneration, full glossary reader suite, syntax and all hard dashboard smoke checks pass for canonical SHA256 2262a1b572c4eb241c55e356303654039f0c78f5fb386264dd021fa619696b7c. Counts remain 624 entries, 120 source reviews and 504 pending deeper source reviews. Integrator merge/publication and subsequent live readback remain open as documented in the handoff.",
+        "status": "revised",
+        "evidence_valid": true,
+        "conflict": true
       },
       {
         "id": "s938-codex-validation-publication-followup",
@@ -1460,7 +1490,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "11e133f0ef8accb10a0673192dee2777b7ea32cc",
+      "to_revision": "d4d12d847aba2d3b1df65b978f35a51e34e927cf",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1472,7 +1502,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "11e133f0ef8accb10a0673192dee2777b7ea32cc",
+          "to_revision": "d4d12d847aba2d3b1df65b978f35a51e34e927cf",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1630,7 +1660,7 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "11e133f0ef8accb10a0673192dee2777b7ea32cc",
+      "revision": "d4d12d847aba2d3b1df65b978f35a51e34e927cf",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
@@ -1658,7 +1688,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-11T23:37:45.639289+00:00",
+      "recorded_at": "2026-10-12T01:42:18.358071+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1678,7 +1708,7 @@
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
-    "review_lag_commits": 43,
+    "review_lag_commits": 83,
     "fingerprints": {
       "lean_sources": "0ab29733f4389d7341e4f6bf3b5abf7ab7902925d3696739874ad0441a904464",
       "census": "e3226ac3de7b945edce6c18edc5cfc07d477853ee1efb3d2d5f2943c7013b4c1",
