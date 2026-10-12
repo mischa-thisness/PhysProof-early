@@ -1,0 +1,347 @@
+{
+  "task": "wilson-full-plaquette-sign-2026-10-12",
+  "session_id": 951,
+  "base": "f35038c04e984a9bef4e07126c72431504142364",
+  "dependency": "wilson-gibbs-response-2026-10-12",
+  "source": {
+    "path": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+    "sha256": "8e7e40e4a220625c02d15ee0128f1c382028adbd1d4097e78e8ddf1771eed5e8",
+    "bytes": 10535
+  },
+  "source_commit": "1f972dfc3b405dd6e5ca39adf886627b5fc96658",
+  "source_commit_parent": "f35038c04e984a9bef4e07126c72431504142364",
+  "actual_git_author": "mischa <github+mischa@thisness.us>",
+  "signature": {
+    "path": "META/wilson-full-plaquette-sign-2026-10-12/source-signature.log",
+    "sha256": "4f8875a797f92a4cc4a9576ea6d9bba41f27afcfded25ae13ad7b4a835f93645",
+    "bytes": 197
+  },
+  "source_commit_log": {
+    "path": "META/wilson-full-plaquette-sign-2026-10-12/source-commit.log",
+    "sha256": "5c7472cd333a902e8d82bd4439757bb62a80f71a8f5ff865b499944fd6bec719",
+    "bytes": 2006
+  },
+  "source_hash_receipt": {
+    "path": "META/wilson-full-plaquette-sign-2026-10-12/source.sha256",
+    "sha256": "c36d889a6185e7e6d3c26b3874cea4ec07f916b468c4d5a08cffc1bb86fbcde4",
+    "bytes": 130
+  },
+  "build_inputs": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+    "PhysProof.lean": "9c8214f7479c2e7d6eeac9b2544ac29c6f8ca636d6717f2dd999b80b3fa09bbd",
+    "scripts/setup-worktree.sh": "fcbc3c7de7b2020711db63ac1316af45eb02be67380473336ff8980efefe4852"
+  },
+  "cache_provenance": {
+    "path": "META/wilson-full-plaquette-sign-2026-10-12/cache-provenance.json",
+    "sha256": "ff44ce49923dc2b00ce896944edbc1f9cc593a05bc8a2ea14863f438a88c1a60",
+    "bytes": 1597
+  },
+  "cache_source_manifest": {
+    "path": "META/wilson-full-plaquette-sign-2026-10-12/cache-source-manifest.json",
+    "sha256": "6f804e3b1cb86fac4ffdc0e992598320435dcf2652fbe97c5f67063ab1d7ac1b",
+    "bytes": 91886
+  },
+  "run_target": {
+    "path": "META/wilson-full-plaquette-sign-2026-10-12/run-target.py",
+    "sha256": "605e56a019b6f339cd2aecfd405545d906afa0dad6703f751a090ee5de871c80",
+    "bytes": 3053
+  },
+  "draft": {
+    "path": "META/wilson-full-plaquette-sign-2026-10-12/draft.lean.txt",
+    "sha256": "b8dcc1c0f76d8a624a6023a4f1ead121ee504245fe9126a67205904604273953",
+    "bytes": 9886
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "command": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-01.command.json",
+        "sha256": "6840e47e6673b7010831d7f7c47f1da5cb2dda8e4e3d69a56a0b472d5268270f",
+        "bytes": 919
+      },
+      "source": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-01.source.lean.txt",
+        "sha256": "b8dcc1c0f76d8a624a6023a4f1ead121ee504245fe9126a67205904604273953",
+        "bytes": 9886
+      },
+      "source_hash_receipt": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-01.source.sha256",
+        "sha256": "a01347092fb32218b227ebb814efee5c8c35c1a756aa07db783eace00f7fcf39",
+        "bytes": 130
+      },
+      "exit": 1,
+      "exit_receipt": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-01.log.exit",
+        "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "bytes": 1
+      },
+      "target": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-01.log.target",
+        "sha256": "d64ae7d69ff592c8c0b1f9e537ef4e4666786ac929242f3e3632b959a26d89ce",
+        "bytes": 58
+      },
+      "logs": {
+        ".log": {
+          "raw_path": "build-01.log",
+          "raw_sha256": "135d297b395c9ed1cbd75cecd257e6f05b6aacf5f5b5c41739fd464e1d28870a",
+          "raw_bytes": 1304215,
+          "gzip": {
+            "path": "META/wilson-full-plaquette-sign-2026-10-12/build-01.log.gz",
+            "sha256": "7c055409471aea6dc38d417ac105d666b4823b5c0515eda72f05fb6fe94f5540",
+            "bytes": 68698
+          },
+          "lossless": true
+        },
+        ".console.log": {
+          "raw_path": "build-01.console.log",
+          "raw_sha256": "135d297b395c9ed1cbd75cecd257e6f05b6aacf5f5b5c41739fd464e1d28870a",
+          "raw_bytes": 1304215,
+          "gzip": {
+            "path": "META/wilson-full-plaquette-sign-2026-10-12/build-01.console.log.gz",
+            "sha256": "7c055409471aea6dc38d417ac105d666b4823b5c0515eda72f05fb6fe94f5540",
+            "bytes": 68698
+          },
+          "lossless": true
+        }
+      },
+      "raw_console_identical": true
+    },
+    {
+      "attempt": 2,
+      "command": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-02.command.json",
+        "sha256": "3267d555869fcab8499343af5f526836e5d893db64dd5e141310c06245c7bcbc",
+        "bytes": 919
+      },
+      "source": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-02.source.lean.txt",
+        "sha256": "1a76121caa72b9623e7b0c842c129a317930483c8d31f2a2d5987ba15ad8502e",
+        "bytes": 10425
+      },
+      "source_hash_receipt": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-02.source.sha256",
+        "sha256": "f3e2727bed58d03e02fbceb4fb67cca81ad141a677ba43c702649d42614456f3",
+        "bytes": 130
+      },
+      "exit": 1,
+      "exit_receipt": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-02.log.exit",
+        "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "bytes": 1
+      },
+      "target": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-02.log.target",
+        "sha256": "d64ae7d69ff592c8c0b1f9e537ef4e4666786ac929242f3e3632b959a26d89ce",
+        "bytes": 58
+      },
+      "logs": {
+        ".log": {
+          "raw_path": "build-02.log",
+          "raw_sha256": "d3d6420755b7379455e0409dab7752968e08531e172c273bdd474c52f5e48692",
+          "raw_bytes": 1300207,
+          "gzip": {
+            "path": "META/wilson-full-plaquette-sign-2026-10-12/build-02.log.gz",
+            "sha256": "7ad6b55c02679c10e2961cf9d34df1356fd435b3b9b8cd4b9879df0760230406",
+            "bytes": 68033
+          },
+          "lossless": true
+        },
+        ".console.log": {
+          "raw_path": "build-02.console.log",
+          "raw_sha256": "d3d6420755b7379455e0409dab7752968e08531e172c273bdd474c52f5e48692",
+          "raw_bytes": 1300207,
+          "gzip": {
+            "path": "META/wilson-full-plaquette-sign-2026-10-12/build-02.console.log.gz",
+            "sha256": "7ad6b55c02679c10e2961cf9d34df1356fd435b3b9b8cd4b9879df0760230406",
+            "bytes": 68033
+          },
+          "lossless": true
+        }
+      },
+      "raw_console_identical": true
+    },
+    {
+      "attempt": 3,
+      "command": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-03.command.json",
+        "sha256": "4f508f54f48e1719588842255b08e938faf31a73ead17520b625fb314dc507c1",
+        "bytes": 919
+      },
+      "source": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-03.source.lean.txt",
+        "sha256": "d3f5c8104485e78caeba4cd7dc7f94a4775f9cb2473b6a5e932c2e02baab7227",
+        "bytes": 10489
+      },
+      "source_hash_receipt": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-03.source.sha256",
+        "sha256": "5245f81c1600910e10d4f8bbdb52ef9421cfc76efc7f4f1539ddfb066d942ef9",
+        "bytes": 130
+      },
+      "exit": 1,
+      "exit_receipt": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-03.log.exit",
+        "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "bytes": 1
+      },
+      "target": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-03.log.target",
+        "sha256": "d64ae7d69ff592c8c0b1f9e537ef4e4666786ac929242f3e3632b959a26d89ce",
+        "bytes": 58
+      },
+      "logs": {
+        ".log": {
+          "raw_path": "build-03.log",
+          "raw_sha256": "ecfb64ed945067ede219df4b22b36ee1a27a5af09d382d8272fa08442fa2c46a",
+          "raw_bytes": 1299698,
+          "gzip": {
+            "path": "META/wilson-full-plaquette-sign-2026-10-12/build-03.log.gz",
+            "sha256": "8f0e05b71650e0202fda939e1ee1a27a33259a78ef66a80cc0c1d6f9d8506d84",
+            "bytes": 67962
+          },
+          "lossless": true
+        },
+        ".console.log": {
+          "raw_path": "build-03.console.log",
+          "raw_sha256": "ecfb64ed945067ede219df4b22b36ee1a27a5af09d382d8272fa08442fa2c46a",
+          "raw_bytes": 1299698,
+          "gzip": {
+            "path": "META/wilson-full-plaquette-sign-2026-10-12/build-03.console.log.gz",
+            "sha256": "8f0e05b71650e0202fda939e1ee1a27a33259a78ef66a80cc0c1d6f9d8506d84",
+            "bytes": 67962
+          },
+          "lossless": true
+        }
+      },
+      "raw_console_identical": true
+    },
+    {
+      "attempt": 4,
+      "command": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-04.command.json",
+        "sha256": "9b45625c354a4d09cc9a1e8e46afd2d927413fec46c89d39bb008246023ec26d",
+        "bytes": 919
+      },
+      "source": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-04.source.lean.txt",
+        "sha256": "bfa67d554fc9ca80298a24b9b162b31d590893218869b0a6d100122feec0af89",
+        "bytes": 10434
+      },
+      "source_hash_receipt": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-04.source.sha256",
+        "sha256": "d61801640bfb5be94df04364b5d2e242179be807efb4182ce0a2dffd267428d0",
+        "bytes": 130
+      },
+      "exit": 1,
+      "exit_receipt": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-04.log.exit",
+        "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "bytes": 1
+      },
+      "target": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-04.log.target",
+        "sha256": "d64ae7d69ff592c8c0b1f9e537ef4e4666786ac929242f3e3632b959a26d89ce",
+        "bytes": 58
+      },
+      "logs": {
+        ".log": {
+          "raw_path": "build-04.log",
+          "raw_sha256": "83e70ce0f3af13abb7edf363ea8566b6c9aa6e8eaf6123faf5740a953ca1cde4",
+          "raw_bytes": 1298094,
+          "gzip": {
+            "path": "META/wilson-full-plaquette-sign-2026-10-12/build-04.log.gz",
+            "sha256": "16cbf81505a94dff37221e59e8b89dce93bd5343d60f6118500f439761cd04c2",
+            "bytes": 67844
+          },
+          "lossless": true
+        },
+        ".console.log": {
+          "raw_path": "build-04.console.log",
+          "raw_sha256": "83e70ce0f3af13abb7edf363ea8566b6c9aa6e8eaf6123faf5740a953ca1cde4",
+          "raw_bytes": 1298094,
+          "gzip": {
+            "path": "META/wilson-full-plaquette-sign-2026-10-12/build-04.console.log.gz",
+            "sha256": "16cbf81505a94dff37221e59e8b89dce93bd5343d60f6118500f439761cd04c2",
+            "bytes": 67844
+          },
+          "lossless": true
+        }
+      },
+      "raw_console_identical": true
+    },
+    {
+      "attempt": 5,
+      "command": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-05.command.json",
+        "sha256": "7df3c391bab9d3cd3d27912818759d1abf2711d991851f99d33bff86a37fb9ad",
+        "bytes": 919
+      },
+      "source": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-05.source.lean.txt",
+        "sha256": "8e7e40e4a220625c02d15ee0128f1c382028adbd1d4097e78e8ddf1771eed5e8",
+        "bytes": 10535
+      },
+      "source_hash_receipt": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-05.source.sha256",
+        "sha256": "c36d889a6185e7e6d3c26b3874cea4ec07f916b468c4d5a08cffc1bb86fbcde4",
+        "bytes": 130
+      },
+      "exit": 0,
+      "exit_receipt": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-05.log.exit",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "bytes": 1
+      },
+      "target": {
+        "path": "META/wilson-full-plaquette-sign-2026-10-12/build-05.log.target",
+        "sha256": "d64ae7d69ff592c8c0b1f9e537ef4e4666786ac929242f3e3632b959a26d89ce",
+        "bytes": 58
+      },
+      "logs": {
+        ".log": {
+          "raw_path": "build-05.log",
+          "raw_sha256": "a86ac73a24ef8506a9a7b9d50867a3f5e2329a00ba6dea36e32dced6a7eb34f5",
+          "raw_bytes": 1295919,
+          "gzip": {
+            "path": "META/wilson-full-plaquette-sign-2026-10-12/build-05.log.gz",
+            "sha256": "de16d73db9c4d15d1e3cfcb0e81e2ff1d17a0f3b76e3c80f5b929ff633a40f4b",
+            "bytes": 67558
+          },
+          "lossless": true
+        },
+        ".console.log": {
+          "raw_path": "build-05.console.log",
+          "raw_sha256": "a86ac73a24ef8506a9a7b9d50867a3f5e2329a00ba6dea36e32dced6a7eb34f5",
+          "raw_bytes": 1295919,
+          "gzip": {
+            "path": "META/wilson-full-plaquette-sign-2026-10-12/build-05.console.log.gz",
+            "sha256": "de16d73db9c4d15d1e3cfcb0e81e2ff1d17a0f3b76e3c80f5b929ff633a40f4b",
+            "bytes": 67558
+          },
+          "lossless": true
+        }
+      },
+      "raw_console_identical": true
+    }
+  ],
+  "final": {
+    "exit": 0,
+    "total_jobs": 3367,
+    "new_module_build_seconds": 1.8,
+    "assert_no_sorry": 5,
+    "assert_pure_kernel": 13,
+    "printed_closures": 3,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "own_warnings": 0,
+    "own_errors": 0
+  },
+  "chronology": "All five builds and source commit assigned session 951. No limits raised. The four failed elaboration attempts are retained. Canonical trace strings in replayed predecessor diagnostics are cached history; the new module compiled at the private worktree path.",
+  "scope": "One new Lean module and owned META only. All existing statements and root imports preserved. No universal individual sign, rectangle/M1/continuum/gap conclusion. Full integration, environment replay, canonical landing and publication remain integrator work.",
+  "created_at": "2026-10-12T13:55:31.469842+00:00"
+}
