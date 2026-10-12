@@ -374,6 +374,7 @@ import PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse
 import PhysProof.Physics.QFT.Constructive.WilsonBlockResampling
 import PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation
 import PhysProof.Physics.QFT.Constructive.WilsonBlockL2
+import PhysProof.Physics.QFT.Constructive.WilsonBlockKernel
 import PhysProof.Physics.QFT.Constructive.TransferMatrix
 import PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit
 import PhysProof.Physics.QFT.Constructive.ContinuumLimit
