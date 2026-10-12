@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T08:13:33.373008+00:00",
+  "generated": "2026-10-12T08:44:08.309764+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -4190,7 +4190,7 @@
   ],
   "skipped_external": {
     "distinct_symbols": 285,
-    "total_occurrences": 9208,
+    "total_occurrences": 9251,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
@@ -4203,11 +4203,15 @@
       ],
       [
         "Finset",
-        404
+        426
       ],
       [
         "Fin",
         369
+      ],
+      [
+        "Measurable",
+        349
       ],
       [
         "NormedAddCommGroup",
@@ -4216,10 +4220,6 @@
       [
         "Nat",
         338
-      ],
-      [
-        "Measurable",
-        334
       ],
       [
         "InnerProductSpace",
@@ -4310,14 +4310,14 @@
         74
       ],
       [
-        "IsTopologicalGroup",
-        72
+        "Measure",
+        73
       ]
     ]
   },
   "data_alias_premises": {
     "distinct_symbols": 116,
-    "total_occurrences": 3067,
+    "total_occurrences": 3100,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -4338,7 +4338,7 @@
       ],
       [
         "ConfigSpace",
-        73
+        84
       ],
       [
         "State",
@@ -4382,6 +4382,10 @@
       ],
       [
         "Activation",
+        38
+      ],
+      [
+        "TorusPlaq",
         35
       ],
       [
@@ -4405,20 +4409,16 @@
         32
       ],
       [
-        "SchwartzSpace4",
-        29
+        "Edge",
+        30
       ],
       [
-        "TorusPlaq",
+        "SchwartzSpace4",
         29
       ],
       [
         "BoseFockSpace",
         28
-      ],
-      [
-        "Edge",
-        27
       ],
       [
         "BosonNParticleSpaceAlg",
@@ -4500,15 +4500,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 703,
-    "declarations_parsed": 18713,
+    "files_scanned": 705,
+    "declarations_parsed": 18782,
     "prop_valued_defs": 121,
     "prop_def_unfoldings": 139,
-    "definition_sites": 4482,
-    "producer_symbols": 1609,
-    "theorems_with_premises": 7224,
+    "definition_sites": 4492,
+    "producer_symbols": 1610,
+    "theorems_with_premises": 7269,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 3067,
+    "data_alias_premises_skipped": 3100,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 84,
