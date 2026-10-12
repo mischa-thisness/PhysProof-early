@@ -1,0 +1,15 @@
+# Session 951 glossary integration submission
+
+The integration retains all 718 Lean sources and six build inputs from published predecessor `f35038c04e984a9bef4e07126c72431504142364`. This is glossary and publication-check maintenance; it adds no Lean theorem or experimental count.
+
+Fixed worker `528acf74bc48956db5589aa2789670769b56f83c` and publication guard `20c2bfd340500c6b5b8be18ecd4eac152bb0efc4` are signed submissions and ancestors of this branch. The renewed STRATEGY source is the actual session 951 handoff `78278af5f0ee7c7dd0cc8bc69dcad459387c6674`, SHA256 `d64651f5e1b55df7f4894b05ec17408ee6005864bedf05fd78764c42f21fd832`.
+
+Final integration source `75408f340d31d6248a8447423aef02114c57f742` passed all six actual checks in `actual951-validation-03/readiness.json`; independent review binds that receipt. Strict coverage reports 631 current reviewed entries, 717 library modules, zero hard findings and zero advisories. The standard build and browser checks cover generation, semantics, smoke, 40 served routes, eight local story fixtures and 390px touch. The existing soft D3 fallback warning and other nonblocking notices remain disclosed in the logs. Failed setup attempt 01 and interference-rejected attempt 02 are preserved separately and are not readiness.
+
+The session journal, paired artwork and three continuity records were installed after exact predecessor publication verification. The journal commit `0c9c283b1d9b619e4ba8151255a0d6e5669d5200` passed normal hooks, signing, content checks, strict SVG checks and continuity checks. Hook-generated README, ROADMAP, PITCHES and QUICKSTART changes preserve all authored text. The extra QUICKSTART journal-count marker was detected by the post-hook guard, reviewed exactly and covered by an additional ownership claim; see `journal-hook-951/review.json`. Strict glossary coverage still passes after the hook and STRATEGY bytes are unchanged.
+
+The separate publication guard passed sixteen fixture tests and independent source review. Deployment must set the exact reviewed STRATEGY hash and a fresh exclusive receipt path. Its post-generation gate precedes upload but does not provide writer exclusion or public evidence.
+
+Named-integrator scopes are this META directory; session 951 journal/artwork; three exact continuity records; claimed generated markers in README, ROADMAP, PITCHES, STRATEGY and QUICKSTART. All earlier worker, integration and publication history is preserved. The two canonical session-generator input files remain unstaged and uncommitted in this private checkout. The temporary eleven-output validation claim is released only after exact restoration.
+
+The fresh canonical 718-module replay completed at 13:21:40 UTC and matched the observed fingerprint. Final landing must recheck it under exclusion, preserve canonical foreign state and run the normal full wrapper. Canonical landing, final build, source push, deployment, full freshness and public readback are later stages and are not claimed by this submission.

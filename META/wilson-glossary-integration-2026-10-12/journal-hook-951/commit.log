@@ -1,0 +1,45 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+7:42AM INF 0 commits scanned.
+7:42AM INF scanned ~311633 bytes (311.63 KB) in 109ms
+7:42AM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+🔍 Doc-freshness guard (journal staged → close-out commit)...
+  AUTO-STATE healed: 5 marker(s) in README.md
+  AUTO-STATE healed: 1 marker(s) in ROADMAP.md
+  AUTO-STATE healed: 2 marker(s) in docs/PITCHES.md
+  AUTO-STATE healed: 1 marker(s) in docs/QUICKSTART.md
+✅ Always-loaded docs are fresh
+
+🔍 Close-out guard (journal staged)...
+✅ Close-out guard: no scratch modules, no stale build artifacts
+✅ Pre-commit checks passed - proceeding with commit
+[codex/wilson-glossary-integration 0c9c283b1] docs: record session 951 source-reviewed Wilson glossary and publication boundaries
+ 19 files changed, 3046 insertions(+), 9 deletions(-)
+ create mode 100644 JOURNAL/continuity/s950-codex-tower-publication-followup.json
+ create mode 100644 JOURNAL/continuity/s951-codex-glossary-publication-decision.json
+ create mode 100644 JOURNAL/continuity/s951-codex-wilson-glossary-outcome.json
+ create mode 100644 JOURNAL/session-951.md
+ create mode 100644 JOURNAL/session-951.mobile.svg
+ create mode 100644 JOURNAL/session-951.svg
+ create mode 100644 META/wilson-glossary-integration-2026-10-12/actual-951-record-installation.json
+ create mode 100644 META/wilson-glossary-integration-2026-10-12/canonical-950-build.exit
+ create mode 100644 META/wilson-glossary-integration-2026-10-12/canonical-950-build.log.gz
+ create mode 100644 META/wilson-glossary-integration-2026-10-12/canonical-950-receipt.json
+ create mode 100644 META/wilson-glossary-integration-2026-10-12/record-independent-review.json
+ create mode 100644 META/wilson-glossary-integration-2026-10-12/s950-deploy-full-freshness.json
+ create mode 100644 META/wilson-glossary-integration-2026-10-12/s950-loop-publication-result.log
+ create mode 100644 META/wilson-glossary-integration-2026-10-12/s950-public-byte-readback.json
+ create mode 100644 META/wilson-glossary-integration-2026-10-12/s950-source-manifest.json
