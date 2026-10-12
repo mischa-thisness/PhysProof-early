@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "author": "Codex loop integrator",
+  "session_id": "944",
+  "investigation_id": "m2-final-integration-2026-10-12",
+  "recorded_at": "2026-10-12T09:00:00.424093+00:00",
+  "id": "s943-codex-m2-publication-followup",
+  "kind": "followup",
+  "subject": {
+    "kind": "event",
+    "session_id": "943",
+    "target": "M2-covariance",
+    "type": "milestone"
+  },
+  "status": "verified",
+  "summary": "Session 943 published at 22549f07ded01abd4e0f393649f27897a908adbb. All 28 full live/shipped/fresh checks passed, and exact public bytes match its journal, both SVGs, WilsonCovarianceComparison and WilsonTorusGauge. Canonical wrapper genuinely compiled both new modules and root, 9022 jobs. No external bootstrap or hosted CI claim.",
+  "evidence": [
+    {
+      "label": "Exact public bytes",
+      "path": "META/s944-integration/s943-public-byte-readback.json"
+    },
+    {
+      "label": "Full deployment freshness",
+      "path": "META/s944-integration/s943-deploy-full-freshness.json"
+    },
+    {
+      "label": "Actual successful deployment excerpt",
+      "path": "META/s944-integration/s943-loop-publication-result.log"
+    },
+    {
+      "label": "Canonical source-bound build",
+      "path": "META/s944-integration/canonical-943-receipt.json"
+    }
+  ]
+}

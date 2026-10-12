@@ -1,0 +1,115 @@
+{
+  "source": "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecay.lean",
+  "source_sha256": "28a7f72bc1b93946dc63f676bfc27e5e162531beb5212cc1d5c7276585612a8e",
+  "builds": [
+    {
+      "attempt": "01",
+      "environment": {
+        "session": null,
+        "PHYSPROOF_SESSION_ID": null,
+        "SESSION_ID": null,
+        "agent": "Codex strong-coupling-decay proof worker",
+        "investigation": "m2-strong-coupling-decay-2026-10-12",
+        "LAKE_NO_EMIT": "1",
+        "cache_seed": "private cp -a --reflink=auto from reviewed m2-covariance-integration/.lake then setup-worktree.sh",
+        "started_utc": "2026-10-12T08:23:55.762144+00:00",
+        "command": "bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecay"
+      },
+      "exit": 1,
+      "source_sha256": "68faa5f2ebd9861bb89ec2d930e99594f781b2e1c0e9bb9815c44b62a1741e41",
+      "log_sha256": "9104ce052e8aae5f99d56570868583c94237ae21d5f90d1ff2265cf67b1ba144"
+    },
+    {
+      "attempt": "02",
+      "environment": {
+        "session": null,
+        "PHYSPROOF_SESSION_ID": null,
+        "SESSION_ID": null,
+        "agent": "Codex strong-coupling-decay proof worker",
+        "investigation": "m2-strong-coupling-decay-2026-10-12",
+        "LAKE_NO_EMIT": "1",
+        "cache_seed": "private cp -a --reflink=auto from reviewed m2-covariance-integration/.lake then setup-worktree.sh",
+        "started_utc": "2026-10-12T08:24:25.657404+00:00",
+        "command": "bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecay"
+      },
+      "exit": 0,
+      "source_sha256": "1f6c2586750e086e1c90416b8929f4573c07466196176c0c3e1d7582bd1cadc4",
+      "log_sha256": "d5e62c6aba763ca9b6d16858f924339637b5dd3e87b3cf34708aa6d6e02bfed9"
+    },
+    {
+      "attempt": "03",
+      "environment": {
+        "session": null,
+        "PHYSPROOF_SESSION_ID": null,
+        "SESSION_ID": null,
+        "agent": "Codex strong-coupling-decay proof worker",
+        "investigation": "m2-strong-coupling-decay-2026-10-12",
+        "LAKE_NO_EMIT": "1",
+        "cache_seed": "private cp -a --reflink=auto from reviewed m2-covariance-integration/.lake then setup-worktree.sh",
+        "started_utc": "2026-10-12T08:24:56.367604+00:00",
+        "command": "bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecay"
+      },
+      "exit": 0,
+      "source_sha256": "28a7f72bc1b93946dc63f676bfc27e5e162531beb5212cc1d5c7276585612a8e",
+      "log_sha256": "bc936823d663c7d91d344d10dbb07eeaa832ec15094cea4e91d7864f2d1f1eed"
+    }
+  ],
+  "guards": {
+    "no_sorry": 6,
+    "pure_kernel": 15
+  },
+  "printed_closures": {
+    "theorems": [
+      "abs_covariance_four_exponential",
+      "abs_covariance_four_uniform",
+      "square_covariance_le_one_over_36"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "final_build": {
+    "jobs": 3366,
+    "module_seconds": 2.2,
+    "own_warnings": 0,
+    "own_errors": 0
+  },
+  "cache": {
+    "source": "/home/mischa/.codex/worktrees/m2-covariance-integration/PhysProof/.lake",
+    "private_directory": true,
+    "symlink": false
+  },
+  "existing_statements_modified": false,
+  "root_import_modified": false,
+  "scope_limits": [
+    "Actual finite-volume Wilson laws",
+    "Actual extended plaquette-graph SeparatedAt, not physical-distance conversion",
+    "No positive cross-covariance claim",
+    "No infinite-volume, continuum limit or mass gap"
+  ],
+  "compiler_slot_released": true,
+  "source_commit": "29835bd8705466164c06ca1a71eacf36f2c2952b",
+  "source_commit_signature": "git verify-commit HEAD: Good signature",
+  "author": "mischa <github+mischa@thisness.us>",
+  "session_assignment": {
+    "session": 943,
+    "scope": "Future evidence commit, push and submission only",
+    "source": "Parent explicit assignment after actual943 reservation",
+    "earlier_source_commit_and_all_builds_remain_session": null
+  },
+  "independent_review": {
+    "reviewer": "/root/next_unit_scout",
+    "status": "PASS",
+    "source_sha256": "28a7f72bc1b93946dc63f676bfc27e5e162531beb5212cc1d5c7276585612a8e",
+    "scope": [
+      "Complete mathematical source and constants",
+      "All source/log hashes, exits, environment receipts",
+      "Signed source commit and snapshot identity",
+      "No statement weakening",
+      "Assignment chronology preserved"
+    ],
+    "reviewer_compiled_or_edited": false
+  }
+}

@@ -459,9 +459,9 @@
       "rung": 2,
       "consumer": "The M2 Osterwalder–Seiler strong-coupling summit after WilsonGibbsMeasure M1; this does not assert a Hamiltonian gap or continuum limit.",
       "authority": "Mischa explicitly authorized the full OpenAI math integration campaign autonomously in session 920; in-house Yang–Mills charter.",
-      "status": "active",
+      "status": "landed",
       "created_session": 920,
-      "reverified_session": 943,
+      "reverified_session": 944,
       "non_degeneracy": [
         "Use the constructed Wilson–Gibbs measure, not a freely chosen covariance or independent surrogate.",
         "Show a nonzero separated-observable instance and constants uniform in volume.",
@@ -504,17 +504,21 @@
           "id": "U5-path-tail",
           "what": "Port verified path enumeration and sum the geometric tail at the proved graph degree.",
           "verify": "Explicit positive beta interval and a volume-uniform exponential bound.",
-          "status": "open",
-          "notes": "Session 940 adds the combinatorial subunit in WilsonPlaquettePaths.lean: actual graph walk/path enumeration, degree-power upper bound, distinct tuple support cardinality, explicit summability and geometric path-weight tail. Degree 20 with doubled scalar 1-exp(-4 beta) gives sufficient 0 <= beta < 1/80 uniformly over nonzero torus side length. Target build 3310 jobs and independent source review; concrete 2D side-three controls distinguish 16 two-step walks from 12 simple paths. This does not yet bound the actual connection probability or covariance, so the ingredient remains open. Session 941: WilsonActivatedConnectivity.lean at fixed worker tip 8f32979d88f9d9efb737a16132fa768f4bf57ec2 proves actual least closed link clusters, active plaquettes wholly inside or disjoint, and connection iff overlap or active simple plaquette path; disjoint supports give length+1 distinct active tuples. Full integration build 9018 jobs and independent review passed. Actual probability union bound, extended-distance tail and covariance remain open. Session 942: WilsonActivatedConnectionBound.lean at fixed worker tip 2695198a4a79456195e1236cc2b45f1ab622f458 proves the actual undivided link-conditioned connection bound, extended-distance cutoff, support-cardinality bound and four-dimensional beta<1/80 specialization. Explicit summability precedes the infinite-tail conversion; length n charges n+1 distinct tuples and only starting-support incidence. Positive-coupling positive-separation SU2 example has upper bound1/180. Full integration wrapper passed 9020 jobs. The broad U5 acceptance remains open until the covariance/exponential consumer is explicit."
+          "status": "landed",
+          "notes": "Session 940 adds the combinatorial subunit in WilsonPlaquettePaths.lean: actual graph walk/path enumeration, degree-power upper bound, distinct tuple support cardinality, explicit summability and geometric path-weight tail. Degree 20 with doubled scalar 1-exp(-4 beta) gives sufficient 0 <= beta < 1/80 uniformly over nonzero torus side length. Target build 3310 jobs and independent source review; concrete 2D side-three controls distinguish 16 two-step walks from 12 simple paths. This does not yet bound the actual connection probability or covariance, so the ingredient remains open. Session 941: WilsonActivatedConnectivity.lean at fixed worker tip 8f32979d88f9d9efb737a16132fa768f4bf57ec2 proves actual least closed link clusters, active plaquettes wholly inside or disjoint, and connection iff overlap or active simple plaquette path; disjoint supports give length+1 distinct active tuples. Full integration build 9018 jobs and independent review passed. Actual probability union bound, extended-distance tail and covariance remain open. Session 942: WilsonActivatedConnectionBound.lean at fixed worker tip 2695198a4a79456195e1236cc2b45f1ab622f458 proves the actual undivided link-conditioned connection bound, extended-distance cutoff, support-cardinality bound and four-dimensional beta<1/80 specialization. Explicit summability precedes the infinite-tail conversion; length n charges n+1 distinct tuples and only starting-support incidence. Positive-coupling positive-separation SU2 example has upper bound1/180. Full integration wrapper passed 9020 jobs. The broad U5 acceptance remains open until the covariance/exponential consumer is explicit. Session 944: WilsonStrongCouplingDecay.lean at fixed worker tip 39ad79b79c8bb533acbc2813890c1b0ccf2fb27a combines the actual covariance comparison and actual connection tail. For periodic four-dimensional tori, source support size at most K, bounded measurable local observables on disjoint supports and actual extended plaquette-graph cutoff m, it proves positive exponential rate -log(20q) for 0<beta<1/80 and uniform C=3K/5 with rate log 2 for 0<=beta<=1/160. Constants are independent of gauge rank and torus side length for fixed K. Full integration wrapper passed 9025 jobs; complete source-bound receipt META/s944-integration/validation.json. No physical-distance conversion, infinite-volume limit, continuum or mass-gap claim.",
+          "landed_session": 944
         },
         {
           "id": "U6-M2-consumer",
           "what": "Combine the joint measure, swap inequality and path tail on a concrete gauge lattice.",
           "verify": "The M2 statement uses genuine expectations and a nontrivial separated-observable witness.",
-          "status": "open"
+          "status": "landed",
+          "landed_session": 944,
+          "notes": "Session 944: WilsonStrongCouplingExample.lean at fixed worker tip 4a5e782e542c4fc87979662829f5fd4ea0b96645 supplies m2_four_uniform with C=3K/5>=0, a=log 2>0 and beta0=1/160>0 chosen before N and nonzero side length L. The concrete full-torus SU2 d4,L4 plane-01 pair at beta=1/320 has full disjoint four-link supports, actual SeparatedAt 1, continuity, locality, bounds by one, site gauge invariance, positive individual variances and absolute covariance <=1/5. Positive variance comes from actual weighted Haar integrals in WilsonTorusNondegenerate.lean, fixed tip 6cad1ac393291bd444177f3e2cf6f6c101fd82e8. Same-pair zero-coupling and overlap controls distinguish fluctuation from nonzero cross covariance. Independent acceptance and exact source/evidence reviews passed; full local integration 9025 jobs. The declared finite-volume M2 family is fulfilled without weakening the original criteria. No nonzero cross-covariance, physical-distance, spectral reconstruction or continuum assertion."
         }
       ],
-      "reverified_at": "2026-10-12T08:31:34.698794+00:00"
+      "reverified_at": "2026-10-12T09:00:00.424093+00:00",
+      "landed_session": 944
     }
   ]
 }

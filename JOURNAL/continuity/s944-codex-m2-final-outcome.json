@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "author": "Codex loop integrator",
+  "session_id": "944",
+  "investigation_id": "m2-final-integration-2026-10-12",
+  "recorded_at": "2026-10-12T09:00:00.424093+00:00",
+  "id": "s944-codex-m2-final-outcome",
+  "kind": "session",
+  "title": "Uniform Wilson covariance decay with a fluctuating four-dimensional pair",
+  "outcome": "The declared periodic four-dimensional finite-volume M2 family satisfies its original acceptance criteria. Full local integration passed 9025 jobs with all 709 Lean source hashes bound to the complete log.",
+  "changes": [
+    "Combined actual covariance comparison and connection tail with explicit support-size-dependent constants uniform in rank and volume.",
+    "Proved positive individual variances for continuous nonconstant observables under actual Wilson measures, without positive singleton mass.",
+    "Compiled one actual four-dimensional SU2 pair with gauge invariance, locality, separation, both positive variances and absolute covariance <=1/5 at beta=1/320; U5/U6 and M2 marked landed."
+  ],
+  "uncertainty": "The combined full build was completed before reservation and remains null-session. Constants are uniform for fixed source-support bound K and actual plaquette-graph separation. Canonical build/publication are later checks; no nonzero cross covariance, infinite-volume construction, physical-distance conversion, continuum or mass-gap claim.",
+  "next_decision": "Integrate the separately verified sparse-action loop selection rule and construct actual torus Wilson-law gauge invariance. Preserve M1 interface and positivity boundaries.",
+  "evidence": [
+    {
+      "label": "Authored technical journal",
+      "path": "JOURNAL/session-944.md"
+    },
+    {
+      "label": "Full source-bound integration build",
+      "path": "META/s944-integration/validation.json"
+    },
+    {
+      "label": "Exact M2 acceptance scope",
+      "path": "META/s944-integration/scope-and-review.md"
+    }
+  ]
+}
