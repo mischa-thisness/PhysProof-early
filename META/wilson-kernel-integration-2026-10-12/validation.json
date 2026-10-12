@@ -1,0 +1,66 @@
+{
+  "author": "Codex loop integrator",
+  "investigation_id": "wilson-kernel-integration-2026-10-12",
+  "session_id": 947,
+  "started_at": "2026-10-12T11:05:29.367057+00:00",
+  "completed_at": "2026-10-12T11:06:12.715606+00:00",
+  "assignment_chronology": "Combined private build under actually assigned 947; future journal session is not reserved by this receipt. Kernel target attempts and review occurred in946; signed followup, branch push and registry submission occurred in947.",
+  "integration_parent": "88aed04104536a3b53681c4ea624cf0ef0709ce7",
+  "reviewed_predecessor": "a8667234bb607901ad5772c94b02659e674d4019",
+  "worker_tips": {
+    "block_kernel": "8ce6eb6462b66543fe14f3b815257672a3f7c9c8"
+  },
+  "source_files": 717,
+  "manifest_sha256": "dc538d72d48aee1e5f75eb7538f64213d0284c0b229e18baacbcc2b6f9418f1f",
+  "input_hashes": {
+    "PhysProof.lean": "6b55aab7b364ee6b4d231dfd3ad742528e3d2cf1cf5ab335841ca454d2d2780b",
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockKernel.lean": "e28d36a56d6258fec8a3730e94832c04430b85ebbbb1e549f5272acf9f22dfb9",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+  },
+  "command": "env -u SESSION_ID PHYSPROOF_AGENT=\"Codex loop integrator\" PHYSPROOF_INVESTIGATION_ID=wilson-kernel-integration-2026-10-12 PHYSPROOF_COORDINATION_ROLE=integrator PHYSPROOF_SESSION_ID=947 LAKE_NO_EMIT=1 PARALLEL_WORKERS=1 bash scripts/lake-build.sh",
+  "exit_code": 0,
+  "jobs": 9033,
+  "root_lint": [
+    "19704",
+    "6"
+  ],
+  "log_sha256": "126319a183e47091dfe88f7a97bacbab4c5998c5b4be9bf4b4017bb846d81fd3",
+  "gzip_sha256": "937894ce7552ed795dea763acc0ad69e71f85aba0ffd22a2e6dbcc66312d4f63",
+  "guards": {
+    "pure_kernel": 21,
+    "no_sorry": 8,
+    "printed_standard_only_closures": 5
+  },
+  "scope": "Full local private integration using a stable reviewed L2-integration reflink cache, with no artifact copy back to canonical. Canonical build, source push, public readback and a fresh whole-project replay are separate stages.",
+  "boundary": "Actual measurable output Markov kernel with exact fiber/output application, outside Dirac projection, bounded observable bridge, all-real-coupling reversibility and stationarity, symmetric stationary pair law and exact controls. No mixing, convergence, spectral gap, arbitrary-block commutation, thermodynamic or continuum claim.",
+  "actual_build_lines": [
+    "Built PhysProof.Physics.QFT.Constructive.WilsonBlockKernel (6.5s)",
+    "Built PhysProof (33s)"
+  ],
+  "independent_review": "PASS: exact717-source inventory, six inputs, raw/compressed logs, actual compiler commands, worker source, signatures and ancestry reviewed independently by Codex next-unit reviewer; no reviewer compiler/cache operations.",
+  "smoke": {
+    "exit_code": 0,
+    "result": "All hard assertions pass with one inherited soft D3 fallback warning; current external site only, not new-source publication."
+  },
+  "scanners": {
+    "conditional-form": {
+      "new_module_findings": 0,
+      "inherited_findings_retained": true
+    },
+    "axiom-discharge": {
+      "new_module_findings": 0,
+      "inherited_findings_retained": true
+    },
+    "exfalso-vacuous": {
+      "new_module_findings": 0,
+      "inherited_findings_retained": true
+    },
+    "unused-hypothesis": {
+      "new_module_findings": 0,
+      "inherited_findings_retained": true
+    }
+  }
+}
