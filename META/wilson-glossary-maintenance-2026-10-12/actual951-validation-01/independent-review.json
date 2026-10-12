@@ -1,0 +1,70 @@
+{
+  "verdict": "PASS",
+  "reviewer": "Codex loop integrator",
+  "source_commit": "11b96a159546e557715fb0b5d09d0d2cab9ab9cc",
+  "readiness_sha256": "6f9e65ceaa2f9775f35b48ce495a5b4ec9962e64dbac2119f0a282410581216a",
+  "reviewed_at": "2026-10-12T13:25:38.480171+00:00",
+  "checks": [
+    {
+      "name": "full_dashboard_build",
+      "command": [
+        "npm",
+        "--prefix",
+        "dashboard",
+        "run",
+        "build"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "strict_coverage",
+      "command": [
+        "python3",
+        "scripts/check-glossary-coverage.py",
+        "--gate",
+        "--require-reviewed",
+        "--corpus",
+        "--output",
+        "META/wilson-glossary-maintenance-2026-10-12/actual951-validation-01/strict-coverage-report.json"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "generation",
+      "command": [
+        "node",
+        "tests/glossary-generation.mjs"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "semantic",
+      "command": [
+        "python3",
+        "scripts/check-glossary-semantic.py"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "dashboard_smoke",
+      "command": [
+        "node",
+        "tests/dashboard-smoke.js",
+        "--skip-server",
+        "--url",
+        "http://127.0.0.1:19551"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "glossary_browser",
+      "command": [
+        "node",
+        "tests/glossary-tooltips-pages.mjs"
+      ],
+      "exit": 0
+    }
+  ],
+  "artifact_count": 57,
+  "scope": "Independent source and exact command/artifact evidence review. All six outputs match signedsource; only living-proof review metadata changed against78278; prior receipts retained; strict631/717 allcurrent0/0, browser40routes+8stories+390px touch passed. Original author actual951 environment preserved. No Lean compile/publication claim."
+}

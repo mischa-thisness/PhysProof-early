@@ -1,0 +1,147 @@
+{
+  "source_commit": "11b96a159546e557715fb0b5d09d0d2cab9ab9cc",
+  "actual_session_observed": 951,
+  "strategy_sha256": "d64651f5e1b55df7f4894b05ec17408ee6005864bedf05fd78764c42f21fd832",
+  "source_hashes": {
+    "dashboard/src/data/glossary-coverage.json": "ab6037968211c7c14396fd2cb2323c2dc956de1dba255a59abea3f9e15443e79",
+    "dashboard/src/data/glossary-entries.json": "18d3e97c14610f8b8a20c41e2b3301545fd6f5cea041b8552b56bc81280aaedd",
+    "dashboard/src/html/glossary-template.html": "39d4a8c7324c88b6b0b79aa1bd4f1e7c2b241303c2ac06d07dcc12077e3e64be",
+    "dashboard/src/html/glossary.js": "8ee133aa64885e00fea4fb8b9d899ba37620bc33307ac77895fe9e40621dc344",
+    "dashboard/src/lib/glossary-index.js": "fc4f577d6a56633a331056b4852515d9dd5327f8f5576ce7cb541c74c72d56f2",
+    "docs/generated/dashboard-glossary.md": "9144ca60c5657efd3a00e9cd2c133c6d66b273fd294b2c31e8cac41fa00b7148"
+  },
+  "checks": {
+    "full_dashboard_build": {
+      "receipt": {
+        "path": "META/wilson-glossary-maintenance-2026-10-12/actual951-validation-01/full_dashboard_build.json",
+        "sha256": "e6d19912cae490664d6d43488e8907d7627105407e42ae8697a3531a3eaf95c4"
+      },
+      "log": {
+        "path": "META/wilson-glossary-maintenance-2026-10-12/actual951-validation-01/full_dashboard_build.log",
+        "sha256": "a8261dd2923ea35d21bf6e6365c27dc8521fcf795f283abe4e52019449ce11c0"
+      }
+    },
+    "strict_coverage": {
+      "receipt": {
+        "path": "META/wilson-glossary-maintenance-2026-10-12/actual951-validation-01/strict_coverage.json",
+        "sha256": "c99cbbdff0e2c6e037387efef5dbf6cefe5f23fe21c5ff1d43d91354fd1b8949"
+      },
+      "log": {
+        "path": "META/wilson-glossary-maintenance-2026-10-12/actual951-validation-01/strict_coverage.log",
+        "sha256": "50a7a549f09c0556f51bb2e907554be840a36494c3bd56915ab08e4a23ce977b"
+      },
+      "report": {
+        "path": "META/wilson-glossary-maintenance-2026-10-12/actual951-validation-01/strict-coverage-report.json",
+        "sha256": "5dff2239efb5a7ef906f4656390f6dedfe6e305a130972beee337c3906373de2"
+      }
+    },
+    "generation": {
+      "receipt": {
+        "path": "META/wilson-glossary-maintenance-2026-10-12/actual951-validation-01/generation.json",
+        "sha256": "c612406be48e0a97f50967c3a060eb499ed7d4dd928cfe7ebf049cb2770b4b1a"
+      },
+      "log": {
+        "path": "META/wilson-glossary-maintenance-2026-10-12/actual951-validation-01/generation.log",
+        "sha256": "a4a46699aacd83b55246a4421ffee600205747c0c4a13e59d38543ce1b8c32f2"
+      }
+    },
+    "semantic": {
+      "receipt": {
+        "path": "META/wilson-glossary-maintenance-2026-10-12/actual951-validation-01/semantic.json",
+        "sha256": "ceaca49794796e8d4d5effb882bf8b707f895f9e6d1e59132a8ad84e1f008700"
+      },
+      "log": {
+        "path": "META/wilson-glossary-maintenance-2026-10-12/actual951-validation-01/semantic.log",
+        "sha256": "85990f57518b2af8b3f47322cc4d371a4657ad07a38d74e57ad3ae0fa184e379"
+      }
+    },
+    "dashboard_smoke": {
+      "receipt": {
+        "path": "META/wilson-glossary-maintenance-2026-10-12/actual951-validation-01/dashboard_smoke.json",
+        "sha256": "604dc624ed5c070fed079057afc06a3d87e5f062b41c83035e60d8491f6ed6f3"
+      },
+      "log": {
+        "path": "META/wilson-glossary-maintenance-2026-10-12/actual951-validation-01/dashboard_smoke.log",
+        "sha256": "6c949988b85f9443c67d6ca54fad0ec4cd6ef2572697a491aea3a36d0d104f0a"
+      }
+    },
+    "glossary_browser": {
+      "receipt": {
+        "path": "META/wilson-glossary-maintenance-2026-10-12/actual951-validation-01/glossary_browser.json",
+        "sha256": "b6b96d0e3bca2490d35bf4ced2e9a7cb297a9190ea3020793f21aad6f094dd76"
+      },
+      "log": {
+        "path": "META/wilson-glossary-maintenance-2026-10-12/actual951-validation-01/glossary_browser.log",
+        "sha256": "41735bf1d63748fbc455f9c89b5bca586ee9eeea631b6c2f5cc148dd4d2a789f"
+      }
+    }
+  },
+  "strategy_input_tip": "78278af5f0ee7c7dd0cc8bc69dcad459387c6674",
+  "recorded_at": "2026-10-12T13:24:22.217908+00:00",
+  "continuation_authorization": "Named loop integrator /root explicitly authorized actual951 renewal, continued writing and fixed resubmission under the existing owned submitted claim on 2026-10-12 after signed input handoff78278af5. It explicitly preserves original948 registry attribution and permits only the two actual canonical generator inputs unstaged/uncommitted. Six dashboard checks and a fresh11-output auxiliary claim are authorized; no Lean/compiler work.",
+  "generator_input_sha256": {
+    ".session-number": "bf8828eeab5f5c01d2f917abb47ad29aee68a63de513897e4f609f0348e962dc",
+    ".proof-kind-summary.json": "5cb118b5a72ed94ad7cb132a269026c8d2c6df103b5ffeaf9d5dc111bb7c17d8"
+  },
+  "index_sha256": "6022f640504f0e8f04b6b8d6a887c1345e30ae045361652b54261affe6f44509",
+  "artifact_sha256": {
+    "runner.py": "c9415ee7c7cd99cb3955b13416dfa8cf769b4f3373a295736976b1aab425c864",
+    "index-before.bin": "6022f640504f0e8f04b6b8d6a887c1345e30ae045361652b54261affe6f44509",
+    "generator-inputs.json": "a49f850e892c810d16883e2e34e6e277176270a4d59c4d7a91ff0cd5522dc1cd",
+    "input-session-number": "bf8828eeab5f5c01d2f917abb47ad29aee68a63de513897e4f609f0348e962dc",
+    "input-proof-kind-summary.json": "5cb118b5a72ed94ad7cb132a269026c8d2c6df103b5ffeaf9d5dc111bb7c17d8",
+    "tracked-before.json.gz": "dc741d748e901cf49828af9536269ed295de75f0a5f11ab46d306ef09c4c18ca",
+    "output-00.before.gz": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+    "output-01.before.gz": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+    "output-02.before.gz": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+    "output-03.before.gz": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+    "output-04.before.gz": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+    "output-05.before.gz": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+    "output-06.before.gz": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+    "output-07.before.gz": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+    "output-08.before.gz": "2ebd83a08f0d2d76e8f30ee0a5ac298ae2eb07e7d51c7b0ba9bd378d041ee45f",
+    "output-09.before.gz": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+    "output-10.before.gz": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+    "generated-before.json": "b12936d819c4c4fb0219be90f696b8b4980876515dca6178c3c36ec93b78f6c1",
+    "full_dashboard_build.log": "a8261dd2923ea35d21bf6e6365c27dc8521fcf795f283abe4e52019449ce11c0",
+    "full_dashboard_build.log.gz": "f855b2cd626b8c409867464de440b49d85bd8c36a46dc8e24a72b002bb0429bf",
+    "full_dashboard_build.json": "e6d19912cae490664d6d43488e8907d7627105407e42ae8697a3531a3eaf95c4",
+    "strict_coverage.log": "50a7a549f09c0556f51bb2e907554be840a36494c3bd56915ab08e4a23ce977b",
+    "strict-coverage-report.json": "5dff2239efb5a7ef906f4656390f6dedfe6e305a130972beee337c3906373de2",
+    "strict_coverage.log.gz": "59dbdfb440f28907f1fc7057de2106c39ff01fdfdc0959e2c1ec1e6084a6112c",
+    "strict_coverage.json": "c99cbbdff0e2c6e037387efef5dbf6cefe5f23fe21c5ff1d43d91354fd1b8949",
+    "generation.log": "a4a46699aacd83b55246a4421ffee600205747c0c4a13e59d38543ce1b8c32f2",
+    "generation.log.gz": "38b0c9e811021696da1b6ccabcb9c3b7c90e8074a0c58811fb2d39c24eb39464",
+    "generation.json": "c612406be48e0a97f50967c3a060eb499ed7d4dd928cfe7ebf049cb2770b4b1a",
+    "semantic.log": "85990f57518b2af8b3f47322cc4d371a4657ad07a38d74e57ad3ae0fa184e379",
+    "semantic.log.gz": "ddc88833c69c178efa7f1d2d96a4961ba73713af4b6037a41a511c98031581fa",
+    "semantic.json": "ceaca49794796e8d4d5effb882bf8b707f895f9e6d1e59132a8ad84e1f008700",
+    "smoke-server.log": "cfff2097f2cc9bae174dde6a068b1c5cd59a748b95c209d13e173f3db22a0ca5",
+    "dashboard_smoke.log": "6c949988b85f9443c67d6ca54fad0ec4cd6ef2572697a491aea3a36d0d104f0a",
+    "dashboard_smoke.log.gz": "d5f83b28e0c664e8d675d58c69c10208e47c00d8348e1caa8cb6a087fefea314",
+    "dashboard_smoke.json": "604dc624ed5c070fed079057afc06a3d87e5f062b41c83035e60d8491f6ed6f3",
+    "smoke-server.json": "77b62a61a4e14999ce56aec657b2f7f728007f6d0922c6cd56d53ef8f714cebb",
+    "glossary_browser.log": "41735bf1d63748fbc455f9c89b5bca586ee9eeea631b6c2f5cc148dd4d2a789f",
+    "glossary_browser.log.gz": "b7ccf83c4ae1f749b8488e73978f23b0728b66e384d71aaf46694a668d27353b",
+    "glossary_browser.json": "b6b96d0e3bca2490d35bf4ced2e9a7cb297a9190ea3020793f21aad6f094dd76",
+    "output-00.after.gz": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+    "output-01.after.gz": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+    "output-02.after.gz": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+    "output-03.after.gz": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+    "output-04.after.gz": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+    "output-05.after.gz": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+    "output-06.after.gz": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+    "output-07.after.gz": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+    "output-08.after.gz": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+    "output-08.diff.gz": "ac32749c9fe2f1924ce33e94fe909aab150fa2d3b447573616841fec7ea9547a",
+    "output-09.after.gz": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+    "output-10.after.gz": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+    "generated-after.json": "e29e026692ac088b7ce6afa99ae8571af19783bb90ad013e79a95e4c9bbee3e6",
+    "restoration.json": "b6dc801dafcc4755bd24cf96ed0280555f2ec96fd95b8440d5e56cd7601b2618",
+    "screenshots/paper-desktop.png": "7968b72b28a0d4355edf5b94b0ef966d3eae7d33fd57844552c4d32fbf2d40b2",
+    "screenshots/compassionate-plain-language-desktop.png": "5ce0224f8139ed8832baad869f2cd9dd4af6855ad550a064a393537835860bc8",
+    "screenshots/materials-prose-desktop.png": "2ae9e9234d7e617d412b43b241b1a0e645429583d1a729487ba5419e80cfe0ca",
+    "screenshots/paper-mobile.png": "6294b9ac358178d0695157c09af4cc52175005f176dbdac8890a901cd418a994"
+  },
+  "scope": "Private actual951 validation; no new Lean theorem/experiment count or public result. Preserve earlier948 evidence. Independent review, evidence commit and post-closeout STRATEGY gate remain required."
+}
