@@ -1,0 +1,15 @@
+{
+  "generated": "2026-10-12T09:13:57.066205+00:00",
+  "total_findings": 1,
+  "high_severity": 0,
+  "findings": [
+    {
+      "name": "K_auxInterp_one",
+      "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+      "line": 290,
+      "severity": "low",
+      "self_indicted": false,
+      "proof_preview": "by |   unfold kolmogorovComplexity |   split |   \u00b7 next h => |     exfalso |     obtain \u27e8p, hp\u27e9 := h |     simp [auxInterp] at hp |   \u00b7 rfl |  | /-- **What this proves (narrower than its name):** there is no function | `"
+    }
+  ]
+}

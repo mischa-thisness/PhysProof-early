@@ -1,0 +1,33 @@
+{
+  "id": "s944-codex-m2-publication-followup",
+  "kind": "followup",
+  "subject": {
+    "kind": "investigation",
+    "id": "M2-final"
+  },
+  "status": "verified",
+  "summary": "The finite-volume M2 result shipped as e122042b03b29d3bf4a5b00354c06c8abef15223. Canonical full 9025-job build compiled all three new modules and root; 709 source hashes and ilean freshness checked. Full deployment freshness passed 28/28 rows; journal, desktop/mobile SVG and three Lean module bytes exactly match the shipped commit. This is local integrated build and verified publication, not hosted CI, external bootstrap or fresh whole-project replay.",
+  "evidence": [
+    {
+      "label": "Canonical build receipt",
+      "path": "META/wilson-symmetry-integration-2026-10-12/canonical-944-receipt.json"
+    },
+    {
+      "label": "Full deployment freshness",
+      "path": "META/wilson-symmetry-integration-2026-10-12/s944-deploy-full-freshness.json"
+    },
+    {
+      "label": "Six exact public-byte comparisons",
+      "path": "META/wilson-symmetry-integration-2026-10-12/s944-public-byte-readback.json"
+    },
+    {
+      "label": "Actual publication success excerpt",
+      "path": "META/wilson-symmetry-integration-2026-10-12/s944-loop-publication-result.log"
+    }
+  ],
+  "schema_version": 1,
+  "author": "Codex loop integrator",
+  "session_id": "945",
+  "investigation_id": "wilson-symmetry-integration-2026-10-12",
+  "recorded_at": "2026-10-12T09:37:20.191130Z"
+}
