@@ -1,0 +1,22 @@
+Read-only search against canonical pinned Mathlib source, same lake-manifest as base f35038c04e984a9bef4e07126c72431504142364.
+
+Mathlib/Analysis/Calculus/Deriv/MeanValue.lean:454
+ theorem strictAnti_of_deriv_neg {f : ℝ → ℝ}
+   (hf' : ∀ x, deriv f x < 0) : StrictAnti f
+ Strict derivative sign entails differentiability, so no assumed derivative field is introduced.
+
+Mathlib/MeasureTheory/Integral/Bochner/Basic.lean:248
+ theorem integral_finset_sum {ι} (s : Finset ι) {f : ι → α → G}
+   (hf : ∀ i ∈ s, Integrable (f i) μ) :
+   ∫ a, ∑ i ∈ s, f i a ∂μ = ∑ i ∈ s, ∫ a, f i a ∂μ
+
+Mathlib/Logic/Function/Basic.lean:530
+ theorem update_self (a : α) (v : β a) (f : ∀ a, β a) : update f a v a = v
+
+Existing project declarations read:
+ WilsonGibbsResponse.fourAction_response_neg, hasDerivAt_meanAction;
+ WilsonGibbs.integrable_plaqObservable, plaqExpectation_haar_zero;
+ WilsonPlaquetteGraph.plaqTuple, mem_torusPlaquettes, card_torusPlaquettes_eq;
+ LatticeRectangle.shiftBy.
+
+No compiler was run for this search. Exact new target elaboration remains pending.
