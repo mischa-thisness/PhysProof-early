@@ -487,6 +487,106 @@ class Dispositions(unittest.TestCase):
                 self.disposition(evidence=[path])
             self.assertTrue(self.registry_path.read_bytes() == before)
 
+    def test_recover_refuses_symlink_in_intermediate_evidence_component(self):
+        real = self.root / "real-receipts"
+        real.mkdir()
+        (real / "audit.json").write_text("reviewed fixture preservation\n")
+        (self.root / "receipt-alias").symlink_to(real, target_is_directory=True)
+        with self.assertRaisesRegex(c.CoordinationError, "symlink alias"):
+            self.disposition(evidence=["receipt-alias/audit.json"])
+        self.assert_refused_unchanged(evidence=["receipt-alias/audit.json"])
+        # The direct, non-aliased file remains valid local recovery evidence.
+        self.assertEqual(self.disposition(evidence=["real-receipts/audit.json"])["state"], "released")
+
+    def test_integrate_accepts_committed_legacy_receipt_without_upgrading_it(self):
+        self.submit()
+        self.land()
+        with self.registry.transaction() as db:
+            receipt = db["tasks"]["fixture-task"]["evidence"][0]
+            del receipt["head"], receipt["blob"]
+        before = self.row()
+        # Current files do not participate: integration reads the submitted tree.
+        (self.root / "receipt.txt").write_text("later integrator edits\n")
+        shutil.rmtree(self.worker)
+        after = self.assert_terminal(before, self.disposition("integrate"), "integrated")
+        self.assertEqual(after["evidence"], before["evidence"])
+        self.assertEqual(set(after["evidence"][0]), {"path", "sha256"})
+
+    def test_integrate_checks_every_receipt_at_submitted_head(self):
+        self.submit()
+        (self.worker / "second.txt").write_bytes(b"second committed receipt\n")
+        (self.worker / "receipt-alias").symlink_to("receipt.txt")
+        (self.worker / "receipt-dir-alias").symlink_to(".", target_is_directory=True)
+        (self.worker / "real-dir").mkdir()
+        (self.worker / "real-dir" / "nested.txt").write_text("nested committed receipt\n")
+        self.git("add", "second.txt", "receipt-alias", "receipt-dir-alias", "real-dir", cwd=self.worker)
+        self.git("commit", "-qm", "receipt fixtures", cwd=self.worker)
+        self.worker_registry.operation("submit", "fixture-task", self.claim_row["token"],
+                                       evidence=["receipt.txt", "second.txt"])
+        self.land()
+        # This newer main file must not make a missing submitted receipt valid.
+        (self.root / "main-only.txt").write_text("later evidence\n")
+        self.git("add", "main-only.txt")
+        self.git("commit", "-qm", "later main evidence")
+        self.git("push", "origin", "main")
+        original = self.raw_registry()
+        for legacy in (False, True):
+            for field, value in (("sha256", "0" * 64), ("path", "main-only.txt"),
+                                 ("path", "missing.txt"), ("path", "receipt-alias"),
+                                 ("path", "receipt-dir-alias/receipt.txt"),
+                                 ("path", "real-dir"), ("path", ":(glob)*"),
+                                 ("blob", self.git("rev-parse", f"{self.seed}:seed"))):
+                if legacy and field == "blob":
+                    continue
+                with self.subTest(legacy=legacy, field=field, value=value):
+                    bad = copy.deepcopy(original)
+                    receipts = bad["tasks"]["fixture-task"]["evidence"]
+                    if legacy:
+                        for receipt in receipts:
+                            del receipt["head"], receipt["blob"]
+                    receipts[1][field] = value
+                    self.registry_path.write_text(json.dumps(bad))
+                    self.assert_refused_unchanged("integrate")
+        self.registry_path.write_text(json.dumps(original))
+        self.assertEqual(self.disposition("integrate")["state"], "released")
+
+    def test_integrate_refuses_uncommitted_receipt_submitted_by_legacy_client(self):
+        (self.worker / "work.txt").write_text("legacy result\n")
+        self.git("add", "work.txt", cwd=self.worker)
+        self.git("commit", "-qm", "legacy source without evidence", cwd=self.worker)
+        (self.worker / "receipt.txt").write_text("local-only legacy receipt\n")
+        old_script = self.directory / "old-coordination.py"
+        old_script.write_text(self.old_source)
+        p = subprocess.run([sys.executable, str(old_script), "--root", str(self.worker),
+                            "submit", "--task", "fixture-task", "--token", self.claim_row["token"],
+                            "--evidence", "receipt.txt"],
+                           env=isolated_environment(), capture_output=True, text=True, timeout=15)
+        self.assertEqual(p.returncode, 0, "Fixture legacy client must accept local-only evidence")
+        self.assertEqual(self.row()["state"], "submitted")
+        self.land()
+        self.assert_refused_unchanged("integrate")
+
+    def test_integrate_receipts_treat_colon_paths_literally_and_ignore_replacement_refs(self):
+        self.submit()
+        literal = ":(literal)receipt.txt"
+        (self.worker / literal).write_text("literal committed evidence\n")
+        self.git("--literal-pathspecs", "add", "--", literal, cwd=self.worker)
+        self.git("commit", "-qm", "literal evidence", cwd=self.worker)
+        submitted = self.worker_registry.operation(
+            "submit", "fixture-task", self.claim_row["token"], evidence=[literal])
+        self.land()
+        (self.root / "forged.txt").write_text("forged replacement evidence\n")
+        forged_blob = self.git("hash-object", "-w", "forged.txt")
+        self.git("replace", submitted["evidence"][0]["blob"], forged_blob)
+        original = self.raw_registry()
+        bad = copy.deepcopy(original)
+        bad["tasks"]["fixture-task"]["evidence"][0]["sha256"] = hashlib.sha256(
+            (self.root / "forged.txt").read_bytes()).hexdigest()
+        self.registry_path.write_text(json.dumps(bad))
+        self.assert_refused_unchanged("integrate")
+        self.registry_path.write_text(json.dumps(original))
+        self.assertEqual(self.disposition("integrate")["state"], "released")
+
     def test_role_extension_is_recorded_validated_and_optional_for_old_audits(self):
         result = self.disposition()
         self.assertEqual(result["history"][-1]["role"], "integrator")

@@ -145,9 +145,11 @@ and worktree without disclosing its replacement token. Preserve unfinished
 files before changing ownership.
 If the owner still has its recorded worktree and named branch but lost the
 token, run `python3 scripts/coordination.py reissue --task <task-ID>` there and
-capture the returned replacement privately. It rejects another worktree,
-another branch, detached HEAD and a released task. The old token becomes
-invalid. State, submission evidence, heartbeat and expiry stay unchanged; an
+capture the returned replacement privately. Set a nonblank `PHYSPROOF_AGENT`;
+the audit records that actor and the actual caller `cwd`. The caller directory
+must be inside the recorded worktree, even when `--root` names that worktree.
+It also rejects another selected worktree or branch, detached HEAD and a released
+task. The old token becomes invalid. State, submission evidence, heartbeat and expiry stay unchanged; an
 expired owner must explicitly `renew` before resuming work or submitting.
 The audit uses `action: renew` with `operation: reissue` to remain readable by
 older schema-1 clients, while distinguishing rotation from lease renewal.
@@ -206,11 +208,16 @@ python3 scripts/coordination.py recover --task unavailable-owner-task \
 
 `integrate` accepts a submitted task only. It verifies that the recorded
 submission commit exists, that its actual Git tree matches the stored tree,
-and that this commit is an ancestor of the exact pinned
+that every submitted evidence receipt names a regular file blob in that tree
+with matching SHA-256 (and matching head/blob IDs when present), and that
+this commit is an ancestor of the exact pinned
 `refs/remotes/origin/main` commit. Fetch first: the command does not fetch and
 cannot establish remote freshness from a stale local tracking ref. The fetch
 refspec must cover `main`; the explicit refspec above works even when the
 configured fetch refspec omits it. Its audit records the pinned main commit.
+Legacy receipts without head/blob IDs receive the same tree and hash checks;
+no owner checkout or current integrator file is needed. Invalid or uncommitted
+legacy evidence requires a corrected submission before integration.
 This closes the registry reservation after landing; it neither performs the merge nor certifies scientific review,
 required build/smoke checks or publication.
 
