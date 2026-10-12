@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T10:32:05.150200+00:00",
+  "generated": "2026-10-12T11:08:10.698198+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -499,6 +499,8 @@
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure",
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap",
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedTwoCopy",
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation",
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockResampling",
     "PhysProof.Physics.QFT.Constructive.WilsonConfiguration",
     "PhysProof.Physics.QFT.Constructive.WilsonCovarianceComparison",
     "PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure",
@@ -4609,6 +4611,22 @@
       "to": "PhysProof.Physics.QFT.Constructive.WilsonActivatedDomination"
     },
     {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonBlockResampling"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockResampling",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonOpenPathSelection"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockResampling",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockResampling",
+      "to": "PhysProof.Physics.QFT.Constructive.PlaquettePositivity"
+    },
+    {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonConfiguration",
       "to": "PhysProof.Analysis.Matrix.UnitaryGroupCompact"
     },
@@ -7134,11 +7152,11 @@
     }
   ],
   "stats": {
-    "node_count": 712,
-    "edge_count": 1604,
-    "external_count": 432,
-    "total_bytes": 21147331,
-    "avg_bytes_per_module": 29701.3,
+    "node_count": 714,
+    "edge_count": 1608,
+    "external_count": 433,
+    "total_bytes": 21183915,
+    "avg_bytes_per_module": 29669.3,
     "root_count": 124,
     "leaf_count": 60,
     "max_fan_in": 242,
@@ -7156,7 +7174,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 7,
-      "Physics": 143,
+      "Physics": 145,
       "Targets": 19,
       "Topology": 2,
       "Util": 5,
@@ -7585,9 +7603,9 @@
     "PhysProof.Physics.QFT.Constructive.RenormalizationGroupStatementAudit",
     "PhysProof.Physics.QFT.Constructive.SymmetryRecovery",
     "PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit",
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation",
     "PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse",
     "PhysProof.Physics.QFT.Constructive.WilsonLoopSelection",
-    "PhysProof.Physics.QFT.Constructive.WilsonOpenPathSelection",
     "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingExample",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
