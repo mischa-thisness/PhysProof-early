@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-12T09:54:10.890318+00:00",
+  "task": "wilson-block-resampling-2026-10-12",
+  "owner": "Codex block-resampling proof worker",
+  "branch": "codex/wilson-block-resampling",
+  "source_base": "45999ba5a338cb771087a2e805d04bf7dc284a68",
+  "base_reason": "Explicitly approved reviewed open-path predecessor supplies genuine full-block zero-mean/positive-variance consumer plus the actual Gibbs, fixed-block swap and nondegeneracy dependencies.",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonBlockResampling.lean",
+  "source_sha256": "cbf66b6697a07ede9bec2c0273b0f65e2423171bf8bb249b95feb27ae5458ba4",
+  "claim_session": 944,
+  "build_and_submission_session": 945,
+  "chronology": "Claim and initial source preparation assigned 944. Parent explicitly announced actual 945 reservation before later draft completion, review snapshots, cache setup and all four builds. No completed action relabeled. Each build uses explicit 945, SESSION_ID unset and LAKE_NO_EMIT=1.",
+  "build_inputs": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+  },
+  "builds": [
+    {
+      "attempt": 1,
+      "command_record": "build-01.command.json",
+      "session_id": 945,
+      "source_snapshot": "build-01.source.lean.txt",
+      "source_sha256": "3625e0a6bddf0ca158ec2a09b5813d8b7f6c6a7551d4ef2f69536b8ae71e7b8f",
+      "exit_code": 1,
+      "exit_record": "build-01.log.exit",
+      "full_log": "build-01.log.gz",
+      "raw_log_sha256": "0e2fa2cd1722c14c587969e14673c414f7e5cccc5aa88f812a278c09f0325011",
+      "compressed_log_sha256": "0dd57c73c74b0b2f10d29db8d831259b1a7b5dffa9e7b2602217597d63e20c99",
+      "full_console": "build-01.console.log.gz",
+      "raw_console_sha256": "0e2fa2cd1722c14c587969e14673c414f7e5cccc5aa88f812a278c09f0325011",
+      "compressed_console_sha256": "0dd57c73c74b0b2f10d29db8d831259b1a7b5dffa9e7b2602217597d63e20c99"
+    },
+    {
+      "attempt": 2,
+      "command_record": "build-02.command.json",
+      "session_id": 945,
+      "source_snapshot": "build-02.source.lean.txt",
+      "source_sha256": "41215f6ccb1aa24bb911e5f3d9b53798d4147f5398ff4daad3efadfd8e63d4af",
+      "exit_code": 1,
+      "exit_record": "build-02.log.exit",
+      "full_log": "build-02.log.gz",
+      "raw_log_sha256": "aeded059b2d512f08040533fe5c1dd9546ac7444f04efbce0d603ba64f26effd",
+      "compressed_log_sha256": "9ae98e5b1ccf3b88024cbbb479d09fb3b7d7af2fbdd23f07ac356b0799eed03a",
+      "full_console": "build-02.console.log.gz",
+      "raw_console_sha256": "aeded059b2d512f08040533fe5c1dd9546ac7444f04efbce0d603ba64f26effd",
+      "compressed_console_sha256": "9ae98e5b1ccf3b88024cbbb479d09fb3b7d7af2fbdd23f07ac356b0799eed03a"
+    },
+    {
+      "attempt": 3,
+      "command_record": "build-03.command.json",
+      "session_id": 945,
+      "source_snapshot": "build-03.source.lean.txt",
+      "source_sha256": "c28ce5d740ad09bebd7f4394fc21d2d952365d028a8563ca2f85afc3d3165292",
+      "exit_code": 0,
+      "exit_record": "build-03.log.exit",
+      "full_log": "build-03.log.gz",
+      "raw_log_sha256": "a660cd44db2f45217f007e8f5c983c8f1b5bc791a3447f9b683f9fb13d3ec533",
+      "compressed_log_sha256": "d0715fc8b6683ed2de93550a257ed63de08287ae216b5b5a147fe3daf50e6ae3",
+      "full_console": "build-03.console.log.gz",
+      "raw_console_sha256": "a660cd44db2f45217f007e8f5c983c8f1b5bc791a3447f9b683f9fb13d3ec533",
+      "compressed_console_sha256": "d0715fc8b6683ed2de93550a257ed63de08287ae216b5b5a147fe3daf50e6ae3"
+    },
+    {
+      "attempt": 4,
+      "command_record": "build-04.command.json",
+      "session_id": 945,
+      "source_snapshot": "build-04.source.lean.txt",
+      "source_sha256": "cbf66b6697a07ede9bec2c0273b0f65e2423171bf8bb249b95feb27ae5458ba4",
+      "exit_code": 0,
+      "exit_record": "build-04.log.exit",
+      "full_log": "build-04.log.gz",
+      "raw_log_sha256": "b21fedc97a1c23b336fb68f493f4f9369180ac028278355793e25aacb970ce48",
+      "compressed_log_sha256": "411f84b92f3fda41e3d5c488cc6cca515fdd5df0686a6357d09956114acd5528",
+      "full_console": "build-04.console.log.gz",
+      "raw_console_sha256": "b21fedc97a1c23b336fb68f493f4f9369180ac028278355793e25aacb970ce48",
+      "compressed_console_sha256": "411f84b92f3fda41e3d5c488cc6cca515fdd5df0686a6357d09956114acd5528"
+    }
+  ],
+  "final_build": {
+    "exit": 0,
+    "jobs": 3381,
+    "actual_module_seconds": 2.4,
+    "no_sorry_guards": 7,
+    "pure_kernel_guards": 31,
+    "printed_standard_axiom_closures": 4,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "own_warnings": 0,
+    "own_errors": 0
+  },
+  "repairs": [
+    "Added explicit WilsonActivatedSwap import, which was not a transitive dependency of OpenPathSelection.",
+    "Specified the fixed configuration, inner integration measure, constant test observable and finite product-probability instance for inference.",
+    "Used explicit function extensionality for partially applied fiber actions and the weighted operator formula.",
+    "Changed coerced set membership to finite-set membership in proper-block locality controls; specified SU2 rank in expectation control.",
+    "Removed unused Fintype hypotheses only from elementary configuration helpers and renamed retained helper hypothesis hMG to _hMG. Core finite-lattice, measurable/bounded, all-real-beta and positivity statements unchanged."
+  ],
+  "scope": [
+    "Actual normalized auxiliary fiber law on fresh V and operator F(replaceBlock U V); no assertion that the auxiliary V-law itself fixes outside coordinates.",
+    "Uniform positive lower fiber normalizer bound controls reciprocal before actual pair-Haar integrability and Fubini.",
+    "Detailed balance and stationarity under the existing Wilson probability, with genuine bounded-measurable admissibility and same-block idempotence.",
+    "Empty-block identity and full-block open-path zero mean with positive variance.",
+    "Proper plaquette block singleton-action weighted expectation positive for beta>0, while plain Haar replacement has zero mean. This test has all action support inside the block.",
+    "Separate cut-block action-value control0/2 shows outside action dependence only, not unequal normalized fiber laws.",
+    "No bundled Markov kernel, conditional expectation identification, convergence, thermodynamic limit, continuum claim or M1 interface change."
+  ],
+  "existing_statements_modified": false,
+  "root_import_modified": false,
+  "compiler_slot_released": true,
+  "independent_review": {
+    "reviewer": "Codex /root/startup_review",
+    "draft_status": "Two independent source-only reviews PASS",
+    "final_status": "PASS",
+    "source_sha256": "cbf66b6697a07ede9bec2c0273b0f65e2423171bf8bb249b95feb27ae5458ba4",
+    "received_at": "2026-10-12T09:55:53.253881+00:00",
+    "scope": "Complete final source mathematics and actual APIs; four source snapshots, command environments/exits, full compressed and decompressed log/console hashes, build-input hashes, final guards/standard closures and exact source identity; submission and chronology reviewed. Corrected finite-space prose to finite-volume as requested. No reviewer compiler/cache/edits."
+  },
+  "full_build": "Integrator owns full integration and publication.",
+  "source_commit": "be1bc9e283c5407f1a75bfb788a220aedc4d262f",
+  "git_identity": "mischa <github+mischa@thisness.us>",
+  "public_signing_fingerprint": "BF1D15B97643FB92777EABF40603BC876BB7E4B0",
+  "hooks": "Normal hooks/signing passed. Catalogue freshness hook warned without modifying .sorry-db; canonical regeneration remains integrator-owned."
+}
