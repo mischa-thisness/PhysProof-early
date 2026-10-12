@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-12T08:24:56.463896+00:00",
+  "author": "Codex torus-nondegeneracy proof worker",
+  "investigation_id": "m2-torus-nondegenerate-2026-10-12",
+  "session_id": 943,
+  "initial_claim_session_id": null,
+  "assignment_chronology": "Source preparation, cache seed, and all three targeted builds were explicitly unassigned. Both PHYSPROOF_SESSION_ID and SESSION_ID were unset, with LAKE_NO_EMIT=1. No earlier session number was borrowed. The coordinator granted and later received back the compiler/cache slot. After all builds and compiler-slot release, the coordinator reserved session 943 and explicitly assigned this worker to 943 for future submission actions. This does not relabel any completed source preparation, cache seed or build attempt.",
+  "branch": "codex/m2-torus-nondegenerate",
+  "source_base_commit": "8fb3a5bb632cffe4dc3e4a1660ae5312b106cbbd",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonTorusNondegenerate.lean",
+  "source_sha256": "1dd7b0f360d3affbd9ddd7d1edc130c1d3c9a98a4e0938bdf2593cb963393fa0",
+  "validation": {
+    "command": "env -u PHYSPROOF_SESSION_ID -u SESSION_ID PHYSPROOF_AGENT=\"Codex torus-nondegeneracy proof worker\" PHYSPROOF_INVESTIGATION_ID=m2-torus-nondegenerate-2026-10-12 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonTorusNondegenerate",
+    "exit_code": 0,
+    "jobs": 3364,
+    "new_module_build_seconds": 57,
+    "wrapper_seconds": 58.44701933860779,
+    "pure_kernel_guards_passed": 21,
+    "no_sorry_guards_passed": 6,
+    "printed_axiom_closures": "Four: propext, Classical.choice, Quot.sound only.",
+    "new_module_warnings": 0,
+    "new_module_errors": 0,
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "attempts": [
+      {
+        "attempt": 1,
+        "source_sha256": "9af18124454fd5b0c133c09abacd86e57191f8d1f4ae3f16681731c3c9809e40",
+        "source_snapshot": "META/m2-torus-nondegenerate-2026-10-12/build-01.source.lean.txt",
+        "exit_code": 1,
+        "command_record": "META/m2-torus-nondegenerate-2026-10-12/build-01.command.json",
+        "full_log_path": "META/m2-torus-nondegenerate-2026-10-12/build-01.log.gz",
+        "full_log_uncompressed_sha256": "8d476c107247813d7ccb484b7382d3d7811f07e7a21eedf3dd0ac86d34aee718",
+        "full_log_compressed_sha256": "baafb797429f8d8cbbdbec1dfa5418ce6207b89efb5d59c465fa1598fe2e3963",
+        "session_id": null
+      },
+      {
+        "attempt": 2,
+        "source_sha256": "2007a0ace69933cbd370f845188f698943f176ea023bcd195ddfe5a72725ecf3",
+        "source_snapshot": "META/m2-torus-nondegenerate-2026-10-12/build-02.source.lean.txt",
+        "exit_code": 0,
+        "command_record": "META/m2-torus-nondegenerate-2026-10-12/build-02.command.json",
+        "full_log_path": "META/m2-torus-nondegenerate-2026-10-12/build-02.log.gz",
+        "full_log_uncompressed_sha256": "6e4641f2a641515e683f9b41bab0f969f3b556f18fb4bb31b1ee7111a3493f04",
+        "full_log_compressed_sha256": "39800679099b5a08ff3bfa74e8cc6a2f2657ef6b09481fb65e7ac53a9d9731bd",
+        "session_id": null
+      },
+      {
+        "attempt": 3,
+        "source_sha256": "1dd7b0f360d3affbd9ddd7d1edc130c1d3c9a98a4e0938bdf2593cb963393fa0",
+        "source_snapshot": "META/m2-torus-nondegenerate-2026-10-12/build-03.source.lean.txt",
+        "exit_code": 0,
+        "command_record": "META/m2-torus-nondegenerate-2026-10-12/build-03.command.json",
+        "full_log_path": "META/m2-torus-nondegenerate-2026-10-12/build-final.log.gz",
+        "full_log_uncompressed_sha256": "29175fa62895d02d3e1fb14fb1efe1279d4ec6d72af764cda4faf918a32a9b42",
+        "full_log_compressed_sha256": "a162c6bd83b50d154361694601264b04ae8e671cd59b86fa1d1d3ead0a5c1c55",
+        "session_id": null
+      }
+    ],
+    "repairs": "Attempt 1 failed only because a docstring preceded set_option instead of its theorem. Attempt 2 passed all proofs/guards with one heartbeat explanation placement warning. Attempt 3 moved the existing explanation after set_option, passed warning-free. No mathematical definition, theorem signature or proof body changed across these attempts.",
+    "full_build": "Not run by worker; integrator owns full validation."
+  },
+  "scope": "Positive variance of every continuous nonconstant real observable on finite SU(N) configurations under the actual Wilson measure at every real beta. Actual d2,L4 and d4,L4 SU2 normalized plaquette examples; full support and touching-set separation, continuity, bound 1, actual siteGauge invariance, DependsOn and explicit +1/-1 values.",
+  "controls": [
+    "Kernel checked disjoint actual four-dimensional supports, each of cardinality 4.",
+    "Kernel checked disjoint touching sets in the full side-four four-dimensional plaquette family.",
+    "Actual normalized traces equal 1 at identity and -1 at explicit center-flipped link configurations.",
+    "Strictly positive individual variances at all real beta, including zero and negative beta.",
+    "The generic centered-square proof establishes continuous weighted Haar integrability before using open-positive Haar."
+  ],
+  "excluded": "No positive singleton Haar mass, nonzero cross covariance, general continuum statement, mass gap or new decay bound. Explicit four-dimensional covariance consumption is separate integration work.",
+  "review": {
+    "draft_reviewer": "/root/next_unit_scout",
+    "draft_source_sha256": "9af18124454fd5b0c133c09abacd86e57191f8d1f4ae3f16681731c3c9809e40",
+    "draft_outcome": "Conceptual/API PASS, explicitly uncompiled; see draft-review.md.",
+    "coordinator_pre_final": "/root independently read the complete mathematical source and build-02 PASS. Mathematical review PASS, pending warning-free final-source receipt.",
+    "final_source_sha256": "1dd7b0f360d3affbd9ddd7d1edc130c1d3c9a98a4e0938bdf2593cb963393fa0",
+    "final_outcome": "PASS: independent coordinator verified exact final source hash, all three compressed and decompressed full-log hashes, and source-snapshot hashes. Final module genuinely Built 57 s / PASS 3364 jobs with no own warnings/errors. Combined with complete mathematical source review, approved signed commit, normal branch push and registry submission. All prior attempts remain null-session; future submission assigned 943.",
+    "final_reviewer": "Codex loop integrator /root"
+  },
+  "existing_statements": "Only the new owned module and metadata folder are added. No existing source, root import, canonical report or historical record is modified.",
+  "assignment_followup_recorded_at": "2026-10-12T08:28:28.672910+00:00"
+}

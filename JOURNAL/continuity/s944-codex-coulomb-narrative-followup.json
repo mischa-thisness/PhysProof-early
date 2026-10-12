@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "author": "Codex loop integrator",
+  "session_id": "944",
+  "investigation_id": "m2-final-integration-2026-10-12",
+  "recorded_at": "2026-10-12T09:00:00.424093+00:00",
+  "id": "s944-codex-coulomb-narrative-followup",
+  "kind": "followup",
+  "subject": {
+    "kind": "investigation",
+    "id": "coulomb-selfadjoint"
+  },
+  "status": "verified",
+  "summary": "Read-only recheck corrects the session 943 narrative concern: prop-2026-10-09-001 was explicitly approved on 2026-10-11 and applied by ancestor commit 6ce21a400d3ac9f06651e59acfff5f78c04dd547. A separately approved change 5bc87415f2bb1bdbc691fe1dda21f4314d217017 covers all real Z. Current imports and theorem body use the actual Coulomb realization, with pure-kernel/no-sorry guards. This is source/history verification, not a new compiler replay. The narrative saw only open proposals and a narrow commit window. Historical pending records are preserved. The three overdue manual experiments remain unmeasured at their original windows; no unsupported zero values were entered.",
+  "evidence": [
+    {
+      "label": "Bounded source/history and experiment audit",
+      "path": "META/s944-integration/s943-ancillary-instrument-audit.json"
+    },
+    {
+      "label": "Recorded proposal approval",
+      "path": "META/s944-integration/coulomb-proposal-approval.json"
+    },
+    {
+      "label": "Separate all-real-Z authorization",
+      "path": "META/hydrogen-all-z-2026-10-11/submission.md"
+    },
+    {
+      "label": "Actual proved wrapper",
+      "path": "PhysProof/Physics/Quantum/HydrogenForm.lean"
+    }
+  ]
+}
