@@ -1,0 +1,61 @@
+{
+  "task": "glossary-publication-guard-2026-10-12",
+  "author": "Codex glossary publication guard worker",
+  "session_id": 951,
+  "base": "f35038c04e984a9bef4e07126c72431504142364",
+  "source_sha256": {
+    "scripts/deploy-dashboard.sh": "8612fa054c983dc4e0f57f13d65941b45a287bb236fbc6b44619480c6badb405",
+    "scripts/check-glossary-publication.py": "e8c0cda6451c4e89780b3ab298d0de672866c04b4a7af90419307a8d6745f0bf",
+    "tests/test_glossary_publication.py": "92d7929a3d18577068e09d35e12f66282596822b25e2d86689f8b29788c80dcf"
+  },
+  "checks": {
+    "tests-01": {
+      "receipt": "META/glossary-publication-guard-2026-10-12/tests-01.json",
+      "sha256": "eacc2029896f967c92ad1899f8e93a7157799c49d4204c21af8a8660d1ef0391",
+      "log": "META/glossary-publication-guard-2026-10-12/tests-01.log",
+      "log_sha256": "d9a441b1977ced44f883720cdaafdb1a8f54cf1c44a1c637a3a5b5d45d7ca7e2"
+    },
+    "shell-syntax": {
+      "receipt": "META/glossary-publication-guard-2026-10-12/shell-syntax.json",
+      "sha256": "95bd70feb2c69cbc427c084d82226ca5ab4fe31541ca3e6f8bc9bfa4dc7e1420",
+      "log": "META/glossary-publication-guard-2026-10-12/shell-syntax.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "diff-check": {
+      "receipt": "META/glossary-publication-guard-2026-10-12/diff-check.json",
+      "sha256": "5a6c322f6c2cd38098edcff0410050d8bcf9fdb15eb0b736e08fea731a2af896",
+      "log": "META/glossary-publication-guard-2026-10-12/diff-check.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "preservation": {
+    "path": "META/glossary-publication-guard-2026-10-12/preservation.json",
+    "sha256": "c850a0750ccd8f625824693b613ef522dbc81683590afb562993850b1d7831d3"
+  },
+  "scope": "Optional local prepublication gate; no new proof, experiment, Lean compilation, dashboard deployment, or public readback. No default-unset behavior change. Current-source coverage success in the final integration remains the integrator responsibility. No writer lock or post-gate immutability guarantee.",
+  "independent_review": {
+    "status": "pending",
+    "reviewer": "next_unit_scout",
+    "source_hashes_frozen": true,
+    "disposition": "Named integrator full-source/fixture review PASS; authorized signed submission while separate peer review is pending. Peer verdict must be retained by integrator before landing."
+  },
+  "source_commit": "a5e5031870964cb49965b4d9d311bf4675e7f5bc",
+  "source_signature": {
+    "exit": 0,
+    "log": "source-signature.log",
+    "sha256": "1b563ef1ddc6443388821796886c02be4304a0cc15b55f22bd08ce2c6b2c5ac1"
+  },
+  "normal_source_hooks": {
+    "log": "source-commit.log",
+    "sha256": "6af82b64b35cfe93b7e5168dc04dc30a8361ceb7ebaea61ecc11d017e89b4b68",
+    "observed": [
+      "gitleaks PASS",
+      "bound-widening PASS",
+      "normal pre-commit PASS"
+    ]
+  },
+  "root_review": {
+    "verdict": "PASS",
+    "scope": "Full source/deploy diff and 16 fixtures independently read by named integrator before normal signed source commit. Source hashes unchanged."
+  }
+}
