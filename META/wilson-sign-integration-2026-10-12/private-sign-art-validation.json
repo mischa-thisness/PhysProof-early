@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "status": "private_unnumbered_draft",
+  "prepared_by": "Codex proof scout",
+  "prepared_at": "2026-10-12T14:01:41.378883+00:00",
+  "source_commit": "1f972dfc3b405dd6e5ca39adf886627b5fc96658",
+  "source_sha256": "8e7e40e4a220625c02d15ee0128f1c382028adbd1d4097e78e8ddf1771eed5e8",
+  "source_worker_session": 951,
+  "journal_session": null,
+  "artwork_session": null,
+  "published": false,
+  "strict_check": {
+    "command": [
+      "python3",
+      "scripts/smoke-session-svg.py",
+      "--strict",
+      "--require-twin",
+      "--require-sketch",
+      "--require-contrast",
+      "/home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/sign-art-prep/aggregate-sign.svg",
+      "/home/mischa/projects/PhysProof/.git/loop-start-receipts/20261012T060018Z/sign-art-prep/aggregate-sign.mobile.svg"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/wilson-full-plaquette-sign/PhysProof",
+    "exit_code": 0,
+    "output": "smoke-session-svg: 2 SVG(s) clean\n"
+  },
+  "render": {
+    "tool": "rsvg-convert",
+    "desktop_dimensions": [
+      900,
+      300
+    ],
+    "mobile_dimensions": [
+      460,
+      820
+    ],
+    "both_pngs_visually_inspected": true,
+    "findings": "No clipping or text overlap observed. Portrait layout is re-composed. No numerical curve is drawn."
+  },
+  "scientific_scope": "Actual full Wilson SU(2) law on dimension four, side four periodic lattice: 1536 plaquettes, aggregate derivative equals strictly positive action variance for every real beta, Haar zero anchor, strict increase, aggregate signs and existence of a same-sign plaquette at nonzero coupling. No individual universal sign, all-rectangle, M1 closure, volume-uniform, continuum or mass-gap claim.",
+  "placeholders": [
+    "COMBINED_BUILD_EVIDENCE_PENDING",
+    "INTEGRATION_EVIDENCE_PENDING",
+    "PUBLICATION_EVIDENCE_PENDING",
+    "PREVIOUS_GLOSSARY_951_PUBLICATION_PENDING"
+  ],
+  "source_links": {
+    "aggregate-sign.svg": [
+      {
+        "text": "Var\u03b2(S) > 0",
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean",
+        "line": 250,
+        "declaration_line": "theorem fourAction_response_neg (\u03b2 : \u211d) :"
+      },
+      {
+        "text": "A\u2032(\u03b2) = Var\u03b2(S) > 0",
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+        "line": 55,
+        "declaration_line": "theorem hasDerivAt_aggregate (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (\u03b2 : \u211d) :"
+      },
+      {
+        "text": "A(\u03b2) < 0",
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+        "line": 144,
+        "declaration_line": "theorem fullPlaquetteReading_neg {\u03b2 : \u211d} (h\u03b2 : \u03b2 < 0) :"
+      },
+      {
+        "text": "A(0) = 0",
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+        "line": 121,
+        "declaration_line": "theorem fullPlaquetteReading_zero : fullPlaquetteReading 0 = 0 := by"
+      },
+      {
+        "text": "A(\u03b2) > 0",
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+        "line": 139,
+        "declaration_line": "theorem fullPlaquetteReading_pos {\u03b2 : \u211d} (h\u03b2 : 0 < \u03b2) :"
+      },
+      {
+        "text": "A(\u03b2) = \u03a3p E\u03b2[W\u209a] = 1,536 \u2212 E\u03b2[S]",
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+        "line": 43,
+        "declaration_line": "theorem meanAction_eq_card_sub_aggregate (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (\u03b2 : \u211d) :"
+      },
+      {
+        "text": "At least one summand shares the nonzero sign; this does not determine every summand.",
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+        "line": 161,
+        "declaration_line": "theorem exists_positive_full_plaquette {\u03b2 : \u211d} (h\u03b2 : 0 < \u03b2) :"
+      },
+      {
+        "text": "Strict increase:128 \u2197",
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+        "line": 128,
+        "declaration_line": "theorem fullPlaquetteReading_strictMono : StrictMono fullPlaquetteReading := by"
+      },
+      {
+        "text": "Positive witness:161 \u2197",
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+        "line": 161,
+        "declaration_line": "theorem exists_positive_full_plaquette {\u03b2 : \u211d} (h\u03b2 : 0 < \u03b2) :"
+      },
+      {
+        "text": "Negative witness:173 \u2197",
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+        "line": 173,
+        "declaration_line": "theorem exists_negative_full_plaquette {\u03b2 : \u211d} (h\u03b2 : \u03b2 < 0) :"
+      }
+    ],
+    "aggregate-sign.mobile.svg": [
+      {
+        "text": "S: the full action, nonconstant",
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean",
+        "line": 239,
+        "declaration_line": "theorem fourAction_nonconstant :"
+      },
+      {
+        "text": "A\u2032(\u03b2) = Var\u03b2(S) > 0",
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+        "line": 55,
+        "declaration_line": "theorem hasDerivAt_aggregate (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (\u03b2 : \u211d) :"
+      },
+      {
+        "text": "The aggregate strictly increases.",
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+        "line": 128,
+        "declaration_line": "theorem fullPlaquetteReading_strictMono : StrictMono fullPlaquetteReading := by"
+      },
+      {
+        "text": "A(\u03b2) = 1,536 \u2212 E\u03b2[S]",
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+        "line": 43,
+        "declaration_line": "theorem meanAction_eq_card_sub_aggregate (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (\u03b2 : \u211d) :"
+      },
+      {
+        "text": "\u03b2 < 0     \u21d2     A(\u03b2) < 0",
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+        "line": 144,
+        "declaration_line": "theorem fullPlaquetteReading_neg {\u03b2 : \u211d} (h\u03b2 : \u03b2 < 0) :"
+      },
+      {
+        "text": "\u03b2 = 0     \u21d2     A(0) = 0",
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+        "line": 121,
+        "declaration_line": "theorem fullPlaquetteReading_zero : fullPlaquetteReading 0 = 0 := by"
+      },
+      {
+        "text": "\u03b2 > 0     \u21d2     A(\u03b2) > 0",
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+        "line": 139,
+        "declaration_line": "theorem fullPlaquetteReading_pos {\u03b2 : \u211d} (h\u03b2 : 0 < \u03b2) :"
+      },
+      {
+        "text": "Haar zero:121 \u2197",
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+        "line": 121,
+        "declaration_line": "theorem fullPlaquetteReading_zero : fullPlaquetteReading 0 = 0 := by"
+      },
+      {
+        "text": "Strict increase:128 \u2197",
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+        "line": 128,
+        "declaration_line": "theorem fullPlaquetteReading_strictMono : StrictMono fullPlaquetteReading := by"
+      },
+      {
+        "text": "Positive witness:161 \u2197",
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+        "line": 161,
+        "declaration_line": "theorem exists_positive_full_plaquette {\u03b2 : \u211d} (h\u03b2 : 0 < \u03b2) :"
+      },
+      {
+        "text": "Negative witness:173 \u2197",
+        "path": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+        "line": 173,
+        "declaration_line": "theorem exists_negative_full_plaquette {\u03b2 : \u211d} (h\u03b2 : \u03b2 < 0) :"
+      }
+    ]
+  },
+  "files": {
+    "sign-journal-draft.md": {
+      "sha256": "c3d618051e579f47c6651faac7d8dd4c4c9a26b1999db64d556fff0446c8dc73",
+      "bytes": 4757
+    },
+    "sign-art-prep/aggregate-sign.svg": {
+      "sha256": "74f0bef9c9fa6d25ed2f330f1d80cce016dbba12a5c4cd3090e47e67e00a33c8",
+      "bytes": 6760
+    },
+    "sign-art-prep/aggregate-sign.mobile.svg": {
+      "sha256": "83c142a2df95c02f8218bb341eadde13f1222af57ead7f50b65e88093df17a82",
+      "bytes": 6578
+    },
+    "sign-art-prep/desktop.png": {
+      "sha256": "3b6e4ffcb544a850b5f1ae8aca04ca667eb173ad13f2cee96de36187cfcdff2d",
+      "bytes": 72844
+    },
+    "sign-art-prep/mobile.png": {
+      "sha256": "0d11c5296977f7080dcec5f2fb0d6301e3992f28347a1324e76486de44ebc98a",
+      "bytes": 87727
+    },
+    "sign-art-prep/strict-smoke.log": {
+      "sha256": "463a7b15f290aff117769f599873411a363de900a20371ecd01804a3e62f4150",
+      "bytes": 34
+    }
+  },
+  "limitations": [
+    "No future session number allocated or record installed.",
+    "Target build evidence only; combined/private/canonical/publication outcomes must be separately bound by integrator.",
+    "Prior glossary951 publication is intentionally pending until integrator verifies actual evidence."
+  ],
+  "independent_review": {
+    "reviewer": "Codex startup reviewer",
+    "verdict": "PASS",
+    "original_validation_sha256": "5436c6c804dc4aac9dee7951dd05eb4dbe5e210142d9eae0627a973163654f01",
+    "scope": "Read entire journal and both SVG sources, inspected both PNGs, checked six hashes and 21 locators. No scientific or rendering blocker.",
+    "amendment": "Applied optional more direct mobile nonconstant-action source anchor: Response250 to Response239; content and rendered pixels unchanged."
+  }
+}

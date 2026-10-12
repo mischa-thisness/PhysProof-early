@@ -1,0 +1,38 @@
+{
+  "captured_at": "2026-10-12T14:09:23.014971+00:00",
+  "script_sha256": "a9dce4970250f55f39f34e7a51c1268cb6fc264e2cc9c6145ba8c5aa0a50cd64",
+  "bundle_sha256_before": "c731e523cc5eb72357471a13391fcb9502968fccf35dcdf176ad69cc56baba10",
+  "routes": [
+    {
+      "route": "/glossary",
+      "curl_exit": 0,
+      "http_status": "200",
+      "stderr": "",
+      "expected_bytes": 1896011,
+      "public_bytes": 1896949,
+      "expected_sha256": "ab060c1ce0906a88783060d6d4973e9fe266c5da7eb0b765085930e2a6bb6ee3",
+      "public_sha256": "975862aaed307a5cecec6d3e3ea2230bb55e2b0a5734be55922a7b61ab531394",
+      "equal": false,
+      "first_difference": 1895998,
+      "diff_bytes": 1166,
+      "expected_context": "me', next); } catch (_) {}\n  });\n})();\n</script><script defer src=\"/glossary-tooltips.js\"></script></body></html>",
+      "public_context": "me', next); } catch (_) {}\n  });\n})();\n</script><script defer src=\"/glossary-tooltips.js\"></script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'a496ae9a0ecda67f',t:'MTc5MTgxNDE2Mw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);\";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a"
+    },
+    {
+      "route": "/glossary-tooltips.js",
+      "curl_exit": 0,
+      "http_status": "200",
+      "stderr": "",
+      "expected_bytes": 474996,
+      "public_bytes": 474996,
+      "expected_sha256": "5889c6572838af995ac18ab55a1b92ae540da0b2d778c45f163ebc5d3a33561d",
+      "public_sha256": "5889c6572838af995ac18ab55a1b92ae540da0b2d778c45f163ebc5d3a33561d",
+      "equal": true,
+      "first_difference": 474996,
+      "diff_bytes": 0,
+      "expected_context": "){return y.size+(h?.node?1:0)},version:1},D.observe(document.body,Y),M(document.body)}ee(X,Z);})();\n",
+      "public_context": "){return y.size+(h?.node?1:0)},version:1},D.observe(document.body,Y),M(document.body)}ee(X,Z);})();\n"
+    }
+  ],
+  "bundle_sha256_after": "c731e523cc5eb72357471a13391fcb9502968fccf35dcdf176ad69cc56baba10"
+}

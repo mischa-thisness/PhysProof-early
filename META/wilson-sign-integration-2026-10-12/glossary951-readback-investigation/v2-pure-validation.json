@@ -1,0 +1,126 @@
+{
+  "checked_at": "2026-10-12T14:13:44.739730+00:00",
+  "scope": "Pure fixture verification only; no production readback/browser/deployment run. Python AST and Node syntax checks performed.",
+  "files": {
+    "verify-glossary-html-transport-951.py": "2a38000c89dc09aae06e9122ced2af3a058192d70a6b533216cf06198a2900f6",
+    "readback-951-v2.py": "a939ee30ec352313b5016949a148856192ac40f264a389d9791ffaa01d80d747",
+    "check-public-glossary-951-v2.py": "abd88412e0a25137ffee21702db179612a5c6b0d226e876ad236d6656f82a527",
+    "browser-new-terms-public-951-v2.mjs": "0872b8bbfaf49141a1ae91b7275f167b4209765e19d486c980853f93790223ba"
+  },
+  "tests": [
+    {
+      "case": "raw identity",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "failure_reason": null
+    },
+    {
+      "case": "observed exact insertion",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "failure_reason": null
+    },
+    {
+      "case": "changed underlying body",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Non-insertion HTML bytes differ"
+    },
+    {
+      "case": "changed final suffix",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Non-insertion HTML bytes differ"
+    },
+    {
+      "case": "duplicate insertion",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Unrecognized final HTML insertion"
+    },
+    {
+      "case": "insertion moved earlier",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Non-insertion HTML bytes differ"
+    },
+    {
+      "case": "extra script appended",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Non-insertion HTML bytes differ"
+    },
+    {
+      "case": "challenge path changed",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Unrecognized final HTML insertion"
+    },
+    {
+      "case": "extra code inside allowlist",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Unrecognized final HTML insertion"
+    },
+    {
+      "case": "ray header mismatch",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Insertion ray differs from response cf-ray"
+    },
+    {
+      "case": "date mismatch",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Insertion timestamp differs from HTTP Date"
+    },
+    {
+      "case": "server mismatch",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Cloudflare server header required"
+    },
+    {
+      "case": "missing ray header",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Insertion ray differs from response cf-ray"
+    },
+    {
+      "case": "duplicate casefold header",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Duplicate case-folded header names"
+    },
+    {
+      "case": "noncanonical time literal",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Non-canonical insertion timestamp"
+    },
+    {
+      "case": "missing insertion suffix",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Unrecognized final HTML insertion"
+    }
+  ],
+  "passed": 16,
+  "failed": 0
+}

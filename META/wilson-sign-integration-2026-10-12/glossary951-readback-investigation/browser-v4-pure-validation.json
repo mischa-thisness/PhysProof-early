@@ -1,0 +1,177 @@
+{
+  "checked_at": "2026-10-12T14:25:04.508774+00:00",
+  "scope": "Pure saved-fixture tests/AST/Node syntax only; no network/browser/readback/deployment execution. Existing curl verifier and completed receipt unchanged.",
+  "files": {
+    "verify-glossary-browser-transport-951-v2.py": "336c0fdeaf98e9922cb545581440920461c184f7adab34e7d319f13927f14503",
+    "browser-new-terms-public-951-v4.mjs": "1090d3b6c24a11f199f892e85ae59f0c1c369111acb1f7b4eea5682572ddb5ff",
+    "check-public-glossary-951-v4.py": "f4f633147d9d80a223cb671150f40d067eb8822f87e03cc90e0d3b918960e63e"
+  },
+  "beacon_literal_sha256": "5ef06a05ece583123cfed632f1c0a2cfec9290db980de71cce5880000211ff03",
+  "curl_verifier_sha256": "2a38000c89dc09aae06e9122ced2af3a058192d70a6b533216cf06198a2900f6",
+  "completed_curl_readback_sha256": "b81c37c1d0780f6d21c0aee108b4e4045f146af7ae0d229ff1ce0c98cdd53558",
+  "passed": 23,
+  "failed": 0,
+  "tests": [
+    {
+      "case": "exact raw response",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "failure_reason": null
+    },
+    {
+      "case": "observed JSD plus exact beacon lag1",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "failure_reason": null
+    },
+    {
+      "case": "JSD only lag1",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "failure_reason": null
+    },
+    {
+      "case": "timestamp lag0",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "failure_reason": null
+    },
+    {
+      "case": "timestamp lag2",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "failure_reason": null
+    },
+    {
+      "case": "stale timestamp lag3",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Insertion timestamp must lag HTTP Date by only0..2 seconds"
+    },
+    {
+      "case": "future timestamp",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Insertion timestamp must lag HTTP Date by only0..2 seconds"
+    },
+    {
+      "case": "altered existing body",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Non-insertion HTML bytes differ"
+    },
+    {
+      "case": "changed closing tag",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Non-insertion HTML bytes differ"
+    },
+    {
+      "case": "moved injection",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Non-insertion HTML bytes differ"
+    },
+    {
+      "case": "beacon only",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Unrecognized final HTML insertion"
+    },
+    {
+      "case": "duplicate beacon",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Unrecognized final HTML insertion"
+    },
+    {
+      "case": "duplicate JSD",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Unrecognized final HTML insertion"
+    },
+    {
+      "case": "beacon URL changed",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Unrecognized final HTML insertion"
+    },
+    {
+      "case": "beacon data changed",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Unrecognized final HTML insertion"
+    },
+    {
+      "case": "beacon integrity changed",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Unrecognized final HTML insertion"
+    },
+    {
+      "case": "beacon newline removed",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Unrecognized final HTML insertion"
+    },
+    {
+      "case": "extra whitespace",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Unrecognized final HTML insertion"
+    },
+    {
+      "case": "JSD shape changed",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Unrecognized final HTML insertion"
+    },
+    {
+      "case": "challenge URL changed",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Unrecognized final HTML insertion"
+    },
+    {
+      "case": "wrong request ray",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Insertion ray differs from response cf-ray"
+    },
+    {
+      "case": "missing Date",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Invalid date value or format \"\""
+    },
+    {
+      "case": "noncanonical time",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "failure_reason": "Non-canonical insertion timestamp"
+    }
+  ]
+}

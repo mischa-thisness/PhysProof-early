@@ -1,0 +1,264 @@
+{
+  "started_at": "2026-10-12T14:44:07.884Z",
+  "finished_at": "2026-10-12T14:44:21.845Z",
+  "verdict": "PASS",
+  "failure": null,
+  "publication_session": 951,
+  "public_source_commit": "71f73b530561680e04f5aa019e540bbde030c904",
+  "prior_byte_readback_sha256": "b81c37c1d0780f6d21c0aee108b4e4045f146af7ae0d229ff1ce0c98cdd53558",
+  "curl_transport_verifier_sha256": "2a38000c89dc09aae06e9122ced2af3a058192d70a6b533216cf06198a2900f6",
+  "browser_transport_verifier_sha256": "977c39ecae713c7a46d1a828ba755708dd9c7946ee54474553a96a85a69d3fb8",
+  "actual_http_sources": [
+    {
+      "route": "/glossary",
+      "status": 200,
+      "sha256": "2b99e2d81542bc66802e591284f3f68cfa778a2a08346b11e73992f57fcbfc67",
+      "actual_browser_http": true,
+      "comparison": {
+        "raw_equal": false,
+        "underlying_worker_body_equal": true,
+        "expected_sha256": "ab060c1ce0906a88783060d6d4973e9fe266c5da7eb0b765085930e2a6bb6ee3",
+        "public_sha256": "2b99e2d81542bc66802e591284f3f68cfa778a2a08346b11e73992f57fcbfc67",
+        "expected_bytes": 1896011,
+        "public_bytes": 1897316,
+        "policy": "exact bytes or exact observed JSD and/or literal beacon, each at most once in either order; JSD Date lag0..2 seconds",
+        "allowed_beacon_sha256": "5ef06a05ece583123cfed632f1c0a2cfec9290db980de71cce5880000211ff03",
+        "normalization_applied": true,
+        "response_date": "Mon, 12 Oct 2026 14:44:08 GMT",
+        "insertion_unix_timestamp": 1791816248,
+        "response_date_lag_seconds": 0,
+        "normalized_sha256": "ab060c1ce0906a88783060d6d4973e9fe266c5da7eb0b765085930e2a6bb6ee3",
+        "insertion_bytes": 1305,
+        "insertion_sha256": "f5b40d845182e5ada3120e0b1a53db3b4566ad65d7fb66ea17a8b88128561951",
+        "insertion_count": 2,
+        "insertion_order": [
+          "jsd",
+          "beacon"
+        ],
+        "jsd_present": true,
+        "beacon_present": true,
+        "jsd_sha256": "56a06c0af2504ecdfc57fa06fd30d99ae098510baff76d8d5a733e3b371ce46b",
+        "beacon_sha256": "5ef06a05ece583123cfed632f1c0a2cfec9290db980de71cce5880000211ff03",
+        "response_cf_ray": "a496e17e88d7e97e-MCI",
+        "transformation": "complete exact observed Cloudflare insertion(s): jsd,beacon"
+      }
+    },
+    {
+      "route": "/glossary-tooltips.js",
+      "status": 200,
+      "sha256": "5889c6572838af995ac18ab55a1b92ae540da0b2d778c45f163ebc5d3a33561d",
+      "actual_browser_http": true
+    },
+    {
+      "route": "/glossary",
+      "status": 200,
+      "sha256": "ab657076f4de73c2ee744eebdb5c4251ecc48e36567d1141914a3f53ebf7dd45",
+      "actual_browser_http": true,
+      "comparison": {
+        "raw_equal": false,
+        "underlying_worker_body_equal": true,
+        "expected_sha256": "ab060c1ce0906a88783060d6d4973e9fe266c5da7eb0b765085930e2a6bb6ee3",
+        "public_sha256": "ab657076f4de73c2ee744eebdb5c4251ecc48e36567d1141914a3f53ebf7dd45",
+        "expected_bytes": 1896011,
+        "public_bytes": 1897316,
+        "policy": "exact bytes or exact observed JSD and/or literal beacon, each at most once in either order; JSD Date lag0..2 seconds",
+        "allowed_beacon_sha256": "5ef06a05ece583123cfed632f1c0a2cfec9290db980de71cce5880000211ff03",
+        "normalization_applied": true,
+        "response_date": "Mon, 12 Oct 2026 14:44:16 GMT",
+        "insertion_unix_timestamp": 1791816256,
+        "response_date_lag_seconds": 0,
+        "normalized_sha256": "ab060c1ce0906a88783060d6d4973e9fe266c5da7eb0b765085930e2a6bb6ee3",
+        "insertion_bytes": 1305,
+        "insertion_sha256": "16445026a2d3696c92d7842ae17c38d5ca267fa6bc22ed2c3b50f33686f169a9",
+        "insertion_count": 2,
+        "insertion_order": [
+          "beacon",
+          "jsd"
+        ],
+        "jsd_present": true,
+        "beacon_present": true,
+        "jsd_sha256": "a426bc7ff5248b21549ce662e09a742e279d13abe8f9a781d0066ed1e064f1ca",
+        "beacon_sha256": "5ef06a05ece583123cfed632f1c0a2cfec9290db980de71cce5880000211ff03",
+        "response_cf_ray": "a496e1b25dffd19e-MCI",
+        "transformation": "complete exact observed Cloudflare insertion(s): beacon,jsd"
+      }
+    },
+    {
+      "route": "/glossary-tooltips.js",
+      "status": 200,
+      "sha256": "5889c6572838af995ac18ab55a1b92ae540da0b2d778c45f163ebc5d3a33561d",
+      "actual_browser_http": true
+    },
+    {
+      "route": "/glossary-tooltips.js",
+      "status": 200,
+      "sha256": "5889c6572838af995ac18ab55a1b92ae540da0b2d778c45f163ebc5d3a33561d",
+      "actual_node_http": true
+    }
+  ],
+  "interactions": [
+    {
+      "id": "conditional-expectation",
+      "mode": "desktop",
+      "hover": true,
+      "focus": true,
+      "escape": true,
+      "keyboard_full_entry": true,
+      "bounded_scope_text": true
+    },
+    {
+      "id": "heat-bath",
+      "mode": "desktop",
+      "hover": true,
+      "focus": true,
+      "escape": true,
+      "keyboard_full_entry": true,
+      "bounded_scope_text": true
+    },
+    {
+      "id": "correlation",
+      "mode": "desktop",
+      "hover": true,
+      "focus": true,
+      "escape": true,
+      "keyboard_full_entry": true,
+      "bounded_scope_text": true
+    },
+    {
+      "id": "conditional-expectation",
+      "mode": "390px-touch",
+      "tap": true,
+      "popup_within_viewport": true,
+      "touch_full_entry": true,
+      "bounded_scope_text": true
+    },
+    {
+      "id": "heat-bath",
+      "mode": "390px-touch",
+      "tap": true,
+      "popup_within_viewport": true,
+      "touch_full_entry": true,
+      "bounded_scope_text": true
+    },
+    {
+      "id": "correlation",
+      "mode": "390px-touch",
+      "tap": true,
+      "popup_within_viewport": true,
+      "touch_full_entry": true,
+      "bounded_scope_text": true
+    }
+  ],
+  "screenshots": {
+    "conditional-expectation-desktop-popup.png": "e47e37106f957a5ae8e5ebd94ac04c25dbddde90e29c45dca4e653d21a754c7f",
+    "conditional-expectation-mobile-popup.png": "48b90a5a08c0f764f0a19b748985cffabd22b8f46bdc9447a94fb7a9901dfe92",
+    "correlation-desktop-popup.png": "73426b08201ee8a4d56103d0e5d0925f8d56a29761b5e30a3ad7b8df0e1be6df",
+    "correlation-mobile-popup.png": "6f8870fd13ad01c69a48d4f8f3bb094c78af9e3a16dce34f4016f57f641eeac0",
+    "heat-bath-desktop-popup.png": "6f73ad413eb24ce8576158a4284eb8a2f9ed6e34fa8882dc2215da5ea0bfa560",
+    "heat-bath-mobile-popup.png": "f6727fbd034cf7b41749c2f7a917d7e39f45870a47a92f1d5b5aeb98e1e25030"
+  },
+  "page_errors": [],
+  "blocked_requests": [
+    {
+      "kind": "external-asset",
+      "type": "stylesheet",
+      "origin": "https://cdn.jsdelivr.net"
+    },
+    {
+      "kind": "external-asset",
+      "type": "script",
+      "origin": "https://cdn.jsdelivr.net"
+    },
+    {
+      "kind": "external-asset",
+      "type": "script",
+      "origin": "https://cdn.jsdelivr.net"
+    },
+    {
+      "kind": "external-asset",
+      "type": "script",
+      "origin": "https://static.cloudflareinsights.com"
+    },
+    {
+      "kind": "non-read-method",
+      "method": "POST",
+      "origin": "https://physproof.thisness.us",
+      "path": "/cdn-cgi/challenge-platform/h/g/jsd/oneshot/4df4a60fa397/0.7750864116661879:1791813930:NDf8iN8i6Rkjz7N5QVYsY5fdGechOfkvuODFcywyPMI/a496e17e88d7e97e",
+      "resourceType": "xhr",
+      "initiator_urls": [
+        "https://physproof.thisness.us/cdn-cgi/challenge-platform/scripts/jsd/main.js"
+      ],
+      "known_cloudflare_jsd": true,
+      "aborted": true
+    },
+    {
+      "kind": "external-asset",
+      "type": "stylesheet",
+      "origin": "https://cdn.jsdelivr.net"
+    },
+    {
+      "kind": "external-asset",
+      "type": "script",
+      "origin": "https://cdn.jsdelivr.net"
+    },
+    {
+      "kind": "external-asset",
+      "type": "script",
+      "origin": "https://cdn.jsdelivr.net"
+    },
+    {
+      "kind": "external-asset",
+      "type": "script",
+      "origin": "https://static.cloudflareinsights.com"
+    },
+    {
+      "kind": "non-read-method",
+      "method": "POST",
+      "origin": "https://physproof.thisness.us",
+      "path": "/cdn-cgi/challenge-platform/h/g/jsd/oneshot/4df4a60fa397/0.7750864116661879:1791813930:NDf8iN8i6Rkjz7N5QVYsY5fdGechOfkvuODFcywyPMI/a496e1aebd49d19e",
+      "resourceType": "xhr",
+      "initiator_urls": [
+        "https://physproof.thisness.us/cdn-cgi/challenge-platform/scripts/jsd/main.js"
+      ],
+      "known_cloudflare_jsd": true,
+      "aborted": true
+    },
+    {
+      "kind": "external-asset",
+      "type": "stylesheet",
+      "origin": "https://cdn.jsdelivr.net"
+    },
+    {
+      "kind": "external-asset",
+      "type": "script",
+      "origin": "https://cdn.jsdelivr.net"
+    },
+    {
+      "kind": "external-asset",
+      "type": "script",
+      "origin": "https://cdn.jsdelivr.net"
+    },
+    {
+      "kind": "external-asset",
+      "type": "script",
+      "origin": "https://static.cloudflareinsights.com"
+    },
+    {
+      "kind": "non-read-method",
+      "method": "POST",
+      "origin": "https://physproof.thisness.us",
+      "path": "/cdn-cgi/challenge-platform/h/g/jsd/oneshot/4df4a60fa397/0.7750864116661879:1791813930:NDf8iN8i6Rkjz7N5QVYsY5fdGechOfkvuODFcywyPMI/a496e1b25dffd19e",
+      "resourceType": "xhr",
+      "initiator_urls": [
+        "https://physproof.thisness.us/cdn-cgi/challenge-platform/scripts/jsd/main.js"
+      ],
+      "known_cloudflare_jsd": true,
+      "aborted": true
+    }
+  ],
+  "interception_errors": [],
+  "non_read_diagnostic_sha256": "da92a2314150b0afcafe3d4451b239bf388d5982e83b586d347854144dde2c20",
+  "non_read_diagnostic_script_sha256": "dd746aa9c4057e47436542d809ae4a86c847d3ea266c8bb197266d6a35d8e9bc",
+  "non_read_policy": "Every non-GET/HEAD request aborted. Only a same-origin xhr POST to the exact JSD oneshot prefix with a nonempty safe suffix and exactly the known JSD-script initiator is classified as expected provider traffic; any unknown non-read request fails.",
+  "scope": "Actual public glossary HTML and runtime; browser-only trigger sentence with plural covariances. No product response fixtures or KV substitutions. HTML raw mismatch is permitted only for the complete pinned Cloudflare JSD and/or exact observed beacon, each at most once in either order, with JSD request-ray binding and0..2-second Date lag; all underlying Worker bytes must match. Its external challenge script is not audited. Every non-read request remains aborted; only the diagnostic-confirmed JSD request class is allowed in the blocked-request report, not sent. External assets blocked; no external CDN availability claim. Public files/server state unmodified."
+}
