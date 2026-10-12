@@ -1,0 +1,42 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+7:22AM INF 0 commits scanned.
+7:22AM INF scanned ~15420 bytes (15.42 KB) in 29.7ms
+7:22AM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+🔍 Dashboard source staged — validating + building the bundle...
+  Source checks (shell.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  Source checks (client-app.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  esbuild config: minify is true
+  Build output: V8 syntax OK (2,646,649 chars of client JS)
+  Build output: no known bad patterns
+  ✅ All pre-deploy validation checks passed
+  ✅ dashboard bundle builds clean
+  ✅ dashboard prose carries no stale project statistic
+✅ Pre-commit checks passed - proceeding with commit
+[codex/wilson-glossary-maintenance 11b96a159] Renew Living Proof source review against actual session 951
+ 15 files changed, 331 insertions(+), 8 deletions(-)
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/actual951-source-renewal/before-proof-kind-summary.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/actual951-source-renewal/before-session-number
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/actual951-source-renewal/generate.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/actual951-source-renewal/generate.log
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/actual951-source-renewal/incoming-proof-kind-summary.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/actual951-source-renewal/incoming-session-number
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/actual951-source-renewal/input-handoff.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/actual951-source-renewal/living-proof.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/actual951-source-renewal/renewal.json
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/actual951-source-renewal/strategy-current.md.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/actual951-source-renewal/strategy-old.md.gz
+ create mode 100644 META/wilson-glossary-maintenance-2026-10-12/actual951-source-renewal/strategy-source.diff.gz

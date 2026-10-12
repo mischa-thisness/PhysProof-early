@@ -1,0 +1,25 @@
+{
+  "assigned_session": 951,
+  "source_commit": "11b96a159546e557715fb0b5d09d0d2cab9ab9cc",
+  "source_input_tip": "78278af5f0ee7c7dd0cc8bc69dcad459387c6674",
+  "readiness": {
+    "path": "META/wilson-glossary-maintenance-2026-10-12/actual951-validation-01/readiness.json",
+    "sha256": "6f9e65ceaa2f9775f35b48ce495a5b4ec9962e64dbac2119f0a282410581216a"
+  },
+  "prior_fixed_worker": "5c9cbf964ca6e54cf2b2a03b5152edf4b3a46be0",
+  "preserved_prior_metadata_files": 171,
+  "prior_registry_attribution": 948,
+  "new_action_attribution": 951,
+  "source_changes": "Only living-proof review metadata and corresponding generated provenance/version output; reader-facing concept wording, matching, module matrix and hand artwork unchanged.",
+  "scope": "Actual951 local glossary renewal and validation; no Lean build, new mathematical theorem, experimental count or deployment.",
+  "validation": "Six direct checks passed: strict coverage631 entries/717 library modules/631 current reviews/0 hard/0 advisory; generation; semantics; full standard dashboard build; direct dashboard smoke; glossary browser40 routes/8 stories including390px touch.",
+  "warnings": [
+    "Dashboard smoke retains1 soft D3 fallback warning with external scripts blocked.",
+    "Node reports existing MODULE_TYPELESS_PACKAGE_JSON warning; no test failure.",
+    "Browser fixture checks do not verify external CDN availability.",
+    "Original948 broad diff-check raw-evidence whitespace disclosure remains preserved; it is not reclassified as a blanket pass."
+  ],
+  "source_hook": "Normal signed source commit hooks passed; complete raw/gzip logs and11 output snapshots retained. One earlier helper preflight failed on a tracked directory symlink before any hook/commit ran; separately preserved.",
+  "generated_output_restoration": "Source hook and final standard build each changed only unified-validation.json; bytes/diffs were preserved and only exact run-produced bytes restored after comparison. Actual canonical generator inputs remain unstaged/uncommitted and are explicitly documented.",
+  "publication_boundary": "Independent exact evidence review, normal signed evidence commit/push/resubmission, integration, final post-hook/closeout STRATEGY hash gate and public readback are separate stages."
+}
