@@ -1,0 +1,5 @@
+# Spatial symmetry integration
+
+Root Codex is the active-loop named integrator. Preparation is assigned actual session 952; no later journal or session is reserved. This task starts from reviewed signed sign integration 4e10e46cd4e08ddd6f721cee46455f886e5d0123, rather than the not-yet-published origin/main, because the submitted spatial proof depends on the exact compiled aggregate-sign source and root import. Sign canonical full build has passed; its deployment remains separate. The fixed worker submission is 997868a7149db5d2948b24b28bc746f99528ee79.
+
+The task owns this META directory. The root import is applied under the named integrator's reserved root-module authority, never delegated worker authority. No inherited Lean statement or toolchain/input is changed. All target evidence, failed attempts and source reviews are preserved. The planned private full build uses independent copied cache files with source/input provenance; no private artifact is copied back to canonical. Compilation, canonical validation, fresh environment replay and publication remain separate stages.
