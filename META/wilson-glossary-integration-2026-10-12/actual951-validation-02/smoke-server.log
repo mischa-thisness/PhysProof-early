@@ -1,0 +1,18 @@
+
+ ⛅️ wrangler 4.94.0 (update available 4.149.0)
+──────────────────────────────────────────────
+Cloudflare agent skills are available for: Claude Code, Codex. Run wrangler in an interactive terminal to install them, or use `--install-skills` to install without prompting.
+
+Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
+Your Worker has access to the following bindings:
+Binding                                               Resource          Mode
+env.PHYSPROOF (3997ceb3dec04d4b87bfbaaa20262a23)      KV Namespace      local
+
+⎔ Starting local server...
+[wrangler:info] Ready on http://localhost:19552
+[wrangler:info] GET /live 200 OK (178ms)
+[wrangler:info] GET / 200 OK (7ms)
+[wrangler:info] GET /glossary-tooltips.js 200 OK (6ms)
+[wrangler:info] GET /atlas 200 OK (5ms)
+[wrangler:info] GET /atlas/atlas.a4c9bb1ee3fc.js 200 OK (3ms)
+[wrangler:info] GET /glossary-tooltips.js 304 Not Modified (8ms)
