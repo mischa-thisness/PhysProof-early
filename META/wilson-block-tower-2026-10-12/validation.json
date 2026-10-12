@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-12T11:06:54.291052+00:00",
+  "task": "wilson-block-tower-2026-10-12",
+  "owner": "Codex block-tower proof worker",
+  "branch": "codex/wilson-block-tower",
+  "source_base": "8ce6eb6462b66543fe14f3b815257672a3f7c9c8",
+  "base_reason": "Explicitly approved reviewed fixed kernel submission supplies actual block resampling, outside conditional expectation, L2 variance and genuine full-action controls.",
+  "dependency": "wilson-block-kernel-2026-10-12",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean",
+  "source_sha256": "81d4095929f70bce4de404b7205d14761c8edc6d46a332c575fe765d5571a633",
+  "source_commit": "9659f93fd775c495d2aec55549064735253a40e0",
+  "claim_session": 947,
+  "build_session": 947,
+  "chronology": "All claim, source, reviews, private cache copy, both target attempts and source commit explicitly assigned 947. SESSION_ID unset and LAKE_NO_EMIT=1 throughout both build receipts. Root permitted cache copy first while holding compiler, then released bounded target slot after canonical replay CLEAN713 and canonical block full build9031. Worker returned slot immediately after build02 pass.",
+  "build_inputs": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+  },
+  "cache_provenance": "cache-provenance.json",
+  "builds": [
+    {
+      "attempt": 1,
+      "command_record": "build-01.command.json",
+      "command_sha256": "68d377c6aff87b1cf34620a06facf0c62ffaefc441666628f2c86ecaa53ad7e1",
+      "session_id": 947,
+      "canonical_session_observed_before_start": "947",
+      "source_snapshot": "build-01.source.lean.txt",
+      "source_sha256": "51bbcc255f7dbb609bbfb12e373a164448eacad176936fd827efbad0395d0f29",
+      "exit_code": 1,
+      "exit_record": "build-01.log.exit",
+      "target_record": "build-01.log.target",
+      "full_log": "build-01.log.gz",
+      "raw_log_sha256": "5ea8ed39f0efc5cb6c2257c5586f6f32086118e5c1efc4264211b9380927219b",
+      "compressed_log_sha256": "d9833b98d8371185af81eaf3358025682e8df730c45bb0faa35490cc8728b6ad",
+      "full_console": "build-01.console.log.gz",
+      "raw_console_sha256": "5ea8ed39f0efc5cb6c2257c5586f6f32086118e5c1efc4264211b9380927219b",
+      "compressed_console_sha256": "d9833b98d8371185af81eaf3358025682e8df730c45bb0faa35490cc8728b6ad"
+    },
+    {
+      "attempt": 2,
+      "command_record": "build-02.command.json",
+      "command_sha256": "296c8be3c9ef5aade5df697e058d683ef491b2769f7a759b7c3706b3f0219092",
+      "session_id": 947,
+      "canonical_session_observed_before_start": "947",
+      "source_snapshot": "build-02.source.lean.txt",
+      "source_sha256": "81d4095929f70bce4de404b7205d14761c8edc6d46a332c575fe765d5571a633",
+      "exit_code": 0,
+      "exit_record": "build-02.log.exit",
+      "target_record": "build-02.log.target",
+      "full_log": "build-02.log.gz",
+      "raw_log_sha256": "587aba773e43d4a28a5e03d9e528a6e1516a5adc21b989a29c5ef3edea6699c0",
+      "compressed_log_sha256": "9fac1a20fcb3c162c4afaf9147fb9d0fc2ab93e6738ec3982ccd4e37c7077dd2",
+      "full_console": "build-02.console.log.gz",
+      "raw_console_sha256": "587aba773e43d4a28a5e03d9e528a6e1516a5adc21b989a29c5ef3edea6699c0",
+      "compressed_console_sha256": "9fac1a20fcb3c162c4afaf9147fb9d0fc2ab93e6738ec3982ccd4e37c7077dd2"
+    }
+  ],
+  "final_build": {
+    "exit": 0,
+    "jobs": 3387,
+    "actual_module_seconds": 1.6,
+    "no_sorry_guards": 6,
+    "pure_kernel_guards": 14,
+    "printed_standard_axiom_closures": 3,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "own_warnings": 0,
+    "own_errors": 0
+  },
+  "repairs": [
+    "Only two endpoint proof bodies changed after attempt01: whole-block functional simplification was replaced by explicit a.e. transitivity; empty-block rewriting under a.e. equality was made pointwise before the variance contradiction.",
+    "No statement assumptions/conclusions, core proofs, limits or declarations were weakened; no raised recursion/heartbeat setting."
+  ],
+  "scope": [
+    "Actual retained projection proves outsideSigma C <= outsideSigma B when B subset C.",
+    "Pointwise smaller-after-larger averaging tower for any real function; opposite tower a.e. for bounded measurable real observables under actual Wilson law, every real beta.",
+    "Exact between-scale variance decomposition with genuinely integrable squared residual; variance order and equality iff averages agree a.e.",
+    "Equal/empty/full controls; strict-inclusion saturation at positive variance and proper-to-full strict loss for the full d4 L4 origin observable, all real beta.",
+    "Reversed univ-to-empty tower fails for an actual positive-variance open-path observable at beta1/320.",
+    "No arbitrary-block commutation, kernel-valued a.e. equality, mixing, spectral gap, continuum or sample-variance reduction claim."
+  ],
+  "existing_statements_modified": false,
+  "root_import_modified": false,
+  "compiler_slot_released": true,
+  "independent_review": {
+    "reviewer": "Codex /root/startup_review",
+    "draft_status": "PASS",
+    "second_draft_reviewer": "Codex /root/next_unit_scout",
+    "second_draft_status": "PASS",
+    "final_source_raw_attempt_status": "PASS",
+    "metadata_status": "PASS",
+    "source_sha256": "81d4095929f70bce4de404b7205d14761c8edc6d46a332c575fe765d5571a633",
+    "final_status": "PASS",
+    "received_at": "2026-10-12T11:08:32.045313+00:00",
+    "final_scope": "All 40 source/blob/base/build-input/command/env/session/exit/snapshot/target/full-log/gzip/console/guard checks pass. Final submission prose matches mathematics, pointwise versus a.e. directions, proper full-action controls and scope. No reviewer edits/compiler/cache."
+  },
+  "git_identity": "mischa <github+mischa@thisness.us>",
+  "public_signing_fingerprint": "BF1D15B97643FB92777EABF40603BC876BB7E4B0",
+  "hooks": "Normal hooks and signing passed; catalogue freshness warning did not change .sorry-db. Canonical report regeneration stays with integrator.",
+  "full_build": "Integrator owns combined full validation and publication."
+}
