@@ -1,0 +1,59 @@
+{
+  "id": "unitary-operator",
+  "entry": {
+    "id": "unitary-operator",
+    "title": "unitary operator",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A <strong>unitary operator</strong> on a complex Hilbert space is a surjective complex-linear map preserving inner products. Equivalently, its adjoint is its inverse: $U^*U=UU^*=I$. It preserves norms and inner-product transition amplitudes.</p>\n<p class=\"entry-scope\">Complex linearity is essential: a surjective conjugate-linear norm-preserving map is called antiunitary. Stone’s theorem concerns strongly continuous one-parameter groups, including their composition law; it does not apply to an arbitrary time-indexed family or assert differentiability on every vector.</p>\n<!--P:unitary-operator--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A unitary transformation preserves Hilbert-space geometry and has a unitary reverse. The rotation analogy describes preservation of geometry, not a requirement that every unitary transformation be an ordinary spatial rotation.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code>.</p>\n",
+    "review": {
+      "source": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "sources": [],
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "scope": "Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed."
+    },
+    "match_terms": [
+      "unitary operator",
+      "unitary operators",
+      "unitarity"
+    ],
+    "editorial_review": {
+      "date": "2026-10-12",
+      "scope": "Corrected antiunitary surjectivity prerequisite and checked the unilateral-shift counterexample; remaining definition, scope and analogy retained."
+    },
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean"
+    ]
+  },
+  "prior_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/unitary-operator.json",
+    "sha256": "310dc10b0ff287968f8746195970be3b9d7a6482f75bae72b063544501674680"
+  },
+  "source_differences": [
+    {
+      "path": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "old_sha256": "68298fff5d6ebf20db04bee008fe75fc447b6705919971b8bc1ead0ba15bcbf6",
+      "current_sha256": "7bd905c92b34ffae633aaa9776a12fc4e9a0acf32e5f6c814cd12db1121fcdb2",
+      "changed": true,
+      "diff": "META/wilson-glossary-maintenance-2026-10-12/source-diffs/StonesTheorem.lean.diff"
+    }
+  ],
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "revision_or_access_date": "Local source reviewed at Git revision 78bee2df6ca54f629b527875bab91db348977615",
+        "sha256_if_local": "7bd905c92b34ffae633aaa9776a12fc4e9a0acf32e5f6c814cd12db1121fcdb2",
+        "lines_or_sections": "211–291",
+        "supports": "UnitaryOp stores a continuous complex-linear map, inner-product preservation, and surjectivity; StronglyContUnitaryGroup adds identity, group law and strong continuity."
+      }
+    ],
+    "findings": "Inner-product preservation, complex linearity and surjectivity remain essential. Corrected the antiunitary sentence to require surjectivity: coordinate conjugation followed by a unilateral shift on a sequence Hilbert space is conjugate-linear and norm-preserving but not onto. The source drift itself only restores guards. The new wording also avoids excluding the zero-dimensional overlap of linear and conjugate-linear maps.",
+    "disposition": "corrected-and-source-reviewed",
+    "external_provenance": "Unchanged primary-source citations retain their original review dates and revisions; not newly accessed."
+  }
+}

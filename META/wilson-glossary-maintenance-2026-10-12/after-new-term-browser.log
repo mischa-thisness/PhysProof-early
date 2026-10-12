@@ -1,0 +1,11 @@
+file:///home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof/META/wilson-glossary-maintenance-2026-10-12/browser-new-terms.mjs:12
+if(!puppeteer.configuration.executablePath&&!fs.existsSync(puppeteer.executablePath()))launch.executablePath=puppeteer.executablePath('chrome');
+                            ^
+
+TypeError: Cannot read properties of undefined (reading 'executablePath')
+    at file:///home/mischa/.codex/worktrees/wilson-glossary-maintenance/PhysProof/META/wilson-glossary-maintenance-2026-10-12/browser-new-terms.mjs:12:29
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+    at async node:internal/modules/esm/loader:650:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)
+
+Node.js v26.11.1

@@ -1,0 +1,91 @@
+{
+  "id": "hamiltonian",
+  "entry": {
+    "id": "hamiltonian",
+    "title": "Hamiltonian",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A quantum <strong>Hamiltonian</strong> represents energy and generates time evolution. A self-adjoint Hamiltonian $H$ defines the unitary group $U(t)=e^{-itH/\\hbar}$ by spectral calculus, with the sign fixed by the Schrödinger convention.</p>\n<p class=\"entry-scope\">The spectrum may contain discrete and continuous parts. For an unbounded H, differentiating the evolution requires a state in its generator domain. Essential self-adjointness concerns uniqueness of a self-adjoint closure of an initial symmetric restriction; it is not an extra condition on an operator already self-adjoint.</p>\n<!--P:hamiltonian--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The Hamiltonian determines how each spectral energy component accumulates phase over time. It need not admit a basis of ordinary energy eigenvectors.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/Quantum/HilbertSpaceQM.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/Adjoint.lean</code>.</p>\n",
+    "review": {
+      "source": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "sources": [
+        "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "PhysProof/Analysis/UnboundedOperator/Adjoint.lean"
+      ],
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "scope": "Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed."
+    },
+    "match_terms": [
+      "quantum Hamiltonian",
+      "Hamiltonian"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "PhysProof/Analysis/UnboundedOperator/Adjoint.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "prior_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/hamiltonian.json",
+    "sha256": "e136a9bd3c2e5fa2f49292cf69a3b997c555dc0c837589e13b851764c7f0ad81"
+  },
+  "source_differences": [
+    {
+      "path": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "old_sha256": "d2dee72c735f28fa250188d7cafc27cad120c6d34c4451d5338afd55a40b2822",
+      "current_sha256": "d2dee72c735f28fa250188d7cafc27cad120c6d34c4451d5338afd55a40b2822",
+      "changed": false,
+      "diff": null
+    },
+    {
+      "path": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "old_sha256": "68298fff5d6ebf20db04bee008fe75fc447b6705919971b8bc1ead0ba15bcbf6",
+      "current_sha256": "7bd905c92b34ffae633aaa9776a12fc4e9a0acf32e5f6c814cd12db1121fcdb2",
+      "changed": true,
+      "diff": "META/wilson-glossary-maintenance-2026-10-12/source-diffs/StonesTheorem.lean.diff"
+    },
+    {
+      "path": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+      "old_sha256": "509cc1f1c42ffaa55062d87a9e4a935ba4a788e849bff30f72999647b64213db",
+      "current_sha256": "509cc1f1c42ffaa55062d87a9e4a935ba4a788e849bff30f72999647b64213db",
+      "changed": false,
+      "diff": null
+    }
+  ],
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+        "revision_or_access_date": "Local source reviewed at Git revision 78bee2df6ca54f629b527875bab91db348977615",
+        "sha256_if_local": "d2dee72c735f28fa250188d7cafc27cad120c6d34c4451d5338afd55a40b2822",
+        "lines_or_sections": "349–376",
+        "supports": "Bounded Hamiltonian time-evolution exponential and unitarity theorem."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "revision_or_access_date": "Local source reviewed at Git revision 78bee2df6ca54f629b527875bab91db348977615",
+        "sha256_if_local": "7bd905c92b34ffae633aaa9776a12fc4e9a0acf32e5f6c814cd12db1121fcdb2",
+        "lines_or_sections": "211–291",
+        "supports": "Strongly continuous unitary group and derivative-defined generator domain."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+        "revision_or_access_date": "Local source reviewed at Git revision 78bee2df6ca54f629b527875bab91db348977615",
+        "sha256_if_local": "509cc1f1c42ffaa55062d87a9e4a935ba4a788e849bff30f72999647b64213db",
+        "lines_or_sections": "304–358",
+        "supports": "Self-adjointness and essential self-adjointness of a symmetric restriction."
+      }
+    ],
+    "findings": "Retained energy interpretation, stated Schroedinger sign and hbar convention, generator-domain differentiability and continuous-spectrum possibility. Essential self-adjointness remains a property of an initial symmetric restriction, not an extra condition on an already self-adjoint operator. Source drift is guard-only.",
+    "disposition": "source-reviewed-retained",
+    "external_provenance": "Unchanged primary-source citations retain their original review dates and revisions; not newly accessed."
+  }
+}

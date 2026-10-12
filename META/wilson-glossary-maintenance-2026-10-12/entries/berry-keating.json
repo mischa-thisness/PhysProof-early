@@ -1,0 +1,56 @@
+{
+  "id": "berry-keating",
+  "entry": {
+    "id": "berry-keating",
+    "title": "Berry-Keating / Riemann spectral bridge",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Berry–Keating is a proposed spectral approach to the Riemann zeros, motivated by quantizing a classical xp Hamiltonian. A successful spectral identification must imply the full zero location on the critical line.</p>\n<p class=\"entry-scope\">Merely putting the already-real imaginary parts of zeros on a diagonal operator proves no Riemann hypothesis. PhysProof’s weak operator witness, conditional packaging and explicit Riemann-hypothesis assumption must be distinguished from the intended construction.</p>\n\n<p>Source: <code>PhysProof/Targets/RiemannHypothesis.lean</code></p>\n",
+    "review": {
+      "source": "PhysProof/Targets/RiemannHypothesis.lean",
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "scope": "Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed."
+    },
+    "match_terms": [
+      "Berry–Keating"
+    ],
+    "source_references": [
+      "PhysProof/Targets/RiemannHypothesis.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "prior_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/physics/entries/berry-keating.json",
+    "sha256": "fcd1d687411b57fb15d338f65c1c702b301d9508ec062f4113609e56ccb8ee40"
+  },
+  "source_differences": [
+    {
+      "path": "PhysProof/Targets/RiemannHypothesis.lean",
+      "old_sha256": "70b8004d512041e2aae61b7bd2fa352cd26bf078206dcd89afcee0e6a5be9a27",
+      "current_sha256": "cf94699a6fb5cefa6e67e31a2a6c6ab96498627c2f95ca8c91c8380b0c134b55",
+      "changed": true,
+      "diff": "META/wilson-glossary-maintenance-2026-10-12/source-diffs/RiemannHypothesis.lean.diff"
+    }
+  ],
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Targets/RiemannHypothesis.lean",
+        "revision_or_access_date": "Local source reviewed at Git revision 78bee2df6ca54f629b527875bab91db348977615",
+        "sha256_if_local": "cf94699a6fb5cefa6e67e31a2a6c6ab96498627c2f95ca8c91c8380b0c134b55",
+        "lines_or_sections": "268–295; 736; 888–947",
+        "supports": "Weak spectral witness, stronger critical-line condition and explicit RH axiom."
+      }
+    ],
+    "findings": "Retained the xp motivation, weak imaginary-part diagonal witness, conditional packaging and named RH assumption. The two restored Riemann guards establish no new critical-line construction or retirement of that axiom.",
+    "disposition": "source-reviewed-retained",
+    "external_provenance": "Unchanged primary-source citations retain their original review dates and revisions; not newly accessed."
+  }
+}

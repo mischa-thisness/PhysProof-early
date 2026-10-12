@@ -1,0 +1,57 @@
+{
+  "id": "living-proof",
+  "entry": {
+    "id": "living-proof",
+    "title": "the Living Proof",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Living Proof is PhysProof’s strategic framing for developing Yang–Mills, Grand Unified Proof, the computation bootstrap, Riemann and AWARENESS together.</p>\n<p class=\"entry-scope\">It names a research strategy and a practice of inspecting the project’s own evidence. It is not a theorem that physical reality is computation or that every strategic pillar is proved.</p>\n\n<p>Source: <code>docs/STRATEGY.md</code></p>\n",
+    "review": {
+      "source": "docs/STRATEGY.md",
+      "sources": [],
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "scope": "Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed."
+    },
+    "match_terms": [
+      "Living Proof"
+    ],
+    "source_references": [
+      "docs/STRATEGY.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "prior_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/coordinator/entries/living-proof.json",
+    "sha256": "01eebad5cfbaee7d4362333795ed706fe580603abf6db9266a23d78392c70c3f"
+  },
+  "source_differences": [
+    {
+      "path": "docs/STRATEGY.md",
+      "old_sha256": "4d0b9fb698bcb3775022eaa0ea53404ed874acafe7f347256eeb5419411dcca2",
+      "current_sha256": "32fe7cb31289f6e9bf91e9562bbbbc7d9f51690e75809d051138973f166dd620",
+      "changed": true,
+      "diff": "META/wilson-glossary-maintenance-2026-10-12/source-diffs/STRATEGY.md.diff"
+    }
+  ],
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/STRATEGY.md",
+        "revision_or_access_date": "Local source reviewed at Git revision 78bee2df6ca54f629b527875bab91db348977615",
+        "lines_or_sections": "Opening and five pillar headings",
+        "supports": "The named pillars support a strategic framing, not a theorem identifying computation with physical reality.",
+        "sha256_if_local": "32fe7cb31289f6e9bf91e9562bbbbc7d9f51690e75809d051138973f166dd620"
+      }
+    ],
+    "findings": "The five pillars still name a strategy, not a theorem equating computation with physical reality. The only source change is the AUTO-STATE session marker, 938 to 945. Whole-file binding will legitimately become stale again if that marker changes; no fingerprint exception is introduced.",
+    "disposition": "source-reviewed-retained",
+    "external_provenance": "Unchanged primary-source citations retain their original review dates and revisions; not newly accessed."
+  }
+}

@@ -1,0 +1,16 @@
+diff --git a/PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean b/PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean
+index f3e9bccc1..3f8fa2f54 100644
+--- a/PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean
++++ b/PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean
+@@ -1966,7 +1966,11 @@ namespace PhysProof
+ -- (wrapper and axiom both DELETED s905, road-001 step D).
+ -- So the guard passes and the honest label is not "unproved" but
+ -- "warrant-empty": this theorem rests on a premise from which False follows.
++-- s940 (2026-10-12): the historical skip reasons below are superseded by
++-- current dependency analysis. Restore only the no-sorry regression checks;
++-- axioms and conditional hypotheses in these declarations remain unchanged.
+ -- assert_no_sorry stepApprox_product_eq_h  -- skip: transitive sorry (pvmIntegralMap)
++assert_no_sorry stepApprox_product_eq_h
+ assert_no_sorry stepApprox_prodInd_eventually_eq
+ assert_no_sorry stepApprox_eq_of_proj_Ico_eq
+ -- assert_no_sorry scalarMeasure_eq_of_bounded_integrals_agree -- skip: 2 isolated helper sorrys remain

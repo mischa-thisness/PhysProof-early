@@ -1,0 +1,72 @@
+{
+  "id": "schrodinger-equation",
+  "entry": {
+    "id": "schrodinger-equation",
+    "title": "Schrodinger equation",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The time-dependent Schrödinger equation is iℏ∂tψ=Hψ. For a time-independent self-adjoint Hamiltonian, spectral calculus gives the unitary evolution e^(−itH/ℏ).</p>\n<p class=\"entry-scope\">Strong continuity holds on the Hilbert space; differentiability in the displayed equation requires the generator domain. A module’s conditional hydrogen or norm-preservation lemma must be read with its actual premises.</p>\n\n<p>Source: <code>PhysProof/Physics/Quantum/SchrodingerEquation.lean</code></p>\n",
+    "review": {
+      "source": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "scope": "Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed."
+    },
+    "match_terms": [
+      "Schrödinger equation",
+      "Schrodinger equation"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+      "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "prior_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/physics/entries/schrodinger-equation.json",
+    "sha256": "45ed61913b277d4ab42c91a3fbdf4caafc8f1bb90593d0a93253a525b7463bd2"
+  },
+  "source_differences": [
+    {
+      "path": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+      "old_sha256": "9ecb30f16567e72cead0a063e788da5e78c4033481cdc5aaf44b27d79b3a77bf",
+      "current_sha256": "9ecb30f16567e72cead0a063e788da5e78c4033481cdc5aaf44b27d79b3a77bf",
+      "changed": false,
+      "diff": null
+    },
+    {
+      "path": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "old_sha256": "68298fff5d6ebf20db04bee008fe75fc447b6705919971b8bc1ead0ba15bcbf6",
+      "current_sha256": "7bd905c92b34ffae633aaa9776a12fc4e9a0acf32e5f6c814cd12db1121fcdb2",
+      "changed": true,
+      "diff": "META/wilson-glossary-maintenance-2026-10-12/source-diffs/StonesTheorem.lean.diff"
+    }
+  ],
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+        "revision_or_access_date": "Local source reviewed at Git revision 78bee2df6ca54f629b527875bab91db348977615",
+        "sha256_if_local": "9ecb30f16567e72cead0a063e788da5e78c4033481cdc5aaf44b27d79b3a77bf",
+        "lines_or_sections": "208–235",
+        "supports": "Bounded-observable evolution in ℏ=1 units."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "revision_or_access_date": "Local source reviewed at Git revision 78bee2df6ca54f629b527875bab91db348977615",
+        "sha256_if_local": "7bd905c92b34ffae633aaa9776a12fc4e9a0acf32e5f6c814cd12db1121fcdb2",
+        "lines_or_sections": "3481–3532, 3678–3697",
+        "supports": "Strong continuity and generator-domain differentiability."
+      }
+    ],
+    "findings": "Retained the spectral evolution for a time-independent self-adjoint Hamiltonian and derivative only on the generator domain. The visible conditional-hydrogen warning remains. The Schrodinger source is byte-identical; only the additional Stones source guard section changed.",
+    "disposition": "source-reviewed-retained",
+    "external_provenance": "Unchanged primary-source citations retain their original review dates and revisions; not newly accessed."
+  }
+}

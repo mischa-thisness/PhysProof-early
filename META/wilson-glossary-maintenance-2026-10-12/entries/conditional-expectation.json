@@ -1,0 +1,67 @@
+{
+  "id": "conditional-expectation",
+  "entry": {
+    "id": "conditional-expectation",
+    "title": "Conditional expectation",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [
+      "conditional mean"
+    ],
+    "match_terms": [
+      "conditional expectation",
+      "conditional expectations",
+      "conditional mean",
+      "conditional means"
+    ],
+    "html": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"10\" y=\"15\" width=\"60\" height=\"50\" rx=\"5\"/><path d=\"M10 40H70M40 15V65\"/><circle cx=\"25\" cy=\"28\" r=\"4\"/><circle cx=\"55\" cy=\"53\" r=\"4\"/></svg>\n<p class=\"entry-definition\">On a probability space, the <strong>conditional expectation</strong> $\\mathbb E[F\\mid\\mathcal G]$ of an integrable real observable $F$ is an integrable, $\\mathcal G$-measurable observable with the same integral as $F$ on every event in the sub-σ-algebra $\\mathcal G$. It is unique up to equality almost everywhere, not necessarily at every input.</p>\n<p class=\"entry-scope\">For the finite-volume Wilson law and a block $B$, $\\mathcal G_B$ contains the information in the links <em>outside</em> $B$. The normalized <a href=\"#heat-bath\">heat-bath</a> average $K_BF$ is a version of this conditional expectation for bounded measurable real $F$, at every real coupling. In $L^2$ it is an <a href=\"#orthogonal-projection\">orthogonal projection</a>, with $\\operatorname{Var}(F)=\\operatorname{Var}(K_BF)+\\mathbb E[(F-K_BF)^2]$. Equality of the two variances holds exactly when $F=K_BF$ almost everywhere. A proper block can retain positive variance, so contraction need not be strict.</p>\n<p class=\"entry-scope\">If $B\\subseteq C$, then $\\mathcal G_C\\subseteq\\mathcal G_B$: averaging more links retains less outside information. The concrete averages satisfy $K_B(K_CF)=K_CF$ pointwise and $K_C(K_BF)=K_CF$ almost everywhere for bounded measurable real $F$. These nested-block identities do not assert arbitrary-block commutation, mixing or a spectral gap.</p>\n<!--P:conditional-expectation--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Keep the outside readings and average over the allowed inside readings with their conditional weights. Two versions can differ on a set of probability zero. The average is an observable; it is not a randomly drawn replacement configuration.</p></div></details><!--/P-->\n<p>Reviewed sources: <code>WilsonBlockConditionalExpectation.lean</code>, <code>WilsonBlockL2.lean</code>, <code>WilsonBlockTower.lean</code>.</p>\n",
+    "source_references": [
+      "PhysProof/Physics/QFT/Constructive/WilsonBlockConditionalExpectation.lean",
+      "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+      "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-12",
+      "scope": "Definition, mathematical prerequisites, explicit examples, original pictograph, analogy and exclusions reviewed together against the actual finite-volume source."
+    },
+    "review": {
+      "date": "2026-10-12",
+      "source_revision": "78bee2df6ca54f629b527875bab91db348977615",
+      "source": "PhysProof/Physics/QFT/Constructive/WilsonBlockConditionalExpectation.lean",
+      "sources": [
+        "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+        "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean"
+      ],
+      "scope": "Local conceptual review of exact definitions, theorem hypotheses and countercontrols. Bounded real observables, all-real coupling, outside sigma algebra and a.e. qualifications retained. No new compiler run, empirical validation or publication claim."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/WilsonBlockConditionalExpectation.lean",
+        "revision_or_access_date": "Git revision 78bee2df6ca54f629b527875bab91db348977615",
+        "lines_or_sections": "outsideProjection, outsideSigma; measurable_heatBath_outside; setIntegral_heatBath_outside; heatBath_ae_eq_condExp",
+        "supports": "Actual outside information, set-integral characterization and almost-everywhere identification for bounded measurable real observables.",
+        "sha256_if_local": "5b5fcdbdf65f9ef5ac1918ed95278ed8c3f23582d214e273d6afbae5b7b7ff6e"
+      },
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+        "revision_or_access_date": "Git revision 78bee2df6ca54f629b527875bab91db348977615",
+        "lines_or_sections": "heatBath_ae_eq_condExpL2; variance_decomposition; variance_heatBath_eq_iff; proper_block_retains_variance",
+        "supports": "L2 projection, exact residual variance and equality condition; no universal strict contraction.",
+        "sha256_if_local": "474aabcede5def2161c7eef79ab1fd2cecf160000367010ebb49956c0a031ab9"
+      },
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean",
+        "revision_or_access_date": "Git revision 78bee2df6ca54f629b527875bab91db348977615",
+        "lines_or_sections": "outsideSigma_antitone; heatBath_small_large; heatBath_large_small_ae; variance_nested_decomposition",
+        "supports": "Nested blocks reverse outside-information inclusion; pointwise and a.e. tower statements remain distinct.",
+        "sha256_if_local": "81d4095929f70bce4de404b7205d14761c8edc6d46a332c575fe765d5571a633"
+      }
+    ],
+    "findings": "Reviewed the actual normalized operator and probability law, not an assumed invariance field. The displayed projection/tower scope is exactly bounded measurable real observables under the finite Wilson probability. Finite volume does not mean finite configuration state space. Stationary random output and averaged observable are explicitly distinguished.",
+    "disposition": "new-source-reviewed-concept"
+  }
+}
