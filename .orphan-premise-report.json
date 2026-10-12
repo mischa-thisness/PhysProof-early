@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T09:19:47.228089+00:00",
+  "generated": "2026-10-12T12:20:50.757374+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -2072,45 +2072,6 @@
       "signature_preview": "(U V : UniversalInterpreter) (c : \u2115) (hsim : CanSimulate U V c) (x : List UInt8) (hV : \u2203 p, V.eval p = some x) : kolmogorovComplexity U x \u2264 kolmogorovComplexity V x + c := by unfold kolmogorovComplexity rw [dif_pos hV] s"
     },
     {
-      "name": "PhysProof.reversible_CA_information_conservation",
-      "file": "PhysProof/Foundations/CellularAutomata.lean",
-      "line": 251,
-      "kind": "theorem",
-      "tier": "premise_currently_unsuppliable",
-      "severity": "medium",
-      "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 2,
-      "unsuppliable": [
-        "PhysProof.CellularAutomaton.IsReversible"
-      ],
-      "placeholder_only": [],
-      "class_without_instance": [],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.CellularAutomaton",
-          "base": "CellularAutomaton",
-          "bracket": "(",
-          "binder": "ca : CellularAutomaton S",
-          "state": "supplied",
-          "producer_count": 2,
-          "defined_at": "PhysProof/Foundations/CellularAutomata.lean:161",
-          "defined_kind": "structure"
-        },
-        {
-          "symbol": "PhysProof.CellularAutomaton.IsReversible",
-          "base": "IsReversible",
-          "bracket": "(",
-          "binder": "hrev : ca.IsReversible",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/CellularAutomata.lean:227",
-          "defined_kind": "def"
-        }
-      ],
-      "signature_preview": "{S : Type*} [Fintype S] [DecidableEq S] (ca : CellularAutomaton S) (hrev : ca.IsReversible) (n : \u2115) : Function.Injective (ca.evolve \u00b7 n) := by induction n with | zero => intro c\u2081 c\u2082 heq exact heq | succ n ih => intro c\u2081 "
-    },
-    {
       "name": "PhysProof.Pregeometry.isLink_interval_card",
       "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
       "line": 220,
@@ -3745,45 +3706,6 @@
         }
       ],
       "signature_preview": "{\u03b9 : Type*} {S : \u03b9 \u2192 Type*} [DecidableEq \u03b9] (M : NetworkMachine S) (hM : M.LocalUpdates) {i j : \u03b9} (hij : i \u2260 j) (s : \u2200 k, S k) : M.asyncStep i (M.asyncStep j s) = M.asyncStep j (M.asyncStep i s) := by simp only [Network"
-    },
-    {
-      "name": "PhysProof.Wheeler.ca_reversible_conserves_information",
-      "file": "PhysProof/Wheeler/Discreteness.lean",
-      "line": 184,
-      "kind": "theorem",
-      "tier": "premise_currently_unsuppliable",
-      "severity": "medium",
-      "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 2,
-      "unsuppliable": [
-        "PhysProof.CellularAutomaton.IsReversible"
-      ],
-      "placeholder_only": [],
-      "class_without_instance": [],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.CellularAutomaton",
-          "base": "CellularAutomaton",
-          "bracket": "(",
-          "binder": "ca : CellularAutomaton S",
-          "state": "supplied",
-          "producer_count": 2,
-          "defined_at": "PhysProof/Foundations/CellularAutomata.lean:161",
-          "defined_kind": "structure"
-        },
-        {
-          "symbol": "PhysProof.CellularAutomaton.IsReversible",
-          "base": "IsReversible",
-          "bracket": "(",
-          "binder": "hrev : ca.IsReversible",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/CellularAutomata.lean:227",
-          "defined_kind": "def"
-        }
-      ],
-      "signature_preview": "{S : Type*} [Fintype S] [DecidableEq S] (ca : CellularAutomaton S) (hrev : ca.IsReversible) (n : \u2115) : Function.Injective (ca.evolve \u00b7 n) := reversible_CA_information_conservation ca hrev n"
     }
   ],
   "orphan_symbols": [
@@ -3873,16 +3795,6 @@
       "state": "unsuppliable",
       "defined_kind": "def",
       "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:344",
-      "consumer_count": 2,
-      "producer_count": 0,
-      "is_opaque_prop": false
-    },
-    {
-      "symbol": "PhysProof.CellularAutomaton.IsReversible",
-      "base": "IsReversible",
-      "state": "unsuppliable",
-      "defined_kind": "def",
-      "defined_at": "PhysProof/Foundations/CellularAutomata.lean:227",
       "consumer_count": 2,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -4190,28 +4102,28 @@
   ],
   "skipped_external": {
     "distinct_symbols": 285,
-    "total_occurrences": 9272,
+    "total_occurrences": 9478,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "List",
-        792
-      ],
-      [
-        "Set",
-        514
+        802
       ],
       [
         "Finset",
-        432
+        555
+      ],
+      [
+        "Set",
+        519
+      ],
+      [
+        "Measurable",
+        388
       ],
       [
         "Fin",
         369
-      ],
-      [
-        "Measurable",
-        357
       ],
       [
         "NormedAddCommGroup",
@@ -4227,7 +4139,7 @@
       ],
       [
         "Fintype",
-        267
+        269
       ],
       [
         "Matrix",
@@ -4235,7 +4147,7 @@
       ],
       [
         "E",
-        240
+        247
       ],
       [
         "TopologicalSpace",
@@ -4246,11 +4158,11 @@
         223
       ],
       [
-        "CompleteSpace",
-        202
+        "MeasurableSet",
+        208
       ],
       [
-        "MeasurableSet",
+        "CompleteSpace",
         202
       ],
       [
@@ -4259,7 +4171,7 @@
       ],
       [
         "Continuous",
-        139
+        143
       ],
       [
         "Group",
@@ -4311,13 +4223,13 @@
       ],
       [
         "Measure",
-        73
+        74
       ]
     ]
   },
   "data_alias_premises": {
     "distinct_symbols": 116,
-    "total_occurrences": 3106,
+    "total_occurrences": 3193,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -4329,16 +4241,16 @@
         302
       ],
       [
+        "ConfigSpace",
+        141
+      ],
+      [
         "K",
         125
       ],
       [
         "Stmt",
         90
-      ],
-      [
-        "ConfigSpace",
-        88
       ],
       [
         "State",
@@ -4369,16 +4281,16 @@
         50
       ],
       [
+        "Site",
+        49
+      ],
+      [
         "FiniteSpectrum",
         41
       ],
       [
         "unitary",
         39
-      ],
-      [
-        "Site",
-        38
       ],
       [
         "Activation",
@@ -4410,10 +4322,14 @@
       ],
       [
         "Edge",
-        30
+        32
       ],
       [
         "SchwartzSpace4",
+        29
+      ],
+      [
+        "GaugeGroup",
         29
       ],
       [
@@ -4435,10 +4351,6 @@
       [
         "MinkowskiSpace",
         24
-      ],
-      [
-        "Itinerary",
-        23
       ]
     ]
   },
@@ -4500,25 +4412,25 @@
     ]
   },
   "stats": {
-    "files_scanned": 708,
-    "declarations_parsed": 18838,
+    "files_scanned": 716,
+    "declarations_parsed": 19041,
     "prop_valued_defs": 121,
-    "prop_def_unfoldings": 139,
-    "definition_sites": 4497,
-    "producer_symbols": 1610,
-    "theorems_with_premises": 7279,
+    "prop_def_unfoldings": 140,
+    "definition_sites": 4522,
+    "producer_symbols": 1615,
+    "theorems_with_premises": 7402,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 3106,
+    "data_alias_premises_skipped": 3193,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
-    "findings_total": 84,
+    "findings_total": 82,
     "by_tier": {
       "unreachable_theorem": 19,
-      "premise_currently_unsuppliable": 65
+      "premise_currently_unsuppliable": 63
     },
     "by_severity": {
       "high": 19,
-      "medium": 65
+      "medium": 63
     },
     "closed_unreachable": 19,
     "done_and_unreachable": 6

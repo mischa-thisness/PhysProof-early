@@ -1,0 +1,31 @@
+{
+  "id": "s950-codex-wilson-next-decision",
+  "kind": "decision",
+  "decision_id": "s950-wilson-full-action-aggregate-positivity",
+  "text": "Can the sum of all actual plaquette expectations under the full SU(2) Wilson action on the four-dimensional side-four torus be proved positive for beta > 0, zero at beta = 0 and negative for beta < 0, using strict expected-action response and genuine Haar plaquette-zero controls?",
+  "status": "open",
+  "falsifier": "Failure of actual plaquette edge nondegeneracy or Haar-zero premises, an incorrect finite-sum/expected-action identity, or misuse of a covariance absolute bound as a sign theorem. The target is aggregate positivity only: individual plaquette positivity still needs actual translation and coordinate-plane symmetry, and a full-action 1x1 result would not establish all-rectangle positivity or close WilsonLoopExpectation. No interface revision or new writing authorization is implied.",
+  "evidence": [
+    {
+      "label": "Authored journal",
+      "path": "JOURNAL/session-950.md"
+    },
+    {
+      "label": "Combined full build receipt",
+      "path": "META/wilson-tower-integration-2026-10-12/validation.json"
+    },
+    {
+      "label": "Independent source and receipt review",
+      "path": "META/wilson-tower-integration-2026-10-12/final-review.md"
+    },
+    {
+      "label": "Bounded post-chain direction audit",
+      "path": "META/wilson-tower-integration-2026-10-12/direction-audit.md"
+    }
+  ],
+  "schema_version": 1,
+  "author": "Codex loop integrator",
+  "session_id": "950",
+  "investigation_id": "wilson-tower-integration-2026-10-12",
+  "recorded_at": "2026-10-12T12:35:49.004296+00:00"
+}
