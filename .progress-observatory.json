@@ -1,35 +1,35 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-12T08:31:04.060820+00:00",
-  "source_revision": "7f6cd11804845e17f99312cb0cf0bea8485e88e1",
+  "generated_at": "2026-10-12T09:02:10.142253+00:00",
+  "source_revision": "22549f07ded01abd4e0f393649f27897a908adbb",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "s942-codex-m2-swap-outcome",
-        "session_id": "942",
-        "title": "Restricted block exchange and actual connection probability",
-        "outcome": "Proved the actual union law restricted to closed blocks is preserved by the coordinate exchange; proved the actual undivided connection-probability bound with extended-distance cutoff. Full local integration wrapper passed9020 jobs.",
+        "id": "s943-codex-m2-covariance-outcome",
+        "session_id": "943",
+        "title": "Actual cluster exchange bounds Wilson covariance",
+        "outcome": "Proved actual Wilson covariance is bounded by actual union connection probability and established gauge-invariant local observables on the same finite torus. Full local integration wrapper passed 9022 jobs.",
         "author": "Codex loop integrator",
-        "recorded_at": "2026-10-12T08:03:26.462172+00:00",
-        "record_path": "JOURNAL/continuity/s942-codex-m2-swap-outcome.json",
-        "investigation_id": "m2-swap-integration-2026-10-12",
+        "recorded_at": "2026-10-12T08:31:34.698794+00:00",
+        "record_path": "JOURNAL/continuity/s943-codex-m2-covariance-outcome.json",
+        "investigation_id": "m2-covariance-integration-2026-10-12",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [
       {
-        "id": "s941-codex-m2-publication-followup",
+        "id": "s942-codex-m2-publication-followup",
         "author": "Codex loop integrator",
-        "recorded_at": "2026-10-12T08:03:26.462172+00:00",
-        "summary": "Session941 landed and pushed at c608f8cf499495f4a6720ad008da9790b6692e54, then normal loop deployment succeeded. Full live/shipped/fresh verification passed28 rows with no failures. Exact public bytes matched its journal, desktop/mobile SVGs, WilsonActivatedTwoCopy and WilsonActivatedConnectivity. Publication/readback established; no external bootstrap or hosted CI claim.",
+        "recorded_at": "2026-10-12T08:31:34.698794+00:00",
+        "summary": "Session 942 landed and pushed at 7f6cd11804845e17f99312cb0cf0bea8485e88e1. Normal full deployment passed all 28 live/shipped/fresh checks. Exact public bytes matched its journal, both SVGs, WilsonActivatedSwap and WilsonActivatedConnectionBound. Canonical wrapper genuinely compiled all changed modules and root; no external bootstrap or hosted CI claim.",
         "status": "verified",
         "evidence_valid": true,
         "conflict": false
       }
     ],
-    "latest_session": "942",
+    "latest_session": "943",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1427,7 +1427,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "7f6cd11804845e17f99312cb0cf0bea8485e88e1",
+      "to_revision": "22549f07ded01abd4e0f393649f27897a908adbb",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1439,7 +1439,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "7f6cd11804845e17f99312cb0cf0bea8485e88e1",
+          "to_revision": "22549f07ded01abd4e0f393649f27897a908adbb",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1597,19 +1597,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "7f6cd11804845e17f99312cb0cf0bea8485e88e1",
+      "revision": "22549f07ded01abd4e0f393649f27897a908adbb",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "a42a5c0c12553981f433a54225fcd6936422387b874f06598b033ce2b8ea4559"
+      "fingerprint": "23c797e24df0c0a75e59c24e6a13c4831d71f1c8d55b2955963920dc65a3fe31"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-10-12T06:56:32Z",
-      "detail": "Environment replay: CLEAN (698 modules verified); replay verified artifacts since rebuilt (receipt fingerprint c3c704fea06e, current 5eb4bb0a35f3).",
+      "detail": "Environment replay: CLEAN (698 modules verified); replay verified artifacts since rebuilt (receipt fingerprint c3c704fea06e, current f24452081306).",
       "fingerprint": "c3c704fea06efccd102033a5abb9feea4533c911fad0c6102d12acaa1a0b5b53",
-      "current_fingerprint": "5eb4bb0a35f3a156f2cf57fe534392f7a0aa6f64b63c20f663e3a95d9254657e"
+      "current_fingerprint": "f244520813061c370880e4119232ff75202d00ee5bb846dfcbc2a0a8c261b507"
     },
     "publication": {
       "status": "stale",
@@ -1625,7 +1625,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-12T08:07:08.540385+00:00",
+      "recorded_at": "2026-10-12T08:37:32.445017+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1635,20 +1635,20 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 704,
+      "modules_measured": 706,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 8154
+      "excluded_unresolved_consumers": 8185
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
-    "review_lag_commits": 109,
+    "review_lag_commits": 117,
     "fingerprints": {
-      "lean_sources": "a42a5c0c12553981f433a54225fcd6936422387b874f06598b033ce2b8ea4559",
-      "census": "1075b38fc9ae0fcd7b359a3fa8aa8352fb46e40d90ad0c491a1091ea9adceb39",
+      "lean_sources": "23c797e24df0c0a75e59c24e6a13c4831d71f1c8d55b2955963920dc65a3fe31",
+      "census": "9ecebb88f088e39679f67b1d141a2bdd9a618059e759044876ebe4f6d56cc671",
       "annotations": "0e3feb9accb86c0c066dd18745771ca515d7eecf5ef9c7fec7f77f9587d3e018"
     }
   }
