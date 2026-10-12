@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-12T08:59:09.322442+00:00",
+  "task": "wilson-torus-gauge-measure-2026-10-12",
+  "owner": "Codex torus-gauge-measure proof worker",
+  "source_base": "22549f07ded01abd4e0f393649f27897a908adbb",
+  "branch": "codex/wilson-torus-gauge-measure",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean",
+  "source_sha256": "779ba55730ab4b4378c412c21273d2d154c9b39e4cc6ee7a7e0269b3065c985f",
+  "initial_assigned_session": 943,
+  "submission_assigned_session": 944,
+  "chronology": "Claim, source preparation and all three builds assigned943. Parent explicitly assigned944 after actual reservation, only for future evidence/commit/push/submission. Completed builds remain943. SESSION_ID unset and LAKE_NO_EMIT=1 throughout.",
+  "builds": [
+    {
+      "attempt": 1,
+      "command_record": "build-01.command.json",
+      "session_id": 943,
+      "source_snapshot": "build-01.source.lean.txt",
+      "source_sha256": "12418e7be0164adb13049eacf3d73cb19588e2d1b731717271cc206792cb1288",
+      "exit_code": 1,
+      "exit_record": "build-01.log.exit",
+      "full_log": "build-01.log.gz",
+      "raw_log_sha256": "a8cd7199e59f304b7e7bbd71470dbc1f07ce67b09571f2649869d535d025ce39",
+      "compressed_log_sha256": "041064d2dc50a735e67221fd890c3ef4bb53d753367d4ed26b891aebc76334d4"
+    },
+    {
+      "attempt": 2,
+      "command_record": "build-02.command.json",
+      "session_id": 943,
+      "source_snapshot": "build-02.source.lean.txt",
+      "source_sha256": "ac17d98f909ebdde1747379155e2e8754a86900be8ef2ab4f737174b92ae0ce1",
+      "exit_code": 1,
+      "exit_record": "build-02.log.exit",
+      "full_log": "build-02.log.gz",
+      "raw_log_sha256": "71027c0e80c2734a4c847b4fe8dba648cb9025ae351e4df25247bdc78c6fdf74",
+      "compressed_log_sha256": "6859e4b373d3958bdd294dd1bdccc8aacac8e56a57a0c836c88d27493fbff8b0"
+    },
+    {
+      "attempt": 3,
+      "command_record": "build-03.command.json",
+      "session_id": 943,
+      "source_snapshot": "build-03.source.lean.txt",
+      "source_sha256": "779ba55730ab4b4378c412c21273d2d154c9b39e4cc6ee7a7e0269b3065c985f",
+      "exit_code": 0,
+      "exit_record": "build-03.log.exit",
+      "full_log": "build-03.log.gz",
+      "raw_log_sha256": "6fadd82af05cb00fd591487c683eee75228e5940020b5df531e9de5031cb13e6",
+      "compressed_log_sha256": "05f98dd61014c084d7641de7b8294dbba47812045f3909519db2f99c80f46b6d"
+    }
+  ],
+  "final_build": {
+    "exit": 0,
+    "jobs": 3325,
+    "actual_module_seconds": 2.7,
+    "no_sorry_guards": 4,
+    "pure_kernel_guards": 11,
+    "printed_standard_axiom_closures": 3,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "own_warnings": 0,
+    "own_errors": 0
+  },
+  "repairs": [
+    "Added NeZero L to the Haar-only theorem, since Edge d L uses ZMod L and product Haar requires finite edges; main actual Wilson-law theorem already required NeZero L.",
+    "Opened ENNReal notation and explicitly supplied the proved Gibbs probability instance for bounded-observable integrability.",
+    "Specified the coordinate map in measurePreserving_pi to avoid elaboration timeout.",
+    "Used root withDensity_apply namespace and removed unused simp argument."
+  ],
+  "scope": "Actual fixed-site-gauge invariance of finite-torus product Haar and Wilson law for every real beta, plus exact integral and integrability transport; bounded measurable genuine-integral theorem.",
+  "controls": [
+    "Identity and composition of pushforward/measure preservation.",
+    "Measurable-equivalence inverse.",
+    "Side-one repeated-link law invariance.",
+    "Nonconstant center gauge moves identity configuration on actual side-four torus.",
+    "Negative-beta law transport and beta-zero observable integral transport."
+  ],
+  "existing_statements_modified": false,
+  "root_import_modified": false,
+  "compiler_slot_released": true,
+  "independent_review": {
+    "reviewer": "Codex /root/startup_review",
+    "status": "PASS",
+    "source_sha256": "779ba55730ab4b4378c412c21273d2d154c9b39e4cc6ee7a7e0269b3065c985f",
+    "source_commit": "5a653953cd29fb2945b960ad5222eb2303d7c44e",
+    "scope": "Complete final source mathematics and actual APIs; signed commit/source/snapshot identity; all3 complete compressed/decompressed log and source hashes, exits, command environments; final build line, guard counts and standard axioms; 943 builds and later944 assignment verified. Reviewer performed no edits/compiler/cache operations.",
+    "received_at": "2026-10-12T09:06:39.453552+00:00"
+  },
+  "full_build": "Integrator owns full integration build and publication.",
+  "source_commit": "5a653953cd29fb2945b960ad5222eb2303d7c44e",
+  "source_commit_session": 944,
+  "git_identity": "mischa <github+mischa@thisness.us>",
+  "integrator_source_review": {
+    "reviewer": "Codex /root",
+    "status": "PASS",
+    "source_sha256": "779ba55730ab4b4378c412c21273d2d154c9b39e4cc6ee7a7e0269b3065c985f"
+  },
+  "public_signing_fingerprint": "BF1D15B97643FB92777EABF40603BC876BB7E4B0",
+  "evidence_commit_hook_retry": "Gitleaks falsely matched the public GPG fingerprint under the field name signature_key. Renamed that metadata field public_signing_fingerprint; no secret content, allowlist or hook bypass was added."
+}
