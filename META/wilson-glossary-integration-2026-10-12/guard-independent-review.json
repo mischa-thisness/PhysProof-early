@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex next_unit_scout",
+  "reviewed_at": "2026-10-12T13:32:13.982584+00:00",
+  "verdict": "PASS",
+  "task": "glossary-publication-guard-2026-10-12",
+  "actual_session_observed": 951,
+  "fixed_submitted_tip": "20c2bfd340500c6b5b8be18ecd4eac152bb0efc4",
+  "source_commit": "a5e5031870964cb49965b4d9d311bf4675e7f5bc",
+  "source_sha256": {
+    "scripts/deploy-dashboard.sh": "8612fa054c983dc4e0f57f13d65941b45a287bb236fbc6b44619480c6badb405",
+    "scripts/check-glossary-publication.py": "e8c0cda6451c4e89780b3ab298d0de672866c04b4a7af90419307a8d6745f0bf",
+    "tests/test_glossary_publication.py": "92d7929a3d18577068e09d35e12f66282596822b25e2d86689f8b29788c80dcf"
+  },
+  "validation_sha256": "5a11b75c1b63a46d7fe89be44fba895f0291e22d982048d2fd7d6ef812afdada",
+  "verified_checks": {
+    "all_source_hashes_match_working_and_source_and_submitted_git_blobs": true,
+    "source_and_submitted_tip_signatures_good": true,
+    "all_check_receipt_and_log_hashes_match": true,
+    "normal_source_hook_and_signature_log_hashes_match": true,
+    "all_check_exits_zero_and_explicit_session_951": true,
+    "fixture_tests_passed": 16,
+    "lean_git_inventory_count": 718,
+    "all_lean_git_paths_modes_types_and_blobs_unchanged_from_base": true,
+    "protected_glossary_strategy_files_unchanged_from_base": 7
+  },
+  "reviewed_behavior": [
+    "Opt-in variable absence leaves the existing deployment path unchanged; present empty or malformed hash fails.",
+    "Gate runs after normal generation/build and before pre-deployment validation, credentials and uploads.",
+    "Exact reviewed STRATEGY bytes and existing strict reviewed coverage are required; coverage failure or source mutation fails.",
+    "Optional receipt is exclusive mode0600 and cannot replace an existing file or symlink; receipt creation failure is fatal.",
+    "Tests exercise the real deployment prefix with local stubs and stop before servers, credentials or uploads."
+  ],
+  "blocking_findings": [],
+  "scope": "Independent read-only full-source/fixture and exact retained-evidence review. No reviewer test execution, compiler, cache, source mutation, deployment or public-readback action. This is an opt-in local gate, not a writer lock or deployment/publication proof. Named integrator must keep inputs fixed afterwards. Historical worker metadata recording pending peer review remains unchanged."
+}
