@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "author": "Codex loop integrator",
+  "session_id": "939",
+  "investigation_id": "m2-u3-joint-measure-s939",
+  "id": "s939-codex-m2-u3-outcome",
+  "kind": "session",
+  "title": "A finite activation label preserves the Wilson measure",
+  "outcome": "Constructed the actual finite SU(N) link/activation law and proved its exact Wilson-Gibbs marginal and probability normalization for nonnegative coupling. The fixed worker submission passes targeted and full local integration builds with only standard axioms in the guarded closure.",
+  "changes": [
+    "Added WilsonActivatedMeasure.lean with rectangle and exact-fiber formulas, beta-zero and empty-family measure equalities, and pointwise SU(2) controls.",
+    "Imported the module from the root and recorded M2 U3 as landed, leaving U4-U6 open."
+  ],
+  "uncertainty": "No conditional domination, covariance comparison, correlation decay, Hamiltonian gap or continuum limit is established. Full local build evidence does not establish external bootstrap, hosted CI or publication; baseline kernel replay predates the new module.",
+  "next_decision": "Prove the conditional cylinder and prescribed-set activation bounds for the actual U3 law before attempting the duplicated-system swap. See decision s939-codex-m2-u4-decision.",
+  "evidence": [
+    {
+      "label": "Technical journal",
+      "path": "JOURNAL/session-939.md"
+    },
+    {
+      "label": "Source-bound full integration receipt",
+      "path": "META/s939-integration/validation.json"
+    },
+    {
+      "label": "Fixed worker submission",
+      "path": "META/s939-u3-joint-measure/submission.md"
+    }
+  ],
+  "recorded_at": "2026-10-12T06:22:16.869120Z"
+}

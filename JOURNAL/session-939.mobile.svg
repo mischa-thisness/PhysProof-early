@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" role="img" aria-labelledby="title desc">
+<!-- LAYOUT viewport=mobile canvas=460x820 scale=360/460 body=14 fine=11
+ (28,38,365,21,"Keep the field.")
+ (28,67,385,21,"Reveal the active plaquettes.")
+ (28,96,365,14,"Finite labels over continuous SU(N) links")
+ (46,142,255,17,"No active plaquette")
+ (46,169,255,16,"weight: c")
+ (46,232,255,17,"Only p is active")
+ (46,259,255,16,"weight: c f(p)")
+ (46,322,255,17,"Only r is active")
+ (46,349,255,16,"weight: c f(r)")
+ (46,412,255,17,"Both p and r are active")
+ (46,439,255,16,"weight: c f(p) f(r)")
+ (82,514,280,16,"Sum every possible label")
+ (46,561,300,20,"The original Wilson density")
+ (46,595,310,19,"c (1 + f(p)) (1 + f(r))")
+ (46,624,320,14,"Two-plaquette illustration")
+ (28,673,400,16,"Forgetting the label preserves the field law.")
+ (28,702,380,15,"Exact marginal and total mass one")
+ (28,725,380,14,"beta >= 0 / PURE KERNEL")
+ (28,754,370,14,"Correlation decay remains open.")
+ (28,784,380,11,"Session 939 / WilsonActivatedMeasure.lean:150")
+ (28,804,350,11,"activatedJoint_fst")
+-->
+<title id="title">Forgetting the activation label preserves the Wilson law</title>
+<desc id="desc">Four stacked cards show the possible labels for two plaquettes and their actual activity weights. Their sum is the Wilson density. The finite auxiliary measure is proved and normalized; correlation decay remains open.</desc>
+<rect width="460" height="820" rx="16" fill="#101b2a"/>
+<g font-family="sans-serif" fill="#edf3fa">
+<text x="28" y="38" font-size="21">Keep the field.</text>
+<text x="28" y="67" font-size="21">Reveal the active plaquettes.</text>
+<text x="28" y="96" font-size="14" fill="#bdcbdc">Finite labels over continuous SU(N) links</text>
+<g fill="#1e3046" stroke="#3b556f"><rect x="28" y="116" width="359" height="68" rx="8"/><rect x="28" y="206" width="359" height="68" rx="8"/><rect x="28" y="296" width="359" height="68" rx="8"/><rect x="28" y="386" width="359" height="68" rx="8"/></g>
+<g font-size="17"><text x="46" y="142">No active plaquette</text><text x="46" y="232">Only p is active</text><text x="46" y="322">Only r is active</text><text x="46" y="412">Both p and r are active</text></g>
+<g font-size="16" fill="#8ee5c8"><text x="46" y="169">weight: c</text><text x="46" y="259">weight: c f(p)</text><text x="46" y="349">weight: c f(r)</text><text x="46" y="439">weight: c f(p) f(r)</text></g>
+<g stroke="#65d3b1" stroke-width="2"><circle cx="333" cy="156" r="6" fill="none"/><circle cx="357" cy="156" r="6" fill="none"/><circle cx="333" cy="246" r="6" fill="#65d3b1"/><circle cx="357" cy="246" r="6" fill="none"/><circle cx="333" cy="336" r="6" fill="none"/><circle cx="357" cy="336" r="6" fill="#65d3b1"/><circle cx="333" cy="426" r="6" fill="#65d3b1"/><circle cx="357" cy="426" r="6" fill="#65d3b1"/></g>
+<path d="M387 150 H415 V476 H230 M387 240 H415 M387 330 H415 M387 420 H415 M230 476 V491" fill="none" stroke="#8ec9fa" stroke-width="2"/>
+<path d="M224 484 L230 492 L236 484" fill="none" stroke="#8ec9fa" stroke-width="2"/>
+<text x="82" y="514" font-size="16" fill="#b6d9f5">Sum every possible label</text>
+<rect x="28" y="534" width="404" height="106" rx="10" fill="#23394c"/>
+<text x="46" y="561" font-size="20">The original Wilson density</text>
+<text x="46" y="595" font-size="19" fill="#8ee5c8">c (1 + f(p)) (1 + f(r))</text>
+<text x="46" y="624" font-size="14" fill="#bdcbdc">Two-plaquette illustration</text>
+<text x="28" y="673" font-size="16">Forgetting the label preserves the field law.</text>
+<text x="28" y="702" font-size="15" fill="#8ee5c8">Exact marginal and total mass one</text>
+<text x="28" y="725" font-size="14" fill="#8ee5c8">beta &gt;= 0 / PURE KERNEL</text>
+<text x="28" y="754" font-size="14" fill="#efd69b">Correlation decay remains open.</text>
+<text x="28" y="784" font-size="11" fill="#bdcbdc">Session 939 / WilsonActivatedMeasure.lean:150</text>
+<text x="28" y="804" font-size="11" fill="#8fb4ff" data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean" data-lean-line="150" style="cursor:pointer" text-decoration="underline">activatedJoint_fst</text>
+</g></svg>

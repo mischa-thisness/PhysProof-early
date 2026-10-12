@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+<!-- LAYOUT viewport=desktop canvas=900x300
+ (28,28,510,18,"Keep the field. Reveal the active plaquettes.")
+ (28,47,480,11,"A finite label space over continuous SU(N) gauge links")
+ (754,26,95,10,"PURE KERNEL")
+ (72,86,70,12,"empty")
+ (72,118,70,12,"p active")
+ (72,150,70,12,"r active")
+ (72,182,90,12,"p and r active")
+ (249,86,65,12,"c")
+ (249,118,65,12,"c f(p)")
+ (249,150,65,12,"c f(r)")
+ (249,182,90,12,"c f(p) f(r)")
+ (412,93,125,11,"sum every label")
+ (625,107,210,14,"Wilson density")
+ (625,139,210,16,"c (1 + f(p)) (1 + f(r))")
+ (625,169,210,11,"two-plaquette illustration")
+ (28,216,800,13,"Forgetting the activation label recovers the original gauge-field law.")
+ (28,254,430,14,"Exact marginal + total mass one, for beta >= 0")
+ (565,254,270,11,"Correlation decay remains open")
+ (28,293,280,9,"Session 939 / finite link-activation measure")
+ (475,293,390,9,"WilsonActivatedMeasure.lean:150 / activatedJoint_fst")
+-->
+<title id="title">An activation label preserves the Wilson distribution</title>
+<desc id="desc">Four possible labels for two plaquettes carry their activity weights. Adding the labels gives the original Wilson density. The exact marginal and normalization are proved; correlation decay remains open.</desc>
+<rect width="900" height="300" rx="12" fill="#101b2a"/>
+<g font-family="sans-serif" fill="#edf3fa">
+<text x="28" y="28" font-size="18">Keep the field. Reveal the active plaquettes.</text>
+<text x="28" y="47" font-size="11" fill="#bdcbdc">A finite label space over continuous SU(N) gauge links</text>
+<rect x="733" y="10" width="139" height="27" rx="13" fill="#1e5147"/>
+<text x="754" y="26" font-size="10" fill="#bff8df">PURE KERNEL</text>
+<g fill="#1e3046" stroke="#3b556f">
+<rect x="28" y="66" width="329" height="27" rx="5"/>
+<rect x="28" y="98" width="329" height="27" rx="5"/>
+<rect x="28" y="130" width="329" height="27" rx="5"/>
+<rect x="28" y="162" width="329" height="27" rx="5"/>
+</g>
+<g stroke="#65d3b1" stroke-width="2">
+<circle cx="44" cy="79" r="4" fill="none"/><circle cx="57" cy="79" r="4" fill="none"/>
+<circle cx="44" cy="111" r="4" fill="#65d3b1"/><circle cx="57" cy="111" r="4" fill="none"/>
+<circle cx="44" cy="143" r="4" fill="none"/><circle cx="57" cy="143" r="4" fill="#65d3b1"/>
+<circle cx="44" cy="175" r="4" fill="#65d3b1"/><circle cx="57" cy="175" r="4" fill="#65d3b1"/>
+</g>
+<g font-size="12"><text x="72" y="86">empty</text><text x="72" y="118">p active</text><text x="72" y="150">r active</text><text x="72" y="182">p and r active</text>
+<text x="249" y="86" fill="#8ee5c8">c</text><text x="249" y="118" fill="#8ee5c8">c f(p)</text><text x="249" y="150" fill="#8ee5c8">c f(r)</text><text x="249" y="182" fill="#8ee5c8">c f(p) f(r)</text></g>
+<g fill="none" stroke="#67a6dd" stroke-width="2"><path d="M357 79 C403 79 427 128 475 128"/><path d="M357 111 C403 111 427 128 475 128"/><path d="M357 143 C403 143 427 128 475 128"/><path d="M357 175 C403 175 427 128 475 128"/><path d="M475 128 H595"/></g>
+<path d="M585 121 L598 128 L585 135" fill="none" stroke="#8ec9fa" stroke-width="2"/>
+<text x="412" y="93" font-size="11" fill="#b6d9f5">sum every label</text>
+<rect x="606" y="76" width="267" height="110" rx="10" fill="#23394c"/>
+<text x="625" y="107" font-size="14">Wilson density</text>
+<text x="625" y="139" font-size="16" fill="#8ee5c8">c (1 + f(p)) (1 + f(r))</text>
+<text x="625" y="169" font-size="11" fill="#bdcbdc">two-plaquette illustration</text>
+<text x="28" y="216" font-size="13">Forgetting the activation label recovers the original gauge-field law.</text>
+<path d="M28 234 H872" stroke="#3b556f"/>
+<text x="28" y="254" font-size="14" fill="#8ee5c8">Exact marginal + total mass one, for beta &gt;= 0</text>
+<text x="565" y="254" font-size="11" fill="#efd69b">Correlation decay remains open</text>
+<text x="28" y="293" font-size="9" fill="#bdcbdc">Session 939 / finite link-activation measure</text>
+<text x="475" y="293" font-size="9" fill="#8fb4ff" data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean" data-lean-line="150" style="cursor:pointer" text-decoration="underline">WilsonActivatedMeasure.lean:150 / activatedJoint_fst</text>
+</g></svg>
