@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T08:44:10.408344+00:00",
+  "generated": "2026-10-12T09:19:49.725915+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -2055,7 +2055,10 @@
     "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonPlaquettePaths": "kernel-pure",
+    "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecay": "kernel-pure",
+    "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingExample": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonTorusGauge": "kernel-pure",
+    "PhysProof.Physics.QFT.Constructive.WilsonTorusNondegenerate": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FockSpace": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.ScalarField": "kernel-pure",
@@ -2259,9 +2262,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 705,
-    "modules": 705,
-    "import_edges": 1587,
+    "files_scanned": 708,
+    "modules": 708,
+    "import_edges": 1595,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2280,13 +2283,13 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 631,
+      "kernel-pure": 634,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 68
     },
     "module_tier_pct": {
       "kernel-pure": 89.5,
-      "compiler-trusted-direct": 0.9,
+      "compiler-trusted-direct": 0.8,
       "compiler-trusted-transitive": 9.6
     },
     "headline_anchors": 19,
