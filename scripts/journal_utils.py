@@ -101,3 +101,127 @@ def extract_goal(content: str) -> str:
         if line and not line.startswith('('):  # skip placeholder text
             return line[:200]
     return section[:200]
+
+
+# The forward-looking section of a session journal, under one vocabulary.
+# JOURNAL/TEMPLATE.md asks for "What should happen next"; the other titles are
+# ones real journals used for the same section. CLAUDE.md's Next Priority
+# (next_priority.py) and the history synthesis (synthesize-history.py) read
+# this tuple. The briefing carry-forward (extract-carryforward.py) keeps its
+# own list because it reads journal prose only before session 916 (later next
+# steps are continuity decision records); tests/test-next-priority.py checks
+# that its list stays inside this one. Before 2026-10-12 the CLAUDE.md
+# generator knew only the first, "Next session should" and "Next session". Codex's loop
+# journals (s930-s951) wrote "What remains", "What this leaves open", "The
+# next question", "Remaining decisions" and "Carry-forward" instead, so after
+# s953 the always-loaded section read "(check latest journal)". The rest are
+# titles found in the corpus for the same purpose. Titles that mix a record
+# with next steps ("Evidence and the next join", "Reproducible handoff",
+# "Literature and next decision") stay out on purpose: their opening lines
+# are evidence, not a priority. "Open questions" is its own template section.
+NEXT_STEP_HEADINGS = (
+    "What should happen next",
+    "What's next for the next session",
+    "What's next",
+    "Next session should",
+    "Next session notes",
+    "Next session",
+    "For the next session",
+    "Next steps",
+    "Next decisions",
+    "Next decision",
+    "Next",
+    "Carry-forward to next session",
+    "Carry-forward to next iteration",
+    "Carry-forward",
+    "Carry forward",
+    "What remains open",
+    "What remains",
+    "What this leaves open",
+    "What this run leaves for the next session",
+    "The next question",
+    "Remaining decisions",
+    "Remaining work and next decisions",
+)
+
+# Retrospective subsections inside a next-step section. JOURNAL/TEMPLATE.md
+# says "Previous predictions" must not be copied into future instructions.
+_RETROSPECTIVE_SUBSECTIONS = ("previous predictions",)
+
+_HEADING = re.compile(r'^(#{1,6})\s+(.+?)\s*#*\s*$')
+
+
+def next_step_heading(title: str) -> str | None:
+    """Return the NEXT_STEP_HEADINGS entry that a `##` title names, or None.
+
+    Case-insensitive. A recognised title may carry a qualifier such as
+    "(s954)", ": revised" or "— Claude followup", but not more words:
+    "Next session should" is not "Next session", and "Next-generation
+    lattices" is not "Next".
+    """
+    text = title.strip().replace('’', "'")
+    low = text.lower()
+    for heading in sorted(NEXT_STEP_HEADINGS, key=len, reverse=True):
+        if not low.startswith(heading.lower()):
+            continue
+        rest = text[len(heading):]
+        if (not rest.strip() or re.match(r'\s*[(\[:—–·]', rest)
+                or re.match(r'\s+-\s', rest)):
+            return heading
+    return None
+
+
+def next_step_sections(content: str) -> list[tuple[str, str]]:
+    """Every level-2 next-step section as (title, body), in document order.
+
+    A body runs to the next level-1 or level-2 heading. Level-3+ subsections
+    stay in it, except retrospective ones ("### Previous predictions"), which
+    are dropped with their text. Headings inside fenced code are ignored.
+    """
+    sections: list[tuple[str, str]] = []
+    title = None
+    body: list[str] = []
+    skipping = False
+    fence = None
+
+    def close() -> None:
+        if title is not None:
+            sections.append((title, '\n'.join(body).strip()))
+
+    for line in content.split('\n'):
+        stripped = line.strip()
+        if stripped.startswith(('```', '~~~')):
+            marker = stripped[:3]
+            if fence is None:
+                fence = marker
+            elif fence == marker:
+                fence = None
+            if title is not None and not skipping:
+                body.append(line)
+            continue
+        heading = None if fence is not None else _HEADING.match(stripped)
+        if heading and len(heading[1]) <= 2:
+            close()
+            title = heading[2] if len(heading[1]) == 2 and next_step_heading(heading[2]) else None
+            body, skipping = [], False
+            continue
+        if title is None:
+            continue
+        if heading:
+            skipping = heading[2].strip().lower().startswith(_RETROSPECTIVE_SUBSECTIONS)
+            if skipping:
+                continue
+        if not skipping:
+            body.append(line)
+    close()
+    return sections
+
+
+def extract_next_steps(content: str) -> tuple[str, str] | None:
+    """The journal's last non-empty next-step section as (title, body).
+
+    Journals are append-only, so a later section (a dated followup) is the
+    newer statement of what should happen next.
+    """
+    found = [s for s in next_step_sections(content) if s[1]]
+    return found[-1] if found else None
