@@ -1,0 +1,453 @@
+⚠ [1989/2316] Replayed PhysProof.Analysis.Matrix.UnitaryGroupCompact
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:106:2: Try this: intro U hU k _ i _
+info: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:152:0: norm_entry_le_one : ∀ (n : ℕ) {U : Matrix (Fin n) (Fin n) ℂ}, U ∈ unitaryGroup (Fin n) ℂ → ∀ (k i : Fin n), ‖U k i‖ ≤ 1
+info: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:153:0: isClosed_unitaryGroup : ∀ (n : ℕ), IsClosed ↑(unitaryGroup (Fin n) ℂ)
+info: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:154:0: isCompact_unitaryGroup : ∀ (n : ℕ), IsCompact ↑(unitaryGroup (Fin n) ℂ)
+info: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:155:0: isCompact_specialUnitaryGroup : ∀ (n : ℕ), IsCompact ↑(specialUnitaryGroup (Fin n) ℂ)
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2056/2316] Replayed PhysProof.Mathlib.MatrixMeasurableSpace
+warning: PhysProof/Mathlib/MatrixMeasurableSpace.lean:48:0: `matrixSecondCountable` does not use the following hypotheses in its type:
+  • [Fintype m] (#3)
+  • [Fintype n] (#4)
+
+Consider replacing these hypotheses with the corresponding instances of `Finite` and using `Fintype.ofFinite` in the proof, or removing them entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: PhysProof/Mathlib/MatrixMeasurableSpace.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Mathlib/MatrixMeasurableSpace.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2121/2316] Replayed PhysProof.Physics.QFT.Constructive.WilsonConfiguration
+info: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:124:0: GaugeGroup : (N : ℕ) → Submonoid (Matrix (Fin N) (Fin N) ℂ)
+info: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:125:0: suHaar : (N : ℕ) → Measure ↥(GaugeGroup N)
+info: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:126:0: suHaar_univ : ∀ (N : ℕ), (suHaar N) Set.univ = 1
+info: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:127:0: configMeasure : (N : ℕ) → (E : Type u_1) → [Fintype E] → Measure (ConfigSpace N E)
+info: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:128:0: configMeasure_univ : ∀ (N : ℕ) (E : Type u_1) [inst : Fintype E], (configMeasure N E) Set.univ = 1
+info: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:129:0: su2_lattice_anchor : (configMeasure 2 (Fin 8)) Set.univ = 1
+warning: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2433/2969] Replayed PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:63:0: automatically included section variable(s) unused in theorem `PhysProof.WilsonGibbs.exists_abs_le`:
+  [Nonempty X]
+  [MeasurableSpace X]
+  [BorelSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty X] [MeasurableSpace X] [BorelSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:235:0: @exists_abs_le : ∀ {X : Type u_1} [inst : TopologicalSpace X] [CompactSpace X] [Nonempty X] [inst_3 : MeasurableSpace X]
+  [BorelSpace X] (S : X → ℝ), Continuous S → ∃ M, 0 ≤ M ∧ ∀ (x : X), |S x| ≤ M
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:236:0: @gibbsDensity_integrable : ∀ {X : Type u_1} [inst : TopologicalSpace X] [CompactSpace X] [Nonempty X]
+  [inst_3 : MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsProbabilityMeasure μ] (S : X → ℝ),
+  Continuous S → ∀ (β : ℝ), Integrable (fun x ↦ Real.exp (-β * S x)) μ
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:237:0: @partitionZ : {X : Type u_1} → [inst : MeasurableSpace X] → Measure X → (X → ℝ) → ℝ → ℝ
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:238:0: @partitionZ_pos : ∀ {X : Type u_1} [inst : TopologicalSpace X] [CompactSpace X] [Nonempty X]
+  [inst_3 : MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsProbabilityMeasure μ] (S : X → ℝ),
+  Continuous S → ∀ (β : ℝ), 0 < partitionZ μ S β
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:239:0: @gibbsMeasure : {X : Type u_1} → [inst : MeasurableSpace X] → Measure X → (X → ℝ) → ℝ → Measure X
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:240:0: @gibbsMeasure_isProbability : ∀ {X : Type u_1} [inst : TopologicalSpace X] [CompactSpace X] [Nonempty X]
+  [inst_3 : MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsProbabilityMeasure μ] (S : X → ℝ),
+  Continuous S → ∀ (β : ℝ), IsProbabilityMeasure (gibbsMeasure μ S β)
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:241:0: @wilsonGibbsAction : {N : ℕ} → {E : Type u_1} → Finset (Fin 4 → E × Bool) → ConfigSpace N E → ℝ
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:242:0: @wilsonGibbs : {N : ℕ} → {E : Type u_1} → [Fintype E] → Finset (Fin 4 → E × Bool) → ℝ → Measure (ConfigSpace N E)
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:243:0: @wilsonGibbs_isProbability : ∀ {N : ℕ} {E : Type u_1} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool)) (β : ℝ),
+  IsProbabilityMeasure (wilsonGibbs P β)
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:244:0: su2_wilsonGibbs_anchor : ∀ (β : ℝ), IsProbabilityMeasure (wilsonGibbs {anchorPlaquette} β)
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2434/2969] Replayed PhysProof.Physics.QFT.Constructive.PlaquetteExpectation
+warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:81:0: automatically included section variable(s) unused in theorem `PhysProof.WilsonGibbs.continuous_plaqObservable`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:81:0: `continuous_plaqObservable` does not use the following hypothesis in its type:
+  • [Fintype E] (#3)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:91:0: automatically included section variable(s) unused in theorem `PhysProof.WilsonGibbs.abs_plaqObservable_le_one`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:87:0: `abs_plaqObservable_le_one` does not use the following hypothesis in its type:
+  • [Fintype E] (#3)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+info: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:163:0: @abs_re_trace_le : ∀ {N : ℕ} (g : ↥(GaugeGroup N)), |(↑g).trace.re| ≤ ↑N
+info: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:164:0: @plaqObservable : {N : ℕ} → {E : Type u_2} → (Fin 4 → E × Bool) → ConfigSpace N E → ℝ
+info: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:165:0: @plaqExpectation : {N : ℕ} → {E : Type u_2} → [Fintype E] → Finset (Fin 4 → E × Bool) → ℝ → (Fin 4 → E × Bool) → ℝ
+info: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:166:0: @abs_plaqExpectation_le_one : ∀ {N : ℕ} {E : Type u_2} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool)) (β : ℝ)
+  (p : Fin 4 → E × Bool), |plaqExpectation P β p| ≤ 1
+info: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:167:0: su2_plaqExpectation_anchor : ∀ (β : ℝ), |plaqExpectation {anchorPlaquette} β anchorPlaquette| ≤ 1
+warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2436/2969] Replayed PhysProof.Physics.QFT.Constructive.HaarPointExpectation
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:106:0: automatically included section variable(s) unused in theorem `PhysProof.WilsonGibbs.plaqObservable_centerFlip_mul`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:115:22: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  simp [centerFlip,̵ ̵F̵u̵n̵c̵t̵i̵o̵n̵.̵u̵p̵d̵a̵t̵e̵_̵a̵p̵p̵l̵y̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:120:24: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  simp [centerFlip, F̵u̵n̵c̵t̵i̵o̵n̵.̵u̵p̵d̵a̵t̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:133:10: This simp argument is unused:
+  neg_one_mul
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵n̵e̵g̵_̵o̵n̵e̵_̵m̵u̵l̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:101:0: `plaqObservable_centerFlip_mul` does not use the following hypothesis in its type:
+  • [Fintype E] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:136:0: `plaqExpectation_haar_zero` does not use the following hypothesis in its type:
+  • [DecidableEq E] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+info: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:170:0: @gibbsMeasure_zero : ∀ {X : Type u_2} [inst : MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ] (S : X → ℝ),
+  gibbsMeasure μ S 0 = μ
+info: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:171:0: @wilsonGibbs_zero : ∀ {N : ℕ} {E : Type u_2} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool)),
+  wilsonGibbs P 0 = configMeasure N E
+info: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:172:0: negOneSU2 : ↥(GaugeGroup 2)
+info: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:173:0: @plaqObservable_centerFlip_mul : ∀ {E : Type u_2} [Fintype E] [inst : DecidableEq E] (e₀ : E) (p : Fin 4 → E × Bool),
+  p 0 = (e₀, true) →
+    (p 1).1 ≠ e₀ →
+      (p 2).1 ≠ e₀ → (p 3).1 ≠ e₀ → ∀ (U : ConfigSpace 2 E), plaqObservable p (centerFlip e₀ * U) = -plaqObservable p U
+info: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:174:0: @plaqExpectation_haar_zero : ∀ {E : Type u_2} [inst : Fintype E] [DecidableEq E] (P : Finset (Fin 4 → E × Bool))
+  (e₀ : E) (p : Fin 4 → E × Bool),
+  p 0 = (e₀, true) → (p 1).1 ≠ e₀ → (p 2).1 ≠ e₀ → (p 3).1 ≠ e₀ → plaqExpectation P 0 p = 0
+info: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:175:0: su2_haar_point_anchor : plaqExpectation {anchorPlaquette} 0 anchorPlaquette = 0
+info: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:176:0: haar_point_refutes_positivity : ¬0 < plaqExpectation {anchorPlaquette} 0 anchorPlaquette
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+ℹ [3294/3296] Replayed PhysProof.Physics.QFT.Constructive.ActivatedPlaquette
+info: PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean:68:0: PhysProof.ActivatedPlaquette.weight_split (β s : ℝ) : Real.exp (-β * s) = Real.exp (-2 * β) * (1 + activity β s)
+info: PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean:69:0: PhysProof.ActivatedPlaquette.degree_weight_lt_one {β degree : ℝ} (hd : 0 < degree) (hβ : β < 1 / (2 * degree)) :
+  degree * (1 - Real.exp (-2 * β)) < 1
+⚠ [3295/3296] Replayed PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:403:0: @plaqAction : {N : ℕ} → {E : Type u_1} → (Fin 4 → E × Bool) → ConfigSpace N E → ℝ
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:404:0: @plaqAction_nonneg : ∀ {N : ℕ} {E : Type u_1} (p : Fin 4 → E × Bool) (U : ConfigSpace N E), 0 ≤ plaqAction p U
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:405:0: @plaqAction_le_two : ∀ {N : ℕ} {E : Type u_1} (p : Fin 4 → E × Bool) (U : ConfigSpace N E), plaqAction p U ≤ 2
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:406:0: @wilsonGibbsAction_eq_sum_plaqAction : ∀ {N : ℕ} {E : Type u_1} (P : Finset (Fin 4 → E × Bool)) (U : ConfigSpace N E),
+  wilsonGibbsAction P U = ∑ p ∈ P, plaqAction p U
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:407:0: @exp_neg_wilsonGibbsAction_eq_prod : ∀ {N : ℕ} {E : Type u_1} (P : Finset (Fin 4 → E × Bool)) (β : ℝ)
+  (U : ConfigSpace N E),
+  Real.exp (-β * wilsonGibbsAction P U) = Real.exp (-2 * β) ^ P.card * ∏ p ∈ P, (1 + activity β (plaqAction p U))
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:408:0: @wilsonGibbs_eq_activatedDensity : ∀ {N : ℕ} {E : Type u_1} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool)) (β : ℝ),
+  wilsonGibbs P β =
+    (ENNReal.ofReal (partitionZ (configMeasure N E) (wilsonGibbsAction P) β))⁻¹ •
+      (configMeasure N E).withDensity fun U ↦
+        ENNReal.ofReal (Real.exp (-2 * β) ^ P.card * ∏ p ∈ P, (1 + activity β (plaqAction p U)))
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:409:0: @plaqAction_activation_bounds : ∀ {N : ℕ} {E : Type u_1} {β : ℝ},
+  0 ≤ β →
+    ∀ (p : Fin 4 → E × Bool) (U : ConfigSpace N E),
+      0 ≤ activity β (plaqAction p U) ∧
+        0 ≤ activationProbability β (plaqAction p U) ∧
+          activationProbability β (plaqAction p U) ≤ 1 - Real.exp (-2 * β) ∧ 1 - Real.exp (-2 * β) ≤ 2 * β
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:410:0: su2_anchor_activation_extremes : ∀ (β : ℝ),
+  activationProbability β (plaqAction anchorPlaquette 1) = 1 - Real.exp (-2 * β) ∧
+    activity β (plaqAction anchorPlaquette (centerFlip 0)) = 0
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:50:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+✖ [3296/3296] Building PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure (6.5s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/s939-activated-measure/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/s939-activated-measure/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/s939-activated-measure/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/s939-activated-measure/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/s939-activated-measure/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/s939-activated-measure/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/s939-activated-measure/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/s939-activated-measure/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/s939-activated-measure/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/s939-activated-measure/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/s939-activated-measure/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/s939-activated-measure/PhysProof/PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean -o /home/mischa/.codex/worktrees/s939-activated-measure/PhysProof/.lake/build/lib/lean/PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.olean -i /home/mischa/.codex/worktrees/s939-activated-measure/PhysProof/.lake/build/lib/lean/PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.ilean -c /home/mischa/.codex/worktrees/s939-activated-measure/PhysProof/.lake/build/ir/PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.c --setup /home/mischa/.codex/worktrees/s939-activated-measure/PhysProof/.lake/build/ir/PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.setup.json --json
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:60:0: @Activation : {E : Type u_2} → Finset (Fin 4 → E × Bool) → Type u_2
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:61:0: @activationWeight : {N : ℕ} → {E : Type u_2} → (P : Finset (Fin 4 → E × Bool)) → ℝ → Activation P → ConfigSpace N E → ℝ
+error: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:79:80: Invalid field `exp`: The environment does not contain `Continuous.exp`, so it is not possible to project the field `exp` from an expression
+  Continuous.mul continuous_const (Continuous.sub continuous_const (continuous_plaqAction p))
+of type
+  Continuous ((fun x ↦ ?m.44) * fun x ↦ ?m.57 - plaqAction p x)
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:94:0: `measurable_activationDensity` does not use the following hypothesis in its type:
+  • [Fintype E] (#3)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:101:0: automatically included section variable(s) unused in theorem `PhysProof.WilsonGibbs.measurable_activationEmbedding`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:100:0: `measurable_activationEmbedding` does not use the following hypothesis in its type:
+  • [Fintype E] (#3)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:119:0: automatically included section variable(s) unused in theorem `PhysProof.WilsonGibbs.sum_activationDensity`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:118:0: `sum_activationDensity` does not use the following hypothesis in its type:
+  • [Fintype E] (#3)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+error: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:136:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Measure.sum fun n ↦ Measure.withDensity ?m.52 fun U ↦ ENNReal.ofReal (activationWeight P β n U)
+in the target expression
+  (Measure.sum fun i ↦
+      Measure.map (fun x ↦ x) ((configMeasure N E).withDensity fun U ↦ ENNReal.ofReal (activationWeight P β i U))) =
+    (configMeasure N E).withDensity fun U ↦ ENNReal.ofReal (Real.exp (-β * wilsonGibbsAction P U))
+
+N : ℕ
+E : Type u_1
+inst✝ : Fintype E
+P : Finset (Fin 4 → E × Bool)
+β : ℝ
+hβ : 0 ≤ β
+⊢ (Measure.sum fun i ↦
+      Measure.map (fun x ↦ x) ((configMeasure N E).withDensity fun U ↦ ENNReal.ofReal (activationWeight P β i U))) =
+    (configMeasure N E).withDensity fun U ↦ ENNReal.ofReal (Real.exp (-β * wilsonGibbsAction P U))
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:135:32: This simp argument is unused:
+  Measure.map_id
+
+Hint: Omit it from the simp argument list.
+  simp only [Function.comp_def,̵ ̵M̵e̵a̵s̵u̵r̵e̵.̵m̵a̵p̵_̵i̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:154:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.22 (Prod.fst ⁻¹' Set.univ)
+in the target expression
+  (activatedJointUnnormalized P β) Set.univ = ENNReal.ofReal (partitionZ (configMeasure N E) (wilsonGibbsAction P) β)
+
+N : ℕ
+E : Type u_1
+inst✝ : Fintype E
+P : Finset (Fin 4 → E × Bool)
+β : ℝ
+hβ : 0 ≤ β
+⊢ (activatedJointUnnormalized P β) Set.univ = ENNReal.ofReal (partitionZ (configMeasure N E) (wilsonGibbsAction P) β)
+error: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:176:28: failed to synthesize instance of type class
+  Decidable (A ∈ T)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:200:83: unsolved goals
+N : ℕ
+E : Type u_1
+inst✝ : Fintype E
+P : Finset (Fin 4 → E × Bool)
+β : ℝ
+S : Set (ConfigSpace N E)
+hS : MeasurableSet S
+A : Activation P
+⊢ (ENNReal.ofReal (partitionZ (configMeasure N E) (wilsonGibbsAction P) β))⁻¹ *
+      (↑(Fintype.card (Activation P)) * sorry ()) =
+    (ENNReal.ofReal (partitionZ (configMeasure N E) (wilsonGibbsAction P) β))⁻¹ *
+      ∫⁻ (U : ConfigSpace N E) in S, ENNReal.ofReal (activationWeight P β A U) ∂configMeasure N E
+error: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:208:31: failed to synthesize instance of type class
+  Decidable (A = emptyActivation P)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:211:2: unsolved goals
+case pos
+N : ℕ
+E : Type u_1
+inst✝ : Fintype E
+P : Finset (Fin 4 → E × Bool)
+U : ConfigSpace N E
+⊢ 1 = sorry ()
+error: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:213:2: unsolved goals
+case neg
+N : ℕ
+E : Type u_1
+inst✝ : Fintype E
+P : Finset (Fin 4 → E × Bool)
+A : Activation P
+U : ConfigSpace N E
+h : ¬A = emptyActivation P
+hne : ↑A ≠ ∅
+hcard : (↑A).card ≠ 0
+⊢ 0 = sorry ()
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:217:38: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  simp [activationWeight, activity, h,̵ ̵h̵card]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:231:2: unsolved goals
+case h₀
+N : ℕ
+E : Type u_1
+inst✝ : Fintype E
+P : Finset (Fin 4 → E × Bool)
+A : Activation P
+a✝ : A ∈ Finset.univ
+hA : A ≠ emptyActivation P
+⊢ sorry () ≤ 0 ∨ Measure.map (fun U ↦ (U, A)) (configMeasure N E) = 0
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:229:38: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  simp only [activationWeight_zero, i̵f̵_̵t̵r̵u̵e̵,̵ ̵ENNReal.ofReal_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:229:47: This simp argument is unused:
+  ENNReal.ofReal_one
+
+Hint: Omit it from the simp argument list.
+  simp only [activationWeight_zero, if_true,̵ ̵E̵N̵N̵R̵e̵a̵l̵.̵o̵f̵R̵e̵a̵l̵_̵o̵n̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:232:33: This simp argument is unused:
+  hA
+
+Hint: Omit it from the simp argument list.
+  simp [activationWeight_zero,̵ ̵h̵A̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:236:0: automatically included section variable(s) unused in theorem `PhysProof.WilsonGibbs.activation_empty_unique`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:235:0: `activation_empty_unique` does not use the following hypothesis in its type:
+  • [Fintype E] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:273:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:282:0: @activatedJoint_fst : ∀ {N : ℕ} {E : Type u_2} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool)) {β : ℝ},
+  0 ≤ β → Measure.map Prod.fst (activatedJoint P β) = wilsonGibbs P β
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:283:0: @activatedJoint_isProbability : ∀ {N : ℕ} {E : Type u_2} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool)) {β : ℝ},
+  0 ≤ β → IsProbabilityMeasure (activatedJoint P β)
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:284:0: @activatedJoint_rectangle : ∀ {N : ℕ} {E : Type u_2} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool)) (β : ℝ)
+  (S : Set (ConfigSpace N E)),
+  MeasurableSet S →
+    ∀ (T : Set (Activation P)),
+      (activatedJoint P β) (S ×ˢ T) =
+        (ENNReal.ofReal (partitionZ (configMeasure N E) (wilsonGibbsAction P) β))⁻¹ * ∑ A, sorry
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:285:0: @activatedJoint_fiber : ∀ {N : ℕ} {E : Type u_2} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool)) (β : ℝ)
+  (S : Set (ConfigSpace N E)),
+  MeasurableSet S →
+    ∀ (A : Activation P),
+      (activatedJoint P β) (S ×ˢ {A}) =
+        (ENNReal.ofReal (partitionZ (configMeasure N E) (wilsonGibbsAction P) β))⁻¹ *
+          ∫⁻ (U : ConfigSpace N E) in S, ENNReal.ofReal (activationWeight P β A U) ∂configMeasure N E
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:286:0: @activatedJoint_zero : ∀ {N : ℕ} {E : Type u_2} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool)),
+  activatedJoint P 0 = Measure.map (fun U ↦ (U, emptyActivation P)) (configMeasure N E)
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:287:0: @activatedJoint_empty : ∀ {N : ℕ} {E : Type u_2} [inst : Fintype E] (β : ℝ),
+  activatedJoint ∅ β = Measure.map (fun U ↦ (U, emptyActivation ∅)) (configMeasure N E)
+error: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:300:0: activatedJoint_fst contains sorry
+error: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:301:0: activatedJoint_isProbability contains sorry
+error: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:302:0: activatedJoint_rectangle contains sorry
+error: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:303:0: activatedJoint_fiber contains sorry
+error: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:304:0: activatedJoint_zero contains sorry
+error: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:307:0: assert_pure_kernel failed: 'PhysProof.WilsonGibbs.continuous_activationWeight' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:309:0: assert_pure_kernel failed: 'PhysProof.WilsonGibbs.measurable_activationDensity' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:310:0: assert_pure_kernel failed: 'PhysProof.WilsonGibbs.activatedJointUnnormalized_fst' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:311:0: assert_pure_kernel failed: 'PhysProof.WilsonGibbs.activatedJointUnnormalized_univ' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:312:0: assert_pure_kernel failed: 'PhysProof.WilsonGibbs.activatedJoint_fst' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:313:0: assert_pure_kernel failed: 'PhysProof.WilsonGibbs.activatedJoint_isProbability' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:314:0: assert_pure_kernel failed: 'PhysProof.WilsonGibbs.activatedJoint_rectangle' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:315:0: assert_pure_kernel failed: 'PhysProof.WilsonGibbs.activatedJoint_fiber' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:316:0: assert_pure_kernel failed: 'PhysProof.WilsonGibbs.activatedJoint_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:321:0: 'PhysProof.WilsonGibbs.activatedJoint_fst' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:322:0: 'PhysProof.WilsonGibbs.activatedJoint_isProbability' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:323:0: 'PhysProof.WilsonGibbs.activatedJoint_rectangle' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure
+error: build failed
