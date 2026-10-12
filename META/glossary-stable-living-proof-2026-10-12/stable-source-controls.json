@@ -1,0 +1,82 @@
+{
+  "checker_path": "scripts/check-glossary-coverage.py",
+  "checker_sha256": "8c1cf128875bcf43bdcac1854542a9f37af891baed91bb195a1f8123ccf4e2bb",
+  "fixture_scope": "Temporary isolated files only; no production checker/source changed. STRATEGY independence is only for this entry, not all glossary reviews.",
+  "controls": [
+    {
+      "name": "current exact stable note is reviewed",
+      "result": {
+        "bound": true,
+        "errors": [],
+        "stale": []
+      },
+      "passed": true
+    },
+    {
+      "name": "one-byte note change makes review stale",
+      "result": {
+        "bound": true,
+        "errors": [],
+        "stale": [
+          "source changed: docs/LIVING-PROOF.md"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "restored exact note is current",
+      "result": {
+        "bound": true,
+        "errors": [],
+        "stale": []
+      },
+      "passed": true
+    },
+    {
+      "name": "strategy AUTO-only status change leaves stable source current",
+      "result": {
+        "bound": true,
+        "errors": [],
+        "stale": []
+      },
+      "passed": true
+    },
+    {
+      "name": "changed matching phrase is still rejected",
+      "result": {
+        "bound": true,
+        "errors": [],
+        "stale": [
+          "entry wording or matching forms changed after review"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "changed scientific wording is still rejected",
+      "result": {
+        "bound": true,
+        "errors": [],
+        "stale": [
+          "entry wording or matching forms changed after review"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "changed immutable receipt is rejected",
+      "result": {
+        "bound": true,
+        "errors": [
+          "authored review receipt changed",
+          "source snapshot differs from authored evidence: docs/LIVING-PROOF.md",
+          "source snapshots must cover every authored local source",
+          "review source lacks authored evidence: docs/LIVING-PROOF.md"
+        ],
+        "stale": []
+      },
+      "passed": true
+    }
+  ],
+  "passed": 7
+}

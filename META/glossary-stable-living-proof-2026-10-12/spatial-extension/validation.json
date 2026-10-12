@@ -1,0 +1,1197 @@
+{
+  "schema_version": 1,
+  "task": "glossary-stable-living-proof-2026-10-12",
+  "assigned_session": 952,
+  "recorded_at": "2026-10-12T15:18:05.956485+00:00",
+  "source_commit": "f131cbf55bf361361f6299e343337509c05b689d",
+  "signature": "G",
+  "reviewed_spatial_dependency": "183485c750724a739985e1c3c9793548c0dd1235",
+  "merge_commit": "2a2e3b5ed1c0c5e2cda640550abb221ce15e9ab5",
+  "previous_719_stage": {
+    "evidence_commit": "6b18f822d844812799ab517381307ee5b9e4b442",
+    "validation_path": "META/glossary-stable-living-proof-2026-10-12/validation.json",
+    "validation_sha256": "61c7983b7bab7becddb2b541ff8785dd941f232d096fcf86798b83aa403e3e0f",
+    "immutable_artifacts": 425
+  },
+  "scope": "Extend previously reviewed stable Living Proof repair and aggregate mapping to the separately reviewed spatial-symmetry dependency. Stable note and all631 entry bytes unchanged. No new Lean, checker, runtime, global state, publication or lifecycle edits.",
+  "verdict": "PASS",
+  "source_hashes": {
+    "docs/LIVING-PROOF.md": "15dac054f5c4841188138e96a6e2932241ad52c768b174293cc88bd7f0829dcb",
+    "dashboard/src/data/glossary-entries.json": "c6b6b90405fd5231040f48441463e57dc32151ae70632b83358f2102319a7bf6",
+    "dashboard/src/data/glossary-coverage.json": "d4e0cb7d7c097ab761c61d1e146def10fdf14f63a47c817fa62761063698468d",
+    "dashboard/src/html/glossary-template.html": "c91af82b7c92d9a3ca3eb6a21a0689da6312501f9d3a4d4d4e8921e89439ba17",
+    "dashboard/src/html/glossary.js": "ef7995af1442d1a19e845db970160f7ff6afd7da28768ba6b22f59e8d7a82868",
+    "dashboard/src/lib/glossary-index.js": "9b07ed71f07eb377e62c2866c9189635d6d0dd9aae2dd56801a64ada47595123",
+    "docs/generated/dashboard-glossary.md": "ffd012db783da98c01e7d5ebe964051848014df85e037850b868d8d0a8c6761a"
+  },
+  "checks": [
+    {
+      "name": "spatial-build",
+      "path": "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/receipt.json",
+      "sha256": "1093282f1e71d4ac78b3376cffc5d9d48751927936234e233a5d6c18d9e69e62",
+      "exit_code": 0
+    },
+    {
+      "name": "spatial-freshness",
+      "path": "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/receipt.json",
+      "sha256": "92608cc8733929de7d9449a6fec9ab642cea38232c7fe84ba99ff26f6296d806",
+      "exit_code": 0
+    },
+    {
+      "name": "spatial-generate",
+      "path": "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/receipt.json",
+      "sha256": "71707db41e0e3acc1bfd111ee9c7cd8fc96d4262c0e5bfe97c41bdecf9c32a64",
+      "exit_code": 0
+    },
+    {
+      "name": "spatial-generation",
+      "path": "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/receipt.json",
+      "sha256": "8fb33b71d96031b4184f7d21d8e5afddf4bc1cc187b45bc99dbc247e060fbf7c",
+      "exit_code": 0
+    },
+    {
+      "name": "spatial-matching",
+      "path": "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/receipt.json",
+      "sha256": "a57522b84c8d6c8092036d856a466268dc21b175d673c9880d5d172acc15cf01",
+      "exit_code": 0
+    },
+    {
+      "name": "spatial-pages",
+      "path": "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/receipt.json",
+      "sha256": "f7275bab5f2a73895b281ae6d350b731cdc1ca32d2676328ff5e7b487f977f03",
+      "exit_code": 0
+    },
+    {
+      "name": "spatial-semantic",
+      "path": "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/receipt.json",
+      "sha256": "3f817294b8a6fd5ff8cebe3da9350d415495e8963df8cadaa5d9c8d6dd38deb0",
+      "exit_code": 0
+    },
+    {
+      "name": "spatial-smoke",
+      "path": "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/receipt.json",
+      "sha256": "40a7dcc8dc122daf18c74b0446cb3498f12248a177f5d6e051e93b0634d06376",
+      "exit_code": 0
+    },
+    {
+      "name": "spatial-source-commit",
+      "path": "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/receipt.json",
+      "sha256": "fa04e29a1c11d4d81bdea42e95f6e43c7d20c587f20f1aac4e0eb27ab50c5549",
+      "exit_code": 0
+    },
+    {
+      "name": "spatial-strict-coverage",
+      "path": "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/receipt.json",
+      "sha256": "81571d994cdd1c85f1898ace6b78f13fa8eca691d77e91ca851cc1dd0af2a5d8",
+      "exit_code": 0
+    }
+  ],
+  "coverage": {
+    "entries": 631,
+    "current_reviews": 631,
+    "leaf_modules": 719,
+    "all_lean_sources_including_root": 720,
+    "hard_findings": 0,
+    "advisory_findings": 0,
+    "report_current_session": 952,
+    "session_note": "Existing dependency journals now reach952; worker remains assigned952 and creates no journal."
+  },
+  "preservation": {
+    "all_720_lean_sources_and_six_inputs_unchanged_from_reviewed_dependency": true,
+    "all_631_entries_and_signed_note_unchanged_from_prior_stage": true,
+    "all_719_stage_committed_evidence_unchanged": true,
+    "eleven_auxiliary_outputs_restored_after_each_command": true,
+    "no_unexpected_tracked_or_index_change": true,
+    "two_authorized_generator_inputs_remain_unstaged": true
+  },
+  "browser_and_smoke": "Existing broad route suite rerun against rebuilt local bundle with its declared fixtures. All hard smoke assertions passed with one pre-existing soft D3 warning. Prior targeted Living Proof desktop/keyboard/mobile validation remains preserved; no new targeted rerun is claimed because entry and note bytes are unchanged.",
+  "inherited_validation": "The imported Lean source has independent targeted and combined validation at its submitted dependency; this glossary worker did not compile Lean or claim fresh kernel replay.",
+  "limits": [
+    "719-source and720-source validation stages are distinct.",
+    "All coverage claims are exact to this dependency; later modules are not silently included.",
+    "Source commit hook rebuilt successfully without changing tested source bytes.",
+    "Integration and public verification are integrator gates, not this local receipt."
+  ],
+  "artifacts": {
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/aux-0.after.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/aux-0.before.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/aux-1.after.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/aux-1.before.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/aux-10.after.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/aux-10.before.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/aux-2.after.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/aux-2.before.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/aux-3.after.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/aux-3.before.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/aux-4.after.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/aux-4.before.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/aux-5.after.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/aux-5.before.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/aux-6.after.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/aux-6.before.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/aux-7.after.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/aux-7.before.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/aux-8.after.gz": {
+      "sha256": "f250405b245b5b2bc88633adade37db8c5e18b3a11d243cc8a7f98356fa6ce90",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/aux-8.before.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/aux-9.after.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/aux-9.before.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/command.log": {
+      "sha256": "985733094b7555c319b1b931e88310337be4d79ddd982ba37a7939a5b62e1f01",
+      "bytes": 3661
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/command.log.gz": {
+      "sha256": "a5d0ee04827889df72639167f092f9fe4a07934c8de5c8af82397f274e035189",
+      "bytes": 1218
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/receipt.json": {
+      "sha256": "1093282f1e71d4ac78b3376cffc5d9d48751927936234e233a5d6c18d9e69e62",
+      "bytes": 4641
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-build/tracked-before.json.gz": {
+      "sha256": "4366b68f0ff19b1584e270877d5e6865ff25288945be2544d1062d8969ba1055",
+      "bytes": 834396
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/aux-0.after.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/aux-0.before.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/aux-1.after.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/aux-1.before.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/aux-10.after.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/aux-10.before.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/aux-2.after.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/aux-2.before.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/aux-3.after.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/aux-3.before.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/aux-4.after.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/aux-4.before.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/aux-5.after.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/aux-5.before.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/aux-6.after.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/aux-6.before.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/aux-7.after.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/aux-7.before.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/aux-8.after.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/aux-8.before.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/aux-9.after.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/aux-9.before.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/command.log": {
+      "sha256": "a4fc3288366fbb6651bdab370de7e27ca323deeffe60ae7b3da6eac1c0d69aed",
+      "bytes": 96
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/command.log.gz": {
+      "sha256": "68bbe808904227a1a7247dc9affbdffc024f0c53d9597dfbe06ada6882220a03",
+      "bytes": 108
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/receipt.json": {
+      "sha256": "92608cc8733929de7d9449a6fec9ab642cea38232c7fe84ba99ff26f6296d806",
+      "bytes": 4636
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-freshness/tracked-before.json.gz": {
+      "sha256": "4366b68f0ff19b1584e270877d5e6865ff25288945be2544d1062d8969ba1055",
+      "bytes": 834396
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/aux-0.after.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/aux-0.before.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/aux-1.after.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/aux-1.before.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/aux-10.after.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/aux-10.before.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/aux-2.after.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/aux-2.before.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/aux-3.after.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/aux-3.before.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/aux-4.after.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/aux-4.before.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/aux-5.after.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/aux-5.before.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/aux-6.after.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/aux-6.before.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/aux-7.after.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/aux-7.before.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/aux-8.after.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/aux-8.before.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/aux-9.after.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/aux-9.before.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/command.log": {
+      "sha256": "640c5c8b7e4f01662f6ecbcb802011db3a0f6da89695b11b3f8deb4f8fab81aa",
+      "bytes": 97
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/command.log.gz": {
+      "sha256": "4410e043848fbed92c832fcf5cb923a651ed875369065d61b74167a3ea9b7631",
+      "bytes": 110
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/receipt.json": {
+      "sha256": "71707db41e0e3acc1bfd111ee9c7cd8fc96d4262c0e5bfe97c41bdecf9c32a64",
+      "bytes": 4621
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generate/tracked-before.json.gz": {
+      "sha256": "3b06ad66b2ad31a8f1db02bda80efee44af3dbe108c43f1094fcb727ac3c2f31",
+      "bytes": 834395
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/aux-0.after.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/aux-0.before.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/aux-1.after.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/aux-1.before.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/aux-10.after.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/aux-10.before.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/aux-2.after.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/aux-2.before.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/aux-3.after.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/aux-3.before.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/aux-4.after.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/aux-4.before.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/aux-5.after.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/aux-5.before.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/aux-6.after.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/aux-6.before.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/aux-7.after.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/aux-7.before.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/aux-8.after.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/aux-8.before.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/aux-9.after.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/aux-9.before.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/command.log": {
+      "sha256": "65a8eb323e8ffc763caaac4a0c56303a39f10bedc14aca79906ee3e34a4a98ef",
+      "bytes": 1117
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/command.log.gz": {
+      "sha256": "790827baa158075db7ebd8feccceb58e7cc832aa21f77f38197eca01deab0050",
+      "bytes": 621
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/receipt.json": {
+      "sha256": "8fb33b71d96031b4184f7d21d8e5afddf4bc1cc187b45bc99dbc247e060fbf7c",
+      "bytes": 4622
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-generation/tracked-before.json.gz": {
+      "sha256": "4366b68f0ff19b1584e270877d5e6865ff25288945be2544d1062d8969ba1055",
+      "bytes": 834396
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/aux-0.after.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/aux-0.before.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/aux-1.after.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/aux-1.before.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/aux-10.after.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/aux-10.before.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/aux-2.after.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/aux-2.before.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/aux-3.after.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/aux-3.before.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/aux-4.after.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/aux-4.before.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/aux-5.after.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/aux-5.before.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/aux-6.after.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/aux-6.before.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/aux-7.after.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/aux-7.before.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/aux-8.after.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/aux-8.before.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/aux-9.after.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/aux-9.before.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/command.log": {
+      "sha256": "119f54d8303b1e4f531a4708c5a5646503012de4672326a909950e57134e51fc",
+      "bytes": 1483
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/command.log.gz": {
+      "sha256": "100f71f844f5c1d018bcdfd3cfa21e02638d6454320e805689a1e39acfe2ac61",
+      "bytes": 840
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/receipt.json": {
+      "sha256": "a57522b84c8d6c8092036d856a466268dc21b175d673c9880d5d172acc15cf01",
+      "bytes": 4620
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-matching/tracked-before.json.gz": {
+      "sha256": "4366b68f0ff19b1584e270877d5e6865ff25288945be2544d1062d8969ba1055",
+      "bytes": 834396
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/aux-0.after.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/aux-0.before.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/aux-1.after.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/aux-1.before.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/aux-10.after.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/aux-10.before.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/aux-2.after.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/aux-2.before.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/aux-3.after.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/aux-3.before.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/aux-4.after.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/aux-4.before.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/aux-5.after.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/aux-5.before.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/aux-6.after.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/aux-6.before.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/aux-7.after.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/aux-7.before.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/aux-8.after.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/aux-8.before.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/aux-9.after.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/aux-9.before.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/command.log": {
+      "sha256": "5574ff25f4b40e1e2905e18a02f4af1de45bbf422c2632f0a8228178ec484c78",
+      "bytes": 1402
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/command.log.gz": {
+      "sha256": "54cbea5969691ca85a5697fe6e6fcf79c3ae3ab7b075e0352829961a4f08cef3",
+      "bytes": 812
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/receipt.json": {
+      "sha256": "f7275bab5f2a73895b281ae6d350b731cdc1ca32d2676328ff5e7b487f977f03",
+      "bytes": 4743
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-pages/tracked-before.json.gz": {
+      "sha256": "4366b68f0ff19b1584e270877d5e6865ff25288945be2544d1062d8969ba1055",
+      "bytes": 834396
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/aux-0.after.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/aux-0.before.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/aux-1.after.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/aux-1.before.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/aux-10.after.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/aux-10.before.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/aux-2.after.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/aux-2.before.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/aux-3.after.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/aux-3.before.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/aux-4.after.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/aux-4.before.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/aux-5.after.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/aux-5.before.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/aux-6.after.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/aux-6.before.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/aux-7.after.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/aux-7.before.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/aux-8.after.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/aux-8.before.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/aux-9.after.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/aux-9.before.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/command.log": {
+      "sha256": "85990f57518b2af8b3f47322cc4d371a4657ad07a38d74e57ad3ae0fa184e379",
+      "bytes": 117
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/command.log.gz": {
+      "sha256": "ddc88833c69c178efa7f1d2d96a4961ba73713af4b6037a41a511c98031581fa",
+      "bytes": 121
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/receipt.json": {
+      "sha256": "3f817294b8a6fd5ff8cebe3da9350d415495e8963df8cadaa5d9c8d6dd38deb0",
+      "bytes": 4630
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-semantic/tracked-before.json.gz": {
+      "sha256": "4366b68f0ff19b1584e270877d5e6865ff25288945be2544d1062d8969ba1055",
+      "bytes": 834396
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/aux-0.after.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/aux-0.before.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/aux-1.after.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/aux-1.before.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/aux-10.after.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/aux-10.before.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/aux-2.after.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/aux-2.before.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/aux-3.after.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/aux-3.before.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/aux-4.after.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/aux-4.before.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/aux-5.after.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/aux-5.before.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/aux-6.after.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/aux-6.before.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/aux-7.after.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/aux-7.before.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/aux-8.after.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/aux-8.before.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/aux-9.after.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/aux-9.before.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/command.log": {
+      "sha256": "013e1558e423e7f31d63090b81d6909244fecf2c14e0ad5a5ec5d2ecb0b2ce88",
+      "bytes": 2407
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/command.log.gz": {
+      "sha256": "643a9e7ee53022691573c3a7e87694fee1228abbea91f78977ba64ada192bec2",
+      "bytes": 1002
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/receipt.json": {
+      "sha256": "40a7dcc8dc122daf18c74b0446cb3498f12248a177f5d6e051e93b0634d06376",
+      "bytes": 4617
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-smoke/tracked-before.json.gz": {
+      "sha256": "4366b68f0ff19b1584e270877d5e6865ff25288945be2544d1062d8969ba1055",
+      "bytes": 834396
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/aux-0.after.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/aux-0.before.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/aux-1.after.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/aux-1.before.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/aux-10.after.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/aux-10.before.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/aux-2.after.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/aux-2.before.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/aux-3.after.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/aux-3.before.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/aux-4.after.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/aux-4.before.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/aux-5.after.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/aux-5.before.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/aux-6.after.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/aux-6.before.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/aux-7.after.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/aux-7.before.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/aux-8.after.gz": {
+      "sha256": "f250405b245b5b2bc88633adade37db8c5e18b3a11d243cc8a7f98356fa6ce90",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/aux-8.before.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/aux-9.after.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/aux-9.before.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/command.log": {
+      "sha256": "7b76677147eebe912a3f2a4d8de8d831cc4bf1a87d0c9231b1a700dd84759ba0",
+      "bytes": 1370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/command.log.gz": {
+      "sha256": "615c7ac351d6e04b677d522f4a3e6a9bf440f097d809a6032c4ea1ceee9cf4cf",
+      "bytes": 716
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/receipt.json": {
+      "sha256": "fa04e29a1c11d4d81bdea42e95f6e43c7d20c587f20f1aac4e0eb27ab50c5549",
+      "bytes": 4676
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-source-commit/tracked-before.json.gz": {
+      "sha256": "b17dfafdbe833f59714b91f722678f00b8de36f81d3119ff9be5bce64d0029f3",
+      "bytes": 834506
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/aux-0.after.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/aux-0.before.gz": {
+      "sha256": "b427ecdd1d34261a7e61e103bc6e6101364be68345c6a0c868e4d6359eabd914",
+      "bytes": 4370
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/aux-1.after.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/aux-1.before.gz": {
+      "sha256": "2d67e6f92b314db201f6a32efa4df46fa6f262d2ff1cd15907ce2cfc49944aa3",
+      "bytes": 70679
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/aux-10.after.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/aux-10.before.gz": {
+      "sha256": "642b1e23f98c333bdd68f90a8ff7686ebe4eb56c40e0488c440be85040bf353e",
+      "bytes": 313
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/aux-2.after.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/aux-2.before.gz": {
+      "sha256": "8b68dc7fe4bcbe5f9a249f42c77c7543748df96e92bac6dac81b2f050ecd944b",
+      "bytes": 10774
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/aux-3.after.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/aux-3.before.gz": {
+      "sha256": "e861cc90fe024cf85ec000e468fc90b5b4232c6c320ac6da607d7f666048f9c6",
+      "bytes": 5562
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/aux-4.after.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/aux-4.before.gz": {
+      "sha256": "dfab6d5f28dec028bc4cabfe843b0e580a0fb9e0db9500a54e689f478a9827af",
+      "bytes": 15164
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/aux-5.after.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/aux-5.before.gz": {
+      "sha256": "20f0a693be13c0dff2f02c6a5065d0929c17ed425ef563f107b5359361616e83",
+      "bytes": 8200
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/aux-6.after.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/aux-6.before.gz": {
+      "sha256": "ae2f8d85fcb93d7940d0a2beb3600a265f1fee7b736d522de2b0de1978e2bf21",
+      "bytes": 8020
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/aux-7.after.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/aux-7.before.gz": {
+      "sha256": "4b65d517b92da8d58642fe2b4858ce462c2fdf8057e7af0bfd27dc62e775465e",
+      "bytes": 259746
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/aux-8.after.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/aux-8.before.gz": {
+      "sha256": "6efebdc81bce927ff0dc4ebe11d622bd50ec04127aa25e6bf4c42e47b3d6e435",
+      "bytes": 90832
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/aux-9.after.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/aux-9.before.gz": {
+      "sha256": "694ae975358503e4c8a5cef8f75554753ddd1cc3681e0b10e8a5a336bd461e6b",
+      "bytes": 2631
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/command.log": {
+      "sha256": "155a2fc240e020c06129a0b592d3cf62ac65c1d8b190a866ecfdf94e1998b708",
+      "bytes": 644
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/command.log.gz": {
+      "sha256": "3dd843da59008bafc1c6de1f6595227d31c75459caf6f6d057c1f013708f9324",
+      "bytes": 386
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/receipt.json": {
+      "sha256": "81571d994cdd1c85f1898ace6b78f13fa8eca691d77e91ca851cc1dd0af2a5d8",
+      "bytes": 4786
+    },
+    "META/glossary-stable-living-proof-2026-10-12/checks/spatial-strict-coverage/tracked-before.json.gz": {
+      "sha256": "4366b68f0ff19b1584e270877d5e6865ff25288945be2544d1062d8969ba1055",
+      "bytes": 834396
+    },
+    "META/glossary-stable-living-proof-2026-10-12/spatial-extension/coverage.json": {
+      "sha256": "6a60056cd86654036f12c8ef215bba4d749096b69ddff78c50262f1b87b25304",
+      "bytes": 1044996
+    },
+    "META/glossary-stable-living-proof-2026-10-12/spatial-extension/dependency.json": {
+      "sha256": "181a3de9aafab8f57e5bedc4a37d09e6312ce0a546dc03c9d06dc2b98c783dd7",
+      "bytes": 94855
+    },
+    "META/glossary-stable-living-proof-2026-10-12/spatial-extension/lossless-inventory-archives.json": {
+      "sha256": "cd96df22f96157df4d07542c2eb9cd2ae4a30d403d2f00770735dd944d9a4fa4",
+      "bytes": 4285
+    },
+    "META/glossary-stable-living-proof-2026-10-12/spatial-extension/module-review.json": {
+      "sha256": "a51577702d5a8d9b6e243feed12bde44d73ec837190a7c55a7d6a8aecdf3d3fd",
+      "bytes": 4899
+    },
+    "META/glossary-stable-living-proof-2026-10-12/spatial-extension/peer-source-review.json": {
+      "sha256": "be12280981adfcea9aef7417c408d1e297375c81acf4dacb9d155503db405ea8",
+      "bytes": 815
+    },
+    "META/glossary-stable-living-proof-2026-10-12/spatial-extension/preservation.json": {
+      "sha256": "ce2d71f9bb87e316c639e0793cc083a9f391ae66e6e62f3344909e85067919c6",
+      "bytes": 68130
+    },
+    "META/glossary-stable-living-proof-2026-10-12/spatial-extension/screenshots/compassionate-plain-language-desktop.png": {
+      "sha256": "5ce0224f8139ed8832baad869f2cd9dd4af6855ad550a064a393537835860bc8",
+      "bytes": 285498
+    },
+    "META/glossary-stable-living-proof-2026-10-12/spatial-extension/screenshots/materials-prose-desktop.png": {
+      "sha256": "2ae9e9234d7e617d412b43b241b1a0e645429583d1a729487ba5419e80cfe0ca",
+      "bytes": 238377
+    },
+    "META/glossary-stable-living-proof-2026-10-12/spatial-extension/screenshots/paper-desktop.png": {
+      "sha256": "7968b72b28a0d4355edf5b94b0ef966d3eae7d33fd57844552c4d32fbf2d40b2",
+      "bytes": 248648
+    },
+    "META/glossary-stable-living-proof-2026-10-12/spatial-extension/screenshots/paper-mobile.png": {
+      "sha256": "6294b9ac358178d0695157c09af4cc52175005f176dbdac8890a901cd418a994",
+      "bytes": 115014
+    }
+  }
+}
