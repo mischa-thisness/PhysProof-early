@@ -1,0 +1,131 @@
+{
+  "task": "m2-strong-coupling-example-2026-10-12",
+  "agent": "Codex strong-coupling-example proof worker",
+  "session_id": 943,
+  "assignment": "Parent explicitly assigned session 943 before this new task; every source/build/submission action uses 943. Precursor null-session builds remain unchanged in their own receipts.",
+  "base": "8fb3a5bb632cffe4dc3e4a1660ae5312b106cbbd",
+  "dependency_base": "a1532e3e2e1ac74887e71f8f9e92c3aec03a9824",
+  "dependencies": [
+    {
+      "task": "m2-torus-nondegenerate-2026-10-12",
+      "commit": "6cad1ac393291bd444177f3e2cf6f6c101fd82e8"
+    },
+    {
+      "task": "m2-strong-coupling-decay-2026-10-12",
+      "commit": "39ad79b79c8bb533acbc2813890c1b0ccf2fb27a"
+    }
+  ],
+  "source": "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingExample.lean",
+  "source_sha256": "6205e2e03f6d5485d644f4a76de5d137153383f64692cbd36545308993c28cec",
+  "builds": [
+    {
+      "attempt": "01",
+      "command_receipt": "build-01.command.json",
+      "environment": {
+        "session_id": 943,
+        "PHYSPROOF_SESSION_ID": "943",
+        "SESSION_ID": null,
+        "LAKE_NO_EMIT": "1",
+        "agent": "Codex strong-coupling-example proof worker",
+        "investigation_id": "m2-strong-coupling-example-2026-10-12",
+        "command": [
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingExample"
+        ],
+        "started_at": "2026-10-12T08:38:55.728697+00:00",
+        "source_sha256": "da4e09206d77a81244e152568af0be2cdcb07c7392e3299bafeddd9b36d50e55",
+        "dependency_base": "a1532e3e2e1ac74887e71f8f9e92c3aec03a9824"
+      },
+      "exit": 1,
+      "exit_receipt": "build-01.log.exit",
+      "source_snapshot": "build-01.source.lean.txt",
+      "source_sha256": "da4e09206d77a81244e152568af0be2cdcb07c7392e3299bafeddd9b36d50e55",
+      "log": "build-01.log.gz",
+      "log_sha256": "3a6a82eb226526ee1b16ee8751e5fe0255218334c915b5c6fa73c0b740ab62bc",
+      "compressed_log_sha256": "63d1097536228a84df12b6be7a63b9b3b75a72bbb00ee6618292a78353164592"
+    },
+    {
+      "attempt": "02",
+      "command_receipt": "build-02.command.json",
+      "environment": {
+        "session_id": 943,
+        "PHYSPROOF_SESSION_ID": "943",
+        "SESSION_ID": null,
+        "LAKE_NO_EMIT": "1",
+        "agent": "Codex strong-coupling-example proof worker",
+        "investigation_id": "m2-strong-coupling-example-2026-10-12",
+        "command": [
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingExample"
+        ],
+        "started_at": "2026-10-12T08:43:07.909167+00:00",
+        "source_sha256": "6205e2e03f6d5485d644f4a76de5d137153383f64692cbd36545308993c28cec",
+        "dependency_base": "a1532e3e2e1ac74887e71f8f9e92c3aec03a9824"
+      },
+      "exit": 0,
+      "exit_receipt": "build-02.log.exit",
+      "source_snapshot": "build-02.source.lean.txt",
+      "source_sha256": "6205e2e03f6d5485d644f4a76de5d137153383f64692cbd36545308993c28cec",
+      "log": "build-02.log.gz",
+      "log_sha256": "5e62e73def5b95a96111147ee000665be9f2ef1c7670aaa9828c540337bf92dd",
+      "compressed_log_sha256": "df42ec20ae7f5fb50971ce682e7f3a0757009d59d4041759610b3f8d2882a2d7"
+    }
+  ],
+  "final_build": {
+    "jobs": 3375,
+    "actual_target_seconds": 1.8,
+    "own_warnings": 0,
+    "own_errors": 0,
+    "no_sorry_guards": 3,
+    "pure_kernel_guards": 6,
+    "printed_standard_only_closures": [
+      "four_covariance_le_one_fifth",
+      "four_m2_witness",
+      "m2_four_uniform"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "cache": {
+    "source": "/home/mischa/.codex/worktrees/m2-covariance-integration/PhysProof/.lake",
+    "method": "cp -a --reflink=auto then bash scripts/setup-worktree.sh",
+    "private_directory": true,
+    "symlink": false
+  },
+  "compiler_slot_released": true,
+  "source_repairs": [
+    "Open LatticeRectangle to resolve Edge",
+    "Local maxRecDepth 16384 for four_separated_one; no proof or statement change"
+  ],
+  "existing_statements_modified": false,
+  "root_import_modified": false,
+  "scope": [
+    "Actual four-dimensional side-four SU(2) Wilson law at beta 1/320",
+    "Full four-link normalized plaquette observables with locality, gauge invariance, positive variance, and graph separation one",
+    "Absolute covariance upper bound 1/5; no nonzero cross covariance claim",
+    "Uniform finite-torus constants C=3K/5 (nonnegative), a=log 2>0, beta0=1/160>0 before N,L quantifiers",
+    "No physical-distance conversion, infinite-volume construction, continuum limit, or mass gap"
+  ],
+  "independent_review": {
+    "status": "PASS",
+    "reviewer": "/root/joint_measure",
+    "source_sha256": "6205e2e03f6d5485d644f4a76de5d137153383f64692cbd36545308993c28cec",
+    "scope": [
+      "Complete final mathematical source and exact statement preservation",
+      "Both lossless compressed/raw log hashes, exits, source snapshots and environments",
+      "Actual target build and no own warnings/errors",
+      "No-sorry and pure-kernel guards; standard-only axiom closures",
+      "Explicit session 943 chronology from start; dependency null-session records preserved"
+    ],
+    "reviewer_compiled_or_edited": false
+  },
+  "source_commit": "61c57e8687ea604b99eb2b9543b6a8cb83b9d7fc",
+  "source_signature": "Good signature, git verify-commit",
+  "normal_hooks": "Passed with expected canonical sorry catalogue warning; no hooks skipped and no catalogue edit",
+  "author": "mischa <github+mischa@thisness.us>"
+}
