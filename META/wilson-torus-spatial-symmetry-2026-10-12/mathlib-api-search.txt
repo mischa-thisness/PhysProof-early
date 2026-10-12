@@ -1,0 +1,25 @@
+Mathlib/MeasureTheory/Constructions/Pi.lean SHA256 fc458dc8dcc870458fbd4f6146cc3b4494cf08fdb9db78b657584c3eba894a9e
+744: theorem measurePreserving_piCongrLeft (f : ι' ≃ ι) :
+753: theorem volume_measurePreserving_piCongrLeft (α : ι → Type*) (f : ι' ≃ ι)
+756:   measurePreserving_piCongrLeft (fun _ ↦ volume) f
+906:   measurePreserving_piCongrLeft (fun i : ↥(s ∪ t) ↦ μ i) e |>.comp <|
+942:   convert (measurePreserving_piCongrLeft (fun i : α₂ ↦ ν i) eα).comp
+Mathlib/MeasureTheory/MeasurableSpace/Embedding.lean SHA256 399e6419f1936d85a35dd8f6e50e43dd6545bb2d993097f9fd32ac44abb6e6d5
+479: def piCongrLeft (f : δ ≃ δ') : (∀ b, π (f b)) ≃ᵐ ∀ a, π a where
+485: theorem coe_piCongrLeft (f : δ ≃ δ') :
+Mathlib/Logic/Equiv/Basic.lean SHA256 5ac71ef31ce16602875857ac865c0f7a404bcd25eb97ce882803735df22cdd87
+646: theorem swap_apply_def (a b x : α) : swap a b x = if x = a then b else if x = b then a else x :=
+650: theorem swap_apply_left (a b : α) : swap a b a = b :=
+654: theorem swap_apply_right (a b : α) : swap a b b = a := by
+657: theorem swap_apply_of_ne_of_ne {a b x : α} : x ≠ a → x ≠ b → swap a b x = x := by
+699: theorem swap_apply_self (i j a : α) : swap i j (swap i j a) = a := by
+707: theorem swap_apply_eq_iff {x y z w : α} : swap x y z = w ↔ z = swap x y w := by
+710: theorem swap_apply_ne_self_iff {a b x : α} : swap a b x ≠ x ↔ a ≠ b ∧ (x = a ∨ x = b) := by
+847: lemma piCongrLeft_apply (f : ∀ a, P (e a)) (b : β) :
+865: lemma piCongrLeft_apply_apply (f : ∀ a, P (e a)) (a : α) :
+871: lemma piCongrLeft_apply_eq_cast {P : β → Sort v} {e : α ≃ β}
+Mathlib/LinearAlgebra/Matrix/Trace.lean SHA256 8053b04dc1c67b3a7d14262acc43b574e521940085e031726947f3c2241b7a73
+77: theorem trace_conjTranspose [StarAddMonoid R] (A : Matrix n n R) : trace Aᴴ = star (trace A) :=
+Mathlib/LinearAlgebra/UnitaryGroup.lean SHA256 0136abe584007ffe1b9e9b0016b792ed92bc2de36fa710e87af9cb87d0808f93
+272: theorem specialUnitaryGroup.coe_star (A : specialUnitaryGroup n α) : (star A).1 = star A.1 := rfl
+276: theorem star_eq_inv (A : specialUnitaryGroup n α) : star A = A⁻¹ :=

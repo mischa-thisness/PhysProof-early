@@ -1,0 +1,45 @@
+{
+  "source": "/home/mischa/.codex/worktrees/wilson-sign-integration/PhysProof/.lake",
+  "destination": "/home/mischa/.codex/worktrees/wilson-torus-spatial-symmetry/PhysProof/.lake",
+  "source_head": "bb1167daa860990402218a9ae6890ef711cd80aa",
+  "base": "bb1167daa860990402218a9ae6890ef711cd80aa",
+  "before_after_source_checks": true,
+  "build_inputs": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+    "PhysProof.lean": "b5d42b0d869b9748396166aad09e1cbdd0034b2d4e79f98eb5c879c8bc37af80",
+    "scripts/setup-worktree.sh": "fcbc3c7de7b2020711db63ac1316af45eb02be67380473336ff8980efefe4852"
+  },
+  "independent_regular_file_inodes": 128143,
+  "sample_byte_checks": {
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.olean": {
+      "sha256": "3b29d98444cf154d94dca4b624be3bda229050e255d3b9bac084ccb3660f4654",
+      "private_inode": 143560940,
+      "donor_inode": 143412046
+    },
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Constructions/Pi.lean": {
+      "sha256": "fc458dc8dcc870458fbd4f6146cc3b4494cf08fdb9db78b657584c3eba894a9e",
+      "private_inode": 143445462,
+      "donor_inode": 143285144
+    }
+  },
+  "started_at": "2026-10-12T14:28:52.568512+00:00",
+  "completed_at": "2026-10-12T14:29:01.721676+00:00",
+  "session_id": 952,
+  "SESSION_ID": null,
+  "LAKE_NO_EMIT": "1",
+  "copy_command": [
+    "cp",
+    "-a",
+    "--reflink=always",
+    "/home/mischa/.codex/worktrees/wilson-sign-integration/PhysProof/.lake",
+    "/home/mischa/.codex/worktrees/wilson-torus-spatial-symmetry/PhysProof/.lake"
+  ],
+  "authorization": "Parent cache-only clearance after canonical718 replay; stable private sign full9035 donor. Compiler hold remains; no artifact copyback.",
+  "all_tracked_lean_count": 1984,
+  "library_lean_count": 718,
+  "root_lean_separately_checked": "PhysProof.lean",
+  "library_plus_root_lean_count": 719
+}
