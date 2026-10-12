@@ -1,0 +1,50 @@
+EXCERPT ONLY: complete successful wrapper log is build-final.log.gz.
+ℹ [3323/3323] Built PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectionBound (2.2s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/m2-connection-bound/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/m2-connection-bound/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/m2-connection-bound/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/m2-connection-bound/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/m2-connection-bound/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/m2-connection-bound/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/m2-connection-bound/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/m2-connection-bound/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/m2-connection-bound/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/m2-connection-bound/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/m2-connection-bound/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/m2-connection-bound/PhysProof/PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectionBound.lean -o /home/mischa/.codex/worktrees/m2-connection-bound/PhysProof/.lake/build/lib/lean/PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectionBound.olean -i /home/mischa/.codex/worktrees/m2-connection-bound/PhysProof/.lake/build/lib/lean/PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectionBound.ilean -c /home/mischa/.codex/worktrees/m2-connection-bound/PhysProof/.lake/build/ir/PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectionBound.c --setup /home/mischa/.codex/worktrees/m2-connection-bound/PhysProof/.lake/build/ir/PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectionBound.setup.json --json
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectionBound.lean:55:0: @activePathEvent : {d L : ℕ} → [inst : NeZero L] → TorusPlaq d L → ℕ → Set (Activation (torusPlaquettes d L))
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectionBound.lean:56:0: @SeparatedAt : {d L : ℕ} → [NeZero L] → Finset (Edge d L) → Finset (Edge d L) → ℕ → Prop
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectionBound.lean:409:0: @unionJoint_connected_le : ∀ {N d L : ℕ} [inst : NeZero L] {β : ℝ},
+  0 ≤ β →
+    ↑(degreeBound d) * activationBound (2 * β) < 1 →
+      ∀ (H : Set (ConfigSpace N (Edge d L) × ConfigSpace N (Edge d L))),
+        MeasurableSet H →
+          ∀ (S T : Finset (Edge d L)),
+            Disjoint S T →
+              ∀ (m : ℕ),
+                SeparatedAt S T m →
+                  (unionJoint (torusPlaquettes d L) β) (H ×ˢ {C | Connected C S T}) ≤
+                    ENNReal.ofReal
+                        (↑(touching S).card * activationBound (2 * β) *
+                            (↑(degreeBound d) * activationBound (2 * β)) ^ m /
+                          (1 - ↑(degreeBound d) * activationBound (2 * β))) *
+                      (unionJoint (torusPlaquettes d L) β) (H ×ˢ Set.univ)
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectionBound.lean:410:0: @unionJoint_connected_le_support_card : ∀ {N d L : ℕ} [inst : NeZero L] {β : ℝ},
+  0 ≤ β →
+    ↑(degreeBound d) * activationBound (2 * β) < 1 →
+      ∀ (H : Set (ConfigSpace N (Edge d L) × ConfigSpace N (Edge d L))),
+        MeasurableSet H →
+          ∀ (S T : Finset (Edge d L)),
+            Disjoint S T →
+              ∀ (m : ℕ),
+                SeparatedAt S T m →
+                  (unionJoint (torusPlaquettes d L) β) (H ×ˢ {C | Connected C S T}) ≤
+                    ENNReal.ofReal
+                        (↑(S.card * (2 * (d - 1))) * activationBound (2 * β) *
+                            (↑(degreeBound d) * activationBound (2 * β)) ^ m /
+                          (1 - ↑(degreeBound d) * activationBound (2 * β))) *
+                      (unionJoint (torusPlaquettes d L) β) (H ×ˢ Set.univ)
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectionBound.lean:411:0: @unionJoint_four_connected_le : ∀ {N L : ℕ} [inst : NeZero L] {β : ℝ},
+  0 ≤ β →
+    β < 1 / 80 →
+      ∀ (H : Set (ConfigSpace N (Edge 4 L) × ConfigSpace N (Edge 4 L))),
+        MeasurableSet H →
+          ∀ (S T : Finset (Edge 4 L)),
+            Disjoint S T →
+              ∀ (m : ℕ),
+                SeparatedAt S T m →
+                  (unionJoint (torusPlaquettes 4 L) β) (H ×ˢ {C | Connected C S T}) ≤
+                    ENNReal.ofReal
+                        (↑(touching S).card * activationBound (2 * β) * (20 * activationBound (2 * β)) ^ m /
+                          (1 - 20 * activationBound (2 * β))) *
+                      (unionJoint (torusPlaquettes 4 L) β) (H ×ˢ Set.univ)
+Build completed successfully (3323 jobs).
