@@ -702,7 +702,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
 
 ## orthogonal projection {#orthogonal-projection}
 
@@ -722,7 +722,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean
 
 ## positive semidefinite {#positive-semidefinite}
 
@@ -812,7 +812,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Normed/Algebra/Exponential.lean" target="_blank" rel="noopener">Exponential.lean</a>, <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
 
 ## Power series / radius of convergence {#power-series}
 
@@ -872,7 +872,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean" target="_blank" rel="noopener">Basic.lean</a>, <code>PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean
 
 ## Measure / integration {#measure-theory}
 
@@ -892,7 +892,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.lean" target="_blank" rel="noopener">Basic.lean</a>, <code>PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean
 
 ## Polarization identity {#polarization-identity}
 
@@ -1162,7 +1162,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/NumberTheory/LSeries/RiemannZeta.lean" target="_blank" rel="noopener">RiemannZeta.lean</a>, <code>PhysProof/Targets/RiemannHypothesis.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Targets/RiemannHypothesis.lean
 
 ## Nontrivial zeta zero {#nontrivial-zero}
 
@@ -1172,7 +1172,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Targets/RiemannHypothesis.lean</code>, <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/NumberTheory/LSeries/RiemannZeta.lean" target="_blank" rel="noopener">RiemannZeta.lean</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Targets/RiemannHypothesis.lean
 
 ## Riemann zeta function {#riemann-zeta}
 
@@ -1192,7 +1192,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Targets/RiemannHypothesis.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Targets/RiemannHypothesis.lean
 
 ## Hurwitz zeta / residue theorem {#hurwitz-zeta-residue}
 
@@ -1232,7 +1232,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Physics/Quantum/HilbertSpaceQM.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/Adjoint.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
 
 ## Energy eigenstate / ground state / vacuum {#ground-state-vacuum}
 
@@ -1891,7 +1891,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Targets/RiemannHypothesis.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Targets/RiemannHypothesis.lean
 
 ## Hawking area theorem {#hawking-area-theorem}
 
@@ -1977,7 +1977,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Physics/Quantum/SchrodingerEquation.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
 
 ## Second quantization {#second-quantization}
 
@@ -2058,7 +2058,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
 
 ## Essential self-adjointness core {#essential-self-adjointness-core}
 
@@ -2234,7 +2234,7 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope comp
 <p>Source: <code>PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean
 
 ## Bravais / reciprocal lattice / Brillouin zone {#bravais-lattice}
 
@@ -3914,7 +3914,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Matched the build/artifac
 <p class="entry-references">Source review: <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
 
 ## lattice gauge theory {#lattice-gauge}
 
@@ -4396,7 +4396,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Targets/RiemannHypothesis.lean</code>, <a href="https://arxiv.org/html/2306.04799" target="_blank" rel="noopener">2306.04799</a>, <a href="https://arxiv.org/html/2503.15449v4" target="_blank" rel="noopener">2503.15449v4</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Targets/RiemannHypothesis.lean
 
 ## Haag–Kastler axioms {#haag-kastler}
 
