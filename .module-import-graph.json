@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T09:56:37.727050+00:00",
+  "generated": "2026-10-12T10:32:05.150200+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -502,7 +502,9 @@
     "PhysProof.Physics.QFT.Constructive.WilsonConfiguration",
     "PhysProof.Physics.QFT.Constructive.WilsonCovarianceComparison",
     "PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure",
+    "PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse",
     "PhysProof.Physics.QFT.Constructive.WilsonLoopSelection",
+    "PhysProof.Physics.QFT.Constructive.WilsonOpenPathSelection",
     "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds",
     "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph",
     "PhysProof.Physics.QFT.Constructive.WilsonPlaquettePaths",
@@ -4635,6 +4637,14 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonTorusNondegenerate"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonLoopSelection",
       "to": "PhysProof.Physics.QFT.Constructive.RectangleHaarPoint"
     },
@@ -4649,6 +4659,14 @@
     {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonLoopSelection",
       "to": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonOpenPathSelection",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonTorusGaugeMeasure"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonOpenPathSelection",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonTorusNondegenerate"
     },
     {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds",
@@ -7116,14 +7134,14 @@
     }
   ],
   "stats": {
-    "node_count": 710,
-    "edge_count": 1600,
+    "node_count": 712,
+    "edge_count": 1604,
     "external_count": 432,
-    "total_bytes": 21121693,
-    "avg_bytes_per_module": 29748.9,
-    "root_count": 123,
+    "total_bytes": 21147331,
+    "avg_bytes_per_module": 29701.3,
+    "root_count": 124,
     "leaf_count": 60,
-    "max_fan_in": 241,
+    "max_fan_in": 242,
     "max_fan_out": 88,
     "subareas": {
       "Algebra": 6,
@@ -7138,7 +7156,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 7,
-      "Physics": 141,
+      "Physics": 143,
       "Targets": 19,
       "Topology": 2,
       "Util": 5,
@@ -7148,7 +7166,7 @@
     "top_external_imports": [
       [
         "Mathlib.Util.AssertNoSorry",
-        308
+        309
       ],
       [
         "Mathlib",
@@ -7291,6 +7309,10 @@
         5
       ],
       [
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        5
+      ],
+      [
         "Mathlib.Analysis.Calculus.Deriv.Mul",
         5
       ],
@@ -7301,16 +7323,12 @@
       [
         "Mathlib.Analysis.SpecificLimits.Basic",
         5
-      ],
-      [
-        "Mathlib.Tactic.NormNum",
-        5
       ]
     ],
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        241
+        242
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -7567,9 +7585,10 @@
     "PhysProof.Physics.QFT.Constructive.RenormalizationGroupStatementAudit",
     "PhysProof.Physics.QFT.Constructive.SymmetryRecovery",
     "PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit",
+    "PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse",
     "PhysProof.Physics.QFT.Constructive.WilsonLoopSelection",
+    "PhysProof.Physics.QFT.Constructive.WilsonOpenPathSelection",
     "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingExample",
-    "PhysProof.Physics.QFT.Constructive.WilsonTorusGaugeMeasure",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
