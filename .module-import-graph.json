@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T01:46:41.161741+00:00",
+  "generated": "2026-10-12T06:27:48.325392+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -493,6 +493,7 @@
     "PhysProof.Physics.QFT.Constructive.TransferMatrix",
     "PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit",
     "PhysProof.Physics.QFT.Constructive.WickRotation",
+    "PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure",
     "PhysProof.Physics.QFT.Constructive.WilsonConfiguration",
     "PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure",
     "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds",
@@ -4561,6 +4562,10 @@
       "to": "PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration"
     },
     {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds"
+    },
+    {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonConfiguration",
       "to": "PhysProof.Analysis.Matrix.UnitaryGroupCompact"
     },
@@ -6994,11 +6999,11 @@
     }
   ],
   "stats": {
-    "node_count": 696,
-    "edge_count": 1573,
-    "external_count": 428,
-    "total_bytes": 20872498,
-    "avg_bytes_per_module": 29989.2,
+    "node_count": 697,
+    "edge_count": 1574,
+    "external_count": 429,
+    "total_bytes": 20887996,
+    "avg_bytes_per_module": 29968.4,
     "root_count": 123,
     "leaf_count": 60,
     "max_fan_in": 241,
@@ -7016,7 +7021,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 7,
-      "Physics": 127,
+      "Physics": 128,
       "Targets": 19,
       "Topology": 2,
       "Util": 5,
@@ -7446,7 +7451,7 @@
     "PhysProof.Physics.QFT.Constructive.RenormalizationGroupStatementAudit",
     "PhysProof.Physics.QFT.Constructive.SymmetryRecovery",
     "PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit",
-    "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds",
+    "PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure",
     "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",

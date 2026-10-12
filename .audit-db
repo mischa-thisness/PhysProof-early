@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-11T12:04:22.983857",
+  "generated": "2026-10-12T00:00:42.470982",
   "stats": {
     "total_findings": 40,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 694,
+    "files_audited": 696,
     "files_with_findings": 15,
-    "files_clean": 679,
+    "files_clean": 681,
     "integrity_avg": 97
   },
   "findings": [
@@ -1952,7 +1952,7 @@
       "phase": 10,
       "integrity": 100,
       "findings": 1,
-      "auditDate": "2026-10-11"
+      "auditDate": "2026-10-12"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -3437,6 +3437,24 @@
       "auditDate": "2026-08-26"
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
+      "id": "wilson_plaquette_bounds",
+      "label": "The Wilson plaquette action lies in [0,2] and its weight factorises",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-10-11"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
+      "id": "wilson_plaquette_graph",
+      "label": "The plaquette graph of the periodic lattice, with a proved degree bound",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "id": "fock",
       "label": "Fock Space",
@@ -3696,7 +3714,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-10-11"
+      "auditDate": "2026-10-12"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -3809,7 +3827,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-10-11"
+      "auditDate": "2026-10-12"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

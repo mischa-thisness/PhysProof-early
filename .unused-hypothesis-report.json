@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-11T22:31:15.853381+00:00",
+  "generated": "2026-10-12T06:27:52.109346+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -1183,6 +1183,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have h\u03c1up := S\u1d65\u2099_subadditivity \u03c1   have h\u03c3up := S\u1d65\u2099_subadditivity \u03c3   have h\u03c1low := S\u1d65\u2099_triangle_ineq_one_way \u03c1.SWAP   have h\u03c3low := S\u1d65\u2099_triangle_ineq_one_"
+    },
+    {
+      "name": "anchor_activationWeight_pos",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean",
+      "line": 289,
+      "unused": [
+        "h\u03b2"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [(anchor_activationWeight_extremes \u03b2).1]   exact mul_pos (Real.exp_pos _) (sub_pos.mpr (Real.one_lt_exp_iff.mpr (by linarith)))"
     },
     {
       "name": "approx_of_continuous",
@@ -3622,10 +3634,10 @@
     }
   ],
   "stats": {
-    "total_findings": 293,
+    "total_findings": 294,
     "findings_with_3plus": 17,
     "high_confidence": 14,
-    "low_confidence": 279,
+    "low_confidence": 280,
     "high_confidence_3plus": 3
   }
 }
