@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-12T12:39:04.696790Z",
-  "source_revision": "1959b90152358bd25bb74c431d1c8948f1311cb6",
+  "generated_at": "2026-10-12T13:12:56.334492Z",
+  "source_revision": "f35038c04e984a9bef4e07126c72431504142364",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -4002,6 +4002,76 @@
           "recorded_at": "2026-10-12T12:01:03.954737+00:00",
           "evidence_valid": true,
           "record_path": "JOURNAL/continuity/s949-codex-wilson-kernel-outcome.json",
+          "conflict": false
+        }
+      ]
+    },
+    "950": {
+      "id": "s950-codex-wilson-tower-outcome",
+      "kind": "session",
+      "title": "Nested actual Wilson block averages obey towers and an exact variance budget",
+      "outcome": "Actual retained-coordinate projections reverse outside sigma inclusion for nested blocks. Smaller-after-larger averaging is pointwise unchanged; larger-after-smaller agrees almost everywhere for bounded measurable real observables under Wilson at every real coupling. The exact between-scale variance loss is the integral of the genuinely integrable squared difference, with equality precisely for a.e. equal averages. Private full validation passed 9034 jobs with 718 matching sources, six no-sorry guards, fourteen pure-kernel guards and three standard-only closures.",
+      "changes": [
+        "Root imports the unchanged reviewed WilsonBlockTower module.",
+        "Actual full-action SU2 d4L4 controls give strict-inclusion positive-variance saturation, proper-to-full strict loss and a reversed-inclusion open-path countercontrol."
+      ],
+      "uncertainty": "Canonical Tower compilation and publication remain later stages. No common-null-set kernel identity, arbitrary-block commutation, mixing, spectral gap or continuum result is claimed. Aggregate full-action positivity is a proposed next task, not a proved result here.",
+      "next_decision": "After the publication queue is closed, assess a bounded aggregate plaquette-sign proof for actual full-action SU2 d4L4, with beta-zero and negative-beta controls, preserving individual-symmetry and all-rectangle boundaries.",
+      "evidence": [
+        {
+          "label": "Authored journal",
+          "path": "JOURNAL/session-950.md"
+        },
+        {
+          "label": "Combined full build receipt",
+          "path": "META/wilson-tower-integration-2026-10-12/validation.json"
+        },
+        {
+          "label": "Independent source and receipt review",
+          "path": "META/wilson-tower-integration-2026-10-12/final-review.md"
+        }
+      ],
+      "schema_version": 1,
+      "author": "Codex loop integrator",
+      "session_id": "950",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "recorded_at": "2026-10-12T12:35:49.004296+00:00",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s950-codex-wilson-tower-outcome.json",
+      "conflict": false,
+      "records": [
+        {
+          "id": "s950-codex-wilson-tower-outcome",
+          "kind": "session",
+          "title": "Nested actual Wilson block averages obey towers and an exact variance budget",
+          "outcome": "Actual retained-coordinate projections reverse outside sigma inclusion for nested blocks. Smaller-after-larger averaging is pointwise unchanged; larger-after-smaller agrees almost everywhere for bounded measurable real observables under Wilson at every real coupling. The exact between-scale variance loss is the integral of the genuinely integrable squared difference, with equality precisely for a.e. equal averages. Private full validation passed 9034 jobs with 718 matching sources, six no-sorry guards, fourteen pure-kernel guards and three standard-only closures.",
+          "changes": [
+            "Root imports the unchanged reviewed WilsonBlockTower module.",
+            "Actual full-action SU2 d4L4 controls give strict-inclusion positive-variance saturation, proper-to-full strict loss and a reversed-inclusion open-path countercontrol."
+          ],
+          "uncertainty": "Canonical Tower compilation and publication remain later stages. No common-null-set kernel identity, arbitrary-block commutation, mixing, spectral gap or continuum result is claimed. Aggregate full-action positivity is a proposed next task, not a proved result here.",
+          "next_decision": "After the publication queue is closed, assess a bounded aggregate plaquette-sign proof for actual full-action SU2 d4L4, with beta-zero and negative-beta controls, preserving individual-symmetry and all-rectangle boundaries.",
+          "evidence": [
+            {
+              "label": "Authored journal",
+              "path": "JOURNAL/session-950.md"
+            },
+            {
+              "label": "Combined full build receipt",
+              "path": "META/wilson-tower-integration-2026-10-12/validation.json"
+            },
+            {
+              "label": "Independent source and receipt review",
+              "path": "META/wilson-tower-integration-2026-10-12/final-review.md"
+            }
+          ],
+          "schema_version": 1,
+          "author": "Codex loop integrator",
+          "session_id": "950",
+          "investigation_id": "wilson-tower-integration-2026-10-12",
+          "recorded_at": "2026-10-12T12:35:49.004296+00:00",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s950-codex-wilson-tower-outcome.json",
           "conflict": false
         }
       ]
@@ -8433,6 +8503,84 @@
         "s948-codex-wilson-next-decision"
       ],
       "conflict": true
+    },
+    {
+      "id": "s949-codex-kernel-publication-followup",
+      "kind": "followup",
+      "subject": {
+        "kind": "investigation",
+        "id": "wilson-kernel-integration-2026-10-12"
+      },
+      "status": "verified",
+      "summary": "The preceding kernel integration shipped as 1959b90152358bd25bb74c431d1c8948f1311cb6. Canonical full compilation passed 9033 jobs with 717 unchanged sources and current interfaces. All 28 full deployment freshness rows passed, and four exact public byte comparisons match the journal, both SVGs and new kernel source. This is predecessor publication evidence, not Tower publication, hosted CI or a fresh whole-project replay.",
+      "evidence": [
+        {
+          "label": "Predecessor canonical build receipt",
+          "path": "META/wilson-tower-integration-2026-10-12/canonical-949-receipt.json"
+        },
+        {
+          "label": "Four-item exact predecessor public readback",
+          "path": "META/wilson-tower-integration-2026-10-12/s949-public-byte-readback.json"
+        },
+        {
+          "label": "Full predecessor deployment freshness",
+          "path": "META/wilson-tower-integration-2026-10-12/s949-deploy-full-freshness.json"
+        },
+        {
+          "label": "Predecessor deployment acknowledgement",
+          "path": "META/wilson-tower-integration-2026-10-12/s949-loop-publication-result.log"
+        }
+      ],
+      "schema_version": 1,
+      "author": "Codex loop integrator",
+      "session_id": "950",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "recorded_at": "2026-10-12T12:35:49.004296+00:00",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s949-codex-kernel-publication-followup.json",
+      "subject_key": "{\"id\":\"wilson-kernel-integration-2026-10-12\",\"kind\":\"investigation\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
+      "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "id": "s950-codex-wilson-tower-answer",
+      "kind": "followup",
+      "subject": {
+        "kind": "decision",
+        "id": "s949-wilson-block-tower"
+      },
+      "status": "answered",
+      "summary": "The nested-block mathematical question is answered by fixed submission 872ad0514aa565ee19dfb483d98df3c03bf02964 and the reviewed 9034-job private integration. The actual sigma inclusion and two tower orders retain their stated pointwise/a.e. qualifications; genuine squared-residual integrability gives the exact variance budget and equality iff. Actual full-action controls show both saturation and strict loss under strict inclusion, while reversed nesting fails. Canonical validation and publication remain separate stages.",
+      "evidence": [
+        {
+          "label": "Authored journal",
+          "path": "JOURNAL/session-950.md"
+        },
+        {
+          "label": "Combined full build receipt",
+          "path": "META/wilson-tower-integration-2026-10-12/validation.json"
+        },
+        {
+          "label": "Independent source and receipt review",
+          "path": "META/wilson-tower-integration-2026-10-12/final-review.md"
+        }
+      ],
+      "schema_version": 1,
+      "author": "Codex loop integrator",
+      "session_id": "950",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "recorded_at": "2026-10-12T12:35:49.004296+00:00",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s950-codex-wilson-tower-answer.json",
+      "subject_key": "{\"id\":\"s949-wilson-block-tower\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "s949-codex-wilson-tower-decision"
+      ],
+      "conflict": false
     }
   ],
   "decisions": [
@@ -10350,6 +10498,44 @@
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/s949-codex-wilson-tower-decision.json",
       "effective_status": "answered",
+      "conflict": false,
+      "followup_ids": [
+        "s950-codex-wilson-tower-answer"
+      ]
+    },
+    {
+      "id": "s950-codex-wilson-next-decision",
+      "kind": "decision",
+      "decision_id": "s950-wilson-full-action-aggregate-positivity",
+      "text": "Can the sum of all actual plaquette expectations under the full SU(2) Wilson action on the four-dimensional side-four torus be proved positive for beta > 0, zero at beta = 0 and negative for beta < 0, using strict expected-action response and genuine Haar plaquette-zero controls?",
+      "status": "open",
+      "falsifier": "Failure of actual plaquette edge nondegeneracy or Haar-zero premises, an incorrect finite-sum/expected-action identity, or misuse of a covariance absolute bound as a sign theorem. The target is aggregate positivity only: individual plaquette positivity still needs actual translation and coordinate-plane symmetry, and a full-action 1x1 result would not establish all-rectangle positivity or close WilsonLoopExpectation. No interface revision or new writing authorization is implied.",
+      "evidence": [
+        {
+          "label": "Authored journal",
+          "path": "JOURNAL/session-950.md"
+        },
+        {
+          "label": "Combined full build receipt",
+          "path": "META/wilson-tower-integration-2026-10-12/validation.json"
+        },
+        {
+          "label": "Independent source and receipt review",
+          "path": "META/wilson-tower-integration-2026-10-12/final-review.md"
+        },
+        {
+          "label": "Bounded post-chain direction audit",
+          "path": "META/wilson-tower-integration-2026-10-12/direction-audit.md"
+        }
+      ],
+      "schema_version": 1,
+      "author": "Codex loop integrator",
+      "session_id": "950",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "recorded_at": "2026-10-12T12:35:49.004296+00:00",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s950-codex-wilson-next-decision.json",
+      "effective_status": "open",
       "conflict": false,
       "followup_ids": []
     }
@@ -33681,6 +33867,486 @@
       "event_id": "12edd41c-b8c9-407e-86f8-578938a82e19",
       "session_id": "950",
       "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "build",
+      "target": "950",
+      "message": "session start: build clean (47440 lines, 0 sorry)",
+      "timestamp": "2026-10-12T12:39:24.187387+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "da341bfd-0b52-43ea-8f8d-4ae5835fcb08",
+      "session_id": "950",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "session_950",
+      "message": "session 950: briefing ingested; specific strategy events to follow as work begins",
+      "timestamp": "2026-10-12T12:40:03.633282+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "eb64a19e-17f2-45fa-9496-c1d430d39cf9",
+      "session_id": "950",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_start",
+      "target": "session_950",
+      "message": "briefing ingested — session 950 active",
+      "timestamp": "2026-10-12T12:40:04.371877+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "34c2fb8b-a638-41b8-aae4-d8f08626ab84",
+      "session_id": "950",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "figure",
+      "target": "session_950_briefing",
+      "message": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 122\" font-family=\"ui-monospace,Menlo,monospace\" role=\"img\" aria-label=\"NEXT GAP: horizontalLift_exists_unconditional. carrying a frame around a loop rotates it — that twist is the field\"><defs><linearGradient id=\"pn8b93fa\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#16203f\"/><stop offset=\"1\" stop-color=\"#0a0f1f\"/></linearGradient><linearGradient id=\"br8b93fa\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#8b93fa\"/><stop offset=\"1\" stop-color=\"#fabc8b\"/></linearGradient><radialGradient id=\"gl8b93fa\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#fabc8b\" stop-opacity=\"0.32\"/><stop offset=\"1\" stop-color=\"#fabc8b\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"900\" height=\"122\" rx=\"4\" fill=\"url(#pn8b93fa)\"/><ellipse cx=\"745\" cy=\"58\" rx=\"154\" ry=\"54\" fill=\"url(#gl8b93fa)\"/><rect width=\"900\" height=\"4\" rx=\"2\" fill=\"url(#br8b93fa)\"/><g opacity=\"0.95\"><circle cx=\"743\" cy=\"64\" r=\"32.2\" fill=\"#ffffff\" opacity=\"0.16\"/><circle cx=\"743\" cy=\"64\" r=\"36\" fill=\"none\" stroke=\"#8b93fa\" stroke-width=\"2\" opacity=\"0.7\"/><polyline points=\"749,25 754,29 749,32\" fill=\"none\" stroke=\"#8b93fa\" stroke-width=\"1.1\" opacity=\"0.7\"/><circle cx=\"779\" cy=\"64\" r=\"2.4\" fill=\"#8b93fa\" opacity=\"0.9\"/><line x1=\"779\" y1=\"64\" x2=\"805\" y2=\"64\" stroke=\"#8b93fa\" stroke-width=\"1.5\" opacity=\"0.85\"/><polyline points=\"801,67 805,64 801,61\" fill=\"none\" stroke=\"#8b93fa\" stroke-width=\"1.5\" opacity=\"0.85\"/><line x1=\"779\" y1=\"64\" x2=\"799\" y2=\"47\" stroke=\"#fabc8b\" stroke-width=\"1.7\" opacity=\"0.95\"/><polyline points=\"798,51 799,47 794,47\" fill=\"none\" stroke=\"#fabc8b\" stroke-width=\"1.7\" opacity=\"0.95\"/><path d=\"M805 64 A26 26 0 0 0 799 47\" fill=\"none\" stroke=\"#fabc8b\" stroke-width=\"1\" opacity=\"0.6\"/><text x=\"711\" y=\"69\" fill=\"#8b93fa\" font-size=\"8\" opacity=\"0.7\">C</text><text x=\"807\" y=\"54\" fill=\"#fabc8b\" font-size=\"9\" opacity=\"0.95\">θ</text></g><g><rect x=\"14\" y=\"9\" width=\"58\" height=\"17\" rx=\"8\" fill=\"#7f93c8\" opacity=\"0.16\"/><text x=\"21\" y=\"19\" fill=\"#7f93c8\" font-size=\"9\" font-weight=\"700\" letter-spacing=\"0.04em\">NEXT GAP</text></g><text x=\"80\" y=\"19\" fill=\"#5b6aa0\" font-size=\"8.5\">session 950 · build CLEAN · 99% proved</text><text x=\"14\" y=\"40\" fill=\"#e8edff\" font-size=\"14\" font-weight=\"600\">horizontalLift_exists_unconditional</text><text x=\"14\" y=\"79\" fill=\"#ffffff\" font-size=\"10\" font-style=\"italic\" opacity=\"0.95\">carrying a frame around a loop rotates it — that twist is the field</text><text x=\"14\" y=\"101\" font-size=\"9\" data-lean-file=\"PhysProof/Geometry/FiberBundle/Connection.lean\" data-lean-line=\"1599\" style=\"cursor:pointer\" text-decoration=\"underline\" fill=\"#8fb4ff\">Connection.lean:1599 ↗</text></svg>",
+      "timestamp": "2026-10-12T12:40:05.283118+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "figure",
+      "depth": 2,
+      "event_id": "4a386f59-b2b9-4604-8b8b-1ecef2aebe94",
+      "session_id": "950",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "wilson-block-tower",
+      "message": "Integrate the reviewed nested-block Tower at its fixed signed tip after the fresh717-module predecessor replay. Preserve pointwise versus almost-everywhere tower qualifications and keep worker/private947 evidence separate from canonical950 compilation and publication.",
+      "timestamp": "2026-10-12T12:40:06.209478+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "07175df7-082f-4bed-b364-45d5ff01aad9",
+      "session_id": "950",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "calibration",
+      "target": "s950-evidence-scope",
+      "message": "The startup19-linter audit has1527 inherited findings; six root build linters passing does not erase that audit. Three process-experiment metrics lack established cohorts and remain unavailable. Glossary renewal is submitted privately but not yet published.",
+      "timestamp": "2026-10-12T12:40:06.975343+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "0e864b78-4bdd-4c42-9982-9841ce94e835",
+      "session_id": "950",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "explain",
+      "target": "nested-block-averages",
+      "message": "Averaging over a larger block keeps less outside information. For nested blocks, the variance of the smaller-block average equals the variance of the larger-block average plus their mean squared difference. A larger block can leave variance unchanged: strict inclusion alone does not imply strict loss.\nAnalogy confidence: 94/100",
+      "timestamp": "2026-10-12T12:40:07.771103+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 1,
+      "event_id": "4bac60c4-bc84-4a51-be0c-3f59180c45a7",
+      "session_id": "950",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 31s · 47482 lines · 5291 warn · 0 sorry",
+      "timestamp": "2026-10-12T12:48:26.615934+00:00",
+      "git_hash": "5c7851e1d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "1af784c0-e2b3-489e-8620-b3f1823b4745",
+      "session_id": "950",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 560g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-12T12:53:50.274951+00:00",
+      "git_hash": "5c7851e1d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "aebd5c00-3323-47e4-818d-8e10c981b7c5",
+      "session_id": "950",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_a",
+      "message": "end: scan complete — 9 open, 651 done honest (+0), 665 raw, 8 ready",
+      "timestamp": "2026-10-12T12:53:54.639573+00:00",
+      "git_hash": "5c7851e1d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "caaed8b1-bf53-4d7e-aafc-0f305ef1e828",
+      "session_id": "950",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "stuck",
+      "target": "glossary_coverage_gap",
+      "message": "check-glossary-coverage flagged 21 coverage defect(s); inspect /tmp/physproof-end-8gf762/glossary-coverage-end.log and update the authoritative glossary entries or coverage mapping",
+      "timestamp": "2026-10-12T12:53:55.804203+00:00",
+      "git_hash": "5c7851e1d",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "ef62d68d-4667-4e73-a4a2-28557444442f",
+      "session_id": "950",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_d",
+      "message": "end: pushed f35038c04 to Forgejo",
+      "timestamp": "2026-10-12T12:54:29.220442+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "e08ce9d4-d84b-405b-8da9-6cd7c81987de",
+      "session_id": "950",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_end",
+      "target": "950",
+      "message": "session complete. 9 open, 651 done",
+      "timestamp": "2026-10-12T12:54:29.276206+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "c453bf98-b300-4188-b1b9-8c8f92033bf6",
+      "session_id": "950",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "complete",
+      "message": "session 950 complete: +0 proofs, 651 done, 574s",
+      "timestamp": "2026-10-12T12:59:47.282830+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "c8de65f0-7bc3-4709-9cb9-900e9cf5acb9",
+      "session_id": "950",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "calibration",
+      "target": "loop_iter_13",
+      "message": "[auto] iteration 12 closed (4 manual cognitive events, floor 10): session 950: nested block conditional expectation towers and exact variance ordering",
+      "timestamp": "2026-10-12T13:08:31.424583+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 1,
+      "event_id": "c5afcf45-338f-443b-830a-94291877d4c3",
+      "session_id": "950",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "regime",
+      "message": "PROOF: all-pillars-shaped campaign: pillar=riemann has 1 blocker(s); see release-audit.py --what-blocks riemann",
+      "timestamp": "2026-10-12T13:08:33.648724+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "b7ff205c-02c3-4935-926d-c97bc4137635",
+      "session_id": "950",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_start",
+      "target": "session_951",
+      "message": "session 951 starting",
+      "timestamp": "2026-10-12T13:08:34.691529+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "f205bcfb-c5b4-471e-aa28-0e4f5f0d7721",
+      "session_id": "951",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "axle:session/951",
+      "message": "AXLE advisory oracle ACTIVE — disprove pre-flight + sorry2lemma available (local build stays the gate)",
+      "timestamp": "2026-10-12T13:08:35.462827+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "865b9253-74e2-43da-9ea3-34fa0d96d777",
+      "session_id": "951",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "build",
+      "message": "session 951: build clean",
+      "timestamp": "2026-10-12T13:08:38.234206+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "742ab0ea-2926-422d-a541-3a6a895256e8",
+      "session_id": "951",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 560g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-12T13:09:57.205483+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "e6a8957e-1d0a-4f7b-9e8d-fa100bc2ce39",
+      "session_id": "951",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "integrity",
+      "message": "session 951: all checks complete (0 failures)",
+      "timestamp": "2026-10-12T13:10:09.179388+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "97df611d-ac75-41f5-a368-c4eec8552d0f",
+      "session_id": "951",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_951",
+      "message": "compose start",
+      "timestamp": "2026-10-12T13:10:09.395424+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "fa57acf8-c883-4e17-80db-8e5907cde151",
+      "session_id": "951",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_951",
+      "message": "warming helpers in parallel (QW-12)",
+      "timestamp": "2026-10-12T13:10:09.396615+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "5326ac02-6858-4326-a65c-44bdcace45cf",
+      "session_id": "951",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_951",
+      "message": "tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)",
+      "timestamp": "2026-10-12T13:10:11.491519+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "0c80feeb-d70d-41e4-a8a9-82f77a2d0233",
+      "session_id": "951",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_951",
+      "message": "tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)",
+      "timestamp": "2026-10-12T13:11:56.834633+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "83ddbebc-ac76-458d-85fa-61610345ff14",
+      "session_id": "951",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_951",
+      "message": "tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)",
+      "timestamp": "2026-10-12T13:11:56.924347+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "5eafc64a-88bb-4907-b6f0-831dc13fd3b2",
+      "session_id": "951",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_951",
+      "message": "tier: REFERENCE (koans · docs · intelligence · history · git · index)",
+      "timestamp": "2026-10-12T13:11:57.099042+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "ca01562c-90a2-45b6-ba45-f8535fcd3e45",
+      "session_id": "951",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_951",
+      "message": "REFERENCE tier → .session-briefing.reference.md (100KB, lazy)",
+      "timestamp": "2026-10-12T13:12:02.236358+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "842f6d77-08dc-4567-bc9d-e9a506ec4e2e",
+      "session_id": "951",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_951",
+      "message": "tier: SELF-AUDIT (blind spots · instructions)",
+      "timestamp": "2026-10-12T13:12:02.236552+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "bc7edf26-f929-48c7-b37e-4dd13b37bb00",
+      "session_id": "951",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_951",
+      "message": "SELF-AUDIT tier → .session-briefing.self-audit.md (1KB, lazy)",
+      "timestamp": "2026-10-12T13:12:02.236706+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "abe637ea-89a1-4a55-b574-6edabe310352",
+      "session_id": "951",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_951",
+      "message": "compose complete · 164KB · 47 sections",
+      "timestamp": "2026-10-12T13:12:02.248864+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "c499efa8-ec14-45d8-a56e-406b608f7b3e",
+      "session_id": "951",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "briefing",
+      "message": "session 951: briefing written (164KB)",
+      "timestamp": "2026-10-12T13:12:02.273394+00:00",
+      "git_hash": "f35038c04",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "2ccd921c-c30c-46b0-bf00-798d69b431be",
+      "session_id": "951",
+      "investigation_id": "wilson-tower-integration-2026-10-12",
       "agent": "Codex loop integrator",
       "attribution": "explicit"
     }
