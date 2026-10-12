@@ -1,0 +1,31 @@
+{
+  "id": "s951-codex-glossary-publication-decision",
+  "kind": "decision",
+  "decision_id": "s951-glossary-publication",
+  "status": "open",
+  "text": "Does the canonical glossary retain the exact reviewed STRATEGY and six glossary sources through closeout, then publish those exact bytes with full freshness and reader checks?",
+  "falsifier": "Any bound source hash changes after document refill or journal hooks, strict review coverage is pending, the normal bundle/browser gates fail, or public bytes differ from the pushed candidate. No new mathematical writing authorization follows from this decision.",
+  "evidence": [
+    {
+      "label": "Authored glossary journal",
+      "path": "JOURNAL/session-951.md"
+    },
+    {
+      "label": "Actual allocation and exact source/evidence bindings",
+      "path": "META/wilson-glossary-integration-2026-10-12/actual-951-record-installation.json"
+    },
+    {
+      "label": "Final integration readiness",
+      "path": "META/wilson-glossary-integration-2026-10-12/actual951-validation-03/readiness.json"
+    },
+    {
+      "label": "Independent final integration review",
+      "path": "META/wilson-glossary-integration-2026-10-12/actual951-validation-03/independent-review.json"
+    }
+  ],
+  "schema_version": 1,
+  "author": "Codex loop integrator",
+  "session_id": "951",
+  "investigation_id": "wilson-glossary-integration-2026-10-12",
+  "recorded_at": "2026-10-12T13:40:59.651524+00:00"
+}

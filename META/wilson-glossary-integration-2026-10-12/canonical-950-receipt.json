@@ -1,0 +1,31 @@
+{
+  "session_id": 950,
+  "head": "5c7851e1d47c4ba09649e88261a3295435951f7a",
+  "started_at": "2026-10-12T12:47:55.464945+00:00",
+  "completed_at": "2026-10-12T12:48:27.631355+00:00",
+  "command": "bash scripts/lake-build.sh",
+  "exit_code": 0,
+  "jobs": 9034,
+  "lean_source_count": 718,
+  "explicit_input_count": 6,
+  "manifest_sha256": "8751d10c88e99be176f7886660f9233f28e7df1c009f9cf03d24e3e8f0e956ba",
+  "input_hashes": {
+    "PhysProof.lean": "9c8214f7479c2e7d6eeac9b2544ac29c6f8ca636d6717f2dd999b80b3fa09bbd",
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean": "81d4095929f70bce4de404b7205d14761c8edc6d46a332c575fe765d5571a633",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+  },
+  "all_source_hashes_unchanged": true,
+  "all_ilean_files_current": true,
+  "log_sha256": "9e8d285271b3b91a100927b6e6bf777be37f03c9ee443f64ff5255a6d26ea770",
+  "compressed_log_sha256": "26fcf2674caa4f7a2e6ddd43a2456c9cb569a968819587373db839248422c894",
+  "actual_build_lines": [
+    "\u2139 [9032/9034] Built PhysProof.Physics.QFT.Constructive.WilsonBlockTower (1.7s)",
+    "\u26a0 [9033/9034] Built PhysProof (26s)",
+    "info: PhysProof.lean:1346:0: -- Found 0 errors in 19718 declarations (plus 21065 automatically generated ones) in PhysProof with 6 linters"
+  ],
+  "preland_replay_receipt_sha256": "3b1e0224629f202ceb6a432b37d0475ead7f4db036e28e1862f5e136aa064c9b",
+  "scope": "Actual canonical incremental full build without private artifact copy. Predecessor fresh replay verified 717 modules; no 718-module replay or publication claim."
+}
