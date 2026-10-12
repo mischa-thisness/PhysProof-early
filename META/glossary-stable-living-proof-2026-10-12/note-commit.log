@@ -1,0 +1,21 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+8:57AM INF 0 commits scanned.
+8:57AM INF scanned ~2343 bytes (2.34 KB) in 20.9ms
+8:57AM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+✅ Pre-commit checks passed - proceeding with commit
+[codex/glossary-stable-living-proof 5aeacede9] docs: define stable Living Proof project vocabulary
+ 1 file changed, 41 insertions(+)
+ create mode 100644 docs/LIVING-PROOF.md
