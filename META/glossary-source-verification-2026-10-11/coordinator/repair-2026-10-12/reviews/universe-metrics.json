@@ -1,0 +1,64 @@
+{
+  "id": "universe-metrics",
+  "author": "Codex (GPT-6), glossary source reviewer and coordinating repair agent",
+  "recorded_at": "2026-10-12T00:23:51.531155+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/coordinator/entries/universe-metrics.json",
+    "sha256": "f0b4b756e7414a30901b4bed6523c27ae6e6ba672757ef09f55d0b83cf78fdbc"
+  },
+  "entry": {
+    "id": "universe-metrics",
+    "title": "universe metrics",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Universe metrics are the dashboard’s measured source and graph statistics together with an explicitly assumed energy scenario: connectivity, entropy-derived effective modes, dependent counts, source compression and assumed power times duration.</p>\n<p class=\"entry-scope\">These quantities are not measurements of physical quantum coherence, standard Kolmogorov complexity or metered electricity. The former Landauer-per-proof interpretation was withdrawn; source and producer fingerprints identify each snapshot.</p>\n\n<p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "72557a81c9577cd3c3826f29395f25cd3c78f63f",
+      "source": "docs/DASHBOARD-GUIDE.md",
+      "sources": [
+        "scripts/compute-universe-metrics.py"
+      ],
+      "scope": "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits."
+    },
+    "match_terms": [
+      "universe metrics"
+    ],
+    "source_references": [
+      "docs/DASHBOARD-GUIDE.md",
+      "scripts/compute-universe-metrics.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/DASHBOARD-GUIDE.md",
+        "lines_or_sections": "92-121",
+        "supports": "Source/graph statistics, assumed energy and fingerprints; withdrawn Landauer-per-proof interpretation.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "b188cf56dd9c45814c24743f78041e0c96e0127bed7f248803d42add836fb6e9"
+      },
+      {
+        "path_or_url": "scripts/compute-universe-metrics.py",
+        "lines_or_sections": "116-170, 279-314, 552-694",
+        "supports": "Graph measures, gzip ratios and assumed power/duration calculation; energy remains unmetered and Landauer-per-proof fields null.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "f744ff2e58b845920771c0180f8afa4ca357e5cc39ea2bc22f3cbd735772861a"
+      }
+    ],
+    "findings": [
+      "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.",
+      "Source/graph statistics, assumed energy and fingerprints; withdrawn Landauer-per-proof interpretation.",
+      "Graph measures, gzip ratios and assumed power/duration calculation; energy remains unmetered and Landauer-per-proof fields null."
+    ],
+    "disposition": "source-reviewed",
+    "limits": "Source comparison only. No new Lean proof, kernel replay, physical validation or publication is claimed."
+  }
+}

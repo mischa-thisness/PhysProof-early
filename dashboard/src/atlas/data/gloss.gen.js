@@ -109,7 +109,7 @@ export const GLOSS = {
  },
  "precision-ladder": {
   "t": "Precision ladder",
-  "p": "A precision ladder compares quoted relative uncertainties, typically σ/|v| on a logarithmic axis, for measurements where that ratio is meaningful. Zero central values, upper limits, asymmetric errors, correlated uncertainties and different confidence conventions need separate treatment. Relative uncertainty is not a uniform statistical significance or proof-strength score. Source: docs/DASHBOARD-GUIDE.md"
+  "p": "A precision ladder compares reported relative uncertainties, uncertainty divided by the absolute central value, on a logarithmic axis. PhysProof’s current empirical report presents this comparison as an uncertainty atlas, grouped by domain. A plotted record needs a finite nonzero central value and a finite positive uncertainty. Records without a usable ratio remain available in the list. The displayed uncertainty is not automatically a standard deviation or confidence interval, and smaller relative uncertainty is not a uniform measure of statistical significance or proof strength. Sources: dashboard/src/html/client-app.js (older precision-ladder function), dashboard/src/html/validation-report.js (current uncertainty atlas), docs/DASHBOARD-GUIDE.md and NIST uncertainty conventions."
  },
  "experimental-tension": {
   "t": "Experimental tension (disjoint intervals)",
@@ -137,7 +137,7 @@ export const GLOSS = {
  },
  "empirical-lens": {
   "t": "empirical lens (atlas)",
-  "p": "tightroom The Atlas empirical lens colors available evidence records and scored claims using the published empirical layer. For containment claims, the associated slack audit measures room between an encoded measurement interval and bound endpoints. Self-banded, zero-width, negated and other exceptional claims need their own classifications. A tight interval is not automatically an independent prediction, and color does not verify a source measurement or the model’s applicability. Intuition: the view helps find where a claim is tightly constrained or has generous room. Inspect the numeric bound, source and role of the measurement before drawing a scientific conclusion."
+  "p": "The Atlas empirical lens colors available evidence records and scored claims using the published empirical layer. For containment claims, the associated slack audit measures room between an encoded measurement interval and bound endpoints. Self-banded, zero-width, negated and other exceptional claims need their own classifications. A tight interval is not automatically an independent prediction, and color does not verify a source measurement or the model’s applicability. Intuition: the view helps find where a claim is tightly constrained or has generous room. Inspect the numeric bound, source and role of the measurement before drawing a scientific conclusion."
  },
  "band-dot": {
   "t": "band-dot (atlas mark)",

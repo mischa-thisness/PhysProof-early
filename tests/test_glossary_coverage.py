@@ -5,6 +5,9 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -99,7 +102,9 @@ class CoverageTests(unittest.TestCase):
 
     def test_missing_review_source(self):
         self.entry['review']['source'] = 'missing.lean'
-        self.assertIn('missing-review-source', self.codes([self.entry]))
+        result = cov.audit_entries([self.entry], self.root)
+        self.assertEqual(result['errors'], [])
+        self.assertEqual(result['stale_reviews'], ['mass-gap'])
 
     def test_review_source_cannot_escape_repository(self):
         self.entry['review']['source'] = '../outside.md'
@@ -124,7 +129,8 @@ class CoverageTests(unittest.TestCase):
     def test_editorial_metadata_and_source_locators_are_validated(self):
         self.entry['editorial_review'] = {'date': 'yesterday', 'scope': ''}
         self.entry['source_references'] = ['missing.lean']
-        self.assertTrue({'invalid-editorial-date', 'invalid-editorial-scope', 'missing-source-reference'} <= self.codes([self.entry]))
+        self.assertTrue({'invalid-editorial-date', 'invalid-editorial-scope'} <= self.codes([self.entry]))
+        self.assertIn('stale-source-reference', {w['code'] for w in cov.audit_entries([self.entry], self.root)['warnings']})
         self.assertEqual(cov.audit_entries([self.entry], self.root)['editorial_reviewed_entries'], 0)
 
     def test_invalid_source_review_never_counts_as_verified(self):
@@ -156,6 +162,47 @@ class CoverageTests(unittest.TestCase):
         result = cov.audit_entries([self.entry], self.root)
         self.assertEqual(result['reviewed_entries'], 0)
         self.assertEqual(result['stale_reviews'], ['mass-gap'])
+
+    def test_moved_review_source_is_stale_without_breaking_generation(self):
+        self.bind_review()
+        (self.root / 'source.md').rename(self.root / 'moved.md')
+        freshness = cov.review_freshness(self.entry, self.root)
+        self.assertEqual(freshness['errors'], [])
+        self.assertEqual(freshness['stale'], ['source missing: source.md'])
+        result = cov.audit_entries([self.entry], self.root)
+        self.assertEqual(result['errors'], [])
+        self.assertEqual(result['reviewed_entries'], 0)
+        self.assertEqual(result['pending_source_verification'], ['mass-gap'])
+        self.assertEqual(result['stale_reviews'], ['mass-gap'])
+        # Invoke the actual generator in a minimal isolated repository fixture.
+        repo = Path(__file__).resolve().parents[1]
+        for relative in ('scripts/build-glossary.py', 'scripts/check-glossary-coverage.py',
+                         'scripts/mandatory_docs.py', 'dashboard/src/html/glossary-template.html',
+                         'dashboard/src/html/glossary-runtime.js', 'dashboard/src/styles/glossary-refresh.css'):
+            dest = self.root / relative
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(repo / relative, dest)
+        for directory in ('dashboard/src/data', 'dashboard/src/lib', 'docs/generated'):
+            (self.root / directory).mkdir(parents=True, exist_ok=True)
+        (self.root / 'scripts/classify-proof-kind.py').write_text("counts = {'genuine': 0, 'stale': 0}\n")
+        (self.root / 'Makefile').write_text('INTEGRITY_CHECKS := fixture\n')
+        (self.root / cov.ENTRY_PATH).write_text(json.dumps([self.entry]))
+        generated = subprocess.run([sys.executable, 'scripts/build-glossary.py'], cwd=self.root,
+                                   capture_output=True, text=True)
+        self.assertEqual(generated.returncode, 0, generated.stdout + generated.stderr)
+        self.assertIn('Source review needs renewal', (self.root / cov.GLOSSARY_PATH).read_text())
+        self.assertIn('source missing: source.md', (self.root / cov.GLOSSARY_PATH).read_text())
+
+    def test_missing_receipt_is_still_invalid_evidence(self):
+        self.bind_review()
+        (self.root / 'review.json').unlink()
+        self.assertIn('invalid-review-evidence', self.codes([self.entry]))
+
+    def test_source_replaced_by_directory_is_invalid(self):
+        self.bind_review()
+        (self.root / 'source.md').unlink()
+        (self.root / 'source.md').mkdir()
+        self.assertIn('invalid-review-evidence', self.codes([self.entry]))
 
     def test_wording_edits_require_review_renewal_but_metadata_does_not(self):
         self.bind_review()

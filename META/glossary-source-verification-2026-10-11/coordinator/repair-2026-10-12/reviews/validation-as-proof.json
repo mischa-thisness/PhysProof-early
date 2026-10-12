@@ -1,0 +1,65 @@
+{
+  "id": "validation-as-proof",
+  "author": "Codex (GPT-6), glossary source reviewer and coordinating repair agent",
+  "recorded_at": "2026-10-12T00:23:51.502384+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/validation-as-proof.json",
+    "sha256": "b74f6b8109d5e23433d776ea050fef71344e993550f832fa0e3d626c18020a3c"
+  },
+  "entry": {
+    "id": "validation-as-proof",
+    "title": "Validation as proof",
+    "category": {
+      "id": "sec-data",
+      "title": "Data sources"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Validation as proof makes a specific relation between encoded measurements and stated model bounds machine-checkable, with citations and explicit falsification conditions.</p>\n<p class=\"entry-scope\">The kernel checks the encoded relation. It does not certify the original measurement, uncertainty model, citation accuracy or applicability of the model to the world. A consistency theorem alone does not derive the physical law being tested.</p>\n\n<p>Source: <code>docs/VALIDATION-AS-PROOF.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "72557a81c9577cd3c3826f29395f25cd3c78f63f",
+      "source": "docs/VALIDATION-AS-PROOF.md",
+      "sources": [
+        "PhysProof/Validation/TestablePrediction.lean"
+      ],
+      "scope": "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits."
+    },
+    "match_terms": [
+      "validation as proof",
+      "validation-as-proof"
+    ],
+    "source_references": [
+      "docs/VALIDATION-AS-PROOF.md",
+      "PhysProof/Validation/TestablePrediction.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The documented strategy expressly separates arithmetic proof from measurement acquisition and model applicability."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/VALIDATION-AS-PROOF.md",
+        "lines_or_sections": "13-29, 39-53, 109-120, 149-179",
+        "supports": "Separates encoded containment from measurement acquisition, physical derivation, applicability, axiom support and corpus completeness.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "5c6de0f99a47eb3794297f3563d5f3c5b78d6c8cc956d8d354ef9253852a00d8"
+      },
+      {
+        "path_or_url": "PhysProof/Validation/TestablePrediction.lean",
+        "lines_or_sections": "132-169",
+        "supports": "Concrete scaffold and conditional falsification theorem implement the stated boundary.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577"
+      }
+    ],
+    "findings": [
+      "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.",
+      "Separates encoded containment from measurement acquisition, physical derivation, applicability, axiom support and corpus completeness.",
+      "Concrete scaffold and conditional falsification theorem implement the stated boundary."
+    ],
+    "disposition": "source-reviewed",
+    "limits": "Source comparison only. No new Lean proof, kernel replay, physical validation or publication is claimed."
+  }
+}

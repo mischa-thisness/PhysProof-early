@@ -1,0 +1,64 @@
+{
+  "id": "falsifiability",
+  "author": "Codex (GPT-6), glossary source reviewer and coordinating repair agent",
+  "recorded_at": "2026-10-12T00:23:51.498282+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/falsifiability.json",
+    "sha256": "d5aa4a0a3a98352b59815371a8edee2469fc326240901d1f41e404a65f781a73"
+  },
+  "entry": {
+    "id": "falsifiability",
+    "title": "Falsifiability / Popper",
+    "category": {
+      "id": "sec-phys-found",
+      "title": "Physical foundations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">An empirical claim is falsifiable when it specifies observable outcomes that would count against the claim together with its auxiliary assumptions and applicability conditions.</p>\n<p class=\"entry-scope\">TestablePrediction.falsify is modus tollens: from T implying the encoded consistency predicate and a proof of its negation, it proves ¬T. It does not establish the physical truth of measurement inputs, the adequacy of the theory-to-bound implication or the general philosophy of science. Failed physical premises do not invalidate a correct mathematical implication.</p>\n<!--P:falsifiability--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A useful test states in advance what would conflict with the proposed model. Interpreting a conflict also requires checking the instruments and assumptions linking the model to the observation.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Validation/TestablePrediction.lean</code>, <code>docs/VALIDATION-AS-PROOF.md</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "72557a81c9577cd3c3826f29395f25cd3c78f63f",
+      "source": "PhysProof/Validation/TestablePrediction.lean",
+      "sources": [
+        "docs/VALIDATION-AS-PROOF.md"
+      ],
+      "scope": "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits."
+    },
+    "match_terms": [
+      "falsifiability"
+    ],
+    "source_references": [
+      "PhysProof/Validation/TestablePrediction.lean",
+      "docs/VALIDATION-AS-PROOF.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Validation/TestablePrediction.lean",
+        "lines_or_sections": "132-170",
+        "supports": "Whole-interval consistency and the exact modus-tollens falsify theorem.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577"
+      },
+      {
+        "path_or_url": "docs/VALIDATION-AS-PROOF.md",
+        "lines_or_sections": "13-29, 39-53, 109-120",
+        "supports": "Empirical inputs and theory-to-bound/model applicability assumptions remain external obligations.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "5c6de0f99a47eb3794297f3563d5f3c5b78d6c8cc956d8d354ef9253852a00d8"
+      }
+    ],
+    "findings": [
+      "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.",
+      "Whole-interval consistency and the exact modus-tollens falsify theorem.",
+      "Empirical inputs and theory-to-bound/model applicability assumptions remain external obligations."
+    ],
+    "disposition": "source-reviewed",
+    "limits": "Source comparison only. No new Lean proof, kernel replay, physical validation or publication is claimed."
+  }
+}

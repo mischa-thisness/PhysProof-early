@@ -21,9 +21,20 @@ for (const entry of GLOSSARY_INDEX) {
   const authored = source.find(e => e.id === entry.id);
   assert.deepEqual(entry.match_terms, authored.match_terms ?? [authored.title]);
   assert.deepEqual(entry.code_terms, authored.code_terms ?? []);
-  assert.deepEqual(entry.review, authored.review);
-  assert.deepEqual(entry.editorial_review, authored.editorial_review ?? null);
+  for (const field of ['review', 'editorial_review', 'source_review_status']) {
+    assert.ok(!(field in entry), entry.id + ' omits unused review metadata from browser search');
+  }
+  if (/^\s*<svg\b/i.test(authored.html)) {
+    const article = GLOSSARY_HTML.split('data-entry="' + entry.id + '"')[1].split('</article>')[0];
+    assert.match(article, /^><div class="glossary-entry-heading"><div aria-hidden="true" class="plain-svg"><svg\b/i,
+      entry.id + ' leading pictograph is bounded and hidden from assistive technology');
+    assert.equal((article.match(/<svg\b/gi) || []).length, (authored.html.match(/<svg\b/gi) || []).length,
+      entry.id + ' pictograph is preserved exactly once');
+  }
 }
+assert.ok(source.some(e => /^\s*<svg\b/i.test(e.html)), 'bare-pictograph regression exercises authored entries');
+assert.match(GLOSSARY_INDEX.find(e => e.id === 'empirical-lens').popup_definition, /^The Atlas empirical lens/,
+  'the empirical-lens popup and Atlas fallback omit pictograph labels');
 assert.ok(GLOSSARY_INDEX.some(e => e.popup_definition.length > 350), 'long scope qualifications are not clipped');
 for (const [id, entry] of Object.entries(GLOSS)) {
   const canonical = GLOSSARY_INDEX.find(e => e.id === id);
@@ -39,7 +50,8 @@ execFileSync('python3', ['scripts/build-glossary.py', '--check'], {stdio:'inheri
 execFileSync('python3', ['-c', String.raw`
 import runpy, sys
 sys.argv = ['scripts/build-glossary.py', '--check']
-definition = runpy.run_path(sys.argv[0])['definition_text']
+generator = runpy.run_path(sys.argv[0])
+definition, plain, wrap = (generator[k] for k in ('definition_text', 'plain', 'wrap_pictograph'))
 prefix = '<p class="entry-definition">A conditional theorem.</p>'
 scope = '<p>Its hypothesis remains unproved.</p>'
 panel = '<details><summary>Intuition and <em>limits</em></summary><p>A lamp.</p><details><summary>Nested analogy</summary>Still a lamp.</details></details>'
@@ -47,6 +59,19 @@ assert definition(prefix + panel + scope) == 'A conditional theorem. Its hypothe
 assert definition(prefix + '<details><summary>Proof scope</summary>' + scope + '</details>') == 'A conditional theorem. Proof scope Its hypothesis remains unproved.'
 assert definition(prefix + '<!--P:test-->' + panel + '<!--/P-->' + scope) == definition(prefix + scope)
 assert definition(prefix + '<p>x<sup>2</sup> and a<sub>i</sub></p>') == 'A conditional theorem. x^(2) and a_(i)'
+svg = '<svg viewBox="0 0 80 80"><title>Glyph title</title><desc>Glyph description</desc><text>tight<tspan>room</tspan></text><svg><text>nested label</text></svg></svg>'
+assert definition(svg + prefix + scope) == definition(prefix + scope)
+assert plain(svg + prefix + scope) == plain(prefix + scope)
+assert definition(prefix + '<svg/><p>Retained scope.</p>') == 'A conditional theorem. Retained scope.'
+icon = '<svg viewBox="0 0 80 80"><text>tightroom</text></svg>'
+wrapped = '<div aria-hidden="true" class="plain-svg">' + icon + '</div>'
+assert wrap(' \n' + icon + prefix) == ' \n' + wrapped + prefix
+assert wrap(wrapped + prefix) == wrapped + prefix
+assert definition(wrapped + prefix) == definition(prefix)
+assert wrap(svg + prefix) == '<div aria-hidden="true" class="plain-svg">' + svg + '</div>' + prefix
+assert wrap('<svg/>' + prefix) == '<div aria-hidden="true" class="plain-svg"><svg/></div>' + prefix
+assert wrap('<SVG data-label="a > b"><text>label</text></SVG>' + prefix) == '<div aria-hidden="true" class="plain-svg"><SVG data-label="a > b"><text>label</text></SVG></div>' + prefix
 print('PASS: old and new intuition panels are omitted; nested panels, scope disclosures and mathematical scripts are handled separately.')
+print('PASS: bare pictographs receive accessible wrappers; SVG labels are absent from popup and search text.')
 `], {stdio:'inherit'});
 console.log(`PASS: ${source.length} definitions retain scope, explicit match vocabulary, shared source, safe executable scripts, content version and deterministic generation.`);

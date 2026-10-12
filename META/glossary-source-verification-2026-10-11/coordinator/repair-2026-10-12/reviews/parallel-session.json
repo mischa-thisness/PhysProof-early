@@ -1,0 +1,53 @@
+{
+  "id": "parallel-session",
+  "author": "Codex (GPT-6), glossary source reviewer and coordinating repair agent",
+  "recorded_at": "2026-10-12T00:23:51.480971+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/parallel-session.json",
+    "sha256": "111710e74093583f76199dad9c129293e476e21ae3127f140095deb1a194419a"
+  },
+  "entry": {
+    "id": "parallel-session",
+    "title": "parallel proof session",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A parallel session coordinates independent workers on agreed tasks and interfaces, with each writer using its own worktree, branch and shared path claim.</p>\n<p>The named integrator assigns sessions and owns global lifecycle, integration and publication. An unassigned investigation keeps local evidence rather than borrowing the canonical session number. Claims coordinate cooperating checkouts; they are not a universal writer fence.</p>\n<p>Separate workbenches prevent accidental overlap, while a shared assembly plan is still needed to combine the parts.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "72557a81c9577cd3c3826f29395f25cd3c78f63f",
+      "source": "docs/COORDINATION.md",
+      "sources": [],
+      "scope": "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits."
+    },
+    "match_terms": [
+      "parallel proof session"
+    ],
+    "source_references": [
+      "docs/COORDINATION.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Updated to current shared-seat coordination rules."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/COORDINATION.md",
+        "lines_or_sections": "Roles and scope; Before writing; Shared registry; Validation and handoff",
+        "supports": "Each writer needs its own checkout, branch and claim; explicit session assignment and interface coordination remain necessary. Bounded lock waits and cwd-bound reissue do not fence arbitrary writers.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "3f39c9651d9cceeb0d4a8d9e0159c39faa24a47520f64bac3afcc0dc3a181676"
+      }
+    ],
+    "findings": [
+      "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.",
+      "Each writer needs its own checkout, branch and claim; explicit session assignment and interface coordination remain necessary. Bounded lock waits and cwd-bound reissue do not fence arbitrary writers."
+    ],
+    "disposition": "source-reviewed",
+    "limits": "Source comparison only. No new Lean proof, kernel replay, physical validation or publication is claimed."
+  }
+}

@@ -162,12 +162,13 @@ def discover(root: Path = ROOT) -> dict[str, list[str]]:
     return {"papers": papers, "domains": domains, "modules": modules, "documents": docs}
 
 
-def safe_source(root: Path, value: str) -> bool:
-    """Require a repository-relative existing source, or an explicit HTTPS citation."""
+def safe_source(root: Path, value: str, *, require_exists: bool = True) -> bool:
+    """Validate a contained source locator, optionally requiring current existence."""
     if value.startswith("https://"):
         return bool(urlsplit(value).netloc)
     path = Path(value)
-    return not path.is_absolute() and root.resolve() in (root / path).resolve().parents and (root / path).exists()
+    return (not path.is_absolute() and root.resolve() in (root / path).resolve().parents
+            and (not require_exists or (root / path).exists()))
 
 
 def entry_fingerprint(entry: dict) -> str:
@@ -191,6 +192,12 @@ def review_freshness(entry: dict, root: Path = ROOT) -> dict:
     """
     review = entry.get("review")
     result = {"bound": False, "errors": [], "stale": []}
+    if isinstance(review, dict):
+        secondary = review.get("sources", [])
+        for source in [review.get("source")] + (secondary if isinstance(secondary, list) else []):
+            if (isinstance(source, str) and not source.startswith("https://")
+                    and safe_source(root, source, require_exists=False) and not (root / source).exists()):
+                result["stale"].append("source missing: " + source)
     if not isinstance(review, dict) or review.get("schema_version", 1) == 1:
         return result
     if review.get("schema_version") != 2:
@@ -238,7 +245,7 @@ def review_freshness(entry: dict, root: Path = ROOT) -> dict:
                         result["errors"].append("invalid authored source evidence")
                         continue
                     source_path = source.get("path_or_url")
-                    if (not isinstance(source_path, str) or not safe_source(root, source_path)
+                    if (not isinstance(source_path, str) or not safe_source(root, source_path, require_exists=False)
                             or not source.get("lines_or_sections") or not source.get("supports")
                             or not source.get("revision_or_access_date")):
                         result["errors"].append("authored sources require a valid path, locator, support and revision/date")
@@ -266,8 +273,8 @@ def review_freshness(entry: dict, root: Path = ROOT) -> dict:
             result["errors"].append("invalid source snapshot")
             continue
         path, digest = snapshot.get("path"), snapshot.get("sha256")
-        if not isinstance(path, str) or path.startswith("https://") or not safe_source(root, path) or not (root / path).is_file():
-            result["errors"].append("snapshot source must be an existing repository file")
+        if not isinstance(path, str) or path.startswith("https://") or not safe_source(root, path, require_exists=False):
+            result["errors"].append("snapshot source must be a repository file path")
         elif path in seen:
             result["errors"].append("duplicate source snapshot: " + path)
         elif not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
@@ -276,7 +283,12 @@ def review_freshness(entry: dict, root: Path = ROOT) -> dict:
             seen.add(path)
             if authored_local.get(path) != digest:
                 result["errors"].append("source snapshot differs from authored evidence: " + path)
-            if hashlib.sha256((root / path).read_bytes()).hexdigest() != digest:
+            if not (root / path).exists():
+                missing = "source missing: " + path
+                if missing not in result["stale"]: result["stale"].append(missing)
+            elif not (root / path).is_file():
+                result["errors"].append("snapshot source must be a regular file: " + path)
+            elif hashlib.sha256((root / path).read_bytes()).hexdigest() != digest:
                 result["stale"].append("source changed: " + path)
     if seen != set(authored_local):
         result["errors"].append("source snapshots must cover every authored local source")
@@ -393,8 +405,10 @@ def audit_entries(entries: object, root: Path = ROOT) -> dict:
             error("invalid-source-references", str(id), "source_references must be an array")
         else:
             for source in references:
-                if not isinstance(source, str) or not safe_source(root, source):
+                if not isinstance(source, str) or not safe_source(root, source, require_exists=False):
                     error("missing-source-reference", str(id), str(source))
+                elif not safe_source(root, source):
+                    warnings.append({"code": "stale-source-reference", "term": str(id), "detail": source})
         review = entry.get("review")
         if review is None:
             unreviewed.append(str(id))
@@ -414,7 +428,7 @@ def audit_entries(entries: object, root: Path = ROOT) -> dict:
                 error("invalid-review-sources", str(id), "sources must be an array")
                 sources = []
             for source in [review.get("source")] + sources:
-                if not isinstance(source, str) or not safe_source(root, source):
+                if not isinstance(source, str) or not safe_source(root, source, require_exists=False):
                     error("missing-review-source", str(id), str(source))
             freshness = review_freshness(entry, root)
             for detail in freshness["errors"]:
