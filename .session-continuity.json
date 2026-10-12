@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-12T15:19:16.058140Z",
-  "source_revision": "c70fe8426c933ed3bdd1a30c1359f0400aa81dfe",
+  "generated_at": "2026-10-12T15:56:04.179492Z",
+  "source_revision": "5f83959786830ab6391f9a7cdc5ec1fb358c3dc2",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -4222,6 +4222,84 @@
           "recorded_at": "2026-10-12T14:45:55.969352+00:00",
           "evidence_valid": true,
           "record_path": "JOURNAL/continuity/s952-codex-wilson-sign-outcome.json",
+          "conflict": false
+        }
+      ]
+    },
+    "953": {
+      "id": "s953-codex-wilson-spatial-outcome",
+      "kind": "session",
+      "title": "Spatial symmetry gives every unit plaquette the coupling sign on the fixed torus",
+      "outcome": "Actual affine symmetry preserves the full finite Wilson law and makes every genuine unit-plaquette expectation equal. For SU(2), dimension 4, side 4, the exact 1536 identity proves individual strict monotonicity and positive/negative/zero coupling signs. Worker and private 9036-job validation belong to 952. The separately reviewed stable Living Proof glossary repair is included without changing Lean statements.",
+      "changes": [
+        "Root imports the unchanged spatial proof.",
+        "Stable conceptual glossary source and 720-module coverage are bound to the reviewed fixed glossary tip."
+      ],
+      "uncertainty": "Canonical953 validation/publication pending; no arbitrary rectangle positivity, M1 closure, volume-uniform estimate, continuum construction or mass gap.",
+      "next_decision": "Complete canonical validation and final publication of this exact checkpoint, then honor the user request with make loop-end. The later finite-torus generalization remains an uncompiled handoff.",
+      "evidence": [
+        {
+          "label": "Authored journal",
+          "path": "JOURNAL/session-953.md"
+        },
+        {
+          "label": "Private full build",
+          "path": "META/wilson-spatial-integration-2026-10-12/validation.json"
+        },
+        {
+          "label": "Integration review",
+          "path": "META/wilson-spatial-integration-2026-10-12/integration-independent-review.json"
+        },
+        {
+          "label": "Glossary720 review",
+          "path": "META/glossary-stable-living-proof-2026-10-12/actual953/independent-final-review.json"
+        }
+      ],
+      "schema_version": 1,
+      "author": "Codex loop integrator",
+      "session_id": "953",
+      "investigation_id": "wilson-spatial-integration-2026-10-12",
+      "recorded_at": "2026-10-12T15:38:46.807842+00:00",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s953-codex-wilson-spatial-outcome.json",
+      "conflict": false,
+      "records": [
+        {
+          "id": "s953-codex-wilson-spatial-outcome",
+          "kind": "session",
+          "title": "Spatial symmetry gives every unit plaquette the coupling sign on the fixed torus",
+          "outcome": "Actual affine symmetry preserves the full finite Wilson law and makes every genuine unit-plaquette expectation equal. For SU(2), dimension 4, side 4, the exact 1536 identity proves individual strict monotonicity and positive/negative/zero coupling signs. Worker and private 9036-job validation belong to 952. The separately reviewed stable Living Proof glossary repair is included without changing Lean statements.",
+          "changes": [
+            "Root imports the unchanged spatial proof.",
+            "Stable conceptual glossary source and 720-module coverage are bound to the reviewed fixed glossary tip."
+          ],
+          "uncertainty": "Canonical953 validation/publication pending; no arbitrary rectangle positivity, M1 closure, volume-uniform estimate, continuum construction or mass gap.",
+          "next_decision": "Complete canonical validation and final publication of this exact checkpoint, then honor the user request with make loop-end. The later finite-torus generalization remains an uncompiled handoff.",
+          "evidence": [
+            {
+              "label": "Authored journal",
+              "path": "JOURNAL/session-953.md"
+            },
+            {
+              "label": "Private full build",
+              "path": "META/wilson-spatial-integration-2026-10-12/validation.json"
+            },
+            {
+              "label": "Integration review",
+              "path": "META/wilson-spatial-integration-2026-10-12/integration-independent-review.json"
+            },
+            {
+              "label": "Glossary720 review",
+              "path": "META/glossary-stable-living-proof-2026-10-12/actual953/independent-final-review.json"
+            }
+          ],
+          "schema_version": 1,
+          "author": "Codex loop integrator",
+          "session_id": "953",
+          "investigation_id": "wilson-spatial-integration-2026-10-12",
+          "recorded_at": "2026-10-12T15:38:46.807842+00:00",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s953-codex-wilson-spatial-outcome.json",
           "conflict": false
         }
       ]
@@ -8887,6 +8965,60 @@
         "s950-codex-wilson-next-decision"
       ],
       "conflict": false
+    },
+    {
+      "id": "s952-codex-wilson-sign-publication-followup",
+      "kind": "followup",
+      "subject": {
+        "kind": "decision",
+        "id": "s952-full-plaquette-sign-publication"
+      },
+      "status": "revised",
+      "summary": "The preceding session 952 aggregate-sign integration shipped c70fe8426c933ed3bdd1a30c1359f0400aa81dfe. Its canonical wrapper completed 9,035 jobs with 719 source files and six bound inputs. Its final full freshness check exited 2 after a DNS resolution failure; no final deployment acknowledgement or all-28 pass was captured. A separate readback verified the journal, desktop/mobile SVGs and aggregate-sign Lean source against the shipped Git bytes. This byte identity does not repair the failed full-publication check. These are predecessor facts, not a canonical 953 or spatial publication verdict.\n\nThe 952 closeout guard generator separately rejected stale contagion metadata before its kernel query or any guard source writes. Warm closeout skipped contagion refresh while rescanning the sorry database; its later up-to-date label was not a passed guard check. The original failure and read-only diagnosis are preserved. This journal does not infer that every closeout gate passed or that this diagnostic has been repaired. The subsequent session 953 contagion gate passed, while the explicitly source-only guard check exited 1 with 459 of 463 declarations guarded and 24 skipped. That limited view left four lexical candidates awaiting the kernel skip set: Connection.parallelTransport_const_loop, Connection.holonomyGroup_one_mem, WickRotation.wick_rotation_wightman_to_schwinger, and WickRotation.massGap_equivalence. This source-only finding does not establish four newly unguarded proved results or a failed kernel-aware coverage check. Both actual check logs are retained. A later kernel-aware check, after the fresh 719-module predecessor replay, queried collectAxioms and passed: all 459 guardable declarations are guarded, with 28 poisoned or unresolved declarations skipped. Its actual 50-name sorry-dependency set contains the four candidates above, accounting for the difference without adding guards or changing any of the 719 Lean sources. The earlier source-only exit 1 remains preserved as its own limited result. The kernel-aware pass concerns this predecessor guard inventory; it is neither the new 720-source spatial build nor a final publication verdict.",
+      "evidence": [
+        {
+          "label": "Exact four predecessor public bytes",
+          "path": "META/wilson-spatial-integration-2026-10-12/s952-public-byte-readback-after-instrument-failure.json"
+        },
+        {
+          "label": "Failed full freshness instrument",
+          "path": "META/wilson-spatial-integration-2026-10-12/s952-deploy-full-freshness-failed.json"
+        },
+        {
+          "label": "Preserved failed publication log",
+          "path": "META/wilson-spatial-integration-2026-10-12/s952-loop-publication-failed.log"
+        },
+        {
+          "label": "Canonical predecessor receipt",
+          "path": "META/wilson-spatial-integration-2026-10-12/canonical-952-receipt.json.gz"
+        },
+        {
+          "label": "Preserved guard diagnostic",
+          "path": "META/wilson-spatial-integration-2026-10-12/s952-guard-generation-diagnostic.json"
+        },
+        {
+          "label": "Subsequent source-only guard check",
+          "path": "META/wilson-spatial-integration-2026-10-12/s953-guard-report-refresh.json"
+        },
+        {
+          "label": "Later kernel-aware guard check",
+          "path": "META/wilson-spatial-integration-2026-10-12/s953-guards-kernel-check.json"
+        }
+      ],
+      "schema_version": 1,
+      "author": "Codex loop integrator",
+      "session_id": "953",
+      "investigation_id": "wilson-spatial-integration-2026-10-12",
+      "recorded_at": "2026-10-12T15:38:46.807842+00:00",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s952-codex-wilson-sign-publication-followup.json",
+      "subject_key": "{\"id\":\"s952-full-plaquette-sign-publication\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "s952-codex-wilson-sign-publication-decision"
+      ],
+      "conflict": false
     }
   ],
   "decisions": [
@@ -10913,6 +11045,44 @@
       "recorded_at": "2026-10-12T14:45:55.969352+00:00",
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/s952-codex-wilson-sign-publication-decision.json",
+      "effective_status": "revised",
+      "conflict": false,
+      "followup_ids": [
+        "s952-codex-wilson-sign-publication-followup"
+      ]
+    },
+    {
+      "id": "s953-codex-wilson-spatial-publication-decision",
+      "kind": "decision",
+      "decision_id": "s953-wilson-spatial-publication",
+      "status": "open",
+      "text": "Will the exact 720-source spatial and stable-glossary checkpoint pass canonical validation and final publication, with full freshness, exact proof/journal/art readback and separate glossary frontend evidence, before the requested loop shutdown is reported complete?",
+      "falsifier": "A source/input mismatch, canonical failure, stale publication or public mismatch keeps the decision open. Private validation alone is insufficient.",
+      "evidence": [
+        {
+          "label": "Authored journal",
+          "path": "JOURNAL/session-953.md"
+        },
+        {
+          "label": "Private full build",
+          "path": "META/wilson-spatial-integration-2026-10-12/validation.json"
+        },
+        {
+          "label": "Integration review",
+          "path": "META/wilson-spatial-integration-2026-10-12/integration-independent-review.json"
+        },
+        {
+          "label": "Glossary720 review",
+          "path": "META/glossary-stable-living-proof-2026-10-12/actual953/independent-final-review.json"
+        }
+      ],
+      "schema_version": 1,
+      "author": "Codex loop integrator",
+      "session_id": "953",
+      "investigation_id": "wilson-spatial-integration-2026-10-12",
+      "recorded_at": "2026-10-12T15:38:46.807842+00:00",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s953-codex-wilson-spatial-publication-decision.json",
       "effective_status": "open",
       "conflict": false,
       "followup_ids": []
@@ -35670,6 +35840,124 @@
       "event_id": "01ca67f5-4204-4951-860c-64b9a49d99ae",
       "session_id": "953",
       "investigation_id": "wilson-sign-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "build",
+      "target": "953",
+      "message": "session start: build clean (47499 lines, 0 sorry)",
+      "timestamp": "2026-10-12T15:19:45.179943+00:00",
+      "git_hash": "c70fe8426",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "a9a30197-f411-4954-a806-631ada57e353",
+      "session_id": "953",
+      "investigation_id": "wilson-sign-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 34s · 47515 lines · 5291 warn · 0 sorry",
+      "timestamp": "2026-10-12T15:40:42.635702+00:00",
+      "git_hash": "001cdfbf2",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "f107e8e3-7137-4e1e-872a-c3d708dd70b3",
+      "session_id": "953",
+      "investigation_id": "wilson-spatial-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 560g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-12T15:44:48.260832+00:00",
+      "git_hash": "001cdfbf2",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "709ac2d8-dcfa-4a31-814b-32c82e433e86",
+      "session_id": "953",
+      "investigation_id": "wilson-spatial-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_a",
+      "message": "end: scan complete — 9 open, 651 done honest (+0), 665 raw, 8 ready",
+      "timestamp": "2026-10-12T15:44:53.168328+00:00",
+      "git_hash": "001cdfbf2",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "553f3f2a-8452-4bcb-8851-c7fa07652991",
+      "session_id": "953",
+      "investigation_id": "wilson-spatial-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "stuck",
+      "target": "driverless_session",
+      "message": "session 953: briefing composed 26m ago with no ingestion handshake (>25m grace). This measures the HANDSHAKE, not the cognition — measured s894 over the whole archive, 22 of 23 sessions ever flagged went on to author commits and write a real journal, and the one that did not was caught downstream by the phantom-session guard. If you have read the briefing, run scripts/mark-briefing-ingested.sh; that retracts this. If you have not, re-enter with the briefing. NOT auto-driving.",
+      "timestamp": "2026-10-12T15:44:58.183503+00:00",
+      "git_hash": "001cdfbf2",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "b9ebea88-2103-4a82-bcf2-48bf800c633f",
+      "session_id": "953",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_d",
+      "message": "end: pushed 5f8395978 to Forgejo",
+      "timestamp": "2026-10-12T15:45:30.974821+00:00",
+      "git_hash": "5f8395978",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "8af896bb-da1d-4082-b39b-1d03e49f7060",
+      "session_id": "953",
+      "investigation_id": "wilson-spatial-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_end",
+      "target": "953",
+      "message": "session complete. 9 open, 651 done",
+      "timestamp": "2026-10-12T15:45:31.021516+00:00",
+      "git_hash": "5f8395978",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "f1428ab6-46eb-48a3-895f-d3efbed3e502",
+      "session_id": "953",
+      "investigation_id": "wilson-spatial-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "complete",
+      "message": "session 953 complete: +0 proofs, 651 done, 616s",
+      "timestamp": "2026-10-12T15:51:23.328003+00:00",
+      "git_hash": "5f8395978",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "4d3aac71-ac61-4930-8aca-bb7da76e6a12",
+      "session_id": "953",
+      "investigation_id": "wilson-spatial-integration-2026-10-12",
       "agent": "Codex loop integrator",
       "attribution": "explicit"
     }
