@@ -1,0 +1,179 @@
+{
+  "source_commit": "b077a84344d2a50c7b3787610e48f1d3622a8442",
+  "source_tree": "f3b524e05324715c954898f3dc5aad0b65e24362",
+  "recorded_at": "2026-10-12T00:27:54.781803+00:00",
+  "author": "Codex glossary coordinator (GPT-6)",
+  "checks": [
+    {
+      "name": "generation",
+      "command": [
+        "node",
+        "tests/glossary-generation.mjs"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-10-12T00:25:42.528944+00:00",
+      "finished_at": "2026-10-12T00:25:43.536578+00:00",
+      "log": "generation.log"
+    },
+    {
+      "name": "coverage-tests",
+      "command": [
+        "python3",
+        "tests/test_glossary_coverage.py"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-10-12T00:25:43.536610+00:00",
+      "finished_at": "2026-10-12T00:25:43.726788+00:00",
+      "log": "coverage-tests.log"
+    },
+    {
+      "name": "strict-corpus-gate",
+      "command": [
+        "python3",
+        "scripts/check-glossary-coverage.py",
+        "--gate",
+        "--require-reviewed",
+        "--corpus"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-10-12T00:25:43.726818+00:00",
+      "finished_at": "2026-10-12T00:25:46.932710+00:00",
+      "log": "strict-corpus-gate.log"
+    },
+    {
+      "name": "semantic",
+      "command": [
+        "python3",
+        "scripts/check-glossary-semantic.py"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-10-12T00:25:46.932745+00:00",
+      "finished_at": "2026-10-12T00:25:47.014124+00:00",
+      "log": "semantic.log"
+    },
+    {
+      "name": "dashboard-js",
+      "command": [
+        "node",
+        "scripts/validate-dashboard-js.js"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-10-12T00:25:47.014143+00:00",
+      "finished_at": "2026-10-12T00:25:47.216614+00:00",
+      "log": "dashboard-js.log"
+    },
+    {
+      "name": "runtime",
+      "command": [
+        "node",
+        "tests/glossary-tooltips.mjs"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-10-12T00:25:42.528904+00:00",
+      "finished_at": "2026-10-12T00:25:51.111622+00:00",
+      "log": "runtime.log"
+    },
+    {
+      "name": "reader-pages",
+      "command": [
+        "node",
+        "tests/glossary-tooltips-pages.mjs"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-10-12T00:25:51.111648+00:00",
+      "finished_at": "2026-10-12T00:25:57.820939+00:00",
+      "log": "reader-pages.log"
+    },
+    {
+      "name": "smoke",
+      "command": [
+        "node",
+        "tests/dashboard-smoke.js"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-10-12T00:25:42.528943+00:00",
+      "finished_at": "2026-10-12T00:25:56.127206+00:00",
+      "log": "smoke.log"
+    }
+  ],
+  "dashboard_build": {
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "cwd": "dashboard",
+    "exit_code": 0,
+    "log": "final-build.log",
+    "normal_precommit_build_also_passed": true
+  },
+  "pictograph_browser": {
+    "scope": "Local generated glossary HTML with external requests blocked; no deployment.",
+    "checks": [
+      {
+        "viewport_width": 1280,
+        "checked": 74,
+        "pictograph_width": 74
+      },
+      {
+        "viewport_width": 390,
+        "checked": 74,
+        "pictograph_width": 54
+      }
+    ],
+    "page_errors": [],
+    "passed": true
+  },
+  "source_sha256": {
+    "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/author-renewals.py": "650983c3d94593c177d3686376aadda7bae158587b705aa456776119503f2603",
+    "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/autonomy-levels.json": "141bbb073878b284c0edad26319ce48fadb2706abf1fc905148c92353de2dd06",
+    "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/coordination-integrator.json": "427d8bbb098340b78ef93a157fbd3275be0e25d1ba84d07f733d363e6bb955df",
+    "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/empirical-pill.json": "2955b219a56c9b156b2e2bedda7c5d146ae8a567e51aa8d8112990bc1f7c35c8",
+    "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/falsifiability.json": "5533351b94e9157cf12019753458a1f8bb9044a0a2c8ab595eeee2848fd0a620",
+    "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/integrity.json": "b0e88f2beb289f1f2868b22f41dfa9cf2a5019be9a497c3dfdbda886bf87f03b",
+    "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/obligations.json": "0620cb1460303eb07de82aeb937ffe997e4e1a52413604294f84e0493e36221b",
+    "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/parallel-session.json": "522c1bc2ff9e59e0ca2578da843d197aadb9ebe7fc41e9b8c4693347f0099400",
+    "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/path-claim.json": "0661443614559fd1f751cdc9d4419833c5a13a0374a512956e3002371b5b01cb",
+    "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/precision-ladder.json": "c9c696e9433ae1611624b1df54a06561b99e43fff437e5d4a46e09a246b56a7b",
+    "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/release-audit.json": "5339ae40a9c2b8830abc29433cbfcf9e672b56f9db9d2cf0eddb8c587509fbbc",
+    "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/session-objective.json": "3d9283d9702226f3f65ffabd92696acc5672329e58638d1a8309b3692e9050df",
+    "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/session.json": "00254759ade608a9ff7bdd9107770a690807b1b5dc263cbcc92dc6f5fa3b3f11",
+    "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/supersession.json": "f28ae47b1dc76b1ee0c4903e74254918f9c0c96b235f46575d80d77a2a9ea8e2",
+    "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/szilard-engine.json": "57955d18e97efb2f2b6a60c1bc8dde4990de769252043bdfc4090a803c8f50e1",
+    "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/testable-prediction.json": "c1f6d543ae0e52c4630c77918bde5a54db57f066451a5a077cfd7dc30d55f35f",
+    "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/trust-pyramid.json": "133153d21ae10fb7d9f3f20a9097f3133017e111351d00dbfc194985a94b18a4",
+    "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/universe-metrics.json": "1351684cf2ac8cc7ac0e1e05163440262bbf8700e64c91b0adc50fe6ac3ad335",
+    "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/validation-as-proof.json": "551a5fc73c7d1ab86bb5c1e4875adc7796c4c9b356e4d2db7694241a7ad1b87b",
+    "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/verified-handoff.json": "3d02e44acae543c1e66bddfac77539486025d6eea351462dce05da24d7df77c2",
+    "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/worktree-isolation.json": "e9a6be8b606fb67f6631b2936e9ac3de6846350c53e084246305188e899ede47",
+    "Makefile": "d7b4cb5689bd9480694ace656ee0adba860cc337cb902fdb9610aec6f4fd4e55",
+    "dashboard/src/atlas/data/gloss.gen.js": "5f7d4cc2c97f683b986608ed2c36a9f7fe9be346badb9dc699e5b7ba21f14841",
+    "dashboard/src/data/glossary-entries.json": "829f1597de468909f90f45b171cb3072fc31fcb67e7f3a6f1ef70c44c50ed94d",
+    "dashboard/src/html/glossary-runtime.js": "8965c03a000c18a9e7307831898e8bc69405d4211945a073743ef1cbbc15c057",
+    "dashboard/src/html/glossary-template.html": "f7d19457a5e05b4ef08ceea75348fbaaf0e74df09f323bc2d48820dc0594062e",
+    "dashboard/src/html/glossary.js": "af57c08d3b2df7cca79b90f70a0b27823a6c869ce3a9810d72940185134cc256",
+    "dashboard/src/lib/glossary-index.js": "8d987c74b43ba3b1d4b182c0397b12ee17097adf0044e00f039b436cb62a11f0",
+    "dashboard/src/styles/glossary-refresh.css": "cb30d1d620ade44784736a569c87878aabf8fed33bdd04ef09980d0b39e54a99",
+    "docs/COORDINATION.md": "3f39c9651d9cceeb0d4a8d9e0159c39faa24a47520f64bac3afcc0dc3a181676",
+    "docs/generated/dashboard-glossary.md": "06c825484a925d6fa2ef355025fe70377a245185d4f495db081e79a8272280d0",
+    "scripts/build-glossary.py": "2cf468765473a5983fd54bc1965234aff9bd9117800cb83dadece4cdd98208a6",
+    "scripts/check-glossary-coverage.py": "8c1cf128875bcf43bdcac1854542a9f37af891baed91bb195a1f8123ccf4e2bb",
+    "scripts/coordination.py": "282748ecefa6f84306852936edddecf3e16486cb30b4e2254463e10b7e104083",
+    "tests/glossary-generation.mjs": "0067bf687a5e96f3a6663cc5e331ea9cdfac651c4b3812af37c66f4ef1aa2b6f",
+    "tests/test_glossary_coverage.py": "fc5d9d6850aabe735c4e948b4a3592f44e978754d895f802971bd5cf86b21f8c"
+  },
+  "counts": {
+    "entries": 629,
+    "current_bound_reviews": 629,
+    "pending_reviews": 0,
+    "hard_findings": 0,
+    "advisory_findings": 0,
+    "coverage_unit_tests": 45,
+    "preserved_bare_svg_entries": 74
+  },
+  "limitations": [
+    "Local source/browser validation; no production deployment or hosted CI claimed.",
+    "No Lean source or toolchain changes relative to main. Full combined Lean build remains an integrator gate.",
+    "Dashboard smoke passes all hard assertions with one soft D3 fallback warning."
+  ]
+}
