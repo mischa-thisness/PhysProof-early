@@ -281,7 +281,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected the claim that 
 <p>Source: <code>docs/STRATEGY.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
+Source review needs renewal · source changed: docs/STRATEGY.md
 
 ## Constructive proof chain (10-step DAG) {#constructive-proof-chain}
 
