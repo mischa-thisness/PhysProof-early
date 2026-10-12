@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T06:38:48.004136",
+  "generated": "2026-10-12T07:12:40.463296",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -137707,6 +137707,160 @@
       "signature": "theorem cut_block_action_dependence : fiberAction properAction {(originSquare.1, (1 : Fin 2))} (1 : ConfigSpace 2 (Edge 2 4)) 1 = 0 \u2227 fiberAction properAction {(originSquare.1, (1 : Fin 2))} (centerFlip (originSquare.1, (0 : Fin 2))) 1 = 2",
       "hash": "19c33171f5625dcf",
       "length": 239,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean::outsideProjection_replace_of_subset": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean",
+      "line": 36,
+      "name": "outsideProjection_replace_of_subset",
+      "kind": "theorem",
+      "signature": "theorem outsideProjection_replace_of_subset {B C : Finset E} (hBC : B \u2286 C) (U V : ConfigSpace N E) : outsideProjection C (replaceBlock B U V) = outsideProjection C U",
+      "hash": "f0f9f21d1319a153",
+      "length": 165,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean::outsideProjection_nested": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean",
+      "line": 47,
+      "name": "outsideProjection_nested",
+      "kind": "theorem",
+      "signature": "theorem outsideProjection_nested {B C : Finset E} (hBC : B \u2286 C) (U : ConfigSpace N E) : outsideProjection C (outsideProjection B U) = outsideProjection C U",
+      "hash": "8c69ba9276f20373",
+      "length": 155,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean::outsideSigma_antitone": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean",
+      "line": 52,
+      "name": "outsideSigma_antitone",
+      "kind": "theorem",
+      "signature": "theorem outsideSigma_antitone {B C : Finset E} (hBC : B \u2286 C) : outsideSigma (N := N) C \u2264 outsideSigma B",
+      "hash": "9af4575e4bf1405d",
+      "length": 103,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean::heatBath_larger_replace": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean",
+      "line": 63,
+      "name": "heatBath_larger_replace",
+      "kind": "theorem",
+      "signature": "theorem heatBath_larger_replace (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) {B C : Finset E} (hBC : B \u2286 C) (\u03b2 : \u211d) (F : ConfigSpace N E \u2192 \u211d) (U V : ConfigSpace N E) : heatBath P C \u03b2 F (replaceBlock B U V) = heatBath P C \u03b2 F U",
+      "hash": "4140db8d17a76738",
+      "length": 213,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean::heatBath_small_large": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean",
+      "line": 75,
+      "name": "heatBath_small_large",
+      "kind": "theorem",
+      "signature": "theorem heatBath_small_large (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) {B C : Finset E} (hBC : B \u2286 C) (\u03b2 : \u211d) (F : ConfigSpace N E \u2192 \u211d) (U : ConfigSpace N E) : heatBath P B \u03b2 (heatBath P C \u03b2 F) U = heatBath P C \u03b2 F U",
+      "hash": "1ea331924cacc0cb",
+      "length": 206,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean::heatBath_large_small_ae": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean",
+      "line": 85,
+      "name": "heatBath_large_small_ae",
+      "kind": "theorem",
+      "signature": "theorem heatBath_large_small_ae (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) {B C : Finset E} (hBC : B \u2286 C) (\u03b2 : \u211d) {F : ConfigSpace N E \u2192 \u211d} (hF : Measurable F) {M : \u211d} (hM : 0 \u2264 M) (hbound : \u2200 U, |F U| \u2264 M) : heatBath P C \u03b2 (heatBath P B \u03b2 F) =\u1d50[wilsonGibbs P \u03b2] heatBath P C \u03b2 F",
+      "hash": "133ed0f929608fb9",
+      "length": 268,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean::integrable_nested_residual_sq": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean",
+      "line": 103,
+      "name": "integrable_nested_residual_sq",
+      "kind": "theorem",
+      "signature": "theorem integrable_nested_residual_sq (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (B C : Finset E) (\u03b2 : \u211d) {F : ConfigSpace N E \u2192 \u211d} (hF : Measurable F) {M : \u211d} (hbound : \u2200 U, |F U| \u2264 M) : Integrable (fun U => (heatBath P B \u03b2 F U - heatBath P C \u03b2 F U) ^ 2) (wilsonGibbs P \u03b2)",
+      "hash": "32b32b076988fcea",
+      "length": 262,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean::variance_nested_decomposition": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean",
+      "line": 114,
+      "name": "variance_nested_decomposition",
+      "kind": "theorem",
+      "signature": "theorem variance_nested_decomposition (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) {B C : Finset E} (hBC : B \u2286 C) (\u03b2 : \u211d) {F : ConfigSpace N E \u2192 \u211d} (hF : Measurable F) {M : \u211d} (hM : 0 \u2264 M) (hbound : \u2200 U, |F U| \u2264 M) : variance (heatBath P B \u03b2 F) (wilsonGibbs P \u03b2) = variance (heatBath P C \u03b2 F) (wilsonGibbs P \u03b2) + \u222b U, (heatBath P B \u03b2 F U - heatBath P C \u03b2 F U) ^ 2 \u2202wilsonGibbs P \u03b2",
+      "hash": "f90b8b01ae14c2c0",
+      "length": 367,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean::variance_nested_le": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean",
+      "line": 133,
+      "name": "variance_nested_le",
+      "kind": "theorem",
+      "signature": "theorem variance_nested_le (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) {B C : Finset E} (hBC : B \u2286 C) (\u03b2 : \u211d) {F : ConfigSpace N E \u2192 \u211d} (hF : Measurable F) {M : \u211d} (hM : 0 \u2264 M) (hbound : \u2200 U, |F U| \u2264 M) : variance (heatBath P C \u03b2 F) (wilsonGibbs P \u03b2) \u2264 variance (heatBath P B \u03b2 F) (wilsonGibbs P \u03b2)",
+      "hash": "dc82a66249c5848f",
+      "length": 286,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean::variance_nested_eq_iff": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean",
+      "line": 142,
+      "name": "variance_nested_eq_iff",
+      "kind": "theorem",
+      "signature": "theorem variance_nested_eq_iff (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) {B C : Finset E} (hBC : B \u2286 C) (\u03b2 : \u211d) {F : ConfigSpace N E \u2192 \u211d} (hF : Measurable F) {M : \u211d} (hM : 0 \u2264 M) (hbound : \u2200 U, |F U| \u2264 M) : variance (heatBath P C \u03b2 F) (wilsonGibbs P \u03b2) = variance (heatBath P B \u03b2 F) (wilsonGibbs P \u03b2) \u2194 heatBath P B \u03b2 F =\u1d50[wilsonGibbs P \u03b2] heatBath P C \u03b2 F",
+      "hash": "7721cb923762ae96",
+      "length": 346,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean::heatBath_univ_after": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean",
+      "line": 164,
+      "name": "heatBath_univ_after",
+      "kind": "theorem",
+      "signature": "theorem heatBath_univ_after (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (B : Finset E) (\u03b2 : \u211d) {F : ConfigSpace N E \u2192 \u211d} (hF : Measurable F) {M : \u211d} (hM : 0 \u2264 M) (hbound : \u2200 U, |F U| \u2264 M) : heatBath P Finset.univ \u03b2 (heatBath P B \u03b2 F) =\u1d50[wilsonGibbs P \u03b2] (fun _ => \u222b U, F U \u2202wilsonGibbs P \u03b2)",
+      "hash": "e42e693d338c2d89",
+      "length": 278,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean::proper_nested_saturation": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean",
+      "line": 173,
+      "name": "proper_nested_saturation",
+      "kind": "theorem",
+      "signature": "theorem proper_nested_saturation (\u03b2 : \u211d) : retainedBlock.Nonempty \u2227 retainedBlock \u2260 Finset.univ \u2227 variance (heatBath (torusPlaquettes 4 4) \u2205 \u03b2 fourOriginObservable) (wilsonGibbs (torusPlaquettes 4 4) \u03b2) = variance (heatBath (torusPlaquettes 4 4) retainedBlock \u03b2 fourOriginObservable) (wilsonGibbs (torusPlaquettes 4 4) \u03b2) \u2227 0 < variance (heatBath (torusPlaquettes 4 4) retainedBlock \u03b2 fourOriginObservable) (wilsonGibbs (torusPlaquettes 4 4) \u03b2)",
+      "hash": "153fd7daa1782cf7",
+      "length": 444,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean::proper_to_full_strict_loss": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean",
+      "line": 186,
+      "name": "proper_to_full_strict_loss",
+      "kind": "theorem",
+      "signature": "theorem proper_to_full_strict_loss (\u03b2 : \u211d) : variance (heatBath (torusPlaquettes 4 4) Finset.univ \u03b2 fourOriginObservable) (wilsonGibbs (torusPlaquettes 4 4) \u03b2) < variance (heatBath (torusPlaquettes 4 4) retainedBlock \u03b2 fourOriginObservable) (wilsonGibbs (torusPlaquettes 4 4) \u03b2)",
+      "hash": "5b7dc9a3b3f6b35e",
+      "length": 278,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean::univ_empty_tower_fails": {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean",
+      "line": 195,
+      "name": "univ_empty_tower_fails",
+      "kind": "theorem",
+      "signature": "theorem univ_empty_tower_fails : \u00ac (heatBath (torusPlaquettes 4 4) \u2205 (1 / 320) (heatBath (torusPlaquettes 4 4) Finset.univ (1 / 320) (loopObservable (N := 2) controlPath)) =\u1d50[ wilsonGibbs (torusPlaquettes 4 4) (1 / 320)] heatBath (torusPlaquettes 4 4) \u2205 (1 / 320) (loopObservable (N := 2) controlPath))",
+      "hash": "ef53bf3bef05b85d",
+      "length": 302,
       "truncated": false,
       "reached_body": true
     },
