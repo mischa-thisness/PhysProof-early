@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-12T07:49:45.351108+00:00",
+  "author": "Codex connection-bound proof worker",
+  "investigation_id": "m2-connection-bound-2026-10-12",
+  "session_id": null,
+  "initial_claim_session_id": null,
+  "session_assignment": "Unassigned throughout claim, source preparation, cache seed and targeted compilation. Coordinator explicitly permitted private compilation while canonical publication continued. No old .session-number was borrowed.",
+  "branch": "codex/m2-connection-bound",
+  "source_base_commit": "5bab42e55b589771a3484391b51afef91f7ee400",
+  "dependency_tasks": [
+    "m2-activation-connectivity-2026-10-12",
+    "m2-two-copy-union-2026-10-12"
+  ],
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectionBound.lean",
+  "source_sha256": "66650e9dad6224cc678fa1a70cac101316cf4df7cffa892400a3b594c2156fc7",
+  "validation": {
+    "command": "env -u PHYSPROOF_SESSION_ID -u SESSION_ID PHYSPROOF_AGENT=\"Codex connection-bound proof worker\" PHYSPROOF_INVESTIGATION_ID=m2-connection-bound-2026-10-12 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectionBound",
+    "environment": {
+      "PHYSPROOF_AGENT": "Codex connection-bound proof worker",
+      "PHYSPROOF_INVESTIGATION_ID": "m2-connection-bound-2026-10-12",
+      "PHYSPROOF_SESSION_ID": null,
+      "SESSION_ID": null,
+      "LAKE_NO_EMIT": "1"
+    },
+    "exit_code": 0,
+    "jobs": 3323,
+    "new_module_build_seconds": 2.2,
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "pure_kernel_guards_passed": 19,
+    "new_module_warnings": 0,
+    "log_path": "META/m2-connection-bound-2026-10-12/build-final.log.gz",
+    "log_compression": "gzip",
+    "log_uncompressed_sha256": "a799415374de268436e0c57573c9691b780d7a9ededbe930ef1458c367736e0e",
+    "log_compressed_sha256": "9c188ee0263b8fb6365dd177614deb59aeab073a05e2ae56ade5f609261868bf",
+    "earlier_attempts": [
+      {
+        "attempt": 1,
+        "result": "failure",
+        "cause": "Finite ENNReal sum conversion, multiplication monotonicity orientation, and explicit probability/numeral normalization required elaboration repairs. The resulting placeholders were rejected by pure-kernel guards. No theorem statement was weakened."
+      }
+    ],
+    "controls": [
+      "empty source support at arbitrary coupling",
+      "zero conditioning mass at arbitrary coupling",
+      "overlap gives exactly conditioning mass at arbitrary coupling",
+      "zero coupling and disjoint supports give zero mass",
+      "stationary path requires one active plaquette",
+      "cutoff at least vertex cardinality makes separated event empty",
+      "disconnected endpoint extended distances make event empty",
+      "SU(2), d2 L1 zero-coupling disjoint and overlap examples",
+      "SU(2), d4 L3 beta1/160 m0 upper bound3/10",
+      "SU(2), d2 L3 beta1/160 m1 displaced horizontal support upper bound1/180 with kernel-checked touching disjointness"
+    ],
+    "full_build": "not run by worker; integrator owns full integration validation"
+  },
+  "scope": "Actual two-copy union-mark connection probability bound. Arbitrary measurable pair-link event H and its undivided conditioning mass are retained. No swap invariance, covariance comparison, correlation decay, continuum limit or mass gap.",
+  "existing_statements": "No existing Lean source or theorem statement changed; new draft theorem signatures preserved during compiler repairs; root import left to integrator.",
+  "review": {
+    "reviewer": "Codex startup_review subagent",
+    "kind": "independent read-only source and evidence review",
+    "source_sha256": "66650e9dad6224cc678fa1a70cac101316cf4df7cffa892400a3b594c2156fc7",
+    "outcome": "PASS; reviewer re-read complete compiled source, found no statement weakening or scope blocker, verified source binding and compressed/uncompressed full log hashes, actual Built2.2s/PASS3323 evidence, all19 kernel guards, no own module warning/error, and session-null chronology. No reviewer compilation."
+  }
+}
