@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "author": "Codex loop integrator",
+  "session_id": "944",
+  "investigation_id": "m2-final-integration-2026-10-12",
+  "recorded_at": "2026-10-12T09:00:00.424093+00:00",
+  "id": "s944-codex-m2-final-decision",
+  "kind": "decision",
+  "decision_id": "s944-m2-finite-volume-acceptance",
+  "status": "resolved",
+  "text": "Accept M2 for actual periodic four-dimensional Wilson measures, bounded measurable local observables with fixed source-support cardinality bound K, disjoint supports and actual extended plaquette-graph cutoff. C=3K/5 and a=log 2 work on 0<=beta<=1/160 independently of rank and side length. The same-pair SU2 witness has positive individual variances and covariance <=1/5 at beta=1/320. Spectral reconstruction and continuum survival remain separate obligations.",
+  "falsifier": "A constant secretly depending on volume, substituted independent law, missing actual separation/locality, or inferring nonzero cross covariance or a mass gap would invalidate this acceptance.",
+  "evidence": [
+    {
+      "label": "Authored technical journal",
+      "path": "JOURNAL/session-944.md"
+    },
+    {
+      "label": "Full source-bound integration build",
+      "path": "META/s944-integration/validation.json"
+    },
+    {
+      "label": "Exact M2 acceptance scope",
+      "path": "META/s944-integration/scope-and-review.md"
+    }
+  ]
+}
