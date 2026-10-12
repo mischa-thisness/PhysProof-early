@@ -1,0 +1,33 @@
+{
+  "id": "s948-codex-l2-publication-followup",
+  "kind": "followup",
+  "subject": {
+    "kind": "investigation",
+    "id": "wilson-l2-integration-2026-10-12"
+  },
+  "status": "verified",
+  "summary": "The preceding L2 integration shipped as 2f49f8652ac895bcc5c44a822e5adaf96155311d. Canonical full compilation passed 9032 jobs with 716 unchanged sources and current interfaces. All 28 full deployment freshness rows passed, and four exact public byte comparisons match the journal, both SVGs and new L2 source. This is predecessor publication evidence, not kernel publication, hosted CI or a fresh whole-project replay.",
+  "evidence": [
+    {
+      "label": "Predecessor canonical build receipt",
+      "path": "META/wilson-kernel-integration-2026-10-12/canonical-948-receipt.json"
+    },
+    {
+      "label": "Four-item exact predecessor public readback",
+      "path": "META/wilson-kernel-integration-2026-10-12/s948-public-byte-readback.json"
+    },
+    {
+      "label": "Full predecessor deployment freshness",
+      "path": "META/wilson-kernel-integration-2026-10-12/s948-deploy-full-freshness.json"
+    },
+    {
+      "label": "Predecessor deployment acknowledgement",
+      "path": "META/wilson-kernel-integration-2026-10-12/s948-loop-publication-result.log"
+    }
+  ],
+  "schema_version": 1,
+  "author": "Codex loop integrator",
+  "session_id": "949",
+  "investigation_id": "wilson-kernel-integration-2026-10-12",
+  "recorded_at": "2026-10-12T12:01:03.954737+00:00"
+}
