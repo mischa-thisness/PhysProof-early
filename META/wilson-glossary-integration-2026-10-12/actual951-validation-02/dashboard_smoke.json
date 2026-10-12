@@ -1,0 +1,24 @@
+{
+  "command": [
+    "node",
+    "tests/dashboard-smoke.js",
+    "--skip-server",
+    "--url",
+    "http://127.0.0.1:19552"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/wilson-glossary-integration/PhysProof",
+  "started_at": "2026-10-12T13:36:40.274445+00:00",
+  "finished_at": "2026-10-12T13:36:51.370694+00:00",
+  "exit": 0,
+  "log_sha256": "3131b2fd7211601c6904e24ba93788dcce4b791305c131141d650cc4567de367",
+  "source_commit": "c44659e5690ae0aa5f299e5f3c5c39d0127a709c",
+  "actual_session_observed": 951,
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex loop integrator",
+    "PHYSPROOF_INVESTIGATION_ID": "wilson-glossary-integration-2026-10-12",
+    "PHYSPROOF_SESSION_ID": "951",
+    "SESSION_ID": null,
+    "LAKE_NO_EMIT": "1",
+    "GLOSSARY_SCREENSHOT_DIR": "/home/mischa/.codex/worktrees/wilson-glossary-integration/PhysProof/META/wilson-glossary-integration-2026-10-12/actual951-validation-02/screenshots"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-12T13:37:14.725609+00:00",
+  "command": [
+    "python3",
+    "scripts/plg-confidence-metric.py",
+    "--help"
+  ],
+  "unexpected_behavior": "Script ignores --help and regenerates tracked confidence catalogue. No glossary or STRATEGY source touched. Reverted only this invocation output to the exact pre-validation bytes after preserving both snapshots.",
+  "before_sha256": "d0bb3010ed128e206c3e65d65fe0fa0d74c52078898cc282205602fc8bfc980d",
+  "after_sha256": "061832fe7c87c57cee2aefaddac1d7036ff99f275dd564c3a7f2651172683660",
+  "original_matches_git": true
+}
