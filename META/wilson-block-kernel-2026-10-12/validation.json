@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-12T10:47:06.112003+00:00",
+  "task": "wilson-block-kernel-2026-10-12",
+  "owner": "Codex block-kernel proof worker",
+  "branch": "codex/wilson-block-kernel",
+  "source_base": "3b692583f5031afddb58f8d38848854418bca9b9",
+  "base_reason": "Explicitly approved reviewed L2 predecessor supplies actual block averaging, conditional expectation, square-integrable bounded observables and full-action/sparse-action controls.",
+  "dependency": "wilson-block-l2-2026-10-12",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonBlockKernel.lean",
+  "source_sha256": "e28d36a56d6258fec8a3730e94832c04430b85ebbbb1e549f5272acf9f22dfb9",
+  "source_commit": "c358f2dd780d48fde9ad86d62276a0d376ea594e",
+  "claim_session": 946,
+  "build_session": 946,
+  "chronology": "Claim, source preparation, source-only review, private stable L2 cache copy, both target attempts and source commit explicitly assigned 946. Both command receipts set PHYSPROOF_SESSION_ID=946, unset SESSION_ID and LAKE_NO_EMIT=1; canonical946 was observed immediately before each pass as required by the integrator. Parent explicitly released the compiler slot after source review, and it was returned after the successful second pass.",
+  "build_inputs": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+  },
+  "cache_provenance": "cache-provenance.json",
+  "builds": [
+    {
+      "attempt": 1,
+      "command_record": "build-01.command.json",
+      "command_sha256": "42217da2c6fc83993fcebf04a03889323825decf6da2900438b7ec8bf6b817c5",
+      "session_id": 946,
+      "canonical_session_observed_before_start": "946",
+      "source_snapshot": "build-01.source.lean.txt",
+      "source_sha256": "7b6b5621474f690fb4a24c4b338163dbe2b585044e0c0b288b061dd4846b7e8e",
+      "exit_code": 1,
+      "exit_record": "build-01.log.exit",
+      "target_record": "build-01.log.target",
+      "full_log": "build-01.log.gz",
+      "raw_log_sha256": "9194875345c7322954cb9646d478d6675379fe814052bf86f453c344b00b0e62",
+      "compressed_log_sha256": "31b05a04bc3dd117173c70cff123acd43b30b19773f5a620c469af27667be0e9",
+      "full_console": "build-01.console.log.gz",
+      "raw_console_sha256": "9194875345c7322954cb9646d478d6675379fe814052bf86f453c344b00b0e62",
+      "compressed_console_sha256": "31b05a04bc3dd117173c70cff123acd43b30b19773f5a620c469af27667be0e9"
+    },
+    {
+      "attempt": 2,
+      "command_record": "build-02.command.json",
+      "command_sha256": "3dac3d45f75c4bc0d098f7603194967773ee4b7a0b561f748d9210791f03c1c0",
+      "session_id": 946,
+      "canonical_session_observed_before_start": "946",
+      "source_snapshot": "build-02.source.lean.txt",
+      "source_sha256": "e28d36a56d6258fec8a3730e94832c04430b85ebbbb1e549f5272acf9f22dfb9",
+      "exit_code": 0,
+      "exit_record": "build-02.log.exit",
+      "target_record": "build-02.log.target",
+      "full_log": "build-02.log.gz",
+      "raw_log_sha256": "07f20caecf173a496afc947cf450a46eca7f0e42bdaf2ba0b6f9dc00058be500",
+      "compressed_log_sha256": "2b2a017c16353d894a1ae4402cb035f23704cada6a2133eb0475494e13b0fc4d",
+      "full_console": "build-02.console.log.gz",
+      "raw_console_sha256": "07f20caecf173a496afc947cf450a46eca7f0e42bdaf2ba0b6f9dc00058be500",
+      "compressed_console_sha256": "2b2a017c16353d894a1ae4402cb035f23704cada6a2133eb0475494e13b0fc4d"
+    }
+  ],
+  "final_build": {
+    "exit": 0,
+    "jobs": 3386,
+    "actual_module_seconds": 1.8,
+    "no_sorry_guards": 8,
+    "pure_kernel_guards": 21,
+    "printed_standard_axiom_closures": 5,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "own_warnings": 0,
+    "own_errors": 0
+  },
+  "repairs": [
+    "Omitted unused Fintype only on the pure fixed replacement measurability helper, as identified during source review before attempt01.",
+    "After attempt01, gave the slice-density measurability and indicator-product integrability facts explicit lambda types so rewrite matches composition/function-product notation. No definitions or core statement assumptions/conclusions changed."
+  ],
+  "scope": [
+    "Explicit jointly measurable normalized ENNReal density; auxiliary withDensity kernel exactly equals the previously normalized fiberLaw.",
+    "Output blockKernel is map of identity times auxiliary kernel through actual replaceBlock; exact apply equality and measurability defeat both zero-on-nonmeasurable fallbacks.",
+    "Genuine IsMarkovKernel instances and normalized density lower integral equal one.",
+    "Output outsideProjection pushforward is Dirac at retained input outside; not a singleton Haar-mass assertion.",
+    "Output integral equals heatBath, with explicit genuine integrability for bounded measurable real observables.",
+    "Actual Kernel.IsReversible and Kernel.Invariant under wilsonGibbs for every real beta, plus symmetric stationary input/output pair law.",
+    "Exact empty identity, full constant Wilson and zero-beta Haar replacement; whole-block open-path zero mean with positive Wilson sample variance.",
+    "Proper full-action displaced block retains the nonconstant origin observable, separately sparse singleton-action positive weighted mean versus zero plain Haar.",
+    "No convergence, mixing, spectral gap, continuum, arbitrary-block commutation or sample-variance reduction claim."
+  ],
+  "existing_statements_modified": false,
+  "root_import_modified": false,
+  "compiler_slot_released": true,
+  "independent_review": {
+    "reviewer": "Codex /root/startup_review",
+    "draft_status": "PASS full mathematics and exact APIs",
+    "final_status": "PASS",
+    "source_sha256": "e28d36a56d6258fec8a3730e94832c04430b85ebbbb1e549f5272acf9f22dfb9",
+    "received_at": "2026-10-12T10:48:56.021041+00:00",
+    "scope": "Full final mathematics, preserved statements, signed source and 40 metadata cross-checks verified: source blob/parent, build inputs, both commands/environments/session observations, snapshots/exits/targets, complete raw/gzip/console hashes and lossless identity. Submission scope and chronology verified. No reviewer writes/compiler/cache."
+  },
+  "git_identity": "mischa <github+mischa@thisness.us>",
+  "public_signing_fingerprint": "BF1D15B97643FB92777EABF40603BC876BB7E4B0",
+  "hooks": "Normal hooks/signing passed. Catalogue freshness hook warned without modifying .sorry-db; canonical regeneration remains integrator-owned.",
+  "full_build": "Integrator owns full integration and publication.",
+  "submission_session": 947,
+  "submission_chronology": "After the signed source and evidence commits and both target builds under 946, the integrator explicitly assigned actual session 947 for future submission actions. Both build receipts and the final independent review remain attributed to 946. No additional compilation or cache operation occurred."
+}
