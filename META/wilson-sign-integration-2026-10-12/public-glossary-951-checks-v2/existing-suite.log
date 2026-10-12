@@ -1,0 +1,25 @@
+(node:2307126) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/projects/PhysProof/dashboard/src/lib/glossary-tooltips.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/projects/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: all 8 story routes render with scoped KV data; HTML paper API preserves markup and adds exactly one loader.
+PASS: shared loader on 48 actual SPA, paper, essay, glossary and Atlas routes; same-origin runtime endpoint.
+PASS: compassionate-intelligence manuscript and both papers’ plain-language explanations annotate without nested triggers.
+PASS: materials paper prose has qualified Josephson popups while input labels retain their original action.
+node:fs:782
+  return binding.open(
+                 ^
+
+Error: ENOENT: no such file or directory, open '/home/mischa/projects/PhysProof/tests/fixtures/atlas/atlas-c0a058c84073.bin'
+    at Object.openSync (node:fs:782:18)
+    at Object.readFileSync (node:fs:628:35)
+    at file:///home/mischa/projects/PhysProof/tests/glossary-tooltips-pages.mjs:102:94
+    at file:///home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/esm/puppeteer/api/Page.js:220:32
+    at async CdpHTTPRequest.finalizeInterceptions (file:///home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/esm/puppeteer/api/HTTPRequest.js:146:9) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/home/mischa/projects/PhysProof/tests/fixtures/atlas/atlas-c0a058c84073.bin'
+}
+
+Node.js v26.11.1

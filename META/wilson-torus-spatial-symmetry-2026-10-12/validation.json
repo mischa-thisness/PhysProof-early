@@ -1,0 +1,265 @@
+{
+  "task": "wilson-torus-spatial-symmetry-2026-10-12",
+  "session_id": 952,
+  "base": "bb1167daa860990402218a9ae6890ef711cd80aa",
+  "dependency": "wilson-full-plaquette-sign-2026-10-12",
+  "source": {
+    "path": "PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean",
+    "sha256": "6cbdff67893a02ced536987d9947460487750294e6a41b2c97a813e024de0ed1",
+    "bytes": 20601
+  },
+  "source_commit": "a61dda55e90640d480e8cdfad938baa45a05e210",
+  "source_commit_parent": "bb1167daa860990402218a9ae6890ef711cd80aa",
+  "actual_git_author": "mischa <github+mischa@thisness.us>",
+  "signature": {
+    "path": "META/wilson-torus-spatial-symmetry-2026-10-12/source-signature.log",
+    "sha256": "4b18c4fad806509ddc5d0eacc25f144157ea74eb45931159acc07fc9278d3c37",
+    "bytes": 197
+  },
+  "source_commit_log": {
+    "path": "META/wilson-torus-spatial-symmetry-2026-10-12/source-commit.log",
+    "sha256": "b2f0f29b3835692cde8258f1c9bd99ee1b8cc988969d6a06f3773ac790b732be",
+    "bytes": 2009
+  },
+  "source_hash_receipt": {
+    "path": "META/wilson-torus-spatial-symmetry-2026-10-12/source.sha256",
+    "sha256": "adcaa88973738ebd16706e007350e43d896842351313f2bac704f0af0eaec6dd",
+    "bytes": 126
+  },
+  "build_inputs": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+    "PhysProof.lean": "b5d42b0d869b9748396166aad09e1cbdd0034b2d4e79f98eb5c879c8bc37af80",
+    "scripts/setup-worktree.sh": "fcbc3c7de7b2020711db63ac1316af45eb02be67380473336ff8980efefe4852"
+  },
+  "cache_provenance": {
+    "path": "META/wilson-torus-spatial-symmetry-2026-10-12/cache-provenance.json",
+    "sha256": "78fd4eb789ead6fe679e3c9ca7429434478cfda307cd25d20de4e858ac921095",
+    "bytes": 2192
+  },
+  "cache_source_manifest": {
+    "path": "META/wilson-torus-spatial-symmetry-2026-10-12/cache-source-manifest.json",
+    "sha256": "c519a480e138b24fedff6d32a69343230875a178a476f227365bf2f49b728d01",
+    "bytes": 266462
+  },
+  "run_target": {
+    "path": "META/wilson-torus-spatial-symmetry-2026-10-12/run-target.py",
+    "sha256": "a4ea563fe070949cadbbaeacbbb31c598fef0be77ee44c07a0d1ef540acefa7c",
+    "bytes": 3060
+  },
+  "draft": {
+    "path": "META/wilson-torus-spatial-symmetry-2026-10-12/draft.lean.txt",
+    "sha256": "1fade9cf63d64eb6dba030be26b6cffbdd92cfdbac07f637eaaa3122075bc71b",
+    "bytes": 19861
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "command": {
+        "path": "META/wilson-torus-spatial-symmetry-2026-10-12/build-01.command.json",
+        "sha256": "9f80dbe55289f7a4633f75cdef5ecf2ebc81da6725cbbe0fa67fa4832ea2ccba",
+        "bytes": 930
+      },
+      "source": {
+        "path": "META/wilson-torus-spatial-symmetry-2026-10-12/build-01.source.lean.txt",
+        "sha256": "65649dc8eca9871e3ac82c99d9c2b663e2273924a24763c0a53d3474f33d1422",
+        "bytes": 19856
+      },
+      "source_hash_receipt": {
+        "path": "META/wilson-torus-spatial-symmetry-2026-10-12/build-01.source.sha256",
+        "sha256": "648b93b26ed060cba43c7c09b6119cc9383730e496654ca6ae093fc8d44716d3",
+        "bytes": 126
+      },
+      "exit": 1,
+      "exit_receipt": {
+        "path": "META/wilson-torus-spatial-symmetry-2026-10-12/build-01.log.exit",
+        "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "bytes": 1
+      },
+      "target": {
+        "path": "META/wilson-torus-spatial-symmetry-2026-10-12/build-01.log.target",
+        "sha256": "8d4553363906fa4867c0b32d0986767b680dcd932205dd8f82c2df3c9e7c46e8",
+        "bytes": 54
+      },
+      "logs": {
+        ".log": {
+          "raw_path": "build-01.log",
+          "raw_sha256": "28c909fa06cb55a26d05c64a6bbfd9eef67f251cbefc1c0b1c5e49eb3c4010c8",
+          "raw_bytes": 1310812,
+          "gzip": {
+            "path": "META/wilson-torus-spatial-symmetry-2026-10-12/build-01.log.gz",
+            "sha256": "e47be24c4bea461e7872d55d0eed209eb497499ac12b767b85ed08218da6e8e0",
+            "bytes": 69765
+          },
+          "administrative_original": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof47/torus-spatial-symmetry-build-history/build-01.log",
+          "lossless": true
+        },
+        ".console.log": {
+          "raw_path": "build-01.console.log",
+          "raw_sha256": "28c909fa06cb55a26d05c64a6bbfd9eef67f251cbefc1c0b1c5e49eb3c4010c8",
+          "raw_bytes": 1310812,
+          "gzip": {
+            "path": "META/wilson-torus-spatial-symmetry-2026-10-12/build-01.console.log.gz",
+            "sha256": "e47be24c4bea461e7872d55d0eed209eb497499ac12b767b85ed08218da6e8e0",
+            "bytes": 69765
+          },
+          "administrative_original": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof47/torus-spatial-symmetry-build-history/build-01.console.log",
+          "lossless": true
+        }
+      },
+      "raw_console_identical": true
+    },
+    {
+      "attempt": 2,
+      "command": {
+        "path": "META/wilson-torus-spatial-symmetry-2026-10-12/build-02.command.json",
+        "sha256": "3fd61b7ff86d83996638f6a22b34f7081ad482c59f4d3dc316f8b4c60ef530b4",
+        "bytes": 930
+      },
+      "source": {
+        "path": "META/wilson-torus-spatial-symmetry-2026-10-12/build-02.source.lean.txt",
+        "sha256": "6c4d600b01a598e75529a9e21ffe0e538626ca2f9e0a30ff73722de673cea844",
+        "bytes": 20524
+      },
+      "source_hash_receipt": {
+        "path": "META/wilson-torus-spatial-symmetry-2026-10-12/build-02.source.sha256",
+        "sha256": "2ddc0927ecab2dbca569cfb9648466acd459338e8238adeafe62e1f02a271773",
+        "bytes": 126
+      },
+      "exit": 1,
+      "exit_receipt": {
+        "path": "META/wilson-torus-spatial-symmetry-2026-10-12/build-02.log.exit",
+        "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "bytes": 1
+      },
+      "target": {
+        "path": "META/wilson-torus-spatial-symmetry-2026-10-12/build-02.log.target",
+        "sha256": "8d4553363906fa4867c0b32d0986767b680dcd932205dd8f82c2df3c9e7c46e8",
+        "bytes": 54
+      },
+      "logs": {
+        ".log": {
+          "raw_path": "build-02.log",
+          "raw_sha256": "951afd931fe8161d3ce3e8d0f57bdc5aa39a04b05b018b734a790129fd397275",
+          "raw_bytes": 1305642,
+          "gzip": {
+            "path": "META/wilson-torus-spatial-symmetry-2026-10-12/build-02.log.gz",
+            "sha256": "f278ab8be4cf459af2b548eb3cc9e9a06e0d70501d6100a0dd6c5ae3e06d6d34",
+            "bytes": 68660
+          },
+          "administrative_original": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof47/torus-spatial-symmetry-build-history/build-02.log",
+          "lossless": true
+        },
+        ".console.log": {
+          "raw_path": "build-02.console.log",
+          "raw_sha256": "951afd931fe8161d3ce3e8d0f57bdc5aa39a04b05b018b734a790129fd397275",
+          "raw_bytes": 1305642,
+          "gzip": {
+            "path": "META/wilson-torus-spatial-symmetry-2026-10-12/build-02.console.log.gz",
+            "sha256": "f278ab8be4cf459af2b548eb3cc9e9a06e0d70501d6100a0dd6c5ae3e06d6d34",
+            "bytes": 68660
+          },
+          "administrative_original": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof47/torus-spatial-symmetry-build-history/build-02.console.log",
+          "lossless": true
+        }
+      },
+      "raw_console_identical": true
+    },
+    {
+      "attempt": 3,
+      "command": {
+        "path": "META/wilson-torus-spatial-symmetry-2026-10-12/build-03.command.json",
+        "sha256": "96db3ab4c730064d921f4d0f0c7a6311c54d432bdf6f44cb3b8c35629e702cc7",
+        "bytes": 930
+      },
+      "source": {
+        "path": "META/wilson-torus-spatial-symmetry-2026-10-12/build-03.source.lean.txt",
+        "sha256": "6cbdff67893a02ced536987d9947460487750294e6a41b2c97a813e024de0ed1",
+        "bytes": 20601
+      },
+      "source_hash_receipt": {
+        "path": "META/wilson-torus-spatial-symmetry-2026-10-12/build-03.source.sha256",
+        "sha256": "adcaa88973738ebd16706e007350e43d896842351313f2bac704f0af0eaec6dd",
+        "bytes": 126
+      },
+      "exit": 0,
+      "exit_receipt": {
+        "path": "META/wilson-torus-spatial-symmetry-2026-10-12/build-03.log.exit",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "bytes": 1
+      },
+      "target": {
+        "path": "META/wilson-torus-spatial-symmetry-2026-10-12/build-03.log.target",
+        "sha256": "8d4553363906fa4867c0b32d0986767b680dcd932205dd8f82c2df3c9e7c46e8",
+        "bytes": 54
+      },
+      "logs": {
+        ".log": {
+          "raw_path": "build-03.log",
+          "raw_sha256": "5d6a97c138fc780f76922d7c85edefb00e42be5da7efcac344ff31a8d77e9265",
+          "raw_bytes": 1299545,
+          "gzip": {
+            "path": "META/wilson-torus-spatial-symmetry-2026-10-12/build-03.log.gz",
+            "sha256": "0ec899de7dffd7b2fda15bed9f6bae5dd5a1e4867da13e89b31e03a58872c20f",
+            "bytes": 67782
+          },
+          "administrative_original": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof47/torus-spatial-symmetry-build-history/build-03.log",
+          "lossless": true
+        },
+        ".console.log": {
+          "raw_path": "build-03.console.log",
+          "raw_sha256": "5d6a97c138fc780f76922d7c85edefb00e42be5da7efcac344ff31a8d77e9265",
+          "raw_bytes": 1299545,
+          "gzip": {
+            "path": "META/wilson-torus-spatial-symmetry-2026-10-12/build-03.console.log.gz",
+            "sha256": "0ec899de7dffd7b2fda15bed9f6bae5dd5a1e4867da13e89b31e03a58872c20f",
+            "bytes": 67782
+          },
+          "administrative_original": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof47/torus-spatial-symmetry-build-history/build-03.console.log",
+          "lossless": true
+        }
+      },
+      "raw_console_identical": true
+    }
+  ],
+  "final_result": {
+    "target_jobs": 3368,
+    "actual_module_seconds": 1.9,
+    "no_sorry_guards": 5,
+    "pure_kernel_guards": 22,
+    "own_warnings": 0,
+    "own_errors": 0,
+    "printed_axiom_closures": {
+      "measurePreserving_spatialConfig_wilsonGibbs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "plaqExpectation_torus_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "four_plaqExpectation_pos": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "statement_check": {
+    "path": "META/wilson-torus-spatial-symmetry-2026-10-12/final-signature-check.json",
+    "sha256": "678921817cb929fa733899d41334a83437949dc2d9223f0e9e14805859e65064",
+    "bytes": 439
+  },
+  "scope": {
+    "path": "META/wilson-torus-spatial-symmetry-2026-10-12/scope.md",
+    "sha256": "fa641525e5720706c078223597495514d056aafe5eb5b2464787c7d61f3918eb",
+    "bytes": 3721
+  },
+  "limits": "Target validation only; root import/full integration/publication pending. No arbitrary rectangle positivity, M1 closure, continuum, mass-gap or generic-rank sign assertion.",
+  "normal_hook_warning": "Source commit emitted the expected stale .sorry-db warning for a new Lean module; no global catalogue was edited; normal hook passed without bypass.",
+  "recorded_at": "2026-10-12T14:42:56.199449+00:00"
+}
