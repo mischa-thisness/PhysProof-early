@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-12T10:29:44.150771+00:00",
+  "task": "wilson-block-l2-2026-10-12",
+  "owner": "Codex block-L2 proof worker",
+  "branch": "codex/wilson-block-l2",
+  "source_base": "da408f291b17a92da6903c0099620ad981e1ba83",
+  "base_reason": "Explicitly approved reviewed conditional predecessor supplies actual outside conditional expectation, heat-bath operator and full-action retained/killed variance controls.",
+  "dependency": "wilson-block-conditional-2026-10-12",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+  "source_sha256": "474aabcede5def2161c7eef79ab1fd2cecf160000367010ebb49956c0a031ab9",
+  "source_commit": "879525d1eeec75db2bc50067e03b261a951a370e",
+  "claim_session": 946,
+  "build_session": 946,
+  "chronology": "Claim, draft, source review, authorized private cache copy, sole targeted build and source commit explicitly assigned 946. The build records PHYSPROOF_SESSION_ID=946, SESSION_ID unset and LAKE_NO_EMIT=1. Parent compiler clearance followed canonical replay; no build occurred during the hold.",
+  "build_inputs": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+  },
+  "cache_provenance": "cache-provenance.json",
+  "builds": [
+    {
+      "attempt": 1,
+      "command_record": "build-01.command.json",
+      "command_sha256": "166f6f3162b504af2eb73dcc11cdd0f84b741704865743e8a18529cb991a3568",
+      "session_id": 946,
+      "source_snapshot": "build-01.source.lean.txt",
+      "source_sha256": "474aabcede5def2161c7eef79ab1fd2cecf160000367010ebb49956c0a031ab9",
+      "exit_code": 0,
+      "exit_record": "build-01.log.exit",
+      "target_record": "build-01.log.target",
+      "full_log": "build-01.log.gz",
+      "raw_log_sha256": "0da76c7a5c71a36cc4b5ad3dde1a85f412e29e0feae3f1c3d2371baa5ed4285b",
+      "compressed_log_sha256": "7c9acf4fe299437f939c77bd9cdb94195273a5d975ec287bda954e175ecd7283",
+      "full_console": "build-01.console.log.gz",
+      "raw_console_sha256": "0da76c7a5c71a36cc4b5ad3dde1a85f412e29e0feae3f1c3d2371baa5ed4285b",
+      "compressed_console_sha256": "7c9acf4fe299437f939c77bd9cdb94195273a5d975ec287bda954e175ecd7283"
+    }
+  ],
+  "final_build": {
+    "exit": 0,
+    "jobs": 3383,
+    "actual_module_seconds": 6.6,
+    "no_sorry_guards": 6,
+    "pure_kernel_guards": 12,
+    "printed_standard_axiom_closures": 4,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "own_warnings": 0,
+    "own_errors": 0
+  },
+  "repairs": [],
+  "scope": [
+    "Actual heatBath agrees almost everywhere with Mathlib condExpL2 on the actual outside sigma algebra for bounded measurable real observables, every real beta.",
+    "Genuine MemLp2 for input, average and residual; detailed balance/idempotence give the mixed second moment and stationarity gives equal means.",
+    "Exact Var(F)=Var(KF)+integral(F-KF)^2, variance contraction, and equality iff F=KF almost everywhere.",
+    "Empty block preserves variance; whole-block averaging is constant with zero variance.",
+    "Actual d4 L4 proper displaced block retains positive full-action origin-observable variance at every real beta.",
+    "Actual d4 L4 repeated open-path observable at beta1/320 has positive original variance while its whole-block averaged observable is identically zero.",
+    "Averaged conditional mean is distinguished from a random stationary configuration update; no reduction of the stationary sample law or variance is claimed.",
+    "No uniform strict factor, mixing rate, spectral gap, continuum or infinite-volume claim."
+  ],
+  "existing_statements_modified": false,
+  "root_import_modified": false,
+  "compiler_slot_released": true,
+  "independent_review": {
+    "reviewer": "Codex /root/startup_review",
+    "draft_status": "PASS full mathematics and APIs; independent scout exact API check also PASS",
+    "final_status": "PASS",
+    "source_sha256": "474aabcede5def2161c7eef79ab1fd2cecf160000367010ebb49956c0a031ab9",
+    "received_at": "2026-10-12T10:31:05.757427+00:00",
+    "scope": "Full source mathematics/API review and all 19 source/draft/signed-blob/command/environment/target/exit/input/full-log/gzip/console/guard checks PASS. Submission scope and chronology verified; reviewer requested explicit parentheses in prose mixed-moment formula, applied before evidence commit. No reviewer edits/compiler/cache."
+  },
+  "git_identity": "mischa <github+mischa@thisness.us>",
+  "public_signing_fingerprint": "BF1D15B97643FB92777EABF40603BC876BB7E4B0",
+  "hooks": "Normal hooks/signing passed. Catalogue freshness hook warned without modifying .sorry-db; canonical regeneration remains integrator-owned.",
+  "full_build": "Integrator owns full integration and publication."
+}
