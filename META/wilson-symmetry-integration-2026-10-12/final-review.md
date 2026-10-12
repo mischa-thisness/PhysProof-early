@@ -1,0 +1,7 @@
+# Combined symmetry review
+
+Source/framing and exact evidence independently reviewed by Codex /root/next_unit_scout: PASS. Both modules are byte-identical to fixed submitted tips. All 711 source hashes, six explicit inputs, manifest hash, compressed/raw full log hashes, actual module/root compilation, 28 pure-kernel guards, nine no-sorry guards and six standard-only printed closures were verified. The four source-scoped honesty scanners have no new-module findings. Root diff consists of the two requested imports. No current full build is claimed as fresh whole-project replay.
+
+Private journal reviewed against source: PASS after correcting the analogy from edge reversal to matrix sign flip. Sparse action and full torus action remain explicit separate hypotheses. Neither result repairs M1 or proves/refutes full-torus loop positivity. The pre-reservation full build remains null-session. Exact source links for the art use selection_positive_beta_contrast at line145, map_siteGauge_wilsonGibbs at line96, and originCenterGauge_moves_configuration at line162. Desktop and mobile art passed strict twin/sketch/contrast checks and were rendered/reinspected after labels were clarified as expectations. No layout defect remains.
+
+Current documentation reads remain unverified by the Claude-Read-only transcript checker; the diagnosis is separate and does not alter its old output. Canonical build, publication and public-byte checks remain subsequent steps.

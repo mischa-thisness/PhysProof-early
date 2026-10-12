@@ -367,6 +367,8 @@ import PhysProof.Physics.QFT.Constructive.WilsonTorusGauge
 import PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecay
 import PhysProof.Physics.QFT.Constructive.WilsonTorusNondegenerate
 import PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingExample
+import PhysProof.Physics.QFT.Constructive.WilsonLoopSelection
+import PhysProof.Physics.QFT.Constructive.WilsonTorusGaugeMeasure
 import PhysProof.Physics.QFT.Constructive.TransferMatrix
 import PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit
 import PhysProof.Physics.QFT.Constructive.ContinuumLimit

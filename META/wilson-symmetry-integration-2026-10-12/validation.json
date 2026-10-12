@@ -1,0 +1,54 @@
+{
+  "author": "Codex loop integrator",
+  "investigation_id": "wilson-symmetry-integration-2026-10-12",
+  "recorded_at": "2026-10-12T09:14:47.638820+00:00",
+  "session_id": null,
+  "assignment_chronology": "Pre-reservation build with both session variables unset and LAKE_NO_EMIT=1. Planned next-session paths are not a reservation.",
+  "integration_parent": "6f5a57c774f5cd2d75763697a98bdc827374b79d",
+  "predecessor_rationale": "Reviewed M2 integration167596142 then history-preserving merges of fixed submitted selection8c4e8aed and gauge86192e22. Later merge lifecycle main before landing.",
+  "worker_tips": {
+    "selection": "8c4e8aeddd4ea460a836125ebb71a2daf7c9b1a6",
+    "gauge": "86192e22ad97e3716143be1189d078cb75adf01a"
+  },
+  "source_files": 711,
+  "manifest_sha256": "516574115d19f68dee3b4cba6435867e36636ab8cc91db334a5fb068156630ad",
+  "input_hashes": {
+    "PhysProof.lean": "3ba7d5cfcbc4248137d1d10f4b3dd0cdec41aafa9ce3df34f70704b574469a51",
+    "PhysProof/Physics/QFT/Constructive/WilsonLoopSelection.lean": "25b3d75e8b4b543d390f4be469a579f535af7ed4950b185ae38f47943fa8ef64",
+    "PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean": "779ba55730ab4b4378c412c21273d2d154c9b39e4cc6ee7a7e0269b3065c985f",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+  },
+  "command": "env -u PHYSPROOF_SESSION_ID -u SESSION_ID PHYSPROOF_AGENT=\"Codex loop integrator\" PHYSPROOF_INVESTIGATION_ID=wilson-symmetry-integration-2026-10-12 PHYSPROOF_COORDINATION_ROLE=integrator LAKE_NO_EMIT=1 bash scripts/lake-build.sh",
+  "exit_code": 0,
+  "jobs": 9027,
+  "root_lint": "0 errors in 19560 declarations with six linters",
+  "log_sha256": "f339b253a00d94f27fe748710888d250825c346635c97e739d6e74a40bd089ba",
+  "gzip_sha256": "0aedb0e998220f87de6dec72957a6796aea50a3e3b359e0f6d8d22b6dbc63da8",
+  "guards": {
+    "pure_kernel": 28,
+    "no_sorry": 9,
+    "printed_standard_only_closures": 6
+  },
+  "scope": "Full local private integration, including actual compilation of both new modules and root. Stable canonical reflink cache; no fresh whole-project replay, external bootstrap, hosted CI, canonical build or publication claim.",
+  "boundary": "Sparse single-plaquette positivity versus zero larger-loop expectation does not refute full-torus positivity. Actual full-torus site gauge preserves probability law for all real beta without pointwise fixing configurations. M1 interface and existing theorem statements unchanged.",
+  "independent_review": "PASS: exact source, 711-file manifest, six inputs, full gzip/raw logs, all guards/closures/scanners and journal scope independently checked by /root/next_unit_scout.",
+  "actual_compilations": {
+    "WilsonLoopSelection": "6.6s",
+    "WilsonTorusGaugeMeasure": "6.7s",
+    "PhysProof": "33s"
+  },
+  "after_lifecycle_merge": "Normal signed merge of main e122042b03b29d3bf4a5b00354c06c8abef15223 preserves all 711 proof-source hashes.",
+  "integration_assignment": {
+    "session_id": 945,
+    "observed_at": "2026-10-12T09:36:51.308541+00:00",
+    "source": "Actual canonical .session-number reserved by the normal session944 resume. Earlier completed build remains null-session."
+  },
+  "dashboard_smoke": {
+    "exit_code": 0,
+    "log": "META/wilson-symmetry-integration-2026-10-12/dashboard-smoke.log",
+    "scope": "All hard checks passed against the published predecessor; one existing soft D3 fallback warning."
+  },
+  "honesty_scanners": "Four source-scoped scanners have no new-module findings."
+}

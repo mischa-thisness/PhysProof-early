@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 840" role="img" aria-labelledby="title desc">
+<!-- LAYOUT viewport=mobile canvas=460x840
+ (22,33,207.9,21,"Two symmetry tests")
+ (22,60,293.2,13,"Actual finite Wilson probability measures")
+ (24,115,290.4,16,"A sparse action can cancel a loop")
+ (24,140,270.6,12,"SU(2), 2D side-four torus, action P only.")
+ (92.6,216.1,7.7,14,"P")
+ (246,195,130.9,14,"E[small loop] > 0")
+ (246,223,130.9,14,"E[large loop] = 0")
+ (24,279,278.9,13,"Pink edge: one hit, absent from action.")
+ (24,306,278.9,13,"For every beta > 0, under the SAME law.")
+ (24,340,270.6,12,"Empty and backtracking loops have mean 1.")
+ (24,370,270.6,12,"The pink edge IS used in the full action.")
+ (24,451,308.0,16,"Gauge changes preserve the full law")
+ (24,477,283.8,12,"Every real beta; nonzero torus side length.")
+ (99,525,7.7,14,"I")
+ (270,525,15.4,14,"-I")
+ (164,566,66.0,12,"site gauge")
+ (24,602,358.1,21,"pushforward by gauge = same law")
+ (24,635,264.6,13,"The origin link changes from I to -I.")
+ (24,665,264.6,13,"The identity configuration has moved.")
+ (24,696,264.0,12,"Bounded measurable integrals stay equal.")
+ (22,751,343.2,13,"Sparse cancellation is not a full-action result.")
+ (22,779,293.2,13,"Law invariance is not pointwise fixation.")
+ (22,817,296.5,11,"Session 945 / finite measures; no continuum claim")
+-->
+<title id="title">Two symmetry tests for Wilson measures</title><desc id="desc">Left: a single plaquette action on a two-dimensional side-four SU2 torus has positive small-loop mean and zero enclosing-rectangle mean at positive coupling, by an unused-edge sign flip. This does not apply to the full action. Right: a site center gauge moves the identity configuration while preserving the full-torus Wilson law at every real coupling.</desc><rect width="460" height="840" fill="#101827"/><g font-family="Arial, sans-serif"><text x="22" y="33" font-size="21" fill="#f4f7fc">Two symmetry tests</text><text x="22" y="60" font-size="13" fill="#c6d1e4">Actual finite Wilson probability measures</text><rect x="12" y="85" width="436" height="317" rx="10" fill="#182740"/><text x="24" y="115" font-size="16" fill="#f4f7fc">A sparse action can cancel a loop</text><text x="24" y="140" font-size="12" fill="#c6d1e4">SU(2), 2D side-four torus, action P only.</text><g data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonLoopSelection.lean" data-lean-line="145" style="cursor:pointer"><title>selection_positive_beta_contrast: the same singleton action</title><path d="M74 244h62v-62h-62Z" stroke="#ffd580" stroke-width="3" fill="#514526"/><path d="M74 244h124v-62h-124Z" stroke="#7ce4dc" stroke-width="3" fill="none"/><path d="M136 244h62" stroke="#ffb3d1" stroke-width="6" fill="none"/><circle cx="74" cy="244" r="4" fill="#f4f7fc"/><circle cx="136" cy="244" r="4" fill="#f4f7fc"/><circle cx="198" cy="244" r="4" fill="#f4f7fc"/><circle cx="74" cy="182" r="4" fill="#f4f7fc"/><circle cx="136" cy="182" r="4" fill="#f4f7fc"/><circle cx="198" cy="182" r="4" fill="#f4f7fc"/><text x="92.6" y="216.1" font-size="14" fill="#ffd580">P</text></g><text x="246" y="195" font-size="14" fill="#ffd580">E[small loop] &gt; 0</text><text x="246" y="223" font-size="14" fill="#7ce4dc">E[large loop] = 0</text><text x="24" y="279" font-size="13" fill="#ffb3d1">Pink edge: one hit, absent from action.</text><text x="24" y="306" font-size="13" fill="#f4f7fc">For every beta &gt; 0, under the SAME law.</text><text x="24" y="340" font-size="12" fill="#c6d1e4">Empty and backtracking loops have mean 1.</text><text x="24" y="370" font-size="12" fill="#c6d1e4">The pink edge IS used in the full action.</text><rect x="12" y="422" width="436" height="294" rx="10" fill="#182740"/><text x="24" y="451" font-size="16" fill="#f4f7fc">Gauge changes preserve the full law</text><text x="24" y="477" font-size="12" fill="#c6d1e4">Every real beta; nonzero torus side length.</text><g data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean" data-lean-line="162" style="cursor:pointer"><title>originCenterGauge_moves_configuration: unchanged law, moved configuration</title><path d="M70 539h70" stroke="#7ce4dc" stroke-width="3" fill="none"/><path d="M250 539h70" stroke="#ffb3d1" stroke-width="3" fill="none"/><circle cx="70" cy="539" r="7" fill="#7ce4dc"/><circle cx="140" cy="539" r="7" fill="#7ce4dc"/><circle cx="250" cy="539" r="7" fill="#ffb3d1"/><circle cx="320" cy="539" r="7" fill="#7ce4dc"/><path d="M171 539h42m-9 -7l9 7l-9 7" stroke="#f4f7fc" stroke-width="2" fill="none"/><text x="99" y="525" font-size="14" fill="#7ce4dc">I</text><text x="270" y="525" font-size="14" fill="#ffb3d1">-I</text><text x="164" y="566" font-size="12" fill="#c6d1e4">site gauge</text></g><text x="24" y="602" font-size="21" fill="#7ce4dc">pushforward by gauge = same law</text><text x="24" y="635" font-size="13" fill="#f4f7fc">The origin link changes from I to -I.</text><text x="24" y="665" font-size="13" fill="#f4f7fc">The identity configuration has moved.</text><text x="24" y="696" font-size="12" fill="#c6d1e4">Bounded measurable integrals stay equal.</text><text x="22" y="751" font-size="13" fill="#f4f7fc">Sparse cancellation is not a full-action result.</text><text x="22" y="779" font-size="13" fill="#f4f7fc">Law invariance is not pointwise fixation.</text><text x="22" y="817" font-size="11" fill="#c6d1e4">Session 945 / finite measures; no continuum claim</text></g></svg>

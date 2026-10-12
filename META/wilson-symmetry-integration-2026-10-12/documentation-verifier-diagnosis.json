@@ -1,0 +1,10 @@
+{
+  "author": "Codex reviewer /root/startup_review",
+  "session_id": 944,
+  "result": "Current Codex documentation reads unverified by existing Claude-Read-only parser.",
+  "fallback_transcript": "f5a91d5e-ef5b-442c-8b26-5e3a395927a2.jsonl",
+  "fallback_mtime_utc": "2026-10-11T16:18:33Z",
+  "mechanism": "mark-briefing-ingested.sh invokes without transcript; verifier selects newest Claude transcript and recognizes only assistant message.content tool_use Read. Explicit current Codex transcript yields zero credited reads because nested exec format is unsupported.",
+  "boundary": "No compliance attestation. Command references alone do not certify complete returned output. Six reports do not measure this current run.",
+  "review": "No edits, compiler or lifecycle performed by reviewer; no transcript contents exposed."
+}
