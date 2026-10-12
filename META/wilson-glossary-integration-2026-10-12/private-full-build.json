@@ -1,0 +1,29 @@
+{
+  "session_id": 950,
+  "author": "Codex loop integrator",
+  "investigation_id": "wilson-glossary-integration-2026-10-12",
+  "head": "5c9cbf964ca6e54cf2b2a03b5152edf4b3a46be0",
+  "started_at": "2026-10-12T12:49:44.928016+00:00",
+  "completed_at": "2026-10-12T12:49:48.836720+00:00",
+  "command": "env -u SESSION_ID PHYSPROOF_SESSION_ID=950 LAKE_NO_EMIT=1 PARALLEL_WORKERS=1 bash scripts/lake-build.sh",
+  "exit_code": 0,
+  "jobs": 9034,
+  "source_files": 718,
+  "manifest_sha256": "6f804e3b1cb86fac4ffdc0e992598320435dcf2652fbe97c5f67063ab1d7ac1b",
+  "input_hashes": {
+    "PhysProof.lean": "9c8214f7479c2e7d6eeac9b2544ac29c6f8ca636d6717f2dd999b80b3fa09bbd",
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockTower.lean": "81d4095929f70bce4de404b7205d14761c8edc6d46a332c575fe765d5571a633",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+  },
+  "all_source_hashes_unchanged": true,
+  "log_sha256": "7caa94682c858af985253c1830d287f461228d5f24822fbc93e85a6b56096c04",
+  "gzip_sha256": "ace2bc905dc2a9a206b36026a7f0edd46c9f61a2644a5ca63533a108d85d4760",
+  "observed_built_status_lines": [],
+  "private_compiler_commands": [],
+  "canonical_prerequisite_sha256": "82c66432df4e7b3a1ffa3e81a058a48771a12e413611a81a78b32e592ae8a623",
+  "cache_provenance_sha256": "eb4c37898125f14a7f50293b39dbb2a0cad4e34433d1d1f91f06620331fbe17a",
+  "scope": "Private full wrapper on unchanged 718-source candidate with separate stable Tower reflink cache. Observed status lines and private compiler invocations are recorded separately; cached work is not presented as recompiled. No canonical or public result."
+}
