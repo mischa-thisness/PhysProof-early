@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-12T12:02:54.270558Z",
-  "source_revision": "2f49f8652ac895bcc5c44a822e5adaf96155311d",
+  "generated_at": "2026-10-12T12:39:04.696790Z",
+  "source_revision": "1959b90152358bd25bb74c431d1c8948f1311cb6",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -3932,6 +3932,76 @@
           "recorded_at": "2026-10-12T11:28:08.264022Z",
           "evidence_valid": true,
           "record_path": "JOURNAL/continuity/s948-codex-wilson-l2-outcome.json",
+          "conflict": false
+        }
+      ]
+    },
+    "949": {
+      "id": "s949-codex-wilson-kernel-outcome",
+      "kind": "session",
+      "title": "The actual Wilson block update is a reversible measurable probability kernel",
+      "outcome": "The actual output Markov kernel is constructed from a jointly measurable normalized fiber density and measurable block replacement. Its outside projection is Dirac, bounded observable integrals genuinely exist and equal heatBath, and reversibility, stationarity and symmetric stationary pair law hold for every real coupling. Private full validation passed 9033 jobs with 717 matching sources, eight no-sorry guards, 21 pure-kernel guards and five standard-only closures.",
+      "changes": [
+        "Root imports the unchanged reviewed WilsonBlockKernel module.",
+        "Exact empty/full/zero-coupling kernels, proper full-action retained fluctuations and a separately scoped sparse weighted-positive/Haar-zero control distinguish output laws from averaged observables."
+      ],
+      "uncertainty": "Canonical kernel compilation and publication remain later stages. No mixing, convergence, uniform strict factor, arbitrary-block commutation, spectral gap or continuum result is claimed.",
+      "next_decision": "Carry the separately proved and privately validated nested-block observable tower through its own canonical validation and publication; preserve the pointwise versus almost-everywhere distinction.",
+      "evidence": [
+        {
+          "label": "Authored journal",
+          "path": "JOURNAL/session-949.md"
+        },
+        {
+          "label": "Combined full build receipt",
+          "path": "META/wilson-kernel-integration-2026-10-12/validation.json"
+        },
+        {
+          "label": "Independent source and receipt review",
+          "path": "META/wilson-kernel-integration-2026-10-12/final-review.md"
+        }
+      ],
+      "schema_version": 1,
+      "author": "Codex loop integrator",
+      "session_id": "949",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "recorded_at": "2026-10-12T12:01:03.954737+00:00",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s949-codex-wilson-kernel-outcome.json",
+      "conflict": false,
+      "records": [
+        {
+          "id": "s949-codex-wilson-kernel-outcome",
+          "kind": "session",
+          "title": "The actual Wilson block update is a reversible measurable probability kernel",
+          "outcome": "The actual output Markov kernel is constructed from a jointly measurable normalized fiber density and measurable block replacement. Its outside projection is Dirac, bounded observable integrals genuinely exist and equal heatBath, and reversibility, stationarity and symmetric stationary pair law hold for every real coupling. Private full validation passed 9033 jobs with 717 matching sources, eight no-sorry guards, 21 pure-kernel guards and five standard-only closures.",
+          "changes": [
+            "Root imports the unchanged reviewed WilsonBlockKernel module.",
+            "Exact empty/full/zero-coupling kernels, proper full-action retained fluctuations and a separately scoped sparse weighted-positive/Haar-zero control distinguish output laws from averaged observables."
+          ],
+          "uncertainty": "Canonical kernel compilation and publication remain later stages. No mixing, convergence, uniform strict factor, arbitrary-block commutation, spectral gap or continuum result is claimed.",
+          "next_decision": "Carry the separately proved and privately validated nested-block observable tower through its own canonical validation and publication; preserve the pointwise versus almost-everywhere distinction.",
+          "evidence": [
+            {
+              "label": "Authored journal",
+              "path": "JOURNAL/session-949.md"
+            },
+            {
+              "label": "Combined full build receipt",
+              "path": "META/wilson-kernel-integration-2026-10-12/validation.json"
+            },
+            {
+              "label": "Independent source and receipt review",
+              "path": "META/wilson-kernel-integration-2026-10-12/final-review.md"
+            }
+          ],
+          "schema_version": 1,
+          "author": "Codex loop integrator",
+          "session_id": "949",
+          "investigation_id": "wilson-kernel-integration-2026-10-12",
+          "recorded_at": "2026-10-12T12:01:03.954737+00:00",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s949-codex-wilson-kernel-outcome.json",
           "conflict": false
         }
       ]
@@ -8284,7 +8354,85 @@
       "matched_record_ids": [
         "s948-codex-wilson-next-decision"
       ],
+      "conflict": true
+    },
+    {
+      "id": "s948-codex-l2-publication-followup",
+      "kind": "followup",
+      "subject": {
+        "kind": "investigation",
+        "id": "wilson-l2-integration-2026-10-12"
+      },
+      "status": "verified",
+      "summary": "The preceding L2 integration shipped as 2f49f8652ac895bcc5c44a822e5adaf96155311d. Canonical full compilation passed 9032 jobs with 716 unchanged sources and current interfaces. All 28 full deployment freshness rows passed, and four exact public byte comparisons match the journal, both SVGs and new L2 source. This is predecessor publication evidence, not kernel publication, hosted CI or a fresh whole-project replay.",
+      "evidence": [
+        {
+          "label": "Predecessor canonical build receipt",
+          "path": "META/wilson-kernel-integration-2026-10-12/canonical-948-receipt.json"
+        },
+        {
+          "label": "Four-item exact predecessor public readback",
+          "path": "META/wilson-kernel-integration-2026-10-12/s948-public-byte-readback.json"
+        },
+        {
+          "label": "Full predecessor deployment freshness",
+          "path": "META/wilson-kernel-integration-2026-10-12/s948-deploy-full-freshness.json"
+        },
+        {
+          "label": "Predecessor deployment acknowledgement",
+          "path": "META/wilson-kernel-integration-2026-10-12/s948-loop-publication-result.log"
+        }
+      ],
+      "schema_version": 1,
+      "author": "Codex loop integrator",
+      "session_id": "949",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "recorded_at": "2026-10-12T12:01:03.954737+00:00",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s948-codex-l2-publication-followup.json",
+      "subject_key": "{\"id\":\"wilson-l2-integration-2026-10-12\",\"kind\":\"investigation\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
+      "matched_record_ids": [],
       "conflict": false
+    },
+    {
+      "id": "s949-codex-wilson-kernel-answer",
+      "kind": "followup",
+      "subject": {
+        "kind": "decision",
+        "id": "s948-wilson-block-kernel"
+      },
+      "status": "answered",
+      "summary": "The mathematical kernel-construction question is answered by fixed submission 8ce6eb6462b66543fe14f3b815257672a3f7c9c8 and reviewed private full validation. Joint measurability and exact applications exclude zero fallbacks; the actual output retains outside information, integrates bounded observables to heatBath and is reversible and stationary under Wilson at every real coupling. The 9033-job private build passed. Canonical validation and publication of this integration remain separate, pending stages.",
+      "evidence": [
+        {
+          "label": "Authored journal",
+          "path": "JOURNAL/session-949.md"
+        },
+        {
+          "label": "Combined full build receipt",
+          "path": "META/wilson-kernel-integration-2026-10-12/validation.json"
+        },
+        {
+          "label": "Independent source and receipt review",
+          "path": "META/wilson-kernel-integration-2026-10-12/final-review.md"
+        }
+      ],
+      "schema_version": 1,
+      "author": "Codex loop integrator",
+      "session_id": "949",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "recorded_at": "2026-10-12T12:01:03.954737+00:00",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s949-codex-wilson-kernel-answer.json",
+      "subject_key": "{\"id\":\"s948-wilson-block-kernel\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "s948-codex-wilson-next-decision"
+      ],
+      "conflict": true
     }
   ],
   "decisions": [
@@ -10154,11 +10302,56 @@
       "recorded_at": "2026-10-12T11:28:08.381465Z",
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/s948-codex-wilson-next-decision.json",
-      "effective_status": "revised",
-      "conflict": false,
+      "effective_status": "conflict",
+      "conflict": true,
       "followup_ids": [
-        "s948-codex-kernel-private-validation-followup"
+        "s948-codex-kernel-private-validation-followup",
+        "s949-codex-wilson-kernel-answer"
       ]
+    },
+    {
+      "id": "s949-codex-wilson-tower-decision",
+      "kind": "decision",
+      "decision_id": "s949-wilson-block-tower",
+      "text": "For nested actual Wilson blocks B inside C, do the outside sigma algebras reverse inclusion, do the two observable towers hold in their correct pointwise and almost-everywhere senses, and does the squared difference give the exact between-scale variance loss? The mathematical question is already answered by fixed Tower submission 872ad0514aa565ee19dfb483d98df3c03bf02964, source SHA256 81d4095929f70bce4de404b7205d14761c8edc6d46a332c575fe765d5571a633 and separately reviewed private full build of 9,034 jobs; canonical stages remain pending.",
+      "status": "answered",
+      "falsifier": "Wrong sigma order, absent bounded-observable integrability, promotion of a.e. equality to pointwise or common-null-set kernel equality, or failure of the actual strict-inclusion saturation, strict-loss and reversed-inclusion controls.",
+      "evidence": [
+        {
+          "label": "Authored journal",
+          "path": "JOURNAL/session-949.md"
+        },
+        {
+          "label": "Combined full build receipt",
+          "path": "META/wilson-kernel-integration-2026-10-12/validation.json"
+        },
+        {
+          "label": "Independent source and receipt review",
+          "path": "META/wilson-kernel-integration-2026-10-12/final-review.md"
+        },
+        {
+          "label": "Reviewed Tower dependency snapshot: validation.json",
+          "path": "META/wilson-kernel-integration-2026-10-12/dependency-evidence/META/wilson-tower-integration-2026-10-12/validation.json"
+        },
+        {
+          "label": "Reviewed Tower dependency snapshot: submission.md",
+          "path": "META/wilson-kernel-integration-2026-10-12/dependency-evidence/META/wilson-tower-integration-2026-10-12/submission.md"
+        },
+        {
+          "label": "Reviewed Tower dependency snapshot: final-review.md",
+          "path": "META/wilson-kernel-integration-2026-10-12/dependency-evidence/META/wilson-tower-integration-2026-10-12/final-review.md"
+        }
+      ],
+      "schema_version": 1,
+      "author": "Codex loop integrator",
+      "session_id": "949",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "recorded_at": "2026-10-12T12:01:03.954737+00:00",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s949-codex-wilson-tower-decision.json",
+      "effective_status": "answered",
+      "conflict": false,
+      "followup_ids": []
     }
   ],
   "events": [
@@ -32993,6 +33186,503 @@
       "investigation_id": "wilson-l2-integration-2026-10-12",
       "agent": "Codex loop integrator",
       "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "session_949",
+      "message": "session 949: briefing ingested; specific strategy events to follow as work begins",
+      "timestamp": "2026-10-12T12:03:07.309686+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "b937aae8-496d-43d7-a7dc-0eca09c6d258",
+      "session_id": "949",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_start",
+      "target": "session_949",
+      "message": "briefing ingested — session 949 active",
+      "timestamp": "2026-10-12T12:03:08.158541+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "fb132673-d87d-4bda-bb33-f35a0df552ea",
+      "session_id": "949",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "figure",
+      "target": "session_949_briefing",
+      "message": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 122\" font-family=\"ui-monospace,Menlo,monospace\" role=\"img\" aria-label=\"NEXT GAP: horizontalLift_exists_unconditional. carrying a frame around a loop rotates it — that twist is the field\"><defs><linearGradient id=\"pn8b93fa\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#16203f\"/><stop offset=\"1\" stop-color=\"#0a0f1f\"/></linearGradient><linearGradient id=\"br8b93fa\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#8b93fa\"/><stop offset=\"1\" stop-color=\"#fabc8b\"/></linearGradient><radialGradient id=\"gl8b93fa\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#fabc8b\" stop-opacity=\"0.32\"/><stop offset=\"1\" stop-color=\"#fabc8b\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"900\" height=\"122\" rx=\"4\" fill=\"url(#pn8b93fa)\"/><ellipse cx=\"745\" cy=\"58\" rx=\"154\" ry=\"54\" fill=\"url(#gl8b93fa)\"/><rect width=\"900\" height=\"4\" rx=\"2\" fill=\"url(#br8b93fa)\"/><g opacity=\"0.95\"><circle cx=\"743\" cy=\"64\" r=\"32.2\" fill=\"#ffffff\" opacity=\"0.16\"/><circle cx=\"743\" cy=\"64\" r=\"36\" fill=\"none\" stroke=\"#8b93fa\" stroke-width=\"2\" opacity=\"0.7\"/><polyline points=\"749,25 754,29 749,32\" fill=\"none\" stroke=\"#8b93fa\" stroke-width=\"1.1\" opacity=\"0.7\"/><circle cx=\"779\" cy=\"64\" r=\"2.4\" fill=\"#8b93fa\" opacity=\"0.9\"/><line x1=\"779\" y1=\"64\" x2=\"805\" y2=\"64\" stroke=\"#8b93fa\" stroke-width=\"1.5\" opacity=\"0.85\"/><polyline points=\"801,67 805,64 801,61\" fill=\"none\" stroke=\"#8b93fa\" stroke-width=\"1.5\" opacity=\"0.85\"/><line x1=\"779\" y1=\"64\" x2=\"799\" y2=\"47\" stroke=\"#fabc8b\" stroke-width=\"1.7\" opacity=\"0.95\"/><polyline points=\"798,51 799,47 794,47\" fill=\"none\" stroke=\"#fabc8b\" stroke-width=\"1.7\" opacity=\"0.95\"/><path d=\"M805 64 A26 26 0 0 0 799 47\" fill=\"none\" stroke=\"#fabc8b\" stroke-width=\"1\" opacity=\"0.6\"/><text x=\"711\" y=\"69\" fill=\"#8b93fa\" font-size=\"8\" opacity=\"0.7\">C</text><text x=\"807\" y=\"54\" fill=\"#fabc8b\" font-size=\"9\" opacity=\"0.95\">θ</text></g><g><rect x=\"14\" y=\"9\" width=\"58\" height=\"17\" rx=\"8\" fill=\"#7f93c8\" opacity=\"0.16\"/><text x=\"21\" y=\"19\" fill=\"#7f93c8\" font-size=\"9\" font-weight=\"700\" letter-spacing=\"0.04em\">NEXT GAP</text></g><text x=\"80\" y=\"19\" fill=\"#5b6aa0\" font-size=\"8.5\">session 949 · build CLEAN · 99% proved</text><text x=\"14\" y=\"40\" fill=\"#e8edff\" font-size=\"14\" font-weight=\"600\">horizontalLift_exists_unconditional</text><text x=\"14\" y=\"79\" fill=\"#ffffff\" font-size=\"10\" font-style=\"italic\" opacity=\"0.95\">carrying a frame around a loop rotates it — that twist is the field</text><text x=\"14\" y=\"101\" font-size=\"9\" data-lean-file=\"PhysProof/Geometry/FiberBundle/Connection.lean\" data-lean-line=\"1599\" style=\"cursor:pointer\" text-decoration=\"underline\" fill=\"#8fb4ff\">Connection.lean:1599 ↗</text></svg>",
+      "timestamp": "2026-10-12T12:03:09.089543+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "figure",
+      "depth": 2,
+      "event_id": "95e38f5f-bbc9-4588-b800-4772203ff014",
+      "session_id": "949",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "wilson-kernel-integration",
+      "message": "Session 949 integration: fixed actual Wilson output kernel has private 9033-job validation; hold canonical stable for the fresh 716-module predecessor replay, then compile the landed source and verify publication separately.",
+      "timestamp": "2026-10-12T12:03:10.104633+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "b7881e62-4c79-4320-a6e4-9de79d54126e",
+      "session_id": "949",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "calibration",
+      "target": "s949_stage_boundaries",
+      "message": "Session948 L2 is publicly verified at 2f49f8652:28 full freshness rows and four exact byte comparisons. Kernel and Tower private mathematical answers do not yet establish their canonical compilation or deployment.",
+      "timestamp": "2026-10-12T12:03:10.873642+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "6b1c7265-a079-4a8d-9b50-8346f2fd2789",
+      "session_id": "949",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "insight",
+      "target": "wilson_output_law",
+      "message": "The block average is the integral of a random output law. Its reduced variance describes the average; the stationary sampled output still has the Wilson law. The kernel theorem makes that distinction explicit.",
+      "timestamp": "2026-10-12T12:03:11.665472+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "d1f8cc0a-34ae-46c6-b71e-5d8a257fe83c",
+      "session_id": "949",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "build",
+      "target": "949",
+      "message": "session start: build clean (47412 lines, 0 sorry)",
+      "timestamp": "2026-10-12T12:03:17.521778+00:00",
+      "git_hash": "2f49f8652",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "49c03a28-7524-4775-9f6f-34cb4a8a5206",
+      "session_id": "949",
+      "investigation_id": "wilson-l2-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 31s · 47440 lines · 5291 warn · 0 sorry",
+      "timestamp": "2026-10-12T12:14:40.592294+00:00",
+      "git_hash": "f2f802589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "d1aeb6ed-6233-4072-8db3-d08c773d8cf0",
+      "session_id": "949",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 560g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-12T12:19:25.625524+00:00",
+      "git_hash": "f2f802589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "db29632e-3235-453f-9b82-6bb591a8b260",
+      "session_id": "949",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_a",
+      "message": "end: scan complete — 9 open, 651 done honest (+0), 665 raw, 8 ready",
+      "timestamp": "2026-10-12T12:19:29.979973+00:00",
+      "git_hash": "f2f802589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "0ab01adc-cef3-4ea8-9b49-3dcc64c0a511",
+      "session_id": "949",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "stuck",
+      "target": "glossary_coverage_gap",
+      "message": "check-glossary-coverage flagged 20 coverage defect(s); inspect /tmp/physproof-end-x4JAYk/glossary-coverage-end.log and update the authoritative glossary entries or coverage mapping",
+      "timestamp": "2026-10-12T12:19:31.159494+00:00",
+      "git_hash": "f2f802589",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "8f8400a9-0f68-4550-9a68-62018fd0c822",
+      "session_id": "949",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_d",
+      "message": "end: pushed 1959b9015 to Forgejo",
+      "timestamp": "2026-10-12T12:20:06.806510+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "0ebfff44-451a-47f1-852e-54a61c43a0a8",
+      "session_id": "949",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_end",
+      "target": "949",
+      "message": "session complete. 9 open, 651 done",
+      "timestamp": "2026-10-12T12:20:06.852909+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "3b0c0541-14a5-4d01-8be0-0cc600662901",
+      "session_id": "949",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "explain",
+      "target": "wilson_output_law",
+      "message": "Follow-up to the earlier output-law insight: canonical compilation now verifies the measurable Wilson block output kernel. Averaging a reading across its possible outputs can reduce variance, while a sampled output drawn from equilibrium still has the equilibrium law. The earlier insight omitted its structured plain-language analogy; this explanation adds it without rewriting that historical event.",
+      "timestamp": "2026-10-12T12:20:09.679612+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 1,
+      "analogy": "Imagine repeatedly replacing one section of a book while leaving the remaining pages fixed. The average score over all allowed replacement sections is one reading; a single randomly replaced book is another. Averaging the possible scores can smooth their variation even when random books retain the same overall distribution.",
+      "analogy_conf": 88,
+      "event_id": "bba334c0-4902-40cc-b92f-501f8912c628",
+      "session_id": "949",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "complete",
+      "message": "session 949 complete: +0 proofs, 651 done, 585s",
+      "timestamp": "2026-10-12T12:25:30.020190+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "10cb9322-90e9-4d19-8261-10c4bf5e0b23",
+      "session_id": "949",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "calibration",
+      "target": "loop_iter_12",
+      "message": "[auto] iteration 11 closed (5 manual cognitive events, floor 10): session 949: reversible measurable output kernels for actual Wilson block updates",
+      "timestamp": "2026-10-12T12:34:42.400026+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 1,
+      "event_id": "cb5ce40f-b1e4-492e-b40b-6702ce47080a",
+      "session_id": "949",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "regime",
+      "message": "PROOF: all-pillars-shaped campaign: pillar=riemann has 1 blocker(s); see release-audit.py --what-blocks riemann",
+      "timestamp": "2026-10-12T12:34:44.805555+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "3a844e99-01f9-4efc-afa0-38a63fe25fe7",
+      "session_id": "949",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_start",
+      "target": "session_950",
+      "message": "session 950 starting",
+      "timestamp": "2026-10-12T12:34:45.865030+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "649f027d-aaee-4aec-b3e2-f9a9d422d635",
+      "session_id": "950",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "axle:session/950",
+      "message": "AXLE advisory oracle ACTIVE — disprove pre-flight + sorry2lemma available (local build stays the gate)",
+      "timestamp": "2026-10-12T12:34:46.600693+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "b7a1013e-dbe1-4525-8474-9fee57cffe0d",
+      "session_id": "950",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "build",
+      "message": "session 950: build clean",
+      "timestamp": "2026-10-12T12:34:49.198467+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "10147c41-525c-464d-9669-317a695eb0d8",
+      "session_id": "950",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 560g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-12T12:36:07.687186+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "b5bee0bb-9084-4fc8-aa7f-09b23e6a9079",
+      "session_id": "950",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "integrity",
+      "message": "session 950: all checks complete (0 failures)",
+      "timestamp": "2026-10-12T12:36:20.333704+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "375c5178-39b0-4c4e-b84f-daf41fe1dc0f",
+      "session_id": "950",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_950",
+      "message": "compose start",
+      "timestamp": "2026-10-12T12:36:20.580597+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "ecfb1cb6-59f4-493b-b911-b77ce56950d2",
+      "session_id": "950",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_950",
+      "message": "warming helpers in parallel (QW-12)",
+      "timestamp": "2026-10-12T12:36:20.580775+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "00bcc844-41fc-4ef0-a294-2c87c74d14ba",
+      "session_id": "950",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_950",
+      "message": "tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)",
+      "timestamp": "2026-10-12T12:36:22.597200+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "f04669db-d053-4933-bc34-e609a39fe157",
+      "session_id": "950",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_950",
+      "message": "tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)",
+      "timestamp": "2026-10-12T12:38:03.753302+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "09bb600c-9248-4c55-8cd0-b2014a25849c",
+      "session_id": "950",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_950",
+      "message": "tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)",
+      "timestamp": "2026-10-12T12:38:03.965356+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "8cd0b943-1c55-4475-a3fb-eb39483c69db",
+      "session_id": "950",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_950",
+      "message": "tier: REFERENCE (koans · docs · intelligence · history · git · index)",
+      "timestamp": "2026-10-12T12:38:04.141910+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "f85de846-32c7-44c6-b3ec-b178d8a379f7",
+      "session_id": "950",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_950",
+      "message": "tier: SELF-AUDIT (blind spots · instructions)",
+      "timestamp": "2026-10-12T12:38:10.043513+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "34a3eed8-d6bd-45f7-9f31-b95bf3c3f179",
+      "session_id": "950",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_950",
+      "message": "REFERENCE tier → .session-briefing.reference.md (100KB, lazy)",
+      "timestamp": "2026-10-12T12:38:10.043633+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "707a3a96-ae88-4685-be87-abcb37507a40",
+      "session_id": "950",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_950",
+      "message": "SELF-AUDIT tier → .session-briefing.self-audit.md (1KB, lazy)",
+      "timestamp": "2026-10-12T12:38:10.043633+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "8e610da0-3053-4bec-bf34-bb05311581aa",
+      "session_id": "950",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_950",
+      "message": "compose complete · 163KB · 47 sections",
+      "timestamp": "2026-10-12T12:38:10.047777+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "ace0ed9e-5cb0-4997-bf27-b5594188fd73",
+      "session_id": "950",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "briefing",
+      "message": "session 950: briefing written (163KB)",
+      "timestamp": "2026-10-12T12:38:10.068458+00:00",
+      "git_hash": "1959b9015",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "12edd41c-b8c9-407e-86f8-578938a82e19",
+      "session_id": "950",
+      "investigation_id": "wilson-kernel-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
     }
   ],
   "events_omitted": 0,
@@ -33077,6 +33767,15 @@
         "s933-codex-grid-crossing-entropy-decision",
         "s934-grid-crossing-partial",
         "s936-codex-grid-crossing-answer"
+      ]
+    },
+    {
+      "code": "decision_conflict",
+      "message": "Contradictory or ambiguous authored dispositions remain unresolved.",
+      "record_ids": [
+        "s948-codex-wilson-next-decision",
+        "s948-codex-kernel-private-validation-followup",
+        "s949-codex-wilson-kernel-answer"
       ]
     },
     {
@@ -33170,6 +33869,14 @@
       "record_ids": [
         "dff14f9b-8c52-4512-a99f-6d7e93e6aa68",
         "5890a446-3a69-478a-9071-a868040ddf8e"
+      ]
+    },
+    {
+      "code": "followup_conflict",
+      "message": "Multiple follow-ups disagree; read each dated account.",
+      "record_ids": [
+        "s948-codex-kernel-private-validation-followup",
+        "s949-codex-wilson-kernel-answer"
       ]
     }
   ]
