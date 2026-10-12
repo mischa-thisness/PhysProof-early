@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-12T03:58:53-06:00 -->
+<!-- Last updated: 2026-10-12T05:44:09-06:00 -->
 
 ## Current Project State
 
@@ -50,9 +50,9 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       945 sessions
+       948 sessions
 
 ### Next Priority
-The immediate consumer is endpoint gauge covariance for actual open paths. A center gauge at one endpoint should negate an SU(2) open-path trace while preserving the full Wilson law, forcing zero expectation when the endpoints differ. Closed and empty paths must remain explicit controls, and a nonzero variance witness should distinguish zero mean from a constant-zero observable. A shifted observable with mean one will test the stronger, false slogan that every non-invariant observable has zero mean.
+Package the actual randomized block update as a measurable Markov kernel and show that integrating an observable against its output law reproduces heatBath. The useful acceptance tests are an identity law for an empty block, the constant Wilson law for the whole block, exact retention of outside links, and actual reversibility and stationarity under the Wilson probability.
 
 - …(truncated — see latest journal)
