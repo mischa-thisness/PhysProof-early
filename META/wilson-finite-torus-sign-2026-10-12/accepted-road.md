@@ -1,0 +1,50 @@
+# Next finite-torus sign unit — read-only plan
+
+Prepared under the explicit session-952 scouting assignment. No new claim, Lean source edit, compiler invocation, cache operation or session allocation has been performed. This is a source/API feasibility assessment, not a compiled theorem or literature refresh.
+
+## Recommendation and exact scope
+
+The existing APIs are sufficient for a bounded new `PhysProof/Physics/QFT/Constructive/WilsonFiniteTorusSign.lean`, with matching `META/wilson-finite-torus-sign-2026-10-12/`, after separate writing authorization and an atomic claim. It should import the submitted `WilsonTorusSymmetry` dependency at fixed worker tip `997868a7149db5d2948b24b28bc746f99528ee79` (or a later reviewed integration containing that exact source), preserving every predecessor statement.
+
+Proposed headline: for natural `d,L` with `2 ≤ d` and `2 ≤ L`, every actual `p : TorusPlaq d L` has a full-action SU(2) expectation
+
+`mₚ(β) = plaqExpectation (N := 2) (torusPlaquettes d L) β (plaqTuple p)`
+
+that is strictly increasing on all real `β`, is zero at zero coupling, positive at positive coupling, negative at negative coupling, and zero only at zero coupling. The finite measure construction needs `[NeZero L]`; this is discharged explicitly from `2 ≤ L`, or retained as a redundant elaboration instance alongside that numerical hypothesis. Do not replace the geometric hypotheses by an assumed nonconstant action, zero mean, equal expectations, or supplied invariance.
+
+The only newly needed mathematical step is general first-link isolation and its resulting concrete full-action nonconstancy. Spatial homogeneity, full-support variance positivity, response differentiation, and finite-sum integration are already generic. No new parameter-differentiation or measure transport proof is needed.
+
+## Actual proof route
+
+1. **Generic first-link isolation.** Generalize the proof body of `WilsonFullPlaquetteSign.four_plaq_first_isolated` (line 83) to `p : TorusPlaq d L` and `hL : 2 ≤ L`. Writing `p=(x,(μ,ν))`, the direction inequality `μ<ν` separates slots 1 and 3 from slot 0. Slot 2 can equal slot 0 only if `x ν + 1 = x ν`, hence `(1 : ZMod L)=0`. The pinned `ZMod.one_eq_zero_iff` (Mathlib/Data/ZMod/Basic.lean:704) yields `L=1`, contradicting `hL`. This proves the needed inequalities symbolically, including side two; no enumeration of sites or plaquettes.
+
+2. **Termwise Haar anchor and center witness.** Feed those exact inequalities and the definitional forward slot 0 into `HaarPointExpectation.plaqExpectation_haar_zero` (line 139). This gives zero at `β=0` for every actual plaquette, even for an arbitrary supplied finite action family. Separately apply `plaqObservable_centerFlip_mul` (line 106) to the identity configuration, followed by `WilsonPlaquetteBounds.plaqObservable_one` (line 316). The selected plaquette reads `-1` after flipping its first link, so its action is exactly `2`.
+
+3. **Nonconstant full action, without an affected-plaquette count.** The full action at identity is zero by `wilsonGibbsAction_eq_sum_plaqAction` and `plaqAction_one`. The chosen tuple belongs to the actual full family by `mem_torusPlaquettes`. Every action summand is nonnegative by `plaqAction_nonneg` (line 131); `Finset.single_le_sum` therefore gives full action at least `2` at the chosen center flip. These two configurations witness nonconstancy. The existing four-dimensional proof in `WilsonGibbsResponse` lines 215–245 has precisely this structure. The new argument should stay generic in a chosen plaquette to avoid the predecessor's concrete unfolding-depth issue; do not raise any limits.
+
+4. **An inhabited family.** `2 ≤ d` gives explicit directions `⟨0, …⟩` and `⟨1, …⟩`, with base site zero, hence a genuine `TorusPlaq d L`. This supplies a witness for aggregate strictness and `Finset.Nonempty.card_pos` for the actual tuple family. A helper taking an existing `p` can avoid a dimension hypothesis internally, but the public family-wide result should retain the explicit `2 ≤ d` contract and provide this inhabitance control.
+
+5. **Strict aggregate response.** `WilsonGibbsResponse.deriv_meanAction_neg_of_nonconstant` (line 175) is already generic in finite links, finite action and every real `β`. It consumes the constructed witness. Its strictness comes from the proved `variance_wilsonGibbs_pos_of_nonconstant` (WilsonTorusNondegenerate:38), which uses continuity, compactness, full-support Haar and the positive Gibbs density. It does not infer positive probability from a singleton. Apply the pinned `strictAnti_of_deriv_neg` (Mathlib/Analysis/Calculus/Deriv/MeanValue.lean:454) and rewrite `meanAction_eq_card_sub_aggregate` (FullPlaquetteSign:43), exactly as the fixed-size proof already does. Alternatively, `hasDerivAt_aggregate` (line 55) and positive action variance give strict increase directly. Sum the termwise Haar anchor using actual family membership.
+
+6. **Individual signs under the same full law.** `WilsonTorusSymmetry.plaqExpectation_torus_eq` (line 269) and `aggregate_eq_card_mul` (line 285) already work for arbitrary `N,d,L` with `[NeZero L]`. The actual family cardinality is positive by step 4; divide/order-cancel this positive real scalar to transport strict monotonicity and the zero anchor to any chosen plaquette. `card_torusPlaquettes_eq` (WilsonPlaquetteGraph:165) gives `L^d * choose(d,2)` if a displayed formula is useful, but a large exact cardinal computation is unnecessary.
+
+## Falsifiers and scope boundaries
+
+- **Minimal genuine instance:** `d=2,L=2,β=±1/320,0` tests the first newly covered boundary. The link convention is the repository's actual positive-direction `(site,direction)` links. At side two, forward links based at opposite sites remain distinct configuration coordinates even when they join the same two sites; the generic slot-isolation proof uses these exact coordinates.
+- **Dimension below two:** no ordered pair `μ<ν` exists, the full plaquette family is empty, and the aggregate is identically zero. An all-plaquette universal statement alone would be vacuous here. Include an explicit empty-family/non-strictness control, rather than treating this as a new strict result.
+- **Side one:** slots 0 and 2 coincide (and slots 1 and 3 coincide). The one-link center factor occurs twice and cancels; this witness and the isolated-edge Haar-zero argument do not apply. A short repeated-link or unchanged-center-witness control should pin that failure. Do not assert that the side-one nonabelian commutator action is constant, and do not claim a formal value for its Haar expectation without a separate integral proof. Existing side-one spatial symmetry remains valid.
+- **Rank one:** SU(1) has only the identity matrix, so every plaquette reading is identically one, including at zero and negative coupling. This refutes a generic-rank zero-anchor, strict-increase or signed-coupling extension (positive-coupling positivity alone is not refuted). No prepackaged SU(1) subsingleton lemma was found. A short optional control can derive it from the determinant-one property and `Matrix.det_fin_one` (Determinant/Basic.lean:797), then use probability normalization. If that elaboration grows, keep the rank restriction explicit and report this control separately; never assume the conclusion as a premise.
+- **No quantitative uniformity:** the theorem would assert a sign for every allowed finite volume. It provides no positive lower bound independent of volume, dimension or coupling. In particular, the zero-coupling anchor prevents a positive bound uniform as `β ↓ 0`.
+- **No shape extension:** this concerns actual unit plaquettes. Translation and coordinate permutations do not turn a unit square into an arbitrary rectangle. M1's remaining rectangle/interface obligations, continuum limits and a mass gap remain open tasks.
+
+## Proposed lemma inventory and effort
+
+Approximately 220–310 source lines plus inline examples/guards: generic first-link isolation; generic termwise zero-coupling mean; identity/full-action lower-bound/nonconstant witness; full-action positive variance or negative response; generic aggregate zero/strict increase; individual strict increase/positive/negative/zero-iff; and boundary controls. The rank-one control could add 20–40 lines. The mathematical risk is low given the exact generic APIs; dependent finite-index elaboration and control simplification remain uncompiled risks. This is an estimate, not a promised build result. Reuse a membership helper instead of unfolding the complete torus family, and keep all existing public signatures untouched.
+
+## Observation and history
+
+At 15:00 UTC on 2026-10-12, `seats.py --fetch --live` reported origin/main and sourcehut/main at `c70fe8426…`, the live source at the same prefix, and the canonical session-952 lifecycle running. This is an observation only, not a publication verdict or authorization to enter the canonical checkout. Current unreleased registry records were the stable Living Proof source/output tasks, root spatial integration, and this worker's submitted spatial task. None owns the proposed new source path; this does not substitute for a later atomic claim.
+
+The preserved worker remains clean at `997868a7149db5d2948b24b28bc746f99528ee79`. Declaration history shows the spatial source commit `a61dda55…`, aggregate source `1f972dfc…`, and response source `098b4c4f…`. `attempt-log.py … --show` found no matching sorry record for `fullPlaquetteReading_strictMono` or `four_plaqExpectation_pos` in this inherited catalogue; no scanner or orphan write was run. Their actual attempts remain in the committed source-bound evidence (aggregate five attempts, spatial three attempts). No additional assumption or prior failed generic theorem was found in the inspected declarations.
+
+The next step, if authorized, is a fresh isolated worktree and atomic claim on the two proposed paths, followed by source-only statement/control review. Compiler scheduling, later session assignment and integration remain the parent's responsibility.
