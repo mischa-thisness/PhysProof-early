@@ -1,0 +1,22 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+7:21AM INF 0 commits scanned.
+7:21AM INF scanned ~16121 bytes (16.12 KB) in 35.6ms
+7:21AM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+✅ Pre-commit checks passed - proceeding with commit
+[codex/glossary-publication-guard a5e503187] Gate opted-in glossary publication on reviewed source after generation
+ 3 files changed, 354 insertions(+)
+ create mode 100644 scripts/check-glossary-publication.py
+ create mode 100644 tests/test_glossary_publication.py

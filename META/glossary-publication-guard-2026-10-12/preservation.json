@@ -1,0 +1,39 @@
+{
+  "base": "f35038c04e984a9bef4e07126c72431504142364",
+  "tracked_changed": [
+    "scripts/deploy-dashboard.sh"
+  ],
+  "lean_inventory_count": 718,
+  "all_lean_paths_and_contents_unchanged": true,
+  "protected_source_hashes": {
+    "docs/STRATEGY.md": {
+      "current_sha256": "0637c215cbf0735f4ce882a5b8f1a12610f8a2023858df4d97b09ab6b2128907",
+      "base_sha256": "0637c215cbf0735f4ce882a5b8f1a12610f8a2023858df4d97b09ab6b2128907"
+    },
+    "dashboard/src/data/glossary-entries.json": {
+      "current_sha256": "829f1597de468909f90f45b171cb3072fc31fcb67e7f3a6f1ef70c44c50ed94d",
+      "base_sha256": "829f1597de468909f90f45b171cb3072fc31fcb67e7f3a6f1ef70c44c50ed94d"
+    },
+    "dashboard/src/data/glossary-coverage.json": {
+      "current_sha256": "5cc71836268aba843eaf7dea996f28f9c69dba05206cb95f647422271e2c54d8",
+      "base_sha256": "5cc71836268aba843eaf7dea996f28f9c69dba05206cb95f647422271e2c54d8"
+    },
+    "dashboard/src/html/glossary-template.html": {
+      "current_sha256": "f7d19457a5e05b4ef08ceea75348fbaaf0e74df09f323bc2d48820dc0594062e",
+      "base_sha256": "f7d19457a5e05b4ef08ceea75348fbaaf0e74df09f323bc2d48820dc0594062e"
+    },
+    "dashboard/src/html/glossary.js": {
+      "current_sha256": "fc824b76b386c3c7d1f24142ceaa20fedff7ff1862bf8d0597cea9d031f4f600",
+      "base_sha256": "fc824b76b386c3c7d1f24142ceaa20fedff7ff1862bf8d0597cea9d031f4f600"
+    },
+    "dashboard/src/lib/glossary-index.js": {
+      "current_sha256": "8d987c74b43ba3b1d4b182c0397b12ee17097adf0044e00f039b436cb62a11f0",
+      "base_sha256": "8d987c74b43ba3b1d4b182c0397b12ee17097adf0044e00f039b436cb62a11f0"
+    },
+    "docs/generated/dashboard-glossary.md": {
+      "current_sha256": "0ff72ae496f98098c9e236cc214568c4390a158a666a2afe0d12a9e13dfbc696",
+      "base_sha256": "0ff72ae496f98098c9e236cc214568c4390a158a666a2afe0d12a9e13dfbc696"
+    }
+  },
+  "tests_scope": "Temporary directories only; fixture deploy copy relocates its fixed /tmp/atlas-build.log to the fixture; actual deploy logic otherwise unchanged. Test stubs stop before server, credentials or publication."
+}

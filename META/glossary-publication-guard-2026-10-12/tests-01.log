@@ -1,0 +1,21 @@
+test_change_during_coverage_is_fatal (__main__.PublicationGateTests.test_change_during_coverage_is_fatal) ... ok
+test_coverage_failure_is_fatal_and_preserves_output (__main__.PublicationGateTests.test_coverage_failure_is_fatal_and_preserves_output) ... ok
+test_deploy_empty_optin_is_not_silently_disabled (__main__.PublicationGateTests.test_deploy_empty_optin_is_not_silently_disabled) ... ok
+test_deploy_gate_precedes_credentials_and_uploads (__main__.PublicationGateTests.test_deploy_gate_precedes_credentials_and_uploads) ... ok
+test_deploy_stops_on_coverage_failure (__main__.PublicationGateTests.test_deploy_stops_on_coverage_failure) ... ok
+test_deploy_stops_on_generator_changed_source (__main__.PublicationGateTests.test_deploy_stops_on_generator_changed_source) ... ok
+test_deploy_success_runs_strict_gate_after_build (__main__.PublicationGateTests.test_deploy_success_runs_strict_gate_after_build) ... ok
+test_deploy_unset_preserves_default_path (__main__.PublicationGateTests.test_deploy_unset_preserves_default_path) ... ok
+test_existing_receipt_is_preserved_and_refuses_publication (__main__.PublicationGateTests.test_existing_receipt_is_preserved_and_refuses_publication) ... ok
+test_hash_mismatch_fails_before_coverage (__main__.PublicationGateTests.test_hash_mismatch_fails_before_coverage) ... ok
+test_malformed_or_empty_optin_fails_before_coverage (__main__.PublicationGateTests.test_malformed_or_empty_optin_fails_before_coverage) ... ok
+test_missing_coverage_checker_is_fatal (__main__.PublicationGateTests.test_missing_coverage_checker_is_fatal) ... ok
+test_missing_strategy_is_fatal (__main__.PublicationGateTests.test_missing_strategy_is_fatal) ... ok
+test_success_binds_exact_output_and_preserves_unrelated_files (__main__.PublicationGateTests.test_success_binds_exact_output_and_preserves_unrelated_files) ... ok
+test_symlink_receipt_cannot_overwrite_source (__main__.PublicationGateTests.test_symlink_receipt_cannot_overwrite_source) ... ok
+test_unset_is_noop_even_without_sources (__main__.PublicationGateTests.test_unset_is_noop_even_without_sources) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.289s
+
+OK
