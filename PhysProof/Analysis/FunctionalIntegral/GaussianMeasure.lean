@@ -933,7 +933,11 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 assert_no_sorry GaussianMeasure
+-- s940 (2026-10-12): the historical skip reasons below are superseded by
+-- current dependency analysis. Restore only the no-sorry regression checks;
+-- axioms and conditional hypotheses in these declarations remain unchanged.
 -- assert_no_sorry cameron_martin  -- skip: transitive sorry via cameron_martin_withDensity
+assert_no_sorry cameron_martin
 assert_no_sorry cameronMartinDensity_measurable
 assert_no_sorry cameronMartinDensity_integral_one
 assert_no_sorry cameron_martin_withDensity

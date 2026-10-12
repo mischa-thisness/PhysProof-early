@@ -1548,7 +1548,11 @@ assert_no_sorry excitedDecayBound_zero_right
 assert_no_sorry excitedDecayBound_of_norm_le
 assert_no_sorry lsi_implies_poincare
 assert_no_sorry hasMassGap_of_dirichletFormLink
+-- s940 (2026-10-12): the historical skip reasons below are superseded by
+-- current dependency analysis. Restore only the no-sorry regression checks;
+-- axioms and conditional hypotheses in these declarations remain unchanged.
 -- assert_no_sorry logSobolev_implies_spectral_gap -- disabled 2026-06-11: restated
+assert_no_sorry logSobolev_implies_spectral_gap
 --   with load-bearing LSI hypotheses (audit fix for hypothesis repackaging); now an
 --   honest open sorry. The former sorry-free body survives as
 --   hasMassGap_of_dirichletFormLink (guarded above).

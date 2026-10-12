@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" role="img" aria-labelledby="title desc">
+<!-- LAYOUT viewport=mobile canvas=460x820
+ (24,39,410,23,"Count distinct active plaquettes.")
+ (24,72,410,17,"A repeated visit adds no new mark.")
+ (41,117,124,14,"PURE KERNEL")
+ (69,194,15,18,"p")
+ (219,194,15,18,"r")
+ (369,194,15,18,"p")
+ (24,246,410,20,"3 visits / 2 distinct plaquettes")
+ (24,279,410,18,"Prescribed activation bound: q^2")
+ (69,367,15,18,"p")
+ (219,367,15,18,"r")
+ (369,367,15,18,"s")
+ (24,419,410,20,"Simple path / 3 distinct plaquettes")
+ (24,452,410,18,"Prescribed activation bound: q^3")
+ (24,525,410,18,"Revisiting a tile does not make its")
+ (24,554,410,18,"activation rare a second time.")
+ (24,608,410,18,"Weighted paths from one plaquette:")
+ (24,642,410,23,"q (Dq)^m / (1-Dq)")
+ (24,686,410,17,"Covariance comparison remains open.")
+ (24,728,410,15,"q = 1-exp(-2 beta), beta >= 0")
+ (24,762,410,14,"Session 940 / distinct plaquettes")
+ (24,798,410,14,"WilsonActivatedDomination.lean:296")
+ (24,665,410,14,"Lengths >= m; D bounds degree; Dq < 1.")
+-->
+<title id="title">Distinct plaquettes carry the activation exponent</title>
+<desc id="desc">A three-visit walk can revisit one plaquette and impose only two activation conditions. A simple path counts three distinct plaquettes. Conditional cylinder bounds and a weighted graph-path tail are proved; the covariance comparison remains open.</desc>
+<rect width="460" height="820" rx="12" fill="#101b2a"/>
+<rect x="24" y="95" width="155" height="31" rx="14" fill="#1e5147"/><path d="M98 188 H195 M188 182 L196 188 L188 194" fill="none" stroke="#67a6dd" stroke-width="2"/><path d="M248 188 H345 M338 182 L346 188 L338 194" fill="none" stroke="#67a6dd" stroke-width="2"/><rect x="52" y="166" width="44" height="44" rx="6" fill="#1e5147" stroke="#65d3b1" stroke-width="2"/><rect x="202" y="166" width="44" height="44" rx="6" fill="#1e5147" stroke="#65d3b1" stroke-width="2"/><rect x="352" y="166" width="44" height="44" rx="6" fill="#463a2b" stroke="#efd69b" stroke-width="2"/><path d="M98 361 H195 M188 355 L196 361 L188 367" fill="none" stroke="#67a6dd" stroke-width="2"/><path d="M248 361 H345 M338 355 L346 361 L338 367" fill="none" stroke="#67a6dd" stroke-width="2"/><rect x="52" y="339" width="44" height="44" rx="6" fill="#1e5147" stroke="#65d3b1" stroke-width="2"/><rect x="202" y="339" width="44" height="44" rx="6" fill="#1e5147" stroke="#65d3b1" stroke-width="2"/><rect x="352" y="339" width="44" height="44" rx="6" fill="#1e5147" stroke="#65d3b1" stroke-width="2"/><path d="M24 484 H436" fill="none" stroke="#67a6dd" stroke-width="2"/>
+<g font-family="sans-serif"><text x="24" y="39" font-size="23" fill="#edf3fa" >Count distinct active plaquettes.</text>
+<text x="24" y="72" font-size="17" fill="#bdcbdc" >A repeated visit adds no new mark.</text>
+<text x="41" y="117" font-size="14" fill="#bff8df" >PURE KERNEL</text>
+<text x="69" y="194" font-size="18" fill="#edf3fa" >p</text>
+<text x="219" y="194" font-size="18" fill="#edf3fa" >r</text>
+<text x="369" y="194" font-size="18" fill="#edf3fa" >p</text>
+<text x="24" y="246" font-size="20" fill="#efd69b" >3 visits / 2 distinct plaquettes</text>
+<text x="24" y="279" font-size="18" fill="#edf3fa" >Prescribed activation bound: q^2</text>
+<text x="69" y="367" font-size="18" fill="#edf3fa" >p</text>
+<text x="219" y="367" font-size="18" fill="#edf3fa" >r</text>
+<text x="369" y="367" font-size="18" fill="#edf3fa" >s</text>
+<text x="24" y="419" font-size="20" fill="#8ee5c8" >Simple path / 3 distinct plaquettes</text>
+<text x="24" y="452" font-size="18" fill="#edf3fa" >Prescribed activation bound: q^3</text>
+<text x="24" y="525" font-size="18" fill="#edf3fa" >Revisiting a tile does not make its</text>
+<text x="24" y="554" font-size="18" fill="#edf3fa" >activation rare a second time.</text>
+<text x="24" y="608" font-size="18" fill="#8ee5c8" >Weighted paths from one plaquette:</text>
+<text x="24" y="642" font-size="23" fill="#8ee5c8" >q (Dq)^m / (1-Dq)</text>
+<text x="24" y="686" font-size="17" fill="#efd69b" >Covariance comparison remains open.</text>
+<text x="24" y="728" font-size="15" fill="#bdcbdc" >q = 1-exp(-2 beta), beta &gt;= 0</text>
+<text x="24" y="762" font-size="14" fill="#bdcbdc" >Session 940 / distinct plaquettes</text>
+<text x="24" y="798" font-size="14" fill="#8fb4ff" data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonActivatedDomination.lean" data-lean-line="296" style="cursor:pointer" text-decoration="underline">WilsonActivatedDomination.lean:296</text><text x="24" y="665" font-size="14" fill="#bdcbdc">Lengths &gt;= m; D bounds degree; Dq &lt; 1.</text></g></svg>
