@@ -1,0 +1,33 @@
+{
+  "id": "s947-codex-block-publication-followup",
+  "kind": "followup",
+  "subject": {
+    "kind": "investigation",
+    "id": "wilson-block-integration-2026-10-12"
+  },
+  "status": "verified",
+  "summary": "Block and conditional-expectation integration shipped as cdeda2f82705b468a4643987e0f7893b10dffffd. The canonical wrapper actually compiled the two modules and root, passing 9031 jobs with unchanged source hashes. Full deployment freshness passed 28 rows and exact public bytes match its journal, both SVGs and both Lean modules. No hosted CI or external bootstrap claim.",
+  "evidence": [
+    {
+      "label": "Canonical build receipt",
+      "path": "META/wilson-l2-integration-2026-10-12/canonical-947-receipt.json"
+    },
+    {
+      "label": "Five-item exact public readback",
+      "path": "META/wilson-l2-integration-2026-10-12/s947-public-byte-readback.json"
+    },
+    {
+      "label": "Full deployment freshness",
+      "path": "META/wilson-l2-integration-2026-10-12/s947-deploy-full-freshness.json"
+    },
+    {
+      "label": "Actual deployment success",
+      "path": "META/wilson-l2-integration-2026-10-12/s947-loop-publication-result.log"
+    }
+  ],
+  "schema_version": 1,
+  "author": "Codex loop integrator",
+  "session_id": "948",
+  "investigation_id": "wilson-l2-integration-2026-10-12",
+  "recorded_at": "2026-10-12T11:28:08.434404Z"
+}
