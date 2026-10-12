@@ -358,6 +358,8 @@ import PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds
 import PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure
 import PhysProof.Physics.QFT.Constructive.WilsonActivatedDomination
 import PhysProof.Physics.QFT.Constructive.WilsonPlaquettePaths
+import PhysProof.Physics.QFT.Constructive.WilsonActivatedTwoCopy
+import PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectivity
 import PhysProof.Physics.QFT.Constructive.TransferMatrix
 import PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit
 import PhysProof.Physics.QFT.Constructive.ContinuumLimit

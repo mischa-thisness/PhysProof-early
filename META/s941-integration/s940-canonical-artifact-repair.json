@@ -1,0 +1,66 @@
+{
+  "recorded_at": "2026-10-12T07:13:58.343673+00:00",
+  "source_commit": "6186f23341000b9cb1c5c7be2df3a2eb46bbca3f",
+  "build_exit": 0,
+  "jobs": 9016,
+  "root_lint": "0 errors in19275 declarations; six linters",
+  "repair": "Moved exactly eight copied build traces aside and rebuilt through the standard wrapper. No manual timestamp changes. No Lean source changes. Earlier copied-cache wrapper check passed by replay but census refused older ilean mtimes; initial deployment aborted before atlas upload.",
+  "checks": {
+    "PhysProof.lean": {
+      "source_matches_integration": true,
+      "source_sha256": "dbea6a892fe7fab6b9a8f075f86b8a931f4103f8663ac0cba1ea0fe000669c44",
+      "source_mtime": 1791788739.433697,
+      "ilean_mtime": 1791789190.433839,
+      "artifact_current": true
+    },
+    "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean": {
+      "source_matches_integration": true,
+      "source_sha256": "4ee1b6c2d6ba21f222de71250209d8de7fff16aff477caab14c74d8a105235b7",
+      "source_mtime": 1791788739.4343166,
+      "ilean_mtime": 1791788964.5647252,
+      "artifact_current": true
+    },
+    "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean": {
+      "source_matches_integration": true,
+      "source_sha256": "41677503842ca650a1d45f8d1ce21bbec413ae41a062e1d4299ae93df46a9242",
+      "source_mtime": 1791788739.434649,
+      "ilean_mtime": 1791788966.2703838,
+      "artifact_current": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean": {
+      "source_matches_integration": true,
+      "source_sha256": "0f73b78966ecfd217c9d78036186d3d2d8827a40f9fa197c6a89fade37f9bbd3",
+      "source_mtime": 1791788739.435015,
+      "ilean_mtime": 1791788966.4886642,
+      "artifact_current": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean": {
+      "source_matches_integration": true,
+      "source_sha256": "7bd905c92b34ffae633aaa9776a12fc4e9a0acf32e5f6c814cd12db1121fcdb2",
+      "source_mtime": 1791788739.4355412,
+      "ilean_mtime": 1791789159.5864303,
+      "artifact_current": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonActivatedDomination.lean": {
+      "source_matches_integration": true,
+      "source_sha256": "cef012eb747e1980036829998364e51e942b4e65764197fe57b8584c5170e0ee",
+      "source_mtime": 1791788739.4356267,
+      "ilean_mtime": 1791788964.605866,
+      "artifact_current": true
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean": {
+      "source_matches_integration": true,
+      "source_sha256": "ffb6b6da1ac432623e88b9e75767ae3356f8b83ca8863e07ca41ec6d90bfe860",
+      "source_mtime": 1791788739.435665,
+      "ilean_mtime": 1791788964.9575331,
+      "artifact_current": true
+    },
+    "PhysProof/Targets/RiemannHypothesis.lean": {
+      "source_matches_integration": true,
+      "source_sha256": "cf94699a6fb5cefa6e67e31a2a6c6ab96498627c2f95ca8c91c8380b0c134b55",
+      "source_mtime": 1791788739.4358306,
+      "ilean_mtime": 1791788969.5105908,
+      "artifact_current": true
+    }
+  }
+}

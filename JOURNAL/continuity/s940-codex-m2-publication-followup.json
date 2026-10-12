@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "s940-codex-m2-publication-followup",
+  "kind": "followup",
+  "author": "Codex loop integrator",
+  "session_id": "941",
+  "investigation_id": "m2-union-s941",
+  "subject": {
+    "kind": "event",
+    "session_id": "940",
+    "target": "M2-conditional-and-paths",
+    "type": "milestone"
+  },
+  "status": "verified",
+  "summary": "Session 940 landed and pushed at 6186f23341000b9cb1c5c7be2df3a2eb46bbca3f. Its first deployment failed before upload because copied artifact timestamps were older than matching sources despite a replay build pass. Moving exactly eight build traces aside and genuinely rebuilding through the canonical wrapper passed 9016 jobs and made each artifact current without changing source or manually touching timestamps. The normal full deployment retry exited 0; full live/shipped/fresh header verification had no stale, fidelity, regression, inconclusive or instrument failure rows. Exact public bytes matched both new Lean modules, journal and both SVGs; heartbeat 731 matched its local structured entry. Publication/readback is established, not external bootstrap or hosted CI.",
+  "evidence": [
+    {
+      "label": "Exact public source, journal and SVG readback",
+      "path": "META/s941-integration/s940-public-byte-readback.json"
+    },
+    {
+      "label": "Full deployment freshness receipt",
+      "path": "META/s941-integration/s940-deploy-full-freshness.json"
+    },
+    {
+      "label": "Successful publication verification log",
+      "path": "META/s941-integration/s940-publication-result.log"
+    },
+    {
+      "label": "Canonical artifact repair with matching source hashes",
+      "path": "META/s941-integration/s940-canonical-artifact-repair.json"
+    },
+    {
+      "label": "Heartbeat731 exact structured readback",
+      "path": "META/s941-integration/s940-heartbeat-readback.json"
+    }
+  ],
+  "recorded_at": "2026-10-12T07:31:07.447260+00:00"
+}
