@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "author": "Codex loop integrator",
+  "session_id": "943",
+  "investigation_id": "m2-covariance-integration-2026-10-12",
+  "recorded_at": "2026-10-12T08:31:34.698794+00:00",
+  "id": "s942-codex-m2-publication-followup",
+  "kind": "followup",
+  "subject": {
+    "kind": "event",
+    "session_id": "942",
+    "target": "M2-swap-and-connection",
+    "type": "milestone"
+  },
+  "status": "verified",
+  "summary": "Session 942 landed and pushed at 7f6cd11804845e17f99312cb0cf0bea8485e88e1. Normal full deployment passed all 28 live/shipped/fresh checks. Exact public bytes matched its journal, both SVGs, WilsonActivatedSwap and WilsonActivatedConnectionBound. Canonical wrapper genuinely compiled all changed modules and root; no external bootstrap or hosted CI claim.",
+  "evidence": [
+    {
+      "label": "Exact public source and journal bytes",
+      "path": "META/s943-integration/s942-public-byte-readback.json"
+    },
+    {
+      "label": "Full deployment freshness",
+      "path": "META/s943-integration/s942-deploy-full-freshness.json"
+    },
+    {
+      "label": "Successful loop publication",
+      "path": "META/s943-integration/s942-loop-publication-result.log"
+    },
+    {
+      "label": "Actual canonical source-bound build",
+      "path": "META/s943-integration/canonical-942-receipt.json"
+    },
+    {
+      "label": "Heartbeat 732 exact public readback",
+      "path": "META/s943-integration/s942-heartbeat-readback.json"
+    }
+  ]
+}

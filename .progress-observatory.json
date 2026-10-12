@@ -1,35 +1,35 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-12T07:24:48.821551+00:00",
-  "source_revision": "6186f23341000b9cb1c5c7be2df3a2eb46bbca3f",
+  "generated_at": "2026-10-12T08:31:04.060820+00:00",
+  "source_revision": "7f6cd11804845e17f99312cb0cf0bea8485e88e1",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "s940-codex-m2-comparison-outcome",
-        "session_id": "940",
-        "title": "Distinct activation sets and actual plaquette paths",
-        "outcome": "Proved conditional prescribed-activation bounds for the actual Wilson joint law and weighted simple-path tails for the actual periodic plaquette graph. Full local integration build and fresh guard coverage check passed.",
+        "id": "s942-codex-m2-swap-outcome",
+        "session_id": "942",
+        "title": "Restricted block exchange and actual connection probability",
+        "outcome": "Proved the actual union law restricted to closed blocks is preserved by the coordinate exchange; proved the actual undivided connection-probability bound with extended-distance cutoff. Full local integration wrapper passed9020 jobs.",
         "author": "Codex loop integrator",
-        "recorded_at": "2026-10-12T07:02:05.154081Z",
-        "record_path": "JOURNAL/continuity/s940-codex-m2-comparison-outcome.json",
-        "investigation_id": "m2-comparison-s940",
+        "recorded_at": "2026-10-12T08:03:26.462172+00:00",
+        "record_path": "JOURNAL/continuity/s942-codex-m2-swap-outcome.json",
+        "investigation_id": "m2-swap-integration-2026-10-12",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [
       {
-        "id": "s939-codex-m2-u3-publication-followup",
+        "id": "s941-codex-m2-publication-followup",
         "author": "Codex loop integrator",
-        "recorded_at": "2026-10-12T06:47:53.990915Z",
-        "summary": "Session 939 source and lifecycle landed at c8408cf8d5837abea73c27303929c1e22f23a3e1. The loop publication command completed successfully and its full live/shipped/fresh header check passed with no stale, fidelity, regression or inconclusive rows. Exact public bytes matched the new Lean module, session journal and desktop/mobile SVGs; heartbeat 730 matched the local structured entry. This establishes publication/readback, not external bootstrap or hosted CI.",
+        "recorded_at": "2026-10-12T08:03:26.462172+00:00",
+        "summary": "Session941 landed and pushed at c608f8cf499495f4a6720ad008da9790b6692e54, then normal loop deployment succeeded. Full live/shipped/fresh verification passed28 rows with no failures. Exact public bytes matched its journal, desktop/mobile SVGs, WilsonActivatedTwoCopy and WilsonActivatedConnectivity. Publication/readback established; no external bootstrap or hosted CI claim.",
         "status": "verified",
         "evidence_valid": true,
         "conflict": false
       }
     ],
-    "latest_session": "940",
+    "latest_session": "942",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1427,7 +1427,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "6186f23341000b9cb1c5c7be2df3a2eb46bbca3f",
+      "to_revision": "7f6cd11804845e17f99312cb0cf0bea8485e88e1",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1439,7 +1439,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "6186f23341000b9cb1c5c7be2df3a2eb46bbca3f",
+          "to_revision": "7f6cd11804845e17f99312cb0cf0bea8485e88e1",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1597,19 +1597,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "6186f23341000b9cb1c5c7be2df3a2eb46bbca3f",
+      "revision": "7f6cd11804845e17f99312cb0cf0bea8485e88e1",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "2a80e2588f7155a722edd06fa4524f3bec2c01f0070b0b70b8003b9748fa8a55"
+      "fingerprint": "a42a5c0c12553981f433a54225fcd6936422387b874f06598b033ce2b8ea4559"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-10-12T06:56:32Z",
-      "detail": "Environment replay: CLEAN (698 modules verified); replay verified artifacts since rebuilt (receipt fingerprint c3c704fea06e, current 7d93ea5a727b).",
+      "detail": "Environment replay: CLEAN (698 modules verified); replay verified artifacts since rebuilt (receipt fingerprint c3c704fea06e, current 5eb4bb0a35f3).",
       "fingerprint": "c3c704fea06efccd102033a5abb9feea4533c911fad0c6102d12acaa1a0b5b53",
-      "current_fingerprint": "7d93ea5a727be7893fc52f0e5467645a172af01df0ca29740466584e944e9c13"
+      "current_fingerprint": "5eb4bb0a35f3a156f2cf57fe534392f7a0aa6f64b63c20f663e3a95d9254657e"
     },
     "publication": {
       "status": "stale",
@@ -1625,7 +1625,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-12T01:42:18.358071+00:00",
+      "recorded_at": "2026-10-12T08:07:08.540385+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1635,20 +1635,20 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 700,
+      "modules_measured": 704,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 8095
+      "excluded_unresolved_consumers": 8154
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
-    "review_lag_commits": 95,
+    "review_lag_commits": 109,
     "fingerprints": {
-      "lean_sources": "2a80e2588f7155a722edd06fa4524f3bec2c01f0070b0b70b8003b9748fa8a55",
-      "census": "e462dd4144ce25a7f70537ad2a918ced5be3cb9bbb8abf184a4093c2f6c94818",
+      "lean_sources": "a42a5c0c12553981f433a54225fcd6936422387b874f06598b033ce2b8ea4559",
+      "census": "1075b38fc9ae0fcd7b359a3fa8aa8352fb46e40d90ad0c491a1091ea9adceb39",
       "annotations": "0e3feb9accb86c0c066dd18745771ca515d7eecf5ef9c7fec7f77f9587d3e018"
     }
   }
