@@ -2,14 +2,18 @@
 """Exercise competing real processes/worktrees, recovery and source handoffs."""
 import importlib.util
 import copy
+import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
+from unittest.mock import patch
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/coordination.py"
 spec = importlib.util.spec_from_file_location("coordination", SCRIPT)
@@ -17,15 +21,34 @@ c = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(c)
 
 
+def isolated_environment():
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
+               GIT_TERMINAL_PROMPT="0")
+    return env
+
+
 class Ownership(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="physproof-coordination-unit-")
+        self.addCleanup(self.temp.cleanup)
+        self.env = isolated_environment()
+        # The production helper strips inherited GIT_* variables. Empty fixture
+        # home/config directories also isolate Git's default config discovery.
+        self.env.update(HOME=str(Path(self.temp.name) / "home"),
+                        XDG_CONFIG_HOME=str(Path(self.temp.name) / "config"))
+        Path(self.env["HOME"]).mkdir()
+        Path(self.env["XDG_CONFIG_HOME"]).mkdir()
+        env_patch = patch.dict(os.environ, self.env, clear=True)
+        env_patch.start()
+        self.addCleanup(env_patch.stop)
         self.root = Path(self.temp.name) / "repo"
         self.root.mkdir()
         self.run_git("init", "-b", "main")
         self.run_git("config", "user.name", "Fixture")
         self.run_git("config", "user.email", "fixture@example.invalid")
         self.run_git("config", "commit.gpgsign", "false")
+        self.run_git("config", "core.hooksPath", str(Path(self.temp.name) / "no-hooks"))
         (self.root / "seed").write_text("seed\n")
         self.run_git("add", "seed")
         self.run_git("commit", "-qm", "seed")
@@ -33,18 +56,36 @@ class Ownership(unittest.TestCase):
         self.run_git("worktree", "add", "-b", "handoff/fixture/other", str(self.other))
         self.a, self.b = c.Registry(self.root), c.Registry(self.other)
 
-    def tearDown(self):
-        self.temp.cleanup()
-
     def run_git(self, *args):
         return c.git(self.root, *args)
+
+    def cli(self, *args, root=None, script=SCRIPT, env=None, timeout=5):
+        try:
+            return subprocess.run([sys.executable, str(script), "--root", str(root or self.root), *args],
+                                  env=env or self.env, capture_output=True, text=True, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            # Do not include a token-bearing argv in unittest's failure output.
+            self.fail("Fixture CLI exceeded its bounded subprocess timeout")
+
+    def fixture_row(self, task="one"):
+        return json.loads((self.a.directory / "registry.json").read_text())["tasks"][task]
+
+    def commit_files(self, *paths):
+        self.run_git("--literal-pathspecs", "add", "--", *paths)
+        self.run_git("commit", "-qm", "fixture evidence")
+
+    def committed_receipt(self, path="receipt.txt"):
+        (self.root / path).write_bytes(b"source-bound validation\n")
+        self.commit_files(path)
+        return path
 
     def claim(self, registry=None, task="one", path="proof/A.lean", ttl=1800):
         return (registry or self.a).claim(task, "Codex", [path], ttl=ttl)
 
     def push_origin(self):
         remote = Path(self.temp.name) / "remote.git"
-        subprocess.run(["git", "init", "--bare", str(remote)], check=True, capture_output=True)
+        subprocess.run(["git", "init", "--bare", str(remote)], env=self.env,
+                       check=True, capture_output=True)
         self.run_git("remote", "add", "origin", str(remote))
         self.run_git("push", "origin", "main")
 
@@ -58,10 +99,12 @@ class Ownership(unittest.TestCase):
     def test_eight_processes_have_one_winner(self):
         ps = [subprocess.Popen([sys.executable, str(SCRIPT), "--root", str(self.root if i % 2 else self.other),
                                 "claim", "--task", f"race-{i}", "--owner", f"worker-{i}",
-                                "--scope", "same.lean"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                                "--scope", "same.lean"], env=self.env,
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE)
               for i in range(8)]
-        results = [p.communicate(timeout=15) for p in ps]
-        self.assertEqual(sum(p.returncode == 0 for p in ps), 1, results)
+        for p in ps:
+            p.communicate(timeout=15)
+        self.assertEqual(sum(p.returncode == 0 for p in ps), 1, [p.returncode for p in ps])
         self.assertEqual(len(self.a.status()["tasks"]), 1)
 
     def test_expiry_does_not_reassign_or_destroy(self):
@@ -83,7 +126,7 @@ class Ownership(unittest.TestCase):
         # Local bare origin supplies real remote reachability without network.
         self.push_origin()
         h = self.a.operation("handoff", "one", r["token"], owner="Claude", worktree=self.other)
-        self.assertNotEqual(r["token"], h["token"])
+        self.assertTrue(r["token"] != h["token"], "Handoff must rotate the fixture token")
         with self.assertRaises(c.CoordinationError) as caught:
             self.a.operation("renew", "one", r["token"])
         self.assertIn(str(self.other), str(caught.exception))
@@ -108,7 +151,7 @@ class Ownership(unittest.TestCase):
         (self.root / "receipt").write_text("fixture evidence\n")
         with self.assertRaises(c.CoordinationError):
             self.a.operation("submit", "one", r["token"], evidence=["receipt"])
-        self.run_git("--literal-pathspecs", "add", "--", path)
+        self.run_git("--literal-pathspecs", "add", "--", path, "receipt")
         self.run_git("commit", "-qm", "literal source filename")
         out = self.a.operation("submit", "one", r["token"], evidence=["receipt"])
         self.assertEqual(out["state"], "submitted")
@@ -135,6 +178,8 @@ class Ownership(unittest.TestCase):
         (self.root / "new.lean").symlink_to(self.other / "seed")
         with self.assertRaises(c.CoordinationError):
             self.a.operation("check", "one", r["token"])
+        with self.assertRaises(c.CoordinationError):
+            self.a.reissue("one")
 
     def test_wrong_worktree_cannot_release(self):
         r = self.claim()
@@ -218,7 +263,7 @@ class Ownership(unittest.TestCase):
         (self.root / "receipt.txt").write_text("local validation\n")
         with self.assertRaises(c.CoordinationError):
             self.a.operation("submit", "one", r["token"], evidence=["receipt.txt"])
-        self.run_git("add", "new.lean")
+        self.run_git("add", "new.lean", "receipt.txt")
         self.run_git("commit", "-qm", "proof")
         out = self.a.operation("submit", "one", r["token"], evidence=["receipt.txt"])
         self.assertEqual(out["head"], self.run_git("rev-parse", "HEAD"))
@@ -235,6 +280,280 @@ class Ownership(unittest.TestCase):
         self.run_git("commit", "--allow-empty", "-qm", "advance")
         with self.assertRaises(c.CoordinationError):
             self.a.claim("three", "Codex", ["c"], base="HEAD~1")
+
+    def test_contended_read_and_write_have_bounded_lock_timeout(self):
+        row = self.claim()
+        registry_path = self.a.directory / "registry.json"
+        before = registry_path.read_bytes()
+        lock_path = self.a.directory / "registry.lock"
+        with lock_path.open("a+") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            commands = (("--lock-timeout", "0.15", "status"),
+                        ("renew", "--task", "one", "--token", row["token"],
+                         "--lock-timeout", "0.15"))
+            for args in commands:
+                with self.subTest(command="renew" if "renew" in args else "status"):
+                    start = time.monotonic()
+                    result = self.cli(*args, timeout=3)
+                    self.assertEqual(result.returncode, 1)
+                    self.assertLess(time.monotonic() - start, 2)
+                    error = json.loads(result.stdout)["error"]
+                    self.assertIn(str(lock_path), error)
+                    self.assertIn("0.15", error)
+                    self.assertIn("Timed out", error)
+                    self.assertTrue(registry_path.read_bytes() == before,
+                                    "Timed-out operations must preserve the fixture registry")
+
+    def test_contended_read_and_write_succeed_when_holder_releases(self):
+        row = self.claim()
+        for command in ("status", "renew"):
+            with self.subTest(command=command):
+                with (self.a.directory / "registry.lock").open("a+") as lock:
+                    fcntl.flock(lock, fcntl.LOCK_EX)
+                    released = threading.Event()
+
+                    def unlock():
+                        fcntl.flock(lock, fcntl.LOCK_UN)
+                        released.set()
+
+                    timer = threading.Timer(0.3, unlock)
+                    timer.start()
+                    try:
+                        args = [command, "--lock-timeout", "2"]
+                        if command == "renew":
+                            args += ["--task", "one", "--token", row["token"]]
+                        result = self.cli(*args)
+                        self.assertTrue(released.is_set(), "The contender must wait for its lock")
+                        self.assertEqual(result.returncode, 0)
+                    finally:
+                        timer.join(timeout=3)
+                self.assertTrue(self.a.operation("check", "one", row["token"])["valid"])
+
+    def test_lock_timeout_rejects_nonpositive_and_nonfinite_values(self):
+        for value in (0, -1, float("nan"), float("inf"), True):
+            with self.subTest(value=value), self.assertRaises(c.CoordinationError):
+                c.Registry(self.root, lock_timeout=value)
+        for value in ("0", "-1", "nan", "inf"):
+            with self.subTest(cli=value):
+                result = self.cli("--lock-timeout", value, "status")
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("finite and positive", json.loads(result.stdout)["error"])
+
+    def test_reissue_rotates_token_without_extending_lease_or_changing_owner(self):
+        row = self.claim()
+        result = self.cli("reissue", "--task", "one")
+        self.assertEqual(result.returncode, 0)
+        replacement = json.loads(result.stdout)
+        self.assertTrue(row["token"] != replacement["token"], "Reissue must fence the prior token")
+        for key in row.keys() - {"token", "history"}:
+            self.assertEqual(replacement[key], row[key], key)
+        self.assertEqual(replacement["history"][:-1], row["history"])
+        event = replacement["history"][-1]
+        self.assertEqual((event["action"], event["operation"], event["branch"]),
+                         ("renew", "reissue", "main"))
+        self.assertNotIn("token", event)
+        for operation in ("check", "renew", "release", "submit", "handoff"):
+            with self.subTest(operation=operation), self.assertRaisesRegex(c.CoordinationError, "Stale"):
+                self.a.operation(operation, "one", row["token"])
+        self.assertTrue(self.a.operation("check", "one", replacement["token"])["valid"])
+        public = json.dumps(self.a.status())
+        self.assertFalse(any(token in public for token in (row["token"], replacement["token"])),
+                         "Public status must not reveal either fixture token")
+
+    def test_reissue_expired_submission_preserves_evidence_until_explicit_renewal(self):
+        row = self.claim()
+        receipt = self.committed_receipt()
+        self.a.operation("submit", "one", row["token"], evidence=[receipt])
+        with self.a.transaction() as db:
+            db["tasks"]["one"]["expires_at"] = time.time() - 100
+        before = self.fixture_row()
+        result = self.a.reissue("one")
+        for key in before.keys() - {"token", "history"}:
+            self.assertEqual(result[key], before[key], key)
+        self.assertEqual(result["state"], "submitted")
+        self.assertTrue(self.a.status()["tasks"][0]["stale"])
+        with self.assertRaisesRegex(c.CoordinationError, "stale"):
+            self.a.operation("check", "one", result["token"])
+        with self.assertRaises(c.CoordinationError):
+            self.claim(self.b, task="takeover")
+        renewed = self.a.operation("renew", "one", result["token"])
+        self.assertGreater(renewed["expires_at"], time.time())
+        self.assertEqual(renewed["evidence"], before["evidence"])
+        self.assertTrue(self.a.operation("check", "one", result["token"])["valid"])
+
+    def test_reissue_expired_active_claim_does_not_authorize_fresh_work(self):
+        self.claim()
+        with self.a.transaction() as db:
+            db["tasks"]["one"]["expires_at"] = time.time() - 100
+        before = self.fixture_row()
+        result = self.a.reissue("one")
+        self.assertEqual(result["state"], "active")
+        self.assertEqual(result["expires_at"], before["expires_at"])
+        self.assertEqual(result["heartbeat_at"], before["heartbeat_at"])
+        with self.assertRaisesRegex(c.CoordinationError, "stale"):
+            self.a.operation("check", "one", result["token"])
+        with self.assertRaises(c.CoordinationError):
+            self.claim(self.b, task="takeover")
+
+    def test_reissue_requires_recorded_worktree_and_named_branch(self):
+        self.claim()
+        path = self.a.directory / "registry.json"
+        before = path.read_bytes()
+        with self.assertRaisesRegex(c.CoordinationError, "recorded worktree"):
+            self.b.reissue("one")
+        self.run_git("switch", "-c", "unrelated")
+        with self.assertRaisesRegex(c.CoordinationError, "branch main"):
+            self.a.reissue("one")
+        self.run_git("switch", "--detach")
+        with self.assertRaises(c.CoordinationError):
+            self.a.reissue("one")
+        self.assertTrue(path.read_bytes() == before, "Rejected reissue must not change the registry")
+        self.run_git("switch", "main")
+        self.assertEqual(self.a.reissue("one")["state"], "active")
+
+    def test_reissue_refuses_released_claim_and_unknown_task(self):
+        row = self.claim()
+        self.a.operation("release", "one", row["token"])
+        before = (self.a.directory / "registry.json").read_bytes()
+        with self.assertRaisesRegex(c.CoordinationError, "released"):
+            self.a.reissue("one")
+        with self.assertRaisesRegex(c.CoordinationError, "Unknown task"):
+            self.a.reissue("missing")
+        self.assertTrue((self.a.directory / "registry.json").read_bytes() == before)
+        self.assertNotEqual(self.cli("reissue", "--task", "one", "--ttl", "9999").returncode, 0)
+
+    def test_old_schema_reader_accepts_reissue_and_committed_receipt_extensions(self):
+        row = self.claim()
+        self.a.operation("submit", "one", row["token"], evidence=[self.committed_receipt()])
+        self.a.reissue("one")
+        source = subprocess.run(["git", "-C", str(SCRIPT.parents[1]), "show",
+                                 "861765ddb:scripts/coordination.py"], env=self.env,
+                                check=True, capture_output=True, text=True).stdout
+        old_script = Path(self.temp.name) / "old-coordination.py"
+        old_script.write_text(source)
+        result = self.cli("status", script=old_script)
+        self.assertEqual(result.returncode, 0)
+        row = json.loads(result.stdout)["tasks"][0]
+        self.assertEqual(row["state"], "submitted")
+        self.assertEqual(row["history"][-1]["operation"], "reissue")
+        self.assertNotIn("token", row)
+        current = self.fixture_row()
+        result = self.cli("renew", "--task", "one", "--token", current["token"], script=old_script)
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(self.fixture_row()["evidence"], current["evidence"])
+        self.assertTrue(self.a.operation("check", "one", current["token"])["valid"])
+
+    def test_submission_rejects_untracked_dirty_and_index_only_evidence(self):
+        row = self.claim()
+        tracked = ("unstaged.txt", "staged.txt", "index-only.txt", "deleted.txt")
+        for path in tracked:
+            (self.root / path).write_text("HEAD receipt\n")
+        self.commit_files(*tracked)
+        for path in ("untracked.txt", "added.txt"):
+            (self.root / path).write_text("not in HEAD\n")
+        self.run_git("add", "added.txt")
+        (self.root / "unstaged.txt").write_text("working tree differs\n")
+        (self.root / "staged.txt").write_text("staged differs\n")
+        self.run_git("add", "staged.txt")
+        (self.root / "index-only.txt").write_text("index differs\n")
+        self.run_git("add", "index-only.txt")
+        (self.root / "index-only.txt").write_text("HEAD receipt\n")
+        self.run_git("rm", "--cached", "deleted.txt")
+        before = (self.a.directory / "registry.json").read_bytes()
+        for path in ("untracked.txt", "added.txt", *tracked):
+            with self.subTest(evidence=path), self.assertRaisesRegex(c.CoordinationError, "Evidence"):
+                self.a.operation("submit", "one", row["token"], evidence=[path])
+            self.assertTrue((self.a.directory / "registry.json").read_bytes() == before,
+                            "Rejected evidence must leave the task active and unchanged")
+
+    def test_submission_records_exact_committed_bytes_for_literal_colon_paths(self):
+        row = self.claim()
+        paths = ("receipt.txt", ":(literal)receipt.txt", "report:proof.json", "executable.txt")
+        for path in paths:
+            (self.root / path).write_bytes(b"kernel receipt\x00binary payload\n")
+        (self.root / "executable.txt").chmod(0o755)
+        self.commit_files(*paths)
+        # An unrelated author's out-of-scope dirty file is not submitted evidence.
+        (self.root / "unrelated.txt").write_text("preserve this other work\n")
+        result = self.a.operation("submit", "one", row["token"], evidence=paths)
+        head = self.run_git("rev-parse", "HEAD")
+        self.assertEqual(result["head"], head)
+        self.assertEqual(len(result["evidence"]), len(paths))
+        for path, receipt in zip(paths, result["evidence"]):
+            self.assertEqual(receipt, {"path": path, "head": head,
+                                      "blob": self.run_git("hash-object", "--no-filters", "--", path),
+                                      "sha256": hashlib.sha256((self.root / path).read_bytes()).hexdigest()})
+        self.assertEqual((self.root / "unrelated.txt").read_text(), "preserve this other work\n")
+
+    def test_evidence_paths_are_literal_regular_files_without_aliases(self):
+        row = self.claim()
+        self.committed_receipt()
+        (self.root / "alias.txt").symlink_to("receipt.txt")
+        (self.root / "dir-alias").symlink_to(self.root, target_is_directory=True)
+        self.commit_files("alias.txt", "dir-alias")
+        paths = ("../receipt.txt", str(self.root / "receipt.txt"), ".git/config", "receipt*.txt",
+                 "receipt?.txt", "[r]eceipt.txt", "folder/../receipt.txt", "folder\\receipt.txt",
+                 "alias.txt", "dir-alias/receipt.txt", ".", "missing.txt")
+        before = (self.a.directory / "registry.json").read_bytes()
+        for path in paths:
+            with self.subTest(path=path), self.assertRaisesRegex(c.CoordinationError, "Evidence"):
+                self.a.operation("submit", "one", row["token"], evidence=[path])
+            self.assertTrue((self.a.directory / "registry.json").read_bytes() == before)
+
+    def test_committed_receipt_and_reissue_audit_corruption_fail_closed(self):
+        row = self.claim()
+        self.a.operation("submit", "one", row["token"], evidence=[self.committed_receipt()])
+        self.a.reissue("one")
+        path = self.a.directory / "registry.json"
+        original = json.loads(path.read_text())
+        mutations = (("evidence", "head", "f" * 40), ("evidence", "blob", None),
+                     ("evidence", "path", "*.txt"), ("history", "operation", "takeover"),
+                     ("history", "action", "handoff"), ("history", "branch", ""))
+        for section, field, value in mutations:
+            with self.subTest(section=section, field=field):
+                bad = copy.deepcopy(original)
+                bad["tasks"]["one"][section][-1][field] = value
+                raw = json.dumps(bad)
+                path.write_text(raw)
+                with self.assertRaises(c.CoordinationError):
+                    self.a.status()
+                with self.assertRaises(c.CoordinationError):
+                    self.claim(self.b, task="unrelated", path="other.lean")
+                self.assertTrue(path.read_text() == raw, "Corruption must not be rewritten")
+
+    def test_explicit_root_ignores_poisoned_git_environment(self):
+        row = self.claim()
+        receipt = self.committed_receipt()
+        poison = dict(self.env, GIT_DIR=str(self.other / ".git"), GIT_WORK_TREE=str(self.other),
+                      GIT_INDEX_FILE=str(Path(self.temp.name) / "foreign.index"),
+                      GIT_COMMON_DIR=str(Path(self.temp.name) / "foreign-common"),
+                      GIT_OBJECT_DIRECTORY=str(Path(self.temp.name) / "foreign-objects"),
+                      GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0="core.bare", GIT_CONFIG_VALUE_0="true")
+        with patch.dict(os.environ, poison, clear=True):
+            registry = c.Registry(self.root)
+            self.assertEqual(registry.root, self.root)
+            self.assertTrue(registry.operation("check", "one", row["token"])["valid"])
+        result = self.cli("submit", "--task", "one", "--token", row["token"],
+                          "--evidence", receipt, env=poison)
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(json.loads(result.stdout)["head"], self.run_git("rev-parse", "HEAD"))
+        self.assertFalse((Path(self.temp.name) / "foreign.index").exists())
+        self.assertFalse((Path(self.temp.name) / "foreign-common").exists())
+
+    def test_replace_ref_cannot_forge_committed_evidence_bytes(self):
+        row = self.claim()
+        receipt = self.committed_receipt()
+        original_blob = self.run_git("rev-parse", f"HEAD:{receipt}")
+        (self.root / "forged.txt").write_bytes(b"forged replacement evidence\n")
+        forged_blob = self.run_git("hash-object", "-w", "--", "forged.txt")
+        self.run_git("replace", original_blob, forged_blob)
+        (self.root / receipt).write_bytes((self.root / "forged.txt").read_bytes())
+        # Suppress Git's ordinary dirt signal to exercise blob byte verification.
+        self.run_git("update-index", "--assume-unchanged", receipt)
+        before = (self.a.directory / "registry.json").read_bytes()
+        with self.assertRaisesRegex(c.CoordinationError, "Evidence bytes differ"):
+            self.a.operation("submit", "one", row["token"], evidence=[receipt])
+        self.assertTrue((self.a.directory / "registry.json").read_bytes() == before)
 
 
 if __name__ == "__main__":

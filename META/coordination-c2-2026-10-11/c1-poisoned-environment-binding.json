@@ -1,0 +1,23 @@
+{
+  "recorded_at": "2026-10-11T23:19:46.420292+00:00",
+  "kind": "additive binding of historical C1 log; original files preserved",
+  "historical_commit": "fcc4f5632ca1b24d5f28c87fc0d4b807a6db5599",
+  "command": [
+    "python3",
+    "tests/test-coordination-dispositions.py",
+    "-v"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/coordination-c1-dispositions/PhysProof",
+  "environment": {
+    "GIT_DIR": "/nonexistent-c1-fixture-guard",
+    "GIT_WORK_TREE": "/nonexistent-c1-fixture-guard",
+    "GIT_INDEX_FILE": "/nonexistent-c1-fixture-guard"
+  },
+  "stdout_and_stderr": "../coordination-dispositions-poisoned-git-env.log",
+  "reported_exit_code": 0,
+  "observed_log_result": "Ran 19 tests; OK",
+  "log_path": "META/coordination-c1-2026-10-11/coordination-dispositions-poisoned-git-env.log",
+  "log_sha256": "ac7dc41b8bd3d0781895cd2e11dc8b732a1d1e8fcab42dfb716316b1c85a103b",
+  "provenance": "C1 test author protocol_review supplied the exact command, variable values and exit from retained context on 2026-10-11; these metadata were not independently recovered from the original tool call. Log content and Git object were independently checked by C2 coordinator.",
+  "limitation": "This annotation does not turn historical metadata into a new execution receipt. C2 validation.json separately records freshly executed poisoned-environment runs with complete metadata."
+}

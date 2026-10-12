@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "base": "963bdabae3dca4ce63947ce2e2f60d264e09b49f",
+  "source_sha256": {
+    "scripts/coordination.py": "5552f51d5695043feb778dfb5ab62294115d9f837ddbb3450c3a52f2e76f01ee",
+    "tests/test-coordination.py": "948e4331ecf2c54974fe5dbcba119c8f281bffcbbaadd39e2fe41c8fa1510923",
+    "tests/test-coordination-dispositions.py": "a53e13aa52821d2d52ee45c57dc21cc8b2527ae7a01c8eb12906e47b0bcf79c1",
+    "docs/COORDINATION.md": "eb4dc84eff4b994c52f2897d0fda92a830b9af2049dd3402fd2550d0b3da26b3"
+  },
+  "submission_sha256": "b62b58784e0e272b8720b4fffa1f85f2cbdeff4c8e0dd494eb379d49c9723b11",
+  "validation_sha256": "3d0909bd745cbe46f74489f4da90fe12de5d4ace0159c820f5088332d45b31ee",
+  "checks": {
+    "json_files_parsed": 8,
+    "hash_references_checked": 50,
+    "normal_suites": 11,
+    "normal_tests": 109,
+    "poisoned_repeat_tests": 59,
+    "independent_probes": 4,
+    "mutation_controls": 10,
+    "mutants_detected": 10,
+    "changed_paths_within_claim_union": true,
+    "changed_paths_count": 57,
+    "historical_c1_handshake_and_makefile_unchanged": true,
+    "literal_fixture_token_candidates": 0,
+    "glossary_renewal_ids_verified": [
+      "session",
+      "supersession",
+      "autonomy-levels",
+      "session-objective",
+      "release-audit",
+      "parallel-session",
+      "worktree-isolation",
+      "coordination-integrator",
+      "path-claim",
+      "verified-handoff"
+    ],
+    "glossary_entries_blob_sha256": "a37c481904e1b5ff6c0fdc47651ef82422ad76d8514ff1aca2472301e3fa7022",
+    "preflight_receipt_present": true,
+    "final_staged_whitespace_exit": 0
+  },
+  "resolved_findings": [
+    {
+      "finding": "A chained TimeoutExpired traceback retained one synthetic fixture token in the nonblocking-lock mutant log.",
+      "resolution": "Coordinator redacted the sole value using an explicit fixture marker, recorded the publication redaction, and refreshed dependent log/review/validation hashes; final scan finds no literal token candidates."
+    },
+    {
+      "finding": "Five trailing spaces emitted by unittest in retained mutant-log output failed the initial staged whitespace check.",
+      "resolution": "Coordinator normalized those five line ends, recorded transformations with input hashes, refreshed the entire receipt chain, and final staged git diff --check exits zero. Source and tests unchanged."
+    }
+  ],
+  "errors": [],
+  "verified_references": [
+    {
+      "origin": "META/coordination-c2-2026-10-11/validation.json",
+      "path": "scripts/coordination.py",
+      "sha256": "5552f51d5695043feb778dfb5ab62294115d9f837ddbb3450c3a52f2e76f01ee"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/validation.json",
+      "path": "tests/test-coordination.py",
+      "sha256": "948e4331ecf2c54974fe5dbcba119c8f281bffcbbaadd39e2fe41c8fa1510923"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/validation.json",
+      "path": "tests/test-coordination-dispositions.py",
+      "sha256": "a53e13aa52821d2d52ee45c57dc21cc8b2527ae7a01c8eb12906e47b0bcf79c1"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/validation.json",
+      "path": "docs/COORDINATION.md",
+      "sha256": "eb4dc84eff4b994c52f2897d0fda92a830b9af2049dd3402fd2550d0b3da26b3"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/validation.json",
+      "path": "META/coordination-c2-2026-10-11/logs/test-coordination.log",
+      "sha256": "82f25ee043e2dd078328f2da8be69a2789e0fd7a744de6220cb41977bbc8ce2d"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/validation.json",
+      "path": "META/coordination-c2-2026-10-11/logs/test-coordination-dispositions.log",
+      "sha256": "ad80010637c303d06c6e5c58b0783d2057deb4a2a5903af2c43c87d4c8de6456"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/validation.json",
+      "path": "META/coordination-c2-2026-10-11/logs/test-gitleaks-config.log",
+      "sha256": "652a847ed6923071f473d6a7cadaa8ab5c74797049bd0d2aef636357d7d618cf"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/validation.json",
+      "path": "META/coordination-c2-2026-10-11/logs/test-deploy-ordering-guard.log",
+      "sha256": "24d987019a29f478f040851b114c622ada5ade86927b1871c34d6df6c1de1db4"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/validation.json",
+      "path": "META/coordination-c2-2026-10-11/logs/test-prune-worktrees-safety.log",
+      "sha256": "abe1cf897c97d364119887965bdc2c608d8216f2520d23d554cb9d02fab18659"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/validation.json",
+      "path": "META/coordination-c2-2026-10-11/logs/test-seats.log",
+      "sha256": "0f56347790764446bbd57150e5fa606a92b315479c120c26bbc1c5429b002945"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/validation.json",
+      "path": "META/coordination-c2-2026-10-11/logs/test-end-session-commit-refusal.log",
+      "sha256": "02050d4c747db7a1ec0f425d0cc7f2c6f46493be09a06d0f96cc34bd13bb2413"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/validation.json",
+      "path": "META/coordination-c2-2026-10-11/logs/test-coordination-cleanup.log",
+      "sha256": "212c2e94b63186714746f2482a63bdbb9f50bf47073619779758d4c2cb9218a7"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/validation.json",
+      "path": "META/coordination-c2-2026-10-11/logs/test-lake-build-concurrency.log",
+      "sha256": "01ac62e958af92df11f66620d6c69566480f3330a0ff60aa8f4bb4ef527ff4af"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/validation.json",
+      "path": "META/coordination-c2-2026-10-11/logs/test-proof-claims-concurrency.log",
+      "sha256": "153e1b33d221f83b7d222d208a2d01d2c70e9dc6785fa9e9145f476df750b286"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/validation.json",
+      "path": "META/coordination-c2-2026-10-11/logs/test-worker-harness-boundaries.log",
+      "sha256": "6012ad3047633d393aee02e7f6d6fa3e7f22f05160ba6ac2ad544016513d9346"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/validation.json",
+      "path": "META/coordination-c2-2026-10-11/logs/test-coordination-poisoned.log",
+      "sha256": "7eabed4778bc241e324e12166d5c2011d585394d3b32394db41f5a74acd86742"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/validation.json",
+      "path": "META/coordination-c2-2026-10-11/logs/test-coordination-dispositions-poisoned.log",
+      "sha256": "b07ef2db7f0a66020e372a266c99247f628f465ac53604651b27b6cfd0250c70"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/validation.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-independent-review.json",
+      "sha256": "cba7fac1e32dc591ecc9f19dbee02887d828e1d1f52f2c67d74cb1cf8628caa6"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/validation.json",
+      "path": "META/coordination-c2-2026-10-11/c1-poisoned-environment-binding.json",
+      "sha256": "39664b4cc485c5d3811c558ecd3ce3665e5a4de762c25a9367b7e70be8798064"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-independent-review.json",
+      "path": "scripts/coordination.py",
+      "sha256": "5552f51d5695043feb778dfb5ab62294115d9f837ddbb3450c3a52f2e76f01ee"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-independent-review.json",
+      "path": "tests/test-coordination.py",
+      "sha256": "948e4331ecf2c54974fe5dbcba119c8f281bffcbbaadd39e2fe41c8fa1510923"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-independent-review.json",
+      "path": "tests/test-coordination-dispositions.py",
+      "sha256": "a53e13aa52821d2d52ee45c57dc21cc8b2527ae7a01c8eb12906e47b0bcf79c1"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-independent-review.json",
+      "path": "docs/COORDINATION.md",
+      "sha256": "eb4dc84eff4b994c52f2897d0fda92a830b9af2049dd3402fd2550d0b3da26b3"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-independent-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-review-probes.log",
+      "sha256": "7a8a3fa0c0ff6c5298c0334c71959f02b5d4c5132f796bc08546e3af5e268ef9"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-independent-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-mutation-review.json",
+      "sha256": "6013d2bd57eb4643b75b26f7aeb1d66a7a8d5f25c4523746d7f990c1e130e44b"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-independent-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-review-probes.py",
+      "sha256": "e393834966cbbb3b8ab6cc26546475ece12ba952b74d7cfb1a67fb102251ac02"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-independent-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-review-probes.log",
+      "sha256": "7a8a3fa0c0ff6c5298c0334c71959f02b5d4c5132f796bc08546e3af5e268ef9"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-independent-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-mutation-review.py",
+      "sha256": "da52aff582b72bab933b193ad591eb9dcb7312a4c29b90b0d5f293d8fcc69cac"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-independent-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-mutation-review.json",
+      "sha256": "6013d2bd57eb4643b75b26f7aeb1d66a7a8d5f25c4523746d7f990c1e130e44b"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-mutation-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-review-logs/integrate_requires_submitted-baseline.log",
+      "sha256": "504cd19c50eaf851d8780aa216e2f6389ff479e4c0b763ffdba572038db7ae81"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-mutation-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-review-logs/integrate_requires_submitted-mutant.log",
+      "sha256": "c3df6573b326adf9e59cf805f08ca77f4a05a026773f15c5c7cd44d5a259b157"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-mutation-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-review-logs/audit_requires_previous_submitted-baseline.log",
+      "sha256": "a8aaa8ee70ccabba73d4fa9c5d69f46e96b26d1de9a270a7506936bcb0619761"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-mutation-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-review-logs/audit_requires_previous_submitted-mutant.log",
+      "sha256": "99d35b6a805424123b4a587d2f0a9eb51918553f7cb4fe8875f5261509410d9a"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-mutation-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-review-logs/disposition_requires_terminal_state-baseline.log",
+      "sha256": "6295ee4147fd99b0284bd2443d939164abbb2a108938455023d566f52bd09114"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-mutation-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-review-logs/disposition_requires_terminal_state-mutant.log",
+      "sha256": "587e41f0d3f5549e91cdd886a9e131e0a7432eeec1e62332e1367e9eaa593718"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-mutation-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-review-logs/submit_requires_committed_evidence-baseline.log",
+      "sha256": "8efeb81ee4f11f409f02f354a783b149bc984bffdb8306ad561a7474224d1d41"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-mutation-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-review-logs/submit_requires_committed_evidence-mutant.log",
+      "sha256": "82a9bcc997d394e3b9dea46055554c49126b97bcc3b0088ca392f0e573371402"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-mutation-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-review-logs/git_environment_is_sanitized-baseline.log",
+      "sha256": "b7c0085e419c75da6f7eaa7ba6c76d22d29161e00f6e3e7d7eaceaffbef22b90"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-mutation-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-review-logs/git_environment_is_sanitized-mutant.log",
+      "sha256": "c1c335eb678ad9d9211168255d02e7d4c314484974ab3af560ca98061ddd1e89"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-mutation-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-review-logs/git_replacements_are_disabled-baseline.log",
+      "sha256": "453d922f5df259f18f159bb7d8954751ac58163e963ff5522702b8b303ce7079"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-mutation-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-review-logs/git_replacements_are_disabled-mutant.log",
+      "sha256": "621d66af5bd066b3daad7474b3ee21b1870246e4e7df751edbe7ab8399ca5b19"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-mutation-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-review-logs/lock_timeout_is_finite-baseline.log",
+      "sha256": "1f090f1885d3c5c8466f40a0644d3704b5361a3342a3d280f8641653b263fdd3"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-mutation-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-review-logs/lock_timeout_is_finite-mutant.log",
+      "sha256": "5a23a09e3bf37783bd343346810b27d2a7d0aa8a1a5c6e38791b0554070ef5fc"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-mutation-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-review-logs/lock_acquisition_is_nonblocking-baseline.log",
+      "sha256": "cbbefdcad64efefe8ac70575e303f99bb03b65a4038fef40a164fbaaf0eb3546"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-mutation-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-review-logs/lock_acquisition_is_nonblocking-mutant.log",
+      "sha256": "9c8d5baca9ef1b7812b45ad2c62428ab7bbf6464d566b43b602ce53a36c4ed67"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-mutation-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-review-logs/reissue_preserves_lease-baseline.log",
+      "sha256": "21a575f0d1b32313c0be3581a77ddd78035aa28b28bb966964708ccad292050e"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-mutation-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-review-logs/reissue_preserves_lease-mutant.log",
+      "sha256": "0d53e2104718e4aef973888a7fda1e7092ce643f4b101a14285d72d9d93d8247"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-mutation-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-review-logs/detached_integrator_identity-baseline.log",
+      "sha256": "43e9aa6b03bd8c3b54a6fb199c4cf5355eec3fbaa30046231b0cd35977144504"
+    },
+    {
+      "origin": "META/coordination-c2-2026-10-11/review/c2-mutation-review.json",
+      "path": "META/coordination-c2-2026-10-11/review/c2-review-logs/detached_integrator_identity-mutant.log",
+      "sha256": "04437b2f9128cb23e7f626ac87417d14a71f6bd0f653f6039504e8d2e5ff4ff3"
+    },
+    {
+      "origin": "historical C1 log",
+      "path": "META/coordination-c1-2026-10-11/coordination-dispositions-poisoned-git-env.log",
+      "sha256": "ac7dc41b8bd3d0781895cd2e11dc8b732a1d1e8fcab42dfb716316b1c85a103b"
+    }
+  ],
+  "limits": [
+    "Read-only package inspection; no tests rerun.",
+    "No live registry, token files, private configuration or credentials inspected.",
+    "Glossary evidence and requested source-review renewals checked at frozen head 54b8dfeb3c534c0ba684453047eadc0c9f038630.",
+    "Mutation dispatch-guard control is diagnostic-sensitive; the independent audit validator still refuses that mutant later, as disclosed."
+  ],
+  "preflight_sha256": "78dbc8931ca5d52c039ed79b71f66f4f76287d1b7b673163b66909d162ea02ca"
+}

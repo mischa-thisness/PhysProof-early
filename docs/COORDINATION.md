@@ -87,6 +87,13 @@ exact base, paths, dependencies, optional assigned session, heartbeat, state and
 evidence. Overlapping path scopes are refused. Directory scopes include their
 descendants; prefer precise scopes so unrelated work can proceed.
 
+Registry readers and writers wait at most 10 seconds for `registry.lock` by
+default. Set a finite positive `--lock-timeout <seconds>` before or after the
+subcommand to choose another bound. A timeout names the lock path and leaves
+the registry unchanged; it neither breaks the lock nor removes its holder.
+This bounds lock contention, not the total runtime of Git commands or evidence
+reads. Investigate a stuck holder before retrying.
+
 Illustrative commands, run from the worker's checkout with actual values:
 
 ```sh
@@ -99,8 +106,11 @@ python3 scripts/coordination.py submit --task spectral-lemma --token <claim-toke
   --evidence META/spectral-lemma/build-receipt.json
 ```
 
-`claim` returns the owner token. Keep it in local task state, outside tracked
-documents and published receipts. Add `--session <assigned-ID>` only when
+`claim` returns the owner token. Keep it in private local task state outside
+tracked documents and published receipts. Treat owner-command JSON as sensitive:
+`claim`, `renew`, `release`, `submit`, `handoff` and `reissue` return a token.
+Capture these results privately; put only selected non-token fields in logs,
+receipts and replies. `status` omits tokens. Add `--session <assigned-ID>` only when
 assigned, and `--dependency <task-ID>` for each dependency. Tokens fence stale
 registry updates; they are not an operating-system permission boundary and do
 not prevent a nonparticipating process from editing files.
@@ -109,9 +119,10 @@ Check ownership before resuming, editing, committing, or submitting; renew
 during active work. An **expired claim continues to block** overlapping writers.
 Expiry means the heartbeat is old; it does not establish abandonment, a dead
 process, a clean checkout, or permission to delete anything. Resume only with
-the valid token in the owning worktree. A token/worktree mismatch requires
-an explicit handoff or the integrator's audited recovery below before a new
-claim can own the scope.
+the valid token in the owning worktree. If only the token was lost, `reissue`
+can rotate it from that same recorded worktree and named branch. A missing
+worktree/branch or an ownership transfer requires explicit handoff or the
+integrator's audited recovery before a new claim can own the scope.
 
 The owner can hand off to a recipient's separately prepared worktree. Commit
 the owned scope, push the exact tip to `origin`, and create the recipient's
@@ -132,10 +143,21 @@ the replacement token privately to the recipient. The old
 token becomes invalid. A stale-token error points to the current owner's branch
 and worktree without disclosing its replacement token. Preserve unfinished
 files before changing ownership.
-If the owner or token is unavailable, stop writes to the overlapping scope and
-escalate to the integrator/user for the audited `recover` procedure below;
-there is no automatic expired-claim reclamation. An absent token is an audit
-assertion by the caller, not something the registry can prove.
+If the owner still has its recorded worktree and named branch but lost the
+token, run `python3 scripts/coordination.py reissue --task <task-ID>` there and
+capture the returned replacement privately. It rejects another worktree,
+another branch, detached HEAD and a released task. The old token becomes
+invalid. State, submission evidence, heartbeat and expiry stay unchanged; an
+expired owner must explicitly `renew` before resuming work or submitting.
+The audit uses `action: renew` with `operation: reissue` to remain readable by
+older schema-1 clients, while distinguishing rotation from lease renewal.
+
+This is a same-user cooperative recovery, not identity authentication or proof
+that a token was lost. It does not authorize entering another seat's checkout.
+If the owner or its recorded worktree/branch is unavailable, stop writes to the
+overlapping scope and escalate to the integrator/user for the audited `recover`
+procedure below. There is no automatic expired-claim reclamation. An absent
+token is an audit assertion by the caller, not something the registry can prove.
 `release --task ... --token ...` explicitly ends ownership and retains history.
 Release only after handoff/disposition is recorded and the old worker has
 stopped writing that scope.
@@ -160,9 +182,11 @@ with `integrate`, or resolve an unavailable owner/token through an approved,
 evidence-backed `recover`. Both commands require
 `PHYSPROOF_COORDINATION_ROLE=integrator`, a nonblank `PHYSPROOF_AGENT`, and a
 nonblank `--authorization` identifying the explicit integrator assignment or
-recovery approval. The role marker and authorization text are cooperative
-assertions recorded for review; they do not authenticate user approval or
-establish a lifecycle lease. The user's explicit integrator designation still
+recovery approval. New disposition events record the actor, authorization text
+and validated `role: integrator` marker. Older C1 events without that optional
+role field remain readable; the marker must not be inferred as recorded in
+those older events. These are cooperative assertions for review, not
+user-approval authentication or a lifecycle lease. The user's explicit integrator designation still
 applies. Expiry alone never authorizes recovery.
 
 Illustrative commands from the designated integrator's checkout:
@@ -191,13 +215,17 @@ This closes the registry reservation after landing; it neither performs the merg
 required build/smoke checks or publication.
 
 `recover` requires a nonblank reason and at least one `--evidence` path; repeat
-the option for additional evidence. Each evidence file must exist in the
-caller's worktree and is hashed. Git administrative paths and symlink aliases
-are refused. Record the owner-contact or approval reference, the prior task
+the option for additional evidence. Each evidence file must be a regular file in the caller's worktree and is
+hashed. Evidence uses normalized literal repository-relative POSIX paths:
+absolute paths, traversal, glob characters (`*?[]`), backslashes, line breaks,
+NUL characters, `.git` components and symlink aliases at any component are
+refused. A colon or Git pathspec-looking filename is treated literally. Errors
+name evidence rather than scopes. Record the owner-contact or approval reference, the prior task
 state, what work is preserved and its retained recovery ref, and the intended
 next owner or final disposition. These local file hashes do not establish
-that evidence is committed; stronger submission-evidence binding remains
-separate work. Preserve unfinished work and arrange for the old worker to
+that recovery evidence is committed. Recovery deliberately retains local-file
+evidence for lost-owner cases; `submit` has the stricter committed-evidence
+requirement below. Preserve unfinished work and arrange for the old worker to
 stop writing before a new claim starts.
 
 Neither command needs or returns the old owner token. Both rotate it without
@@ -205,8 +233,11 @@ disclosing the replacement, set registry state to `released`, and retain the
 owner, worktree, branch and submission information. The disposition is
 `integrated` or `recovered`; history uses action `release` plus the disposition
 so older readers still recognize the terminal state. The audit records the
-actor, caller worktree and branch, authorization, reason/evidence as applicable,
-previous state and pinned main commit for integration. Stale tokens can no
+actor, caller worktree and branch, role, authorization, reason/evidence as
+applicable, previous state and pinned main commit for integration. A detached
+integrator records `detached@<full-commit-SHA>`; worker owner operations still
+require the recorded named branch. After a disposition, former owner commands
+report the released state and its disposition before checking stale tokens. Stale tokens can no
 longer update the task. Files, refs and worktrees are preserved: neither command
 performs cleanup, stops another process or fences arbitrary shell writes.
 Owner-reviewed cleanup remains the separate procedure below.
@@ -223,7 +254,19 @@ toolchain, command, result and relevant axiom evidence. A successful elaboration
 containing `sorryAx` does not establish a completed proof.
 
 Workers stage explicit owned paths, retain normal Git hooks and signing, and
-push their own branch. Preserve pushed history; use history-preserving merges
+push their own branch. Every `submit --evidence` file must obey the evidence
+path rules above and be a regular file blob committed at the exact submitted
+HEAD. The worktree bytes must match that blob, with no staged or uncommitted
+change to the evidence path, including evidence outside the task's scopes.
+Untracked or index-only evidence is refused. Receipts retain the file's SHA-256,
+Git blob ID and pinned head. HEAD and the owner branch are checked again before
+recording submission. Inherited `GIT_*` variables cannot redirect registry Git
+commands away from the chosen `--root`. Registry Git reads also ignore local
+replacement refs so head, tree and blob IDs identify their original objects;
+these checks are not a filesystem race fence.
+Older receipt rows remain readable and are not retroactively upgraded.
+
+Preserve pushed history; use history-preserving merges
 for updates, not automatic rebase/autostash or force-push. Do not commit in
 another worker's checkout. A submission identifies:
 

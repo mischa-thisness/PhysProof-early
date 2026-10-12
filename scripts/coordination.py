@@ -17,6 +17,7 @@ import math
 import os
 from pathlib import Path, PurePosixPath
 import re
+import stat
 import subprocess
 import tempfile
 import time
@@ -32,12 +33,30 @@ INTEGRATOR_PATHS = ("PhysProof.lean", ".sorry-db", ".proof-claims.json",
                     ".proposals.json", ".retrospective.json", "heartbeats.md")
 
 
-def git(cwd, *args):
-    p = subprocess.run(["git", "-C", str(cwd), *args], text=True,
-                       capture_output=True, env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"})
+def git_bytes(cwd, *args):
+    # An inherited hook/parent Git environment must not redirect --root to a
+    # different repository, index, object store or injected configuration.
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env["GIT_OPTIONAL_LOCKS"] = "0"
+    # Replacement refs must not reinterpret a pinned commit/tree/blob ID.
+    p = subprocess.run(["git", "--no-replace-objects", "-C", str(cwd), *args],
+                       capture_output=True, env=env)
     if p.returncode:
-        raise CoordinationError(p.stderr.strip() or "Git command failed")
-    return p.stdout.strip()
+        raise CoordinationError(p.stderr.decode(errors="replace").strip() or "Git command failed")
+    return p.stdout
+
+
+def git(cwd, *args):
+    return git_bytes(cwd, *args).decode().strip()
+
+
+def branch_identity(root, allow_detached=False):
+    try:
+        return git(root, "symbolic-ref", "--quiet", "--short", "HEAD")
+    except CoordinationError:
+        if allow_detached:
+            return "detached@" + git(root, "rev-parse", "--verify", "HEAD^{commit}")
+        raise CoordinationError("Owner operations require the claim's named branch; HEAD is detached")
 
 
 def identity(cwd):
@@ -74,6 +93,54 @@ def canonical_paths(root, paths):
             raise CoordinationError("Scope contains a symlink alias or leaves the worktree")
 
 
+def evidence_path(raw):
+    """Use explicit file paths without interpreting glob or Git pathspec syntax."""
+    try:
+        value = scope(raw)
+    except CoordinationError as exc:
+        raise CoordinationError("Evidence must be a literal repository-relative file path "
+                                "without traversal, glob, backslash or .git components") from exc
+    if "\0" in value:
+        raise CoordinationError("Evidence path must not contain NUL characters")
+    return value
+
+
+def evidence_file(root, raw):
+    relative = evidence_path(raw)
+    path = root / relative
+    current = root
+    for part in PurePosixPath(relative).parts:
+        current /= part
+        if current.is_symlink():
+            raise CoordinationError(f"Evidence contains a symlink alias: {relative}")
+    try:
+        regular = stat.S_ISREG(path.lstat().st_mode)
+    except FileNotFoundError:
+        regular = False
+    if not regular:
+        raise CoordinationError(f"Evidence must be an existing regular file in this worktree: {relative}")
+    return relative, path
+
+
+def committed_evidence(root, head, raw):
+    relative, path = evidence_file(root, raw)
+    entries = git_bytes(root, "--literal-pathspecs", "ls-tree", "-z", "--full-tree",
+                        head, "--", relative).split(b"\0")
+    entries = [entry for entry in entries if entry]
+    if len(entries) != 1:
+        raise CoordinationError(f"Evidence must be committed at submitted HEAD: {relative}")
+    metadata, name = entries[0].split(b"\t", 1)
+    mode, kind, blob = metadata.decode().split()
+    if name != os.fsencode(relative) or mode not in ("100644", "100755") or kind != "blob":
+        raise CoordinationError(f"Evidence must be a regular file blob at submitted HEAD: {relative}")
+    committed = git_bytes(root, "cat-file", "blob", blob)
+    if path.read_bytes() != committed:
+        raise CoordinationError(f"Evidence bytes differ from submitted HEAD: {relative}")
+    if dirty_scope(root, [relative]):
+        raise CoordinationError(f"Evidence has staged or uncommitted changes: {relative}")
+    return dict(path=relative, sha256=hashlib.sha256(committed).hexdigest(), head=head, blob=blob)
+
+
 def dirty_scope(root, paths):
     # `--` ends options but does not disable Git pathspec magic. A literal
     # filename such as `:(literal)new.lean` must mean that exact filename.
@@ -102,6 +169,8 @@ def validate_disposition(event):
                     ("actor", "actor_worktree", "actor_branch", "authorization")) or
             not Path(event["actor_worktree"]).is_absolute()):
         raise CoordinationError("Invalid disposition audit; preserve it and investigate")
+    if "role" in event and event["role"] != "integrator":
+        raise CoordinationError("Invalid disposition role; preserve it and investigate")
     if event["disposition"] == "integrated":
         if (event["previous_state"] != "submitted" or
                 not all(object_id(event.get(k)) for k in ("head", "tree", "origin_main"))):
@@ -112,7 +181,7 @@ def validate_disposition(event):
             raise CoordinationError("Invalid recovery audit; preserve it and investigate")
         for receipt in event["evidence"]:
             if (not isinstance(receipt, dict) or
-                    scope(receipt.get("path")) != receipt["path"] or
+                    evidence_path(receipt.get("path")) != receipt["path"] or
                     not isinstance(receipt.get("sha256"), str) or
                     not re.fullmatch(r"[0-9a-f]{64}", receipt["sha256"])):
                 raise CoordinationError("Invalid recovery evidence; preserve it and investigate")
@@ -155,6 +224,10 @@ def validate(db):
                 raise CoordinationError("Invalid task history; preserve it and investigate")
             if "disposition" in event:
                 validate_disposition(event)
+            if "operation" in event and (event["operation"] != "reissue" or
+                    event["action"] != "renew" or
+                    not isinstance(event.get("branch"), str) or not event["branch"]):
+                raise CoordinationError("Invalid token reissue audit; preserve it and investigate")
         if "disposition" in row:
             if (row["state"] != "released" or
                     row["disposition"] not in ("integrated", "recovered") or
@@ -172,6 +245,11 @@ def validate(db):
                     not isinstance(evidence.get("sha256"), str) or
                     not re.fullmatch(r"[0-9a-f]{64}", evidence["sha256"])):
                 raise CoordinationError("Invalid submission evidence; preserve it and investigate")
+            if "head" in evidence or "blob" in evidence:
+                if (not object_id(evidence.get("head")) or not object_id(evidence.get("blob")) or
+                        evidence["head"] != row.get("head") or
+                        evidence_path(evidence["path"]) != evidence["path"]):
+                    raise CoordinationError("Invalid committed submission evidence; preserve it and investigate")
         if row["state"] == "submitted" and (not row["evidence"] or not all(
                 isinstance(row.get(k), str) and
                 re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", row[k])
@@ -185,15 +263,30 @@ def validate(db):
 
 
 class Registry:
-    def __init__(self, cwd):
+    def __init__(self, cwd, lock_timeout=10.0):
+        if (type(lock_timeout) not in (int, float) or
+                not math.isfinite(lock_timeout) or lock_timeout <= 0):
+            raise CoordinationError("Lock timeout must be finite and positive")
+        self.lock_timeout = float(lock_timeout)
         self.root, self.common = identity(cwd)
         self.directory = self.common / "physproof-coordination"
 
     @contextmanager
     def transaction(self, write=True):
         self.directory.mkdir(mode=0o700, exist_ok=True)
-        with (self.directory / "registry.lock").open("a+") as lock:
-            fcntl.flock(lock, fcntl.LOCK_EX if write else fcntl.LOCK_SH)
+        lock_path = self.directory / "registry.lock"
+        with lock_path.open("a+") as lock:
+            deadline = time.monotonic() + self.lock_timeout
+            while True:
+                try:
+                    fcntl.flock(lock, (fcntl.LOCK_EX if write else fcntl.LOCK_SH) | fcntl.LOCK_NB)
+                    break
+                except BlockingIOError as exc:
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise CoordinationError(f"Timed out after {self.lock_timeout:g}s waiting for "
+                                                f"coordination lock: {lock_path}") from exc
+                    time.sleep(min(0.05, remaining))
             path = self.directory / "registry.json"
             try:
                 db = (json.loads(path.read_text(), object_pairs_hook=unique_object)
@@ -217,24 +310,46 @@ class Registry:
                     if name and os.path.exists(name):
                         os.unlink(name)
 
+    def owner_location(self, db, task):
+        row = db["tasks"].get(task)
+        if not row:
+            raise CoordinationError("Unknown task")
+        if row["state"] == "released":
+            detail = f" ({row['disposition']})" if "disposition" in row else ""
+            raise CoordinationError(f"Task has been released{detail}")
+        if Path(row["worktree"]).resolve() != self.root:
+            raise CoordinationError("Run the owner operation from its recorded worktree")
+        if branch_identity(self.root) != row["branch"]:
+            raise CoordinationError(f"Claim belongs to branch {row['branch']}; restore that branch "
+                                    "before an owner operation")
+        canonical_paths(self.root, row["scopes"])
+        return row
+
     def owned(self, db, task, token, fresh=False):
         row = db["tasks"].get(task)
         if not row:
             raise CoordinationError("Unknown task")
+        if row["state"] == "released":
+            detail = f" ({row['disposition']})" if "disposition" in row else ""
+            raise CoordinationError(f"Task has been released{detail}")
         if row["token"] != token:
             raise CoordinationError(f"Stale ownership token; current owner is {row['owner']} "
                                     f"on {row['branch']} in {row['worktree']}")
-        if row["state"] == "released":
-            raise CoordinationError("Task has been released")
-        if Path(row["worktree"]).resolve() != self.root:
-            raise CoordinationError("Run the owner operation from its recorded worktree")
-        if git(self.root, "symbolic-ref", "--short", "HEAD") != row["branch"]:
-            raise CoordinationError(f"Claim belongs to branch {row['branch']}; restore that branch "
-                                    "before an owner operation")
-        canonical_paths(self.root, row["scopes"])
+        self.owner_location(db, task)
         if fresh and row["expires_at"] <= time.time():
             raise CoordinationError("Claim is stale; its owner must renew before work or submission")
         return row
+
+    def reissue(self, task):
+        """Rotate a lost token at its owner location, without renewing its lease."""
+        with self.transaction() as db:
+            row = self.owner_location(db, task)
+            # Schema-1 readers know renew; the extension distinguishes token
+            # rotation from heartbeat/expiry renewal and contains no token.
+            row["history"].append(dict(at=timestamp(), action="renew", operation="reissue",
+                                       owner=row["owner"], worktree=row["worktree"], branch=row["branch"]))
+            row["token"] = str(uuid.uuid4())
+            return dict(row)
 
     def claim(self, task, owner, scopes, base="HEAD", session=None, dependencies=(), ttl=1800):
         if not task.strip() or not owner.strip() or ttl < 1:
@@ -258,7 +373,7 @@ class Registry:
                 if row["state"] != "released" and any(overlaps(a, b) for a in paths for b in row["scopes"]):
                     raise CoordinationError(f"Scope reserved by {row['task']} ({row['owner']}); stale claims also block")
             row = dict(task=task, owner=owner, worktree=str(self.root), base=revision,
-                       branch=git(self.root, "symbolic-ref", "--short", "HEAD"),
+                       branch=branch_identity(self.root),
                        scopes=paths, dependencies=list(dependencies), session_id=session,
                        token=str(uuid.uuid4()), state="active", created_at=timestamp(),
                        heartbeat_at=timestamp(), expires_at=time.time() + ttl, history=[], evidence=[])
@@ -306,15 +421,13 @@ class Registry:
                     raise CoordinationError("Submission requires validation evidence")
                 if dirty_scope(self.root, row["scopes"]):
                     raise CoordinationError("Commit owned changes before submission")
-                receipts = []
-                for raw in evidence:
-                    path = (self.root / raw).resolve()
-                    if not path.is_relative_to(self.root) or not path.is_file():
-                        raise CoordinationError("Evidence must be an existing file in this worktree")
-                    receipts.append({"path": str(path.relative_to(self.root)),
-                                     "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
-                row.update(state="submitted", head=git(self.root, "rev-parse", "HEAD"),
-                           tree=git(self.root, "rev-parse", "HEAD^{tree}"), evidence=receipts)
+                head = git(self.root, "rev-parse", "--verify", "HEAD^{commit}")
+                tree = git(self.root, "rev-parse", "--verify", f"{head}^{{tree}}")
+                receipts = [committed_evidence(self.root, head, raw) for raw in evidence]
+                if git(self.root, "rev-parse", "--verify", "HEAD^{commit}") != head:
+                    raise CoordinationError("HEAD changed while checking submission evidence; retry")
+                self.owner_location(db, task)
+                row.update(state="submitted", head=head, tree=tree, evidence=receipts)
                 event["head"] = row["head"]
             row["history"].append(event)
             return dict(row)
@@ -350,15 +463,17 @@ class Registry:
             if not row:
                 raise CoordinationError("Unknown task")
             if row["state"] == "released":
-                raise CoordinationError("Task has already been released")
+                detail = f" ({row['disposition']})" if "disposition" in row else ""
+                raise CoordinationError(f"Task has already been released{detail}")
             kind = "integrated" if command == "integrate" else "recovered"
             # Keep action=release so older worktrees can still validate/read the
             # common registry. Additional fields retain the specific operation.
             event = dict(at=timestamp(), action="release", disposition=kind,
                          owner=row["owner"], worktree=row["worktree"],
                          previous_state=row["state"], actor=actor,
+                         role="integrator",
                          actor_worktree=str(self.root),
-                         actor_branch=git(self.root, "symbolic-ref", "--short", "HEAD"),
+                         actor_branch=branch_identity(self.root, allow_detached=True),
                          authorization=authorization.strip())
             if command == "integrate":
                 if row["state"] != "submitted":
@@ -377,11 +492,7 @@ class Registry:
             else:
                 receipts = []
                 for raw in evidence:
-                    relative = scope(raw)
-                    canonical_paths(self.root, [relative])
-                    path = self.root / relative
-                    if not path.is_file():
-                        raise CoordinationError("Recovery evidence must be an existing file in this worktree")
+                    relative, path = evidence_file(self.root, raw)
                     receipts.append(dict(path=relative, sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
                 event.update(reason=reason.strip(), evidence=receipts)
             # No owner path/branch access: that is exactly what may have been
@@ -395,6 +506,8 @@ class Registry:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", default=".")
+    parser.add_argument("--lock-timeout", type=float, default=10.0,
+                        help="Maximum registry lock wait in seconds (finite and positive; default 10)")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("status")
     p = sub.add_parser("claim")
@@ -405,6 +518,8 @@ def main():
     p.add_argument("--session")
     p.add_argument("--dependency", action="append", default=[])
     p.add_argument("--ttl", type=int, default=1800)
+    p = sub.add_parser("reissue")
+    p.add_argument("--task", required=True)
     for command in ("renew", "check", "release", "submit", "handoff"):
         p = sub.add_parser(command)
         p.add_argument("--task", required=True)
@@ -423,14 +538,19 @@ def main():
         if command == "recover":
             p.add_argument("--reason", required=True)
             p.add_argument("--evidence", action="append", required=True)
+    for command_parser in sub.choices.values():
+        command_parser.add_argument("--lock-timeout", type=float, default=argparse.SUPPRESS,
+                                    help="Maximum registry lock wait in seconds")
     args = parser.parse_args()
     try:
-        registry = Registry(args.root)
+        registry = Registry(args.root, lock_timeout=args.lock_timeout)
         if args.command == "status":
             result = registry.status()
         elif args.command == "claim":
             result = registry.claim(args.task, args.owner, args.scope, args.base, args.session,
                                     args.dependency, args.ttl)
+        elif args.command == "reissue":
+            result = registry.reissue(args.task)
         elif args.command in ("integrate", "recover"):
             result = registry.disposition(args.command, args.task, args.authorization,
                                           reason=getattr(args, "reason", None),
