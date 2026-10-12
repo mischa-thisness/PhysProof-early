@@ -33,6 +33,20 @@ for (const entry of GLOSSARY_INDEX) {
   }
 }
 assert.ok(source.some(e => /^\s*<svg\b/i.test(e.html)), 'bare-pictograph regression exercises authored entries');
+const sidePictographs = JSON.parse(fs.readFileSync(new URL('../dashboard/src/data/glossary-pictographs.json', import.meta.url))).pictographs;
+assert.ok(Object.keys(sidePictographs).length > 0, 'side-map pictographs exercise the restore path');
+for (const [id, svg] of Object.entries(sidePictographs)) {
+  const authored = source.find(e => e.id === id);
+  assert.ok(authored, id + ' side-map pictograph names a glossary entry');
+  assert.ok(!/<svg\b/i.test(authored.html), id + ' side-map pictograph does not duplicate an authored one');
+  const article = GLOSSARY_HTML.split('data-entry="' + id + '"')[1].split('</article>')[0];
+  assert.ok(article.startsWith('><div class="glossary-entry-heading"><div aria-hidden="true" class="plain-svg">' + svg + '</div>'),
+    id + ' side-map pictograph renders as a hidden heading icon');
+  assert.equal((article.match(/<svg\b/gi) || []).length, (svg.match(/<svg\b/gi) || []).length, id + ' pictograph appears exactly once');
+}
+assert.equal((GLOSSARY_HTML.match(/class="plain-svg"/g) || []).length,
+  source.filter(e => /<svg\b/i.test(e.html)).length + Object.keys(sidePictographs).length,
+  'every authored or side-map pictograph renders once');
 assert.match(GLOSSARY_INDEX.find(e => e.id === 'empirical-lens').popup_definition, /^The Atlas empirical lens/,
   'the empirical-lens popup and Atlas fallback omit pictograph labels');
 assert.ok(GLOSSARY_INDEX.some(e => e.popup_definition.length > 350), 'long scope qualifications are not clipped');
