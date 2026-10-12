@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T11:08:10.698198+00:00",
+  "generated": "2026-10-12T11:41:57.215904+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -500,6 +500,7 @@
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap",
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedTwoCopy",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation",
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockL2",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockResampling",
     "PhysProof.Physics.QFT.Constructive.WilsonConfiguration",
     "PhysProof.Physics.QFT.Constructive.WilsonCovarianceComparison",
@@ -4615,6 +4616,10 @@
       "to": "PhysProof.Physics.QFT.Constructive.WilsonBlockResampling"
     },
     {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockL2",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation"
+    },
+    {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockResampling",
       "to": "PhysProof.Physics.QFT.Constructive.WilsonOpenPathSelection"
     },
@@ -7152,11 +7157,11 @@
     }
   ],
   "stats": {
-    "node_count": 714,
-    "edge_count": 1608,
+    "node_count": 715,
+    "edge_count": 1609,
     "external_count": 433,
-    "total_bytes": 21183915,
-    "avg_bytes_per_module": 29669.3,
+    "total_bytes": 21195263,
+    "avg_bytes_per_module": 29643.7,
     "root_count": 124,
     "leaf_count": 60,
     "max_fan_in": 242,
@@ -7174,7 +7179,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 7,
-      "Physics": 145,
+      "Physics": 146,
       "Targets": 19,
       "Topology": 2,
       "Util": 5,
@@ -7603,7 +7608,7 @@
     "PhysProof.Physics.QFT.Constructive.RenormalizationGroupStatementAudit",
     "PhysProof.Physics.QFT.Constructive.SymmetryRecovery",
     "PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit",
-    "PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation",
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockL2",
     "PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse",
     "PhysProof.Physics.QFT.Constructive.WilsonLoopSelection",
     "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingExample",
