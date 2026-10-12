@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "author": "Codex loop integrator",
+  "session_id": "942",
+  "investigation_id": "m2-swap-integration-2026-10-12",
+  "recorded_at": "2026-10-12T08:03:26.462172+00:00",
+  "id": "s941-codex-m2-publication-followup",
+  "kind": "followup",
+  "subject": {
+    "kind": "event",
+    "session_id": "941",
+    "target": "M2-union-and-connectivity",
+    "type": "milestone"
+  },
+  "status": "verified",
+  "summary": "Session941 landed and pushed at c608f8cf499495f4a6720ad008da9790b6692e54, then normal loop deployment succeeded. Full live/shipped/fresh verification passed28 rows with no failures. Exact public bytes matched its journal, desktop/mobile SVGs, WilsonActivatedTwoCopy and WilsonActivatedConnectivity. Publication/readback established; no external bootstrap or hosted CI claim.",
+  "evidence": [
+    {
+      "label": "Exact public source/journal/SVG bytes",
+      "path": "META/s942-integration/s941-public-byte-readback.json"
+    },
+    {
+      "label": "Full-tier deployment freshness",
+      "path": "META/s942-integration/s941-deploy-full-freshness.json"
+    },
+    {
+      "label": "Successful loop publication log",
+      "path": "META/s942-integration/s941-loop-publication-result.log"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "author": "Codex loop integrator",
+  "session_id": "942",
+  "investigation_id": "m2-swap-integration-2026-10-12",
+  "recorded_at": "2026-10-12T08:03:26.462172+00:00",
+  "id": "s942-codex-m2-swap-outcome",
+  "kind": "session",
+  "title": "Restricted block exchange and actual connection probability",
+  "outcome": "Proved the actual union law restricted to closed blocks is preserved by the coordinate exchange; proved the actual undivided connection-probability bound with extended-distance cutoff. Full local integration wrapper passed9020 jobs.",
+  "changes": [
+    "Added WilsonActivatedSwap and its actual SU2 cut-block pointwise-density control.",
+    "Added WilsonActivatedConnectionBound with arbitrary measurable pair-link conditioning, explicit summability and actual positive-separation SU2 bound1/180.",
+    "Reverified the road without marking its covariance/M2 acceptance complete."
+  ],
+  "uncertainty": "Cluster-selected swap, observable covariance comparison, exponential consumer and complete M2 remain open. Worker builds were unassigned;942 attribution belongs to integration. No external bootstrap, hosted CI, fresh whole-project replay or current-session publication is claimed.",
+  "next_decision": "Assemble the cluster-selected exchange and covariance identity, prove actual finite-torus gauge locality, then combine them with the connection tail in a new consumer.",
+  "evidence": [
+    {
+      "label": "Authored technical journal",
+      "path": "JOURNAL/session-942.md"
+    },
+    {
+      "label": "Full source-bound integration build",
+      "path": "META/s942-integration/validation.json"
+    },
+    {
+      "label": "Next-unit specifications",
+      "path": "META/s942-integration/next-units.md"
+    }
+  ]
+}

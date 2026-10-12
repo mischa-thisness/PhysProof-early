@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "author": "Codex loop integrator",
+  "session_id": "942",
+  "investigation_id": "m2-swap-integration-2026-10-12",
+  "recorded_at": "2026-10-12T08:03:26.462172+00:00",
+  "id": "s942-codex-m2-swap-decision",
+  "kind": "decision",
+  "decision_id": "s942-m2-covariance-consumer",
+  "status": "open",
+  "text": "Construct the actual cluster-selected swap from fixed restricted symmetries, show the bounded-local-observable integrand (F U-F V)*G U cancels off connection, and identify its integral with actual Wilson covariance. Prove actual finite-torus gauge/locality controls independently. Only then combine covariance and path tail with explicit volume-uniform constants and a nonconstant separated SU2 observable instance.",
+  "falsifier": "Using fixed-block symmetry as an already random-cluster symmetry, assuming the covariance identity or cancellation, dropping integrability, applying measurable-embedding integral transport to a projection, treating pointwise examples as singleton probability, or using a different lattice gauge model fails acceptance.",
+  "evidence": [
+    {
+      "label": "Accepted next constructions",
+      "path": "META/s942-integration/next-units.md"
+    },
+    {
+      "label": "Compiled restricted symmetry and connection tail",
+      "path": "META/s942-integration/validation.json"
+    }
+  ]
+}

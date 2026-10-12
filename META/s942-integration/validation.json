@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "session_id": "942",
+  "author": "Codex loop integrator",
+  "recorded_at": "2026-10-12T07:59:03.910541+00:00",
+  "worker_tips": {
+    "swap": "11c7ec8877fee3125c0eabcd795654d51c810ad3",
+    "connection_bound": "2695198a4a79456195e1236cc2b45f1ab622f458"
+  },
+  "integration_parent": "4d863e02ff7c9a37ba3f13b336ea2c8290fa476f",
+  "inputs_sha256": {
+    "PhysProof.lean": "48d332519f36b2f45640815f1dd21ada439a13eb332b16e36775823d2e9e9a16",
+    "PhysProof/Physics/QFT/Constructive/WilsonActivatedSwap.lean": "e3fe54c4ac860db1ab5d7bd3eb6eb8320f01350bb62bb023071609f037e77d10",
+    "PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectionBound.lean": "66650e9dad6224cc678fa1a70cac101316cf4df7cffa892400a3b594c2156fc7",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+  },
+  "lean_source_manifest_sha256": "9223fdd866a63c8add8ec13a6482afa9f647a7a1df568c52b0e1c64974a35ace",
+  "lean_source_files": 704,
+  "command": "PHYSPROOF_AGENT=codex-loop-integrator PHYSPROOF_INVESTIGATION_ID=m2-swap-integration-2026-10-12 PHYSPROOF_SESSION_ID=942 LAKE_NO_EMIT=1 bash scripts/lake-build.sh",
+  "exit_code": 0,
+  "result": "Build completed successfully (9020 jobs). Root lint: 0 errors in 19414 declarations, six linters. Both new modules genuinely built in 9.5s and 9.7s; root built in42s.",
+  "full_log_gzip": "META/s942-integration/full-build.log.gz",
+  "full_log_sha256": "461a93d2e3d0c1606cbf86b868e905ffe30d236157bf320ad8db70213c260538",
+  "gzip_sha256": "8929dccace4294b403f09989b3356b939d741896010d410b39470027539203bf",
+  "scope": "Full local integration wrapper build with private reflink cache; no external bootstrap, hosted CI, fresh whole-project replay or publication claim. Worker target builds predate session942 assignment and remain session:null.",
+  "honesty_review": {
+    "result": "Independent exact worker reviews and final source-bound integration review PASS. 50 new pure-kernel guards,7 no-sorry guards, four printed closures with standard-three axioms only.",
+    "new_module_scanner_findings": {
+      "conditional-form": [],
+      "axiom-discharge": [],
+      "exfalso-vacuous": [],
+      "unused-hypothesis": []
+    }
+  },
+  "inherited_warnings": [
+    "Root module long-line warning; no warnings from either new module."
+  ],
+  "road_boundary": "U4,U5,U6 and full M2 remain open; fixed closed-block symmetry and actual conditional connection-tail subunits are proved.",
+  "svg_checks": "Desktop/mobile strict sketch, twin and contrast checks passed; rendered and visually inspected; popup targets actual restricted-law theorem at line231.",
+  "dashboard_smoke": {
+    "command": "node tests/dashboard-smoke.js",
+    "source_commit": "c608f8cf499495f4a6720ad008da9790b6692e54",
+    "checkout": "/home/mischa/projects/PhysProof",
+    "exit_code": 0,
+    "result": "All hard assertions passed; one soft D3 fallback warning. No authored dashboard code changed in session942.",
+    "log": "META/s942-integration/dashboard-smoke.log"
+  }
+}
