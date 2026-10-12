@@ -1,0 +1,14 @@
+EXCERPT ONLY. Full lossless successful log: build-final.log.gz.
+Full uncompressed SHA256: bdd1c192298506f87d92886211c988e1de01d80d35d02196d285a72a67631896
+
+ℹ [3317/3317] Built PhysProof.Physics.QFT.Constructive.WilsonTorusGauge (3.0s)
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean:242:0: @siteGauge : {N d L : ℕ} → (Site d L → ↥(GaugeGroup N)) → ConfigSpace N (Edge d L) → ConfigSpace N (Edge d L)
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean:243:0: @plaqHolonomy_siteGauge : ∀ {N d L : ℕ} (g : Site d L → ↥(GaugeGroup N)) (p : TorusPlaq d L)
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean:244:0: @plaqObservable_siteGauge : ∀ {N d L : ℕ} (g : Site d L → ↥(GaugeGroup N)) (p : TorusPlaq d L)
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean:245:0: @wilsonGibbsAction_siteGauge : ∀ {N d L : ℕ} [inst : NeZero L] (g : Site d L → ↥(GaugeGroup N))
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean:246:0: @plaqObservable_dependsOn : ∀ {N d L : ℕ} (p : TorusPlaq d L), DependsOn (plaqObservable (plaqTuple p)) ↑(plaqEdges p)
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean:282:0: 'PhysProof.WilsonTorusGauge.plaqHolonomy_siteGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean:283:0: 'PhysProof.WilsonTorusGauge.plaqObservable_siteGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean:284:0: 'PhysProof.WilsonTorusGauge.plaqObservable_dependsOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean:285:0: 'PhysProof.WilsonTorusGauge.square_observables_nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3317 jobs).

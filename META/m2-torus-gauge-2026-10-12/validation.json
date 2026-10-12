@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-12T08:02:38.591072+00:00",
+  "author": "Codex torus-gauge proof worker",
+  "investigation_id": "m2-torus-gauge-2026-10-12",
+  "session_id": 942,
+  "initial_claim_session_id": null,
+  "assignment_chronology": "Initial claim and first source draft unassigned. Coordinator assigned session 942 before cache seed and every targeted build. All builds explicitly set PHYSPROOF_SESSION_ID=942, unset SESSION_ID and set LAKE_NO_EMIT=1.",
+  "branch": "codex/m2-torus-gauge",
+  "source_base_commit": "c608f8cf499495f4a6720ad008da9790b6692e54",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean",
+  "source_sha256": "e8dd4b783d5ec5667e49f0287acca70d075458fae87cacacea7ab616213b37ea",
+  "validation": {
+    "command": "env -u SESSION_ID PHYSPROOF_AGENT=\"Codex torus-gauge proof worker\" PHYSPROOF_INVESTIGATION_ID=m2-torus-gauge-2026-10-12 PHYSPROOF_SESSION_ID=942 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonTorusGauge",
+    "exit_code": 0,
+    "jobs": 3317,
+    "new_module_build_seconds": 3.0,
+    "pure_kernel_guards_passed": 28,
+    "no_sorry_guards_passed": 6,
+    "printed_axiom_closures": "Four: propext, Classical.choice, Quot.sound only.",
+    "new_module_warnings": 0,
+    "new_module_errors": 0,
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "attempts": [
+      {
+        "attempt": 1,
+        "source_sha256": "f8c803b765da64f1cd360b4a8f319370d56ce7662855b458195793946ccca6cb",
+        "exit_code": 1,
+        "command_record": "META/m2-torus-gauge-2026-10-12/build-01.command.json",
+        "full_log_path": "META/m2-torus-gauge-2026-10-12/build-01.log.gz",
+        "full_log_uncompressed_sha256": "0ffae3a83751d4ae5f4e0031ba1f0936d82cd2610986e866e0bab766a84fdbd3",
+        "full_log_compressed_sha256": "0a82efe6a87ae67e65ce6f02fc877c57450da0a5bbcf4e0b72745871daa5d7fb",
+        "session_id": 942
+      },
+      {
+        "attempt": 2,
+        "source_sha256": "377cf77577face1157383d916052fbd2fbb96bb0d1db2b8ea1d721b6b99242ac",
+        "exit_code": 1,
+        "command_record": "META/m2-torus-gauge-2026-10-12/build-02.command.json",
+        "full_log_path": "META/m2-torus-gauge-2026-10-12/build-02.log.gz",
+        "full_log_uncompressed_sha256": "00da07d344a2490044df2f57a5f42f766499109e548f100f580b83ee14d90c92",
+        "full_log_compressed_sha256": "7eb4887fb938ae90485357ad31ce33f080b1f4bea51b15203757b1ed575af2ac",
+        "session_id": 942
+      },
+      {
+        "attempt": 3,
+        "source_sha256": "e8dd4b783d5ec5667e49f0287acca70d075458fae87cacacea7ab616213b37ea",
+        "exit_code": 0,
+        "command_record": "META/m2-torus-gauge-2026-10-12/build-03.command.json",
+        "full_log_path": "META/m2-torus-gauge-2026-10-12/build-final.log.gz",
+        "full_log_uncompressed_sha256": "bdd1c192298506f87d92886211c988e1de01d80d35d02196d285a72a67631896",
+        "full_log_compressed_sha256": "7c5cf59663286bc478d1f10b4e5b8d1f4684d7250863fc6788d921eb1f88d9d6",
+        "session_id": 942
+      }
+    ],
+    "repairs": "Attempts 1 and 2 failed on API/elaboration: root DependsOn namespace, explicit four-factor/far-corner normalization, typed SU inverse coercion, beta reduction in locality applications and explicit rank-two normalization. Guards rejected dependent placeholders. No mathematical statement weakened.",
+    "full_build": "Not run by worker; integrator owns full validation."
+  },
+  "scope": "Actual finite-torus siteGauge laws, continuous/measurable action for fixed gauge, actual tuple holonomy conjugation, genuine Matrix.trace/normalized trace/action invariance, full torus action invariance, DependsOn on actual plaqEdges, disjoint full-support SU2 d2L4 examples with nonconstant pointwise normalized traces.",
+  "controls": [
+    "Kernel-checkable supports each card4 and disjoint",
+    "Kernel-checkable touching sets each card5 and disjoint",
+    "Both actual SU2 normalized observables attain1 at identity and-1 at an explicit one-link center flip",
+    "Each observable continuous, bounded by1, and depends on actual plaqEdges",
+    "Generic gauge theorem instantiated at L1 with repeated links"
+  ],
+  "excluded": "Probability-law gauge invariance, general Wilson loops, positive variance, covariance or mass-gap claims.",
+  "review": {
+    "reviewer": "Codex loop integrator /root",
+    "draft_source_sha256": "f8c803b765da64f1cd360b4a8f319370d56ce7662855b458195793946ccca6cb",
+    "draft_outcome": "Conceptual source review PASS pending compilation.",
+    "final_source_sha256": "e8dd4b783d5ec5667e49f0287acca70d075458fae87cacacea7ab616213b37ea",
+    "final_outcome": "PASS: independent coordinator re-read final source and verified exact source, gzip and decompressed full-log hashes for all three attempts. Final target genuinely built in3.0s/PASS3317; four standard-only closures,28pure-kernel+6no-sorry guards. No statement weakening or scope issue."
+  },
+  "existing_statements": "No existing Lean file or root import changed. The new draft namespace correction uses the actual Mathlib DependsOn predicate without altering mathematical locality."
+}
