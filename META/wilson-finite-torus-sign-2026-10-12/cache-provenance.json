@@ -1,0 +1,56 @@
+{
+  "base": "183485c750724a739985e1c3c9793548c0dd1235",
+  "source": "/home/mischa/.codex/worktrees/wilson-spatial-integration/PhysProof/.lake",
+  "destination": "/home/mischa/.codex/worktrees/wilson-finite-torus-sign/PhysProof/.lake",
+  "donor_head": "183485c750724a739985e1c3c9793548c0dd1235",
+  "before_after_source_checks": true,
+  "all_tracked_lean_count": 1985,
+  "library_lean_count": 719,
+  "root_separately_checked": "PhysProof.lean",
+  "build_inputs": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+    "PhysProof.lean": "5f4ce35263fc316c7380efc6506758abf881310f4f24513061f0d1d02caff081",
+    "scripts/setup-worktree.sh": "fcbc3c7de7b2020711db63ac1316af45eb02be67380473336ff8980efefe4852"
+  },
+  "source_manifest_sha256": "3e22b6bde7f80c8e067f65f758c1e45ae8117cdf411cfacc0f072131ddfd35ce",
+  "independent_regular_file_inodes": 128151,
+  "internal_symlinks": [
+    "packages/batteries/docs/README.md",
+    "packages/mathlib/scripts/bench/build/fake-root/bin/lean.py",
+    "packages/mathlib/scripts/bench/size/run.py"
+  ],
+  "sample_byte_checks": {
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.olean": {
+      "sha256": "12ed828e7c30dc13edea860b004c037d9808183c3e3ae8be7acdd6b5a976e842",
+      "private_inode": 143911385,
+      "donor_inode": 143747059
+    },
+    ".lake/packages/mathlib/Mathlib/Data/ZMod/Basic.lean": {
+      "sha256": "b150e3bf79b154b28c1d3fa68cbd837f093f4305bf4fd2e9302db29081135358",
+      "private_inode": 143794847,
+      "donor_inode": 143626393
+    }
+  },
+  "started_at": "2026-10-12T15:13:02.967618+00:00",
+  "completed_at": "2026-10-12T15:13:10.790501+00:00",
+  "session_id": 952,
+  "copy_command": [
+    "cp",
+    "-a",
+    "--reflink=always",
+    "/home/mischa/.codex/worktrees/wilson-spatial-integration/PhysProof/.lake",
+    "/home/mischa/.codex/worktrees/wilson-finite-torus-sign/PhysProof/.lake"
+  ],
+  "authorization": "Explicit parent cache-only clearance from stable spatial integration; inherited tracked Lean and six inputs match reviewed Git183485 before and after. New owned draft excluded as untracked. Compiler remains held; no artifact copyback.",
+  "identity_recording": "session_id is the explicit coordinator assignment. The cache-only copy script did not capture its actual process environment; SESSION_ID/LAKE_NO_EMIT below are the required task policy, not a retrospectively observed process receipt. No compiler, emitter or lifecycle was invoked.",
+  "required_environment_policy": {
+    "PHYSPROOF_AGENT": "Codex finite-torus-sign proof worker",
+    "PHYSPROOF_INVESTIGATION_ID": "wilson-finite-torus-sign-2026-10-12",
+    "PHYSPROOF_SESSION_ID": "952",
+    "SESSION_ID": null,
+    "LAKE_NO_EMIT": "1"
+  }
+}

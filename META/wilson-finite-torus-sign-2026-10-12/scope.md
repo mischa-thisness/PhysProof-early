@@ -1,0 +1,17 @@
+# Finite-torus SU(2) plaquette signs
+
+Owner: Codex finite-torus-sign proof worker. Task: `wilson-finite-torus-sign-2026-10-12`. Source preparation is explicitly assigned session 952; canonical `.session-number` was read as 952 immediately before the atomic claim. `SESSION_ID` is unset and `LAKE_NO_EMIT=1`. No compiler/cache operation has yet been authorized or performed for this unit.
+
+The fresh managed worktree is `/home/mischa/.codex/worktrees/wilson-finite-torus-sign/PhysProof`, branch `codex/wilson-finite-torus-sign`. Exact signed reviewed dependency: `183485c750724a739985e1c3c9793548c0dd1235`, the named integrator's spatial-symmetry root import and privately reviewed full-build predecessor. This deliberately uses the accepted spatial theorem instead of an unrelated main checkout. The parent reports full 9036 integration validation and independent review for that predecessor; this unit must establish its own target receipt later.
+
+Only `PhysProof/Physics/QFT/Constructive/WilsonFiniteTorusSign.lean` and this META directory are claimed. Shared registry dependency: `wilson-torus-spatial-symmetry-2026-10-12`. Existing statements, root imports, journals, generated reports and canonical allocation stores are outside this task. The claim token is retained privately, not in source evidence.
+
+The accepted goal is the actual full-action SU(2) sign theorem for every natural dimension and side with `2 ≤ d` and `2 ≤ L`: each genuine unit-plaquette mean is strictly increasing in real beta, positive for beta positive, negative for beta negative and zero exactly at zero. The first-link geometry and action-nonconstancy witness are constructed, not assumed. Generic full-support variance, response, finite-sum integration and actual spatial homogeneity are reused.
+
+Statement verification: the numerical hypotheses give an explicit origin plaquette and finite link space. At side two, positive-direction links based at distinct sites remain distinct coordinates in the actual library convention. The identity action is zero; one center-flipped genuine plaquette contributes two and every other summand is nonnegative. No positive mass of a singleton is inferred. The inherited variance theorem supplies the actual continuity/full-support argument.
+
+Countercontrols include a genuine d2/L2 positive and negative coupling instance, zero coupling, the empty family below dimension two, repeated links at side one and the constant SU(1) observable. No volume-independent positive lower bound, arbitrary rectangle positivity, M1 interface completion, continuum limit or mass-gap claim is made.
+
+Pre-edit observation: seats and shared registry were inspected, the proposed declarations searched, and predecessor attempt history read. No overlapping owner or existing generic result was found. The prior catalogue returned no sorry match for the already submitted aggregate/spatial headlines; actual source-bound attempts are preserved in their preceding META receipts. No scan or orphan record was created. Core and routed proof/parallel/coordination/architecture manuals were read in this continuous proof session; the current route was rechecked for the new path. The current source and Mathlib APIs were inspected before drafting.
+
+This is an initial source-only scope record. Later compilation, signing, review and submission must append their actual chronology; this paragraph is not a final validation claim.

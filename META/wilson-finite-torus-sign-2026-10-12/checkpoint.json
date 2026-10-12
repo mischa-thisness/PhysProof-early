@@ -1,0 +1,32 @@
+{
+  "status": "UNCOMPILED_DEFERRED_DO_NOT_INTEGRATE",
+  "reason": "Explicit user make loop-end steering relayed by parent; stop new proof work after safe preservation.",
+  "assigned_session": 952,
+  "task": "wilson-finite-torus-sign-2026-10-12",
+  "owner": "Codex finite-torus-sign proof worker",
+  "base": "183485c750724a739985e1c3c9793548c0dd1235",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonFiniteTorusSign.lean",
+  "source_sha256": "4a16cda80ec20c52a25e5f601f0015a7ff6886955eea35b55a0e5885f2d2d597",
+  "source_snapshot": "draft-00.lean",
+  "source_snapshot_equal": true,
+  "compiler_attempts": 0,
+  "proof_guard_execution": false,
+  "kernel_axiom_result": null,
+  "root_import_added": false,
+  "landing_requested": false,
+  "source_review": {
+    "parent": "Preliminary full source mathematical route/controls PASS at exact4a16 draft; explicitly uncompiled.",
+    "independent": "Requested; will be retained append-only if received.",
+    "known_elaboration_watch": "The pointwise centerFlip helper may need a derived NeZero L instance if the inherited helper retains Fintype E. No compiler checked this; no repair was made after stop instruction."
+  },
+  "cache_provenance_sha256": "4b52a372025846a19f4e8dd928b3bd74cb23a06f253a341483c1776be2b915ed",
+  "cache_only": true,
+  "cache_manifest_sha256": "3e22b6bde7f80c8e067f65f758c1e45ae8117cdf411cfacc0f072131ddfd35ce",
+  "scope": "Source preservation only; no proof completion, build pass, publication or integration claim.",
+  "remaining": [
+    "Independent source review and actual target compilation after explicit lane grant",
+    "Any genuine proof/elaboration repairs with unchanged public statements and all attempts retained",
+    "Pure-kernel/no-sorry/axiom validation and bound final independent review",
+    "Separate reviewed submission and normal full integration before any root import or publication"
+  ]
+}
