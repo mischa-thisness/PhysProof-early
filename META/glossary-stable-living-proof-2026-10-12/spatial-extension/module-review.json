@@ -1,0 +1,106 @@
+{
+  "reviewed_dependency": "183485c750724a739985e1c3c9793548c0dd1235",
+  "assigned_session": 952,
+  "scope": "A separate concept review of the imported spatial module. The prior 719-source snapshot and the earlier 21-module and aggregate-sign audits remain immutable. This review does not run or replace Lean compilation.",
+  "modules": [
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean",
+      "sha256": "6cbdff67893a02ced536987d9947460487750294e6a41b2c97a813e024de0ed1",
+      "reviewed_sections": "Entire module: affine site/link/plane bijections, orientation reversal, actual Haar and full Wilson measure preservation, integral transport and integrability, proven transitivity and equality of expectations, fixed-torus signs and all concrete controls and guards.",
+      "anchors": [
+        {
+          "declaration": "spatialConfig",
+          "line": 94
+        },
+        {
+          "declaration": "measurePreserving_spatialConfig_haar",
+          "line": 121
+        },
+        {
+          "declaration": "normalizedTrace_inv",
+          "line": 139
+        },
+        {
+          "declaration": "squareHolonomy_swap",
+          "line": 151
+        },
+        {
+          "declaration": "plaqObservable_spatialConfig",
+          "line": 167
+        },
+        {
+          "declaration": "wilsonGibbsAction_spatialConfig",
+          "line": 181
+        },
+        {
+          "declaration": "measurePreserving_spatialConfig_wilsonGibbs",
+          "line": 192
+        },
+        {
+          "declaration": "integral_spatialConfig",
+          "line": 219
+        },
+        {
+          "declaration": "integrable_plaqObservable_spatialConfig",
+          "line": 227
+        },
+        {
+          "declaration": "exists_affinePlaquette_eq",
+          "line": 253
+        },
+        {
+          "declaration": "plaqExpectation_torus_eq",
+          "line": 269
+        },
+        {
+          "declaration": "aggregate_eq_card_mul",
+          "line": 285
+        },
+        {
+          "declaration": "fullPlaquetteReading_eq",
+          "line": 300
+        },
+        {
+          "declaration": "four_plaqExpectation_strictMono",
+          "line": 308
+        },
+        {
+          "declaration": "four_plaqExpectation_pos",
+          "line": 316
+        },
+        {
+          "declaration": "four_plaqExpectation_neg",
+          "line": 322
+        },
+        {
+          "declaration": "four_plaqExpectation_eq_zero_iff",
+          "line": 328
+        },
+        {
+          "declaration": "translation_moves_centerFlip",
+          "line": 341
+        },
+        {
+          "declaration": "swap_origin_holonomy",
+          "line": 361
+        },
+        {
+          "declaration": "oppositePlaneSquare",
+          "line": 373
+        }
+      ],
+      "glossary_ids": [
+        "lattice-gauge",
+        "su-n",
+        "wilson-plaquette",
+        "gibbs-measure",
+        "probability-expectation"
+      ],
+      "hypotheses": "Spatial preservation and equality of genuine unit-plaquette expectations apply to the periodic full action, every real beta and natural N,d, with nonzero side length L. Individual strict monotonicity and sign specialize to SU(2), d=4, L=4.",
+      "findings": "Translations and coordinate permutations genuinely reindex all links and all plaquettes, preserving product Haar and the actual normalized Gibbs law. A reversed plane inverts the square holonomy; its normalized real trace is invariant, without asserting matrix equality. Proven spatial transitivity, not an assumed homogeneity premise or gauge symmetry alone, makes every genuine plaquette expectation equal. The prior fixed-torus aggregate is 1536 times each expectation, giving each unit plaquette strict increase, positive mean for positive beta, negative mean for negative beta, and zero exactly at beta=0.",
+      "limits_and_falsifiers": "The sign of a sum alone does not imply individual signs; this additional spatial argument is necessary. Invariance of a law does not fix each configuration, as translation_moves_centerFlip demonstrates. Translations alone cannot change the plaquette plane. Real-trace invariance does not assert equality of a matrix with its inverse. Side-one symmetry is proved but no side-one sign follows from the fixed side-four theorem. No arbitrary-rectangle positivity, M1 interface change, generic-rank sign, volume-uniform sign, infinite-volume or continuum limit, or mass gap is claimed.",
+      "concrete_controls": "The origin plane (0,1) and the plaquette based at (2,1,0,0) in plane (2,3) have equal expectations. The latter has the proved signs at beta=1/320 and -1/320 and zero at beta=0. A direction swap reverses the holonomy; a translation moves a center-flip configuration. The formal N=0 case in generic symmetry is not interpreted as a physical gauge model.",
+      "disposition": "conceptually-reviewed"
+    }
+  ]
+}

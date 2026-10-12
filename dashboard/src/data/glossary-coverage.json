@@ -1036,7 +1036,7 @@
         "orthogonal-projection",
         "probability-expectation"
       ],
-      "scope": "Actual finite-volume lattice configurations, normalized Wilson and activation laws, graph-based covariance decay, gauge transport, Gibbs response, block heat-bath kernels and conditional-expectation/L2/tower identities. The mapped vocabulary is reviewed against 21 added modules in META/wilson-glossary-maintenance-2026-10-12/module-review.json; infinite-volume, continuum, mixing and mass-gap obligations remain distinct. The subsequent aggregate-sign module is separately reviewed in META/glossary-stable-living-proof-2026-10-12/module-review.json: finite-action expectation/variance response, and fixed SU(2), four-dimensional, side-four Haar anchor and aggregate/existential signs. This mapping adds no individual-plaquette or rectangle sign claim."
+      "scope": "Actual finite-volume lattice configurations, normalized Wilson and activation laws, graph-based covariance decay, gauge transport, Gibbs response, block heat-bath kernels and conditional-expectation/L2/tower identities. The mapped vocabulary is reviewed against 21 added modules in META/wilson-glossary-maintenance-2026-10-12/module-review.json; infinite-volume, continuum, mixing and mass-gap obligations remain distinct. The subsequent aggregate-sign module is separately reviewed in META/glossary-stable-living-proof-2026-10-12/module-review.json: finite-action expectation/variance response, and fixed SU(2), four-dimensional, side-four Haar anchor and aggregate/existential signs. The aggregate result alone does not give individual signs. The further spatial review in META/glossary-stable-living-proof-2026-10-12/spatial-extension/module-review.json covers actual translation and coordinate-permutation preservation of the full Wilson law and equality of genuine plaquette expectations. Combined with the aggregate result, it yields individual unit-plaquette signs for SU(2), dimension four, side four; arbitrary rectangle positivity remains separate."
     },
     "PhysProof/Physics/QFT/FreeField": {
       "terms": [
@@ -2169,6 +2169,7 @@
     "PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean",
     "PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean",
     "PhysProof/Physics/QFT/Constructive/WilsonTorusNondegenerate.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean",
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
     "PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean",
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
