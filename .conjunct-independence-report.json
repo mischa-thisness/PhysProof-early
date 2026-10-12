@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T10:35:35.322412+00:00",
+  "generated": "2026-10-12T11:11:45.066655+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -9437,6 +9437,37 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "exists_weight_fiber_bound",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockResampling.lean",
+      "line": 238,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 3,
+      "top_level_arity": 4,
+      "conjunct_heads": [
+        null,
+        null,
+        null
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "0 \u2264 C",
+          "text_j": "0 \u2264 D",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 1 and 2 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "casini_bekenstein_from_relative_entropy_unconditional",
       "file": "PhysProof/Targets/HolographicEntropy.lean",
       "line": 377,
@@ -10580,16 +10611,16 @@
     }
   ],
   "stats": {
-    "files_scanned": 712,
-    "declarations_scanned": 17271,
+    "files_scanned": 714,
+    "declarations_scanned": 17341,
     "predicates_with_arity_ge_3": 126,
     "arity_earned": 1,
     "arity_partially_earned": 0,
     "arity_unaudited": 117,
     "predicates_with_suspicious_pairs": 9,
-    "theorem_conjunctions_seen": 438,
-    "theorem_conjunctions_flagged": 16,
+    "theorem_conjunctions_seen": 441,
+    "theorem_conjunctions_flagged": 17,
     "instance_duplicate_components": 45,
-    "total_findings": 70
+    "total_findings": 71
   }
 }
