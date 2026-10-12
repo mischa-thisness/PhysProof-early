@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "author": "Codex loop integrator",
+  "session_id": "943",
+  "investigation_id": "m2-covariance-integration-2026-10-12",
+  "recorded_at": "2026-10-12T08:31:34.698794+00:00",
+  "id": "s943-codex-m2-covariance-outcome",
+  "kind": "session",
+  "title": "Actual cluster exchange bounds Wilson covariance",
+  "outcome": "Proved actual Wilson covariance is bounded by actual union connection probability and established gauge-invariant local observables on the same finite torus. Full local integration wrapper passed 9022 jobs.",
+  "changes": [
+    "Constructed the mark-selected cluster swap and actual-law preservation from finite mark fibers.",
+    "Proved covariance identity, off-connection cancellation, integrability and the bound with explicit observable constants.",
+    "Proved actual torus gauge transformation, trace invariance, locality and separated nonconstant SU2 observables; U4 is fulfilled."
+  ],
+  "uncertainty": "The full integration build preceded reservation and remains explicitly unassigned. U5, U6 and full M2 await explicit exponential and four-dimensional nondegenerate consumers. No external bootstrap, hosted CI, fresh whole-project replay or current-session publication is claimed.",
+  "next_decision": "Combine the covariance comparison and connection tail, then compile one actual four-dimensional example with positive individual variances and a quantitative covariance bound.",
+  "evidence": [
+    {
+      "label": "Authored technical journal",
+      "path": "JOURNAL/session-943.md"
+    },
+    {
+      "label": "Full source-bound integration build",
+      "path": "META/s943-integration/validation.json"
+    }
+  ]
+}

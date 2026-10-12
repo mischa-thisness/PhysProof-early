@@ -362,6 +362,8 @@ import PhysProof.Physics.QFT.Constructive.WilsonActivatedTwoCopy
 import PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectivity
 import PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap
 import PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectionBound
+import PhysProof.Physics.QFT.Constructive.WilsonCovarianceComparison
+import PhysProof.Physics.QFT.Constructive.WilsonTorusGauge
 import PhysProof.Physics.QFT.Constructive.TransferMatrix
 import PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit
 import PhysProof.Physics.QFT.Constructive.ContinuumLimit
