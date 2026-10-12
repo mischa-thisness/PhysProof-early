@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T08:10:03.880492+00:00",
+  "generated": "2026-10-12T08:40:43.824062+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -500,10 +500,12 @@
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap",
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedTwoCopy",
     "PhysProof.Physics.QFT.Constructive.WilsonConfiguration",
+    "PhysProof.Physics.QFT.Constructive.WilsonCovarianceComparison",
     "PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure",
     "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds",
     "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph",
     "PhysProof.Physics.QFT.Constructive.WilsonPlaquettePaths",
+    "PhysProof.Physics.QFT.Constructive.WilsonTorusGauge",
     "PhysProof.Physics.QFT.FreeField.FockSpace",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.FreeField.ScalarField",
@@ -4612,6 +4614,14 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonCovarianceComparison",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonCovarianceComparison",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectivity"
+    },
+    {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure",
       "to": "PhysProof.Physics.QFT.Constructive.WilsonConfiguration"
     },
@@ -4650,6 +4660,18 @@
     {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonPlaquettePaths",
       "to": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonTorusGauge",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectivity"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonTorusGauge",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonTorusGauge",
+      "to": "PhysProof.Physics.QFT.Constructive.HaarPointExpectation"
     },
     {
       "from": "PhysProof.Physics.QFT.FreeField.FockSpace",
@@ -7037,12 +7059,12 @@
     }
   ],
   "stats": {
-    "node_count": 703,
-    "edge_count": 1582,
-    "external_count": 430,
-    "total_bytes": 21030350,
-    "avg_bytes_per_module": 29915.1,
-    "root_count": 123,
+    "node_count": 705,
+    "edge_count": 1587,
+    "external_count": 432,
+    "total_bytes": 21065811,
+    "avg_bytes_per_module": 29880.6,
+    "root_count": 124,
     "leaf_count": 60,
     "max_fan_in": 241,
     "max_fan_out": 88,
@@ -7059,7 +7081,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 7,
-      "Physics": 134,
+      "Physics": 136,
       "Targets": 19,
       "Topology": 2,
       "Util": 5,
@@ -7490,7 +7512,8 @@
     "PhysProof.Physics.QFT.Constructive.SymmetryRecovery",
     "PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit",
     "PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectionBound",
-    "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap",
+    "PhysProof.Physics.QFT.Constructive.WilsonCovarianceComparison",
+    "PhysProof.Physics.QFT.Constructive.WilsonTorusGauge",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",

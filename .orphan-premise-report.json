@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T07:41:20.067446+00:00",
+  "generated": "2026-10-12T08:13:33.373008+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -4190,7 +4190,7 @@
   ],
   "skipped_external": {
     "distinct_symbols": 285,
-    "total_occurrences": 9128,
+    "total_occurrences": 9208,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
@@ -4199,15 +4199,15 @@
       ],
       [
         "Set",
-        501
+        514
+      ],
+      [
+        "Finset",
+        404
       ],
       [
         "Fin",
         369
-      ],
-      [
-        "Finset",
-        361
       ],
       [
         "NormedAddCommGroup",
@@ -4227,7 +4227,7 @@
       ],
       [
         "Fintype",
-        264
+        266
       ],
       [
         "Matrix",
@@ -4235,7 +4235,7 @@
       ],
       [
         "E",
-        236
+        240
       ],
       [
         "TopologicalSpace",
@@ -4251,7 +4251,7 @@
       ],
       [
         "MeasurableSet",
-        195
+        202
       ],
       [
         "DecidableEq",
@@ -4317,7 +4317,7 @@
   },
   "data_alias_premises": {
     "distinct_symbols": 116,
-    "total_occurrences": 3052,
+    "total_occurrences": 3067,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -4338,7 +4338,7 @@
       ],
       [
         "ConfigSpace",
-        66
+        73
       ],
       [
         "State",
@@ -4381,6 +4381,10 @@
         38
       ],
       [
+        "Activation",
+        35
+      ],
+      [
         "QuantumState",
         35
       ],
@@ -4401,11 +4405,11 @@
         32
       ],
       [
-        "Activation",
-        32
+        "SchwartzSpace4",
+        29
       ],
       [
-        "SchwartzSpace4",
+        "TorusPlaq",
         29
       ],
       [
@@ -4430,10 +4434,6 @@
       ],
       [
         "MinkowskiSpace",
-        24
-      ],
-      [
-        "TorusPlaq",
         24
       ],
       [
@@ -4500,15 +4500,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 701,
-    "declarations_parsed": 18642,
+    "files_scanned": 703,
+    "declarations_parsed": 18713,
     "prop_valued_defs": 121,
     "prop_def_unfoldings": 139,
-    "definition_sites": 4472,
-    "producer_symbols": 1604,
-    "theorems_with_premises": 7183,
+    "definition_sites": 4482,
+    "producer_symbols": 1609,
+    "theorems_with_premises": 7224,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 3052,
+    "data_alias_premises_skipped": 3067,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 84,
