@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-12T09:02:10.402595Z",
-  "source_revision": "22549f07ded01abd4e0f393649f27897a908adbb",
+  "generated_at": "2026-10-12T09:37:37.880416Z",
+  "source_revision": "e122042b03b29d3bf4a5b00354c06c8abef15223",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -3580,6 +3580,78 @@
           ],
           "evidence_valid": true,
           "record_path": "JOURNAL/continuity/s943-codex-m2-covariance-outcome.json",
+          "conflict": false
+        }
+      ]
+    },
+    "944": {
+      "schema_version": 1,
+      "author": "Codex loop integrator",
+      "session_id": "944",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "recorded_at": "2026-10-12T09:00:00.424093+00:00",
+      "id": "s944-codex-m2-final-outcome",
+      "kind": "session",
+      "title": "Uniform Wilson covariance decay with a fluctuating four-dimensional pair",
+      "outcome": "The declared periodic four-dimensional finite-volume M2 family satisfies its original acceptance criteria. Full local integration passed 9025 jobs with all 709 Lean source hashes bound to the complete log.",
+      "changes": [
+        "Combined actual covariance comparison and connection tail with explicit support-size-dependent constants uniform in rank and volume.",
+        "Proved positive individual variances for continuous nonconstant observables under actual Wilson measures, without positive singleton mass.",
+        "Compiled one actual four-dimensional SU2 pair with gauge invariance, locality, separation, both positive variances and absolute covariance <=1/5 at beta=1/320; U5/U6 and M2 marked landed."
+      ],
+      "uncertainty": "The combined full build was completed before reservation and remains null-session. Constants are uniform for fixed source-support bound K and actual plaquette-graph separation. Canonical build/publication are later checks; no nonzero cross covariance, infinite-volume construction, physical-distance conversion, continuum or mass-gap claim.",
+      "next_decision": "Integrate the separately verified sparse-action loop selection rule and construct actual torus Wilson-law gauge invariance. Preserve M1 interface and positivity boundaries.",
+      "evidence": [
+        {
+          "label": "Authored technical journal",
+          "path": "JOURNAL/session-944.md"
+        },
+        {
+          "label": "Full source-bound integration build",
+          "path": "META/s944-integration/validation.json"
+        },
+        {
+          "label": "Exact M2 acceptance scope",
+          "path": "META/s944-integration/scope-and-review.md"
+        }
+      ],
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s944-codex-m2-final-outcome.json",
+      "conflict": false,
+      "records": [
+        {
+          "schema_version": 1,
+          "author": "Codex loop integrator",
+          "session_id": "944",
+          "investigation_id": "m2-final-integration-2026-10-12",
+          "recorded_at": "2026-10-12T09:00:00.424093+00:00",
+          "id": "s944-codex-m2-final-outcome",
+          "kind": "session",
+          "title": "Uniform Wilson covariance decay with a fluctuating four-dimensional pair",
+          "outcome": "The declared periodic four-dimensional finite-volume M2 family satisfies its original acceptance criteria. Full local integration passed 9025 jobs with all 709 Lean source hashes bound to the complete log.",
+          "changes": [
+            "Combined actual covariance comparison and connection tail with explicit support-size-dependent constants uniform in rank and volume.",
+            "Proved positive individual variances for continuous nonconstant observables under actual Wilson measures, without positive singleton mass.",
+            "Compiled one actual four-dimensional SU2 pair with gauge invariance, locality, separation, both positive variances and absolute covariance <=1/5 at beta=1/320; U5/U6 and M2 marked landed."
+          ],
+          "uncertainty": "The combined full build was completed before reservation and remains null-session. Constants are uniform for fixed source-support bound K and actual plaquette-graph separation. Canonical build/publication are later checks; no nonzero cross covariance, infinite-volume construction, physical-distance conversion, continuum or mass-gap claim.",
+          "next_decision": "Integrate the separately verified sparse-action loop selection rule and construct actual torus Wilson-law gauge invariance. Preserve M1 interface and positivity boundaries.",
+          "evidence": [
+            {
+              "label": "Authored technical journal",
+              "path": "JOURNAL/session-944.md"
+            },
+            {
+              "label": "Full source-bound integration build",
+              "path": "META/s944-integration/validation.json"
+            },
+            {
+              "label": "Exact M2 acceptance scope",
+              "path": "META/s944-integration/scope-and-review.md"
+            }
+          ],
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s944-codex-m2-final-outcome.json",
           "conflict": false
         }
       ]
@@ -7583,6 +7655,90 @@
       "matched_event_ids": [],
       "matched_record_ids": [],
       "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "author": "Codex loop integrator",
+      "session_id": "944",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "recorded_at": "2026-10-12T09:00:00.424093+00:00",
+      "id": "s943-codex-m2-publication-followup",
+      "kind": "followup",
+      "subject": {
+        "kind": "event",
+        "session_id": "943",
+        "target": "M2-covariance",
+        "type": "milestone"
+      },
+      "status": "verified",
+      "summary": "Session 943 published at 22549f07ded01abd4e0f393649f27897a908adbb. All 28 full live/shipped/fresh checks passed, and exact public bytes match its journal, both SVGs, WilsonCovarianceComparison and WilsonTorusGauge. Canonical wrapper genuinely compiled both new modules and root, 9022 jobs. No external bootstrap or hosted CI claim.",
+      "evidence": [
+        {
+          "label": "Exact public bytes",
+          "path": "META/s944-integration/s943-public-byte-readback.json"
+        },
+        {
+          "label": "Full deployment freshness",
+          "path": "META/s944-integration/s943-deploy-full-freshness.json"
+        },
+        {
+          "label": "Actual successful deployment excerpt",
+          "path": "META/s944-integration/s943-loop-publication-result.log"
+        },
+        {
+          "label": "Canonical source-bound build",
+          "path": "META/s944-integration/canonical-943-receipt.json"
+        }
+      ],
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s943-codex-m2-publication-followup.json",
+      "subject_key": "{\"kind\":\"event\",\"session_id\":\"943\",\"target\":\"M2-covariance\",\"type\":\"milestone\"}",
+      "match_status": "identified",
+      "matched_event_ids": [
+        "ab1f4d89-5fe7-4ebb-a3f0-5f27e9994d8c"
+      ],
+      "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "author": "Codex loop integrator",
+      "session_id": "944",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "recorded_at": "2026-10-12T09:00:00.424093+00:00",
+      "id": "s944-codex-coulomb-narrative-followup",
+      "kind": "followup",
+      "subject": {
+        "kind": "investigation",
+        "id": "coulomb-selfadjoint"
+      },
+      "status": "verified",
+      "summary": "Read-only recheck corrects the session 943 narrative concern: prop-2026-10-09-001 was explicitly approved on 2026-10-11 and applied by ancestor commit 6ce21a400d3ac9f06651e59acfff5f78c04dd547. A separately approved change 5bc87415f2bb1bdbc691fe1dda21f4314d217017 covers all real Z. Current imports and theorem body use the actual Coulomb realization, with pure-kernel/no-sorry guards. This is source/history verification, not a new compiler replay. The narrative saw only open proposals and a narrow commit window. Historical pending records are preserved. The three overdue manual experiments remain unmeasured at their original windows; no unsupported zero values were entered.",
+      "evidence": [
+        {
+          "label": "Bounded source/history and experiment audit",
+          "path": "META/s944-integration/s943-ancillary-instrument-audit.json"
+        },
+        {
+          "label": "Recorded proposal approval",
+          "path": "META/s944-integration/coulomb-proposal-approval.json"
+        },
+        {
+          "label": "Separate all-real-Z authorization",
+          "path": "META/hydrogen-all-z-2026-10-11/submission.md"
+        },
+        {
+          "label": "Actual proved wrapper",
+          "path": "PhysProof/Physics/Quantum/HydrogenForm.lean"
+        }
+      ],
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s944-codex-coulomb-narrative-followup.json",
+      "subject_key": "{\"id\":\"coulomb-selfadjoint\",\"kind\":\"investigation\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
+      "matched_record_ids": [],
+      "conflict": true
     }
   ],
   "decisions": [
@@ -9321,6 +9477,38 @@
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/s943-codex-m2-covariance-decision.json",
       "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "author": "Codex loop integrator",
+      "session_id": "944",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "recorded_at": "2026-10-12T09:00:00.424093+00:00",
+      "id": "s944-codex-m2-final-decision",
+      "kind": "decision",
+      "decision_id": "s944-m2-finite-volume-acceptance",
+      "status": "resolved",
+      "text": "Accept M2 for actual periodic four-dimensional Wilson measures, bounded measurable local observables with fixed source-support cardinality bound K, disjoint supports and actual extended plaquette-graph cutoff. C=3K/5 and a=log 2 work on 0<=beta<=1/160 independently of rank and side length. The same-pair SU2 witness has positive individual variances and covariance <=1/5 at beta=1/320. Spectral reconstruction and continuum survival remain separate obligations.",
+      "falsifier": "A constant secretly depending on volume, substituted independent law, missing actual separation/locality, or inferring nonzero cross covariance or a mass gap would invalidate this acceptance.",
+      "evidence": [
+        {
+          "label": "Authored technical journal",
+          "path": "JOURNAL/session-944.md"
+        },
+        {
+          "label": "Full source-bound integration build",
+          "path": "META/s944-integration/validation.json"
+        },
+        {
+          "label": "Exact M2 acceptance scope",
+          "path": "META/s944-integration/scope-and-review.md"
+        }
+      ],
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s944-codex-m2-final-decision.json",
+      "effective_status": "resolved",
       "conflict": false,
       "followup_ids": []
     }
@@ -29492,6 +29680,475 @@
       "investigation_id": "m2-covariance-integration-2026-10-12",
       "agent": "Codex loop integrator",
       "attribution": "explicit"
+    },
+    {
+      "type": "build",
+      "target": "944",
+      "message": "session start: build clean (47033 lines, 0 sorry)",
+      "timestamp": "2026-10-12T09:02:37.771054+00:00",
+      "git_hash": "22549f07d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "83cde50e-c6f1-45c8-bac3-09040c95df8c",
+      "session_id": "944",
+      "investigation_id": "m2-covariance-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "session_944",
+      "message": "session 944: briefing ingested; specific strategy events to follow as work begins",
+      "timestamp": "2026-10-12T09:07:11.154655+00:00",
+      "git_hash": "22549f07d",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "1a105dfa-a75d-45dc-be8f-6a5df6279c1c",
+      "session_id": "944",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_start",
+      "target": "session_944",
+      "message": "briefing ingested — session 944 active",
+      "timestamp": "2026-10-12T09:07:12.084158+00:00",
+      "git_hash": "22549f07d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "4e8d5eda-4324-4c97-ab56-ca2fef922b23",
+      "session_id": "944",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "figure",
+      "target": "session_944_briefing",
+      "message": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 122\" font-family=\"ui-monospace,Menlo,monospace\" role=\"img\" aria-label=\"NEXT GAP: horizontalLift_exists_unconditional. carrying a frame around a loop rotates it — that twist is the field\"><defs><linearGradient id=\"pn8b93fa\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#16203f\"/><stop offset=\"1\" stop-color=\"#0a0f1f\"/></linearGradient><linearGradient id=\"br8b93fa\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#8b93fa\"/><stop offset=\"1\" stop-color=\"#fabc8b\"/></linearGradient><radialGradient id=\"gl8b93fa\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#fabc8b\" stop-opacity=\"0.32\"/><stop offset=\"1\" stop-color=\"#fabc8b\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"900\" height=\"122\" rx=\"4\" fill=\"url(#pn8b93fa)\"/><ellipse cx=\"745\" cy=\"58\" rx=\"154\" ry=\"54\" fill=\"url(#gl8b93fa)\"/><rect width=\"900\" height=\"4\" rx=\"2\" fill=\"url(#br8b93fa)\"/><g opacity=\"0.95\"><circle cx=\"743\" cy=\"64\" r=\"32.2\" fill=\"#ffffff\" opacity=\"0.16\"/><circle cx=\"743\" cy=\"64\" r=\"36\" fill=\"none\" stroke=\"#8b93fa\" stroke-width=\"2\" opacity=\"0.7\"/><polyline points=\"749,25 754,29 749,32\" fill=\"none\" stroke=\"#8b93fa\" stroke-width=\"1.1\" opacity=\"0.7\"/><circle cx=\"779\" cy=\"64\" r=\"2.4\" fill=\"#8b93fa\" opacity=\"0.9\"/><line x1=\"779\" y1=\"64\" x2=\"805\" y2=\"64\" stroke=\"#8b93fa\" stroke-width=\"1.5\" opacity=\"0.85\"/><polyline points=\"801,67 805,64 801,61\" fill=\"none\" stroke=\"#8b93fa\" stroke-width=\"1.5\" opacity=\"0.85\"/><line x1=\"779\" y1=\"64\" x2=\"799\" y2=\"47\" stroke=\"#fabc8b\" stroke-width=\"1.7\" opacity=\"0.95\"/><polyline points=\"798,51 799,47 794,47\" fill=\"none\" stroke=\"#fabc8b\" stroke-width=\"1.7\" opacity=\"0.95\"/><path d=\"M805 64 A26 26 0 0 0 799 47\" fill=\"none\" stroke=\"#fabc8b\" stroke-width=\"1\" opacity=\"0.6\"/><text x=\"711\" y=\"69\" fill=\"#8b93fa\" font-size=\"8\" opacity=\"0.7\">C</text><text x=\"807\" y=\"54\" fill=\"#fabc8b\" font-size=\"9\" opacity=\"0.95\">θ</text></g><g><rect x=\"14\" y=\"9\" width=\"58\" height=\"17\" rx=\"8\" fill=\"#7f93c8\" opacity=\"0.16\"/><text x=\"21\" y=\"19\" fill=\"#7f93c8\" font-size=\"9\" font-weight=\"700\" letter-spacing=\"0.04em\">NEXT GAP</text></g><text x=\"80\" y=\"19\" fill=\"#5b6aa0\" font-size=\"8.5\">session 944 · build CLEAN · 99% proved</text><text x=\"14\" y=\"40\" fill=\"#e8edff\" font-size=\"14\" font-weight=\"600\">horizontalLift_exists_unconditional</text><text x=\"14\" y=\"79\" fill=\"#ffffff\" font-size=\"10\" font-style=\"italic\" opacity=\"0.95\">carrying a frame around a loop rotates it — that twist is the field</text><text x=\"14\" y=\"101\" font-size=\"9\" data-lean-file=\"PhysProof/Geometry/FiberBundle/Connection.lean\" data-lean-line=\"1599\" style=\"cursor:pointer\" text-decoration=\"underline\" fill=\"#8fb4ff\">Connection.lean:1599 ↗</text></svg>",
+      "timestamp": "2026-10-12T09:07:13.123660+00:00",
+      "git_hash": "22549f07d",
+      "branch": "main",
+      "channel": "figure",
+      "depth": 2,
+      "event_id": "02dbb96f-7595-4756-b6b0-2a05e334483b",
+      "session_id": "944",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "M2-final",
+      "message": "Session 944 integrates the reviewed finite-volume exponential covariance estimate and same-pair positive-variance witness. The area-law postmortem remains in force. Fresh briefing reviewed; its Coulomb uncertainty is answered by the exact approval and landed commits in the dated followup. Three overdue process metrics remain unmeasured rather than assigned fabricated zeroes.",
+      "timestamp": "2026-10-12T09:07:13.914810+00:00",
+      "git_hash": "22549f07d",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "The two windows can keep fluctuating even when their coordination is tightly bounded.",
+      "analogy_conf": 94,
+      "event_id": "f62506bc-ce92-4886-ac47-db5647c8d128",
+      "session_id": "944",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 103s · 47189 lines · 5291 warn · 0 sorry",
+      "timestamp": "2026-10-12T09:10:58.766159+00:00",
+      "git_hash": "167596142",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "4c3cd7ce-13b0-4801-aa28-9504534c6912",
+      "session_id": "944",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "M2-final",
+      "message": "Canonical full build passed 9025 jobs: all three new modules and root compiled, six linters report zero errors in 19526 declarations, and all 709 source hashes and ilean timestamps match. The unchanged M2 acceptance criteria are met for finite four-dimensional tori with fixed support bound; public deployment is the next stage.",
+      "timestamp": "2026-10-12T09:12:13.343796+00:00",
+      "git_hash": "167596142",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "The same two windows still fluctuate, while their coordination is bounded independently of how large the surrounding board becomes.",
+      "analogy_conf": 94,
+      "event_id": "0dbfdcf6-f0d3-4886-bcd1-22094ea799ac",
+      "session_id": "944",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 560g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-12T09:18:22.967569+00:00",
+      "git_hash": "167596142",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "ced02c48-ba6a-44b9-94ed-0b5c32995c8d",
+      "session_id": "944",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_a",
+      "message": "end: scan complete — 9 open, 651 done honest (+0), 665 raw, 8 ready",
+      "timestamp": "2026-10-12T09:18:27.166221+00:00",
+      "git_hash": "167596142",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "1d178690-6518-4e14-b652-5d2ebabdf364",
+      "session_id": "944",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "stuck",
+      "target": "glossary_coverage_gap",
+      "message": "check-glossary-coverage flagged 12 coverage defect(s); inspect /tmp/physproof-end-mhrNHw/glossary-coverage-end.log and update the authoritative glossary entries or coverage mapping",
+      "timestamp": "2026-10-12T09:18:28.320114+00:00",
+      "git_hash": "167596142",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "2b472487-02b6-4c85-bc6b-a0f5f6d07e54",
+      "session_id": "944",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_d",
+      "message": "end: pushed e122042b0 to Forgejo",
+      "timestamp": "2026-10-12T09:19:03.860352+00:00",
+      "git_hash": "e122042b0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "9dd8e662-99c8-4349-a328-b00630df96c8",
+      "session_id": "944",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_end",
+      "target": "944",
+      "message": "session complete. 9 open, 651 done",
+      "timestamp": "2026-10-12T09:19:03.906093+00:00",
+      "git_hash": "e122042b0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "549a10e0-3b11-445e-9e2e-9b1af5001158",
+      "session_id": "944",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "complete",
+      "message": "session 944 complete: +0 proofs, 651 done, 572s",
+      "timestamp": "2026-10-12T09:24:18.521103+00:00",
+      "git_hash": "e122042b0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "62d3543e-0d95-445b-b334-a712bcd9f100",
+      "session_id": "944",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "calibration",
+      "target": "loop_iter_7",
+      "message": "[auto] iteration 6 closed (3 manual cognitive events, floor 10): session 944: finite-volume M2 covariance decay with uniform constants and nondegenerate four-dimensional witness",
+      "timestamp": "2026-10-12T09:32:55.756873+00:00",
+      "git_hash": "e122042b0",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 1,
+      "event_id": "a1930e6b-fa99-44bf-8f78-c2dff7b6d44d",
+      "session_id": "944",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "regime",
+      "message": "PROOF: all-pillars-shaped campaign: pillar=riemann has 1 blocker(s); see release-audit.py --what-blocks riemann",
+      "timestamp": "2026-10-12T09:32:57.978142+00:00",
+      "git_hash": "e122042b0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "51cce11a-d9b3-4de7-92a4-d79b9a6a3faa",
+      "session_id": "944",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_start",
+      "target": "session_945",
+      "message": "session 945 starting",
+      "timestamp": "2026-10-12T09:32:58.927338+00:00",
+      "git_hash": "e122042b0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "d11b98c1-9370-4eac-a8a1-a7fadd8d7929",
+      "session_id": "945",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "axle:session/945",
+      "message": "AXLE advisory oracle ACTIVE — disprove pre-flight + sorry2lemma available (local build stays the gate)",
+      "timestamp": "2026-10-12T09:32:59.834257+00:00",
+      "git_hash": "e122042b0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "9dc646f0-7814-46c6-83a3-f28c9baa7801",
+      "session_id": "945",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "build",
+      "message": "session 945: build clean",
+      "timestamp": "2026-10-12T09:33:02.338406+00:00",
+      "git_hash": "e122042b0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "dd2c464d-071e-495a-b7d3-dd8c2f8b5c50",
+      "session_id": "945",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 560g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-12T09:34:21.410378+00:00",
+      "git_hash": "e122042b0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "1649af6d-204d-40cd-ba02-58d47ac0a1dc",
+      "session_id": "945",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "integrity",
+      "message": "session 945: all checks complete (0 failures)",
+      "timestamp": "2026-10-12T09:34:45.731850+00:00",
+      "git_hash": "e122042b0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "674c01dc-403a-4ca9-a61a-e3f109f189d5",
+      "session_id": "945",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_945",
+      "message": "compose start",
+      "timestamp": "2026-10-12T09:34:45.958494+00:00",
+      "git_hash": "e122042b0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "efa1bdbf-2f66-4a19-9347-ef26e586b3f2",
+      "session_id": "945",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_945",
+      "message": "warming helpers in parallel (QW-12)",
+      "timestamp": "2026-10-12T09:34:45.958495+00:00",
+      "git_hash": "e122042b0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "8a43d843-80f7-4bad-94e0-cb0e44a0761e",
+      "session_id": "945",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_945",
+      "message": "tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)",
+      "timestamp": "2026-10-12T09:34:48.663096+00:00",
+      "git_hash": "e122042b0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "552d5193-c599-4ad5-b52d-e863829eba17",
+      "session_id": "945",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_945",
+      "message": "tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)",
+      "timestamp": "2026-10-12T09:36:37.990968+00:00",
+      "git_hash": "e122042b0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "37395544-2ea9-41ae-b1d7-8122de660333",
+      "session_id": "945",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_945",
+      "message": "tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)",
+      "timestamp": "2026-10-12T09:36:38.083681+00:00",
+      "git_hash": "e122042b0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "fd42da6b-9a2e-4b93-9815-8157dff56e85",
+      "session_id": "945",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_945",
+      "message": "tier: REFERENCE (koans · docs · intelligence · history · git · index)",
+      "timestamp": "2026-10-12T09:36:38.278131+00:00",
+      "git_hash": "e122042b0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "92f790d2-321f-4fbe-bc90-168b102243f5",
+      "session_id": "945",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_945",
+      "message": "tier: SELF-AUDIT (blind spots · instructions)",
+      "timestamp": "2026-10-12T09:36:44.027364+00:00",
+      "git_hash": "e122042b0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "c6943f7e-e322-43cc-97ef-38b14123a11e",
+      "session_id": "945",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_945",
+      "message": "SELF-AUDIT tier → .session-briefing.self-audit.md (1KB, lazy)",
+      "timestamp": "2026-10-12T09:36:44.031096+00:00",
+      "git_hash": "e122042b0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "260b26ca-820a-4f9e-8e9f-a8c74f42d1d0",
+      "session_id": "945",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_945",
+      "message": "compose complete · 163KB · 47 sections",
+      "timestamp": "2026-10-12T09:36:44.036177+00:00",
+      "git_hash": "e122042b0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "408e6fa3-d0e7-458c-bb8f-751596c0c79f",
+      "session_id": "945",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_945",
+      "message": "REFERENCE tier → .session-briefing.reference.md (99KB, lazy)",
+      "timestamp": "2026-10-12T09:36:44.036828+00:00",
+      "git_hash": "e122042b0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "3a04ec9e-0b61-4a44-9eb2-1f70434cbdb6",
+      "session_id": "945",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "briefing",
+      "message": "session 945: briefing written (163KB)",
+      "timestamp": "2026-10-12T09:36:44.066227+00:00",
+      "git_hash": "e122042b0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "bb46ae5b-b926-4c27-8e68-84840a23d27b",
+      "session_id": "945",
+      "investigation_id": "m2-final-integration-2026-10-12",
+      "agent": "Codex loop integrator",
+      "attribution": "explicit"
     }
   ],
   "events_omitted": 0,
@@ -29659,7 +30316,8 @@
       "message": "Multiple follow-ups disagree; read each dated account.",
       "record_ids": [
         "s935-codex-coulomb-whole-replay",
-        "s936-codex-s935-publication-failure"
+        "s936-codex-s935-publication-failure",
+        "s944-codex-coulomb-narrative-followup"
       ]
     },
     {
