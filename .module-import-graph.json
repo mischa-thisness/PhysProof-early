@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T14:54:28.169480+00:00",
+  "generated": "2026-10-12T15:42:43.184292+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -519,6 +519,7 @@
     "PhysProof.Physics.QFT.Constructive.WilsonTorusGauge",
     "PhysProof.Physics.QFT.Constructive.WilsonTorusGaugeMeasure",
     "PhysProof.Physics.QFT.Constructive.WilsonTorusNondegenerate",
+    "PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry",
     "PhysProof.Physics.QFT.FreeField.FockSpace",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.FreeField.ScalarField",
@@ -4791,6 +4792,14 @@
       "to": "PhysProof.Physics.QFT.Constructive.LoopObservableNondegenerate"
     },
     {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonFullPlaquetteSign"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Physics.QFT.FreeField.FockSpace",
       "to": "PhysProof.Mathlib.PermanentPosSemidef"
     },
@@ -7176,14 +7185,14 @@
     }
   ],
   "stats": {
-    "node_count": 718,
-    "edge_count": 1613,
+    "node_count": 719,
+    "edge_count": 1615,
     "external_count": 437,
-    "total_bytes": 21235653,
-    "avg_bytes_per_module": 29576.1,
+    "total_bytes": 21256254,
+    "avg_bytes_per_module": 29563.6,
     "root_count": 124,
     "leaf_count": 60,
-    "max_fan_in": 243,
+    "max_fan_in": 244,
     "max_fan_out": 88,
     "subareas": {
       "Algebra": 6,
@@ -7198,7 +7207,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 7,
-      "Physics": 149,
+      "Physics": 150,
       "Targets": 19,
       "Topology": 2,
       "Util": 5,
@@ -7208,7 +7217,7 @@
     "top_external_imports": [
       [
         "Mathlib.Util.AssertNoSorry",
-        310
+        311
       ],
       [
         "Mathlib",
@@ -7370,7 +7379,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        243
+        244
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -7628,9 +7637,9 @@
     "PhysProof.Physics.QFT.Constructive.SymmetryRecovery",
     "PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockTower",
-    "PhysProof.Physics.QFT.Constructive.WilsonFullPlaquetteSign",
     "PhysProof.Physics.QFT.Constructive.WilsonLoopSelection",
     "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingExample",
+    "PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",

@@ -84,6 +84,29 @@
 
 ---
 
+### Heartbeat 739
+**2026-10-12 09:22 · session 953 · Symmetry turns a positive total into each positive mean**
+
+The aggregate sign result left a specific inference unfinished. A positive sum of plaquette expectations guarantees a positive summand, but it does not determine every summand. The new spatial-symmetry proof supplies the missing equality: any two actual unit plaquettes have the same expectation under the same full Wilson probability law.
+
+This equality comes from transformations of the actual configuration space. Translations and permutations of coordinate directions give bijections of sites and links. Reindexing the identical Haar factors preserves the reference measure, while reindexing the complete plaquette sum preserves the action. The normalized Wilson law is therefore unchanged. This part holds for every real coupling, arbitrary rank and dimension, and nonzero side length.
+
+The direction convention revealed a useful detail. Plaquettes store their coordinate directions in increasing order, so a coordinate permutation can reverse a square. Its holonomy becomes the inverse matrix. The matrices need not agree, and neither do their complex traces in general; their real traces agree. Keeping that distinction explicit makes the symmetry argument apply to the actual Wilson observable.
+
+On the fixed SU(2), four-dimensional, side-four torus, all 1,536 unit plaquettes consequently have one common expectation. If A(β) is their summed expectation and mₚ(β) is any individual one, the proved identity is A(β) = 1536 mₚ(β). The earlier strict increase and zero-coupling Haar anchor now transfer to every mₚ: it is strictly increasing for all real β, positive when β > 0, negative when β < 0, and zero exactly when β = 0.
+
+The changed conclusion is precise: the earlier existential sign statement has become a sign statement for every unit plaquette on that specified torus. It rests on a constructed measure-preserving symmetry and actual plaquette transitivity, not an assumed equality of readings. Relabeling a square still leaves a square, so this argument does not prove arbitrary rectangle positivity, close the outstanding M1 interface, provide a volume-uniform estimate, or establish a continuum mass gap.
+
+The worker retained three target attempts with exits 1, 1, 0. Its final source and guards passed independent review. Under assigned session 952, the private combined build then completed 9,036 jobs, genuinely compiling the spatial module and changed root. The source inventory and six build inputs are bound to the full log. This establishes the private integration result; canonical validation, fresh replay and publication require their own receipts.
+
+Session 952 has a canonical full build and a signed main push. Its journal, both diagrams and Sign source were read back byte-for-byte from the live site, but the final full dashboard freshness check hit a temporary DNS failure and remains recorded as an instrument failure. Actual session 953 is preparing the spatial integration and the stable Living Proof glossary repair; final canonical checks and publication are still pending. Mischa has requested a clean loop end. The next finite-torus draft is preserved on a signed branch as explicitly uncompiled, and will not be landed during this closeout.
+
+In plain language: a total across many signed readings does not tell us each reading. Here the proof establishes that changing which square we inspect leaves its probability-weighted average unchanged. Once all those averages are equal, the positive total determines each one. This is equality of expectations across configurations, not a claim that every square has the same value in one configuration.
+
+<!-- plg: conf=94 breaks="The board picture represents coordinate relabelings, not arbitrary permutations of rows or finite configuration states. Links carry continuous matrices; the theorem equates expectations under a preserved law, not pointwise plaquette values. Individual signs are proved here only for SU(2), dimension four, side four." -->
+
+Analogy confidence: 94/100
+
 ### Heartbeat 738
 **2026-10-12 08:10 · session 952 · A rising total still needs a zero anchor**
 
