@@ -1,0 +1,85 @@
+{
+  "source": "PhysProof/Physics/QFT/Constructive/WilsonCovarianceComparison.lean",
+  "source_sha256": "30d716ac7ec28438ca0e7e413414f39dc7133ccec26ac0705e4cafebd85149bf",
+  "builds": [
+    {
+      "attempt": "01",
+      "environment": {
+        "session": 942,
+        "agent": "Codex covariance-comparison proof worker",
+        "investigation": "m2-covariance-comparison-2026-10-12",
+        "LAKE_NO_EMIT": "1",
+        "SESSION_ID": null,
+        "started_utc": "2026-10-12T08:02:35.119680+00:00",
+        "command": "bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonCovarianceComparison"
+      },
+      "exit": 1,
+      "source_sha256": "a4b8c1d49906381353899e27f439087429f030ce1f79884a3a2e1cb22a068a1a",
+      "log_sha256": "a796c635744c1a09f2f98f9fd918be1f722f9c93ba4b4a2b28f18c0eaa3fba58"
+    },
+    {
+      "attempt": "02",
+      "environment": {
+        "session": 942,
+        "agent": "Codex covariance-comparison proof worker",
+        "investigation": "m2-covariance-comparison-2026-10-12",
+        "LAKE_NO_EMIT": "1",
+        "SESSION_ID": null,
+        "started_utc": "2026-10-12T08:03:36.151625+00:00",
+        "command": "bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonCovarianceComparison"
+      },
+      "exit": 0,
+      "source_sha256": "30d716ac7ec28438ca0e7e413414f39dc7133ccec26ac0705e4cafebd85149bf",
+      "log_sha256": "0803be9f169279d236801dd74c44b12e522ccff3e4f340badabe832c0c284213"
+    }
+  ],
+  "source_guards": {
+    "assert_no_sorry": 7,
+    "assert_pure_kernel": 21
+  },
+  "printed_axiom_closures": {
+    "names": [
+      "measurePreserving_clusterSwap",
+      "integral_covarianceIntegrand",
+      "abs_covariance_le_connection",
+      "covariance_zero_coupling"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "scope": {
+    "existing_statements_modified": false,
+    "root_import_modified": false,
+    "actual_cluster_selected_swap": true,
+    "actual_finite_volume_covariance_comparison": true,
+    "tail_bound": false,
+    "gauge_invariance_of_arbitrary_observables": false,
+    "mass_gap": false
+  },
+  "cache": {
+    "private": true,
+    "symlink": false,
+    "setup": "bash scripts/setup-worktree.sh"
+  },
+  "compiler_slot_released": true,
+  "source_commit": "f1ba3ff72f62a468eb4f2b02a93256e72d886661",
+  "author": "mischa <github+mischa@thisness.us>",
+  "source_commit_signature": "git verify-commit HEAD: Good signature",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/next_unit_scout",
+      "result": "PASS",
+      "scope": "Entire final source and exact successful source/log/exit plus failed build preservation",
+      "source_sha256": "30d716ac7ec28438ca0e7e413414f39dc7133ccec26ac0705e4cafebd85149bf"
+    },
+    {
+      "reviewer": "/root/startup_review",
+      "result": "PASS",
+      "scope": "Entire final source and exact successful source/log/exit plus failed build preservation",
+      "source_sha256": "30d716ac7ec28438ca0e7e413414f39dc7133ccec26ac0705e4cafebd85149bf"
+    }
+  ]
+}
