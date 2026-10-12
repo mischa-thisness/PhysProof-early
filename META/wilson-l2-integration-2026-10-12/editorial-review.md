@@ -1,0 +1,5 @@
+# Private journal and artwork review
+
+Codex next-unit reviewer: PASS. Full draft, both SVG sources, theorem links and desktop/mobile rendered previews inspected. The projection equality is explicitly almost everywhere, with pointwise claims reserved for the concrete controls. Exact variance decomposition and equality criterion match the proofs at finite volume for bounded measurable real observables and every real coupling. The triangle uses centered L2 components and is schematic; bars are qualitative. Cannot increase includes the retained positive-variance case. Conditional averaging is distinguished from a stationary random sample update. No mixing, spectral-gap or uniform strict-contraction claim. Theorem links resolve to lines 91, 154 and 166.
+
+All artifacts remain in the private receipt directory, with pending markers explicit. Future artwork filenames do not allocate a session. Journal installation and predecessor publication evidence require actual later allocation and verification. Artifact hashes are recorded in validation.json.
