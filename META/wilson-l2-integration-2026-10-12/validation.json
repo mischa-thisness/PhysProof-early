@@ -1,0 +1,76 @@
+{
+  "author": "Codex loop integrator",
+  "investigation_id": "wilson-l2-integration-2026-10-12",
+  "session_id": 946,
+  "started_at": "2026-10-12T10:37:05.968184+00:00",
+  "completed_at": "2026-10-12T10:37:49.969229+00:00",
+  "assignment_chronology": "Combined private build under actually assigned 946; future journal session is not reserved by this receipt. L2 worker target, signed submission and combined private integration are all actually assigned 946.",
+  "integration_parent": "3bacf4f99288c20e3647eb44e8fcf930510e4f35",
+  "reviewed_predecessor": "c005790e2228ad704e7159fb3d4462fd1d7bfe30",
+  "worker_tips": {
+    "block_l2": "3b692583f5031afddb58f8d38848854418bca9b9"
+  },
+  "source_files": 716,
+  "manifest_sha256": "ea7650009a0bcd8ed537696a75e4f407ee734a7c1a2b8cd208fd8b4d09de92e5",
+  "input_hashes": {
+    "PhysProof.lean": "ce4afa3e49f9dd8020ed9c79fa035e64b5cfee0c366b0afaf2929e16869d7964",
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean": "474aabcede5def2161c7eef79ab1fd2cecf160000367010ebb49956c0a031ab9",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+  },
+  "command": "env -u SESSION_ID PHYSPROOF_AGENT=\"Codex loop integrator\" PHYSPROOF_INVESTIGATION_ID=wilson-l2-integration-2026-10-12 PHYSPROOF_COORDINATION_ROLE=integrator PHYSPROOF_SESSION_ID=946 LAKE_NO_EMIT=1 PARALLEL_WORKERS=1 bash scripts/lake-build.sh",
+  "exit_code": 0,
+  "jobs": 9032,
+  "root_lint": [
+    "19679",
+    "6"
+  ],
+  "log_sha256": "418450a46b3da129aa6f9bf160f8e333cc1e71bb5bdee3bace2ccd12d9a8115b",
+  "gzip_sha256": "b28c283592f74aa07927cfc291e9092acebd0741ed547274991ff9233ffb3ac6",
+  "guards": {
+    "pure_kernel": 12,
+    "no_sorry": 6,
+    "printed_standard_only_closures": 4
+  },
+  "scope": "Full local private integration using a stable reviewed block-integration reflink cache, with no artifact copy back to canonical. Canonical build, source push, public readback and a fresh whole-project replay are separate stages.",
+  "boundary": "Actual heat bath L2 projection, exact variance decomposition and equality iff a.e. fixed for bounded measurable real observables at every real coupling. Proper retained positive variance and whole-block killed open-path controls. No stationary random-sample variance reduction, uniform strict factor, mixing, spectral gap, thermodynamic or continuum claim.",
+  "actual_build_lines": [
+    "\u2139 [9030/9032] Built PhysProof.Physics.QFT.Constructive.WilsonBlockL2 (6.2s)",
+    "\u26a0 [9031/9032] Built PhysProof (34s)"
+  ],
+  "independent_review": "PASS: exact716-source inventory,6inputs,full log hashes,worker source and signatures,actual compilation and mathematical scope reviewed by Codex next-unit reviewer; no compiler/cache operations by reviewer.",
+  "smoke": {
+    "exit_code": 0,
+    "result": "All hard assertions passed with one existing soft D3 fallback warning. External live site only, not new-source publication."
+  },
+  "scanners": {
+    "conditional-form": {
+      "new_module_findings": 0,
+      "inherited_findings_retained": true
+    },
+    "axiom-discharge": {
+      "new_module_findings": 0,
+      "inherited_findings_retained": true
+    },
+    "exfalso-vacuous": {
+      "new_module_findings": 0,
+      "inherited_findings_retained": true
+    },
+    "unused-hypothesis": {
+      "new_module_findings": 0,
+      "inherited_findings_retained": true
+    }
+  },
+  "editorial_review": {
+    "verdict": "PASS",
+    "reviewer": "Codex next-unit reviewer",
+    "scope": "Full private journal, both SVG sources and both rendered previews. Correct a.e. projection and concrete pointwise controls; exact variance identity and equality criterion; finite, bounded measurable, all-real-coupling scope; centered schematic L2 triangle and qualitative bars; cannot increase includes equality; stationary sample law distinguished. Pending markers explicit, no future allocation inferred.",
+    "artifact_hashes": {
+      "l2-journal-draft.md": "54d36a12fc324ff66dbb4f98e17519750145d42aebc16170c3027c12977042f4",
+      "l2-art-prep/session-948.svg": "93ac02605768c469f89cdfd779a792c42136e97843aaf3701593ac1ada2990f4",
+      "l2-art-prep/session-948.mobile.svg": "872418f3c9538638909cb9676cf50c5537c07e5515e36fe5a58e57aa642ecc48"
+    }
+  }
+}
