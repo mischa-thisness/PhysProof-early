@@ -1,0 +1,52 @@
+{
+  "author": "Codex loop integrator",
+  "investigation_id": "wilson-block-integration-2026-10-12",
+  "session_id": 946,
+  "started_at": "2026-10-12T10:29:16.405367+00:00",
+  "completed_at": "2026-10-12T10:30:00.983651+00:00",
+  "assignment_chronology": "Combined private build under actually assigned 946; future journal session is not reserved by this receipt. Block claim and initial source preparation began in 944; all block and conditional target builds used 945.",
+  "integration_parent": "bdca7b6b9f83801d8e4491765707edf52292e414",
+  "reviewed_predecessor": "87f7c2182d33136e454c204349476ac8a12ea6ae",
+  "worker_tips": {
+    "block_resampling": "64b9fedea2aba858cc81dab240f74ca7b2b5aa2b",
+    "conditional_expectation": "da408f291b17a92da6903c0099620ad981e1ba83"
+  },
+  "source_files": 715,
+  "manifest_sha256": "6bd9d32fa1f70de47bb93cfea653f422aac44308731771be91453792c3317839",
+  "input_hashes": {
+    "PhysProof.lean": "8be9d1617222f0ae48d6a1af48d0c330ba23fa58697bc116ef3db10b7fde1fe0",
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockResampling.lean": "cbf66b6697a07ede9bec2c0273b0f65e2423171bf8bb249b95feb27ae5458ba4",
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockConditionalExpectation.lean": "5b5fcdbdf65f9ef5ac1918ed95278ed8c3f23582d214e273d6afbae5b7b7ff6e",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+  },
+  "command": "env -u SESSION_ID PHYSPROOF_AGENT=\"Codex loop integrator\" PHYSPROOF_INVESTIGATION_ID=wilson-block-integration-2026-10-12 PHYSPROOF_COORDINATION_ROLE=integrator PHYSPROOF_SESSION_ID=946 LAKE_NO_EMIT=1 PARALLEL_WORKERS=1 bash scripts/lake-build.sh",
+  "exit_code": 0,
+  "jobs": 9031,
+  "root_lint": [
+    "19667",
+    "6"
+  ],
+  "log_sha256": "1e3764a1f2bf43a822daae29481a74c00b8e1504ae424849ebcbcf305eda9a5c",
+  "gzip_sha256": "3a7cebc8ec0fad432b991c1410f6f40d5a3ddbb8d6078ba32794a99c23005a65",
+  "guards": {
+    "pure_kernel": 47,
+    "no_sorry": 12,
+    "printed_standard_only_closures": 7
+  },
+  "scope": "Full local private integration using a stable submitted expectation reflink cache, with no artifact copy back to canonical. Canonical build, source push, public readback and a fresh whole-project replay are separate stages.",
+  "boundary": "Actual bounded measurable all-real-coupling block average, detailed balance, stationarity and idempotence; almost-everywhere conditional expectation on retained outside sigma algebra. Proper full-action block retains positive variance; sparse weighted-positive versus plain-Haar-zero control stays separate. No L2, bundled transition kernel, convergence, M1, thermodynamic or continuum claim.",
+  "actual_build_lines": [
+    "\u2139 [9028/9031] Built PhysProof.Physics.QFT.Constructive.WilsonBlockResampling (7.1s)",
+    "\u2139 [9029/9031] Built PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation (1.6s)",
+    "\u26a0 [9030/9031] Built PhysProof (32s)"
+  ],
+  "smoke": {
+    "exit_code": 0,
+    "log": "dashboard-smoke.log",
+    "result": "All hard assertions passed; one existing soft D3 fallback warning."
+  },
+  "scanner_disclosure": "No new-module conditional-form, axiom-discharge or exfalso finding; one low-confidence lexical unused hMF finding reviewed as implicit gcongr positivity use."
+}
