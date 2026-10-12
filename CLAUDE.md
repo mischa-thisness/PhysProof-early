@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-12T03:58:53-06:00 -->
+<!-- Last updated: 2026-10-12T05:10:26-06:00 -->
 
 ## Current Project State
 
@@ -50,9 +50,8 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       945 sessions
+       947 sessions
 
 ### Next Priority
-The immediate consumer is endpoint gauge covariance for actual open paths. A center gauge at one endpoint should negate an SU(2) open-path trace while preserving the full Wilson law, forcing zero expectation when the endpoints differ. Closed and empty paths must remain explicit controls, and a nonzero variance witness should distinguish zero mean from a constant-zero observable. A shifted observable with mean one will test the stronger, false slogan that every non-invariant observable has zero mean.
-
+The direct next consumer is an L2 projection and variance decomposition for this same operator. The intended equation separates an observable's variance into the variance of its conditional mean and the squared residual that averaging removes. A retained outside observable must saturate the variance bound with positive variance; the whole-block open-path control must lose its conditional-mean variance. The block submissions themselves do not establish this extra result. A separate L2 module is now submitted at fixed signed tip 3b692583f5031afddb58f8d38848854418bca9b9, after its first target build passed 3,383 jobs with six no-sorry guards, twelve pure-kernel guards and four standard-only printed closures. Independent source and receipt review passed; combined integration, canonical validation and publication remain later work.
 - …(truncated — see latest journal)
