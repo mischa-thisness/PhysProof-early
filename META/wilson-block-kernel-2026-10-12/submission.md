@@ -121,3 +121,9 @@ scope and chronology match the source. Redundant raw logs are retained in
 private Git worktree administration; complete logs and console outputs remain
 in committed lossless gzip. No reviewer writes, compiler or cache action
 occurred.
+
+Session followup: after source commit c358f2dd and evidence commit eb69f4a88,
+the integrator explicitly assigned newly reserved session 947 for this
+chronology followup, branch push and registry submission. Both builds and
+their independent review remain session 946. No compiler or cache operation
+was performed after that assignment.
