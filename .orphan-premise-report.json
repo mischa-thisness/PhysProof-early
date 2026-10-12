@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T10:00:07.890643+00:00",
+  "generated": "2026-10-12T10:35:40.645072+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -4190,12 +4190,12 @@
   ],
   "skipped_external": {
     "distinct_symbols": 285,
-    "total_occurrences": 9293,
+    "total_occurrences": 9323,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "List",
-        793
+        802
       ],
       [
         "Set",
@@ -4203,7 +4203,7 @@
       ],
       [
         "Finset",
-        435
+        442
       ],
       [
         "Fin",
@@ -4211,7 +4211,7 @@
       ],
       [
         "Measurable",
-        358
+        362
       ],
       [
         "NormedAddCommGroup",
@@ -4259,7 +4259,7 @@
       ],
       [
         "Continuous",
-        139
+        143
       ],
       [
         "Group",
@@ -4317,7 +4317,7 @@
   },
   "data_alias_premises": {
     "distinct_symbols": 116,
-    "total_occurrences": 3122,
+    "total_occurrences": 3148,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -4334,7 +4334,7 @@
       ],
       [
         "ConfigSpace",
-        93
+        96
       ],
       [
         "Stmt",
@@ -4369,16 +4369,16 @@
         50
       ],
       [
+        "Site",
+        49
+      ],
+      [
         "FiniteSpectrum",
         41
       ],
       [
         "unitary",
         39
-      ],
-      [
-        "Site",
-        38
       ],
       [
         "Activation",
@@ -4410,19 +4410,19 @@
       ],
       [
         "Edge",
-        30
+        32
       ],
       [
         "SchwartzSpace4",
         29
       ],
       [
-        "BoseFockSpace",
-        28
+        "GaugeGroup",
+        29
       ],
       [
-        "GaugeGroup",
-        27
+        "BoseFockSpace",
+        28
       ],
       [
         "BosonNParticleSpaceAlg",
@@ -4500,15 +4500,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 710,
-    "declarations_parsed": 18880,
+    "files_scanned": 712,
+    "declarations_parsed": 18924,
     "prop_valued_defs": 121,
     "prop_def_unfoldings": 139,
-    "definition_sites": 4503,
+    "definition_sites": 4507,
     "producer_symbols": 1610,
-    "theorems_with_premises": 7297,
+    "theorems_with_premises": 7321,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 3122,
+    "data_alias_premises_skipped": 3148,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 84,

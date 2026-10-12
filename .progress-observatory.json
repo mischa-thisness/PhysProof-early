@@ -1,35 +1,44 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-12T10:17:39.158843+00:00",
-  "source_revision": "45e05d8184f007a19af034032c8efba660ba8e46",
+  "generated_at": "2026-10-12T10:53:48.051026+00:00",
+  "source_revision": "6f1b4a083a744b3a967ba4f7f1dfd44f258503f2",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "s945-codex-wilson-symmetry-outcome",
-        "session_id": "945",
-        "title": "Sparse Wilson-loop cancellation and actual gauge-law invariance",
-        "outcome": "Combined private integration passed 9027 jobs with 711 exact source hashes, 28 pure-kernel guards, 9 no-sorry guards and six standard-only printed closures. Sparse singleton action has a positive plaquette and zero larger rectangle at positive beta; actual full-torus site gauges preserve the probability law for all real beta.",
+        "id": "s946-codex-wilson-expectation-outcome",
+        "session_id": "946",
+        "title": "Zero open-path mean with fluctuations and actual Gibbs response",
+        "outcome": "The combined private integration passed 9029 jobs with 713 exact source hashes, ten no-sorry guards, 32 pure-kernel guards and seven standard-only printed closures. Actual distinct-endpoint SU2 paths have zero mean and positive variance for all real beta. Fixed-observable normalized expectation has derivative minus covariance with the action; the concrete full four-dimensional side-four action has strictly negative response.",
         "author": "Codex loop integrator",
-        "recorded_at": "2026-10-12T09:36:51.355336Z",
-        "record_path": "JOURNAL/continuity/s945-codex-wilson-symmetry-outcome.json",
-        "investigation_id": "wilson-symmetry-integration-2026-10-12",
+        "recorded_at": "2026-10-12T10:15:29.554233Z",
+        "record_path": "JOURNAL/continuity/s946-codex-wilson-expectation-outcome.json",
+        "investigation_id": "wilson-expectation-integration-2026-10-12",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [
       {
-        "id": "s944-codex-m2-publication-followup",
+        "id": "s946-codex-wilson-open-transport-answer",
         "author": "Codex loop integrator",
-        "recorded_at": "2026-10-12T09:37:20.191130Z",
-        "summary": "The finite-volume M2 result shipped as e122042b03b29d3bf4a5b00354c06c8abef15223. Canonical full 9025-job build compiled all three new modules and root; 709 source hashes and ilean freshness checked. Full deployment freshness passed 28/28 rows; journal, desktop/mobile SVG and three Lean module bytes exactly match the shipped commit. This is local integrated build and verified publication, not hosted CI, external bootstrap or fresh whole-project replay.",
+        "recorded_at": "2026-10-12T10:15:29.606474Z",
+        "summary": "The named endpoint-selection question is answered by the actual IsWalk endpoint covariance, genuine integrability, all-real-beta full-law zero expectation and positive variance. The compiled closed-backtrack and empty-path controls have mean one; an affine nongauge-invariant observable also has mean one. Combined private integration passed 9029 jobs with unchanged fixed worker source. This does not assert general Elitzur or M1 closure.",
+        "status": "answered",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s945-codex-symmetry-publication-followup",
+        "author": "Codex loop integrator",
+        "recorded_at": "2026-10-12T10:15:29.658787Z",
+        "summary": "Symmetry source shipped as 45e05d8184f007a19af034032c8efba660ba8e46. Canonical wrapper actually compiled both new modules and root, passing 9027 jobs with 711 matching source hashes and current interface artifacts. Full deployment freshness passed 28 rows; journal, both SVGs and both Lean sources match public bytes. This is integrated local build and verified publication, not hosted CI or an external bootstrap.",
         "status": "verified",
         "evidence_valid": true,
         "conflict": false
       }
     ],
-    "latest_session": "945",
+    "latest_session": "946",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1335,7 +1344,7 @@
           "limits": "Partition-function positivity is distinct from positivity of a signed observable's expectation.",
           "kind": "theorem"
         },
-        "consumer_count": 4,
+        "consumer_count": 5,
         "domains": [
           {
             "name": "Physics/QFT",
@@ -1362,6 +1371,12 @@
                 "name": "PhysProof.WilsonGibbs.wilsonPartitionZ_pos",
                 "file": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
                 "line": 212,
+                "kind": "theorem"
+              },
+              {
+                "name": "PhysProof.WilsonGibbsResponse.hasDerivAt_gibbsExpectation",
+                "file": "PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean",
+                "line": 111,
                 "kind": "theorem"
               }
             ]
@@ -1427,7 +1442,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "45e05d8184f007a19af034032c8efba660ba8e46",
+      "to_revision": "6f1b4a083a744b3a967ba4f7f1dfd44f258503f2",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1439,7 +1454,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "45e05d8184f007a19af034032c8efba660ba8e46",
+          "to_revision": "6f1b4a083a744b3a967ba4f7f1dfd44f258503f2",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1597,19 +1612,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "45e05d8184f007a19af034032c8efba660ba8e46",
+      "revision": "6f1b4a083a744b3a967ba4f7f1dfd44f258503f2",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "2f176245354ecb7515e21e8a87f1c9a1fd3055655d2ec961aa049df01a12a2b1"
+      "fingerprint": "c6384b13a7589e41310ed8acdd7912513ea08362d61a08d67853fbd5cdb6d385"
     },
     "replay": {
       "status": "stale",
       "revision": null,
-      "recorded_at": "2026-10-12T09:46:27Z",
-      "detail": "Environment replay: CLEAN (709 modules verified); replay verified artifacts since rebuilt (receipt fingerprint c4ae4462dc98, current 8c30d7f59832).",
-      "fingerprint": "c4ae4462dc98db9284fa2a4574bf9ddec06c7528ab99ec5087e69dfe8bcc140b",
-      "current_fingerprint": "8c30d7f5983296c940ba9d51bc3737c9fa9ef25017d2137cf4f646ebfec24019"
+      "recorded_at": "2026-10-12T10:26:27Z",
+      "detail": "Environment replay: CLEAN (711 modules verified); replay verified artifacts since rebuilt (receipt fingerprint 8c30d7f59832, current 707ba63f8f8b).",
+      "fingerprint": "8c30d7f5983296c940ba9d51bc3737c9fa9ef25017d2137cf4f646ebfec24019",
+      "current_fingerprint": "707ba63f8f8b508f44f290d68bb5b2aba6716fe12564b0c02d6de5b66148910a"
     },
     "publication": {
       "status": "stale",
@@ -1625,7 +1640,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-12T09:47:34.549560+00:00",
+      "recorded_at": "2026-10-12T10:27:12.582471+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1635,20 +1650,20 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 711,
+      "modules_measured": 713,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 8252
+      "excluded_unresolved_consumers": 8284
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
-    "review_lag_commits": 134,
+    "review_lag_commits": 143,
     "fingerprints": {
-      "lean_sources": "2f176245354ecb7515e21e8a87f1c9a1fd3055655d2ec961aa049df01a12a2b1",
-      "census": "5f58ac5930f11e45075afe9f91c5131882e09be50175d4315a51a47152be6b9d",
+      "lean_sources": "c6384b13a7589e41310ed8acdd7912513ea08362d61a08d67853fbd5cdb6d385",
+      "census": "6e9cee8fde154de7cfd34f7fc2bd089eb5d81c688235d0a5b77dad7451646e4f",
       "annotations": "0e3feb9accb86c0c066dd18745771ca515d7eecf5ef9c7fec7f77f9587d3e018"
     }
   }

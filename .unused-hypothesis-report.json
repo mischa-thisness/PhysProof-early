@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T10:32:09.231960+00:00",
+  "generated": "2026-10-12T11:08:14.597571+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -2277,6 +2277,18 @@
       "proof_preview": "by   cases i <;> simp_all [Instr.map,Instr.Within,retract,Function.comp_def]"
     },
     {
+      "name": "integrable_balanceIntegrand",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockResampling.lean",
+      "line": 269,
+      "unused": [
+        "hMF"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "N) (E := E)) := by   letI : IsProbabilityMeasure (configPairMeasure (N := N) (E := E)) := by     unfold configPairMeasure     infer_instance   obtain \u27e8C, D, hC,"
+    },
+    {
       "name": "integral_diagMeasure_gramSqrt",
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
       "line": 516,
@@ -3742,10 +3754,10 @@
     }
   ],
   "stats": {
-    "total_findings": 303,
+    "total_findings": 304,
     "findings_with_3plus": 17,
     "high_confidence": 14,
-    "low_confidence": 289,
+    "low_confidence": 290,
     "high_confidence_3plus": 3
   }
 }
