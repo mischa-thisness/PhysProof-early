@@ -1,0 +1,39 @@
+{
+  "name": "make-test",
+  "argv": [
+    "make",
+    "test"
+  ],
+  "effective_argv": [
+    "bwrap",
+    "--die-with-parent",
+    "--bind",
+    "/",
+    "/",
+    "--dev-bind",
+    "/dev",
+    "/dev",
+    "--bind",
+    "/home",
+    "/home",
+    "--bind",
+    "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/wrangler-home",
+    "/home/mischa/.wrangler",
+    "--",
+    "make",
+    "test"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/isolated-checkout",
+  "started_at": "2026-10-11T22:26:33.993779+00:00",
+  "finished_at": "2026-10-11T22:26:35.247493+00:00",
+  "duration_seconds": 1.254,
+  "exit_code": 2,
+  "timed_out": false,
+  "stdout": "make-test.stdout.txt",
+  "stderr": "make-test.stderr.txt",
+  "stdout_sha256": "b71bdafe6c54963a1543840943734d50389e3e85dff19c63c9c8c0ec548e21e9",
+  "stderr_sha256": "8287ba23d4191da265712e5646f5696e1f22421cbc64683ea863d5968e389294",
+  "unittest_counts": [
+    28
+  ]
+}

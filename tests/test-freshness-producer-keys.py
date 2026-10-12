@@ -35,6 +35,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
+
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
@@ -108,6 +109,136 @@ class ConsumersFollowTheirProducers(unittest.TestCase):
                        for pattern in row["inputs"]["sources"] for q in tree.root.glob(pattern)}
         self.assertIn("PhysProof.lean", produced)
         self.assertLessEqual(produced, watched)
+
+    def receipt_tree(self, root):
+        from _input_fingerprint import validation_build_reader
+        reader = validation_build_reader()
+        for rel, content in {'PhysProof.lean': 'import PhysProof.A', 'PhysProof/A.lean': '-- source',
+                             'lakefile.toml': 'name = "PhysProof"', 'lake-manifest.json': '{}',
+                             'lean-toolchain': 'leanprover/lean4:v4.30.0-rc1',
+                             'META/custom/build.log': 'Build completed successfully'}.items():
+            p = root / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(content)
+        receipt = dict(exit_code=0, source_fingerprint=reader.fingerprint(root),
+                       command='bash scripts/lake-build.sh',
+                       log='META/custom/build.log', log_sha256=reader.sha(root / 'META/custom/build.log'))
+        (root / 'META/custom/build.json').write_text(json.dumps(receipt))
+        (root / 'data').mkdir(exist_ok=True)
+        (root / reader.RECEIPT_INDEX).write_text(json.dumps(['META/custom/build.json']))
+        return reader, receipt
+
+    def test_ship_fingerprint_tracks_indexed_receipts_logs_reader_and_build_config(self):
+        from _input_fingerprint import tree_fingerprint, validation_build_inputs
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.receipt_tree(root)
+            required = ['data/validation-build-receipts.json', 'META/custom/build.json',
+                        'META/custom/build.log', 'scripts/build-unified-validation.py',
+                        'scripts/_input_fingerprint.py', 'PhysProof.lean', 'lake-manifest.json',
+                        'lakefile.toml', 'lean-toolchain']
+            self.assertLessEqual(set(required), set(validation_build_inputs(root)))
+            for rel in required:
+                with self.subTest(path=rel):
+                    before = tree_fingerprint(root)
+                    p = root / rel
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    if p.exists():
+                        old = p.stat().st_mtime_ns
+                        os.utime(p, ns=(old + 1000, old + 1000))
+                    else:
+                        p.write_text('# new reader')
+                    self.assertNotEqual(before, tree_fingerprint(root))
+
+    def test_indexed_input_collector_rejects_escaping_and_symlink_paths(self):
+        from _input_fingerprint import validation_build_receipt_inputs
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / 'tree'
+            root.mkdir()
+            reader, receipt = self.receipt_tree(root)
+            outside = Path(tmp) / 'outside.json'
+            outside.write_text(json.dumps(receipt))
+            (root / 'linked.json').symlink_to(outside)
+            (root / 'linked-dir').symlink_to(root / 'META/custom', target_is_directory=True)
+            (root / reader.RECEIPT_INDEX).write_text(json.dumps([
+                'META/custom/build.json', str(outside), '../outside.json',
+                'linked.json', 'linked-dir/build.json', None]))
+            self.assertEqual(set(validation_build_receipt_inputs(root)), {
+                str(reader.RECEIPT_INDEX), 'META/custom/build.json', 'META/custom/build.log'})
+            self.assertTrue(reader.build_receipt(root, reader.fingerprint(root))[2])
+            for log in ('../outside.json', str(outside), 'linked.json', 'linked-dir/build.log'):
+                with self.subTest(log=log):
+                    receipt['log'] = log
+                    (root / 'META/custom/build.json').write_text(json.dumps(receipt))
+                    self.assertNotIn(log, validation_build_receipt_inputs(root))
+                    self.assertFalse(reader.build_receipt(root, reader.fingerprint(root))[2])
+            (root / reader.RECEIPT_INDEX).unlink()
+            (root / reader.RECEIPT_INDEX).symlink_to(outside)
+            self.assertEqual(validation_build_receipt_inputs(root), [])
+            self.assertFalse(reader.build_receipt(root, reader.fingerprint(root))[2])
+
+    def test_indexed_collector_never_copies_environment_or_git_credentials(self):
+        from _input_fingerprint import validation_build_receipt_inputs
+        cdf = load('_private_receipt_sandbox', 'check-dashboard-freshness.py')
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            reader, receipt = self.receipt_tree(root)
+            private = ['.env', '.env.local', '.git/config', 'META/custom/.env.secret',
+                       'META/custom/.git/config']
+            for rel in private:
+                p = root / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text('{"fixture": "synthetic private data"}')
+            (root / reader.RECEIPT_INDEX).write_text(json.dumps(['META/custom/build.json', *private]))
+            for rel in private:
+                with self.subTest(path=rel):
+                    receipt['log'] = rel
+                    receipt['log_sha256'] = reader.sha(root / rel)
+                    (root / 'META/custom/build.json').write_text(json.dumps(receipt))
+                    self.assertTrue(set(private).isdisjoint(validation_build_receipt_inputs(root)))
+                    self.assertTrue(set(private).isdisjoint(cdf.sbx._validation_build_receipts(root)))
+                    self.assertFalse(reader.build_receipt(root, reader.fingerprint(root))[2])
+
+    def test_progress_row_tracks_changed_indexed_log(self):
+        cdf = load('_build_freshness_checker', 'check-dashboard-freshness.py')
+        manifest = json.loads((SCRIPTS / 'dashboard-freshness/manifest.json').read_text())
+        row = next(r for r in manifest['rows'] if r.get('stat') == 'Progress line')
+        self.assertTrue(row['inputs']['validation_build_receipts'])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.receipt_tree(root)
+            for p in root.rglob('*'):
+                if p.is_file():
+                    os.utime(p, (T0, T0))
+            ck = SimpleNamespace(root=root, shipped=None, live={}, hostname='fixture', head=None,
+                                 manifest={'_writers': {}}, _glob_cache={})
+            ck.publish_block = lambda *args: {}
+            ck.ship_window = lambda: (STAMP_T, STAMP_T, 'fixture')
+            ck.live_revision = lambda: None
+            ck.glob_mtimes = lambda p: cdf.Checker.glob_mtimes(ck, p)
+            self.assertEqual(cdf.Checker.row_moved(ck, row), [])
+            os.utime(root / 'META/custom/build.log', (NEWER_T, NEWER_T))
+            ck._glob_cache = {}
+            self.assertIn('META/custom/build.log', ' '.join(cdf.Checker.row_moved(ck, row)))
+
+    def test_freshness_sandbox_copies_receipts_and_logs_for_same_build_verdict(self):
+        cdf = load('_build_sandbox_checker', 'check-dashboard-freshness.py')
+        obs = load('_build_sandbox_progress', 'build-progress-observatory.py')
+        manifest = json.loads((SCRIPTS / 'dashboard-freshness/manifest.json').read_text())
+        self.assertIn('validation_build_receipts', manifest['sandbox']['collectors'])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / 'tree'
+            root.mkdir()
+            self.receipt_tree(root)
+            spec = dict(dirs=['PhysProof', 'data'], collectors=['validation_build_receipts'])
+            sandbox = cdf.sbx.Sandbox(root, spec, parent=Path(tmp) / 'sandboxes', confine='none')
+            self.addCleanup(sandbox.cleanup)
+            sandbox.build()
+            self.assertEqual(obs.local_build_evidence(root), obs.local_build_evidence(sandbox.dir))
+            self.assertEqual(obs.local_build_evidence(sandbox.dir)['status'], 'available')
+            for rel in ('META/custom/build.json', 'META/custom/build.log'):
+                self.assertEqual((root / rel).read_bytes(), (sandbox.dir / rel).read_bytes())
+                self.assertNotEqual((root / rel).stat().st_ino, (sandbox.dir / rel).stat().st_ino)
 
     def test_graph_audit_sees_a_rebuilt_root_ilean(self):
         ga = load("_rml_graph_audit", "graph-audit.py")

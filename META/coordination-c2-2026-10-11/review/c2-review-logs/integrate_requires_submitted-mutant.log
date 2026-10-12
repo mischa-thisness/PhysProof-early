@@ -1,0 +1,19 @@
+test_integrate_rejects_active_handoff_with_retained_landed_submission (mutation_tests.Dispositions.test_integrate_rejects_active_handoff_with_retained_landed_submission) ... FAIL
+
+======================================================================
+FAIL: test_integrate_rejects_active_handoff_with_retained_landed_submission (mutation_tests.Dispositions.test_integrate_rejects_active_handoff_with_retained_landed_submission)
+----------------------------------------------------------------------
+coordination_dispositions.CoordinationError: Invalid integration audit; preserve it and investigate
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/integrate_requires_submitted-mutant/tests/test-coordination-dispositions.py", line 433, in test_integrate_rejects_active_handoff_with_retained_landed_submission
+    with self.assertRaisesRegex(c.CoordinationError, "submitted claim"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "submitted claim" does not match "Invalid integration audit; preserve it and investigate"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.106s
+
+FAILED (failures=1)

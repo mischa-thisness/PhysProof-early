@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "s938-codex-hydrogen-finite-mass-handoff",
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "938",
+  "investigation_id": "hydrogen-finite-mass",
+  "subject": {
+    "kind": "decision",
+    "id": "s936-hydrogen-controlled-remainder"
+  },
+  "status": "open",
+  "summary": "The finite-mass comparison is integrated, but deriving a controlled joint omitted-term bound remains open. The branch codex/hydrogen-validation-handoff carries the evidence reconciliation. Before publishing a newer main, the integrator must record its full build without overwriting old receipts, review Progress evidence, regenerate the catalogue and graph, then run smoke and exact-revision live freshness checks. This seat did not publish during the resume under the new single-integrator rules.",
+  "evidence": [
+    {
+      "label": "Integrator handoff with scientific scope and publication boundaries",
+      "path": "META/hydrogen-recoil-936/resume-2026-10-11/HANDOFF.md"
+    },
+    {
+      "label": "Independent current main and live audit",
+      "path": "META/hydrogen-recoil-936/resume-2026-10-11/reconciliation-live-audit.json"
+    },
+    {
+      "label": "Freshness regressions on current main",
+      "path": "META/hydrogen-recoil-936/resume-2026-10-11/freshness-regressions.log"
+    },
+    {
+      "label": "Retained exact-commit verification",
+      "path": "META/hydrogen-recoil-936/verification-final/independent-summary.json"
+    }
+  ],
+  "recorded_at": "2026-10-11T19:48:02.574705Z"
+}

@@ -1,0 +1,887 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-11T20:05:42.549760+00:00",
+  "author": "Codex independent recoil reviewer",
+  "session": 938,
+  "investigation": "hydrogen-docs-refresh",
+  "status": "pass",
+  "scope": "Authored Progress source and scientific-scope review only. No Lean build, kernel census, independent replay, generated report, or publication is certified by this review.",
+  "prior_reviewed_revision": "d9c07b698a025479c9021510ddaf3b3214dcf306",
+  "reviewed_revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+  "annotation": {
+    "path": "data/progress-evidence.json",
+    "sha256_before": "87144498087db0da795666b89ca0f5b57eecbdb5b1d5cc8f97a135a9a460e765",
+    "sha256_after": "ad72ea88d93877111a260a3a8160c0a688e83ba6c1a04a2f9b1ff2fa23bb5042"
+  },
+  "method": "Used the production source_files/inventory scanner on exact Git archives. Checked all current and historical declaration references, unchanged full source bytes and unchanged project import ancestry; re-read the hydrogen model, ratio identity, positive-denominator sign proof, displayed-energy exclusion, nonempty state/scale witnesses, and exact correction-budget certificate. Checked the historical census pair against its pinned fingerprints. Reviewed newer quantum-operator and Wilson-plaquette source additions for scope effects.",
+  "source_fingerprints": {
+    "d9c07b698a025479c9021510ddaf3b3214dcf306": "2db16c234ee79e232566ee6fa0ca32286890a9d6f654c14d87632a84fb7d1857",
+    "0c97b72a20f543c197a74b1fc50b5900af681d7c": "6cec9a289678ffffcf105da405cc865c21dfdc8b1446a612e6d419660708f831"
+  },
+  "working_lean_matches_reviewed_commit": true,
+  "scanner": {
+    "path": "scripts/build-progress-observatory.py",
+    "sha256": "d17065b77efb652ed5a3209f59caee63003b40352a4ab86326b9e1e596146be9"
+  },
+  "summary": {
+    "lean_reference_occurrences": 55,
+    "current_reference_occurrences": 45,
+    "historical_reference_occurrences": 10,
+    "resolved": 55,
+    "missing": 0,
+    "ambiguous": 0,
+    "signature_changes": 0,
+    "referenced_whole_source_changes": 0,
+    "project_import_ancestry_files": 133,
+    "changed_project_import_ancestry_files": [],
+    "corrected_current_line_hints": 4
+  },
+  "reference_checks": [
+    {
+      "annotation_path": "/comparisons/0/retirement",
+      "name": "PhysProof.stones_theorem_bijection_nontrivial_axiom",
+      "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe",
+      "historical": true,
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 3271,
+      "signature_sha256": "dbe99836c11ded2192a9ca6295680feffe38c046e58f44c76e1d9037f6bf0cdd",
+      "source_sha256": "3f67c6ba6e13e42dd38ce0eef5152f96599e262e16027e187c0f4838593752bf",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/comparisons/0/retirement_before",
+      "name": "PhysProof.stones_theorem_bijection_nontrivial_axiom",
+      "revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
+      "historical": true,
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 3079,
+      "signature_sha256": "dbe99836c11ded2192a9ca6295680feffe38c046e58f44c76e1d9037f6bf0cdd",
+      "source_sha256": "23c07aed116fdd284ba6ac347464ac91911bbe301eee6d89a7e5ee413ed727a9",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/comparisons/0/promoted_declarations/0",
+      "name": "PhysProof.stones_theorem_bijection_nontrivial_axiom",
+      "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe",
+      "historical": true,
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 3271,
+      "signature_sha256": "dbe99836c11ded2192a9ca6295680feffe38c046e58f44c76e1d9037f6bf0cdd",
+      "source_sha256": "3f67c6ba6e13e42dd38ce0eef5152f96599e262e16027e187c0f4838593752bf",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/comparisons/0/promoted_declarations/1",
+      "name": "PhysProof.stones_theorem_unconditional",
+      "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe",
+      "historical": true,
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 3639,
+      "signature_sha256": "95b1cb43960b7f37df924558eddc479d5889ce0dd40c7521766d06f6c3955c76",
+      "source_sha256": "3f67c6ba6e13e42dd38ce0eef5152f96599e262e16027e187c0f4838593752bf",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/landmarks/0/declaration",
+      "name": "PhysProof.stones_theorem_unconditional",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 4854,
+      "signature_sha256": "95b1cb43960b7f37df924558eddc479d5889ce0dd40c7521766d06f6c3955c76",
+      "source_sha256": "68298fff5d6ebf20db04bee008fe75fc447b6705919971b8bc1ead0ba15bcbf6",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/landmarks/1/declaration",
+      "name": "PhysProof.it_from_bit",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+      "line": 323,
+      "signature_sha256": "da49fe20641e02efff79983ce26d7e046f28558e0ab131ad72d2997a2bb1512e",
+      "source_sha256": "77ea448603e9dbcd4f2d591acea7943764a8dd7fa9c224eb4d1ed6a111364f50",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/landmarks/2/declaration",
+      "name": "PhysProof.BorelPVM.spectral_theoremB_operator",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 656,
+      "signature_sha256": "047de97c1a129635152321641f3c30352fcc7b00ae42488281c65178bc7c12a8",
+      "source_sha256": "e255274045b97959534045075ec7c0cba2baecbf8763fd2c49388a0f2070003c",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/landmarks/3/declaration",
+      "name": "PhysProof.Awareness.physproof_isAwareRich",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 218,
+      "signature_sha256": "651eb5f7f7b7f9d15f021d4acf902411eaeb49ca0e6ffcfb54ee9183872668d6",
+      "source_sha256": "fa5ab595fb4ed94862a933c7bbfa22d279fae7b6be5b843dc050fd88d987f632",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/landmarks/4/declaration",
+      "name": "PhysProof.yang_mills_existence_and_mass_gap_unconditional",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 536,
+      "signature_sha256": "bc92eaa81bcb24e8c1ac61b144388cb8cde9a0615d9e9aeb4454b7f73ac30d1f",
+      "source_sha256": "04a560a9c8567aa12fdc5234f64bef74585ef0e5770c37e3bd4efdaa9beee382",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/landmarks/5/declaration",
+      "name": "PhysProof.freeScalarField_isWightman",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1498,
+      "signature_sha256": "080f64aaa13a70591badbf4b7479ac9fd978cce25ef1eb0d9f0fa95106c48cd4",
+      "source_sha256": "71c41712767699fc7be2b86c5772bee9c03115ce2251417bad3cb8415b6e51f2",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/landmarks/6/declaration",
+      "name": "PhysProof.Metatheory.HonestGaps.is_implies_ought_gap",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+      "line": 144,
+      "signature_sha256": "2a8f09f89e1432d279eb4dd8d1c26a49658f519bc01dcd7787b48e4cc97416e8",
+      "source_sha256": "9f689fa936e42a74ff7560e78d40f184a251cb7dbdcd66c3c9aa4b13c2a3a502",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/0/source",
+      "name": "PhysProof.stones_theorem_forward_nativeBorel",
+      "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe",
+      "historical": true,
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 3199,
+      "signature_sha256": "5285578c612375f885db24da32f536c7caa9ccba06d4637cc9954270b899d3c6",
+      "source_sha256": "3f67c6ba6e13e42dd38ce0eef5152f96599e262e16027e187c0f4838593752bf",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/0/before_source",
+      "name": "PhysProof.stones_theorem_forward_borel_unconditional",
+      "revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
+      "historical": true,
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 2418,
+      "signature_sha256": "2787c621f6f6bca935ad5fb11e4c1631e027286018ae0c24635c477b3b67f8d5",
+      "source_sha256": "23c07aed116fdd284ba6ac347464ac91911bbe301eee6d89a7e5ee413ed727a9",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/0/supporting_sources/0",
+      "name": "PhysProof.BorelPVM.spectral_theoremB_operator",
+      "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe",
+      "historical": true,
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 401,
+      "signature_sha256": "047de97c1a129635152321641f3c30352fcc7b00ae42488281c65178bc7c12a8",
+      "source_sha256": "03d84ee034e05ea6a691964040a7e868b89add1c97422821b36b314001851a71",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/1/source",
+      "name": "PhysProof.BorelPVM.mem_unitaryGroup_generator_domain",
+      "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe",
+      "historical": true,
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 3172,
+      "signature_sha256": "0b6efdd56c6c8ee968b214ca80466c96d6b6936fd0c0033d202d604f94bdd3b5",
+      "source_sha256": "3f67c6ba6e13e42dd38ce0eef5152f96599e262e16027e187c0f4838593752bf",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/1/supporting_sources/0",
+      "name": "PhysProof.BorelPVM.unitaryGroup_generator",
+      "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe",
+      "historical": true,
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 3161,
+      "signature_sha256": "6ede6115b73db028f529c374a1829764b8dadba901ee1f6cd3379be162788dfe",
+      "source_sha256": "3f67c6ba6e13e42dd38ce0eef5152f96599e262e16027e187c0f4838593752bf",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/1/supporting_sources/1",
+      "name": "PhysProof.UnboundedOperator.IsSelfAdjoint.eq_of_symmetric_extension",
+      "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe",
+      "historical": true,
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 3125,
+      "signature_sha256": "4fdd1c7568863bb73b7e83828fa897582d30c5d9956993e86f6e265901d38481",
+      "source_sha256": "3f67c6ba6e13e42dd38ce0eef5152f96599e262e16027e187c0f4838593752bf",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/2/source",
+      "name": "PhysProof.Awareness.declared_strictly_below_rich",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 281,
+      "signature_sha256": "3744889b427a8b6baf2b7f4802c33afefcfa99b4a4d5d16aa23d2e6159a372df",
+      "source_sha256": "fa5ab595fb4ed94862a933c7bbfa22d279fae7b6be5b843dc050fd88d987f632",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/2/supporting_sources/0",
+      "name": "PhysProof.Awareness.physproof_isAwareRich",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 218,
+      "signature_sha256": "651eb5f7f7b7f9d15f021d4acf902411eaeb49ca0e6ffcfb54ee9183872668d6",
+      "source_sha256": "fa5ab595fb4ed94862a933c7bbfa22d279fae7b6be5b843dc050fd88d987f632",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/2/supporting_sources/1",
+      "name": "PhysProof.Awareness.physproof_isAwareRich_to_declared",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 229,
+      "signature_sha256": "2c6071f1202ef508369a05f20026d0abb6297db535aae1bf03f185fc6fecd5fe",
+      "source_sha256": "fa5ab595fb4ed94862a933c7bbfa22d279fae7b6be5b843dc050fd88d987f632",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/3/source",
+      "name": "PhysProof.LatticeRectangle.wilsonW_one_one",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+      "line": 205,
+      "signature_sha256": "d710ed0509afca8335ec246d121e97041d1a89dd5520cc0c742e8356b3347a2d",
+      "source_sha256": "f8572e09e7fcf3ce96f44321cbf63c62dfd0a7dc554c68d758225a9a09ebf3ed",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/3/supporting_sources/0",
+      "name": "PhysProof.LatticeRectangle.rectangleLoop_isClosed",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 262,
+      "signature_sha256": "ebe97f6ec239b3164d7e2f1b67844ad057baafdcd484432570f64820d2e59ee2",
+      "source_sha256": "5912eb31d461b420242fb62e90c8576a587dd69a67fad25a3853738a99531719",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/3/supporting_sources/1",
+      "name": "PhysProof.LatticeRectangle.wilsonW_zero_zero",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+      "line": 223,
+      "signature_sha256": "cf38a65be6ecbb2cdc8cc90980a3367ac5f96e35219712862aaf9d2212ff1772",
+      "source_sha256": "f8572e09e7fcf3ce96f44321cbf63c62dfd0a7dc554c68d758225a9a09ebf3ed",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/4/source",
+      "name": "PhysProof.ProjectionValuedMeasure.pvmBorelOp_eq_offDiagOp",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Analysis/UnboundedOperator/CalculusIdentification.lean",
+      "line": 76,
+      "signature_sha256": "ad4d7d4fcdcb8b712255b717247334aa8fa9f3020571495813af431d1c1295bb",
+      "source_sha256": "e2a5e3aed6359ee4fb39f8cf77917e4e80b91c58dfb7f9d2574219bf92a8dfa6",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/4/supporting_sources/0",
+      "name": "PhysProof.ProjectionValuedMeasure.offDiagOp_mul",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Analysis/UnboundedOperator/CalculusIdentification.lean",
+      "line": 92,
+      "signature_sha256": "404569185ad1f5f64339c7764a6f4629dbfdade5c325362c584b5154d06ff036",
+      "source_sha256": "e2a5e3aed6359ee4fb39f8cf77917e4e80b91c58dfb7f9d2574219bf92a8dfa6",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/4/supporting_sources/1",
+      "name": "PhysProof.ProjectionValuedMeasure.pvmBorelOp_adjoint",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Analysis/UnboundedOperator/CalculusIdentification.lean",
+      "line": 135,
+      "signature_sha256": "09790a318d5b80c5f8e079999f25dc5a7f35e15427286f50f4b0935dcc513bcd",
+      "source_sha256": "e2a5e3aed6359ee4fb39f8cf77917e4e80b91c58dfb7f9d2574219bf92a8dfa6",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/5/source",
+      "name": "PhysProof.hydrogen_correction_certificate",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "line": 378,
+      "signature_sha256": "2467df7aa38b3665a7bacb70a7ef392c652a8621fae915776813ad6a251872ff",
+      "source_sha256": "f58ba12c2824349be89f6b0d7b00ca2bd5d94455a527c780cc822c90ebcaa7f9",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/5/supporting_sources/0",
+      "name": "PhysProof.CoulombDirac.polynomial_energy",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean",
+      "line": 135,
+      "signature_sha256": "094a7c9a4f6329d09dbb5b38cd8cd8cf681465ea0775012bdd6111e7dda5e6d5",
+      "source_sha256": "3b9b49a3da4e52ae82572cd24baf7a27560114bd94f20952073337644c2f8654",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/5/supporting_sources/1",
+      "name": "PhysProof.CoulombDirac.hydrogen_four_levels_exist",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
+      "line": 280,
+      "signature_sha256": "2c4b796769d2bf85b03251f93a884b31ce41383b1b46b2c79b8a44cd22b071e4",
+      "source_sha256": "16bffde6a538542b1103da0b296190c722ea672be963da95328f9f87e532d837",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/5/supporting_sources/2",
+      "name": "PhysProof.CoulombDirac.transitionRatio_bounds",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean",
+      "line": 155,
+      "signature_sha256": "b65c9880a722f7aebf4c259922953f24b80106f7e8ad490b1ff097ef9015e57f",
+      "source_sha256": "2010dd4c195bd984bd67ea1211872c82109120fe910f966671badb40b21f61c4",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/6/source",
+      "name": "PhysProof.hydrogen_finite_mass_certificate",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+      "line": 171,
+      "signature_sha256": "2c6d783279bef1b54c071efa2f54bcdd502b5d412ac75e0f2b2e368b9d7fe442",
+      "source_sha256": "ff434e8c2e26f1bb10453122a0842d94751618c4ce6e1a96b1cfb166a34bf520",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/6/supporting_sources/0",
+      "name": "PhysProof.CoulombFiniteMass.quadraticEnergy_eq_binding",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+      "line": 56,
+      "signature_sha256": "ec024b2bc5aea350ca005e06f4bc88082d6ae4a859f35920e806d3fb29a4b4bb",
+      "source_sha256": "79053c1101f7ddaa7ad8bd34a1075714a6ec1d204ac914bdfcf4969da500fe3b",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/6/supporting_sources/1",
+      "name": "PhysProof.CoulombFiniteMass.angular_centroid_cancels",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+      "line": 67,
+      "signature_sha256": "d23aeea63613cb7cc5618fdeb4206ab320facd7a7953a4c6dbc2834003101f25",
+      "source_sha256": "79053c1101f7ddaa7ad8bd34a1075714a6ec1d204ac914bdfcf4969da500fe3b",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/6/supporting_sources/2",
+      "name": "PhysProof.CoulombFiniteMass.transitionRatio_lt_dirac",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+      "line": 129,
+      "signature_sha256": "6fb31a8b302bca1ac94a4634ff14bf2c9c44a3c091db0761c5ebe4feec62501c",
+      "source_sha256": "99760de3b216477898e1fadd7c48f906ef8568acc6f915b0554e972bb1ae8bad",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/6/supporting_sources/3",
+      "name": "PhysProof.CoulombFiniteMass.transitionRatio_bounds",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+      "line": 159,
+      "signature_sha256": "5c1dbb0e2858160e562adace0047066980c3cf4505b7408016f08a894b2427f1",
+      "source_sha256": "99760de3b216477898e1fadd7c48f906ef8568acc6f915b0554e972bb1ae8bad",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/6/supporting_sources/4",
+      "name": "PhysProof.hydrogen_omitted_terms_must_meet_budget",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+      "line": 73,
+      "signature_sha256": "42270e7b9f09e50245641e77a7ef6084ac8938fae032729ef410e6edb108c5f1",
+      "source_sha256": "ff434e8c2e26f1bb10453122a0842d94751618c4ce6e1a96b1cfb166a34bf520",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/scope_gains/6/supporting_sources/5",
+      "name": "PhysProof.hydrogen_excludes_displayed_mass_model",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+      "line": 113,
+      "signature_sha256": "81d745a566ac96ae7c0f6c873df85a9fce641d5f7acdcb8de0d7bce1a64c0fe1",
+      "source_sha256": "ff434e8c2e26f1bb10453122a0842d94751618c4ce6e1a96b1cfb166a34bf520",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/reuse_candidates/0",
+      "name": "PhysProof.gapDetectorUnary_correct",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 339,
+      "signature_sha256": "79029e7bb8c98b7814aaf6931e6d67a4dcbf07ced1944bdca79520a80c5082db",
+      "source_sha256": "fe877c0b1e0e868782ea57d98880419e93d54573a34eaa5ea1e7c33df8f0689e",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/reuse_candidates/1",
+      "name": "PhysProof.it_from_bit",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+      "line": 323,
+      "signature_sha256": "da49fe20641e02efff79983ce26d7e046f28558e0ab131ad72d2997a2bb1512e",
+      "source_sha256": "77ea448603e9dbcd4f2d591acea7943764a8dd7fa9c224eb4d1ed6a111364f50",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/reuse_candidates/2",
+      "name": "PhysProof.BorelPVM.spectral_theoremB_operator",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 656,
+      "signature_sha256": "047de97c1a129635152321641f3c30352fcc7b00ae42488281c65178bc7c12a8",
+      "source_sha256": "e255274045b97959534045075ec7c0cba2baecbf8763fd2c49388a0f2070003c",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/reuse_candidates/3",
+      "name": "PhysProof.ProjectionValuedMeasure.pvmBorelOp_eq_offDiagOp",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Analysis/UnboundedOperator/CalculusIdentification.lean",
+      "line": 76,
+      "signature_sha256": "ad4d7d4fcdcb8b712255b717247334aa8fa9f3020571495813af431d1c1295bb",
+      "source_sha256": "e2a5e3aed6359ee4fb39f8cf77917e4e80b91c58dfb7f9d2574219bf92a8dfa6",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/reuse_candidates/4",
+      "name": "PhysProof.WilsonGibbs.partitionZ_pos",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+      "line": 94,
+      "signature_sha256": "ab641c14cb9470df688f6df49dcf6693c7c7115318b215f944f5cbd2e4f66117",
+      "source_sha256": "5a76f92b26e039fc2627bab046d4ee87c79082930167778dbc048b8cb15016a2",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/frontier/0/target",
+      "name": "PhysProof.Constructive.WilsonLoopExpectation",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "line": 716,
+      "signature_sha256": "4f3bd62c4a1621d565ec1a2eaccdc93ffc9bbb224e2c3061ccbf1914d461639d",
+      "source_sha256": "cd2fdd2f65764a3b25e1e14023400b87f62a282d03ec0ca90b057b688c79775d",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/frontier/0/prerequisites/0",
+      "name": "PhysProof.LatticeRectangle.plaqExpectation_pos",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean",
+      "line": 103,
+      "signature_sha256": "d56545615d403d3dfc68a5d132e60aec460d1b4c5af94cd1eae944890020a281",
+      "source_sha256": "1081bb71e9e600c5944d63a5ad850f87ddcd630ec2992de5006fbd0c55122a68",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/frontier/0/prerequisites/1",
+      "name": "PhysProof.WilsonGibbs.haar_point_refutes_positivity",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean",
+      "line": 163,
+      "signature_sha256": "8650847e5020fe16899f3af2581e8ec9eb0dca0d059db046603b53fe451ffdcb",
+      "source_sha256": "8d2d80e53fc84cb4b82aac3f204585de5b7edd1fe21f322fba197cb5036e2cfa",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/dead_ends/0/witness",
+      "name": "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence_refuted",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 2151,
+      "signature_sha256": "a034555adb72866112c4acbfc32b1926c80b09ac0354a1c0e82bbe7b2aaab4b8",
+      "source_sha256": "0ede4ae5b678070e394e14f4f681a196a1f5116325ed3fc65b35a25fb2c4db98",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/dead_ends/0/supporting_sources/0",
+      "name": "PhysProof.ProjectionValuedMeasure.stepApproxLimit_not_indicatorCalculus",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 3336,
+      "signature_sha256": "a7c6e8e0b65e8e40b8f40788876213513cc039d19ceddad50ca6d2806cb6a6ae",
+      "source_sha256": "0ede4ae5b678070e394e14f4f681a196a1f5116325ed3fc65b35a25fb2c4db98",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/dead_ends/1/witness",
+      "name": "PhysProof.bisectLimit_is_eigenvalue_hypothesis_yields_false",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 987,
+      "signature_sha256": "93e7a4355926dc06f623eb0680f92120703969f543eee79fdbf20d3ac6ce31e4",
+      "source_sha256": "78d22cc35ec10445f991ae54de2b6640f2525b87fb63274021ba3b267ab50486",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/dead_ends/1/supporting_sources/0",
+      "name": "PhysProof.bisectNth_converges_to_ith_hypothesis_yields_false",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 994,
+      "signature_sha256": "5856d286151a0578846e631f4022dc7332180a43cf675e583e694e01c8f4f88d",
+      "source_sha256": "78d22cc35ec10445f991ae54de2b6640f2525b87fb63274021ba3b267ab50486",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/dead_ends/1/supporting_sources/1",
+      "name": "PhysProof.sturmCounterexample_not_unreducedTridiagonal",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 1047,
+      "signature_sha256": "f452999352d2f56d16ac4a558f8917f2927ae243103e16409a5a16019d58c31d",
+      "source_sha256": "78d22cc35ec10445f991ae54de2b6640f2525b87fb63274021ba3b267ab50486",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/dead_ends/2/witness",
+      "name": "PhysProof.hminors_forall_threshold_unsatisfiable",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 1069,
+      "signature_sha256": "2b65592cfa81f1fe0c8153630a3279303a9219e889e4286b2418b420fa6e987d",
+      "source_sha256": "78d22cc35ec10445f991ae54de2b6640f2525b87fb63274021ba3b267ab50486",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/dead_ends/3/witness",
+      "name": "PhysProof.WilsonGibbs.haar_point_refutes_positivity",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean",
+      "line": 163,
+      "signature_sha256": "8650847e5020fe16899f3af2581e8ec9eb0dca0d059db046603b53fe451ffdcb",
+      "source_sha256": "8d2d80e53fc84cb4b82aac3f204585de5b7edd1fe21f322fba197cb5036e2cfa",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/dead_ends/3/supporting_sources/0",
+      "name": "PhysProof.LatticeRectangle.su2_anchor_zero_at_haar_positive_beyond",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean",
+      "line": 159,
+      "signature_sha256": "51add5d6374b6c3814b53604bb2144d8203bc7a259a305caf89b57f7f9b257f7",
+      "source_sha256": "1081bb71e9e600c5944d63a5ad850f87ddcd630ec2992de5006fbd0c55122a68",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/dead_ends/4/witness",
+      "name": "PhysProof.Awareness.bf_unrestrictedSRT_false",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 331,
+      "signature_sha256": "df7d69f868e38f5dbc0dc483499815722a91cb6e0df9d4fdd70dc00220b2ddb7",
+      "source_sha256": "0edc4423e6dad7112a8c2d168129b6da971198ba253ada1a631674c2735236b2",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    },
+    {
+      "annotation_path": "/dead_ends/5/witness",
+      "name": "PhysProof.Awareness.declared_strictly_below_rich",
+      "revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+      "historical": false,
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 281,
+      "signature_sha256": "3744889b427a8b6baf2b7f4802c33afefcfa99b4a4d5d16aa23d2e6159a372df",
+      "source_sha256": "fa5ab595fb4ed94862a933c7bbfa22d279fae7b6be5b843dc050fd88d987f632",
+      "prior_signature_unchanged": true,
+      "whole_source_unchanged": true
+    }
+  ],
+  "historical_pairings": [
+    {
+      "side": "before",
+      "revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
+      "source_fingerprint": "5f0078f21601d4cbe5d4cb80a882072e579d18e150d8f322a486efaee10f99e0",
+      "census_sha256": "e562a07150e5ce201a4a755188a81605b8a63968350b663dc2263ffe68e9b7b8",
+      "pairing_matches": true
+    },
+    {
+      "side": "after",
+      "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe",
+      "source_fingerprint": "a6ff137b802ceee0fa8b99ce540df4be4281aa037c126f9384440a0d6ad8ce0d",
+      "census_sha256": "45e5989c45f6920cc1777b13cf313eb9f4f332820e3f120019cdc1f75f3b83b1",
+      "pairing_matches": true
+    }
+  ],
+  "prior_immutable_reviews": [
+    {
+      "path": "META/hydrogen-recoil-936/final-proof-review.json",
+      "sha256": "f9bfa73555d35cc3584639aaf1878f5c55d57061f8c546acff6aaa63abeadd87"
+    },
+    {
+      "path": "META/hydrogen-recoil-936/relocation-review.json",
+      "sha256": "40850ccb469972b4a5f72f095dfc5d7d5fdabb6c663d85cccc0becc30a6fc1c6"
+    },
+    {
+      "path": "META/hydrogen-recoil-936/progress-integration-review.json",
+      "sha256": "4405f8930eb2d53607fde13af7b3044622179805290d8db89ca0af097d6d1670"
+    },
+    {
+      "path": "META/hydrogen-recoil-936/progress-relocation-review.json",
+      "sha256": "bfd94d63db18b4263abc417b63d3df0ce67b56d8aea60327c95cabca170e1c16"
+    },
+    {
+      "path": "META/hydrogen-recoil-936/progress-review.json",
+      "sha256": "e00751138fe8dd9a4c5bdec85995832ae310b19610f84fbde847a918d3044387"
+    }
+  ],
+  "hydrogen_source_bindings": [
+    {
+      "path": "PhysProof/Computable/HydrogenDiracEnclosure.lean",
+      "sha256": "7412926a423b522a132e16c4fe67c03e442c0c26c465dcf11834a954de505d89",
+      "matches_relocation_review": true
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean",
+      "sha256": "2010dd4c195bd984bd67ea1211872c82109120fe910f966671badb40b21f61c4",
+      "matches_relocation_review": true
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+      "sha256": "99760de3b216477898e1fadd7c48f906ef8568acc6f915b0554e972bb1ae8bad",
+      "matches_relocation_review": true
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "sha256": "f58ba12c2824349be89f6b0d7b00ca2bd5d94455a527c780cc822c90ebcaa7f9",
+      "matches_relocation_review": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+      "sha256": "79053c1101f7ddaa7ad8bd34a1075714a6ec1d204ac914bdfcf4969da500fe3b",
+      "matches_relocation_review": true
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+      "sha256": "ff434e8c2e26f1bb10453122a0842d94751618c4ce6e1a96b1cfb166a34bf520",
+      "matches_relocation_review": true
+    },
+    {
+      "path": "PhysProof/Validation/Unified.lean",
+      "sha256": "9c6a377118082a2c3a21f7b76e809af7836ac4f3e8298410c101147fe7505959",
+      "matches_relocation_review": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean",
+      "sha256": "3b9b49a3da4e52ae82572cd24baf7a27560114bd94f20952073337644c2f8654",
+      "matches_prior_review_revision": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
+      "sha256": "16bffde6a538542b1103da0b296190c722ea672be963da95328f9f87e532d837",
+      "matches_prior_review_revision": true
+    }
+  ],
+  "annotation_changes": {
+    "reviewed_revision": [
+      "d9c07b698a025479c9021510ddaf3b3214dcf306",
+      "0c97b72a20f543c197a74b1fc50b5900af681d7c"
+    ],
+    "line_hints": [
+      {
+        "annotation_path": "/landmarks/0/declaration",
+        "before": 3639,
+        "after": 4854
+      },
+      {
+        "annotation_path": "/landmarks/2/declaration",
+        "before": 401,
+        "after": 656
+      },
+      {
+        "annotation_path": "/landmarks/5/declaration",
+        "before": 1379,
+        "after": 1498
+      },
+      {
+        "annotation_path": "/reuse_candidates/2",
+        "before": 401,
+        "after": 656
+      }
+    ],
+    "radial_scope_before": "A non-vacuous, one-body point-nucleus radial polynomial model with external deterministic input intervals. Full operator construction, two-body recoil, radiative and finite-size corrections, covariance and a complete QED remainder remain open. The remaining budget is not an isolated Lamb shift. No extra experimental row or project-axiom discharge is counted.",
+    "radial_scope_after": "A non-vacuous, one-body point-nucleus radial polynomial model with external deterministic input intervals. A self-adjoint Coulomb–Dirac operator realization and identification of these radial levels with its spectrum, full two-body recoil, radiative and finite-size corrections, covariance and a complete QED remainder remain open. The remaining budget is not an isolated Lamb shift. No extra experimental row or project-axiom discharge is counted.",
+    "frontier_before": "The registry records an interface-design decision, not a missing positivity proof. Strict positivity is proved for the specified single-plaquette SU(2) construction at β>0 and refuted at β=0; this does not supply positivity for every rectangle or a general WilsonLoopExpectation instance. Movement is compared from before session 914: both recorded prerequisites were already proved then, so this interval has no newly cleared prerequisite for this target.",
+    "frontier_after": "The road still records an open interface-design unit, not a missing positivity proof. Its historical proposal prop-2026-08-31-001 expired on 2026-10-04; it is not a pending approval. Strict positivity is proved for the specified single-plaquette SU(2) construction at β>0 and refuted at β=0; this does not supply positivity for every rectangle or a general WilsonLoopExpectation instance. Movement is compared from before session 914: both recorded prerequisites were already proved then, so this interval has no newly cleared prerequisite for this target.",
+    "removed_pending_decision": "prop-2026-08-31-001",
+    "proposal_current_status": "expired",
+    "proposal_resolved_at": "2026-10-04T00:32:05Z",
+    "road_unit_status": "open",
+    "review_attribution_before": "Human-reviewed source summaries, with machine-derived trust and availability. Annotation sessions date the cited milestone; they are not a fresh build verdict.",
+    "review_attribution_after": "Authored source summaries with recorded reviews; trust and availability are machine-derived. Annotation sessions date the cited milestone; they are not a fresh build verdict.",
+    "review_attribution_reason": "The current source review was performed by Codex; the annotation must not claim human review."
+  },
+  "non_lean_evidence": [
+    {
+      "path": "META/dashboard-progress-2026-10-04/EVIDENCE.md",
+      "sha256": "14ba06931d1ce3c3ded92e7f1ba7602e6435b374e9518040ca23b60ff4515f1f"
+    },
+    {
+      "path": ".roads.json",
+      "sha256": "4334a7a09dd8b444892ba64f302c03e3afb9695be68601dc6a20e4bd448bb842"
+    },
+    {
+      "path": ".proposals.json",
+      "sha256": "7d517833e63f7740f507fb0965eb4e7c2623ded14811ad846e8c2e4235783ded"
+    }
+  ],
+  "scientific_checks": [
+    "Finite-mass energy remains a specified CODATA Eq. (30) model, not a derivation from project axioms or a full two-body spectrum.",
+    "Angular 1:2 centroid cancellation, positive-mass ratio decrease, and -5.148 to -5.142 MHz calibrated shift match unchanged proofs.",
+    "Required 1.067167 to 1.067171 GHz quantity remains delta26 minus the finite-mass ratio times delta12; it is not an isolated Lamb shift.",
+    "Explicit radial-state and first-line fitting witnesses prevent vacuous exclusion.",
+    "No additional measurement row, controlled QED remainder, covariance treatment, or project-axiom discharge is claimed.",
+    "New nonrelativistic Coulomb self-adjoint realization does not establish the relativistic Dirac spectral bridge; the annotation now names this distinction.",
+    "New plaquette action/graph estimates do not establish general rectangle positivity, an area law, correlation decay, or resolve the open Wilson interface unit."
+  ],
+  "changed_lean_files_since_prior_review": [
+    "PhysProof.lean",
+    "PhysProof/Foundations/InformationTheory/CompassionateDecision.lean",
+    "PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean",
+    "PhysProof/Foundations/Metatheory/TaoMath2.lean",
+    "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
+    "PhysProof/Foundations/ProofEconomy/Frontier.lean",
+    "PhysProof/Foundations/ProofEconomy/LivingNetwork.lean",
+    "PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean",
+    "PhysProof/Foundations/ProofEconomy/Renewal.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
+    "PhysProof/Physics/Quantum/CoulombAction.lean",
+    "PhysProof/Physics/Quantum/CoulombDomain.lean",
+    "PhysProof/Physics/Quantum/HydrogenForm.lean",
+    "PhysProof/Targets/GridIsoperimetry.lean",
+    "PhysProof/Validation/Math2Test.lean",
+    "PhysProof/Validation/Omnibus.lean"
+  ],
+  "regeneration_commands": [
+    "bash scripts/refresh-dashboard-metrics.sh",
+    "python3 scripts/build-progress-observatory.py --output .progress-observatory.json",
+    "python3 scripts/build-session-continuity.py --output .session-continuity.json",
+    "npm run build --prefix dashboard"
+  ],
+  "validation_commands": [
+    "python3 tests/test-progress-observatory.py",
+    "node tests/progress-api.mjs",
+    "node tests/progress-rendering.js",
+    "node tests/roadmap-api.mjs",
+    "node tests/roadmap-rendering.js",
+    "PUPPETEER_EXECUTABLE_PATH=/usr/bin/google-chrome-stable PUPPETEER_SKIP_DOWNLOAD=true node tests/dashboard-smoke.js"
+  ],
+  "limits": [
+    "Textual signatures are not elaborated-type equivalence; unchanged full source bytes are checked separately.",
+    "Import ancestry is source topology, not kernel axiom closure.",
+    "This review renews curated annotations, not source/build/census/replay/publication evidence. The parent owns those independent checks.",
+    "Historical reviews, explicit historical revision pins, proposals and road records are preserved."
+  ]
+}

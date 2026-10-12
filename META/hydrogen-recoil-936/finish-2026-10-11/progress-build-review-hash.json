@@ -1,0 +1,20 @@
+{
+  "recorded_at": "2026-10-11T20:27:24.379245+00:00",
+  "author": "Codex coordinator",
+  "followup_to": "progress-build-review.json",
+  "ordered_paths": [
+    "scripts/build-progress-observatory.py",
+    "scripts/build-unified-validation.py",
+    "scripts/_input_fingerprint.py",
+    "scripts/check-dashboard-freshness.py",
+    "scripts/dashboard-freshness/manifest.json",
+    "scripts/dashboard-freshness/sandbox.py",
+    "tests/test-progress-observatory.py",
+    "tests/test-freshness-producer-keys.py",
+    "tests/dashboard-freshness-check.py",
+    "tests/test-unified-validation.py"
+  ],
+  "bundle_sha256": "6446646542e1588fe7e4d97b4b8c883939e85e869f1b3d85d81305b9a525afbb",
+  "bundle_reproduced": true,
+  "explanation": "Reviewer supplied the original unsorted path order. Its bundle matches current source bytes; the earlier attempted sorted-subset reproduction remains retained."
+}

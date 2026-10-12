@@ -1,0 +1,37 @@
+{
+  "name": "umbrella-remaining-56",
+  "argv": [
+    "node",
+    "tests/import-overlay-regression.js"
+  ],
+  "effective_argv": [
+    "bwrap",
+    "--die-with-parent",
+    "--bind",
+    "/",
+    "/",
+    "--dev-bind",
+    "/dev",
+    "/dev",
+    "--bind",
+    "/home",
+    "/home",
+    "--bind",
+    "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/wrangler-home",
+    "/home/mischa/.wrangler",
+    "--",
+    "node",
+    "tests/import-overlay-regression.js"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/isolated-checkout",
+  "started_at": "2026-10-11T22:29:43.948807+00:00",
+  "finished_at": "2026-10-11T22:29:45.032663+00:00",
+  "duration_seconds": 1.084,
+  "exit_code": 0,
+  "timed_out": false,
+  "stdout": "umbrella-remaining-56.stdout.txt",
+  "stderr": "umbrella-remaining-56.stderr.txt",
+  "stdout_sha256": "8fb194ebd7d09f0ad2c0fdb965b5aaf5f8ea45bff52ba2ed668f774b76e5e8b5",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "unittest_counts": []
+}

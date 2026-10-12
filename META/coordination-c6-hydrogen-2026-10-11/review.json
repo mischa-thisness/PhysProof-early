@@ -1,0 +1,37 @@
+{
+  "task": "codex-coordination-c6-hydrogen-2026-10-11",
+  "source_commit": "3c55ba59cd598247ebc228f3dccf6393bbb28b0e",
+  "status": "bounded source review passed; canonical merge conflicts and baseline gates require integrator action",
+  "resolved_findings": [
+    "C6-RECEIPT-PATH-1"
+  ],
+  "reviews": [
+    {
+      "path": "c6-code-review.json",
+      "sha256": "a886b2cd015a01ea2005ca86f1b8857ca4ce3cd694221eb3b5636c69c6febb6a"
+    },
+    {
+      "path": "c6-receipt-path-probe-results.json",
+      "sha256": "6b296882de2a61be6cf831ba1a68de3bc4d944d1538715a0d329beab815ee839"
+    },
+    {
+      "path": "c6-code-review-followup.json",
+      "sha256": "ce5a0d1d3d533350874014e38d9cd947dcebab54a26c3ab71c1a567128ad14bb"
+    },
+    {
+      "path": "c6-doc-integration-review.json",
+      "sha256": "dfc750d7b7ef6c46800de0c705b8e631c40d41d33fae9d89f58f2cf3f7141fc5"
+    },
+    {
+      "path": "c6-integration-followup.json",
+      "sha256": "cfc841984812f09cf31b6d406e5ae637af297c852ef303b91af004666a0ed0e1"
+    },
+    {
+      "path": "c6-path-followup-probe.py",
+      "sha256": "76c5d715341fcc77d1d4d42dda6c48e60326d7c47f5c75309058f197c38a91ac"
+    }
+  ],
+  "independence": "Separate Codex subagents reviewed source and documentation/integration; this is not an independent compiler replay.",
+  "probe_replay_note": "The retained c6-path-followup-probe.py is the exact original harness. Its recorded command ran from the worktree with the script one directory above, beside a checkout named PhysProof; reproduce that layout in disposable storage. It writes its report beside that disposable checkout, not into retained review files.",
+  "source_unchanged_after_review": true
+}

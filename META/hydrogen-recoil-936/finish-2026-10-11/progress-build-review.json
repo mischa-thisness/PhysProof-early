@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-11T20:26:53.405805+00:00",
+  "author": "Codex coordinator",
+  "reviewer": "Codex recoil_review subagent",
+  "scope": "Independent source review; full regression suites separately recorded by implementation agent.",
+  "reviewer_reported_bundle_sha256": "6446646542e1588fe7e4d97b4b8c883939e85e869f1b3d85d81305b9a525afbb",
+  "bundle_reproduced": false,
+  "reviewed_bundle_paths": [],
+  "current_changed_file_sha256": {
+    "scripts/_input_fingerprint.py": "7c419977efa2f9fd160f74ec31d2f607fc81ae84788adf971029fa5272d77361",
+    "scripts/build-progress-observatory.py": "249951a9525d9b7474b337ea3b681f5bc0e8c34ce2b103a5f58a97fd1ea533bd",
+    "scripts/build-unified-validation.py": "1b314b46d76129812e7cee3cfa3f0165f1b25f7740b88f5cabb8fd8cfc3a9a78",
+    "scripts/check-dashboard-freshness.py": "365cc063113fa35b84e4c5a514265081787e5329c3da5730d74cfc4c3a4a8121",
+    "scripts/dashboard-freshness/manifest.json": "9d3412e516b4e81e7914963448f4bf80a9f45a9de1fca8c93d950a712b891e6c",
+    "scripts/dashboard-freshness/sandbox.py": "67f450168e639ab2d780b16950cda7e06dc3353b70f95ee716230b5066ec2376",
+    "tests/dashboard-freshness-check.py": "c420546f1a0cba3cacbf66a12d96ae7b3019118325bb72345b77f9e4870c17e7",
+    "tests/test-freshness-producer-keys.py": "216e97a31d355db707b492241e5f69cadad161e460889fb96c2e7441ed6c1981",
+    "tests/test-progress-observatory.py": "bd009097b7bd2c50d9dd34d0cd1048985194b1196c08ab85c6ae3586eccb3eef",
+    "tests/test-unified-build-receipts.py": "3fca559b969531794217c59177723697ad2fbbd94fdc0091cf347fe025ed2a37",
+    "tests/test-unified-validation.py": "5b43b430428331edd6f90cfbf001e0990783364ab71b58250012b7747158bff9"
+  },
+  "findings_closed": [
+    "Compare complete Progress evidence.build even when header and revision are unchanged",
+    "Reject credential and Git metadata paths in indexed evidence before sandbox copy",
+    "Reject absent and targeted commands when granting full local-build status"
+  ],
+  "review_outcome": "No unresolved findings reported; local compilation remains separate from replay and publication.",
+  "tests": {
+    "freshness_regressions": 59,
+    "progress": 31,
+    "producer_keys_and_sandbox": 9,
+    "build_receipts": 23,
+    "catalogue": 10,
+    "fingerprint_self_checks": 10
+  }
+}

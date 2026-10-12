@@ -1,0 +1,11 @@
+  PASS  zero-read          status=incomplete   exit=1  (POSITIVE CONTROL: nothing read must NOT pass)
+  PASS  all-read           status=ok           exit=0  (every file fully read must pass)
+  PASS  all-partial        status=incomplete   exit=1  (non-tiling bounded reads must NOT satisfy the contract)
+  PASS  one-short          status=incomplete   exit=1  (omitting one mandated file must NOT pass)
+  PASS  irrelevant-reads   status=incomplete   exit=1  (reading unmandated files must NOT pass)
+  PASS  tiled-full         status=ok           exit=0  (bounded reads tiling the WHOLE file must pass)
+  PASS  tiled-gap          status=incomplete   exit=1  (tiles with a one-line gap must NOT pass)
+  PASS  truncated-bare     status=incomplete   exit=1  (a token-capped bare read alone must NOT pass)
+  PASS  truncated-then-tiled status=ok           exit=0  (a capped page plus a tile covering the rest must pass)
+  PASS  missing-transcript status=undetermined exit=2  (absent transcript is UNDETERMINED, not compliant)
+  all fixtures pass

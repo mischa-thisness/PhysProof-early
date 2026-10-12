@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-11T22:33:20.150233+00:00",
+  "author": "Codex independent integration reviewer",
+  "scope": "Exact-pin read-only merge preview after the C6 receipt-path fix; no integration, checkout, index or reference mutation. git merge-tree may create Git objects. Original review preserved.",
+  "code_revision": "3c55ba59cd598247ebc228f3dccf6393bbb28b0e",
+  "pinned_main_revision": "edb70d1cda4e95de2db7a077acc4b6959c375bd2",
+  "original_review": {
+    "path": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-doc-integration-review.json",
+    "sha256": "dfc750d7b7ef6c46800de0c705b8e631c40d41d33fae9d89f58f2cf3f7141fc5",
+    "reviewed_revision": "1fff5cb456f9deceb70bc915f54ddb87990d99eb",
+    "pinned_main_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  },
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "merge-tree",
+        "--write-tree",
+        "edb70d1cda4e95de2db7a077acc4b6959c375bd2",
+        "3c55ba59cd598247ebc228f3dccf6393bbb28b0e"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/PhysProof",
+      "exit_code": 1,
+      "stdout_sha256": "f37da73685ea30182d0c0d2df570e4ecae63d9b3c9556f0805cde22e3ef6aa7d",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-only",
+        "1fff5cb456f9deceb70bc915f54ddb87990d99eb",
+        "3c55ba59cd598247ebc228f3dccf6393bbb28b0e"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/PhysProof",
+      "exit_code": 0,
+      "stdout_paths": [
+        "scripts/build-unified-validation.py",
+        "tests/test-unified-build-receipts.py"
+      ],
+      "stderr": ""
+    }
+  ],
+  "merge_preview": {
+    "result_tree": "e739468bbc91883eb18066e55947a47606486bd7",
+    "conflict_count": 20,
+    "conflict_paths": [
+      ".axiom-closure-census.json",
+      ".axiom-dependency-matrix.json",
+      ".axiom-discharge-report.json",
+      ".axiom-stratification.json",
+      ".conclusion-defeq-report.json",
+      ".conditional-form-report.json",
+      ".effort-summary.json",
+      ".emission-analytics.json",
+      ".exfalso-vacuous-report.json",
+      ".honesty-self-test.json",
+      ".module-import-graph.json",
+      ".progress-observatory.json",
+      ".proof-kind-summary.json",
+      ".references-db",
+      ".session-continuity.json",
+      ".signature-drift.json",
+      ".signature-registry",
+      ".sorry-db",
+      ".trust-weighted.json",
+      "data/experiment-benchmark.json"
+    ],
+    "canonical_excluded_path_count": 35,
+    "all_conflicts_in_canonical_exclusions": true,
+    "conflicts_outside_exclusions": [],
+    "new_conflicts_since_original_preview": [],
+    "resolved_conflicts_since_original_preview": [],
+    "changed_since_original_review_conflicts": []
+  },
+  "verdict": "pass_no_new_path_fix_conflict_all_conflicts_canonical",
+  "limits": [
+    "The two previews use different main commits as requested; a changed conflict count would not alone establish causation by the path fix.",
+    "This is a merge preview, not integration or a fresh build/test/publication claim. Source-fix review and regression evidence are supplied separately by the coordinator.",
+    "Integration must retain the 35 excluded canonical paths under owner review; derived reports need regeneration after integration."
+  ]
+}

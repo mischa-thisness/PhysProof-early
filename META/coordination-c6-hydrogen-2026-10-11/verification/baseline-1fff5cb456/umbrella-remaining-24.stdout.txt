@@ -1,0 +1,10 @@
+PASS: installed Chrome is used when the default cached browser is absent
+PASS: a cached browser takes priority over installed Chrome
+PASS: explicit environment executable wins over config
+PASS: configuration executable is preserved
+PASS: missing explicit path is not silently replaced
+PASS: missing configured path is not silently replaced
+PASS: Firefox configuration is not replaced with Chrome
+PASS: an explicit Chrome version pin is preserved
+PASS: no installed browser preserves normal Puppeteer failure diagnostics
+Browser selection: 9 checks passed (no browser or network).

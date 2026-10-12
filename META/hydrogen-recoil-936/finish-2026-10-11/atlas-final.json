@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-11T21:09:27.212576+00:00",
+  "source_revision": "a1941b806325f320c887aee02f0e5a5b9a052886",
+  "author": "Codex",
+  "commands": [
+    {
+      "command": "python3 scripts/build-proof-atlas.py --summary",
+      "exit_code": 0
+    },
+    {
+      "command": "node tests/atlas-format-roundtrip.mjs .proof-atlas",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 scripts/graph-audit.py",
+      "exit_code": 1
+    }
+  ],
+  "atlas_hash": "1662926093a9",
+  "counts": {
+    "clusters": 87,
+    "decls": 17267,
+    "edges": 56708,
+    "maxDepth": 55,
+    "moduleEdges": 2198,
+    "modules": 696,
+    "nodes": 17482,
+    "plates": 23,
+    "regions": 13,
+    "starEdges": 98808,
+    "stars": 192
+  },
+  "manifest_sha256": "c0c8a8d0e3a1a95ab371b687560437436e30bf9760ae72518bf9f7a961de632e",
+  "report_sha256": "e93057dccc9d64de6ebfc2f38551b8472e0bea3de6b7dfdfa1a85fcdf0ae02ad",
+  "files": {
+    "atlas-1662926093a9.bin": "458624ef7a736f5c588191d0b72ef9505ad1c93293a770fca649ffae480b3ce7",
+    "atlas-1662926093a9.bin.gz": "a11cc387407f44fe85740c7cc391862df729f81cb700618143e3ec84ef7c8bcf",
+    "detail-1662926093a9-d0.json": "635fa85f5daf5065057efefa52c61bbf60168258ffd676f069b0909b9d416217",
+    "detail-1662926093a9-d1.json": "2a7c7c12b5d6423a8239ed38572ba000d8241d38a7ff1c8872083a084ee5d669",
+    "detail-1662926093a9-d10.json": "4582176ac1caa8255d9eb40e57cbb2e0e474de9635fe719704b550a1731b5894",
+    "detail-1662926093a9-d11.json": "293a92e7fd7242e026763289f5d62314b52b846f4a1270f6ca6dee1e92ab6ced",
+    "detail-1662926093a9-d12.json": "4cd35d27190e0dee6585c326cbebe89054f74d2a44d0dad91e1be66cddf3c95e",
+    "detail-1662926093a9-d2.json": "83fb774eb97ec6e8103dc37447ab8ea2561a6f150988aa02029c4fb52bd080c1",
+    "detail-1662926093a9-d3.json": "60dd68f998fc18d1956c2a65921a61fd6671b00c21cac7d3ecb0f3b62bd87ae9",
+    "detail-1662926093a9-d4.json": "9c8f09547dfc96283bdd048d2ca6d3255139890b439c396a869383732480683a",
+    "detail-1662926093a9-d5.json": "e6ad8cbc6821e7f4e47d045638b06cf72b12f85313884fda3d25c1bbf621a9f1",
+    "detail-1662926093a9-d6.json": "aaab189809db06270ba2f11c479fafb37eca4d495e095b4d0571068e777ae393",
+    "detail-1662926093a9-d7.json": "5708613c708f651a71cfd78af595c1cce0adc1564c760569251a6def1cbdcf73",
+    "detail-1662926093a9-d8.json": "ce4d8f6d755ebdab269f12bf25735b4e197b7e529c36930d9ec612f2ea7396d7",
+    "detail-1662926093a9-d9.json": "a0317e98d07707ab79c190732d3e5b41dd7b484816f2842fdbca77bb80e3012a",
+    "inputs.sha": "7bd14ccee705efb627daaac1ed3e1cc3bd2524ea887f438e962b08e66507880e",
+    "kv-manifest.txt": "e241d7c3d459f666351946030d65b2a525c0ac4b2fefdeb087410d56028ce640",
+    "manifest.json": "c0c8a8d0e3a1a95ab371b687560437436e30bf9760ae72518bf9f7a961de632e",
+    "report.json": "e93057dccc9d64de6ebfc2f38551b8472e0bea3de6b7dfdfa1a85fcdf0ae02ad"
+  },
+  "curated_graph_limitations": {
+    "missing_curated_modules": 209,
+    "drawable_import_edges": 1278,
+    "source_import_edges": 1573,
+    "oversize_manifest_bytes": 153985
+  },
+  "scope": "Locally regenerated Atlas with passing structural and round-trip checks. Curated graph audit retains existing coverage error and warnings. No publication or axiom validation inferred from graph connectivity."
+}

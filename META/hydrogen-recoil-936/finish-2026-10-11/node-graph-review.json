@@ -1,0 +1,776 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-11T20:27:30.432669+00:00",
+  "author": "Codex research agent",
+  "session": 938,
+  "investigation": "hydrogen-docs-refresh",
+  "source_revision": "e3591bb7deca185d022934b33219157699f53faf",
+  "scope": "Read-only final source/import and curated hydrogen linkage check; not a build completion, axiom closure, final Atlas freshness or publication review.",
+  "status": "hydrogen_linkage_pass_with_existing_curated_coverage_error",
+  "previous_review": {
+    "path": "META/hydrogen-recoil-936/release-graph-review.json",
+    "sha256": "4374afa46ea221f96901ae7411910538c7c587a064eaccbc405985b01aaefb2b"
+  },
+  "summary": {
+    "live_modules_under_PhysProof": 696,
+    "full_module_graph_modules": 696,
+    "full_module_graph_edges": 1573,
+    "full_graph_modules_match_source": true,
+    "full_graph_edges_match_source": true,
+    "root_reachable_modules": 696,
+    "import_cycles": [],
+    "curated_nodes": 497,
+    "curated_missing_modules": 209,
+    "prior_missing_modules": 205,
+    "ghost_curated_files": 0,
+    "drawable_import_edges": 1278,
+    "drawable_import_fraction": 0.8124602670057216,
+    "target_ids_verified": 8,
+    "required_prerequisites_verified": 21,
+    "new_curated_cycles": 0,
+    "legacy_curated_cycles_preserved": true,
+    "project_axiom_validation_claim": false
+  },
+  "target_checks": [
+    {
+      "id": "coulomb_dirac_quantization",
+      "file": "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean",
+      "source_sha256": "3b9b49a3da4e52ae82572cd24baf7a27560114bd94f20952073337644c2f8654",
+      "source_unchanged_from_prior": true,
+      "source_id_unique_canonical": true,
+      "database_id_unique": true,
+      "blockedBy": [],
+      "blocks": [
+        "coulomb_dirac_polynomial_witness",
+        "hydrogen_dirac_enclosure"
+      ]
+    },
+    {
+      "id": "coulomb_dirac_polynomial_witness",
+      "file": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
+      "source_sha256": "16bffde6a538542b1103da0b296190c722ea672be963da95328f9f87e532d837",
+      "source_unchanged_from_prior": true,
+      "source_id_unique_canonical": true,
+      "database_id_unique": true,
+      "blockedBy": [
+        "coulomb_dirac_quantization"
+      ],
+      "blocks": [
+        "hydrogen_dirac_enclosure"
+      ]
+    },
+    {
+      "id": "coulomb_finite_mass",
+      "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+      "source_sha256": "79053c1101f7ddaa7ad8bd34a1075714a6ec1d204ac914bdfcf4969da500fe3b",
+      "source_unchanged_from_prior": true,
+      "source_id_unique_canonical": true,
+      "database_id_unique": true,
+      "blockedBy": [
+        "coulomb_dirac_quantization"
+      ],
+      "blocks": [
+        "hydrogen_recoil_enclosure"
+      ]
+    },
+    {
+      "id": "hydrogen_dirac_enclosure",
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean",
+      "source_sha256": "2010dd4c195bd984bd67ea1211872c82109120fe910f966671badb40b21f61c4",
+      "source_unchanged_from_prior": true,
+      "source_id_unique_canonical": true,
+      "database_id_unique": true,
+      "blockedBy": [
+        "coulomb_dirac_quantization",
+        "coulomb_dirac_polynomial_witness"
+      ],
+      "blocks": [
+        "hydrogen_2026_test"
+      ]
+    },
+    {
+      "id": "hydrogen_recoil_enclosure",
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+      "source_sha256": "99760de3b216477898e1fadd7c48f906ef8568acc6f915b0554e972bb1ae8bad",
+      "source_unchanged_from_prior": true,
+      "source_id_unique_canonical": true,
+      "database_id_unique": true,
+      "blockedBy": [
+        "coulomb_finite_mass",
+        "hydrogen_dirac_enclosure"
+      ],
+      "blocks": [
+        "hydrogen_recoil_test",
+        "hydrogen_2026_test"
+      ]
+    },
+    {
+      "id": "hydrogen_2026_test",
+      "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "source_sha256": "f58ba12c2824349be89f6b0d7b00ca2bd5d94455a527c780cc822c90ebcaa7f9",
+      "source_unchanged_from_prior": true,
+      "source_id_unique_canonical": true,
+      "database_id_unique": true,
+      "blockedBy": [
+        "spectral_test",
+        "fundamental_constants_test",
+        "hydrogen_dirac_enclosure",
+        "hydrogen_recoil_enclosure"
+      ],
+      "blocks": [
+        "unified_validation"
+      ]
+    },
+    {
+      "id": "hydrogen_recoil_test",
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+      "source_sha256": "ff434e8c2e26f1bb10453122a0842d94751618c4ce6e1a96b1cfb166a34bf520",
+      "source_unchanged_from_prior": true,
+      "source_id_unique_canonical": true,
+      "database_id_unique": true,
+      "blockedBy": [
+        "hydrogen_2026_test",
+        "hydrogen_recoil_enclosure",
+        "fundamental_constants_test"
+      ],
+      "blocks": [
+        "unified_validation"
+      ]
+    },
+    {
+      "id": "unified_validation",
+      "file": "PhysProof/Validation/Unified.lean",
+      "source_sha256": "9c6a377118082a2c3a21f7b76e809af7836ac4f3e8298410c101147fe7505959",
+      "source_unchanged_from_prior": true,
+      "source_id_unique_canonical": true,
+      "database_id_unique": true,
+      "blockedBy": [
+        "validation_omnibus",
+        "chsh_corpus_test",
+        "chsh_prediction_certificate",
+        "mermin_corpus_test",
+        "antibunching_source_test",
+        "superdense_capacity_test",
+        "hydrogen_2026_test",
+        "hydrogen_recoil_test"
+      ],
+      "blocks": []
+    }
+  ],
+  "required_curated_chain": [
+    {
+      "prerequisite": "coulomb_dirac_quantization",
+      "dependent": "coulomb_dirac_polynomial_witness",
+      "source_relation": "direct_import",
+      "current_source_relation": "direct_import",
+      "curated_edge_present": true,
+      "explicit_blockedBy_present": true,
+      "same_as_prior": true
+    },
+    {
+      "prerequisite": "coulomb_dirac_quantization",
+      "dependent": "coulomb_finite_mass",
+      "source_relation": "direct_import",
+      "current_source_relation": "direct_import",
+      "curated_edge_present": true,
+      "explicit_blockedBy_present": true,
+      "same_as_prior": true
+    },
+    {
+      "prerequisite": "coulomb_dirac_quantization",
+      "dependent": "hydrogen_dirac_enclosure",
+      "source_relation": "transitive_import",
+      "current_source_relation": "transitive_import",
+      "curated_edge_present": true,
+      "explicit_blockedBy_present": true,
+      "same_as_prior": true
+    },
+    {
+      "prerequisite": "coulomb_dirac_polynomial_witness",
+      "dependent": "hydrogen_dirac_enclosure",
+      "source_relation": "direct_import",
+      "current_source_relation": "direct_import",
+      "curated_edge_present": true,
+      "explicit_blockedBy_present": true,
+      "same_as_prior": true
+    },
+    {
+      "prerequisite": "coulomb_finite_mass",
+      "dependent": "hydrogen_recoil_enclosure",
+      "source_relation": "direct_import",
+      "current_source_relation": "direct_import",
+      "curated_edge_present": true,
+      "explicit_blockedBy_present": true,
+      "same_as_prior": true
+    },
+    {
+      "prerequisite": "hydrogen_dirac_enclosure",
+      "dependent": "hydrogen_recoil_enclosure",
+      "source_relation": "direct_import",
+      "current_source_relation": "direct_import",
+      "curated_edge_present": true,
+      "explicit_blockedBy_present": true,
+      "same_as_prior": true
+    },
+    {
+      "prerequisite": "spectral_test",
+      "dependent": "hydrogen_2026_test",
+      "source_relation": "direct_import",
+      "current_source_relation": "direct_import",
+      "curated_edge_present": true,
+      "explicit_blockedBy_present": true,
+      "same_as_prior": true
+    },
+    {
+      "prerequisite": "fundamental_constants_test",
+      "dependent": "hydrogen_2026_test",
+      "source_relation": "transitive_import",
+      "current_source_relation": "transitive_import",
+      "curated_edge_present": true,
+      "explicit_blockedBy_present": true,
+      "same_as_prior": true
+    },
+    {
+      "prerequisite": "hydrogen_dirac_enclosure",
+      "dependent": "hydrogen_2026_test",
+      "source_relation": "transitive_import",
+      "current_source_relation": "transitive_import",
+      "curated_edge_present": true,
+      "explicit_blockedBy_present": true,
+      "same_as_prior": true
+    },
+    {
+      "prerequisite": "hydrogen_recoil_enclosure",
+      "dependent": "hydrogen_2026_test",
+      "source_relation": "direct_import",
+      "current_source_relation": "direct_import",
+      "curated_edge_present": true,
+      "explicit_blockedBy_present": true,
+      "same_as_prior": true
+    },
+    {
+      "prerequisite": "hydrogen_2026_test",
+      "dependent": "hydrogen_recoil_test",
+      "source_relation": "direct_import",
+      "current_source_relation": "direct_import",
+      "curated_edge_present": true,
+      "explicit_blockedBy_present": true,
+      "same_as_prior": true
+    },
+    {
+      "prerequisite": "hydrogen_recoil_enclosure",
+      "dependent": "hydrogen_recoil_test",
+      "source_relation": "transitive_import",
+      "current_source_relation": "transitive_import",
+      "curated_edge_present": true,
+      "explicit_blockedBy_present": true,
+      "same_as_prior": true
+    },
+    {
+      "prerequisite": "fundamental_constants_test",
+      "dependent": "hydrogen_recoil_test",
+      "source_relation": "transitive_import",
+      "current_source_relation": "transitive_import",
+      "curated_edge_present": true,
+      "explicit_blockedBy_present": true,
+      "same_as_prior": true
+    },
+    {
+      "prerequisite": "validation_omnibus",
+      "dependent": "unified_validation",
+      "source_relation": "direct_import",
+      "current_source_relation": "direct_import",
+      "curated_edge_present": true,
+      "explicit_blockedBy_present": true,
+      "same_as_prior": true
+    },
+    {
+      "prerequisite": "chsh_corpus_test",
+      "dependent": "unified_validation",
+      "source_relation": "direct_import",
+      "current_source_relation": "direct_import",
+      "curated_edge_present": true,
+      "explicit_blockedBy_present": true,
+      "same_as_prior": true
+    },
+    {
+      "prerequisite": "chsh_prediction_certificate",
+      "dependent": "unified_validation",
+      "source_relation": "direct_import",
+      "current_source_relation": "direct_import",
+      "curated_edge_present": true,
+      "explicit_blockedBy_present": true,
+      "same_as_prior": true
+    },
+    {
+      "prerequisite": "mermin_corpus_test",
+      "dependent": "unified_validation",
+      "source_relation": "direct_import",
+      "current_source_relation": "direct_import",
+      "curated_edge_present": true,
+      "explicit_blockedBy_present": true,
+      "same_as_prior": true
+    },
+    {
+      "prerequisite": "antibunching_source_test",
+      "dependent": "unified_validation",
+      "source_relation": "direct_import",
+      "current_source_relation": "direct_import",
+      "curated_edge_present": true,
+      "explicit_blockedBy_present": true,
+      "same_as_prior": true
+    },
+    {
+      "prerequisite": "superdense_capacity_test",
+      "dependent": "unified_validation",
+      "source_relation": "direct_import",
+      "current_source_relation": "direct_import",
+      "curated_edge_present": true,
+      "explicit_blockedBy_present": true,
+      "same_as_prior": true
+    },
+    {
+      "prerequisite": "hydrogen_2026_test",
+      "dependent": "unified_validation",
+      "source_relation": "transitive_import",
+      "current_source_relation": "transitive_import",
+      "curated_edge_present": true,
+      "explicit_blockedBy_present": true,
+      "same_as_prior": true
+    },
+    {
+      "prerequisite": "hydrogen_recoil_test",
+      "dependent": "unified_validation",
+      "source_relation": "direct_import",
+      "current_source_relation": "direct_import",
+      "curated_edge_present": true,
+      "explicit_blockedBy_present": true,
+      "same_as_prior": true
+    }
+  ],
+  "compiler_interface_spot_checks": [
+    {
+      "file": "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean",
+      "interface_sha256": "e3e85174b8e62d66ad69448f8821a0d1fb9611af62f15ac5c56e1dc0bc5ccb22",
+      "source_imports_match": true,
+      "available": true
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
+      "interface_sha256": "8b4cc5120bc9840156cf8f35ec32e5733493e1623b0969c7e72499971a13c017",
+      "source_imports_match": true,
+      "available": true
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+      "interface_sha256": "8efb408a4bdb9f3d60112fbde07151cd4bac5c66898d5f4f8974b7bec2c4a48b",
+      "source_imports_match": true,
+      "available": true
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean",
+      "interface_sha256": "6cf085264d3c901301844ab3473c3b74211531c96d975761436d7c1afbe0e473",
+      "source_imports_match": true,
+      "available": true
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+      "interface_sha256": "7a86137369ad21be60653c8759f017401419aa45d35c30c2efc558ede5bf95ba",
+      "source_imports_match": true,
+      "available": true
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "interface_sha256": "206c67dfb6ec772c9c26c2f0adeb48ad3795ca563f38a3ec594259870a6789cd",
+      "source_imports_match": true,
+      "available": true
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+      "interface_sha256": "8e8512a6a20053ee26153beae33d486dc601404cfb214bce0084e5905a7f8e55",
+      "source_imports_match": true,
+      "available": true
+    },
+    {
+      "file": "PhysProof/Validation/Unified.lean",
+      "available": false,
+      "reason": "Current full rebuild is in progress; this interface is not yet present. Source imports and root reachability were checked independently."
+    },
+    {
+      "file": "PhysProof/Computable/HydrogenDiracEnclosure.lean",
+      "interface_sha256": "3ff568ffc9334df266f025911d7c8bcea561ba4686e541e51072bf4c909e545e",
+      "source_imports_match": true,
+      "available": true
+    },
+    {
+      "file": "PhysProof.lean",
+      "available": false,
+      "reason": "Current full rebuild is in progress; this interface is not yet present. Source imports and root reachability were checked independently."
+    }
+  ],
+  "compatibility_shim": {
+    "path": "PhysProof/Computable/HydrogenDiracEnclosure.lean",
+    "sha256": "7412926a423b522a132e16c4fe67c03e442c0c26c465dcf11834a954de505d89",
+    "explicit_root_import": true,
+    "imports_canonical_implementation": true,
+    "has_curated_metadata": false,
+    "note": "An import-only compatibility module is not given a fake curated theorem node."
+  },
+  "curated_cycles": [
+    [
+      "born_rule_from_bits",
+      "digital_physics",
+      "neural_approx",
+      "neural_verification",
+      "prediction_equiv",
+      "uat_it_from_bit"
+    ],
+    [
+      "causal_structure",
+      "minkowski_causal"
+    ],
+    [
+      "curvature",
+      "exterior_derivative"
+    ]
+  ],
+  "curated_missing_module_paths": [
+    "PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean",
+    "PhysProof/Analysis/ComplexAnalysis/Hadamard/Counting.lean",
+    "PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean",
+    "PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorLimits.lean",
+    "PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean",
+    "PhysProof/Analysis/ComplexAnalysis/Hadamard/Exponential.lean",
+    "PhysProof/Analysis/ComplexAnalysis/Hadamard/Factorization.lean",
+    "PhysProof/Analysis/ComplexAnalysis/Hadamard/Growth.lean",
+    "PhysProof/Analysis/ComplexAnalysis/Hadamard/HadamardSupport.lean",
+    "PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean",
+    "PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean",
+    "PhysProof/Analysis/ComplexAnalysis/Hadamard/Summability.lean",
+    "PhysProof/Analysis/ComplexAnalysis/PortChecks.lean",
+    "PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean",
+    "PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean",
+    "PhysProof/Analysis/CoulombForm/FieldAnalysis/HardyField.lean",
+    "PhysProof/Analysis/CoulombForm/FormDomain/TrialSmoothTest.lean",
+    "PhysProof/Analysis/CoulombForm/FormDomain/WeakDerivative.lean",
+    "PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean",
+    "PhysProof/Analysis/CoulombForm/Model.lean",
+    "PhysProof/Analysis/CoulombForm/RadialBounds/SquareCompletion.lean",
+    "PhysProof/Analysis/CoulombForm/Variational/Electrostatic.lean",
+    "PhysProof/Analysis/CoulombForm/Variational/FatouIntegrable.lean",
+    "PhysProof/Analysis/CoulombForm/Variational/HardySquare.lean",
+    "PhysProof/Analysis/CoulombForm/Variational/WeightedVariance.lean",
+    "PhysProof/Analysis/Measure/Kolmogorov.lean",
+    "PhysProof/Analysis/ModularTheory/CanonicalCalculus.lean",
+    "PhysProof/Analysis/ModularTheory/CanonicalGraph.lean",
+    "PhysProof/Analysis/ModularTheory/CanonicalPolar.lean",
+    "PhysProof/Analysis/ModularTheory/CanonicalTomita.lean",
+    "PhysProof/Analysis/ModularTheory/Commutant.lean",
+    "PhysProof/Analysis/ModularTheory/ErgodicAverages.lean",
+    "PhysProof/Analysis/ModularTheory/FiniteMoments.lean",
+    "PhysProof/Analysis/ModularTheory/FourierKernels.lean",
+    "PhysProof/Analysis/ModularTheory/FourierLocalization.lean",
+    "PhysProof/Analysis/ModularTheory/FourierOperators.lean",
+    "PhysProof/Analysis/ModularTheory/FourthMoments.lean",
+    "PhysProof/Analysis/ModularTheory/GaussianAverages.lean",
+    "PhysProof/Analysis/ModularTheory/KernelContinuity.lean",
+    "PhysProof/Analysis/ModularTheory/Mean.lean",
+    "PhysProof/Analysis/ModularTheory/Model.lean",
+    "PhysProof/Analysis/ModularTheory/ModularCovariance.lean",
+    "PhysProof/Analysis/ModularTheory/PolarCutoff.lean",
+    "PhysProof/Analysis/ModularTheory/PositiveKernels.lean",
+    "PhysProof/Analysis/ModularTheory/RealGraph.lean",
+    "PhysProof/Analysis/ModularTheory/Recovery.lean",
+    "PhysProof/Analysis/ModularTheory/SpectralCalculus.lean",
+    "PhysProof/Analysis/ModularTheory/StoneBridge.lean",
+    "PhysProof/Analysis/ModularTheory/StrongIntegrals.lean",
+    "PhysProof/Analysis/ModularTheory/StrongLimits.lean",
+    "PhysProof/Analysis/ModularTheory/TomitaFundamental.lean",
+    "PhysProof/Analysis/ModularTheory/TomitaResolvent.lean",
+    "PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean",
+    "PhysProof/Analysis/UnboundedOperator/ConjugateBoundedRange.lean",
+    "PhysProof/Analysis/UnboundedOperator/RealResolventCriterion.lean",
+    "PhysProof/Combinatorics/PlaneColoring/Assembly.lean",
+    "PhysProof/Combinatorics/PlaneColoring/Basic.lean",
+    "PhysProof/Combinatorics/PlaneColoring/Bounds.lean",
+    "PhysProof/Combinatorics/PlaneColoring/Covering.lean",
+    "PhysProof/Combinatorics/PlaneColoring/Lattice.lean",
+    "PhysProof/Combinatorics/PlaneColoring/MeasurableAssembly.lean",
+    "PhysProof/Combinatorics/PlaneColoring/MeasurableProper.lean",
+    "PhysProof/Combinatorics/PlaneColoring/Metric.lean",
+    "PhysProof/Combinatorics/PlaneColoring/Seven.lean",
+    "PhysProof/Computable/HydrogenDiracEnclosure.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/BitTransfer.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/BoundedExpr.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/BoundedMachine.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/CNFExpansion.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/CNFFamilyMachine.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/CNFSerialization.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/CSPWriter.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/ContextClosure.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/EmbeddingChecks.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/Encoding.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/EnvelopeRoundTrip.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/ExprDefinability.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/FiniteAlphabetBridge.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/FramingMachine.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/ListDefinability.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/MachinePrimitives.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/MarkerEnvelope.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/MarkerParserMachine.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/Model.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/OutputCompiler.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/OutputDefinability.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/PaddingMachine.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/PolynomialMachine.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/PortChecks.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/ReverseVerifier.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/SerializedTableau.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/StackDSL.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/StackMachines.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/StepDefinability.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/TableauAcceptance.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/TableauIndexing.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/TableauQueries.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/TimedTableau.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/TransducerCopy.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/UnaryAdd.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/UnaryCompare.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/UnaryLoops.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/UnaryMultiply.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/UnaryPadding.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/VerifierAssembly.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/WordLengthMachine.lean",
+    "PhysProof/Foundations/Complexity/CookLevin/WordSelectors.lean",
+    "PhysProof/Foundations/Complexity/FiniteAlphabet.lean",
+    "PhysProof/Foundations/Complexity/FiniteComposition.lean",
+    "PhysProof/Foundations/Complexity/FiniteMachineTrace.lean",
+    "PhysProof/Foundations/Complexity/PolyTimeClosure.lean",
+    "PhysProof/Foundations/Complexity/QMA.lean",
+    "PhysProof/Foundations/Complexity/QMAClassical.lean",
+    "PhysProof/Foundations/Complexity/QMAGateAction.lean",
+    "PhysProof/Foundations/Complexity/QMAReversible.lean",
+    "PhysProof/Foundations/Complexity/QMAToffoli.lean",
+    "PhysProof/Foundations/Complexity/QMAUnitary.lean",
+    "PhysProof/Foundations/Complexity/QuantumEncoding.lean",
+    "PhysProof/Foundations/Computability/CounterUniversality/CounterMachine.lean",
+    "PhysProof/Foundations/Computability/CounterUniversality/MacroMachine.lean",
+    "PhysProof/Foundations/Computability/CounterUniversality/PortChecks.lean",
+    "PhysProof/Foundations/Computability/CounterUniversality/RecursiveEnumeration.lean",
+    "PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean",
+    "PhysProof/Foundations/InformationTheory/CompassionateDecision.lean",
+    "PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean",
+    "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean",
+    "PhysProof/Geometry/FiberBundle/FiniteTransport.lean",
+    "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean",
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+    "PhysProof/Geometry/FiberBundle/NormedBaseFrame.lean",
+    "PhysProof/Geometry/FiberBundle/NormedBaseGeometry.lean",
+    "PhysProof/Geometry/FiberBundle/NormedBasePullback.lean",
+    "PhysProof/Geometry/FiberBundle/NormedBaseTransport.lean",
+    "PhysProof/Geometry/FiberBundle/OpenFrameChange.lean",
+    "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
+    "PhysProof/Geometry/FiberBundle/PathReparameterization.lean",
+    "PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.lean",
+    "PhysProof/Geometry/FiberBundle/PlanarPathLift.lean",
+    "PhysProof/Geometry/FiberBundle/QuaternionAtlasLift.lean",
+    "PhysProof/Geometry/FiberBundle/QuaternionBaseManifold.lean",
+    "PhysProof/Geometry/FiberBundle/QuaternionBundleGeometry.lean",
+    "PhysProof/Geometry/FiberBundle/QuaternionSphere.lean",
+    "PhysProof/Geometry/FiberBundle/QuaternionSphereAction.lean",
+    "PhysProof/Geometry/FiberBundle/QuaternionSphereCurve.lean",
+    "PhysProof/Geometry/FiberBundle/QuaternionSphereFrame.lean",
+    "PhysProof/Geometry/FiberBundle/QuaternionSphereSmooth.lean",
+    "PhysProof/Geometry/FiberBundle/SmoothPlanarConnection.lean",
+    "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+    "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+    "PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean",
+    "PhysProof/Physics/Quantum/CoulombAction.lean",
+    "PhysProof/Physics/Quantum/CoulombCharge.lean",
+    "PhysProof/Physics/Quantum/CoulombDomain.lean",
+    "PhysProof/Physics/Quantum/CoulombGraphExtension.lean",
+    "PhysProof/Physics/Quantum/CoulombGreen.lean",
+    "PhysProof/Physics/Quantum/CoulombRealization.lean",
+    "PhysProof/Physics/Quantum/CoulombRelativeBound.lean",
+    "PhysProof/Physics/Quantum/CoulombResolvent.lean",
+    "PhysProof/Physics/Quantum/CoulombSchwartzOperator.lean",
+    "PhysProof/Physics/Quantum/CoulombSymmetry.lean",
+    "PhysProof/Physics/Quantum/EntangledGames.lean",
+    "PhysProof/Physics/Quantum/FreeKinetic.lean",
+    "PhysProof/Physics/Quantum/FreeKineticCore.lean",
+    "PhysProof/Physics/Quantum/FreeKineticResolvent.lean",
+    "PhysProof/Physics/Quantum/GridBellControl.lean",
+    "PhysProof/Physics/Quantum/GridBellGate.lean",
+    "PhysProof/Physics/Quantum/GridCircuitEntropy.lean",
+    "PhysProof/Physics/Quantum/GridComplementEntropy.lean",
+    "PhysProof/Physics/Quantum/GridCrossingEntropy.lean",
+    "PhysProof/Physics/Quantum/GridEdgeCircuit.lean",
+    "PhysProof/Physics/Quantum/GridEdgeGround.lean",
+    "PhysProof/Physics/Quantum/GridEntropy.lean",
+    "PhysProof/Physics/Quantum/GridLocalAction.lean",
+    "PhysProof/Physics/Quantum/GridLocalOperator.lean",
+    "PhysProof/Physics/Quantum/GridLocalSupport.lean",
+    "PhysProof/Physics/Quantum/GridLocalUnitary.lean",
+    "PhysProof/Physics/Quantum/GridNestedReduction.lean",
+    "PhysProof/Physics/Quantum/GridProductGround.lean",
+    "PhysProof/Physics/Quantum/GridRegionState.lean",
+    "PhysProof/Physics/Quantum/GridState.lean",
+    "PhysProof/Physics/Quantum/GridUnitaryGround.lean",
+    "PhysProof/Physics/Quantum/GroverThreeQubit.lean",
+    "PhysProof/Physics/Quantum/HydrogenForm.lean",
+    "PhysProof/Physics/Quantum/IdentityChannelCapacity.lean",
+    "PhysProof/Physics/Quantum/KineticMultiplierCore.lean",
+    "PhysProof/Physics/Quantum/KineticResolvent.lean",
+    "PhysProof/Physics/Quantum/LocalEntropyChange.lean",
+    "PhysProof/Physics/Quantum/SingletBorn.lean",
+    "PhysProof/Targets/GridAreaLaw.lean",
+    "PhysProof/Targets/GridCircuitBoundary.lean",
+    "PhysProof/Targets/GridIsoperimetry.lean",
+    "PhysProof/Topology/PresentationVanKampen.lean",
+    "PhysProof/Topology/SphereCover.lean",
+    "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean",
+    "PhysProof/Validation/QuantumInfo/DerivedQuantumBenchmarks.lean",
+    "PhysProof/Validation/QuantumInfo/IdentityCapacityBenchmark.lean"
+  ],
+  "new_missing_paths_since_previous_review": [
+    "PhysProof/Foundations/InformationTheory/CompassionateDecision.lean",
+    "PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean",
+    "PhysProof/Physics/Quantum/CoulombAction.lean",
+    "PhysProof/Targets/GridIsoperimetry.lean"
+  ],
+  "previously_missing_now_represented": [],
+  "graph_audit": {
+    "command": "python3 scripts/graph-audit.py --json",
+    "exit_code": 1,
+    "report": {
+      "findings": [
+        {
+          "level": "info",
+          "message": "milestone integrity: all 19 CRITICAL_PATH* ids resolve to live nodes"
+        },
+        {
+          "level": "info",
+          "message": "recency wiring: live session source + payload injection + _recencyNow all present"
+        },
+        {
+          "level": "info",
+          "message": "edge provenance: 1281 curated node-refs, 1277 resolve to a node (100%) \u2014 these are CONCEPTUAL adjacencies, not real imports; the real import DAG has 1573 extracted edges"
+        },
+        {
+          "level": "info",
+          "message": "Contagion overlay renders EMPTY (0 tainted audit nodes, all transitive cascades 0) \u2014 the clean state; the honest 'no active contamination' empty-state is load-bearing"
+        },
+        {
+          "level": "warn",
+          "message": "import mapping coverage: 1278/1573 edges drawable (81.2%) \u2014 below 95% threshold; a rename may have broken the Imports overlay"
+        },
+        {
+          "level": "error",
+          "message": "source module coverage: 209 live module(s) have no dashboard node: PhysProof.Analysis.ComplexAnalysis.Hadamard.CartanBounds, PhysProof.Analysis.ComplexAnalysis.Hadamard.Counting, PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorBasics, PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorLimits, PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorProducts, PhysProof.Analysis.ComplexAnalysis.Hadamard.Exponential, PhysProof.Analysis.ComplexAnalysis.Hadamard.Factorization, PhysProof.Analysis.ComplexAnalysis.Hadamard.Growth, PhysProof.Analysis.ComplexAnalysis.Hadamard.HadamardSupport, PhysProof.Analysis.ComplexAnalysis.Hadamard.ProductBounds, PhysProof.Analysis.ComplexAnalysis.Hadamard.Products, PhysProof.Analysis.ComplexAnalysis.Hadamard.Summability, PhysProof.Analysis.ComplexAnalysis.PortChecks, PhysProof.Analysis.ComplexAnalysis.Residues.Rectangle, PhysProof.Analysis.ComplexAnalysis.Residues.ResidueCalcOnRectangles, PhysProof.Analysis.CoulombForm.FieldAnalysis.HardyField, PhysProof.Analysis.CoulombForm.FormDomain.TrialSmoothTest, PhysProof.Analysis.CoulombForm.FormDomain.WeakDerivative, PhysProof.Analysis.CoulombForm.Ionization.IntegratedStability, PhysProof.Analysis.CoulombForm.Model, PhysProof.Analysis.CoulombForm.RadialBounds.SquareCompletion, PhysProof.Analysis.CoulombForm.Variational.Electrostatic, PhysProof.Analysis.CoulombForm.Variational.FatouIntegrable, PhysProof.Analysis.CoulombForm.Variational.HardySquare, PhysProof.Analysis.CoulombForm.Variational.WeightedVariance, PhysProof.Analysis.Measure.Kolmogorov, PhysProof.Analysis.ModularTheory.CanonicalCalculus, PhysProof.Analysis.ModularTheory.CanonicalGraph, PhysProof.Analysis.ModularTheory.CanonicalPolar, PhysProof.Analysis.ModularTheory.CanonicalTomita, PhysProof.Analysis.ModularTheory.Commutant, PhysProof.Analysis.ModularTheory.ErgodicAverages, PhysProof.Analysis.ModularTheory.FiniteMoments, PhysProof.Analysis.ModularTheory.FourierKernels, PhysProof.Analysis.ModularTheory.FourierLocalization, PhysProof.Analysis.ModularTheory.FourierOperators, PhysProof.Analysis.ModularTheory.FourthMoments, PhysProof.Analysis.ModularTheory.GaussianAverages, PhysProof.Analysis.ModularTheory.KernelContinuity, PhysProof.Analysis.ModularTheory.Mean, PhysProof.Analysis.ModularTheory.Model, PhysProof.Analysis.ModularTheory.ModularCovariance, PhysProof.Analysis.ModularTheory.PolarCutoff, PhysProof.Analysis.ModularTheory.PositiveKernels, PhysProof.Analysis.ModularTheory.RealGraph, PhysProof.Analysis.ModularTheory.Recovery, PhysProof.Analysis.ModularTheory.SpectralCalculus, PhysProof.Analysis.ModularTheory.StoneBridge, PhysProof.Analysis.ModularTheory.StrongIntegrals, PhysProof.Analysis.ModularTheory.StrongLimits, PhysProof.Analysis.ModularTheory.TomitaFundamental, PhysProof.Analysis.ModularTheory.TomitaResolvent, PhysProof.Analysis.SpectralGap.MeasureLogSobolev, PhysProof.Analysis.UnboundedOperator.ConjugateBoundedRange, PhysProof.Analysis.UnboundedOperator.RealResolventCriterion, PhysProof.Combinatorics.PlaneColoring.Assembly, PhysProof.Combinatorics.PlaneColoring.Basic, PhysProof.Combinatorics.PlaneColoring.Bounds, PhysProof.Combinatorics.PlaneColoring.Covering, PhysProof.Combinatorics.PlaneColoring.Lattice, PhysProof.Combinatorics.PlaneColoring.MeasurableAssembly, PhysProof.Combinatorics.PlaneColoring.MeasurableProper, PhysProof.Combinatorics.PlaneColoring.Metric, PhysProof.Combinatorics.PlaneColoring.Seven, PhysProof.Computable.HydrogenDiracEnclosure, PhysProof.Foundations.Complexity.CookLevin.BitTransfer, PhysProof.Foundations.Complexity.CookLevin.BoundedExpr, PhysProof.Foundations.Complexity.CookLevin.BoundedMachine, PhysProof.Foundations.Complexity.CookLevin.CNFExpansion, PhysProof.Foundations.Complexity.CookLevin.CNFFamilyMachine, PhysProof.Foundations.Complexity.CookLevin.CNFSerialization, PhysProof.Foundations.Complexity.CookLevin.CSPWriter, PhysProof.Foundations.Complexity.CookLevin.CertificatePadding, PhysProof.Foundations.Complexity.CookLevin.ContextClosure, PhysProof.Foundations.Complexity.CookLevin.DuplicateMachine, PhysProof.Foundations.Complexity.CookLevin.EmbeddingChecks, PhysProof.Foundations.Complexity.CookLevin.Encoding, PhysProof.Foundations.Complexity.CookLevin.EnvelopeRoundTrip, PhysProof.Foundations.Complexity.CookLevin.ExprCompiler, PhysProof.Foundations.Complexity.CookLevin.ExprDefinability, PhysProof.Foundations.Complexity.CookLevin.FiniteAlphabetBridge, PhysProof.Foundations.Complexity.CookLevin.FrameDecoderMachine, PhysProof.Foundations.Complexity.CookLevin.FrameValidityMachine, PhysProof.Foundations.Complexity.CookLevin.FramingMachine, PhysProof.Foundations.Complexity.CookLevin.HornerMachine, PhysProof.Foundations.Complexity.CookLevin.ListDefinability, PhysProof.Foundations.Complexity.CookLevin.MachineEmbedding, PhysProof.Foundations.Complexity.CookLevin.MachinePrimitives, PhysProof.Foundations.Complexity.CookLevin.MapSecondMachine, PhysProof.Foundations.Complexity.CookLevin.MarkerEnvelope, PhysProof.Foundations.Complexity.CookLevin.MarkerParserMachine, PhysProof.Foundations.Complexity.CookLevin.Model, PhysProof.Foundations.Complexity.CookLevin.NPTableau, PhysProof.Foundations.Complexity.CookLevin.OutputCompiler, PhysProof.Foundations.Complexity.CookLevin.OutputDefinability, PhysProof.Foundations.Complexity.CookLevin.PaddingMachine, PhysProof.Foundations.Complexity.CookLevin.PairSplitMachine, PhysProof.Foundations.Complexity.CookLevin.PolynomialMachine, PhysProof.Foundations.Complexity.CookLevin.PortChecks, PhysProof.Foundations.Complexity.CookLevin.ReverseVerifier, PhysProof.Foundations.Complexity.CookLevin.SerializedTableau, PhysProof.Foundations.Complexity.CookLevin.StackDSL, PhysProof.Foundations.Complexity.CookLevin.StackDSLOps, PhysProof.Foundations.Complexity.CookLevin.StackMachines, PhysProof.Foundations.Complexity.CookLevin.StepDefinability, PhysProof.Foundations.Complexity.CookLevin.SwapMachine, PhysProof.Foundations.Complexity.CookLevin.TableauAcceptance, PhysProof.Foundations.Complexity.CookLevin.TableauIndexing, PhysProof.Foundations.Complexity.CookLevin.TableauQueries, PhysProof.Foundations.Complexity.CookLevin.TimedTableau, PhysProof.Foundations.Complexity.CookLevin.TransducerCopy, PhysProof.Foundations.Complexity.CookLevin.UnaryAdd, PhysProof.Foundations.Complexity.CookLevin.UnaryCompare, PhysProof.Foundations.Complexity.CookLevin.UnaryDecision, PhysProof.Foundations.Complexity.CookLevin.UnaryLoops, PhysProof.Foundations.Complexity.CookLevin.UnaryMultiply, PhysProof.Foundations.Complexity.CookLevin.UnaryPadding, PhysProof.Foundations.Complexity.CookLevin.VerifierAssembly, PhysProof.Foundations.Complexity.CookLevin.WordLengthMachine, PhysProof.Foundations.Complexity.CookLevin.WordSelectors, PhysProof.Foundations.Complexity.FiniteAlphabet, PhysProof.Foundations.Complexity.FiniteComposition, PhysProof.Foundations.Complexity.FiniteMachineTrace, PhysProof.Foundations.Complexity.PolyTimeClosure, PhysProof.Foundations.Complexity.QMA, PhysProof.Foundations.Complexity.QMAClassical, PhysProof.Foundations.Complexity.QMAGateAction, PhysProof.Foundations.Complexity.QMAReversible, PhysProof.Foundations.Complexity.QMAToffoli, PhysProof.Foundations.Complexity.QMAUnitary, PhysProof.Foundations.Complexity.QuantumEncoding, PhysProof.Foundations.Computability.CounterUniversality.CounterMachine, PhysProof.Foundations.Computability.CounterUniversality.MacroMachine, PhysProof.Foundations.Computability.CounterUniversality.PortChecks, PhysProof.Foundations.Computability.CounterUniversality.RecursiveEnumeration, PhysProof.Foundations.Computability.CounterUniversality.TuringSimulation, PhysProof.Foundations.InformationTheory.CompassionateDecision, PhysProof.Foundations.InformationTheory.CompassionateDecisionAudit, PhysProof.Geometry.FiberBundle.ChartedPathTransport, PhysProof.Geometry.FiberBundle.FiniteTransport, PhysProof.Geometry.FiberBundle.GluedHorizontalLift, PhysProof.Geometry.FiberBundle.HorizontalLiftChoice, PhysProof.Geometry.FiberBundle.NormedBaseFrame, PhysProof.Geometry.FiberBundle.NormedBaseGeometry, PhysProof.Geometry.FiberBundle.NormedBasePullback, PhysProof.Geometry.FiberBundle.NormedBaseTransport, PhysProof.Geometry.FiberBundle.OpenFrameChange, PhysProof.Geometry.FiberBundle.OpenPlanarTransport, PhysProof.Geometry.FiberBundle.PathReparameterization, PhysProof.Geometry.FiberBundle.PlanarAtlasExamples, PhysProof.Geometry.FiberBundle.PlanarPathLift, PhysProof.Geometry.FiberBundle.QuaternionAtlasLift, PhysProof.Geometry.FiberBundle.QuaternionBaseManifold, PhysProof.Geometry.FiberBundle.QuaternionBundleGeometry, PhysProof.Geometry.FiberBundle.QuaternionSphere, PhysProof.Geometry.FiberBundle.QuaternionSphereAction, PhysProof.Geometry.FiberBundle.QuaternionSphereCurve, PhysProof.Geometry.FiberBundle.QuaternionSphereFrame, PhysProof.Geometry.FiberBundle.QuaternionSphereSmooth, PhysProof.Geometry.FiberBundle.SmoothPlanarConnection, PhysProof.Physics.QFT.Axioms.OSTheoryCollapse, PhysProof.Physics.QFT.Axioms.SchwartzTestFunctions, PhysProof.Physics.QFT.Constructive.ActivatedPlaquette, PhysProof.Physics.Quantum.CoulombAction, PhysProof.Physics.Quantum.CoulombCharge, PhysProof.Physics.Quantum.CoulombDomain, PhysProof.Physics.Quantum.CoulombGraphExtension, PhysProof.Physics.Quantum.CoulombGreen, PhysProof.Physics.Quantum.CoulombRealization, PhysProof.Physics.Quantum.CoulombRelativeBound, PhysProof.Physics.Quantum.CoulombResolvent, PhysProof.Physics.Quantum.CoulombSchwartzOperator, PhysProof.Physics.Quantum.CoulombSymmetry, PhysProof.Physics.Quantum.EntangledGames, PhysProof.Physics.Quantum.FreeKinetic, PhysProof.Physics.Quantum.FreeKineticCore, PhysProof.Physics.Quantum.FreeKineticResolvent, PhysProof.Physics.Quantum.GridBellControl, PhysProof.Physics.Quantum.GridBellGate, PhysProof.Physics.Quantum.GridCircuitEntropy, PhysProof.Physics.Quantum.GridComplementEntropy, PhysProof.Physics.Quantum.GridCrossingEntropy, PhysProof.Physics.Quantum.GridEdgeCircuit, PhysProof.Physics.Quantum.GridEdgeGround, PhysProof.Physics.Quantum.GridEntropy, PhysProof.Physics.Quantum.GridLocalAction, PhysProof.Physics.Quantum.GridLocalOperator, PhysProof.Physics.Quantum.GridLocalSupport, PhysProof.Physics.Quantum.GridLocalUnitary, PhysProof.Physics.Quantum.GridNestedReduction, PhysProof.Physics.Quantum.GridProductGround, PhysProof.Physics.Quantum.GridRegionState, PhysProof.Physics.Quantum.GridState, PhysProof.Physics.Quantum.GridUnitaryGround, PhysProof.Physics.Quantum.GroverThreeQubit, PhysProof.Physics.Quantum.HydrogenForm, PhysProof.Physics.Quantum.IdentityChannelCapacity, PhysProof.Physics.Quantum.KineticMultiplierCore, PhysProof.Physics.Quantum.KineticResolvent, PhysProof.Physics.Quantum.LocalEntropyChange, PhysProof.Physics.Quantum.SingletBorn, PhysProof.Targets.GridAreaLaw, PhysProof.Targets.GridCircuitBoundary, PhysProof.Targets.GridIsoperimetry, PhysProof.Topology.PresentationVanKampen, PhysProof.Topology.SphereCover, PhysProof.Validation.CosmologyGravity.HawkingRadiatedEnergy, PhysProof.Validation.QuantumInfo.DerivedQuantumBenchmarks, PhysProof.Validation.QuantumInfo.IdentityCapacityBenchmark \u2014 add source @dashboard metadata and rescan .sorry-db"
+        },
+        {
+          "level": "info",
+          "message": "track lens: all 9 TRACK_NAMES keys banded in _TRACK_KEYS"
+        },
+        {
+          "level": "info",
+          "message": "lens routing: 0 nodes on the catch-all rule \u2014 every node carries explicit track/layer/pillar/cluster"
+        },
+        {
+          "level": "info",
+          "message": "axiomOnly filter keys on axiom_count (live filter)"
+        },
+        {
+          "level": "info",
+          "message": "import graph freshness: 696 modules recorded vs 696 live .lean files (generated 2026-10-11T20:02:56.360713+00:00)"
+        },
+        {
+          "level": "info",
+          "message": "atlas: 87 clusters -> 13 continents, complete"
+        },
+        {
+          "level": "warn",
+          "message": "atlas: .proof-atlas/ has no manifest.json/report.json \u2014 run scripts/build-proof-atlas.py"
+        }
+      ],
+      "errors": 1,
+      "warnings": 2
+    },
+    "stderr": ""
+  },
+  "source_inputs": [
+    {
+      "path": "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean",
+      "sha256": "3b9b49a3da4e52ae82572cd24baf7a27560114bd94f20952073337644c2f8654"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
+      "sha256": "16bffde6a538542b1103da0b296190c722ea672be963da95328f9f87e532d837"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+      "sha256": "79053c1101f7ddaa7ad8bd34a1075714a6ec1d204ac914bdfcf4969da500fe3b"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean",
+      "sha256": "2010dd4c195bd984bd67ea1211872c82109120fe910f966671badb40b21f61c4"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+      "sha256": "99760de3b216477898e1fadd7c48f906ef8568acc6f915b0554e972bb1ae8bad"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "sha256": "f58ba12c2824349be89f6b0d7b00ca2bd5d94455a527c780cc822c90ebcaa7f9"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+      "sha256": "ff434e8c2e26f1bb10453122a0842d94751618c4ce6e1a96b1cfb166a34bf520"
+    },
+    {
+      "path": "PhysProof/Validation/Unified.lean",
+      "sha256": "9c6a377118082a2c3a21f7b76e809af7836ac4f3e8298410c101147fe7505959"
+    },
+    {
+      "path": "PhysProof.lean",
+      "sha256": "c7e8661f546b0832a5f64c015b238e9ab7f504fe0c055cef1751d10bff547a8e"
+    },
+    {
+      "path": "PhysProof/Computable/HydrogenDiracEnclosure.lean",
+      "sha256": "7412926a423b522a132e16c4fe67c03e442c0c26c465dcf11834a954de505d89"
+    },
+    {
+      "path": "scripts/graph-audit.py",
+      "sha256": "8f8b7da9fe77a68900818da78c86d5ee58da72c59df123d083105e2dafbdaa6f"
+    }
+  ],
+  "artifact_inputs": [
+    {
+      "path": ".module-import-graph.json",
+      "sha256": "4fb98a1987e0fce307975e2c4f7983517b7088ef01f8b65ea1c320c97e31d859"
+    },
+    {
+      "path": ".sorry-db",
+      "sha256": "f4f587b7c2c1bf0acc20395450c74e6498b887fee051eeba90da49f638868337"
+    }
+  ],
+  "limits": [
+    "The full source import DAG and curated dashboard graph are different populations. Drawing coverage is an endpoint-mapping statistic, not kernel closure or experimental confirmation.",
+    "The graph-audit coverage error and legacy curated cycles remain visible; no fake nodes, metadata edits or generated status changes were made.",
+    "Compiler interfaces available during the running full build were checked for matching direct imports; absent interfaces do not receive a freshness or build-pass claim.",
+    "Current Atlas freshness findings are diagnostic only while parent regeneration is in progress."
+  ]
+}

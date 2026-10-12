@@ -1,0 +1,52 @@
+{
+  "assembled_at": "2026-10-11T22:36:15.352665+00:00",
+  "baseline": {
+    "commit": "1fff5cb456f9deceb70bc915f54ddb87990d99eb",
+    "summary": "baseline-1fff5cb456/summary.json",
+    "report": "baseline-1fff5cb456/baseline-report.md",
+    "umbrella_entry_count": 56,
+    "initial_passed": 53,
+    "initial_failed": 3,
+    "heartbeat_prerequisite": "baseline-1fff5cb456/heartbeat-prerequisite.json",
+    "remaining_failures": [
+      "docs-gate-selftest: missing .emit-stats-done",
+      "header-stats-regression C3: refreshLiveActivity is not defined"
+    ],
+    "make_test_exit_after_real_heartbeat_producer": 2,
+    "baseline_smoke": {
+      "exit_code": 0,
+      "passed_assertions": 16,
+      "soft_warnings": 1,
+      "dependency_limit": "Copied local dependencies included Wrangler 4.85.0, not final pinned runtime"
+    }
+  },
+  "final": {
+    "commit": "3c55ba59cd598247ebc228f3dccf6393bbb28b0e",
+    "summary": "final-3c55ba59cd/summary.json",
+    "all_final_checks_passed": true,
+    "receipt_tests": 30,
+    "unified_validation_tests": 10,
+    "build_exit": 0,
+    "smoke_exit": 0,
+    "smoke_passed_assertions": 16,
+    "smoke_soft_warnings": 1,
+    "original_sources_unchanged": true,
+    "generated_tracked_changes": [],
+    "dependencies": {
+      "esbuild": "0.25.12",
+      "wrangler": "4.94.0",
+      "puppeteer": "23.11.1"
+    }
+  },
+  "dependency_install_receipts": "dependencies/pinned-dependencies.json",
+  "scope": "Verification only. Baseline umbrella entries ran at 1fff, not 3c55. Final 3c55 checks are focused affected suites, pinned build and actual local browser smoke. No lifecycle or publication; browser intercepts API/CDN and does not establish live data fidelity. Original worktree never edited by verifier.",
+  "exclusions": [
+    "Git clones",
+    "node_modules",
+    "npm cache",
+    "private configuration",
+    "empty temporary npm configuration files",
+    "full invalid-sandbox logs"
+  ],
+  "reference_note": "Relative log names resolve beside the JSON that references them. Recorded absolute cwd/argv/config paths describe actual execution, not bundled inputs."
+}

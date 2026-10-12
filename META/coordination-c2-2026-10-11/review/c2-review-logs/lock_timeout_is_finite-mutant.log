@@ -1,0 +1,46 @@
+test_lock_timeout_rejects_nonpositive_and_nonfinite_values (__main__.Ownership.test_lock_timeout_rejects_nonpositive_and_nonfinite_values) ...
+  test_lock_timeout_rejects_nonpositive_and_nonfinite_values (__main__.Ownership.test_lock_timeout_rejects_nonpositive_and_nonfinite_values) (value=nan) ... FAIL
+  test_lock_timeout_rejects_nonpositive_and_nonfinite_values (__main__.Ownership.test_lock_timeout_rejects_nonpositive_and_nonfinite_values) (value=inf) ... FAIL
+  test_lock_timeout_rejects_nonpositive_and_nonfinite_values (__main__.Ownership.test_lock_timeout_rejects_nonpositive_and_nonfinite_values) (cli='nan') ... FAIL
+  test_lock_timeout_rejects_nonpositive_and_nonfinite_values (__main__.Ownership.test_lock_timeout_rejects_nonpositive_and_nonfinite_values) (cli='inf') ... FAIL
+
+======================================================================
+FAIL: test_lock_timeout_rejects_nonpositive_and_nonfinite_values (__main__.Ownership.test_lock_timeout_rejects_nonpositive_and_nonfinite_values) (value=nan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/lock_timeout_is_finite-mutant/tests/test-coordination.py", line 334, in test_lock_timeout_rejects_nonpositive_and_nonfinite_values
+    with self.subTest(value=value), self.assertRaises(c.CoordinationError):
+                                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CoordinationError not raised
+
+======================================================================
+FAIL: test_lock_timeout_rejects_nonpositive_and_nonfinite_values (__main__.Ownership.test_lock_timeout_rejects_nonpositive_and_nonfinite_values) (value=inf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/lock_timeout_is_finite-mutant/tests/test-coordination.py", line 334, in test_lock_timeout_rejects_nonpositive_and_nonfinite_values
+    with self.subTest(value=value), self.assertRaises(c.CoordinationError):
+                                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CoordinationError not raised
+
+======================================================================
+FAIL: test_lock_timeout_rejects_nonpositive_and_nonfinite_values (__main__.Ownership.test_lock_timeout_rejects_nonpositive_and_nonfinite_values) (cli='nan')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/lock_timeout_is_finite-mutant/tests/test-coordination.py", line 339, in test_lock_timeout_rejects_nonpositive_and_nonfinite_values
+    self.assertEqual(result.returncode, 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_lock_timeout_rejects_nonpositive_and_nonfinite_values (__main__.Ownership.test_lock_timeout_rejects_nonpositive_and_nonfinite_values) (cli='inf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/lock_timeout_is_finite-mutant/tests/test-coordination.py", line 339, in test_lock_timeout_rejects_nonpositive_and_nonfinite_values
+    self.assertEqual(result.returncode, 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 1 test in 0.270s
+
+FAILED (failures=4)

@@ -1,0 +1,28 @@
+test_submission_rejects_untracked_dirty_and_index_only_evidence (__main__.Ownership.test_submission_rejects_untracked_dirty_and_index_only_evidence) ...
+  test_submission_rejects_untracked_dirty_and_index_only_evidence (__main__.Ownership.test_submission_rejects_untracked_dirty_and_index_only_evidence) (evidence='untracked.txt') ... FAIL
+test_submission_rejects_untracked_dirty_and_index_only_evidence (__main__.Ownership.test_submission_rejects_untracked_dirty_and_index_only_evidence) ... FAIL
+
+======================================================================
+FAIL: test_submission_rejects_untracked_dirty_and_index_only_evidence (__main__.Ownership.test_submission_rejects_untracked_dirty_and_index_only_evidence) (evidence='untracked.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/submit_requires_committed_evidence-mutant/tests/test-coordination.py", line 464, in test_submission_rejects_untracked_dirty_and_index_only_evidence
+    with self.subTest(evidence=path), self.assertRaisesRegex(c.CoordinationError, "Evidence"):
+                                      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CoordinationError not raised
+
+======================================================================
+FAIL: test_submission_rejects_untracked_dirty_and_index_only_evidence (__main__.Ownership.test_submission_rejects_untracked_dirty_and_index_only_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/coordination-c2-hardening/c2-review-mutants/submit_requires_committed_evidence-mutant/tests/test-coordination.py", line 466, in test_submission_rejects_untracked_dirty_and_index_only_evidence
+    self.assertTrue((self.a.directory / "registry.json").read_bytes() == before,
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "Rejected evidence must leave the task active and unchanged")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Rejected evidence must leave the task active and unchanged
+
+----------------------------------------------------------------------
+Ran 1 test in 0.054s
+
+FAILED (failures=2)

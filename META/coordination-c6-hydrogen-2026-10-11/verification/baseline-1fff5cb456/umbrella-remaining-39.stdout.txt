@@ -1,0 +1,8 @@
+PASS /api/sync stores the universe snapshot with state, including zero values
+PASS W1: sync-meta records {git_hash, synced_at, nonce} with the same stamp as last-sync
+PASS W1: expected == stored passes
+PASS W1: a stale expected_git_hash is refused with 409 and no write
+PASS W1: force: true bypasses; re-pushing the stored revision passes
+PASS W1: a body without expected_git_hash is never refused
+PASS W1: revisions match exactly or by a >= 7-digit prefix
+PASS W1: with no sync-meta yet, the newest history row is the stored revision

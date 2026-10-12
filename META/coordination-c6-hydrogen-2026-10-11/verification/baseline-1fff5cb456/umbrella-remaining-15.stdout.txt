@@ -1,0 +1,26 @@
+proof-delta: the arithmetic, through the shipped functions
+  ok   1  zero-proof session (0)
+  ok   2  three-proof session (3)
+  ok   3  honest headline fell (-2)
+  ok   4  absent summary is unavailable, not a number (unavailable)
+  ok   5  non-integer headline is unavailable (unavailable)
+  ok   6  rendering never produces a doubled sign (+3/+0/-2/unavailable)
+proof-delta: host portability of the helpers
+  ok   7  portable mtime/size work here (age 135s, size 3060B); GNU 'stat -c' alone gives an epoch-sized age
+  ok   7b missing file yields 0, not an error (0)
+proof-delta: mutation control
+  ok   8  post-recount state (no headline_done) declines instead of guessing
+  ok   8b old raw-minus-honest gives 20 where the shipped path gives 0
+proof-delta: wiring of the two close-out scripts
+  ok   9  end-session.sh sources the helper
+  ok   9b end-session.sh takes its baseline from the single-writer field
+  ok   9c end-session.sh has no GNU-only stat -c
+  ok   9d end-session.sh has no hardcoded plus before the delta
+  ok   9  superend-session.sh sources the helper
+  ok   9b superend-session.sh takes its baseline from the single-writer field
+  ok   9c superend-session.sh has no GNU-only stat -c
+  ok   9d superend-session.sh has no hardcoded plus before the delta
+  ok   10  superend: raw delta at 387 < classifier at 573 < honest recompute at 575
+  ok   10b 2 real consumer(s) read the recomputed delta (past line 591, comments excluded)
+
+proof-delta: 20 passed, 0 failed

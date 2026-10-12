@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_revision": "d9c07b698a025479c9021510ddaf3b3214dcf306",
+  "reviewed_revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
   "description": "Reviewed mathematical annotations. Counts, trust closures, dependency edges, and availability are computed from machine evidence; prose does not override missing or stale measurements.",
   "comparisons": [
     {
@@ -62,7 +62,7 @@
       "declaration": {
         "name": "PhysProof.stones_theorem_unconditional",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-        "line": 3639
+        "line": 4854
       },
       "summary": "Self-adjoint operators correspond bijectively to strongly continuous unitary groups, with exact generator agreement.",
       "assumption_categories": {},
@@ -86,7 +86,7 @@
       "declaration": {
         "name": "PhysProof.BorelPVM.spectral_theoremB_operator",
         "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
-        "line": 401
+        "line": 656
       },
       "summary": "Every self-adjoint operator on a nontrivial complex Hilbert space has a unique Borel spectral representation that recovers the operator.",
       "assumption_categories": {},
@@ -126,7 +126,7 @@
       "declaration": {
         "name": "PhysProof.freeScalarField_isWightman",
         "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-        "line": 1379
+        "line": 1498
       },
       "summary": "The constructed free-field package satisfies the formal Wightman interface under its explicit project axioms.",
       "assumption_categories": {
@@ -329,7 +329,7 @@
           "line": 155
         }
       ],
-      "limits": "A non-vacuous, one-body point-nucleus radial polynomial model with external deterministic input intervals. Full operator construction, two-body recoil, radiative and finite-size corrections, covariance and a complete QED remainder remain open. The remaining budget is not an isolated Lamb shift. No extra experimental row or project-axiom discharge is counted."
+      "limits": "A non-vacuous, one-body point-nucleus radial polynomial model with external deterministic input intervals. A self-adjoint Coulomb–Dirac operator realization and identification of these radial levels with its spectrum, full two-body recoil, radiative and finite-size corrections, covariance and a complete QED remainder remain open. The remaining budget is not an isolated Lamb shift. No extra experimental row or project-axiom discharge is counted."
     },
     {
       "id": "hydrogen-finite-mass-correction",
@@ -395,7 +395,7 @@
     {
       "name": "PhysProof.BorelPVM.spectral_theoremB_operator",
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
-      "line": 401,
+      "line": 656,
       "label": "Spectral representation feeds exact time evolution",
       "limits": "Follow compiler references; proximity in the source tree is not a dependency."
     },
@@ -442,8 +442,7 @@
         "file": ".roads.json",
         "line": 361
       },
-      "pending_decision": "prop-2026-08-31-001",
-      "limits": "The registry records an interface-design decision, not a missing positivity proof. Strict positivity is proved for the specified single-plaquette SU(2) construction at β>0 and refuted at β=0; this does not supply positivity for every rectangle or a general WilsonLoopExpectation instance. Movement is compared from before session 914: both recorded prerequisites were already proved then, so this interval has no newly cleared prerequisite for this target."
+      "limits": "The road still records an open interface-design unit, not a missing positivity proof. Its historical proposal prop-2026-08-31-001 expired on 2026-10-04; it is not a pending approval. Strict positivity is proved for the specified single-plaquette SU(2) construction at β>0 and refuted at β=0; this does not supply positivity for every rectangle or a general WilsonLoopExpectation instance. Movement is compared from before session 914: both recorded prerequisites were already proved then, so this interval has no newly cleared prerequisite for this target."
     }
   ],
   "dead_ends": [
@@ -560,8 +559,8 @@
   ],
   "newly_exposed": [],
   "methodology": {
-    "annotations": "Human-reviewed source summaries, with machine-derived trust and availability. Annotation sessions date the cited milestone; they are not a fresh build verdict.",
-    "frontier": "Recorded prerequisite completion is not proof feasibility. A pending interface decision stays visible even when its mathematical prerequisites are proved.",
+    "annotations": "Authored source summaries with recorded reviews; trust and availability are machine-derived. Annotation sessions date the cited milestone; they are not a fresh build verdict.",
+    "frontier": "Recorded prerequisite completion is not proof feasibility. An unresolved interface-design unit stays visible even when its mathematical prerequisites are proved.",
     "dead_ends": "Only an actual theorem or checked archived artifact can support a refutation. Failed attempts, stale prose, deletion, and model limitations are not counted as kernel refutations.",
     "scope": "Scope cards distinguish removed requirements, new characterizations, stronger predicates, geometry extensions, and reuse. None is converted into an arbitrary progress percentage."
   }
