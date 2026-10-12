@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-12T08:48:41.714322+00:00",
+  "author": "Codex Wilson-loop selection proof worker",
+  "investigation_id": "wilson-loop-selection-2026-10-12",
+  "session_id": 943,
+  "assignment_chronology": "Coordinator assigned 943 before worktree, claim and source preparation. Both builds explicitly set PHYSPROOF_SESSION_ID=943, unset SESSION_ID and set LAKE_NO_EMIT=1. Compiler/cache ownership was granted before private reflink seeding and returned immediately after build-02 passed.",
+  "branch": "codex/wilson-loop-selection",
+  "source_base_commit": "7f6cd11804845e17f99312cb0cf0bea8485e88e1",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonLoopSelection.lean",
+  "source_sha256": "25b3d75e8b4b543d390f4be469a579f535af7ed4950b185ae38f47943fa8ef64",
+  "validation": {
+    "command": "env -u SESSION_ID PHYSPROOF_AGENT=\"Codex Wilson-loop selection proof worker\" PHYSPROOF_INVESTIGATION_ID=wilson-loop-selection-2026-10-12 PHYSPROOF_SESSION_ID=943 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonLoopSelection",
+    "exit_code": 0,
+    "jobs": 3314,
+    "new_module_build_seconds": 1.7,
+    "wrapper_seconds": 2.79196834564209,
+    "pure_kernel_guards_passed": 17,
+    "no_sorry_guards_passed": 5,
+    "printed_axiom_closures": "Three: propext, Classical.choice, Quot.sound only.",
+    "new_module_warnings": 0,
+    "new_module_errors": 0,
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "attempts": [
+      {
+        "attempt": 1,
+        "source_sha256": "e9077ec528a7b4a7b727a693002d61b7a403709cf4cce669d57111ab5c120157",
+        "source_snapshot": "META/wilson-loop-selection-2026-10-12/build-01.source.lean.txt",
+        "command_record": "META/wilson-loop-selection-2026-10-12/build-01.command.json",
+        "exit_code": 0,
+        "full_log_path": "META/wilson-loop-selection-2026-10-12/build-01.log.gz",
+        "full_log_uncompressed_sha256": "f4360758846d33fc0d2a703101d1eb8aed4b6edfd47c8e2cfd70729411e249e8",
+        "full_log_compressed_sha256": "2dacbdb88859f7b8a3532e262facea5d9bd241eaeb3c82ab2c4a347e16b2c295",
+        "session_id": 943
+      },
+      {
+        "attempt": 2,
+        "source_sha256": "25b3d75e8b4b543d390f4be469a579f535af7ed4950b185ae38f47943fa8ef64",
+        "source_snapshot": "META/wilson-loop-selection-2026-10-12/build-02.source.lean.txt",
+        "command_record": "META/wilson-loop-selection-2026-10-12/build-02.command.json",
+        "exit_code": 0,
+        "full_log_path": "META/wilson-loop-selection-2026-10-12/build-final.log.gz",
+        "full_log_uncompressed_sha256": "210951bdb208814c5db0f6833066b17e8d0ab5cf2d4a3d1b060fd09958fcb115",
+        "full_log_compressed_sha256": "038de9d87365bf574a3c45a1709f9516b8830478b74fea40acd0272781e6781d",
+        "session_id": 943
+      }
+    ],
+    "repairs": "Attempt 1 passed all proofs and guards, with unused Fintype/DecidableEq section-instance warnings. Attempt 2 only added omit directives removing those unused helper hypotheses; no proof body or mathematical conclusion changed. Attempt 2 passed without module warnings.",
+    "full_build": "Worker target only; integrator owns full integration validation."
+  },
+  "scope": "Actual SU2 Gibbs loop selection rule at every real beta when an oddly traversed edge is absent from all action tuples. Concrete d2,L4 singleton-action rectangle contrast: 1x1 strictly positive at beta>0, 2x1 zero for every beta.",
+  "controls": [
+    "Kernel-decided unused action edge and exact one-hit count in the actual 2x1 rectangle.",
+    "Actual rectangle IsWalk closure theorem.",
+    "Positive-beta contrast under exactly the same singleton Wilson measure.",
+    "Empty loop equals one and even-hit backtrack equals one under that same measure.",
+    "Both nonempty rectangles vanish at beta zero; 2x1 also vanishes at negative beta.",
+    "Explicit witness that the selected edge occurs in the full torus action, preventing misuse of the sparse-action premise.",
+    "Existing genuine integrable_loopObservable instantiated at the concrete positive-beta rectangle."
+  ],
+  "excluded": "No full-torus loop-positivity refutation, WilsonLoopExpectation redesign, road closure, area-law claim, continuum claim or public-paper change.",
+  "review": {
+    "draft_reviewer": "Codex /root/joint_measure",
+    "draft_source_sha256": "e9077ec528a7b4a7b727a693002d61b7a403709cf4cce669d57111ab5c120157",
+    "draft_outcome": "Full mathematical/API review PASS, explicitly before final compiler evidence. Exact normalized Gibbs integral, weighted Haar antisymmetry, singleton geometry/positivity and endpoint/full-action controls checked.",
+    "final_source_sha256": "25b3d75e8b4b543d390f4be469a579f535af7ed4950b185ae38f47943fa8ef64",
+    "final_outcome": "PASS: independently re-read final module; only omit directives remove unused helper hypotheses, without proof/conclusion weakening. Exact source equals build-02 snapshot. Both complete compressed/raw log hashes, exits and explicit session-943 environments verified. Final actual module Built 1.7 s / PASS 3314 jobs, no own warnings/errors, 5 no-sorry and 17 pure-kernel guards, three standard-only closures. Submission prose preserves sparse-action versus full-action boundary. No blocker to normal signed submission.",
+    "final_reviewer": "Codex /root/joint_measure"
+  },
+  "existing_statements": "Only new owned source and matching META folder; no existing public types, statements, root imports, canonical reports or roads modified."
+}
