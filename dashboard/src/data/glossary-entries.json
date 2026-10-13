@@ -7561,21 +7561,26 @@
       "source": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
       "sources": [
         "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-        "https://arxiv.org/abs/1705.08023"
+        "https://arxiv.org/abs/1705.08023",
+        "PhysProof/Physics/Quantum/HilbertSpaceQM.lean"
       ],
       "date": "2026-10-13",
-      "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+      "source_revision": "7a131237fff2b4b774a2d2c91062c68fa44f5a13",
       "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.",
       "schema_version": 2,
       "content_sha256": "1c0f583351e6228f3ef1568a4fa284d832ef398c8ec1313643a22d731e5a3fcb",
       "receipt": {
-        "path": "META/session-954-glossary-review/reviews/mandelstam-tamm.json",
-        "sha256": "993007fdf11edaf5d7c1be2c664fb2afea19f117485fd3db06420e4d4d0ba56d"
+        "path": "META/session-954-glossary-review/final-binding/mandelstam-tamm.json",
+        "sha256": "6ffa230b5f84aa214d1e779bdeedc4158a3b463f0b38872256fd9d57d1d87604"
       },
       "source_snapshots": [
         {
           "path": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
           "sha256": "87fa7394c85fc181b9d1024128451bcfbe7717ef7aa73474b177afdd022b9134"
+        },
+        {
+          "path": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+          "sha256": "d2dee72c735f28fa250188d7cafc27cad120c6d34c4451d5338afd55a40b2822"
         }
       ]
     },
@@ -8410,21 +8415,26 @@
       "sources": [
         "PhysProof/Validation/QuantumSpeedLimitTest.lean",
         "https://arxiv.org/abs/1705.08023",
-        "https://arxiv.org/abs/2301.10063"
+        "https://arxiv.org/abs/2301.10063",
+        "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean"
       ],
       "date": "2026-10-13",
-      "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+      "source_revision": "7a131237fff2b4b774a2d2c91062c68fa44f5a13",
       "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.",
       "schema_version": 2,
       "content_sha256": "1e87605d0f6ba6d9fafba8af52bb2922464dc5985c210c89fe3210f707d41720",
       "receipt": {
-        "path": "META/session-954-glossary-review/reviews/quantum-speed-limit.json",
-        "sha256": "d76a0e4e8f012e7445b89bcf71f26ffb537ed3fb40c6af9d88bee1428eb5b923"
+        "path": "META/session-954-glossary-review/final-binding/quantum-speed-limit.json",
+        "sha256": "1400d757fd7a9a8ed6f56e485a1152914037b8609613412df81dd23741da6df2"
       },
       "source_snapshots": [
         {
           "path": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
           "sha256": "87fa7394c85fc181b9d1024128451bcfbe7717ef7aa73474b177afdd022b9134"
+        },
+        {
+          "path": "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean",
+          "sha256": "c1fffe78f34b58c6e7f7a2c4f1a8ba0507159b66759ce1eaa004ad75159b9c4f"
         }
       ]
     },
@@ -23696,19 +23706,26 @@
     "review": {
       "source": "https://journals.aps.org/pr/abstract/10.1103/PhysRev.108.1175",
       "date": "2026-10-13",
-      "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+      "source_revision": "7a131237fff2b4b774a2d2c91062c68fa44f5a13",
       "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.",
       "schema_version": 2,
       "content_sha256": "29a8622a105ea0c24cda170d30dafbf67eb777671a3b855a82283cbc70892868",
       "receipt": {
-        "path": "META/session-954-glossary-review/reviews/superconductivity.json",
-        "sha256": "a4e997bc5941934b163b418cc2a37951458ff3a61fdbde8283e233473550496e"
+        "path": "META/session-954-glossary-review/final-binding/superconductivity.json",
+        "sha256": "4ed151de4e294d6a21035d5f98bbf3b1aaa264e4486fa619026190042391d8f6"
       },
       "source_snapshots": [
         {
           "path": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
           "sha256": "5ee24bff82a296be68dfa874ea506990b820227a67ea80ef34b622b0c9d49072"
+        },
+        {
+          "path": "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean",
+          "sha256": "422abbe54cdc5373c2d2594b5d35811b14afb529722a4c011617c4af05c711ba"
         }
+      ],
+      "sources": [
+        "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean"
       ]
     },
     "match_terms": [
