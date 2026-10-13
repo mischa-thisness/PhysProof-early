@@ -1,0 +1,7 @@
+# Dispatch documentation verifier followup — 2026-10-13
+
+The integrated full-test run exposed an obsolete assumption in `docs-gate-selftest`: its dispatch input provided only the tool name, and its temporary HOME was intended to make the verifier discover a synthetic newest transcript. The repaired dispatch gate requires the calling transcript path, so this fixture now receives an explicit UNVERIFIED advisory result. Treating that as confirmation of an unmet-contract decision is invalid. The parent owns the Makefile repair and will route this target through the focused dispatch suite.
+
+The dispatch suite now exercises the actual `verify-docs-read.py` and `mandatory_docs.py`, copied into disposable projects. It supplies the calling transcript explicitly and verifies four cases: unmet required reads block; complete required reads plus the fixture-local stats flag approve; complete reads without that flag block; and core-only reads fail a selected governance topic. The existing fixture-verifier controls remain, and a malformed-input control preserves the previous self-test's advisory behavior with an explicit UNVERIFIED label.
+
+All 15 tests pass, including the original ten dispatch controls. Python compilation and whitespace checks pass. The validation log and JSON receipt record commands and source hashes. Topic selection is explicit in each fixture and cannot inherit the caller's topic environment. No user's HOME, live transcript, actual usage emission, running hook configuration, or parent worktree is modified.

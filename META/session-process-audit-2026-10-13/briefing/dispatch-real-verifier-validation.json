@@ -1,0 +1,38 @@
+{
+  "recorded_at": "2026-10-13T16:50:02.804494+00:00",
+  "parent_commit": "e846b09b0ed9e0b6312d80dc3f45b2e1c0045111",
+  "source_sha256": {
+    "tests/test-briefing-dispatch.py": "82a196660be799c349e871ddbf5d34db44a3eb1aaebb3b876b62a9a99560c50a",
+    ".claude/hooks/enforce-briefing-ingestion.js": "c362a9f26084fffb9da2be00be91e8c4156bbf602f25770a1d1201c0d1900b31",
+    "scripts/mandatory_docs.py": "724905e54784984cbc9a9c40c6f9777cdd1a084e39d2b0ffc333b67acee86124",
+    "scripts/verify-docs-read.py": "0bf01a7edcbb0cd421d5fcae4e66bfe219056b47374b9a98550ae49bb6f3b2c0"
+  },
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "tests/test-briefing-dispatch.py",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "py_compile",
+        "tests/test-briefing-dispatch.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "scope": "Isolated fixture transcripts and stats flags; actual verifier source. No live emission or hook adoption."
+}
