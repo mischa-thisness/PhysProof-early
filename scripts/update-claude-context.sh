@@ -130,42 +130,11 @@ SESSION_COUNT=$(ls JOURNAL/session-*.md 2>/dev/null | grep -oE '[0-9]+' | sort -
 SESSION_COUNT="${SESSION_COUNT##0}"  # strip leading zeros
 SESSION_COUNT="${SESSION_COUNT:-0}"
 
-# Next priority — from latest journal's next-session section (multiple header variants)
-NEXT_PRIORITY=$(python3 -c "
-import glob, re, sys
-sys.path.insert(0, 'scripts')
-from journal_utils import journal_sort_key
-files = sorted(glob.glob('JOURNAL/session-*.md'), key=journal_sort_key, reverse=True)
-if files:
-    with open(files[0]) as f:
-        content = f.read()
-    # Try multiple header variants used across sessions
-    for pattern in [
-        r'## What should happen next\s*\n(.*?)(?=\n## |\Z)',
-        r'## Next session should\s*\n(.*?)(?=\n## |\Z)',
-        r'## Next session\s*\n(.*?)(?=\n## |\Z)',
-    ]:
-        m = re.search(pattern, content, re.DOTALL)
-        if m:
-            text = m.group(1).strip()
-            # Truncate at whole-line boundaries (a hard char slice cut
-            # mid-word: 'bmv_falsi', sessions 613-646)
-            if len(text) > 600:
-                kept, total = [], 0
-                for line in text.split('\n'):
-                    if total + len(line) > 600 and kept:
-                        kept.append('- …(truncated — see latest journal)')
-                        break
-                    kept.append(line)
-                    total += len(line) + 1
-                text = '\n'.join(kept)
-            print(text)
-            break
-    else:
-        print('(check latest journal)')
-else:
-    print('(no journals yet)')
-" 2>/dev/null || echo "(check journals)")
+# Next priority — the newest journal's next-step section plus the open
+# decisions recorded for that session (scripts/next_priority.py). The heading
+# list lives in journal_utils.NEXT_STEP_HEADINGS; until 2026-10-12 this block
+# knew three titles and printed "(check latest journal)" for Codex's journals.
+NEXT_PRIORITY=$(python3 scripts/next_priority.py 2>/dev/null || echo "(check the latest journal: scripts/next_priority.py failed)")
 
 # Write dynamic section
 cat >> CLAUDE.md.tmp << DYNAMIC
