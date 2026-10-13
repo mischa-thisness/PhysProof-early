@@ -163,9 +163,13 @@ def originSquare : TorusPlaq 2 4 := (![0, 0], ⟨(0, 1), by decide⟩)
 /-- A displaced square whose touching set is disjoint from the origin square's. -/
 def displacedSquare : TorusPlaq 2 4 := (![2, 1], ⟨(0, 1), by decide⟩)
 
+/-- The kernel checks by definitional reduction of the finite decision procedure that each
+explicitly specified square has four distinct stored edges. -/
 theorem square_supports_card : (plaqEdges originSquare).card = 4 ∧
     (plaqEdges displacedSquare).card = 4 := by decide
 
+/-- The kernel checks by definitional reduction of the finite decision procedure that these
+two explicit plaquette supports share no stored edge. -/
 theorem square_supports_disjoint :
     Disjoint (plaqEdges originSquare) (plaqEdges displacedSquare) := by decide
 

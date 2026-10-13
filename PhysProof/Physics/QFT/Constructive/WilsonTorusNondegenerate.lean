@@ -82,6 +82,8 @@ def fourOriginSquare : TorusPlaq 4 4 := (![0, 0, 0, 0], ⟨(0, 1), by decide⟩)
 /-- A displaced square in that plane, with separated full plaquette support. -/
 def fourDisplacedSquare : TorusPlaq 4 4 := (![2, 1, 0, 0], ⟨(0, 1), by decide⟩)
 
+/-- The kernel checks by definitional reduction of the finite decision procedure that each
+explicit four-dimensional square has four distinct stored edges. -/
 theorem four_square_supports_card : (plaqEdges fourOriginSquare).card = 4 ∧
     (plaqEdges fourDisplacedSquare).card = 4 := by decide
 

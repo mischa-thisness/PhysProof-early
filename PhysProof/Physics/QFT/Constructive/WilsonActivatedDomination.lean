@@ -504,7 +504,8 @@ def shiftedAnchorPlaquette : Fin 4 → Fin 8 × Bool :=
   ![((4 : Fin 8), true), ((5 : Fin 8), true),
     ((6 : Fin 8), false), ((7 : Fin 8), false)]
 
-/-- Distinctness is checked in the kernel on the concrete plaquette functions. -/
+/-- Distinctness of the concrete plaquette functions is checked in the kernel by definitional
+reduction of the finite decision procedure. -/
 theorem anchor_ne_shifted : anchorPlaquette ≠ shiftedAnchorPlaquette := by decide
 
 example {β : ℝ} (hβ : 0 ≤ β) :

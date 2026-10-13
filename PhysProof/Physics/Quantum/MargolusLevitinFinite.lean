@@ -6,15 +6,8 @@ phase: 10
 difficulty: medium
 blocks: quantum_speed_limit_test
 blockedBy:
-desc: >-
-  Derives the mean-energy action bound πℏ/2 ≤ <E>t for every normalized finite complex state
-  with nonnegative fixed spectral energies, positive ℏ, nonnegative time and orthogonal evolved
-  state. Verifies norm preservation, the coordinate Schrödinger equation and an attaining two-
-  level state.
-relevance: >-
-  Connects the Margolus-Levitin coefficient to concrete finite Hilbert-space evolution and a
-  sharp witness. The older general-carrier axiom remains unresolved; no apparatus measurement or
-  infinite-dimensional extension is claimed.
+desc: Derives the mean-energy action bound πℏ/2 ≤ <E>t for every normalized finite complex state with nonnegative fixed spectral energies, positive ℏ, nonnegative time and orthogonal evolved state. Verifies norm preservation, the coordinate Schrödinger equation and an attaining two-level state.
+relevance: Connects the Margolus-Levitin coefficient to concrete finite Hilbert-space evolution and a sharp witness. The older general-carrier axiom remains unresolved; no apparatus measurement or infinite-dimensional extension is claimed.
 ref: Margolus and Levitin, Physica D 120 (1998), 188-195, equations 6-11
 url: https://arxiv.org/abs/quant-ph/9710043
 integrity: 100
@@ -29,9 +22,7 @@ circle. Two equally weighted hands, one stationary and one making a half turn, a
 The proof translates these rotating arrows into a normalized quantum state's overlap with its
 initial state.
 confidence: 90
-breaks: The arrows represent relative complex phases and Born probabilities; they are not
-literal moving objects. The proof covers finitely many fixed energies and isolated unitary
-evolution.
+breaks: The arrows represent relative complex phases and Born probabilities; they are not literal moving objects. The proof covers finitely many fixed energies and isolated unitary evolution.
 -/
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds

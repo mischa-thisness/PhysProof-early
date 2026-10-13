@@ -69,7 +69,8 @@ theorem hasDerivAt_aggregate (P : Finset (Fin 4 → E × Bool)) (β : ℝ) :
   simpa only [sub_neg_eq_add, zero_add] using h
 
 /-- Empty actions have an identically zero aggregate; strictness needs a real
-nonconstant action and is not a property of every finite family. -/
+nonconstant action and is not a property of every finite family. By definition, this aggregate
+is the empty finite sum, so it is zero. -/
 @[simp] theorem aggregate_empty (β : ℝ) :
     aggregatePlaquetteExpectation (N := N) (E := E) ∅ β = 0 := by
   simp [aggregatePlaquetteExpectation]
