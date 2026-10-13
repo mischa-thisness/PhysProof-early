@@ -1,0 +1,1163 @@
+{
+ "schema_version": 1,
+ "generated": "2026-10-13T20:52:23.518936+00:00",
+ "tier": "full",
+ "url": "https://physproof.thisness.us",
+ "root": "/home/mischa/projects/PhysProof",
+ "rows": [
+  {
+   "stat": "publish nonce",
+   "pill_labels": [],
+   "verdict": "OK",
+   "reasons": [
+    "nonce c3ac28e501ef visible after 1.19 s (1 poll(s))"
+   ],
+   "fields": []
+  },
+  {
+   "stat": "closed (trust-weighted)",
+   "pill_labels": [
+    "closed (trust-weighted)"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "raw",
+     "live": 651,
+     "shipped": 651,
+     "fresh": 651
+    },
+    {
+     "name": "weighted",
+     "live": 600.8,
+     "shipped": 600.8,
+     "fresh": 600.8
+    },
+    {
+     "name": "ratio",
+     "live": 0.9229,
+     "shipped": 0.9229,
+     "fresh": 0.9229
+    },
+    {
+     "name": "census_current",
+     "live": true,
+     "shipped": true,
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "stat": "closed (tracked)",
+   "pill_labels": [
+    "closed (tracked)"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "done",
+     "live": 651,
+     "shipped": 651,
+     "fresh": 651
+    },
+    {
+     "name": "open",
+     "live": 8,
+     "shipped": 8,
+     "fresh": 8
+    },
+    {
+     "name": "total",
+     "live": 9,
+     "shipped": 9,
+     "fresh": 9
+    }
+   ]
+  },
+  {
+   "stat": "the work",
+   "pill_labels": [
+    "the work"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "attackable",
+     "live": 1,
+     "shipped": 1,
+     "fresh": 1
+    },
+    {
+     "name": "open",
+     "live": 8,
+     "shipped": 8,
+     "fresh": 8
+    },
+    {
+     "name": "red",
+     "live": 0,
+     "shipped": 0,
+     "fresh": 0
+    },
+    {
+     "name": "yellow",
+     "live": 0,
+     "shipped": 0,
+     "fresh": 0
+    }
+   ]
+  },
+  {
+   "stat": "blocked / in progress",
+   "pill_labels": [
+    "blocked",
+    "in progress"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "blocked",
+     "live": 0,
+     "shipped": 0,
+     "fresh": 0
+    },
+    {
+     "name": "in_progress",
+     "live": 0,
+     "shipped": 0,
+     "fresh": 0
+    }
+   ]
+  },
+  {
+   "stat": "pillars",
+   "pill_labels": [
+    "pillars shaped"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "verdicts",
+     "live": [
+      [
+       "awareness",
+       "SHAPED"
+      ],
+      [
+       "bootstrap",
+       "SHAPED"
+      ],
+      [
+       "gup",
+       "BLOCKED"
+      ],
+      [
+       "quantum-cyclic-universe",
+       "BLOCKED"
+      ],
+      [
+       "riemann",
+       "BLOCKED"
+      ],
+      [
+       "yang-mills",
+       "BLOCKED"
+      ]
+     ],
+     "shipped": [
+      [
+       "awareness",
+       "SHAPED"
+      ],
+      [
+       "bootstrap",
+       "SHAPED"
+      ],
+      [
+       "gup",
+       "BLOCKED"
+      ],
+      [
+       "quantum-cyclic-universe",
+       "BLOCKED"
+      ],
+      [
+       "riemann",
+       "BLOCKED"
+      ],
+      [
+       "yang-mills",
+       "BLOCKED"
+      ]
+     ],
+     "fresh": [
+      [
+       "awareness",
+       "SHAPED"
+      ],
+      [
+       "bootstrap",
+       "SHAPED"
+      ],
+      [
+       "gup",
+       "BLOCKED"
+      ],
+      [
+       "quantum-cyclic-universe",
+       "BLOCKED"
+      ],
+      [
+       "riemann",
+       "BLOCKED"
+      ],
+      [
+       "yang-mills",
+       "BLOCKED"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "stat": "empirical",
+   "pill_labels": [
+    "empirical"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "total",
+     "live": 359,
+     "shipped": 359,
+     "fresh": 359
+    },
+    {
+     "name": "pass",
+     "live": 352,
+     "shipped": 352,
+     "fresh": 352
+    },
+    {
+     "name": "fail",
+     "live": 6,
+     "shipped": 6,
+     "fresh": 6
+    },
+    {
+     "name": "domains",
+     "live": {
+      "condensed_matter": 28,
+      "cosmology_gravity": 42,
+      "information_theory": 47,
+      "other": 77,
+      "particle_physics": 88,
+      "quantum_gravity": 34,
+      "quantum_info": 43
+     },
+     "shipped": {
+      "condensed_matter": 28,
+      "cosmology_gravity": 42,
+      "information_theory": 47,
+      "other": 77,
+      "particle_physics": 88,
+      "quantum_gravity": 34,
+      "quantum_info": 43
+     },
+     "fresh": {
+      "condensed_matter": 28,
+      "cosmology_gravity": 42,
+      "information_theory": 47,
+      "other": 77,
+      "particle_physics": 88,
+      "quantum_gravity": 34,
+      "quantum_info": 43
+     }
+    },
+    {
+     "name": "rows",
+     "live": {
+      "sha256": "567bf57b79b14b2245c05717e29071beb292c85003f9b3de5a55fafa8bcea3f4",
+      "json_bytes": 12180,
+      "len": 359
+     },
+     "shipped": {
+      "sha256": "567bf57b79b14b2245c05717e29071beb292c85003f9b3de5a55fafa8bcea3f4",
+      "json_bytes": 12180,
+      "len": 359
+     },
+     "fresh": {
+      "sha256": "567bf57b79b14b2245c05717e29071beb292c85003f9b3de5a55fafa8bcea3f4",
+      "json_bytes": 12180,
+      "len": 359
+     }
+    }
+   ]
+  },
+  {
+   "stat": "derived",
+   "pill_labels": [
+    "derived"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "count",
+     "live": 94,
+     "shipped": 94,
+     "fresh": 94
+    },
+    {
+     "name": "files_with",
+     "live": 47,
+     "shipped": 47,
+     "fresh": 47
+    },
+    {
+     "name": "files_total",
+     "live": 104,
+     "shipped": 104,
+     "fresh": 104
+    }
+   ]
+  },
+  {
+   "stat": "axioms",
+   "pill_labels": [
+    "axioms"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "levels",
+     "live": {
+      "count": 133,
+      "by_level": {
+       "2": 45,
+       "3": 19,
+       "4": 68,
+       "5": 1
+      }
+     },
+     "shipped": {
+      "count": 133,
+      "by_level": {
+       "2": 45,
+       "3": 19,
+       "4": 68,
+       "5": 1
+      }
+     },
+     "fresh": {
+      "count": 133,
+      "by_level": {
+       "2": 45,
+       "3": 19,
+       "4": 68,
+       "5": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "stat": "connections",
+   "pill_labels": [
+    "components"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "components",
+     "live": 32,
+     "shipped": 32,
+     "fresh": 32
+    },
+    {
+     "name": "isolated",
+     "live": 29,
+     "shipped": 29,
+     "fresh": 29
+    },
+    {
+     "name": "cuts",
+     "live": 57,
+     "shipped": 57,
+     "fresh": 57
+    },
+    {
+     "name": "lambda2",
+     "live": 0,
+     "shipped": 0,
+     "fresh": 0.0
+    }
+   ]
+  },
+  {
+   "stat": "spectral spread",
+   "pill_labels": [
+    "effective modes"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "effective_modes",
+     "live": 268.28,
+     "shipped": 268.28,
+     "fresh": 268.28
+    },
+    {
+     "name": "entropy",
+     "live": 8.068,
+     "shipped": 8.068,
+     "fresh": 8.068
+    },
+    {
+     "name": "rank",
+     "live": 468,
+     "shipped": 468,
+     "fresh": 468
+    }
+   ]
+  },
+  {
+   "stat": "dependents",
+   "pill_labels": [
+    "with 5+ dependents"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "five_plus",
+     "live": 39,
+     "shipped": 39,
+     "fresh": 39
+    },
+    {
+     "name": "nodes",
+     "live": 500,
+     "shipped": 500,
+     "fresh": 500
+    },
+    {
+     "name": "histogram",
+     "live": {
+      "0": 193,
+      "1": 141,
+      "2": 76,
+      "3": 31,
+      "4": 20,
+      "5": 13,
+      "6": 6,
+      "7": 4,
+      "8": 3,
+      "9": 2,
+      "10": 4,
+      "11": 1,
+      "14": 1,
+      "15": 1,
+      "16": 1,
+      "52": 1,
+      "54": 1,
+      "82": 1
+     },
+     "shipped": {
+      "0": 193,
+      "1": 141,
+      "2": 76,
+      "3": 31,
+      "4": 20,
+      "5": 13,
+      "6": 6,
+      "7": 4,
+      "8": 3,
+      "9": 2,
+      "10": 4,
+      "11": 1,
+      "14": 1,
+      "15": 1,
+      "16": 1,
+      "52": 1,
+      "54": 1,
+      "82": 1
+     },
+     "fresh": {
+      "0": 193,
+      "1": 141,
+      "2": 76,
+      "3": 31,
+      "4": 20,
+      "5": 13,
+      "6": 6,
+      "7": 4,
+      "8": 3,
+      "9": 2,
+      "10": 4,
+      "11": 1,
+      "14": 1,
+      "15": 1,
+      "16": 1,
+      "52": 1,
+      "54": 1,
+      "82": 1
+     }
+    }
+   ]
+  },
+  {
+   "stat": "compression",
+   "pill_labels": [
+    "gzip compression"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "raw_bytes",
+     "live": 21428231,
+     "shipped": 21428231,
+     "fresh": 21428231
+    },
+    {
+     "name": "gzip_bytes",
+     "live": 6065749,
+     "shipped": 6065749,
+     "fresh": 6065749
+    },
+    {
+     "name": "module_mean",
+     "live": 597.7,
+     "shipped": 597.7,
+     "fresh": 597.7
+    },
+    {
+     "name": "weighted_mean",
+     "live": 421.3,
+     "shipped": 421.3,
+     "fresh": 421.3
+    }
+   ]
+  },
+  {
+   "stat": "energy scenario",
+   "pill_labels": [
+    "energy model"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "measurement",
+     "live": "unmetered",
+     "shipped": "unmetered",
+     "fresh": "unmetered"
+    },
+    {
+     "name": "assumed_power",
+     "live": 45,
+     "shipped": 45,
+     "fresh": 45
+    },
+    {
+     "name": "assumed_duration",
+     "live": 3,
+     "shipped": 3,
+     "fresh": 3
+    },
+    {
+     "name": "closures",
+     "live": 651,
+     "shipped": 651,
+     "fresh": 651
+    },
+    {
+     "name": "session_index",
+     "live": 954,
+     "shipped": 954,
+     "fresh": 954
+    }
+   ]
+  },
+  {
+   "stat": "honesty",
+   "pill_labels": [
+    "honesty"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "passed",
+     "live": 10,
+     "shipped": 10,
+     "fresh": 10
+    },
+    {
+     "name": "total",
+     "live": 10,
+     "shipped": 10,
+     "fresh": 10
+    },
+    {
+     "name": "all_pass",
+     "live": true,
+     "shipped": true,
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "stat": "rigor",
+   "pill_labels": [
+    "rigor"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "actionable",
+     "live": 50,
+     "shipped": 50,
+     "fresh": 50
+    },
+    {
+     "name": "detectors",
+     "live": 9,
+     "shipped": 9,
+     "fresh": 9
+    },
+    {
+     "name": "total_findings",
+     "live": 893,
+     "shipped": 893,
+     "fresh": 893
+    }
+   ]
+  },
+  {
+   "stat": "build",
+   "pill_labels": [
+    "build"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "status",
+     "live": "clean",
+     "shipped": "clean",
+     "fresh": "clean"
+    }
+   ]
+  },
+  {
+   "stat": "revision",
+   "pill_labels": [],
+   "verdict": "OK",
+   "reasons": [
+    "live 56d9e52b6 is the shipped revision"
+   ],
+   "fields": [
+    {
+     "name": "git_hash",
+     "live": "56d9e52b6",
+     "shipped": "56d9e52b6",
+     "fresh": null
+    },
+    {
+     "name": "history_tail",
+     "live": "56d9e52b6",
+     "shipped": "56d9e52b6",
+     "fresh": null
+    }
+   ]
+  },
+  {
+   "stat": "⧖ sync",
+   "pill_labels": [
+    "⧖"
+   ],
+   "verdict": "OK",
+   "reasons": [
+    "synced_at 2026-10-13T20:51:51.924Z ≥ response 2026-10-13T20:51:51.924Z"
+   ],
+   "fields": [
+    {
+     "name": "synced_at",
+     "live": "2026-10-13T20:51:51.924Z",
+     "shipped": null,
+     "fresh": null
+    },
+    {
+     "name": "last_sync",
+     "live": "2026-10-13T20:51:51.924Z",
+     "shipped": null,
+     "fresh": null
+    }
+   ]
+  },
+  {
+   "stat": "sources",
+   "pill_labels": [
+    "sources"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "distinct",
+     "live": 471,
+     "shipped": 471,
+     "fresh": 471
+    },
+    {
+     "name": "citations",
+     "live": 716,
+     "shipped": 716,
+     "fresh": 716
+    }
+   ]
+  },
+  {
+   "stat": "heartbeats",
+   "pill_labels": [
+    "heartbeats"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "count",
+     "live": 764,
+     "shipped": 764,
+     "fresh": 764
+    },
+    {
+     "name": "svg_count",
+     "live": 184,
+     "shipped": 184,
+     "fresh": 184
+    },
+    {
+     "name": "latest_label",
+     "live": "740",
+     "shipped": "740",
+     "fresh": "740"
+    },
+    {
+     "name": "api_count",
+     "live": 764,
+     "shipped": 764,
+     "fresh": 764
+    }
+   ]
+  },
+  {
+   "stat": "plain-lang",
+   "pill_labels": [
+    "plain-lang"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "mean",
+     "live": 80.18882175226587,
+     "shipped": 80.18882175226587,
+     "fresh": 80.18882175226587
+    },
+    {
+     "name": "n",
+     "live": 662,
+     "shipped": 662,
+     "fresh": 662
+    }
+   ]
+  },
+  {
+   "stat": "latest session",
+   "pill_labels": [
+    "latest session"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "session",
+     "live": 954,
+     "shipped": 954,
+     "fresh": 954
+    },
+    {
+     "name": "pill",
+     "live": 954,
+     "shipped": null,
+     "fresh": 954
+    },
+    {
+     "name": "trend_tail_session",
+     "live": 954,
+     "shipped": 954,
+     "fresh": 954
+    },
+    {
+     "name": "trend_tail_raw",
+     "live": 651,
+     "shipped": 651,
+     "fresh": 651
+    }
+   ]
+  },
+  {
+   "stat": "emission tooltip",
+   "pill_labels": [],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "max_session",
+     "live": 954,
+     "shipped": 954,
+     "fresh": 954
+    },
+    {
+     "name": "sessions_analyzed",
+     "live": 885,
+     "shipped": 885,
+     "fresh": 885
+    }
+   ]
+  },
+  {
+   "stat": "Progress line",
+   "pill_labels": [
+    "Progress"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "rendered",
+     "live": "Progress· Latest recorded: s954 · Odd Wilson rectangles close on the side-four torus · proof review needs updating· recorded s954 · review pending",
+     "shipped": "Progress· Latest recorded: s954 · Odd Wilson rectangles close on the side-four torus · proof review needs updating· recorded s954 · review pending",
+     "fresh": "Progress· Latest recorded: s954 · Odd Wilson rectangles close on the side-four torus · proof review needs updating· recorded s954 · review pending"
+    },
+    {
+     "name": "source_revision",
+     "live": "56d9e52b6fb9eb744aa6f33fcd7a6d25d101fe1c",
+     "shipped": "56d9e52b6fb9eb744aa6f33fcd7a6d25d101fe1c",
+     "fresh": null
+    },
+    {
+     "name": "build_evidence",
+     "live": {
+      "sha256": "98b13b883d0a511f019947ddef549359ceb8eb6a6c3f519861fa4c87976f21db",
+      "json_bytes": 494,
+      "len": 6
+     },
+     "shipped": {
+      "sha256": "98b13b883d0a511f019947ddef549359ceb8eb6a6c3f519861fa4c87976f21db",
+      "json_bytes": 494,
+      "len": 6
+     },
+     "fresh": {
+      "sha256": "98b13b883d0a511f019947ddef549359ceb8eb6a6c3f519861fa4c87976f21db",
+      "json_bytes": 494,
+      "len": 6
+     }
+    }
+   ]
+  },
+  {
+   "stat": "Roadmap page",
+   "pill_labels": [
+    "Roadmap"
+   ],
+   "verdict": "OK",
+   "reasons": [
+    "roadmap link static: 'Roadmap· open items and their decisions'"
+   ],
+   "fields": [
+    {
+     "name": "markdown_sha256",
+     "live": "bf77a4739aacc01939309495da3d22aa21fb965358906089acb1c43840ff4123",
+     "shipped": "bf77a4739aacc01939309495da3d22aa21fb965358906089acb1c43840ff4123",
+     "fresh": "bf77a4739aacc01939309495da3d22aa21fb965358906089acb1c43840ff4123"
+    },
+    {
+     "name": "decisions",
+     "live": {
+      "sha256": "800f890b151060827175512aba9bcdd541ad9abf946439410e7276d85d2237bd",
+      "json_bytes": 3077,
+      "len": 70
+     },
+     "shipped": {
+      "sha256": "800f890b151060827175512aba9bcdd541ad9abf946439410e7276d85d2237bd",
+      "json_bytes": 3077,
+      "len": 70
+     },
+     "fresh": {
+      "sha256": "800f890b151060827175512aba9bcdd541ad9abf946439410e7276d85d2237bd",
+      "json_bytes": 3077,
+      "len": 70
+     }
+    },
+    {
+     "name": "tally",
+     "live": {
+      "sha256": "42b32589dd2795ca7de7e386d4e0fe285ac038fa41139eda89961e8a37c7ae40",
+      "json_bytes": 2359,
+      "len": 2
+     },
+     "shipped": {
+      "sha256": "42b32589dd2795ca7de7e386d4e0fe285ac038fa41139eda89961e8a37c7ae40",
+      "json_bytes": 2359,
+      "len": 2
+     },
+     "fresh": {
+      "sha256": "42b32589dd2795ca7de7e386d4e0fe285ac038fa41139eda89961e8a37c7ae40",
+      "json_bytes": 2359,
+      "len": 2
+     }
+    }
+   ]
+  },
+  {
+   "stat": "header coverage",
+   "pill_labels": [],
+   "verdict": "OK",
+   "reasons": [
+    "24 rendered labels, each with a manifest row, and every manifest pill rendered (variants: live, maximal, tracked)"
+   ],
+   "fields": []
+  },
+  {
+   "stat": "regeneration funnel",
+   "pill_labels": [],
+   "verdict": "OK",
+   "reasons": [
+    "32 producers present in refresh-dashboard-metrics.sh, dependency order respected"
+   ],
+   "fields": []
+  }
+ ],
+ "instrument_failures": [],
+ "notes": [],
+ "shipped_available": true,
+ "checks": [
+  "coverage",
+  "fidelity",
+  "fresh",
+  "isolation",
+  "order"
+ ],
+ "head": "56d9e52b6fb9eb744aa6f33fcd7a6d25d101fe1c",
+ "shipped_unavailable_reason": null,
+ "poll": {
+  "wanted": "c3ac28e501ef4f7cacb7f38adb348166",
+  "landed": true,
+  "attempts": [
+   {
+    "t": 1.19,
+    "nonces": {
+     "state": "c3ac28e501ef4f7cacb7f38adb348166",
+     "intelligence": "c3ac28e501ef4f7cacb7f38adb348166"
+    }
+   }
+  ],
+  "window_s": 1.19,
+  "cap_s": 90.0,
+  "endpoint_failure": null,
+  "settle": [
+   {
+    "t": 0.0,
+    "differing": []
+   }
+  ]
+ },
+ "coverage": {
+  "labels": [
+   "Progress",
+   "Roadmap",
+   "axioms",
+   "blocked",
+   "build",
+   "closed (tracked)",
+   "closed (trust-weighted)",
+   "components",
+   "derived",
+   "effective modes",
+   "empirical",
+   "energy model",
+   "gzip compression",
+   "heartbeats",
+   "honesty",
+   "in progress",
+   "latest session",
+   "pillars shaped",
+   "plain-lang",
+   "rigor",
+   "sources",
+   "the work",
+   "with 5+ dependents",
+   "⧖"
+  ],
+  "uncovered": [],
+  "unresolved_functions": [],
+  "rows_without_rendered_pill": [],
+  "variants": [
+   "live",
+   "maximal",
+   "tracked"
+  ],
+  "unlabeled_pills": [],
+  "variants_without_pills": [],
+  "summary_location_issues": [],
+  "live_values": {
+   "closed (trust-weighted)": "651 → 600.8",
+   "the work": "1/8",
+   "pillars shaped": "2/6",
+   "empirical": "359▲6",
+   "derived": "⊢ 94",
+   "axioms": "133",
+   "components": "32",
+   "effective modes": "268",
+   "with 5+ dependents": "39",
+   "gzip compression": "3.5×",
+   "energy model": "Unmetered",
+   "honesty": "10/10 ✓",
+   "rigor": "50/9",
+   "build": "",
+   "⧖": "",
+   "sources": "471",
+   "heartbeats": "764 ♥",
+   "plain-lang": "80/100",
+   "latest session": "954→"
+  }
+ },
+ "order": {
+  "helper": "/home/mischa/projects/PhysProof/scripts/refresh-dashboard-metrics.sh",
+  "calls": [
+   "sorry-scan.sh",
+   "axiom-closure-census.py",
+   "detect-conditional-form.py",
+   "detect-axiom-discharge.py",
+   "detect-exfalso-vacuous.py",
+   "detect-conclusion-defeq-axiom.py",
+   "classify-proof-kind.py",
+   "effort-check.py",
+   "export-module-import-graph.py",
+   "extract-experiment-benchmark.py",
+   "axiom-stratification.py",
+   "pillar-progress.py",
+   "compute-trust-weighted.py",
+   "scan-references.py",
+   "signature-registry.py",
+   "rigor-summary.py",
+   "test-honesty-detectors.py",
+   "extract-literature.py",
+   "compute-universe-metrics.py",
+   "build-decl-index.py",
+   "axiom-dependency-matrix.py",
+   "build-progress-observatory.py",
+   "build-session-continuity.py",
+   "extract-heartbeats.py",
+   "emission-analytics.py",
+   "update-doc-state.py"
+  ],
+  "problems": []
+ },
+ "isolation": {
+  "paths": 32,
+  "changed": [],
+  "sandbox_writes": 30,
+  "undeclared_sandbox_writes": [],
+  "real_counterparts_modified": []
+ },
+ "shipped_record": {
+  "nonce": "c3ac28e501ef4f7cacb7f38adb348166",
+  "response_timestamp": "2026-10-13T20:51:51.924Z",
+  "git_hash": "56d9e52b6",
+  "physproof_tree": "7280933ddfcb28343a17ca158d04fada8660519d",
+  "tree_fingerprint": "b638e8e8c3acb048f79bb432aa6336e5cab2fd5417e89f687e7a573704b44841",
+  "synced_at_local": "2026-10-13T20:51:53.189926+00:00",
+  "physproof_root": "4030f8d0bc08e5c525d68fab5ba2b8ca9b664300",
+  "git_hash_full": "56d9e52b6fb9eb744aa6f33fcd7a6d25d101fe1c",
+  "tree_dirty": false,
+  "source_dirty": false,
+  "seat": "legion-cachy",
+  "refresh_started_at": "2026-10-13T20:50:50.848965+00:00",
+  "refresh_finished_at": "2026-10-13T20:51:39.747949+00:00"
+ },
+ "shipped_materializer": {
+  "routes": "/home/mischa/projects/PhysProof/dashboard/src/api/routes.js",
+  "git_dirty": false,
+  "last_commit": "56d9e52b6fb9eb744aa6f33fcd7a6d25d101fe1c"
+ },
+ "fresh": {
+  "sandbox": {
+   "dir": null,
+   "copy_mode": "reflink",
+   "confinement": "bwrap",
+   "entries": 638,
+   "readonly_links": [
+    ".lake"
+   ],
+   "build_s": 1.65,
+   "kept": false
+  },
+  "timings_s": {
+   "rigor-hygiene": 1.21,
+   "rigor-conjunct": 4.25,
+   "rigor-dimensional": 7.23,
+   "rigor-phantom": 7.44,
+   "rigor-unfalsifiable": 8.81,
+   "rigor-tautology": 9.16,
+   "rigor-slack": 12.1,
+   "rigor-kernel-trust": 12.59,
+   "sorry-scan": 9.89,
+   "census": 0.0,
+   "conditional-form": 2.69,
+   "axiom-discharge": 5.62,
+   "exfalso-vacuous": 0.36,
+   "conclusion-defeq": 7.98,
+   "classify": 0.25,
+   "rigor-orphan": 6.36,
+   "effort": 0.06,
+   "experiment-benchmark": 0.38,
+   "stratification": 3.97,
+   "pillars": 0.36,
+   "trust-weighted": 0.05,
+   "references": 0.1,
+   "rigor-summary": 0.07,
+   "honesty": 0.64,
+   "literature": 0.07,
+   "universe": 1.39,
+   "matrix": 46.93,
+   "progress": 9.42,
+   "continuity": 0.16,
+   "heartbeats": 0.11,
+   "emission": 2.21,
+   "roadmap": 0.09
+  },
+  "failed": {}
+ },
+ "counts": {
+  "OK": 28
+ },
+ "advisories": [],
+ "exit_code": 0,
+ "elapsed_s": 120.55,
+ "table": "stat                      live                                shipped                             fresh                               verdict      \npublish nonce                                                                                                                         OK           \nclosed (trust-weighted)   raw=651 weighted=600.8 ratio=0.92…  raw=651 weighted=600.8 ratio=0.92…  raw=651 weighted=600.8 ratio=0.92…  OK           \nclosed (tracked)          done=651 open=8 total=9             done=651 open=8 total=9             done=651 open=8 total=9             OK           \nthe work                  attackable=1 open=8 red=0 yellow=0  attackable=1 open=8 red=0 yellow=0  attackable=1 open=8 red=0 yellow=0  OK           \nblocked / in progress     blocked=0 in_progress=0             blocked=0 in_progress=0             blocked=0 in_progress=0             OK           \npillars                   [6]#4e082ea4                        [6]#4e082ea4                        [6]#4e082ea4                        OK           \nempirical                 total=359 pass=352 fail=6 domains…  total=359 pass=352 fail=6 domains…  total=359 pass=352 fail=6 domains…  OK           \nderived                   count=94 files_with=47 files_tota…  count=94 files_with=47 files_tota…  count=94 files_with=47 files_tota…  OK           \naxioms                    [2]#de783882                        [2]#de783882                        [2]#de783882                        OK           \nconnections               components=32 isolated=29 cuts=57…  components=32 isolated=29 cuts=57…  components=32 isolated=29 cuts=57…  OK           \nspectral spread           effective_modes=268.28 entropy=8.…  effective_modes=268.28 entropy=8.…  effective_modes=268.28 entropy=8.…  OK           \ndependents                five_plus=39 nodes=500 histogram=…  five_plus=39 nodes=500 histogram=…  five_plus=39 nodes=500 histogram=…  OK           \ncompression               raw_bytes=21428231 gzip_bytes=606…  raw_bytes=21428231 gzip_bytes=606…  raw_bytes=21428231 gzip_bytes=606…  OK           \nenergy scenario           measurement=unmetered assumed_pow…  measurement=unmetered assumed_pow…  measurement=unmetered assumed_pow…  OK           \nhonesty                   passed=10 total=10 all_pass=True    passed=10 total=10 all_pass=True    passed=10 total=10 all_pass=True    OK           \nrigor                     actionable=50 detectors=9 total_f…  actionable=50 detectors=9 total_f…  actionable=50 detectors=9 total_f…  OK           \nbuild                     clean                               clean                               clean                               OK           \nrevision                  git_hash=56d9e52b6 history_tail=5…  git_hash=56d9e52b6 history_tail=5…                                      OK           \n⧖ sync                    synced_at=2026-10-13T20… last_syn…                                                                          OK           \nsources                   distinct=471 citations=716          distinct=471 citations=716          distinct=471 citations=716          OK           \nheartbeats                count=764 svg_count=184 latest_la…  count=764 svg_count=184 latest_la…  count=764 svg_count=184 latest_la…  OK           \nplain-lang                mean=80.188822 n=662                mean=80.188822 n=662                mean=80.188822 n=662                OK           \nlatest session            session=954 pill=954 trend_tail_s…  session=954 trend_tail_session=95…  session=954 pill=954 trend_tail_s…  OK           \nemission tooltip          max_session=954 sessions_analyzed…  max_session=954 sessions_analyzed…  max_session=954 sessions_analyzed…  OK           \nProgress line             rendered=Progress· Lat… source_re…  rendered=Progress· Lat… source_re…  rendered=Progress· Lat… build_evi…  OK           \nRoadmap page              markdown_sha256=bf77a4739aacc… de…  markdown_sha256=bf77a4739aacc… de…  markdown_sha256=bf77a4739aacc… de…  OK           \nheader coverage                                                                                                                       OK           \nregeneration funnel                                                                                                                   OK           \nexit 0 — 0 STALE, 0 FIDELITY, 0 REGRESSED, 0 INCONCLUSIVE, 0 instrument failure(s) (fidelity window 1.19 s)"
+}
