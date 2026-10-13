@@ -27,6 +27,13 @@ and unchanged historical receipts. Only the temporal-awareness paragraph changed
 reader content. Four additional reviews retain their explanations while binding
 the corrected guide. External access dates were not refreshed without fetching.
 
+The additive verifier documentation then invalidated two more source bindings,
+for citation and reproducibility. `glossary-contract-review-4460e41.json` reviews
+them against the exact combined source; both retain all reader content and their
+illustrations. The two additional immutable receipts bring the renewal total to
+fifteen. `glossary-landing-coverage.json` is the final gate after that dependency
+change; earlier coverage files retain their original checkpoint meaning.
+
 ## Local acceptance
 
 `final-build.json` records a successful full wrapper build: 9,058 jobs and

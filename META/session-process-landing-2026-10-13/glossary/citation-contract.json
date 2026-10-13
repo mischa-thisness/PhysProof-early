@@ -1,0 +1,65 @@
+{
+  "id": "citation",
+  "author": "Codex designated lifecycle integrator with independent reviewer suggest_direction",
+  "recorded_at": "2026-10-13T22:40:08.491187+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/coordinator/entries/citation.json",
+    "sha256": "adf204b40aac966ef692636e6880f06152b6ef9650794753326a18c7c36bc028"
+  },
+  "entry": {
+    "id": "citation",
+    "title": "Citation",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A citation is an identifiable reference to a source offered as support, context or attribution for a statement.</p>\n<p class=\"entry-scope\">The cited passage must support the particular claim and its scope. A valid URL, existing repository path or mechanically accepted evidence field is not proof that the source was read or that it establishes the claim. PhysProof’s reading contract requires the relevant source itself, not a self-authored reading flag.</p>\n<!--P:citation--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"10\" y=\"18\" width=\"22\" height=\"44\" rx=\"3\"/><path d=\"M16 28H26M16 36H26M16 44H26M34 40H48M42 34L48 40L42 46\"/><circle cx=\"60\" cy=\"40\" r=\"11\"/></svg></div><p class=\"plain-text\">A citation is a direction to a shelf and page where the reader can inspect the evidence. A correct address alone does not guarantee that the page says what the writer claims.</p></div></details><!--/P-->\n<p>Source: <code>docs/SESSION-CONTINUITY.md</code> · <code>docs/DOCUMENTATION-CONTRACT.md</code></p>\n",
+    "review": {
+      "source": "docs/SESSION-CONTINUITY.md",
+      "sources": [
+        "docs/DOCUMENTATION-CONTRACT.md"
+      ],
+      "date": "2026-10-13",
+      "source_revision": "4460e41db27c465ea55d0064bf0a388fec8cc8e3",
+      "scope": "RETAIN. The definition correctly separates an identifiable supporting reference from semantic support and actual reading. The additive transcript-recognition and advisory-discovery limits reinforce its existing warning against mechanically accepted evidence fields and self-authored reading flags. No wording, matching forms, editorial record or pictograph changes are needed."
+    },
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy written and checked together against the cited workflow manuals."
+    },
+    "match_terms": [
+      "citation",
+      "citations",
+      "source citation",
+      "source citations"
+    ],
+    "source_references": [
+      "docs/SESSION-CONTINUITY.md",
+      "docs/DOCUMENTATION-CONTRACT.md"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/SESSION-CONTINUITY.md",
+        "lines_or_sections": "108-112,150-153,162-166",
+        "supports": "Evidence paths and URLs identify supporting records; the author owns the claim and mechanical validation does not establish that a citation proves it. Source inspection, checking, replay and verified publication have distinct evidence requirements.",
+        "revision_or_access_date": "Git revision 4460e41db27c465ea55d0064bf0a388fec8cc8e3",
+        "sha256_if_local": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e"
+      },
+      {
+        "path_or_url": "docs/DOCUMENTATION-CONTRACT.md",
+        "lines_or_sections": "17-22,30-56",
+        "supports": "Relevant source material must be read. Unsupported or absent transcripts, self-authored flags, quoted JSON and summaries cannot certify reading; format/range limitations and advisory discovery preserve uncertainty rather than establish compliance.",
+        "revision_or_access_date": "Git revision 4460e41db27c465ea55d0064bf0a388fec8cc8e3",
+        "sha256_if_local": "3d4b753cdebca91f62c44ef8fe3ddee7308b8c6f0ec0773e26a54147898287a1"
+      }
+    ],
+    "findings": [
+      "RETAIN. The definition correctly separates an identifiable supporting reference from semantic support and actual reading. The additive transcript-recognition and advisory-discovery limits reinforce its existing warning against mechanically accepted evidence fields and self-authored reading flags. No wording, matching forms, editorial record or pictograph changes are needed."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Source-review renewal only. Actual Codex reading coverage remains unverified; no runtime or publication claim."
+  }
+}

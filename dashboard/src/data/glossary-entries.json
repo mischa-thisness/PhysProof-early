@@ -25372,18 +25372,18 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">A citation is an identifiable reference to a source offered as support, context or attribution for a statement.</p>\n<p class=\"entry-scope\">The cited passage must support the particular claim and its scope. A valid URL, existing repository path or mechanically accepted evidence field is not proof that the source was read or that it establishes the claim. PhysProof’s reading contract requires the relevant source itself, not a self-authored reading flag.</p>\n<!--P:citation--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"10\" y=\"18\" width=\"22\" height=\"44\" rx=\"3\"/><path d=\"M16 28H26M16 36H26M16 44H26M34 40H48M42 34L48 40L42 46\"/><circle cx=\"60\" cy=\"40\" r=\"11\"/></svg></div><p class=\"plain-text\">A citation is a direction to a shelf and page where the reader can inspect the evidence. A correct address alone does not guarantee that the page says what the writer claims.</p></div></details><!--/P-->\n<p>Source: <code>docs/SESSION-CONTINUITY.md</code> · <code>docs/DOCUMENTATION-CONTRACT.md</code></p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "6612b05aa026c3c750817b69ec72bf8bc2691ae0",
       "source": "docs/SESSION-CONTINUITY.md",
       "sources": [
         "docs/DOCUMENTATION-CONTRACT.md"
       ],
-      "scope": "Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.",
+      "date": "2026-10-13",
+      "source_revision": "4460e41db27c465ea55d0064bf0a388fec8cc8e3",
+      "scope": "RETAIN. The definition correctly separates an identifiable supporting reference from semantic support and actual reading. The additive transcript-recognition and advisory-discovery limits reinforce its existing warning against mechanically accepted evidence fields and self-authored reading flags. No wording, matching forms, editorial record or pictograph changes are needed.",
       "schema_version": 2,
       "content_sha256": "f5373406cceb9fc27a76efccb0379ee79cd2975fc99756f779bd11bc09aef88c",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/coordinator/entries/citation.json",
-        "sha256": "adf204b40aac966ef692636e6880f06152b6ef9650794753326a18c7c36bc028"
+        "path": "META/session-process-landing-2026-10-13/glossary/citation-contract.json",
+        "sha256": "6685010c1bd17926e010e757598c6b8fbca365bafd501f49093be7bd38006e43"
       },
       "source_snapshots": [
         {
@@ -25392,7 +25392,7 @@
         },
         {
           "path": "docs/DOCUMENTATION-CONTRACT.md",
-          "sha256": "27d660cb5b4acfc7113280389bf7f1e7a8576a6c8b2c4a4ef693272313f2dd95"
+          "sha256": "3d4b753cdebca91f62c44ef8fe3ddee7308b8c6f0ec0773e26a54147898287a1"
         }
       ]
     },
@@ -25421,28 +25421,28 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">Reproducibility is the ability to repeat a stated check using identified inputs and a sufficiently specified procedure, then compare the resulting evidence.</p>\n<p class=\"entry-scope\">PhysProof’s checkout procedure identifies the exact commit, dependencies, tools, commands and generated changes. Cache reuse, a clean public bootstrap, independent kernel replay and public-byte verification remain separate claims. A local success does not certify a remote run or scientific replication.</p>\n<!--P:reproducibility--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"10\" y=\"18\" width=\"22\" height=\"44\" rx=\"3\"/><path d=\"M16 28H26M16 36H26M16 44H26M34 40H48M42 34L48 40L42 46\"/><circle cx=\"60\" cy=\"40\" r=\"11\"/></svg></div><p class=\"plain-text\">A recipe with weighed ingredients and recorded oven settings helps another cook repeat a preparation. Matching those instructions and outputs does not independently establish the recipe’s nutritional claims.</p></div></details><!--/P-->\n<p>Source: <code>docs/REPRODUCIBILITY.md</code> · <code>docs/DOCUMENTATION-CONTRACT.md</code></p>\n",
     "review": {
-      "date": "2026-10-10",
-      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
       "source": "docs/REPRODUCIBILITY.md",
       "sources": [
         "docs/REPRODUCIBILITY.md",
         "docs/DOCUMENTATION-CONTRACT.md"
       ],
-      "scope": "Definition and project workflow scope compared directly with the cited current manuals. No new build, replay or publication claimed.",
+      "date": "2026-10-13",
+      "source_revision": "4460e41db27c465ea55d0064bf0a388fec8cc8e3",
+      "scope": "RETAIN. The definition correctly describes repetition with identified inputs and procedure while separating cache reuse, clean public bootstrap, independent kernel replay, public-byte verification and scientific replication. The new documentation-verifier limitations are compatible with those distinctions and do not require changing reader wording or imagery.",
       "schema_version": 2,
       "content_sha256": "9d1085c077b46803746b82a9c268d4c175378e228e9760e632b36aeda9110c5a",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/coordinator/entries/reproducibility.json",
-        "sha256": "68428c9552450bba31c7e1c7d536ed88720ff2c8eae2d3ab2f0b2589231b493d"
+        "path": "META/session-process-landing-2026-10-13/glossary/reproducibility-contract.json",
+        "sha256": "8f4c8f482290c3ed421119d968aab2d1b07b9917d43a7c1d1ce95ff2502462d1"
       },
       "source_snapshots": [
         {
-          "path": "docs/DOCUMENTATION-CONTRACT.md",
-          "sha256": "27d660cb5b4acfc7113280389bf7f1e7a8576a6c8b2c4a4ef693272313f2dd95"
-        },
-        {
           "path": "docs/REPRODUCIBILITY.md",
           "sha256": "a9f4a0b775499bd512456104e0d7a6096edb99639cb52fab884dd057ca56308e"
+        },
+        {
+          "path": "docs/DOCUMENTATION-CONTRACT.md",
+          "sha256": "3d4b753cdebca91f62c44ef8fe3ddee7308b8c6f0ec0773e26a54147898287a1"
         }
       ]
     },
