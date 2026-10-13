@@ -1,0 +1,66 @@
+{
+  "recorded_at": "2026-10-13T16:12:29.369331+00:00",
+  "reviewer": "Codex validation inventory reviewer (read-only subagent)",
+  "independent_compiler_replay": false,
+  "reviews": [
+    {
+      "task": "experimental-ml-derivation-2026-10-13",
+      "source": "429710016e6ecb25a7711128386193bcd9ec40dc",
+      "decision": "accept source and local build evidence",
+      "checks": [
+        "Mathematical argument, concrete state semantics and saturation",
+        "Public-prose scope repairs",
+        "Signature and exact source hashes",
+        "Toolchain and manifest binding",
+        "Compressed and decompressed full build log hashes, 9037-job success",
+        "Original experiment metadata retained",
+        "Independently reconstructed full exact-commit wrapper fingerprint 2fe990caaf2f61378a7f464a0ba8c652fd9f1d90becfc208f29a0d31d54024b1"
+      ],
+      "remaining": [
+        "Opaque carrier not discharged",
+        "Finite fixed-spectrum model only",
+        "Theoretical coefficient interval, not apparatus data"
+      ]
+    },
+    {
+      "task": "bcs-validation-derivation-2026-10-13",
+      "source": "190a270b0f2121bb28a914bab2fa8a0195b4c6f5",
+      "submitted_tip": "b18ea7fa26c38a9834a391b5e34041df2689e0c5",
+      "decision": "accept source and local build evidence",
+      "checks": [
+        "Harmonic/logarithm/exponential enclosure proof",
+        "Actual formula membership, error and shifted-prediction rejection",
+        "Both commit signatures and exact source hashes",
+        "Toolchain/manifest/build-log hash, 8272-job success",
+        "Original measurement data and signatures retained"
+      ],
+      "remaining": [
+        "Microscopic gap equation not derived",
+        "Stored source summary remains unverified"
+      ],
+      "qualification": "Bounds scanner compared zero changed bounds; preservation comes from source review and record comparison."
+    },
+    {
+      "task": "cloning-validation-optimality-2026-10-13",
+      "source": "358a42e126e1ef930db26934008f94456349d6dc",
+      "decision": "accept source and packaged local build evidence",
+      "checks": [
+        "All CPTP channel quantifier and no hidden covariance/symmetry filter",
+        "Physical pure Pauli inputs including complex Y states",
+        "Correct Choi input transpose and positive Gram certificate",
+        "Trace normalization and uniform-guarantee inequality",
+        "Actual CPTP sharp witness with purity-based fidelity formula",
+        "Signed exact source bytes and unchanged experiment YAML",
+        "Independently reconstructed all 723 exact-commit fingerprint inputs and matched original wrapper fingerprint",
+        "All nine packaged input entries match exact source bytes, lengths and git blobs",
+        "Packaged build log/status hashes and 8317-job success verified against original outputs"
+      ],
+      "remaining": [
+        "No Haar-integral identity claimed",
+        "No general 1-to-N or phase-covariant optimum",
+        "No automatic mapping of postselected apparatus to deterministic channel"
+      ],
+      "submitted_tip": "ab32d9de5f60f6cce0b0dc927d30864bfea89959"
+    }
+  ]
+}
