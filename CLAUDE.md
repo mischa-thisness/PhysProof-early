@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-12T18:39:33-06:00 -->
+<!-- Last updated: 2026-10-13T11:41:36-06:00 -->
 
 ## Current Project State
 
@@ -50,11 +50,14 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       953 sessions
+       954 sessions
 
 ### Next Priority
-`JOURNAL/session-953.md`, the newest journal, has no next-step section (recognised titles: `NEXT_STEP_HEADINGS` in `scripts/journal_utils.py`).
+From `JOURNAL/session-954.md` § What should happen next (journal prose; the decision records below are the tracked queue):
 
-Open decisions recorded for session 953 (`JOURNAL/continuity/`):
-- `s953-wilson-spatial-publication` (open, Codex loop integrator): Will the exact 720-source spatial and stable-glossary checkpoint pass canonical validation and final publication, with full freshness, exact proof/journal/art readback and separate glossary frontend evidence, before the requested loop shutdown is reported complete?
-48 decisions from other sessions are still pending, 6 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.
+Decision `s954-reflection-integration`: the designated integrator should land the exact reviewed registry submission, add root imports, regenerate canonical reports, run its integration/publication gates and close the incorporated claims. The authored heartbeat body is [META/reflection-positivity-2026-10-13/review/heartbeat.md](../META/reflection-positivity-2026-10-13/review/heartbeat.md). Current freshness/replay evidence only revises the old publication checkpoint; it does not resolve prior s952/s953 exact-readback decisions.
+
+- …(truncated — see the journal)
+
+No open decision is recorded for session 954 in `JOURNAL/continuity/`.
+49 decisions from other sessions are still pending, 6 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.

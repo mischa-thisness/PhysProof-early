@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T15:42:47.372971+00:00",
+  "generated": "2026-10-13T17:41:17.338348+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -1989,6 +1989,18 @@
       "proof_preview": "by   simp only [ForwardAdjacent] at *   omega"
     },
     {
+      "name": "four_extent_pow_lower",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonLinkReflectionBounds.lean",
+      "line": 39,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   interval_cases n   \u00b7 simp [h0]   \u00b7 simp   \u00b7 exact h2   \u00b7 exact h3   \u00b7 calc       w 1 ^ 4 = (w 1 ^ 2) ^ 2 := by ring       _ \u2264 w 2 ^ 2 := pow_le_pow_left\u2080 ("
+    },
+    {
       "name": "four_prefactor_le",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecay.lean",
       "line": 145,
@@ -2299,6 +2311,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [diagMeasure_gramSqrt_withDensity T hsa x,     integral_withDensity_eq_integral_smul       (f := fun t => Real.toNNReal (1 - t * t)) (by fun_prop) g]   "
+    },
+    {
+      "name": "integral_exp_coefficient_nonneg",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean",
+      "line": 126,
+      "unused": [
+        "ht"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have heq (p : X \u00d7 X) :       f p.1 * f p.2 * ((t * dotKernel \u03c6 p.1 p.2) ^ n / n.factorial) =         (t ^ n / n.factorial) * (f p.1 * f p.2 * dotKernel \u03c6 p"
     },
     {
       "name": "interlace_step_core",
@@ -2755,6 +2779,30 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   set B := Set.Ioo (r - \u03b4) (r + \u03b4) with hBdef   set n : \u2115 := \u2308|r| + \u03b4\u2309\u208a with hndef   have hBn : B \u2286 symBddSet id\u2102 n := Ioo_subset_symBddSet_id\u2102 r \u03b4   set x :"
+    },
+    {
+      "name": "normal_leg_internal",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonLinkRectangle.lean",
+      "line": 97,
+      "unused": [
+        "ha"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8k, hk, rfl\u27e9 := List.mem_map.mp heb   have hk' : k < a := List.mem_range.mp hk   have hk0 : k = 0 := by omega   subst k   simp [shiftBy, hx]"
+    },
+    {
+      "name": "normal_leg_mem_closedPositive",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean",
+      "line": 297,
+      "unused": [
+        "ha"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8k, hk, rfl\u27e9 := List.mem_map.mp heb   have hk' : k < a := List.mem_range.mp hk   have hk01 : k = 0 \u2228 k = 1 := by omega   rcases hk01 with rfl | rfl "
     },
     {
       "name": "normalized_T_images_orthonormal",
@@ -3309,6 +3357,30 @@
       "proof_preview": "by   rw [initCfg]   have hn : n = bits.length + (n - bits.length - 1) + 1 := by omega   have header := headerTrace n bits []   simp only [List.append_nil] at he"
     },
     {
+      "name": "signFeature_integral_neg",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean",
+      "line": 338,
+      "unused": [
+        "ht"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [signFeature_integral]   exact mul_neg_of_pos_of_neg (by norm_num)     (sub_neg.mpr (Real.exp_lt_exp.mpr (by linarith)))  example :     (\u222b p : Bool \u00d7 Bo"
+    },
+    {
+      "name": "signFeature_integral_pos",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean",
+      "line": 330,
+      "unused": [
+        "ht"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [signFeature_integral]   exact mul_pos (by norm_num) (sub_pos.mpr (Real.exp_lt_exp.mpr (by linarith)))"
+    },
+    {
       "name": "sinShift_no_global_modulus",
       "file": "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean",
       "line": 553,
@@ -3487,6 +3559,30 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   set P := survivalProbability H_op \u03c8 with hPdef   set D := 2 * inner (\ud835\udd5c := \u211d) (survivalAmplitude H_op \u03c8 t)         (-Complex.I * inner (\ud835\udd5c := \u2102) \u03c8.1 (H_op.op"
+    },
+    {
+      "name": "tangent_leg_internal",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonLinkRectangle.lean",
+      "line": 107,
+      "unused": [
+        "ha"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8k, _, rfl\u27e9 := List.mem_map.mp heb   have ha01 : a = 0 \u2228 a = 1 := by omega   rcases ha01 with rfl | rfl <;> norm_num [shiftBy, hx, h\u03bc, h\u03bc.symm]"
+    },
+    {
+      "name": "tangent_leg_mem_closedPositive",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean",
+      "line": 307,
+      "unused": [
+        "ha"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8k, _, rfl\u27e9 := List.mem_map.mp heb   have ha012 : a = 0 \u2228 a = 1 \u2228 a = 2 := by omega   rcases ha012 with rfl | rfl | rfl <;>     simp [ClosedPositive"
     },
     {
       "name": "temp_put",
@@ -3754,10 +3850,10 @@
     }
   ],
   "stats": {
-    "total_findings": 304,
+    "total_findings": 312,
     "findings_with_3plus": 17,
     "high_confidence": 14,
-    "low_confidence": 290,
+    "low_confidence": 298,
     "high_confidence_3plus": 3
   }
 }
