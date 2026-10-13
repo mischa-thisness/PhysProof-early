@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex repo_mapping independent reviewer",
+  "recorded_by": "Codex root as file-write adapter for the reviewer message",
+  "review_type": "read-only mathematical and scope review",
+  "verdict": "pass",
+  "remaining_blocking_findings": [],
+  "source": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+  "source_sha256": "e821dbbb43e32568fc4bacce2f939d58dd5fd5a62b3d32208aeb2ffb0e80f4ad",
+  "findings": [
+    {"topic": "Incumbent invariant", "result": "search_preserves proves successful finite-domain outputs and nonincreasing cost by induction over arbitrary proposals. The conclusion is not assumed."},
+    {"topic": "Successful execution", "result": "Passes requires some expected output. Timeout equality cannot certify a candidate on a nonempty domain; negative controls exercise this boundary."},
+    {"topic": "Finite domain", "result": "The checker certifies only the declared finite domain. All-encoding correctness is attributed to the existing Brainfuck theorem."},
+    {"topic": "Counterexample refinement", "result": "The witness comes from an executable finite filter. Refinement proves freshness, cardinality growth and exclusion. The bound has explicit domain and per-step premises and does not assert optimizer convergence."},
+    {"topic": "NOT-only barrier", "result": "not_no_correct_path rules out a correctness-preserving local path from two NOTs to zero. Its companion provides the path through one incorrect NOT, correct endpoint checks, rejection of the intermediate as incumbent, and strict cost improvement."},
+    {"topic": "Brainfuck integration", "result": "The specialization retains unary encoding, finite spectrum domain, explicit common fuel, successful oracle outputs and flat instruction-count units. The prior hand-found origin of the 19-instruction candidate is acknowledged."},
+    {"topic": "Domain broadening", "result": "The off-image [2,1] control rejects unrestricted equivalence at the same sufficient fuel."},
+    {"topic": "Trust", "result": "Thirteen assert_pure_kernel guards cover the main results. No new axiom, sorry or native_decide site appears in the reviewed source."}
+  ],
+  "build_evidence_reviewed": {
+    "receipt": "META/stoke-2026-10-13/proof/validation.json",
+    "log": "META/stoke-2026-10-13/proof/build-target.log",
+    "receipt_source_hash_matches_reviewed_source": true,
+    "reported_exit_code": 0,
+    "observed_log_completion": "Build completed successfully (870 jobs).",
+    "printed_axiom_closures": 6,
+    "reported_allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "worker_confirmed_final_source_frozen": true,
+    "reviewer_ran_additional_build": false
+  },
+  "documentation_review": {
+    "files": ["docs/STOCHASTIC-SUPEROPTIMIZATION.md", "reports/Stochastic superoptimization for PhysProof.md"],
+    "result": "No project-scope or claimed-novelty defect found.",
+    "checked_boundaries": [
+      "Python is not represented as Lean-verified.",
+      "Existing Brainfuck optimization is previously hand-found.",
+      "Correctness-only comparison is a deliberately trapped control with differing initialization.",
+      "Already-optimal target is not counted as an improvement.",
+      "37 sample-perfect false candidates and 5819 wrong intermediate moves match receipt.",
+      "Boltzmann analogy is not a physics result or adaptive-chain convergence theorem.",
+      "Canonical landing and publication remain separate."
+    ]
+  },
+  "limits": [
+    "Independent mathematical source review plus inspection of the worker build evidence, not a second compiler invocation.",
+    "Operational acceptance contract and explicit examples, not new general optimization mathematics.",
+    "Reviewer edited no repository files."
+  ]
+}
