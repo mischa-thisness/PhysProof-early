@@ -1,0 +1,804 @@
+{
+  "schema_version": 1,
+  "finished_at": "2026-10-13T23:39:02.208Z",
+  "pass": true,
+  "revision": "32804b381d1cce01b1f87702de6ee35271211f8e",
+  "nonce": "a96a5dabcb5c427ca50bd1a004781cbd",
+  "read_only": true,
+  "credentials_used": false,
+  "expected_sha256": "505484dbda67976384e3878152d7bb327a7efce14b3479372f17d80eee7f3344",
+  "script_sha256": "875ecd4e7f8b061726b28327129f740a8a427e50fb66c37bcd95cbe57a065a3c",
+  "checks": [
+    {
+      "route": "/api/state?include=",
+      "checked_at": "2026-10-13T23:37:26.525Z",
+      "status": 200,
+      "sha256": "f28849c466a5efb899bad9f18e2a121d87140af097fbe11120a909cad40efcf8",
+      "bytes": 3570629,
+      "server_date": "Tue, 13 Oct 2026 23:37:27 GMT",
+      "observed_at": "2026-10-13T23:37:30.206Z",
+      "pass": true
+    },
+    {
+      "route": "/api/state?lite=1",
+      "checked_at": "2026-10-13T23:37:30.220Z",
+      "status": 200,
+      "sha256": "56b330b8f6baf68d44979273115eaa78bcca3dee93c5dbf343419d9f3e7f7588",
+      "bytes": 1946,
+      "server_date": "Tue, 13 Oct 2026 23:37:30 GMT",
+      "observed_at": "2026-10-13T23:37:30.411Z",
+      "vitals": {
+        "measured_at": "2026-10-13T23:36:40.105779Z",
+        "received_at": "2026-10-13T23:36:40.363Z",
+        "measurement_age_ms": 50307,
+        "delivery_age_ms": 50049,
+        "max_age_ms": 180000,
+        "session_id": "955",
+        "state": "completed",
+        "elapsed": 18,
+        "harness_metrics_status": "unverified"
+      },
+      "pass": true
+    },
+    {
+      "route": "/glossary",
+      "checked_at": "2026-10-13T23:37:30.412Z",
+      "status": 200,
+      "sha256": "5e546f17556d53386784320f0fa5b6407bd04a9d6f5eff585829d6a5e382261f",
+      "bytes": 1902785,
+      "server_date": "Tue, 13 Oct 2026 23:37:30 GMT",
+      "observed_at": "2026-10-13T23:37:31.701Z",
+      "normalized_sha256": "3be2f27e83fafead03775d4fa89f156f0b29ef51cdf1912da9b17c6faaea38a4",
+      "removed_provider_script_sha256": [
+        "fe490bcb3068ae69da11f871d71907ac68eb3bff1c451844afe83e9b980a99aa"
+      ],
+      "pass": true
+    },
+    {
+      "route": "/glossary-tooltips.js",
+      "checked_at": "2026-10-13T23:37:31.709Z",
+      "status": 200,
+      "sha256": "1741639767056b41c2e316b05339f99cfcdbff820719769b1ea8e6982f492837",
+      "bytes": 475226,
+      "server_date": "Tue, 13 Oct 2026 23:37:31 GMT",
+      "observed_at": "2026-10-13T23:37:32.024Z",
+      "normalized_sha256": "1741639767056b41c2e316b05339f99cfcdbff820719769b1ea8e6982f492837",
+      "removed_provider_script_sha256": [],
+      "pass": true
+    },
+    {
+      "route": "/api/session/955",
+      "checked_at": "2026-10-13T23:37:32.025Z",
+      "status": 200,
+      "sha256": "5ac63be1667f34bb52c6f0f9c44314e9f39b75da4aa2737e5d810a35e435ef03",
+      "bytes": 17596,
+      "server_date": "Tue, 13 Oct 2026 23:37:32 GMT",
+      "observed_at": "2026-10-13T23:37:32.203Z",
+      "pass": true
+    },
+    {
+      "route": "/api/sessions",
+      "checked_at": "2026-10-13T23:37:32.203Z",
+      "status": 200,
+      "sha256": "7cec3ece6058f0bae8195d2d26de6d53801493301222adf05354875490549f3f",
+      "bytes": 119836,
+      "server_date": "Tue, 13 Oct 2026 23:37:32 GMT",
+      "observed_at": "2026-10-13T23:37:33.160Z",
+      "pass": true
+    },
+    {
+      "route": "/api/session-continuity",
+      "checked_at": "2026-10-13T23:37:33.161Z",
+      "status": 200,
+      "sha256": "c99ada48f61111af10119c939fd154e8e3f83aa212b651a57e6b77896ee3f36b",
+      "bytes": 1693838,
+      "server_date": "Tue, 13 Oct 2026 23:37:33 GMT",
+      "observed_at": "2026-10-13T23:37:34.505Z",
+      "pass": true
+    },
+    {
+      "route": "/api/heartbeats",
+      "checked_at": "2026-10-13T23:37:34.510Z",
+      "status": 200,
+      "sha256": "58142c67db346641c9fd46d2f6ae2dbe84e040e4aecb906bb96564592c39e9af",
+      "bytes": 2999467,
+      "server_date": "Tue, 13 Oct 2026 23:37:35 GMT",
+      "observed_at": "2026-10-13T23:37:36.847Z",
+      "pass": true
+    },
+    {
+      "route": "/api/state?include=",
+      "checked_at": "2026-10-13T23:38:58.879Z",
+      "status": 200,
+      "sha256": "dffa91b9fb2446f6ce5b209ed374cccc345a7c3d3489f3d4ce9e05138bc1d1d5",
+      "bytes": 3570629,
+      "server_date": "Tue, 13 Oct 2026 23:38:59 GMT",
+      "observed_at": "2026-10-13T23:39:02.174Z",
+      "pass": true
+    }
+  ],
+  "ui": [
+    {
+      "label": "phone",
+      "width": 390,
+      "height": 844,
+      "errors": [],
+      "consoleErrors": [
+        "Access to script at 'https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to script at 'https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to CSS stylesheet at 'https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to script at 'https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to script at 'https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to resource at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to resource at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to resource at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to resource at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "vitals_before": {
+        "header": "|Session 95518m (completed)",
+        "provenance": {
+          "measured_at": "2026-10-13T23:36:40.105779Z",
+          "received_at": "2026-10-13T23:36:40.363Z",
+          "measurement_age_ms": 59345,
+          "delivery_age_ms": 59087,
+          "max_age_ms": 180000,
+          "session_id": "955",
+          "state": "completed",
+          "elapsed": 18,
+          "harness_metrics_status": "unverified"
+        },
+        "layout": {
+          "viewport": 390,
+          "page": 390,
+          "content": {
+            "scroll": 390,
+            "client": 390
+          },
+          "rows": [
+            {
+              "selector": "#session-elapsed-vitals .feed-ctx-title",
+              "left": 277.1875,
+              "right": 349.796875,
+              "width": 72.609375,
+              "height": 18,
+              "display": "block",
+              "visibility": "visible"
+            },
+            {
+              "selector": "#session-elapsed-vitals .feed-ctx-pct",
+              "left": 31,
+              "right": 119,
+              "width": 88,
+              "height": 18,
+              "display": "block",
+              "visibility": "visible"
+            }
+          ]
+        },
+        "visible_unsupported_counter_matches": [],
+        "checked_counter_patterns": [
+          "numeric active/total agents",
+          "numeric tokens/proof",
+          "numeric compressions"
+        ]
+      },
+      "vitals_samples": [
+        {
+          "header": "|Session 95518m (completed)",
+          "provenance": {
+            "measured_at": "2026-10-13T23:37:45.217403Z",
+            "received_at": "2026-10-13T23:37:45.501Z",
+            "measurement_age_ms": 29255,
+            "delivery_age_ms": 28971,
+            "max_age_ms": 180000,
+            "session_id": "955",
+            "state": "completed",
+            "elapsed": 18,
+            "harness_metrics_status": "unverified"
+          },
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "content": {
+              "scroll": 390,
+              "client": 390
+            },
+            "rows": [
+              {
+                "selector": "#session-elapsed-vitals .feed-ctx-title",
+                "left": 277.1875,
+                "right": 349.796875,
+                "width": 72.609375,
+                "height": 18,
+                "display": "block",
+                "visibility": "visible"
+              },
+              {
+                "selector": "#session-elapsed-vitals .feed-ctx-pct",
+                "left": 31,
+                "right": 119,
+                "width": 88,
+                "height": 18,
+                "display": "block",
+                "visibility": "visible"
+              }
+            ]
+          },
+          "visible_unsupported_counter_matches": [],
+          "checked_counter_patterns": [
+            "numeric active/total agents",
+            "numeric tokens/proof",
+            "numeric compressions"
+          ]
+        },
+        {
+          "header": "|Session 95518m (completed)",
+          "provenance": {
+            "measured_at": "2026-10-13T23:38:50.726178Z",
+            "received_at": "2026-10-13T23:38:50.940Z",
+            "measurement_age_ms": 3033,
+            "delivery_age_ms": 2819,
+            "max_age_ms": 180000,
+            "session_id": "955",
+            "state": "completed",
+            "elapsed": 18,
+            "harness_metrics_status": "unverified"
+          },
+          "layout": {
+            "viewport": 390,
+            "page": 390,
+            "content": {
+              "scroll": 390,
+              "client": 390
+            },
+            "rows": [
+              {
+                "selector": "#session-elapsed-vitals .feed-ctx-title",
+                "left": 277.1875,
+                "right": 349.796875,
+                "width": 72.609375,
+                "height": 18,
+                "display": "block",
+                "visibility": "visible"
+              },
+              {
+                "selector": "#session-elapsed-vitals .feed-ctx-pct",
+                "left": 31,
+                "right": 119,
+                "width": 88,
+                "height": 18,
+                "display": "block",
+                "visibility": "visible"
+              }
+            ]
+          },
+          "visible_unsupported_counter_matches": [],
+          "checked_counter_patterns": [
+            "numeric active/total agents",
+            "numeric tokens/proof",
+            "numeric compressions"
+          ]
+        }
+      ],
+      "vitals_after": {
+        "header": "|Session 95518m (completed)",
+        "provenance": {
+          "measured_at": "2026-10-13T23:38:50.726178Z",
+          "received_at": "2026-10-13T23:38:50.940Z",
+          "measurement_age_ms": 3033,
+          "delivery_age_ms": 2819,
+          "max_age_ms": 180000,
+          "session_id": "955",
+          "state": "completed",
+          "elapsed": 18,
+          "harness_metrics_status": "unverified"
+        },
+        "layout": {
+          "viewport": 390,
+          "page": 390,
+          "content": {
+            "scroll": 390,
+            "client": 390
+          },
+          "rows": [
+            {
+              "selector": "#session-elapsed-vitals .feed-ctx-title",
+              "left": 277.1875,
+              "right": 349.796875,
+              "width": 72.609375,
+              "height": 18,
+              "display": "block",
+              "visibility": "visible"
+            },
+            {
+              "selector": "#session-elapsed-vitals .feed-ctx-pct",
+              "left": 31,
+              "right": 119,
+              "width": 88,
+              "height": 18,
+              "display": "block",
+              "visibility": "visible"
+            }
+          ]
+        },
+        "visible_unsupported_counter_matches": [],
+        "checked_counter_patterns": [
+          "numeric active/total agents",
+          "numeric tokens/proof",
+          "numeric compressions"
+        ]
+      },
+      "completed_clock_observation_ms": 74308.789254,
+      "vitals_measurement_advanced": true,
+      "vitals_receipt_advanced": true,
+      "initial": {
+        "viewport": 390,
+        "page": 390,
+        "content": {
+          "scroll": 390,
+          "client": 390
+        },
+        "rows": [
+          {
+            "selector": "#sc-session-select",
+            "left": 77,
+            "right": 361,
+            "width": 284,
+            "height": 44,
+            "display": "block",
+            "visibility": "visible"
+          },
+          {
+            "selector": "#sc-investigation-select",
+            "left": 106,
+            "right": 361,
+            "width": 255,
+            "height": 44,
+            "display": "block",
+            "visibility": "visible"
+          }
+        ]
+      },
+      "journal": {
+        "viewport": 390,
+        "page": 390,
+        "content": {
+          "scroll": 390,
+          "client": 390
+        },
+        "rows": [
+          {
+            "selector": ".journal-panel",
+            "left": 14,
+            "right": 376,
+            "width": 362,
+            "height": 5995.5625,
+            "display": "block",
+            "visibility": "visible"
+          },
+          {
+            "selector": "#je-955 .sc-journal-reader",
+            "left": 31,
+            "right": 359,
+            "width": 328,
+            "height": 5886.0625,
+            "display": "block",
+            "visibility": "visible"
+          },
+          {
+            "selector": "#je-955 details[data-sc-detail=\"journal-955\"] > summary",
+            "left": 31,
+            "right": 359,
+            "width": 328,
+            "height": 44,
+            "display": "list-item",
+            "visibility": "visible"
+          },
+          {
+            "selector": "#je-955 .journal-svg .pp-svg-mobile > svg",
+            "left": 31,
+            "right": 359,
+            "width": 328,
+            "height": 584.6875,
+            "display": "block",
+            "visibility": "visible"
+          }
+        ]
+      },
+      "journal_bottom": {
+        "top": 483.71875,
+        "bottom": 791.71875,
+        "height": 792
+      },
+      "heartbeat": {
+        "session": "955",
+        "title": "Codex: whose clock is running?",
+        "body_sha256": "d6509e3eb4d2e12abf72e11d5c1fe64b479da1e1785319ae93cc5c8ce6973dd5"
+      },
+      "pass": true
+    },
+    {
+      "label": "landscape",
+      "width": 844,
+      "height": 390,
+      "errors": [],
+      "consoleErrors": [
+        "Access to script at 'https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to CSS stylesheet at 'https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to script at 'https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to script at 'https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to script at 'https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to resource at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to resource at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to resource at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to resource at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "vitals_before": {
+        "header": "|Session 95518m (completed)",
+        "provenance": {
+          "measured_at": "2026-10-13T23:38:50.726178Z",
+          "received_at": "2026-10-13T23:38:50.940Z",
+          "measurement_age_ms": 4930,
+          "delivery_age_ms": 4716,
+          "max_age_ms": 180000,
+          "session_id": "955",
+          "state": "completed",
+          "elapsed": 18,
+          "harness_metrics_status": "unverified"
+        },
+        "layout": {
+          "viewport": 844,
+          "page": 844,
+          "content": {
+            "scroll": 844,
+            "client": 844
+          },
+          "rows": [
+            {
+              "selector": "#session-elapsed-vitals .feed-ctx-title",
+              "left": 406.09375,
+              "right": 473.15625,
+              "width": 67.0625,
+              "height": 16.5,
+              "display": "block",
+              "visibility": "visible"
+            },
+            {
+              "selector": "#session-elapsed-vitals .feed-ctx-pct",
+              "left": 483.15625,
+              "right": 565.15625,
+              "width": 82,
+              "height": 16.5,
+              "display": "block",
+              "visibility": "visible"
+            }
+          ]
+        },
+        "visible_unsupported_counter_matches": [],
+        "checked_counter_patterns": [
+          "numeric active/total agents",
+          "numeric tokens/proof",
+          "numeric compressions"
+        ]
+      },
+      "initial": {
+        "viewport": 844,
+        "page": 844,
+        "content": {
+          "scroll": 844,
+          "client": 844
+        },
+        "rows": [
+          {
+            "selector": "#sc-session-select",
+            "left": 77,
+            "right": 294,
+            "width": 217,
+            "height": 44,
+            "display": "block",
+            "visibility": "visible"
+          },
+          {
+            "selector": "#sc-investigation-select",
+            "left": 385,
+            "right": 573,
+            "width": 188,
+            "height": 44,
+            "display": "block",
+            "visibility": "visible"
+          }
+        ]
+      },
+      "journal": {
+        "viewport": 844,
+        "page": 844,
+        "content": {
+          "scroll": 844,
+          "client": 844
+        },
+        "rows": [
+          {
+            "selector": ".journal-panel",
+            "left": 14,
+            "right": 830,
+            "width": 816,
+            "height": 3645.328125,
+            "display": "block",
+            "visibility": "visible"
+          },
+          {
+            "selector": "#je-955 .sc-journal-reader",
+            "left": 156,
+            "right": 688,
+            "width": 532,
+            "height": 3537.328125,
+            "display": "block",
+            "visibility": "visible"
+          },
+          {
+            "selector": "#je-955 details[data-sc-detail=\"journal-955\"] > summary",
+            "left": 156,
+            "right": 688,
+            "width": 532,
+            "height": 44,
+            "display": "list-item",
+            "visibility": "visible"
+          },
+          {
+            "selector": "#je-955 .journal-svg .pp-svg-mobile > svg",
+            "left": 345.421875,
+            "right": 498.5625,
+            "width": 153.140625,
+            "height": 272.984375,
+            "display": "block",
+            "visibility": "visible"
+          }
+        ]
+      },
+      "journal_bottom": {
+        "top": 162.625,
+        "bottom": 320.125,
+        "height": 320
+      },
+      "heartbeat": {
+        "session": "955",
+        "title": "Codex: whose clock is running?",
+        "body_sha256": "d6509e3eb4d2e12abf72e11d5c1fe64b479da1e1785319ae93cc5c8ce6973dd5"
+      },
+      "pass": true
+    },
+    {
+      "label": "desktop",
+      "width": 1280,
+      "height": 900,
+      "errors": [],
+      "consoleErrors": [
+        "Access to script at 'https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to script at 'https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to script at 'https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to script at 'https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to CSS stylesheet at 'https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to resource at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to resource at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'https://physproof.thisness.us' has been blocked by CORS policy: Request header field cache-control is not allowed by Access-Control-Allow-Headers in preflight response.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "vitals_before": {
+        "header": "|Session 95518m (completed)",
+        "provenance": {
+          "measured_at": "2026-10-13T23:38:50.726178Z",
+          "received_at": "2026-10-13T23:38:50.940Z",
+          "measurement_age_ms": 6475,
+          "delivery_age_ms": 6261,
+          "max_age_ms": 180000,
+          "session_id": "955",
+          "state": "completed",
+          "elapsed": 18,
+          "harness_metrics_status": "unverified"
+        },
+        "layout": {
+          "viewport": 1280,
+          "page": 1280,
+          "content": {
+            "scroll": 1280,
+            "client": 1280
+          },
+          "rows": [
+            {
+              "selector": "#session-elapsed-vitals .feed-ctx-title",
+              "left": 484.421875,
+              "right": 541.375,
+              "width": 56.953125,
+              "height": 13.5,
+              "display": "block",
+              "visibility": "visible"
+            },
+            {
+              "selector": "#session-elapsed-vitals .feed-ctx-pct",
+              "left": 551.375,
+              "right": 619.375,
+              "width": 68,
+              "height": 13.5,
+              "display": "block",
+              "visibility": "visible"
+            }
+          ]
+        },
+        "visible_unsupported_counter_matches": [],
+        "checked_counter_patterns": [
+          "numeric active/total agents",
+          "numeric tokens/proof",
+          "numeric compressions"
+        ]
+      },
+      "initial": {
+        "viewport": 1280,
+        "page": 1280,
+        "content": {
+          "scroll": 1280,
+          "client": 1280
+        },
+        "rows": [
+          {
+            "selector": "#sc-session-select",
+            "left": 83,
+            "right": 395,
+            "width": 312,
+            "height": 44,
+            "display": "block",
+            "visibility": "visible"
+          },
+          {
+            "selector": "#sc-investigation-select",
+            "left": 486,
+            "right": 769,
+            "width": 283,
+            "height": 44,
+            "display": "block",
+            "visibility": "visible"
+          }
+        ]
+      },
+      "journal": {
+        "viewport": 1280,
+        "page": 1280,
+        "content": {
+          "scroll": 1280,
+          "client": 1280
+        },
+        "rows": [
+          {
+            "selector": ".journal-panel",
+            "left": 20,
+            "right": 451.421875,
+            "width": 431.421875,
+            "height": 508.765625,
+            "display": "flex",
+            "visibility": "visible"
+          },
+          {
+            "selector": "#je-955 .sc-journal-reader",
+            "left": 37,
+            "right": 434.421875,
+            "width": 397.421875,
+            "height": 4239.6875,
+            "display": "block",
+            "visibility": "visible"
+          },
+          {
+            "selector": "#je-955 details[data-sc-detail=\"journal-955\"] > summary",
+            "left": 37,
+            "right": 434.421875,
+            "width": 397.421875,
+            "height": 44,
+            "display": "list-item",
+            "visibility": "visible"
+          },
+          {
+            "selector": "#je-955 .journal-svg .pp-svg-desktop > svg",
+            "left": 37,
+            "right": 434.421875,
+            "width": 397.421875,
+            "height": 132.46875,
+            "display": "block",
+            "visibility": "visible"
+          }
+        ]
+      },
+      "journal_bottom": {
+        "top": 615.171875,
+        "bottom": 851.421875,
+        "height": 852
+      },
+      "heartbeat": {
+        "session": "955",
+        "title": "Codex: whose clock is running?",
+        "body_sha256": "d6509e3eb4d2e12abf72e11d5c1fe64b479da1e1785319ae93cc5c8ce6973dd5"
+      },
+      "pass": true
+    },
+    {
+      "label": "temporal-awareness-reader",
+      "errors": [],
+      "layout": {
+        "viewport": 390,
+        "page": 390,
+        "content": null,
+        "rows": [
+          {
+            "selector": ".glossary-entry[data-entry=\"temporal-awareness\"]",
+            "left": 16,
+            "right": 374,
+            "width": 358,
+            "height": 524.890625,
+            "display": "block",
+            "visibility": "visible"
+          },
+          {
+            "selector": ".glossary-entry[data-entry=\"temporal-awareness\"] .entry-definition",
+            "left": 16,
+            "right": 374,
+            "width": 358,
+            "height": 96,
+            "display": "block",
+            "visibility": "visible"
+          }
+        ]
+      },
+      "temporal_pictographs": 0,
+      "global_pictographs": 232,
+      "pass": true
+    }
+  ],
+  "local_stable": true,
+  "limits": "Supplement only: glossary/current assets, session955 journal and art, attributed continuity and heartbeat741, live controls at three widths, actual completed clock observed for at least70seconds, strict180second measurement freshness and null/unverified harness fields. Unused journal-header renderer does not establish a visible unavailable label. Live clock stability under advancing receipts is observational only; source and deterministic UI tests separately establish end-minus-start semantics. Local/server ordering is strict with no hidden skew tolerance. Does not replace full freshness, scientific catalogue, Worker-provider identity, kernel replay or CI checks. No API fixtures or source-response interception used publicly; only known provider-injected challenge/beacon scripts normalized for exact HTML comparison."
+}

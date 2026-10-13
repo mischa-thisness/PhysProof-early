@@ -6,6 +6,31 @@ do not expand the audit, open session 956, or repeat session 955 startup/end.
 The named integrator is Codex chat **Choose a work topic**
 (`01a135a3-3ee5-72c3-8288-2f558995790d`).
 
+
+## Final stopping point
+
+Release `32804b381d1cce01b1f87702de6ee35271211f8e` is deployed and publicly
+verified at https://physproof.thisness.us. `make deploy` exited 0 at
+2026-10-13T23:42:41Z. Both the independent and built-in full freshness checks
+passed 28/28; content readback passed 19/19; supplemental readback passed nine
+API and four browser checks. The actual completed session clock remained at
+18m over more than 70 seconds. Exact deployed Worker bytes match the local
+bundle. See [publication.json](publication.json) and its linked immutable
+receipts. A readback helper initially used `lite=true`; the real API contract
+is `lite=1`. The failed attempt and corrected successful run are both retained.
+
+The repaired metrics restart passed with the same process generations for
+161.78 seconds, advancing heartbeats and successful watchdog reuse. The timer
+is active. All four repair submissions, the guide/index claims and runtime
+record claim are integrated and released; the final landing evidence claim is
+closed after this metadata commit is pushed. This final evidence-only commit
+does not change the deployed code or data. Canonical generated reports and
+foreign untracked files remain preserved; do not blanket-stage them.
+
+Stop here. No new session, proof build, audit, deployment, automation or cleanup
+is pending for this release. Resume only the explicitly queued work below,
+starting from fetched main and fresh ownership checks.
+
 ## Preserved lifecycle evidence
 
 - Exactly one actual `make session` allocated 955 and exited 0.

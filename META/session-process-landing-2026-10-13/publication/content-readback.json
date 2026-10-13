@@ -1,0 +1,269 @@
+{
+  "finished_at": "2026-10-13T23:36:28.971942+00:00",
+  "revision": "32804b381d1cce01b1f87702de6ee35271211f8e",
+  "nonce": "a96a5dabcb5c427ca50bd1a004781cbd",
+  "baseline_revision": "14dda2569e251008e31ed2cab4933f610ac7e40d",
+  "local_identity_stable": true,
+  "pass": true,
+  "results": [
+    {
+      "route": "/api/state?include=",
+      "kind": "identity",
+      "checked_at": "2026-10-13T23:36:20.308156+00:00",
+      "status": 200,
+      "sha256": "63c8038a3362b2b9695ea99d5add5a341fd2f396165bef5b9640951f88e38818",
+      "bytes": 3570629,
+      "attempts": [],
+      "publish": {
+        "nonce": "a96a5dabcb5c427ca50bd1a004781cbd",
+        "git_hash_full": "32804b381d1cce01b1f87702de6ee35271211f8e",
+        "physproof_tree": "bf851376c660c1e06e9e4efc49028f8267d671f8",
+        "physproof_root": "4030f8d0bc08e5c525d68fab5ba2b8ca9b664300",
+        "tree_dirty": false,
+        "source_dirty": false,
+        "seat": "legion-cachy",
+        "refresh_started_at": "2026-10-13T23:34:47.748256+00:00",
+        "refresh_finished_at": "2026-10-13T23:35:38.609804+00:00"
+      },
+      "pass": true
+    },
+    {
+      "route": "/api/unified-validation",
+      "kind": "catalogue",
+      "checked_at": "2026-10-13T23:36:21.500212+00:00",
+      "status": 200,
+      "sha256": "76d145ff7afa10e2632323ab2cbcb5416998267f72747d785a21387190a7e971",
+      "bytes": 707031,
+      "attempts": [],
+      "pass": true
+    },
+    {
+      "route": "/api/intelligence",
+      "kind": "benchmark",
+      "checked_at": "2026-10-13T23:36:21.915308+00:00",
+      "status": 200,
+      "sha256": "a7875a6bc31c2bd3fa8dc14cf2072d5972bb264e37267d836913ce0484a8c8a2",
+      "bytes": 1570787,
+      "attempts": [],
+      "pass": true
+    },
+    {
+      "route": "/api/file?path=PhysProof%2FPhysics%2FQuantum%2FClassicalTeleportationBound.lean",
+      "kind": "proof-source",
+      "checked_at": "2026-10-13T23:36:22.736015+00:00",
+      "status": 200,
+      "sha256": "7cb8ec61f8cc48871ed26ce9fe03af3aa76d8f8ce61cd051b58b0e80d960f72a",
+      "bytes": 15438,
+      "attempts": [],
+      "normalized_sha256": "7cb8ec61f8cc48871ed26ce9fe03af3aa76d8f8ce61cd051b58b0e80d960f72a",
+      "removed_provider_script_sha256": [],
+      "pass": true
+    },
+    {
+      "route": "/api/file?path=PhysProof%2FValidation%2FQuantumInfo%2FTeleportationTest.lean",
+      "kind": "proof-source",
+      "checked_at": "2026-10-13T23:36:22.969597+00:00",
+      "status": 200,
+      "sha256": "ec9abc01f078a7be3375e50f8cb12c693d5b4bf5c2d1ba9ac779ae3ae172139c",
+      "bytes": 15579,
+      "attempts": [],
+      "normalized_sha256": "ec9abc01f078a7be3375e50f8cb12c693d5b4bf5c2d1ba9ac779ae3ae172139c",
+      "removed_provider_script_sha256": [],
+      "pass": true
+    },
+    {
+      "route": "/api/file?path=PhysProof%2FPhysics%2FQuantum%2FHongOuMandel.lean",
+      "kind": "proof-source",
+      "checked_at": "2026-10-13T23:36:23.286209+00:00",
+      "status": 200,
+      "sha256": "e2b3ea21bb7f1655988ea0051cf1d5e5f5c48befc08f73da2e6b07af58f6abe3",
+      "bytes": 20825,
+      "attempts": [],
+      "normalized_sha256": "e2b3ea21bb7f1655988ea0051cf1d5e5f5c48befc08f73da2e6b07af58f6abe3",
+      "removed_provider_script_sha256": [],
+      "pass": true
+    },
+    {
+      "route": "/api/file?path=PhysProof%2FValidation%2FQuantumInfo%2FHOMDipTest.lean",
+      "kind": "proof-source",
+      "checked_at": "2026-10-13T23:36:23.546187+00:00",
+      "status": 200,
+      "sha256": "4a9498c593d65947747a36ba4b9dab961933725c98da15590c0cc055e4c3fe52",
+      "bytes": 29838,
+      "attempts": [],
+      "normalized_sha256": "4a9498c593d65947747a36ba4b9dab961933725c98da15590c0cc055e4c3fe52",
+      "removed_provider_script_sha256": [],
+      "pass": true
+    },
+    {
+      "route": "/api/file?path=PhysProof%2FPhysics%2FQuantum%2FSuperdenseCoding.lean",
+      "kind": "proof-source",
+      "checked_at": "2026-10-13T23:36:23.878947+00:00",
+      "status": 200,
+      "sha256": "889ce6246573870947bc75323d1470b8b97e139d4f3062a52857c90a1c31a3de",
+      "bytes": 15292,
+      "attempts": [],
+      "normalized_sha256": "889ce6246573870947bc75323d1470b8b97e139d4f3062a52857c90a1c31a3de",
+      "removed_provider_script_sha256": [],
+      "pass": true
+    },
+    {
+      "route": "/api/file?path=PhysProof%2FValidation%2FQuantumInfo%2FSuperDenseCodingTest.lean",
+      "kind": "proof-source",
+      "checked_at": "2026-10-13T23:36:24.160017+00:00",
+      "status": 200,
+      "sha256": "436f270e8e90d1be2f521d8b080199ec27307e08ed446e66404c08ddf1d483f4",
+      "bytes": 34715,
+      "attempts": [],
+      "normalized_sha256": "436f270e8e90d1be2f521d8b080199ec27307e08ed446e66404c08ddf1d483f4",
+      "removed_provider_script_sha256": [],
+      "pass": true
+    },
+    {
+      "route": "/api/file?path=PhysProof%2FFoundations%2FItFromBit%2FCertifiedSuperoptimization.lean",
+      "kind": "retained-stoke-source",
+      "checked_at": "2026-10-13T23:36:24.504699+00:00",
+      "status": 200,
+      "sha256": "bddc9b3e3f298e64f3b6a71fa631b8642f2d1a102433bf600ebf3799b618d6f3",
+      "bytes": 19251,
+      "attempts": [],
+      "normalized_sha256": "bddc9b3e3f298e64f3b6a71fa631b8642f2d1a102433bf600ebf3799b618d6f3",
+      "removed_provider_script_sha256": [],
+      "pass": true
+    },
+    {
+      "route": "/stochastic-superoptimization",
+      "kind": "retained-paper-or-asset",
+      "checked_at": "2026-10-13T23:36:24.788042+00:00",
+      "status": 200,
+      "sha256": "bd7c31add4d23e05a0b74d3a2d38d84540e4da7fbc08c2eef87d6501ed1a7668",
+      "bytes": 115447,
+      "attempts": [],
+      "normalized_sha256": "a12b100d42a948bad8deee9cc67cf0d9ce3eba81d8d1c293866b6323e782ca47",
+      "removed_provider_script_sha256": [
+        "5ef06a05ece583123cfed632f1c0a2cfec9290db980de71cce5880000211ff03",
+        "b2bac3718ec7835cb46a9c955c7966f0f2b55dfde049a972c64904bdd3adb487"
+      ],
+      "pass": true
+    },
+    {
+      "route": "/wheeler-universe",
+      "kind": "retained-paper-or-asset",
+      "checked_at": "2026-10-13T23:36:25.108678+00:00",
+      "status": 200,
+      "sha256": "6f79444afe935cd33104a4451720763c5a622878e5b390d07a29741b728880f7",
+      "bytes": 166715,
+      "attempts": [],
+      "normalized_sha256": "3490f111892f4ffd6fb5f9ff25dcebdefd9685968d905ce7e89cbb73300bee43",
+      "removed_provider_script_sha256": [
+        "5ef06a05ece583123cfed632f1c0a2cfec9290db980de71cce5880000211ff03",
+        "61eff1f4ce8f2b2d4fe8ed10197192e23a806b15bf112729d175e6a1ab5fd170"
+      ],
+      "pass": true
+    },
+    {
+      "route": "/stochastic-superoptimization/paper.pdf",
+      "kind": "retained-paper-or-asset",
+      "checked_at": "2026-10-13T23:36:25.362029+00:00",
+      "status": 200,
+      "sha256": "1be828d9ad9da8ddec2f45dc2d5fb91020e942b0d60bcdaeb8dc4524d0b59397",
+      "bytes": 318557,
+      "attempts": [],
+      "normalized_sha256": "1be828d9ad9da8ddec2f45dc2d5fb91020e942b0d60bcdaeb8dc4524d0b59397",
+      "removed_provider_script_sha256": [],
+      "pass": true
+    },
+    {
+      "route": "/stochastic-superoptimization/paper.md",
+      "kind": "retained-paper-or-asset",
+      "checked_at": "2026-10-13T23:36:25.649517+00:00",
+      "status": 200,
+      "sha256": "fcbc340563f6c64a0c3e2d85e478817c4ade483aef4f07386b13408d1a15f8fb",
+      "bytes": 27039,
+      "attempts": [],
+      "normalized_sha256": "fcbc340563f6c64a0c3e2d85e478817c4ade483aef4f07386b13408d1a15f8fb",
+      "removed_provider_script_sha256": [],
+      "pass": true
+    },
+    {
+      "route": "/stochastic-superoptimization/plain-language.md",
+      "kind": "retained-paper-or-asset",
+      "checked_at": "2026-10-13T23:36:25.877297+00:00",
+      "status": 200,
+      "sha256": "b17440bc4582304027a5a7f88aea31d278cf6dd23ae5fc0a16cfcadd5f8e54ec",
+      "bytes": 9483,
+      "attempts": [],
+      "normalized_sha256": "b17440bc4582304027a5a7f88aea31d278cf6dd23ae5fc0a16cfcadd5f8e54ec",
+      "removed_provider_script_sha256": [],
+      "pass": true
+    },
+    {
+      "route": "/stochastic-superoptimization/refs.bib",
+      "kind": "retained-paper-or-asset",
+      "checked_at": "2026-10-13T23:36:26.068344+00:00",
+      "status": 200,
+      "sha256": "83bb9670352993b1971496a134701b0e2c334c2f7d7a0d94cb12cd77389bfab2",
+      "bytes": 2174,
+      "attempts": [],
+      "normalized_sha256": "83bb9670352993b1971496a134701b0e2c334c2f7d7a0d94cb12cd77389bfab2",
+      "removed_provider_script_sha256": [],
+      "pass": true
+    },
+    {
+      "route": "/stochastic-superoptimization/claim-audit.json",
+      "kind": "retained-paper-or-asset",
+      "checked_at": "2026-10-13T23:36:26.333515+00:00",
+      "status": 200,
+      "sha256": "7aa5e15c549e1d230b129a83918cb64fb67735177b84d05e8e2b205fcb938988",
+      "bytes": 223186,
+      "attempts": [],
+      "normalized_sha256": "7aa5e15c549e1d230b129a83918cb64fb67735177b84d05e8e2b205fcb938988",
+      "removed_provider_script_sha256": [],
+      "pass": true
+    },
+    {
+      "route": "/",
+      "kind": "app-trust-shell",
+      "checked_at": "2026-10-13T23:36:26.658105+00:00",
+      "status": 200,
+      "sha256": "343c777e7e5203fa83637d65eccdfa865e6a9db5ccd13271adcdc6140131a13d",
+      "bytes": 3018632,
+      "attempts": [],
+      "normalized_sha256": "cee5c0fa3cd29351ff4585fbaf8cb19f0ea7c9574ec26a681f3e432b0555ff40",
+      "removed_provider_script_sha256": [
+        "5ef06a05ece583123cfed632f1c0a2cfec9290db980de71cce5880000211ff03",
+        "7163307ead283824cf2f17b94b0a7a368993cbd62aa3c378744af812566996a8"
+      ],
+      "pass": true
+    },
+    {
+      "route": "/api/state?include=",
+      "kind": "identity",
+      "checked_at": "2026-10-13T23:36:27.757353+00:00",
+      "status": 200,
+      "sha256": "f423b62f9f6e83c88afe7ddbb2e954c6766b949db3cc877bcc7c7f0e874b86bd",
+      "bytes": 3569999,
+      "attempts": [],
+      "publish": {
+        "nonce": "a96a5dabcb5c427ca50bd1a004781cbd",
+        "git_hash_full": "32804b381d1cce01b1f87702de6ee35271211f8e",
+        "physproof_tree": "bf851376c660c1e06e9e4efc49028f8267d671f8",
+        "physproof_root": "4030f8d0bc08e5c525d68fab5ba2b8ca9b664300",
+        "tree_dirty": false,
+        "source_dirty": false,
+        "seat": "legion-cachy",
+        "refresh_started_at": "2026-10-13T23:34:47.748256+00:00",
+        "refresh_finished_at": "2026-10-13T23:35:38.609804+00:00"
+      },
+      "pass": true
+    }
+  ],
+  "checks": 19,
+  "pass_count": 19,
+  "expected_sha256": "5be640e03732749a09cd3563975ee96e5afa021fa9ffd65117e46028f85d94da",
+  "rendered_expectation_sha256": "30e6f5bb6230540b5640fd61ff7c287fae7c670af198f791299e2dea061aebfd",
+  "baseline_sha256": "c0592ad621c4a648f5494de869cd8391b01119f9565bc6ff8d7ae8f3e7348bc1",
+  "user_agent": "PhysProof-session-readback/1.0",
+  "read_only": true,
+  "limits": "Narrow source/catalogue/numerical projection/STOKE/Wheeler content readback; popup interaction, full-app freshness, provider byte match, CI and kernel replay are separate evidence. Provider-injected challenge/beacon scripts only are normalized."
+}
