@@ -1,0 +1,42 @@
+{
+  "task": "validation-popup-production-2026-10-13",
+  "base_commit": "bef7984792809a6d1908740e854585b7dfd4f9ff",
+  "checked_at": "2026-10-13T18:04:08.825014+00:00",
+  "problem": "The live benchmark publisher omits reference and lean_def, so exact reference equality hid all20 reviewed empirical-inspector trails. Local full-record tests missed the production projection.",
+  "change": "Optional omitted citation/declaration fields; own-property supplied values must match. Exact source identity, value, uncertainty, unit and band remain required. DOI equality normalizes only intentionally omitted empty DOI.",
+  "files": {
+    "dashboard/src/html/validation-report.js": "2a4bb27fbf2388605bacbf178f425adad3dde0fafba824b9ec0bc014ff964c76",
+    "tests/validation-report-test.mjs": "deedb12c678f7548a8d866cb0029ed631e149472e0b7d490176cb5acbeb587ba",
+    "tests/fixtures/validation-production-records.json": "eb34a58bd6e209757a3931b87f05a375615aca80d6216485d5163ed3b56601c7"
+  },
+  "validation": {
+    "production_baseline": "reproduced failure before fix; baseline-production.log",
+    "unit": "PASS; actual captured four-row API fixture plus positive joins and conflicting/missing data mutations",
+    "production_browser": "PASS; actual publisher projection is extracted and checked against captured fixture;94markers/20reviews/four trails,desktop/390px,focus/failure checks",
+    "dashboard_build": "PASS",
+    "header_regression": "PASS",
+    "javascript_syntax": "PASS",
+    "dashboard_smoke": "All hard assertions passed;1 existing soft D3 fallback warning"
+  },
+  "independent_review": {
+    "reviewer": "popup_review",
+    "result": "ACCEPT;359/359 original cached live rows join and20 are reviewed; fixture matches actual response; no findings",
+    "source_sha256": "2a4bb27fbf2388605bacbf178f425adad3dde0fafba824b9ec0bc014ff964c76"
+  },
+  "scope": "No Lean source, data records, bounds, review claims or glossary definitions changed. Existing proof verification remains applicable.",
+  "integration_required": [
+    "Renew empirical-pill and precision-ladder glossary source bindings after reviewing this fix; preserve definitions.",
+    "Integrate signed fixed SHA, run normal publication checks and deploy.",
+    "Run independent real public browser/API verifier after corrected deployment."
+  ],
+  "logs": {
+    "baseline-production.log": "4985abbc8cc7ea17c0938f2008258a9ac1a85a9213b01b4f7f323834ee2015da",
+    "unit-tests.log": "dae104fd421274b13b9ca2bf3f15de2ae0386b0157550207975c8e79b23f464d",
+    "browser.log": "85dc0670dcb9ec0519872dd7b12dbb37937f73a5161929f536a5f6f4680aca77",
+    "dashboard-build.log": "2c00d34e10e40e71617338f30470a2a3060b0d2a8d6c1cc514a0eb2f93d2bf3d",
+    "unit.log": "d7a0656a794b56d01fba6a8f062caed49cb39ca0b0ab451c55b70c4cd4b38c01",
+    "header.log": "4daaecd58d5c0c63bb670bdfe8cf83e34b195a58d790fe6726a39153e6e11dad",
+    "syntax.log": "4d3239308a3e13324dd3fa9f38b30cdc347c087889270597bf74a5f4a4559b91",
+    "smoke.log": "67b6450dbeff6c71d9b79b4e3aa0fe46e914fe9396b5cae6a045bfe4696c93c5"
+  }
+}

@@ -113,12 +113,39 @@ for (const name of ['margolus_levitin_saturation_coefficient','bcs_gap_ratio','b
   assert.match(ctx.evInspector(record,0), /Reviewed derivation trail/);
   assert.ok(ctx.evInspector(record,0).includes('/validation?experiment='+encodeURIComponent(reviewed.id)));
   assert.ok(ctx.evInspector(record,0).includes(ctx.evEscape(reviewed.review.limits)));
-  for(const field of ['value','uncertainty','unit','theory_bound','reference','lean_def']) {
+  for(const field of ['value','uncertainty','unit','theory_bound','reference','lean_def','doi']) {
     const changed={...record,[field]:field==='value'||field==='uncertainty'?123:'mismatched'};
     assert.doesNotMatch(ctx.evInspector(changed,0), /Reviewed derivation trail/);
-    if(field!=='lean_def') { delete changed[field]; assert.doesNotMatch(ctx.evInspector(changed,0), /Reviewed derivation trail/); }
+    if(!['lean_def','reference'].includes(field)) { delete changed[field]; assert.doesNotMatch(ctx.evInspector(changed,0), /Reviewed derivation trail/); }
   }
 }
+// Captured from the actual API: the publisher omits reference and lean_def.
+// Numeric comparison and any recorded DOI must still identify the same row.
+const production=JSON.parse(fs.readFileSync('tests/fixtures/validation-production-records.json','utf8'));
+assert.equal(production.experiments.length,4);
+for(const record of production.experiments) {
+  assert.equal(Object.hasOwn(record,'reference'),false);
+  assert.equal(Object.hasOwn(record,'lean_def'),false);
+  const reviewed=catalogue.rows.find(r=>r.source_path===record.source_path&&r.name===record.name);
+  assert.ok(reviewed?.review);
+  const html=ctx.evInspector(record,0);
+  assert.match(html,/Reviewed derivation trail/);
+  assert.ok(html.includes('/validation?experiment='+encodeURIComponent(reviewed.id)));
+  assert.ok(html.includes(ctx.evEscape(reviewed.review.limits)));
+  for(const field of ['source_path','name','value','uncertainty','unit','theory_bound','doi']) {
+    const changed={...record,[field]:['value','uncertainty'].includes(field)?123:'mismatched'};
+    assert.doesNotMatch(ctx.evInspector(changed,0),/Reviewed derivation trail/);
+    delete changed[field];assert.doesNotMatch(ctx.evInspector(changed,0),/Reviewed derivation trail/);
+  }
+  for(const field of ['reference','lean_def']) {
+    for(const value of ['mismatched','',null,undefined]) assert.doesNotMatch(ctx.evInspector({...record,[field]:value},0),/Reviewed derivation trail/);
+    assert.match(ctx.evInspector({...record,[field]:reviewed[field]},0),/Reviewed derivation trail/);
+  }
+}
+const emptyDoi=catalogue.rows.find(r=>r.doi==='');assert.ok(emptyDoi);
+const compactEmptyDoi={...emptyDoi};delete compactEmptyDoi.doi;delete compactEmptyDoi.reference;delete compactEmptyDoi.lean_def;
+assert.equal(ctx.evReviewedRow(compactEmptyDoi)?.id,emptyDoi.id);
+console.log('PASS actual production rows omit optional citation/declaration; exact identity, numeric fields and recorded DOI remain required');
 assert.match(ctx.evReviewedAdvances(), /20 reviewed bound rows/);
 assert.equal((ctx.evReviewedAdvances().match(/Reviewed derivation trail/g)||[]).length,4);
 assert.doesNotMatch(ctx.evInspector({...ctx.evRows.find(r=>r.name==='bcs_gap_ratio'),source_path:'Other.lean'},0), /Reviewed derivation trail/);
