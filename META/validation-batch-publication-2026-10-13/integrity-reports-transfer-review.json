@@ -1,0 +1,232 @@
+{
+  "status": "PASS_BOUNDED_SIX_FILE_WHITELIST",
+  "reviewer": "Codex independent reviewer a1_reflection_map",
+  "recorded_at": "2026-10-13T21:42:43.255128+00:00",
+  "candidate_worktree": "/home/mischa/.codex/worktrees/validation-batch-publication/PhysProof",
+  "canonical_worktree": "/home/mischa/projects/PhysProof",
+  "shared_head": "6b220f8fed409466d4622d165db6c65ee436b9ba",
+  "source_match": {
+    "full_build_receipt": "META/validation-batch-publication-2026-10-13/full-build-final.json",
+    "receipt_sha256": "01c1de934d1b90eb435b5f7187ba739c8a497dc446dd83a818938fc27688496b",
+    "full_build_input_count": 745,
+    "all745_actual_input_bytes_equal_and_match_receipt": true,
+    "source_fingerprint": "5022e10c78683fcd9ba4e42e0e21ab43c5827d5200a975080724083af106c0f7",
+    "actual_physproof_lean_file_sets_equal": true,
+    "physproof_lean_files": 741,
+    "producer_and_supporting_input_sha256": {
+      "scripts/refresh-dashboard-metrics.sh": "5b6c2db680a49ee295228f4f7ee3e7eb4d973fc65b4e3fb366e18884d82021ef",
+      "scripts/rigor-summary.py": "e04d43e7f16c129a801253c8d1e5683936d85aa4db85bc1dcb791e8f0c9cb645",
+      "scripts/audit-scan.sh": "763e37d747fa03e1042fde8fd10f0afb03e73673b6fe4e94fd8bb1dad4e58e50",
+      "scripts/detect-allsets-quantification.py": "eccac0977d9e2487504f4dd7c5ff8f72de7096fd91944d1b59f1db564e33902e",
+      "scripts/axiom-contagion.py": "c59f68edf502b27748c50c8a2b265ccc2ad5f2201570b3a430593252ee80b210",
+      "scripts/detect-degenerate-witness.py": "5976c7b8413df89b1d6a94e2dd3e2573ed73cbe60400720d5bbd95ce05e3dc35",
+      "scripts/lint-name-claim.py": "6dac408a9e2e7f17b6c43f20605cf4857dd15687f14f94ac59aa83460a0e874e",
+      "scripts/detect-totalised-operator-axiom.py": "4d82b80b37b22ac57109dc52a0ae24234064de9505f9cf54ee35bdb4fd75bad9",
+      "scripts/_lean_decl_re.py": "4b95d12fa452c06e5f74e7cac35d258667bcb5e24941de3d69d96f5c15c817fd",
+      "scripts/_lean_comments.py": "97bb6b0a8fd42e2144f90864663425e4bd572af89d9f5037b46428b999ef89dc",
+      ".refused-escapes.json": "c28dbd567d3391ec7b0b10b5dd2cb89b094b611068e8d222501b4572d62c7214",
+      ".contagion-allowlist.json": "794ed76ef7d624e78faf8e40edc4f62de3a1b2fb5e9aeb5673b73a5b054a565e"
+    },
+    "degenerate_open_name_file_projection": [
+      [
+        "Wightman_massGap_implies_OS_massGap",
+        "PhysProof/Physics/QFT/Axioms/Reconstruction.lean"
+      ],
+      [
+        "haagKastler_is_lcqft_on_minkowski_unconditional",
+        "PhysProof/Physics/QFT/Axioms/LCQFT.lean"
+      ],
+      [
+        "horizontalLift_exists_unconditional",
+        "PhysProof/Geometry/FiberBundle/Connection.lean"
+      ],
+      [
+        "horizontalLift_unique",
+        "PhysProof/Geometry/FiberBundle/Connection.lean"
+      ],
+      [
+        "latticeGapSurvivesContinuumLimit_unconditional",
+        "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean"
+      ],
+      [
+        "self_verification_chain",
+        "PhysProof/Foundations/Metatheory/Soundness.lean"
+      ],
+      [
+        "uniform_area_law_unconditional",
+        "PhysProof/Targets/GridAreaLaw.lean"
+      ],
+      [
+        "uv_stability",
+        "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean"
+      ]
+    ]
+  },
+  "whitelist": [
+    {
+      "path": ".allsets-quantification-report.json",
+      "sha256": "7bea126db2f205f5a3e384dda411c9f72c93f2e92e2f45a3548fc54066cc7fb2",
+      "bytes": 7592,
+      "generated": "2026-10-13T21:22:15.046150+00:00",
+      "canonical_pretransfer_sha256": "0ca1d2a4e17ae71276232426ad07f9e83fe2f8b5bfd0f007caee0a16acdaf5c7",
+      "producer": "scripts/detect-allsets-quantification.py",
+      "meaning": "Textual all-sets quantification findings and known/triaged controls; no kernel/census computation.",
+      "inputs_match": true,
+      "refreshed_by_canonical_metrics_funnel": false
+    },
+    {
+      "path": ".audit-db",
+      "sha256": "728efb0c8830ba9d6dd73746c71a674bb8b64d571219ad4fa78821740628a468",
+      "bytes": 145459,
+      "generated": "2026-10-13T15:22:42.239333",
+      "canonical_pretransfer_sha256": "2cc9f3648a7d57715d70e41a34af3ab0f25adaca313ca3f99c83fbe2b496fbfd",
+      "producer": "scripts/audit-scan.sh",
+      "meaning": "Derived @audit tags, dashboard audit metadata and declaration-count denominators from Lean source; no authored history.",
+      "inputs_match": true,
+      "refreshed_by_canonical_metrics_funnel": false
+    },
+    {
+      "path": ".contagion-db",
+      "sha256": "65b2ba08cd616369d7521dd354f7b1913cf7bade536b0fba009e19dd31ad2725",
+      "bytes": 1086,
+      "generated": "2026-10-13T15:21:53.021711",
+      "canonical_pretransfer_sha256": "c56143f22c0883c3190b5849fd676637fc8e7a56290858cf709ea9a44a16e486",
+      "producer": "scripts/axiom-contagion.py",
+      "meaning": "Source-text dependency chains from sorry definitions and milestone exposure. Kernel-sorry count is used only for printed summary after this output is written, not this JSON.",
+      "inputs_match": true,
+      "refreshed_by_canonical_metrics_funnel": false
+    },
+    {
+      "path": ".degenerate-witness-report.json",
+      "sha256": "5df57d63546c4e163d79c180aaa2373a5941475a81d0fa2c47dc05d4add62ec2",
+      "bytes": 18710,
+      "generated": "2026-10-13T21:22:10.415212+00:00",
+      "canonical_pretransfer_sha256": "c112fda374660df7b239ba0e35c4fe38664e09a88223ad3597a7b64a483410e3",
+      "producer": "scripts/detect-degenerate-witness.py",
+      "meaning": "Source witness-shape findings and refused-escape binding. Open mode reads only the matching open-status declaration-name/file projection (8 entries); no census-derived proof-kind data.",
+      "inputs_match": true,
+      "refreshed_by_canonical_metrics_funnel": false
+    },
+    {
+      "path": ".name-claim-report.json",
+      "sha256": "e782e85f3264e2c5ab2ce3454a3d74261478fa4e5c285dddbcc07ce2c2b9eac1",
+      "bytes": 13336,
+      "generated": "2026-10-13T21:22:10.315097+00:00",
+      "canonical_pretransfer_sha256": "abcc7198a3ca739f408ff49ba47c367ae199321040cf4a760431aad5f7535390",
+      "producer": "scripts/lint-name-claim.py",
+      "meaning": "Advisory source name-versus-statement/docstring checks, including unresolved findings. Not proof or physical validation.",
+      "inputs_match": true,
+      "refreshed_by_canonical_metrics_funnel": false
+    },
+    {
+      "path": ".totalised-operator-axiom-report.json",
+      "sha256": "fa1d619eaaaa2ca43d938a9d9ea6cf972b6dae84f069a5ca798c40c3ef1da4bb",
+      "bytes": 215,
+      "generated": "2026-10-13T21:22:22.061571+00:00",
+      "canonical_pretransfer_sha256": "041970a5bb68b6cb5fd9c7b221e9f9cfbbae689137de710a7527c88b1d2693d4",
+      "producer": "scripts/detect-totalised-operator-axiom.py",
+      "meaning": "Source scan for totalised-operator identity axiom patterns; not axiom closure measurement.",
+      "inputs_match": true,
+      "refreshed_by_canonical_metrics_funnel": false
+    }
+  ],
+  "already_regenerated_by_refresh_dashboard_metrics": [
+    ".axiom-discharge-report.json",
+    ".axiom-stratification.json",
+    ".conclusion-defeq-report.json",
+    ".conditional-form-report.json",
+    ".conjunct-independence-report.json",
+    ".construction-tautology-report.json",
+    ".dimensional-consistency-report.json",
+    ".effort-summary.json",
+    ".empirical-slack-report.json",
+    ".exfalso-vacuous-report.json",
+    ".honesty-self-test.json",
+    ".kernel-trust-report.json",
+    ".measurement-hygiene-report.json",
+    ".module-import-graph.json",
+    ".orphan-premise-report.json",
+    ".phantom-enforcement-report.json",
+    ".proof-kind-summary.json",
+    ".references-db",
+    ".rigor-suite.json",
+    ".signature-drift.json",
+    ".signature-registry",
+    ".sorry-db",
+    ".trust-weighted.json",
+    ".unfalsifiable-prediction-report.json",
+    "data/experiment-benchmark.json"
+  ],
+  "rigor_reports_regenerated_indirectly_by_refresh_stale": [
+    ".dimensional-consistency-report.json",
+    ".measurement-hygiene-report.json",
+    ".empirical-slack-report.json",
+    ".unfalsifiable-prediction-report.json",
+    ".construction-tautology-report.json",
+    ".kernel-trust-report.json",
+    ".conjunct-independence-report.json",
+    ".orphan-premise-report.json",
+    ".phantom-enforcement-report.json"
+  ],
+  "do_not_copy_and_regenerate_separately": [
+    {
+      "path": ".trust-factors.json",
+      "reason": "Depends on axiom-stratification, proof-kind/status history and several reports; candidate failed census, so it is not a source-only certificate.",
+      "canonical_action": "make trust-factor after fresh canonical metrics."
+    },
+    {
+      "path": ".name-existence-report.json",
+      "reason": "Reads broad docs/source/dependency universe and mutable proof-kind, stratification, regime, file-confidence and axiom-dependency stores. Matching Lean source alone is insufficient.",
+      "canonical_action": "make name-exists-lint after fresh canonical metrics."
+    },
+    {
+      "path": ".plg-confidence.json",
+      "reason": "Candidate has no heartbeats.json while canonical does; reference-store content also differs. Candidate count is not a canonical currentness result.",
+      "canonical_action": "make plg-coverage after fresh canonical metrics."
+    },
+    {
+      "path": ".proof-metrics-db",
+      "reason": "Historical array writer appends an observation then truncates to last100; exact candidate copy would discard an older canonical record.",
+      "canonical_action": "Root elected fresh canonical make proof-metrics, retaining candidate history and integrity log. No transfer/union performed by reviewer.",
+      "candidate_sha256": "0f7e3cd713da0643adeac6312ae7f93f99ab86ec7247b0b4486b2386dbb73a95",
+      "candidate_additional_records": [
+        {
+          "timestamp": "2026-10-13T15:22:02.189800",
+          "proved": 24007,
+          "avg_depth": 31,
+          "max_depth": 255,
+          "max_name": "PhysProof.dispatchBlock_matching_decBranch",
+          "noncomputable_defs": 89,
+          "theorems_with_sorry": 40
+        }
+      ],
+      "canonical_records_absent_in_candidate": [
+        {
+          "timestamp": "2026-08-18T21:18:21.202477",
+          "proved": 11434,
+          "avg_depth": 29,
+          "max_depth": 255,
+          "max_name": "PhysProof.dispatchBlock_matching_decBranch",
+          "noncomputable_defs": 30
+        }
+      ]
+    }
+  ],
+  "integrity_evidence": {
+    "result": "META/validation-batch-publication-2026-10-13/integrity-result.json",
+    "result_sha256": "f6faa070a14c4d5cf3fa720c5e1c8b89c3527da1e73b986b3777e75a8edbb72e",
+    "log": "META/validation-batch-publication-2026-10-13/integrity.log",
+    "log_sha256": "268c277d271441c575b67b8301dca3f728ae348058754bfbb18b44e6045579f0",
+    "exit_code": 0,
+    "standalone_checks": 49,
+    "note": "Log and producer input identity inspected; reviewer did not replay integrity."
+  },
+  "limits": [
+    "Only the six listed files are approved for exact-byte transfer.",
+    "No candidate proof-kind, axiom census, stratification, trust-weighted or other canonical metrics output is whitelisted.",
+    "Before copy, recheck source/report hashes and ensure the canonical destination has not been independently regenerated.",
+    "Preserve all reported findings, limitations and generation times. Source identity does not strengthen heuristic findings into scientific proof."
+  ],
+  "repository_mutations": [],
+  "builds_or_generators_run_by_reviewer": []
+}

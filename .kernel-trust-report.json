@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-13T19:59:44.021333+00:00",
+  "generated": "2026-10-13T21:40:35.405128+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -2097,6 +2097,7 @@
     "PhysProof.Physics.Quantum.BellTheorem": "kernel-pure",
     "PhysProof.Physics.Quantum.BuzekHillery": "kernel-pure",
     "PhysProof.Physics.Quantum.CHSHExpectation": "kernel-pure",
+    "PhysProof.Physics.Quantum.ClassicalTeleportationBound": "kernel-pure",
     "PhysProof.Physics.Quantum.CloningOptimality": "kernel-pure",
     "PhysProof.Physics.Quantum.CoulombAction": "kernel-pure",
     "PhysProof.Physics.Quantum.CoulombCharge": "kernel-pure",
@@ -2136,6 +2137,7 @@
     "PhysProof.Physics.Quantum.GroverThreeQubit": "kernel-pure",
     "PhysProof.Physics.Quantum.HarmonicOscillator": "kernel-pure",
     "PhysProof.Physics.Quantum.HilbertSpaceQM": "kernel-pure",
+    "PhysProof.Physics.Quantum.HongOuMandel": "kernel-pure",
     "PhysProof.Physics.Quantum.HydrogenForm": "kernel-pure",
     "PhysProof.Physics.Quantum.IdentityChannelCapacity": "kernel-pure",
     "PhysProof.Physics.Quantum.JacobsonDerivation": "compiler-trusted-transitive",
@@ -2149,6 +2151,7 @@
     "PhysProof.Physics.Quantum.PauliCHSH": "kernel-pure",
     "PhysProof.Physics.Quantum.SchrodingerEquation": "kernel-pure",
     "PhysProof.Physics.Quantum.SingletBorn": "kernel-pure",
+    "PhysProof.Physics.Quantum.SuperdenseCoding": "kernel-pure",
     "PhysProof.Physics.Quantum.TsirelsonBound": "kernel-pure",
     "PhysProof.Physics.Quantum.UniversalCloningBound": "kernel-pure",
     "PhysProof.Physics.Quantum.WheelerDeWitt": "kernel-pure",
@@ -2292,9 +2295,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 738,
-    "modules": 738,
-    "import_edges": 1650,
+    "files_scanned": 741,
+    "modules": 741,
+    "import_edges": 1658,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2313,12 +2316,12 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 663,
+      "kernel-pure": 666,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 69
     },
     "module_tier_pct": {
-      "kernel-pure": 89.8,
+      "kernel-pure": 89.9,
       "compiler-trusted-direct": 0.8,
       "compiler-trusted-transitive": 9.3
     },

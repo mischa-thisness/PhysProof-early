@@ -1,15 +1,15 @@
 {
-  "generated": "2026-10-11T17:27:48.852520+00:00",
+  "generated": "2026-10-13T21:22:10.315097+00:00",
   "advisory": true,
-  "files_scanned": 694,
-  "total_findings": 18,
+  "files_scanned": 741,
+  "total_findings": 24,
   "by_check": {
-    "polarity": 9,
-    "doc-contradiction": 9
+    "polarity": 14,
+    "doc-contradiction": 10
   },
   "by_severity": {
-    "medium": 9,
-    "info": 9
+    "medium": 14,
+    "info": 10
   },
   "findings": [
     {
@@ -65,6 +65,51 @@
       "severity": "medium",
       "detail": "positive-claim name token(s) ['matches'] but the conclusion head is negative: `\u00ac \u2203 e : Fin 3 \u2192 \u211d, \u2200 t : \u211a, countEigsBelow sturmCounterexampleMatrix t = (Finset.univ.filter (fun i `",
       "conclusion_preview": "\u00ac \u2203 e : Fin 3 \u2192 \u211d, \u2200 t : \u211a, countEigsBelow sturmCounterexampleMatrix t = (Finset.univ.filter (fun i => e i \u2264 (t : \u211d))).c"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectivity.lean",
+      "line": 213,
+      "decl_name": "connected_disjoint_has_prescribed_path",
+      "check": "polarity",
+      "severity": "medium",
+      "detail": "negated name token(s) ['disjoint'] but the statement is a bare positive membership: `\u2203 p \u2208 touching S, \u2203 q \u2208 touching T, \u2203 w : (plaqGraph d L).Walk p q, w.IsPath \u2227 w.support.toFinset.im`",
+      "conclusion_preview": "\u2203 p \u2208 touching S, \u2203 q \u2208 touching T, \u2203 w : (plaqGraph d L).Walk p q, w.IsPath \u2227 w.support.toFinset.image plaqTuple \u2286 C.va"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonActivatedDomination.lean",
+      "line": 129,
+      "decl_name": "sum_powerset_prescribed_outside",
+      "check": "polarity",
+      "severity": "medium",
+      "detail": "negated name token(s) ['outside'] but the statement is a bare positive membership: `(\u2211 A \u2208 P.powerset with A \\ R = B, f A) = \u2211 C \u2208 R.powerset, f (B \u222a C)`",
+      "conclusion_preview": "(\u2211 A \u2208 P.powerset with A \\ R = B, f A) = \u2211 C \u2208 R.powerset, f (B \u222a C)"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonActivatedDomination.lean",
+      "line": 169,
+      "decl_name": "sum_activationWeight_outside",
+      "check": "polarity",
+      "severity": "medium",
+      "detail": "negated name token(s) ['outside'] but the statement is a bare positive membership: `(\u2211 A : Activation P, if A.val \\ R = B then activationWeight P \u03b2 A U else 0) = (Real.exp (-2 * \u03b2) ^ P`",
+      "conclusion_preview": "(\u2211 A : Activation P, if A.val \\ R = B then activationWeight P \u03b2 A U else 0) = (Real.exp (-2 * \u03b2) ^ P.card * \u220f p \u2208 B, act"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonActivatedTwoCopy.lean",
+      "line": 440,
+      "decl_name": "sum_unionWeight_outside",
+      "check": "polarity",
+      "severity": "medium",
+      "detail": "negated name token(s) ['outside'] but the statement is a bare positive membership: `(\u2211 A : Activation P, if A.val \\ R = B then unionWeight P \u03b2 A U else 0) = (Real.exp (-4 * \u03b2) ^ P.card`",
+      "conclusion_preview": "(\u2211 A : Activation P, if A.val \\ R = B then unionWeight P \u03b2 A U else 0) = (Real.exp (-4 * \u03b2) ^ P.card * \u220f p \u2208 B, unionAct"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+      "line": 273,
+      "decl_name": "ceiling_below_two_thirds_rejected",
+      "check": "polarity",
+      "severity": "medium",
+      "detail": "'below/under' name but conclusion negates a \u2264/</\u2208 shape: `\u00ac fidelity pauliChannel (pauliInput 0) \u2264 (66/100 : \u211d)`",
+      "conclusion_preview": "\u00ac fidelity pauliChannel (pauliInput 0) \u2264 (66/100 : \u211d)"
     },
     {
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
@@ -173,6 +218,15 @@
       "severity": "medium",
       "detail": "negated name token(s) ['excludes'] but the statement is a bare positive membership: `f_obs \u2260 ((mmRatio 3 : \u211a) : \u211d) \u2227 f_obs \u2260 ((mmRatio 5 : \u211a) : \u211d) \u2227 ((mmRatio 4 : \u211a) : \u211d) \u2208 Set.Icc (1 /`",
       "conclusion_preview": "f_obs \u2260 ((mmRatio 3 : \u211a) : \u211d) \u2227 f_obs \u2260 ((mmRatio 5 : \u211a) : \u211d) \u2227 ((mmRatio 4 : \u211a) : \u211d) \u2208 Set.Icc (1 / 70 : \u211d) (1 / 50)"
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+      "line": 296,
+      "decl_name": "teleportation_interval_above_classical_channel",
+      "check": "doc-contradiction",
+      "severity": "info",
+      "detail": "docstring says 'lies below' while the name carries token(s) ['above']",
+      "conclusion_preview": "Quantum.ClassicalTeleportation.sixStateFidelity C < (teleportation_fidelity.value : \u211d) - teleportation_fidelity.uncertai"
     }
   ]
 }

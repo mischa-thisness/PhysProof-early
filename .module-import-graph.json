@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-13T20:51:17.935257+00:00",
+  "generated": "2026-10-13T21:40:16.147385+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -547,6 +547,7 @@
     "PhysProof.Physics.Quantum.BellTheorem",
     "PhysProof.Physics.Quantum.BuzekHillery",
     "PhysProof.Physics.Quantum.CHSHExpectation",
+    "PhysProof.Physics.Quantum.ClassicalTeleportationBound",
     "PhysProof.Physics.Quantum.CloningOptimality",
     "PhysProof.Physics.Quantum.CoulombAction",
     "PhysProof.Physics.Quantum.CoulombCharge",
@@ -586,6 +587,7 @@
     "PhysProof.Physics.Quantum.GroverThreeQubit",
     "PhysProof.Physics.Quantum.HarmonicOscillator",
     "PhysProof.Physics.Quantum.HilbertSpaceQM",
+    "PhysProof.Physics.Quantum.HongOuMandel",
     "PhysProof.Physics.Quantum.HydrogenForm",
     "PhysProof.Physics.Quantum.IdentityChannelCapacity",
     "PhysProof.Physics.Quantum.JacobsonDerivation",
@@ -599,6 +601,7 @@
     "PhysProof.Physics.Quantum.PauliCHSH",
     "PhysProof.Physics.Quantum.SchrodingerEquation",
     "PhysProof.Physics.Quantum.SingletBorn",
+    "PhysProof.Physics.Quantum.SuperdenseCoding",
     "PhysProof.Physics.Quantum.TsirelsonBound",
     "PhysProof.Physics.Quantum.UniversalCloningBound",
     "PhysProof.Physics.Quantum.WheelerDeWitt",
@@ -5031,6 +5034,14 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Physics.Quantum.ClassicalTeleportationBound",
+      "to": "PhysProof.Physics.Quantum.UniversalCloningBound"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.ClassicalTeleportationBound",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Physics.Quantum.CloningOptimality",
       "to": "PhysProof.Physics.Quantum.BuzekHillery"
     },
@@ -5247,6 +5258,10 @@
       "to": "PhysProof.Physics.Quantum.HilbertSpaceQM"
     },
     {
+      "from": "PhysProof.Physics.Quantum.HongOuMandel",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Physics.Quantum.HydrogenForm",
       "to": "PhysProof.Physics.Quantum.CoulombRealization"
     },
@@ -5341,6 +5356,14 @@
     {
       "from": "PhysProof.Physics.Quantum.SingletBorn",
       "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.SuperdenseCoding",
+      "to": "PhysProof.Physics.Quantum.IdentityChannelCapacity"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.SuperdenseCoding",
+      "to": "PhysProof.Physics.Quantum.MerminGHZ"
     },
     {
       "from": "PhysProof.Physics.Quantum.UniversalCloningBound",
@@ -7051,6 +7074,10 @@
       "to": "PhysProof.Validation.Falsifiability"
     },
     {
+      "from": "PhysProof.Validation.QuantumInfo.HOMDipTest",
+      "to": "PhysProof.Physics.Quantum.HongOuMandel"
+    },
+    {
       "from": "PhysProof.Validation.QuantumInfo.IdentityCapacityBenchmark",
       "to": "PhysProof.Physics.Quantum.IdentityChannelCapacity"
     },
@@ -7123,6 +7150,10 @@
       "to": "PhysProof.Physics.Quantum.MerminGHZ"
     },
     {
+      "from": "PhysProof.Validation.QuantumInfo.SuperDenseCodingTest",
+      "to": "PhysProof.Physics.Quantum.SuperdenseCoding"
+    },
+    {
       "from": "PhysProof.Validation.QuantumInfo.SuperdenseCapacityTest",
       "to": "PhysProof.Validation.QuantumInfo.SuperDenseCodingTest"
     },
@@ -7133,6 +7164,10 @@
     {
       "from": "PhysProof.Validation.QuantumInfo.TeleportationTest",
       "to": "PhysProof.Validation.TestablePrediction"
+    },
+    {
+      "from": "PhysProof.Validation.QuantumInfo.TeleportationTest",
+      "to": "PhysProof.Physics.Quantum.ClassicalTeleportationBound"
     },
     {
       "from": "PhysProof.Validation.QuantumSpeedLimitDatumTest",
@@ -7344,14 +7379,14 @@
     }
   ],
   "stats": {
-    "node_count": 738,
-    "edge_count": 1650,
+    "node_count": 741,
+    "edge_count": 1658,
     "external_count": 440,
-    "total_bytes": 21569990,
-    "avg_bytes_per_module": 29227.6,
+    "total_bytes": 21626972,
+    "avg_bytes_per_module": 29186.2,
     "root_count": 125,
     "leaf_count": 59,
-    "max_fan_in": 248,
+    "max_fan_in": 250,
     "max_fan_out": 88,
     "subareas": {
       "Algebra": 6,
@@ -7366,7 +7401,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 7,
-      "Physics": 168,
+      "Physics": 171,
       "Targets": 19,
       "Topology": 2,
       "Util": 5,
@@ -7380,7 +7415,7 @@
       ],
       [
         "Mathlib.Tactic",
-        51
+        52
       ],
       [
         "Mathlib",
@@ -7495,6 +7530,10 @@
         6
       ],
       [
+        "Mathlib.LinearAlgebra.Matrix.Kronecker",
+        6
+      ],
+      [
         "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
         6
       ],
@@ -7515,6 +7554,10 @@
         5
       ],
       [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        5
+      ],
+      [
         "Mathlib.MeasureTheory.Measure.MeasureSpace",
         5
       ],
@@ -7525,20 +7568,12 @@
       [
         "Mathlib.Analysis.Calculus.Deriv.Mul",
         5
-      ],
-      [
-        "Mathlib.LinearAlgebra.Matrix.Kronecker",
-        5
-      ],
-      [
-        "Mathlib.Analysis.SpecificLimits.Basic",
-        5
       ]
     ],
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        248
+        250
       ],
       [
         "PhysProof.Validation.TestablePrediction",

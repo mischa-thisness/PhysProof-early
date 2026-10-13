@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-13T19:59:39.190576+00:00",
+  "generated": "2026-10-13T21:40:31.855925+00:00",
   "root": "PhysProof",
   "thresholds": {
     "sigma": 1000.0,
@@ -264,9 +264,9 @@
       "name": "HOMDipModernTest",
       "decl": "TestablePrediction HOMDipModernTest",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 330,
+      "line": 329,
       "measurement": "hom_dip_on_chip_modern",
-      "measurement_site": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean:199",
+      "measurement_site": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean:198",
       "detail": "paired measurement `hom_dip_on_chip_modern` has `doi := \"\"` (source = 'Lang et al., Optics Express 30, 26 (2022) \u2014 unverified; DOI unresolved (s921 CITATION DEFECT)')",
       "falsifying_outcome": "A reading of 0.99 \u00b1 0.01 outside the declared bound would fire the falsifier \u2014 but with no DOI there is no external record to re-check the datum against, so the refutation is unauditable."
     },
@@ -418,16 +418,6 @@
       "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
       "line": 1,
       "detail": "3 TestablePrediction instance(s), zero falsify-shaped declarations \u2014 the file records agreement and never records what disagreement would look like",
-      "falsifying_outcome": "Implicit only: each instance's generic `TestablePrediction.falsify` fires if the bound is violated, but no in-file theorem exhibits a violating value, so the refuting number is never written down."
-    },
-    {
-      "check": "consistency-only-file",
-      "severity": "informational",
-      "name": "TeleportationTest.lean",
-      "decl": "(file) PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-      "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-      "line": 1,
-      "detail": "2 TestablePrediction instance(s), zero falsify-shaped declarations \u2014 the file records agreement and never records what disagreement would look like",
       "falsifying_outcome": "Implicit only: each instance's generic `TestablePrediction.falsify` fires if the bound is violated, but no in-file theorem exhibits a violating value, so the refuting number is never written down."
     },
     {
@@ -640,7 +630,7 @@
       "name": "HOMClassicalCeilingTest",
       "decl": "TestablePrediction HOMClassicalCeilingTest",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 353,
+      "line": 352,
       "bound": "Set.Icc (0 : \u211d) (1 / 2)",
       "measurement": "hom_classical_ceiling",
       "detail": "lower edge 0 sits at or below zero for a quantity classified nonnegative by construction (name-based) \u2014 that edge is dead",
@@ -652,7 +642,7 @@
       "name": "SycamoreXebTest",
       "decl": "TestablePrediction SycamoreXebTest",
       "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-      "line": 248,
+      "line": 244,
       "bound": "Set.Ioo 0 1",
       "measurement": "sycamore_xeb",
       "detail": "lower edge 0 sits at or below zero for a quantity classified nonnegative by construction (name-based) \u2014 that edge is dead",
@@ -696,15 +686,15 @@
     }
   ],
   "stats": {
-    "files_scanned": 738,
+    "files_scanned": 741,
     "measurements_found": 389,
     "instances_found": 245,
     "instances_resolved": 245,
     "instances_numeric": 241,
-    "theorems_scanned": 12688,
+    "theorems_scanned": 12759,
     "stub_props": 52,
     "findings_count": 26,
-    "informational_count": 32,
+    "informational_count": 31,
     "critical": 0,
     "high": 2,
     "medium": 23,
@@ -715,7 +705,7 @@
       "exact-datum-unreachable-bound": 5,
       "bound-edge-tied-to-own-measurement": 4,
       "untested-test-file": 1,
-      "consistency-only-file": 10,
+      "consistency-only-file": 9,
       "construction-floor-edge": 22
     },
     "unparsed_bounds": [
