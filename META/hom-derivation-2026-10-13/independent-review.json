@@ -1,0 +1,27 @@
+{
+  "status": "ACCEPTED",
+  "reviewer": "Codex independent validation inventory reviewer, /root/validation_inventory",
+  "date": "2026-10-13",
+  "method": "Independent read-only source/model/preservation review; no independent build by reviewer",
+  "sources": {
+    "PhysProof/Physics/Quantum/HongOuMandel.lean": "e2b3ea21bb7f1655988ea0051cf1d5e5f5c48befc08f73da2e6b07af58f6abe3",
+    "PhysProof/Validation/QuantumInfo/HOMDipTest.lean": "4a9498c593d65947747a36ba4b9dab961933725c98da15590c0cc055e4c3fe52"
+  },
+  "findings": [],
+  "checks": [
+    "Actual U tensor U is unitary and preserves symmetric normalized input",
+    "Born probability sums the two mutually exclusive ordered coincidence outcomes",
+    "Polarization input is explicitly symmetrized over spatial and internal labels with arbitrary complex amplitudes",
+    "Overlap visibility law follows from actual state evolution and Born sum",
+    "Every visibility witness is normalized; unbalanced and antisymmetric controls are substantive",
+    "New coincidence_bounds and full internal/spatial symmetry preservation are sound",
+    "26 original named declaration signatures preserved",
+    "All three original experiment rows byte-identical",
+    "Existing balanced proof bodies genuinely route through the state derivation",
+    "Classical-field universal ceiling, spectra/time, detector/loss and apparatus/citation provenance remain external",
+    "git diff --check clean",
+    "Brańczyk primary HTML equations 2a-2b and section 3 agree with formal convention"
+  ],
+  "resolved_cleanup": ["Corrected source URL spacing", "Removed trailing blank line at validation EOF"],
+  "build_scope": "Author wrapper build is recorded separately"
+}

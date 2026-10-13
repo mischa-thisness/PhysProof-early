@@ -1,0 +1,62 @@
+✖ [3286/3286] Building PhysProof.Physics.Quantum.HongOuMandel (1.7s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/hom-derivation/PhysProof/PhysProof/Physics/Quantum/HongOuMandel.lean -o /home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/build/lib/lean/PhysProof/Physics/Quantum/HongOuMandel.olean -i /home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/build/lib/lean/PhysProof/Physics/Quantum/HongOuMandel.ilean -c /home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/build/ir/PhysProof/Physics/Quantum/HongOuMandel.c --setup /home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/build/ir/PhysProof/Physics/Quantum/HongOuMandel.setup.json --json
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:92:0: PhysProof.Quantum.HongOuMandel.beamSplitter (t r : ℝ) : Matrix Mode Mode ℂ
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:93:0: PhysProof.Quantum.HongOuMandel.twoPhotonUnitary (t r : ℝ) : Matrix (Mode × Mode) (Mode × Mode) ℂ
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:94:0: PhysProof.Quantum.HongOuMandel.evolve (t r : ℝ) (ψ : State) : State
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:95:0: PhysProof.Quantum.HongOuMandel.bosonInput (s : ℝ) : State
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:96:0: PhysProof.Quantum.HongOuMandel.coincidence (ψ : State) : ℝ
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: 'simp [beamSplitter, Matrix.mul_apply, Fin.sum_univ_two]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue, one_apply_eq]
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:111:4: '(solve
+  | ring
+  | linear_combination hc)' uses '⊢'!
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: 'simp [beamSplitter, Matrix.mul_apply, Fin.sum_univ_two]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, ne_eq, zero_ne_one, not_false_eq_true, one_apply_ne]
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:111:4: '(solve
+  | ring
+  | linear_combination hc)' uses '⊢'!
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: 'simp [beamSplitter, Matrix.mul_apply, Fin.sum_univ_two]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta, ne_eq, one_ne_zero, not_false_eq_true, one_apply_ne]
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:111:4: '(solve
+  | ring
+  | linear_combination hc)' uses '⊢'!
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: 'simp [beamSplitter, Matrix.mul_apply, Fin.sum_univ_two]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, one_apply_eq]
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:111:4: '(solve
+  | ring
+  | linear_combination hc)' uses '⊢'!
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:170:2: ring failed, ring expressions not equal
+t r s : ℝ
+hs : 2 * s ^ 2 = 1
+⊢ -((↑r ^ 2).re * (↑t ^ 2).re * s ^ 2 * 4) + (↑r ^ 2).re ^ 2 * s ^ 2 * 2 + (↑t ^ 2).re ^ 2 * s ^ 2 * 2 -
+                s ^ 2 * (↑r ^ 2).im * (↑t ^ 2).im * 4 +
+              s ^ 2 * (↑r ^ 2).im ^ 2 * 2 +
+            s ^ 2 * (↑t ^ 2).im ^ 2 * 2 +
+          s ^ 2 * r ^ 2 * t ^ 2 * 4 -
+        s ^ 2 * r ^ 4 * 2 -
+      s ^ 2 * t ^ 4 * 2 =
+    0
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:177:2: 'simp [totalProbability, Fintype.sum_prod_type, Fin.sum_univ_two, Complex.normSq_ofReal]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:177:2: Try this:
+  [apply] simp only [neg_mul, of_apply, cons_val', cons_val_fin_one]
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:178:2: 'calc
+  _ = (2 * s ^ 2) * (t ^ 2 + r ^ 2) ^ 2 := by ring
+  _ = 1 := by rw [h, hs]; norm_num' uses '⊢'!
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.Quantum.HongOuMandel
+error: build failed

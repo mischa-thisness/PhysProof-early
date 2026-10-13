@@ -1,0 +1,46 @@
+✖ [3286/3286] Building PhysProof.Physics.Quantum.HongOuMandel (6.4s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/hom-derivation/PhysProof/PhysProof/Physics/Quantum/HongOuMandel.lean -o /home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/build/lib/lean/PhysProof/Physics/Quantum/HongOuMandel.olean -i /home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/build/lib/lean/PhysProof/Physics/Quantum/HongOuMandel.ilean -c /home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/build/ir/PhysProof/Physics/Quantum/HongOuMandel.c --setup /home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/build/ir/PhysProof/Physics/Quantum/HongOuMandel.setup.json --json
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:74:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Complex.instNormedField', which is 'noncomputable'
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:92:0: PhysProof.Quantum.HongOuMandel.beamSplitter (t r : ℝ) : Matrix Mode Mode ℂ
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:93:0: PhysProof.Quantum.HongOuMandel.twoPhotonUnitary (t r : ℝ) : Matrix (Mode × Mode) (Mode × Mode) ℂ
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:94:0: PhysProof.Quantum.HongOuMandel.evolve (t r : ℝ) (ψ : State) : State
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:95:0: PhysProof.Quantum.HongOuMandel.bosonInput (s : ℝ) : State
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:96:0: PhysProof.Quantum.HongOuMandel.coincidence (ψ : State) : ℝ
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:111:4: ring failed, ring expressions not equal
+t r : ℝ
+h : t ^ 2 + r ^ 2 = 1
+hc : ↑t ^ 2 + ↑r ^ 2 = 1
+⊢ 1 - ↑t ^ 2 - ↑r ^ 2 = 0
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:111:4: ring failed, ring expressions not equal
+t r : ℝ
+h : t ^ 2 + r ^ 2 = 1
+hc : ↑t ^ 2 + ↑r ^ 2 = 1
+⊢ 1 - ↑r ^ 2 - ↑t ^ 2 = 0
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:110:60: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [beamSplitter, Matrix.mul_apply, Fin.sum_univ_two,̵ ̵M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:159:53: Invalid projection: Type of
+  ij
+is not known; cannot resolve projection `1`
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:159:58: Invalid projection: Type of
+  ij
+is not known; cannot resolve projection `2`
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:168:6: Unknown identifier `evolve_bosonInput`
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:167:69: unsolved goals
+t r s : ℝ
+hs : 2 * s ^ 2 = 1
+⊢ coincidence (evolve t r (bosonInput s)) = (r ^ 2 - t ^ 2) ^ 2
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:176:6: Unknown identifier `evolve_bosonInput`
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:175:56: unsolved goals
+t r s : ℝ
+h : t ^ 2 + r ^ 2 = 1
+hs : 2 * s ^ 2 = 1
+⊢ totalProbability (evolve t r (bosonInput s)) = 1
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.Quantum.HongOuMandel
+error: build failed

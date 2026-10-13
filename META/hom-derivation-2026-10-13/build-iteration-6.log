@@ -1,0 +1,190 @@
+✖ [3286/3286] Building PhysProof.Physics.Quantum.HongOuMandel (3.9s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/hom-derivation/PhysProof/PhysProof/Physics/Quantum/HongOuMandel.lean -o /home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/build/lib/lean/PhysProof/Physics/Quantum/HongOuMandel.olean -i /home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/build/lib/lean/PhysProof/Physics/Quantum/HongOuMandel.ilean -c /home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/build/ir/PhysProof/Physics/Quantum/HongOuMandel.c --setup /home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake/build/ir/PhysProof/Physics/Quantum/HongOuMandel.setup.json --json
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:74:81: elaboration function for `Mathlib.Tactic.subscriptTerm` has not been implemented
+  ᵥ
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:92:0: PhysProof.Quantum.HongOuMandel.beamSplitter (t r : ℝ) : Matrix Mode Mode ℂ
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:93:0: PhysProof.Quantum.HongOuMandel.twoPhotonUnitary (t r : ℝ) : Matrix (Mode × Mode) (Mode × Mode) ℂ
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:94:0: PhysProof.Quantum.HongOuMandel.evolve (t r : ℝ) (ψ : State) : State
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:95:0: PhysProof.Quantum.HongOuMandel.bosonInput (s : ℝ) : State
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:96:0: PhysProof.Quantum.HongOuMandel.coincidence (ψ : State) : ℝ
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: 'simp [beamSplitter, Matrix.mul_apply, Fin.sum_univ_two]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue, one_apply_eq]
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:111:4: '(solve
+  | ring
+  | linear_combination hc)' uses '⊢'!
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: 'simp [beamSplitter, Matrix.mul_apply, Fin.sum_univ_two]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, ne_eq, zero_ne_one, not_false_eq_true, one_apply_ne]
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:111:4: '(solve
+  | ring
+  | linear_combination hc)' uses '⊢'!
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: 'simp [beamSplitter, Matrix.mul_apply, Fin.sum_univ_two]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta, ne_eq, one_ne_zero, not_false_eq_true, one_apply_ne]
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:111:4: '(solve
+  | ring
+  | linear_combination hc)' uses '⊢'!
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: 'simp [beamSplitter, Matrix.mul_apply, Fin.sum_univ_two]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, one_apply_eq]
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:111:4: '(solve
+  | ring
+  | linear_combination hc)' uses '⊢'!
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:122:74: unsolved goals
+t r : ℝ
+ψ : State
+i j : Mode
+⊢ sorry t r ψ (i, j) =
+    beamSplitter t r i 0 * beamSplitter t r j 0 * ψ (0, 0) + beamSplitter t r i 0 * beamSplitter t r j 1 * ψ (0, 1) +
+      (beamSplitter t r i 1 * beamSplitter t r j 0 * ψ (1, 0) + beamSplitter t r i 1 * beamSplitter t r j 1 * ψ (1, 1))
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:123:8: declaration uses `sorry`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:123:16: This simp argument is unused:
+  twoPhotonUnitary
+
+Hint: Omit it from the simp argument list.
+  simp [evolve, t̵w̵o̵P̵h̵o̵t̵o̵n̵U̵n̵i̵t̵a̵r̵y̵,̵ ̵Matrix.mulVec, dotProduct, Fintype.sum_prod_type]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:123:34: This simp argument is unused:
+  Matrix.mulVec
+
+Hint: Omit it from the simp argument list.
+  simp [evolve, twoPhotonUnitary, M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵,̵ ̵dotProduct, Fintype.sum_prod_type]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:123:49: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  simp [evolve, twoPhotonUnitary, Matrix.mulVec, d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵,̵ ̵Fintype.sum_prod_type]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:123:61: This simp argument is unused:
+  Fintype.sum_prod_type
+
+Hint: Omit it from the simp argument list.
+  simp [evolve, twoPhotonUnitary, Matrix.mulVec, dotProduct,̵ ̵F̵i̵n̵t̵y̵p̵e̵.̵s̵u̵m̵_̵p̵r̵o̵d̵_̵t̵y̵p̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:132:60: unsolved goals
+case a
+t r : ℝ
+h : t ^ 2 + r ^ 2 = 1
+ψ : State
+⊢ star (sorry t r ψ) ⬝ᵥ sorry t r ψ = star ψ ⬝ᵥ ψ
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:135:13: declaration uses `sorry`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:135:21: This simp argument is unused:
+  star_mulVec
+
+Hint: Omit it from the simp argument list.
+  simp only [evolve, s̵t̵a̵r̵_̵m̵u̵l̵V̵e̵c̵,̵ ̵← dotProduct_mulVec, mulVec_mulVec,
+  ̵  ̵ ̵ ̵twoPhotonUnitary_unitary t r h, one_mulVec]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:135:34: This simp argument is unused:
+  ← dotProduct_mulVec
+
+Hint: Omit it from the simp argument list.
+  simp only [evolve, star_mulVec, ←̵ ̵d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵_̵m̵u̵l̵V̵e̵c̵,̵ ̵mulVec_mulVec, twoPhotonUnitary_unitary t r h, one_mulVec]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:135:55: This simp argument is unused:
+  mulVec_mulVec
+
+Hint: Omit it from the simp argument list.
+  simp only [evolve, star_mulVec, ← dotProduct_mulVec, m̵u̵l̵V̵e̵c̵_̵m̵u̵l̵V̵e̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵twoPhotonUnitary_unitary t r h, one_mulVec]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:136:4: This simp argument is unused:
+  twoPhotonUnitary_unitary t r h
+
+Hint: Omit it from the simp argument list.
+  simp only [evolve, star_mulVec, ← dotProduct_mulVec, mulVec_mulVec, t̵w̵o̵P̵h̵o̵t̵o̵n̵U̵n̵i̵t̵a̵r̵y̵_̵u̵n̵i̵t̵a̵r̵y̵ ̵t̵ ̵r̵ ̵h̵,̵ ̵one_mulVec]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:136:36: This simp argument is unused:
+  one_mulVec
+
+Hint: Omit it from the simp argument list.
+  simp only [evolve, star_mulVec, ← dotProduct_mulVec, mulVec_mulVec,
+      twoPhotonUnitary_unitary t r h,̵ ̵o̵n̵e̵_̵m̵u̵l̵V̵e̵c̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:241:2: 'simp [polarizedTotalProbability, totalProbability, polarizedInput,
+    Fintype.sum_prod_type, Fin.sum_univ_two, Complex.normSq_mul, Complex.normSq_ofReal]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:243:2: 'calc
+  _ = (2 * s ^ 2) * (Complex.normSq a + Complex.normSq b) := by ring
+  _ = 1 := by rw [hs, hab]; norm_num' uses '⊢'!
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:331:46: This simp argument is unused:
+  pow_two
+
+Hint: Omit it from the simp argument list.
+  simp [coincidence, evolve_apply, beamSplitter, antisymmetricInput,
+  ̵  ̵ ̵ ̵ ̵ ̵Fin.sum_univ_two,
+  ̲  ̲ ̲ ̲Complex.normSq_apply,̵ ̵p̵o̵w̵_̵t̵w̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:330:4: 'simp [coincidence, evolve_apply, beamSplitter, antisymmetricInput,
+      Fin.sum_univ_two, Complex.normSq_apply, pow_two]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:332:4: 'calc
+  _ = (2 * s ^ 2) * (t ^ 2 + r ^ 2) ^ 2 := by ring
+  _ = 1 := by rw [h, hs]; norm_num' uses '⊢'!
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:368:0: PhysProof.Quantum.HongOuMandel.beamSplitter_unitary (t r : ℝ) (h : t ^ 2 + r ^ 2 = 1) :
+  (beamSplitter t r)ᴴ * beamSplitter t r = 1
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:369:0: PhysProof.Quantum.HongOuMandel.evolve_totalProbability (t r : ℝ) (h : t ^ 2 + r ^ 2 = 1) (ψ : State) :
+  totalProbability (evolve t r ψ) = totalProbability ψ
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:370:0: PhysProof.Quantum.HongOuMandel.boson_coincidence (t r s : ℝ) (hs : 2 * s ^ 2 = 1) :
+  coincidence (evolve t r (bosonInput s)) = (r ^ 2 - t ^ 2) ^ 2
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:371:0: PhysProof.Quantum.HongOuMandel.polarized_coincidence (t r s : ℝ) (a b : ℂ) (hs : 2 * s ^ 2 = 1) :
+  polarizedCoincidence (evolvePolarized t r (polarizedInput s a b)) =
+    Complex.normSq a * (r ^ 2 - t ^ 2) ^ 2 + Complex.normSq b * (t ^ 4 + r ^ 4)
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:372:0: PhysProof.Quantum.HongOuMandel.polarized_visibility (t r s : ℝ) (a b : ℂ) (ht : t ^ 2 = 1 / 2) (hr : r ^ 2 = 1 / 2)
+  (hs : 2 * s ^ 2 = 1) (hab : Complex.normSq a + Complex.normSq b = 1) :
+  1 -
+      polarizedCoincidence (evolvePolarized t r (polarizedInput s a b)) /
+        coincidence (evolve t r distinguishableInput) =
+    Complex.normSq a
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:373:0: PhysProof.Quantum.HongOuMandel.every_visibility_attainable (v : ℝ) (hv0 : 0 ≤ v) (hv1 : v ≤ 1) :
+  ∃ a b,
+    Complex.normSq a + Complex.normSq b = 1 ∧
+      polarizedTotalProbability (polarizedInput balancedAmplitude a b) = 1 ∧
+        polarizedCoincidence
+              (evolvePolarized balancedAmplitude balancedAmplitude (polarizedInput balancedAmplitude a b)) =
+            (1 - v) / 2 ∧
+          1 -
+              polarizedCoincidence
+                  (evolvePolarized balancedAmplitude balancedAmplitude (polarizedInput balancedAmplitude a b)) /
+                coincidence (evolve balancedAmplitude balancedAmplitude distinguishableInput) =
+            v
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:379:0: assert_pure_kernel failed: 'PhysProof.Quantum.HongOuMandel.evolve_totalProbability' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:380:0: assert_pure_kernel failed: 'PhysProof.Quantum.HongOuMandel.evolve_symmetric' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:381:0: assert_pure_kernel failed: 'PhysProof.Quantum.HongOuMandel.boson_coincidence' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:382:0: assert_pure_kernel failed: 'PhysProof.Quantum.HongOuMandel.distinguishable_coincidence' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:385:0: assert_pure_kernel failed: 'PhysProof.Quantum.HongOuMandel.evolvePolarized_totalProbability' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:386:0: assert_pure_kernel failed: 'PhysProof.Quantum.HongOuMandel.polarized_coincidence' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:387:0: assert_pure_kernel failed: 'PhysProof.Quantum.HongOuMandel.polarized_balanced_coincidence' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:388:0: assert_pure_kernel failed: 'PhysProof.Quantum.HongOuMandel.polarized_visibility' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:389:0: assert_pure_kernel failed: 'PhysProof.Quantum.HongOuMandel.balanced_witness' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:390:0: assert_pure_kernel failed: 'PhysProof.Quantum.HongOuMandel.fully_transmitting_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:391:0: assert_pure_kernel failed: 'PhysProof.Quantum.HongOuMandel.antisymmetric_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/HongOuMandel.lean:392:0: assert_pure_kernel failed: 'PhysProof.Quantum.HongOuMandel.every_visibility_attainable' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.Quantum.HongOuMandel
+error: build failed

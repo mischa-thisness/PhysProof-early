@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "task": "hom-derivation-2026-10-13",
+  "author": "Codex HOM derivation worker",
+  "investigation_id": "hom-derivation-2026-10-13",
+  "session_id": null,
+  "recorded_at": "2026-10-13T20:13:52.431905+00:00",
+  "source_commit": "5716ef0f720aae44f8e5d85c6db017d2ff416a7a",
+  "source_commit_signature": "G",
+  "base": "add8b652ac539b04de6490baabed89bc7f7070ca",
+  "branch": "codex/hom-derivation",
+  "worktree": "/home/mischa/.codex/worktrees/hom-derivation/PhysProof",
+  "owned_paths": [
+    "PhysProof/Physics/Quantum/HongOuMandel.lean",
+    "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+    "META/hom-derivation-2026-10-13"
+  ],
+  "sources": {
+    "PhysProof/Physics/Quantum/HongOuMandel.lean": {
+      "sha256": "e2b3ea21bb7f1655988ea0051cf1d5e5f5c48befc08f73da2e6b07af58f6abe3",
+      "git_blob": "517fa4a2a1d9d7cd0dc10f9df68d3d481b3d06e9"
+    },
+    "PhysProof/Validation/QuantumInfo/HOMDipTest.lean": {
+      "sha256": "4a9498c593d65947747a36ba4b9dab961933725c98da15590c0cc055e4c3fe52",
+      "git_blob": "212ddc2d945b92478b984218a6356ea8658d39f8"
+    }
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "validation": {
+    "targeted_command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Validation.QuantumInfo.HOMDipTest",
+    "targeted_jobs": 8272,
+    "targeted_exit": 0,
+    "full_command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh",
+    "full_jobs": 9055,
+    "full_exit": 0,
+    "full_lint": "All linting checks passed",
+    "pure_kernel_guard_count": 22,
+    "independent_review": "ACCEPTED, read-only model and preservation review",
+    "preservation": "26 original named interfaces, three complete Measurement definitions, three complete TestablePrediction instances, and exact experiment block preserved",
+    "bound_widening": "clean, zero changed bounds",
+    "diff_check": "PASS",
+    "hooks": "Normal signed commit, gitleaks and bound checks passed. Expected advisory sorry catalogue freshness deferred to integrator."
+  },
+  "model_results": [
+    "Explicit complex U and U tensor U are unitary for t²+r²=1",
+    "All complex input Born weights preserved; symmetric sector preserved",
+    "Normalized boson state gives derived (r²−t²)² coincidence; distinguishable product state gives t⁴+r⁴",
+    "Full internal/spatial polarized boson symmetry and normalization; actual detector Born sum yields |a|²(r²−t²)²+|b|²(t⁴+r⁴)",
+    "Balanced visibility equals |a|² with nonzero distinguishable baseline1/2",
+    "Concrete balanced witness; fully transmitting control gives1; normalized antisymmetric sign control gives1",
+    "Every v in [0,1] explicitly attained by a normalized polarization state, stated as model flexibility"
+  ],
+  "limitations": [
+    "Finite lossless two-mode beam splitter and ideal coincidence event using Born probabilities",
+    "No continuous spectral/time-delay HOM curve, loss/noise model, general mixed inputs or full Fock-space operator construction",
+    "No universal classical-field visibility ceiling derived; old classical attaining-model proof retained",
+    "No experiment source authentication or new measured numbers; modern recorded source defect unchanged",
+    "Build used private copied cache; not a fresh anonymous bootstrap or fresh independent kernel replay",
+    "Dashboard/generated stores/publication deferred to named integrator"
+  ],
+  "evidence": {
+    "build-full.log": {
+      "sha256": "242abe3dfd6fe0fc45ae76800a44fad5135844a825d2bd1295dc721868598260",
+      "bytes": 3126599
+    },
+    "build-validation-2.log": {
+      "sha256": "6e019076c7700099ae633f68a9f26bbb357139bcbc4aaeb24ec3cb23478f1c44",
+      "bytes": 22812
+    },
+    "source-commit.log": {
+      "sha256": "09c0b7491bdeed018eb92e64b341a7c5fd52008931795f58a3a72680411d3965",
+      "bytes": 1983
+    },
+    "preservation.json": {
+      "sha256": "e7694f82e618843fbb415ceb8f3609e80503db38ccbd508f83b3d10e320cc0bb",
+      "bytes": 1580
+    },
+    "bounds.json": {
+      "sha256": "d9d086fc02622734717611719821c9ed49fca2e96dbb2614a15e45e13ff47e17",
+      "bytes": 190
+    },
+    "independent-review.json": {
+      "sha256": "756b9d275d583d0df0c79af66c8168635654a6a36f91733ef35f080b3334faec",
+      "bytes": 1701
+    },
+    "research.md": {
+      "sha256": "2a57858f6740da38ca6d326c0a7444413834a00cf47a612fa458f93cc95f9ddd",
+      "bytes": 2215
+    },
+    "cache-provenance.json": {
+      "sha256": "ccbe3350838b71e0fe28910319719ce6631db447d0670553da99a761a6e41d56",
+      "bytes": 656
+    }
+  }
+}

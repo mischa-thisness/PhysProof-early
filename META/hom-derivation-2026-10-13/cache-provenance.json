@@ -1,0 +1,14 @@
+{
+  "seed": "/home/mischa/.codex/worktrees/validation-dashboard-finish/PhysProof/.lake",
+  "destination": "/home/mischa/.codex/worktrees/hom-derivation/PhysProof/.lake",
+  "method": "cp -a --reflink=auto, private writable tree",
+  "directory_is_symlink": false,
+  "same_directory_inode": false,
+  "separate_file_inodes": {
+    "packages/mathlib/Mathlib/Data/Complex/Basic.lean": true,
+    "build/lib/lean/PhysProof/Validation/QuantumInfo/HOMDipTest.olean": true
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "base": "add8b652ac539b04de6490baabed89bc7f7070ca",
+  "scope": "Reused existing dependency/build cache; not an anonymous fresh bootstrap"
+}
