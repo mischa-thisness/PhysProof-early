@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-13T01:12:57.182746+00:00",
-  "source_revision": "04ab492d64ea0235c603cc9ae70550149b20dd2a",
+  "generated_at": "2026-10-13T02:29:08.447231+00:00",
+  "source_revision": "c70fdcaca50780c55ea07104cbeb1b2c3913b917",
   "session_activity": {
     "status": "available",
     "items": [
@@ -1399,7 +1399,7 @@
         "target": {
           "name": "PhysProof.Constructive.WilsonLoopExpectation",
           "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-          "line": 716,
+          "line": 718,
           "kind": "structure"
         },
         "prerequisites": [
@@ -1439,7 +1439,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "04ab492d64ea0235c603cc9ae70550149b20dd2a",
+      "to_revision": "c70fdcaca50780c55ea07104cbeb1b2c3913b917",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1447,11 +1447,11 @@
           "target": {
             "name": "PhysProof.Constructive.WilsonLoopExpectation",
             "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-            "line": 716,
+            "line": 718,
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "04ab492d64ea0235c603cc9ae70550149b20dd2a",
+          "to_revision": "c70fdcaca50780c55ea07104cbeb1b2c3913b917",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1609,19 +1609,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "04ab492d64ea0235c603cc9ae70550149b20dd2a",
+      "revision": "c70fdcaca50780c55ea07104cbeb1b2c3913b917",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "0bba23ef8f6300e7406f91ba499b42181a15063ce1a416fa213441ba0084abfc"
+      "fingerprint": "f4401433fb05fa4c6eb52d6918516babb153cbc5b9a60dc6432de78c01cdd96a"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-10-12T15:28:53Z",
-      "detail": "Environment replay: CLEAN (719 modules verified); replay verified artifacts since rebuilt (receipt fingerprint 0b72dfe684d1, current 32ef90b95279).",
+      "detail": "Environment replay: CLEAN (719 modules verified); replay verified artifacts since rebuilt (receipt fingerprint 0b72dfe684d1, current 56689e7ee41d).",
       "fingerprint": "0b72dfe684d155d3976118d4b3f0cf681601c2ebd6627ab76dd75f04fc67827b",
-      "current_fingerprint": "32ef90b95279c42d0afbc0dafeb0ef2101c3e6b747b360563d3273038406063f"
+      "current_fingerprint": "56689e7ee41df7278ef8bd4b6063a5c56c7049f46c3cc4ed739a1c854117eeae"
     },
     "publication": {
       "status": "stale",
@@ -1637,7 +1637,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-13T01:07:56.957880+00:00",
+      "recorded_at": "2026-10-13T02:21:29.559752+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1657,10 +1657,10 @@
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
-    "review_lag_commits": 228,
+    "review_lag_commits": 233,
     "fingerprints": {
-      "lean_sources": "0bba23ef8f6300e7406f91ba499b42181a15063ce1a416fa213441ba0084abfc",
-      "census": "4c8339696c42c453fe309b47b039c89656b815435dbaf2d8d0cfeda17c67cc8f",
+      "lean_sources": "f4401433fb05fa4c6eb52d6918516babb153cbc5b9a60dc6432de78c01cdd96a",
+      "census": "14e03eb653f47314526fdf41475bfc6a8726c9c444adaaa230caa2dac3d90913",
       "annotations": "0e3feb9accb86c0c066dd18745771ca515d7eecf5ef9c7fec7f77f9587d3e018"
     }
   }
