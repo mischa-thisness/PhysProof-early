@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-13T17:41:13.114876+00:00",
+  "generated": "2026-10-13T19:59:23.187708+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -295,6 +295,7 @@
     "PhysProof.Foundations.Interpretability.StarvationBound",
     "PhysProof.Foundations.Interpretability.VerificationAsymmetry",
     "PhysProof.Foundations.ItFromBit.Brainfuck",
+    "PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization",
     "PhysProof.Foundations.ItFromBit.Compiler",
     "PhysProof.Foundations.ItFromBit.GapCorrectness",
     "PhysProof.Foundations.ItFromBit.GapCorrectnessComputation",
@@ -2788,6 +2789,10 @@
     {
       "from": "PhysProof.Foundations.Interpretability.VerificationAsymmetry",
       "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization",
+      "to": "PhysProof.Foundations.ItFromBit.ShortGapDetector"
     },
     {
       "from": "PhysProof.Foundations.ItFromBit.Compiler",
@@ -7339,12 +7344,12 @@
     }
   ],
   "stats": {
-    "node_count": 737,
-    "edge_count": 1649,
+    "node_count": 738,
+    "edge_count": 1650,
     "external_count": 440,
-    "total_bytes": 21550739,
-    "avg_bytes_per_module": 29241.2,
-    "root_count": 124,
+    "total_bytes": 21569990,
+    "avg_bytes_per_module": 29227.6,
+    "root_count": 125,
     "leaf_count": 59,
     "max_fan_in": 248,
     "max_fan_out": 88,
@@ -7356,7 +7361,7 @@
       "CategoryTheory": 1,
       "Combinatorics": 10,
       "Computable": 2,
-      "Foundations": 221,
+      "Foundations": 222,
       "Geometry": 53,
       "Interactive": 1,
       "root": 1,
@@ -7743,6 +7748,7 @@
     "PhysProof.Foundations.Holography.AreaTheoremGW250114",
     "PhysProof.Foundations.Holography.BekensteinBousso",
     "PhysProof.Foundations.InformationTheory.CompassionateDecisionAudit",
+    "PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization",
     "PhysProof.Foundations.ItFromBit.HardwareInTheLoop",
     "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
     "PhysProof.Foundations.Metatheory.ChiangTest",

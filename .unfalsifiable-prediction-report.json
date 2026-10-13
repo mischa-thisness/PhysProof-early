@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-13T02:24:05.749900+00:00",
+  "generated": "2026-10-13T19:59:39.190576+00:00",
   "root": "PhysProof",
   "thresholds": {
     "sigma": 1000.0,
@@ -112,9 +112,9 @@
       "name": "NbCriticalTempTest",
       "decl": "TestablePrediction NbCriticalTempTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 409,
+      "line": 440,
       "measurement": "nb_critical_temp",
-      "measurement_site": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:233",
+      "measurement_site": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:232",
       "detail": "paired measurement `nb_critical_temp` has `doi := \"\"` (source = 'PDG/CRC Handbook')",
       "falsifying_outcome": "A reading of 9.25 \u00b1 0.02 outside the declared bound would fire the falsifier \u2014 but with no DOI there is no external record to re-check the datum against, so the refutation is unauditable."
     },
@@ -124,9 +124,9 @@
       "name": "LondonPenetrationAlTest",
       "decl": "TestablePrediction LondonPenetrationAlTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 428,
+      "line": 459,
       "measurement": "london_penetration_al",
-      "measurement_site": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:214",
+      "measurement_site": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:213",
       "detail": "paired measurement `london_penetration_al` has `doi := \"\"` (source = 'Tinkham, Introduction to Superconductivity, 2nd ed. (Dover, 2004), ISBN 978-0486435039')",
       "falsifying_outcome": "A reading of 50 \u00b1 5 outside the declared bound would fire the falsifier \u2014 but with no DOI there is no external record to re-check the datum against, so the refutation is unauditable."
     },
@@ -696,12 +696,12 @@
     }
   ],
   "stats": {
-    "files_scanned": 719,
+    "files_scanned": 738,
     "measurements_found": 389,
     "instances_found": 245,
     "instances_resolved": 245,
     "instances_numeric": 241,
-    "theorems_scanned": 12296,
+    "theorems_scanned": 12688,
     "stub_props": 52,
     "findings_count": 26,
     "informational_count": 32,

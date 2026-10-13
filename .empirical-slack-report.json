@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-13T02:24:09.734831+00:00",
+  "generated": "2026-10-13T19:59:42.155939+00:00",
   "root": "PhysProof",
   "profile": {
     "counts": {
@@ -152,7 +152,7 @@
       {
         "name": "CumminsNMRCloningTest",
         "file": "PhysProof/Validation/QuantumCloningTest.lean",
-        "line": 450,
+        "line": 451,
         "class": "DISCRIMINATING",
         "approach_margin": -0.7825,
         "slack_decades": 0.1761,
@@ -164,7 +164,7 @@
         "also_at": [
           {
             "name": "cumminsNMRCloningTest_consistent",
-            "line": 480,
+            "line": 481,
             "site_kind": "consistentWith"
           }
         ]
@@ -5032,7 +5032,7 @@
     {
       "name": "BCSGapRatioTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 390,
+      "line": 421,
       "site_kind": "theoreticalBound",
       "measurement": "bcs_gap_ratio",
       "bound_raw": "Set.Icc (350/100 : \u211d) (356/100)",
@@ -5069,17 +5069,17 @@
       "also_at": [
         {
           "name": "bcs_gap_ratio_consistent",
-          "line": 264,
+          "line": 263,
           "site_kind": "consistentWith"
         },
         {
           "name": "bcsGapRatioTest_consistent",
-          "line": 396,
+          "line": 427,
           "site_kind": "consistentWith"
         },
         {
           "name": "superconductor_long_chain_bcs_vs_cuprate",
-          "line": 499,
+          "line": 530,
           "site_kind": "consistentWith"
         }
       ]
@@ -5087,7 +5087,7 @@
     {
       "name": "NbCriticalTempTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 410,
+      "line": 441,
       "site_kind": "theoreticalBound",
       "measurement": "nb_critical_temp",
       "bound_raw": "Set.Icc (9 : \u211d) 10",
@@ -5124,12 +5124,12 @@
       "also_at": [
         {
           "name": "nb_is_conventional",
-          "line": 320,
+          "line": 352,
           "site_kind": "consistentWith"
         },
         {
           "name": "superconductor_long_chain_bcs_vs_cuprate",
-          "line": 500,
+          "line": 531,
           "site_kind": "consistentWith"
         }
       ]
@@ -5137,7 +5137,7 @@
     {
       "name": "LondonPenetrationAlTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 429,
+      "line": 460,
       "site_kind": "theoreticalBound",
       "measurement": "london_penetration_al",
       "bound_raw": "Set.Icc (30 : \u211d) 70",
@@ -5174,7 +5174,7 @@
       "also_at": [
         {
           "name": "london_penetration_al_consistent",
-          "line": 309,
+          "line": 341,
           "site_kind": "consistentWith"
         }
       ]
@@ -5182,7 +5182,7 @@
     {
       "name": "YBCOCriticalTempTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 447,
+      "line": 478,
       "site_kind": "theoreticalBound",
       "measurement": "ybco_critical_temp",
       "bound_raw": "Set.Icc (85 : \u211d) 100",
@@ -5219,7 +5219,7 @@
       "also_at": [
         {
           "name": "ybco_critical_temp_consistent",
-          "line": 344,
+          "line": 376,
           "site_kind": "consistentWith"
         }
       ]
@@ -5227,7 +5227,7 @@
     {
       "name": "ybco_exceeds_bcs_limit_violates",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 359,
+      "line": 390,
       "site_kind": "consistentWith",
       "measurement": "ybco_critical_temp",
       "bound_raw": "Set.Icc (0 : \u211d) 40",
@@ -5267,7 +5267,7 @@
       "also_at": [
         {
           "name": "superconductor_long_chain_bcs_vs_cuprate",
-          "line": 504,
+          "line": 535,
           "site_kind": "consistentWith"
         }
       ]
@@ -5275,7 +5275,7 @@
     {
       "name": "ybco_exceeds_bcs_limit_falsified",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 368,
+      "line": 399,
       "site_kind": "consistentWith",
       "measurement": "ybco_critical_temp",
       "bound_raw": "Set.Icc (0 : \u211d) 40",
@@ -17185,7 +17185,7 @@
     {
       "name": "BuzekHilleryCeilingTest",
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 436,
+      "line": 437,
       "site_kind": "theoreticalBound",
       "measurement": "buzek_hillery_universal_1to2_ceiling",
       "bound_raw": "Set.Icc (83 / 100) (84 / 100)",
@@ -17222,7 +17222,7 @@
       "also_at": [
         {
           "name": "buzekHilleryCeilingTest_consistent",
-          "line": 466,
+          "line": 467,
           "site_kind": "consistentWith"
         }
       ]
@@ -17230,7 +17230,7 @@
     {
       "name": "LamasLinaresCloningTest",
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 443,
+      "line": 444,
       "site_kind": "theoreticalBound",
       "measurement": "lamas_linares_photon_cloning_fidelity",
       "bound_raw": "Set.Icc 0 (8333 / 10000)",
@@ -17269,7 +17269,7 @@
       "also_at": [
         {
           "name": "lamasLinaresCloningTest_consistent",
-          "line": 473,
+          "line": 474,
           "site_kind": "consistentWith"
         }
       ]
@@ -17277,7 +17277,7 @@
     {
       "name": "CumminsNMRCloningTest",
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 450,
+      "line": 451,
       "site_kind": "theoreticalBound",
       "measurement": "cummins_nmr_cloning_fidelity",
       "bound_raw": "Set.Icc (82 / 100) (85 / 100)",
@@ -17314,7 +17314,7 @@
       "also_at": [
         {
           "name": "cumminsNMRCloningTest_consistent",
-          "line": 480,
+          "line": 481,
           "site_kind": "consistentWith"
         }
       ]
@@ -17322,7 +17322,7 @@
     {
       "name": "SciarrinoPhaseCovariantTest",
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 459,
+      "line": 460,
       "site_kind": "theoreticalBound",
       "measurement": "sciarrino_1to3_phase_covariant_cloning",
       "bound_raw": "Set.Icc (7 / 9) (86 / 100)",
@@ -17359,7 +17359,7 @@
       "also_at": [
         {
           "name": "sciarrinoPhaseCovariantTest_consistent",
-          "line": 487,
+          "line": 488,
           "site_kind": "consistentWith"
         }
       ]
@@ -17367,7 +17367,7 @@
     {
       "name": "sciarrino_yaml_085_bound_unprovable",
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 508,
+      "line": 509,
       "site_kind": "consistentWith",
       "measurement": "sciarrino_1to3_phase_covariant_cloning",
       "bound_raw": "Set.Icc (7 / 9 : \u211d) (85 / 100)",
@@ -17406,7 +17406,7 @@
     {
       "name": "perfect_cloning_falsified",
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 557,
+      "line": 558,
       "site_kind": "consistentWith",
       "measurement": "lamas_linares_photon_cloning_fidelity",
       "bound_raw": "Set.Ici (95 / 100 : \u211d)",
@@ -17444,7 +17444,7 @@
       "also_at": [
         {
           "name": "perfect_cloning_impossible_structural_and_empirical",
-          "line": 717,
+          "line": 718,
           "site_kind": "consistentWith"
         }
       ]
@@ -17452,7 +17452,7 @@
     {
       "name": "supra_buzek_hillery_falsified",
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 573,
+      "line": 574,
       "site_kind": "consistentWith",
       "measurement": "lamas_linares_photon_cloning_fidelity",
       "bound_raw": "Set.Ici (96 / 100 : \u211d)",
@@ -21707,7 +21707,7 @@
     {
       "name": "MandelstamTammCoefficientTest",
       "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-      "line": 344,
+      "line": 343,
       "site_kind": "theoreticalBound",
       "measurement": "mandelstam_tamm_saturation_coefficient",
       "bound_raw": "Set.Icc (15/10) (16/10)",
@@ -21744,7 +21744,7 @@
       "also_at": [
         {
           "name": "mandelstamTammCoefficientTest_consistent",
-          "line": 361,
+          "line": 360,
           "site_kind": "consistentWith"
         }
       ]
@@ -21752,7 +21752,7 @@
     {
       "name": "MargolusLevitinCoefficientTest",
       "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-      "line": 349,
+      "line": 348,
       "site_kind": "theoreticalBound",
       "measurement": "margolus_levitin_saturation_coefficient",
       "bound_raw": "Set.Icc (15/10) (16/10)",
@@ -21789,7 +21789,7 @@
       "also_at": [
         {
           "name": "margolusLevitinCoefficientTest_consistent",
-          "line": 368,
+          "line": 367,
           "site_kind": "consistentWith"
         }
       ]
@@ -21797,7 +21797,7 @@
     {
       "name": "LloydComputationCoefficientTest",
       "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-      "line": 354,
+      "line": 353,
       "site_kind": "theoreticalBound",
       "measurement": "lloyd_computation_ceiling_coefficient",
       "bound_raw": "Set.Icc (6/10) (7/10)",
@@ -21834,7 +21834,7 @@
       "also_at": [
         {
           "name": "lloydComputationCoefficientTest_consistent",
-          "line": 375,
+          "line": 374,
           "site_kind": "consistentWith"
         }
       ]
@@ -21842,7 +21842,7 @@
     {
       "name": "sub_mandelstam_tamm_evolution_falsified",
       "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-      "line": 394,
+      "line": 393,
       "site_kind": "consistentWith",
       "measurement": "mandelstam_tamm_saturation_coefficient",
       "bound_raw": "Set.Iic (1 : \u211d)",
@@ -21881,7 +21881,7 @@
     {
       "name": "sub_mandelstam_tamm_evolution_falsified_tight",
       "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-      "line": 413,
+      "line": 412,
       "site_kind": "consistentWith",
       "measurement": "mandelstam_tamm_saturation_coefficient",
       "bound_raw": "Set.Iio mtSaturationCoefficient",
@@ -21920,7 +21920,7 @@
     {
       "name": "sub_mandelstam_tamm_evolution_falsified_rational",
       "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-      "line": 439,
+      "line": 438,
       "site_kind": "consistentWith",
       "measurement": "mandelstam_tamm_saturation_coefficient",
       "bound_raw": "Set.Iio ((15707 : \u211d) / 10000)",
@@ -22570,7 +22570,7 @@
     }
   ],
   "stats": {
-    "files_scanned": 719,
+    "files_scanned": 738,
     "measurements_indexed": 388,
     "claims_total": 482,
     "claims_parsed": 435,
