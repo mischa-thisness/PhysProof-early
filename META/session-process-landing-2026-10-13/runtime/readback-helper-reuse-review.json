@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-13T22:46:52.650434+00:00",
+  "reviewer": "Codex independent public-readback reviewer (/root/a1_reflection_map)",
+  "status": "PASS_FOR_REUSE_AFTER_FINAL_DEPLOY_GO_WITH_SUPPLEMENTAL_CHECKS",
+  "source_head_at_review": "501f82d79826ff9e0852037e1668b2ec44fe2721",
+  "scope": "Read-only source/helper and local-data inspection during startup. No helper execution, network, credentials read, builds, generators, lifecycle, source mutation or runtime intervention. No live publication claim.",
+  "files": {
+    "content-readback.py": {
+      "sha256": "77cbf016b408beb05273d9b6f8fc5c9ae8487d25ae33daa4177beb702d281743",
+      "identical_to_prior_release_copy": true
+    },
+    "content-expected.mjs": {
+      "sha256": "c95d655853ec3abe1e3d149e0e6d451d8b5a7a57f08ca55486d0a47da410f780",
+      "identical_to_prior_release_copy": true
+    },
+    "content-baseline-14dda2569.json": {
+      "sha256": "c0592ad621c4a648f5494de869cd8391b01119f9565bc6ff8d7ae8f3e7348bc1",
+      "identical_to_prior_release_copy": true
+    },
+    "publication-worker-readback.py": {
+      "sha256": "7e0b094d7e764fe82b1d855b9129a2ca3492c5a53fb9f3fb9a6bebb1e55428ce",
+      "identical_to_prior_release_copy": true
+    }
+  },
+  "hardcoded_session_ids": {
+    "501": false,
+    "954": false,
+    "955": false
+  },
+  "baseline_role": "14dda2569 in the baseline filename/revision is deliberate historical source/scientific preservation provenance. Its old publish object is not compared to final publish identity; final revision and nonce are explicit CLI inputs.",
+  "verified_local_invariants": {
+    "rows": 359,
+    "reviewed_bound_rows": 22,
+    "source_audited_rows": 10,
+    "stale_review_rows": 0,
+    "scientific_projection_unchanged": true,
+    "six_frozen_proof_hashes_match": true,
+    "sixteen_retained_source_hashes_match": true,
+    "HOM": {
+      "hom_dip_hom_1987": "unreviewed",
+      "hom_dip_on_chip_modern": "unreviewed",
+      "hom_classical_ceiling": "unreviewed"
+    }
+  },
+  "established_by_helpers_when_they_pass": [
+    "Final clean data revision/nonce matches canonical HEAD, saved last payload and both public state/intelligence; state identity is checked before and after the readback.",
+    "Exact current compiled catalogue equality;359 scientific row projection versus frozen baseline;22 reviewed/10 audited/0 stale;3 HOM rows unreviewed and teleportation/superdense rows reviewed.",
+    "Six public proof source files and CertifiedSuperoptimization match frozen hashes;16 local retained source files remain frozen;7 retained paper/asset routes and root shell match local rendering of current Worker, with only enumerated provider challenge/beacon scripts normalized.",
+    "Current app-trust producer --check is read-only and validates complete Lean/build source and log hashes. Generated SURFACE_RECEIPT equals producer output; actual root rendering includes that exact receipt. Catalogue and app-trust fingerprints/log identities agree. A historically dated receipt can remain valid for unchanged Lean inputs; this is not a lifecycle-script or new runtime claim.",
+    "Provider helper performs one authenticated GET without redirect forwarding or token output and requires exactly one index.js equal to local dist bytes plus stable local HEAD/bundle. This is deployed Worker byte evidence; Git SHA is local provenance, and KV/data identity is separately checked."
+  ],
+  "limitations_and_brittleness": [
+    "Prepare only after final build/deploy/sync GO with final SHA and nonce; GUIDE/glossary modifications require a rebuilt current bundle and fresh rendered.json, never reuse previous rendered expectations.",
+    "App-trust and catalogue helper require identical build-log hash as well as source fingerprint. Two independently valid receipts for unchanged inputs but different logs would deliberately fail this stronger consistency check; reconcile intended selected receipts rather than dropping source/numeric checks.",
+    "The source marker guard97/48/104 and359/22/10 scientific counts are release-scope invariants, not session numbers. A later authorized science batch needs a separate reviewed baseline, not silent weakening.",
+    "Public content suite is19 checks for this baseline, not entire-app coverage. It does not check glossary route/tooltip content, session955 journal/art/continuity, heartbeats, popup interaction, mobile layout, CI, kernel replay or live daemon health.",
+    "Provider helper output publication-worker-readback.json is a fixed replaceable filename; fresh current-task path does not yet exist. Preserve each attempt receipt separately before any retry to retain failed or prior evidence.",
+    "Provider byte match alone does not prove a fresh build from tracked source; final build receipt plus frozen local dist/public comparison are needed. Public HTML hashes use current local rendering, not old complete HTML, so legitimate wrapper/glossary changes are covered without pinning obsolete UI.",
+    "The Python helper uses ordinary assertions; invoke normal python3 without -O/PYTHONOPTIMIZE. No helper code change is required for session955."
+  ],
+  "recommended_supplemental_readbacks": [
+    {
+      "subject": "Corrected temporal glossary",
+      "checks": [
+        "Cache-busted GET /glossary and /glossary-tooltips.js; compare against current final local Worker responses, recording raw/normalized hashes and ETag.",
+        "Locate temporal-awareness in rendered reader and actual hover/focus/tap tooltip. Verify dated session_end or explicit epoch wording, unknown when evidence missing, and absence of old log-mtime inference claim.",
+        "Check631 entry identities and232 pictographs remain preserved and the four guide-pinned entry bodies remain unchanged; inspect current source-review labels/receipts."
+      ],
+      "source_locators": [
+        "dashboard/src/index.js:221-233,326-327",
+        "dashboard/src/data/glossary-entries.json:temporal-awareness",
+        "dashboard/src/lib/glossary-tooltips.js:190,249"
+      ]
+    },
+    {
+      "subject": "Session955 journal, art and continuity",
+      "checks": [
+        "Cache-busted GET /api/session/955 and /api/sessions. Compare the955 row, full markdown and SVG to final canonical shipped session payload; require authored content, correct title/session and exact SVG/hash.",
+        "GET /api/session-continuity and compare955 attributed capsule/decisions/evidence with final shipped local report. Existing954 outcomes remain present.",
+        "Check dated955 session_end event against archived local record and correct attribution; an incomplete-closeout pipeline_step is not a completion event."
+      ],
+      "source_locators": [
+        "dashboard/src/api/routes.js:301-305,1050-1100",
+        "scripts/temporal-check.sh"
+      ]
+    },
+    {
+      "subject": "Heartbeat",
+      "checks": [
+        "GET /api/heartbeats with cache bust; compare exact expected new authored entry selected by final label/id and session955, including text/art. Do not assume the heartbeat label is955.",
+        "Compare /api/intelligence heartbeat summary/latest identity to the same published collection; record ETag and any historical entries retained."
+      ],
+      "source_locators": [
+        "dashboard/src/api/routes.js:687-705"
+      ]
+    },
+    {
+      "subject": "Actual mobile/UI",
+      "checks": [
+        "After data GO, use /live?session=955 at390x844 and a short landscape viewport such as844x390. Confirm955 selected, journal/art readable, heartbeat accessible, no document horizontal overflow or clipped controls.",
+        "Open temporal-awareness reader/tooltip using touch and keyboard; ensure full corrected definition and close action work.",
+        "Open empirical detail cards once to confirm22 current reviewed rows,10 source audits and HOM unreviewed explanation are visible, and app-trust dialog has the intended verified scope/date."
+      ],
+      "limit": "Browser interactions and screenshots establish rendered UI behavior, separately from byte/API checks and process health."
+    }
+  ],
+  "post_go_commands": [
+    "python3 /home/mischa/.codex/tmp/session-process-landing-2026-10-13/content-readback.py --prepare --revision FINAL_SHA --nonce FINAL_NONCE",
+    "python3 /home/mischa/.codex/tmp/session-process-landing-2026-10-13/content-readback.py --run --revision FINAL_SHA --nonce FINAL_NONCE",
+    "python3 /home/mischa/.codex/tmp/session-process-landing-2026-10-13/publication-worker-readback.py"
+  ]
+}

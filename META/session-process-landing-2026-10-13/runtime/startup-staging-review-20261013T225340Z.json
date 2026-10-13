@@ -1,0 +1,692 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-13T22:53:40.280988+00:00",
+  "author": "Codex independent read-only startup/staging reviewer",
+  "canonical_head": "501f82d79826ff9e0852037e1668b2ec44fe2721",
+  "scope": "No lifecycle, builds, generators, emissions, index/source writes or publication. This private create-only receipt is the only output.",
+  "verdict": "SAFE_TO_STAGE_OBSERVED_OWNED_PATHS_WITH_RUNTIME_LIMITS",
+  "baseline_manifest": {
+    "path": "/home/mischa/.codex/tmp/session-process-landing-2026-10-13/canonical-before-landing/manifest.json",
+    "sha256": "654498b17f5d3ff7cadf3469f9a7528e836991d7e2da79730fdfe38b20d6eed8",
+    "head": "0f2368c1969f3a5fcf39506fa41c6d8956ca8518"
+  },
+  "earlier_staging_review": "/home/mischa/.codex/tmp/session-process-landing-2026-10-13/staging-preflight-20261013T222912Z.json",
+  "index_paths": [],
+  "tracked_changed_count": 44,
+  "tracked_changed_paths": [
+    ".audit-db",
+    ".axiom-discharge-report.json",
+    ".axiom-stratification.json",
+    ".blocker-reverify-report.json",
+    ".calibration-delta.json",
+    ".conclusion-defeq-report.json",
+    ".conditional-form-report.json",
+    ".contagion-db",
+    ".directive-audit.json",
+    ".effort-summary.json",
+    ".emission-analytics.json",
+    ".emission-compliance.json",
+    ".exfalso-vacuous-report.json",
+    ".governance-state.json",
+    ".heartbeat-signals.json",
+    ".honesty-self-test.json",
+    ".mathlib-gaps.json",
+    ".module-import-graph.json",
+    ".priority-ranking.json",
+    ".progress-observatory.json",
+    ".proof-kind-history.jsonl",
+    ".proof-kind-summary.json",
+    ".proof-metrics-db",
+    ".references-db",
+    ".session-continuity.json",
+    ".session-number",
+    ".signature-drift.json",
+    ".signature-registry",
+    ".sketch-db.json",
+    ".sorry-db",
+    ".temporal-state.json",
+    ".triage-report.json",
+    ".trust-factors.json",
+    ".trust-weighted.json",
+    ".unused-hypothesis-report.json",
+    "JOURNAL/activity.log",
+    "README.md",
+    "ROADMAP.md",
+    "data/experiment-benchmark.json",
+    "docs/ARCHITECTURE.md",
+    "docs/AUDIT-PROTOCOL.md",
+    "docs/PITCHES.md",
+    "docs/QUICKSTART.md",
+    "docs/STRATEGY.md"
+  ],
+  "foreign_or_unexplained_source_paths": [],
+  "markdown_review": [
+    {
+      "path": "README.md",
+      "outside_auto_state_identical": true
+    },
+    {
+      "path": "ROADMAP.md",
+      "outside_auto_state_identical": true
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "outside_auto_state_identical": true
+    },
+    {
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "outside_auto_state_identical": true
+    },
+    {
+      "path": "docs/PITCHES.md",
+      "outside_auto_state_identical": true
+    },
+    {
+      "path": "docs/QUICKSTART.md",
+      "outside_auto_state_identical": true
+    },
+    {
+      "path": "docs/STRATEGY.md",
+      "outside_auto_state_identical": true
+    }
+  ],
+  "protected_untracked": [
+    {
+      "path": ".agents/skills/hyperresearch-1-decompose/SKILL.md",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-10-triple-draft/SKILL.md",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-11-synthesize/SKILL.md",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-12-critics/SKILL.md",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-13-gap-fetch/SKILL.md",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-14-patcher/SKILL.md",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-15-polish/SKILL.md",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-16-readability-audit/SKILL.md",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-2-width-sweep/SKILL.md",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-3-contradiction-graph/SKILL.md",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-4-loci-analysis/SKILL.md",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-5-depth-investigation/SKILL.md",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-6-cross-locus-reconcile/SKILL.md",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-7-source-tensions/SKILL.md",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-8-corpus-critic/SKILL.md",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-9-evidence-digest/SKILL.md",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch/SKILL.md",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/source-command-end/SKILL.md",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".brute-hl.log",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".emit-queue-archive",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".resume-900.log",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".resume-901.log",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".resume-901b.log",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".session-921-start.log",
+      "unchanged_bytes": true,
+      "unchanged_mode": true,
+      "still_untracked": true
+    }
+  ],
+  "untracked_recursive_paths": [
+    "JOURNAL/events/954/85875168-8d33-40b9-98df-6d8bcde1f893.json",
+    "JOURNAL/events/955/02667e4f-b3ce-4a54-a423-06ea439446af.json",
+    "JOURNAL/events/955/17c874f5-3571-4cd0-aef8-11ad8bd4370e.json",
+    "JOURNAL/events/955/23316bd3-9818-4fbf-8b23-bb36558c12cb.json",
+    "JOURNAL/events/955/2e48d8b2-8626-4c6d-8b2a-182b97ca08b5.json",
+    "JOURNAL/events/955/3cdc47f3-051a-4816-b420-67282ece31df.json",
+    "JOURNAL/events/955/48441a16-0708-44dd-9900-aa753c4147b3.json",
+    "JOURNAL/events/955/489ae432-d918-45ce-90bd-1f81a9cbce67.json",
+    "JOURNAL/events/955/4fb4f4cb-ac3e-4290-81c1-7d605593f926.json",
+    "JOURNAL/events/955/50389d01-0c29-47b5-8614-3d9ae0fa91e5.json",
+    "JOURNAL/events/955/533fb6d3-225f-4a30-8db7-db3c8f017a47.json",
+    "JOURNAL/events/955/678ab722-3250-4ab6-b014-439445541419.json",
+    "JOURNAL/events/955/6a1e81dd-e574-42d3-b270-04bb5f941e3a.json",
+    "JOURNAL/events/955/7734e122-a900-47a1-9f6c-6d3e1aeaabff.json",
+    "JOURNAL/events/955/9360a956-c9c8-4217-8096-0dd14eec6e6e.json",
+    "JOURNAL/events/955/96170303-490a-4146-87f9-091a59b48dda.json",
+    "JOURNAL/events/955/9c098520-4fa3-4e7d-885d-779b44381731.json",
+    "JOURNAL/events/955/a5ffb324-7913-43a9-8de0-7e038d1e0530.json",
+    "JOURNAL/events/955/acc6624f-233d-424e-b6d6-c21939c9f39f.json",
+    "JOURNAL/events/955/b1f3012d-8127-40d5-8559-def08cd662b2.json",
+    "JOURNAL/events/955/b86b2f44-a008-4b25-a17b-bbbedbc8669c.json",
+    "JOURNAL/events/955/c3ad5c4b-b981-4334-baa9-4b311fd1ac5f.json",
+    "JOURNAL/events/955/c79cab82-12b7-4ca5-ad26-cd4ccbd2b860.json",
+    "JOURNAL/events/955/d46d6571-d576-4a2c-bf2d-fde2b0503bdf.json",
+    "JOURNAL/events/955/d6df4344-2c71-4e6d-b3e8-682f1e73e348.json",
+    "JOURNAL/events/955/f75aa342-ca9b-4216-a180-8e27296210fd.json",
+    "JOURNAL/events/955/fc0854f6-533c-4957-a2ab-aae0b54a2a92.json"
+  ],
+  "unexplained_recursive_paths": [],
+  "event_attribution": [
+    {
+      "path": "JOURNAL/events/954/85875168-8d33-40b9-98df-6d8bcde1f893.json",
+      "event_id": "85875168-8d33-40b9-98df-6d8bcde1f893",
+      "type": "milestone",
+      "target": "validation-publication-complete",
+      "session_id": "954",
+      "agent": "Codex",
+      "investigation_id": "validation-batch-publication-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/02667e4f-b3ce-4a54-a423-06ea439446af.json",
+      "event_id": "02667e4f-b3ce-4a54-a423-06ea439446af",
+      "type": "pipeline_step",
+      "target": "honesty",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/17c874f5-3571-4cd0-aef8-11ad8bd4370e.json",
+      "event_id": "17c874f5-3571-4cd0-aef8-11ad8bd4370e",
+      "type": "build",
+      "target": "955",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/23316bd3-9818-4fbf-8b23-bb36558c12cb.json",
+      "event_id": "23316bd3-9818-4fbf-8b23-bb36558c12cb",
+      "type": "pipeline_step",
+      "target": "axle:session/955",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/2e48d8b2-8626-4c6d-8b2a-182b97ca08b5.json",
+      "event_id": "2e48d8b2-8626-4c6d-8b2a-182b97ca08b5",
+      "type": "briefing",
+      "target": "session_955",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/3cdc47f3-051a-4816-b420-67282ece31df.json",
+      "event_id": "3cdc47f3-051a-4816-b420-67282ece31df",
+      "type": "pipeline_step",
+      "target": "integrity",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/48441a16-0708-44dd-9900-aa753c4147b3.json",
+      "event_id": "48441a16-0708-44dd-9900-aa753c4147b3",
+      "type": "stuck",
+      "target": "driverless_session",
+      "session_id": "955",
+      "agent": null,
+      "investigation_id": null
+    },
+    {
+      "path": "JOURNAL/events/955/489ae432-d918-45ce-90bd-1f81a9cbce67.json",
+      "event_id": "489ae432-d918-45ce-90bd-1f81a9cbce67",
+      "type": "briefing",
+      "target": "session_955",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/4fb4f4cb-ac3e-4290-81c1-7d605593f926.json",
+      "event_id": "4fb4f4cb-ac3e-4290-81c1-7d605593f926",
+      "type": "briefing",
+      "target": "session_955",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/50389d01-0c29-47b5-8614-3d9ae0fa91e5.json",
+      "event_id": "50389d01-0c29-47b5-8614-3d9ae0fa91e5",
+      "type": "strategy",
+      "target": "lifecycle-runtime",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/533fb6d3-225f-4a30-8db7-db3c8f017a47.json",
+      "event_id": "533fb6d3-225f-4a30-8db7-db3c8f017a47",
+      "type": "figure",
+      "target": "session_955_briefing",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/678ab722-3250-4ab6-b014-439445541419.json",
+      "event_id": "678ab722-3250-4ab6-b014-439445541419",
+      "type": "pipeline_step",
+      "target": "briefing",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/6a1e81dd-e574-42d3-b270-04bb5f941e3a.json",
+      "event_id": "6a1e81dd-e574-42d3-b270-04bb5f941e3a",
+      "type": "session_start",
+      "target": "session_955",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/7734e122-a900-47a1-9f6c-6d3e1aeaabff.json",
+      "event_id": "7734e122-a900-47a1-9f6c-6d3e1aeaabff",
+      "type": "strategy",
+      "target": "session_955",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/9360a956-c9c8-4217-8096-0dd14eec6e6e.json",
+      "event_id": "9360a956-c9c8-4217-8096-0dd14eec6e6e",
+      "type": "discovery",
+      "target": "lifecycle-runtime",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/96170303-490a-4146-87f9-091a59b48dda.json",
+      "event_id": "96170303-490a-4146-87f9-091a59b48dda",
+      "type": "calibration",
+      "target": "driverless_session",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/9c098520-4fa3-4e7d-885d-779b44381731.json",
+      "event_id": "9c098520-4fa3-4e7d-885d-779b44381731",
+      "type": "explain",
+      "target": "documentation-evidence",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/a5ffb324-7913-43a9-8de0-7e038d1e0530.json",
+      "event_id": "a5ffb324-7913-43a9-8de0-7e038d1e0530",
+      "type": "strategy",
+      "target": "lifecycle-runtime",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/acc6624f-233d-424e-b6d6-c21939c9f39f.json",
+      "event_id": "acc6624f-233d-424e-b6d6-c21939c9f39f",
+      "type": "briefing",
+      "target": "session_955",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/b1f3012d-8127-40d5-8559-def08cd662b2.json",
+      "event_id": "b1f3012d-8127-40d5-8559-def08cd662b2",
+      "type": "briefing",
+      "target": "session_955",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/b86b2f44-a008-4b25-a17b-bbbedbc8669c.json",
+      "event_id": "b86b2f44-a008-4b25-a17b-bbbedbc8669c",
+      "type": "briefing",
+      "target": "session_955",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/c3ad5c4b-b981-4334-baa9-4b311fd1ac5f.json",
+      "event_id": "c3ad5c4b-b981-4334-baa9-4b311fd1ac5f",
+      "type": "session_start",
+      "target": "session_955",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/c79cab82-12b7-4ca5-ad26-cd4ccbd2b860.json",
+      "event_id": "c79cab82-12b7-4ca5-ad26-cd4ccbd2b860",
+      "type": "briefing",
+      "target": "session_955",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/d46d6571-d576-4a2c-bf2d-fde2b0503bdf.json",
+      "event_id": "d46d6571-d576-4a2c-bf2d-fde2b0503bdf",
+      "type": "briefing",
+      "target": "session_955",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/d6df4344-2c71-4e6d-b3e8-682f1e73e348.json",
+      "event_id": "d6df4344-2c71-4e6d-b3e8-682f1e73e348",
+      "type": "pipeline_step",
+      "target": "build",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/f75aa342-ca9b-4216-a180-8e27296210fd.json",
+      "event_id": "f75aa342-ca9b-4216-a180-8e27296210fd",
+      "type": "briefing",
+      "target": "session_955",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    },
+    {
+      "path": "JOURNAL/events/955/fc0854f6-533c-4957-a2ab-aae0b54a2a92.json",
+      "event_id": "fc0854f6-533c-4957-a2ab-aae0b54a2a92",
+      "type": "briefing",
+      "target": "session_955",
+      "session_id": "955",
+      "agent": "Codex designated lifecycle integrator",
+      "investigation_id": "session-process-runtime-2026-10-13"
+    }
+  ],
+  "history_preservation": {
+    "activity_baseline_exact_prefix": true,
+    "activity_baseline_bytes": 1093760,
+    "activity_current_bytes": 1112422,
+    "proof_kind_saved374_exact_prefix": true,
+    "proof_kind_added_rows": [
+      {
+        "session": 955,
+        "date": "2026-10-13T22:46:10.935653+00:00",
+        "raw": 651,
+        "trust_weighted": 600.8,
+        "trust_ratio": 0.9229,
+        "genuine": 560,
+        "specified": 21,
+        "axiom_discharged": 70,
+        "vacuous": 3
+      }
+    ],
+    "continuity": {
+      "events": {
+        "baseline_count": 1860,
+        "current_count": 1881,
+        "removed_count": 0
+      },
+      "followups": {
+        "baseline_count": 126,
+        "current_count": 126,
+        "removed_count": 0
+      }
+    }
+  },
+  "generated_semantics": {
+    "scientific_records_signatures_and_proofs": "Unchanged. Sorry/signature/import/experiment/axiom/proof-kind stores differ only timestamps; all7Markdown diffs stay inside AUTO-STATE.",
+    "session_number": "954 to955",
+    "proof_metrics": {
+      "previous_count": 100,
+      "current_count": 100,
+      "tail99_equals_prefix99": true,
+      "rotation_explained_by": "scripts/proof-metrics.sh113-125 keeps last100 snapshots; removed oldest record remains in committed HEAD",
+      "added": {
+        "timestamp": "2026-10-13T16:43:37.065746",
+        "proved": 24007,
+        "avg_depth": 31,
+        "max_depth": 255,
+        "max_name": "PhysProof.dispatchBlock_matching_decBranch",
+        "noncomputable_defs": 89,
+        "theorems_with_sorry": 40
+      }
+    },
+    "emission_analytics": "Documented last50 rolling view drops903/adds955; only shared954 statistics advance. Raw archive not deleted.",
+    "directive_audit": "51 extracted active directives match current parser output exactly; joined continuation prose and superseded filtering explain changed presentation/count.",
+    "governance_and_temporal": "Reflect actual dated954 session_end17:41:48Z,5.01hour gap, current955, and honest path-heuristic anchors; no default kernel-health claim.",
+    "unused_hypotheses": "Adds2low-confidence findings in already committed HongOuMandel.lean: every_visibility_attainable(hv1) and polarized_balanced_coincidence(hab). No findings removed.",
+    "other_reports": "Timestamps, currentsession ages, provenance revisions and current telemetry; no unexplained source mutation."
+  },
+  "startup": {
+    "command": [
+      "make",
+      "session"
+    ],
+    "source_revision": "501f82d79826ff9e0852037e1668b2ec44fe2721",
+    "started_at": "2026-10-13T22:42:09.177685+00:00",
+    "assigned_session_before": "954",
+    "doc_topics": "lifecycle,dashboard,briefing,governance,reproducibility",
+    "exit_code": 0,
+    "elapsed_seconds": 295.06,
+    "finished_at": "2026-10-13T22:47:04.237829+00:00",
+    "assigned_session_after": "955"
+  },
+  "daemons": [
+    {
+      "name": "sysmetrics",
+      "pids": [
+        1503854,
+        1503854,
+        1503854
+      ],
+      "starttime_ticks": [
+        8339728,
+        8339728,
+        8339728
+      ],
+      "same_identity": true,
+      "heartbeats": [
+        1791931271,
+        1791931499,
+        1791931762
+      ],
+      "exact_identity_exit": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "inverter",
+      "pids": [
+        1503884,
+        1503884,
+        1503884
+      ],
+      "starttime_ticks": [
+        8339834,
+        8339834,
+        8339834
+      ],
+      "same_identity": true,
+      "heartbeats": [
+        1791931177,
+        1791931443,
+        1791931708
+      ],
+      "exact_identity_exit": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "environment_replay": {
+    "pid": 2195338,
+    "process_exists": true,
+    "last_log_lines": [
+      "  CLEAN \u2014 all declarations accepted by fresh kernel.",
+      "  720 modules",
+      "",
+      "Replaying PhysProof environment through lean4checker (timeout 900s, workers 2)..."
+    ],
+    "cached_result": [
+      "56689e7ee41df7278ef8bd4b6063a5c56c7049f46c3cc4ed739a1c854117eeae",
+      "2026-10-13T14:38:10Z",
+      "Environment replay: CLEAN (720 modules verified)"
+    ],
+    "fresh_success_established": false,
+    "argv": [
+      "bash",
+      "scripts/envcheck.sh"
+    ],
+    "cwd": "/home/mischa/projects/PhysProof"
+  },
+  "actual_reading": {
+    "at": "2026-10-13T22:44:33.524021+00:00",
+    "session_id": "955",
+    "command": [
+      "python3",
+      "scripts/verify-docs-read.py",
+      "--json",
+      "--transcript",
+      "/home/mischa/.codex/sessions/2026/10/13/rollout-2026-10-13T08-20-53-01a135a3-3ee5-72c3-8288-2f558995790d.jsonl"
+    ],
+    "exit_code": 2,
+    "result": {
+      "status": "undetermined",
+      "reason": "Codex transcript has no supported typed file-read evidence",
+      "transcript": "/home/mischa/.codex/sessions/2026/10/13/rollout-2026-10-13T08-20-53-01a135a3-3ee5-72c3-8288-2f558995790d.jsonl",
+      "transcript_format": "codex",
+      "tier": "session",
+      "mandated": 17
+    },
+    "actual_harness_identity_verified": true,
+    "limits": "Actual calling Codex transcript; no replacement transcript, no shell-read inference, no awarded coverage."
+  },
+  "reading_caution": "ingestion-marker.log default verifier prints CONTRACT MET4/4 without the actual Codex transcript or17topics. It is not acceptance evidence; explicit actual-reading receipt remains undetermined. .state/stamps/briefing-ingested is timestamp only.",
+  "driverless_alert": "Automated955 stuck event48441a16 used priorbriefing age418m duringstartup; preserve together with attributed calibration retraction96170303. No inferred foreign author edit.",
+  "remaining_conditions": [
+    "This is path/scope staging approval, not proof that make end is complete. The current replay remains running; old720module CLEAN at14:38does not establish current replay.",
+    "No session955 journal orSVG existed at22:51:58; root must finish authorized authored closeout evidence and recheck later newpaths before end.",
+    "Keep24foreign untracked paths in place. Normal staging excludes them; do not use blanket git add or stash.",
+    "Activity and event files keep changing during audit. Recheck scope/index immediately before normalcloseout and verify protected hashes afterwards.",
+    "Actual Codex document-read coverage remains explicitly undetermined; default helper4/4 output must not be substituted."
+  ],
+  "input_receipt_sha256": {
+    "startup-command.json": "9bc633c49e16ca0b4aa1864995e27f2f6a840d5a8ae7ae31743638430b6a4e49",
+    "daemons-pre-start.json": "62d90a0afcf990549695f486de758f3320404b03737562dbf06b40942b615319",
+    "daemons-during-briefing.json": "ceca1d7080febf3aef3e1d8d324e725f127b80360a1b6e81cbae4b54eb7b78c8",
+    "daemons-post-start.json": "c4c0b127ef64dcf9026e6212e21369a78e8efa04ef5cbd395d6ee74c29db5de4",
+    "actual-reading-coverage-955.json": "977fd3bf931ee5145b02be11c6489bd95c773d0b96a9624d54b593dfdaadac00"
+  }
+}

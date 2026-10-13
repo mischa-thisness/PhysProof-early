@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "status": "GO_FOR_RECORDS; ordinary closeout observations remain pending",
+  "reviewer": "Codex independent records reviewer /root/suggest_direction",
+  "checked_at": "2026-10-13T22:54:23.899592+00:00",
+  "source_head": "501f82d79826ff9e0852037e1668b2ec44fe2721",
+  "session_id": "955",
+  "heartbeat_label": 741,
+  "scope": "Read-only semantic/evidence review before normal closeout; no lifecycle, test, build, generator, emitter or public network action.",
+  "verified": {
+    "parent_heartbeat_bytes_preserved": true,
+    "parent_heartbeats_sha256": "d625afa6efe2923adf9797a75624043701e31776df1c58f2eaa29d0c2d5e2883",
+    "inserted_heartbeat_sha256": "0e68b2d12750ed58eee7029e02e86b49f52744f597e703e86808c015441a09f1",
+    "journal_local_links_exist": 8,
+    "capsule_and_decision_evidence_paths_exist": true,
+    "decision_remains_open": true,
+    "startup_exit": 0,
+    "startup_elapsed_seconds": 295.06,
+    "daemon_identity_reuse_and_advancing_heartbeats": true,
+    "codex_reading_coverage": "undetermined, exit 2, 17 routed manuals; no read-credit claim",
+    "opening_snapshot_archives_checked": 6,
+    "stale_budget_session": 954,
+    "stale_elapsed_minutes": 1382,
+    "integrity_passes": 16,
+    "integrity_warnings": 6,
+    "integrity_critical": 0,
+    "broad_linter_findings": 1564,
+    "build_jobs": 9058,
+    "full_make_test_and_cli_hook_and_glossary_receipt_logs_hash_match": true,
+    "strict_smoke_receipt_log_hash_matches": true,
+    "new_lean_sources_since_recorded_build": 0,
+    "sourcehut_push_succeeded_hosted_build_rejected": true
+  },
+  "findings": [
+    "Journal, heartbeat and capsule distinguish the observed startup result from pending closeout, producer restart, session/vitals repair, background replay and final deployment/readback.",
+    "The stale session 954 and 1382-minute budget output is preserved in the original opening snapshot, not silently replaced by regenerated state.",
+    "Ingestion output includes an advisory legacy CONTRACT MET message, but the authored records rely on the actual calling Codex transcript result and explicitly deny mechanically verified reading credit.",
+    "No theorem, fresh replay, hosted CI success or final public publication is asserted. Parent heartbeat history is byte-preserved.",
+    "Capsule describes a checkpoint outcome; the separate runtime-acceptance decision remains open with concrete falsifiers."
+  ],
+  "record_sha256": {
+    "JOURNAL/session-955.md": "441881eba41742f236dc314058c89d08bfcf4d3dfe56694587900f140a7a4e88",
+    "heartbeats.md": "b1b0d22ec76eb1f5e97d428eaa839df55e9e3501796c27feae5f527ee0efd3c8",
+    "JOURNAL/continuity/s955-lifecycle-capsule.json": "633be2d5e4f2f3eba4de8134d69d1dbb76b9c7c9454466ee32c8ab2290ac2660",
+    "JOURNAL/continuity/s955-runtime-acceptance.json": "1f2ae38c7024119e38bebe3f275d368604eb777cb67345db049b2f6419329e45"
+  },
+  "linked_artifact_sha256": {
+    "META/session-process-landing-2026-10-13/report.md": "1fd61b064cf0e49c636dd14ad67b70357a396214a426825632deaaaa95c48727",
+    "META/session-process-landing-2026-10-13/final-build.json": "8fef454b321d49d37d80c17d03ef78c8a5c4c1529c5b8603e83a8c33a6933081",
+    "META/session-process-landing-2026-10-13/final-tests.json": "d3c7c81a0eac543a4a5e805a825eab8e8bf37d48074ff488541cabbb8e6db482",
+    "META/session-process-landing-2026-10-13/runtime/startup-command.json": "9bc633c49e16ca0b4aa1864995e27f2f6a840d5a8ae7ae31743638430b6a4e49",
+    "META/session-process-landing-2026-10-13/runtime/daemons-post-start.json": "c4c0b127ef64dcf9026e6212e21369a78e8efa04ef5cbd395d6ee74c29db5de4",
+    "META/session-process-landing-2026-10-13/runtime/opening-manifest.json": "8ca7651db8b68718511bc73d76a8182a31514147e6b51e1f3506e7993d89afa8",
+    "META/session-process-landing-2026-10-13/runtime/actual-reading-coverage-955.json": "977fd3bf931ee5145b02be11c6489bd95c773d0b96a9624d54b593dfdaadac00",
+    "META/session-process-landing-2026-10-13/runtime/live-first-strategy.json": "b799dd47d2b55ee7922409a29eee989c511beee13f5f4f322174b5fa6553da26"
+  },
+  "runtime_artifact_sha256": {
+    "META/session-process-landing-2026-10-13/runtime/actual-reading-coverage-955.json": "977fd3bf931ee5145b02be11c6489bd95c773d0b96a9624d54b593dfdaadac00",
+    "META/session-process-landing-2026-10-13/runtime/daemons-during-briefing.json": "ceca1d7080febf3aef3e1d8d324e725f127b80360a1b6e81cbae4b54eb7b78c8",
+    "META/session-process-landing-2026-10-13/runtime/daemons-heartbeat-advanced.json": "689c32fd6fbce5292e53c95e31adedc39fe338ab24783f7954371ac623018908",
+    "META/session-process-landing-2026-10-13/runtime/daemons-post-start.json": "c4c0b127ef64dcf9026e6212e21369a78e8efa04ef5cbd395d6ee74c29db5de4",
+    "META/session-process-landing-2026-10-13/runtime/daemons-pre-start.json": "62d90a0afcf990549695f486de758f3320404b03737562dbf06b40942b615319",
+    "META/session-process-landing-2026-10-13/runtime/ingestion-marker.log": "1044af13b0caded81b23a16240b6631d6b668785a740a1d9c28c992bd12e5365",
+    "META/session-process-landing-2026-10-13/runtime/live-first-strategy.json": "b799dd47d2b55ee7922409a29eee989c511beee13f5f4f322174b5fa6553da26",
+    "META/session-process-landing-2026-10-13/runtime/opening-governance-state.json.gz": "a5c349d4fd4b59615d58f1f3bed02ab38523f951a5f2c25626a2842b7dfbdad9",
+    "META/session-process-landing-2026-10-13/runtime/opening-manifest.json": "8ca7651db8b68718511bc73d76a8182a31514147e6b51e1f3506e7993d89afa8",
+    "META/session-process-landing-2026-10-13/runtime/opening-session-briefing.md.gz": "107147a9714a176b36923a50fee32f578b2a5a56095c22b3c18215fc3f4c0fc7",
+    "META/session-process-landing-2026-10-13/runtime/opening-session-briefing.reference.md.gz": "c3243dd685f079110c37b67cf8ddc17dd4434aafd95ffdde7d86478f3c8be216",
+    "META/session-process-landing-2026-10-13/runtime/opening-session-briefing.self-audit.md.gz": "dac773cdbba8ee4e2f0d1bb29ee9d6b5009ec4cef04c5f3f91dae5b927038a2a",
+    "META/session-process-landing-2026-10-13/runtime/opening-session-number.gz": "2ebec6e64ebdc8ec3efab7997150bd0e60f1ac7131c04b5a085e35207003fa30",
+    "META/session-process-landing-2026-10-13/runtime/opening-temporal-state.json.gz": "1bd76331533a4f77969197d57a439a2c34ef1798b637641ebc97de966fb641ac",
+    "META/session-process-landing-2026-10-13/runtime/readback-helper-reuse-review.json": "ebece9ae3eee0ceeb461eac610feba374d1adc88460a17ccbe300e788b0cdab2",
+    "META/session-process-landing-2026-10-13/runtime/startup-assessment.json": "398b87c16d848fdfacf83af19c3ded33bcf2c05466eb110d6c0498e856b15580",
+    "META/session-process-landing-2026-10-13/runtime/startup-command.json": "9bc633c49e16ca0b4aa1864995e27f2f6a840d5a8ae7ae31743638430b6a4e49",
+    "META/session-process-landing-2026-10-13/runtime/startup-staging-review-20261013T225340Z.json": "d0958e31aec73b7fe7ac8032625bee8709eb118e2f8603e0f1d93cfdf2e5bd52"
+  },
+  "private_evidence_sha256": {
+    "/home/mischa/.codex/tmp/session-process-landing-2026-10-13/make-session.log": "5c835f6f7cfd59816a2307cd3eaebd39560f30b934486e21eee7f2e73ab13e03",
+    "/home/mischa/.codex/tmp/session-process-landing-2026-10-13/main-push.log": "b06d836b26edee1a3d6a989efcd9b150d9e869c52d8e733d3c12443fe4959476",
+    "/home/mischa/.codex/tmp/session-process-landing-2026-10-13/sourcehut-push.log": "b38076f4ae1ecce31fe54fe1c5e97b5bf78863bb0cf04c07018efaa1cf2f2334"
+  },
+  "limits": [
+    "The separate SVG review is outside this receipt.",
+    "GO concerns record accuracy only; actual normal closeout, archived completion uniqueness, observed shutdown, repair, restart health and final deployment remain later evidence gates.",
+    "Source-command-end is used as a checklist; current session-continuity rules govern historical-record preservation and reject any obsolete numerical activity quota."
+  ]
+}

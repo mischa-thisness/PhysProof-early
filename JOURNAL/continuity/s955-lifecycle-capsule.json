@@ -1,0 +1,28 @@
+{
+  "id": "s955-lifecycle-capsule",
+  "kind": "session",
+  "title": "A real session exposes stale telemetry provenance",
+  "outcome": "Reviewed lifecycle changes landed; the complete real startup passed and reused healthy daemons. The run exposed older-session elapsed telemetry, which remains pending repair at this checkpoint.",
+  "changes": [
+    "Explicit unknown transcript evidence and dated liveness semantics landed.",
+    "Daemon identity and advancing heartbeats confirmed startup reuse.",
+    "Opening briefing preserved before closeout."
+  ],
+  "uncertainty": "Normal closeout, restarted producer health, background replay and final publication are not yet verified; actual Codex documentation coverage is undetermined.",
+  "next_decision": "Complete normal closeout and repair session-bound vitals before final public verification.",
+  "schema_version": 1,
+  "author": "Codex designated lifecycle integrator",
+  "session_id": "955",
+  "investigation_id": "session-process-runtime-2026-10-13",
+  "evidence": [
+    {
+      "label": "Actual session record",
+      "path": "JOURNAL/session-955.md"
+    },
+    {
+      "label": "Startup receipt",
+      "path": "META/session-process-landing-2026-10-13/runtime/startup-command.json"
+    }
+  ],
+  "recorded_at": "2026-10-13T22:51:20.941220Z"
+}

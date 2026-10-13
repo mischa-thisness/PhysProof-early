@@ -1,0 +1,23 @@
+{
+  "id": "s955-runtime-acceptance",
+  "kind": "decision",
+  "decision_id": "s955-runtime-acceptance",
+  "text": "Do ordinary closeout, one archived completion event, fresh producer heartbeats, repaired session-bound telemetry and final public readback establish a current app without erasing unsupported-evidence limits?",
+  "status": "open",
+  "falsifier": "A duplicate completion, nonzero closeout, wrong process identity, stale telemetry provenance or unexplained public data mismatch.",
+  "schema_version": 1,
+  "author": "Codex designated lifecycle integrator",
+  "session_id": "955",
+  "investigation_id": "session-process-runtime-2026-10-13",
+  "evidence": [
+    {
+      "label": "Actual session record",
+      "path": "JOURNAL/session-955.md"
+    },
+    {
+      "label": "Startup receipt",
+      "path": "META/session-process-landing-2026-10-13/runtime/startup-command.json"
+    }
+  ],
+  "recorded_at": "2026-10-13T22:51:20.987478Z"
+}
