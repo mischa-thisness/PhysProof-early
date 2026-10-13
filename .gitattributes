@@ -1,0 +1,10 @@
+# Textual diffs are suppressed only for raw logs and closed activity archives:
+# they are records, not reviewable text (`git diff --text` shows them on
+# demand). No merge drivers: JOURNAL/activity.log is head-truncated on
+# rotation and .session-loop-stops.log is edited in place, so merge=union
+# would resurrect rotated lines (optimization audit 2026-10-13, FOOTPRINT-09).
+# Canonical stores such as .sorry-db and .signature-registry keep normal diffs.
+META/**/*.log -diff
+META/**/*.out -diff
+JOURNAL/activity-archive/*.log -diff
+/.s*-build*.log -diff
