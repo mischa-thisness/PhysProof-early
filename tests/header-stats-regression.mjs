@@ -519,20 +519,45 @@ test('L2: Layer 5 sits after Layer 4 and before the verdict, and only exit 0 kee
 // These assertions also validate a prepared module before a reserved source edit lands.
 test('derived naming census stays distinct from reviewed rows and benchmark records', () => {
   const h=harness([{name:'reference',source_file:'QuantumCloningTest.lean',domain:'quantum_info'}],{total_experiments:359},{derived_bounds:{count:94,items:[{thm:'buzek_hillery_optimality_matches_derived',file:'Validation/QuantumCloningTest.lean'}],files_with:47,files_total:90}});
+  // Explicit review fixtures keep this metric contract independent of the live
+  // catalogue census. Stale/unreviewed records and non-featured current reviews
+  // distinguish the summary count from both visible cards and other inventories.
+  const reviewed = (name, source_path, claim) => ({
+    id:name, name, source_path, review_status:'reviewed_bound',
+    review:{claim, inputs_note:'Fixture premises', limits:'Fixture model scope', author:'Fixture reviewer', date:'2026-10-13'},
+  });
+  const featuredReviews = [
+    reviewed('margolus_levitin_saturation_coefficient','PhysProof/Validation/QuantumSpeedLimitTest.lean','Fixture saturation bound'),
+    reviewed('bcs_gap_ratio','PhysProof/Validation/CondensedMatter/SuperconductorTest.lean','Fixture microscopic gap equation'),
+    reviewed('teleportation_fidelity','PhysProof/Validation/QuantumInfo/TeleportationTest.lean','Fixture finite protocol'),
+  ];
+  const excludedReviews = [
+    {id:'cloning-unreviewed',name:'buzek_hillery_universal_1to2_ceiling',source_path:'PhysProof/Validation/QuantumCloningTest.lean',review_status:'unreviewed',pass:true},
+    {...reviewed('lamas_linares_photon_cloning_fidelity','PhysProof/Validation/QuantumCloningTest.lean','Stale claim must stay hidden'),review_status:'stale_review'},
+  ];
   h.context.evLoadReviews=()=>Promise.resolve();
-  h.context.evEvidence={status:'ready',rows:JSON.parse(fs.readFileSync(path.join(REPO,'dashboard/src/data/unified-validation.json'))).rows};
   h.elements.set('derived-modal-body',fakeElement('derived-modal-body'));
   const header=h.render('renderStats','stats-inline');
   assert.match(header,/Source-marked derivation bridges: 94/);
+  assert.match(header,/359 benchmark rows/);
   assert.doesNotMatch(header,/94 validation bounds re-derived/);
-  const modal=h.render('renderDerivedModal','derived-modal-body');
-  assert.match(modal,/94 <span[^>]*>named theorem markers/);
-  assert.match(modal,/20 reviewed bound rows/);
-  assert.equal((modal.match(/Reviewed derivation trail/g)||[]).length,4);
-  assert.match(modal,/microscopic gap equation/);
-  assert.doesNotMatch(modal,/falls out of BCS theory itself|Up is the only good direction|bounds derived, not quoted/);
-  h.context.evEvidence={status:'unavailable',rows:[]};
-  assert.doesNotMatch(h.render('renderDerivedModal','derived-modal-body'),/Reviewed derivation trail|20 reviewed bound rows/);
+  for (const extra of [[], [reviewed('other_bound','PhysProof/Validation/OtherTest.lean','Non-featured fixture review')]]) {
+    h.context.evEvidence={status:'ready',rows:[...featuredReviews,...excludedReviews,...extra]};
+    const modal=h.render('renderDerivedModal','derived-modal-body');
+    assert.match(modal,/94 <span[^>]*>named theorem markers/);
+    assert.match(modal,new RegExp('<strong>'+(featuredReviews.length+extra.length)+' reviewed bound rows</strong>'));
+    assert.equal((modal.match(/Reviewed derivation trail/g)||[]).length,featuredReviews.length);
+    assert.match(modal,/Derivation trail unreviewed/);
+    assert.match(modal,/Review needs refresh/);
+    assert.match(modal,/microscopic gap equation/);
+    assert.doesNotMatch(modal,/Stale claim must stay hidden|Non-featured fixture review/);
+    assert.doesNotMatch(modal,/falls out of BCS theory itself|Up is the only good direction|bounds derived, not quoted/);
+  }
+  h.context.evEvidence.status='unavailable'; // Cached rows cannot confer current review status.
+  const unavailable=h.render('renderDerivedModal','derived-modal-body');
+  assert.match(unavailable,/Derivation review data unavailable/);
+  assert.match(unavailable,/94 <span[^>]*>named theorem markers/);
+  assert.doesNotMatch(unavailable,/Reviewed derivation trail|\d+ reviewed bound rows/);
 });
 
 await Promise.all(pending);
