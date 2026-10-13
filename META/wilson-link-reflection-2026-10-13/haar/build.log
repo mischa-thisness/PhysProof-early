@@ -1,0 +1,17 @@
+ℹ [3381/3381] Built PhysProof.Physics.QFT.Constructive.WilsonLinkHaar (2.9s)
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkHaar.lean:564:0: @measurePreserving_glue : ∀ {N d : ℕ} (ν : Fin d),
+  MeasurePreserving (fun Z ↦ glue ν Z.1 Z.2) ((halfMeasure N ν).prod (halfMeasure N ν)) (configMeasure N (Edge d 4))
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkHaar.lean:565:0: @linkReflectConfig_glue : ∀ {N d : ℕ} (ν : Fin d) (X Y : HalfConfig N ν), linkReflectConfig ν (glue ν X Y) = glue ν Y X
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkHaar.lean:566:0: @measurePreserving_glue_wilsonGibbs : ∀ {N d : ℕ} (ν : Fin d) (β : ℝ),
+  MeasurePreserving (fun Z ↦ glue ν Z.1 Z.2) (doubledGibbs ν β) (wilsonGibbs (torusPlaquettes d 4) β)
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkHaar.lean:567:0: @integral_wilsonGibbs_glue_density : ∀ {N d : ℕ} (ν : Fin d) (β : ℝ) (F : ConfigSpace N (Edge d 4) → ℝ),
+  Measurable F →
+    ∫ (U : ConfigSpace N (Edge d 4)), F U ∂wilsonGibbs (torusPlaquettes d 4) β =
+      (partitionZ (configMeasure N (Edge d 4)) (wilsonGibbsAction (torusPlaquettes d 4)) β)⁻¹ *
+        ∫ (Z : HalfConfig N ν × HalfConfig N ν),
+          Real.exp (-β * wilsonGibbsAction (torusPlaquettes d 4) (glue ν Z.1 Z.2)) *
+            F (glue ν Z.1 Z.2) ∂(halfMeasure N ν).prod (halfMeasure N ν)
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkHaar.lean:645:0: 'PhysProof.WilsonLinkHaar.measurePreserving_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkHaar.lean:646:0: 'PhysProof.WilsonLinkHaar.measurePreserving_glue_wilsonGibbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkHaar.lean:647:0: 'PhysProof.WilsonLinkHaar.glue_not_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3381 jobs).
