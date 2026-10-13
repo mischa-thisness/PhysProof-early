@@ -1,0 +1,20 @@
+info: PhysProof/Foundations/ItFromBit/ItFromBit.lean:349:0: 'PhysProof.it_from_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [870/870] Built PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization (2.4s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/stoke-integration/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/stoke-integration/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/stoke-integration/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/stoke-integration/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/stoke-integration/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/stoke-integration/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/stoke-integration/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/stoke-integration/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/stoke-integration/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/stoke-integration/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/stoke-integration/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/stoke-integration/PhysProof/PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean -o /home/mischa/.codex/worktrees/stoke-integration/PhysProof/.lake/build/lib/lean/PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.olean -i /home/mischa/.codex/worktrees/stoke-integration/PhysProof/.lake/build/lib/lean/PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.ilean -c /home/mischa/.codex/worktrees/stoke-integration/PhysProof/.lake/build/ir/PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.c --setup /home/mischa/.codex/worktrees/stoke-integration/PhysProof/.lake/build/ir/PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.setup.json --json
+info: PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean:122:0: PhysProof.ItFromBit.CertifiedSuperoptimization.check.{u, v, w} {Program : Type u} {Input : Type v} {Output : Type w}
+info: PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean:123:0: PhysProof.ItFromBit.CertifiedSuperoptimization.accept.{u, v, w} {Program : Type u} {Input : Type v} {Output : Type w}
+info: PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean:124:0: PhysProof.ItFromBit.CertifiedSuperoptimization.search.{u, v, w} {Program : Type u} {Input : Type v} {Output : Type w}
+info: PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean:402:0: 'PhysProof.ItFromBit.CertifiedSuperoptimization.search_preserves' depends on axioms: [propext, Quot.sound]
+info: PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean:403:0: 'PhysProof.ItFromBit.CertifiedSuperoptimization.refinement_progress' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean:404:0: 'PhysProof.ItFromBit.CertifiedSuperoptimization.refinement_count_bound' depends on axioms: [propext, Quot.sound]
+info: PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean:405:0: 'PhysProof.ItFromBit.CertifiedSuperoptimization.not_no_correct_path' depends on axioms: [propext, Quot.sound]
+info: PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean:406:0: 'PhysProof.ItFromBit.CertifiedSuperoptimization.gapSearch_with_tiny' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean:407:0: 'PhysProof.ItFromBit.CertifiedSuperoptimization.tiny_rejected_off_image' depends on axioms: [propext, Quot.sound]
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean:407:0: 'PhysProof.ItFromBit.CertifiedSuperoptimization.tiny_rejected_off_image' depends on axioms: [propext, Quot.sound]
+Build completed successfully (870 jobs).
