@@ -20,6 +20,9 @@ import re
 import sys
 from dataclasses import dataclass
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from journal_utils import extract_next_steps  # noqa: E402
+
 
 # ── Data structures ──────────────────────────────────────────────────────
 
@@ -128,6 +131,12 @@ def extract_section(content, heading):
 
 def extract_section_multi(content, logical_name):
     """Try multiple heading variants for a logical section."""
+    if logical_name == 'What should happen next':
+        # One vocabulary with CLAUDE.md's Next Priority and the carry-forward
+        # (journal_utils.NEXT_STEP_HEADINGS); the prefix match below would
+        # also take "## Next-generation ..." for a bare "Next".
+        found = extract_next_steps(content)
+        return found[1] if found else ''
     variants = HEADING_VARIANTS.get(logical_name, [logical_name])
     for variant in variants:
         result = extract_section(content, variant)

@@ -2,6 +2,9 @@
      This is an authoring aid, not a mandatory section or word quota.
      Replace prompts with observed facts and remove inapplicable sections.
      Session 916 onward also requires a separate authored capsule.
+     Keep the "What should happen next" heading (or another title in
+     NEXT_STEP_HEADINGS, scripts/journal_utils.py): CLAUDE.md's Next Priority
+     reads the newest journal's section under one of those titles only.
 -->
 # Session NNN — YYYY-MM-DD (concrete result or question)
 
