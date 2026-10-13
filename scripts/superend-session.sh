@@ -1116,9 +1116,12 @@ wait $PID_EMIT_STATS || true
 
 echo "  Live feed: $SESSION_RECAP"
 
-sysmetrics_stop
-
-mark_phase "H_emit" "PASS" "recap ${PROOF_DELTA_STR} proved events"
+if sysmetrics_stop; then
+    mark_phase "H_emit" "PASS" "recap ${PROOF_DELTA_STR} proved events; daemon cleanup verified"
+else
+    echo "ERROR: daemon shutdown incomplete after recap/publication; earlier phases are not rolled back." >&2
+    mark_phase "H_emit" "FAIL" "daemon shutdown incomplete; PID records retained"
+fi
 
 fi  # end of SKIP_REMAINING guard
 
@@ -1130,7 +1133,7 @@ ELAPSED=$((END_TIME - START_TIME))
 
 echo ""
 echo "╔══════════════════════════════════════════════════════════════╗"
-echo "║  Session ${SID:-?} Super End Complete  (${ELAPSED}s)                   ║"
+echo "║  Session ${SID:-?} Super End Checklist (${ELAPSED}s)                   ║"
 echo "╠══════════════════════════════════════════════════════════════╣"
 
 # Print checklist

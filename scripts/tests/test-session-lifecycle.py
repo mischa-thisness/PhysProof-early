@@ -187,23 +187,193 @@ if name == 'regime-detect.py': print('{"regime":"PROOF"}')
                 self.assertIn('core integrity/replay check(s) failed', result.stderr)
                 self.assert_no_publish()
 
-    def test_stop_checks_both_inverter_pid_names_and_preserves_unrelated_process(self):
-        (self.repo / 'scripts/_daemon_identity.py').write_text(
-            'import pathlib,sys\n'
-            'with open("identity-calls", "a") as f: f.write(" ".join(sys.argv[1:]) + "\\n")\n'
-            'sys.exit(1)\n')
-        child = subprocess.Popen(['sleep', '30'])
-        try:
-            for name in ('.inverter.pid', '.push-inverter.pid'):
-                (self.repo / name).write_text(str(child.pid))
-            result = subprocess.run(['bash', '-c', '. scripts/_session-lib.sh; sysmetrics_stop'],
-                                    cwd=self.repo, env=self.env, text=True, capture_output=True)
-            self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertIsNone(child.poll())
-            self.assertEqual((self.repo / 'identity-calls').read_text().count('--name inverter'), 2)
-        finally:
-            child.terminate()
-            child.wait()
+    def stop_daemons(self, mode, pidfiles=('.sysmetrics.pid',), tail='sysmetrics_stop'):
+        # No real signals or sleeps: all PIDs are synthetic and Bash functions
+        # intercept every kill operation, including the existence probes.
+        pid = '2147483000'
+        for name in pidfiles:
+            (self.repo / name).write_text(pid)
+        prelude = r'''set -uo pipefail
+. scripts/_session-lib.sh
+alive=1
+identity=matching
+reuse_pending=0
+kill() {
+    if [ "$1" = -0 ]; then
+        if [ "$reuse_pending" = 1 ]; then
+            reuse_pending=0; alive=1; identity=replaced
+            return 1  # Observe original exit once, then the PID is reused.
+        fi
+        test "$alive" = 1; return
+    fi
+    printf '%s %s\n' "$1" "$2" >> signals
+    case "$MODE:$1" in
+        term-refused:-TERM) return 7 ;;
+        kill-refused:-KILL) return 8 ;;
+        term-exit:-TERM|kill-exit:-KILL) alive=0 ;;
+        identity-change:-TERM) identity=replaced ;;
+        alias-replaced:-TERM)
+            printf '2147483001' > .push-inverter.pid
+            alive=0 ;;
+        pid-reused:-TERM) alive=0; reuse_pending=1 ;;
+        self-cleanup:-TERM) alive=0; rm -f .inverter.pid .push-inverter.pid ;;
+    esac
+    return 0
+}
+sleep() { :; }
+session_daemon_matches() {
+    printf '%s %s\n' "$1" "$2" >> identity-calls
+    test "$identity" = matching
+}
+if [ "$MODE" = mismatch ]; then identity=other; fi
+if [ "$MODE" = already-dead ]; then alive=0; fi
+'''
+        return subprocess.run(['bash', '-c', prelude + '\n' + tail], cwd=self.repo,
+                              env={**self.env, 'MODE': mode}, text=True,
+                              capture_output=True, timeout=10)
+
+    def test_stop_preserves_both_aliases_for_unrelated_process_without_signals(self):
+        result = self.stop_daemons('mismatch', ('.inverter.pid', '.push-inverter.pid'))
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertFalse((self.repo / 'signals').exists())
+        self.assertEqual((self.repo / 'identity-calls').read_text().count('push-inverter.sh'), 1)
+        for name in ('.inverter.pid', '.push-inverter.pid'):
+            self.assertEqual((self.repo / name).read_text(), '2147483000')
+
+    def test_refused_term_preserves_record_and_returns_failure(self):
+        result = self.stop_daemons('term-refused')
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('TERM failed', result.stderr)
+        self.assertEqual((self.repo / 'signals').read_text(), '-TERM 2147483000\n')
+        self.assertTrue((self.repo / '.sysmetrics.pid').exists())
+        self.assertNotIn('Daemons: stopped', result.stdout)
+
+    def test_refused_kill_and_survivor_are_not_success(self):
+        for mode, diagnostic in [('kill-refused', 'KILL failed'), ('survivor', 'survived KILL')]:
+            with self.subTest(mode=mode):
+                result = self.stop_daemons(mode)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn(diagnostic, result.stderr)
+                self.assertTrue((self.repo / '.sysmetrics.pid').exists())
+                self.assertNotIn('Daemons: stopped', result.stdout)
+
+    def test_identity_change_during_wait_does_not_receive_kill(self):
+        result = self.stop_daemons('identity-change')
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('identity changed', result.stderr)
+        self.assertEqual((self.repo / 'signals').read_text(), '-TERM 2147483000\n')
+        self.assertTrue((self.repo / '.sysmetrics.pid').exists())
+
+    def test_confirmed_term_and_kill_exits_remove_aliases_once(self):
+        for mode, expected in [('term-exit', '-TERM 2147483000\n'),
+                               ('kill-exit', '-TERM 2147483000\n-KILL 2147483000\n')]:
+            with self.subTest(mode=mode):
+                (self.repo / 'signals').unlink(missing_ok=True)
+                result = self.stop_daemons(mode, ('.inverter.pid', '.push-inverter.pid'))
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual((self.repo / 'signals').read_text(), expected)
+                self.assertIn('stopped (1 termination(s) observed)', result.stdout)
+                self.assertFalse((self.repo / '.inverter.pid').exists())
+                self.assertFalse((self.repo / '.push-inverter.pid').exists())
+
+    def test_replacement_pid_in_later_alias_is_not_signalled_or_deleted(self):
+        result = self.stop_daemons('alias-replaced', ('.inverter.pid', '.push-inverter.pid'))
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual((self.repo / 'signals').read_text(), '-TERM 2147483000\n')
+        self.assertEqual((self.repo / '.push-inverter.pid').read_text(), '2147483001')
+        self.assertFalse((self.repo / '.inverter.pid').exists())
+
+    def test_confirmed_stale_pid_can_be_removed_without_signal(self):
+        result = self.stop_daemons('already-dead')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertFalse((self.repo / 'signals').exists())
+        self.assertFalse((self.repo / '.sysmetrics.pid').exists())
+        self.assertIn('none running in recorded PIDs', result.stdout)
+
+    def test_reused_pid_after_observed_exit_is_not_signalled_via_alias(self):
+        result = self.stop_daemons('pid-reused', ('.inverter.pid', '.push-inverter.pid'))
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual((self.repo / 'signals').read_text(), '-TERM 2147483000\n')
+        for name in ('.inverter.pid', '.push-inverter.pid'):
+            self.assertTrue((self.repo / name).exists())
+
+    def test_daemon_removing_its_own_receipts_is_success(self):
+        result = self.stop_daemons('self-cleanup', ('.inverter.pid', '.push-inverter.pid'))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual((self.repo / 'signals').read_text(), '-TERM 2147483000\n')
+
+    def test_failed_probe_does_not_hide_visible_process(self):
+        # Probe our shell's /proc directory; the kill builtin is fully stubbed.
+        result = subprocess.run(['bash', '-c', '. scripts/_session-lib.sh; '
+                                 'kill() { return 7; }; session_pid_exists "$$"'],
+                                cwd=self.repo, env=self.env, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_startup_lock_refusal_preserves_pid_without_signals(self):
+        result = self.stop_daemons('term-exit', tail='flock() { return 7; }; sysmetrics_stop')
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('startup lock unavailable', result.stderr)
+        self.assertFalse((self.repo / 'signals').exists())
+        self.assertTrue((self.repo / '.sysmetrics.pid').exists())
+
+    def test_teardown_lock_is_released_without_clobbering_caller_fd9(self):
+        result = self.stop_daemons('term-exit', tail='exec 9>caller-fd9; sysmetrics_stop; rc=$?; '
+                                  'echo preserved >&9; flock -n .start-daemons.lock true || exit 19; exit "$rc"')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual((self.repo / 'caller-fd9').read_text(), 'preserved\n')
+
+    def test_cooperating_launcher_cannot_replace_receipt_before_unlink(self):
+        tail = r'''cat() {
+    command cat "$@"
+    if [ "$1" = "$PROJECT_DIR/.sysmetrics.pid" ]; then
+        count=$(command cat read-count 2>/dev/null || echo 0)
+        count=$((count + 1)); printf '%s' "$count" > read-count
+        if [ "$count" = 3 ]; then
+            if flock -n "$PROJECT_DIR/.start-daemons.lock" bash -c \
+                'printf 2147483001 > "$1/.sysmetrics.pid"' fixture "$PROJECT_DIR"; then
+                echo replaced > launcher-during-cleanup
+            else
+                echo blocked > launcher-during-cleanup
+            fi
+        fi
+    fi
+}
+sysmetrics_stop || exit $?
+flock -n .start-daemons.lock bash -c 'printf 2147483001 > .sysmetrics.pid'
+'''
+        result = self.stop_daemons('already-dead', tail=tail)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual((self.repo / 'launcher-during-cleanup').read_text(), 'blocked\n')
+        self.assertEqual((self.repo / '.sysmetrics.pid').read_text(), '2147483001')
+        self.assertFalse((self.repo / 'signals').exists())
+
+    def test_end_explicitly_propagates_teardown_failure(self):
+        source = (ROOT / 'scripts/end-session.sh').read_text()
+        start = source.index('if ! sysmetrics_stop; then')
+        block = source[start:source.index('\nfi', start) + 3]
+        cleanup_start = source.index('# A failed closeout is a lifecycle diagnostic')
+        cleanup = source[cleanup_start:source.index('\necho "+', cleanup_start)]
+        tail = ('MSG=fixture; CURRENT_SID=916\n' + cleanup
+                + '\nprintf "%s" "$TMPDIR_END" > cleanup-path\n' + block + '\necho INCORRECT_COMPLETION')
+        result = self.stop_daemons('term-refused', tail=tail)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn('daemon shutdown incomplete after earlier closeout phases', result.stderr)
+        self.assertNotIn('INCORRECT_COMPLETION', result.stdout)
+        self.assertIn('closeout remains incomplete', result.stdout)
+        self.assertIn('emit.sh pipeline_step session_916_closeout closeout incomplete (exit 1)', self.calls())
+        self.assertFalse(Path((self.repo / 'cleanup-path').read_text()).exists())
+
+    def test_superend_teardown_failure_marks_phase_fail_and_exits_nonzero(self):
+        source = (ROOT / 'scripts/superend-session.sh').read_text()
+        tracking = source[source.index('declare -A CHECKLIST_STATUS'):source.index('# ── Retry helper')]
+        block = source[source.index('if sysmetrics_stop; then'):]
+        setup = ('START_TIME=$(date +%s); SKIP_REMAINING=false; PROOF_DELTA_STR=0; '
+                 'TOTAL=0; DONE=0; SID=916\n')
+        result = self.stop_daemons('survivor', tail=setup + tracking + '\nif true; then\n' + block)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertRegex(result.stdout, r'\[FAIL\].*Emit session recap')
+        self.assertNotRegex(result.stdout, r'\[PASS\].*Emit session recap')
+        self.assertIn('earlier phases are not rolled back', result.stderr)
 
     def test_startup_scan_failure_cannot_feed_stale_briefing_counts(self):
         source = (ROOT / 'scripts/start-session.sh').read_text()

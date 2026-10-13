@@ -1,0 +1,75 @@
+{
+  "dependency": "9d9369955f1a719f9567c08eaa758aaa9373d4b7",
+  "dependency_adoption": "normal fast-forward merge from signed published worker tip 6ced9878; no rebase",
+  "claim": "session-lifecycle-audit-2026-10-13",
+  "assigned_session": null,
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "scripts/tests/test-session-lifecycle.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-session-daemons.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-session-workflow.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-end-session-commit-refusal.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/end-session-assigned-artifacts.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "python3",
+        "META/session-process-audit-2026-10-13/lifecycle/daemon-teardown-control.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "bash",
+        "-n",
+        "scripts/_session-lib.sh",
+        "scripts/end-session.sh",
+        "scripts/superend-session.sh"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "returncode": 0
+    }
+  ],
+  "source_sha256": {
+    "scripts/_session-lib.sh": "40a22affbd930e385551c601df46e82bb461b5b7715b4883e131cfde65976a0b",
+    "scripts/end-session.sh": "de36b197c1b1dc26b95c3e65ef34de48168a2ecd0da54f8f4845d831b08a121b",
+    "scripts/superend-session.sh": "10b5c0bb3605cec25b75dbf7da30c202f196a0306e9cb3ddcb56d5b75986d47d",
+    "scripts/tests/test-session-lifecycle.py": "19e0fae27afd6c8c60ada519acc7c8c8672c1a12d9998ee6c90b83618f39c30a"
+  },
+  "limits": "New teardown controls stub every signal/sleep. Existing daemon identity suite uses harmless fixture processes. No production daemon, lifecycle, build, LLM or publication ran."
+}
