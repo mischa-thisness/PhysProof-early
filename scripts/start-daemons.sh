@@ -30,6 +30,14 @@ REGISTRY="$PROJECT_DIR/.daemon-registry.json"
 . "$SCRIPT_DIR/_session-lib.sh"
 require_canonical_lifecycle "start-daemons.sh" || exit 1
 
+# nohup ignores SIGHUP but does not leave the caller's process group. Command
+# runners may reap that group when the launcher exits. Require session
+# detachment before any lock, PID cleanup or signal can change daemon state.
+if ! command -v setsid >/dev/null 2>&1; then
+    echo "   start-daemons: setsid is required to detach daemon lifetimes; no daemon state changed" >&2
+    exit 1
+fi
+
 # ── Serialize concurrent invocations ──────────────────────────────
 # Many callers can fire at once (session start + the loop + both watchdogs).
 # Without a lock they race: one reads the registry before another writes, both
@@ -223,7 +231,9 @@ start_sysmetrics() {
         # Detach stdio so the daemon does not hold a pipe open when a caller's
         # stdout is `| tail` (session 283 bug). 9>&- drops the start-daemons
         # lock fd so flock releases when this script exits (see header).
-        nohup python3 "$SCRIPT_DIR/emit-sysmetrics.py" --interval 30 \
+        # setsid also leaves the launcher's process group. Do not use --fork:
+        # the noninteractive shell's background PID must remain the daemon PID.
+        nohup setsid python3 "$SCRIPT_DIR/emit-sysmetrics.py" --interval 30 \
             </dev/null >/dev/null 2>&1 9>&- &
         local pid=$!
         # The producer writes its PID only AFTER acquiring .sysmetrics.lock.
@@ -255,7 +265,7 @@ start_sysmetrics() {
 
 start_inverter() {
     if [ -f "$PROJECT_DIR/.env" ] && grep -q "HA_URL" "$PROJECT_DIR/.env" 2>/dev/null; then
-        nohup bash "$SCRIPT_DIR/push-inverter.sh" --loop 60 \
+        nohup setsid bash "$SCRIPT_DIR/push-inverter.sh" --loop 60 \
             </dev/null >/dev/null 2>&1 9>&- &
         local pid=$!
         # Same verify-alive as sysmetrics: push-inverter exits after a failed
