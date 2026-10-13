@@ -41,6 +41,12 @@ import { EXTRACTABLE_FRACTION_PAPER_HTML } from './assets/extractable-fraction-p
 import { P_VS_NP_PAPER_HTML } from './assets/p-vs-np-paper.js';
 import { LEARNING_CURVE_PAPER_HTML } from './assets/learning-curve-paper.js';
 import { MATH_2_0_PAPER_HTML } from './assets/math-2-0-paper.js';
+import STOCHASTIC_SUPEROPTIMIZATION_HTML from '../../Papers/stochastic-superoptimization/index.html';
+import STOCHASTIC_SUPEROPTIMIZATION_MD from '../../Papers/stochastic-superoptimization/paper.md';
+import STOCHASTIC_SUPEROPTIMIZATION_PDF from '../../Papers/stochastic-superoptimization/paper.pdf';
+import STOCHASTIC_SUPEROPTIMIZATION_PLAIN_LANGUAGE from '../../Papers/stochastic-superoptimization/plain-language.md';
+import STOCHASTIC_SUPEROPTIMIZATION_BIB from '../../Papers/stochastic-superoptimization/refs.bib';
+import STOCHASTIC_SUPEROPTIMIZATION_AUDIT from '../../Papers/stochastic-superoptimization/claim-audit.json';
 // Canonical, self-contained source: bundled directly so edits cannot leave a stale copy.
 import HERITABLE_WHOLE_PAPER_HTML from '../../Papers/heritable-whole/index.html';
 import HERITABLE_WHOLE_PAPER_MD from '../../Papers/heritable-whole/paper.md';
@@ -761,6 +767,30 @@ export default {
             "Cache-Control": "public, max-age=300"
           })
         });
+      }
+
+      if (path === "/stochastic-superoptimization" || path === "/stochastic-superoptimization/") {
+        return new Response(withChrome(withLeanRefs(STOCHASTIC_SUPEROPTIMIZATION_HTML), "/stochastic-superoptimization"), {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      const superoptimizationDownloads = {
+        "/stochastic-superoptimization/paper.pdf": [STOCHASTIC_SUPEROPTIMIZATION_PDF, "application/pdf", 'inline; filename="let-search-wander.pdf"'],
+        "/stochastic-superoptimization/paper.md": [STOCHASTIC_SUPEROPTIMIZATION_MD, "text/markdown; charset=utf-8", 'attachment; filename="let-search-wander.md"'],
+        "/stochastic-superoptimization/plain-language.md": [STOCHASTIC_SUPEROPTIMIZATION_PLAIN_LANGUAGE, "text/markdown; charset=utf-8", 'attachment; filename="let-search-wander-in-plain-language.md"'],
+        "/stochastic-superoptimization/refs.bib": [STOCHASTIC_SUPEROPTIMIZATION_BIB, "application/x-bibtex; charset=utf-8", 'attachment; filename="let-search-wander.bib"'],
+        "/stochastic-superoptimization/claim-audit.json": [JSON.stringify(STOCHASTIC_SUPEROPTIMIZATION_AUDIT, null, 2) + '\n', "application/json; charset=utf-8", 'attachment; filename="let-search-wander-claim-audit.json"']
+      };
+      if (Object.hasOwn(superoptimizationDownloads, path)) {
+        const [body, contentType, disposition] = superoptimizationDownloads[path];
+        return new Response(body, { headers: withSecurityHeaders({
+          "Content-Type": contentType,
+          "Content-Disposition": disposition,
+          "Cache-Control": "public, max-age=300"
+        }) });
       }
 
       // Reviewed paper and exact downloadable supplement. The supplement's
