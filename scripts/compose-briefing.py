@@ -747,7 +747,7 @@ def s_meta() -> str:
 
 
 def s_budget() -> str:
-    return run_helper("budget-capsule.py")
+    return run_helper("budget-capsule.py", "--session", SESSION_ID)
 
 
 def s_lei_capsule() -> str:
@@ -2630,7 +2630,7 @@ def compose() -> str:
     # wall-clock on a cold compose (varies with helper-runtime mix).
     emit("briefing", target_id, "warming helpers in parallel (QW-12)")
     warmup_helpers_parallel([
-        ("budget-capsule.py", (), 30),
+        ("budget-capsule.py", ("--session", SESSION_ID), 30),
         ("regime-detect.py", ("--write-json", str(PROJECT_DIR / ".regime.json")), 30),
         ("directive-audit.py", ("--brief", "--sessions", "10"), 30),
         ("extract-carryforward.py", ("--last", "20", "--top", "24"), 30),

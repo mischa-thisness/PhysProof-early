@@ -1,0 +1,16 @@
+[
+  {
+    "mutation": "latest-start-reset",
+    "test": "test_duplicate_starts_do_not_reset_clock_or_proof_count",
+    "expected_failure_observed": true,
+    "failures": 1,
+    "errors": 0
+  },
+  {
+    "mutation": "completed-clock-keeps-ticking",
+    "test": "test_first_end_stops_clock_despite_later_ingestion_start",
+    "expected_failure_observed": true,
+    "failures": 1,
+    "errors": 0
+  }
+]

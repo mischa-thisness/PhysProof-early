@@ -1,0 +1,23 @@
+[
+  {
+    "mutation": "prestart-snapshot-accepted",
+    "test": "test_snapshot_before_start_or_completion_is_unverified_even_when_fresh",
+    "expected_failure_observed": true,
+    "failures": 1,
+    "errors": 0
+  },
+  {
+    "mutation": "nan-and-invalid-rate-accepted",
+    "test": "test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved",
+    "expected_failure_observed": true,
+    "failures": 6,
+    "errors": 0
+  },
+  {
+    "mutation": "large-json-int-overflow",
+    "test": "test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved",
+    "expected_failure_observed": true,
+    "failures": 0,
+    "errors": 1
+  }
+]

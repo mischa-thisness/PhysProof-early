@@ -1,0 +1,106 @@
+prestart-snapshot-accepted
+test_snapshot_before_start_or_completion_is_unverified_even_when_fresh (capsule_tests.BudgetCapsule.test_snapshot_before_start_or_completion_is_unverified_even_when_fresh) ... FAIL
+
+======================================================================
+FAIL: test_snapshot_before_start_or_completion_is_unverified_even_when_fresh (capsule_tests.BudgetCapsule.test_snapshot_before_start_or_completion_is_unverified_even_when_fresh)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-vitals-identity/PhysProof/tests/test-budget-capsule.py", line 86, in test_snapshot_before_start_or_completion_is_unverified_even_when_fresh
+    self.assertIn('vitals unverified', text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'vitals unverified' not found in 'session 955 · limits unavailable (no valid sample) · last proof: none recorded in activity.log · session elapsed 5m (active; dated session events) · open/done 8/650 (snapshot 599s old) · recorded proof velocity 3.0/h · journals banked: 1 · `proved` events in recent-tail log: 0'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+
+nan-and-invalid-rate-accepted
+test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved (capsule_tests.BudgetCapsule.test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved) ... 
+  test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved (capsule_tests.BudgetCapsule.test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved) (velocity=nan) ... FAIL
+  test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved (capsule_tests.BudgetCapsule.test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved) (velocity=inf) ... FAIL
+  test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved (capsule_tests.BudgetCapsule.test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved) (velocity=-1) ... FAIL
+  test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved (capsule_tests.BudgetCapsule.test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved) (velocity='3') ... FAIL
+  test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved (capsule_tests.BudgetCapsule.test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved) (velocity=True) ... FAIL
+  test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved (capsule_tests.BudgetCapsule.test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved) (velocity=100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000) ... FAIL
+
+======================================================================
+FAIL: test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved (capsule_tests.BudgetCapsule.test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved) (velocity=nan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-vitals-identity/PhysProof/tests/test-budget-capsule.py", line 98, in test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved
+    self.assertIn('vitals unverified', text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'vitals unverified' not found in 'session 955 · limits unavailable (no valid sample) · last proof: none recorded in activity.log · session elapsed 20m (active; dated session events) · open/done 8/650 (snapshot 10s old) · recorded proof velocity nan/h · journals banked: 1 · `proved` events in recent-tail log: 0'
+
+======================================================================
+FAIL: test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved (capsule_tests.BudgetCapsule.test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved) (velocity=inf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-vitals-identity/PhysProof/tests/test-budget-capsule.py", line 98, in test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved
+    self.assertIn('vitals unverified', text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'vitals unverified' not found in 'session 955 · limits unavailable (no valid sample) · last proof: none recorded in activity.log · session elapsed 20m (active; dated session events) · open/done 8/650 (snapshot 10s old) · recorded proof velocity inf/h · journals banked: 1 · `proved` events in recent-tail log: 0'
+
+======================================================================
+FAIL: test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved (capsule_tests.BudgetCapsule.test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved) (velocity=-1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-vitals-identity/PhysProof/tests/test-budget-capsule.py", line 98, in test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved
+    self.assertIn('vitals unverified', text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'vitals unverified' not found in 'session 955 · limits unavailable (no valid sample) · last proof: none recorded in activity.log · session elapsed 20m (active; dated session events) · open/done 8/650 (snapshot 10s old) · recorded proof velocity -1/h · journals banked: 1 · `proved` events in recent-tail log: 0'
+
+======================================================================
+FAIL: test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved (capsule_tests.BudgetCapsule.test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved) (velocity='3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-vitals-identity/PhysProof/tests/test-budget-capsule.py", line 98, in test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved
+    self.assertIn('vitals unverified', text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'vitals unverified' not found in 'session 955 · limits unavailable (no valid sample) · last proof: none recorded in activity.log · session elapsed 20m (active; dated session events) · open/done 8/650 (snapshot 10s old) · recorded proof velocity 3/h · journals banked: 1 · `proved` events in recent-tail log: 0'
+
+======================================================================
+FAIL: test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved (capsule_tests.BudgetCapsule.test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved) (velocity=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-vitals-identity/PhysProof/tests/test-budget-capsule.py", line 98, in test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved
+    self.assertIn('vitals unverified', text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'vitals unverified' not found in 'session 955 · limits unavailable (no valid sample) · last proof: none recorded in activity.log · session elapsed 20m (active; dated session events) · open/done 8/650 (snapshot 10s old) · recorded proof velocity True/h · journals banked: 1 · `proved` events in recent-tail log: 0'
+
+======================================================================
+FAIL: test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved (capsule_tests.BudgetCapsule.test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved) (velocity=100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-vitals-identity/PhysProof/tests/test-budget-capsule.py", line 98, in test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved
+    self.assertIn('vitals unverified', text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'vitals unverified' not found in 'session 955 · limits unavailable (no valid sample) · last proof: none recorded in activity.log · session elapsed 20m (active; dated session events) · open/done 8/650 (snapshot 10s old) · recorded proof velocity 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000/h · journals banked: 1 · `proved` events in recent-tail log: 0'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=6)
+
+large-json-int-overflow
+test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved (capsule_tests.BudgetCapsule.test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved) ... 
+  test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved (capsule_tests.BudgetCapsule.test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved) (velocity=100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000) ... ERROR
+
+======================================================================
+ERROR: test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved (capsule_tests.BudgetCapsule.test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved) (velocity=100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-vitals-identity/PhysProof/tests/test-budget-capsule.py", line 97, in test_invalid_velocity_is_unknown_but_numeric_zero_is_preserved
+    text = self.render([self.vitals(proof_velocity_h=velocity)])
+  File "/home/mischa/.codex/worktrees/session-vitals-identity/PhysProof/tests/test-budget-capsule.py", line 42, in render
+    return BUDGET.render_capsule(list(lines), self.journal, selected=selected, now=self.now)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<synthetic mutated capsule>", line 187, in render_capsule
+  File "<synthetic mutated capsule>", line 111, in valid_velocity
+OverflowError: int too large to convert to float
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (errors=1)
