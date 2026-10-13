@@ -812,19 +812,21 @@ Preserve every hand-crafted SVG file; check whether the file was manually create
 
 ## Telemetry Pipeline
 
-The live feed receives two classes of data: **activity events** (proof work, emitted by Claude during sessions) and **metrics** (system telemetry, emitted automatically by daemons).
+The live feed receives two classes of data: **activity events** (session work, emitted by attributed agents) and **metrics** (system telemetry, emitted automatically by daemons).
 
 ### Architecture
 
 ```
 make session
-  └─ start-session.sh
+  ├─ start-session.sh
        ├─ emit.sh --health              → verify dashboard reachable
        ├─ emit.sh --context 0 1000000   → POST /api/event (context reset)
        ├─ emit.sh --stats               → POST /api/event (limits + vitals)
        ├─ emit.sh build <id> "..."      → POST /api/event (build status)
-       └─ emit-sysmetrics.py (daemon)   → POST /api/event every 5s
-             └─ emit.sh --stats (60s)   → POST /api/event (limits + vitals)
+  └─ start-daemons.sh                  → reuse healthy daemons or start them
+       ├─ emit-sysmetrics.py (30s)     → POST /api/event (system metrics)
+       │     └─ emit.sh --stats (60s)  → POST /api/event (limits + vitals)
+       └─ push-inverter.sh (60s)       → inverter telemetry
 
 [session work]
   └─ emit.sh <type> <target> <msg>      → POST /api/event (activity events)
@@ -835,16 +837,17 @@ make end
   └─ end-session.sh
        ├─ emit.sh session_end <id> "..."→ POST /api/event (session recap)
        ├─ emit.sh --stats               → POST /api/event (final stats)
-       ├─ emit.sh --flush               → replay any queued events
-       └─ kill sysmetrics daemon        → via .sysmetrics.pid
+       └─ sysmetrics_stop              → identity-checked shutdown of recorded daemons
 ```
 
-### Scripts (4 total)
+### Telemetry scripts
 
 | Script | Purpose | Trigger |
 |--------|---------|---------|
 | `emit.sh` | Unified CLI: activity events + subcommands (`--stats`, `--context`, `--limits`, `--vitals`, `--health`, `--flush`) | All emission entry point |
-| `emit-sysmetrics.py` | System metrics daemon: CPU, memory, disk I/O, RAPL energy, Lean/lake processes, Claude agents | Background (5s interval) |
+| `emit-sysmetrics.py` | System metrics daemon: CPU, memory, disk I/O, RAPL energy, Lean/lake processes, agents | Background (30s interval from `start-daemons.sh`) |
+| `push-inverter.sh` | Inverter telemetry polling | Background (60s interval from `start-daemons.sh`) |
+| `start-daemons.sh` | Reuse healthy daemons; verify identity, startup and termination | `make session`, metrics and recovery callers |
 | `session-vitals.py` | Session metrics: proofs, agents, sorry trajectory, build status, token efficiency | Called by `emit.sh --stats` |
 | `usage-stats.sh` | Claude API usage query (cookie primary, OAuth fallback) | Called by `emit.sh --stats` |
 
@@ -870,7 +873,10 @@ discover a failed invocation whose `LAKE_BUILD_LOG` points elsewhere.
 
 ### Event Queue
 
-Failed emissions are queued to `.emit-queue` (one JSON payload per line). On every successful emission, the queue is automatically flushed. Use `emit.sh --flush` to manually replay. `make end` flushes before exit.
+Failed emissions are queued to `.emit-queue` (one JSON payload per line).
+Successful activity emissions attempt a bounded automatic replay, which need not
+empty the queue. Use `emit.sh --flush` to request replay explicitly; normal and
+super closeout do not separately invoke that command.
 
 ### Metrics Event Types
 
@@ -890,11 +896,27 @@ Auto-tagged `channel: "metrics"`, filtered from activity feed:
 
 ### Daemon Lifecycle
 
-Managed via `.sysmetrics.pid`:
-- **Start**: `start-session.sh` kills stale daemon (PID file), starts fresh
-- **Run**: System metrics every 5s, `emit.sh --stats` every 60s
-- **Stop**: `end-session.sh` / `superend-session.sh` via PID file (fallback: `pkill`)
-- **Manual**: `make monitor` (foreground) or `make emit` (one-shot) or `make emit STREAM=1`
+The canonical checkout manages daemon identity and health through
+`.daemon-registry.json`, heartbeat observations and PID receipts. Lifecycle
+launchers reject worker-role or linked-checkout execution; daemon controls verify
+the exact script path for their checkout. These are cooperative checks, not a
+universal ownership fence.
+
+- **Start**: `make session` runs `start-daemons.sh` after the startup script.
+  The launcher holds a shared lock, reuses healthy matching processes, and
+  verifies termination before replacing a stalled process or removing a duplicate.
+- **Run**: the launcher configures system metrics at 30-second intervals and
+  inverter polling at 60-second intervals; metrics also trigger `emit.sh --stats`
+  approximately every 60 seconds.
+- **Stop**: `end-session.sh` and `superend-session.sh` use the shared
+  `sysmetrics_stop` helper. It snapshots `.sysmetrics.pid`, `.inverter.pid` and
+  `.push-inverter.pid` under the launcher's lock, checks exact script and checkout
+  identity before signalling, and confirms exit before removing unchanged receipts.
+  Failed or replaced receipts remain for review. There is no global `pkill` fallback.
+- **Manual**: `make monitor` (foreground) or `make emit` (one-shot) or `make emit STREAM=1`.
+
+The startup script's ready banner precedes daemon startup. A complete
+`make session` result and observed daemon health are the readiness evidence.
 
 ### Security
 
