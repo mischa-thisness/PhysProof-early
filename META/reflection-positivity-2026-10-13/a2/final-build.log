@@ -1,0 +1,27 @@
+ℹ [3383/3383] Built PhysProof.Physics.QFT.Constructive.WilsonReflectionPositivity (2.5s)
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionPositivity.lean:532:0: @scalar_reflection_positive : ∀ {N : ℕ} (ν : Fin 4) (β : ℝ) (F : ConfigSpace N (Edge 4 4) → ℝ),
+  Measurable F →
+    (∃ M, ∀ (U : ConfigSpace N (Edge 4 4)), |F U| ≤ M) →
+      DependsOn F (ClosedPositive ν) →
+        0 ≤ ∫ (U : ConfigSpace N (Edge 4 4)), F U * F (reflectConfig ν U) ∂wilsonGibbs (torusPlaquettes 4 4) β
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionPositivity.lean:533:0: @measurePreserving_splitConfig : ∀ {N : ℕ} (ν : Fin 4),
+  MeasurePreserving (⇑(splitConfigEquiv ν)) (configMeasure N (Edge 4 4))
+    ((configMeasure N (BoundaryEdge ν)).prod
+      ((configMeasure N (PositiveEdge ν)).prod (configMeasure N (PositiveEdge ν))))
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionPositivity.lean:534:0: @wilsonAction_split : ∀ {N : ℕ} (ν : Fin 4) (U : ConfigSpace N (Edge 4 4)),
+  wilsonGibbsAction (torusPlaquettes 4 4) U =
+    boundaryAction ν U + positiveAction ν U + positiveAction ν (reflectConfig ν U)
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionPositivity.lean:590:0: 'PhysProof.WilsonReflectionPositivity.scalar_reflection_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionPositivity.lean:591:0: 'PhysProof.WilsonReflectionPositivity.measurePreserving_splitConfig' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionPositivity.lean:592:0: 'PhysProof.WilsonReflectionPositivity.wilsonAction_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionPositivity.lean:593:0: 'PhysProof.WilsonReflectionPositivity.integrable_reflected_pairing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionPositivity.lean:594:0: 'PhysProof.WilsonReflectionPositivity.linkTrace_reflected_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3383 jobs).
