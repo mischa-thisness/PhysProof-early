@@ -1,0 +1,49 @@
+{
+  "captured_at": "2026-10-13T23:17:59.787523+00:00",
+  "base": "6e6a59ec36c05874dc43829382b87d164657e56e",
+  "task": "session-daemon-detach-2026-10-13",
+  "session_assignment": null,
+  "scope": [
+    "scripts/start-daemons.sh",
+    "tests/test-session-daemons.py",
+    "META/session-daemon-detach-2026-10-13"
+  ],
+  "source_sha256": {
+    "scripts/start-daemons.sh": "6fe6437c38e1da48325332db02bfeebd2d71dbd78a6408b7e0d0ababbd65b5a0",
+    "tests/test-session-daemons.py": "e692fcece5d8a8051272f90d0bddfb96de5339cc55bd444cda51191e557d9aa2"
+  },
+  "validation": [
+    {
+      "command": [
+        "python3",
+        "tests/test-session-daemons.py"
+      ],
+      "exit_code": 0,
+      "output": "..........................\n----------------------------------------------------------------------\nRan 26 tests in 0.585s\n\nOK\n"
+    },
+    {
+      "command": [
+        "bash",
+        "-n",
+        "scripts/start-daemons.sh"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "independent_review": "Governance independently ran26 tests/syntax/diff plus removal mutation; matched both source hashes; no actionable finding.",
+  "limits": [
+    "This worker ran no production lifecycle, daemon start/stop, or canonical write.",
+    "setsid isolates the launcher process group and session, not the host application cgroup or arbitrary external signals.",
+    "Runtime acceptance of the repaired launcher remains the named integrator responsibility."
+  ]
+}
