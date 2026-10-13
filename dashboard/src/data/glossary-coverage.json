@@ -3,6 +3,17 @@
   "audited_on": "2026-10-12",
   "scope": "Explicit minimum concept mappings for every current paper/essay, Lean source directory and official manual (root manuals and docs/*.md). The module list is a discovery baseline, not a per-theorem semantic review. New modules, manuals, papers and source domains fail the coverage gate until their terminology is reviewed and the inventory or concept map is updated.",
   "papers": {
+    "Papers/stochastic-superoptimization": {
+      "terms": [
+        "brainfuck",
+        "bf-gap-detector",
+        "fuel-bounded-execution",
+        "kernel-pure",
+        "kolmogorov",
+        "verification-receipt"
+      ],
+      "scope": "Existing formal-verification and program-size concepts used in Let Search Wander. Superoptimization, candidate, incumbent, finite-domain acceptance and counterexample refinement are defined explicitly in the manuscript; the illustrative search is distinct from Lean kernel checking."
+    },
     "Papers/aware-sun": {
       "terms": [
         "aware-sun",
@@ -1183,6 +1194,10 @@
     }
   },
   "documents": {
+    "docs/STOCHASTIC-SUPEROPTIMIZATION.md": {
+      "terms": ["brainfuck", "bf-gap-detector", "fuel-bounded-execution", "kernel-pure", "kolmogorov", "verification-receipt"],
+      "scope": "STOKE integration uses explicitly defined finite-domain checking, candidate/incumbent separation and counterexample refinement. Existing entries explain the imported computational and verification vocabulary; no Gibbs-to-physics equivalence is asserted."
+    },
     "AGENTS.md": {
       "terms": [
         "directives",
@@ -1945,6 +1960,7 @@
     "PhysProof/Foundations/Interpretability/StarvationBound.lean",
     "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean",
     "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
+    "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
     "PhysProof/Foundations/ItFromBit/Compiler.lean",
     "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
     "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
