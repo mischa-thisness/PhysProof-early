@@ -3543,7 +3543,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The full entry correctly 
 <p>Under the coordination contract, the named integrator owns this global workflow. A worker supplies scoped changes and evidence from its own worktree rather than invoking supersession independently.</p>
 <p>Like an opening inspection, it records the checks that ran; a completed checklist does not guarantee every mathematical statement or physical interpretation is correct.</p>
 
-Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.
+Source review needs renewal · source changed: Makefile
 
 ## TestablePrediction {#testable-prediction}
 
@@ -3631,7 +3631,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The entry correctly separ
 <p>Source: <code>docs/AUDIT-PROTOCOL.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.
+Source review needs renewal · source changed: Makefile
 
 ## difficulty calibration {#calibration}
 
@@ -3875,7 +3875,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected the implication
 <p>These are source and ledger summaries, not a complete kernel-generated list of all mathematical prerequisites. The report consumes Sketch DB information; it does not verify the sketch or produce its completion estimate.</p>
 <p>It resembles an itemized work note assembled from several ledgers, whose entries still need checking against the actual job.</p>
 
-Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.
+Source review needs renewal · source changed: Makefile
 
 ## Lean 4 (proof assistant) {#lean4}
 
