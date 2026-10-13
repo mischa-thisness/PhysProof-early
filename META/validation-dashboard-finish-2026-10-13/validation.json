@@ -1,0 +1,50 @@
+{
+  "base": "f965fdf8438e21d9178a0a6d2ea298c49b904fdf",
+  "combined_source_commit": "f029c2b2673dd64aa2398bfae3b60a4ef3f72e82",
+  "dependency_tips": [
+    "6728a4284d4cbd3984621560f7b4ad7a00f36ce8",
+    "b18ea7fa26c38a9834a391b5e34041df2689e0c5",
+    "ab32d9de5f60f6cce0b0dc927d30864bfea89959"
+  ],
+  "counts": {
+    "records": 359,
+    "registered": 261,
+    "reviewed_before": 16,
+    "reviewed_after": 20,
+    "source_audited": 10,
+    "markers_before": 93,
+    "markers_after": 94,
+    "predictions": 249,
+    "refutations": 88
+  },
+  "full_build_jobs": 9038,
+  "full_build_receipt": "combined-build-status.json",
+  "source_sha256": {
+    "dashboard/src/html/validation-report.js": "a8332803db20d06418188c30c4f45f544e533fa2f84372875bd8c31dd134cb54",
+    "META/validation-dashboard-finish-2026-10-13/client-app.patch": "5b32b7dc5d2405db836b25f7a067909247430747a282a2386c61d74b7ad64295",
+    "data/validation-trails.json": "b97d68c4ca5d922a5d648e77b20a1bb9b81cae2b5af7d891675357177f8e4acb",
+    "scripts/build-unified-validation.py": "3f04993406597e6a1b164b276c0bd4863f78375b3352620549d89a3ea9aa50e5"
+  },
+  "status": "worker candidate verified; integration and publication pending",
+  "reserved_path": "dashboard/src/html/client-app.js",
+  "reserved_path_patch": "client-app.patch",
+  "checks_passed": [
+    "12 Python catalogue tests",
+    "validation-report-test.mjs",
+    "header-stats-regression.mjs with prepared client module",
+    "complete prepared SPA vm.Script syntax",
+    "popup-browser.mjs:desktop,390px,four trails,focus,failed fetch",
+    "npm run build",
+    "dashboard-smoke.js:all hard assertions,one soft warning",
+    "unified-validation-render.mjs",
+    "materials-source-review.py:preserved6cards,11sources,two rejected mutations"
+  ],
+  "required_integration": [
+    "Apply reviewed client-app.patch after file-owner arrangement",
+    "Regenerate omnibus: executable content unchanged; source line comments drift",
+    "Regenerate canonical stores and unified catalogue at integrated tip",
+    "Full wrapper build with begin-build/record-build receipt at integrated tip",
+    "Default header test requires client patch applied",
+    "Dashboard build,smoke,header freshness,main push,make deploy,live readback"
+  ]
+}

@@ -22,15 +22,26 @@ data=json.loads((HERE/'content.json').read_text())
 # A verified source revision is stable across regenerations with page-only edits.
 revision='48ee95d0d'
 full_revision=subprocess.check_output(['git','rev-parse',revision],cwd=ROOT,text=True).strip()
+# Preserve the original review; a later source change needs its own scoped review.
+# The speed card remains the Mandelstam-Tamm result in unchanged HilbertSpaceQM.
+source_reviews={
+    'PhysProof/Validation/QuantumSpeedLimitTest.lean': {
+        'revision':'429710016e6ecb25a7711128386193bcd9ec40dc',
+        'reviewed':'2026-10-13',
+        'scope':'The added finite-state Margolus-Levitin result preserves the recorded coefficients and the guide\'s Mandelstam-Tamm claim. The support file still provides theoretical reference values, not independent laboratory confirmation. No application-card claim is expanded.',
+    },
+}
 cards=[]
 audit=[]
 for case in data['cases']:
     anchor=link(case['file'],case['declaration'])
     supports=[link(x['file'],x['declaration']) for x in case['support']]
     for a in [anchor]+supports:
-        committed=subprocess.check_output(['git','show',full_revision+':'+a['file']],cwd=ROOT)
+        reviewed_revision=source_reviews.get(a['file'],{}).get('revision',full_revision)
+        committed=subprocess.check_output(['git','show',reviewed_revision+':'+a['file']],cwd=ROOT)
         if hashlib.sha256(committed).hexdigest()!=a['sha256']:
             raise ValueError('Reviewed source changed: '+a['file'])
+        a['source_revision']=reviewed_revision
     ref=f'<a href="{escape(case["reference"])}">{escape(case["referenceLabel"])} ↗</a>' if case['reference'] else ''
     cards.append(f'''<article class="mp-card" id="{case['id']}"><div class="mp-card-top"><span>{escape(case['category'])}</span><span class="mp-number">{case['number']}</span></div><h3>{escape(case['title'])}</h3><div class="mp-formula">{escape(case['formula'])}</div><div class="mp-status">{escape(case['status'])}</div><p>{escape(case['summary'])}</p><p><strong>Use it for.</strong> {escape(case['use'])}</p><details><summary>Assumptions, test and source</summary><p><strong>Test.</strong> {escape(case['test'])}</p><p><strong>Boundary.</strong> {escape(case['limit'])}</p><div class="mp-source"><a href="{anchor['href']}"><code>{escape(case['declaration'])}</code> ↗</a>{ref}</div></details></article>''')
     audit.append({**case,'anchor':anchor,'support':supports,'application_status':'Proposed application of the inspected model; not a demonstrated engineering outcome'})
@@ -53,12 +64,13 @@ for i,(m,name) in enumerate(zip(data['chsh'],names,strict=True)):
     rows.append(f'<div class="mp-chart-row">{label}<div class="mp-track" aria-hidden="true"><span class="mp-interval" id="mp-bar-{i}" style="left:{pos(v-u):.6f}%;width:{pos(v+u)-pos(v-u):.6f}%"></span><span class="mp-point" id="mp-point-{i}" style="left:{pos(v):.6f}%"></span></div></div>')
     table.append(f'<tr><td>{label}</td><td>{v:g}</td><td>{u:g}</td><td id="mp-interval-{i}">[{v-u:.4f}, {v+u:.4f}]</td></tr>')
 html=(HERE/'template.html').read_text()
-for token,value in {'CASE_CARDS':'\n'.join(cards),'CHSH_ROWS':'\n'.join(rows),'CHSH_TABLE':'\n'.join(table),'CHSH_JSON':json.dumps(data['chsh'],separators=(',',':')),'SOURCE_REVISION':full_revision}.items():
+source_refreshes=' '.join(f'{escape(Path(file).name)} was re-reviewed on {escape(review["reviewed"])} at <code>{escape(review["revision"])}</code>; the application claims are unchanged.' for file,review in source_reviews.items())
+for token,value in {'CASE_CARDS':'\n'.join(cards),'CHSH_ROWS':'\n'.join(rows),'CHSH_TABLE':'\n'.join(table),'CHSH_JSON':json.dumps(data['chsh'],separators=(',',':')),'SOURCE_REVISION':full_revision,'SOURCE_REFRESHES':source_refreshes}.items():
     placeholder='<!--'+token+'-->'
     assert html.count(placeholder)==1, token
     html=html.replace(placeholder,value)
 (HERE/'index.html').write_text(html)
-(HERE/'claim-audit.json').write_text(json.dumps({'title':data['title'],'reviewed':data['reviewed'],'source_revision':full_revision,'scope':'Source inspection and explicit mathematical scope. No new Lean results, independent experimental confirmation, or world-first novelty claim. Publication and browser receipts are separate.','cases':audit,'chsh':data['chsh'],'chsh_source_hashes':{f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in chsh_sources}},indent=2)+'\n')
+(HERE/'claim-audit.json').write_text(json.dumps({'title':data['title'],'reviewed':data['reviewed'],'source_revision':full_revision,'source_reviews':source_reviews,'scope':'Source inspection and explicit mathematical scope. No new Lean results, independent experimental confirmation, or world-first novelty claim. Publication and browser receipts are separate.','cases':audit,'chsh':data['chsh'],'chsh_source_hashes':{f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in chsh_sources}},indent=2)+'\n')
 class TextEdition(HTMLParser):
     def __init__(self): super().__init__(); self.out=[]; self.skip=0; self.href=[]; self.started=False; self.heading=False
     def handle_starttag(self,tag,attrs):
