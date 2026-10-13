@@ -1,0 +1,31 @@
+WARNING: .sorry-db not found. sorry_free will default to True.
+WARNING: @dashboard domain override 'cognitive-architecture' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: CognitiveArchitectureTest.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'complex_systems' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: CollectiveComputationTest.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'metamathematics' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: ExpositionChannelTest.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'neuroscience' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: LanguageOfThoughtTest.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'metamathematics' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: Math2Test.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'metamathematics' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: ProofEconomyTest.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'metamathematics' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: VericodingTest.lean). Falling back to filename-prefix classifier.
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/validation-next-trails/PhysProof/.work/validation-trails-f7780fzg/scripts/build-unified-validation.py", line 475, in <module>
+    result = build()
+  File "/home/mischa/.codex/worktrees/validation-next-trails/PhysProof/.work/validation-trails-f7780fzg/scripts/build-unified-validation.py", line 311, in build
+    source_hash = fingerprint(root)
+  File "/home/mischa/.codex/worktrees/validation-next-trails/PhysProof/.work/validation-trails-f7780fzg/scripts/build-unified-validation.py", line 53, in fingerprint
+    return hashlib.sha256(''.join(str(p.relative_to(root)) + ':' + sha(p) + '\n'
+                          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                  for p in files).encode()).hexdigest()
+                                  ^^^^^^^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/validation-next-trails/PhysProof/.work/validation-trails-f7780fzg/scripts/build-unified-validation.py", line 53, in <genexpr>
+    return hashlib.sha256(''.join(str(p.relative_to(root)) + ':' + sha(p) + '\n'
+                                                                   ~~~^^^
+  File "/home/mischa/.codex/worktrees/validation-next-trails/PhysProof/.work/validation-trails-f7780fzg/scripts/build-unified-validation.py", line 41, in sha
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+                          ~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 777, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/mischa/.codex/worktrees/validation-next-trails/PhysProof/.work/validation-trails-f7780fzg/lakefile.toml'

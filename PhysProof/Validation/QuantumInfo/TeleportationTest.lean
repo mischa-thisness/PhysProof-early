@@ -6,14 +6,10 @@ phase: 3
 difficulty: easy
 blocks: digital_physics
 blockedBy: measurement, consistency, testable_prediction
-desc: Pan group 1400km teleportation — Born rule probabilities validated operationally
-relevance: Yin et al. (Science 356, 2017) demonstrated quantum teleportation with
-  fidelity F = 0.80 ± 0.01 over 1400 km via the Micius satellite. This exceeds the
-  classical limit of 2/3, confirming that quantum mechanics (and the Born rule we
-  derive from algorithmic probability in BornRuleFromBits.lean) correctly predicts
-  operational probabilities in quantum communication protocols.
-ref: Yin et al., Science 356, 1140-1144 (2017); Ren et al. (2017)
-url: https://doi.org/10.1126/science.aan3211
+desc: Micius teleportation fidelity interval compared with the derived two-thirds finite classical measure-and-prepare ceiling.
+relevance: Ren et al. (Nature 549, 2017) report a six-state teleportation average of 0.80 ± 0.01 over distances up to 1400 km. The new Lean bridge derives the exact 2/3 ceiling for finite deterministic measure-and-prepare qubit channels, constructs an attaining channel, and places the encoded interval above that ceiling. Apparatus, fair sampling and postselection assumptions remain external; the file does not derive the Born rule or the measured values.
+ref: Ren et al., Nature 549, 70-73 (2017); Massar and Popescu, Phys. Rev. Lett. 74, 1259 (1995)
+url: https://doi.org/10.1038/nature23675
 links:
   - Ren et al. 2017: Ground-to-satellite quantum teleportation | https://arxiv.org/abs/1707.00934 | paper
 integrity: 100
@@ -63,9 +59,9 @@ contagion: 0
 -/
 
 /- PLAIN
-Think of a referee's scorecard laid out on a number line: the satellite **teleportation fidelity** of 0.80 (give or take 0.01) is verified to land past the 0.667 gate that any cheat-free classical method can't beat, yet short of the perfect-score gate at 1. The file files three real experiments as data cards and certifies, by exact fraction arithmetic, that the whole measured error bar sits between those two gates — strictly inside the quantum-advantage bracket.
-confidence: 78
-breaks: The drawing shows the exact interval check faithfully, but the file never derives that clearing 0.667 implies genuine entanglement or the Born rule -- that physical reading is cited from the papers, not proved in Lean.
+Think of a referee's scorecard laid out on a number line. The classical reconstruction contest now has a mathematically derived two-thirds gate: measure a qubit, send only the outcome, and prepare a replacement. No finite strategy beats that average on the six Pauli inputs, while an explicit strategy reaches it. The encoded satellite score of 0.80 (give or take 0.01) lies wholly above the gate and below one.
+confidence: 85
+breaks: Matching a postselected experiment to the deterministic six-state channel model requires experimental assumptions that Lean does not establish. The proof derives the classical ceiling and checks the stored interval; it does not derive the observations, the Born rule, source authentication, or a statistical confidence claim.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="8" y1="54" x2="74" y2="54" stroke="var(--text2)"/>
   <line x1="8" y1="50" x2="8" y2="58" stroke="var(--text2)"/>
@@ -80,8 +76,8 @@ breaks: The drawing shows the exact interval check faithfully, but the file neve
 -/
 # Quantum Teleportation Fidelity Validation
 
-Satellite-based quantum teleportation confirming Born rule predictions
-in operational quantum information protocols.
+A derived finite classical channel benchmark and the unchanged encoded
+Micius teleportation interval. The experiment-to-model identification remains external.
 
 ## References
 
@@ -92,18 +88,17 @@ in operational quantum information protocols.
 -/
 
 /- NARRATIVE
-This file validates the Born rule's operational predictions in quantum communication by
-encoding three landmark quantum information experiments. The Micius satellite teleportation
-(Ren et al. 2017) achieved fidelity F = 0.80 +- 0.01 over 1400 km ground-to-satellite
-distance, exceeding the classical limit of 2/3 -- the maximum fidelity achievable without
-quantum entanglement. The entanglement distribution distance of 1400 km (Yin et al. 2017)
-demonstrates that quantum correlations persist over planetary scales, with no distance
-limit in principle. Google's Sycamore processor (Arute et al. 2019) achieved quantum
-computational advantage via random circuit sampling with XEB fidelity 0.002, confirming
-that quantum mechanics enables computations classically intractable at 53 qubits. The
-file proves the teleportation fidelity exceeds the classical limit and lies below 1,
-connecting to the Born rule derivation from algorithmic probability in
-BornRuleFromBits.lean.
+This file retains three experimental records and their existing consistency statements.
+For the Micius teleportation record, ClassicalTeleportationBound now derives a sharp
+2/3 ceiling for the equal-weight six-Pauli-input average of every finite deterministic
+measure-and-prepare qubit channel. The theorem proves complete positivity and trace
+preservation of that channel representation and constructs a strategy attaining 2/3
+on every pure input. The encoded interval [0.79, 0.81] is strictly above the ceiling.
+Ren et al. report six input states from three mutually unbiased bases; applying the theorem to their
+postselected optical data still needs the experimental sampling and apparatus model.
+The Born rule, measured data, and statistical interpretation are not proved here.
+The entanglement record is the 1203 km ground-station separation; the Sycamore entry
+remains a separately scoped rounded-record sanity check with its existing disclosure.
 -/
 
 /- REFERENCES
@@ -117,7 +112,7 @@ PAPER: Yin et al., "Satellite-based entanglement distribution over 1200 kilomete
   url: https://doi.org/10.1126/science.aan3211
   doi: 10.1126/science.aan3211
   cited_by: 1400
-  "Entanglement distribution at planetary scale: 1400 km via Micius"
+  "Entanglement distribution between ground stations separated by 1203 km"
 
 PAPER: Arute et al., "Quantum supremacy using a programmable superconducting processor", Nature 574, 505 (2019)
   url: https://doi.org/10.1038/s41586-019-1666-5
@@ -127,6 +122,7 @@ PAPER: Arute et al., "Quantum supremacy using a programmable superconducting pro
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Physics.Quantum.ClassicalTeleportationBound
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -202,7 +198,7 @@ def sycamore_xeb : Measurement where
 /-! ## Key results -/
 
 /-- Teleportation fidelity exceeds the classical limit of 2/3.
-    This is the operational signature of quantum entanglement. -/
+    This checks the stored interval; the finite channel-model bridge appears below. -/
 theorem exceeds_classical_limit :
     (2/3 : ℝ) < (teleportation_fidelity.value : ℝ) - teleportation_fidelity.uncertainty := by
   simp [teleportation_fidelity]; norm_num
@@ -270,27 +266,10 @@ theorem sycamoreXebTest_consistent :
 
 /-! ## Long-chain reasoning: teleportation fidelity strictly above classical, below ideal -/
 
-/-- **Long-chain reasoning theorem** bundling the Micius 2017 teleportation
-    fidelity 1σ-corner statements: strict beat of the classical 2/3
-    limit AND strict respect of the bosonic ideal `1`.
-
-    ### The chain
-
-    1. **Classical fidelity limit**: `F_classical ≤ 2/3` for any
-       no-cloning classical channel (Massar-Popescu 1995).
-
-    2. **Bosonic / no-cloning unitarity**: `F ≤ 1` always (no-cloning
-       theorem upper bound; Wootters-Zurek 1982).
-
-    3. **Micius 2017 measurement** (`teleportation_fidelity`): `F = 0.80 ± 0.01`
-       over 1400 km ground-to-satellite. 1σ band `[0.79, 0.81]`.
-
-    4. **Composition (this theorem)**: bundles `exceeds_classical_limit`
-       and `fidelity_below_one` into a single statement showing the
-       Micius 1σ band sits *strictly inside* `(2/3, 1)` — quantum-
-       advantage robust at 1σ AND no-cloning bound respected at 1σ.
-
-    Chain depth: 2 named cross-references → bundled 1σ window. -/
+/-- The unchanged encoded one-sigma interval lies strictly inside `(2/3, 1)`.
+This bundles two arithmetic comparisons. The separate derived bridge below proves
+the lower ceiling from a specified classical channel model. The statistical and
+apparatus interpretation of the experimental interval is external. -/
 theorem teleportation_long_chain_strictly_quantum_at_1sigma :
     (2 / 3 : ℝ) < (teleportation_fidelity.value : ℝ) -
       (teleportation_fidelity.uncertainty : ℝ) ∧
@@ -299,5 +278,44 @@ theorem teleportation_long_chain_strictly_quantum_at_1sigma :
   ⟨exceeds_classical_limit, fidelity_below_one⟩
 
 #check teleportation_long_chain_strictly_quantum_at_1sigma
+
+/-! ## Derived classical benchmark and experiment-to-model boundary -/
+
+/-- The classical two-thirds benchmark is a sharp theorem about actual finite
+measure-and-prepare qubit channels, with an explicit attaining physical channel. -/
+theorem teleportation_classical_ceiling_matches_derived :
+    (∀ (ι : Type) [Fintype ι] (C : Quantum.ClassicalTeleportation.Channel ι),
+      Quantum.ClassicalTeleportation.sixStateFidelity C ≤ 2/3) ∧
+    (∀ P : Quantum.UniversalCloning.QMatrix, Quantum.UniversalCloning.IsPureInput P →
+      Quantum.ClassicalTeleportation.fidelity Quantum.ClassicalTeleportation.pauliChannel P = 2/3) :=
+  Quantum.ClassicalTeleportation.classical_teleportation_optimal
+
+/-- Every finite classical channel's six-state mean lies below the entire stored
+Micius interval. This is a mathematical comparison, not a proof that the laboratory's
+postselected data meet the deterministic channel and sampling assumptions. -/
+theorem teleportation_interval_above_classical_channel {ι : Type*} [Fintype ι]
+    (C : Quantum.ClassicalTeleportation.Channel ι) :
+    Quantum.ClassicalTeleportation.sixStateFidelity C <
+      (teleportation_fidelity.value : ℝ) - teleportation_fidelity.uncertainty :=
+  lt_of_le_of_lt (Quantum.ClassicalTeleportation.sixStateFidelity_le C)
+    exceeds_classical_limit
+
+/-- A downward-shifted candidate interval fails the claimed quantum-advantage test. -/
+theorem teleportation_shifted_interval_rejected :
+    ¬ (2/3 : ℝ) < (teleportation_fidelity.value : ℝ) -
+      teleportation_fidelity.uncertainty - 1/5 := by
+  norm_num [teleportation_fidelity]
+
+example : Quantum.ClassicalTeleportation.sixStateFidelity
+    Quantum.ClassicalTeleportation.pauliChannel <
+      (teleportation_fidelity.value : ℝ) - teleportation_fidelity.uncertainty :=
+  teleportation_interval_above_classical_channel _
+
+#check teleportation_classical_ceiling_matches_derived
+#check teleportation_interval_above_classical_channel
+#print axioms teleportation_interval_above_classical_channel
+assert_pure_kernel teleportation_classical_ceiling_matches_derived
+assert_pure_kernel teleportation_interval_above_classical_channel
+assert_pure_kernel teleportation_shifted_interval_rejected
 
 end PhysProof

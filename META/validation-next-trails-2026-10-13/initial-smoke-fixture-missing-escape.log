@@ -1,0 +1,13 @@
+PASS changed source shell syntax: 4 inline scripts
+evalmachine.<anonymous>:120
+  return esc(value == null ? '' : String(value));
+  ^
+
+ReferenceError: esc is not defined
+    at evEscape (evalmachine.<anonymous>:120:3)
+    at evalmachine.<anonymous>:48:242
+    at Array.map (<anonymous>)
+    at Object.evReviewedAdvances (evalmachine.<anonymous>:46:38)
+    at file:///home/mischa/.codex/worktrees/validation-next-trails/PhysProof/META/validation-next-trails-2026-10-13/source_smoke.mjs:19:20
+
+Node.js v26.11.1
