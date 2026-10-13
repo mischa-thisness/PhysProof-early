@@ -1,0 +1,84 @@
+{
+  "generated": "2026-10-13T16:34:22.827776+00:00",
+  "findings": [
+    {
+      "name": "four_extent_pow_lower",
+      "file": "../../../tmp/wilson-link-reflection-2026-10-13/honesty-source/WilsonLinkReflectionBounds.lean",
+      "line": 39,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   interval_cases n   \u00b7 simp [h0]   \u00b7 simp   \u00b7 exact h2   \u00b7 exact h3   \u00b7 calc       w 1 ^ 4 = (w 1 ^ 2) ^ 2 := by ring       _ \u2264 w 2 ^ 2 := pow_le_pow_left\u2080 ("
+    },
+    {
+      "name": "integral_exp_coefficient_nonneg",
+      "file": "../../../tmp/wilson-link-reflection-2026-10-13/honesty-source/WilsonPositiveKernel.lean",
+      "line": 126,
+      "unused": [
+        "ht"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have heq (p : X \u00d7 X) :       f p.1 * f p.2 * ((t * dotKernel \u03c6 p.1 p.2) ^ n / n.factorial) =         (t ^ n / n.factorial) * (f p.1 * f p.2 * dotKernel \u03c6 p"
+    },
+    {
+      "name": "normal_leg_internal",
+      "file": "../../../tmp/wilson-link-reflection-2026-10-13/honesty-source/WilsonLinkRectangle.lean",
+      "line": 97,
+      "unused": [
+        "ha"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8k, hk, rfl\u27e9 := List.mem_map.mp heb   have hk' : k < a := List.mem_range.mp hk   have hk0 : k = 0 := by omega   subst k   simp [shiftBy, hx]"
+    },
+    {
+      "name": "signFeature_integral_neg",
+      "file": "../../../tmp/wilson-link-reflection-2026-10-13/honesty-source/WilsonPositiveKernel.lean",
+      "line": 338,
+      "unused": [
+        "ht"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [signFeature_integral]   exact mul_neg_of_pos_of_neg (by norm_num)     (sub_neg.mpr (Real.exp_lt_exp.mpr (by linarith)))  example :     (\u222b p : Bool \u00d7 Bo"
+    },
+    {
+      "name": "signFeature_integral_pos",
+      "file": "../../../tmp/wilson-link-reflection-2026-10-13/honesty-source/WilsonPositiveKernel.lean",
+      "line": 330,
+      "unused": [
+        "ht"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [signFeature_integral]   exact mul_pos (by norm_num) (sub_pos.mpr (Real.exp_lt_exp.mpr (by linarith)))"
+    },
+    {
+      "name": "tangent_leg_internal",
+      "file": "../../../tmp/wilson-link-reflection-2026-10-13/honesty-source/WilsonLinkRectangle.lean",
+      "line": 107,
+      "unused": [
+        "ha"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8k, _, rfl\u27e9 := List.mem_map.mp heb   have ha01 : a = 0 \u2228 a = 1 := by omega   rcases ha01 with rfl | rfl <;> norm_num [shiftBy, hx, h\u03bc, h\u03bc.symm]"
+    }
+  ],
+  "stats": {
+    "total_findings": 6,
+    "findings_with_3plus": 0,
+    "high_confidence": 0,
+    "low_confidence": 6,
+    "high_confidence_3plus": 0
+  }
+}
