@@ -1,0 +1,71 @@
+✖ [2432/2432] Building PhysProof.Physics.Quantum.MargolusLevitinFinite (2.5s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/experimental-derivations/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-derivations/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-derivations/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-derivations/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-derivations/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-derivations/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-derivations/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-derivations/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-derivations/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-derivations/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-derivations/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/experimental-derivations/PhysProof/PhysProof/Physics/Quantum/MargolusLevitinFinite.lean -o /home/mischa/.codex/worktrees/experimental-derivations/PhysProof/.lake/build/lib/lean/PhysProof/Physics/Quantum/MargolusLevitinFinite.olean -i /home/mischa/.codex/worktrees/experimental-derivations/PhysProof/.lake/build/lib/lean/PhysProof/Physics/Quantum/MargolusLevitinFinite.ilean -c /home/mischa/.codex/worktrees/experimental-derivations/PhysProof/.lake/build/ir/PhysProof/Physics/Quantum/MargolusLevitinFinite.c --setup /home/mischa/.codex/worktrees/experimental-derivations/PhysProof/.lake/build/ir/PhysProof/Physics/Quantum/MargolusLevitinFinite.setup.json --json
+info: PhysProof/Physics/Quantum/MargolusLevitinFinite.lean:71:0: PhysProof.Quantum.MargolusLevitinFinite.cosine_lower_bound {x : ℝ} (hx : 0 ≤ x) : 1 - 2 / π * (x + sin x) ≤ cos x
+error: PhysProof/Physics/Quantum/MargolusLevitinFinite.lean:132:2: linarith failed to find a contradiction
+case h
+ι : Type u_1
+inst✝ : Fintype ι
+p E : ι → ℝ
+hp : ∀ (i : ι), 0 ≤ p i
+hE : ∀ (i : ι), 0 ≤ E i
+hn : ∑ i, p i = 1
+hbar t : ℝ
+hhbar : 0 < hbar
+ht : 0 ≤ t
+horth : overlap p E hbar t = 0
+hc : ∑ i, p i * cos (E i * t / hbar) = 0
+hs : ∑ i, p i * sin (E i * t / hbar) = 0
+h : π / 2 ≤ meanEnergy p E * t / hbar
+heq : ∑ i, p i * (E i * t / hbar) = meanEnergy p E * t / hbar
+this : π / 2 * hbar ≤ meanEnergy p E * t
+a✝ : meanEnergy p E * t < π * hbar
+⊢ False
+failed
+error: PhysProof/Physics/Quantum/MargolusLevitinFinite.lean:141:30: Application type mismatch: The argument
+  action_bound p E hp hE hn hhbar ht horth
+has type
+  π * hbar ≤ meanEnergy p E * t
+but is expected to have type
+  π * hbar / 2 ≤ meanEnergy p E * t
+in the application
+  not_le_of_gt hsmall (action_bound p E hp hE hn hhbar ht horth)
+info: PhysProof/Physics/Quantum/MargolusLevitinFinite.lean:143:0: PhysProof.Quantum.MargolusLevitinFinite.action_bound.{u_1} {ι : Type u_1} [Fintype ι] (p E : ι → ℝ)
+  (hp : ∀ (i : ι), 0 ≤ p i) (hE : ∀ (i : ι), 0 ≤ E i) (hn : ∑ i, p i = 1) {hbar t : ℝ} (hhbar : 0 < hbar) (ht : 0 ≤ t)
+  (horth : overlap p E hbar t = 0) : π * hbar ≤ meanEnergy p E * t
+info: PhysProof/Physics/Quantum/MargolusLevitinFinite.lean:144:0: PhysProof.Quantum.MargolusLevitinFinite.overlap_ne_zero_of_action_lt.{u_1} {ι : Type u_1} [Fintype ι] (p E : ι → ℝ)
+  (hp : ∀ (i : ι), 0 ≤ p i) (hE : ∀ (i : ι), 0 ≤ E i) (hn : ∑ i, p i = 1) {hbar t : ℝ} (hhbar : 0 < hbar) (ht : 0 ≤ t)
+  (hsmall : meanEnergy p E * t < π * hbar / 2) : overlap p E hbar t ≠ 0
+error: PhysProof/Physics/Quantum/MargolusLevitinFinite.lean:202:2: Tactic `apply` failed: could not unify the conclusion of `action_bound (populations ψ) E
+  (fun i ↦ Complex.normSq_nonneg (ψ.ofLp i)) hE`
+  π * ?hbar ≤ meanEnergy (populations ψ) E * ?t
+with the goal
+  π * hbar / 2 ≤ meanEnergy (populations ψ) E * t
+
+Note: The full type of `action_bound (populations ψ) E (fun i ↦ Complex.normSq_nonneg (ψ.ofLp i)) hE` is
+  ∑ i, populations ψ i = 1 →
+    ∀ {hbar t : ℝ},
+      0 < hbar → 0 ≤ t → overlap (populations ψ) E hbar t = 0 → π * hbar ≤ meanEnergy (populations ψ) E * t
+
+ι : Type u_1
+inst✝ : Fintype ι
+E : ι → ℝ
+ψ : EuclideanSpace ℂ ι
+hE : ∀ (i : ι), 0 ≤ E i
+hψ : ‖ψ‖ = 1
+hbar t : ℝ
+hhbar : 0 < hbar
+ht : 0 ≤ t
+horth : inner ℂ ψ (evolve E hbar t ψ) = 0
+⊢ π * hbar / 2 ≤ meanEnergy (populations ψ) E * t
+info: PhysProof/Physics/Quantum/MargolusLevitinFinite.lean:220:0: PhysProof.Quantum.MargolusLevitinFinite.state_action_bound.{u_1} {ι : Type u_1} [Fintype ι] (E : ι → ℝ)
+  (ψ : EuclideanSpace ℂ ι) (hE : ∀ (i : ι), 0 ≤ E i) (hψ : ‖ψ‖ = 1) {hbar t : ℝ} (hhbar : 0 < hbar) (ht : 0 ≤ t)
+  (horth : inner ℂ ψ (evolve E hbar t ψ) = 0) : π * hbar / 2 ≤ meanEnergy (populations ψ) E * t
+info: PhysProof/Physics/Quantum/MargolusLevitinFinite.lean:221:0: PhysProof.Quantum.MargolusLevitinFinite.two_level_saturation :
+  overlap (fun x ↦ 1 / 2) (fun i ↦ ↑↑i) 1 π = 0 ∧ (meanEnergy (fun x ↦ 1 / 2) fun i ↦ ↑↑i) * π = π / 2
+error: PhysProof/Physics/Quantum/MargolusLevitinFinite.lean:254:0: assert_pure_kernel failed: 'PhysProof.Quantum.MargolusLevitinFinite.action_bound' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/MargolusLevitinFinite.lean:255:0: assert_pure_kernel failed: 'PhysProof.Quantum.MargolusLevitinFinite.overlap_ne_zero_of_action_lt' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/MargolusLevitinFinite.lean:256:0: assert_pure_kernel failed: 'PhysProof.Quantum.MargolusLevitinFinite.state_action_bound' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.Quantum.MargolusLevitinFinite
+error: build failed
