@@ -581,6 +581,12 @@ def self_test() -> int:
     """Exercise real loaders and rules against disposable, deterministic evidence."""
     global ROOT
     original_root = ROOT
+    # Keep the independent source contract from the original self-test:
+    # reported integrity dimensions are deliberately fixed at 22. A standalone
+    # script copy can test its algorithms without the rest of the repository.
+    if (ROOT / "scripts/integrity-summary.py").exists() and live_integrity_dimension_count() != 22:
+        print("SELF-TEST FAILURES: integrity source must retain 22 reported dimensions")
+        return 2
     with tempfile.TemporaryDirectory(prefix="doc-freshness-selftest-") as tmp:
         ROOT = Path(tmp)
         try:
@@ -661,12 +667,19 @@ def main(argv: list[str]) -> int:
         ]
     total = 0
     scanned = 0
+    unverified = 0
     for path in args:
         if not Path(path).exists():
             print(f"skip: {path} not found")
             continue
         scanned += 1
         findings = lint_file(path)
+        content = Path(path).read_text()
+        unavailable = sorted({label for pattern, label, lookup, _ in CHECKS
+                              if pattern.search(content) and lookup() is None})
+        if unavailable:
+            unverified += 1
+            print(f"{path}: UNVERIFIED numeric claims — source unavailable: " + "; ".join(unavailable))
         if findings:
             print(f"{path}:")
             for line_num, label, literal, claimed, live in findings:
@@ -685,7 +698,7 @@ def main(argv: list[str]) -> int:
                     f"literal: {literal!r}"
                 )
             total += len(findings)
-        else:
+        elif not unavailable:
             print(f"{path}: fresh")
     # Denominator assertion ({scanned: N} pattern, 2026-08-06 audit): this
     # guard used to print "All doc files pass" and exit 0 after scanning ZERO
@@ -704,7 +717,10 @@ def main(argv: list[str]) -> int:
             "and refresh against the live source (see session 296)"
         )
         return 1
-    print("All doc files pass numeric-freshness check")
+    if unverified:
+        print(f"No detected drift; {unverified} doc file(s) remain UNVERIFIED (advisory).")
+    else:
+        print("All doc files pass numeric-freshness check")
     return 0
 
 

@@ -79,6 +79,16 @@ esac
                 self.assertFalse((self.root / "git-calls").exists())
                 self.assertFalse((self.root / "lifecycle-ran").exists())
 
+    def test_large_environment_cannot_bypass_git_override_guard(self):
+        extra = {f"FIXTURE_BLOAT_{i}": "x" * 65000 for i in range(16)}
+        for target in ("quick", "supersession", "loop-start", "loop-start-bg"):
+            with self.subTest(target=target):
+                result = self.run_make(target, GIT_INDEX_FILE=str(self.root / "foreign-index"), **extra)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("GIT_*", result.stderr)
+                self.assertFalse((self.root / "git-calls").exists())
+                self.assertFalse((self.root / "lifecycle-ran").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

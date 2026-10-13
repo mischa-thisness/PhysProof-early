@@ -179,7 +179,7 @@ help:
 # These recipes span separate shells. The shared script guard sanitizes its own
 # shell only, so refuse inherited Git overrides before a later recipe can use
 # them to stage/commit in a different repository or index.
-LIFECYCLE_MAKE_GUARD = if env | grep -Eq '^GIT_(DIR|WORK_TREE|COMMON_DIR|INDEX_FILE|OBJECT_DIRECTORY|ALTERNATE_OBJECT_DIRECTORIES|NAMESPACE|CONFIG(_.*)?|REPLACE_REF_BASE)='; then echo "ERROR: unset inherited GIT_* repository overrides before running lifecycle Make targets" >&2; exit 1; fi; . scripts/_session-lib.sh; require_canonical_lifecycle
+LIFECYCLE_MAKE_GUARD = if env | grep -E '^GIT_(DIR|WORK_TREE|COMMON_DIR|INDEX_FILE|OBJECT_DIRECTORY|ALTERNATE_OBJECT_DIRECTORIES|NAMESPACE|CONFIG(_.*)?|REPLACE_REF_BASE)=' >/dev/null; then echo "ERROR: unset inherited GIT_* repository overrides before running lifecycle Make targets" >&2; exit 1; fi; . scripts/_session-lib.sh; require_canonical_lifecycle
 
 session:
 	@bash scripts/start-session.sh
@@ -1652,44 +1652,11 @@ rigor:
 # Every new detector ships a planted-fraud fixture with BOTH positives and
 # negative controls. An unvalidated detector is an unsupported claim, so this
 # is the gate that protects the nine claims above.
-## docs-gate-selftest — the agent-dispatch gate must BLOCK on an unmet
-## documentation contract and APPROVE on a met one. A gate only ever observed
-## approving is not known to work (refutation_needs_a_tripwire, s788-790).
-## BOTH cases are driven by pointing HOME at a synthetic transcript, so the
-## gate itself carries no test bypass.
-##
-## s901 FIX. The unmet case used to run against the REAL HOME — i.e. against
-## the live session's own transcript — and so asserted that the running
-## session had NOT read its docs. That is not a control: it inverts. In a
-## compliant session (the desired state) the gate correctly approves and the
-## "negative control" reports FAIL, which is exactly how it was found. It now
-## points at a second synthetic HOME whose transcript reads one UNMANDATED
-## file, so the contract is genuinely unmet and the transcript genuinely
-## exists (an absent transcript is `undetermined`, on which the gate must fail
-## OPEN — that would test nothing).
+# The gate must block unmet contracts and approve verified reads from the
+# calling transcript. These fixtures also check unknown evidence and stats-only
+# isolation; they never substitute HOME discovery for caller identity.
 docs-gate-selftest:
-	@hook=.claude/hooks/enforce-briefing-ingestion.js; fail=0; \
-	tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
-	slug="-$$(pwd | sed 's|^/||; s|/|-|g')"; \
-	proj="$$tmp/.claude/projects/$$slug"; mkdir -p "$$proj"; \
-	unmet="$$tmp/unmet"; proju="$$unmet/.claude/projects/$$slug"; mkdir -p "$$proju"; \
-	python3 scripts/mandatory_docs.py | while read -r f; do \
-	  printf '{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Read","input":{"file_path":"%s/%s"}}]}}\n' "$$(pwd)" "$$f"; \
-	done > "$$proj/all-read.jsonl"; \
-	printf '{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Read","input":{"file_path":"%s/lakefile.toml"}}]}}\n' "$$(pwd)" > "$$proju/none-read.jsonl"; \
-	d=$$(printf '{"tool_name":"Task"}' | HOME="$$unmet" CLAUDE_PROJECT_DIR=$$(pwd) node $$hook | python3 -c 'import json,sys; print(json.load(sys.stdin)["decision"])'); \
-	if [ "$$d" = "block" ]; then printf "  PASS  gate blocks on unmet contract\n"; \
-	  else printf "  FAIL  gate returned '%s' on unmet contract\n" "$$d"; fail=1; fi; \
-	d=$$(printf '{"tool_name":"Task"}' | HOME="$$tmp" CLAUDE_PROJECT_DIR=$$(pwd) node $$hook | python3 -c 'import json,sys; print(json.load(sys.stdin)["decision"])'); \
-	if [ "$$d" = "approve" ]; then printf "  PASS  gate approves on met contract\n"; \
-	  else printf "  FAIL  gate returned '%s' on met contract\n" "$$d"; fail=1; fi; \
-	d=$$(printf '{"tool_name":"Bash"}' | CLAUDE_PROJECT_DIR=$$(pwd) node $$hook | python3 -c 'import json,sys; print(json.load(sys.stdin)["decision"])'); \
-	if [ "$$d" = "approve" ]; then printf "  PASS  gate ignores non-dispatch tools\n"; \
-	  else printf "  FAIL  gate returned '%s' for Bash\n" "$$d"; fail=1; fi; \
-	d=$$(printf 'not json' | CLAUDE_PROJECT_DIR=$$(pwd) node $$hook | python3 -c 'import json,sys; print(json.load(sys.stdin)["decision"])'); \
-	if [ "$$d" = "approve" ]; then printf "  PASS  gate fails open on malformed input\n"; \
-	  else printf "  FAIL  gate returned '%s' on malformed input\n" "$$d"; fail=1; fi; \
-	[ $$fail -eq 0 ] && echo "  Docs-contract gate verified in both directions." || exit 1
+	@python3 tests/test-briefing-dispatch.py
 
 rigor-selftest:
 	@fail=0; count=0; for s in detect-dimensional-inconsistency detect-measurement-hygiene \
