@@ -1,0 +1,27 @@
+--- a/PhysProof.lean
++++ b/PhysProof.lean
+@@ -722,6 +722,7 @@
+ import PhysProof.Foundations.AlgorithmicInfo.KolmogorovUncomputable
+ import PhysProof.Foundations.InformationTheory.BayesMixture
+ import PhysProof.Foundations.ItFromBit.ShortGapDetector
++import PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization
+ import PhysProof.Foundations.InformationTheory.CuriosityRewards
+ import PhysProof.Foundations.InformationTheory.CompassionateDecision
+ import PhysProof.Foundations.InformationTheory.CompassionateDecisionAudit
+--- a/docs/PROJECT-CONTEXT.md
++++ b/docs/PROJECT-CONTEXT.md
+@@ -179,3 +179,14 @@
+ In particular, the 2026 BFF reassessment separates the discovery of replicators
+ from their population takeover; implementation work must pin the actual mutable
+ code/data semantics before using the existing Brainfuck library as evidence.
++
++## Certified search and stochastic superoptimization
++
++The [stochastic superoptimization guide](STOCHASTIC-SUPEROPTIMIZATION.md)
++connects the 2013 STOKE paper and its official errata to PhysProof's existing
++19-versus-102 instruction Brainfuck detector. A finite-domain Lean acceptance
++procedure preserves successful outputs and nonincreasing cost for arbitrary
++proposal streams. Counterexample refinement and a kernel-checked local-search
++barrier complement a reproducible four-bit Python experiment. These are
++computational results with explicit domain, fuel and cost boundaries; they
++establish no new physics, general search speedup or MCMC convergence claim.

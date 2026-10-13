@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-10-13T16:55:54.513546+00:00",
+  "status": "Owner-approved scope split after preserving the submitted paper changes",
+  "owner": "codex-stoke-paper-web",
+  "original_claim": "stoke-paper-catalog-retained-2026-10-13",
+  "released_path": "dashboard/src/data/glossary-coverage.json",
+  "replacement_claim": "stoke-paper-index-retained-2026-10-13",
+  "retained_paths": [
+    ".agents/skills/papers-index/SKILL.md"
+  ],
+  "preserved_source_commit": "4ab7775fa86c866c752f8e5ab29b1bc61905b040",
+  "recipient_thread": "01a135a3-3ee5-72c3-8288-2f558995790d",
+  "recipient_worktree": "/home/mischa/.codex/worktrees/session-954-landing/PhysProof",
+  "reason": "Allow the designated integrator to complete the glossary review consequences of the previously authorized client-app.js handoff, using a separate claim.",
+  "file_classification": "Authored coverage requirements and source inventory, read as MAP_PATH by scripts/check-glossary-coverage.py. It is not a disposable generated coverage report; checker output is a separate report.",
+  "preserved_changes": [
+    "papers.Papers/stochastic-superoptimization with six existing glossary concepts and explicit scope",
+    "documents.docs/STOCHASTIC-SUPEROPTIMIZATION.md with six concepts and explicit scope",
+    "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean in the module inventory"
+  ],
+  "integration_instruction": "Keep the three STOKE-specific additions at the preserved source commit for later paper integration. They need not appear in the unrelated current publication. Reconcile authored requirements rather than replacing the entire mapping file with generated checker output.",
+  "boundaries": "This ownership release does not renew glossary review pins, validate the other patch, land the paper, or publish STOKE. The prior fixed source SHA remains preserved; this followup changes integration evidence only.",
+  "completion_evidence": "Registry history records owner release and the submitted replacement claim; authorized followup message supplies the exact metadata commit."
+}

@@ -131,6 +131,9 @@ PAPERS = {
                         "PhysProof.Foundations.InformationTheory.BayesLearnerProgress",
                         "PhysProof.Foundations.ItFromBit.ShortGapDetector",
                         "PhysProof.Foundations.Metatheory.SchmidhuberCompiled"]),
+    # STOKE companion: exact local model; unrelated ItFromBit files are not anchors.
+    "stochastic-superoptimization": ("Let Search Wander",
+                                    ["PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization"]),
     # math-2-0 (2026-10-11): exact modules; ProofEconomy/ also holds
     # proof-indigestion's four modules.
     "math-2-0": ("Math 2.0, Compiled",
