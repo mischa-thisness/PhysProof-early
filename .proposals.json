@@ -1887,6 +1887,18 @@
       "status": "approved",
       "resolved_at": "2026-10-11T22:32:23Z",
       "resolution_note": "Mischa approved in the Claude project chat 2026-10-11 22:15:50 UTC (item 4, 'do recommended': drop hZ so the theorem holds for every real Z); integrated by Claude as integrator"
+    },
+    {
+      "id": "prop-2026-10-13-001",
+      "created_at": "2026-10-13T01:43:47Z",
+      "expires_at": "2026-11-12T01:43:47Z",
+      "session": null,
+      "level": 3,
+      "title": "M1 (road-2026-08-26-003): retire U4b-iii on the W(5,5) finding and record M1 at its proven scope; open a separate reflection-positivity road (road-2026-10-13-001, Stage A first)",
+      "rationale": "U4b-iii needs, for every \u03b2 > 0, x and \u03bc \u2260 \u03bd and all I, J, 0 < wilsonW (N := 2) (torusPlaquettes 4 4) \u03b2 x \u03bc \u03bd I J. That is false at evidence grade, not kernel grade: W(5,5) = \u2212\u03b2\u2077/65536 + O(\u03b2\u2079), and two independent heat baths find it negative at \u03b2 = 1.75 and 2.0, one of them also at \u03b2 = 1.5 (positive again by \u03b2 = 2.5). Separately, the verify clause is met vacuously at \u03bc = \u03bd (wilsonW_self, kernel-checked in scratch). Evidence: META/claude-project/m1-route-options-2026-10-12.md and its -evidence/ folder. The study recommended 'reflect': close M1 at its proven scope and open a separate Osterwalder\u2013Seiler reflection-positivity road for the actual wilsonGibbs measure, Stage A (site reflections) first with a stop rule, for Codex after its limit resets. Records: META/claude-project/m1-reflect-execution-2026-10-13.md.",
+      "status": "approved",
+      "resolved_at": "2026-10-13T01:43:48Z",
+      "resolution_note": "Mischa, 2026-10-13T01:20:48Z, in the M1 route options project thread: \"reflect\". Approved: M1 recorded at its proven scope with U4b-iii superseded (.roads.json scope_note); road-2026-10-13-001 opened, Stage A (U0, A1-A4) assigned to Codex with a stop after A4. Not approved: Stage B (B1, link reflections), any change to WilsonLoopExpectation's fields, and any 0 \u2264 field (option (c) of prop-2026-08-31-001 stays rejected)."
     }
   ]
 }
