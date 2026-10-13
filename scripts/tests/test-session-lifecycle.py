@@ -215,6 +215,71 @@ if name == 'regime-detect.py': print('{"regime":"PROOF"}')
         self.assertEqual(result.returncode, 1)
         self.assertIn('stale counts', result.stderr)
 
+    def prepare_warm_start(self):
+        (self.repo / '.session-loop-state.json').write_text(json.dumps({
+            'last_end_time': int(time.time()), 'last_session_id': '916',
+            'last_build_clean': True, 'loop_iteration': 1,
+        }))
+        for name in ('.build-clean-stamp', '.session-scan-stamp', '.last-build-output'):
+            (self.repo / name).touch()
+        for name in ('briefing-self-audit.py', '_heartbeat_re.py'):
+            shutil.copy2(ROOT / 'scripts' / name, self.repo / 'scripts' / name)
+        (self.repo / 'scripts/compose-briefing.py').write_text(
+            'from pathlib import Path\nimport os, subprocess, sys\n'
+            'marker = Path(".session-start-incomplete")\n'
+            'Path("marker-at-compose").write_text(marker.read_text() if marker.exists() else "ABSENT")\n'
+            'audit = subprocess.run([sys.executable, "scripts/briefing-self-audit.py"], '
+            'check=True, capture_output=True, text=True)\n'
+            'Path("self-audit-at-compose").write_text(audit.stdout)\n'
+            'Path(".session-briefing.md").write_text("# Fixture briefing\\n")\n'
+            'Path("temp-at-compose").write_text(os.environ["TMPDIR_SESSION"])\n')
+
+    def test_fresh_start_does_not_report_itself_as_previous_failure(self):
+        self.prepare_warm_start()
+        result = self.run_script('start-session.sh', '--warm')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual((self.repo / 'marker-at-compose').read_text(), 'ABSENT')
+        self.assertNotIn('SESSION START INCOMPLETE', (self.repo / 'self-audit-at-compose').read_text())
+        self.assertFalse((self.repo / '.session-start-incomplete').exists())
+        self.assertFalse(Path((self.repo / 'temp-at-compose').read_text()).exists())
+
+    def test_success_keeps_previous_failure_visible_until_completion(self):
+        self.prepare_warm_start()
+        prior = 'session=916 exit=7 line=100 time=previous\n'
+        (self.repo / '.session-start-incomplete').write_text(prior)
+        result = self.run_script('start-session.sh', '--warm')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual((self.repo / 'marker-at-compose').read_text(), prior)
+        self.assertIn('SESSION START INCOMPLETE', (self.repo / 'self-audit-at-compose').read_text())
+        self.assertFalse((self.repo / '.session-start-incomplete').exists())
+
+    def test_explicit_scanner_failure_records_exit_and_preserves_prior_evidence(self):
+        self.prepare_warm_start()
+        prior = 'session=916 exit=7 line=100 time=previous\n'
+        (self.repo / '.session-start-incomplete').write_text(prior)
+        result = self.run_script('start-session.sh', '--warm', STUB_FAIL='sorry-scan.sh')
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        marker = (self.repo / '.session-start-incomplete').read_text()
+        self.assertTrue(marker.startswith(prior))
+        self.assertRegex(marker, r'session=917 exit=1 line=\d+ time=')
+        self.assertFalse((self.repo / 'marker-at-compose').exists())
+        self.assertIn('stale counts', result.stderr)
+
+    def test_errexit_failure_records_original_status(self):
+        # This real entrypoint fails before a temporary directory is allocated.
+        # An inherited path must never be accepted as owned cleanup state.
+        unrelated = Path(self.tmp.name) / 'unrelated'
+        unrelated.mkdir()
+        bin_dir = self.repo / 'bin'
+        bin_dir.mkdir()
+        (bin_dir / 'mkdir').write_text('#!/bin/bash\nexit 29\n')
+        (bin_dir / 'mkdir').chmod(0o755)
+        result = self.run_script('start-session.sh', PATH=f'{bin_dir}:{os.environ["PATH"]}',
+                                 TMPDIR_SESSION=str(unrelated))
+        self.assertEqual(result.returncode, 29, result.stdout + result.stderr)
+        self.assertIn('exit=29', (self.repo / '.session-start-incomplete').read_text())
+        self.assertTrue(unrelated.exists())
+
     def test_parallel_wrapper_preserves_full_briefing_and_uses_canonical_session(self):
         self.stub_start('printf "917\\n" > .session-number\n'
                         'printf "complete governance briefing\\n" > .session-briefing.md\n')

@@ -15,13 +15,26 @@ set -euo pipefail
 require_canonical_lifecycle "make session" || exit 1
 cd "$PROJECT_DIR"
 
-# s711: incomplete-run sentinel. If any un-guarded step aborts the script,
-# leave a breadcrumb so the next compose's self-audit (and the operator) can
-# see the previous session start was HALF-FINISHED (the s711 failure died
-# after the briefing was written but before daemons started, with no signal).
-# Cleared at the successful end of this script.
-trap 'echo "session=${SESSION_ID:-?} line=$LINENO time=$(date -Is)" > .session-start-incomplete' ERR
-printf 'startup in progress pid=%s time=%s\n' "$$" "$(date -Is)" > .session-start-incomplete
+# Keep prior failed-start evidence visible to the composer until this run
+# succeeds. Creating the marker at entry makes a healthy startup diagnose
+# itself as a previous failure. EXIT covers explicit failures (such as the
+# sorry scanner gate) as well as commands stopped by errexit.
+TMPDIR_SESSION=""
+session_start_exit() {
+    local status="$1" line="$2"
+    if [ "$status" -ne 0 ]; then
+        printf 'session=%s exit=%s line=%s time=%s\n' \
+            "${SESSION_ID:-?}" "$status" "$line" "$(date -Is)" \
+            >> "$PROJECT_DIR/.session-start-incomplete" || true
+    else
+        rm -f "$PROJECT_DIR/.session-start-incomplete" 2>/dev/null || true
+    fi
+    if [ -n "$TMPDIR_SESSION" ]; then
+        rm -rf -- "$TMPDIR_SESSION" || true
+    fi
+    return "$status"
+}
+trap 'session_start_exit "$?" "$LINENO"' EXIT
 
 # Parse flags
 WARM_START=false
@@ -49,7 +62,6 @@ fi
 
 # ── Temp file cleanup ─────────────────────────────────────────────────
 TMPDIR_SESSION=$(umask 077 && mktemp -d /tmp/physproof-session-XXXXXX)
-trap 'rm -rf "$TMPDIR_SESSION"' EXIT
 
 # ── Foreign-lean snapshot (prop-2026-08-05-003, approved 2026-08-06) ──
 # Record every ALREADY-DIRTY tracked .lean file with its content hash.
@@ -1203,5 +1215,4 @@ if [ -f .session-briefing.self-audit.md ]; then
     fi
 fi
 
-# s711: session start reached the end — clear the incomplete-run sentinel.
-rm -f .session-start-incomplete 2>/dev/null || true
+# The EXIT handler clears prior incomplete-run evidence on successful exit.
