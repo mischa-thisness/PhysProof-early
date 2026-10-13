@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex root coordinator (/root)",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean",
+  "source_sha256": "631ff4ac6de1f9f8942cc59e9c5d8dd263eda703bef0a88f912443137382d21b",
+  "verdict": "PASS",
+  "review_method": "Independent read-only inspection of all 387 source lines; no source edits.",
+  "findings": [
+    "Tensor-power expansion includes all cross terms.",
+    "Finite-measure integrability is genuine.",
+    "Dominated exponential-series bound is valid.",
+    "Normalized-trace factor t/N is exact.",
+    "Zero and negative coupling controls are meaningful."
+  ],
+  "authorization": "Root instructed author to finish scoped evidence and create signed normal-hook commit after independent source review.",
+  "limitations": "This source review is distinct from forthcoming exact-commit replay and full integration build."
+}
