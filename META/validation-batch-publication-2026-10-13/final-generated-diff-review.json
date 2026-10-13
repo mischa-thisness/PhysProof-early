@@ -1,0 +1,558 @@
+{
+  "status": "PASS_EXPLICIT23PATH_STAGE_LIST",
+  "reviewer": "Codex independent reviewer a1_reflection_map",
+  "recorded_at": "2026-10-13T22:01:25.598421+00:00",
+  "root": "/home/mischa/projects/PhysProof",
+  "head": "59f2bda17c14121040a3c36e2143b58b258e377c",
+  "safe_stage_paths": [
+    ".axiom-discharge-report.json",
+    ".axiom-stratification.json",
+    ".conclusion-defeq-report.json",
+    ".conditional-form-report.json",
+    ".effort-summary.json",
+    ".emission-analytics.json",
+    ".exfalso-vacuous-report.json",
+    ".honesty-self-test.json",
+    ".module-import-graph.json",
+    ".progress-observatory.json",
+    ".proof-kind-history.jsonl",
+    ".proof-kind-summary.json",
+    ".references-db",
+    ".session-continuity.json",
+    ".signature-drift.json",
+    ".signature-registry",
+    ".sorry-db",
+    ".trust-weighted.json",
+    "JOURNAL/activity.log",
+    "data/experiment-benchmark.json",
+    "JOURNAL/events/954/3b69fd35-d0be-411b-9cf2-2b03f1ac6f2d.json",
+    "JOURNAL/events/954/556998a5-82cd-4bc7-b1b9-edd2daecbd83.json",
+    "JOURNAL/events/954/5fc09c31-250f-4c9e-942c-6c9f894f83b1.json"
+  ],
+  "safe_stage_command": "git add -- '.axiom-discharge-report.json' '.axiom-stratification.json' '.conclusion-defeq-report.json' '.conditional-form-report.json' '.effort-summary.json' '.emission-analytics.json' '.exfalso-vacuous-report.json' '.honesty-self-test.json' '.module-import-graph.json' '.progress-observatory.json' '.proof-kind-history.jsonl' '.proof-kind-summary.json' '.references-db' '.session-continuity.json' '.signature-drift.json' '.signature-registry' '.sorry-db' '.trust-weighted.json' 'JOURNAL/activity.log' 'data/experiment-benchmark.json' 'JOURNAL/events/954/3b69fd35-d0be-411b-9cf2-2b03f1ac6f2d.json' 'JOURNAL/events/954/556998a5-82cd-4bc7-b1b9-edd2daecbd83.json' 'JOURNAL/events/954/5fc09c31-250f-4c9e-942c-6c9f894f83b1.json'",
+  "tracked_dirty_count": 20,
+  "owned_untracked_event_count": 3,
+  "tracked_files": [
+    {
+      "path": ".axiom-discharge-report.json",
+      "head_sha256": "dd301b8f4550698457102fd818fab64c18a491092c2ed5c05751e934f1b396e2",
+      "working_sha256": "79fc2d948f7452e0d8ac89ab2779fe0110a6189cacef761d820e968e386eba3a",
+      "working_bytes": 23946,
+      "deltas": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T21:40:07.795742+00:00",
+          "after": "2026-10-13T21:51:57.118559+00:00"
+        }
+      ],
+      "kind": "generated_timestamp_only"
+    },
+    {
+      "path": ".axiom-stratification.json",
+      "head_sha256": "a37b183b3d1e6350a1a242be79f019b623f257acbf30c8b7e92a3a2a4a1d25a1",
+      "working_sha256": "333164c4d386a644783790674601a40936248d013ed81231e0c6715f22aa1d41",
+      "working_bytes": 154775,
+      "deltas": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T21:40:20.676525+00:00",
+          "after": "2026-10-13T21:52:11.806453+00:00"
+        }
+      ],
+      "kind": "generated_timestamp_only"
+    },
+    {
+      "path": ".conclusion-defeq-report.json",
+      "head_sha256": "f0a0069146bb7f5e8bab0acae82885ef09cd4df59f2b18945698ec492be32dce",
+      "working_sha256": "2aa1f54e5a86580c4dd370ad56d5775f1eed1bc3cbaac1fc8186b775ceb7cd2d",
+      "working_bytes": 3585,
+      "deltas": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T21:40:15.861100+00:00",
+          "after": "2026-10-13T21:52:06.950420+00:00"
+        }
+      ],
+      "kind": "generated_timestamp_only"
+    },
+    {
+      "path": ".conditional-form-report.json",
+      "head_sha256": "876ecd7e0f7bf2bd110fed505f06ca91641cdfbb7522a15fce4591ee3fda584e",
+      "working_sha256": "0d89aa63fabb923ea0ec76348ab1552fb5e884028cd95fa4c96cd6e38586fa9a",
+      "working_bytes": 11427,
+      "deltas": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T21:40:02.032913+00:00",
+          "after": "2026-10-13T21:51:50.862125+00:00"
+        }
+      ],
+      "kind": "generated_timestamp_only"
+    },
+    {
+      "path": ".effort-summary.json",
+      "head_sha256": "c25b7f62d8a3c6479c850144eb524d57dc4641634e990e531d01184cd9a310ee",
+      "working_sha256": "6d021522c3d2e3d0ce4b3cf5a258221c65fb9f2242ed9338132b7e25c7360047",
+      "working_bytes": 32694,
+      "deltas": [
+        {
+          "path": "/generated_at",
+          "before": "2026-10-13T21:40:16Z",
+          "after": "2026-10-13T21:52:07Z"
+        }
+      ],
+      "kind": "generated_timestamp_only"
+    },
+    {
+      "path": ".emission-analytics.json",
+      "head_sha256": "5108fd0d5488106b78c94a34f9fda042df5eb0c16b6bf0e92d9a4319c0ae7bd1",
+      "working_sha256": "452ea9919160154625b3d17bfed0153c88b1618eebc3ea3c15477f083a0468fb",
+      "working_bytes": 20980,
+      "deltas": [
+        {
+          "path": "/session_stats/49/auto_events",
+          "before": 1207,
+          "after": 1237
+        },
+        {
+          "path": "/session_stats/49/cognitive_events",
+          "before": 114,
+          "after": 117
+        },
+        {
+          "path": "/session_stats/49/cognitive_ratio",
+          "before": 0.816,
+          "after": 0.821
+        },
+        {
+          "path": "/session_stats/49/lifecycle_events",
+          "before": 29,
+          "after": 32
+        },
+        {
+          "path": "/session_stats/49/manual_events",
+          "before": 93,
+          "after": 96
+        },
+        {
+          "path": "/session_stats/49/total_events",
+          "before": 1350,
+          "after": 1386
+        },
+        {
+          "path": "/trends/cognitive_trend/19",
+          "before": 0.861,
+          "after": 0.862
+        },
+        {
+          "path": "/trends/latest_cognitive_avg",
+          "before": 0.861,
+          "after": 0.862
+        },
+        {
+          "path": "/updated",
+          "before": "2026-10-13T15:41:43.531034",
+          "after": "2026-10-13T15:52:30.294057"
+        }
+      ],
+      "kind": "generated_session954_event_aggregates"
+    },
+    {
+      "path": ".exfalso-vacuous-report.json",
+      "head_sha256": "19353692743983f07ea1228e6a7073976159a0df3e2077cbb6e9bf27e3e7442d",
+      "working_sha256": "5b05a5148c2436f48d7db405b9eba959bf7350e9c178058649ae554cd0494633",
+      "working_bytes": 585,
+      "deltas": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T21:40:08.173406+00:00",
+          "after": "2026-10-13T21:51:57.518284+00:00"
+        }
+      ],
+      "kind": "generated_timestamp_only"
+    },
+    {
+      "path": ".honesty-self-test.json",
+      "head_sha256": "ec6e4ebd2a023145e5d50f74af24ab237fbd98dd27d4bb39e93279377d063334",
+      "working_sha256": "75b6af697a8ffb5affb3fe0903cc0e5890051c6f52cd1c713948fd8c67c47078",
+      "working_bytes": 5671,
+      "deltas": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T21:40:36.144751+00:00",
+          "after": "2026-10-13T21:52:14.130503+00:00"
+        }
+      ],
+      "kind": "generated_timestamp_only"
+    },
+    {
+      "path": ".module-import-graph.json",
+      "head_sha256": "5da11db0b6cfa96428067751aaf09d5a0c191f8c80539e7572c564fe00390fc7",
+      "working_sha256": "8b5b4456f0ecaea17665cc3d28fc2bc255116708540efdcc62d3ae336abafac3",
+      "working_bytes": 287240,
+      "deltas": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T21:40:16.147385+00:00",
+          "after": "2026-10-13T21:52:07.254444+00:00"
+        }
+      ],
+      "kind": "generated_timestamp_only"
+    },
+    {
+      "path": ".progress-observatory.json",
+      "head_sha256": "b6569ed3671261d945411127cc4dedffad0a64cdcb7b4a4e51a044ebf3f5986a",
+      "working_sha256": "fde50714265c8231cd702a3f810e71969dc38463db0a35f4be7af7f42b45aeaf",
+      "working_bytes": 79117,
+      "deltas": [
+        {
+          "path": "/evidence/source/revision",
+          "before": "6b220f8fed409466d4622d165db6c65ee436b9ba",
+          "after": "59f2bda17c14121040a3c36e2143b58b258e377c"
+        },
+        {
+          "path": "/frontier/movement/items/0/to_revision",
+          "before": "6b220f8fed409466d4622d165db6c65ee436b9ba",
+          "after": "59f2bda17c14121040a3c36e2143b58b258e377c"
+        },
+        {
+          "path": "/frontier/movement/to_revision",
+          "before": "6b220f8fed409466d4622d165db6c65ee436b9ba",
+          "after": "59f2bda17c14121040a3c36e2143b58b258e377c"
+        },
+        {
+          "path": "/generated_at",
+          "before": "2026-10-13T21:41:40.683129+00:00",
+          "after": "2026-10-13T21:52:27.124507+00:00"
+        },
+        {
+          "path": "/methodology/review_lag_commits",
+          "before": 340,
+          "after": 341
+        },
+        {
+          "path": "/source_revision",
+          "before": "6b220f8fed409466d4622d165db6c65ee436b9ba",
+          "after": "59f2bda17c14121040a3c36e2143b58b258e377c"
+        }
+      ],
+      "kind": "generated_revision_and_review_lag_metadata"
+    },
+    {
+      "path": ".proof-kind-history.jsonl",
+      "head_sha256": "76b5c64aa74d377fd666d54ed5ceaf07fd8b3468492af28556c21de93c1c6fed",
+      "working_sha256": "3658e4efae88eb41fcd97990b278780cfebcf8b5ffcd582b5d191fbbdf400aea",
+      "working_bytes": 72451,
+      "kind": "current_session_timestamp_only",
+      "prior373records_byte_identical": true,
+      "scientific_metrics_unchanged": true,
+      "deltas": [
+        {
+          "path": "/date",
+          "before": "2026-10-13T21:00:38.743508+00:00",
+          "after": "2026-10-13T21:52:12.271854+00:00"
+        }
+      ]
+    },
+    {
+      "path": ".proof-kind-summary.json",
+      "head_sha256": "b6ad34abedb619a42d78614ffa77fdecce3a3b03b4ce2d57c883c3a43e3fc96f",
+      "working_sha256": "b473b06140402d9a011b104edc2ac37bc140510ffe64a62f6a4da905ed1ed558",
+      "working_bytes": 3145,
+      "deltas": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T21:40:15.986305+00:00",
+          "after": "2026-10-13T21:52:07.080331+00:00"
+        }
+      ],
+      "kind": "generated_timestamp_only"
+    },
+    {
+      "path": ".references-db",
+      "head_sha256": "4705f48d3db3cfa3d067d6785f1748205ebcc96bb82b1a0d647df2c0d188f79f",
+      "working_sha256": "9d2d1a5e2ad17f31a394e4267c264cb891ed9527981323cccae18c7f1e47f3a3",
+      "working_bytes": 2651097,
+      "deltas": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T15:40:21.163564",
+          "after": "2026-10-13T15:52:12.351685"
+        }
+      ],
+      "kind": "generated_timestamp_only"
+    },
+    {
+      "path": ".session-continuity.json",
+      "head_sha256": "dce8350c25142decb4f74365648ded99200af6e4aa41fd66c7a8ee6c8d7b54f6",
+      "working_sha256": "5cba33954a664d4af018a29ab9360120be4f28f6662b9236539d6cc31ddf215e",
+      "working_bytes": 1985392,
+      "deltas": [
+        {
+          "path": "/events",
+          "before_length": 1856,
+          "after_length": 1859,
+          "added": [
+            {
+              "type": "milestone",
+              "target": "validation-stats-refreshed",
+              "message": "Fresh canonical metrics completed with census_current=true, 560 genuine proofs and all 10 honesty-detector self-tests passing. Six source-matched integrity reports transferred after independent review; remaining canonical reference and proof-metrics scans are running before deployment.",
+              "timestamp": "2026-10-13T21:45:19.171233+00:00",
+              "git_hash": "6b220f8fe",
+              "branch": "main",
+              "channel": "activity",
+              "depth": 1,
+              "analogy": "The counters now come from the current source, while known gaps and historical warnings remain visible.",
+              "analogy_conf": 95,
+              "event_id": "a351f325-4779-4f1d-9538-55bc96d3520f",
+              "session_id": "954",
+              "investigation_id": "validation-batch-publication-2026-10-13",
+              "agent": "Codex",
+              "attribution": "explicit"
+            },
+            {
+              "type": "milestone",
+              "target": "validation-deploying",
+              "message": "Signed release 59f2bda17c14121040a3c36e2143b58b258e377c pushed to both mirrors. Canonical statistics and report checks passed. Normal deployment is regenerating app/paper assets with strict glossary publication gate enabled; public byte and browser readbacks follow.",
+              "timestamp": "2026-10-13T21:48:53.721308+00:00",
+              "git_hash": "59f2bda17",
+              "branch": "main",
+              "channel": "activity",
+              "depth": 1,
+              "analogy": "The verified files are being published, then checked again through the public site.",
+              "analogy_conf": 95,
+              "event_id": "3b69fd35-d0be-411b-9cf2-2b03f1ac6f2d",
+              "session_id": "954",
+              "investigation_id": "validation-batch-publication-2026-10-13",
+              "agent": "Codex",
+              "attribution": "explicit"
+            },
+            {
+              "type": "milestone",
+              "target": "validation-code-live",
+              "message": "Worker code, 742 Lean source files, declaration index, Atlas and paper assets synchronized. Public HTML and JavaScript syntax checks passed. Normal production browser smoke and final data sync are in progress; exact public revision readback is still pending.",
+              "timestamp": "2026-10-13T21:51:55.140071+00:00",
+              "git_hash": "59f2bda17",
+              "branch": "main",
+              "channel": "activity",
+              "depth": 1,
+              "analogy": "The new app is reachable, and the public checks are now exercising it before completion is recorded.",
+              "analogy_conf": 95,
+              "event_id": "5fc09c31-250f-4c9e-942c-6c9f894f83b1",
+              "session_id": "954",
+              "investigation_id": "validation-batch-publication-2026-10-13",
+              "agent": "Codex",
+              "attribution": "explicit"
+            }
+          ],
+          "removed": []
+        },
+        {
+          "path": "/generated_at",
+          "before": "2026-10-13T21:41:41.016661Z",
+          "after": "2026-10-13T21:52:27.370789Z"
+        },
+        {
+          "path": "/source_revision",
+          "before": "6b220f8fed409466d4622d165db6c65ee436b9ba",
+          "after": "59f2bda17c14121040a3c36e2143b58b258e377c"
+        }
+      ],
+      "kind": "generated_continuity_projection"
+    },
+    {
+      "path": ".signature-drift.json",
+      "head_sha256": "e86232c599267c6153a1bcaa4d8a9452581c73593933e4f0c3b7daa952c0759a",
+      "working_sha256": "a18e4317d0eb614387aaceec288345983db7b349320dba99b930c03947a23462",
+      "working_bytes": 162,
+      "deltas": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T15:40:21.978333",
+          "after": "2026-10-13T15:52:13.156140"
+        },
+        {
+          "path": "/previous_snapshot",
+          "before": "2026-10-13T14:51:23.679885",
+          "after": "2026-10-13T15:47:52.694021"
+        }
+      ],
+      "kind": "generated_snapshot_metadata"
+    },
+    {
+      "path": ".signature-registry",
+      "head_sha256": "b1f1d16cb79c86917c46c154d2e043a01341465796e3e7a0465063894fca90ea",
+      "working_sha256": "39ec4c096185df9b2b53623c86de8030505ea0183f713427595922a67869c7af",
+      "working_bytes": 9565350,
+      "deltas": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T15:40:21.978588",
+          "after": "2026-10-13T15:52:13.156450"
+        }
+      ],
+      "kind": "generated_timestamp_only"
+    },
+    {
+      "path": ".sorry-db",
+      "head_sha256": "1d135d341673c1cca018ee0b433f503410d6b47378c22322d848db015c880bc2",
+      "working_sha256": "6f3904baa6ae83531652b98c177478b91e811f30d9c8c25d3266022059816f7e",
+      "working_bytes": 3420507,
+      "deltas": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T15:38:05.400392",
+          "after": "2026-10-13T15:51:47.703221"
+        }
+      ],
+      "kind": "generated_timestamp_only"
+    },
+    {
+      "path": ".trust-weighted.json",
+      "head_sha256": "6e67b89ac7d2e2762ca4eea0c830c02418de42307b671323b50b3e8dc62a9ffd",
+      "working_sha256": "907bdb298d34aa60bc99359ed151f30d3ecd5048162eb0e3d5d89b7a8bb7bc14",
+      "working_bytes": 3328,
+      "deltas": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T21:40:21.087904+00:00",
+          "after": "2026-10-13T21:52:12.271854+00:00"
+        }
+      ],
+      "kind": "generated_timestamp_only"
+    },
+    {
+      "path": "JOURNAL/activity.log",
+      "head_sha256": "3cca35baa26e3dadaeabfdacb605f107807462afec4b2789267c6980f3e94fa9",
+      "working_sha256": "09b242baa6bde86836854e6964ffcec1f9b0c29cf64705b0c76db0d88930bf44",
+      "working_bytes": 1080142,
+      "kind": "append_only_activity",
+      "head_is_exact_byte_prefix": true,
+      "added_lines": 42,
+      "authored_lines": [
+        "[15:48:53] milestone | validation-deploying | Signed release 59f2bda17c14121040a3c36e2143b58b258e377c pushed to both mirrors. Canonical statistics and report checks passed. Normal deployment is regenerating app/paper assets with strict glossary publication gate enabled; public byte and browser readbacks follow. || The verified files are being published, then checked again through the public site. (plg 95/100)",
+        "[15:51:55] milestone | validation-code-live | Worker code, 742 Lean source files, declaration index, Atlas and paper assets synchronized. Public HTML and JavaScript syntax checks passed. Normal production browser smoke and final data sync are in progress; exact public revision readback is still pending. || The new app is reachable, and the public checks are now exercising it before completion is recorded. (plg 95/100)",
+        "[15:58:36] milestone | validation-public-readback | Normal deployment completed. All 28 full freshness checks are current; independent public source and catalogue readbacks passed. || The live app and its statistics match the verified release. The final mobile check and publication records are being completed. (plg 95/100)"
+      ],
+      "event_types": {
+        "context": 13,
+        "limits": 13,
+        "vitals": 13,
+        "milestone": 3
+      }
+    },
+    {
+      "path": "data/experiment-benchmark.json",
+      "head_sha256": "f5bd0243e1d871bf8b9965bd34411d5dcf249a873f5c2cd940bd4f6ad059b004",
+      "working_sha256": "069f3c3949ae3f5d618ba4a05fef6fda0dec77d3b9345c89e6206bc4d1d54697",
+      "working_bytes": 329847,
+      "deltas": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T21:40:16.385249+00:00",
+          "after": "2026-10-13T21:52:07.562073+00:00"
+        }
+      ],
+      "kind": "generated_timestamp_only"
+    }
+  ],
+  "new_task_events": [
+    {
+      "path": "JOURNAL/events/954/3b69fd35-d0be-411b-9cf2-2b03f1ac6f2d.json",
+      "sha256": "5a42c1c5159eab2cd57b81b38df9fe319e7595d5847c92c8a0b661f21954be61",
+      "record": {
+        "type": "milestone",
+        "target": "validation-deploying",
+        "message": "Signed release 59f2bda17c14121040a3c36e2143b58b258e377c pushed to both mirrors. Canonical statistics and report checks passed. Normal deployment is regenerating app/paper assets with strict glossary publication gate enabled; public byte and browser readbacks follow.",
+        "timestamp": "2026-10-13T21:48:53.721308+00:00",
+        "git_hash": "59f2bda17",
+        "branch": "main",
+        "channel": "activity",
+        "depth": 1,
+        "analogy": "The verified files are being published, then checked again through the public site.",
+        "analogy_conf": 95,
+        "event_id": "3b69fd35-d0be-411b-9cf2-2b03f1ac6f2d",
+        "session_id": "954",
+        "investigation_id": "validation-batch-publication-2026-10-13",
+        "agent": "Codex",
+        "attribution": "explicit"
+      }
+    },
+    {
+      "path": "JOURNAL/events/954/556998a5-82cd-4bc7-b1b9-edd2daecbd83.json",
+      "sha256": "f884dd1536d6e7130c12b806133fb69700ee8e194e7f92989965464bbe466423",
+      "record": {
+        "type": "milestone",
+        "target": "validation-public-readback",
+        "message": "Normal deployment completed. All 28 full freshness checks are current; independent public source and catalogue readbacks passed.",
+        "timestamp": "2026-10-13T21:58:36.241300+00:00",
+        "git_hash": "59f2bda17",
+        "branch": "main",
+        "channel": "activity",
+        "depth": 1,
+        "analogy": "The live app and its statistics match the verified release. The final mobile check and publication records are being completed.",
+        "analogy_conf": 95,
+        "event_id": "556998a5-82cd-4bc7-b1b9-edd2daecbd83",
+        "session_id": "954",
+        "investigation_id": "validation-batch-publication-2026-10-13",
+        "agent": "Codex",
+        "attribution": "explicit"
+      }
+    },
+    {
+      "path": "JOURNAL/events/954/5fc09c31-250f-4c9e-942c-6c9f894f83b1.json",
+      "sha256": "a8f98fd336cec072035238c8e00258c407976bd5a8359d728167affc3c196ac8",
+      "record": {
+        "type": "milestone",
+        "target": "validation-code-live",
+        "message": "Worker code, 742 Lean source files, declaration index, Atlas and paper assets synchronized. Public HTML and JavaScript syntax checks passed. Normal production browser smoke and final data sync are in progress; exact public revision readback is still pending.",
+        "timestamp": "2026-10-13T21:51:55.140071+00:00",
+        "git_hash": "59f2bda17",
+        "branch": "main",
+        "channel": "activity",
+        "depth": 1,
+        "analogy": "The new app is reachable, and the public checks are now exercising it before completion is recorded.",
+        "analogy_conf": 95,
+        "event_id": "5fc09c31-250f-4c9e-942c-6c9f894f83b1",
+        "session_id": "954",
+        "investigation_id": "validation-batch-publication-2026-10-13",
+        "agent": "Codex",
+        "attribution": "explicit"
+      }
+    }
+  ],
+  "findings": {
+    "unrelated_authored_source_changes_found": false,
+    "scientific_measurement_records_unchanged": true,
+    "proof_counts_and_signatures_unchanged": true,
+    "timestamp_only_paths": [
+      ".axiom-discharge-report.json",
+      ".axiom-stratification.json",
+      ".conclusion-defeq-report.json",
+      ".conditional-form-report.json",
+      ".effort-summary.json",
+      ".exfalso-vacuous-report.json",
+      ".honesty-self-test.json",
+      ".module-import-graph.json",
+      ".proof-kind-summary.json",
+      ".references-db",
+      ".signature-registry",
+      ".sorry-db",
+      ".trust-weighted.json",
+      "data/experiment-benchmark.json"
+    ],
+    "all_prior_activity_bytes_preserved": true,
+    "all_prior_continuity_events_preserved": true,
+    "prior373proof_history_records_byte_identical": true,
+    "session954history_only_timestamp_changed": true
+  },
+  "scope_limits": [
+    "Read-only diff-preservation and attribution review; not an independent deployment, freshness or browser rerun.",
+    "New META publication files and new authored continuity outcome were added during review and are outside this23-path staging whitelist; root owns their separate evidence review.",
+    "Unrelated untracked agent directories and logs are excluded.",
+    "The latest public-readback event postdates the generated continuity snapshot; no claim that this snapshot already contains that later event.",
+    "Review binds exact hashes. Any subsequent emitter/report update needs a separate delta check before staging."
+  ],
+  "repository_mutations": [],
+  "builds_or_generators_run": []
+}

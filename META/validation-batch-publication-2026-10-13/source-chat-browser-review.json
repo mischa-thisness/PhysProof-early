@@ -1,0 +1,41 @@
+{
+  "reviewer": "Codex experimental validation root",
+  "reviewed_at": "2026-10-13T21:56:47.930352+00:00",
+  "method": "Direct browser interaction through Codex CUA; public production page reloaded after final data sync",
+  "release": "59f2bda17c14121040a3c36e2143b58b258e377c",
+  "url": "https://physproof.thisness.us/live",
+  "results": {
+    "header": {
+      "markers": 97,
+      "validation_files_with_markers": 48,
+      "validation_files_total": 104,
+      "benchmark_records": 359
+    },
+    "derived_popup": {
+      "reviewed_bound_rows": 22,
+      "highlight_cards": 6,
+      "teleportation_expanded": true,
+      "dense_coding_expanded": true,
+      "separate_hom_note_observations_unreviewed": true
+    },
+    "teleportation_scope": "Finite deterministic measure-and-prepare qubit channels; equal-weight six-Pauli-input average <=2/3; attaining channel; encoded [0.79,0.81] above ceiling. Postselection and apparatus identification explicitly external.",
+    "dense_coding_scope": "One transmitted qubit; arbitrary finite shared entanglement, local CPTP encoding, joint POVM; at most four perfectly distinguishable messages; Bell/Pauli attainment. No general noisy/asymptotic capacity claim.",
+    "empirical_popup": {
+      "reviewed_bound_rows": 22,
+      "teleportation_review_visible": true,
+      "dense_coding_review_visible": true,
+      "values_and_bands_preserved": true
+    },
+    "hom_source_link": {
+      "url": "https://physproof.thisness.us/?file=PhysProof%2FPhysics%2FQuantum%2FHongOuMandel.lean",
+      "opens_new_tab": true,
+      "source_modal_visible": true,
+      "actual_Lean_source_visible": true
+    },
+    "console_errors": {
+      "live_dashboard": [],
+      "hom_source_page": []
+    }
+  },
+  "limitations": "This receipt records UI behavior and displayed scope. Independent API/source and canonical build receipts provide mathematical and source freshness evidence. Mobile checks performed by integrator reviewer."
+}
