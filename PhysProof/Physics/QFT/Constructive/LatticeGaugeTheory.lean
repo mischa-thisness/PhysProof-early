@@ -707,9 +707,11 @@ noncomputable def stringTension (W : ℕ → ℕ → ℝ) : ℝ :=
     ⟨W(I×J)⟩ ≈ (β/2N)^{IJ} for SU(N) in d=4
 
     This gives an area law with σ ≈ -log(β/2N), confirming confinement
-    at strong coupling. The Wilson loop expectation must be positive
-    (it's a trace of a unitary operator averaged over a positive measure)
-    and bounded by 1 (normalized trace of a unitary).
+    at strong coupling. The fields below ask for strict positivity and
+    for the bound 1 (normalized trace of a unitary). The positivity
+    justification once given here is invalid (s888), and on the side-4
+    torus all-rectangle positivity fails at evidence grade; see the
+    `expectation_pos` docstring.
 
     Reference: Wilson, Phys. Rev. D 10 (1974), eq. (6);
     Creutz, Quarks, Gluons and Lattices, Ch. 5. -/
@@ -728,9 +730,20 @@ structure WilsonLoopExpectation where
       and needs `β > 0` plus a genuine argument (single-plaquette route:
       `g(β) = E[f·exp(βf)]` has `g(0) = 0` and `g' = E[f²·exp(βf)] > 0`).
       What unitarity alone gives is `|⟨W⟩| ≤ 1` — proved for the
-      constructed measure in `PlaquetteExpectation.lean`. An honest
-      constructed instance of THIS structure is road-2026-08-26-003 U4b;
-      until it lands, every instance is spec-level data. -/
+      constructed measure in `PlaquetteExpectation.lean`.
+
+      2026-10-13 (road-2026-08-26-003 U4b-iii superseded, Mischa's decision
+      "reflect"): for SU(2) on the side-4, d = 4 torus with the full
+      action, no honest instance with `expectation := wilsonW … x μ ν` and
+      `μ ≠ ν` exists, at evidence grade, not kernel-checked:
+      `W(5,5) = −β⁷/65536 + O(β⁹)` is negative for small `β > 0`
+      (`META/claude-project/m1-route-options-2026-10-12.md`). The `μ = ν`
+      case does give an instance (kernel-checked in scratch), but only the
+      vacuous `W ≡ 1`. SU(N ≥ 3) and other sides were not examined. Read
+      this structure as an infinite-volume interface (`stringTension` is an
+      `n → ∞` limit): every instance is spec-level data, and none is
+      scheduled. Finite-box positivity for the constructed measure is
+      road-2026-10-13-001. -/
   expectation_pos : ∀ I J, 0 < expectation I J
   /-- Wilson loop expectations are bounded by 1 (normalized trace of
       unitary matrices satisfies |Tr(U)/N| ≤ 1). -/
