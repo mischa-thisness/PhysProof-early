@@ -43,10 +43,10 @@ session_daemon_matches() {
 
 sysmetrics_stop() {
     local daemon_stopped=false pidfile pid script
-    for script in emit-sysmetrics.py push-inverter.sh; do
-        case "$script" in
-            emit-sysmetrics.py) pidfile="$PROJECT_DIR/.sysmetrics.pid" ;;
-            push-inverter.sh) pidfile="$PROJECT_DIR/.inverter.pid" ;;
+    for pidfile in "$PROJECT_DIR/.sysmetrics.pid" "$PROJECT_DIR/.inverter.pid" "$PROJECT_DIR/.push-inverter.pid"; do
+        case "${pidfile##*/}" in
+            .sysmetrics.pid) script=emit-sysmetrics.py ;;
+            *) script=push-inverter.sh ;;
         esac
         [ -f "$pidfile" ] || continue
         pid=$(cat "$pidfile" 2>/dev/null)
