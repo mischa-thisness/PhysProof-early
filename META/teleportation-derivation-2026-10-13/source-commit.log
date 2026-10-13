@@ -1,0 +1,59 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+2:10PM INF 0 commits scanned.
+2:10PM INF scanned ~3295809 bytes (3.30 MB) in 5.74s
+2:10PM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 1 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  sorry-db-guard: WARN                                  ║
+  ╚══════════════════════════════════════════════════════════╝
+
+  Staged 2 .lean file(s), but `.sorry-db` is NOT staged, and a
+  fresh scan would change the catalogue (normalized sha256
+  0cc69ad5 → 19e6f9cf).
+  Your working-tree .sorry-db was NOT modified by this check.
+
+  To refresh honestly (scan + classifier — NEVER the scan alone, which
+  strips the 26 permanent-by-design proof_kind tags):
+      bash scripts/sorry-scan.sh && python3 scripts/classify-proof-kind.py
+      git add .sorry-db && git commit --amend --no-edit
+
+  Or, if the drift is intended noise, proceed as-is — `make end` runs
+  the full scan+classify pipeline at close-out.
+
+  Bypass switches:
+      SKIP_SORRY_DB_GUARD=1 git commit ...   # skip this check
+      git commit --no-verify                  # skip all hooks
+      STRICT=1                                # escalates this WARN
+                                              # to a BLOCK in shell env
+
+✅ Pre-commit checks passed - proceeding with commit
+[codex/teleportation-derivation 86ec2ad38] Derive sharp classical teleportation fidelity ceiling
+ 16 files changed, 42474 insertions(+), 48 deletions(-)
+ create mode 100644 META/teleportation-derivation-2026-10-13/bound-widening.json
+ create mode 100644 META/teleportation-derivation-2026-10-13/build-status-final.json
+ create mode 100644 META/teleportation-derivation-2026-10-13/conditional-form.json
+ create mode 100644 META/teleportation-derivation-2026-10-13/full-build-final.log
+ create mode 100644 META/teleportation-derivation-2026-10-13/full-build-input.json
+ create mode 100644 META/teleportation-derivation-2026-10-13/full-build.log.gz
+ create mode 100644 META/teleportation-derivation-2026-10-13/independent-review.json
+ create mode 100644 META/teleportation-derivation-2026-10-13/lean-input-manifest.json
+ create mode 100644 META/teleportation-derivation-2026-10-13/preservation.json
+ create mode 100644 META/teleportation-derivation-2026-10-13/submission.md
+ create mode 100644 META/teleportation-derivation-2026-10-13/targeted-build.log.gz
+ create mode 100644 META/teleportation-derivation-2026-10-13/unused-hypothesis.json
+ create mode 100644 META/teleportation-derivation-2026-10-13/vacuous.json
+ create mode 100644 META/teleportation-derivation-2026-10-13/validation.json
+ create mode 100644 PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean

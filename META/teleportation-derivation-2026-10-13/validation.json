@@ -38,7 +38,7 @@
   ],
   "no_new_axioms_or_sorry": true,
   "cache": "Private COW .lake; no symlinks within first three levels; copied completed cloning worker cache",
-  "build_limitation": "Dirty-base full build with exact unchanged content fingerprint; signed commit and clean-source confirmation follow separately",
+  "build_limitation": "Private dependency/build caches reused; no anonymous fresh bootstrap or separate kernel replay claimed.",
   "bounds": "Source preservation proves every prior declaration and all3experiment records unchanged. Generic bound checker clean but compared0bands; not used as sole evidence.",
   "source_scan": {
     "theorems_scanned": 27,
@@ -56,6 +56,14 @@
     "build-status-final.json": {
       "sha256": "3f32f880ff6c9f9d018ebe938d3cc32942e9485de4a944ccba72293b3a9827d4",
       "bytes": 520
+    },
+    "clean-source-build-status.json": {
+      "sha256": "b34132175d24ab24eea4bfd2295aa5013b3f630ec09cf32ed701e047d72e2eae",
+      "bytes": 519
+    },
+    "clean-source-build.log.gz": {
+      "sha256": "f98023cc4d7e02119a3f7a0670a1a420ef36d6129baf0fbbd2d6719cae366324",
+      "bytes": 299559
     },
     "conditional-form.json": {
       "sha256": "2f6ddd37a447537752c2b9abfbe46ee2eca4a1eeb6754d16c338b3f4aaf1d2ff",
@@ -85,9 +93,17 @@
       "sha256": "f526da377f27a36c311188622282b2b8f8d8bbf77abd2eeb8b19528b0b15673a",
       "bytes": 303
     },
+    "signed-source-receipt.json": {
+      "sha256": "84250b7d900a2f95ab4addb18d8f373f0e853fb157826d0b5cbc64c5160bbef1",
+      "bytes": 1294
+    },
+    "source-commit.log": {
+      "sha256": "2471192d115522344bd243ee5cf163e5e6d3d731a1d2351e4503446fd518d463",
+      "bytes": 3147
+    },
     "submission.md": {
-      "sha256": "6a9085c61ca421031d163e3e802da2a3b23468da4d532446138513bd761d4d80",
-      "bytes": 5272
+      "sha256": "9f6368f4dbe88f806111edfd0f058a5b4493e5a250fc1186c949bc8fe06d654c",
+      "bytes": 5318
     },
     "targeted-build.log.gz": {
       "sha256": "2e00c39fe788d2fb337fb289c21f6bdbc2a4bfeeff3153271f57878b7ebf0b2d",
@@ -101,5 +117,20 @@
       "sha256": "f661036385fc60cec916eeddea94ad158bb664f959aead3dde0c2815e92b9bb1",
       "bytes": 76
     }
+  },
+  "signed_source_commit": "86ec2ad380b7fc9f6f40aec405aca939de11cac0",
+  "clean_source_build": {
+    "state": "passed",
+    "pid": 1685514,
+    "process_started_at": 1791922280.31,
+    "log": "/home/mischa/.codex/worktrees/teleportation-derivation/PhysProof/.last-build-output",
+    "target": "",
+    "started_at": "2026-10-13T20:11:20.389084+00:00",
+    "revision": "86ec2ad380b7fc9f6f40aec405aca939de11cac0",
+    "source_fingerprint": "8771c834b65ab4f867b15353badd4275aeb904941baf844906241c034b0d43f1",
+    "sources_clean": true,
+    "exit_code": 0,
+    "finished_at": "2026-10-13T20:11:22.919513+00:00",
+    "inputs_unchanged": true
   }
 }
