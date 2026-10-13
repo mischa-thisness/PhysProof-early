@@ -75,7 +75,12 @@ def extract_sections() -> List[Tuple[str, str]]:
     and TITLE is the first tuple element. Source order is preserved."""
     tree = ast.parse(COMPOSER.read_text(encoding="utf-8"))
     found: List[Tuple[int, int, str, str]] = []
-    for node in ast.walk(tree):
+    compose = next((node for node in tree.body
+                    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+                    and node.name == "compose"), None)
+    if compose is None:
+        raise ValueError("composer has no compose() function")
+    for node in ast.walk(compose):
         if not isinstance(node, ast.Call):
             continue
         func = node.func
@@ -109,7 +114,13 @@ def build_manifest() -> dict:
 
 def load_manifest() -> Optional[dict]:
     try:
-        return json.loads(MANIFEST.read_text(encoding="utf-8"))
+        data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        if not isinstance(data, dict) or not isinstance(data.get("sections"), list):
+            return None
+        if not all(isinstance(row, dict) and isinstance(row.get("tier"), str)
+                   and isinstance(row.get("title"), str) for row in data["sections"]):
+            return None
+        return data
     except Exception:
         return None
 
@@ -127,6 +138,8 @@ def _diff(current: dict, stored: Optional[dict]) -> List[str]:
             out.append(f"  - (in manifest, not in code) [{s[0]}] {s[1]}")
     if not out and cur != old:
         out.append("  ~ same sections, different ORDER")
+    if stored is not None and stored.get("count") != current["count"]:
+        out.append(f"  ~ manifest count {stored.get('count')} differs from code count {current['count']}")
     return out
 
 
@@ -169,9 +182,15 @@ def main() -> int:
         stored = load_manifest()
         diff = _diff(current, stored)
         if stored is None:
-            print("⚠ briefing section manifest missing — run "
+            print("⚠ briefing section manifest missing or invalid — run "
                   "`python3 scripts/sync-briefing-doc.py --write`")
             return 1
+        doc_text = DOC.read_text(encoding="utf-8") if DOC.is_file() else ""
+        doc_count = re.search(r"renders\s+(\d+)\s+`##`\s+sections", doc_text)
+        if not doc_count:
+            diff.append("  ~ documented section count missing")
+        elif int(doc_count.group(1)) != current["count"]:
+            diff.append(f"  ~ documented count {doc_count.group(1)} differs from code count {current['count']}")
         if diff:
             print(f"⚠ BRIEFING SECTION DRIFT — compose() has {current['count']} "
                   f"sections, manifest has {stored.get('count')}:")

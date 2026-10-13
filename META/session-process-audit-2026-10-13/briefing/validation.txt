@@ -1,0 +1,76 @@
+$ python3 tests/test-briefing-pipeline.py
+Exit: 0
+...........................
+----------------------------------------------------------------------
+Ran 27 tests in 0.224s
+
+OK
+
+$ python3 tests/test-briefing-composition.py
+Exit: 0
+Briefing composed: 6995 bytes (6KB)
+Briefing composed: 7250 bytes (7KB)
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.047s
+
+OK
+
+$ python3 tests/test-briefing-dispatch.py
+Exit: 0
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.404s
+
+OK
+
+$ python3 tests/test-session-workflow.py
+Exit: 0
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 0.250s
+
+OK
+
+$ python3 scripts/sync-briefing-doc.py --check
+Exit: 0
+✓ briefing sections in sync (64 sections)
+
+$ python3 scripts/verify-docs-read.py --self-test
+Exit: 0
+  PASS  zero-read          status=incomplete   exit=1  (POSITIVE CONTROL: nothing read must NOT pass)
+  PASS  all-read           status=ok           exit=0  (every file fully read must pass)
+  PASS  all-partial        status=incomplete   exit=1  (non-tiling bounded reads must NOT satisfy the contract)
+  PASS  one-short          status=incomplete   exit=1  (omitting one mandated file must NOT pass)
+  PASS  irrelevant-reads   status=incomplete   exit=1  (reading unmandated files must NOT pass)
+  PASS  tiled-full         status=ok           exit=0  (bounded reads tiling the WHOLE file must pass)
+  PASS  tiled-gap          status=incomplete   exit=1  (tiles with a one-line gap must NOT pass)
+  PASS  truncated-bare     status=incomplete   exit=1  (a token-capped bare read alone must NOT pass)
+  PASS  truncated-then-tiled status=ok           exit=0  (a capped page plus a tile covering the rest must pass)
+  PASS  missing-transcript status=undetermined exit=2  (absent transcript is UNDETERMINED, not compliant)
+  all fixtures pass
+
+$ bash scripts/driverless-watchdog.sh --self-test
+Exit: 0
+  ok   A fires when the briefing is 60m old and never ingested
+  ok   B stays silent on the same episode (sentinel dedup)
+  ok   C re-arms on a fresh compose
+  ok   D stays silent once the marker is newer than the briefing
+  ok   E stays silent inside the 25m grace (briefing 5m old)
+  ok   F stays silent on the logged ingestion signal (b)
+  ok   G stays silent when a session_end follows the session_start
+  ok   H mark-briefing-ingested.sh assigns this script's sentinel name
+driverless-watchdog self-test: 8 checks, 0 failed
+PASS
+
+$ node --check .claude/hooks/enforce-briefing-ingestion.js
+Exit: 0
+
+$ bash -n scripts/mark-briefing-ingested.sh
+Exit: 0
+
+$ python3 -m py_compile scripts/compose-briefing.py scripts/compose-briefing-doctor.py scripts/briefing-self-audit.py scripts/sync-briefing-doc.py
+Exit: 0
+
+$ git diff --check
+Exit: 0

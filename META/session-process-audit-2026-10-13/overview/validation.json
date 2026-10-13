@@ -1,0 +1,123 @@
+{
+  "investigation": "session-process-audit-2026-10-13",
+  "author": "Codex session process audit",
+  "validated_source_commit": "9fef4b99e84a9bb39c68e66b45213ed249fc2a8a",
+  "results": {
+    "make test-session": {
+      "exit_code": 0,
+      "python_tests": 302,
+      "shell_checks": 38
+    },
+    "make audit-session": {
+      "status": "pass",
+      "script_count": 369,
+      "static_reference_count": 241
+    },
+    "make docs-gate-selftest": {
+      "exit_code": 0,
+      "tests": 15
+    },
+    "make test": {
+      "exit_code": 2,
+      "unresolved_failure": "pre-existing C3 header harness: refreshLiveActivity is not defined"
+    }
+  },
+  "publication": {
+    "main_updated": false,
+    "deployed": false
+  },
+  "evidence": [
+    {
+      "path": "META/session-process-audit-2026-10-13/overview/browser-rechecks-with-build-deps.json",
+      "sha256": "1ec25b83ec1aac2ec7094475817933cfecfad3666ce5c4c1a279506cd1a7a8ab"
+    },
+    {
+      "path": "META/session-process-audit-2026-10-13/overview/browser-rechecks-with-build-deps.log",
+      "sha256": "3a1d7a6822aaf7f8bdb177d983b8e59035a49a2d818b6eac0dbcd7cb93ebd96a"
+    },
+    {
+      "path": "META/session-process-audit-2026-10-13/overview/browser-rechecks.json",
+      "sha256": "6322a0213368d22d4518aa4e13634f771188cd2918e0a4a7f7a9cbc412b98614"
+    },
+    {
+      "path": "META/session-process-audit-2026-10-13/overview/browser-rechecks.log",
+      "sha256": "cac0c3eaead5a882126a36228df8c76218a9609c2ba772cdfba23f178dcc7edf"
+    },
+    {
+      "path": "META/session-process-audit-2026-10-13/overview/full-suite-fixture.json",
+      "sha256": "a056dfd501e7c7cb806a80740a40b6ac04b1efff14333f88d46b88c7d18ea769"
+    },
+    {
+      "path": "META/session-process-audit-2026-10-13/overview/make-guard-negative-control.log",
+      "sha256": "c1b635d1cd5d3db84b718c1fa1303a1ebb83a31842c59472ed8a8028c577751e"
+    },
+    {
+      "path": "META/session-process-audit-2026-10-13/overview/make-ordering-after.log",
+      "sha256": "287aa1996cda03a67f98392eec695ca3ee2cc9079194fa00e1a1c8d82aecc24a"
+    },
+    {
+      "path": "META/session-process-audit-2026-10-13/overview/make-ordering-before.log",
+      "sha256": "06879bafc4a556d9bee8df09ca1a2ef1e5cb46f2bfbd9a85a84bb0a56dbc4a55"
+    },
+    {
+      "path": "META/session-process-audit-2026-10-13/overview/make-ordering-control.json",
+      "sha256": "14f9abd1b7ebe5cdd63cf1b5e9c8fb41db1d4359d24ac3abdf1a77c28fc9e714"
+    },
+    {
+      "path": "META/session-process-audit-2026-10-13/overview/make-test-final.json",
+      "sha256": "12aab8a5c4b84d7bd88f6280ca127ec6333daf4b8529a15cbcc34e21b5ed03b9"
+    },
+    {
+      "path": "META/session-process-audit-2026-10-13/overview/make-test-final.log",
+      "sha256": "09507e9025797c87822ac81d8aae33637cd6f9c3a42760c637bb5633c601c7bb"
+    },
+    {
+      "path": "META/session-process-audit-2026-10-13/overview/make-test-remainder.json",
+      "sha256": "407a151da59df794270d809b76008273aad9988de64c08b8b879d98896d3f217"
+    },
+    {
+      "path": "META/session-process-audit-2026-10-13/overview/make-test-remainder.log",
+      "sha256": "b101359acab2e8ba5974ad1de6c9a4e3a0552606757a575ad9ac27676327b077"
+    },
+    {
+      "path": "META/session-process-audit-2026-10-13/overview/make-test-result.json",
+      "sha256": "3aabf9497553c7de5700fdf108219c5a92dd99abd678e82b026899d914c273cc"
+    },
+    {
+      "path": "META/session-process-audit-2026-10-13/overview/make-test-second.json",
+      "sha256": "b4d9e9b231d026f5fde518e3c41786cb46173c57e212409a36abca6df67d9d6a"
+    },
+    {
+      "path": "META/session-process-audit-2026-10-13/overview/make-test-second.log",
+      "sha256": "de8298ffda2b5c9d31380b6e319851c44ed0c2cf3c9895998098f6a5fd885d13"
+    },
+    {
+      "path": "META/session-process-audit-2026-10-13/overview/make-test.log",
+      "sha256": "96182d68d338917a5d8abc609f053cdbfdb7cf198beec2cadf3a5de3844249dd"
+    },
+    {
+      "path": "META/session-process-audit-2026-10-13/overview/report.md",
+      "sha256": "ca82137fc2b80fca53e750e9d264dc03bc88f1197ef6b91a08d94dea3fe044e9"
+    },
+    {
+      "path": "META/session-process-audit-2026-10-13/overview/script-inventory.json",
+      "sha256": "84028376136a0acf192c4ad0a1b787b5286cad8847442b7d9cd22a8a49927f43"
+    },
+    {
+      "path": "META/session-process-audit-2026-10-13/overview/source-receipt.json",
+      "sha256": "bdae98aba5bf74c80b7da5c8a8cc6ef87db40636fefa5857088c8b1b74d23db6"
+    },
+    {
+      "path": "META/session-process-audit-2026-10-13/overview/test-session-final.json",
+      "sha256": "b59640f724ddf536ca62eefa450f6df0ef38e204f4ffda85b358b2055091b36c"
+    },
+    {
+      "path": "META/session-process-audit-2026-10-13/overview/test-session-final.log",
+      "sha256": "b04d08066a67be502cc079ec6a7dbc0ce1ff9ecc143d870cef438251ae668320"
+    },
+    {
+      "path": "META/session-process-audit-2026-10-13/overview/test-session.log",
+      "sha256": "393e94272847a649c1f497d963c5f165dfd4ecd0b4f1b04ff706b9cbdea14171"
+    }
+  ]
+}

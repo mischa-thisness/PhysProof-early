@@ -31,21 +31,8 @@ PID_FILE="$PROJECT_DIR/.push-inverter.pid"
 LOCK_FILE="$PROJECT_DIR/.push-inverter.lock"
 
 pid_is_inverter() {
-    # PID-reuse guard: argv[0] must be bash AND an argv element must name this
-    # script. PID files survive reboots; a recycled PID can be any same-user
-    # process (and `vim scripts/push-inverter.sh` must NOT match).
-    local pid="$1" cmd argv0
-    cmd=$(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null) || return 1
-    [ -n "$cmd" ] || return 1
-    case "$cmd" in
-        *push-inverter.sh*) ;;
-        *) return 1 ;;
-    esac
-    argv0="${cmd%% *}"
-    case "${argv0##*/}" in
-        bash*|sh) return 0 ;;
-        *) return 1 ;;
-    esac
+    python3 "$SCRIPT_DIR/_daemon_identity.py" --root "$PROJECT_DIR" \
+        --pid "$1" --name inverter
 }
 
 kill_stale_daemon() {
@@ -70,8 +57,8 @@ kill_stale_daemon() {
             kill -0 "$old_pid" 2>/dev/null || break
             sleep 0.5
         done
-        # Force kill if still alive
-        if kill -0 "$old_pid" 2>/dev/null; then
+        # Recheck identity after waiting; PID files and process IDs can drift.
+        if kill -0 "$old_pid" 2>/dev/null && pid_is_inverter "$old_pid"; then
             kill -KILL "$old_pid" 2>/dev/null || true
             echo "push-inverter: force-killed stale daemon pid=$old_pid" >&2
         fi

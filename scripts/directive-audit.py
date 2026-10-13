@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import importlib.util
 import re
 import subprocess
 import sys
@@ -56,29 +57,48 @@ def parse_active_directives(text: str) -> List[str]:
     Protocol) lives outside DIRECTIVES.md entirely. A superseded directive is
     a historical record, not a rule in force.
     """
-    lines = text.splitlines()
+    entries = []
+    current = []
     in_active = False
-    out: List[str] = []
-    for ln in lines:
-        stripped = ln.strip()
-        if stripped.startswith("## Active"):
-            in_active = True
+    for line in text.splitlines():
+        if line.startswith("## "):
+            if current:
+                entries.append(" ".join(current))
+                current = []
+            # Dated active amendments may follow the historical Superseded
+            # section (the coordination revision does); they remain in force.
+            in_active = bool(re.search(r"\bactive\b", line, re.I))
             continue
-        if stripped.startswith("## ") and in_active:
-            break
-        if in_active and stripped.startswith("- ["):
-            # `- [pre-s310, superseded by sNNN] ...` — retired in place.
-            prefix_end = stripped.find("]")
-            prefix = stripped[:prefix_end + 1].lower() if prefix_end > 0 else ""
-            if "superseded" in prefix:
-                continue
-            out.append(stripped[2:].strip())
-    return out
+        if not in_active:
+            continue
+        if line.startswith("- ["):
+            if current:
+                entries.append(" ".join(current))
+            current = [line[2:].strip()]
+        elif current and line[:1].isspace():
+            current.append(line.strip())
+        elif line.startswith("#") and current:
+            entries.append(" ".join(current))
+            current = []
+    if current:
+        entries.append(" ".join(current))
+    return [entry for entry in entries
+            if "superseded" not in entry.partition("]")[0].lower()]
+
+
+def _script_module(name):
+    spec = importlib.util.spec_from_file_location(name.replace("-", "_"),
+                                                Path(__file__).resolve().parent / (name + ".py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def recent_sessions(n: int) -> List[Path]:
     """Return the last n session-*.md journal files, newest last."""
-    journals = sorted(JOURNAL_DIR.glob("session-*.md"))
+    journals = sorted((p for p in JOURNAL_DIR.glob("session-*.md")
+                       if re.fullmatch(r"session-\d+\.md", p.name)),
+                      key=lambda p: int(p.stem.removeprefix("session-")))
     return journals[-n:] if journals else []
 
 
@@ -181,21 +201,16 @@ def audit_auto_deploy(sessions: int, act_lines: List[str], journals: List[Path],
 
 def audit_journal_content(sessions: int, act_lines: List[str], journals: List[Path], commits: List[str]) -> Tuple[str, str, int]:
     """Write real journal content before cycling — auto-generated journals are stubs."""
-    # Heuristic: real journals are > 2000 bytes with narrative sections.
-    # Stubs are typically < 800 bytes or dominated by auto-generated boilerplate.
-    stubs = 0
-    for j in journals:
-        try:
-            size = j.stat().st_size
-        except OSError:
-            continue
-        if size < 1500:
-            stubs += 1
-    if stubs == 0:
-        return "pass", "all recent journals have substantive content", 0
-    if stubs < 2:
-        return "warn", f"{stubs} short journal(s) — verify not auto-stubs", stubs
-    return "fail", f"{stubs} short journals — likely unfilled auto-stubs", stubs
+    if not journals:
+        return "unaudited", "no journals available", 0
+    checker = _script_module("journal-quality")
+    findings = []
+    for journal in journals:
+        for diagnostic in checker.content_diagnostics(journal):
+            findings.append(f"{journal.name}: {diagnostic}")
+    if findings:
+        return "warn", "; ".join(findings), len(findings)
+    return "pass", "recent journals have no named editorial defects", 0
 
 
 def audit_loop_stops(sessions: int, act_lines: List[str], journals: List[Path], commits: List[str]) -> Tuple[str, str, int]:
@@ -206,30 +221,18 @@ def audit_loop_stops(sessions: int, act_lines: List[str], journals: List[Path], 
         text = STOP_LOG.read_text(encoding="utf-8", errors="replace")
     except Exception:
         return "unaudited", "stop log unreadable", 0
-    # Count stop reasons by type in the log.
-    # s397 charter: legitimate stops are budget_pct (rate-limit hit),
-    # regime_land_informational (logged but doesn't halt the loop),
-    # and user `make loop-end`. regime_land (legacy halt) is also
-    # accepted for backward compatibility with pre-s397 logs.
-    early_stops = 0
-    late_stops = 0
-    for ln in text.splitlines():
-        if "stop_reason=budget_pct" in ln:
-            late_stops += 1
-        elif "stop_reason=regime_land_informational" in ln:
-            # s397: informational LAND, loop continues — not a stop
-            continue
-        elif "stop_reason=regime_land" in ln:
-            # Pre-s397 legacy stop reason; charter no longer halts on LAND
-            late_stops += 1
-        elif "stop_reason=no-op" in ln:
-            # no-op is informational
-            continue
-        elif "stop_reason=" in ln:
-            early_stops += 1
-    if early_stops == 0:
-        return "pass", f"{late_stops} legitimate stops (rate-limit / pre-s397 LAND)", late_stops
-    return "warn", f"{early_stops} early stops + {late_stops} legitimate", early_stops
+    # The immutable log includes historical stops; identify this as lifetime
+    # evidence rather than implying that an approximate N-session window is exact.
+    reasons = re.findall(r"stop_reason=([\w-]+)", text)
+    informational = {"regime_land_informational", "no-op", "loop_lock_contended"}
+    legitimate = {"budget_pct", "regime_land", "budget_exhausted", "regime_error",
+                  "svg_overlap", "svg_missing", "svg_twin_missing", "user_loop_end"}
+    if not reasons:
+        return "unaudited", "no stop-reason entries", 0
+    unexpected = [reason for reason in reasons if reason not in informational | legitimate]
+    if unexpected:
+        return "warn", f"lifetime log: {len(unexpected)} unexpected stops ({', '.join(sorted(set(unexpected)))})", len(unexpected)
+    return "pass", "lifetime log contains only documented or historical stop reasons", len(reasons)
 
 
 def audit_svg_emissions(sessions: int, act_lines: List[str], journals: List[Path], commits: List[str]) -> Tuple[str, str, int]:
@@ -445,17 +448,18 @@ def main() -> int:
     p.add_argument("--json", action="store_true", help="machine-readable output only")
     args = p.parse_args()
 
+    if args.sessions < 1:
+        p.error("--sessions must be positive")
     report = audit_all(args.sessions)
 
-    with OUT_JSON.open("w") as f:
-        json.dump(report, f, indent=2, sort_keys=False)
-        f.write("\n")
+    from _atomic_json import write_json
+    write_json(OUT_JSON, report, trailing_newline=True)
 
     if args.json:
         print(json.dumps(report, indent=2))
     else:
         print(render_summary(report, brief=args.brief))
-    return 0
+    return int("error" in report or report.get("counts_by_status", {}).get("error", 0) > 0)
 
 
 if __name__ == "__main__":

@@ -27,7 +27,14 @@ function functionSource(name) {
 function fakeElement(id) {
   const attrs = {};
   return {
-    id, innerHTML: '', textContent: '', style: {}, classList: { _s: new Set(), add(c) { this._s.add(c); }, contains(c) { return this._s.has(c); }, toggle(c, on) { if(on) this._s.add(c); else this._s.delete(c); } },
+    id, innerHTML: '', textContent: '', style: {}, classList: {
+      _s: new Set(), add(c) { this._s.add(c); }, contains(c) { return this._s.has(c); },
+      toggle(c, force) {
+        const on = arguments.length > 1 ? Boolean(force) : !this._s.has(c);
+        if (on) this._s.add(c); else this._s.delete(c);
+        return on;
+      },
+    },
     getAttribute: k => (k in attrs ? attrs[k] : null), setAttribute(k, v) { attrs[k] = String(v); }, hasAttribute: k => k in attrs,
     addEventListener() {}, contains: () => false, querySelectorAll: () => [],
   };
@@ -75,7 +82,7 @@ function harness(rows, stats = {}, db = {}, opts = {}) {
   vm.runInContext(PHYSICS_METRICS_JS, context);
   const names = ['refreshLiveActivity', 'renderDerivedModal', 'experimentFlagInfo', 'experimentVerdicts', 'experimentFlagSummary', 'renderStats', 'renderValidationModal',
     'ppAgeBandColor', 'ppHbStamp', 'ppHbNewer', 'ppHeartbeatsSummary', 'refreshHeartbeatsPill', 'ppRerenderStatsRow',
-    'loadIntelData', '_intelRetryOnce', 'updateRelativeTimes', 'ppLiveRecent', 'ppLiveDotHtml', 'refreshLiveDot',
+    'loadIntelData', '_intelRetryOnce', 'updateRelativeTimes', 'ppLiveRecent',
     'renderMetricReport', 'showStatTip', ...(opts.functions || [])];
   for (const name of names) {
     if (CLIENT_APP_JS.includes('\nfunction ' + name + '(')) vm.runInContext(functionSource(name), context);
@@ -162,22 +169,26 @@ test('C3: the sync age is a ticking span coloured by the staleness band', () => 
     else assert.equal(span[1], '', 'a fresh sync is not coloured');
   }
 });
-test('C3: updateRelativeTimes rewrites data-reltime text and band, and recomputes the live dot', () => {
+test('C3: updateRelativeTimes rewrites ages and toggles live navigation activity', () => {
+  const now = Date.now();
   const ages = [fakeElement('a')];
   ages[0].setAttribute('data-reltime', iso(400)); ages[0].setAttribute('data-age-band', '1');
-  const dot = fakeElement('dot');
+  const liveLink = fakeElement('live-nav');
   const h = harness([], {}, {}, {
+    context: { Date: class extends Date { static now() { return now; } } },
     querySelectorAll: sel => (sel === '[data-reltime]' ? ages : []),
-    querySelector: sel => (sel === '#header [data-nav="live"]' ? dot : null),
+    querySelector: sel => (sel === '#header [data-nav="live"]' ? liveLink : null),
   });
   h.context.appData.lastActivity = iso(0.5);
   vm.runInContext('updateRelativeTimes()', h.context);
   assert.equal(ages[0].textContent, ages[0].getAttribute('data-reltime'), 'text recomputed from the ISO attribute');
   assert.equal(ages[0].style.color, 'var(--red)');
-  assert.equal(dot.classList.contains('is-live'), true, 'recent activity lights the live navigation link');
+  assert.equal(liveLink.classList.contains('is-live'), true, 'recent activity lights the live navigation link');
+  assert.equal(h.context.isSessionLive, true, 'shared activity state follows the recent event');
+  assert.equal(liveLink.style.animationDelay, '-' + (now % 12000) + 'ms', 'live navigation preserves animation phase');
   h.context.appData.lastActivity = iso(10);
   vm.runInContext('updateRelativeTimes()', h.context);
-  assert.equal(dot.classList.contains('is-live'), false, 'the live navigation link goes quiet after 2 min');
+  assert.equal(liveLink.classList.contains('is-live'), false, 'the live navigation link goes quiet after 2 min');
   assert.equal(h.context.isSessionLive, false);
 });
 test('C4: the sync pill title names the published revision and dirty flag', () => {
@@ -508,20 +519,45 @@ test('L2: Layer 5 sits after Layer 4 and before the verdict, and only exit 0 kee
 // These assertions also validate a prepared module before a reserved source edit lands.
 test('derived naming census stays distinct from reviewed rows and benchmark records', () => {
   const h=harness([{name:'reference',source_file:'QuantumCloningTest.lean',domain:'quantum_info'}],{total_experiments:359},{derived_bounds:{count:94,items:[{thm:'buzek_hillery_optimality_matches_derived',file:'Validation/QuantumCloningTest.lean'}],files_with:47,files_total:90}});
+  // Explicit review fixtures keep this metric contract independent of the live
+  // catalogue census. Stale/unreviewed records and non-featured current reviews
+  // distinguish the summary count from both visible cards and other inventories.
+  const reviewed = (name, source_path, claim) => ({
+    id:name, name, source_path, review_status:'reviewed_bound',
+    review:{claim, inputs_note:'Fixture premises', limits:'Fixture model scope', author:'Fixture reviewer', date:'2026-10-13'},
+  });
+  const featuredReviews = [
+    reviewed('margolus_levitin_saturation_coefficient','PhysProof/Validation/QuantumSpeedLimitTest.lean','Fixture saturation bound'),
+    reviewed('bcs_gap_ratio','PhysProof/Validation/CondensedMatter/SuperconductorTest.lean','Fixture microscopic gap equation'),
+    reviewed('teleportation_fidelity','PhysProof/Validation/QuantumInfo/TeleportationTest.lean','Fixture finite protocol'),
+  ];
+  const excludedReviews = [
+    {id:'cloning-unreviewed',name:'buzek_hillery_universal_1to2_ceiling',source_path:'PhysProof/Validation/QuantumCloningTest.lean',review_status:'unreviewed',pass:true},
+    {...reviewed('lamas_linares_photon_cloning_fidelity','PhysProof/Validation/QuantumCloningTest.lean','Stale claim must stay hidden'),review_status:'stale_review'},
+  ];
   h.context.evLoadReviews=()=>Promise.resolve();
-  h.context.evEvidence={status:'ready',rows:JSON.parse(fs.readFileSync(path.join(REPO,'dashboard/src/data/unified-validation.json'))).rows};
   h.elements.set('derived-modal-body',fakeElement('derived-modal-body'));
   const header=h.render('renderStats','stats-inline');
   assert.match(header,/Source-marked derivation bridges: 94/);
+  assert.match(header,/359 benchmark rows/);
   assert.doesNotMatch(header,/94 validation bounds re-derived/);
-  const modal=h.render('renderDerivedModal','derived-modal-body');
-  assert.match(modal,/94 <span[^>]*>named theorem markers/);
-  assert.match(modal,/20 reviewed bound rows/);
-  assert.equal((modal.match(/Reviewed derivation trail/g)||[]).length,4);
-  assert.match(modal,/microscopic gap equation/);
-  assert.doesNotMatch(modal,/falls out of BCS theory itself|Up is the only good direction|bounds derived, not quoted/);
-  h.context.evEvidence={status:'unavailable',rows:[]};
-  assert.doesNotMatch(h.render('renderDerivedModal','derived-modal-body'),/Reviewed derivation trail|20 reviewed bound rows/);
+  for (const extra of [[], [reviewed('other_bound','PhysProof/Validation/OtherTest.lean','Non-featured fixture review')]]) {
+    h.context.evEvidence={status:'ready',rows:[...featuredReviews,...excludedReviews,...extra]};
+    const modal=h.render('renderDerivedModal','derived-modal-body');
+    assert.match(modal,/94 <span[^>]*>named theorem markers/);
+    assert.match(modal,new RegExp('<strong>'+(featuredReviews.length+extra.length)+' reviewed bound rows</strong>'));
+    assert.equal((modal.match(/Reviewed derivation trail/g)||[]).length,featuredReviews.length);
+    assert.match(modal,/Derivation trail unreviewed/);
+    assert.match(modal,/Review needs refresh/);
+    assert.match(modal,/microscopic gap equation/);
+    assert.doesNotMatch(modal,/Stale claim must stay hidden|Non-featured fixture review/);
+    assert.doesNotMatch(modal,/falls out of BCS theory itself|Up is the only good direction|bounds derived, not quoted/);
+  }
+  h.context.evEvidence.status='unavailable'; // Cached rows cannot confer current review status.
+  const unavailable=h.render('renderDerivedModal','derived-modal-body');
+  assert.match(unavailable,/Derivation review data unavailable/);
+  assert.match(unavailable,/94 <span[^>]*>named theorem markers/);
+  assert.doesNotMatch(unavailable,/Reviewed derivation trail|\d+ reviewed bound rows/);
 });
 
 await Promise.all(pending);

@@ -1,0 +1,276 @@
+{
+  "source_commit": "ea1943530fb6477298c194c23d4371187f36137c",
+  "fixture": "/home/mischa/.cache/physproof-session-suite-uyja7cin",
+  "results": [
+    {
+      "command": "make rigor-selftest --no-print-directory",
+      "exit_code": 0,
+      "seconds": 0.77
+    },
+    {
+      "command": "bash tests/end-session-proof-delta.sh",
+      "exit_code": 0,
+      "seconds": 0.21
+    },
+    {
+      "command": "bash tests/end-session-deploy-notice.sh",
+      "exit_code": 0,
+      "seconds": 0.26
+    },
+    {
+      "command": "bash tests/emission-compliance-record-guard.sh",
+      "exit_code": 0,
+      "seconds": 0.51
+    },
+    {
+      "command": "python3 tests/test-release-audit.py",
+      "exit_code": 0,
+      "seconds": 0.11
+    },
+    {
+      "command": "python3 tests/test-axiom-census-cache.py",
+      "exit_code": 0,
+      "seconds": 0.16
+    },
+    {
+      "command": "python3 tests/test-atlas-freshness.py",
+      "exit_code": 0,
+      "seconds": 0.36
+    },
+    {
+      "command": "python3 tests/test-atlas-bundle-identity.py",
+      "exit_code": 0,
+      "seconds": 0.21
+    },
+    {
+      "command": "bash tests/deploy-atlas-freshness.sh",
+      "exit_code": 0,
+      "seconds": 0.11
+    },
+    {
+      "command": "python3 tests/deploy-browser-gate.py",
+      "exit_code": 0,
+      "seconds": 0.36
+    },
+    {
+      "command": "node tests/dashboard-browser-selection.js",
+      "exit_code": 1,
+      "seconds": 0.03
+    },
+    {
+      "command": "python3 tests/test-backup-offsite.py",
+      "exit_code": 0,
+      "seconds": 1.37
+    },
+    {
+      "command": "python3 tests/header-producers-regression.py",
+      "exit_code": 0,
+      "seconds": 0.22
+    },
+    {
+      "command": "python3 tests/session-vitals-regression.py",
+      "exit_code": 0,
+      "seconds": 0.11
+    },
+    {
+      "command": "bash tests/envcheck-wrapper-regression.sh",
+      "exit_code": 0,
+      "seconds": 2.47
+    },
+    {
+      "command": "python3 tests/push-dashboard-prerequisites.py",
+      "exit_code": 0,
+      "seconds": 1.97
+    },
+    {
+      "command": "python3 tests/dashboard-freshness-check.py",
+      "exit_code": 0,
+      "seconds": 120.62
+    },
+    {
+      "command": "python3 tests/test-census-contract-root-module.py",
+      "exit_code": 0,
+      "seconds": 0.17
+    },
+    {
+      "command": "python3 tests/test-root-module-lifecycle.py",
+      "exit_code": 0,
+      "seconds": 3.87
+    },
+    {
+      "command": "python3 tests/test-unified-build-receipts.py",
+      "exit_code": 0,
+      "seconds": 0.21
+    },
+    {
+      "command": "python3 tests/test-unified-validation.py",
+      "exit_code": 0,
+      "seconds": 0.21
+    },
+    {
+      "command": "python3 tests/test-gitleaks-config.py",
+      "exit_code": 0,
+      "seconds": 1.22
+    },
+    {
+      "command": "python3 tests/test-deploy-ordering-guard.py",
+      "exit_code": 0,
+      "seconds": 1.47
+    },
+    {
+      "command": "python3 tests/test-prune-worktrees-safety.py",
+      "exit_code": 0,
+      "seconds": 0.67
+    },
+    {
+      "command": "python3 tests/test-seats.py",
+      "exit_code": 0,
+      "seconds": 6.19
+    },
+    {
+      "command": "python3 tests/test-end-session-commit-refusal.py",
+      "exit_code": 0,
+      "seconds": 0.11
+    },
+    {
+      "command": "python3 tests/test-coordination.py",
+      "exit_code": 0,
+      "seconds": 3.42
+    },
+    {
+      "command": "python3 tests/test-coordination-dispositions.py",
+      "exit_code": 0,
+      "seconds": 2.12
+    },
+    {
+      "command": "python3 tests/test-coordination-cleanup.py",
+      "exit_code": 0,
+      "seconds": 0.21
+    },
+    {
+      "command": "python3 tests/test-lake-build-concurrency.py",
+      "exit_code": 0,
+      "seconds": 0.52
+    },
+    {
+      "command": "python3 tests/test-proof-claims-concurrency.py",
+      "exit_code": 0,
+      "seconds": 0.77
+    },
+    {
+      "command": "python3 tests/test-worker-harness-boundaries.py",
+      "exit_code": 0,
+      "seconds": 0.21
+    },
+    {
+      "command": "python3 tests/test-freshness-producer-keys.py",
+      "exit_code": 0,
+      "seconds": 0.16
+    },
+    {
+      "command": "node tests/sync-universe-metrics.mjs",
+      "exit_code": 0,
+      "seconds": 0.06
+    },
+    {
+      "command": "node tests/progress-api.mjs",
+      "exit_code": 0,
+      "seconds": 0.06
+    },
+    {
+      "command": "node tests/progress-rendering.js",
+      "exit_code": 0,
+      "seconds": 0.06
+    },
+    {
+      "command": "node tests/roadmap-api.mjs",
+      "exit_code": 0,
+      "seconds": 0.06
+    },
+    {
+      "command": "node tests/roadmap-rendering.js",
+      "exit_code": 0,
+      "seconds": 0.11
+    },
+    {
+      "command": "python3 tests/test-progress-observatory.py",
+      "exit_code": 0,
+      "seconds": 0.22
+    },
+    {
+      "command": "python3 tests/test-session-continuity.py",
+      "exit_code": 0,
+      "seconds": 0.11
+    },
+    {
+      "command": "python3 tests/test-emission-identity.py",
+      "exit_code": 0,
+      "seconds": 0.46
+    },
+    {
+      "command": "python3 tests/test-heartbeat-publication.py",
+      "exit_code": 0,
+      "seconds": 0.82
+    },
+    {
+      "command": "python3 tests/test-continuity-staging.py",
+      "exit_code": 0,
+      "seconds": 0.11
+    },
+    {
+      "command": "python3 tests/test-session-workflow.py",
+      "exit_code": 0,
+      "seconds": 0.37
+    },
+    {
+      "command": "python3 tests/test-next-priority.py",
+      "exit_code": 0,
+      "seconds": 0.16
+    },
+    {
+      "command": "python3 tests/end-session-assigned-artifacts.py",
+      "exit_code": 0,
+      "seconds": 0.21
+    },
+    {
+      "command": "python3 tests/narrative-journal-prose.py",
+      "exit_code": 0,
+      "seconds": 0.06
+    },
+    {
+      "command": "node tests/session-continuity-api.mjs",
+      "exit_code": 0,
+      "seconds": 0.06
+    },
+    {
+      "command": "node tests/session-continuity-rendering.js",
+      "exit_code": 0,
+      "seconds": 0.06
+    },
+    {
+      "command": "node tests/session-continuity-browser.js",
+      "exit_code": 1,
+      "seconds": 0.03
+    },
+    {
+      "command": "node tests/header-stats-regression.mjs",
+      "exit_code": 1,
+      "seconds": 0.87
+    },
+    {
+      "command": "node tests/import-overlay-regression.js",
+      "exit_code": 1,
+      "seconds": 0.03
+    },
+    {
+      "command": "echo \"\"",
+      "exit_code": 0,
+      "seconds": 0.0
+    },
+    {
+      "command": "echo \"Test umbrella green (gate, lifecycle and release-planning checks)\"",
+      "exit_code": 0,
+      "seconds": 0.0
+    }
+  ]
+}

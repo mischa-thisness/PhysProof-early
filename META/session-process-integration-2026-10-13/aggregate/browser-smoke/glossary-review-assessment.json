@@ -1,0 +1,414 @@
+{
+  "candidate": "9d9369955f1a719f9567c08eaa758aaa9373d4b7",
+  "authored_source_sha256": "4acaff83634d4fd2247ef35d21ceead77b0ce34442626294282828d8278e4df1",
+  "ownership": {
+    "task": "validation-batch-glossary-2026-10-13",
+    "owner": "Codex designated validation publication integrator",
+    "state": "submitted",
+    "worktree": "/home/mischa/.codex/worktrees/validation-batch-publication/PhysProof"
+  },
+  "action": "No authored edits or review metadata renewals made; existing claim owner handles repair and regeneration. Existing historical receipts must be retained; new review receipts should replace active links only.",
+  "entries": [
+    {
+      "id": "supersession",
+      "title": "supersession",
+      "authored_path": "dashboard/src/data/glossary-entries.json",
+      "authored_fields": [
+        "html",
+        "review",
+        "editorial_review"
+      ],
+      "verdict": "supported",
+      "supporting_locations_at_candidate": "Makefile:280-317; docs/COORDINATION.md:20-44",
+      "assessment": "Current target still runs calibration, core startup, guards and dashboard/report regeneration; integrator-only ownership is explicit.",
+      "previous_review": {
+        "source": "Makefile",
+        "sources": [
+          "docs/COORDINATION.md"
+        ],
+        "date": "2026-10-13",
+        "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+        "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.",
+        "schema_version": 2,
+        "content_sha256": "be34286fa1c4bc4c73ff627f3e88556d90b4ff525769816b3429f348da895b57",
+        "receipt": {
+          "path": "META/session-954-glossary-review/reviews/supersession.json",
+          "sha256": "cfb504d1de7a90de7ff491a367d59f6d2d1419649977c51312e693457dda6fbf"
+        },
+        "source_snapshots": [
+          {
+            "path": "Makefile",
+            "sha256": "57bfc1c300dba8ad16336b1bb158fc75990cdbb8745aae597811e4a1c395feee"
+          },
+          {
+            "path": "docs/COORDINATION.md",
+            "sha256": "3f39c9651d9cceeb0d4a8d9e0159c39faa24a47520f64bac3afcc0dc3a181676"
+          }
+        ]
+      },
+      "candidate_source_snapshots": [
+        {
+          "path": "Makefile",
+          "sha256": "0bb79dfe6a60b7ae7a9dccf7e21ced94270fc11dfaff712ec2574657e9d7df5f"
+        },
+        {
+          "path": "docs/COORDINATION.md",
+          "sha256": "3f39c9651d9cceeb0d4a8d9e0159c39faa24a47520f64bac3afcc0dc3a181676"
+        }
+      ]
+    },
+    {
+      "id": "integrity",
+      "title": "integrity audit",
+      "authored_path": "dashboard/src/data/glossary-entries.json",
+      "authored_fields": [
+        "html",
+        "review",
+        "editorial_review"
+      ],
+      "verdict": "supported",
+      "supporting_locations_at_candidate": "Makefile:403-409",
+      "assessment": "The explicit integrity target inventory covers proof, metadata, documentation and workflow checks. The entry avoids a fixed count and any universal correctness guarantee.",
+      "previous_review": {
+        "source": "Makefile",
+        "sources": [],
+        "date": "2026-10-13",
+        "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+        "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.",
+        "schema_version": 2,
+        "content_sha256": "b69c3740fbd330d339f27c80e1012ba5be47f441b373914130a3486dd937fe69",
+        "receipt": {
+          "path": "META/session-954-glossary-review/reviews/integrity.json",
+          "sha256": "90a8c1f2d486b0d2cdc927585343e1739360e57153313408a01d7f6569e140a4"
+        },
+        "source_snapshots": [
+          {
+            "path": "Makefile",
+            "sha256": "57bfc1c300dba8ad16336b1bb158fc75990cdbb8745aae597811e4a1c395feee"
+          }
+        ]
+      },
+      "candidate_source_snapshots": [
+        {
+          "path": "Makefile",
+          "sha256": "0bb79dfe6a60b7ae7a9dccf7e21ced94270fc11dfaff712ec2574657e9d7df5f"
+        }
+      ]
+    },
+    {
+      "id": "proposal-queue",
+      "title": "proposal queue",
+      "authored_path": "dashboard/src/data/glossary-entries.json",
+      "authored_fields": [
+        "html",
+        "review",
+        "editorial_review"
+      ],
+      "verdict": "supported",
+      "supporting_locations_at_candidate": "scripts/proposal-queue.py:1-22,129-158,210-256; AUTONOMY.md:21-37,208-213",
+      "assessment": "The validated mutable JSON store retains rationale, session, level and status; approval/rejection/withdrawal/expiry mutate state. Existing conversational authorization remains relevant.",
+      "previous_review": {
+        "date": "2026-10-11",
+        "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "source": "scripts/proposal-queue.py",
+        "sources": [
+          "scripts/proposal-queue.py"
+        ],
+        "scope": "Records remain present while their status/resolution fields mutate; the baseline correctly avoids immutable-record wording.",
+        "schema_version": 2,
+        "content_sha256": "425d3778d87ca2c8bdfb06e7f16632cf18b7c950f101474c408f0bbdc336c55d",
+        "receipt": {
+          "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/proposal-queue.json",
+          "sha256": "d902a94f9127a71a0727b4c6ace8cd55d3c967e932df0232db0cede1dc9d89bd"
+        },
+        "source_snapshots": [
+          {
+            "path": "scripts/proposal-queue.py",
+            "sha256": "afabb910ef88da2866eae8df688e9c9ef6ea4d74a42a319ff917f4e786ee4d6b"
+          }
+        ]
+      },
+      "candidate_source_snapshots": [
+        {
+          "path": "scripts/proposal-queue.py",
+          "sha256": "2583edd7fc23bf170f4fe938c798949f77cdcd753ebc26489852d810d9462b37"
+        }
+      ]
+    },
+    {
+      "id": "governance-state",
+      "title": "governance state",
+      "authored_path": "dashboard/src/data/glossary-entries.json",
+      "authored_fields": [
+        "html",
+        "review",
+        "editorial_review"
+      ],
+      "verdict": "supported",
+      "supporting_locations_at_candidate": "scripts/governance-state.py:156-180,225-280,283-332,346-409",
+      "assessment": "The generated snapshot aggregates regime, proposals, review timing, directives and audit summaries and now makes several unavailable/stale inputs explicit. It does not certify completed actions.",
+      "previous_review": {
+        "date": "2026-10-11",
+        "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "source": "scripts/governance-state.py",
+        "sources": [
+          "scripts/governance-state.py"
+        ],
+        "scope": "Aggregates cached/generated inputs with freshness labels; it is a snapshot rather than proof of actions.",
+        "schema_version": 2,
+        "content_sha256": "d0ebde7f9a4a4059b3c3f3e075a976d0ce26af9b6285d28f4eb680ee2ab5612d",
+        "receipt": {
+          "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/governance-state.json",
+          "sha256": "5ce4378e6282771478ca7a83d64894c5de933917ae78135f837f9d344e36f11b"
+        },
+        "source_snapshots": [
+          {
+            "path": "scripts/governance-state.py",
+            "sha256": "a7c540b253a53e2c255ba1478932dd84395cb0690ac83107cfb930aca8061300"
+          }
+        ]
+      },
+      "candidate_source_snapshots": [
+        {
+          "path": "scripts/governance-state.py",
+          "sha256": "c35d74d2b5824657626ceaa54d040a1b7d6295957bad91b999c0411e0e41ad26"
+        }
+      ]
+    },
+    {
+      "id": "temporal-awareness",
+      "title": "temporal awareness",
+      "authored_path": "dashboard/src/data/glossary-entries.json",
+      "authored_fields": [
+        "html",
+        "review",
+        "editorial_review"
+      ],
+      "verdict": "wording_correction_required",
+      "supporting_locations_at_candidate": "scripts/temporal-check.sh:1-3,21-70,98-107; scripts/governance-state.py:283-292",
+      "assessment": "The old mtime sentence is false for this candidate: only dated session_end records or explicit epochs establish prior completion; missing evidence remains unknown. Reset countdown remains neither work progress nor permission to stop.",
+      "previous_review": {
+        "date": "2026-10-11",
+        "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "source": "scripts/temporal-check.sh",
+        "sources": [
+          "scripts/temporal-check.sh",
+          "DIRECTIVES.md"
+        ],
+        "scope": "Qualified the previous-activity estimate with its actual mechanism.",
+        "schema_version": 2,
+        "content_sha256": "e377a5fdcfe282de7666457eeea45991dcb39670b2e3422ed47cd696aaabe8eb",
+        "receipt": {
+          "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/temporal-awareness.json",
+          "sha256": "84629e9b08c5373775aa6ebb50be8c90ab819e403358b419d7ddcc2551420953"
+        },
+        "source_snapshots": [
+          {
+            "path": "scripts/temporal-check.sh",
+            "sha256": "75c55218efc64254fe94f5f965a4ff03347815a9e07c0839b29ec9f30d48c3e8"
+          },
+          {
+            "path": "DIRECTIVES.md",
+            "sha256": "6871a0b3add26c63ed92ca7b70f688d08058ffbcd3414a77073c948c8182bad1"
+          }
+        ]
+      },
+      "candidate_source_snapshots": [
+        {
+          "path": "scripts/temporal-check.sh",
+          "sha256": "d61f374352a515196c74c65bd41ea700d50a441143b22cc0f23f665b78186561"
+        },
+        {
+          "path": "DIRECTIVES.md",
+          "sha256": "6871a0b3add26c63ed92ca7b70f688d08058ffbcd3414a77073c948c8182bad1"
+        }
+      ]
+    },
+    {
+      "id": "meta-review",
+      "title": "meta-review loop",
+      "authored_path": "dashboard/src/data/glossary-entries.json",
+      "authored_fields": [
+        "html",
+        "review",
+        "editorial_review"
+      ],
+      "verdict": "supported",
+      "supporting_locations_at_candidate": "scripts/meta-review.py:55-57,134-169,909-918",
+      "assessment": "The seven named check families and cadence of 20 sessions or 30 days remain current. First/malformed state additionally forces review; the entry does not claim otherwise or certify exhaustive compliance.",
+      "previous_review": {
+        "date": "2026-10-11",
+        "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "source": "scripts/meta-review.py",
+        "sources": [
+          "scripts/meta-review.py"
+        ],
+        "scope": "Removed hard-coded timeout and exhaustive-review implications.",
+        "schema_version": 2,
+        "content_sha256": "6738d091224e9ddced7e2c5ddf9f8b57a6b1b73b03c39294fddaee7941f4acc4",
+        "receipt": {
+          "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/meta-review.json",
+          "sha256": "9e595ce096562781f8f41ea188991e3cb023f8d4ef4d5d783b14c993bcc683a1"
+        },
+        "source_snapshots": [
+          {
+            "path": "scripts/meta-review.py",
+            "sha256": "7cdda91751ad9af28c341633ddc2eb5cf3cc0ab2295014761d321f0d3b807517"
+          }
+        ]
+      },
+      "candidate_source_snapshots": [
+        {
+          "path": "scripts/meta-review.py",
+          "sha256": "76d5b85e33073f79a3e07fb71de16dc5419feb5240b470dcccb4e53cf7e35915"
+        }
+      ]
+    },
+    {
+      "id": "drift-detection",
+      "title": "drift detection",
+      "authored_path": "dashboard/src/data/glossary-entries.json",
+      "authored_fields": [
+        "html",
+        "review",
+        "editorial_review"
+      ],
+      "verdict": "supported",
+      "supporting_locations_at_candidate": "scripts/meta-review.py:176-222,492-633,863-918; scripts/detect-modesty-drift.py:1-54",
+      "assessment": "Periodic targeted checks compare records against policy; the modesty detector specifically covers selected stale under-claims using documented conservative patterns. Findings remain prompts for checking.",
+      "previous_review": {
+        "date": "2026-10-11",
+        "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "source": "scripts/meta-review.py",
+        "sources": [
+          "scripts/meta-review.py",
+          "scripts/detect-modesty-drift.py"
+        ],
+        "scope": "Corrected the claim that all meta-review drift checks only detect overclaims.",
+        "schema_version": 2,
+        "content_sha256": "69dc88a3f8ed6385aa070114f1328d7073e83ae5038a9cb3fd18d9185179b3f1",
+        "receipt": {
+          "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/drift-detection.json",
+          "sha256": "a949a6da2c6c257f0c8594acb8861df63d47075c46a53e338c742b06f589b715"
+        },
+        "source_snapshots": [
+          {
+            "path": "scripts/meta-review.py",
+            "sha256": "7cdda91751ad9af28c341633ddc2eb5cf3cc0ab2295014761d321f0d3b807517"
+          },
+          {
+            "path": "scripts/detect-modesty-drift.py",
+            "sha256": "3bc2acb88a9d1880e1916cc16482dc752fe0eadc8abecdf963dd2b34e91994e3"
+          }
+        ]
+      },
+      "candidate_source_snapshots": [
+        {
+          "path": "scripts/meta-review.py",
+          "sha256": "76d5b85e33073f79a3e07fb71de16dc5419feb5240b470dcccb4e53cf7e35915"
+        },
+        {
+          "path": "scripts/detect-modesty-drift.py",
+          "sha256": "3bc2acb88a9d1880e1916cc16482dc752fe0eadc8abecdf963dd2b34e91994e3"
+        }
+      ]
+    },
+    {
+      "id": "session-objective",
+      "title": "session objective",
+      "authored_path": "dashboard/src/data/glossary-entries.json",
+      "authored_fields": [
+        "html",
+        "review",
+        "editorial_review"
+      ],
+      "verdict": "supported",
+      "supporting_locations_at_candidate": "scripts/compose-briefing.py:860-967,970-1005; docs/COORDINATION.md:20-44",
+      "assessment": "The objective derives ranked primary/fallback targets and blocker/wall information from priority, regime and sorry records. The new producer failure state prevents stale-regime objective reuse. Integrator-only session ownership remains distinct from planning.",
+      "previous_review": {
+        "date": "2026-10-11",
+        "source_revision": "72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "source": "scripts/compose-briefing.py",
+        "sources": [
+          "docs/COORDINATION.md"
+        ],
+        "scope": "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.",
+        "schema_version": 2,
+        "content_sha256": "6d813c6fc3774787eb2b839512af828b2020c19f6f48c88c24cd17627273e6df",
+        "receipt": {
+          "path": "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/session-objective.json",
+          "sha256": "3d9283d9702226f3f65ffabd92696acc5672329e58638d1a8309b3692e9050df"
+        },
+        "source_snapshots": [
+          {
+            "path": "scripts/compose-briefing.py",
+            "sha256": "e35933ca021c1499a3cc53cbc1c39a8c0f4de7fb8b087e91aca29e28ecdcd5b2"
+          },
+          {
+            "path": "docs/COORDINATION.md",
+            "sha256": "3f39c9651d9cceeb0d4a8d9e0159c39faa24a47520f64bac3afcc0dc3a181676"
+          }
+        ]
+      },
+      "candidate_source_snapshots": [
+        {
+          "path": "scripts/compose-briefing.py",
+          "sha256": "0fde30314428c154a59dd3b34c8fa67bc94efe17b40668585618c14ccd62b86c"
+        },
+        {
+          "path": "docs/COORDINATION.md",
+          "sha256": "3f39c9651d9cceeb0d4a8d9e0159c39faa24a47520f64bac3afcc0dc3a181676"
+        }
+      ]
+    },
+    {
+      "id": "obligations",
+      "title": "obligations",
+      "authored_path": "dashboard/src/data/glossary-entries.json",
+      "authored_fields": [
+        "html",
+        "review",
+        "editorial_review"
+      ],
+      "verdict": "supported",
+      "supporting_locations_at_candidate": "Makefile:1030-1035; scripts/proof-obligations.py:1-19,50-102,145-243",
+      "assessment": "Make delegates to source-and-ledger extraction of signature, hypotheses, blockers, contagion, sketches and strategy hints; it consumes sketch metadata rather than computing completeness or kernel prerequisites.",
+      "previous_review": {
+        "source": "scripts/proof-obligations.py",
+        "sources": [
+          "Makefile"
+        ],
+        "date": "2026-10-13",
+        "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+        "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.",
+        "schema_version": 2,
+        "content_sha256": "9b6c5351fe5b0f546e0951df266e4ae9cf72a7d3e3482108916ca50d72df65b7",
+        "receipt": {
+          "path": "META/session-954-glossary-review/reviews/obligations.json",
+          "sha256": "a6b405e8538fea6529ac9c3bfc4440838cd03d3b0e8f43d322d83fd1781b4bd1"
+        },
+        "source_snapshots": [
+          {
+            "path": "scripts/proof-obligations.py",
+            "sha256": "4f969ccee22005117010fd5b1446373768d3c0c6bc0437768bf0f1532613b3f3"
+          },
+          {
+            "path": "Makefile",
+            "sha256": "57bfc1c300dba8ad16336b1bb158fc75990cdbb8745aae597811e4a1c395feee"
+          }
+        ]
+      },
+      "candidate_source_snapshots": [
+        {
+          "path": "scripts/proof-obligations.py",
+          "sha256": "4f969ccee22005117010fd5b1446373768d3c0c6bc0437768bf0f1532613b3f3"
+        },
+        {
+          "path": "Makefile",
+          "sha256": "0bb79dfe6a60b7ae7a9dccf7e21ced94270fc11dfaff712ec2574657e9d7df5f"
+        }
+      ]
+    }
+  ],
+  "suggested_temporal_replacement": "The temporal helper derives the previous session end from dated session_end records or explicit epochs; without that evidence, the end time remains unknown. A reset countdown is not a measure of remaining intellectual work or authorization to stop."
+}

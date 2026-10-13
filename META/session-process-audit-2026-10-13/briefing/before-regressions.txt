@@ -1,0 +1,294 @@
+Baseline: f965fdf8438e21d9178a0a6d2ea298c49b904fdf
+Command: BRIEFING_TEST_SOURCE_DIR=<pristine-script-fixture> python3 tests/test-briefing-pipeline.py
+Exit: 1
+FFFFFFFFFFFFFEFFFFFFusage: audit [-h] [--project-dir PROJECT_DIR]
+audit: error: unrecognized arguments: --compose-started 1791908948.306269
+EFF.FFE
+======================================================================
+ERROR: test_manifest_doc_count_and_bad_schema_are_diagnostics (__main__.BriefingPipelineTests.test_manifest_doc_count_and_bad_schema_are_diagnostics)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 219, in test_manifest_doc_count_and_bad_schema_are_diagnostics
+    self.assertEqual(module.main(), 1)
+                     ~~~~~~~~~~~^^
+  File "/tmp/briefing-before-ovdtkumd/sync-briefing-doc.py", line 177, in main
+    f"sections, manifest has {stored.get('count')}:")
+                              ^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+
+======================================================================
+ERROR: test_self_audit_receives_original_compose_start (__main__.BriefingPipelineTests.test_self_audit_receives_original_compose_start)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 163, in test_self_audit_receives_original_compose_start
+    self.assertEqual(audit.main(), 0)
+                     ~~~~~~~~~~^^
+  File "/tmp/briefing-before-ovdtkumd/briefing-self-audit.py", line 68, in main
+    args = ap.parse_args()
+  File "/usr/lib/python3.14/argparse.py", line 2012, in parse_args
+    self.error(msg)
+    ~~~~~~~~~~^^^^^
+  File "/usr/lib/python3.14/argparse.py", line 2785, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/argparse.py", line 2772, in exit
+    _sys.exit(status)
+    ~~~~~~~~~^^^^^^^^
+SystemExit: 2
+
+======================================================================
+ERROR: test_wrong_shaped_sorry_db_is_unavailable_instead_of_crashing (__main__.BriefingPipelineTests.test_wrong_shaped_sorry_db_is_unavailable_instead_of_crashing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 101, in test_wrong_shaped_sorry_db_is_unavailable_instead_of_crashing
+    composer = load('compose-briefing', self.root)
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 29, in load
+    spec.loader.exec_module(module)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/tmp/briefing-before-ovdtkumd/compose-briefing.py", line 218, in <module>
+    TOTAL, DONE, READY, BLOCKED, STUCK, SORRY_COUNT, WEAK_AXIOMS = _resolve_counts()
+                                                                   ~~~~~~~~~~~~~~~^^
+  File "/tmp/briefing-before-ovdtkumd/compose-briefing.py", line 195, in _resolve_counts
+    if db and isinstance(db.get("stats"), dict):
+                         ^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+
+======================================================================
+FAIL: test_current_continuity_contract (__main__.BriefingPipelineTests.test_current_continuity_contract)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 111, in test_current_continuity_contract
+    self.assertNotIn('25-40', text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: '25-40' unexpectedly found in '1. **Acknowledge briefing** → `bash scripts/mark-briefing-ingested.sh`\n2. **Emit session_start** with chosen play → `./scripts/emit.sh session_start "17" "<play name + strategy>"`\n3. **Build is broken?** fix compilation errors first (currently: clean)\n4. **Hypothesis annotations** — if any were fresh, incorporate them + emit `insight` event tagged `[hypothesis]`\n5. **Pick a play** from §\'Today\'s plausible plays\' OR propose another and emit `strategy` event explaining why\n6. **Effort Protocol** (see §\'Docs excerpts · Effort Protocol\'): per-target minimums before any `sorry` fallback (≥5 attempts · ≥3 families · ≥3 probes · ≥1 Mathlib search · ≥1 counterexample · POSTMORTEM)\n7. **Log every attempt**: `python3 scripts/attempt-log.py <name> --session 17 --strategy \'<prefix>:<what>\' --result <fail|partial|success> --reason \'<why>\'`\n8. **Emit 25-40 events** throughout the session — see `docs/DASHBOARD-GUIDE.md` for types + depth levels\n9. **Before ending**, hand-write `JOURNAL/session-017.md` — template: `JOURNAL/TEMPLATE.md`, required sections: 12+ from `docs/SESSION-PROTOCOL.md`\n10. **End the session**: `make end MSG="session 17: [one-sentence what-you-did]"` (must run on `main` branch)'
+
+======================================================================
+FAIL: test_direct_compose_cannot_consume_unscoped_scanner_cache (__main__.BriefingPipelineTests.test_direct_compose_cannot_consume_unscoped_scanner_cache)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 94, in test_direct_compose_cannot_consume_unscoped_scanner_cache
+    self.assertEqual(self.composer.read_section('priority'), '')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'foreign session result' != ''
+- foreign session result
+
+
+======================================================================
+FAIL: test_disk_build_is_historical_and_scoped_to_project (__main__.BriefingPipelineTests.test_disk_build_is_historical_and_scoped_to_project)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 64, in test_disk_build_is_historical_and_scoped_to_project
+    self.assertIn('no commit match', composer.s_build_status())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'no commit match' not found in '❌ **1 build errors — FIX THESE FIRST**\n*(verdict for HEAD `?` at 2026-10-13 10:30 · resolved from `.last-build-output` on disk (direct/warm compose — no fresh build ran))*'
+
+======================================================================
+FAIL: test_doctor_handles_syntax_error_without_traceback (__main__.BriefingPipelineTests.test_doctor_handles_syntax_error_without_traceback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 180, in test_doctor_handles_syntax_error_without_traceback
+    self.assertEqual(diagnostic['classification']['name'], 'broken-composer')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'non-python-stderr' != 'broken-composer'
+- non-python-stderr
++ broken-composer
+
+
+======================================================================
+FAIL: test_doctor_handles_trailing_output_and_import_subclass (__main__.BriefingPipelineTests.test_doctor_handles_trailing_output_and_import_subclass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 185, in test_doctor_handles_trailing_output_and_import_subclass
+    self.assertEqual(rc, 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_doctor_unknown_stderr_never_claims_clean (__main__.BriefingPipelineTests.test_doctor_unknown_stderr_never_claims_clean)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 190, in test_doctor_unknown_stderr_never_claims_clean
+    self.assertEqual(rc, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: 1 != 2
+
+======================================================================
+FAIL: test_document_existence_uses_selected_project (__main__.BriefingPipelineTests.test_document_existence_uses_selected_project)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 119, in test_document_existence_uses_selected_project
+    self.assertIn('`AGENTS.md` (0 bytes) — MISSING', text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '`AGENTS.md` (0 bytes) — MISSING' not found in 'Read the full core and the manuals selected for this task before work.\nThe former all-docs rule was superseded by Mischa in s920.\nSelected topics: lifecycle\nUse `PHYSPROOF_DOC_TOPICS=proof,lifecycle` consistently for startup and dispatch.\n`python3 scripts/mandatory_docs.py --path PATH` shows additional task manuals.\nRead newly applicable manuals when scope changes; see docs/DOCUMENTATION-CONTRACT.md.\nTranscript verification credits full reads or complete, untruncated tiled reads.\nMissing transcripts remain unverified, never compliant.\n\n- `AGENTS.md` (10,640 bytes)\n- `DIRECTIVES.md` (33,092 bytes)\n- `AUTONOMY.md` (15,592 bytes)\n- `docs/SESSION-CONTINUITY.md` (10,739 bytes)\n- `OPERATIONS.md` (28,189 bytes)\n- `docs/SESSION-PROTOCOL.md` (34,696 bytes)\n- `docs/LAND-CRITERIA.md` (7,571 bytes)\n- `docs/NEXT-LOOP-INSTRUCTIONS.md` (8,474 bytes)\n- `docs/PLAIN-LANGUAGE-PROTOCOL.md` (5,381 bytes)\n- `docs/COORDINATION.md` (23,650 bytes)'
+
+======================================================================
+FAIL: test_exit_without_log_is_not_build_success (__main__.BriefingPipelineTests.test_exit_without_log_is_not_build_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 57, in test_exit_without_log_is_not_build_success
+    self.assertEqual(load('compose-briefing', self.root).BUILD_STATUS_SOURCE, 'unknown')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'disk' != 'unknown'
+- disk
++ unknown
+
+
+======================================================================
+FAIL: test_explicit_session_matches_emission_and_briefing (__main__.BriefingPipelineTests.test_explicit_session_matches_emission_and_briefing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 273, in test_explicit_session_matches_emission_and_briefing
+    self.assertIn('17:strategy session_17', (self.root / 'emitted').read_text())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '17:strategy session_17' not found in '17:strategy session_16 session 16: briefing ingested; specific strategy events to follow as work begins\n17:session_start session_16 briefing ingested — session 16 active\n'
+
+======================================================================
+FAIL: test_governance_producer_failure_is_visible (__main__.BriefingPipelineTests.test_governance_producer_failure_is_visible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 149, in test_governance_producer_failure_is_visible
+    self.assertIn('GOVERNANCE START INCOMPLETE', self.composer.s_governance())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'GOVERNANCE START INCOMPLETE' not found in 'old governance result'
+
+======================================================================
+FAIL: test_helper_failure_with_stdout_remains_visible (__main__.BriefingPipelineTests.test_helper_failure_with_stdout_remains_visible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 87, in test_helper_failure_with_stdout_remains_visible
+    self.assertIn('exit 7', output)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'exit 7' not found in 'partial report'
+
+======================================================================
+FAIL: test_helper_timeout_and_missing_script_remain_visible (__main__.BriefingPipelineTests.test_helper_timeout_and_missing_script_remain_visible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 106, in test_helper_timeout_and_missing_script_remain_visible
+    self.assertIn('timed out', self.composer.section_or_generate('missing', ('probe.py',), 3))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'timed out' not found in ''
+
+======================================================================
+FAIL: test_log_without_exit_is_not_build_success (__main__.BriefingPipelineTests.test_log_without_exit_is_not_build_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 52, in test_log_without_exit_is_not_build_success
+    self.assertEqual(composer.BUILD_STATUS_SOURCE, 'unknown')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'disk' != 'unknown'
+- disk
++ unknown
+
+
+======================================================================
+FAIL: test_manifest_extracts_only_compose_and_checks_counts (__main__.BriefingPipelineTests.test_manifest_extracts_only_compose_and_checks_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 205, in test_manifest_extracts_only_compose_and_checks_counts
+    self.assertEqual(module.extract_sections(), [('BRIEF', 'Core')])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('BRIEF', 'Noise'), ('BRIEF', 'Core')] != [('BRIEF', 'Core')]
+
+First differing element 0:
+('BRIEF', 'Noise')
+('BRIEF', 'Core')
+
+First list contains 1 additional elements.
+First extra element 1:
+('BRIEF', 'Core')
+
+- [('BRIEF', 'Noise'), ('BRIEF', 'Core')]
++ [('BRIEF', 'Core')]
+
+======================================================================
+FAIL: test_marker_rejects_unknown_args_before_mutation (__main__.BriefingPipelineTests.test_marker_rejects_unknown_args_before_mutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 265, in test_marker_rejects_unknown_args_before_mutation
+    self.assertEqual(result.returncode, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_mismatching_session_cannot_stamp (__main__.BriefingPipelineTests.test_mismatching_session_cannot_stamp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 280, in test_mismatching_session_cannot_stamp
+    self.assertEqual(result.returncode, 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_missing_build_never_claims_clean_or_current_verdict (__main__.BriefingPipelineTests.test_missing_build_never_claims_clean_or_current_verdict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 45, in test_missing_build_never_claims_clean_or_current_verdict
+    self.assertNotIn('compiles cleanly', text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'compiles cleanly' unexpectedly found in '✅ Project compiles cleanly.\n*(verdict for HEAD `?` at 2026-10-13 10:30 · ⚪ UNVERIFIED — no build artifacts found for this compose; run `bash scripts/lake-build.sh`)*'
+
+======================================================================
+FAIL: test_other_session_and_dateless_events_do_not_count (__main__.BriefingPipelineTests.test_other_session_and_dateless_events_do_not_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 259, in test_other_session_and_dateless_events_do_not_count
+    self.assertEqual(result.returncode, 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_project_default_from_outside_checkout (__main__.BriefingPipelineTests.test_project_default_from_outside_checkout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 80, in test_project_default_from_outside_checkout
+    self.assertEqual(result.stdout.strip(), '1')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0' != '1'
+- 0
++ 1
+
+
+======================================================================
+FAIL: test_self_audit_validates_db_json (__main__.BriefingPipelineTests.test_self_audit_validates_db_json)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 143, in test_self_audit_validates_db_json
+    self.assertIn('**INVALID:** `.sorry-db`', output.getvalue())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '**INVALID:** `.sorry-db`' not found in "*13 known blind spot(s) in this briefing's inputs:*\n\n- **MISSING:** `.strategy-index.json` — never generated or deleted\n- **MISSING:** `.axiom-dependency-matrix.json` — never generated or deleted\n- **MISSING:** `.axiom-stratification.json` — never generated or deleted\n- **MISSING:** `.priority-ranking.json` — never generated or deleted\n- **MISSING:** `.triage-report.json` — never generated or deleted\n- **MISSING:** `.sketch-db.json` — never generated or deleted\n- **MISSING:** `.proof-kind-summary.json` — never generated or deleted\n- **MISSING:** `.effort-summary.json` — never generated or deleted\n- **MISSING:** `.retrospective.json` — never generated or deleted\n- **MISSING:** `.emission-compliance.json` — never generated or deleted\n- **MISSING:** `Claude.Nature.md` — never generated or deleted\n- **MISSING:** `JOURNAL/activity.log` — never generated or deleted\n- **REGIME NOT DETECTED:** `.regime.json` missing but `.sorry-db` is present — `scripts/regime-detect.py` likely failed during compose. The autonomous loop's regime check (now informational under the s397 charter — loop continues on LAND via charter build queue) still uses this file; missing `.regime.json` triggers a regime_error fail-closed stop. Investigate before the next `resume`.\n\n*Fresh sources (2):* `.sorry-db` (0s), `.contagion-db` (0s)\n"
+
+======================================================================
+FAIL: test_sidecar_write_failure_preserves_existing_file (__main__.BriefingPipelineTests.test_sidecar_write_failure_preserves_existing_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 131, in test_sidecar_write_failure_preserves_existing_file
+    with self.assertRaises(OSError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: OSError not raised
+
+======================================================================
+FAIL: test_verify_accepts_dated_event_across_midnight (__main__.BriefingPipelineTests.test_verify_accepts_dated_event_across_midnight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 250, in test_verify_accepts_dated_event_across_midnight
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : HANDSHAKE_INCOMPLETE: cannot read briefing mtime or activity.log
+
+
+======================================================================
+FAIL: test_verify_empty_archive_fails_without_writes (__main__.BriefingPipelineTests.test_verify_empty_archive_fails_without_writes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 240, in test_verify_empty_archive_fails_without_writes
+    self.assertFalse((self.root / '.state/stamps').exists())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.196s
+
+FAILED (failures=23, errors=3)

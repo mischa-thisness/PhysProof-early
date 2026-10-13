@@ -1,0 +1,214 @@
+{
+  "source_commit": "9d9369955f1a719f9567c08eaa758aaa9373d4b7",
+  "original_submission": "1cc148e158aa96909a34ae3090c319676a9a1128",
+  "upstream_merge": "14dda2569e251008e31ed2cab4933f610ac7e40d",
+  "header_worker": "d7ae67ffd1be616f8e5e46c9231042d6a576c8d0",
+  "files": [
+    {
+      "path": ".claude/hooks/enforce-briefing-ingestion.js",
+      "sha256": "c362a9f26084fffb9da2be00be91e8c4156bbf602f25770a1d1201c0d1900b31",
+      "matches_original_audit": true
+    },
+    {
+      "path": "Makefile",
+      "sha256": "0bb79dfe6a60b7ae7a9dccf7e21ced94270fc11dfaff712ec2574657e9d7df5f",
+      "matches_original_audit": true
+    },
+    {
+      "path": "docs/AUTONOMOUS-GOVERNANCE.md",
+      "sha256": "3524b0566fc83653f6fe23b8900d31352edf4aa573b667397db34d04d12b8a06",
+      "matches_original_audit": true
+    },
+    {
+      "path": "docs/NEXT-LOOP-INSTRUCTIONS.md",
+      "sha256": "65c7f03d8de5f8e0c05124820cc42a557a630d763dc815100f2e50dbdc21cc5a",
+      "matches_original_audit": true
+    },
+    {
+      "path": "docs/SESSION-PROTOCOL.md",
+      "sha256": "24758a8c626f61fe8e19322dfd0f8cb88a83f782419dc7cec6ba5d2dd78a5c40",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/_daemon_identity.py",
+      "sha256": "9a105f27d98d490439d53285cc79386bfcc0a017973ee6e5bce66632c1e5d102",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/_session-lib.sh",
+      "sha256": "1c4dcfb3185f889a6508609835141754a7e141ee6ff72e3cd4062cc72b918395",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/audit-session-process.py",
+      "sha256": "5f93cc3528fc7ccad24c602962e150dc63975810d301f0223f433663140ac3d3",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/briefing-self-audit.py",
+      "sha256": "00664196c092325ed2e20f83534db7300344a11a507d72c2cc7593d26f93f78d",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/check-doc-freshness.py",
+      "sha256": "b65aa721c5bbd0df500492f646575ddc606c703794ff5d9fec52f42f5df603ac",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/compose-briefing-doctor.py",
+      "sha256": "44e9c3dabaf021db6d9943384145c426618c7abcbcb469d04c637c2f0f0a5dfc",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/compose-briefing.py",
+      "sha256": "0fde30314428c154a59dd3b34c8fa67bc94efe17b40668585618c14ccd62b86c",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/daemon-supervisor.py",
+      "sha256": "5f9a1b08f62b6343c6dfd1af66849830af8527022a9f9ec462ad8fd85f7fff77",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/directive-audit.py",
+      "sha256": "11490b3e2b4567d077cdc0fb17ac26d9fad6afd41443067697ed77d5913429b2",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/emit-sysmetrics.py",
+      "sha256": "1f8ca52a644ea0c8be444586f3f777a9644c840d12cf4739252e8ba270994bf0",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/end-session.sh",
+      "sha256": "163103c3b2b82095a94a4f9108a440f458dd45b4700d83447d041d298e12cdea",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/governance-state.py",
+      "sha256": "c35d74d2b5824657626ceaa54d040a1b7d6295957bad91b999c0411e0e41ad26",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/mandatory_docs.py",
+      "sha256": "c0c5150a3a98d05e0f34c3f9066e8ec4ffe2b391948d3b3cb03d6d9861db5749",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/mark-briefing-ingested.sh",
+      "sha256": "d95dd5ccec2d852b6850d8f3893f689bf4b6080bae65f72ad5cbf410fad678ed",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/meta-review.py",
+      "sha256": "76d5b85e33073f79a3e07fb71de16dc5419feb5240b470dcccb4e53cf7e35915",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/proposal-queue.py",
+      "sha256": "2583edd7fc23bf170f4fe938c798949f77cdcd753ebc26489852d810d9462b37",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/push-inverter.sh",
+      "sha256": "431f64f49e5d9be1ed3a73c486c86caf7d64c2968b467c1c522d652c8e821be3",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/regime-detect.py",
+      "sha256": "970835fd0265bbce9ebe55abec5c48a866d12fcfd1278243b2b84f3f13e6e677",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/session-loop.sh",
+      "sha256": "ec7ffb3b04952ff933fb4f981968fe9e199bd11c9d1bd1b2ffe4035f879cba05",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/session_helpers.py",
+      "sha256": "0764c7c871e9515164d8ba3aa1dbc1f08820d6b367ae8620240d24f01cf50bbd",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/start-daemons.sh",
+      "sha256": "469c06ebe0c166422c0a76c4dd8b57e6331a7e38ca0c1e83aa046f366e1a3b3a",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/start-parallel-session.sh",
+      "sha256": "5f4051e77e248e44d67ad8a55c0d50aa7f9b9a481a4268b7635ff21d1c362de8",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/start-session.sh",
+      "sha256": "815bd460de5a491a3cc4b2229ae975b1b3866a5a135343aba96d56300b7a3d07",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/superend-session.sh",
+      "sha256": "2f4893dd14fb78ff0b26d0f7d2d053f7520a4aa37697930338d8da42e397e250",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/sync-briefing-doc.py",
+      "sha256": "4428ea553c9d70d7a3c590ad626b5fc62a50e714c6989d1ac70b2c960591c2fa",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/temporal-check.sh",
+      "sha256": "d61f374352a515196c74c65bd41ea700d50a441143b22cc0f23f665b78186561",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/tests/test-session-governance.py",
+      "sha256": "bd9daaabcd6c75408b9b59373c935f6e84d3a1e2bdd12a55e153173425b076c7",
+      "matches_original_audit": true
+    },
+    {
+      "path": "scripts/tests/test-session-lifecycle.py",
+      "sha256": "96ff58a419a6df7323fd675f64e22cf37ad6931190e175043fd47a75323d40d3",
+      "matches_original_audit": true
+    },
+    {
+      "path": "tests/test-briefing-composition.py",
+      "sha256": "9e2430027fe4f20b960bc0a47506bba2cece5fa44d298822fe747fcf6f94c2df",
+      "matches_original_audit": true
+    },
+    {
+      "path": "tests/test-briefing-dispatch.py",
+      "sha256": "82a196660be799c349e871ddbf5d34db44a3eb1aaebb3b876b62a9a99560c50a",
+      "matches_original_audit": true
+    },
+    {
+      "path": "tests/test-briefing-pipeline.py",
+      "sha256": "4ea3ac101dfa1834c24b27a0521efbf3b08a6d36abbfb5d320c8de6f847bb859",
+      "matches_original_audit": true
+    },
+    {
+      "path": "tests/test-doc-freshness-selftest.py",
+      "sha256": "3da4f2fb61d993291cca0b706440a4fe702734e8be5bec010e01bf40db7f6a19",
+      "matches_original_audit": true
+    },
+    {
+      "path": "tests/test-governance-make-ordering.py",
+      "sha256": "76f65ae9273bf01d848ecf90c3411e54d6f0bf49aaf54e6d0460007ab0630b7b",
+      "matches_original_audit": true
+    },
+    {
+      "path": "tests/test-session-daemons.py",
+      "sha256": "3e1cecc923d143875ea6a5cfd5acc8f54ad430166c6f627cbeaf9b9a62eea3a5",
+      "matches_original_audit": true
+    },
+    {
+      "path": "tests/test-session-make-boundaries.py",
+      "sha256": "f9a172e64732c88c27a792b84be6d5185f5dad8bd6842f1543ff7cd9287fffec",
+      "matches_original_audit": true
+    },
+    {
+      "path": "tests/test-session-process-audit.py",
+      "sha256": "1f74b0214b5fe3f0b777207e6f7ddf7275c5228dbf0bde1c92bab6393f27d018",
+      "matches_original_audit": true
+    }
+  ],
+  "all_41_audit_files_unchanged": true
+}

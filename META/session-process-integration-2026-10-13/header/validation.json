@@ -1,0 +1,55 @@
+{
+  "base": "14dda2569e251008e31ed2cab4933f610ac7e40d",
+  "branch": "codex/session-header-fixture",
+  "task": "session-header-fixture-2026-10-13",
+  "assigned_session": null,
+  "production_source": "dashboard/src/html/client-app.js",
+  "production_sha256": "2c5a895e10556d39646fc90a80262c0e33a43f49aa1c52b5a2abfaabec81b1df",
+  "production_source_matches_base": true,
+  "header_checks_passed": 29,
+  "mutation_controls": {
+    "no-op-refresh": "target C3 fails; suite exit1",
+    "broken-deactivation": "target C3 fails; suite exit1"
+  },
+  "commands": [
+    {
+      "command": [
+        "node",
+        "tests/header-stats-regression.mjs"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "node",
+        "META/session-process-integration-2026-10-13/header/verify-mutations.mjs"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/header-stats-regression.mjs"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "META/session-process-integration-2026-10-13/header/verify-mutations.mjs"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "returncode": 0
+    }
+  ],
+  "limits": "Local extracted production functions with fake DOM and stubbed deploy probes. No browser, build, network publication, global lifecycle or Lean run."
+}
