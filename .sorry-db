@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-13T14:51:01.251638",
+  "generated": "2026-10-13T15:38:05.400392",
   "stats": {
     "total": 9,
     "open": 8,
@@ -56127,6 +56127,27 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+      "id": "classical_teleportation_bound",
+      "label": "Classical Teleportation \u2014 Sharp Two-Thirds Ceiling",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "teleportation_test"
+      ],
+      "desc": "Every finite measure-and-prepare qubit channel has average fidelity at most 2/3 over the six Pauli eigenstates. An explicit six-outcome channel attains 2/3 on every pure input, with its CPTP realization proved from its Choi matrix.",
+      "relevance": "Derives the classical benchmark used by the Micius teleportation validation from arbitrary positive POVM effects and normalized prepared states. It proves a six-state average and a universal fidelity guarantee ceiling; it does not identify postselected laboratory data with this deterministic channel model or formalize a Haar integral.",
+      "ref": "Massar and Popescu, Phys. Rev. Lett. 74, 1259 (1995); Ren et al., Nature 549, 70 (2017)",
+      "url": "https://doi.org/10.1103/PhysRevLett.74.1259",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
       "id": "cloning_optimality_substrate",
       "label": "Cloning Optimality \u2014 Symmetric-Subspace Substrate",
@@ -56414,6 +56435,28 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/Quantum/HongOuMandel.lean",
+      "id": "hong_ou_mandel",
+      "label": "Hong-Ou-Mandel State Derivation",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "hom_dip_test"
+      ],
+      "blockedBy": [],
+      "desc": "Derives two-photon coincidence and the balanced HOM dip from an explicit unitary beam splitter acting on a normalized symmetric complex state.",
+      "relevance": "Closes the assumed-polynomial step in the HOM validation bridge. The finite two-mode lossless model uses Born probabilities and ideal number-resolving detection; it does not authenticate recorded observations or derive a universal classical-field visibility bound.",
+      "ref": "Hong, Ou and Mandel, PRL 59 (1987), 2044; Branczyk, arXiv:1711.00080, sections 2-3",
+      "url": "https://arxiv.org/abs/1711.00080",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
       "id": "jacobson_derivation",
       "label": "Jacobson Derivation",
@@ -56662,6 +56705,28 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/SuperdenseCoding.lean",
+      "id": "superdense_coding",
+      "label": "Superdense Coding \u2014 Sharp Single-Use Four-Message Limit",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "super_dense_coding_test"
+      ],
+      "desc": "One transmitted qubit with an arbitrary finite shared state permits at most four perfectly decoded messages. The proof derives no-signalling for local CPTP encoders, a Pauli-twirl operator bound and the arbitrary joint-POVM converse. Four local Pauli encodings and a normalized Bell measurement attain the bound.",
+      "relevance": "Provides an operational derivation behind the ideal two-bit benchmark. The theorem concerns deterministic single-use transmission; it does not derive noisy asymptotic capacity, the restricted linear-optics analyzer bound or the measured Barreiro capacity.",
+      "diffRationale": "Exact complex-matrix algebra, partial trace, complete positivity, trace preservation and positive trace pairing. Strict pure-kernel guards check the converse and explicit attaining protocol.",
+      "ref": "Bennett and Wiesner, Physical Review Letters 69, 2881 (1992)",
+      "url": "https://doi.org/10.1103/PhysRevLett.69.2881",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -61371,10 +61436,11 @@
         "measurement",
         "consistency",
         "testable_prediction",
-        "falsifiability"
+        "falsifiability",
+        "hong_ou_mandel"
       ],
       "desc": "Hong-Ou-Mandel dip visibility \u2014 the canonical two-photon bunching experiment that witnesses bosonic indistinguishability",
-      "relevance": "Two indistinguishable photons entering opposite ports of a 50:50 beam splitter always exit the same port \u2014 a pure quantum interference effect with no classical analogue. The coincidence dip visibility V = 1 minus 2 P(coincidence)/P(classical) satisfies V = 1 for perfectly indistinguishable photons (quantum), V \u2264 1/2 for any classical (distinguishable) light. The 1987 HOM experiment first observed V \u2265 0.83; modern on-chip silicon photonics reach V > 0.995. This file formalizes both endpoints plus the classical falsifier, bridging PhysProof's quantum-information benchmark to the photon-interferometry physics that underpins linear-optics quantum computing.",
+      "relevance": "Connects unchanged HOM visibility records to a finite lossless two-mode bosonic derivation. A unitary beam splitter acting on normalized symmetric input gives zero balanced coincidence, while orthogonal internal labels give a nonzero one-half baseline. Partial polarization overlap yields visibility equal to its squared overlap. The experimental numbers remain external inputs; the modern record retains its citation defect and the universal classical-field ceiling remains cited.",
       "ref": "Hong, Ou & Mandel (1987), Fearn & Loudon (1989), Lang et al. (2022, citation unverified)",
       "url": "https://en.wikipedia.org/wiki/Hong%E2%80%93Ou%E2%80%93Mandel_effect",
       "integrity": "100",
@@ -61608,9 +61674,9 @@
       "blockedBy": [
         "testable_prediction"
       ],
-      "desc": "Three superdense-coding benchmark values testing whether a single qubit + prior entanglement can carry more than 1 classical bit \u2014 Barreiro 2008 (Nature Physics 4, 282) experimental 1.63 \u00b1 0.006 bits/qubit via hyperentanglement-assisted Bell-state measurement, classical linear-optics bound log2(3) \u2248 1.585 bits/qubit (three outcome classes in a restricted Bell-state analyzer), and the quantum theoretical maximum 2 bits/qubit (perfect 4-state Bell-state measurement). A separate refutation shows that the encoded Barreiro interval is not contained in the rival band [2.1, infinity).",
-      "relevance": "Superdense coding (Bennett-Wiesner 1992) is one of the simplest quantum-information protocols: two shared qubits of entanglement let Alice send 2 classical bits to Bob while physically transmitting only 1 qubit. The trick is that Alice applies one of 4 Pauli operators to her half of a Bell pair, which rotates the joint state to one of 4 orthogonal Bell states; Bob then performs a Bell-state measurement to recover 2 bits. The classical capacity of a 1-qubit channel is 1 bit (Holevo bound for a qubit alone), so superdense coding doubles it via entanglement. Experimentally the catch is Bell-state measurement: in linear optics, a Bell-state analyzer using only beamsplitters and detectors resolves two Bell states and groups the other two into a third outcome class (the conventional restricted analyzer described by Barreiro et al.), capping the capacity at log2(3) \u2248 1.585 bits/qubit. Barreiro, Wei, and Kwiat (2008) circumvented this by encoding in two degrees of freedom (polarization + orbital angular momentum, a.k.a. hyperentanglement) to achieve a 1.630 \u00b1 0.006 bits/qubit capacity, beating the linear-optics bound and approaching the full quantum max of 2 bits/qubit. This file publishes the three key numbers as rational literals with appropriate theoretical bounds.",
-      "diffRationale": "Three Measurement structures + three TestablePrediction instances + three consistency theorems + two secondary identity theorems (Barreiro beats classical bound; quantum max > classical bound) + one rival-band refutation for the encoded Barreiro datum. All numeric facts are rational literals (Barreiro 163/100 \u00b1 6/1000; classical log2(3) \u2248 1585/1000 \u00b1 1/1000 truncation; quantum 2 \u00b1 0); containment checks close by norm_num. Zero sorrys, zero project axioms beyond standard Lean foundations. Uses Dimension.dimensionless throughout (all three observables are bits-per-qubit rates). Domain override via @dashboard YAML specifies quantum_info (filename prefix \"SuperDense\" doesn't match the [\"Bell\", \"Teleportation\"] prefix rule).",
+      "desc": "An imported operator proof establishes a sharp four-message single-use zero-error limit for arbitrary finite shared states and deterministic local CPTP encoders, with an explicit Bell decoder attaining it. Three superdense-coding benchmark values testing whether a single qubit + prior entanglement can carry more than 1 classical bit \u2014 Barreiro 2008 (Nature Physics 4, 282) experimental 1.63 \u00b1 0.006 bits/qubit via hyperentanglement-assisted Bell-state measurement, classical linear-optics bound log2(3) \u2248 1.585 bits/qubit (three outcome classes in a restricted Bell-state analyzer), and the quantum theoretical maximum 2 bits/qubit (perfect 4-state Bell-state measurement). A separate refutation shows that the encoded Barreiro interval is not contained in the rival band [2.1, infinity).",
+      "relevance": "Superdense coding (Bennett-Wiesner 1992) is one of the simplest quantum-information protocols: one shared Bell pair lets Alice send 2 classical bits to Bob while physically transmitting only 1 qubit. The trick is that Alice applies one of 4 Pauli operators to her half of a Bell pair, which rotates the joint state to one of 4 orthogonal Bell states; Bob then performs a Bell-state measurement to recover 2 bits. The classical capacity of a 1-qubit channel is 1 bit (Holevo bound for a qubit alone), so superdense coding doubles it via entanglement. Experimentally the catch is Bell-state measurement: in linear optics, a Bell-state analyzer using only beamsplitters and detectors resolves two Bell states and groups the other two into a third outcome class (the conventional restricted analyzer described by Barreiro et al.), capping the capacity at log2(3) \u2248 1.585 bits/qubit. Barreiro, Wei, and Kwiat (2008) circumvented this by encoding in two degrees of freedom (polarization + orbital angular momentum, a.k.a. hyperentanglement) to achieve a 1.630 \u00b1 0.006 bits/qubit capacity, beating the linear-optics bound and approaching the full quantum max of 2 bits/qubit. This file publishes the three key numbers as rational literals with appropriate theoretical bounds.",
+      "diffRationale": "Preserves three measurements, three TestablePrediction instances, numeric comparisons and the fixed-datum rival-band refutation. Adds an operational bridge from the exact two-bit benchmark to normalized Bell encoding/decoding and the arbitrary-code upper bound. The imported derivation uses a Pauli twirl, local CPTP marginal preservation and positive trace pairing; strict pure-kernel guards check the new results. No noisy asymptotic capacity or restricted-analyzer no-go is inferred. All recorded values and bands remain unchanged.",
       "ref": "Bennett & Wiesner PRL 69 (1992); L\u00fctkenhaus et al. PRA 59 (1999); Barreiro et al. Nature Physics 4 (2008)",
       "url": "https://doi.org/10.1038/nphys919",
       "integrity": "100",
@@ -61667,10 +61733,10 @@
         "consistency",
         "testable_prediction"
       ],
-      "desc": "Pan group 1400km teleportation \u2014 Born rule probabilities validated operationally",
-      "relevance": "Yin et al. (Science 356, 2017) demonstrated quantum teleportation with",
-      "ref": "Yin et al., Science 356, 1140-1144 (2017); Ren et al. (2017)",
-      "url": "https://doi.org/10.1126/science.aan3211",
+      "desc": "Micius teleportation fidelity interval compared with the derived two-thirds finite classical measure-and-prepare ceiling.",
+      "relevance": "Ren et al. (Nature 549, 2017) report a six-state teleportation average of 0.80 \u00b1 0.01 over distances up to 1400 km. The new Lean bridge derives the exact 2/3 ceiling for finite deterministic measure-and-prepare qubit channels, constructs an attaining channel, and places the encoded interval above that ceiling. Apparatus, fair sampling and postselection assumptions remain external; the file does not derive the Born rule or the measured values.",
+      "ref": "Ren et al., Nature 549, 70-73 (2017); Massar and Popescu, Phys. Rev. Lett. 74, 1259 (1995)",
+      "url": "https://doi.org/10.1038/nature23675",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",

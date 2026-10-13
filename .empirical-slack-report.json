@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-13T19:59:42.155939+00:00",
+  "generated": "2026-10-13T21:40:34.827992+00:00",
   "root": "PhysProof",
   "profile": {
     "counts": {
@@ -1746,7 +1746,7 @@
     {
       "name": "HOMDipTest",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 313,
+      "line": 312,
       "site_kind": "theoreticalBound",
       "measurement": "hom_dip_hom_1987",
       "bound_raw": "Set.Icc (78 / 100 : \u211d) (88 / 100)",
@@ -1786,12 +1786,12 @@
       "also_at": [
         {
           "name": "hom_1987_within_observation_window",
-          "line": 239,
+          "line": 238,
           "site_kind": "consistentWith"
         },
         {
           "name": "homDipTest_consistent",
-          "line": 319,
+          "line": 318,
           "site_kind": "consistentWith"
         }
       ]
@@ -1799,7 +1799,7 @@
     {
       "name": "HOMDipModernTest",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 331,
+      "line": 330,
       "site_kind": "theoreticalBound",
       "measurement": "hom_dip_on_chip_modern",
       "bound_raw": "Set.Icc (98 / 100 : \u211d) (100 / 100)",
@@ -1839,12 +1839,12 @@
       "also_at": [
         {
           "name": "hom_modern_near_unity",
-          "line": 258,
+          "line": 257,
           "site_kind": "consistentWith"
         },
         {
           "name": "homDipModernTest_consistent",
-          "line": 344,
+          "line": 343,
           "site_kind": "consistentWith"
         }
       ]
@@ -1900,7 +1900,7 @@
     {
       "name": "SDCLinearOpticsBoundTest",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 314,
+      "line": 315,
       "site_kind": "theoreticalBound",
       "measurement": "sdc_linear_optics_classical_bound",
       "bound_raw": "Set.Icc (1584/1000) (1586/1000)",
@@ -1940,7 +1940,7 @@
       "also_at": [
         {
           "name": "sdcLinearOpticsBoundTest_consistent",
-          "line": 332,
+          "line": 333,
           "site_kind": "consistentWith"
         }
       ]
@@ -1948,7 +1948,7 @@
     {
       "name": "SDCQuantumMaxTest",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 319,
+      "line": 320,
       "site_kind": "theoreticalBound",
       "measurement": "sdc_quantum_theoretical_maximum",
       "bound_raw": "Set.Icc 2 2",
@@ -1988,7 +1988,7 @@
       "also_at": [
         {
           "name": "sdcQuantumMaxTest_consistent",
-          "line": 339,
+          "line": 340,
           "site_kind": "consistentWith"
         }
       ]
@@ -2885,7 +2885,7 @@
     {
       "name": "barreiro2008_window_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 553,
+      "line": 554,
       "site_kind": "consistentWith",
       "measurement": "barreiro_2008_sdc_capacity",
       "bound_raw": "(Set.Ioc (Real.logb 2 3) (Real.logb 2 4))",
@@ -20301,7 +20301,7 @@
     {
       "name": "HOMDipTest",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 313,
+      "line": 312,
       "site_kind": "theoreticalBound",
       "measurement": "hom_dip_hom_1987",
       "bound_raw": "Set.Icc (78 / 100 : \u211d) (88 / 100)",
@@ -20341,12 +20341,12 @@
       "also_at": [
         {
           "name": "hom_1987_within_observation_window",
-          "line": 239,
+          "line": 238,
           "site_kind": "consistentWith"
         },
         {
           "name": "homDipTest_consistent",
-          "line": 319,
+          "line": 318,
           "site_kind": "consistentWith"
         }
       ]
@@ -20354,7 +20354,7 @@
     {
       "name": "HOMDipModernTest",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 331,
+      "line": 330,
       "site_kind": "theoreticalBound",
       "measurement": "hom_dip_on_chip_modern",
       "bound_raw": "Set.Icc (98 / 100 : \u211d) (100 / 100)",
@@ -20394,12 +20394,12 @@
       "also_at": [
         {
           "name": "hom_modern_near_unity",
-          "line": 258,
+          "line": 257,
           "site_kind": "consistentWith"
         },
         {
           "name": "homDipModernTest_consistent",
-          "line": 344,
+          "line": 343,
           "site_kind": "consistentWith"
         }
       ]
@@ -20407,7 +20407,7 @@
     {
       "name": "HOMClassicalCeilingTest",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 354,
+      "line": 353,
       "site_kind": "theoreticalBound",
       "measurement": "hom_classical_ceiling",
       "bound_raw": "Set.Icc (0 : \u211d) (1 / 2)",
@@ -20448,7 +20448,7 @@
       "also_at": [
         {
           "name": "homClassicalCeilingTest_consistent",
-          "line": 367,
+          "line": 366,
           "site_kind": "consistentWith"
         }
       ]
@@ -20456,7 +20456,7 @@
     {
       "name": "classical_hom_interval_falsified",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 271,
+      "line": 270,
       "site_kind": "consistentWith",
       "measurement": "hom_dip_hom_1987",
       "bound_raw": "Set.Icc (0 : \u211d) (1 / 2)",
@@ -20497,7 +20497,7 @@
     {
       "name": "classical_falsified_by_1987",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 281,
+      "line": 280,
       "site_kind": "consistentWith",
       "measurement": "hom_dip_hom_1987",
       "bound_raw": "Set.Icc (0 : \u211d) (1 / 2)",
@@ -20537,7 +20537,7 @@
     {
       "name": "classical_strongly_falsified",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 289,
+      "line": 288,
       "site_kind": "consistentWith",
       "measurement": "hom_dip_on_chip_modern",
       "bound_raw": "Set.Icc (0 : \u211d) (1 / 2)",
@@ -21340,7 +21340,7 @@
     {
       "name": "Barreiro2008SDCTest",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 308,
+      "line": 309,
       "site_kind": "theoreticalBound",
       "measurement": "barreiro_2008_sdc_capacity",
       "bound_raw": "Set.Icc (1585/1000) 2",
@@ -21377,7 +21377,7 @@
       "also_at": [
         {
           "name": "barreiro2008SDCTest_consistent",
-          "line": 326,
+          "line": 327,
           "site_kind": "consistentWith"
         }
       ]
@@ -21385,7 +21385,7 @@
     {
       "name": "SDCLinearOpticsBoundTest",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 314,
+      "line": 315,
       "site_kind": "theoreticalBound",
       "measurement": "sdc_linear_optics_classical_bound",
       "bound_raw": "Set.Icc (1584/1000) (1586/1000)",
@@ -21425,7 +21425,7 @@
       "also_at": [
         {
           "name": "sdcLinearOpticsBoundTest_consistent",
-          "line": 332,
+          "line": 333,
           "site_kind": "consistentWith"
         }
       ]
@@ -21433,7 +21433,7 @@
     {
       "name": "SDCQuantumMaxTest",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 319,
+      "line": 320,
       "site_kind": "theoreticalBound",
       "measurement": "sdc_quantum_theoretical_maximum",
       "bound_raw": "Set.Icc 2 2",
@@ -21473,7 +21473,7 @@
       "also_at": [
         {
           "name": "sdcQuantumMaxTest_consistent",
-          "line": 339,
+          "line": 340,
           "site_kind": "consistentWith"
         }
       ]
@@ -21481,7 +21481,7 @@
     {
       "name": "trans_quantum_sdc_rate_falsified",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 351,
+      "line": 352,
       "site_kind": "consistentWith",
       "measurement": "barreiro_2008_sdc_capacity",
       "bound_raw": "Set.Ici (21/10 : \u211d)",
@@ -21520,7 +21520,7 @@
     {
       "name": "barreiro2008_window_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 553,
+      "line": 554,
       "site_kind": "consistentWith",
       "measurement": "barreiro_2008_sdc_capacity",
       "bound_raw": "(Set.Ioc (Real.logb 2 3) (Real.logb 2 4))",
@@ -21587,7 +21587,7 @@
     {
       "name": "TeleportationTest",
       "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-      "line": 222,
+      "line": 218,
       "site_kind": "theoreticalBound",
       "measurement": "teleportation_fidelity",
       "bound_raw": "Set.Icc (2/3) 1",
@@ -21624,7 +21624,7 @@
       "also_at": [
         {
           "name": "teleportationTest_consistent",
-          "line": 227,
+          "line": 223,
           "site_kind": "consistentWith"
         }
       ]
@@ -21632,7 +21632,7 @@
     {
       "name": "SycamoreXebTest",
       "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-      "line": 249,
+      "line": 245,
       "site_kind": "theoreticalBound",
       "measurement": "sycamore_xeb",
       "bound_raw": "Set.Ioo 0 1",
@@ -21671,7 +21671,7 @@
       "also_at": [
         {
           "name": "sycamoreXebTest_consistent",
-          "line": 256,
+          "line": 252,
           "site_kind": "consistentWith"
         }
       ]
@@ -22570,7 +22570,7 @@
     }
   ],
   "stats": {
-    "files_scanned": 738,
+    "files_scanned": 741,
     "measurements_indexed": 388,
     "claims_total": 482,
     "claims_parsed": 435,

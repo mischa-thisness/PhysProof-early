@@ -1,0 +1,39 @@
+TRUST-FACTOR SUMMARY
+  declarations scored : 709 (+157 stale excluded)
+  mean / median       : 59.42 / 72.2
+  below 50            : 332 (done-only: 291)
+  decile histogram    : [82, 113, 71, 8, 58, 0, 14, 17, 28, 318]  [▂▃▂ ▁   ▁█]
+  delta vs prev       : mean +0.0; 0 changed, 0 new, 0 removed
+  ten lowest (done):
+       0.0  Wightman_to_OS  ← base(proof_kind=inhabitation_only)
+       0.0  geometry_to_gravity_unconditional  ← base(proof_kind=inhabitation_only)
+       0.0  gluonRep_dim  ← base(proof_kind=vacuous)
+       0.0  gravity_to_matter_unconditional  ← base(proof_kind=inhabitation_only)
+       0.0  quantumDiscord_nonneg  ← base(proof_kind=vacuous)
+       1.6  killingForm_negative_definite  ← axiom_closure_min_level
+       4.1  OS_massGap_implies_Wightman_massGap  ← axiom_closure_min_level
+       4.1  OS_reconstruction  ← axiom_closure_min_level
+       4.1  gribov_no_global_gauge  ← axiom_closure_min_level
+       4.1  neural_extends_bf_gap_detection  ← axiom_closure_min_level
+  report: .trust-factors.json
+name-existence: 18 critical (0 name, 18 path), 314 advisory, 141 planned, 4 allowlisted (15034 referents checked)
+  wrote .plg-confidence.json: 1746 analogies, mean 80.0/100
+  PLG: 453/493 node files have a plain-language analogy — 40 gap(s); 39 text-only (no metaphor SVG)
+  heartbeats: PLG 4 PLG-missing
+  emissions: cognitive events missing a plain-language analogy
+  journal: session-954.md — In-plain-language gloss ✓
+Computing proof term metrics...
+============================================================
+  Proof Term Metrics
+============================================================
+
+  Theorem declarations:    24007
+    ...carrying a sorry:   40
+    (s854: this is every `.thmInfo` under `PhysProof`, including
+     auto-generated ones and sorry-bearing bodies. The honest-count
+     'proved' is a different, much smaller number -- see `make honest`.)
+  Average proof depth:     31
+  Maximum proof depth:     255 (PhysProof.dispatchBlock_matching_decBranch)
+  Noncomputable defs:      89
+
+proof-metrics GATE: green — kernel 40 == source 40 (open 8 + permanent 32), two independent instruments agreeing to the unit.
