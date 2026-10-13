@@ -1,0 +1,62 @@
+{
+  "session": 954,
+  "investigation": "wilson-link-reflection-2026-10-13",
+  "owner": "Codex link geometry worker",
+  "tasks": [
+    "rp-b1-link-geometry-2026-10-13",
+    "rp-b1-link-rectangle-2026-10-13"
+  ],
+  "branch": "codex/wilson-link-geometry",
+  "base_commit": "210389f1f0bc0172fd1fda71b7f40d2ab404e0ad",
+  "core_dependency_commit": "d1ec5e609849e607269d26f60ef15bdcdf3dc1f0",
+  "reviewed_haar_dependency_commit": "fa4344067bedbed1a4e6099c6595cf54c842f39b",
+  "dependency_method": "History-preserving fast-forward of reviewed Haar commit; no dependency source edits",
+  "sources": {
+    "PhysProof/Physics/QFT/Constructive/WilsonLinkReflection.lean": "3ed17a5c1e4422adfcf2a6c73e89e863f869a6bea3ed0708364db54e2c9442b6",
+    "PhysProof/Physics/QFT/Constructive/WilsonLinkRectangle.lean": "e8231db5e5dcc41937b39046fcd1dbf40acee3caead470cf2e92f491d542eb44"
+  },
+  "owned_paths": [
+    "PhysProof/Physics/QFT/Constructive/WilsonLinkReflection.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonLinkRectangle.lean",
+    "META/wilson-link-reflection-2026-10-13/geometry"
+  ],
+  "command": "PHYSPROOF_SESSION_ID=954 PHYSPROOF_AGENT=\"Codex link geometry worker\" PHYSPROOF_INVESTIGATION_ID=wilson-link-reflection-2026-10-13 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonLinkRectangle",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "result": "PASS",
+  "jobs": 3382,
+  "module_warnings": 0,
+  "strict_guards": {
+    "WilsonLinkReflection": 36,
+    "WilsonLinkRectangle": 19
+  },
+  "build_log_sha256": "bb527231fe7047779ecb424394ce0b4dee9f23cb193d92bd56d1aab7254659e2",
+  "headline_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "preserved_statements": [
+    "Actual link reflection and full Wilson law at every real coupling",
+    "Raw connector group identity for unchanged rectangleLoop at backBy x normal (b+1), width I and height a+b+1",
+    "Internal locality precisely a<=1 on side four, with concrete height-two negative control",
+    "Extended staple is one-half group-valued observable, continuous and measurable",
+    "Trace of extended-staple ordered product equals actual original rectangle observable under glue",
+    "Integrable doubledGibbs matrix pairing equals original full-law wilsonW for every real beta, a,b<=1"
+  ],
+  "controls": [
+    "Genuine nonidentity center-flip configuration",
+    "No fixed sites for side-four link reflection",
+    "Both crossing-link inversion conventions",
+    "Actual 3x3 raw and doubled pairings",
+    "Reversed direction and winding width five integral",
+    "Height-two failure of internal locality",
+    "Zero tangent width retraces endpoint half-links"
+  ],
+  "review": {
+    "reviewer": "Codex root coordinator",
+    "source_sha256": "e8231db5e5dcc41937b39046fcd1dbf40acee3caead470cf2e92f491d542eb44",
+    "verdict": "PASS",
+    "scope": "Independent read-only semantic review of raw ordered identity, exact odd height and shifted base, locality and negative control, doubled pairing, actual integral and integrability. Reviewer compiler replay follows submission separately."
+  },
+  "remaining": "No geometry work outstanding. Root owns reflection-positivity and bounds assembly, integration, full build and publication."
+}
