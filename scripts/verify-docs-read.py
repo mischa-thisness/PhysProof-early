@@ -41,7 +41,7 @@ a set of tiles with any gap still reads as PARTIAL.
 Exit codes:
     0  every mandated file fully read
     1  one or more unread/partial  (the tripwire firing)
-    2  could not determine (no transcript found) -- callers must fail OPEN,
+    2  could not determine (missing, unsupported or invalid transcript) -- callers fail OPEN,
        never silently treat "cannot tell" as "compliant"
 
 Usage:
@@ -148,6 +148,61 @@ def _covers_whole_file(rel: str, spans) -> bool:
 _TRUNC_RE = re.compile(r"showing lines (\d+)-(\d+) of (\d+) total")
 
 
+def classify_transcript(path: Path) -> Tuple[str, str]:
+    """Identify envelopes without interpreting command/output text.
+
+    Claude metadata may surround assistant/user messages, including new metadata
+    kinds. Metadata alone does not establish the supported format. Only top-level
+    structured envelopes identify a provider; quoted/nested JSON never identifies one.
+    Codex currently exposes opaque exec input and text output here, not typed
+    file-read spans. Classifying it does not add a coverage adapter.
+    """
+    claude = codex = False
+    with path.open("r", errors="replace") as fh:
+        for number, line in enumerate(fh, 1):
+            if not line.strip():
+                continue
+            try:
+                obj = json.loads(line)
+            except (ValueError, RecursionError):
+                return "invalid", f"invalid JSON at transcript line {number}"
+            if not isinstance(obj, dict):
+                return "invalid", f"non-object record at transcript line {number}"
+            kind = obj.get("type")
+            if kind in ("session_meta", "response_item", "event_msg", "turn_context"):
+                if not isinstance(obj.get("payload"), dict):
+                    return "invalid", f"invalid Codex envelope at transcript line {number}"
+                codex = True
+            elif kind in ("assistant", "user"):
+                message = obj.get("message")
+                content = message.get("content") if isinstance(message, dict) else None
+                if not isinstance(content, (list, str)) or (
+                        isinstance(content, list) and any(not isinstance(c, dict) for c in content)):
+                    return "invalid", f"invalid Claude message at transcript line {number}"
+                if "role" in message and message["role"] != kind:
+                    return "invalid", f"inconsistent Claude role at transcript line {number}"
+                claude = True
+                if kind == "assistant" and isinstance(content, list):
+                    for block in content:
+                        if block.get("type") == "tool_use" and block.get("name") == "Read":
+                            if not isinstance(block.get("input"), dict):
+                                return "invalid", f"invalid Read input at transcript line {number}"
+            elif kind == "attachment":
+                attachment = obj.get("attachment")
+                if isinstance(attachment, dict) and attachment.get("type") == "read_truncation_notice":
+                    if (not isinstance(attachment.get("toolUseID"), str)
+                            or not attachment["toolUseID"]
+                            or not _TRUNC_RE.search(str(attachment.get("banner", "")))):
+                        return "invalid", f"invalid read truncation notice at transcript line {number}"
+    if claude and codex:
+        return "mixed", "mixed Claude and Codex transcript envelopes are unsupported"
+    if codex:
+        return "codex", "Codex transcript has no supported typed file-read evidence"
+    if claude:
+        return "claude", ""
+    return "unknown", "empty or unrecognized transcript format"
+
+
 def scan_transcript(path: Path) -> Tuple[Set[str], Set[str]]:
     """Return (fully_read, partially_read) repo-relative paths.
 
@@ -179,7 +234,9 @@ def scan_transcript(path: Path) -> Tuple[Set[str], Set[str]]:
                     obj = json.loads(line)
                 except Exception:
                     obj = None
-                att = (obj or {}).get("attachment") or {}
+                if not isinstance(obj, dict) or obj.get("type") != "attachment":
+                    continue
+                att = obj.get("attachment") or {}
                 if att.get("type") == "read_truncation_notice":
                     m = _TRUNC_RE.search(str(att.get("banner", "")))
                     tid = att.get("toolUseID")
@@ -240,7 +297,16 @@ def verify(tier: str = "session",
             "mandated": len(mandated),
         }
 
-    full, partial = scan_transcript(tpath)
+    try:
+        transcript_format, reason = classify_transcript(tpath)
+        if transcript_format == "claude":
+            full, partial = scan_transcript(tpath)
+    except (OSError, ValueError, TypeError, AttributeError, OverflowError, RecursionError):
+        transcript_format, reason = "invalid", "transcript could not be read or its read ranges were invalid"
+    if transcript_format != "claude":
+        return {"status": "undetermined", "reason": reason,
+                "transcript": str(tpath), "transcript_format": transcript_format,
+                "tier": tier, "mandated": len(mandated)}
     full = {f for f in full if mandatory_docs.resolve(f).is_file()}
     read = [f for f in mandated if f in full]
     part = [f for f in mandated if f in partial]
@@ -249,6 +315,7 @@ def verify(tier: str = "session",
     return {
         "status": "ok" if not part and not unread else "incomplete",
         "transcript": str(tpath),
+        "transcript_format": transcript_format,
         "tier": tier,
         # Denominator from the manifest, never from what happened to be found
         # (unread_surface_two_failures, s763: count the denominator, not a grep).
@@ -291,6 +358,9 @@ def _fixture(tmpdir: Path, name: str, reads) -> Path:
     """
     p = tmpdir / name
     with open(p, "w") as fh:
+        # A supported transcript with zero reads differs from an empty file.
+        fh.write(json.dumps({"type": "assistant", "message": {"content": [
+            {"type": "text", "text": "Synthetic Claude parser control."}]}}) + "\n")
         for n_item, item in enumerate(reads):
             if len(item) == 4 and item[0] == "trunc":
                 # A bare Read the tool truncated: tool_use with an id, then the
@@ -404,6 +474,37 @@ def self_test() -> int:
         print(f"  {'PASS' if ok else 'FAIL'}  {'missing-transcript':18s} "
               f"status={res['status']:12s} exit=2  "
               "(absent transcript is UNDETERMINED, not compliant)")
+
+        claude_full = _fixture(tmp, "full-for-mixed.jsonl", [(f, False) for f in mandated]).read_text()
+        codex = json.dumps({"type": "response_item", "payload": {
+            "type": "custom_tool_call", "name": "exec", "input": "opaque command text"}}) + "\n"
+        truncated = _fixture(tmp, "truncated-for-metadata.jsonl",
+                             [("trunc", f0, 1, k)] + rest_bare).read_text()
+        fake_notice = json.dumps({"type": "future-metadata", "attachment": {
+            "type": "read_truncation_notice", "toolUseID": "toolu_fixture_0",
+            "banner": f"showing lines 1-{n0} of {n0} total"}}) + "\n"
+        format_cases = [
+            ("empty", "", "undetermined"),
+            ("unknown-object", '{}\n', "undetermined"),
+            ("non-object", '["Read"]\n', "undetermined"),
+            ("malformed-json", '{\n', "undetermined"),
+            ("malformed-claude", '{"type":"assistant","message":[]}\n', "undetermined"),
+            ("codex", codex, "undetermined"),
+            ("mixed-formats", claude_full + codex, "undetermined"),
+            ("metadata-cannot-expand", truncated + fake_notice, "incomplete"),
+            ("claude-bash-only", json.dumps({"type": "assistant", "message": {"content": [
+                {"type": "tool_use", "name": "Bash", "input": {"command": "cat AGENTS.md"}}]}}), "incomplete"),
+            ("claude-metadata", '{"type":"file-history-snapshot","snapshot":{}}\n' + claude_full
+             + '{"type":"future-metadata","value":{}}\n', "ok"),
+        ]
+        for name, content, expected in format_cases:
+            path = tmp / (name + ".jsonl")
+            path.write_text(content)
+            res = verify("session", path)
+            ok = res["status"] == expected and (expected != "undetermined" or "read" not in res)
+            failures += not ok
+            print(f"  {'PASS' if ok else 'FAIL'}  {name:18s} status={res['status']:12s} "
+                  "(synthetic transcript-format control)")
 
     print(f"  {'all fixtures pass' if not failures else str(failures) + ' fixture(s) FAILED'}")
     return 1 if failures else 0

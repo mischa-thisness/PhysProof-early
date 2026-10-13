@@ -1,0 +1,55 @@
+$ python3 scripts/verify-docs-read.py --self-test
+  PASS  zero-read          status=incomplete   exit=1  (POSITIVE CONTROL: nothing read must NOT pass)
+  PASS  all-read           status=ok           exit=0  (every file fully read must pass)
+  PASS  all-partial        status=incomplete   exit=1  (non-tiling bounded reads must NOT satisfy the contract)
+  PASS  one-short          status=incomplete   exit=1  (omitting one mandated file must NOT pass)
+  PASS  irrelevant-reads   status=incomplete   exit=1  (reading unmandated files must NOT pass)
+  PASS  tiled-full         status=ok           exit=0  (bounded reads tiling the WHOLE file must pass)
+  PASS  tiled-gap          status=incomplete   exit=1  (tiles with a one-line gap must NOT pass)
+  PASS  truncated-bare     status=incomplete   exit=1  (a token-capped bare read alone must NOT pass)
+  PASS  truncated-then-tiled status=ok           exit=0  (a capped page plus a tile covering the rest must pass)
+  PASS  missing-transcript status=undetermined exit=2  (absent transcript is UNDETERMINED, not compliant)
+  PASS  empty              status=undetermined (synthetic transcript-format control)
+  PASS  unknown-object     status=undetermined (synthetic transcript-format control)
+  PASS  non-object         status=undetermined (synthetic transcript-format control)
+  PASS  malformed-json     status=undetermined (synthetic transcript-format control)
+  PASS  malformed-claude   status=undetermined (synthetic transcript-format control)
+  PASS  codex              status=undetermined (synthetic transcript-format control)
+  PASS  mixed-formats      status=undetermined (synthetic transcript-format control)
+  PASS  metadata-cannot-expand status=incomplete   (synthetic transcript-format control)
+  PASS  claude-bash-only   status=incomplete   (synthetic transcript-format control)
+  PASS  claude-metadata    status=ok           (synthetic transcript-format control)
+  all fixtures pass
+
+exit=0
+
+$ python3 tests/test-docs-transcript-classification.py -v
+test_claude_text_bash_and_quoted_json_remain_zero_read (__main__.TranscriptClassificationTests.test_claude_text_bash_and_quoted_json_remain_zero_read) ... ok
+test_codex_envelopes_never_credit_shell_or_wrapped_reads (__main__.TranscriptClassificationTests.test_codex_envelopes_never_credit_shell_or_wrapped_reads) ... ok
+test_complete_claude_reads_allow_surrounding_metadata (__main__.TranscriptClassificationTests.test_complete_claude_reads_allow_surrounding_metadata) ... ok
+test_empty_unknown_and_metadata_only_are_undetermined (__main__.TranscriptClassificationTests.test_empty_unknown_and_metadata_only_are_undetermined) ... ok
+test_invalid_records_return_structured_uncertainty (__main__.TranscriptClassificationTests.test_invalid_records_return_structured_uncertainty) ... ok
+test_metadata_cannot_expand_a_genuine_truncated_read (__main__.TranscriptClassificationTests.test_metadata_cannot_expand_a_genuine_truncated_read) ... ok
+test_missing_transcript_is_undetermined (__main__.TranscriptClassificationTests.test_missing_transcript_is_undetermined) ... ok
+test_mixed_format_never_credits_even_complete_claude_reads (__main__.TranscriptClassificationTests.test_mixed_format_never_credits_even_complete_claude_reads) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.652s
+
+OK
+
+exit=0
+
+$ python3 tests/test-briefing-dispatch.py
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 0.623s
+
+OK
+
+exit=0
+
+$ git diff --check
+
+exit=0
+

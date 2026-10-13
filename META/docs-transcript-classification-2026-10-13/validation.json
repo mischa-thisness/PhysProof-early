@@ -1,0 +1,41 @@
+{
+  "base_commit": "5f0ffba901c0f819bd2577d087e9664c01455af8",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "scripts/verify-docs-read.py",
+        "--self-test"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-docs-transcript-classification.py",
+        "-v"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-briefing-dispatch.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0
+    }
+  ],
+  "source_sha256": {
+    "scripts/verify-docs-read.py": "547e798b4ca41a65ddc1c4d16f37b14ede8bb88e2d9c4d200edc75ae266d2b49",
+    "docs/DOCUMENTATION-CONTRACT.md": "3d4b753cdebca91f62c44ef8fe3ddee7308b8c6f0ec0773e26a54147898287a1",
+    "tests/test-docs-transcript-classification.py": "d907752a48d8c4be626001d89d681e4ddbe8da77ccb7a0de102b7c5dfb305cec"
+  }
+}

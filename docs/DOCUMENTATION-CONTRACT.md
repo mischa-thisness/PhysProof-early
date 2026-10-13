@@ -33,6 +33,28 @@ is unverified, never self-certified by a flag or a generated fixture. Self-tests
 use synthetic transcripts only as fixtures. Topic choice itself is an authored
 scope decision and cannot be inferred from a read count.
 
+Format recognition uses structured top-level envelopes. Claude assistant/user
+messages identify the supported format; surrounding metadata objects alone do
+not establish that format or credit reads. Truncation notices are consumed only
+from top-level attachment records. A recognized Claude transcript containing only
+text or Bash calls is incomplete, not compliant. Empty files, wholly unrecognized formats, invalid
+records, Codex envelopes, and mixed Claude/Codex transcripts are undetermined
+(exit 2). Codex exec input and text output do not supply supported typed read
+spans here; shell commands, quoted JSON and summaries are not interpreted as
+read evidence. The dispatch hook intentionally allows undetermined checks with
+an explicit UNVERIFIED advisory. This is uncertainty, not verified compliance
+or stronger enforcement. Existing Claude request/range and truncation-notice
+rules remain; this check does not independently validate every tool result.
+
+For a runtime check, pass the calling session's actual harness transcript with
+`--transcript PATH`. Without that option, the standalone verifier still chooses
+the newest transcript in this checkout's Claude transcript directory. That
+legacy discovery is advisory and cannot establish the identity or reading
+coverage of a calling Codex session or another concurrent seat. The ingestion
+marker's current advisory invocation uses this discovery; its timestamp and
+liveness handshake do not certify reading. Do not translate or author a
+replacement transcript to make a session appear compliant.
+
 AGENTS.md contains the core rules; CLAUDE.md points there. PROJECT-CONTEXT.md
 retains anchor background. The full docs inventory is still used by the language
 and evidence audits. Historical journals remain unchanged even where they quote

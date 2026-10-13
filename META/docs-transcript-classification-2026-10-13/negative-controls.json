@@ -1,0 +1,16 @@
+[
+  {
+    "control": "frozen-baseline-unsupported",
+    "test": "test_codex_envelopes_never_credit_shell_or_wrapped_reads",
+    "expected_failure_observed": true,
+    "failures": 5,
+    "errors": 0
+  },
+  {
+    "control": "removed-attachment-filter",
+    "test": "test_metadata_cannot_expand_a_genuine_truncated_read",
+    "expected_failure_observed": true,
+    "failures": 1,
+    "errors": 0
+  }
+]
