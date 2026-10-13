@@ -49,39 +49,143 @@ session_daemon_matches() {
     python3 "$SCRIPT_DIR/_daemon_identity.py" --root "$PROJECT_DIR" --pid "$1" --name "$name"
 }
 
-sysmetrics_stop() {
-    local daemon_stopped=false pidfile pid script
-    for pidfile in "$PROJECT_DIR/.sysmetrics.pid" "$PROJECT_DIR/.inverter.pid" "$PROJECT_DIR/.push-inverter.pid"; do
+# kill -0 can fail for lack of permission while a process still exists.
+session_pid_exists() {
+    kill -0 "$1" 2>/dev/null || [ -d "/proc/$1" ]
+}
+
+session_stop_one_daemon() {
+    local pid="$1" script="$2" attempt
+    session_pid_exists "$pid" || return 0
+    if ! session_daemon_matches "$pid" "$script"; then
+        echo "  ERROR: PID $pid does not identify this checkout's $script; preserved without signalling" >&2
+        return 1
+    fi
+    if ! kill -TERM "$pid" 2>/dev/null; then
+        if session_pid_exists "$pid"; then
+            echo "  ERROR: TERM failed for $script PID $pid; shutdown unconfirmed" >&2
+            return 1
+        fi
+        return 0  # The process exited between the identity check and signal.
+    fi
+    for ((attempt=0; attempt<12; attempt++)); do
+        session_pid_exists "$pid" || return 0
+        sleep 0.5 || return 1
+    done
+    session_pid_exists "$pid" || return 0
+    # Recheck command/checkout identity after the graceful wait. This does not
+    # fence a PID reused with the same command (there is no generation handle).
+    if ! session_daemon_matches "$pid" "$script"; then
+        echo "  ERROR: PID $pid identity changed during shutdown; no KILL sent" >&2
+        return 1
+    fi
+    if ! kill -KILL "$pid" 2>/dev/null; then
+        if session_pid_exists "$pid"; then
+            echo "  ERROR: KILL failed for $script PID $pid; shutdown unconfirmed" >&2
+            return 1
+        fi
+        return 0
+    fi
+    # A successful signal request is not evidence of process termination.
+    for ((attempt=0; attempt<12; attempt++)); do
+        session_pid_exists "$pid" || return 0
+        sleep 0.1 || return 1
+    done
+    if session_pid_exists "$pid"; then
+        echo "  ERROR: $script PID $pid survived KILL; shutdown unconfirmed" >&2
+        return 1
+    fi
+}
+
+sysmetrics_stop() (
+    # Share the launcher's lock for snapshot, signalling and receipt cleanup.
+    # The subshell releases its dynamic descriptor even on failure, preserving
+    # caller fd9 and preventing a later lifecycle phase from retaining the lock.
+    local stop_lock_fd
+    if ! exec {stop_lock_fd}>"$PROJECT_DIR/.start-daemons.lock"; then
+        echo "  ERROR: cannot open daemon startup lock; shutdown not attempted" >&2
+        return 1
+    fi
+    if ! flock -w 5 "$stop_lock_fd"; then
+        echo "  ERROR: daemon startup lock unavailable after 5s; shutdown not attempted" >&2
+        return 1
+    fi
+    local stopped=0 failures=0 pidfile pid script key was_alive
+    local -a pidfiles=("$PROJECT_DIR/.sysmetrics.pid" "$PROJECT_DIR/.inverter.pid" "$PROJECT_DIR/.push-inverter.pid")
+    local -A recorded=() seen=() confirmed=()
+    # Snapshot all aliases first. A daemon started during shutdown is not part
+    # of this attempt, even when another alias is visited later.
+    for pidfile in "${pidfiles[@]}"; do
+        [ -f "$pidfile" ] || continue
+        recorded["$pidfile"]=$(cat "$pidfile" 2>/dev/null) || recorded["$pidfile"]=""
+    done
+    for pidfile in "${pidfiles[@]}"; do
+        [ "${recorded[$pidfile]+present}" ] || continue
+        pid="${recorded[$pidfile]}"
         case "${pidfile##*/}" in
             .sysmetrics.pid) script=emit-sysmetrics.py ;;
             *) script=push-inverter.sh ;;
         esac
-        [ -f "$pidfile" ] || continue
-        pid=$(cat "$pidfile" 2>/dev/null)
         if ! [[ "$pid" =~ ^[0-9]+$ ]] || [ "$pid" -le 1 ]; then
-            echo "  WARNING: invalid daemon PID in $pidfile; preserved for review" >&2
+            echo "  ERROR: invalid daemon PID in $pidfile; preserved for review" >&2
+            failures=$((failures + 1))
             continue
         fi
-        if kill -0 "$pid" 2>/dev/null; then
-            if ! session_daemon_matches "$pid" "$script"; then
-                echo "  WARNING: PID $pid does not identify this checkout's $script; leaving it running" >&2
-                continue
-            fi
-            kill "$pid" 2>/dev/null || true
-            for _ in $(seq 1 12); do
-                kill -0 "$pid" 2>/dev/null || break
-                sleep 0.5
-            done
-            if kill -0 "$pid" 2>/dev/null && session_daemon_matches "$pid" "$script"; then
-                kill -9 "$pid" 2>/dev/null || true
-            fi
-            daemon_stopped=true
+        key="$pid:$script"
+        [ "${seen[$key]+present}" ] && continue
+        if [ ! -e "$pidfile" ] && ! session_pid_exists "$pid"; then
+            seen["$key"]=1
+            confirmed["$key"]=1
+            continue  # An already-exited daemon may remove its own receipt.
         fi
-        rm -f "$pidfile"
+        if [ "$(cat "$pidfile" 2>/dev/null)" != "$pid" ]; then
+            echo "  ERROR: daemon PID record changed during shutdown: $pidfile; preserved" >&2
+            failures=$((failures + 1))
+            continue
+        fi
+        seen["$key"]=1
+        was_alive=false
+        session_pid_exists "$pid" && was_alive=true
+        if session_stop_one_daemon "$pid" "$script"; then
+            confirmed["$key"]=1
+            if "$was_alive"; then stopped=$((stopped + 1)); fi
+        else
+            failures=$((failures + 1))
+        fi
     done
-    # Missing bookkeeping is not authorization to kill every matching process.
-    $daemon_stopped && echo "  Daemons: stopped" || echo "  Daemons: none stopped"
-}
+    for pidfile in "${pidfiles[@]}"; do
+        [ "${recorded[$pidfile]+present}" ] || continue
+        pid="${recorded[$pidfile]}"
+        case "${pidfile##*/}" in
+            .sysmetrics.pid) script=emit-sysmetrics.py ;;
+            *) script=push-inverter.sh ;;
+        esac
+        [ "${confirmed[$pid:$script]+present}" ] || continue
+        # Recheck both the receipt and liveness before removing any alias.
+        if session_pid_exists "$pid"; then
+            echo "  ERROR: daemon or PID record changed before cleanup: $pidfile; preserved" >&2
+            failures=$((failures + 1))
+        elif [ ! -e "$pidfile" ]; then
+            :  # Normal daemon exit may have already removed its own PID file.
+        elif [ "$(cat "$pidfile" 2>/dev/null)" != "$pid" ]; then
+            echo "  ERROR: daemon PID record changed before cleanup: $pidfile; preserved" >&2
+            failures=$((failures + 1))
+        elif ! rm -f -- "$pidfile"; then
+            echo "  ERROR: could not remove confirmed stale PID record: $pidfile" >&2
+            failures=$((failures + 1))
+        fi
+    done
+    # Missing bookkeeping is not authorization to kill matching global processes.
+    if [ "$failures" -gt 0 ]; then
+        echo "  Daemons: shutdown incomplete ($failures unresolved check(s), $stopped termination(s) observed)" >&2
+        return 1
+    fi
+    if [ "$stopped" -gt 0 ]; then
+        echo "  Daemons: stopped ($stopped termination(s) observed)"
+    else
+        echo "  Daemons: none running in recorded PIDs"
+    fi
+)
 
 # ── Git staging ──────────────────────────────────────────────────────
 
