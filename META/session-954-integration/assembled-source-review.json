@@ -1,0 +1,28 @@
+{
+  "reviewer": "Codex independent source reviewer u0_rectangle_audit",
+  "status": "accepted",
+  "changed_lean_files": 25,
+  "root_import_closure_modules": 738,
+  "wilson_sources_match_submission": true,
+  "experimental_sources_match_submissions": true,
+  "omnibus_changes": "22 source-location comments; comment-stripped content identical",
+  "wrapper_build_status": {
+    "state": "passed",
+    "pid": 1337245,
+    "process_started_at": 1791910234.61,
+    "log": "/home/mischa/.codex/worktrees/session-954-landing/PhysProof/.last-build-output",
+    "target": "",
+    "started_at": "2026-10-13T16:50:34.703381+00:00",
+    "revision": "9320192a79fadac2edf3ac987f53e30a3e1363d2",
+    "source_fingerprint": "18b24f021dd9749174035d656daedb51f91eb4db6799f4747315580d4bb8101f",
+    "sources_clean": false,
+    "exit_code": 0,
+    "finished_at": "2026-10-13T16:50:40.777005+00:00",
+    "inputs_unchanged": true
+  },
+  "fingerprint_algorithms": {
+    "wrapper": "scripts/_tree_identity.py source fingerprint",
+    "catalogue": "scripts/build-unified-validation.py fingerprint: SHA256 over sorted PhysProof/**/*.lean followed by PhysProof.lean, lakefile, manifest, toolchain as path:sha256 newline records"
+  },
+  "scope": "Local source and build evidence; no independent fresh-environment kernel replay."
+}

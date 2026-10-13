@@ -39,3 +39,15 @@ Stage B remains gated on Mischa's separate yes. General even L appears feasible 
 ## Sorry status changes
 
 No new sorry or axiom was introduced. Existing unrelated sorries and permanent admissions were preserved. Canonical inventory counts and road statuses await integrator regeneration/acceptance.
+
+## Followup — 2026-10-13: link reflection and combined landing
+
+Mischa subsequently authorized Stage B with “make session and do it,” then designated this chat to finish the combined publication through the experimental-validation chat. The earlier Stage A checkpoint above is preserved as written; its pending Stage B decision is superseded by this followup.
+
+For the original normalized four-dimensional SU(2) Wilson law on the torus of side four, distinct directions, beta > 0 and integer extents 0 <= I,J <= 4, the proof now establishes `W(1,1)^(I*J) <= W(I,J)` and strict positivity, including 3x3. Independent Haar half-links repair the invalid raw-crossing-link formulation; gluing recovers the same probability law and partition function. See [the Stage B account](../META/session-954-integration/session-addendum.md) for the construction, false-start correction and limits.
+
+The accepted finite-state Margolus-Levitin derivation, BCS formula enclosure and universal CPTP qubit-cloning bound were integrated at their submitted SHAs. Their reviewed dashboard trails preserve all 359 benchmark records and all 10 source audits. The 20 reviewed claims remain distinct from the 94 naming markers. No new experiment, apparatus applicability or microscopic BCS derivation is claimed.
+
+The assembled full Lean build passed 9054 jobs with zero root-linter errors. All 16 Wilson modules and seven experimental source files match their accepted submissions byte for byte. The omnibus changed only source-location comments. The catalogue has a fresh full-build receipt, its 12 regression tests pass, and the header/inspector tests pass. Heartbeat 740 was emitted and independently read back with exact session, title and body.
+
+At this authored checkpoint, final integration checks and public code/data readback remain ahead. Publication will be recorded in a separate followup after it is verified. General even lattice size still needs interval-support lemmas and a strict unit-square seed; continuum, infinite-volume and mass-gap claims remain outside this result.
