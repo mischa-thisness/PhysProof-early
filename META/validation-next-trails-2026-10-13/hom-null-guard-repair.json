@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-13",
+  "author": "Codex validation trail reviewer",
+  "base_submission": "8612a84c3aa42daef95d71037fb58271b58738c4",
+  "reason": "Integrator independent UI review found that accepted source_leads:[null] crashes the new HOM note predicate.",
+  "repair": "Add s && before s.name access; preserve note display when a matching lead follows null.",
+  "source_hashes": {
+    "dashboard/src/html/validation-report.js": "7e6acbde4a0d2872b58d15c7dcf74b844d7315a93e4675d3a433726136989db8",
+    "tests/validation-report-test.mjs": "4d09b2b9616f3b65ef8f667720d6b7add71629ffb8ae1ad502d2c07111f8d442"
+  },
+  "preservation": "All six proof blobs, data/validation-trails.json, producer, Python tests and previous META records unchanged. No new Lean build needed for this UI-only child.",
+  "regressions": {
+    "before": "New [null] case reproduces TypeError on original predicate.",
+    "after": "[null] passes catalogue validation and renders no HOM note without throwing; [null,expectedHomLead] passes validation and renders the note. Existing report regressions also pass."
+  },
+  "validation": {
+    "syntax": "node --check passed for both changed JS files",
+    "report_tests": "PASS",
+    "source_shell_smoke": "PASS all hard assertions, zero page errors, five existing D3/Atlas fixture soft warnings",
+    "browser": "Chrome/146.0.7680.153",
+    "browser_harness": "Existing source_smoke.mjs copied locally with output-directory adjustment only, to preserve prior evidence; actual changed source imported from this tree.",
+    "normal_commit_hooks": "Required at commit; no bypass authorized or used."
+  },
+  "logs": {
+    "hom-null-guard-before.log": "f3bcb0effbaea90fe90bf8c5dc7dbc1ec2bac87a824a17a46d69e9719b85518a",
+    "hom-null-guard-tests.log": "a8ddaebf75f62e1a589fc80fc12e65dee0bb7f37048e7a9ec7bdd4109c88955d",
+    "hom-null-guard-smoke.log": "f6d6fcc8410fdbbf123132aaa6e157a6f9885b16783c1f37de9a1e715b58da17"
+  },
+  "receipt_scope": "Append-only correction. The original validation.json and independent-review.json retain historical meaning at base_submission; this receipt binds the corrective popup/test bytes.",
+  "independent_review": {
+    "reviewer": "Codex validation inventory reviewer (/root/validation_inventory)",
+    "decision": "accepted_frozen_corrective_source",
+    "method": "Independently reproduced the original TypeError and executed both null cases through catalogue validation and renderer.",
+    "scope": "Exact intended guard and regressions; no bound badge promoted."
+  }
+}

@@ -1,0 +1,46 @@
+npm notice run physproof-dash@0.2.0 build
+npm notice run node esbuild.config.mjs
+Built /home/mischa/.codex/worktrees/validation-next-trails/PhysProof/Papers/heritable-whole/index.html: 243,868 bytes
+Compassionate intelligence: all 12 reading inputs and 40 explanations match.
+Built 6 application cards; verified 10 CHSH transcriptions; generated HTML, claim audit and text edition.
+surface trust receipt: verification unavailable
+Glossary: 631 shared entries; 7 classifier categories; HTML, palette and documentation generated
+OpenAI math dashboard: 372 families, 17 actions, 18 stale-text findings; 1277367 bytes
+WARNING: @dashboard domain override 'cognitive-architecture' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: CognitiveArchitectureTest.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'complex_systems' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: CollectiveComputationTest.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'metamathematics' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: ExpositionChannelTest.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'neuroscience' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: LanguageOfThoughtTest.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'metamathematics' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: Math2Test.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'metamathematics' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: ProofEconomyTest.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'metamathematics' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: VericodingTest.lean). Falling back to filename-prefix classifier.
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/validation-next-trails/PhysProof/scripts/build-unified-validation.py", line 475, in <module>
+    result = build()
+  File "/home/mischa/.codex/worktrees/validation-next-trails/PhysProof/scripts/build-unified-validation.py", line 287, in build
+    row['trail'] = [dict(anchor(s['file'], s['name']), role=s['role'], label=s['label'])
+                         ~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/validation-next-trails/PhysProof/scripts/build-unified-validation.py", line 239, in anchor
+    raise ValueError(f'Unresolved or ambiguous declaration: {file}: {name}')
+ValueError: Unresolved or ambiguous declaration: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean: PhysProof.sdc_quantum_max_operational_matches_derived
+node:internal/errors:999
+  const err = new Error(message);
+              ^
+
+Error: Command failed: python3 /home/mischa/.codex/worktrees/validation-next-trails/PhysProof/scripts/build-unified-validation.py
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at checkExecSyncError (node:child_process:988:11)
+    at execFileSync (node:child_process:1024:15)
+    at file:///home/mischa/.codex/worktrees/validation-next-trails/PhysProof/dashboard/esbuild.config.mjs:23:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+    at async node:internal/modules/esm/loader:650:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5) {
+  status: 1,
+  signal: null,
+  output: [ null, null, null ],
+  pid: 1732245,
+  stdout: null,
+  stderr: null
+}
+
+Node.js v26.11.1

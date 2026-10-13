@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-13T09:41:59.141013",
+  "generated": "2026-10-13T15:22:42.239333",
   "stats": {
     "total_findings": 40,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 719,
+    "files_audited": 741,
     "files_with_findings": 15,
-    "files_clean": 704,
+    "files_clean": 726,
     "integrity_avg": 97
   },
   "findings": [
@@ -1707,6 +1707,14 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+      "id": "certified_superoptimization",
+      "label": "Certified Superoptimization",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Foundations/ItFromBit/Compiler.lean",
       "id": "bf_compiler",
       "label": "BF Compiler",
@@ -2865,7 +2873,7 @@
     {
       "file": "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean",
       "id": "bcs_gap_ratio",
-      "label": "BCS Universal Gap Ratio (derived)",
+      "label": "BCS Gap Ratio Enclosure",
       "phase": 10,
       "integrity": 100,
       "findings": 0,
@@ -3548,6 +3556,15 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+      "id": "classical_teleportation_bound",
+      "label": "Classical Teleportation \u2014 Sharp Two-Thirds Ceiling",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
       "id": "cloning_optimality_substrate",
       "label": "Cloning Optimality \u2014 Symmetric-Subspace Substrate",
@@ -3610,6 +3627,15 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Physics/Quantum/HongOuMandel.lean",
+      "id": "hong_ou_mandel",
+      "label": "Hong-Ou-Mandel State Derivation",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
       "id": "jacobson_derivation",
       "label": "Jacobson Derivation",
@@ -3621,6 +3647,15 @@
       "file": "PhysProof/Physics/Quantum/MandelstamTammConstant.lean",
       "id": "mandelstam_tamm_constant",
       "label": "Quantum Speed Limit Coefficients pi/2, 2/pi (derived)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean",
+      "id": "margolus_levitin_finite",
+      "label": "Margolus-Levitin \u2014 Finite-State Derivation",
       "phase": 10,
       "integrity": 100,
       "findings": 0,
@@ -3664,9 +3699,27 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Physics/Quantum/SuperdenseCoding.lean",
+      "id": "superdense_coding",
+      "label": "Superdense Coding \u2014 Sharp Single-Use Four-Message Limit",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/TsirelsonBound.lean",
       "id": "tsirelson_operator_bound",
       "label": "Tsirelson Bound (operator core)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/UniversalCloningBound.lean",
+      "id": "universal_cloning_bound",
+      "label": "Universal Qubit Cloning \u2014 Sharp Five-Sixths Bound",
       "phase": 10,
       "integrity": 100,
       "findings": 0,

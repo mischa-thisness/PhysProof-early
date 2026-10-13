@@ -642,11 +642,11 @@ noncomputable def validationChunk5 : List ValidatedPrediction :=
     { Experiment := HBTCoherentTest, consistent := hbtCoherentTest_consistent },
     -- PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean:350
     { Experiment := Beveratos2002NVTest, consistent := beveratos2002NVTest_consistent },
-    -- PhysProof/Validation/QuantumInfo/HOMDipTest.lean:315
+    -- PhysProof/Validation/QuantumInfo/HOMDipTest.lean:314
     { Experiment := HOMDipTest, consistent := homDipTest_consistent },
-    -- PhysProof/Validation/QuantumInfo/HOMDipTest.lean:333
+    -- PhysProof/Validation/QuantumInfo/HOMDipTest.lean:332
     { Experiment := HOMDipModernTest, consistent := homDipModernTest_consistent },
-    -- PhysProof/Validation/QuantumInfo/HOMDipTest.lean:356
+    -- PhysProof/Validation/QuantumInfo/HOMDipTest.lean:355
     { Experiment := HOMClassicalCeilingTest, consistent := homClassicalCeilingTest_consistent },
     -- PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean:191
     { Experiment := Erven2014MerminTest, consistent := erven2014MerminTest_consistent },
@@ -672,17 +672,17 @@ noncomputable def validationChunk5 : List ValidatedPrediction :=
     { Experiment := SorkinKautenTest, consistent := sorkinKautenTest_consistent },
     -- PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean:210
     { Experiment := SorkinSinhaTest, consistent := sorkinSinhaTest_consistent },
-    -- PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:321
+    -- PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:322
     { Experiment := Barreiro2008SDCTest, consistent := barreiro2008SDCTest_consistent },
-    -- PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:329
+    -- PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:330
     { Experiment := SDCLinearOpticsBoundTest, consistent := sdcLinearOpticsBoundTest_consistent },
-    -- PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:336
+    -- PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:337
     { Experiment := SDCQuantumMaxTest, consistent := sdcQuantumMaxTest_consistent },
     -- PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean:76
     { Experiment := Williams2017CapacityTest, consistent := williams2017CapacityTest_consistent },
-    -- PhysProof/Validation/QuantumInfo/TeleportationTest.lean:224
+    -- PhysProof/Validation/QuantumInfo/TeleportationTest.lean:220
     { Experiment := TeleportationTest, consistent := teleportationTest_consistent },
-    -- PhysProof/Validation/QuantumInfo/TeleportationTest.lean:251
+    -- PhysProof/Validation/QuantumInfo/TeleportationTest.lean:247
     { Experiment := SycamoreXebTest, consistent := sycamoreXebTest_consistent },
     -- PhysProof/Validation/QuantumSpeedLimitTest.lean:355
     { Experiment := MandelstamTammCoefficientTest, consistent := mandelstamTammCoefficientTest_consistent },
@@ -881,9 +881,9 @@ noncomputable def refutationRegistry : List RefutedBound :=
     { datum := ansmann2009_chsh, rivalBand := (Set.Icc 0 2), refuted := ansmann2009_violates_lhv },
     -- PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean:356
     { datum := beveratos_2002_nv_g2_zero, rivalBand := (Set.Iic (-1/10 : ℝ)), refuted := negative_g2_zero_falsified },
-    -- PhysProof/Validation/QuantumInfo/HOMDipTest.lean:263
+    -- PhysProof/Validation/QuantumInfo/HOMDipTest.lean:262
     { datum := hom_dip_hom_1987, rivalBand := (Set.Icc (0 : ℝ) (1 / 2)), refuted := classical_hom_interval_falsified },
-    -- PhysProof/Validation/QuantumInfo/HOMDipTest.lean:284
+    -- PhysProof/Validation/QuantumInfo/HOMDipTest.lean:283
     { datum := hom_dip_on_chip_modern, rivalBand := (Set.Icc (0 : ℝ) (1 / 2)), refuted := classical_strongly_falsified },
     -- PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean:234
     { datum := erven2014_mermin, rivalBand := (Set.Iic 2), refuted := erven2014_mermin_refutes_classical },
@@ -893,7 +893,7 @@ noncomputable def refutationRegistry : List RefutedBound :=
     { datum := mermin_ghz_pan_2000, rivalBand := (Set.Icc (0 : ℝ) 2), refuted := lhv_interval_falsified },
     -- PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:449
     { datum := grover_3qubit_iterations, rivalBand := (Set.Icc (0 : ℝ) 1), refuted := grover_sub_optimal_iterations_falsified },
-    -- PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:342
+    -- PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:343
     { datum := barreiro_2008_sdc_capacity, rivalBand := (Set.Ici (21/10 : ℝ)), refuted := trans_quantum_sdc_rate_falsified },
     -- PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean:90
     { datum := williams2017_sdc_capacity, rivalBand := (Set.Iic (Real.logb 2 3)), refuted := williams2017_refutes_three_state_band },
@@ -1036,13 +1036,13 @@ noncomputable def bandRegistry : List BandClaim :=
     { datum := muon_lifetime_us, band := (Set.Icc 2 (5/2)), holds := muon_lifetime_consistent },
     -- PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean:632
     { datum := cosmic_horizon_bousso_bound_log10, band := Set.Icc (122 : ℝ) 123, holds := cosmicHorizonBoussoBound_interval_in_unit_band },
-    -- PhysProof/Validation/QuantumInfo/HOMDipTest.lean:224
+    -- PhysProof/Validation/QuantumInfo/HOMDipTest.lean:223
     { datum := hom_dip_hom_1987, band := (Set.Icc (78 / 100 : ℝ) (88 / 100)), holds := hom_1987_within_observation_window },
-    -- PhysProof/Validation/QuantumInfo/HOMDipTest.lean:250
+    -- PhysProof/Validation/QuantumInfo/HOMDipTest.lean:249
     { datum := hom_dip_on_chip_modern, band := (Set.Icc (98 / 100 : ℝ) (100 / 100)), holds := hom_modern_near_unity },
     -- PhysProof/Validation/QuantumInfo/MerminGHZTest.lean:232
     { datum := mermin_ghz_pan_2000, band := (Set.Icc (0 : ℝ) 4), holds := mermin_pan_consistent_quantum },
-    -- PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:547
+    -- PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:548
     { datum := barreiro_2008_sdc_capacity, band := (Set.Ioc (Real.logb 2 3) (Real.logb 2 4)), holds := barreiro2008_window_matches_derived }
   ]
 

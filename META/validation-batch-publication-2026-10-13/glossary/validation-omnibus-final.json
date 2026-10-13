@@ -1,0 +1,54 @@
+{
+  "id": "validation-omnibus",
+  "author": "Codex designated integrator with independent reviewer a1_reflection_map",
+  "recorded_at": "2026-10-13T21:25:16.614011+00:00",
+  "supersedes_receipt": {
+    "path": "META/session-954-glossary-review/reviews/validation-omnibus.json",
+    "sha256": "e3668ba4aaac75da0f053ee69df65d1487fbc12b0b7b8168f07b430736e9ac37"
+  },
+  "entry": {
+    "id": "validation-omnibus",
+    "title": "Validation omnibus",
+    "category": {
+      "id": "sec-data",
+      "title": "Data sources"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The validation omnibus is a generated Lean registry and aggregate that assembles registered consistency results with their declarations and provenance.</p>\n<p class=\"entry-scope\">Its conjunction proves the listed statements under their recorded dependencies. It does not derive all physics, certify every measurement source, or cover unregistered experiments. Coverage uses an explicit denominator that must be refreshed with the registry.</p>\n\n<p>Source: <code>PhysProof/Validation/Omnibus.lean</code></p>\n",
+    "review": {
+      "source": "PhysProof/Validation/Omnibus.lean",
+      "sources": [],
+      "date": "2026-10-13",
+      "source_revision": "df10c05c9e9d108ba0a85f6a5854268f9fd886c2",
+      "scope": "Independent review of generated source-location changes only; no logical statements changed."
+    },
+    "match_terms": [
+      "validation omnibus",
+      "omnibus theorem",
+      "validation_omnibus_conj"
+    ],
+    "source_references": [
+      "PhysProof/Validation/Omnibus.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Validation/Omnibus.lean",
+        "revision_or_access_date": "Git revision df10c05c9e9d108ba0a85f6a5854268f9fd886c2",
+        "lines_or_sections": "24-36 narrative scope; 173-188 registry structures; 1050-1064 registry lengths and conjunction introduction; 1317-1329 registry/refutation/band aggregates",
+        "supports": "Retain the existing definition. Omnibus remains a generated registry of existing consistency, refutation and band claims; the explicit conjunction proves the registered constituent statements under their recorded dependencies. The change updates 14 source line-number comments only. It adds no theorem or experiment and does not establish all-physics coverage, apparatus identification, independent source authentication or new model derivations. The entry correctly requires an explicit refreshed coverage denominator.",
+        "sha256_if_local": "231dd827be99234c4a034097f782224346fd907dc4e55a7a05a76140dd1bddfc"
+      }
+    ],
+    "findings": [
+      "Retain the existing definition. Omnibus remains a generated registry of existing consistency, refutation and band claims; the explicit conjunction proves the registered constituent statements under their recorded dependencies. The change updates 14 source line-number comments only. It adds no theorem or experiment and does not establish all-physics coverage, apparatus identification, independent source authentication or new model derivations. The entry correctly requires an explicit refreshed coverage denominator."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Local source comparison. Prior external-source reviews are inherited with their existing dates, not re-fetched. No new physical validation or independent kernel replay."
+  }
+}

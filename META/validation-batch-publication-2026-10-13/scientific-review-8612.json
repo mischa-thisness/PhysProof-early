@@ -1,0 +1,153 @@
+{
+  "status": "PASS",
+  "reviewer": "Codex independent scientific reviewer /root/a1_reflection_map",
+  "reviewed_at": "2026-10-13T21:08:26.053596+00:00",
+  "reviewed_tip": "8612a84c3aa42daef95d71037fb58271b58738c4",
+  "tip_signature": "G",
+  "comparison_base": "add8b652ac539b04de6490baabed89bc7f7070ca",
+  "source_access": "All reviewed repository contents read using fixed git show/archive; owner worktree generated files not used.",
+  "dependencies": [
+    {
+      "task": "teleportation-derivation-2026-10-13",
+      "commit": "0019804ce6fb289bab400cb2b6f2737dd9d8a8be",
+      "source_hashes": {
+        "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean": "7cb8ec61f8cc48871ed26ce9fe03af3aa76d8f8ce61cd051b58b0e80d960f72a",
+        "PhysProof/Validation/QuantumInfo/TeleportationTest.lean": "ec9abc01f078a7be3375e50f8cb12c693d5b4bf5c2d1ba9ac779ae3ae172139c"
+      }
+    },
+    {
+      "task": "hom-derivation-2026-10-13",
+      "commit": "71263b43e3a9769d02166291576100a8c81049d8",
+      "source_hashes": {
+        "PhysProof/Physics/Quantum/HongOuMandel.lean": "e2b3ea21bb7f1655988ea0051cf1d5e5f5c48befc08f73da2e6b07af58f6abe3",
+        "PhysProof/Validation/QuantumInfo/HOMDipTest.lean": "4a9498c593d65947747a36ba4b9dab961933725c98da15590c0cc055e4c3fe52"
+      }
+    },
+    {
+      "task": "superdense-derivation-2026-10-13",
+      "commit": "379443e62b013a753d311472f843e70513a53c5f",
+      "source_hashes": {
+        "PhysProof/Physics/Quantum/SuperdenseCoding.lean": "889ce6246573870947bc75323d1470b8b97e139d4f3062a52857c90a1c31a3de",
+        "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean": "436f270e8e90d1be2f521d8b080199ec27307e08ed446e66404c08ddf1d483f4"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "topic": "teleportation",
+      "verdict": "PASS",
+      "source": "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+      "lines": [
+        71,
+        186,
+        266,
+        287
+      ],
+      "reason": "Finite positive POVM effects sum to identity; prepared states are positive trace-one matrices. Actual Born measure-and-prepare action is proved to equal the constructed CPTP map. Exact six-Pauli second moment and positive-state trace bound prove average fidelity at most 2/3. Concrete Pauli channel attains 2/3 on every pure input, and a fixed-output channel scores 1 on a known input, rejecting a pointwise-ceiling misreading. Validation compares every such channel mean with the unchanged encoded interval, without assuming the desired ceiling.",
+      "limits": "Finite deterministic channels and equal-weight six-state average/uniform pure-input guarantee; no Haar average, continuous-outcome theorem, apparatus/postselection identification or source authentication."
+    },
+    {
+      "topic": "HOM",
+      "verdict": "PASS as model law only",
+      "source": "PhysProof/Physics/Quantum/HongOuMandel.lean",
+      "lines": [
+        300,
+        319,
+        363
+      ],
+      "reason": "Normalized symmetric input undergoes explicit tensor-square unitary evolution; Born coincidence is computed from output amplitudes. Distinguishable baseline is explicitly 1/2 at balanced splitting, so visibility does not rely on division by zero. Polarization visibility equals squared overlap. Concrete balanced witness and unbalanced/antisymmetric controls establish nonvacuity. Every visibility in [0,1] is attainable, so no independent numerical prediction of the historical 0.83 interval is supplied.",
+      "limits": "All HOM catalogue rows remain unreviewed. Modern citation defect, universal classical-field ceiling, loss/detection/spectral assumptions and external observations remain separate."
+    },
+    {
+      "topic": "dense coding",
+      "verdict": "PASS",
+      "source": "PhysProof/Physics/Quantum/SuperdenseCoding.lean",
+      "lines": [
+        104,
+        159,
+        248,
+        258
+      ],
+      "reason": "Pauli twirl and PSD trace pairing bound the total decoding success by four for arbitrary common-marginal mixed codewords and normalized joint POVM. The common marginal is derived from arbitrary finite local CPTP encoders applied to one shared state. Perfect decoding then forces at most four messages. Four normalized Bell codewords, complete Bell POVM and local unitary encoders attain the bound. The ideal two-bit reference is linked through log2(4)=2; five-message perfect decoding is rejected.",
+      "limits": "Single-use deterministic perfect decoding with one transmitted qubit and finite pre-shared systems. No general noisy mutual-information/asymptotic capacity or restricted analyzer theorem; Williams/Barreiro fits stay external."
+    }
+  ],
+  "preservation": {
+    "all_nine_measurement_bodies_identical": true,
+    "all_eight_prediction_instances_identical": true,
+    "all_experiment_annotation_blocks_byte_identical": true,
+    "original_named_signatures_unchanged": {
+      "TeleportationTest.lean": 10,
+      "HOMDipTest.lean": 26,
+      "SuperDenseCodingTest.lean": 21
+    },
+    "all_six_source_blobs_equal_submitted_dependencies": true,
+    "no_new_sorry_axiom_native_decide_or_unsafe_escape_tokens_in_reviewed_executable_sources": true
+  },
+  "metadata": {
+    "path": "data/validation-trails.json",
+    "sha256": "f1274cdce268ceefeb61fe5403b941585cebc969e73389286e1ba92f93b5c670",
+    "added_reviewed_measurements": [
+      "teleportation_fidelity",
+      "sdc_quantum_theoretical_maximum"
+    ],
+    "updated_existing_reviews": [
+      "williams2017_sdc_capacity",
+      "barreiro_2008_sdc_capacity"
+    ],
+    "unchanged_existing_trail_objects": 10,
+    "all_other_top_fields_and_chsh_certificate_unchanged": true,
+    "prior_updated_review_objects_retained_exactly": true,
+    "changed_trail_source_hashes_and_declaration_anchors_checked": true,
+    "hom_review_kept_separately_and_no_hom_trail_added": true,
+    "reported_combined_counts": {
+      "rows": 359,
+      "reviewed": 22,
+      "source_audited": 10
+    },
+    "count_scope": "The added review identities and untouched numerical records were independently verified; no producer regeneration performed by this reviewer."
+  },
+  "build_evidence": {
+    "scope": "Independently verified retained evidence; no reviewer compiler execution or fresh kernel replay. Each worker full-wrapper build reports 9055 successful jobs and preserved inputs.",
+    "strict_pure_kernel_guards": {
+      "teleportation": 13,
+      "hom": 22,
+      "superdense": 14
+    },
+    "guard_implementation_checked": "assert_pure_kernel traverses Lean.collectAxioms and rejects every axiom outside propext, Classical.choice and Quot.sound.",
+    "printed_headline_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "teleportation": {
+      "source_commit": "86ec2ad380b7fc9f6f40aec405aca939de11cac0",
+      "recomputed_full_input_fingerprint": "8771c834b65ab4f867b15353badd4275aeb904941baf844906241c034b0d43f1",
+      "input_count": 741,
+      "raw_log_sha256": "e5cf6cf78acdc3da6d74274747035890a0613e1b9ba3aadf72673a34400a0c2f",
+      "receipt_artifact_hashes_verified": true
+    },
+    "hom": {
+      "source_commit": "5716ef0f720aae44f8e5d85c6db017d2ff416a7a",
+      "recomputed_full_input_fingerprint": "39362212dda52527f44dc0afca8f39544b3b2e4a11abfbd289a34875dc540a0c",
+      "input_count": 741,
+      "raw_log_sha256": "242abe3dfd6fe0fc45ae76800a44fad5135844a825d2bd1295dc721868598260",
+      "additional_lakefile_hash_verified": true,
+      "binding": "Original dirty-input build fingerprint equals signed source archive; no clean rebuild inferred."
+    },
+    "superdense": {
+      "source_commit": "727b29e73b9c865d9540bffe7c757e8986fdbb48",
+      "recomputed_full_input_fingerprint": "eda0712653a6d8326c5d1225d43145ddb05047da098b1fa441497f6dc94bd726",
+      "input_count": 741,
+      "raw_log_sha256": "c8a94482ae1df9dace37568c1decc6719af27f54426df1b989ffcb7fc8f62f3d",
+      "receipt_artifact_hashes_verified": true
+    }
+  },
+  "blocking_findings": [],
+  "limitations": [
+    "No reviewer Lean build, combined integration build, full application review or public readback was performed.",
+    "Laboratory citations and raw experimental data were not reauthenticated in this mathematical/source-preservation review.",
+    "Pure-kernel closure establishes mathematical derivation from the explicit finite model; it does not establish physical applicability."
+  ],
+  "repository_mutations": false
+}

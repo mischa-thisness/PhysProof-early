@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex independent fixed-tip and publication-content reviewer (/root/suggest_direction)",
+  "recorded_at": "2026-10-13T21:12:26.946515+00:00",
+  "status": "PASS; integration and final publication validation remain",
+  "read_only_review": true,
+  "candidate": "8612a84c3aa42daef95d71037fb58271b58738c4",
+  "tree": "903078a310b8378b62ddf02c7dc8b32087de9e9b",
+  "baseline_main": "14dda2569e251008e31ed2cab4933f610ac7e40d",
+  "dependencies": [
+    {
+      "task": "teleportation-derivation-2026-10-13",
+      "commit": "0019804ce6fb289bab400cb2b6f2737dd9d8a8be",
+      "source_hashes": {
+        "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean": "7cb8ec61f8cc48871ed26ce9fe03af3aa76d8f8ce61cd051b58b0e80d960f72a",
+        "PhysProof/Validation/QuantumInfo/TeleportationTest.lean": "ec9abc01f078a7be3375e50f8cb12c693d5b4bf5c2d1ba9ac779ae3ae172139c"
+      }
+    },
+    {
+      "task": "hom-derivation-2026-10-13",
+      "commit": "71263b43e3a9769d02166291576100a8c81049d8",
+      "source_hashes": {
+        "PhysProof/Physics/Quantum/HongOuMandel.lean": "e2b3ea21bb7f1655988ea0051cf1d5e5f5c48befc08f73da2e6b07af58f6abe3",
+        "PhysProof/Validation/QuantumInfo/HOMDipTest.lean": "4a9498c593d65947747a36ba4b9dab961933725c98da15590c0cc055e4c3fe52"
+      }
+    },
+    {
+      "task": "superdense-derivation-2026-10-13",
+      "commit": "379443e62b013a753d311472f843e70513a53c5f",
+      "source_hashes": {
+        "PhysProof/Physics/Quantum/SuperdenseCoding.lean": "889ce6246573870947bc75323d1470b8b97e139d4f3062a52857c90a1c31a3de",
+        "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean": "436f270e8e90d1be2f521d8b080199ec27307e08ed446e66404c08ddf1d483f4"
+      }
+    }
+  ],
+  "checks": {
+    "candidate_and_three_dependency_signatures": "git verify-commit PASS; GPG key BF1D15B97643FB92777EABF40603BC876BB7E4B0",
+    "dependency_ancestry": "All three exact dependency tips are ancestors of candidate",
+    "dependency_merge_signatures": [
+      "d536d883c",
+      "6ee96a921",
+      "5c36c78ea"
+    ],
+    "six_proof_hashes": "All match dependency Git blobs, candidate Git blobs and working bytes",
+    "five_metadata_ui_test_hashes": "All match independent-review.json",
+    "full_wrapper_receipt": {
+      "exit": 0,
+      "jobs": 9057,
+      "manifest_inputs": 744,
+      "all_input_hashes_match_exact_candidate": true,
+      "no_missing_or_extra_build_inputs": true,
+      "input_manifest_sha256": "e4df784ba9aef208c91791ce6c1cf90937d784326ad1346aafa8a065a36c8371",
+      "full_build_log_sha256": "7303f73d828b9f6eacb73d58bfb3d9315326e815039803f7cfa8fa35df3b94ff",
+      "wrapper_fingerprint_reproduced": "9e5b6bc4bf1aaa8838dbad8a6dd2cfd0bf2f40c779a79283eff01161b0a32602",
+      "catalogue_fingerprint_reproduced": "d6c46f29c72a7a8638e704bafbc9d08fd63d5f25e204221283e71972a3bf3e21"
+    },
+    "in_memory_catalogue": {
+      "rows": 359,
+      "registered": 261,
+      "reviewed": 22,
+      "source_audited": 10,
+      "stale_reviews": 0,
+      "local_build": false,
+      "all_three_hom_rows": "unreviewed"
+    },
+    "main_receipt_hardening": "Worker and main producer are text-identical outside intended scope sentence; preserve main-only receipt index by normal three-way merge"
+  },
+  "scope": {
+    "teleportation": "Sharp six-Pauli-input average classical measure-and-prepare ceiling; no known-input, postselection or laboratory authentication claim",
+    "dense_coding": "Sharp single-use zero-error four-message local-CPTP bound and Bell protocol; no noisy/asymptotic capacity claim",
+    "hom": "Model-law review separate; historical external visibility windows and modern citation issue remain unreviewed"
+  },
+  "limits": [
+    "Read-only reproduction of existing local wrapper receipt, not new Lean execution, bootstrap, independent kernel replay, CI or deployment",
+    "COW cache isolation is reported by worker; reviewer did not independently rewalk 128303 cache file inodes",
+    "Worker .work receipt is local and unindexed",
+    "Main STOKE module/root import absent from worker; merged source needs fresh checkpoint/full wrapper/indexed receipt",
+    "Worker popup child null-source-lead fix is outside this fixed-tip review and needs its own review"
+  ],
+  "required_integration": [
+    "Normal fixed-SHA merge on current main preserving STOKE and receipt index",
+    "Regenerate omnibus and source-derived reports; update integrator-owned popup heading/prose",
+    "Fresh begin-build -> full lake-build wrapper -> record-build into claimed create-only META receipt/log",
+    "Catalogue tests, report tests, dashboard syntax/bundle/smoke, glossary coverage/pins, integrity and exact-commit gates",
+    "Independent final API/content readback at explicit final revision and publication nonce"
+  ],
+  "evidence": [
+    {
+      "path": "/home/mischa/.codex/worktrees/validation-next-trails/PhysProof/META/validation-next-trails-2026-10-13/HANDOFF.md",
+      "sha256": "56f622ba5b082bde69f6c7c2cafeac82746667eda9059a32ede765ab8fe40b8a",
+      "bytes": 8219
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/validation-next-trails/PhysProof/META/validation-next-trails-2026-10-13/validation.json",
+      "sha256": "52e1e2919dbd2dba74c9acc3c2aa1c64173e55f457ce14afead8e6b9b9dfcec8",
+      "bytes": 7510
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/validation-next-trails/PhysProof/META/validation-next-trails-2026-10-13/independent-review.json",
+      "sha256": "76eef35157f798be8a7240c5d4fe8e93ad16ad6f360d0cade633e386cacdff22",
+      "bytes": 2088
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/validation-next-trails/PhysProof/META/validation-next-trails-2026-10-13/dependencies.json",
+      "sha256": "d184dff98fea250f1b8a607d50338ad84ce130d101c4d970a7bbcb2fe1190d20",
+      "bytes": 1205
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/validation-next-trails/PhysProof/.work/combined-proof-build-8612a84/receipt.json",
+      "sha256": "a4c9204b561d338b49edb75288b708d371e9123beb6150cfc8875b6883c44432",
+      "bytes": 1981
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/validation-next-trails/PhysProof/.work/combined-proof-build-8612a84/input.json",
+      "sha256": "e4df784ba9aef208c91791ce6c1cf90937d784326ad1346aafa8a065a36c8371",
+      "bytes": 97247
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/validation-next-trails/PhysProof/.work/combined-proof-build-8612a84/full-build.log",
+      "sha256": "7303f73d828b9f6eacb73d58bfb3d9315326e815039803f7cfa8fa35df3b94ff",
+      "bytes": 5931265
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/validation-next-trails/PhysProof/.work/combined-proof-build-8612a84/full-build.log.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "bytes": 1
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/validation-next-trails/PhysProof/.work/combined-proof-build-8612a84/full-build.log.target",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/validation-next-trails/PhysProof/.work/combined-proof-build-8612a84/wrapper-output.log",
+      "sha256": "7303f73d828b9f6eacb73d58bfb3d9315326e815039803f7cfa8fa35df3b94ff",
+      "bytes": 5931265
+    }
+  ]
+}

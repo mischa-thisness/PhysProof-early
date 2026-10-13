@@ -1,0 +1,248 @@
+{
+  "status": "PASS_READER_AND_MAPPING_PRESERVATION_RECEIPT_CORRECTIONS_REQUIRED",
+  "reviewer": "Codex independent reviewer a1_reflection_map",
+  "recorded_at": "2026-10-13T21:23:26.517672+00:00",
+  "worktree": "/home/mischa/.codex/worktrees/validation-batch-publication/PhysProof",
+  "head": "df10c05c9e9d108ba0a85f6a5854268f9fd886c2",
+  "baseline": "35613c237893d0334b9eee7ab48295cfde5d7726",
+  "checks": {
+    "entry_count": 631,
+    "all_reader_fingerprints_preserved": true,
+    "nonreview_fields_preserved": true,
+    "old_receipts_identical_count": 631,
+    "old_receipts_total": 631,
+    "pictograph_source_bytes_preserved": true,
+    "inline_svg_count": 123,
+    "pictograph_records_count": 109,
+    "module_inventory_additions": [
+      "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+      "PhysProof/Physics/Quantum/HongOuMandel.lean",
+      "PhysProof/Physics/Quantum/SuperdenseCoding.lean"
+    ],
+    "no_module_inventory_removals": true,
+    "only_expected_modules_added": true,
+    "quantum_domain_matches_reviewed_recommendation": true,
+    "all_other_mapping_records_preserved": true,
+    "existing_quantum_concepts_preserved": true
+  },
+  "seven_new_receipts": [
+    {
+      "id": "pillar",
+      "receipt": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/pillar.json",
+        "sha256": "c284f7c143f2dbe048af9130e93bda13a56301e33b42d740786f9478f20592ed"
+      },
+      "freshness": {
+        "bound": true,
+        "errors": [],
+        "stale": []
+      },
+      "external_evidence_unchanged": true,
+      "source_snapshots": [
+        {
+          "path": "dashboard/src/html/client-app.js",
+          "sha256": "04642fd31a5b26ae2996499c2431fdfc04f2fea91d95df38a2b522fce66f8f8c"
+        },
+        {
+          "path": "docs/PROJECT-CONTEXT.md",
+          "sha256": "f7ebab892f970b8f323c8fdabb0a3c9aa38c0ac3db4f8b95a171b7b0140b7293"
+        }
+      ]
+    },
+    {
+      "id": "graph-lenses",
+      "receipt": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/graph-lenses.json",
+        "sha256": "80f2a6e906127a0c3833aa1a5e92fa2b590065bae25f127571a7640231ce6d62"
+      },
+      "freshness": {
+        "bound": true,
+        "errors": [],
+        "stale": []
+      },
+      "external_evidence_unchanged": true,
+      "source_snapshots": [
+        {
+          "path": "dashboard/src/html/client-app.js",
+          "sha256": "04642fd31a5b26ae2996499c2431fdfc04f2fea91d95df38a2b522fce66f8f8c"
+        }
+      ]
+    },
+    {
+      "id": "frontier-lens",
+      "receipt": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/frontier-lens.json",
+        "sha256": "7048728e92b3a686605d521e9367d29b948ea018cbdeebacc9835cda3ee5a4f6"
+      },
+      "freshness": {
+        "bound": true,
+        "errors": [],
+        "stale": []
+      },
+      "external_evidence_unchanged": true,
+      "source_snapshots": [
+        {
+          "path": "dashboard/src/html/client-app.js",
+          "sha256": "04642fd31a5b26ae2996499c2431fdfc04f2fea91d95df38a2b522fce66f8f8c"
+        }
+      ]
+    },
+    {
+      "id": "graph-color-modes",
+      "receipt": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/graph-color-modes.json",
+        "sha256": "bd65f8f8d97b8e48a55d65313c859925dc1e46193f54668b83c623b90d3a5012"
+      },
+      "freshness": {
+        "bound": true,
+        "errors": [],
+        "stale": []
+      },
+      "external_evidence_unchanged": true,
+      "source_snapshots": [
+        {
+          "path": "dashboard/src/html/client-app.js",
+          "sha256": "04642fd31a5b26ae2996499c2431fdfc04f2fea91d95df38a2b522fce66f8f8c"
+        }
+      ]
+    },
+    {
+      "id": "empirical-pill",
+      "receipt": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/empirical-pill.json",
+        "sha256": "5eda74ebdf15b1f717d92d662c49b8ec054fcc53a518f861e301ff104b0f6d09"
+      },
+      "freshness": {
+        "bound": true,
+        "errors": [],
+        "stale": []
+      },
+      "external_evidence_unchanged": true,
+      "source_snapshots": [
+        {
+          "path": "dashboard/src/html/client-app.js",
+          "sha256": "04642fd31a5b26ae2996499c2431fdfc04f2fea91d95df38a2b522fce66f8f8c"
+        },
+        {
+          "path": "docs/VALIDATION-AS-PROOF.md",
+          "sha256": "5c6de0f99a47eb3794297f3563d5f3c5b78d6c8cc956d8d354ef9253852a00d8"
+        },
+        {
+          "path": "docs/DASHBOARD-GUIDE.md",
+          "sha256": "b188cf56dd9c45814c24743f78041e0c96e0127bed7f248803d42add836fb6e9"
+        },
+        {
+          "path": "dashboard/src/html/validation-report.js",
+          "sha256": "7e6acbde4a0d2872b58d15c7dcf74b844d7315a93e4675d3a433726136989db8"
+        }
+      ]
+    },
+    {
+      "id": "precision-ladder",
+      "receipt": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/precision-ladder.json",
+        "sha256": "95d1d34cb7ac44120369ab5785e164935111d930020b9b0dd82a3bb28b36eafd"
+      },
+      "freshness": {
+        "bound": true,
+        "errors": [],
+        "stale": []
+      },
+      "external_evidence_unchanged": true,
+      "source_snapshots": [
+        {
+          "path": "dashboard/src/html/client-app.js",
+          "sha256": "04642fd31a5b26ae2996499c2431fdfc04f2fea91d95df38a2b522fce66f8f8c"
+        },
+        {
+          "path": "dashboard/src/html/validation-report.js",
+          "sha256": "7e6acbde4a0d2872b58d15c7dcf74b844d7315a93e4675d3a433726136989db8"
+        },
+        {
+          "path": "docs/DASHBOARD-GUIDE.md",
+          "sha256": "b188cf56dd9c45814c24743f78041e0c96e0127bed7f248803d42add836fb6e9"
+        }
+      ]
+    },
+    {
+      "id": "quantum-teleportation",
+      "receipt": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/quantum-teleportation.json",
+        "sha256": "e34cec0305c663b6976df84ad812521ca752c38676d9b5a5b49ff4e860672a14"
+      },
+      "freshness": {
+        "bound": true,
+        "errors": [],
+        "stale": []
+      },
+      "external_evidence_unchanged": true,
+      "source_snapshots": [
+        {
+          "path": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+          "sha256": "ec9abc01f078a7be3375e50f8cb12c693d5b4bf5c2d1ba9ac779ae3ae172139c"
+        },
+        {
+          "path": "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+          "sha256": "7cb8ec61f8cc48871ed26ce9fe03af3aa76d8f8ce61cd051b58b0e80d960f72a"
+        }
+      ]
+    }
+  ],
+  "affected_receipt_ids": [
+    "pillar",
+    "empirical-pill",
+    "precision-ladder"
+  ],
+  "required_corrections": [
+    {
+      "id": "pillar",
+      "path_or_url": "docs/PROJECT-CONTEXT.md",
+      "lines_or_sections": "11-31 (Three anchors, one emerging shape)",
+      "supports": "Names Yang-Mills, It from Bit and AWARENESS as strategic research anchors. This supports their glossary grouping, not completion of all stated programmes."
+    },
+    {
+      "id": "empirical-pill",
+      "path_or_url": "docs/VALIDATION-AS-PROOF.md",
+      "lines_or_sections": "39-53, 109-114, 163-179",
+      "supports": "Registry totals include heterogeneous evidence and do not count independent experimental replications or uniform confidence tests."
+    },
+    {
+      "id": "empirical-pill",
+      "path_or_url": "docs/DASHBOARD-GUIDE.md",
+      "lines_or_sections": "125-138",
+      "supports": "Current empirical report presents benchmark records, uncertainty atlas and individually interpreted verdicts."
+    },
+    {
+      "id": "precision-ladder",
+      "path_or_url": "docs/DASHBOARD-GUIDE.md",
+      "lines_or_sections": "125-138",
+      "supports": "Names the current empirical report an uncertainty atlas."
+    }
+  ],
+  "correction_policy": "Preserve the seven existing draft receipts and all historical receipts; create additive corrected receipts and bind their hashes. Use source-specific locators/support on supporting documents, retain global integration findings at evidence.findings. No reader prose change is required.",
+  "omnibus": {
+    "id": "validation-omnibus",
+    "status": "PASS_RETAIN_RENEW_LOCAL_PIN",
+    "source": {
+      "path": "PhysProof/Validation/Omnibus.lean",
+      "sha256": "231dd827be99234c4a034097f782224346fd907dc4e55a7a05a76140dd1bddfc"
+    },
+    "source_revision": "df10c05c9e9d108ba0a85f6a5854268f9fd886c2",
+    "prior_receipt": {
+      "path": "META/session-954-glossary-review/reviews/validation-omnibus.json",
+      "sha256": "e3668ba4aaac75da0f053ee69df65d1487fbc12b0b7b8168f07b430736e9ac37"
+    },
+    "reader_fingerprint": "b5eaf7e88313aa5071d5e2f3c8930d14f5583cc7eadf7d3b877e355b33313fb4",
+    "changed_source_locator_comments": 14,
+    "all_other_bytes_identical": true,
+    "source_locators": "24-36 narrative scope; 173-188 registry structures; 1050-1064 registry lengths and conjunction introduction; 1317-1329 registry/refutation/band aggregates",
+    "finding": "Retain the existing definition. Omnibus remains a generated registry of existing consistency, refutation and band claims; the explicit conjunction proves the registered constituent statements under their recorded dependencies. The change updates 14 source line-number comments only. It adds no theorem or experiment and does not establish all-physics coverage, apparatus identification, independent source authentication or new model derivations. The entry correctly requires an explicit refreshed coverage denominator.",
+    "external_fetch_performed": false
+  },
+  "scope_limits": [
+    "Read-only source and authored-evidence inspection.",
+    "No Lean build, global lifecycle, producer refresh or public readback executed.",
+    "This review checks the seven prepared records and supplies the eighth semantic finding; final corrected receipts still require exact-byte verification."
+  ],
+  "repository_mutations": []
+}

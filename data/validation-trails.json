@@ -263,15 +263,15 @@
       }
     },
     {
-      "author": "Codex",
-      "date": "2026-10-09",
+      "author": "Codex validation trail reviewer",
+      "date": "2026-10-13",
       "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
       "measurements": [
         "williams2017_sdc_capacity"
       ],
       "claim": "The reported fitted capacity interval lies strictly above log2(3) and below log2(4)=2. The logarithms are derived in-house; the ideal four-state reference also has a separate Bell-state operator derivation.",
       "inputs_note": "Fitted conditional channel probabilities and the reported capacity uncertainty are external inputs. Three outcome classes (two resolved Bell states and an unresolved pair) describe a restricted conventional analyzer. Williams uses time-polarization hyperentanglement as an extra resource.",
-      "limits": "The source fits channel capacity by maximum likelihood and includes accidental coincidences. Its ± convention was not established. The resource-restricted analyzer no-go and a general operational capacity theorem are not proved here. Primary source: https://arxiv.org/abs/1609.00713.",
+      "limits": "The source fits channel capacity by maximum likelihood and includes accidental coincidences. Its ± convention was not established. The resource-restricted analyzer no-go and a general operational capacity theorem are not proved here. Primary source: https://arxiv.org/abs/1609.00713. Follow-up 2026-10-13: a separate finite single-use theorem now proves a sharp four-message zero-error limit for sending one qubit, arbitrary finite pre-shared entanglement, local CPTP encoding and a joint POVM decoder. That theorem does not derive this noisy fitted capacity or a general mutual-information/asymptotic capacity upper bound. The preceding review is preserved at META/validation-next-trails-2026-10-13/prior-coding-reviews.json.",
       "steps": [
         {
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
@@ -286,6 +286,12 @@
           "label": "Four orthogonal Bell states and log2(4)"
         },
         {
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "name": "PhysProof.sdc_quantum_max_operational_matches_derived",
+          "role": "law",
+          "label": "Separate ideal single-use four-message theorem; noisy fitted capacity remains external"
+        },
+        {
           "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
           "name": "PhysProof.williams2017_excludes_three_state_rates",
           "role": "bridge",
@@ -293,8 +299,16 @@
         }
       ],
       "inputs": {
-        "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean": "321f73f8712176b1a0d05b28e9e9597597c4467cef7bb0b6ab33df0f2363c1c7",
-        "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean": "b766f03bef61453e491b744a94cc68d715efe9c682a124d28dcf943c9d0109cc"
+        "PhysProof/Physics/Quantum/IdentityChannelCapacity.lean": "14386157120f34bbea503b2ddf7fc0ef1fe3faf4530114e465f811ce08384ccd",
+        "PhysProof/Physics/Quantum/MerminGHZ.lean": "885d8f834e03b9eb9f5878ca865688f4ca99e8722dde318620f6b17b418ae8cd",
+        "PhysProof/Physics/Quantum/Pauli.lean": "2820b8a26acacf2a91b5bfa77ec4147c27c74460706a848b77db97b4217b4874",
+        "PhysProof/Physics/Quantum/SuperdenseCoding.lean": "889ce6246573870947bc75323d1470b8b97e139d4f3062a52857c90a1c31a3de",
+        "PhysProof/Validation/Measurement.lean": "1dedd62f6e61ad4499addf4637167154bbcd24cbb5b7b8d76fdaee1937940e75",
+        "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean": "436f270e8e90d1be2f521d8b080199ec27307e08ed446e66404c08ddf1d483f4",
+        "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean": "b766f03bef61453e491b744a94cc68d715efe9c682a124d28dcf943c9d0109cc",
+        "PhysProof/Validation/TestablePrediction.lean": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
       }
     },
     {
@@ -444,15 +458,15 @@
       }
     },
     {
-      "author": "Codex",
-      "date": "2026-10-09",
+      "author": "Codex validation trail reviewer",
+      "date": "2026-10-13",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
       "measurements": [
         "barreiro_2008_sdc_capacity"
       ],
       "claim": "The measured 1.630(6) interval lies strictly above the in-house logarithm bracket for log2(3) and below log2(4)=2. The earlier stored width 0.02 confused the measured result with a separate modeled estimate 1.64(2); the corrected width is 0.006.",
       "inputs_note": "Measured channel probabilities, fitted capacity and statistical uncertainty are external inputs. The conventional restricted analyzer has three outcome classes (two resolved Bell states and an unresolved pair). Polarization and orbital-angular-momentum hyperentanglement add resources beyond that model.",
-      "limits": "The primary paper uses Monte Carlo error propagation; Fig. 4 defines statistical errors as plus or minus one standard deviation. The exact interval comparison assigns no extra significance. The physical restricted-analyzer no-go and general operational channel-capacity upper bound are cited, not derived here. Source: https://arxiv.org/abs/1009.5128, p. 3 and Fig. 4; DOI 10.1038/nphys919.",
+      "limits": "The primary paper uses Monte Carlo error propagation; Fig. 4 defines statistical errors as plus or minus one standard deviation. The exact interval comparison assigns no extra significance. The physical restricted-analyzer no-go and a general noisy-channel capacity upper bound are cited, not derived here. Source: https://arxiv.org/abs/1009.5128, p. 3 and Fig. 4; DOI 10.1038/nphys919. Follow-up 2026-10-13: a separate finite single-use theorem now proves a sharp four-message zero-error limit for sending one qubit, arbitrary finite pre-shared entanglement, local CPTP encoding and a joint POVM decoder. That theorem does not derive this noisy fitted capacity or a general mutual-information/asymptotic capacity upper bound. The preceding review is preserved at META/validation-next-trails-2026-10-13/prior-coding-reviews.json.",
       "steps": [
         {
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
@@ -468,13 +482,27 @@
         },
         {
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "name": "PhysProof.sdc_quantum_max_operational_matches_derived",
+          "role": "law",
+          "label": "Separate ideal single-use four-message theorem; noisy fitted capacity remains external"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
           "name": "PhysProof.barreiro2008_window_matches_derived",
           "role": "bridge",
           "label": "Corrected measured interval lies within the derived logarithms"
         }
       ],
       "inputs": {
-        "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean": "321f73f8712176b1a0d05b28e9e9597597c4467cef7bb0b6ab33df0f2363c1c7"
+        "PhysProof/Physics/Quantum/IdentityChannelCapacity.lean": "14386157120f34bbea503b2ddf7fc0ef1fe3faf4530114e465f811ce08384ccd",
+        "PhysProof/Physics/Quantum/MerminGHZ.lean": "885d8f834e03b9eb9f5878ca865688f4ca99e8722dde318620f6b17b418ae8cd",
+        "PhysProof/Physics/Quantum/Pauli.lean": "2820b8a26acacf2a91b5bfa77ec4147c27c74460706a848b77db97b4217b4874",
+        "PhysProof/Physics/Quantum/SuperdenseCoding.lean": "889ce6246573870947bc75323d1470b8b97e139d4f3062a52857c90a1c31a3de",
+        "PhysProof/Validation/Measurement.lean": "1dedd62f6e61ad4499addf4637167154bbcd24cbb5b7b8d76fdaee1937940e75",
+        "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean": "436f270e8e90d1be2f521d8b080199ec27307e08ed446e66404c08ddf1d483f4",
+        "PhysProof/Validation/TestablePrediction.lean": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
       }
     },
     {
@@ -680,6 +708,137 @@
       "measurements": [
         "lamas_linares_photon_cloning_fidelity"
       ]
+    },
+    {
+      "author": "Codex validation trail reviewer",
+      "date": "2026-10-13",
+      "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+      "measurements": [
+        "teleportation_fidelity"
+      ],
+      "claim": "Every finite deterministic measure-and-prepare qubit channel has equal-weight six-Pauli-input average fidelity at most 2/3. An explicit Pauli measurement-and-preparation channel attains 2/3 on every pure input. The entire encoded Micius interval [0.79, 0.81] lies above every such classical six-state mean.",
+      "inputs_note": "The stored central value and uncertainty are external inputs. The theorem specifies arbitrary finite positive measurement effects summing to identity and positive trace-one prepared states, and verifies the corresponding CPTP channel action.",
+      "limits": "The ceiling bounds the six-state average and a uniform pure-input guarantee, not the score on one known state. A fixed-output channel can score one on a known input. Identifying the postselected optical experiment with this deterministic channel score requires external apparatus, sampling and postselection justification. No Haar-integral theorem, continuous-outcome result, source-authentication claim or statistical confidence level is established.",
+      "steps": [
+        {
+          "file": "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+          "name": "PhysProof.Quantum.ClassicalTeleportation.Channel.toCPTP_map",
+          "role": "law",
+          "label": "Finite measure-and-prepare action is an actual CPTP map"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+          "name": "PhysProof.Quantum.ClassicalTeleportation.pauli_second_moment",
+          "role": "law",
+          "label": "Exact six-Pauli-state second moment"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+          "name": "PhysProof.Quantum.ClassicalTeleportation.sixStateFidelity_le",
+          "role": "prediction",
+          "label": "Arbitrary finite classical channel mean is at most 2/3"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+          "name": "PhysProof.Quantum.ClassicalTeleportation.pauliChannel_fidelity",
+          "role": "law",
+          "label": "Explicit channel attains 2/3 on every pure input"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+          "name": "PhysProof.teleportation_interval_above_classical_channel",
+          "role": "bridge",
+          "label": "Every classical six-state mean lies below the recorded interval"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+          "name": "PhysProof.Quantum.ClassicalTeleportation.individual_input_can_exceed_ceiling",
+          "role": "robustness",
+          "label": "Known-state counterexample rejects a pointwise reading"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+          "name": "PhysProof.teleportation_shifted_interval_rejected",
+          "role": "robustness",
+          "label": "A downward-shifted interval loses the claimed advantage"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean": "7cb8ec61f8cc48871ed26ce9fe03af3aa76d8f8ce61cd051b58b0e80d960f72a",
+        "PhysProof/Physics/Quantum/IdentityChannelCapacity.lean": "14386157120f34bbea503b2ddf7fc0ef1fe3faf4530114e465f811ce08384ccd",
+        "PhysProof/Physics/Quantum/UniversalCloningBound.lean": "e8051abaacb894e8c6e6c82b5dd1a0057148656258ccf0f1424aa9e31e4bc2fb",
+        "PhysProof/Validation/Measurement.lean": "1dedd62f6e61ad4499addf4637167154bbcd24cbb5b7b8d76fdaee1937940e75",
+        "PhysProof/Validation/QuantumInfo/TeleportationTest.lean": "ec9abc01f078a7be3375e50f8cb12c693d5b4bf5c2d1ba9ac779ae3ae172139c",
+        "PhysProof/Validation/TestablePrediction.lean": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
+    },
+    {
+      "author": "Codex validation trail reviewer",
+      "date": "2026-10-13",
+      "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+      "measurements": [
+        "sdc_quantum_theoretical_maximum"
+      ],
+      "claim": "One transmitted qubit supports at most four perfectly distinguishable messages under arbitrary finite pre-shared entanglement, local CPTP encoding and a joint POVM decoder. The explicit local Pauli encoding and normalized Bell measurement achieve four, so the ideal single-use zero-error alphabet carries log2(4) = 2 bits.",
+      "inputs_note": "The stored two-bit value is an exact theoretical reference, not an apparatus observation. Quantum state, CPTP and Born/POVM rules specify the finite operational model. Measured noisy channel capacities in neighboring rows remain external inputs.",
+      "limits": "This is a sharp single-use, perfect-decoding theorem. It does not derive a general mutual-information or asymptotic capacity theorem for noisy channels, the restricted linear-optics analyzer no-go, the Barreiro/Williams fitted capacities, or source provenance. The message family shares Bob's initial marginal; a separate theorem derives that property from local CPTP encoding.",
+      "steps": [
+        {
+          "file": "PhysProof/Physics/Quantum/SuperdenseCoding.lean",
+          "name": "PhysProof.Quantum.SuperdenseCoding.local_channel_marginal",
+          "role": "law",
+          "label": "Local CPTP encoding preserves Bob's marginal"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/SuperdenseCoding.lean",
+          "name": "PhysProof.Quantum.SuperdenseCoding.total_success_le_four",
+          "role": "law",
+          "label": "Sum of decoding success probabilities is at most four"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/SuperdenseCoding.lean",
+          "name": "PhysProof.Quantum.SuperdenseCoding.local_channels_perfect_bound",
+          "role": "prediction",
+          "label": "At most four perfectly decoded local-channel messages"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/SuperdenseCoding.lean",
+          "name": "PhysProof.Quantum.SuperdenseCoding.bell_encoding_local",
+          "role": "law",
+          "label": "Local Pauli operations create the four encoded Bell states"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/SuperdenseCoding.lean",
+          "name": "PhysProof.Quantum.SuperdenseCoding.bellCode_perfect",
+          "role": "law",
+          "label": "Normalized Bell POVM decodes the four messages exactly"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "name": "PhysProof.sdc_quantum_max_operational_matches_derived",
+          "role": "bridge",
+          "label": "Stored two-bit reference equals the sharp finite protocol value"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/SuperdenseCoding.lean",
+          "name": "PhysProof.Quantum.SuperdenseCoding.five_messages_rejected",
+          "role": "robustness",
+          "label": "Five perfectly decoded messages are impossible"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Physics/Quantum/IdentityChannelCapacity.lean": "14386157120f34bbea503b2ddf7fc0ef1fe3faf4530114e465f811ce08384ccd",
+        "PhysProof/Physics/Quantum/MerminGHZ.lean": "885d8f834e03b9eb9f5878ca865688f4ca99e8722dde318620f6b17b418ae8cd",
+        "PhysProof/Physics/Quantum/Pauli.lean": "2820b8a26acacf2a91b5bfa77ec4147c27c74460706a848b77db97b4217b4874",
+        "PhysProof/Physics/Quantum/SuperdenseCoding.lean": "889ce6246573870947bc75323d1470b8b97e139d4f3062a52857c90a1c31a3de",
+        "PhysProof/Validation/Measurement.lean": "1dedd62f6e61ad4499addf4637167154bbcd24cbb5b7b8d76fdaee1937940e75",
+        "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean": "436f270e8e90d1be2f521d8b080199ec27307e08ed446e66404c08ddf1d483f4",
+        "PhysProof/Validation/TestablePrediction.lean": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      }
     }
   ],
   "chsh_certificate": {

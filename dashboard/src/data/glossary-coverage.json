@@ -1089,9 +1089,18 @@
         "quantum-speed-limit",
         "margolus-levitin",
         "cptp-map",
-        "positive-semidefinite"
+        "positive-semidefinite",
+        "quantum-teleportation",
+        "density-matrix",
+        "born-rule",
+        "unitary-operator",
+        "kronecker-product",
+        "symmetric-antisymmetric",
+        "superdense-coding",
+        "entanglement",
+        "trace"
       ],
-      "scope": "Quantum mechanics, finite circuits, Bell bounds, Coulomb spectral work and explicitly scoped finite-mass spectral models. Session 954 adds finite-spectrum Margolus-Levitin bounds with normalized-state and orthogonality hypotheses and an attaining witness, and optimal universal common fidelity for deterministic CPTP qubit-to-two-qubit maps. The constructor-form no-cloning entry is not the formalization anchor for this CPTP result."
+      "scope": "Quantum mechanics, finite circuits, Bell bounds, Coulomb spectral work and explicitly scoped finite-mass spectral models. Session 954 adds finite-spectrum Margolus-Levitin bounds with normalized-state and orthogonality hypotheses and an attaining witness, and optimal universal common fidelity for deterministic CPTP qubit-to-two-qubit maps. The constructor-form no-cloning entry is not the formalization anchor for this CPTP result. The three reviewed quantum-information modules add the sharp six-Pauli-input finite classical teleportation benchmark, explicit finite two-mode HOM state evolution and polarization overlap, and the sharp single-use four-message dense-coding protocol. Born/POVM rules and specified channel/state resources are model assumptions. The HOM observation windows remain unreviewed as derived bounds; postselected apparatus identification, losses, continuous spectra and general noisy/asymptotic capacities remain outside these results."
     },
     "PhysProof/Targets": {
       "terms": [
@@ -1199,7 +1208,14 @@
   },
   "documents": {
     "docs/STOCHASTIC-SUPEROPTIMIZATION.md": {
-      "terms": ["brainfuck", "bf-gap-detector", "fuel-bounded-execution", "kernel-pure", "kolmogorov", "verification-receipt"],
+      "terms": [
+        "brainfuck",
+        "bf-gap-detector",
+        "fuel-bounded-execution",
+        "kernel-pure",
+        "kolmogorov",
+        "verification-receipt"
+      ],
       "scope": "STOKE integration uses explicitly defined finite-domain checking, candidate/incumbent separation and counterexample refinement. Existing entries explain the imported computational and verification vocabulary; no Gibbs-to-physics equivalence is asserted."
     },
     "AGENTS.md": {
@@ -2216,6 +2232,7 @@
     "PhysProof/Physics/Quantum/BellTheorem.lean",
     "PhysProof/Physics/Quantum/BuzekHillery.lean",
     "PhysProof/Physics/Quantum/CHSHExpectation.lean",
+    "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
     "PhysProof/Physics/Quantum/CloningOptimality.lean",
     "PhysProof/Physics/Quantum/CoulombAction.lean",
     "PhysProof/Physics/Quantum/CoulombCharge.lean",
@@ -2255,6 +2272,7 @@
     "PhysProof/Physics/Quantum/GroverThreeQubit.lean",
     "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+    "PhysProof/Physics/Quantum/HongOuMandel.lean",
     "PhysProof/Physics/Quantum/HydrogenForm.lean",
     "PhysProof/Physics/Quantum/IdentityChannelCapacity.lean",
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
@@ -2268,6 +2286,7 @@
     "PhysProof/Physics/Quantum/PauliCHSH.lean",
     "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
     "PhysProof/Physics/Quantum/SingletBorn.lean",
+    "PhysProof/Physics/Quantum/SuperdenseCoding.lean",
     "PhysProof/Physics/Quantum/TsirelsonBound.lean",
     "PhysProof/Physics/Quantum/UniversalCloningBound.lean",
     "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
