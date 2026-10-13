@@ -262,7 +262,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Replaced theorem-count an
 <p>Source: <code>docs/PROJECT-CONTEXT.md</code></p>
 
 
-Source reviewed 2026-10-13 at revision 35613c237893 · Integrator and independent semantic review of finite quantum protocol integration; reader content retained. External access dates inherited, not re-fetched.
+Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. Configured pillar grouping and research-anchor interpretation are unchanged; the new session clock does not prove a strategic objective or a graph component. Unchanged supporting evidence and external access dates retained. Runtime and publication are separate checks.
 
 ## layer / track / phase (graph lenses) {#graph-lenses}
 
@@ -271,7 +271,7 @@ Source reviewed 2026-10-13 at revision 35613c237893 · Integrator and independen
 <p>A lens can change band placement, colors and which nodes are shown. It does not change the underlying proof dependencies. Layer and track labels are project organization choices, not mathematical proofs that the displayed graph has that structure.</p>
 <p>Intuition: the same city can be grouped by district or transport network, or cropped around current roadworks. Changing the view helps inspection without changing the roads.</p>
 
-Source reviewed 2026-10-13 at revision 35613c237893 · Integrator and independent semantic review of finite quantum protocol integration; reader content retained. External access dates inherited, not re-fetched.
+Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. Layer, track, pillar, cluster, phase and frontier presentation are unchanged. Vitals UI updates alter neither dependency data nor lens grouping and filtering. Unchanged supporting evidence and external access dates retained. Runtime and publication are separate checks.
 
 ## the Living Proof {#living-proof}
 
@@ -3150,7 +3150,7 @@ Source reviewed 2026-10-13 at revision bc6ed218fb8b · RETAIN. Evidence grades r
 <p>The context group is the one-hop neighborhood of these frontier nodes; it is not a proof that every prerequisite is already established or that a cascade will close.</p>
 <p>Intuition: the lens crops a map around unfinished work. It changes the presentation, not the dependencies or proof obligations.</p>
 
-Source reviewed 2026-10-13 at revision 35613c237893 · Integrator and independent semantic review of finite quantum protocol integration; reader content retained. External access dates inherited, not re-fetched.
+Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. Open, stuck, ready and explicitly marked frontier nodes retain their one-hop context; other nodes remain excluded. No prerequisite or proof-completion guarantee is introduced. Unchanged supporting evidence and external access dates retained. Runtime and publication are separate checks.
 
 ## heat / recency (graph color modes) {#graph-color-modes}
 
@@ -3159,7 +3159,7 @@ Source reviewed 2026-10-13 at revision 35613c237893 · Integrator and independen
 <p>These are display overlays. A high dependent count does not prove that resolving the node will complete its dependents, and a recent session value is not always a newly completed proof.</p>
 <p>Intuition: the same map can be shaded by connectivity or recorded activity. Neither shading changes its roads or certifies their condition.</p>
 
-Source reviewed 2026-10-13 at revision 35613c237893 · Integrator and independent semantic review of finite quantum protocol integration; reader content retained. External access dates inherited, not re-fetched.
+Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. Heat uses recorded blocks_count; recency uses last_proved_session with session_last fallback. Session-vitals display changes do not alter these overlays or confer proof/cascade guarantees. Unchanged supporting evidence and external access dates retained. Runtime and publication are separate checks.
 
 ## Proof Atlas (the /atlas view) {#proof-atlas}
 
@@ -3479,7 +3479,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Disjointness proves no co
 <p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>
 
 
-Source reviewed 2026-10-13 at revision bc6ed218fb8b · RETAIN. Current review renderer matches exact scientific fields and DOI, separates recorded pass from stale/unreviewed/current derivation review, and distinguishes review from build and source authentication. Definition correctly describes registry totals and denies automatic one-sigma statistical validation or independent replication. Concept-specific guide sections remain unchanged; telemetry instructions corrected separately. Local review; inherited external access dates retained.
+Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. Benchmark verdict totals and separate derivation/evidence limits are unchanged. New recorded-proof-event wording belongs to session telemetry, not the empirical registry or experimental replication. Unchanged supporting evidence and external access dates retained. Runtime and publication are separate checks.
 
 ## Precision ladder {#precision-ladder}
 
@@ -3488,7 +3488,7 @@ Source reviewed 2026-10-13 at revision bc6ed218fb8b · RETAIN. Current review re
 <p>Sources: <code>dashboard/src/html/client-app.js</code> (older precision-ladder function), <code>dashboard/src/html/validation-report.js</code> (current uncertainty atlas), <code>docs/DASHBOARD-GUIDE.md</code> and <a href="https://physics.nist.gov/cuu/Uncertainty/coverage.html" target="_blank" rel="noopener">NIST uncertainty conventions</a>.</p>
 
 
-Source reviewed 2026-10-13 at revision bc6ed218fb8b · RETAIN. evRelative accepts finite nonzero values and finite positive uncertainties and divides uncertainty by absolute central value. evAtlas groups domains and plots log10, retaining nonplottable records in the filtered list. The existing limits correctly deny uniform confidence interpretation or proof-strength inference. Concept-specific guide sections remain unchanged; telemetry instructions corrected separately. Local review; inherited external access dates retained.
+Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. The legacy precision-ladder renderer and current validation-report uncertainty atlas are unchanged. The current atlas still requires finite nonzero values and finite positive uncertainty, uses uncertainty/absolute-value on log10, and retains nonplottable records in the list. No confidence or proof-strength inference is added. Unchanged supporting evidence and external access dates retained. Runtime and publication are separate checks.
 
 ## build-queue {#build-queue}
 
@@ -3543,7 +3543,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The full entry correctly 
 <p>Under the coordination contract, the named integrator owns this global workflow. A worker supplies scoped changes and evidence from its own worktree rather than invoking supersession independently.</p>
 <p>Like an opening inspection, it records the checks that ran; a completed checklist does not guarantee every mathematical statement or physical interpretation is correct.</p>
 
-Source reviewed 2026-10-13 at revision 359e06189ca4 · Current target still runs calibration, core startup, guards and dashboard/report regeneration; integrator-only ownership is explicit. Local source review; external access dates, where present, are inherited rather than re-fetched.
+Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. The changed Makefile only adds telemetry regressions to test recipes. The supersession definition, integrator ownership and checklist limits remain accurate; its supporting recipe is byte-identical. Source review only; runtime repair and publication are separate evidence.
 
 ## TestablePrediction {#testable-prediction}
 
@@ -3631,7 +3631,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The entry correctly separ
 <p>Source: <code>docs/AUDIT-PROTOCOL.md</code></p>
 
 
-Source reviewed 2026-10-13 at revision 359e06189ca4 · The explicit integrity target inventory covers proof, metadata, documentation and workflow checks. The entry avoids a fixed count and any universal correctness guarantee. Local source review; external access dates, where present, are inherited rather than re-fetched.
+Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. The explicit INTEGRITY_CHECKS list and integrity recipe are unchanged. New budget-capsule and UI regressions enter test/test-session, so the entry correctly continues to describe a scoped suite without a frozen count or guarantee that no defect remains. Source review only; runtime repair and publication are separate evidence.
 
 ## difficulty calibration {#calibration}
 
@@ -3734,7 +3734,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Narrowed absence findings
 <p>It is a plan to be revised as evidence changes, not proof that a selected statement is true or a license to reserve a session independently of the integrator.</p>
 <p>Like naming a destination before setting out, it helps explain a change of route without treating the original route as guaranteed.</p>
 
-Source reviewed 2026-10-13 at revision 359e06189ca4 · The objective derives ranked primary/fallback targets and blocker/wall information from priority, regime and sorry records. The new producer failure state prevents stale-regime objective reuse. Integrator-only session ownership remains distinct from planning. Local source review; external access dates, where present, are inherited rather than re-fetched.
+Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. Passing the resolved session to both budget-capsule calls corrects telemetry identity without changing objective ranking, regime handling, fallbacks or blocker presentation. The current entry accurately treats the objective as revisable planning, not a proof or authority to allocate a session. Source review only; runtime repair and publication are separate evidence.
 
 ## priority ranking {#priority-ranking}
 
@@ -3875,7 +3875,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected the implication
 <p>These are source and ledger summaries, not a complete kernel-generated list of all mathematical prerequisites. The report consumes Sketch DB information; it does not verify the sketch or produce its completion estimate.</p>
 <p>It resembles an itemized work note assembled from several ledgers, whose entries still need checking against the actual job.</p>
 
-Source reviewed 2026-10-13 at revision 359e06189ca4 · Make delegates to source-and-ledger extraction of signature, hypotheses, blockers, contagion, sketches and strategy hints; it consumes sketch metadata rather than computing completeness or kernel prerequisites. Local source review; external access dates, where present, are inherited rather than re-fetched.
+Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. The obligations dispatch and source/ledger extractor are unchanged; the Makefile locator moves from 1030-1035 to 1034-1039. The existing text correctly denies complete kernel prerequisites and independent sketch verification. Source review only; runtime repair and publication are separate evidence.
 
 ## Lean 4 (proof assistant) {#lean4}
 
@@ -5850,7 +5850,7 @@ Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison 
 <p>Source: <code>docs/SESSION-CONTINUITY.md</code> · <code>docs/DOCUMENTATION-CONTRACT.md</code></p>
 
 
-Source reviewed 2026-10-13 at revision 4460e41db27c · RETAIN. The definition correctly separates an identifiable supporting reference from semantic support and actual reading. The additive transcript-recognition and advisory-discovery limits reinforce its existing warning against mechanically accepted evidence fields and self-authored reading flags. No wording, matching forms, editorial record or pictograph changes are needed.
+Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. Explicit caller-transcript and topic-scope checks reinforce the entry’s warning that a reference, evidence field or self-authored flag does not prove semantic support or reading. Source review only; runtime repair and publication are separate evidence.
 
 ## Reproducibility {#reproducibility}
 
@@ -5860,7 +5860,7 @@ Source reviewed 2026-10-13 at revision 4460e41db27c · RETAIN. The definition co
 <p>Source: <code>docs/REPRODUCIBILITY.md</code> · <code>docs/DOCUMENTATION-CONTRACT.md</code></p>
 
 
-Source reviewed 2026-10-13 at revision 4460e41db27c · RETAIN. The definition correctly describes repetition with identified inputs and procedure while separating cache reuse, clean public bootstrap, independent kernel replay, public-byte verification and scientific replication. The new documentation-verifier limitations are compatible with those distinctions and do not require changing reader wording or imagery.
+Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. Reproducibility already distinguishes identified-input checks and their evidence limits. The marker’s explicit caller identity, topic-scope agreement and honest unknown states are compatible with that definition. Source review only; runtime repair and publication are separate evidence.
 
 ## Entanglement area law {#entanglement-area-law}
 

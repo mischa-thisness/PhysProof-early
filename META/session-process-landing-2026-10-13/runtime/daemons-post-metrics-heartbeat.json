@@ -1,0 +1,35 @@
+{
+  "label": "post-metrics-heartbeat",
+  "observed_at": "2026-10-13T23:08:43.715405+00:00",
+  "epoch": 1791932923.7154188,
+  "boot_id": "8dbfc6ff-4332-478e-ba0d-cba0dd4d2d18",
+  "source_revision": "6e6a59ec36c05874dc43829382b87d164657e56e",
+  "session_number": "955",
+  "aliases": {
+    ".sysmetrics.pid": 2252036,
+    ".inverter.pid": 2252057,
+    ".push-inverter.pid": 2252057
+  },
+  "registry": {
+    "inverter": {
+      "pid": 2252057,
+      "interval": 60,
+      "started": 1791932842,
+      "heartbeat": 1791932842
+    },
+    "sysmetrics": {
+      "pid": 2252036,
+      "interval": 30,
+      "started": 1791932831,
+      "heartbeat": 1791932867
+    }
+  },
+  "processes": {
+    "2252036": {
+      "exists": false
+    },
+    "2252057": {
+      "exists": false
+    }
+  }
+}

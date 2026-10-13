@@ -1,0 +1,524 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-13T23:10:08.283345+00:00",
+  "reviewer": "Codex independent read-only post-closeout reviewer",
+  "canonical_head": "6e6a59ec36c05874dc43829382b87d164657e56e",
+  "scope": "Read-only receipts, Git blobs, current files and process observations. No source/index changes, lifecycle/tests/builds/signals or publication. Only this private create-only receipt written.",
+  "closeout_verdict": "PASS",
+  "restart_verdict": "NOT_ACCEPTED_FIRST_PAIR_DIED_BEFORE_LATER_HEALTH_CHECK; replacement requires independent advancing-heartbeat evidence",
+  "end_command": {
+    "command": [
+      "make",
+      "end",
+      "MSG=session 955: verify real lifecycle and preserve telemetry provenance findings"
+    ],
+    "source_revision": "aa1d92071718afe6063cf7f9c4eda22a42690201",
+    "started_at": "2026-10-13T22:57:51.080209+00:00",
+    "before_end_events": {
+      "954": [
+        {
+          "type": "session_end",
+          "target": "954",
+          "message": "Mischa requested `make session && do that && emit often on the live activity monitor`. Startup allocated 954 and completed. The authorized work was Stage A, U0 and A1\u2013A4, of the actual SU(2) side-four. 9 open, 651 done",
+          "timestamp": "2026-10-13T17:41:48.713688+00:00",
+          "git_hash": "bef798479",
+          "branch": "main",
+          "channel": "lifecycle",
+          "depth": 2,
+          "event_id": "9e13b4aa-038d-4c7e-aa36-cf3292064988",
+          "session_id": "954",
+          "investigation_id": "wilson-link-reflection-2026-10-13",
+          "agent": "Codex session 954 designated integrator",
+          "attribution": "explicit"
+        }
+      ],
+      "955": []
+    },
+    "exit_code": 0,
+    "elapsed_seconds": 502.3,
+    "finished_at": "2026-10-13T23:06:13.385227+00:00",
+    "after_revision": "6e6a59ec36c05874dc43829382b87d164657e56e",
+    "after_end_events": {
+      "954": [
+        {
+          "type": "session_end",
+          "target": "954",
+          "message": "Mischa requested `make session && do that && emit often on the live activity monitor`. Startup allocated 954 and completed. The authorized work was Stage A, U0 and A1\u2013A4, of the actual SU(2) side-four. 9 open, 651 done",
+          "timestamp": "2026-10-13T17:41:48.713688+00:00",
+          "git_hash": "bef798479",
+          "branch": "main",
+          "channel": "lifecycle",
+          "depth": 2,
+          "event_id": "9e13b4aa-038d-4c7e-aa36-cf3292064988",
+          "session_id": "954",
+          "investigation_id": "wilson-link-reflection-2026-10-13",
+          "agent": "Codex session 954 designated integrator",
+          "attribution": "explicit"
+        }
+      ],
+      "955": [
+        {
+          "type": "session_end",
+          "target": "955",
+          "message": "Author: Codex, designated lifecycle integrator. Investigation: `session-process-runtime-2026-10-13`.. 9 open, 651 done",
+          "timestamp": "2026-10-13T23:00:21.094160+00:00",
+          "git_hash": "6e6a59ec3",
+          "branch": "main",
+          "channel": "lifecycle",
+          "depth": 2,
+          "event_id": "2cd45e0a-834d-455c-947c-b0f0d7754b5b",
+          "session_id": "955",
+          "investigation_id": "session-process-runtime-2026-10-13",
+          "agent": "Codex designated lifecycle integrator",
+          "attribution": "explicit"
+        }
+      ]
+    }
+  },
+  "completion_events": {
+    "954": [
+      {
+        "path": "JOURNAL/events/954/9e13b4aa-038d-4c7e-aa36-cf3292064988.json",
+        "sha256": "024568930f0286341662de846c494a403809a79bd54dd97da3c6ab2e26772b1b",
+        "event": {
+          "type": "session_end",
+          "target": "954",
+          "message": "Mischa requested `make session && do that && emit often on the live activity monitor`. Startup allocated 954 and completed. The authorized work was Stage A, U0 and A1\u2013A4, of the actual SU(2) side-four. 9 open, 651 done",
+          "timestamp": "2026-10-13T17:41:48.713688+00:00",
+          "git_hash": "bef798479",
+          "branch": "main",
+          "channel": "lifecycle",
+          "depth": 2,
+          "event_id": "9e13b4aa-038d-4c7e-aa36-cf3292064988",
+          "session_id": "954",
+          "investigation_id": "wilson-link-reflection-2026-10-13",
+          "agent": "Codex session 954 designated integrator",
+          "attribution": "explicit"
+        }
+      }
+    ],
+    "955": [
+      {
+        "path": "JOURNAL/events/955/2cd45e0a-834d-455c-947c-b0f0d7754b5b.json",
+        "sha256": "54ea8414971a3b893ba6047cc589d5ca853840ec0ce6c47737a29c3f9d934661",
+        "event": {
+          "type": "session_end",
+          "target": "955",
+          "message": "Author: Codex, designated lifecycle integrator. Investigation: `session-process-runtime-2026-10-13`.. 9 open, 651 done",
+          "timestamp": "2026-10-13T23:00:21.094160+00:00",
+          "git_hash": "6e6a59ec3",
+          "branch": "main",
+          "channel": "lifecycle",
+          "depth": 2,
+          "event_id": "2cd45e0a-834d-455c-947c-b0f0d7754b5b",
+          "session_id": "955",
+          "investigation_id": "session-process-runtime-2026-10-13",
+          "agent": "Codex designated lifecycle integrator",
+          "attribution": "explicit"
+        }
+      }
+    ]
+  },
+  "954_completion_exactly_unchanged": true,
+  "955_exactly_one_new_completion": true,
+  "shutdown": {
+    "post_end_observed_at": "2026-10-13T23:06:50.951257+00:00",
+    "metrics_started_at": "2026-10-13T23:07:10.862037+00:00",
+    "post_end_observation_precedes_metrics": true,
+    "old_pids": [
+      1503854,
+      1503884
+    ],
+    "old_absent_in_post_end": true,
+    "old_absent_now": true,
+    "pid_aliases_cleared": true
+  },
+  "protected24": [
+    {
+      "path": ".agents/skills/hyperresearch-1-decompose/SKILL.md",
+      "sha256": "b43bdf4516363d880c166b23543cb7e3c1473bc51e836b00b6496e3591e8c39a",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-10-triple-draft/SKILL.md",
+      "sha256": "d2531ceb5c404a0bb6dfe854a241eab20629f73f05e52a03c0a088a36f6c8284",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-11-synthesize/SKILL.md",
+      "sha256": "6c1e36db20cb3cdb19518acf8a53e8dcf43811f9555902dd46d2ce172dc23289",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-12-critics/SKILL.md",
+      "sha256": "8c1eda0e311742239c92008ae0e55bd794bfc6a812bd23c3855ee85d1489d176",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-13-gap-fetch/SKILL.md",
+      "sha256": "b2e11e7d75eefbd959fdb8cf8b8235b666b93e3dd251e1c4e63af1672af0fea1",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-14-patcher/SKILL.md",
+      "sha256": "9cdeb905e7d559446edd7b065619c454a1969cf25660b221fb387c2cca5108ab",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-15-polish/SKILL.md",
+      "sha256": "5875cce6af61defe82f81387b922762e21ed5b3a1e6d14c883c76c263d98f1ed",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-16-readability-audit/SKILL.md",
+      "sha256": "dade539a5d3067703a7caa45c3a739d95eb95b5dc70931f3edfdab4f2044766d",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-2-width-sweep/SKILL.md",
+      "sha256": "dfb6460b29f46297ace63d80b41c71a2aa869cda431f29b7a2aa56be9957c327",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-3-contradiction-graph/SKILL.md",
+      "sha256": "7811c357982c6dc6dcfa10278d8a33023d6d207961f174ce72165fd8c42b2db1",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-4-loci-analysis/SKILL.md",
+      "sha256": "6a9a62ab5762d5c28371983220fc423e90f51d76353c85c305c6d8e7a7af5f69",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-5-depth-investigation/SKILL.md",
+      "sha256": "01466de1416be677e516c49bcf67cf340fa211621daf96ec3d70d010df3f6e0c",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-6-cross-locus-reconcile/SKILL.md",
+      "sha256": "f20220dbc9d937e9bcf4b360b912042f66e30983c25fd67fbfa65a101369d9ff",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-7-source-tensions/SKILL.md",
+      "sha256": "9c7f3eaa36532ddbf397bda6c23151185a1815727f7140f04f3370472e8c61d5",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-8-corpus-critic/SKILL.md",
+      "sha256": "3bfaafb9d03925fbae433d95545c8d555e00dd57226a19ad81fb6629ac87c299",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch-9-evidence-digest/SKILL.md",
+      "sha256": "9570d6a2f788c1c0fada8afe7d108ff12ab0f28790f1a029bac5a2c9376c9dc8",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/hyperresearch/SKILL.md",
+      "sha256": "a472ccb3b0296521353a39e4b88d5468138ee6d2d6bf67082a7a35cd99de8c12",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".agents/skills/source-command-end/SKILL.md",
+      "sha256": "e30ffbed7a327051692170b1689e759b0d8c38ee279510e24ff29395cc36e916",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".brute-hl.log",
+      "sha256": "f0003c09512c9b4e5c990c2cc899238c4faf5683cb01383583c36fd6f6b23185",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".emit-queue-archive",
+      "sha256": "7e91ce86636888727943e837c98bbe80b7668e4c451c8c0d1d9c2b8554a00be7",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".resume-900.log",
+      "sha256": "907375c9599dd8f21665cb22e33c3fe39731920f3d1efc45fca86137faf14fa5",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".resume-901.log",
+      "sha256": "da911e043711586a4f063b4f67d899ef529c0d230fe6e0dbace328000f0be219",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".resume-901b.log",
+      "sha256": "9cf10ba06f5912633260d74fdb7564f832699241a93bfd785f540b7a21c56bb5",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    },
+    {
+      "path": ".session-921-start.log",
+      "sha256": "9234a075513670e0b975277c4e994a795fdf902374793f05ce1557c343c04971",
+      "matches_baseline_hash": true,
+      "matches_baseline_mode": true,
+      "still_untracked": true
+    }
+  ],
+  "activity_rotation": {
+    "producer": "scripts/end-session.sh1166-1178, keep last3000 active lines above5000line threshold",
+    "old_archive_bytes": 5456059,
+    "new_archive_bytes": 5985770,
+    "old_archive_exact_prefix": true,
+    "appended_archive_bytes": 529711,
+    "active_bytes": 591432,
+    "reconstruction_checks": [
+      {
+        "baseline": "pre_end_commit",
+        "bytes": 1080142,
+        "sha256": "09b242baa6bde86836854e6964ffcec1f9b0c29cf64705b0c76db0d88930bf44",
+        "exact_prefix_of_new_archive_delta_plus_active": true,
+        "occurrences": 1
+      },
+      {
+        "baseline": "saved_before_landing",
+        "bytes": 1093760,
+        "sha256": "c7ccebb2d2709778be25c1c0dca897f31c69757c1e3f2b2e65d1a4256e56fab4",
+        "exact_prefix_of_new_archive_delta_plus_active": true,
+        "occurrences": 1
+      },
+      {
+        "baseline": "saved_before_end",
+        "bytes": 1114852,
+        "sha256": "4591a53f0d6ec62364123576086b5657632cac635220458085efb934d824ee9e",
+        "exact_prefix_of_new_archive_delta_plus_active": true,
+        "occurrences": 1
+      }
+    ]
+  },
+  "authored_preservation": [
+    {
+      "path": "JOURNAL/session-955.md",
+      "sha256": "441881eba41742f236dc314058c89d08bfcf4d3dfe56694587900f140a7a4e88",
+      "matches_reviewed_hash": true,
+      "pre_end_commit_same": true,
+      "end_commit_same": true
+    },
+    {
+      "path": "heartbeats.md",
+      "sha256": "b1b0d22ec76eb1f5e97d428eaa839df55e9e3501796c27feae5f527ee0efd3c8",
+      "matches_reviewed_hash": true,
+      "pre_end_commit_same": true,
+      "end_commit_same": true
+    },
+    {
+      "path": "JOURNAL/continuity/s955-lifecycle-capsule.json",
+      "sha256": "633be2d5e4f2f3eba4de8134d69d1dbb76b9c7c9454466ee32c8ab2290ac2660",
+      "matches_reviewed_hash": true,
+      "pre_end_commit_same": true,
+      "end_commit_same": true
+    },
+    {
+      "path": "JOURNAL/continuity/s955-runtime-acceptance.json",
+      "sha256": "1f2ae38c7024119e38bebe3f275d368604eb777cb67345db049b2f6419329e45",
+      "matches_reviewed_hash": true,
+      "pre_end_commit_same": true,
+      "end_commit_same": true
+    },
+    {
+      "path": "JOURNAL/session-955.svg",
+      "sha256": "4179861f5501308aaa3e7e9a8bc736971443c0b29e1a5bac8caabe773379b7f8",
+      "pre_end_commit_same": true,
+      "end_commit_same": true
+    },
+    {
+      "path": "JOURNAL/session-955.mobile.svg",
+      "sha256": "d1f65030af1d7628c25881b1e2fd9df44beac41643a0ba6f96575d2173720b8a",
+      "pre_end_commit_same": true,
+      "end_commit_same": true
+    }
+  ],
+  "metrics_command": {
+    "command": [
+      "make",
+      "metrics"
+    ],
+    "started_at": "2026-10-13T23:07:10.862037+00:00",
+    "source_revision": "6e6a59ec36c05874dc43829382b87d164657e56e",
+    "session_before": "955",
+    "boundaries_before": {
+      "954": [
+        "984b092b-980a-46f4-85a9-b5e260cce6f8",
+        "9b5f2e24-fd50-49ab-8b9e-190f7a9e9aa0",
+        "9e13b4aa-038d-4c7e-aa36-cf3292064988",
+        "f21b0bc8-f0e4-4dcb-9293-8585a6ef0e32"
+      ],
+      "955": [
+        "2cd45e0a-834d-455c-947c-b0f0d7754b5b",
+        "6a1e81dd-e574-42d3-b270-04bb5f941e3a",
+        "c3ad5c4b-b981-4334-baa9-4b311fd1ac5f"
+      ]
+    },
+    "exit_code": 0,
+    "elapsed_seconds": 11.72,
+    "finished_at": "2026-10-13T23:07:22.582167+00:00",
+    "session_after": "955",
+    "boundaries_after": {
+      "954": [
+        "984b092b-980a-46f4-85a9-b5e260cce6f8",
+        "9b5f2e24-fd50-49ab-8b9e-190f7a9e9aa0",
+        "9e13b4aa-038d-4c7e-aa36-cf3292064988",
+        "f21b0bc8-f0e4-4dcb-9293-8585a6ef0e32"
+      ],
+      "955": [
+        "2cd45e0a-834d-455c-947c-b0f0d7754b5b",
+        "6a1e81dd-e574-42d3-b270-04bb5f941e3a",
+        "c3ad5c4b-b981-4334-baa9-4b311fd1ac5f"
+      ]
+    }
+  },
+  "first_restart_health": {
+    "launch_observed_at": "2026-10-13T23:07:22.754007+00:00",
+    "later_observed_at": "2026-10-13T23:08:43.715405+00:00",
+    "processes": [
+      {
+        "name": "sysmetrics",
+        "pid": 2252036,
+        "launch_identity_exit": 0,
+        "later_pid": 2252036,
+        "later_exists": false,
+        "launch_heartbeat": 1791932831,
+        "later_heartbeat": 1791932867,
+        "heartbeat_advanced": true
+      },
+      {
+        "name": "inverter",
+        "pid": 2252057,
+        "launch_identity_exit": 0,
+        "later_pid": 2252057,
+        "later_exists": false,
+        "launch_heartbeat": 1791932842,
+        "later_heartbeat": 1791932842,
+        "heartbeat_advanced": false
+      }
+    ]
+  },
+  "replacement_process_snapshot": [
+    {
+      "name": "inverter",
+      "pid": 2263089,
+      "exists_now": true,
+      "registry_heartbeat": 1791932936,
+      "argv": [
+        "bash",
+        "/home/mischa/projects/PhysProof/scripts/push-inverter.sh",
+        "--loop",
+        "60"
+      ],
+      "cwd": "/home/mischa/projects/PhysProof",
+      "state": "S",
+      "starttime_ticks": 10285695
+    },
+    {
+      "name": "sysmetrics",
+      "pid": 2263067,
+      "exists_now": true,
+      "registry_heartbeat": 1791932990,
+      "argv": [
+        "python3",
+        "/home/mischa/projects/PhysProof/scripts/emit-sysmetrics.py",
+        "--interval",
+        "30"
+      ],
+      "cwd": "/home/mischa/projects/PhysProof",
+      "state": "S",
+      "starttime_ticks": 10285635
+    }
+  ],
+  "current_tracked_dirty_paths": [
+    ".axiom-discharge-report.json",
+    ".axiom-stratification.json",
+    ".conclusion-defeq-report.json",
+    ".conditional-form-report.json",
+    ".effort-summary.json",
+    ".emission-analytics.json",
+    ".exfalso-vacuous-report.json",
+    ".honesty-self-test.json",
+    ".module-import-graph.json",
+    ".progress-observatory.json",
+    ".proof-kind-history.jsonl",
+    ".proof-kind-summary.json",
+    ".references-db",
+    ".retrospective.json",
+    ".session-continuity.json",
+    ".signature-drift.json",
+    ".signature-registry",
+    ".sorry-db",
+    ".trust-weighted.json",
+    "JOURNAL/activity.log",
+    "data/experiment-benchmark.json"
+  ],
+  "current_index_paths": [],
+  "new_untracked_nonbaseline_paths": [
+    ".proposals.json.lock",
+    "JOURNAL/events/955/2cd45e0a-834d-455c-947c-b0f0d7754b5b.json",
+    "JOURNAL/events/955/563d7b8d-c869-4f2c-8cf7-4f515f7da65b.json",
+    "JOURNAL/events/955/fca07663-a42b-405b-b640-f54d31121774.json"
+  ],
+  "limits": [
+    "Freshly archived955 completion is currently untracked because normal end emits it after committing; root owns final evidence followup. Do not claim that6e6a59ec itself contains this postcommit event.",
+    "Postcloseout generated reports and activity tails remain dirty. This review establishes preservation, not final publication or freshness.",
+    "Old healthy-process shutdown is proven separately from restarting telemetry. make metrics exit0 alone failed to establish durable daemon health.",
+    "Replacement PIDs observed after the first failed pair are not accepted from a single snapshot; need same-identity advancing heartbeats.",
+    "Authored records remain historical checkpoint descriptions. Preserve them and append outcomes rather than silently rewriting their pending-state prose."
+  ],
+  "input_hashes": {
+    "end-command.json": "9d60f52850306616a1c1cb7e269a07ed0a4e72bfefab75a84e0682ddc07c1172",
+    "daemons-pre-end.json": "cf1906f1f7cc6b4f7fb339fcb4c5e4062f664b5cf88d72767c8799cc1ff61154",
+    "daemons-post-end.json": "fbc95e0ae1868d8afa802e0f1348666b48a47ffbab1fd8ee16b0b4c80c9cf19e",
+    "post-end-assessment.json": "ffe79fec4405a24ad2d6499230da0d39b2bc10f22ca34bf89398f817e5f33e35",
+    "pre-end-event-baseline.json": "4422ebaa2b000ffe85e0c9735ef05e3591cad1e1df69561e9716185663429e12",
+    "metrics-command.json": "7e2115d61d0d19bf2eb88ea4e4bf0496b014ce7e9e61b818994ea3943521e09a",
+    "daemons-post-metrics-launch.json": "a1b3bbdfc5721e3e98e48945a69add8fae46862dff25d9b46f2db1f102371974",
+    "daemons-post-metrics-heartbeat.json": "b1d2b0cef4462cf7489159d4f44fc17dd6737c7a0c7b69a9aeeee5ea87f91e0f",
+    "s955-authored-records-review-before-closeout.json": "b4dc6f7d86f313d62c96956413523c13d95bc0ab5822e5501b4bbd35e8de1a7c"
+  }
+}

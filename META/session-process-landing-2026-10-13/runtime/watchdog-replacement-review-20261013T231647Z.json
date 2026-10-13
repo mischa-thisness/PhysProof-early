@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-13T23:16:47.680232+00:00",
+  "reviewer": "Codex independent replacement-daemon reviewer",
+  "scope": "Read-only receipt/process/systemd inspection. No launches, signals, lifecycle, builds, tests or publication. This create-only private receipt is the only write.",
+  "verdict": "PASS_WATCHDOG_REPLACEMENT_HEALTH_ONLY",
+  "source_revision": "6e6a59ec36c05874dc43829382b87d164657e56e",
+  "session_number": "955",
+  "same_boot_id": true,
+  "elapsed_between_observations_seconds": 224.59508109092712,
+  "initial_observed_at": "2026-10-13T23:10:42.451274+00:00",
+  "later_observed_at": "2026-10-13T23:14:27.046357+00:00",
+  "checks": [
+    {
+      "name": "sysmetrics",
+      "pid": 2263067,
+      "expected_pid_matches": true,
+      "starttime_ticks": 10285635,
+      "same_starttime_ticks": true,
+      "both_processes_exist": true,
+      "same_argv": true,
+      "argv": [
+        "python3",
+        "/home/mischa/projects/PhysProof/scripts/emit-sysmetrics.py",
+        "--interval",
+        "30"
+      ],
+      "both_cwd_canonical": true,
+      "both_identity_checks_pass": true,
+      "initial_heartbeat": 1791933025,
+      "later_heartbeat": 1791933254,
+      "heartbeat_advance_seconds": 229,
+      "later_heartbeat_age_seconds": 13.046370506286621,
+      "later_within_3_intervals": true
+    },
+    {
+      "name": "inverter",
+      "pid": 2263089,
+      "expected_pid_matches": true,
+      "starttime_ticks": 10285695,
+      "same_starttime_ticks": true,
+      "both_processes_exist": true,
+      "same_argv": true,
+      "argv": [
+        "bash",
+        "/home/mischa/projects/PhysProof/scripts/push-inverter.sh",
+        "--loop",
+        "60"
+      ],
+      "both_cwd_canonical": true,
+      "both_identity_checks_pass": true,
+      "initial_heartbeat": 1791932936,
+      "later_heartbeat": 1791933191,
+      "heartbeat_advance_seconds": 255,
+      "later_heartbeat_age_seconds": 76.04637050628662,
+      "later_within_3_intervals": true
+    }
+  ],
+  "prior_failure_preserved": {
+    "receipt": "/home/mischa/.codex/tmp/session-process-landing-2026-10-13/post-end-review.json",
+    "sha256": "4f387bc7a581ba323e17e632fdb4b7642d4f3d8d7f4bbaf9a34e77b1fa7667cb",
+    "manual_launch_pids": [
+      2252036,
+      2252057
+    ],
+    "finding": "Both first manual launch processes disappeared before the23:08:43health check; inverter heartbeat did not advance. Replacement health does not make that failed launch pass."
+  },
+  "launcher_findings": {
+    "current": "scripts/start-daemons.sh uses nohup, detached stdio and closedfd9 but no setsid. It serializes starts and confirms exact script identity/readiness; healthy existing instances are reused.",
+    "supervisor": "Named stop verifies exact checkout identity and observes termination. restart wrapper itself uses start_new_session, so that path alone would not test ordinary make metrics caller survival.",
+    "watchdog": "scripts/daemon-watchdog.sh gates on live-header timestamp/sysmetrics presence and inverter heartbeat, then delegates repair to start-daemons.sh.",
+    "systemd": "Active user timer invokes oneshot service; OnActiveSec30s, OnUnitActiveSec180s, AccuracySec30s, Persistenttrue. Service KillModeprocess intentionally preserves spawned children after oneshot exits.",
+    "replacement_attribution": "Both replacement /proc cgroups were physproof-daemons.service; journal records next23:12:05watchdog pass leaving those exact PIDs running."
+  },
+  "bounded_final_metrics_only_acceptance_plan": [
+    {
+      "step": 1,
+      "action": "Land reviewed/tested exact setsid fix and record source revision. Capture session955 and full954/955boundary IDs; preserve failed launch receipts unchanged."
+    },
+    {
+      "step": 2,
+      "action": "Record timer active/enabled state and last/next trigger. For a causal manual-launch test, root temporarily stops only physproof-daemons.timer, without disabling/editing units; wait any existing oneshot service invocation to complete. Use finally-style restoration even on failure. Confirm no other launcher owner is active."
+    },
+    {
+      "step": 3,
+      "action": "Snapshot each current daemon PID,startticks,argv,cwd,bootID. Stop only the two explicit names through the existing identity-checking supervisor; record actual absence and cleared aliases. Never signal unverified/reused PIDs or broad matching processes."
+    },
+    {
+      "step": 4,
+      "action": "Run exactly one ordinary make metrics from the usual Codex execution context. Capture full command/exit and emitted launched PIDs; an already-running/re-synced result is not evidence of a new fixed launch. Let the calling tool/process end before independent survival observations."
+    },
+    {
+      "step": 5,
+      "action": "Snapshot immediately after caller completion and at approximately60and150seconds; bounded final check by180seconds if needed. Require same exact new PIDs/startticks/bootID, correct interpreter and canonical script/cwd, aliases matchingregistry, non-zombie processes, session/process-group separation from launcher, and genuine heartbeat advancement beyond initial launch values for both daemons. Final heartbeat ages must meet3xinterval thresholds. Poll in<=60second tool intervals."
+    },
+    {
+      "step": 6,
+      "action": "Require exactly one top-level daemon pername, excluding childsubshells with inheritedargv. Any disappeared/replaced PID, frozenheartbeat, or watchdog-rescue launch fails this manual-launch test; preserve evidence and label recovery separately."
+    },
+    {
+      "step": 7,
+      "action": "Restore timer to its original active state in all outcomes. Observe its next normal watchdog invocation and verify it reuses the accepted pair without PID/starttick changes. After a failed test, watchdog recovery may restore service but does not change the failed verdict."
+    },
+    {
+      "step": 8,
+      "action": "Verify session955 and prior boundary IDs unchanged, with no new session_start/session_end. Record signed source, manual restart, restoredtimer/health and later public payload freshness separately. Do not run make session or make end."
+    }
+  ],
+  "limitations": [
+    "Two dated observations prove bounded recovery health, not indefinite uptime or that the forthcoming setsid fix works.",
+    "The optional temporarytimer stop in the proposedplan is for the root integrator to execute; this reviewer made no timer ordaemon changes.",
+    "A successful make metrics exit alone is insufficient, as the preserved failed first launch demonstrates."
+  ],
+  "input_sha256": {
+    "daemons-watchdog-replacement.json": "705ea358aa3b5993ebf11faed791fdcabe52439b8c0ef2c391d9ddd4ba83c194",
+    "daemons-watchdog-stable-followup.json": "2f45208b5ce345ad7ea3eed86d296907ce0fe59ec3b16b761c01914c77dbaf24"
+  },
+  "inspected_unit_sha256": {
+    "/home/mischa/.config/systemd/user/physproof-daemons.service": "74d5b8f27924210b2aeff2db0e884c62be428b39ef32532db2a9f3673fdea3c7",
+    "/home/mischa/.config/systemd/user/physproof-daemons.timer": "03d0addb3ee1e5772ca6aecc8b3fad72ea01b34968783a1d7845d5dddf243da7",
+    "/home/mischa/.config/systemd/user/physproof-daemons.service.d/50-memory.conf": "e32ee79b9caf05ce53cd578e12cdb04ae3d101d24e06971c6b17207ca1757b95"
+  }
+}

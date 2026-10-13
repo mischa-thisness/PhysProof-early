@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SIX_UI_READER_RETENTIONS",
+  "reviewer": "Codex independent glossary reviewer /root/suggest_direction",
+  "checked_at": "2026-10-13T23:18:26.910203+00:00",
+  "source_revision": "84deebea2c721d8cfbdeea5077fff3eb4cade193",
+  "client_sha256": "94e7f7f9f28a74f77213739454273ee2c1171c72c057976f33f4b3f803bda810",
+  "entries": [
+    {
+      "id": "pillar",
+      "verdict": "source-reviewed-retained",
+      "finding": "RETAIN. Configured pillar grouping and research-anchor interpretation are unchanged; the new session clock does not prove a strategic objective or a graph component.",
+      "before_reader_fingerprint": "2397b9e15885e9fea4cb17cedb06eaeddf4af6f3498f178213c3b87eb8523f16",
+      "expected_reader_fingerprint": "2397b9e15885e9fea4cb17cedb06eaeddf4af6f3498f178213c3b87eb8523f16",
+      "embedded_svg_count": 0,
+      "supersedes_receipt": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/pillar-final.json",
+        "sha256": "175fe466b8ec34a93ad110f99f19eda18fae0e695fee8a27628b3e9cca9cb0ec"
+      },
+      "sources": [
+        {
+          "path_or_url": "dashboard/src/html/client-app.js",
+          "revision_or_access_date": "Git revision 84deebea2c721d8cfbdeea5077fff3eb4cade193",
+          "sha256_if_local": "94e7f7f9f28a74f77213739454273ee2c1171c72c057976f33f4b3f803bda810",
+          "lines_or_sections": "1729-1741",
+          "supports": "RETAIN. Configured pillar grouping and research-anchor interpretation are unchanged; the new session clock does not prove a strategic objective or a graph component."
+        },
+        {
+          "path_or_url": "docs/PROJECT-CONTEXT.md",
+          "revision_or_access_date": "Git revision 35613c237893d0334b9eee7ab48295cfde5d7726",
+          "sha256_if_local": "f7ebab892f970b8f323c8fdabb0a3c9aa38c0ac3db4f8b95a171b7b0140b7293",
+          "lines_or_sections": "11-31 (Three anchors, one emerging shape)",
+          "supports": "Names Yang-Mills, It from Bit and AWARENESS as strategic research anchors. This supports their glossary grouping, not completion of all stated programmes."
+        }
+      ]
+    },
+    {
+      "id": "graph-lenses",
+      "verdict": "source-reviewed-retained",
+      "finding": "RETAIN. Layer, track, pillar, cluster, phase and frontier presentation are unchanged. Vitals UI updates alter neither dependency data nor lens grouping and filtering.",
+      "before_reader_fingerprint": "7cc3d76964d2c24e0599b4933f13f190618cc515d2468b8f1f8a53cc2c4e834c",
+      "expected_reader_fingerprint": "7cc3d76964d2c24e0599b4933f13f190618cc515d2468b8f1f8a53cc2c4e834c",
+      "embedded_svg_count": 1,
+      "supersedes_receipt": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/graph-lenses.json",
+        "sha256": "80f2a6e906127a0c3833aa1a5e92fa2b590065bae25f127571a7640231ce6d62"
+      },
+      "sources": [
+        {
+          "path_or_url": "dashboard/src/html/client-app.js",
+          "revision_or_access_date": "Git revision 84deebea2c721d8cfbdeea5077fff3eb4cade193",
+          "sha256_if_local": "94e7f7f9f28a74f77213739454273ee2c1171c72c057976f33f4b3f803bda810",
+          "lines_or_sections": "1729-1762,1803-1841",
+          "supports": "RETAIN. Layer, track, pillar, cluster, phase and frontier presentation are unchanged. Vitals UI updates alter neither dependency data nor lens grouping and filtering."
+        }
+      ]
+    },
+    {
+      "id": "frontier-lens",
+      "verdict": "source-reviewed-retained",
+      "finding": "RETAIN. Open, stuck, ready and explicitly marked frontier nodes retain their one-hop context; other nodes remain excluded. No prerequisite or proof-completion guarantee is introduced.",
+      "before_reader_fingerprint": "47c326b55b7c1e9fddb9458dca6fab571e736d7b43ecd25e427aeb082374f944",
+      "expected_reader_fingerprint": "47c326b55b7c1e9fddb9458dca6fab571e736d7b43ecd25e427aeb082374f944",
+      "embedded_svg_count": 1,
+      "supersedes_receipt": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/frontier-lens.json",
+        "sha256": "7048728e92b3a686605d521e9367d29b948ea018cbdeebacc9835cda3ee5a4f6"
+      },
+      "sources": [
+        {
+          "path_or_url": "dashboard/src/html/client-app.js",
+          "revision_or_access_date": "Git revision 84deebea2c721d8cfbdeea5077fff3eb4cade193",
+          "sha256_if_local": "94e7f7f9f28a74f77213739454273ee2c1171c72c057976f33f4b3f803bda810",
+          "lines_or_sections": "1748-1759",
+          "supports": "RETAIN. Open, stuck, ready and explicitly marked frontier nodes retain their one-hop context; other nodes remain excluded. No prerequisite or proof-completion guarantee is introduced."
+        }
+      ]
+    },
+    {
+      "id": "graph-color-modes",
+      "verdict": "source-reviewed-retained",
+      "finding": "RETAIN. Heat uses recorded blocks_count; recency uses last_proved_session with session_last fallback. Session-vitals display changes do not alter these overlays or confer proof/cascade guarantees.",
+      "before_reader_fingerprint": "5d7114163fe3f11bb46faa2270e92d0bdfb22efb2958e0389d51ff5a33b26951",
+      "expected_reader_fingerprint": "5d7114163fe3f11bb46faa2270e92d0bdfb22efb2958e0389d51ff5a33b26951",
+      "embedded_svg_count": 1,
+      "supersedes_receipt": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/graph-color-modes.json",
+        "sha256": "bd65f8f8d97b8e48a55d65313c859925dc1e46193f54668b83c623b90d3a5012"
+      },
+      "sources": [
+        {
+          "path_or_url": "dashboard/src/html/client-app.js",
+          "revision_or_access_date": "Git revision 84deebea2c721d8cfbdeea5077fff3eb4cade193",
+          "sha256_if_local": "94e7f7f9f28a74f77213739454273ee2c1171c72c057976f33f4b3f803bda810",
+          "lines_or_sections": "7868-7886",
+          "supports": "RETAIN. Heat uses recorded blocks_count; recency uses last_proved_session with session_last fallback. Session-vitals display changes do not alter these overlays or confer proof/cascade guarantees."
+        }
+      ]
+    },
+    {
+      "id": "empirical-pill",
+      "verdict": "source-reviewed-retained",
+      "finding": "RETAIN. Benchmark verdict totals and separate derivation/evidence limits are unchanged. New recorded-proof-event wording belongs to session telemetry, not the empirical registry or experimental replication.",
+      "before_reader_fingerprint": "5a0edda076ba3f2813461b021a6fed626919d4556e5805ddc967aa1660f2ef9f",
+      "expected_reader_fingerprint": "5a0edda076ba3f2813461b021a6fed626919d4556e5805ddc967aa1660f2ef9f",
+      "embedded_svg_count": 0,
+      "supersedes_receipt": {
+        "path": "META/session-process-landing-2026-10-13/glossary/empirical-pill-guide.json",
+        "sha256": "5f9253888e582fc5cf665962bf2538a0d6d30c2ce6e6b0f6f596bbb2c754cd02"
+      },
+      "sources": [
+        {
+          "path_or_url": "dashboard/src/html/client-app.js",
+          "lines_or_sections": "2469-2501,2608-2615,2701-2706",
+          "supports": "RETAIN. Benchmark verdict totals and separate derivation/evidence limits are unchanged. New recorded-proof-event wording belongs to session telemetry, not the empirical registry or experimental replication.",
+          "revision_or_access_date": "Git revision 84deebea2c721d8cfbdeea5077fff3eb4cade193",
+          "sha256_if_local": "94e7f7f9f28a74f77213739454273ee2c1171c72c057976f33f4b3f803bda810"
+        },
+        {
+          "path_or_url": "docs/VALIDATION-AS-PROOF.md",
+          "lines_or_sections": "39-53, 109-114, 163-179",
+          "supports": "Registry totals include heterogeneous evidence and do not count independent experimental replications or uniform confidence tests.",
+          "revision_or_access_date": "Git revision 35613c237893d0334b9eee7ab48295cfde5d7726",
+          "sha256_if_local": "5c6de0f99a47eb3794297f3563d5f3c5b78d6c8cc956d8d354ef9253852a00d8"
+        },
+        {
+          "path_or_url": "docs/DASHBOARD-GUIDE.md",
+          "lines_or_sections": "123-138",
+          "supports": "Current empirical report presents benchmark records, uncertainty atlas and individually interpreted verdicts.",
+          "revision_or_access_date": "Git revision bc6ed218fb8b104ec098d9b1b4819ef8a192daba",
+          "sha256_if_local": "a0eb330a6b6c353626e034cf725b977147d3123e9f4d10214571514b8fd30ebf"
+        },
+        {
+          "path_or_url": "dashboard/src/html/validation-report.js",
+          "lines_or_sections": "dashboard/src/html/client-app.js:2608-2615,2701-2706; dashboard/src/html/validation-report.js:10-52",
+          "supports": "Two finite protocol cards add mathematically reviewed bounds, while HOM remains a separately described model law whose external observation windows are unreviewed. evReviewedRow/evReviewDetails still distinguish stored pass, current source-bound review and source authentication. The existing definition correctly describes registry totals and denies automatic statistical validation or replication. The null-lead guard only prevents malformed optional source leads from throwing.",
+          "sha256_if_local": "7e6acbde4a0d2872b58d15c7dcf74b844d7315a93e4675d3a433726136989db8",
+          "revision_or_access_date": "Git revision 35613c237893d0334b9eee7ab48295cfde5d7726"
+        }
+      ]
+    },
+    {
+      "id": "precision-ladder",
+      "verdict": "source-reviewed-retained",
+      "finding": "RETAIN. The legacy precision-ladder renderer and current validation-report uncertainty atlas are unchanged. The current atlas still requires finite nonzero values and finite positive uncertainty, uses uncertainty/absolute-value on log10, and retains nonplottable records in the list. No confidence or proof-strength inference is added.",
+      "before_reader_fingerprint": "4a8ad94f9feccddc9f0489d51c063a11620336e72b7b47d02035f8cc83941465",
+      "expected_reader_fingerprint": "4a8ad94f9feccddc9f0489d51c063a11620336e72b7b47d02035f8cc83941465",
+      "embedded_svg_count": 0,
+      "supersedes_receipt": {
+        "path": "META/session-process-landing-2026-10-13/glossary/precision-ladder-guide.json",
+        "sha256": "7efea2b54933c628fcfebdbf9829eda1c46bb062ec3e9e34703549a7616c83d3"
+      },
+      "sources": [
+        {
+          "path_or_url": "dashboard/src/html/client-app.js",
+          "lines_or_sections": "2344-2400",
+          "supports": "RETAIN. The legacy precision-ladder renderer and current validation-report uncertainty atlas are unchanged. The current atlas still requires finite nonzero values and finite positive uncertainty, uses uncertainty/absolute-value on log10, and retains nonplottable records in the list. No confidence or proof-strength inference is added.",
+          "revision_or_access_date": "Git revision 84deebea2c721d8cfbdeea5077fff3eb4cade193",
+          "sha256_if_local": "94e7f7f9f28a74f77213739454273ee2c1171c72c057976f33f4b3f803bda810"
+        },
+        {
+          "path_or_url": "dashboard/src/html/validation-report.js",
+          "lines_or_sections": "dashboard/src/html/validation-report.js:evRelative,197-218; docs/DASHBOARD-GUIDE.md:125-138",
+          "supports": "Reviewed protocol cards and the HOM notice do not change evRelative eligibility, uncertainty/value ratio, domain grouping or log10 scale. Nonplottable records remain in the list. The definition correctly denies a uniform uncertainty convention or proof-strength interpretation. The null-lead guard does not affect plotting.",
+          "revision_or_access_date": "Git revision 35613c237893d0334b9eee7ab48295cfde5d7726",
+          "sha256_if_local": "7e6acbde4a0d2872b58d15c7dcf74b844d7315a93e4675d3a433726136989db8"
+        },
+        {
+          "path_or_url": "docs/DASHBOARD-GUIDE.md",
+          "lines_or_sections": "125-138",
+          "supports": "Names the current empirical report an uncertainty atlas.",
+          "revision_or_access_date": "Git revision bc6ed218fb8b104ec098d9b1b4819ef8a192daba",
+          "sha256_if_local": "a0eb330a6b6c353626e034cf725b977147d3123e9f4d10214571514b8fd30ebf"
+        },
+        {
+          "path_or_url": "https://physics.nist.gov/cuu/Uncertainty/coverage.html",
+          "lines_or_sections": "Expanded uncertainty and coverage factor",
+          "supports": "Distinguishes standard and expanded uncertainty and their confidence conventions.",
+          "revision_or_access_date": "accessed 2026-10-11",
+          "sha256_if_local": null
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Only graph/validation readers are reviewed here; separate vitals runtime and browser evidence belongs to the integration checks.",
+    "Full client diff is confined to session timing/vitals helpers, relative-time refresh and the live header; all six supporting client ranges are byte-identical to the prior reviewed source."
+  ]
+}

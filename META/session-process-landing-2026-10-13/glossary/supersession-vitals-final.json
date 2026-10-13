@@ -1,0 +1,63 @@
+{
+  "id": "supersession",
+  "author": "Codex glossary worker /root/suggest_direction under designated integrator scope",
+  "recorded_at": "2026-10-13T23:17:21.647178+00:00",
+  "supersedes_receipt": {
+    "path": "META/session-process-landing-2026-10-13/glossary/supersession.json",
+    "sha256": "c003f624c23b9e422f627b8895e0fd27b7c5382059b376943396324fe35b18c3"
+  },
+  "entry": {
+    "id": "supersession",
+    "title": "supersession",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A supersession is the project’s expanded session-start workflow, combining calibration, core startup, guards and report or dashboard regeneration through the current Makefile target.</p>\n<p>Under the coordination contract, the named integrator owns this global workflow. A worker supplies scoped changes and evidence from its own worktree rather than invoking supersession independently.</p>\n<p>Like an opening inspection, it records the checks that ran; a completed checklist does not guarantee every mathematical statement or physical interpretation is correct.</p>",
+    "review": {
+      "source": "Makefile",
+      "sources": [
+        "docs/COORDINATION.md"
+      ],
+      "date": "2026-10-13",
+      "source_revision": "84deebea2c721d8cfbdeea5077fff3eb4cade193",
+      "scope": "RETAIN. The changed Makefile only adds telemetry regressions to test recipes. The supersession definition, integrator ownership and checklist limits remain accurate; its supporting recipe is byte-identical. Source review only; runtime repair and publication are separate evidence."
+    },
+    "match_terms": [
+      "proof supersession",
+      "superseded proof"
+    ],
+    "source_references": [
+      "Makefile",
+      "docs/COORDINATION.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Added current integrator ownership to a lifecycle command."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "Makefile",
+        "lines_or_sections": "280-317",
+        "supports": "The supersession target still performs calibration, core startup, guards and report/dashboard regeneration; only unrelated test recipes change in this submission.",
+        "revision_or_access_date": "Git revision 84deebea2c721d8cfbdeea5077fff3eb4cade193",
+        "sha256_if_local": "88b7e4279f3b9892d6f7dd1a9297143e3a2db583692dbb1a002b13e1133a1c12"
+      },
+      {
+        "path_or_url": "docs/COORDINATION.md",
+        "lines_or_sections": "20-44",
+        "supports": "The named integrator owns global lifecycle, session allocation and publication; workers supply scoped changes and evidence.",
+        "revision_or_access_date": "Git revision 84deebea2c721d8cfbdeea5077fff3eb4cade193",
+        "sha256_if_local": "3f39c9651d9cceeb0d4a8d9e0159c39faa24a47520f64bac3afcc0dc3a181676"
+      }
+    ],
+    "findings": [
+      "RETAIN. The changed Makefile only adds telemetry regressions to test recipes. The supersession definition, integrator ownership and checklist limits remain accurate; its supporting recipe is byte-identical."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Reader wording and imagery retained after source comparison. No new runtime, transcript-compliance, proof, replay or publication assertion."
+  }
+}

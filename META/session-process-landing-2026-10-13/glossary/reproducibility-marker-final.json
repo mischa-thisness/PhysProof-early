@@ -1,0 +1,61 @@
+{
+  "id": "reproducibility",
+  "author": "Codex glossary worker /root/suggest_direction under designated integrator scope",
+  "recorded_at": "2026-10-13T23:17:21.669601+00:00",
+  "supersedes_receipt": {
+    "path": "META/session-process-landing-2026-10-13/glossary/reproducibility-contract.json",
+    "sha256": "8f4c8f482290c3ed421119d968aab2d1b07b9917d43a7c1d1ce95ff2502462d1"
+  },
+  "entry": {
+    "id": "reproducibility",
+    "title": "Reproducibility",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Reproducibility is the ability to repeat a stated check using identified inputs and a sufficiently specified procedure, then compare the resulting evidence.</p>\n<p class=\"entry-scope\">PhysProof’s checkout procedure identifies the exact commit, dependencies, tools, commands and generated changes. Cache reuse, a clean public bootstrap, independent kernel replay and public-byte verification remain separate claims. A local success does not certify a remote run or scientific replication.</p>\n<!--P:reproducibility--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"10\" y=\"18\" width=\"22\" height=\"44\" rx=\"3\"/><path d=\"M16 28H26M16 36H26M16 44H26M34 40H48M42 34L48 40L42 46\"/><circle cx=\"60\" cy=\"40\" r=\"11\"/></svg></div><p class=\"plain-text\">A recipe with weighed ingredients and recorded oven settings helps another cook repeat a preparation. Matching those instructions and outputs does not independently establish the recipe’s nutritional claims.</p></div></details><!--/P-->\n<p>Source: <code>docs/REPRODUCIBILITY.md</code> · <code>docs/DOCUMENTATION-CONTRACT.md</code></p>\n",
+    "review": {
+      "source": "docs/REPRODUCIBILITY.md",
+      "sources": [
+        "docs/REPRODUCIBILITY.md",
+        "docs/DOCUMENTATION-CONTRACT.md"
+      ],
+      "date": "2026-10-13",
+      "source_revision": "84deebea2c721d8cfbdeea5077fff3eb4cade193",
+      "scope": "RETAIN. Reproducibility already distinguishes identified-input checks and their evidence limits. The marker’s explicit caller identity, topic-scope agreement and honest unknown states are compatible with that definition. Source review only; runtime repair and publication are separate evidence."
+    },
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy written and checked together against the cited workflow manuals."
+    },
+    "match_terms": [
+      "reproducibility",
+      "reproducible check",
+      "reproducible verification"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/REPRODUCIBILITY.md",
+        "lines_or_sections": "3-16,18-58",
+        "supports": "Exact-commit checking records dependencies, tools, commands and generated changes; cache reuse, fresh bootstrap, independent replay, remote CI and public deployment remain separate evidence claims.",
+        "revision_or_access_date": "Git revision 84deebea2c721d8cfbdeea5077fff3eb4cade193",
+        "sha256_if_local": "a9f4a0b775499bd512456104e0d7a6096edb99639cb52fab884dd057ca56308e"
+      },
+      {
+        "path_or_url": "docs/DOCUMENTATION-CONTRACT.md",
+        "lines_or_sections": "30-64",
+        "supports": "The marker now requires an explicit caller transcript and matching generated-briefing topic scope. Absent, unsupported or ambiguous evidence stays unverified; timestamp and liveness remain separate from reading or dispatch permission.",
+        "revision_or_access_date": "Git revision 84deebea2c721d8cfbdeea5077fff3eb4cade193",
+        "sha256_if_local": "c653b0437b970f817ff71320f50ca3c6597b209f5252cb37368ea1358e7742e4"
+      }
+    ],
+    "findings": [
+      "RETAIN. Reproducibility already distinguishes identified-input checks and their evidence limits. The marker’s explicit caller identity, topic-scope agreement and honest unknown states are compatible with that definition."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Reader wording and imagery retained after source comparison. No new runtime, transcript-compliance, proof, replay or publication assertion."
+  }
+}
