@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex independent glossary reviewer /root/suggest_direction",
+  "checked_at": "2026-10-13T23:06:10.093039+00:00",
+  "status": "PASS_FOUR_READER_RETENTIONS; renew only after final combined source is fixed",
+  "integration_head_at_review": "aa1d92071718afe6063cf7f9c4eda22a42690201",
+  "submitted_source_revision": "f1209b2da5ba459b8b4354b3d808c1c718ee74ef",
+  "authored_glossary_sha256": "b3529ad3332ad76e9fa08d567e55e065344040f2cb242a25c3e4a277863611c1",
+  "binding_ids": [
+    "supersession",
+    "integrity",
+    "obligations",
+    "session-objective"
+  ],
+  "entries": [
+    {
+      "id": "supersession",
+      "verdict": "source-reviewed-retained",
+      "finding": "RETAIN. The changed Makefile only adds telemetry regressions to test recipes. The supersession definition, integrator ownership and checklist limits remain accurate; its supporting recipe is byte-identical.",
+      "before_reader_fingerprint": "be34286fa1c4bc4c73ff627f3e88556d90b4ff525769816b3429f348da895b57",
+      "expected_reader_fingerprint": "be34286fa1c4bc4c73ff627f3e88556d90b4ff525769816b3429f348da895b57",
+      "html_sha256": "24ed5b5a83ceff806df3dd4e832552640cce29b27caba06c4272417a9a95cacb",
+      "embedded_svg_count": 0,
+      "retain_all_reader_fields": true,
+      "retain_editorial_review": true,
+      "supersedes_receipt": {
+        "path": "META/session-process-landing-2026-10-13/glossary/supersession.json",
+        "sha256": "c003f624c23b9e422f627b8895e0fd27b7c5382059b376943396324fe35b18c3"
+      },
+      "sources": [
+        {
+          "path_or_url": "Makefile",
+          "lines_or_sections": "280-317",
+          "supports": "The supersession target still performs calibration, core startup, guards and report/dashboard regeneration; only unrelated test recipes change in this submission.",
+          "revision_or_access_date": "Git revision f1209b2da5ba459b8b4354b3d808c1c718ee74ef",
+          "sha256_if_local": "88b7e4279f3b9892d6f7dd1a9297143e3a2db583692dbb1a002b13e1133a1c12"
+        },
+        {
+          "path_or_url": "docs/COORDINATION.md",
+          "lines_or_sections": "20-44",
+          "supports": "The named integrator owns global lifecycle, session allocation and publication; workers supply scoped changes and evidence.",
+          "revision_or_access_date": "Git revision f1209b2da5ba459b8b4354b3d808c1c718ee74ef",
+          "sha256_if_local": "3f39c9651d9cceeb0d4a8d9e0159c39faa24a47520f64bac3afcc0dc3a181676"
+        }
+      ]
+    },
+    {
+      "id": "integrity",
+      "verdict": "source-reviewed-retained",
+      "finding": "RETAIN. The explicit INTEGRITY_CHECKS list and integrity recipe are unchanged. New budget-capsule and UI regressions enter test/test-session, so the entry correctly continues to describe a scoped suite without a frozen count or guarantee that no defect remains.",
+      "before_reader_fingerprint": "b69c3740fbd330d339f27c80e1012ba5be47f441b373914130a3486dd937fe69",
+      "expected_reader_fingerprint": "b69c3740fbd330d339f27c80e1012ba5be47f441b373914130a3486dd937fe69",
+      "html_sha256": "bf11520869e8fe701c1ebeca4b3456623216f212152abaec5ba6fc4bddaa5c12",
+      "embedded_svg_count": 0,
+      "retain_all_reader_fields": true,
+      "retain_editorial_review": true,
+      "supersedes_receipt": {
+        "path": "META/session-process-landing-2026-10-13/glossary/integrity.json",
+        "sha256": "9516b3dcbfc4853fd83e434f5184301aacbd7a96e6b18b4c8b7c2de94a2ce64d"
+      },
+      "sources": [
+        {
+          "path_or_url": "Makefile",
+          "lines_or_sections": "403-409; changed test recipes 562-567,630-638",
+          "supports": "The integrity inventory and dispatch remain unchanged. Budget-capsule and vitals UI checks are added to test and test-session, not to the named INTEGRITY_CHECKS inventory. The glossary avoids fixed counts or universal correctness claims.",
+          "revision_or_access_date": "Git revision f1209b2da5ba459b8b4354b3d808c1c718ee74ef",
+          "sha256_if_local": "88b7e4279f3b9892d6f7dd1a9297143e3a2db583692dbb1a002b13e1133a1c12"
+        }
+      ]
+    },
+    {
+      "id": "obligations",
+      "verdict": "source-reviewed-retained",
+      "finding": "RETAIN. The obligations dispatch and source/ledger extractor are unchanged; the Makefile locator moves from 1030-1035 to 1034-1039. The existing text correctly denies complete kernel prerequisites and independent sketch verification.",
+      "before_reader_fingerprint": "9b6c5351fe5b0f546e0951df266e4ae9cf72a7d3e3482108916ca50d72df65b7",
+      "expected_reader_fingerprint": "9b6c5351fe5b0f546e0951df266e4ae9cf72a7d3e3482108916ca50d72df65b7",
+      "html_sha256": "9a6a142eeb7a8a48b3a2cf641f9e889881abb3c94c1c2c53012470c7de08ac6b",
+      "embedded_svg_count": 1,
+      "retain_all_reader_fields": true,
+      "retain_editorial_review": true,
+      "supersedes_receipt": {
+        "path": "META/session-process-landing-2026-10-13/glossary/obligations.json",
+        "sha256": "760694e4d33f71620977dfe0ce1c48e5b4b809e371ef26ffe48a0518c818aea8"
+      },
+      "sources": [
+        {
+          "path_or_url": "scripts/proof-obligations.py",
+          "lines_or_sections": "1-19,50-102,145-243",
+          "supports": "The report extracts source signatures and assembles hypothesis, blocker, contagion, sketch-progress and strategy records; it consumes sketch metadata without verifying completeness.",
+          "revision_or_access_date": "Git revision f1209b2da5ba459b8b4354b3d808c1c718ee74ef",
+          "sha256_if_local": "4f969ccee22005117010fd5b1446373768d3c0c6bc0437768bf0f1532613b3f3"
+        },
+        {
+          "path_or_url": "Makefile",
+          "lines_or_sections": "1034-1039",
+          "supports": "The obligations target still invokes proof-obligations.py for an explicit TARGET or the top five. Its locator shifts by four lines after new test recipe lines.",
+          "revision_or_access_date": "Git revision f1209b2da5ba459b8b4354b3d808c1c718ee74ef",
+          "sha256_if_local": "88b7e4279f3b9892d6f7dd1a9297143e3a2db583692dbb1a002b13e1133a1c12"
+        }
+      ]
+    },
+    {
+      "id": "session-objective",
+      "verdict": "source-reviewed-retained",
+      "finding": "RETAIN. Passing the resolved session to both budget-capsule calls corrects telemetry identity without changing objective ranking, regime handling, fallbacks or blocker presentation. The current entry accurately treats the objective as revisable planning, not a proof or authority to allocate a session.",
+      "before_reader_fingerprint": "6d813c6fc3774787eb2b839512af828b2020c19f6f48c88c24cd17627273e6df",
+      "expected_reader_fingerprint": "6d813c6fc3774787eb2b839512af828b2020c19f6f48c88c24cd17627273e6df",
+      "html_sha256": "6744371e19fc222b02653335c8cfa41c1e623b6b64fce274d09c9d69c057fc8d",
+      "embedded_svg_count": 1,
+      "retain_all_reader_fields": true,
+      "retain_editorial_review": true,
+      "supersedes_receipt": {
+        "path": "META/session-process-landing-2026-10-13/glossary/session-objective.json",
+        "sha256": "43750013516429d433d6cb5fd3412947ae2d58d350ffd46f14a239afd62fcfd7"
+      },
+      "sources": [
+        {
+          "path_or_url": "scripts/compose-briefing.py",
+          "lines_or_sections": "860-967,970-1005; changed budget calls 749-750,2631-2634",
+          "supports": "Objective candidate/fallback and blocker-wall planning is unchanged. Both budget-capsule invocation and warmup now receive the already-resolved SESSION_ID; this does not turn a plan into proof or session-allocation authority.",
+          "revision_or_access_date": "Git revision f1209b2da5ba459b8b4354b3d808c1c718ee74ef",
+          "sha256_if_local": "e25e518e397916327323f174901d861c733a2a93b686860ee3c704d52b55592b"
+        },
+        {
+          "path_or_url": "docs/COORDINATION.md",
+          "lines_or_sections": "20-44",
+          "supports": "Session allocation belongs to the named integrator. Worker planning and objective selection do not confer lifecycle authority.",
+          "revision_or_access_date": "Git revision f1209b2da5ba459b8b4354b3d808c1c718ee74ef",
+          "sha256_if_local": "3f39c9651d9cceeb0d4a8d9e0159c39faa24a47520f64bac3afcc0dc3a181676"
+        }
+      ]
+    }
+  ],
+  "preservation": {
+    "reader_fingerprints_changed": [],
+    "retained_reader_fingerprints": 4,
+    "retained_inline_pictographs": 2,
+    "editorial_records_retained": 4,
+    "all_prior_receipt_bytes_intact": true
+  },
+  "reviewed_diff": {
+    "Makefile": {
+      "sha256": "88b7e4279f3b9892d6f7dd1a9297143e3a2db583692dbb1a002b13e1133a1c12",
+      "changes": "Four additive recipe lines: budget-capsule.py and session-vitals-ui.mjs in both test and test-session; supersession/integrity/obligations recipes retain semantics."
+    },
+    "scripts/compose-briefing.py": {
+      "sha256": "e25e518e397916327323f174901d861c733a2a93b686860ee3c704d52b55592b",
+      "changes": "Only s_budget() and its warmup tuple add --session SESSION_ID; objective implementation unchanged."
+    }
+  },
+  "renewal_instructions": [
+    "Wait for the final combined candidate, then verify each supporting file hash against this review. Re-review any changed supporting source before binding a final revision.",
+    "Create four new immutable receipts with the current prior receipt links above; retain all historical files and their hashes.",
+    "Retain all four reader definitions, examples, analogies, match terms, editorial records and inline SVGs. Generated reader fingerprints should not change.",
+    "Use the exact source-specific locators above, including the shifted obligations Makefile range; do not copy an old statement that one regression was added into the new integrity finding.",
+    "Refresh current source snapshots and active receipt bindings only after final source freeze."
+  ],
+  "limits": [
+    "Read-only semantic review using git show for the submitted source. No source edits, generators, tests, builds, lifecycle actions or publication.",
+    "This is not acceptance of the unmerged combined runtime or new evidence that telemetry has been repaired on the live app.",
+    "The candidate parent/current source identity and unchanged function ranges were compared; other submitted backend implementation behavior is outside these four glossary definitions."
+  ]
+}

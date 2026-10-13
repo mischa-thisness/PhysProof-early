@@ -1,0 +1,62 @@
+{
+  "id": "pillar",
+  "author": "Codex glossary worker /root/suggest_direction under designated integrator scope",
+  "recorded_at": "2026-10-13T23:18:26.856183+00:00",
+  "supersedes_receipt": {
+    "path": "META/validation-batch-publication-2026-10-13/glossary/pillar-final.json",
+    "sha256": "175fe466b8ec34a93ad110f99f19eda18fae0e695fee8a27628b3e9cca9cb0ec"
+  },
+  "entry": {
+    "id": "pillar",
+    "title": "pillar",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A pillar is a strategic research objective used to organize related modules, open work and dashboard progress. The exact set of dashboard pillars is defined by its current configuration.</p>\n<p class=\"entry-scope\">A strategic grouping is not a connected-component theorem or an assurance that its target has been proved. Consult the current project context and criteria rather than a copied count of graph bands.</p>\n\n<p>Source: <code>docs/PROJECT-CONTEXT.md</code></p>\n",
+    "review": {
+      "source": "dashboard/src/html/client-app.js",
+      "sources": [
+        "dashboard/src/html/client-app.js",
+        "docs/PROJECT-CONTEXT.md"
+      ],
+      "date": "2026-10-13",
+      "source_revision": "84deebea2c721d8cfbdeea5077fff3eb4cade193",
+      "scope": "RETAIN. Configured pillar grouping and research-anchor interpretation are unchanged; the new session clock does not prove a strategic objective or a graph component. Unchanged supporting evidence and external access dates retained. Runtime and publication are separate checks."
+    },
+    "match_terms": [
+      "strategic pillar"
+    ],
+    "source_references": [
+      "docs/PROJECT-CONTEXT.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Confirmed strategic grouping against implementation rather than inferring a connected component or a completed proof."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "dashboard/src/html/client-app.js",
+        "revision_or_access_date": "Git revision 84deebea2c721d8cfbdeea5077fff3eb4cade193",
+        "sha256_if_local": "94e7f7f9f28a74f77213739454273ee2c1171c72c057976f33f4b3f803bda810",
+        "lines_or_sections": "1729-1741",
+        "supports": "RETAIN. Configured pillar grouping and research-anchor interpretation are unchanged; the new session clock does not prove a strategic objective or a graph component."
+      },
+      {
+        "path_or_url": "docs/PROJECT-CONTEXT.md",
+        "revision_or_access_date": "Git revision 35613c237893d0334b9eee7ab48295cfde5d7726",
+        "sha256_if_local": "f7ebab892f970b8f323c8fdabb0a3c9aa38c0ac3db4f8b95a171b7b0140b7293",
+        "lines_or_sections": "11-31 (Three anchors, one emerging shape)",
+        "supports": "Names Yang-Mills, It from Bit and AWARENESS as strategic research anchors. This supports their glossary grouping, not completion of all stated programmes."
+      }
+    ],
+    "findings": [
+      "RETAIN. Configured pillar grouping and research-anchor interpretation are unchanged; the new session clock does not prove a strategic objective or a graph component."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Reader wording and imagery preserved. This source review is not new runtime, physical-validation, proof or publication evidence."
+  }
+}

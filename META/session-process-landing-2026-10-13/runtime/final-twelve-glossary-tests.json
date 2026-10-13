@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "source_revision": "84deebea2c721d8cfbdeea5077fff3eb4cade193",
+  "checks": [
+    {
+      "name": "generation-check",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 scripts/build-glossary.py --check",
+      "chunk_id": "fc45a2",
+      "wall_time_seconds": 0.582754309,
+      "exit_code": 0,
+      "original_token_count": 24,
+      "output": "Glossary: 631 shared entries; 7 classifier categories; HTML, palette and documentation verified\n"
+    },
+    {
+      "name": "generation-regression",
+      "command": "node tests/glossary-generation.mjs",
+      "chunk_id": "fca154",
+      "wall_time_seconds": 1.520586411,
+      "exit_code": 0,
+      "original_token_count": 277,
+      "output": "(node:2322777) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/session-process-landing/PhysProof/dashboard/src/lib/glossary-index.js is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /home/mischa/.codex/worktrees/session-process-landing/PhysProof/dashboard/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)\nGlossary: 631 shared entries; 7 classifier categories; HTML, palette and documentation verified\nGlossary: 631 shared entries; 7 classifier categories; HTML, palette and documentation verified\nPASS: old and new intuition panels are omitted; nested panels, scope disclosures and mathematical scripts are handled separately.\nPASS: bare pictographs receive accessible wrappers; SVG labels are absent from popup and search text.\nPASS: 631 definitions retain scope, explicit match vocabulary, shared source, safe executable scripts, content version and deterministic generation.\n"
+    },
+    {
+      "name": "strict-coverage",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 scripts/check-glossary-coverage.py --gate --require-reviewed --corpus --output /home/mischa/.codex/tmp/session-process-landing-2026-10-13/final-twelve-glossary-coverage.json",
+      "chunk_id": "23ab4f",
+      "wall_time_seconds": 4.7877873,
+      "exit_code": 0,
+      "original_token_count": 161,
+      "output": "Glossary coverage:\n  entries: 631 | UI anchor refs: 40\n  inventory: 51 paper/essay sources; 75 source domains; 741 Lean modules; 54 current manuals\n  review records: 631 source; 631 editorial; 0 pending source verification\n  evidence binding: 631 current; 0 legacy records need binding for strict completion\n  findings: 0 hard; 0 advisory\n  Scope: Concept mappings are authored coverage requirements, not a proof that every idea has a glossary entry. Source inventory discovers additions; occurrence counts measure lexical mentions only. Scientific accuracy and analogy fidelity require source review; source-path existence is not that review.\n"
+    },
+    {
+      "name": "javascript-syntax",
+      "command": "node scripts/validate-dashboard-js.js",
+      "chunk_id": "0d6e10",
+      "wall_time_seconds": 0.275307646,
+      "exit_code": 0,
+      "original_token_count": 94,
+      "output": "  Source checks (shell.js): comment patterns OK, escaping OK, braces balanced, brackets balanced\n  Source checks (client-app.js): comment patterns OK, escaping OK, braces balanced, brackets balanced\n  esbuild config: minify is true\n  Build output: V8 syntax OK (2,660,276 chars of client JS)\n  Build output: no known bad patterns\n  ✅ All pre-deploy validation checks passed\n"
+    }
+  ],
+  "limits": "No Lean build, dashboard build, full browser smoke, commit or publication run by this worker."
+}

@@ -1,0 +1,54 @@
+{
+  "id": "graph-lenses",
+  "author": "Codex glossary worker /root/suggest_direction under designated integrator scope",
+  "recorded_at": "2026-10-13T23:18:26.863991+00:00",
+  "supersedes_receipt": {
+    "path": "META/validation-batch-publication-2026-10-13/glossary/graph-lenses.json",
+    "sha256": "80f2a6e906127a0c3833aa1a5e92fa2b590065bae25f127571a7640231ce6d62"
+  },
+  "entry": {
+    "id": "graph-lenses",
+    "title": "layer / track / phase (graph lenses)",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"24\" cy=\"22\" r=\"4\" stroke=\"var(--fg-dim)\"></circle><circle cx=\"52\" cy=\"18\" r=\"4\" stroke=\"var(--fg-dim)\"></circle><circle cx=\"58\" cy=\"42\" r=\"4\" stroke=\"var(--fg-dim)\"></circle><circle cx=\"30\" cy=\"48\" r=\"4\" stroke=\"var(--fg-dim)\"></circle><path d=\"M27 25 l21 -5 M55 21 l2 17 M55 44 l-22 4 M28 45 l-3 -19\" stroke=\"var(--rule)\" stroke-width=\"1.4\"></path><circle cx=\"30\" cy=\"66\" fill=\"currentColor\" r=\"5\" stroke=\"none\"></circle><circle cx=\"44\" cy=\"66\" fill=\"var(--accent2)\" r=\"5\" stroke=\"none\"></circle><circle cx=\"58\" cy=\"66\" fill=\"var(--ok)\" r=\"5\" stroke=\"none\"></circle></svg>\n<p class=\"entry-definition\">Graph lenses organize the module graph by different metadata: layer, mathematical track, project pillar, cluster or historical phase. The frontier lens selects unfinished work and its immediate context.</p>\n<p>A lens can change band placement, colors and which nodes are shown. It does not change the underlying proof dependencies. Layer and track labels are project organization choices, not mathematical proofs that the displayed graph has that structure.</p>\n<p>Intuition: the same city can be grouped by district or transport network, or cropped around current roadworks. Changing the view helps inspection without changing the roads.</p>",
+    "review": {
+      "source": "dashboard/src/html/client-app.js",
+      "sources": [
+        "dashboard/src/html/client-app.js"
+      ],
+      "date": "2026-10-13",
+      "source_revision": "84deebea2c721d8cfbdeea5077fff3eb4cade193",
+      "scope": "RETAIN. Layer, track, pillar, cluster, phase and frontier presentation are unchanged. Vitals UI updates alter neither dependency data nor lens grouping and filtering. Unchanged supporting evidence and external access dates retained. Runtime and publication are separate checks."
+    },
+    "match_terms": [
+      "graph lenses",
+      "layer lens",
+      "track lens",
+      "phase lens"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Corrected the claim that lenses merely recolor fixed nodes and that only three or four exist."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "dashboard/src/html/client-app.js",
+        "revision_or_access_date": "Git revision 84deebea2c721d8cfbdeea5077fff3eb4cade193",
+        "sha256_if_local": "94e7f7f9f28a74f77213739454273ee2c1171c72c057976f33f4b3f803bda810",
+        "lines_or_sections": "1729-1762,1803-1841",
+        "supports": "RETAIN. Layer, track, pillar, cluster, phase and frontier presentation are unchanged. Vitals UI updates alter neither dependency data nor lens grouping and filtering."
+      }
+    ],
+    "findings": [
+      "RETAIN. Layer, track, pillar, cluster, phase and frontier presentation are unchanged. Vitals UI updates alter neither dependency data nor lens grouping and filtering."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Reader wording and imagery preserved. This source review is not new runtime, physical-validation, proof or publication evidence."
+  }
+}

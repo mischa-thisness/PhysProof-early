@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "prepared_at": "2026-10-13T23:12:24.550199+00:00",
+  "script": "/home/mischa/.codex/tmp/session-process-landing-2026-10-13/supplemental-public-readback.mjs",
+  "sha256": "204e4383b02e1088f12a1388d0b080556b17cf643dba1b3fa4e9d3893a304caa",
+  "scope": "Prepare only. No public requests, deployment, credentials, builds, lifecycle, emissions or repository writes.",
+  "checks": [
+    {
+      "command": "node --check /home/mischa/.codex/tmp/session-process-landing-2026-10-13/supplemental-public-readback.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "node /home/mischa/.codex/tmp/session-process-landing-2026-10-13/supplemental-public-readback.mjs --self-test",
+      "exit_code": 0,
+      "controls": "reject missing art, wrong session, absent/duplicate/wrong heartbeat, missing capsule, non-private output; retain unrelated scripts"
+    },
+    {
+      "kind": "offline Chromium DOM comparison",
+      "network": "all requests aborted",
+      "pass": true,
+      "entry_count": 631,
+      "pictograph_count": 232,
+      "temporal_pictograph_count": 0,
+      "compared": "actual glossary DOM with scripts disabled vs enabled, authored heading/paragraphs/SVG"
+    },
+    {
+      "command": "node /home/mischa/.codex/tmp/session-process-landing-2026-10-13/supplemental-public-readback.mjs --self-test",
+      "exit_code": 0,
+      "added_controls": [
+        "fresh received_at cannot mask stale ts",
+        "null cannot be0",
+        "wrong session rejected",
+        "reversed measurement/receipt rejected"
+      ]
+    }
+  ],
+  "expectation_setup": "After final deployment/data sync and freeze: --prepare --revision FULL_SHA --nonce NONCE --followup LATER_RUNTIME_RECORD_ID --expect NEW_PRIVATE_JSON. Local/offline only; hard-fails if generated heartbeats or continuity do not match authored source and shipped payload.",
+  "public_run": "Only after GO: --run --expect SAME_PRIVATE_JSON. Creates a unique run directory with immutable checkpoint, captured response bodies, screenshots, and success.json or failure.json.",
+  "limitations": "Full scientific metrics/Worker-provider identity/retained papers/full freshness use the separately prepared existing runners. Temporal-awareness has no authored illustration; checks preserve that absence and the complete 232-pictograph inventory.",
+  "supersedes_preparation": "supplemental-runner-preparation-v2.json",
+  "independent_review": {
+    "reviewer": "Codex trace_transport_review subagent",
+    "findings_addressed": [
+      "Compare authored heading and paragraph fields across glossary runtime trim instead of whole-article concatenation.",
+      "Wait for SC.phase ready and no error before opening disclosure; prevents later continuity render from hiding auto-open art.",
+      "Include responsive.js in source stability fingerprint."
+    ],
+    "limits": "Read-only source review; no public calls."
+  },
+  "vitals_extension": {
+    "actual_public_route": "/api/state.sessionVitals, also /api/state?lite=true",
+    "nonexistent_route_not_used": "/api/session-vitals",
+    "schema_version": 2,
+    "session_id": "955",
+    "state": "completed",
+    "started_at": "2026-10-13T22:42:09.437462Z",
+    "ended_at": "2026-10-13T23:00:21.094160Z",
+    "elapsed_minutes": 18,
+    "recorded_proof_events": 0,
+    "archive_expectation": "Independently select first dated start/end, check exact event IDs, paths and timestamps; hash all session955 archive inputs and check inventory at start/end of run.",
+    "null_fields": [
+      "active_agents",
+      "total_agents",
+      "tokens_per_proof",
+      "max_agent_ctx_pct",
+      "max_agent_name",
+      "compressions"
+    ],
+    "harness_status": "unverified",
+    "measurement_max_age_seconds": 180,
+    "freshness": "Require measured <= received <= local now; fresh delivery never renews old ts. Capture server Date for clock-skew diagnosis.",
+    "browser": "Actual displayed elapsed label Session955/18m(completed), three samples over >=70 monotonic seconds on phone with no clock mocking; source API and visible counter patterns reject invented harness counters.",
+    "scope_adjustment": "Parent explicitly confirmed no new visible Agent metrics unavailable banner is required. renderJournalHeaderVitals has no actual call site in reviewed worker; its function-only test is not display evidence.",
+    "limits": "70-second display stability under live deliveries does not alone exclude a receipt-relative clock; exact source fingerprints and separate deterministic source UI tests establish that semantics."
+  },
+  "public_calls_made": false,
+  "root_crosscheck_sha256": "509d7cfea17c90c912ffc1d89628a9e82018d4bedba36a7005da52614208d627"
+}

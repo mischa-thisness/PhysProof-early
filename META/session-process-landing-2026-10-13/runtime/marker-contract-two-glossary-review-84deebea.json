@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "status": "PASS_RETAIN_BOTH",
+  "reviewer": "Codex independent glossary reviewer /root/suggest_direction",
+  "checked_at": "2026-10-13T23:16:37.668898+00:00",
+  "source_revision": "84deebea2c721d8cfbdeea5077fff3eb4cade193",
+  "marker_commit": "33bdd3901aa6ba0d5c1f0d2d76ee5b5976a96c19",
+  "entries": [
+    {
+      "id": "citation",
+      "verdict": "source-reviewed-retained",
+      "finding": "RETAIN. Explicit caller-transcript and topic-scope checks reinforce the entry’s warning that a reference, evidence field or self-authored flag does not prove semantic support or reading.",
+      "before_reader_fingerprint": "f5373406cceb9fc27a76efccb0379ee79cd2975fc99756f779bd11bc09aef88c",
+      "expected_reader_fingerprint": "f5373406cceb9fc27a76efccb0379ee79cd2975fc99756f779bd11bc09aef88c",
+      "html_sha256": "13632ea71ca5960070883d3d03735f55c2f31221e3e64695366cd766dd3dd8c1",
+      "embedded_svg_count": 1,
+      "supersedes_receipt": {
+        "path": "META/session-process-landing-2026-10-13/glossary/citation-contract.json",
+        "sha256": "6685010c1bd17926e010e757598c6b8fbca365bafd501f49093be7bd38006e43"
+      },
+      "sources": [
+        {
+          "path_or_url": "docs/SESSION-CONTINUITY.md",
+          "lines_or_sections": "108-112,150-153,162-166",
+          "supports": "Citation paths identify supporting records; mechanical validation does not establish semantic support, and source inspection, replay and publication have different evidence.",
+          "revision_or_access_date": "Git revision 84deebea2c721d8cfbdeea5077fff3eb4cade193",
+          "sha256_if_local": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e"
+        },
+        {
+          "path_or_url": "docs/DOCUMENTATION-CONTRACT.md",
+          "lines_or_sections": "17-22,30-64",
+          "supports": "The marker now requires an explicit caller transcript and matching generated-briefing topic scope. Absent, unsupported or ambiguous evidence stays unverified; timestamp and liveness remain separate from reading or dispatch permission.",
+          "revision_or_access_date": "Git revision 84deebea2c721d8cfbdeea5077fff3eb4cade193",
+          "sha256_if_local": "c653b0437b970f817ff71320f50ca3c6597b209f5252cb37368ea1358e7742e4"
+        }
+      ]
+    },
+    {
+      "id": "reproducibility",
+      "verdict": "source-reviewed-retained",
+      "finding": "RETAIN. Reproducibility already distinguishes identified-input checks and their evidence limits. The marker’s explicit caller identity, topic-scope agreement and honest unknown states are compatible with that definition.",
+      "before_reader_fingerprint": "9d1085c077b46803746b82a9c268d4c175378e228e9760e632b36aeda9110c5a",
+      "expected_reader_fingerprint": "9d1085c077b46803746b82a9c268d4c175378e228e9760e632b36aeda9110c5a",
+      "html_sha256": "bb94f6765d69200cf651c9bc46753309b9effb863567852d33cabc495022306e",
+      "embedded_svg_count": 1,
+      "supersedes_receipt": {
+        "path": "META/session-process-landing-2026-10-13/glossary/reproducibility-contract.json",
+        "sha256": "8f4c8f482290c3ed421119d968aab2d1b07b9917d43a7c1d1ce95ff2502462d1"
+      },
+      "sources": [
+        {
+          "path_or_url": "docs/REPRODUCIBILITY.md",
+          "lines_or_sections": "3-16,18-58",
+          "supports": "Exact-commit checking records dependencies, tools, commands and generated changes; cache reuse, fresh bootstrap, independent replay, remote CI and public deployment remain separate evidence claims.",
+          "revision_or_access_date": "Git revision 84deebea2c721d8cfbdeea5077fff3eb4cade193",
+          "sha256_if_local": "a9f4a0b775499bd512456104e0d7a6096edb99639cb52fab884dd057ca56308e"
+        },
+        {
+          "path_or_url": "docs/DOCUMENTATION-CONTRACT.md",
+          "lines_or_sections": "30-64",
+          "supports": "The marker now requires an explicit caller transcript and matching generated-briefing topic scope. Absent, unsupported or ambiguous evidence stays unverified; timestamp and liveness remain separate from reading or dispatch permission.",
+          "revision_or_access_date": "Git revision 84deebea2c721d8cfbdeea5077fff3eb4cade193",
+          "sha256_if_local": "c653b0437b970f817ff71320f50ca3c6597b209f5252cb37368ea1358e7742e4"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Read-only semantic comparison against final merged documentation; no evidence that this Codex transcript is mechanically certified or that the live marker has been repaired yet.",
+    "Both readers, their matching terms, editorial records and pictographs remain unchanged."
+  ]
+}

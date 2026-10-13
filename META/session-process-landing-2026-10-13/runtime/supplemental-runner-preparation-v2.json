@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "prepared_at": "2026-10-13T23:05:33.091533+00:00",
+  "script": "/home/mischa/.codex/tmp/session-process-landing-2026-10-13/supplemental-public-readback.mjs",
+  "sha256": "9a0191013dc6e39584afa6b8cf468d86b823414eefd72c69b26952b420bfba4b",
+  "scope": "Prepare only. No public requests, deployment, credentials, builds, lifecycle, emissions or repository writes.",
+  "checks": [
+    {
+      "command": "node --check /home/mischa/.codex/tmp/session-process-landing-2026-10-13/supplemental-public-readback.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "node /home/mischa/.codex/tmp/session-process-landing-2026-10-13/supplemental-public-readback.mjs --self-test",
+      "exit_code": 0,
+      "controls": "reject missing art, wrong session, absent/duplicate/wrong heartbeat, missing capsule, non-private output; retain unrelated scripts"
+    },
+    {
+      "kind": "offline Chromium DOM comparison",
+      "network": "all requests aborted",
+      "pass": true,
+      "entry_count": 631,
+      "pictograph_count": 232,
+      "temporal_pictograph_count": 0,
+      "compared": "actual glossary DOM with scripts disabled vs enabled, authored heading/paragraphs/SVG"
+    }
+  ],
+  "expectation_setup": "After final deployment/data sync and freeze: --prepare --revision FULL_SHA --nonce NONCE --followup LATER_RUNTIME_RECORD_ID --expect NEW_PRIVATE_JSON. Local/offline only; hard-fails if generated heartbeats or continuity do not match authored source and shipped payload.",
+  "public_run": "Only after GO: --run --expect SAME_PRIVATE_JSON. Creates a unique run directory with immutable checkpoint, captured response bodies, screenshots, and success.json or failure.json.",
+  "limitations": "Full scientific metrics/Worker-provider identity/retained papers/full freshness use the separately prepared existing runners. Temporal-awareness has no authored illustration; checks preserve that absence and the complete 232-pictograph inventory.",
+  "supersedes_preparation": "supplemental-runner-preparation.json",
+  "independent_review": {
+    "reviewer": "Codex trace_transport_review subagent",
+    "findings_addressed": [
+      "Compare authored heading and paragraph fields across glossary runtime trim instead of whole-article concatenation.",
+      "Wait for SC.phase ready and no error before opening disclosure; prevents later continuity render from hiding auto-open art.",
+      "Include responsive.js in source stability fingerprint."
+    ],
+    "limits": "Read-only source review; no public calls."
+  }
+}

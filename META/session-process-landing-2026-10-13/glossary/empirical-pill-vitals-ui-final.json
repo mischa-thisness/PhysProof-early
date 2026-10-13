@@ -1,0 +1,80 @@
+{
+  "id": "empirical-pill",
+  "author": "Codex glossary worker /root/suggest_direction under designated integrator scope",
+  "recorded_at": "2026-10-13T23:18:26.893995+00:00",
+  "supersedes_receipt": {
+    "path": "META/session-process-landing-2026-10-13/glossary/empirical-pill-guide.json",
+    "sha256": "5f9253888e582fc5cf665962bf2538a0d6d30c2ce6e6b0f6f596bbb2c754cd02"
+  },
+  "entry": {
+    "id": "empirical-pill",
+    "title": "Empirical pill (the validation scoreboard)",
+    "category": {
+      "id": "sec-data",
+      "title": "Data sources"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The empirical pill summarizes the dashboard’s registered benchmark data and formal validation relations, with detail available in the validation view.</p>\n<p class=\"entry-scope\">Its totals describe the current registry. Passing interval containment is not automatically one-sigma statistical validation, independent experiment replication or a measure of how much of known physics is proved.</p>\n\n<p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>\n",
+    "review": {
+      "source": "dashboard/src/html/client-app.js",
+      "sources": [
+        "docs/VALIDATION-AS-PROOF.md",
+        "docs/DASHBOARD-GUIDE.md",
+        "dashboard/src/html/validation-report.js"
+      ],
+      "date": "2026-10-13",
+      "source_revision": "84deebea2c721d8cfbdeea5077fff3eb4cade193",
+      "scope": "RETAIN. Benchmark verdict totals and separate derivation/evidence limits are unchanged. New recorded-proof-event wording belongs to session telemetry, not the empirical registry or experimental replication. Unchanged supporting evidence and external access dates retained. Runtime and publication are separate checks."
+    },
+    "match_terms": [
+      "empirical pill",
+      "validation scoreboard"
+    ],
+    "source_references": [
+      "dashboard/src/html/client-app.js",
+      "docs/VALIDATION-AS-PROOF.md",
+      "docs/DASHBOARD-GUIDE.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Verified the UI summary against its construction and retained the registered-corpus limitation, without promoting rows to independent experiments."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "dashboard/src/html/client-app.js",
+        "lines_or_sections": "2469-2501,2608-2615,2701-2706",
+        "supports": "RETAIN. Benchmark verdict totals and separate derivation/evidence limits are unchanged. New recorded-proof-event wording belongs to session telemetry, not the empirical registry or experimental replication.",
+        "revision_or_access_date": "Git revision 84deebea2c721d8cfbdeea5077fff3eb4cade193",
+        "sha256_if_local": "94e7f7f9f28a74f77213739454273ee2c1171c72c057976f33f4b3f803bda810"
+      },
+      {
+        "path_or_url": "docs/VALIDATION-AS-PROOF.md",
+        "lines_or_sections": "39-53, 109-114, 163-179",
+        "supports": "Registry totals include heterogeneous evidence and do not count independent experimental replications or uniform confidence tests.",
+        "revision_or_access_date": "Git revision 35613c237893d0334b9eee7ab48295cfde5d7726",
+        "sha256_if_local": "5c6de0f99a47eb3794297f3563d5f3c5b78d6c8cc956d8d354ef9253852a00d8"
+      },
+      {
+        "path_or_url": "docs/DASHBOARD-GUIDE.md",
+        "lines_or_sections": "123-138",
+        "supports": "Current empirical report presents benchmark records, uncertainty atlas and individually interpreted verdicts.",
+        "revision_or_access_date": "Git revision bc6ed218fb8b104ec098d9b1b4819ef8a192daba",
+        "sha256_if_local": "a0eb330a6b6c353626e034cf725b977147d3123e9f4d10214571514b8fd30ebf"
+      },
+      {
+        "path_or_url": "dashboard/src/html/validation-report.js",
+        "lines_or_sections": "dashboard/src/html/client-app.js:2608-2615,2701-2706; dashboard/src/html/validation-report.js:10-52",
+        "supports": "Two finite protocol cards add mathematically reviewed bounds, while HOM remains a separately described model law whose external observation windows are unreviewed. evReviewedRow/evReviewDetails still distinguish stored pass, current source-bound review and source authentication. The existing definition correctly describes registry totals and denies automatic statistical validation or replication. The null-lead guard only prevents malformed optional source leads from throwing.",
+        "sha256_if_local": "7e6acbde4a0d2872b58d15c7dcf74b844d7315a93e4675d3a433726136989db8",
+        "revision_or_access_date": "Git revision 35613c237893d0334b9eee7ab48295cfde5d7726"
+      }
+    ],
+    "findings": [
+      "RETAIN. Benchmark verdict totals and separate derivation/evidence limits are unchanged. New recorded-proof-event wording belongs to session telemetry, not the empirical registry or experimental replication."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Reader wording and imagery preserved. This source review is not new runtime, physical-validation, proof or publication evidence."
+  }
+}
