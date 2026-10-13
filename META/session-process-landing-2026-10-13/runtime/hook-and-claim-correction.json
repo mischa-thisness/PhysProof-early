@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-13T22:57:25.056929+00:00",
+  "hook_commit": "8473e68d2",
+  "restored_paths": [
+    "README.md",
+    "docs/ARCHITECTURE.md",
+    "docs/AUDIT-PROTOCOL.md",
+    "docs/QUICKSTART.md"
+  ],
+  "reason": "Normal journal precommit regenerated shared AUTO-STATE regions from worktree caches. Restore only these hook changes to the reviewed predecessor; canonical closeout will regenerate them from canonical stores.",
+  "claim_correction": "Earlier runtime-records-claim.json contains a rejected claim because heartbeats.md is integrator-reserved. No successful shared claim existed for the journal/art at first authoring; current registry inspection found no overlap. Exact nonreserved paths claimed now before further edits. Heartbeat belongs to the designated integrator. This record does not backdate acquisition."
+}
