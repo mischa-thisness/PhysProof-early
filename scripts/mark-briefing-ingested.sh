@@ -144,7 +144,12 @@ def main():
                 if line.startswith('Selected topics: ')]
         if len(rows) != 1:
             raise ValueError('briefing topic scope is unavailable or ambiguous')
-        selected = [] if rows[0] == 'core only; select topics before specialist work' else rows[0].split(',')
+        if rows[0] == 'core only; select topics before specialist work':
+            selected = []
+        else:
+            selected = [part.strip() for part in rows[0].split(',')]
+            if not all(selected):
+                raise ValueError('briefing topic scope contains an empty entry')
         topics = mandatory_docs.selected_topics(selected)
         if 'PHYSPROOF_DOC_TOPICS' in os.environ and set(mandatory_docs.selected_topics()) != set(topics):
             raise ValueError('explicit topic scope differs from the briefing; keep startup and reading scope consistent')

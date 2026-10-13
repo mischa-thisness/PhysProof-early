@@ -1,0 +1,56 @@
+{
+  "predecessor_commit": "4f300f1ca25ea6810ae023a95c4fdd64dbdd41f2",
+  "commands": [
+    {
+      "command": [
+        "bash",
+        "-n",
+        "scripts/mark-briefing-ingested.sh"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-briefing-pipeline.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-briefing-dispatch.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-docs-transcript-classification.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/verify-docs-read.py",
+        "--self-test"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0
+    }
+  ],
+  "source_sha256": {
+    "scripts/mark-briefing-ingested.sh": "0fe3a62da60b92a61f59ca7601817716610c79793f0881abc3f5660434a16d9b",
+    "docs/DOCUMENTATION-CONTRACT.md": "c653b0437b970f817ff71320f50ca3c6597b209f5252cb37368ea1358e7742e4",
+    "tests/test-briefing-pipeline.py": "a4281fbd5cbb95e12066c9ca0a250b21ecc75da886bba1a7e665eba2785f3a39"
+  },
+  "scope": "Focused tests run only disposable synthetic fixtures; original six evidence files remain unchanged."
+}
