@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-13T11:41:36-06:00 -->
+<!-- Last updated: 2026-10-13T17:00:06-06:00 -->
 
 ## Current Project State
 
@@ -50,14 +50,13 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       954 sessions
+       955 sessions
 
 ### Next Priority
-From `JOURNAL/session-954.md` § What should happen next (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-955.md` § What should happen next (journal prose; the decision records below are the tracked queue):
 
-Decision `s954-reflection-integration`: the designated integrator should land the exact reviewed registry submission, add root imports, regenerate canonical reports, run its integration/publication gates and close the incorporated claims. The authored heartbeat body is [META/reflection-positivity-2026-10-13/review/heartbeat.md](../META/reflection-positivity-2026-10-13/review/heartbeat.md). Current freshness/replay evidence only revises the old publication checkpoint; it does not resolve prior s952/s953 exact-readback decisions.
+Decision `s955-runtime-acceptance`: finish one normal closeout, independently inspect its archived completion event and stopped process identities, then launch ordinary metrics and observe advancing heartbeats without allocating another session. Integrate the bounded session/vitals repair after review. Rebuild and deploy the changed dashboard code, synchronize current data and verify the public journal, glossary, heartbeat, app bytes and scientific-statistics boundaries. A nonzero closeout, duplicate completion, stale producer, unexplained data change or incorrect telemetry should keep this decision open.
 
-- …(truncated — see the journal)
-
-No open decision is recorded for session 954 in `JOURNAL/continuity/`.
+Open decisions recorded for session 955 (`JOURNAL/continuity/`):
+- `s955-runtime-acceptance` (open, Codex designated lifecycle integrator): Do ordinary closeout, one archived completion event, fresh producer heartbeats, repaired session-bound telemetry and final public readback establish a current app without erasing unsupported-evidence limits?
 49 decisions from other sessions are still pending, 6 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.
