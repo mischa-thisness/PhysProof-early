@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Called by Claude after ingesting the session briefing.
+# Called by the session owner after ingesting the session briefing.
 # Creates a flag file used as a convention gate (checked by Claude, not by a hook).
 #
-# Usage: bash scripts/mark-briefing-ingested.sh
+# Usage: bash scripts/mark-briefing-ingested.sh [--transcript CALLER_PATH]
+#        bash scripts/mark-briefing-ingested.sh --verify
 #
 # This should be called after:
 # 1. Reading briefing metadata, sorry progress, session history synthesis (~600 lines)
@@ -11,14 +12,23 @@
 
 set -euo pipefail
 
-case "${1:-}" in
-    ""|--verify) ;;
-    *) echo "Usage: bash scripts/mark-briefing-ingested.sh [--verify]" >&2; exit 2 ;;
-esac
-if [ "$#" -gt 1 ]; then
-    echo "Usage: bash scripts/mark-briefing-ingested.sh [--verify]" >&2
+usage() {
+    echo "Usage: bash scripts/mark-briefing-ingested.sh [--transcript CALLER_PATH] | --verify" >&2
     exit 2
-fi
+}
+VERIFY=0
+CALLER_TRANSCRIPT=""
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        --verify) [ "$VERIFY" -eq 0 ] || usage; VERIFY=1; shift ;;
+        --transcript)
+            [ "$#" -ge 2 ] && [ -n "$2" ] && [ -z "$CALLER_TRANSCRIPT" ] || usage
+            [[ "$2" != --* ]] || usage
+            CALLER_TRANSCRIPT="$2"; shift 2 ;;
+        *) usage ;;
+    esac
+done
+[ "$VERIFY" -eq 0 ] || [ -z "$CALLER_TRANSCRIPT" ] || usage
 
 if [ ! -f ".session-briefing.md" ]; then
     echo "HANDSHAKE_INCOMPLETE: no .session-briefing.md; the integrator runs 'make session' first."
@@ -46,7 +56,7 @@ export PHYSPROOF_SESSION_ID="$SESSION_NUM"
 # This is only a liveness proxy, never an attestation that documents were read.
 # The event archive already carries dated, attributed events; date-less activity
 # lines cannot establish freshness or ownership and deliberately do not count.
-if [ "${1:-}" = "--verify" ]; then
+if [ "$VERIFY" -eq 1 ]; then
     python3 - "$SESSION_NUM" <<'PY_VERIFY'
 import datetime as dt
 import json
@@ -104,13 +114,80 @@ echo "Writing session-start timestamp: ${FLAGFILE}"
 date -Iseconds > "${FLAGFILE}"
 echo "Session anchored at $(cat "${FLAGFILE}") (timestamp only — not a compliance claim)"
 
-# Report the measured contract state. This does not gate anything here; it
-# tells you now what the agent-dispatch gate will say later.
-if [ -f scripts/verify-docs-read.py ]; then
-    echo ""
-    python3 scripts/verify-docs-read.py || true
-    echo ""
-fi
+# Advisory snapshot only. Never use newest-transcript discovery here: a peer's
+# Claude transcript cannot establish the caller's reading coverage. The caller
+# supplies its actual harness path; a later dispatch check has its own inputs.
+echo ""
+python3 - "$CALLER_TRANSCRIPT" <<'PY_DOCS' || echo "UNDETERMINED — UNVERIFIED: documentation advisory could not run."
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+def unverified(reason):
+    print('UNDETERMINED — UNVERIFIED: ' + reason)
+
+def main():
+    caller = sys.argv[1]
+    if not caller.strip():
+        unverified('no caller transcript supplied; pass --transcript PATH. No peer transcript was sampled.')
+        return
+    verifier = Path('scripts/verify-docs-read.py')
+    if not verifier.is_file():
+        unverified('documentation verifier is unavailable.')
+        return
+    sys.path.insert(0, str(Path('scripts').resolve()))
+    try:
+        import mandatory_docs
+        rows = [line[len('Selected topics: '):] for line in Path('.session-briefing.md').read_text().splitlines()
+                if line.startswith('Selected topics: ')]
+        if len(rows) != 1:
+            raise ValueError('briefing topic scope is unavailable or ambiguous')
+        if rows[0] == 'core only; select topics before specialist work':
+            selected = []
+        else:
+            selected = [part.strip() for part in rows[0].split(',')]
+            if not all(selected):
+                raise ValueError('briefing topic scope contains an empty entry')
+        topics = mandatory_docs.selected_topics(selected)
+        if 'PHYSPROOF_DOC_TOPICS' in os.environ and set(mandatory_docs.selected_topics()) != set(topics):
+            raise ValueError('explicit topic scope differs from the briefing; keep startup and reading scope consistent')
+        mandated = mandatory_docs.session_tier(topics)
+        command = [sys.executable, str(verifier), '--json', '--transcript', caller]
+        for topic in topics:
+            command += ['--topic', topic]
+        # Explicit empty scope must not inherit unrelated environment defaults.
+        env = {**os.environ, 'PHYSPROOF_DOC_TOPICS': ','.join(topics)}
+        result = subprocess.run(command, capture_output=True, text=True, timeout=10, env=env)
+        verdict = json.loads(result.stdout)
+        expected_exit = {'ok': 0, 'incomplete': 1, 'undetermined': 2}
+        if (not isinstance(verdict, dict) or verdict.get('status') not in expected_exit
+                or result.returncode != expected_exit[verdict['status']]
+                or not isinstance(verdict.get('transcript'), str)
+                or Path(verdict['transcript']).resolve() != Path(caller).resolve()
+                or type(verdict.get('mandated')) is not int or verdict['mandated'] != len(mandated)):
+            raise ValueError('verifier failed or returned inconsistent transcript/scope evidence')
+        if verdict['status'] == 'undetermined':
+            unverified('caller transcript coverage cannot be determined: ' + str(verdict.get('reason', 'unsupported evidence')))
+            return
+        if verdict['status'] == 'ok':
+            if (verdict.get('transcript_format') != 'claude'
+                    or type(verdict.get('read')) is not int or verdict['read'] != len(mandated)
+                    or type(verdict.get('partial_count')) is not int or verdict['partial_count'] != 0
+                    or type(verdict.get('unread_count')) is not int or verdict['unread_count'] != 0
+                    or verdict.get('partial') != [] or verdict.get('unread') != []):
+                raise ValueError('successful verifier response lacks complete supported coverage')
+            print(f"CONTRACT MET: {verdict['read']}/{len(mandated)} mandated docs fully read in the supplied transcript.")
+        else:
+            print(f"CONTRACT NOT MET: supplied transcript has unread or partial files ({len(mandated)} mandated).")
+        print('Advisory topic scope: ' + (', '.join(topics) or 'core only') + '; this snapshot grants no dispatch permission.')
+    except (OSError, ValueError, TypeError, AttributeError, ImportError, subprocess.TimeoutExpired, RecursionError):
+        unverified('documentation check failed or its transcript/topic evidence is inconsistent; no compliance claim.')
+
+main()
+PY_DOCS
+echo ""
 
 # Seed a generic session-plan strategy event so every session begins with at
 # least one thinking-class emission. Claude should follow up with more
