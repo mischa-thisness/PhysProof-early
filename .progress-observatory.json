@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-13T20:00:51.407439+00:00",
-  "source_revision": "949e2f55b49f4f5a8580d9828b2c9156bd8a4300",
+  "generated_at": "2026-10-13T20:51:37.092226+00:00",
+  "source_revision": "56d9e52b6fb9eb744aa6f33fcd7a6d25d101fe1c",
   "session_activity": {
     "status": "available",
     "items": [
@@ -1475,7 +1475,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "949e2f55b49f4f5a8580d9828b2c9156bd8a4300",
+      "to_revision": "56d9e52b6fb9eb744aa6f33fcd7a6d25d101fe1c",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1487,7 +1487,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "949e2f55b49f4f5a8580d9828b2c9156bd8a4300",
+          "to_revision": "56d9e52b6fb9eb744aa6f33fcd7a6d25d101fe1c",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1645,7 +1645,7 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "949e2f55b49f4f5a8580d9828b2c9156bd8a4300",
+      "revision": "56d9e52b6fb9eb744aa6f33fcd7a6d25d101fe1c",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
@@ -1671,10 +1671,16 @@
       "detail": "Last separately recorded live verification; generating this payload does not verify its publication."
     },
     "build": {
-      "status": "partial",
+      "status": "available",
       "revision": null,
-      "recorded_at": "2026-10-13T19:56:45.654864+00:00",
-      "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
+      "recorded_at": "2026-10-13T20:20:02.388081+00:00",
+      "fingerprint": "4b8e2c655d5f06f6adf93836203d7b488fa10dfeb93068a247869e1ae8d627b5",
+      "reference": {
+        "file": "META/app-current-2026-10-13/validation-build.json",
+        "line": 1,
+        "name": "Local full-build receipt"
+      },
+      "detail": "Successful local full Lean build matches the current Lean sources and build configuration; retained log hash verified. No Git revision, independent replay or publication is attested."
     }
   },
   "methodology": {
@@ -1693,7 +1699,7 @@
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
-    "review_lag_commits": 311,
+    "review_lag_commits": 318,
     "fingerprints": {
       "lean_sources": "6b0107d554510250aaae49494a4a9fe93f4e863f93b6d0bf4c2d350a0a1a8322",
       "census": "21b81a23d27b364be5042f1e235d095e21bf9d21c9a99ff0b4838e9c3770fc42",

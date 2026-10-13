@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-13T20:00:51.715232Z",
-  "source_revision": "949e2f55b49f4f5a8580d9828b2c9156bd8a4300",
+  "generated_at": "2026-10-13T20:58:52.058005Z",
+  "source_revision": "ba99c94cef694c9ce402996c8da905e7aac892ec",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -9219,6 +9219,44 @@
       "matched_record_ids": [
         "s954-codex-reflection-integration-decision"
       ],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "id": "s954-codex-app-current-followup",
+      "kind": "followup",
+      "author": "Codex",
+      "session_id": "954",
+      "investigation_id": "app-current-2026-10-13",
+      "subject": {
+        "kind": "event",
+        "id": "446e2305-7f4d-4972-b220-8b7427dfade0"
+      },
+      "status": "verified",
+      "summary": "Published the approved STOKE and Wheeler work and repaired app freshness, complete search upload, source links, touch popups, Roadmap scrolling and retained archive rendering. Final signed code 56d9e52b6fb9eb744aa6f33fcd7a6d25d101fe1c passed normal deployment, 28 full freshness checks, 1351 content checks, six search probes, actual public browser checks and authenticated Worker byte equality. Full Lean wrapper completed 9055 jobs. Historical generated claims remain labeled; later experimental work is queued separately.",
+      "evidence": [
+        {
+          "label": "Publication evidence and limitations",
+          "path": "META/app-current-2026-10-13/publication.json"
+        },
+        {
+          "label": "Independent live metrics",
+          "path": "META/app-current-2026-10-13/publication-metrics.json"
+        },
+        {
+          "label": "Public content readback",
+          "path": "META/app-current-2026-10-13/publication-content.json"
+        }
+      ],
+      "recorded_at": "2026-10-13T20:56:50.685541Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s954-codex-app-current-followup.json",
+      "subject_key": "{\"id\":\"446e2305-7f4d-4972-b220-8b7427dfade0\",\"kind\":\"event\"}",
+      "match_status": "identified",
+      "matched_event_ids": [
+        "446e2305-7f4d-4972-b220-8b7427dfade0"
+      ],
+      "matched_record_ids": [],
       "conflict": false
     }
   ],
@@ -38472,6 +38510,123 @@
       "session_id": "954",
       "investigation_id": "app-current-2026-10-13",
       "agent": "Codex app publication integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "app-current-regressions",
+      "message": "All 57 audited public routes render; 125 viewport checks found no blank registered papers or horizontal overflow. Confirmed first-touch glossary and desktop Roadmap scrolling fixes are under regression test. Source-derived stats and STOKE manifest regenerated; headline counts remain651/560.",
+      "timestamp": "2026-10-13T20:02:14.844187+00:00",
+      "git_hash": "949e2f55b",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "The same map now has refreshed labels, a scrollable long page, and notes that stay open when tapped.",
+      "analogy_conf": 92,
+      "event_id": "20112fd3-2104-480b-b871-6aaa1b4dcb61",
+      "session_id": "954",
+      "investigation_id": "app-current-2026-10-13",
+      "agent": "Codex app publication integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "app-current-audit",
+      "message": "Signed app changes and canonical reports are pushed. Full 9055-job build passed. Renewing validation receipt for the added STOKE source before deployment; live readback and search refresh follow.",
+      "timestamp": "2026-10-13T20:19:51.701805+00:00",
+      "git_hash": "4fd082ba1",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 1,
+      "event_id": "e578fb89-4b56-4d83-9904-3c0878cbe7b3",
+      "session_id": "954",
+      "investigation_id": "app-current-2026-10-13",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "app-current-audit",
+      "message": "Current-source validation receipt is committed. Deployment preflight passes all 631 glossary review bindings and JavaScript checks; browser smoke, upload and public readback remain.",
+      "timestamp": "2026-10-13T20:23:12.812677+00:00",
+      "git_hash": "c497afe14",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 1,
+      "analogy": "The app has passed its preflight checks; the delivery and public inspection still come next.",
+      "analogy_conf": 95,
+      "event_id": "bf3a40bb-8ef7-495e-95dd-1bc0cef391e2",
+      "session_id": "954",
+      "investigation_id": "app-current-2026-10-13",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "app-current-audit",
+      "message": "Public checks passed revised reading pages, mobile touch and Roadmap. Independent STOKE review found ambiguous generic source links; search refresh found the 10 MiB upload ceiling. Narrow linker and complete-index transport repairs are underway before final publication verification.",
+      "timestamp": "2026-10-13T20:28:17.949878+00:00",
+      "git_hash": "c497afe14",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 1,
+      "analogy": "The main delivery works; checking the shelves exposed mislabeled pointers and a delivery box that was too small.",
+      "analogy_conf": 93,
+      "event_id": "306e6a3f-6f5e-465e-a492-6ba8d7cb3355",
+      "session_id": "954",
+      "investigation_id": "app-current-2026-10-13",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "app-current-audit",
+      "message": "Signed followup 0fd0d47fc fixes ambiguous source links and complete search-index upload. Independent tests preserve all 17268 chunks and correct STOKE theorem targets. Final deployment and fresh public readback are running; the prior deployment passed all 28 full freshness checks.",
+      "timestamp": "2026-10-13T20:35:00.786620+00:00",
+      "git_hash": "0fd0d47fc",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 1,
+      "analogy": "The mislabeled pointers and undersized delivery box are repaired; now the public copy gets the same checks.",
+      "analogy_conf": 94,
+      "event_id": "446e2305-7f4d-4972-b220-8b7427dfade0",
+      "session_id": "954",
+      "investigation_id": "app-current-2026-10-13",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "app-current-audit",
+      "message": "Live search now returns the new module from all 17268 indexed chunks; source-link mouse and keyboard checks pass. All 28 freshness checks passed again. The archive-only math and phone-wrap correction passed independent review and is being signed for publication.",
+      "timestamp": "2026-10-13T20:45:39.214640+00:00",
+      "git_hash": "0fd0d47fc",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 1,
+      "analogy": "The public catalogue and search are current; the last repair makes an old retained page readable on a phone.",
+      "analogy_conf": 95,
+      "event_id": "a242046d-332d-4a24-8d4a-663b33180ac6",
+      "session_id": "954",
+      "investigation_id": "app-current-2026-10-13",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "app-current-audit",
+      "message": "Published app verified: 28 freshness checks, 1351 public content checks, six search probes and actual desktop/phone interactions passed; exact Worker bytes match signed code 56d9e52b6. Saving final evidence and closing claims.",
+      "timestamp": "2026-10-13T20:57:26.440373+00:00",
+      "git_hash": "56d9e52b6",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 1,
+      "analogy": "The current dashboard and published app passed their final live checks.",
+      "analogy_conf": 95,
+      "event_id": "05f04589-9cfd-4938-8a3f-83123e09efb1",
+      "session_id": "954",
+      "investigation_id": "app-current-2026-10-13",
+      "agent": "Codex",
       "attribution": "explicit"
     }
   ],
