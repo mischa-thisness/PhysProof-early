@@ -1,0 +1,57 @@
+✖ [3379/3379] Building PhysProof.Physics.QFT.Constructive.WilsonReflectedRectangle (1.8s)
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:220:30: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  normalizedTrace ?g⁻¹
+in the target expression
+  1 / ↑N * (↑(loopHolonomy U (rectangleLoop x ν μ J I))⁻¹).trace.re =
+    1 / ↑N * (↑(loopHolonomy U (rectangleLoop x ν μ J I))).trace.re
+
+N d L : ℕ
+x : Site d L
+μ ν : Fin d
+I J : ℕ
+U : ConfigSpace N (Edge d L)
+⊢ 1 / ↑N * (↑(loopHolonomy U (rectangleLoop x ν μ J I))⁻¹).trace.re =
+    1 / ↑N * (↑(loopHolonomy U (rectangleLoop x ν μ J I))).trace.re
+warning: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:391:4: 'simp [ClosedPositiveLinks, shiftBy]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:392:4: 'decide' uses '⊢'!
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:420:0: @staple_pair_observable : ∀ {N d L : ℕ} (x : Site d L) (μ ν : Fin d),
+  μ ≠ ν →
+    x ν = 0 →
+      ∀ (I a b : ℕ) (U : ConfigSpace N (Edge d L)),
+        normalizedTrace (stapleHolonomy x μ ν I a U * (stapleHolonomy x μ ν I b (reflectConfig ν U))⁻¹) =
+          loopObservable (rectangleLoop (backBy x ν b) μ ν I (a + b)) U
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:421:0: @integral_staple_pair_torus : ∀ {N d L : ℕ} [inst : NeZero L] (β : ℝ) (x : Site d L) (μ ν : Fin d),
+  μ ≠ ν →
+    x ν = 0 →
+      ∀ (I a b : ℕ),
+        ∫ (U : ConfigSpace N (Edge d L)),
+            normalizedTrace
+              (stapleHolonomy x μ ν I a U *
+                (stapleHolonomy x μ ν I b (reflectConfig ν U))⁻¹) ∂wilsonGibbs (torusPlaquettes d L) β =
+          wilsonW (torusPlaquettes d L) β x μ ν I (a + b)
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:422:0: @stapleHolonomy_eq_of_eqOn : ∀ {N d : ℕ} (x : Site d 4) (μ ν : Fin d),
+  μ ≠ ν →
+    x ν = 0 →
+      ∀ (I a : ℕ),
+        a ≤ 2 →
+          ∀ (U V : ConfigSpace N (Edge d 4)),
+            Set.EqOn U V (ClosedPositiveLinks ν) → stapleHolonomy x μ ν I a U = stapleHolonomy x μ ν I a V
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:423:0: @measurable_stapleHolonomy : ∀ {N d L : ℕ} [NeZero L] (x : Site d L) (μ ν : Fin d) (I a : ℕ),
+  Measurable (stapleHolonomy x μ ν I a)
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:452:0: assert_pure_kernel failed: 'PhysProof.WilsonReflectedRectangle.rectangleObservable_swap' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:453:0: assert_pure_kernel failed: 'PhysProof.WilsonReflectedRectangle.wilsonW_swap' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:472:0: 'PhysProof.WilsonReflectedRectangle.staple_pair_holonomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:473:0: 'PhysProof.WilsonReflectedRectangle.staple_pair_observable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:474:0: 'PhysProof.WilsonReflectedRectangle.integral_staple_pair_torus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:475:0: 'PhysProof.WilsonReflectedRectangle.stapleHolonomy_eq_of_eqOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:476:0: 'PhysProof.WilsonReflectedRectangle.height_three_not_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.Constructive.WilsonReflectedRectangle
+error: build failed

@@ -1,0 +1,17 @@
+✖ [3379/3379] Building PhysProof.Physics.QFT.Constructive.WilsonReflectedRectangle (1.3s)
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:68:43: Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  h
+of type `μ = ν → False`
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:68:4: unsolved goals
+case pos
+d L : ℕ
+x : Site d L
+μ ν : Fin d
+I b : ℕ
+h : ¬μ = ν
+⊢ Function.update x μ (x μ + ↑I) ν - ↑b = Function.update (Function.update x ν (x ν - ↑b)) μ (x μ + ↑I) ν
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:77:37: No goals to be solved
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.Constructive.WilsonReflectedRectangle
+error: build failed

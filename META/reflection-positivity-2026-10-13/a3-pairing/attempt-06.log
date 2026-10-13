@@ -1,0 +1,14 @@
+ℹ [3379/3379] Built PhysProof.Physics.QFT.Constructive.WilsonReflectionPairing (1.9s)
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean:305:0: PhysProof.WilsonReflectionPairing.normalizedTrace_mul_inv_entries {N : ℕ} (A B : ↥(GaugeGroup N)) :
+  normalizedTrace (A * B⁻¹) = 1 / ↑N * ∑ i, ∑ j, ((↑A i j).re * (↑B i j).re + (↑A i j).im * (↑B i j).im)
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean:306:0: PhysProof.WilsonReflectionPairing.matrixPairing_eq_sum {N d L : ℕ} [NeZero L] (ν : Fin d) (β : ℝ)
+  (F G : ConfigSpace N (Edge d L) → ↥(GaugeGroup N)) (hF : Measurable F) (hG : Measurable G) :
+  matrixPairing ν β F G = 1 / ↑N * ∑ k, scalarPairing ν β (fun U ↦ realEntry k (F U)) fun U ↦ realEntry k (G U)
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean:307:0: PhysProof.WilsonReflectionPairing.matrixPairing_self_nonneg_of_scalar_RP {N d L : ℕ} [NeZero L] (ν : Fin d) (β : ℝ)
+  (S : Set (Edge d L)) (hRP : ScalarReflectionPositive ν β S) (F : ConfigSpace N (Edge d L) → ↥(GaugeGroup N))
+  (hF : Measurable F) (hFl : DependsOn F S) : 0 ≤ matrixPairing ν β F F
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean:308:0: PhysProof.WilsonReflectionPairing.matrixPairing_sq_le_of_scalar_RP {N d L : ℕ} [NeZero L] (ν : Fin d) (β : ℝ)
+  (S : Set (Edge d L)) (hRP : ScalarReflectionPositive ν β S) (F G : ConfigSpace N (Edge d L) → ↥(GaugeGroup N))
+  (hF : Measurable F) (hG : Measurable G) (hFl : DependsOn F S) (hGl : DependsOn G S) :
+  matrixPairing ν β F G ^ 2 ≤ matrixPairing ν β F F * matrixPairing ν β G G
+Build completed successfully (3379 jobs).

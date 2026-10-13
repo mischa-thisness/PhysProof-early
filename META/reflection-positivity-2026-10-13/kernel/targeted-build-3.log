@@ -1,0 +1,25 @@
+Focused excerpt; the .gz companion preserves the complete original output.
+
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean:43:0: PhysProof.WilsonReflectionKernel.integral_pairing_eq.{u_1, u_2} {Z : Type u_1} {X : Type u_2} [MeasurableSpace Z]
+  [MeasurableSpace X] (μ : Measure Z) (ν : Measure X) [SFinite μ] [SFinite ν] (c : Z → ℝ) (f g : Z → X → ℝ)
+  (h : Integrable (fun p ↦ c p.1 * (f p.1 p.2.1 * g p.1 p.2.2)) (μ.prod (ν.prod ν))) :
+  ∫ (p : Z × X × X), c p.1 * (f p.1 p.2.1 * g p.1 p.2.2) ∂μ.prod (ν.prod ν) =
+    ∫ (z : Z), c z * ((∫ (x : X), f z x ∂ν) * ∫ (y : X), g z y ∂ν) ∂μ
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean:56:0: PhysProof.WilsonReflectionKernel.integral_self_pairing_nonneg.{u_1, u_2} {Z : Type u_1} {X : Type u_2}
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean:56:0: PhysProof.WilsonReflectionKernel.integral_self_pairing_nonneg.{u_1, u_2} {Z : Type u_1} {X : Type u_2}
+  [MeasurableSpace Z] [MeasurableSpace X] (μ : Measure Z) (ν : Measure X) [SFinite μ] [SFinite ν] (c : Z → ℝ)
+  (f : Z → X → ℝ) (hc : ∀ (z : Z), 0 ≤ c z)
+  (h : Integrable (fun p ↦ c p.1 * (f p.1 p.2.1 * f p.1 p.2.2)) (μ.prod (ν.prod ν))) :
+  0 ≤ ∫ (p : Z × X × X), c p.1 * (f p.1 p.2.1 * f p.1 p.2.2) ∂μ.prod (ν.prod ν)
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean:103:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean:103:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (z : ?m.109 × ?m.110), ?f z.1 * ?g z.2 ∂Measure.prod ?m.113 ?m.114
+in the target expression
+  ∫ (x : Bool × Bool), (if x.1 = true then 1 else -1) * if x.2 = true then 1 else -1 ∂Measure.count.prod Measure.count =
+    0
+
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.Constructive.WilsonReflectionKernel
+error: build failed
+error: build failed

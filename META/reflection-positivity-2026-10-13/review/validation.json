@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-13T15:18:39.810759+00:00",
+  "author": "Codex reflection-positivity session coordinator",
+  "session_id": "954",
+  "investigation_id": "reflection-positivity-2026-10-13",
+  "source_commit": "7cbd31b8417f76b394160912afed6fcf19b955d1",
+  "original_origin_main": "f965fdf8438e21d9178a0a6d2ea298c49b904fdf",
+  "branch": "codex/wilson-stage-a-review",
+  "sources": {
+    "WilsonRectangleAudit": {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean",
+      "sha256": "2ad28edbfc6400f2076ec2d9af3bf79dd8a3b2797ae0cb3b6d3a244ebb33e792",
+      "pure_kernel_guards": 9
+    },
+    "WilsonTorusReflection": {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean",
+      "sha256": "53ec12613f670de99f1328e39f09ff88c2f3d498955fb5f5d4f1aca042c6d482",
+      "pure_kernel_guards": 48
+    },
+    "WilsonReflectionKernel": {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean",
+      "sha256": "dc06de463cea4c985bfe3d47fe29bbaa757885d07329bb7db2db609000173ee5",
+      "pure_kernel_guards": 4
+    },
+    "WilsonReflectionPositivity": {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonReflectionPositivity.lean",
+      "sha256": "2042a88588ea308c10d324fb35135142fb53f03111879c3bcb2f3caccf20bd81",
+      "pure_kernel_guards": 53
+    },
+    "WilsonReflectedRectangle": {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean",
+      "sha256": "d1758a2f4cdf11545e2e9f8136be3da3a8fca60c6eb2af20438d7ee33ec84afe",
+      "pure_kernel_guards": 42
+    },
+    "WilsonReflectionPairing": {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean",
+      "sha256": "79b067a7a24680a9eda32dd4877f57e6fe72b7e8bd3be0b1d1f14471601c1ffe",
+      "pure_kernel_guards": 24
+    },
+    "WilsonReflectionBounds": {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean",
+      "sha256": "7d41d77cc7275d44d4a0dd8226a5096727ebd1959de75d9b1b516bf2597d9f83",
+      "pure_kernel_guards": 15
+    }
+  },
+  "source_manifest": {
+    "path": "META/reflection-positivity-2026-10-13/review/source-manifest.json",
+    "sha256": "207879d6cff846cba1809c46a533bb8ad34babed216d17d1a48acab50ffcb541",
+    "files_including_root": 727
+  },
+  "targeted_build": {
+    "command": "bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonReflectionBounds",
+    "exit_code": 0,
+    "jobs": 3386,
+    "log": "META/reflection-positivity-2026-10-13/review/bounds-build-2.log",
+    "full_log": "META/reflection-positivity-2026-10-13/review/bounds-build-2.log.gz"
+  },
+  "full_build": {
+    "command": "bash scripts/lake-build.sh",
+    "exit_code": 0,
+    "jobs": 9036,
+    "root_lint_errors": 0,
+    "log": "META/reflection-positivity-2026-10-13/review/full-build.log",
+    "full_log": "META/reflection-positivity-2026-10-13/review/full-build.log.gz",
+    "scope_note": "Full existing root target plus separate new-module dependency-chain target; PhysProof.lean root imports remain integrator-owned and unchanged."
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "new_sorry_tokens": 0,
+  "new_axioms": 0,
+  "native_decide_tokens": 0,
+  "source_interfaces_preserved": [
+    "rectangleLoop",
+    "plaqTuple",
+    "wilsonGibbs",
+    "wilsonW",
+    "WilsonLoopExpectation"
+  ],
+  "honesty": {
+    "conditional_form": 0,
+    "tautological": 0,
+    "axiom_discharge": 0,
+    "exfalso_vacuous": 0,
+    "unused_hypothesis_low_confidence": 2,
+    "unused_hypothesis_review": "Both geometry ha : a <= 2 findings are lexical false positives: omega consumes ha to prove k=0 or1 and a=0 or1 or2. Height-three outside-support control confirms this bound matters. Independent reviewers agree."
+  },
+  "independent_final_review": {
+    "reviewer": "Codex matrix-reflection pairing worker",
+    "result": "PASS",
+    "source_sha256": "7d41d77cc7275d44d4a0dd8226a5096727ebd1959de75d9b1b516bf2597d9f83",
+    "path": "META/reflection-positivity-2026-10-13/review/independent-review.json"
+  },
+  "submissions": [
+    {
+      "stage": "U0",
+      "task": "rp-u0-rectangle-audit-2026-10-13",
+      "commit": "d8b023ae26d48fe131253af53dbe95d15a6f45c0"
+    },
+    {
+      "stage": "A1",
+      "task": "rp-a1-reflection-map-2026-10-13",
+      "commit": "c199b5146c784bc4bb461cd5b910c258d39b3541"
+    },
+    {
+      "stage": "Kernel",
+      "task": "rp-a2-product-kernel-2026-10-13",
+      "commit": "2dceab01e56f172fee579839e37df21d5371ca92"
+    },
+    {
+      "stage": "A2",
+      "task": "rp-a2-wilson-reflection-positivity-2026-10-13",
+      "commit": "e09e352ad2cda992dc875cfb50f05d469600c0e1"
+    },
+    {
+      "stage": "A3 geometry",
+      "task": "rp-a3-rectangle-geometry-2026-10-13",
+      "commit": "15586e62c11812276d7910c46fac2aaa2cdc0e8a"
+    },
+    {
+      "stage": "A3 pairing",
+      "task": "rp-a3-matrix-pairing-2026-10-13",
+      "commit": "88beb3179f27d9257bb636cd152c729d8b9cab5b"
+    }
+  ],
+  "limits": [
+    "Private candidate only, not main integration or code publication.",
+    "New-module Lean compilation and strict axiom guards are not an independently replayed environment. Main predecessor replay separately verified720modules.",
+    "Strict box uses SU2,d4,L4,beta>0, distinct directions and extents0,1,2,4.",
+    "All-real-beta nonnegative strips use d4,L4 and even reflected extents0,2,4 with arbitrary other extent.",
+    "No Stage B, general even L, universal rectangle positivity, infinite-volume interface instance, transfer-matrix axiom retirement or mass gap.",
+    "Documentation reading verifier selected a Claude transcript; this Codex transcript is unverified by that instrument."
+  ],
+  "editorial_checks": {
+    "continuity": {
+      "command": [
+        "python3",
+        "scripts/session-record.py",
+        "check",
+        "--session",
+        "954"
+      ],
+      "exit_code": 0,
+      "output": "{\"ok\": true, \"legacy\": false, \"session_id\": \"954\", \"errors\": []}"
+    },
+    "journal": {
+      "command": [
+        "python3",
+        "scripts/journal-quality.py",
+        "--content-gate",
+        "JOURNAL/session-954.md"
+      ],
+      "exit_code": 0,
+      "output": "Journal content gate: no mechanical content defects detected"
+    }
+  },
+  "editorial_iteration": "Initial journal gloss check rejected a confidence trailer sharing a line with prose; placing the integer96/100 on its own line passed. No scientific blocker.",
+  "log_sha256": {
+    "arithmetic-build-2.log": "9fae78388cd29c9c6618967cef84a1247e40012d4f6a611a126ef5fc3f5560b7",
+    "arithmetic-build-2.log.gz": "8c7f87d5c3ab24f9a81e2b918aba483dbdf42f9d815c69faa58fa4158225349b",
+    "arithmetic-build.log": "82cb976ed0fedd739bfa0fe51613cd41c1aedaa16e5b97dd9fd4fa2bb94be3fb",
+    "arithmetic-build.log.gz": "254f7048a562b1fe40925f49435b111aa1e2ad3c25ed216f1201dc879019057a",
+    "bounds-build-1.log": "f120c3050bbc2cec9d799d20eddd66cc28d6153848998a7b3c11ec75ac0a21d7",
+    "bounds-build-1.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "bounds-build-1.log.gz": "7bc64a5944ca44d999d9d7f59130957e5434c2c7cfa28fe73a1b420edb79b33e",
+    "bounds-build-1.log.target": "929ac54ae04723508f2826a9046ea040d2ec324fba9da4ae87aac8ed3b468810",
+    "bounds-build-2.log": "2d7c8c6b85ead6ba6c74b9a507bf595d928ff27bcd5e2157bb29280370cfb25b",
+    "bounds-build-2.log.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "bounds-build-2.log.gz": "5205601ac3ce7094b8a485dac073f755716247fc383f6a3362a2b32738d6293b",
+    "bounds-build-2.log.target": "929ac54ae04723508f2826a9046ea040d2ec324fba9da4ae87aac8ed3b468810",
+    "canonical-replay-excerpt.log": "5f185e70e12c5c49ef9029ce3d360bfbaaedc59ebe233a485ee20fd89a4e33c6",
+    "current-freshness.log": "a0efa134fde899dd4ad7f01705797a193b7681753d20cf0b0d49873aa41ed13d",
+    "full-build.log": "9da20ed0a72257c06c309d287e4e820342f2d14dab09b5f5ab1395818f9ea6ed",
+    "full-build.log.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "full-build.log.gz": "5ad8f56ec031867eb4537fcfd1384a3f7d07c30a2cf6bd792e27ecff5210ee76",
+    "full-build.log.target": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "startup.log.gz": "7827233fe35fa4319a421964ebae5e21da0901a9e7cfebe8c9dd05894cfc120a"
+  }
+}
