@@ -164,6 +164,18 @@ class Sections(unittest.TestCase):
         self.assertNotIn('retired', body)
         self.assertIn('more', body)
 
+    def test_single_line_comment_is_dropped(self):
+        text = '## What remains\nkeep\n<!-- retired one-liner -->\nalso keep <!-- inline --> text\n'
+        body = extract_next_steps(text)[1]
+        self.assertNotIn('retired one-liner', body)
+        self.assertIn('also keep <!-- inline --> text', body)
+
+    def test_closer_keeps_a_list_item_fence_indented(self):
+        text = '## What remains\n- run:\n  ```sh\n  echo one\n## quoted\n  ```\n'
+        body = extract_next_steps(text)[1]
+        self.assertTrue(body.endswith('\n  ```'), body)
+        self.assertEqual(journal_utils.close_open_fence('- x\n  ~~~~\n  y'), '- x\n  ~~~~\n  y\n  ~~~~')
+
     def test_crlf_and_trailing_hashes(self):
         text = '## What remains ##\r\nreal\r\n## Audit\r\nno\r\n'
         title, body = extract_next_steps(text)
@@ -262,6 +274,12 @@ class Render(TempRepo):
         line = 'word ' * 200
         out = self.render({'session-5.md': f'## What remains\n{line}\n'})
         self.assertIn(line.strip(), out)
+
+    def test_clip_inside_a_list_item_fence_closes_at_its_indent(self):
+        body = '- run:\n  ```sh\n' + '\n'.join('  echo ' + 'z' * 90 for _ in range(10)) + '\n  ```\n'
+        out = self.render({'session-5.md': f'## What remains\n{body}'})
+        head = out.split('- …(truncated', 1)[0].rstrip('\n')
+        self.assertTrue(head.endswith('\n  ```'), head[-200:])
 
     def test_cut_inside_a_fence_is_closed_before_the_decisions(self):
         body = 'intro\n```\n' + '\n'.join('code line ' + 'y' * 80 for _ in range(10)) + '\n```\n'

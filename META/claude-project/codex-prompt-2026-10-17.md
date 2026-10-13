@@ -27,17 +27,24 @@ in. Line numbers will drift, so each item is re-measured before it is changed.
 > submission as requests.
 >
 > 1. **Metric mismatches (`prop-2026-09-12-003`, approved by Mischa on
->    2026-10-12).** Make every surface that prints the sorry census as "open"
->    or "done" agree with the honest counts: open from `stats.open` with
->    orphaned records on their own line, done from `.proof-kind-summary.json`
->    `headline_done`. The scope is the six filed sites plus the sibling sites
->    in the work list. The briefing's "Proven (done)" row is caused upstream,
+>    2026-10-12).** Make the surfaces that print the sorry census as "open"
+>    or "done" agree with the honest counts: done from
+>    `.proof-kind-summary.json` `headline_done`, orphaned records on their own
+>    line, and no raw census under an unqualified label. Two definitions of
+>    "open" exist today (status `open` only, and every unresolved record);
+>    don't pick one: where they differ, print both, labelled, and propose a
+>    single definition. Approved scope: the six filed sites and the
+>    non-public sibling sites in the work list. The public sibling sites
+>    (dashboard Worker, KV history, client-app.js, the live-feed session-end
+>    recap) need Mischa's yes by name, so list them in the submission as a
+>    separate request. The briefing's "Proven (done)" row is caused upstream,
 >    by start-session.sh exporting `DONE` before the classifier runs. Out of
 >    scope: item 7 as written, and retiring the `stats.total` key in the
->    writers; propose those instead. Add one regression test whose fixture has
->    open ≠ total and done ≠ headline_done, with a mutation control. Include in
->    the submission the text of one correction (`wrong`) event for the public
->    vitals series, for the integrator to emit when it publishes.
+>    writers; propose those instead. Add one regression test whose fixture
+>    has an orphaned and a stuck or ready record and done ≠ headline_done,
+>    with a mutation control. If a public series changes value, draft the
+>    correction (`wrong`) event text in the submission; the integrator emits
+>    it only with Mischa's yes.
 > 2. **C6 follow-ups 1-6** from
 >    `META/claude-project/c6-integration-review-2026-10-11.md`. All six are
 >    still open. Start with item 2: the receipt recorder writes
@@ -60,11 +67,13 @@ in. Line numbers will drift, so each item is re-measured before it is changed.
 >    record actionable next steps as continuity decisions. Leave closed
 >    journals unchanged.
 > 5. **Parked Wilson draft** (`wilson-finite-torus-sign-2026-10-12`, head
->    `d4876795c`, which exists only as a local branch). Push the branch to
->    origin first. Then build it with
+>    `d4876795c`, on origin but not on SourceHut). Resume in the claim's
+>    recorded worktree on `codex/wilson-finite-torus-sign`; its base
+>    `183485c75` is a recorded predecessor and no Lean input has changed on
+>    main since. Build it with
 >    `bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonFiniteTorusSign`,
 >    repair elaboration without changing any public statement (the work list
->    names the likely failures; two are certain), record every attempt, renew
+>    names the likely failures; three are certain), record every attempt, renew
 >    the claim and resubmit the built head with its receipt, requesting the
 >    `PhysProof.lean` import. If you decide not to finish it, commit a
 >    disposition note and `release` the claim; never `integrate` it.
@@ -98,9 +107,18 @@ integration report cites the same SHA.
 ### 1. Metric mismatches (`prop-2026-09-12-003`)
 
 Approved scope, from the proposal's resolution note: the six filed defects,
-and sibling sites that print the same raw census as "open" or "done". Item 7
-as written is not approved, and neither is retiring or renaming
-`stats.total` in the writers. The 2026-09-21 research,
+and the non-public sibling sites that print the same raw census as "open" or
+"done". The public sibling sites listed below need Mischa's yes by name.
+Item 7 as written is not approved, and neither is retiring or renaming
+`stats.total` in the writers.
+
+Two definitions of "open" are in use. CLAUDE.md prints records whose status
+is `open` (`scripts/update-claude-context.sh:62`). The s911 vitals fix counts
+every unresolved record, `total - orphaned`, which also includes ready,
+blocked, stuck and in-progress records, and
+`tests/session-vitals-regression.py:33-36` pins that. They agree at
+`b6bd625ff` only because those statuses are all 0. Choosing between them
+changes the honest-count definitions, which is Mischa's call. The 2026-09-21 research,
 `META/six-proposals-2026-09-21/metric-mismatch.md`, corrects the proposal's
 lines and diagnoses and argues for a writer-side fix; that argument goes to
 Mischa as a proposal, not into this change.
@@ -120,18 +138,23 @@ permanent 32, `total` 9 (every record neither done nor permanent); `stats.done`
 | D6 close-out box | Open, unchanged since session 081 | `scripts/end-session.sh:1980-1981` (box), `:206` and `:515-518` (scan), `:543-548` (DONE swap); siblings `:559`, `:560`, `:1674` → `scripts/session_helpers.py:283`; superend-session.sh `:405`, `:1008`, `:1042`, `:1182` | Carry orphaned out of the scan, show `total - orphaned` as open (fail closed to "unavailable" if missing) and orphaned on its own row; drop the cross-metric `(of TOTAL + DONE)` denominator or make it a labelled total. The proposal's "denominator 0" claim was wrong. |
 | D7 (item 7) | Open, not approved | `scripts/_sorry_stats.py:64-82`, `scripts/sorry-scan.sh:831-850` | Do not carry `done_source` forward; that would label a raw count honest. If you think a writer-side provenance stamp is right, propose it. |
 
-Sibling sites from the 2026-09-21 research, not re-measured on 2026-10-12:
-`scripts/start-session.sh` around `:1129` and the minimal-shell fallbacks;
-`scripts/status.sh:68-69`; `scripts/process-experiment.py:22,94`
-(`honest_open` reads `stats.total`); the dashboard Worker's `/og-image.svg`
-card and OG description (`dashboard/src/index.js`), the KV history push
-(`dashboard/src/api/routes.js`) and three `client-app.js` readers. The
-dashboard sites need `make deploy`, so name them in the submission.
+Sibling sites from the 2026-09-21 research, not re-measured on 2026-10-12.
+Non-public (approved): `scripts/start-session.sh` around `:1129` and the
+minimal-shell fallbacks; `scripts/status.sh:68-69`;
+`scripts/process-experiment.py:22,94` (`honest_open` reads `stats.total`);
+`scripts/generate-journal-stub.sh:94` (writes the raw `total` as "open" into
+a committed journal stub). Public (need Mischa's yes by name): the dashboard
+Worker's `/og-image.svg` card and OG description (`dashboard/src/index.js`),
+the KV history push (`dashboard/src/api/routes.js`), three `client-app.js`
+readers, and the live-feed session-end recap
+(`scripts/session_helpers.py:283`). The dashboard sites need `make deploy`.
+Grep for every reader of `stats.total` and of raw `stats.done`, and list any
+site this table misses in the submission.
 
 ### 2. C6 follow-ups
 
-All six still open at `b6bd625ff`; nothing touched these files after the
-review (`11e133f0e`).
+All six still open at `b6bd625ff`; no commit changed the code these items
+name after the review (`11e133f0e`).
 
 1. `build_evidence` has no `inconclusive_while_building`:
    `scripts/dashboard-freshness/manifest.json:200`; fallback
@@ -143,7 +166,8 @@ review (`11e133f0e`).
 3. Catalogue links an unrelated receipt: `build-unified-validation.py:142`
    and `:322-325`; `dashboard/src/validation/main.js:175-179`. Write
    `receipt=None` when nothing matches, or use a separately labelled key;
-   regenerate `unified-validation.json`.
+   ask the integrator to regenerate
+   `dashboard/src/data/unified-validation.json` (a generated store).
 4. `tests/validation-evidence-sandbox.py:12` puts only
    `scripts/dashboard-freshness` on `sys.path`, so the collector's import of
    `_input_fingerprint` fails. Better: make `sandbox.py` self-contained.
@@ -160,8 +184,8 @@ Measured from `5f93a5bf5` (parent of the first loop commit `b71b6adc2`) to
 `b6bd625ff`: META grew from 440.9 MB to 617.0 MB (2,321 files added, none
 changed or deleted) and is 72% of the tree. 1,197 distinct blobs carry
 94.6 MB; the other 81.5 MB are extra copies. Git already stores each blob
-once, so removing a copy saves checkout space, not repository size; the
-packed growth is estimated at about 20 MB.
+once, so removing a copy saves checkout space, not repository size. Packed
+with `git pack-objects`, the growth measures about 28 MB.
 
 Largest directories: `glossary-stable-living-proof-2026-10-12` 58.8 MB,
 `wilson-sign-integration-2026-10-12` 37.1 MB,
@@ -177,7 +201,7 @@ What can be regenerated, with the check a trim plan needs (the classes overlap, 
 | `index-before.bin` | 4 | 7.5 MB | reformatted `git ls-tree -r -z <commit>` |
 | Raw `.log` beside an identical `.log.gz` | 50 | 5.9 MB | `gzip -dc` |
 | Copies of tracked sources (`*.source.lean.txt`, journal copies) | about 58 | 0.6 MB | `git show <commit>:<path>` |
-| Byte-identical duplicate groups | 158 groups | 25.1 MB | keep one copy per blob |
+| Byte-identical duplicate groups | 158 groups, 1,124 extra copies | 106.1 MB, overlapping the rows above | keep one copy per blob (removes 81.5 MB) |
 | Public glossary page captures | 8 | 15.2 MB | each is the stored expected page plus one Cloudflare insertion before `</body></html>`; six insertions are already stored, two (v3 and v4 load-0) are not |
 
 Going forward: record `git rev-parse HEAD` and `HEAD^{tree}`, dirty paths
@@ -187,8 +211,9 @@ in git at all, or only a digest, is Mischa's call.
 
 ### 4. Journal headings
 
-Nine of the fifteen loop journals (939-953) used none of the three headings
-CLAUDE.md's generator knew. The generator now accepts the shared list in
+Ten of the fifteen loop journals (939-953) used none of the three headings
+CLAUDE.md's generator knew: seven used another next-step title, and 942, 952
+and 953 have none. The generator now accepts the shared list in
 `scripts/journal_utils.py` `NEXT_STEP_HEADINGS`, including "What remains",
 "What this leaves open", "The next question" and "Carry-forward". It never
 falls back to an older journal. Sessions 942 ("Evidence and the next join"),
@@ -197,8 +222,8 @@ reports no next-step section for 953 and lists its open decision instead.
 
 ### 5. Parked Wilson draft
 
-`codex/wilson-finite-torus-sign` at `d4876795c` (parent `4f1b7496a`), local
-only; merge base with main `183485c75`. It adds
+`codex/wilson-finite-torus-sign` at `d4876795c` (parent `4f1b7496a`), on
+origin (Forgejo) but not on SourceHut; merge base with main `183485c75`. It adds
 `PhysProof/Physics/QFT/Constructive/WilsonFiniteTorusSign.lean` (295 lines)
 and `META/wilson-finite-torus-sign-2026-10-12/`. It states, for every d ≥ 2
 and L ≥ 2 under the full SU(2) Wilson action, that each unit-plaquette
@@ -213,11 +238,11 @@ Read from the pinned Mathlib, not compiled:
   `Finset.eq_empty_iff_forall_notMem`;
 - certain: `(mul_lt_mul_left hc).mp h` (l.155) needs
   `(mul_lt_mul_iff_right₀ hc).mp h` or `lt_of_mul_lt_mul_left h hc.le`;
-- certain: `by decide` inside the `simpa` at l.125 runs on `0 < ?N`; pass
+- certain: `by decide` inside the `simpa` at l.66 runs on `0 < ?N`; pass
   `(N := 2)` as main does (`WilsonTorusNondegenerate.lean:147,154`);
 - likely: `centerFlip` (l.60-66) needs `haveI : NeZero L := ⟨by omega⟩`;
-- likely: the determinant step at l.66 needs a typed `have` before
-  `simpa only [Matrix.det_fin_one]`.
+- likely: the determinant step at l.217 (`su1_eq_one`) needs a typed `have`
+  before `simpa only [Matrix.det_fin_one]`.
 
 The registry row is still `submitted` with head `d4876795c`, so its two
 scopes stay reserved until it is resubmitted or released. Merged without the

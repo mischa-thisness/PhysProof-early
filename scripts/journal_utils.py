@@ -154,18 +154,21 @@ _RETROSPECTIVE_SUBSECTIONS = ("previous predictions",)
 # a run of the same character at least as long, with nothing after it.
 _HEADING = re.compile(r'^ {0,3}(#{1,6})[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$')
 _FENCE = re.compile(r'^ {0,3}(`{3,}|~{3,})(.*)$')
+_WHOLE_COMMENT = re.compile(r' {0,3}<!--.*?-->\s*')
 
 
 def _fence_opener(line: str) -> str | None:
+    """The opener's indentation plus its run, so a closer can match both."""
     m = _FENCE.match(line)
     if not m or (m[1][0] == '`' and '`' in m[2]):
         return None
-    return m[1]
+    return line[:m.end(1)]
 
 
 def _fence_closes(line: str, opener: str) -> bool:
     m = _FENCE.match(line)
-    return bool(m and m[1][0] == opener[0] and len(m[1]) >= len(opener)
+    run = opener.lstrip(' ')
+    return bool(m and m[1][0] == run[0] and len(m[1]) >= len(run)
                 and not m[2].strip())
 
 
@@ -173,7 +176,8 @@ def close_open_fence(text: str) -> str:
     """Append a closing fence if `text` ends inside fenced code.
 
     An excerpt cut mid-fence would otherwise swallow whatever a consumer
-    prints after it (CLAUDE.md appends the decision list).
+    prints after it (CLAUDE.md appends the decision list). The closer keeps
+    the opener's indentation, which a fence inside a list item needs.
     """
     fence = None
     for line in text.split('\n'):
@@ -210,7 +214,8 @@ def next_step_sections(content: str) -> list[tuple[str, str]]:
     A body runs to the next level-1 or level-2 heading. Level-3+ subsections
     stay in it, except retrospective ones ("### Previous predictions"), which
     are dropped with everything under them. Headings in fenced code or HTML
-    comments do not open sections, and comment lines are dropped. A
+    comments do not open sections, and lines that are wholly a comment, or
+    inside a multi-line comment, are dropped. A
     column-0 "## " line inside a fence still ends the body, as the old
     extractors' `\n## ` boundary did, so a quoted heading never reaches
     CLAUDE.md or the briefing's history blocks; the cut excerpt gets a
@@ -251,6 +256,8 @@ def next_step_sections(content: str) -> list[tuple[str, str]]:
             continue
         if line.lstrip().startswith('<!--') and '-->' not in line.split('<!--', 1)[1]:
             in_comment = True
+            continue
+        if _WHOLE_COMMENT.fullmatch(line):
             continue
         heading = _HEADING.match(line)
         if heading:
