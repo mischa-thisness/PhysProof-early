@@ -1,0 +1,18 @@
+(node:1270452) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/stoke-paper-web/PhysProof/dashboard/dist/index.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/stoke-paper-web/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+file:///home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/esm/puppeteer/util/Deferred.js:57
+            this.#timeoutError = new TimeoutError(opts.message);
+                                 ^
+
+TimeoutError: Navigation timeout of 60000 ms exceeded
+    at new Deferred (file:///home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/esm/puppeteer/util/Deferred.js:57:34)
+    at Deferred.create (file:///home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/esm/puppeteer/util/Deferred.js:18:16)
+    at new LifecycleWatcher (file:///home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/esm/puppeteer/cdp/LifecycleWatcher.js:66:46)
+    at CdpFrame.goto (file:///home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/esm/puppeteer/cdp/Frame.js:146:29)
+    at CdpFrame.<anonymous> (file:///home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/esm/puppeteer/util/decorators.js:101:27)
+    at CdpPage.goto (file:///home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/esm/puppeteer/api/Page.js:570:43)
+    at file:///home/mischa/.codex/worktrees/stoke-paper-web/PhysProof/tests/stoke-paper-routes.mjs:65:16
+
+Node.js v26.11.1
