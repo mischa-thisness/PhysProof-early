@@ -1,0 +1,83 @@
+{
+  "id": "superconductivity",
+  "author": "Codex session 954 integrator, with independent source reviews a1_reflection_map and u0_rectangle_audit",
+  "recorded_at": "2026-10-13T17:21:45.331969+00:00",
+  "supersedes_receipt": {
+    "path": "META/session-954-glossary-review/followup/reviews/superconductivity.json",
+    "sha256": "9a52be26c0714eea1ba667ff0b2e125d6e2cf72c1a32e0d2f5a1e08cd56e3076"
+  },
+  "entry": {
+    "id": "superconductivity",
+    "title": "Superconductivity",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Superconductivity is a phase characterized by electrical transport without DC resistance and magnetic-field expulsion under appropriate conditions. Conventional superconductors are commonly modeled through paired electrons and a coherent condensate.</p>\n<p class=\"entry-scope\">Critical temperature, field and current depend on the material. A simple gap or transition-temperature benchmark does not by itself establish a general microscopic theory of superconductivity.</p>\n\n<p>Source: <code>PhysProof/Validation/CondensedMatter/SuperconductorTest.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-13",
+      "source_revision": "7a131237fff2b4b774a2d2c91062c68fa44f5a13",
+      "source": "https://journals.aps.org/pr/abstract/10.1103/PhysRev.108.1175",
+      "sources": [
+        "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean"
+      ],
+      "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification."
+    },
+    "match_terms": [
+      "superconductivity",
+      "superconductor",
+      "superconductors",
+      "Meissner effect"
+    ],
+    "source_references": [
+      "https://journals.aps.org/pr/abstract/10.1103/PhysRev.108.1175",
+      "https://www.nist.gov/ncnr/flux-lattice-superconductors-and-melting",
+      "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://journals.aps.org/pr/abstract/10.1103/PhysRev.108.1175",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Bardeen–Cooper–Schrieffer1957 abstract",
+        "supports": "Pair-correlated superconducting phase and Meissner effect within conventional microscopic model."
+      },
+      {
+        "path_or_url": "https://www.nist.gov/ncnr/flux-lattice-superconductors-and-melting",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Opening research description",
+        "supports": "Small-field Meissner expulsion and type-II vortex/pinning qualifications."
+      },
+      {
+        "path_or_url": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+        "revision_or_access_date": "Git revision 7a131237fff2b4b774a2d2c91062c68fa44f5a13",
+        "sha256_if_local": "5ee24bff82a296be68dfa874ea506990b820227a67ea80ef34b622b0c9d49072",
+        "lines_or_sections": "185-253,294-318,389-400; BCSGapRatio.lean:210",
+        "supports": "The BCS formula enclosure and stored interval comparison do not establish a microscopic theory. Measurement-source caveats remain; YBCO rejects a specified cap without identifying a pairing mechanism."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean",
+        "lines_or_sections": "210",
+        "supports": "Formula enclosure does not establish a microscopic theory.",
+        "revision_or_access_date": "Git revision 7a131237fff2b4b774a2d2c91062c68fa44f5a13",
+        "sha256_if_local": "422abbe54cdc5373c2d2594b5d35811b14afb529722a4c011617c4af05c711ba"
+      }
+    ],
+    "findings": [
+      "The BCS formula enclosure and stored interval comparison do not establish a microscopic theory. Measurement-source caveats remain; YBCO rejects a specified cap without identifying a pairing mechanism.",
+      "Reader-facing prose, matching forms and pictographs retained byte for byte.",
+      "Followup binds the additional local source already inspected and cited in the prior semantic review; no reader wording changed.",
+      "Final binding names the signed source commit containing the inspected bytes. The predecessor was prepared against the working tree during the comment-only amendment and is retained as history."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Local source comparison. Prior external-source reviews are inherited with their existing dates, not re-fetched. No new physical validation or independent kernel replay."
+  }
+}

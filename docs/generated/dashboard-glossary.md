@@ -1723,7 +1723,7 @@ Source reviewed 2026-10-11 at revision 72557a81c957 · Corrected the encoded Lan
 <p class="entry-references"><a href="https://arxiv.org/abs/1705.08023" target="_blank" rel="noopener">Primary reference 1</a></p>
 
 
-Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
+Source reviewed 2026-10-13 at revision 7a131237fff2 · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
 
 ## Landauer's principle {#landauer}
 
@@ -1919,7 +1919,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p class="entry-references"><a href="https://arxiv.org/abs/1705.08023" target="_blank" rel="noopener">Primary reference 1</a> · <a href="https://arxiv.org/abs/2301.10063" target="_blank" rel="noopener">Primary reference 2</a></p>
 
 
-Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
+Source reviewed 2026-10-13 at revision 7a131237fff2 · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
 
 ## ultimate laptop (Lloyd) {#ultimate-laptop}
 
@@ -5489,7 +5489,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Validation/CondensedMatter/SuperconductorTest.lean</code></p>
 
 
-Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
+Source reviewed 2026-10-13 at revision 7a131237fff2 · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
 
 ## Quantum Hall effect {#quantum-hall-effect}
 

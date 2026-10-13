@@ -1,0 +1,82 @@
+{
+  "id": "quantum-speed-limit",
+  "author": "Codex session 954 integrator, with independent source reviews a1_reflection_map and u0_rectangle_audit",
+  "recorded_at": "2026-10-13T17:21:45.329052+00:00",
+  "supersedes_receipt": {
+    "path": "META/session-954-glossary-review/followup/reviews/quantum-speed-limit.json",
+    "sha256": "f95212610a6e063678b0bb6c2bfceb7250816a6efabea5bf1349404c686c44d2"
+  },
+  "entry": {
+    "id": "quantum-speed-limit",
+    "title": "quantum speed limit (Margolus-Levitin / Mandelstam-Tamm)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A quantum speed limit bounds how quickly a state can evolve. For pure-state orthogonalization under a time-independent Hamiltonian, Mandelstam–Tamm uses energy spread ΔE and Margolus–Levitin uses mean energy above the ground state.</p>\n<p class=\"entry-scope\">Where both apply, τ is at least the maximum of πℏ/(2ΔE) and πℏ/(2(E−E0)). This joint lower bound need not be attained by a given state.</p>\n\n<p>Source: <code>PhysProof/Validation/QuantumSpeedLimitTest.lean</code></p>\n<p class=\"entry-references\"><a href=\"https://arxiv.org/abs/1705.08023\" target=\"_blank\" rel=\"noopener\">Primary reference 1</a> · <a href=\"https://arxiv.org/abs/2301.10063\" target=\"_blank\" rel=\"noopener\">Primary reference 2</a></p>\n",
+    "review": {
+      "date": "2026-10-13",
+      "source_revision": "7a131237fff2b4b774a2d2c91062c68fa44f5a13",
+      "source": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "sources": [
+        "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+        "https://arxiv.org/abs/1705.08023",
+        "https://arxiv.org/abs/2301.10063",
+        "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean"
+      ],
+      "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification."
+    },
+    "match_terms": [
+      "quantum speed limit",
+      "quantum speed limits"
+    ],
+    "source_references": [
+      "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "https://arxiv.org/abs/1705.08023",
+      "https://arxiv.org/abs/2301.10063"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+        "sha256_if_local": "87fa7394c85fc181b9d1024128451bcfbe7717ef7aa73474b177afdd022b9134",
+        "revision_or_access_date": "Git revision 7a131237fff2b4b774a2d2c91062c68fa44f5a13",
+        "lines_or_sections": "587-631; MargolusLevitinFinite.lean:232,269",
+        "supports": "The finite-spectrum ML theorem requires normalized state and actual orthogonality and has a saturation witness. It does not make every state attain the bound or retire the opaque-carrier axiom."
+      },
+      {
+        "path_or_url": "https://arxiv.org/abs/1705.08023",
+        "revision_or_access_date": "2026-10-10",
+        "lines_or_sections": "Earlier recorded review",
+        "supports": "Inherited citation, not fetched again during the identity comparison."
+      },
+      {
+        "path_or_url": "https://arxiv.org/abs/2301.10063",
+        "revision_or_access_date": "2026-10-10",
+        "lines_or_sections": "Earlier recorded review",
+        "supports": "Inherited citation, not fetched again during the identity comparison."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean",
+        "lines_or_sections": "232,269",
+        "supports": "Normalized finite-spectrum orthogonality bound and saturating witness.",
+        "revision_or_access_date": "Git revision 7a131237fff2b4b774a2d2c91062c68fa44f5a13",
+        "sha256_if_local": "c1fffe78f34b58c6e7f7a2c4f1a8ba0507159b66759ce1eaa004ad75159b9c4f"
+      }
+    ],
+    "findings": [
+      "The finite-spectrum ML theorem requires normalized state and actual orthogonality and has a saturation witness. It does not make every state attain the bound or retire the opaque-carrier axiom.",
+      "Reader-facing prose, matching forms and pictographs retained byte for byte.",
+      "Followup binds the additional local source already inspected and cited in the prior semantic review; no reader wording changed.",
+      "Final binding names the signed source commit containing the inspected bytes. The predecessor was prepared against the working tree during the comment-only amendment and is retained as history."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Local source comparison. Prior external-source reviews are inherited with their existing dates, not re-fetched. No new physical validation or independent kernel replay."
+  }
+}
