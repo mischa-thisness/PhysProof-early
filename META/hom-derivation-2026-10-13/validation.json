@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "task": "hom-derivation-2026-10-13",
+  "author": "Codex HOM derivation worker",
+  "investigation_id": "hom-derivation-2026-10-13",
+  "session_id": null,
+  "recorded_at": "2026-10-13T20:13:52.431905+00:00",
+  "source_commit": "5716ef0f720aae44f8e5d85c6db017d2ff416a7a",
+  "source_commit_signature": "G",
+  "base": "add8b652ac539b04de6490baabed89bc7f7070ca",
+  "branch": "codex/hom-derivation",
+  "worktree": "/home/mischa/.codex/worktrees/hom-derivation/PhysProof",
+  "owned_paths": [
+    "PhysProof/Physics/Quantum/HongOuMandel.lean",
+    "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+    "META/hom-derivation-2026-10-13"
+  ],
+  "sources": {
+    "PhysProof/Physics/Quantum/HongOuMandel.lean": {
+      "sha256": "e2b3ea21bb7f1655988ea0051cf1d5e5f5c48befc08f73da2e6b07af58f6abe3",
+      "git_blob": "517fa4a2a1d9d7cd0dc10f9df68d3d481b3d06e9"
+    },
+    "PhysProof/Validation/QuantumInfo/HOMDipTest.lean": {
+      "sha256": "4a9498c593d65947747a36ba4b9dab961933725c98da15590c0cc055e4c3fe52",
+      "git_blob": "212ddc2d945b92478b984218a6356ea8658d39f8"
+    }
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "validation": {
+    "targeted_command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Validation.QuantumInfo.HOMDipTest",
+    "targeted_jobs": 8272,
+    "targeted_exit": 0,
+    "full_command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh",
+    "full_jobs": 9055,
+    "full_exit": 0,
+    "full_lint": "All linting checks passed",
+    "pure_kernel_guard_count": 22,
+    "independent_review": "ACCEPTED, read-only model and preservation review",
+    "preservation": "26 original named interfaces, three complete Measurement definitions, three complete TestablePrediction instances, and exact experiment block preserved",
+    "bound_widening": "Scanner returned clean but compared zero changed bounds; exact preservation of all three measurement and prediction definitions is the affirmative no-change evidence.",
+    "diff_check": "Tracked working diff passed before commits. Full base-to-tip check reports preserved raw compiler-log whitespace and one blank EOF line in new HongOuMandel.lean; these are retained to keep signed source and original build evidence byte-identical.",
+    "hooks": "Normal signed commit, gitleaks and bound checks passed. Expected advisory sorry catalogue freshness deferred to integrator."
+  },
+  "model_results": [
+    "Explicit complex U and U tensor U are unitary for t\u00b2+r\u00b2=1",
+    "All complex input Born weights preserved; symmetric sector preserved",
+    "Normalized boson state gives derived (r\u00b2\u2212t\u00b2)\u00b2 coincidence; distinguishable product state gives t\u2074+r\u2074",
+    "Full internal/spatial polarized boson symmetry and normalization; actual detector Born sum yields |a|\u00b2(r\u00b2\u2212t\u00b2)\u00b2+|b|\u00b2(t\u2074+r\u2074)",
+    "Balanced visibility equals |a|\u00b2 with nonzero distinguishable baseline1/2",
+    "Concrete balanced witness; fully transmitting control gives1; normalized antisymmetric sign control gives1",
+    "Every v in [0,1] explicitly attained by a normalized polarization state, stated as model flexibility"
+  ],
+  "limitations": [
+    "Finite lossless two-mode beam splitter and ideal coincidence event using Born probabilities",
+    "No continuous spectral/time-delay HOM curve, loss/noise model, general mixed inputs or full Fock-space operator construction",
+    "No universal classical-field visibility ceiling derived; old classical attaining-model proof retained",
+    "No experiment source authentication or new measured numbers; modern recorded source defect unchanged",
+    "Build used private copied cache; not a fresh anonymous bootstrap or fresh independent kernel replay",
+    "Dashboard/generated stores/publication deferred to named integrator"
+  ],
+  "evidence": {
+    "build-full.log": {
+      "sha256": "242abe3dfd6fe0fc45ae76800a44fad5135844a825d2bd1295dc721868598260",
+      "bytes": 3126599
+    },
+    "build-validation-2.log": {
+      "sha256": "6e019076c7700099ae633f68a9f26bbb357139bcbc4aaeb24ec3cb23478f1c44",
+      "bytes": 22812
+    },
+    "source-commit.log": {
+      "sha256": "09c0b7491bdeed018eb92e64b341a7c5fd52008931795f58a3a72680411d3965",
+      "bytes": 1983
+    },
+    "preservation.json": {
+      "sha256": "e7694f82e618843fbb415ceb8f3609e80503db38ccbd508f83b3d10e320cc0bb",
+      "bytes": 1580
+    },
+    "bounds.json": {
+      "sha256": "d9d086fc02622734717611719821c9ed49fca2e96dbb2614a15e45e13ff47e17",
+      "bytes": 190
+    },
+    "independent-review.json": {
+      "sha256": "756b9d275d583d0df0c79af66c8168635654a6a36f91733ef35f080b3334faec",
+      "bytes": 1701
+    },
+    "research.md": {
+      "sha256": "2a57858f6740da38ca6d326c0a7444413834a00cf47a612fa458f93cc95f9ddd",
+      "bytes": 2215
+    },
+    "cache-provenance.json": {
+      "sha256": "ccbe3350838b71e0fe28910319719ce6631db447d0670553da99a761a6e41d56",
+      "bytes": 656
+    },
+    "build-status-original.json": {
+      "sha256": "50d735f2c31a9967be484ee94a766f454f6356417d4cb499d2c4ba41b802b0e0",
+      "bytes": 483
+    },
+    "build-input-check.py": {
+      "sha256": "bb424bff6276b6aa7d049d2af0ec35651d8c05bd55f7a16e01c3036b65d0318d",
+      "bytes": 3255
+    },
+    "build-binding.json": {
+      "sha256": "95d2f04cc50ee35884fbb7ebc94a4f850c0a4f7d4d700a3e6eba7a7f4a376792",
+      "bytes": 1124
+    }
+  },
+  "build_source_binding": {
+    "status": "PASS",
+    "source_commit": "5716ef0f720aae44f8e5d85c6db017d2ff416a7a",
+    "original_build_revision": "add8b652ac539b04de6490baabed89bc7f7070ca",
+    "original_sources_clean": false,
+    "inputs_unchanged_during_build": true,
+    "full_build_exit_code": 0,
+    "fingerprint_input_count": 741,
+    "source_fingerprint": "39362212dda52527f44dc0afca8f39544b3b2e4a11abfbd289a34875dc540a0c",
+    "archive_inputs_equal_current": true,
+    "fingerprint_scope": "PhysProof/**/*.lean, PhysProof.lean, lean-toolchain, lake-manifest.json; exact scripts/build-status.py algorithm",
+    "additional_lakefile_sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "full_build_log_sha256": "242abe3dfd6fe0fc45ae76800a44fad5135844a825d2bd1295dc721868598260",
+    "full_build_log_matches_original_wrapper_output": true,
+    "binding": "Build ran on base plus owned uncommitted source; signed source commit contains exactly the same complete fingerprint input set. No rebuild asserted or required.",
+    "limits": "Private reused cache and standard local wrapper; no fresh kernel replay or fresh dependency bootstrap claimed"
+  }
+}
