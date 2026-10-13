@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "unit": "B1-actual-Wilson-link-crossing-interaction",
+  "task": "rp-b1-link-interaction-2026-10-13",
+  "author": "Codex crossing-kernel worker",
+  "session_id": "954",
+  "investigation_id": "wilson-link-reflection-2026-10-13",
+  "recorded_at": "2026-10-13T16:19:34.068011+00:00",
+  "base": "f8bac647a2f7b1874e75b145e6c7a45ffae84d90",
+  "dependency_commits": {
+    "reflection": "d1ec5e609849e607269d26f60ef15bdcdf3dc1f0",
+    "action": "f294cbf9f34c2824d0d88c472b090a3697befc0d",
+    "haar": "fa4344067bedbed1a4e6099c6595cf54c842f39b"
+  },
+  "base_reason": "Coordinator-authorized exact reviewed dependencies cherry-picked without modifying their sources; no main integration.",
+  "branch": "codex/wilson-positive-kernel",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonLinkInteraction.lean",
+  "source_sha256": "04193cf23ecb40ceba153e05a9e1ab729b32d3c1259431bd41b6e7d5980d3ea3",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "command": "PHYSPROOF_AGENT='Codex crossing-kernel worker' PHYSPROOF_SESSION_ID=954 PHYSPROOF_INVESTIGATION_ID=wilson-link-reflection-2026-10-13 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonLinkInteraction",
+  "exit_code": 0,
+  "jobs": 3388,
+  "new_module_warnings": 0,
+  "build_kind": "Targeted local compiler build with strict guards; not whole-library integration or independent kernel replay.",
+  "build_log": "META/wilson-link-reflection-2026-10-13/interaction/final-build.log",
+  "full_build_log": "META/wilson-link-reflection-2026-10-13/interaction/final-build.log.gz",
+  "kernel_guards": [
+    "boundaryShift",
+    "tangentEdge",
+    "halfTransport",
+    "continuous_halfTransport",
+    "linkReflectSite_plane_two",
+    "square_one",
+    "square_two",
+    "crossingFeature",
+    "continuous_crossingFeature",
+    "measurable_crossingFeature",
+    "crossing_observable_normal_first",
+    "crossing_plaq_glue",
+    "halfAction",
+    "continuous_halfAction",
+    "measurable_halfAction",
+    "positiveAction_glue",
+    "crossingAction_glue",
+    "wilsonAction_glue",
+    "halfTransport_one",
+    "halfTransport_centerFlip"
+  ],
+  "printed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "existing_definitions_and_signatures": "Unchanged; one additive module.",
+  "controls": [
+    "Concrete crossing-plaquette witnesses on both midpoint cuts at normal coordinate 0 and 2.",
+    "Unit half configuration gives unit half transport.",
+    "Actual SU2 center flip on the internal tangential link gives normalized half-transport trace -1; unit half configuration gives +1, proving nonconstancy."
+  ],
+  "limitations": [
+    "Geometry is d4 L4, generic SU(N); no extension to arbitrary even side length.",
+    "Factorization is the actual full action, with no coupling or positivity premise.",
+    "This module does not alone prove actual-law reflection positivity or rectangle bounds.",
+    "Root import, full integration, actual link-reflection positivity, rectangle bounds, main integration and publication remain coordinator work."
+  ],
+  "elaboration_note": "Only continuous_halfAction uses local maxRecDepth10000 for the deep completion equivalence; no theorem statement changes.",
+  "source_review_status": "PASS: independent root coordinator reviewed source and accepted exact frozen hash with PASS3388/20guards."
+}
