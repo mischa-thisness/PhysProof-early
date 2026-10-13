@@ -1,0 +1,18 @@
+{
+  "reviewer": "Codex /root/validation_inventory",
+  "mode": "independent read-only semantic/source review, no independent build",
+  "verdict": "accepted",
+  "source_hashes": {
+    "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean": "7cb8ec61f8cc48871ed26ce9fe03af3aa76d8f8ce61cd051b58b0e80d960f72a",
+    "PhysProof/Validation/QuantumInfo/TeleportationTest.lean": "ec9abc01f078a7be3375e50f8cb12c693d5b4bf5c2d1ba9ac779ae3ae172139c"
+  },
+  "findings": [
+    "Arbitrary finite measurement and preparation; no bound assumption or symmetry restriction",
+    "Correct Choi transpose, positive Choi certificate, normalization and map equivalence",
+    "Exact Pauli second moment and universal guarantee scope",
+    "Explicit attainer and pointwise counterexample are nonvacuous",
+    "Three record YAML blocks and all prior executable declarations preserved",
+    "Prose corrected to six input states from three mutually unbiased bases",
+    "Final9055-job successful log and source fingerprint checked"
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "investigation_id": "teleportation-derivation-2026-10-13",
+  "author": "Codex classical teleportation proof worker",
+  "session_id": null,
+  "base": "add8b652ac539b04de6490baabed89bc7f7070ca",
+  "branch": "codex/teleportation-derivation",
+  "result": "passed",
+  "scope": [
+    "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+    "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+    "META/teleportation-derivation-2026-10-13"
+  ],
+  "source_hashes": {
+    "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean": "7cb8ec61f8cc48871ed26ce9fe03af3aa76d8f8ce61cd051b58b0e80d960f72a",
+    "PhysProof/Validation/QuantumInfo/TeleportationTest.lean": "ec9abc01f078a7be3375e50f8cb12c693d5b4bf5c2d1ba9ac779ae3ae172139c"
+  },
+  "build": {
+    "state": "passed",
+    "pid": 1680045,
+    "process_started_at": 1791922128.79,
+    "log": "/home/mischa/.codex/worktrees/teleportation-derivation/PhysProof/.last-build-output",
+    "target": "",
+    "started_at": "2026-10-13T20:08:48.893328+00:00",
+    "revision": "add8b652ac539b04de6490baabed89bc7f7070ca",
+    "source_fingerprint": "8771c834b65ab4f867b15353badd4275aeb904941baf844906241c034b0d43f1",
+    "sources_clean": false,
+    "exit_code": 0,
+    "finished_at": "2026-10-13T20:08:55.308220+00:00",
+    "inputs_unchanged": true
+  },
+  "full_build_jobs": 9055,
+  "targeted_build_jobs": 8313,
+  "build_command": "PHYSPROOF_AGENT=Codex-classical-teleportation-proof-worker PHYSPROOF_INVESTIGATION_ID=teleportation-derivation-2026-10-13 LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "no_new_axioms_or_sorry": true,
+  "cache": "Private COW .lake; no symlinks within first three levels; copied completed cloning worker cache",
+  "build_limitation": "Dirty-base full build with exact unchanged content fingerprint; signed commit and clean-source confirmation follow separately",
+  "bounds": "Source preservation proves every prior declaration and all3experiment records unchanged. Generic bound checker clean but compared0bands; not used as sole evidence.",
+  "source_scan": {
+    "theorems_scanned": 27,
+    "conditional_form": 0,
+    "tautology": 0,
+    "vacuity": 0,
+    "unused_hypothesis": 0
+  },
+  "integration": "Required independent integration and publication by named integrator; this worker neither updates canonical stores nor publishes.",
+  "artifacts": {
+    "bound-widening.json": {
+      "sha256": "d9d086fc02622734717611719821c9ed49fca2e96dbb2614a15e45e13ff47e17",
+      "bytes": 190
+    },
+    "build-status-final.json": {
+      "sha256": "3f32f880ff6c9f9d018ebe938d3cc32942e9485de4a944ccba72293b3a9827d4",
+      "bytes": 520
+    },
+    "conditional-form.json": {
+      "sha256": "2f6ddd37a447537752c2b9abfbe46ee2eca4a1eeb6754d16c338b3f4aaf1d2ff",
+      "bytes": 426
+    },
+    "full-build-final.log": {
+      "sha256": "a3dcf339919d9b8825d335ee4b1e553611a10cd5bf40c3c152f08f44b0488135",
+      "bytes": 3121242
+    },
+    "full-build-input.json": {
+      "sha256": "b997ee8aef78b2cd4cf0cc739f41ad1adbcc1aa00a951fac50b5600f18539ba0",
+      "bytes": 433
+    },
+    "full-build.log.gz": {
+      "sha256": "d0ef435c93976e8732438c78ec69a458e8e0a13408db5e7202d88438f4be14d0",
+      "bytes": 456370
+    },
+    "independent-review.json": {
+      "sha256": "5efe02687cb647a53b24dfba10a59431197934597d70cb773a1371c8bfab72ce",
+      "bytes": 1014
+    },
+    "lean-input-manifest.json": {
+      "sha256": "339d3f22733999696bad769f4d5d05c91357e7642ba66972ee0e2ca0b5945922",
+      "bytes": 141021
+    },
+    "preservation.json": {
+      "sha256": "f526da377f27a36c311188622282b2b8f8d8bbf77abd2eeb8b19528b0b15673a",
+      "bytes": 303
+    },
+    "submission.md": {
+      "sha256": "6a9085c61ca421031d163e3e802da2a3b23468da4d532446138513bd761d4d80",
+      "bytes": 5272
+    },
+    "targeted-build.log.gz": {
+      "sha256": "2e00c39fe788d2fb337fb289c21f6bdbc2a4bfeeff3153271f57878b7ebf0b2d",
+      "bytes": 120012
+    },
+    "unused-hypothesis.json": {
+      "sha256": "31cf0248ac48d42df6c544d0b6797499823e4cd2bef77ea2626f44d19453483a",
+      "bytes": 227
+    },
+    "vacuous.json": {
+      "sha256": "f661036385fc60cec916eeddea94ad158bb664f959aead3dde0c2815e92b9bb1",
+      "bytes": 76
+    }
+  }
+}
