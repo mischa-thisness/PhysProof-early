@@ -1,0 +1,53 @@
+{
+  "id": "integrity",
+  "author": "Codex designated lifecycle integrator with independent reviewer suggest_direction",
+  "recorded_at": "2026-10-13T22:20:35.550747+00:00",
+  "supersedes_receipt": {
+    "path": "META/session-954-glossary-review/reviews/integrity.json",
+    "sha256": "90a8c1f2d486b0d2cdc927585343e1739360e57153313408a01d7f6569e140a4"
+  },
+  "entry": {
+    "id": "integrity",
+    "title": "integrity audit",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The integrity suite runs a collection of checks for known proof, metadata, documentation and workflow defects. Its results identify detected findings and the checks that ran on a given input.</p>\n<p class=\"entry-scope\">Passing the suite does not establish every specification’s meaning or guarantee no defect remains. The current target inventory and evidence receipt are preferable to a fixed glossary count.</p>\n\n<p>Source: <code>docs/AUDIT-PROTOCOL.md</code></p>\n",
+    "review": {
+      "source": "Makefile",
+      "sources": [],
+      "date": "2026-10-13",
+      "source_revision": "359e06189ca4d1c7cfca2f41f8f2aec1bae814da",
+      "scope": "The explicit integrity target inventory covers proof, metadata, documentation and workflow checks. The entry avoids a fixed count and any universal correctness guarantee. Local source review; external access dates, where present, are inherited rather than re-fetched."
+    },
+    "match_terms": [
+      "integrity audit",
+      "integrity checks"
+    ],
+    "source_references": [
+      "Makefile"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The suite invokes a current explicit target list. Entry avoids a fixed count and universal correctness claims."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "Makefile",
+        "lines_or_sections": "403-409",
+        "supports": "The explicit suite and dispatch remain; one regression was added to test since the prior review,without changing the glossary definition or guaranteeing universal correctness.",
+        "revision_or_access_date": "Git revision 359e06189ca4d1c7cfca2f41f8f2aec1bae814da",
+        "sha256_if_local": "0bb79dfe6a60b7ae7a9dccf7e21ced94270fc11dfaff712ec2574657e9d7df5f"
+      }
+    ],
+    "findings": [
+      "The explicit integrity target inventory covers proof, metadata, documentation and workflow checks. The entry avoids a fixed count and any universal correctness guarantee."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Source review establishes the described implementation and policy scope; actual startup, closeout and publication are separate runtime receipts."
+  }
+}

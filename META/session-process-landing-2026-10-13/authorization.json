@@ -1,0 +1,23 @@
+{
+  "source_thread_id": "01a1360c-27e8-7620-9afc-4ace70dc9ced",
+  "verified_from": "read_thread actual human messages and preceding assistant proposal",
+  "human_message": {
+    "type": "userMessage",
+    "id": "01a1372a-772c-7de2-8e6c-51c9f6b72daf",
+    "content": [
+      {
+        "type": "text",
+        "text": "Do it to it"
+      }
+    ]
+  },
+  "approved_proposal": {
+    "type": "agentMessage",
+    "id": "msg_0be80ddea244cd48016ace991f6da88198abd7dffb211b5599",
+    "text": "**Next is a short integration pass to get these repairs into use.** I checked: the audit branch is still unmerged, and it merges cleanly with current `main`.\n\n1. **Repair the remaining test fixture.** The C3 failure comes from a stale harness: it omits the existing `refreshLiveActivity` function and still expects the retired dot/spinner behavior. Update [the test](/home/mischa/.codex/worktrees/session-process-audit/PhysProof/tests/header-stats-regression.mjs:164) to verify the current Live-link behavior, with negative controls that catch broken activation and deactivation. This should be a test-only change.\n\n2. **Have the designated integrator land the candidate.** Combine that correction with `codex/session-process-audit`, rerun the full test suite, Lean build and required smoke checks on the combined revision, then advance `main` and close the submitted claims.\n\n3. **Verify one actual session under the integrator.** Run `make session`, inspect its generated briefing and governance evidence, check daemon readiness, and verify normal closeout at the end of that session. That supplies the production evidence the isolated fixtures cannot provide.\n\nAfter that, the next infrastructure improvement is a **shared lifecycle lock**, preventing two direct startup or closeout commands from overlapping. The current checkout guards establish where those commands may run; they do not serialize them.\n\n",
+    "phase": "final_answer"
+  },
+  "integrator_thread_id": "01a135a3-3ee5-72c3-8288-2f558995790d",
+  "fixed_candidate": "5f0ffba901c0f819bd2577d087e9664c01455af8",
+  "base": "0f2368c1969f3a5fcf39506fa41c6d8956ca8518"
+}

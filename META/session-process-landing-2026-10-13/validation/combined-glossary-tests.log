@@ -1,0 +1,50 @@
+.............................................
+----------------------------------------------------------------------
+Ran 45 tests in 0.054s
+
+OK
+SELF-TEST: 8 fixtures PASS
+Glossary coverage:
+  entries: 631 | UI anchor refs: 40
+  inventory: 51 paper/essay sources; 75 source domains; 741 Lean modules; 54 current manuals
+  review records: 631 source; 631 editorial; 0 pending source verification
+  evidence binding: 631 current; 0 legacy records need binding for strict completion
+  findings: 0 hard; 0 advisory
+  Scope: Concept mappings are authored coverage requirements, not a proof that every idea has a glossary entry. Source inventory discovers additions; occurrence counts measure lexical mentions only. Scientific accuracy and analogy fidelity require source review; source-path existence is not that review.
+dashboard/src/html/glossary.js: clean
+docs/DASHBOARD-GLOSSARY.md: clean
+
+All glossary files pass semantic-link check
+(node:2095150) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/session-process-landing/PhysProof/dashboard/src/lib/glossary-index.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/session-process-landing/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Glossary: 631 shared entries; 7 classifier categories; HTML, palette and documentation verified
+Glossary: 631 shared entries; 7 classifier categories; HTML, palette and documentation verified
+PASS: old and new intuition panels are omitted; nested panels, scope disclosures and mathematical scripts are handled separately.
+PASS: bare pictographs receive accessible wrappers; SVG labels are absent from popup and search text.
+PASS: 631 definitions retain scope, explicit match vocabulary, shared source, safe executable scripts, content version and deterministic generation.
+(node:2095191) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/session-process-landing/PhysProof/dashboard/src/lib/glossary-tooltips.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/session-process-landing/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: idempotent shared loader preserves authored and unregistered reading-page markup.
+PASS: longest terms, Unicode boundaries, whitespace/dash variants, case-sensitive acronyms, aliases excluded, ambiguity suppressed.
+PASS: original text, inline code and authored links preserved; source, math, forms, editable text and Atlas triggers exempt.
+PASS: hover to popup, full qualified definition, keyboard traversal, Escape, description restoration and modal accessibility subtree.
+PASS: late journal/heartbeat renders, text changes, idempotence, literal definition safety and late source-reference click.
+PASS: bounded processing completes long content; dictionary cross-references and offscreen focus remain accessible.
+PASS: transformed mobile drawers and native-modal legacy fallback retain visible keyboard-accessible popups.
+PASS: touch previews, accessible dismiss, viewport geometry, full-entry navigation and zero browser errors.
+(node:2096417) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/session-process-landing/PhysProof/dashboard/src/lib/glossary-tooltips.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/session-process-landing/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: all 8 story routes render with scoped KV data; HTML paper API preserves markup and adds exactly one loader.
+PASS: shared loader on 41 actual SPA, paper, essay, glossary and Atlas routes; same-origin runtime endpoint.
+PASS: compassionate-intelligence manuscript and both papers’ plain-language explanations annotate without nested triggers.
+PASS: materials paper prose has qualified Josephson popups while input labels retain their original action.
+PASS: actual papers annotate; Atlas curated terms use shared accessible popup without duplicate legacy tooltip.
+PASS: real journal and heartbeat renderers annotate late API data; full-entry modal receives focus and returns to original term.
+PASS: first touch opens a long materials definition without click retargeting; keyboard focus still opens it after touch.
+PASS: actual paper touch popup fits a 390px viewport; no page errors. Screenshots: /tmp/physproof-glossary-tooltips

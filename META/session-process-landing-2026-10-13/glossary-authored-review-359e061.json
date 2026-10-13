@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex independent glossary reviewer /root/suggest_direction",
+  "checked_at": "2026-10-13T22:26:45.846721+00:00",
+  "status": "PASS",
+  "source_revision": "359e06189ca4d1c7cfca2f41f8f2aec1bae814da",
+  "canonical_reader_baseline": "0f2368c1969f3a5fcf39506fa41c6d8956ca8518",
+  "scope": "Independent read-only review of completed glossary authoring and additive source review receipts; no generation, build, browser, network or lifecycle run.",
+  "verified": {
+    "entries": 631,
+    "fresh_bound_reviews": 631,
+    "changed_reader_fingerprints": [
+      "temporal-awareness"
+    ],
+    "retained_reader_fingerprints": 630,
+    "unaffected_entries_identical": 622,
+    "retained_renewed_editorial_records": 8,
+    "new_additive_receipts": 9,
+    "all_prior_active_receipt_files_identical_to_git": 631,
+    "inline_pictographs": 123,
+    "side_pictographs": 109,
+    "rendered_pictographs": 232,
+    "all_svg_strings_preserved": true,
+    "coverage_report_input_hashes_match": true,
+    "reported_hard_findings": 0,
+    "reported_advisory_findings": 0,
+    "generated_index_changed_ids": {
+      "GLOSSARY_INDEX": [
+        "temporal-awareness"
+      ],
+      "GLOSSARY_POPUPS": [
+        "temporal-awareness"
+      ]
+    }
+  },
+  "temporal_correction": {
+    "html": "<p class=\"entry-definition\">Temporal awareness is the workflow’s recorded time and scheduling context, including timestamps, previous-activity estimates and usage-window telemetry.</p>\n<p>The temporal helper identifies the latest recorded session end from a dated <code>session_end</code> event or an explicit epoch on a session-end log record. Without valid evidence, the end time remains unknown. A reset countdown is not a measure of remaining intellectual work or authorization to stop.</p>\n<p>It is a clock and a bookmark, not a reliable measurement of progress.</p>",
+    "fingerprint": "0bcdbabbe5e8cc1af61f6f2827220602d2fcf4a1524d4189042c416d4b4038a0",
+    "interpretation": "Latest recorded completion evidence is dated session_end or explicit epoch; no file-mtime inference and missing evidence remains unknown."
+  },
+  "source_bindings": {
+    "Makefile": "0bb79dfe6a60b7ae7a9dccf7e21ced94270fc11dfaff712ec2574657e9d7df5f",
+    "docs/COORDINATION.md": "3f39c9651d9cceeb0d4a8d9e0159c39faa24a47520f64bac3afcc0dc3a181676",
+    "scripts/proposal-queue.py": "2583edd7fc23bf170f4fe938c798949f77cdcd753ebc26489852d810d9462b37",
+    "scripts/governance-state.py": "c35d74d2b5824657626ceaa54d040a1b7d6295957bad91b999c0411e0e41ad26",
+    "scripts/temporal-check.sh": "d61f374352a515196c74c65bd41ea700d50a441143b22cc0f23f665b78186561",
+    "DIRECTIVES.md": "6871a0b3add26c63ed92ca7b70f688d08058ffbcd3414a77073c948c8182bad1",
+    "scripts/meta-review.py": "76d5b85e33073f79a3e07fb71de16dc5419feb5240b470dcccb4e53cf7e35915",
+    "scripts/detect-modesty-drift.py": "3bc2acb88a9d1880e1916cc16482dc752fe0eadc8abecdf963dd2b34e91994e3",
+    "scripts/compose-briefing.py": "0fde30314428c154a59dd3b34c8fa67bc94efe17b40668585618c14ccd62b86c",
+    "scripts/proof-obligations.py": "4f969ccee22005117010fd5b1446373768d3c0c6bc0437768bf0f1532613b3f3"
+  },
+  "new_receipts": {
+    "META/session-process-landing-2026-10-13/glossary/supersession.json": "c003f624c23b9e422f627b8895e0fd27b7c5382059b376943396324fe35b18c3",
+    "META/session-process-landing-2026-10-13/glossary/integrity.json": "9516b3dcbfc4853fd83e434f5184301aacbd7a96e6b18b4c8b7c2de94a2ce64d",
+    "META/session-process-landing-2026-10-13/glossary/proposal-queue.json": "305c5b4e29d088070d116600f8dbfd79f8ad2676e125120ff01c54565b560088",
+    "META/session-process-landing-2026-10-13/glossary/governance-state.json": "da8cfa9191e48a1fda81fb17133b69737133001f23ef1538a736f48b1d78e4e6",
+    "META/session-process-landing-2026-10-13/glossary/temporal-awareness.json": "46bf9029907dc26229da924b9ebf7f2c2048c90e8e09f4d228d9ed3677a2325b",
+    "META/session-process-landing-2026-10-13/glossary/meta-review.json": "594c24be03224c5eada854e0635f9be8d0e0ff90f77b981524e2a41cf9f1d378",
+    "META/session-process-landing-2026-10-13/glossary/drift-detection.json": "ba840f6a03d246c386395e15232c2b7777946fd6947d468225e93844ae139cd3",
+    "META/session-process-landing-2026-10-13/glossary/session-objective.json": "43750013516429d433d6cb5fd3412947ae2d58d350ffd46f14a239afd62fcfd7",
+    "META/session-process-landing-2026-10-13/glossary/obligations.json": "760694e4d33f71620977dfe0ce1c48e5b4b809e371ef26ffe48a0518c818aea8"
+  },
+  "preserved_prior_renewal_receipts": {
+    "META/session-954-glossary-review/reviews/supersession.json": "cfb504d1de7a90de7ff491a367d59f6d2d1419649977c51312e693457dda6fbf",
+    "META/session-954-glossary-review/reviews/integrity.json": "90a8c1f2d486b0d2cdc927585343e1739360e57153313408a01d7f6569e140a4",
+    "META/glossary-source-verification-2026-10-11/batches/project/entries/proposal-queue.json": "d902a94f9127a71a0727b4c6ace8cd55d3c967e932df0232db0cede1dc9d89bd",
+    "META/glossary-source-verification-2026-10-11/batches/project/entries/governance-state.json": "5ce4378e6282771478ca7a83d64894c5de933917ae78135f837f9d344e36f11b",
+    "META/glossary-source-verification-2026-10-11/batches/project/entries/temporal-awareness.json": "84629e9b08c5373775aa6ebb50be8c90ab819e403358b419d7ddcc2551420953",
+    "META/glossary-source-verification-2026-10-11/batches/project/entries/meta-review.json": "9e595ce096562781f8f41ea188991e3cb023f8d4ef4d5d783b14c993bcc683a1",
+    "META/glossary-source-verification-2026-10-11/batches/project/entries/drift-detection.json": "a949a6da2c6c257f0c8594acb8861df63d47075c46a53e338c742b06f589b715",
+    "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/session-objective.json": "3d9283d9702226f3f65ffabd92696acc5672329e58638d1a8309b3692e9050df",
+    "META/session-954-glossary-review/reviews/obligations.json": "a6b405e8538fea6529ac9c3bfc4440838cd03d3b0e8f43d322d83fd1781b4bd1"
+  },
+  "artifact_sha256": {
+    "dashboard/src/data/glossary-entries.json": "e589970ea00fe40d4545f2ac929ff837dd4cb2d3f452a24bc60a66bf048ab5fe",
+    "dashboard/src/html/glossary.js": "4dd3bffd0aec39429830d78016d2c2636abd2a546c78fc5b28873039ce5f997b",
+    "dashboard/src/lib/glossary-index.js": "06b5e8e733519392a70b9c79aaa2b904e66348eace5d8840cf69575082e7bf7a",
+    "docs/generated/dashboard-glossary.md": "2f0a0fb3c297be9b21e9b83000fbeed64c21768eebc075c7f80c49ff5f70ba54",
+    "dashboard/src/data/glossary-pictographs.json": "c41b006a5f293808ed2c8521c843bccdf1bc2206963d1eab0644fd242df302b0",
+    "META/session-process-landing-2026-10-13/renew-glossary.py": "b4ce7e69088808cce0f34d59a068cf3acc2b648a30b12a5b242a21a1c02df784",
+    "META/session-process-landing-2026-10-13/glossary-renewal-result.json": "c6a15b07911c97f106e93bf07d48186976ff6f7d15bbd43852d7a0923d727f21",
+    "META/session-process-landing-2026-10-13/glossary-independent-review.json": "5931242d1abf646e21e55ece4492f252157add3f79431460ff06c8b03ceb5a23",
+    "META/session-process-landing-2026-10-13/glossary-coverage.json": "2bc171919dbcf17e34ce93c71f3fe728be849e05565b915413ac99fb2c7148e0",
+    "META/session-process-landing-2026-10-13/glossary/supersession.json": "c003f624c23b9e422f627b8895e0fd27b7c5382059b376943396324fe35b18c3",
+    "META/session-process-landing-2026-10-13/glossary/integrity.json": "9516b3dcbfc4853fd83e434f5184301aacbd7a96e6b18b4c8b7c2de94a2ce64d",
+    "META/session-process-landing-2026-10-13/glossary/proposal-queue.json": "305c5b4e29d088070d116600f8dbfd79f8ad2676e125120ff01c54565b560088",
+    "META/session-process-landing-2026-10-13/glossary/governance-state.json": "da8cfa9191e48a1fda81fb17133b69737133001f23ef1538a736f48b1d78e4e6",
+    "META/session-process-landing-2026-10-13/glossary/temporal-awareness.json": "46bf9029907dc26229da924b9ebf7f2c2048c90e8e09f4d228d9ed3677a2325b",
+    "META/session-process-landing-2026-10-13/glossary/meta-review.json": "594c24be03224c5eada854e0635f9be8d0e0ff90f77b981524e2a41cf9f1d378",
+    "META/session-process-landing-2026-10-13/glossary/drift-detection.json": "ba840f6a03d246c386395e15232c2b7777946fd6947d468225e93844ae139cd3",
+    "META/session-process-landing-2026-10-13/glossary/session-objective.json": "43750013516429d433d6cb5fd3412947ae2d58d350ffd46f14a239afd62fcfd7",
+    "META/session-process-landing-2026-10-13/glossary/obligations.json": "760694e4d33f71620977dfe0ce1c48e5b4b809e371ef26ffe48a0518c818aea8"
+  },
+  "limits": [
+    "Source semantics reviewed against the preceding independently inspected candidate; every cited source byte is identical at this merge revision.",
+    "The retained coverage report is verified against its current inputs; the full strict coverage CLI and other integration tests are owned by root and were not rerun here.",
+    "This review does not certify lifecycle execution or publication."
+  ]
+}

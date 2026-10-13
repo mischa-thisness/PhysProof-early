@@ -13670,23 +13670,23 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">A trust pyramid is a presentation of different evidence grades: proved statements, conditional results, admitted assumptions and open gaps. Each grade describes what was checked and what remains assumed.</p>\n<p class=\"entry-scope\">The former standalone paradigm route is retired. Current proof-kind and axiom displays are the relevant dashboard surfaces; their classifications are audit data rather than a semantic guarantee that every specification is adequate.</p>\n\n<p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "72557a81c9577cd3c3826f29395f25cd3c78f63f",
       "source": "docs/DASHBOARD-GUIDE.md",
       "sources": [
         "scripts/classify-proof-kind.py"
       ],
-      "scope": "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.",
+      "date": "2026-10-13",
+      "source_revision": "bc6ed218fb8b104ec098d9b1b4819ef8a192daba",
+      "scope": "RETAIN. Evidence grades remain presentation of proved, conditional, assumed and open results. The genuine bucket is a default classifier label, not independent semantic review. Retired paradigm route and current proof-kind/axiom surfaces remain accurately described. Telemetry lifecycle changes do not alter this claim. Concept-specific guide sections remain unchanged; telemetry instructions corrected separately. Local review; inherited external access dates retained.",
       "schema_version": 2,
       "content_sha256": "6f2b0cc438e3a76dd609055dc640289f993d9436e1219dab58cd7169f690f005",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/trust-pyramid.json",
-        "sha256": "133153d21ae10fb7d9f3f20a9097f3133017e111351d00dbfc194985a94b18a4"
+        "path": "META/session-process-landing-2026-10-13/glossary/trust-pyramid-guide.json",
+        "sha256": "a593c331b500b1a958d49583175ef4c5e313dc0048dfacdad83e9eac1868a7ff"
       },
       "source_snapshots": [
         {
           "path": "docs/DASHBOARD-GUIDE.md",
-          "sha256": "b188cf56dd9c45814c24743f78041e0c96e0127bed7f248803d42add836fb6e9"
+          "sha256": "a0eb330a6b6c353626e034cf725b977147d3123e9f4d10214571514b8fd30ebf"
         },
         {
           "path": "scripts/classify-proof-kind.py",
@@ -15201,13 +15201,13 @@
         "dashboard/src/html/validation-report.js"
       ],
       "date": "2026-10-13",
-      "source_revision": "35613c237893d0334b9eee7ab48295cfde5d7726",
-      "scope": "Integrator and independent semantic review of finite quantum protocol integration; reader content retained. External access dates inherited, not re-fetched.",
+      "source_revision": "bc6ed218fb8b104ec098d9b1b4819ef8a192daba",
+      "scope": "RETAIN. Current review renderer matches exact scientific fields and DOI, separates recorded pass from stale/unreviewed/current derivation review, and distinguishes review from build and source authentication. Definition correctly describes registry totals and denies automatic one-sigma statistical validation or independent replication. Concept-specific guide sections remain unchanged; telemetry instructions corrected separately. Local review; inherited external access dates retained.",
       "schema_version": 2,
       "content_sha256": "5a0edda076ba3f2813461b021a6fed626919d4556e5805ddc967aa1660f2ef9f",
       "receipt": {
-        "path": "META/validation-batch-publication-2026-10-13/glossary/empirical-pill-final.json",
-        "sha256": "652e3b8c5a1d4cbadb1e7d55a4ba1556d859efc04776d1eb5311d45d53216024"
+        "path": "META/session-process-landing-2026-10-13/glossary/empirical-pill-guide.json",
+        "sha256": "5f9253888e582fc5cf665962bf2538a0d6d30c2ce6e6b0f6f596bbb2c754cd02"
       },
       "source_snapshots": [
         {
@@ -15220,7 +15220,7 @@
         },
         {
           "path": "docs/DASHBOARD-GUIDE.md",
-          "sha256": "b188cf56dd9c45814c24743f78041e0c96e0127bed7f248803d42add836fb6e9"
+          "sha256": "a0eb330a6b6c353626e034cf725b977147d3123e9f4d10214571514b8fd30ebf"
         },
         {
           "path": "dashboard/src/html/validation-report.js",
@@ -15259,13 +15259,13 @@
         "https://physics.nist.gov/cuu/Uncertainty/coverage.html"
       ],
       "date": "2026-10-13",
-      "source_revision": "35613c237893d0334b9eee7ab48295cfde5d7726",
-      "scope": "Integrator and independent semantic review of finite quantum protocol integration; reader content retained. External access dates inherited, not re-fetched.",
+      "source_revision": "bc6ed218fb8b104ec098d9b1b4819ef8a192daba",
+      "scope": "RETAIN. evRelative accepts finite nonzero values and finite positive uncertainties and divides uncertainty by absolute central value. evAtlas groups domains and plots log10, retaining nonplottable records in the filtered list. The existing limits correctly deny uniform confidence interpretation or proof-strength inference. Concept-specific guide sections remain unchanged; telemetry instructions corrected separately. Local review; inherited external access dates retained.",
       "schema_version": 2,
       "content_sha256": "4a8ad94f9feccddc9f0489d51c063a11620336e72b7b47d02035f8cc83941465",
       "receipt": {
-        "path": "META/validation-batch-publication-2026-10-13/glossary/precision-ladder-final.json",
-        "sha256": "6446f3631a75bbfc5d67aaac3b7b4bf63ba26bf7034fd91865e9e6863f23462f"
+        "path": "META/session-process-landing-2026-10-13/glossary/precision-ladder-guide.json",
+        "sha256": "7efea2b54933c628fcfebdbf9829eda1c46bb062ec3e9e34703549a7616c83d3"
       },
       "source_snapshots": [
         {
@@ -15278,7 +15278,7 @@
         },
         {
           "path": "docs/DASHBOARD-GUIDE.md",
-          "sha256": "b188cf56dd9c45814c24743f78041e0c96e0127bed7f248803d42add836fb6e9"
+          "sha256": "a0eb330a6b6c353626e034cf725b977147d3123e9f4d10214571514b8fd30ebf"
         }
       ]
     },
@@ -15515,18 +15515,18 @@
         "docs/COORDINATION.md"
       ],
       "date": "2026-10-13",
-      "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
-      "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.",
+      "source_revision": "359e06189ca4d1c7cfca2f41f8f2aec1bae814da",
+      "scope": "Current target still runs calibration, core startup, guards and dashboard/report regeneration; integrator-only ownership is explicit. Local source review; external access dates, where present, are inherited rather than re-fetched.",
       "schema_version": 2,
       "content_sha256": "be34286fa1c4bc4c73ff627f3e88556d90b4ff525769816b3429f348da895b57",
       "receipt": {
-        "path": "META/session-954-glossary-review/reviews/supersession.json",
-        "sha256": "cfb504d1de7a90de7ff491a367d59f6d2d1419649977c51312e693457dda6fbf"
+        "path": "META/session-process-landing-2026-10-13/glossary/supersession.json",
+        "sha256": "c003f624c23b9e422f627b8895e0fd27b7c5382059b376943396324fe35b18c3"
       },
       "source_snapshots": [
         {
           "path": "Makefile",
-          "sha256": "57bfc1c300dba8ad16336b1bb158fc75990cdbb8745aae597811e4a1c395feee"
+          "sha256": "0bb79dfe6a60b7ae7a9dccf7e21ced94270fc11dfaff712ec2574657e9d7df5f"
         },
         {
           "path": "docs/COORDINATION.md",
@@ -15783,23 +15783,23 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">Universe metrics are the dashboard’s measured source and graph statistics together with an explicitly assumed energy scenario: connectivity, entropy-derived effective modes, dependent counts, source compression and assumed power times duration.</p>\n<p class=\"entry-scope\">These quantities are not measurements of physical quantum coherence, standard Kolmogorov complexity or metered electricity. The former Landauer-per-proof interpretation was withdrawn; source and producer fingerprints identify each snapshot.</p>\n\n<p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "72557a81c9577cd3c3826f29395f25cd3c78f63f",
       "source": "docs/DASHBOARD-GUIDE.md",
       "sources": [
         "scripts/compute-universe-metrics.py"
       ],
-      "scope": "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.",
+      "date": "2026-10-13",
+      "source_revision": "bc6ed218fb8b104ec098d9b1b4819ef8a192daba",
+      "scope": "RETAIN. Source gzip measurements, graph entropy/effective modes and dependent counts remain separated from assumed energy. compute_energy_estimate explicitly uses assumed45W/3h, measurement_status unmetered, and null Landauer-per-proof fields. Input/producer hashes establish snapshot provenance, not physical quantum coherence, Kolmogorov complexity or metered electricity. Actual daemon telemetry is a separate stream. Concept-specific guide sections remain unchanged; telemetry instructions corrected separately. Local review; inherited external access dates retained.",
       "schema_version": 2,
       "content_sha256": "dccba29ed1f01f59f9eee7180a32c3bbf9da937bd91b99942dc4f89ba858ccfe",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/universe-metrics.json",
-        "sha256": "1351684cf2ac8cc7ac0e1e05163440262bbf8700e64c91b0adc50fe6ac3ad335"
+        "path": "META/session-process-landing-2026-10-13/glossary/universe-metrics-guide.json",
+        "sha256": "4d4e6d29295d130917eecfdff43e6f2ff9efbb78e08af7b07ed16dbcc542ed22"
       },
       "source_snapshots": [
         {
           "path": "docs/DASHBOARD-GUIDE.md",
-          "sha256": "b188cf56dd9c45814c24743f78041e0c96e0127bed7f248803d42add836fb6e9"
+          "sha256": "a0eb330a6b6c353626e034cf725b977147d3123e9f4d10214571514b8fd30ebf"
         },
         {
           "path": "scripts/compute-universe-metrics.py",
@@ -15924,18 +15924,18 @@
       "source": "Makefile",
       "sources": [],
       "date": "2026-10-13",
-      "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
-      "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.",
+      "source_revision": "359e06189ca4d1c7cfca2f41f8f2aec1bae814da",
+      "scope": "The explicit integrity target inventory covers proof, metadata, documentation and workflow checks. The entry avoids a fixed count and any universal correctness guarantee. Local source review; external access dates, where present, are inherited rather than re-fetched.",
       "schema_version": 2,
       "content_sha256": "b69c3740fbd330d339f27c80e1012ba5be47f441b373914130a3486dd937fe69",
       "receipt": {
-        "path": "META/session-954-glossary-review/reviews/integrity.json",
-        "sha256": "90a8c1f2d486b0d2cdc927585343e1739360e57153313408a01d7f6569e140a4"
+        "path": "META/session-process-landing-2026-10-13/glossary/integrity.json",
+        "sha256": "9516b3dcbfc4853fd83e434f5184301aacbd7a96e6b18b4c8b7c2de94a2ce64d"
       },
       "source_snapshots": [
         {
           "path": "Makefile",
-          "sha256": "57bfc1c300dba8ad16336b1bb158fc75990cdbb8745aae597811e4a1c395feee"
+          "sha256": "0bb79dfe6a60b7ae7a9dccf7e21ced94270fc11dfaff712ec2574657e9d7df5f"
         }
       ]
     },
@@ -16094,23 +16094,23 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">The proposal queue records proposed work, its rationale, originating session, authorization level and decision status. Status can change as proposals are decided, withdrawn or expire.</p>\n<p class=\"entry-scope\">It is a managed JSON store, not an immutable append-only historical document. Existing standing authorization must be consulted before treating a proposal as approval-gated.</p>\n\n<p>Source: <code>scripts/proposal-queue.py</code></p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "scripts/proposal-queue.py",
       "sources": [
         "scripts/proposal-queue.py"
       ],
-      "scope": "Records remain present while their status/resolution fields mutate; the baseline correctly avoids immutable-record wording.",
+      "date": "2026-10-13",
+      "source_revision": "359e06189ca4d1c7cfca2f41f8f2aec1bae814da",
+      "scope": "The validated mutable JSON store retains rationale, session, level and status; approval/rejection/withdrawal/expiry mutate state. Existing conversational authorization remains relevant. Local source review; external access dates, where present, are inherited rather than re-fetched.",
       "schema_version": 2,
       "content_sha256": "425d3778d87ca2c8bdfb06e7f16632cf18b7c950f101474c408f0bbdc336c55d",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/proposal-queue.json",
-        "sha256": "d902a94f9127a71a0727b4c6ace8cd55d3c967e932df0232db0cede1dc9d89bd"
+        "path": "META/session-process-landing-2026-10-13/glossary/proposal-queue.json",
+        "sha256": "305c5b4e29d088070d116600f8dbfd79f8ad2676e125120ff01c54565b560088"
       },
       "source_snapshots": [
         {
           "path": "scripts/proposal-queue.py",
-          "sha256": "afabb910ef88da2866eae8df688e9c9ef6ea4d74a42a319ff917f4e786ee4d6b"
+          "sha256": "2583edd7fc23bf170f4fe938c798949f77cdcd753ebc26489852d810d9462b37"
         }
       ]
     },
@@ -16135,23 +16135,23 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">Governance state aggregates operational information such as regime, open proposals, review timing, directives and current audit summaries for briefing and dashboard consumers.</p>\n<p class=\"entry-scope\">It is a generated snapshot. Its freshness and inputs must be checked; a status label or runtime estimate does not certify that every summarized action occurred.</p>\n\n<p>Source: <code>scripts/governance-state.py</code></p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "scripts/governance-state.py",
       "sources": [
         "scripts/governance-state.py"
       ],
-      "scope": "Aggregates cached/generated inputs with freshness labels; it is a snapshot rather than proof of actions.",
+      "date": "2026-10-13",
+      "source_revision": "359e06189ca4d1c7cfca2f41f8f2aec1bae814da",
+      "scope": "The generated snapshot aggregates regime, proposals, review timing, directives and audit summaries and now makes several unavailable/stale inputs explicit. It does not certify completed actions. Local source review; external access dates, where present, are inherited rather than re-fetched.",
       "schema_version": 2,
       "content_sha256": "d0ebde7f9a4a4059b3c3f3e075a976d0ce26af9b6285d28f4eb680ee2ab5612d",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/governance-state.json",
-        "sha256": "5ce4378e6282771478ca7a83d64894c5de933917ae78135f837f9d344e36f11b"
+        "path": "META/session-process-landing-2026-10-13/glossary/governance-state.json",
+        "sha256": "da8cfa9191e48a1fda81fb17133b69737133001f23ef1538a736f48b1d78e4e6"
       },
       "source_snapshots": [
         {
           "path": "scripts/governance-state.py",
-          "sha256": "a7c540b253a53e2c255ba1478932dd84395cb0690ac83107cfb930aca8061300"
+          "sha256": "c35d74d2b5824657626ceaa54d040a1b7d6295957bad91b999c0411e0e41ad26"
         }
       ]
     },
@@ -16174,26 +16174,26 @@
       "title": "Autopilot & operations"
     },
     "aliases": [],
-    "html": "<p class=\"entry-definition\">Temporal awareness is the workflow’s recorded time and scheduling context, including timestamps, previous-activity estimates and usage-window telemetry.</p>\n<p>The temporal helper may approximate activity time from the log file’s modification time. A reset countdown is not a measure of remaining intellectual work or authorization to stop.</p>\n<p>It is a clock and a bookmark, not a reliable measurement of progress.</p>",
+    "html": "<p class=\"entry-definition\">Temporal awareness is the workflow’s recorded time and scheduling context, including timestamps, previous-activity estimates and usage-window telemetry.</p>\n<p>The temporal helper identifies the latest recorded session end from a dated <code>session_end</code> event or an explicit epoch on a session-end log record. Without valid evidence, the end time remains unknown. A reset countdown is not a measure of remaining intellectual work or authorization to stop.</p>\n<p>It is a clock and a bookmark, not a reliable measurement of progress.</p>",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "scripts/temporal-check.sh",
       "sources": [
         "scripts/temporal-check.sh",
         "DIRECTIVES.md"
       ],
-      "scope": "Qualified the previous-activity estimate with its actual mechanism.",
+      "date": "2026-10-13",
+      "source_revision": "359e06189ca4d1c7cfca2f41f8f2aec1bae814da",
+      "scope": "The old mtime sentence is false for this candidate: only dated session_end records or explicit epochs establish prior completion; missing evidence remains unknown. Reset countdown remains neither work progress nor permission to stop. Local source review; external access dates, where present, are inherited rather than re-fetched.",
       "schema_version": 2,
-      "content_sha256": "e377a5fdcfe282de7666457eeea45991dcb39670b2e3422ed47cd696aaabe8eb",
+      "content_sha256": "0bcdbabbe5e8cc1af61f6f2827220602d2fcf4a1524d4189042c416d4b4038a0",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/temporal-awareness.json",
-        "sha256": "84629e9b08c5373775aa6ebb50be8c90ab819e403358b419d7ddcc2551420953"
+        "path": "META/session-process-landing-2026-10-13/glossary/temporal-awareness.json",
+        "sha256": "46bf9029907dc26229da924b9ebf7f2c2048c90e8e09f4d228d9ed3677a2325b"
       },
       "source_snapshots": [
         {
           "path": "scripts/temporal-check.sh",
-          "sha256": "75c55218efc64254fe94f5f965a4ff03347815a9e07c0839b29ec9f30d48c3e8"
+          "sha256": "d61f374352a515196c74c65bd41ea700d50a441143b22cc0f23f665b78186561"
         },
         {
           "path": "DIRECTIVES.md",
@@ -16208,8 +16208,8 @@
       "docs/SESSION-CONTINUITY.md"
     ],
     "editorial_review": {
-      "date": "2026-10-11",
-      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Qualified the previous-activity estimate with its actual mechanism."
+      "date": "2026-10-13",
+      "scope": "Corrected prior-session timing to dated completion records or explicit epochs. Definition, limits, analogy and unchanged illustration compared with the audited helper and standing directives."
     }
   },
   {
@@ -16222,23 +16222,23 @@
     "aliases": [],
     "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"34\" cy=\"34\" r=\"18\" stroke=\"currentColor\"></circle><line stroke=\"var(--heading)\" stroke-width=\"2.4\" x1=\"47\" x2=\"66\" y1=\"47\" y2=\"66\"></line><circle cx=\"34\" cy=\"34\" fill=\"var(--accent2)\" r=\"3\" stroke=\"none\"></circle><circle cx=\"34\" cy=\"23\" fill=\"var(--ok)\" r=\"2\" stroke=\"none\"></circle><circle cx=\"45\" cy=\"34\" fill=\"var(--ok)\" r=\"2\" stroke=\"none\"></circle><circle cx=\"34\" cy=\"45\" fill=\"var(--ok)\" r=\"2\" stroke=\"none\"></circle><circle cx=\"23\" cy=\"34\" fill=\"var(--warn)\" r=\"2\" stroke=\"none\"></circle><line stroke=\"var(--rule)\" stroke-width=\"1.2\" x1=\"34\" x2=\"34\" y1=\"23\" y2=\"45\"></line><line stroke=\"var(--rule)\" stroke-width=\"1.2\" x1=\"23\" x2=\"45\" y1=\"34\" y2=\"34\"></line></svg>\n<p class=\"entry-definition\">The meta-review loop periodically combines project signals about anchor progress, honesty findings, emissions, vocabulary, contract adherence, loop behavior and directives.</p>\n<p>The current due check uses twenty sessions or thirty days since the last recorded review. These are heuristic summaries of available records; a passing report does not establish complete policy compliance or scientific correctness.</p>\n<p>Like reviewing a voyage’s log, it helps identify patterns that are difficult to see during individual maneuvers.</p>",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "scripts/meta-review.py",
       "sources": [
         "scripts/meta-review.py"
       ],
-      "scope": "Removed hard-coded timeout and exhaustive-review implications.",
+      "date": "2026-10-13",
+      "source_revision": "359e06189ca4d1c7cfca2f41f8f2aec1bae814da",
+      "scope": "The seven named check families and cadence of 20 sessions or 30 days remain current. First/malformed state additionally forces review; the entry does not claim otherwise or certify exhaustive compliance. Local source review; external access dates, where present, are inherited rather than re-fetched.",
       "schema_version": 2,
       "content_sha256": "6738d091224e9ddced7e2c5ddf9f8b57a6b1b73b03c39294fddaee7941f4acc4",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/meta-review.json",
-        "sha256": "9e595ce096562781f8f41ea188991e3cb023f8d4ef4d5d783b14c993bcc683a1"
+        "path": "META/session-process-landing-2026-10-13/glossary/meta-review.json",
+        "sha256": "594c24be03224c5eada854e0635f9be8d0e0ff90f77b981524e2a41cf9f1d378"
       },
       "source_snapshots": [
         {
           "path": "scripts/meta-review.py",
-          "sha256": "7cdda91751ad9af28c341633ddc2eb5cf3cc0ab2295014761d321f0d3b807517"
+          "sha256": "76d5b85e33073f79a3e07fb71de16dc5419feb5240b470dcccb4e53cf7e35915"
         }
       ]
     },
@@ -16261,24 +16261,24 @@
     "aliases": [],
     "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><line stroke=\"var(--fg-dim)\" stroke-width=\"2.4\" x1=\"16\" x2=\"16\" y1=\"14\" y2=\"66\"></line><line stroke=\"var(--rule)\" stroke-dasharray=\"3 4\" x1=\"16\" x2=\"50\" y1=\"24\" y2=\"40\"></line><rect height=\"12\" rx=\"2\" stroke=\"var(--warn)\" width=\"18\" x=\"48\" y=\"34\"></rect><line stroke=\"currentColor\" x1=\"16\" x2=\"30\" y1=\"24\" y2=\"30\"></line><rect height=\"10\" rx=\"2\" stroke=\"var(--ok)\" stroke-dasharray=\"2 3\" width=\"14\" x=\"22\" y=\"22\"></rect><path d=\"M52 58 Q57 54 62 58 T72 58\" stroke=\"var(--accent2)\" stroke-width=\"1.4\"></path></svg>\n<p class=\"entry-definition\">Drift detection compares project descriptions or recorded behavior with the state and policies they are meant to describe. PhysProof uses several targeted checks and the periodic meta-review to surface discrepancies.</p>\n<p>These checks cover different risks, including stale narration, missing disclosures and operational deviations. They are limited by their inputs and patterns; the modesty audit specifically targets selected stale under-claims.</p>\n<p>A warning is a prompt to compare the story with its evidence, not an automatic verdict that the story is false.</p>",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "scripts/meta-review.py",
       "sources": [
         "scripts/meta-review.py",
         "scripts/detect-modesty-drift.py"
       ],
-      "scope": "Corrected the claim that all meta-review drift checks only detect overclaims.",
+      "date": "2026-10-13",
+      "source_revision": "359e06189ca4d1c7cfca2f41f8f2aec1bae814da",
+      "scope": "Periodic targeted checks compare records against policy; the modesty detector specifically covers selected stale under-claims using documented conservative patterns. Findings remain prompts for checking. Local source review; external access dates, where present, are inherited rather than re-fetched.",
       "schema_version": 2,
       "content_sha256": "69dc88a3f8ed6385aa070114f1328d7073e83ae5038a9cb3fd18d9185179b3f1",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/drift-detection.json",
-        "sha256": "a949a6da2c6c257f0c8594acb8861df63d47075c46a53e338c742b06f589b715"
+        "path": "META/session-process-landing-2026-10-13/glossary/drift-detection.json",
+        "sha256": "ba840f6a03d246c386395e15232c2b7777946fd6947d468225e93844ae139cd3"
       },
       "source_snapshots": [
         {
           "path": "scripts/meta-review.py",
-          "sha256": "7cdda91751ad9af28c341633ddc2eb5cf3cc0ab2295014761d321f0d3b807517"
+          "sha256": "76d5b85e33073f79a3e07fb71de16dc5419feb5240b470dcccb4e53cf7e35915"
         },
         {
           "path": "scripts/detect-modesty-drift.py",
@@ -16380,23 +16380,23 @@
     "aliases": [],
     "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><path d=\"M14 64 L34 26 L44 44 L52 32 L66 64 Z\" stroke=\"currentColor\"></path><line stroke=\"var(--heading)\" x1=\"34\" x2=\"34\" y1=\"26\" y2=\"12\"></line><path d=\"M34 12 L48 16 L34 20 Z\" fill=\"var(--ok)\" stroke=\"none\"></path><circle cx=\"34\" cy=\"26\" fill=\"var(--accent2)\" r=\"2.5\" stroke=\"none\"></circle><path d=\"M14 64 L66 64\" stroke=\"var(--rule)\"></path><path d=\"M52 32 L57 38\" stroke=\"var(--fg-dim)\" stroke-dasharray=\"2 3\"></path></svg>\n<p class=\"entry-definition\">A session objective states the work the session intends to accomplish and what outcome would count as progress. The briefing derives candidates and fallbacks from current priority, regime and blocker records.</p>\n<p>It is a plan to be revised as evidence changes, not proof that a selected statement is true or a license to reserve a session independently of the integrator.</p>\n<p>Like naming a destination before setting out, it helps explain a change of route without treating the original route as guaranteed.</p>",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "72557a81c9577cd3c3826f29395f25cd3c78f63f",
       "source": "scripts/compose-briefing.py",
       "sources": [
         "docs/COORDINATION.md"
       ],
-      "scope": "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.",
+      "date": "2026-10-13",
+      "source_revision": "359e06189ca4d1c7cfca2f41f8f2aec1bae814da",
+      "scope": "The objective derives ranked primary/fallback targets and blocker/wall information from priority, regime and sorry records. The new producer failure state prevents stale-regime objective reuse. Integrator-only session ownership remains distinct from planning. Local source review; external access dates, where present, are inherited rather than re-fetched.",
       "schema_version": 2,
       "content_sha256": "6d813c6fc3774787eb2b839512af828b2020c19f6f48c88c24cd17627273e6df",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/session-objective.json",
-        "sha256": "3d9283d9702226f3f65ffabd92696acc5672329e58638d1a8309b3692e9050df"
+        "path": "META/session-process-landing-2026-10-13/glossary/session-objective.json",
+        "sha256": "43750013516429d433d6cb5fd3412947ae2d58d350ffd46f14a239afd62fcfd7"
       },
       "source_snapshots": [
         {
           "path": "scripts/compose-briefing.py",
-          "sha256": "e35933ca021c1499a3cc53cbc1c39a8c0f4de7fb8b087e91aca29e28ecdcd5b2"
+          "sha256": "0fde30314428c154a59dd3b34c8fa67bc94efe17b40668585618c14ccd62b86c"
         },
         {
           "path": "docs/COORDINATION.md",
@@ -17010,13 +17010,13 @@
         "Makefile"
       ],
       "date": "2026-10-13",
-      "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
-      "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.",
+      "source_revision": "359e06189ca4d1c7cfca2f41f8f2aec1bae814da",
+      "scope": "Make delegates to source-and-ledger extraction of signature, hypotheses, blockers, contagion, sketches and strategy hints; it consumes sketch metadata rather than computing completeness or kernel prerequisites. Local source review; external access dates, where present, are inherited rather than re-fetched.",
       "schema_version": 2,
       "content_sha256": "9b6c5351fe5b0f546e0951df266e4ae9cf72a7d3e3482108916ca50d72df65b7",
       "receipt": {
-        "path": "META/session-954-glossary-review/reviews/obligations.json",
-        "sha256": "a6b405e8538fea6529ac9c3bfc4440838cd03d3b0e8f43d322d83fd1781b4bd1"
+        "path": "META/session-process-landing-2026-10-13/glossary/obligations.json",
+        "sha256": "760694e4d33f71620977dfe0ce1c48e5b4b809e371ef26ffe48a0518c818aea8"
       },
       "source_snapshots": [
         {
@@ -17025,7 +17025,7 @@
         },
         {
           "path": "Makefile",
-          "sha256": "57bfc1c300dba8ad16336b1bb158fc75990cdbb8745aae597811e4a1c395feee"
+          "sha256": "0bb79dfe6a60b7ae7a9dccf7e21ced94270fc11dfaff712ec2574657e9d7df5f"
         }
       ]
     },

@@ -1,0 +1,62 @@
+{
+  "id": "temporal-awareness",
+  "author": "Codex designated lifecycle integrator with independent reviewer suggest_direction",
+  "recorded_at": "2026-10-13T22:20:35.557551+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/temporal-awareness.json",
+    "sha256": "84629e9b08c5373775aa6ebb50be8c90ab819e403358b419d7ddcc2551420953"
+  },
+  "entry": {
+    "id": "temporal-awareness",
+    "title": "temporal awareness",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Temporal awareness is the workflow’s recorded time and scheduling context, including timestamps, previous-activity estimates and usage-window telemetry.</p>\n<p>The temporal helper identifies the latest recorded session end from a dated <code>session_end</code> event or an explicit epoch on a session-end log record. Without valid evidence, the end time remains unknown. A reset countdown is not a measure of remaining intellectual work or authorization to stop.</p>\n<p>It is a clock and a bookmark, not a reliable measurement of progress.</p>",
+    "review": {
+      "source": "scripts/temporal-check.sh",
+      "sources": [
+        "scripts/temporal-check.sh",
+        "DIRECTIVES.md"
+      ],
+      "date": "2026-10-13",
+      "source_revision": "359e06189ca4d1c7cfca2f41f8f2aec1bae814da",
+      "scope": "The old mtime sentence is false for this candidate: only dated session_end records or explicit epochs establish prior completion; missing evidence remains unknown. Reset countdown remains neither work progress nor permission to stop. Local source review; external access dates, where present, are inherited rather than re-fetched."
+    },
+    "match_terms": [
+      "temporal awareness"
+    ],
+    "source_references": [
+      "docs/SESSION-CONTINUITY.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-13",
+      "scope": "Corrected prior-session timing to dated completion records or explicit epochs. Definition, limits, analogy and unchanged illustration compared with the audited helper and standing directives."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/temporal-check.sh",
+        "revision_or_access_date": "Git revision 359e06189ca4d1c7cfca2f41f8f2aec1bae814da",
+        "sha256_if_local": "d61f374352a515196c74c65bd41ea700d50a441143b22cc0f23f665b78186561",
+        "lines_or_sections": "1-3,21-65,98-111",
+        "supports": "Prior completion uses dated session_end events or explicit epochs; absent valid evidence remains unknown, with no log-mtime inference."
+      },
+      {
+        "path_or_url": "DIRECTIVES.md",
+        "revision_or_access_date": "Git revision 359e06189ca4d1c7cfca2f41f8f2aec1bae814da",
+        "sha256_if_local": "6871a0b3add26c63ed92ca7b70f688d08058ffbcd3414a77073c948c8182bad1",
+        "lines_or_sections": "Reset cycle vs capacity,379; current loop stop scope,54-60",
+        "supports": "Reset countdown does not determine the work remaining."
+      }
+    ],
+    "findings": [
+      "The old mtime sentence is false for this candidate: only dated session_end records or explicit epochs establish prior completion; missing evidence remains unknown. Reset countdown remains neither work progress nor permission to stop."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "limits": "Source review establishes the described implementation and policy scope; actual startup, closeout and publication are separate runtime receipts."
+  }
+}

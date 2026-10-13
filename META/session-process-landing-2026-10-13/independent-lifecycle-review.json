@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex independent lifecycle reviewer (/root/a1_reflection_map)",
+  "created_at": "2026-10-13T22:20:55.402337+00:00",
+  "status": "PASS_SOURCE_AND_RECORDED_EVIDENCE_WITH_INTEGRATION_BOUNDARIES",
+  "candidate": "5f0ffba901c0f819bd2577d087e9664c01455af8",
+  "canonical_reference": "0f2368c1969f3a5fcf39506fa41c6d8956ca8518",
+  "merge_base": "59f2bda17c14121040a3c36e2143b58b258e377c",
+  "candidate_signature": "G mischa <github+mischa@thisness.us>",
+  "scope": "Read-only independent startup, closeout, daemon and supporting briefing/governance audit; no builds, tests, generators, lifecycle, repository edits or publication were executed by this reviewer.",
+  "blocking_source_findings": [],
+  "path_reviews": [
+    {
+      "paths": [
+        "scripts/_session-lib.sh",
+        "scripts/start-session.sh",
+        "scripts/start-parallel-session.sh",
+        "scripts/session-loop.sh",
+        "Makefile"
+      ],
+      "finding": "Canonical/main/worker checks precede lifecycle mutation; inherited Git overrides cannot redirect guarded lifecycle work. Startup scanner failures propagate, warm state is validated rather than evaluated as raw shell, cold failure clears readiness, and failed push prevents publication. Parallel assignments are advisory and preserve the full briefing."
+    },
+    {
+      "paths": [
+        "scripts/end-session.sh",
+        "scripts/superend-session.sh"
+      ],
+      "finding": "Core integrity failures stop before committing; superend checks authored continuity first; failed commit/origin push does not continue to publication. The ordinary EXIT trap preserves the original nonzero status and emits incomplete closeout. Teardown failure is propagated; existing worktree/branch deletion remains disabled."
+    },
+    {
+      "paths": [
+        "scripts/_daemon_identity.py",
+        "scripts/start-daemons.sh",
+        "scripts/daemon-supervisor.py",
+        "scripts/emit-sysmetrics.py",
+        "scripts/push-inverter.sh",
+        "scripts/_session-lib.sh"
+      ],
+      "finding": "Daemon identity requires expected interpreter and exact script path in the current checkout. Startup readiness/registry writes propagate failure; teardown shares the launcher lock, validates identities before signals, confirms termination, and preserves unresolved/replaced PID receipts. Long-lived launch closes startup fd9."
+    },
+    {
+      "paths": [
+        "scripts/compose-briefing.py",
+        "scripts/mark-briefing-ingested.sh",
+        ".claude/hooks/enforce-briefing-ingestion.js",
+        "scripts/temporal-check.sh",
+        "scripts/governance-state.py",
+        "scripts/meta-review.py"
+      ],
+      "finding": "Missing build/docs/governance evidence is labelled unknown/unverified rather than clean. Regime exit classification is paired with a fresh validated payload; temporal completion requires a dated event/epoch. Handshake is labelled liveness only; documentation hook uses the calling transcript and validates verifier exit/status consistency."
+    },
+    {
+      "paths": [
+        "scripts/tests/test-session-lifecycle.py",
+        "tests/test-session-daemons.py",
+        "tests/test-session-make-boundaries.py",
+        "tests/test-briefing-pipeline.py",
+        "tests/header-stats-regression.mjs"
+      ],
+      "finding": "Inspected tests include negative worker/override, failing producer/commit/push, daemon ownership/signal failure/replacement/lock, stale regime and unavailable evidence cases. They exercise actual shipped function/entrypoint code in disposable fixtures with expensive/external operations stubbed; recorded tests were not rerun."
+    }
+  ],
+  "evidence": {
+    "accepted_source_manifest": {
+      "path": "META/session-process-integration-2026-10-13/aggregate/acceptance-source-receipt.json",
+      "sha256": "55a908ab30290c674a5d59ec4b3a85ba59718e1b3161497f070e34284261c043",
+      "verified_files": 42,
+      "mismatches": []
+    },
+    "unchanged_since_passing_test_source": "40f983829e0f662dc153ac1eea0d3e38473685ee",
+    "source_delta_after_test": [],
+    "make_test": {
+      "exit_code": 0,
+      "elapsed_seconds": 173.4,
+      "receipt_sha256": "a285f00372a39ec515db21664d024a4a674cf18a4a9673437669570d780ec85b",
+      "log_sha256": "deb48cf17e04a4292e8f8a4db43d5645ce34e054a88bae6b1c144458bdbcd5ce"
+    },
+    "full_build": {
+      "source_sha": "f3251b95c381e3440ea412e3daa65f757aa8350a",
+      "exit_code": 0,
+      "jobs": 9058,
+      "production_input_count": 756,
+      "complete_production_input_set": true,
+      "input_mismatches": [],
+      "log_sha256": "d31a26450499712e50329421a6fe602babd7fd20adbf1f33d7aab85b24ed3d24",
+      "scope": "Cached full wrapper build, not independent kernel replay; all ten dependency pins and clean states recorded."
+    },
+    "strict_local_browser_smoke": {
+      "source_sha": "b867fe83fbd8249263396a6f6ce792853e582e85",
+      "passes": 16,
+      "hard_failures": 0,
+      "built_in_soft_warnings": 1,
+      "scope": "Mocked API local smoke, not production KV/deployment evidence; source equivalence to final candidate verified."
+    },
+    "hash_manifests": {
+      "evidence-sha256.json": {
+        "count": 63,
+        "sha256": "713272a29788c3db22a5a0d1bccf461dff9d808dc54116638b75d8b0c62f19bb",
+        "mismatches": []
+      },
+      "build-followup/sha256.json": {
+        "count": 4,
+        "sha256": "7d89756903bb2984f1ae81ac8c43ed2f8d83be1da442e0a858b00dd2b5a0f9df",
+        "mismatches": []
+      },
+      "final-browser-smoke/sha256.json": {
+        "count": 18,
+        "sha256": "c3961c5eda333b2fe1ea66994da2cfafa60f3fbc47bc93129be7aabd64073a1e",
+        "mismatches": []
+      }
+    },
+    "superseded_failure_preserved": "final-make-test/header-mutations failure at b867 reflects catalogue growth; accepted header repair and successful acceptance suite are later distinct records."
+  },
+  "integration_boundaries": [
+    {
+      "id": "canonical_history",
+      "required": true,
+      "detail": "Candidate diverges from canonical at59f2bda. Do not replace canonical tree with candidate tree: preserve canonical publication receipts, continuity/event records and journal history from0f2368c; regenerate pure reports after normal merge."
+    },
+    {
+      "id": "broad_staging",
+      "required": true,
+      "paths": [
+        "scripts/_session-lib.sh:191",
+        "scripts/end-session.sh:1426",
+        "scripts/end-session.sh:1534",
+        "scripts/superend-session.sh:793"
+      ],
+      "detail": "Broad tracked/directory staging is inherited unchanged and is not path-claim isolation. It can include unrelated modifications/new files. The real runtime must start from an integrator-reviewed clean or wholly owned canonical dirty set, with concurrent writer ownership checked; do not infer that these location checks make arbitrary dirty closeout safe."
+    },
+    {
+      "id": "glossary",
+      "required": true,
+      "detail": "Worker documents nine affected review bindings, including temporal-awareness prose that still permits log-mtime inference. Correct that proposition and renew actual final source pins before publication; dated session_end evidence now governs completion."
+    },
+    {
+      "id": "runtime",
+      "required": true,
+      "detail": "One actual startup/closeout, canonical integrated checks and exact public readback remain integrator gates. These fixtures and source hashes do not establish their execution."
+    },
+    {
+      "id": "daemon_limit",
+      "required": false,
+      "detail": "Cooperative locks/command-path checks do not provide PID-generation handles or fence nonparticipating/cross-machine writers. Visible zombies remain unresolved conservatively; no atomic lifecycle rollback is claimed."
+    }
+  ]
+}

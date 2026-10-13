@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-13T22:28:56.149439+00:00",
+  "reviewer": "Codex independent lifecycle/glossary reviewer (/root/a1_reflection_map)",
+  "source_head": "359e06189ca4d1c7cfca2f41f8f2aec1bae814da",
+  "status": "PASS_FOUR_READER_RETENTIONS",
+  "scope": "Read-only semantic review against integrated code and narrow telemetry/daemon guide correction. No tests/builds/generation/lifecycle/source edits/external fetching. Guide itself awaits two remaining wording corrections noted separately.",
+  "binding_count": 4,
+  "binding_ids": [
+    "trust-pyramid",
+    "empirical-pill",
+    "precision-ladder",
+    "universe-metrics"
+  ],
+  "nonbinding_contextual_mentions": [
+    "dependency-dag",
+    "dependency-depth",
+    "atlas-frontier",
+    "trust-weighted"
+  ],
+  "entries": [
+    {
+      "id": "trust-pyramid",
+      "verdict": "RETAIN_ALL_READER_FIELDS",
+      "content_sha256": "6f2b0cc438e3a76dd609055dc640289f993d9436e1219dab58cd7169f690f005",
+      "html_sha256": "b649312ea35f035853c4c4b1c8d9d9aa239f3371a909e8d4ab360d332645810e",
+      "embedded_svg_count": 0,
+      "embedded_img_count": 0,
+      "pictograph_fields": [],
+      "prior_receipt": {
+        "path": "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/trust-pyramid.json",
+        "sha256": "133153d21ae10fb7d9f3f20a9097f3133017e111351d00dbfc194985a94b18a4"
+      },
+      "source_hash_changes": [
+        "docs/DASHBOARD-GUIDE.md"
+      ],
+      "unchanged_supporting_sources": [
+        {
+          "path": "scripts/classify-proof-kind.py",
+          "sha256": "23976f7cc43e7e83c1fb30343e290428e515c7f51137ee44673b13673174a87d"
+        }
+      ],
+      "manual_support_to_preserve": [
+        {
+          "path_or_url": "docs/DASHBOARD-GUIDE.md",
+          "lines_or_sections": "Routes; Status Bar; proof-kind breakdown modal",
+          "supports": "The paradigm route is retired; current proof-kind and axiom displays expose evidence grades.",
+          "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+          "sha256_if_local": "b188cf56dd9c45814c24743f78041e0c96e0127bed7f248803d42add836fb6e9"
+        }
+      ],
+      "finding": "RETAIN. Evidence grades remain presentation of proved, conditional, assumed and open results. The genuine bucket is a default classifier label, not independent semantic review. Retired paradigm route and current proof-kind/axiom surfaces remain accurately described. Telemetry lifecycle changes do not alter this claim.",
+      "locators": {
+        "docs/DASHBOARD-GUIDE.md": "32,40,123,201-214",
+        "scripts/classify-proof-kind.py": "3-29",
+        "dashboard/src/html/client-app.js": "4634 onward (proof-kind modal)"
+      }
+    },
+    {
+      "id": "empirical-pill",
+      "verdict": "RETAIN_ALL_READER_FIELDS",
+      "content_sha256": "5a0edda076ba3f2813461b021a6fed626919d4556e5805ddc967aa1660f2ef9f",
+      "html_sha256": "0046287226b58fe8266244e686f07e221e1f34c47574411d12fadb0d402076fd",
+      "embedded_svg_count": 0,
+      "embedded_img_count": 0,
+      "pictograph_fields": [],
+      "prior_receipt": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/empirical-pill-final.json",
+        "sha256": "652e3b8c5a1d4cbadb1e7d55a4ba1556d859efc04776d1eb5311d45d53216024"
+      },
+      "source_hash_changes": [
+        "docs/DASHBOARD-GUIDE.md"
+      ],
+      "unchanged_supporting_sources": [
+        {
+          "path": "dashboard/src/html/client-app.js",
+          "sha256": "04642fd31a5b26ae2996499c2431fdfc04f2fea91d95df38a2b522fce66f8f8c"
+        },
+        {
+          "path": "docs/VALIDATION-AS-PROOF.md",
+          "sha256": "5c6de0f99a47eb3794297f3563d5f3c5b78d6c8cc956d8d354ef9253852a00d8"
+        },
+        {
+          "path": "dashboard/src/html/validation-report.js",
+          "sha256": "7e6acbde4a0d2872b58d15c7dcf74b844d7315a93e4675d3a433726136989db8"
+        }
+      ],
+      "manual_support_to_preserve": [
+        {
+          "path_or_url": "docs/DASHBOARD-GUIDE.md",
+          "lines_or_sections": "125-138",
+          "supports": "Current empirical report presents benchmark records, uncertainty atlas and individually interpreted verdicts.",
+          "revision_or_access_date": "Git revision 35613c237893d0334b9eee7ab48295cfde5d7726",
+          "sha256_if_local": "b188cf56dd9c45814c24743f78041e0c96e0127bed7f248803d42add836fb6e9"
+        }
+      ],
+      "finding": "RETAIN. Current review renderer matches exact scientific fields and DOI, separates recorded pass from stale/unreviewed/current derivation review, and distinguishes review from build and source authentication. Definition correctly describes registry totals and denies automatic one-sigma statistical validation or independent replication.",
+      "locators": {
+        "docs/DASHBOARD-GUIDE.md": "123-138",
+        "dashboard/src/html/validation-report.js": "10-34,186-193",
+        "docs/VALIDATION-AS-PROOF.md": "39-53,109-114,163-179 (unchanged inherited support)"
+      }
+    },
+    {
+      "id": "precision-ladder",
+      "verdict": "RETAIN_ALL_READER_FIELDS",
+      "content_sha256": "4a8ad94f9feccddc9f0489d51c063a11620336e72b7b47d02035f8cc83941465",
+      "html_sha256": "fec1768350ff6a7bb50c487f5ab6466cac08f6237356d0a6034242c831f1de36",
+      "embedded_svg_count": 0,
+      "embedded_img_count": 0,
+      "pictograph_fields": [],
+      "prior_receipt": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/precision-ladder-final.json",
+        "sha256": "6446f3631a75bbfc5d67aaac3b7b4bf63ba26bf7034fd91865e9e6863f23462f"
+      },
+      "source_hash_changes": [
+        "docs/DASHBOARD-GUIDE.md"
+      ],
+      "unchanged_supporting_sources": [
+        {
+          "path": "dashboard/src/html/client-app.js",
+          "sha256": "04642fd31a5b26ae2996499c2431fdfc04f2fea91d95df38a2b522fce66f8f8c"
+        },
+        {
+          "path": "dashboard/src/html/validation-report.js",
+          "sha256": "7e6acbde4a0d2872b58d15c7dcf74b844d7315a93e4675d3a433726136989db8"
+        }
+      ],
+      "manual_support_to_preserve": [
+        {
+          "path_or_url": "docs/DASHBOARD-GUIDE.md",
+          "lines_or_sections": "125-138",
+          "supports": "Names the current empirical report an uncertainty atlas.",
+          "revision_or_access_date": "Git revision 35613c237893d0334b9eee7ab48295cfde5d7726",
+          "sha256_if_local": "b188cf56dd9c45814c24743f78041e0c96e0127bed7f248803d42add836fb6e9"
+        }
+      ],
+      "finding": "RETAIN. evRelative accepts finite nonzero values and finite positive uncertainties and divides uncertainty by absolute central value. evAtlas groups domains and plots log10, retaining nonplottable records in the filtered list. The existing limits correctly deny uniform confidence interpretation or proof-strength inference.",
+      "locators": {
+        "docs/DASHBOARD-GUIDE.md": "125-138",
+        "dashboard/src/html/validation-report.js": "140-150,197-218"
+      }
+    },
+    {
+      "id": "universe-metrics",
+      "verdict": "RETAIN_ALL_READER_FIELDS",
+      "content_sha256": "dccba29ed1f01f59f9eee7180a32c3bbf9da937bd91b99942dc4f89ba858ccfe",
+      "html_sha256": "7bd3d979fbac87cad31578a7041756ba58a9268303bc3cfa88b1e5376ea1bd5f",
+      "embedded_svg_count": 0,
+      "embedded_img_count": 0,
+      "pictograph_fields": [],
+      "prior_receipt": {
+        "path": "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/universe-metrics.json",
+        "sha256": "1351684cf2ac8cc7ac0e1e05163440262bbf8700e64c91b0adc50fe6ac3ad335"
+      },
+      "source_hash_changes": [
+        "docs/DASHBOARD-GUIDE.md"
+      ],
+      "unchanged_supporting_sources": [
+        {
+          "path": "scripts/compute-universe-metrics.py",
+          "sha256": "f744ff2e58b845920771c0180f8afa4ca357e5cc39ea2bc22f3cbd735772861a"
+        }
+      ],
+      "manual_support_to_preserve": [
+        {
+          "path_or_url": "docs/DASHBOARD-GUIDE.md",
+          "lines_or_sections": "92-121",
+          "supports": "Source/graph statistics, assumed energy and fingerprints; withdrawn Landauer-per-proof interpretation.",
+          "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+          "sha256_if_local": "b188cf56dd9c45814c24743f78041e0c96e0127bed7f248803d42add836fb6e9"
+        }
+      ],
+      "finding": "RETAIN. Source gzip measurements, graph entropy/effective modes and dependent counts remain separated from assumed energy. compute_energy_estimate explicitly uses assumed45W/3h, measurement_status unmetered, and null Landauer-per-proof fields. Input/producer hashes establish snapshot provenance, not physical quantum coherence, Kolmogorov complexity or metered electricity. Actual daemon telemetry is a separate stream.",
+      "locators": {
+        "docs/DASHBOARD-GUIDE.md": "92-121",
+        "scripts/compute-universe-metrics.py": "116-170,279-315,573-694,705 onward,955-980"
+      }
+    }
+  ],
+  "renewal_instructions": "Append new immutable receipts after guide final bytes/commit are fixed. Retain all old receipts and every reader-facing field. Preserve concept-specific guide locators, all before edited telemetry section; preserve unchanged source locators/support. Do not update external access dates. None of these four reader entries contains embedded imagery/pictographs, and no pictograph elsewhere requires changes."
+}

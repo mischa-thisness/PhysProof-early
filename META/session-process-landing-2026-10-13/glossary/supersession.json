@@ -1,0 +1,63 @@
+{
+  "id": "supersession",
+  "author": "Codex designated lifecycle integrator with independent reviewer suggest_direction",
+  "recorded_at": "2026-10-13T22:20:35.548567+00:00",
+  "supersedes_receipt": {
+    "path": "META/session-954-glossary-review/reviews/supersession.json",
+    "sha256": "cfb504d1de7a90de7ff491a367d59f6d2d1419649977c51312e693457dda6fbf"
+  },
+  "entry": {
+    "id": "supersession",
+    "title": "supersession",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A supersession is the project’s expanded session-start workflow, combining calibration, core startup, guards and report or dashboard regeneration through the current Makefile target.</p>\n<p>Under the coordination contract, the named integrator owns this global workflow. A worker supplies scoped changes and evidence from its own worktree rather than invoking supersession independently.</p>\n<p>Like an opening inspection, it records the checks that ran; a completed checklist does not guarantee every mathematical statement or physical interpretation is correct.</p>",
+    "review": {
+      "source": "Makefile",
+      "sources": [
+        "docs/COORDINATION.md"
+      ],
+      "date": "2026-10-13",
+      "source_revision": "359e06189ca4d1c7cfca2f41f8f2aec1bae814da",
+      "scope": "Current target still runs calibration, core startup, guards and dashboard/report regeneration; integrator-only ownership is explicit. Local source review; external access dates, where present, are inherited rather than re-fetched."
+    },
+    "match_terms": [
+      "proof supersession",
+      "superseded proof"
+    ],
+    "source_references": [
+      "Makefile",
+      "docs/COORDINATION.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Added current integrator ownership to a lifecycle command."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "Makefile",
+        "lines_or_sections": "280-317",
+        "supports": "The target still performs calibration,startup,guards and regeneration. The named integrator owns global lifecycle under the coordination contract.",
+        "revision_or_access_date": "Git revision 359e06189ca4d1c7cfca2f41f8f2aec1bae814da",
+        "sha256_if_local": "0bb79dfe6a60b7ae7a9dccf7e21ced94270fc11dfaff712ec2574657e9d7df5f"
+      },
+      {
+        "path_or_url": "docs/COORDINATION.md",
+        "lines_or_sections": "20-44",
+        "supports": "Global lifecycle belongs to the integrator; registry receipt checks add no worker publication authority.",
+        "revision_or_access_date": "Git revision 359e06189ca4d1c7cfca2f41f8f2aec1bae814da",
+        "sha256_if_local": "3f39c9651d9cceeb0d4a8d9e0159c39faa24a47520f64bac3afcc0dc3a181676"
+      }
+    ],
+    "findings": [
+      "Current target still runs calibration, core startup, guards and dashboard/report regeneration; integrator-only ownership is explicit."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Source review establishes the described implementation and policy scope; actual startup, closeout and publication are separate runtime receipts."
+  }
+}

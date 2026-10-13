@@ -1,0 +1,62 @@
+{
+  "id": "universe-metrics",
+  "author": "Codex designated lifecycle integrator with independent reviewer a1_reflection_map",
+  "recorded_at": "2026-10-13T22:30:22.460356+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/universe-metrics.json",
+    "sha256": "1351684cf2ac8cc7ac0e1e05163440262bbf8700e64c91b0adc50fe6ac3ad335"
+  },
+  "entry": {
+    "id": "universe-metrics",
+    "title": "universe metrics",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Universe metrics are the dashboard’s measured source and graph statistics together with an explicitly assumed energy scenario: connectivity, entropy-derived effective modes, dependent counts, source compression and assumed power times duration.</p>\n<p class=\"entry-scope\">These quantities are not measurements of physical quantum coherence, standard Kolmogorov complexity or metered electricity. The former Landauer-per-proof interpretation was withdrawn; source and producer fingerprints identify each snapshot.</p>\n\n<p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>\n",
+    "review": {
+      "source": "docs/DASHBOARD-GUIDE.md",
+      "sources": [
+        "scripts/compute-universe-metrics.py"
+      ],
+      "date": "2026-10-13",
+      "source_revision": "bc6ed218fb8b104ec098d9b1b4819ef8a192daba",
+      "scope": "RETAIN. Source gzip measurements, graph entropy/effective modes and dependent counts remain separated from assumed energy. compute_energy_estimate explicitly uses assumed45W/3h, measurement_status unmetered, and null Landauer-per-proof fields. Input/producer hashes establish snapshot provenance, not physical quantum coherence, Kolmogorov complexity or metered electricity. Actual daemon telemetry is a separate stream. Concept-specific guide sections remain unchanged; telemetry instructions corrected separately. Local review; inherited external access dates retained."
+    },
+    "match_terms": [
+      "universe metrics"
+    ],
+    "source_references": [
+      "docs/DASHBOARD-GUIDE.md",
+      "scripts/compute-universe-metrics.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/DASHBOARD-GUIDE.md",
+        "lines_or_sections": "92-121",
+        "supports": "Source/graph statistics, assumed energy and fingerprints; withdrawn Landauer-per-proof interpretation.",
+        "revision_or_access_date": "Git revision bc6ed218fb8b104ec098d9b1b4819ef8a192daba",
+        "sha256_if_local": "a0eb330a6b6c353626e034cf725b977147d3123e9f4d10214571514b8fd30ebf"
+      },
+      {
+        "path_or_url": "scripts/compute-universe-metrics.py",
+        "lines_or_sections": "116-170, 279-314, 552-694",
+        "supports": "Graph measures, gzip ratios and assumed power/duration calculation; energy remains unmetered and Landauer-per-proof fields null.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "f744ff2e58b845920771c0180f8afa4ca357e5cc39ea2bc22f3cbd735772861a"
+      }
+    ],
+    "findings": [
+      "RETAIN. Source gzip measurements, graph entropy/effective modes and dependent counts remain separated from assumed energy. compute_energy_estimate explicitly uses assumed45W/3h, measurement_status unmetered, and null Landauer-per-proof fields. Input/producer hashes establish snapshot provenance, not physical quantum coherence, Kolmogorov complexity or metered electricity. Actual daemon telemetry is a separate stream."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Retained reader wording reviewed against current supporting source. Runtime lifecycle and publication have separate receipts."
+  }
+}
