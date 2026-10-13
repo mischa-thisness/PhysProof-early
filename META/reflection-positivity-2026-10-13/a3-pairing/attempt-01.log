@@ -1,0 +1,32 @@
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/wilson-matrix-reflection-pairing/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-matrix-reflection-pairing/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-matrix-reflection-pairing/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-matrix-reflection-pairing/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-matrix-reflection-pairing/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-matrix-reflection-pairing/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-matrix-reflection-pairing/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-matrix-reflection-pairing/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-matrix-reflection-pairing/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-matrix-reflection-pairing/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-matrix-reflection-pairing/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/wilson-matrix-reflection-pairing/PhysProof/PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean -o /home/mischa/.codex/worktrees/wilson-matrix-reflection-pairing/PhysProof/.lake/build/lib/lean/PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.olean -i /home/mischa/.codex/worktrees/wilson-matrix-reflection-pairing/PhysProof/.lake/build/lib/lean/PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.ilean -c /home/mischa/.codex/worktrees/wilson-matrix-reflection-pairing/PhysProof/.lake/build/ir/PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.c --setup /home/mischa/.codex/worktrees/wilson-matrix-reflection-pairing/PhysProof/.lake/build/ir/PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.setup.json --json
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean:41:12: `fun_prop` was unable to prove `Continuous fun g ↦ (↑g k.1 k.2.1).re`
+
+Issues:
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean:41:12: `fun_prop` was unable to prove `Continuous fun g ↦ (↑g k.1 k.2.1).im`
+warning: PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean:71:31: This simp argument is unused:
+  Fintype.sum_bool
+Hint: Omit it from the simp argument list.
+  simp [Fintype.sum_prod_type, F̵i̵n̵t̵y̵p̵e̵.̵s̵u̵m̵_̵b̵o̵o̵l̵,̵ ̵realEntry]
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean:142:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (a : ConfigSpace N (Edge d L)),
+    ((fun x ↦ ?m.211 * (f x * f (reflectConfig ν x))) + fun x ↦ ?m.227 * (f x * g (reflectConfig ν x))) a +
+      ((fun x ↦ ?m.234 * (g x * f (reflectConfig ν x))) + fun U ↦ g U * g (reflectConfig ν U))
+        a ∂wilsonGibbs (torusPlaquettes d L) β
+in the target expression
+  ∫ (U : ConfigSpace N (Edge d L)),
+      ∫ (U : ConfigSpace N (Edge d L)), g U * g (reflectConfig ν U) ∂wilsonGibbs (torusPlaquettes d L) β
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean:170:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  f U
+  (fun U ↦ t * f U + g U) U = (fun U ↦ t * f U + g U) V
+N d L : ℕ
+S : Set (Edge d L)
+⊢ (fun U ↦ t * f U + g U) U = (fun U ↦ t * f U + g U) V
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean:188:10: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean:178:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.Constructive.WilsonReflectionPairing
+error: build failed
