@@ -565,6 +565,7 @@ test: test-bound-widening honesty-self-test
 	@python3 tests/test-heartbeat-publication.py
 	@python3 tests/test-continuity-staging.py
 	@python3 tests/test-session-workflow.py
+	@python3 tests/test-next-priority.py
 	@python3 tests/end-session-assigned-artifacts.py
 	@python3 tests/narrative-journal-prose.py
 	@node tests/session-continuity-api.mjs
