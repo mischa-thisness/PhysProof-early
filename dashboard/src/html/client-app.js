@@ -11366,7 +11366,7 @@ function sec_plain(ctx) {
   // docs/PLAIN-LANGUAGE-PROTOCOL.md.
   var n = ctx.n;
   if (!n || !n.file) return '';
-  var text = '', conf = null, breaks = '', svg = '';
+  var text = '', conf = null, breaks = '', svg = '', generated = false;
   if (refData && refData.files) {
     var rp = refData.files['PhysProof/' + n.file];
     if (rp && rp.plain && rp.plain.text) {
@@ -11380,6 +11380,7 @@ function sec_plain(ctx) {
     var np = narrativeData.files['PhysProof/' + n.file];
     if (np && np.plain) {
       text = np.plain;
+      generated = true;
       conf = (np.plain_confidence !== undefined && np.plain_confidence !== null) ? np.plain_confidence : null;
       breaks = np.plain_breaks || '';
     }
@@ -11387,6 +11388,7 @@ function sec_plain(ctx) {
   if (!text) return '';
   var html = '<div class="plg-card">';
   if (svg) html += '<div class="plg-svg" aria-hidden="true">' + svg + '</div>';
+  if (generated) html += '<span class="plg-generated" style="display:block;color:var(--text3);font-size:12px">Generated analogy</span>';
   html += '<span class="plg-analogy">' + renderInline(text) + '</span>';
   html += confidencePlgBadge(conf, breaks);
   if (breaks && conf !== null && parseInt(conf, 10) < 60) {
@@ -11396,20 +11398,30 @@ function sec_plain(ctx) {
   return html;
 }
 
+function generatedNarrativeNotice(entry) {
+  var date = entry && entry.generated_at;
+  return '<p class="generated-narrative-notice" style="color:var(--text3);font-size:12px">Generated explanation'
+    + (date ? ' (' + esc(date) + ')' : ' (date not recorded)')
+    + '. Not verified against the current Lean source; it may describe an earlier proof status.</p>';
+}
+
 function sec_combined_prose(ctx) {
   var n = ctx.n;
   var nref = ctx.nref;
   var html = '';
   // 6. Combined prose: narrative + description + documentation in one block
-  var narrative = null;
-  if (narrativeData && narrativeData.files && n.file) {
-    var narrEntry = narrativeData.files['PhysProof/' + n.file];
-    if (narrEntry && narrEntry.narrative) narrative = narrEntry.narrative;
-  }
-  // Fallback: narratives now also live in refData (from /- NARRATIVE -/ blocks in Lean source)
-  if (!narrative && refData && refData.files && n.file) {
+  var narrative = null, generatedEntry = null;
+  // Prefer the NARRATIVE block extracted from current Lean source.
+  if (refData && refData.files && n.file) {
     var refNarr = refData.files['PhysProof/' + n.file];
     if (refNarr && refNarr.narrative) narrative = refNarr.narrative;
+  }
+  if (!narrative && narrativeData && narrativeData.files && n.file) {
+    var narrEntry = narrativeData.files['PhysProof/' + n.file];
+    if (narrEntry && narrEntry.narrative) {
+      narrative = narrEntry.narrative;
+      generatedEntry = narrEntry;
+    }
   }
   var cleanBody = '';
   if (nref && nref.body) {
@@ -11420,6 +11432,7 @@ function sec_combined_prose(ctx) {
   var hasProseContent = narrative || (nref && nref.desc) || cleanBody;
   if (hasProseContent) {
     html += '<div class="detail-narrative">';
+    if (generatedEntry) html += generatedNarrativeNotice(generatedEntry);
     if (narrative) html += '<p>' + linkifyLeanProse(esc(narrative)) + '</p>';
     if (nref && nref.desc) html += '<p>' + renderInline(nref.desc) + '</p>';
     if (cleanBody) html += renderMd(cleanBody);
@@ -12482,7 +12495,12 @@ function openPaper(filePath) {
   fetch('/api/paper?path=' + encodeURIComponent(filePath))
     .then(function(r) {
       if (!r.ok) {
-        if (r.status === 404) { _renderPaperFallback(body, filePath); return null; }
+        if (r.status === 404) {
+          return r.json().catch(function() { return {}; }).then(function(status) {
+            _renderPaperFallback(body, filePath, status);
+            return null;
+          });
+        }
         throw new Error('Failed to load paper');
       }
       return r.text();
@@ -12542,10 +12560,10 @@ function openPaper(filePath) {
 // Honest fallback for nodes with no generated paper (.papers-db miss → /api/paper 404).
 // Rather than dead-ending on "Paper not yet generated", surface the module's own
 // source material — its narrative and literature references, drawn from the Lean file
-// (refData = .references-db, narrativeData = .narratives-db). Returns nothing useful
-// only if both are absent, in which case we keep the honest "not yet generated" note.
-function _renderPaperFallback(body, filePath) {
-  var narrative = '';
+// (refData = .references-db, narrativeData = .narratives-db). Always link the current
+// Lean source, with separately labeled access to a retained historical draft.
+function _renderPaperFallback(body, filePath, paperStatus) {
+  var narrative = '', generatedEntry = null;
   var refs = [];
   if (typeof refData !== 'undefined' && refData && refData.files && refData.files[filePath]) {
     var rd = refData.files[filePath];
@@ -12553,19 +12571,28 @@ function _renderPaperFallback(body, filePath) {
     if (rd.references) refs = rd.references;
   }
   if (!narrative && typeof narrativeData !== 'undefined' && narrativeData && narrativeData.files && narrativeData.files[filePath] && narrativeData.files[filePath].narrative) {
-    narrative = narrativeData.files[filePath].narrative;
-  }
-  if (!narrative && (!refs || !refs.length)) {
-    body.innerHTML = '<p style="color:var(--text3)">No standalone paper has been generated for this module yet, and no source narrative or references are available to show.</p>';
-    return;
+    generatedEntry = narrativeData.files[filePath];
+    narrative = generatedEntry.narrative;
   }
   var shortName = filePath.split('/').pop().replace('.lean', '');
   var h = '<div class="paper-fallback">';
   h += '<p style="color:var(--text3);font-size:13px;font-style:italic;border-left:3px solid var(--border3);padding-left:10px;margin:0 0 14px">'
-     + 'No standalone paper has been generated for this module yet. Shown below is its source material — the module narrative and literature references taken directly from the Lean file.'
+     + 'No current generated paper is available. Read the current Lean source below, alongside any available explanation and literature references.'
      + '</p>';
+  h += '<p><a target="_blank" rel="noopener noreferrer" href="/api/file?path=' + encodeURIComponent(filePath) + '">Read the current Lean source</a></p>';
+  if (paperStatus && paperStatus.archive_available === true) {
+    h += '<p class="paper-archive-notice">A historical generated draft is preserved'
+      + (paperStatus.generated_at ? ' (generated ' + esc(paperStatus.generated_at) + ')' : '')
+      + '. Its inputs changed or its currentness cannot be verified; it may contain obsolete claims or proof status. '
+      + '<a target="_blank" rel="noopener noreferrer" href="/api/paper?path=' + encodeURIComponent(filePath)
+      + '&amp;archive=1">Read the archived draft</a>.</p>';
+  }
+  if (!narrative && (!refs || !refs.length)) {
+    h += '<p>No source narrative or literature references are available for this module.</p>';
+  }
   if (narrative) {
     h += '<h3 style="margin:0 0 6px">' + esc(shortName) + '</h3>';
+    if (generatedEntry) h += generatedNarrativeNotice(generatedEntry);
     h += (typeof renderMd === 'function') ? renderMd(narrative) : ('<p>' + esc(narrative) + '</p>');
   }
   if (refs && refs.length) {
@@ -19909,7 +19936,7 @@ function refreshFromAPI(apiKey) {
 
 function renderCurrentView() {
   var content = document.getElementById('content');
-  var SCROLLABLE = { sorrys: 1, 'awareness-live': 1, falsifiers: 1, lessons: 1, 'honest-history': 1, 'axiom-sim': 1, papers: 1, progress: 1 };
+  var SCROLLABLE = { sorrys: 1, 'awareness-live': 1, falsifiers: 1, lessons: 1, 'honest-history': 1, 'axiom-sim': 1, papers: 1, progress: 1, roadmap: 1 };
   // CSS reacts to the current view (the compact graph tier needs a flex column
   // so the SVG can own the remaining height).
   try { document.body.setAttribute('data-view', currentView); } catch (_) {}

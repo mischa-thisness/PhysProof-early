@@ -1,0 +1,53 @@
+{
+  "id": "frontier-lens",
+  "author": "Codex app publication integrator with independent source review",
+  "recorded_at": "2026-10-13T19:54:20.543609+00:00",
+  "supersedes_receipt": {
+    "path": "META/session-954-glossary-review/reviews/frontier-lens.json",
+    "sha256": "d08bd24182c9be551bb07316900d7c2b23b4a9167850315457c9e0d6db1ac187"
+  },
+  "entry": {
+    "id": "frontier-lens",
+    "title": "frontier / context (graph lenses)",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"20\" cy=\"20\" fill=\"none\" r=\"4\" stroke=\"var(--fg-dim)\"></circle><circle cx=\"34\" cy=\"30\" fill=\"none\" r=\"4\" stroke=\"var(--fg-dim)\"></circle><path d=\"M24 22 L30 28\" stroke=\"var(--rule)\" stroke-width=\"1.4\"></path><circle cx=\"50\" cy=\"50\" fill=\"none\" r=\"15\" stroke=\"currentColor\"></circle><path d=\"M61 61 L70 70\" stroke=\"currentColor\"></path><circle cx=\"46\" cy=\"46\" fill=\"var(--warn)\" r=\"3\" stroke=\"none\"></circle><circle cx=\"56\" cy=\"52\" fill=\"var(--ok)\" r=\"3\" stroke=\"none\"></circle><path d=\"M48 47 L54 51\" stroke=\"var(--rule)\" stroke-width=\"1.4\"></path></svg>\n<p class=\"entry-definition\">The module graph’s frontier lens groups open, stuck, ready and explicitly frontier-marked nodes with their immediate neighboring context. Other nodes are excluded from that view.</p>\n<p>The context group is the one-hop neighborhood of these frontier nodes; it is not a proof that every prerequisite is already established or that a cascade will close.</p>\n<p>Intuition: the lens crops a map around unfinished work. It changes the presentation, not the dependencies or proof obligations.</p>",
+    "review": {
+      "source": "dashboard/src/html/client-app.js",
+      "sources": [
+        "dashboard/src/html/client-app.js"
+      ],
+      "date": "2026-10-13",
+      "source_revision": "949e2f55b49f4f5a8580d9828b2c9156bd8a4300",
+      "scope": "Local semantic review of the STOKE integration by Codex integrator and independent reviewer a1_reflection_map. Reader-facing definitions retained; external source dates inherited, not re-fetched."
+    },
+    "match_terms": [
+      "frontier lens",
+      "context lens"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Corrected context from neighbors of attackable-only nodes to neighbors of all displayed frontier nodes."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "dashboard/src/html/client-app.js",
+        "revision_or_access_date": "Git revision 949e2f55b49f4f5a8580d9828b2c9156bd8a4300",
+        "sha256_if_local": "79623f26cfece5747e853f027a20fdae36cf1c11828a98db7931242868949e76",
+        "lines_or_sections": "STOKE integration diff and unchanged glossary-relevant source sections",
+        "supports": "The client diff adds one companion paper card. Frontier membership and one-hop context logic are unchanged, retaining the distinction between displayed neighborhood and established prerequisite proofs."
+      }
+    ],
+    "findings": [
+      "The client diff adds one companion paper card. Frontier membership and one-hop context logic are unchanged, retaining the distinction between displayed neighborhood and established prerequisite proofs.",
+      "All 631 reader-facing entry fingerprints and pictograph source bytes are retained."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Local semantic and production-shape review only; no new physical claim or external-source authentication."
+  }
+}

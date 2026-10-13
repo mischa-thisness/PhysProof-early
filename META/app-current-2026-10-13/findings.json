@@ -1,0 +1,31 @@
+{
+  "baseline": "add8b652ac539b04de6490baabed89bc7f7070ca",
+  "findings": [
+    {
+      "id": "stoke-publication",
+      "finding": "Reviewed, user-approved companion paper and new formal model were absent from live site.",
+      "repair": "Merged exact reviewed09ec63345 submission and explicitly supplied root/manifest patches."
+    },
+    {
+      "id": "generated-module-papers",
+      "finding": "235 retained paper cache input hashes differ from current source/status/reference/narrative inputs.",
+      "repair": "Preserve research text and generation provenance; default serving uses current-source fallback and separate explicitly archived view; sync-bound input/content checks govern future serving and search."
+    },
+    {
+      "id": "build-receipt",
+      "finding": "Old October8 scoped receipt correctly showed unavailable after source changes.",
+      "repair": "Append source-bound full9055-job build receipt, retain old receipt, check input-set completeness and log identity."
+    },
+    {
+      "id": "glossary-first-touch",
+      "finding": "3/3 fresh phone taps closed a long glossary definition during synthetic click retargeting.",
+      "repair": "Delay only touch-induced focus opening until click, retaining hover and keyboard."
+    },
+    {
+      "id": "roadmap-scroll",
+      "finding": "Desktop roadmap9837px was clipped by content overflow:hidden; wheel position remained0.",
+      "repair": "Include roadmap in scrollable view set."
+    }
+  ],
+  "limits": "Baseline receipts describe deployed add8b652a. Final integration and public readback are recorded separately. Retained generated prose is not reauthenticated by this audit."
+}
