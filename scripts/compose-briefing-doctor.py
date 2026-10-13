@@ -49,7 +49,14 @@ def extract_latest_traceback(log_text: str) -> List[str]:
     lines = log_text.splitlines()
     starts = [i for i, ln in enumerate(lines) if ln.startswith("Traceback ")]
     if not starts:
-        return []
+        # Syntax/indentation errors are printed without a Traceback heading.
+        errors = [i for i, ln in enumerate(lines)
+                  if re.match(r"^(SyntaxError|IndentationError|TabError):", ln)]
+        if not errors:
+            return []
+        end = errors[-1] + 1
+        frames = [i for i, ln in enumerate(lines[:end]) if re.match(r'\s*File "', ln)]
+        return lines[frames[-1] if frames else end - 1:end]
     start = starts[-1]
     end = len(lines)
     for j in range(start + 1, len(lines)):
@@ -58,6 +65,11 @@ def extract_latest_traceback(log_text: str) -> List[str]:
             break
     # Trim trailing blank lines.
     block = lines[start:end]
+    # Ignore unrelated log lines after the exception, while retaining its frame.
+    for i, ln in enumerate(block[1:], 1):
+        if re.match(r"^[\w.]+(?:Error|Exception)(?::|$)|^(?:Exception|KeyboardInterrupt|SystemExit)(?::|$)", ln):
+            block = block[:i + 1]
+            break
     while block and not block[-1].strip():
         block.pop()
     return block
@@ -75,7 +87,7 @@ def parse_exception(trace_lines: List[str]) -> Dict[str, Optional[str]]:
     # Final stack frame: "File "<path>", line <n>, in <func>"
     file_, line_, func_ = None, None, None
     for ln in reversed(trace_lines[:-1]):
-        m = re.match(r'\s*File "([^"]+)", line (\d+), in (.+)$', ln)
+        m = re.match(r'\s*File "([^"]+)", line (\d+)(?:, in (.+))?$', ln)
         if m:
             file_, line_, func_ = m.group(1), m.group(2), m.group(3)
             break
@@ -146,6 +158,8 @@ def classify(exc: Dict[str, Optional[str]]) -> Dict[str, str]:
     # Tracebacks emit qualified names like "json.decoder.JSONDecodeError";
     # CLASSIFIERS keys on the short form. Try both.
     exc_short = exc_type.rsplit(".", 1)[-1] if exc_type else ""
+    exc_short = {"ModuleNotFoundError": "ImportError", "IndentationError": "SyntaxError",
+                 "TabError": "SyntaxError"}.get(exc_short, exc_short)
     exc_msg = exc.get("exc_msg") or ""
     for clf_type, clf_msg, sev, name, suggest in CLASSIFIERS:
         if (exc_type == clf_type or exc_short == clf_type) and re.search(clf_msg, exc_msg):
@@ -204,7 +218,7 @@ def report_text(diag: Dict) -> str:
         "  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛",
     ]
     if not s.get("traceback_found"):
-        lines.append("  No traceback in .composer-crash.log — composer ran clean.")
+        lines.append("  " + s["classification"]["suggestion"])
         return "\n".join(lines)
     exc = s["exception"]
     lines.append(f"  Exception : {exc.get('exc_type')}: {exc.get('exc_msg')}")
@@ -263,10 +277,10 @@ def main(argv: List[str]) -> int:
     trace_lines = extract_latest_traceback(log_text)
     if not trace_lines:
         diag = {"traceback_found": False,
-                "classification": {"severity": "low", "name": "non-python-stderr",
-                                   "suggestion": "Crash log contains stderr output but no Python traceback. Read it directly."}}
+                "classification": {"severity": "unknown", "name": "non-python-stderr",
+                                   "suggestion": "Log contains output without a recognizable Python exception. Build outcome is unknown; inspect the log and caller exit status."}}
         print(report_text(diag) if not args.json else json.dumps(diag, indent=2))
-        return 1
+        return 2
 
     exc = parse_exception(trace_lines)
     cls = classify(exc)

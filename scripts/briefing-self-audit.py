@@ -56,20 +56,32 @@ def json_healthy(p: Path) -> bool:
         return False
     try:
         d = json.loads(p.read_text(encoding="utf-8", errors="replace"))
-        return bool(d)
+        return isinstance(d, (dict, list)) and bool(d)
     except Exception:
         return False
 
 
 def main() -> int:
-    main._compose_started = time.time()
     ap = argparse.ArgumentParser()
     ap.add_argument("--project-dir", default=".")
+    ap.add_argument("--compose-started", type=float, default=time.time(),
+                    help="Composer start epoch, for detecting mid-compose journal writes")
     args = ap.parse_args()
+    main._compose_started = args.compose_started
     pd = Path(args.project_dir)
 
     concerns: List[str] = []
     ok: List[str] = []
+
+    governance_failure = pd / ".governance-open-incomplete"
+    if governance_failure.exists():
+        try:
+            detail = governance_failure.read_text(encoding="utf-8", errors="replace").strip()
+        except OSError as exc:
+            detail = f"marker unreadable: {exc}"
+        concerns.append("- **GOVERNANCE START INCOMPLETE:** startup producer failure; "
+                        f"governance inputs may be stale ({detail}). "
+                        "Inspect `.state/cache/*-open.log` before relying on the capsule.")
 
     sources = [
         (".sorry-db", 24 * 3600),
@@ -94,7 +106,7 @@ def main() -> int:
         if age < 0:
             concerns.append(f"- **MISSING:** `{rel}` — never generated or deleted")
             continue
-        if rel.endswith(".json") and not json_healthy(p):
+        if (rel.endswith(".json") or rel in (".sorry-db", ".contagion-db")) and not json_healthy(p):
             concerns.append(f"- **INVALID:** `{rel}` — present but not valid JSON or empty")
             continue
         if age > max_age:
@@ -415,7 +427,8 @@ def main() -> int:
                             f"(compose-briefing.py vs BRIEFING-SYSTEM.md) — {e}")
 
     if not concerns:
-        print("*No known blind spots — all upstream data sources are fresh and valid.*")
+        print("*No known blind spots among the checked inputs. File ages are local "
+              "mtime observations, not source-bound freshness or build verification.*")
         print()
         return 0
 

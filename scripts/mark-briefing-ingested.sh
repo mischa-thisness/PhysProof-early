@@ -11,11 +11,70 @@
 
 set -euo pipefail
 
-# QW-5 (s469): stamps relocate to .state/stamps/ per the s308 migration plan.
-# We resolve the new path FIRST and fall back to the legacy root location only
-# if the .state/ directory doesn't exist. New runs always write the canonical
-# new path; readers (scripts/_session_active.py, scripts/scope-creep-detect.py)
-# probe the new path first then fall back to the legacy one for back-compat.
+case "${1:-}" in
+    ""|--verify) ;;
+    *) echo "Usage: bash scripts/mark-briefing-ingested.sh [--verify]" >&2; exit 2 ;;
+esac
+if [ "$#" -gt 1 ]; then
+    echo "Usage: bash scripts/mark-briefing-ingested.sh [--verify]" >&2
+    exit 2
+fi
+
+if [ ! -f ".session-briefing.md" ]; then
+    echo "HANDSHAKE_INCOMPLETE: no .session-briefing.md; the integrator runs 'make session' first."
+    exit 1
+fi
+
+# Match the emitter's explicit-session precedence. A stale environment must not
+# stamp one briefing while publishing another session's start event.
+SESSION_NUM="${PHYSPROOF_SESSION_ID:-${SESSION_ID:-}}"
+if [ -z "$SESSION_NUM" ] && [ -s .session-number ]; then
+    SESSION_NUM="$(cat .session-number)"
+fi
+if ! [[ "$SESSION_NUM" =~ ^[0-9]+m?$ ]]; then
+    echo "HANDSHAKE_INCOMPLETE: no valid session identity" >&2
+    exit 1
+fi
+SESSION_NUM="$(printf '%s' "$SESSION_NUM" | sed -E 's/^0+([0-9])/\1/')"
+BRIEFING_SESSION="$(sed -nE '1s/^# Session ([0-9]+m?) Briefing.*/\1/p' .session-briefing.md)"
+if [ "$SESSION_NUM" != "$BRIEFING_SESSION" ]; then
+    echo "HANDSHAKE_INCOMPLETE: session $SESSION_NUM differs from briefing session ${BRIEFING_SESSION:-unknown}" >&2
+    exit 1
+fi
+export PHYSPROOF_SESSION_ID="$SESSION_NUM"
+
+# This is only a liveness proxy, never an attestation that documents were read.
+# The event archive already carries dated, attributed events; date-less activity
+# lines cannot establish freshness or ownership and deliberately do not count.
+if [ "${1:-}" = "--verify" ]; then
+    python3 - "$SESSION_NUM" <<'PY_VERIFY'
+import datetime as dt
+import json
+import sys
+from pathlib import Path
+session = sys.argv[1]
+briefing_time = Path('.session-briefing.md').stat().st_mtime
+now = dt.datetime.now(dt.timezone.utc).timestamp()
+for path in (Path('JOURNAL/events') / session).glob('*.json'):
+    try:
+        event = json.loads(path.read_text(encoding='utf-8'))
+        if str(event.get('session_id')) != session or event.get('type') not in ('strategy', 'insight'):
+            continue
+        stamp = dt.datetime.fromisoformat(event['timestamp'].replace('Z', '+00:00'))
+        if stamp.tzinfo is None:
+            continue
+        if briefing_time <= stamp.timestamp() <= now:
+            print(f'HANDSHAKE_OK: session {session} has a dated post-briefing strategy/insight (liveness only)')
+            raise SystemExit(0)
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        continue
+print(f'HANDSHAKE_INCOMPLETE: no dated post-briefing strategy/insight for session {session}; document reads remain separately verified')
+raise SystemExit(1)
+PY_VERIFY
+    exit $?
+fi
+
+# Only the writing path creates the timestamp directory.
 STAMPS_DIR=".state/stamps"
 LEGACY_FLAGFILE=".briefing-ingested"
 if [ -d ".state" ]; then
@@ -23,57 +82,6 @@ if [ -d ".state" ]; then
     FLAGFILE="$STAMPS_DIR/briefing-ingested"
 else
     FLAGFILE="$LEGACY_FLAGFILE"
-fi
-
-# Session 308 handshake upgrade — `--verify` mode does NOT create the flag
-# file; it checks whether Claude (or an automated caller) appears to have
-# actually ingested the briefing. Signal: did any `strategy` or `insight`
-# event fire in activity.log after the briefing's mtime? If not, emit
-# HANDSHAKE_INCOMPLETE and exit 1. Never creates/updates the flag.
-#
-# SUPERSEDED for the docs contract (2026-08-11): this is a PROXY — "an event
-# fired after the briefing" says nothing about whether the mandated docs were
-# read. scripts/verify-docs-read.py answers that directly from the transcript.
-# Kept because callers still use it as a liveness handshake.
-#
-# Known limitation, left in place deliberately: the comparison below is on
-# HH:MM:SS strings, so a session crossing midnight reads the last event as
-# earlier than the briefing and reports HANDSHAKE_INCOMPLETE. Fixing it means
-# changing activity.log's timestamp format (it records no date), which is a
-# wider change than this hook warrants — the docs verifier is date-safe and
-# is now the load-bearing check.
-if [ "${1:-}" = "--verify" ]; then
-    if [ ! -f ".session-briefing.md" ]; then
-        echo "HANDSHAKE_INCOMPLETE: no .session-briefing.md"
-        exit 1
-    fi
-    briefing_mtime=$(stat -c%Y .session-briefing.md 2>/dev/null || stat -f%m .session-briefing.md 2>/dev/null)
-    if [ -z "$briefing_mtime" ] || ! [ -f JOURNAL/activity.log ]; then
-        echo "HANDSHAKE_INCOMPLETE: cannot read briefing mtime or activity.log"
-        exit 1
-    fi
-    # Parse HH:MM:SS out of [HH:MM:SS] prefixes and compare to briefing time-of-day.
-    # Crude but sufficient: if the latest strategy/insight timestamp is earlier
-    # than the briefing's time-of-day, Claude hasn't emitted post-ingest.
-    briefing_hhmm=$(date -d "@${briefing_mtime}" '+%H:%M:%S' 2>/dev/null || date -r "${briefing_mtime}" '+%H:%M:%S')
-    last_strategy_time=$(grep -E '^\[[0-9:]+\] (strategy|insight) ' JOURNAL/activity.log 2>/dev/null \
-                          | tail -1 | grep -oE '^\[[0-9:]+\]' | tr -d '[]')
-    if [ -z "$last_strategy_time" ]; then
-        echo "HANDSHAKE_INCOMPLETE: no strategy/insight events recorded yet"
-        exit 1
-    fi
-    # Compare as HH:MM:SS strings (works within a single day).
-    if [[ "$last_strategy_time" < "$briefing_hhmm" ]]; then
-        echo "HANDSHAKE_INCOMPLETE: last strategy event ($last_strategy_time) predates briefing ($briefing_hhmm)"
-        exit 1
-    fi
-    echo "HANDSHAKE_OK: last strategy/insight at $last_strategy_time (briefing $briefing_hhmm)"
-    exit 0
-fi
-
-if [ ! -f ".session-briefing.md" ]; then
-    echo "ERROR: No .session-briefing.md found. Run 'make session' first."
-    exit 1
 fi
 
 LINES=$(wc -l < .session-briefing.md)
@@ -94,7 +102,7 @@ echo "Session briefing: ${LINES} lines"
 # reattach a compliance meaning to it.
 echo "Writing session-start timestamp: ${FLAGFILE}"
 date -Iseconds > "${FLAGFILE}"
-echo "Session anchored at $(cat ${FLAGFILE}) (timestamp only — not a compliance claim)"
+echo "Session anchored at $(cat "${FLAGFILE}") (timestamp only — not a compliance claim)"
 
 # Report the measured contract state. This does not gate anything here; it
 # tells you now what the agent-dispatch gate will say later.
@@ -108,20 +116,6 @@ fi
 # least one thinking-class emission. Claude should follow up with more
 # specific strategy / question / connection events as decisions are made.
 # Session 269: guarantees the creative-event stream opens on briefing ingest.
-# Resolve session number from .session-number, then the environment, then
-# the newest JOURNAL/session-NNN.md. The old `date +%y%m%d` fallback
-# produced ghost ids like 260422 that polluted analytics.
-if [ -n "${SESSION_ID:-}" ]; then
-    SESSION_NUM="$(printf '%s' "$SESSION_ID" | sed 's/^0*//')"
-    [ -z "$SESSION_NUM" ] && SESSION_NUM=0
-elif [ -s .session-number ]; then
-    SESSION_NUM="$(cat .session-number)"
-else
-    SESSION_NUM="$(ls -1 JOURNAL/session-*.md 2>/dev/null \
-        | sed -E 's|.*session-0*([0-9]+)\.md|\1|' \
-        | sort -n | tail -1)"
-    SESSION_NUM="${SESSION_NUM:-0}"
-fi
 PLAN_TEXT="session ${SESSION_NUM}: briefing ingested; specific strategy events to follow as work begins"
 bash scripts/emit.sh strategy "session_${SESSION_NUM}" "${PLAN_TEXT}" 2>/dev/null || true
 bash scripts/emit.sh session_start "session_${SESSION_NUM}" "briefing ingested — session ${SESSION_NUM} active" 2>/dev/null || true
@@ -164,7 +158,7 @@ fi
 # path continues; missing an SVG is not worth blocking on.
 {
     # Pull live stats for the SVG. All reads are best-effort.
-    BUILD_LABEL="CLEAN"
+    BUILD_LABEL="UNKNOWN"
     if [ -f .audit-db ]; then
         if grep -q '"build_status":\s*"error"' .audit-db 2>/dev/null; then
             BUILD_LABEL="ERROR"
@@ -221,7 +215,7 @@ except Exception:
 } || true
 
 echo ""
-echo "CREATIVE EMISSION REMINDER (session 310 protocol: 15 activity + 3 thinking + 1 SVG per session):"
+echo "ACTIVITY REMINDER: report meaningful changes and evidence; frequency is not an event quota."
 echo "  emit.sh strategy <target> \"...\"       — declare approach before acting"
 echo "  emit.sh discovery <target> \"...\"      — found key lemma / structure"
 echo "  emit.sh pivot <target> \"...\"          — strategy failed, switching"
@@ -234,5 +228,5 @@ echo "  emit.sh insight <target> \"<svg...>\"   — unexpected finding (SVG payl
 echo "  emit.sh explain <target> \"...\" 1      — physics intuition, depth 1 (general audience)"
 echo "  emit.sh milestone <target> \"...\"      — module sorry-free"
 echo ""
-echo "Briefing SVG auto-emitted. Celebration SVGs auto-emit on every 'proved' event."
-echo "You may now launch agents."
+echo "Briefing SVG generation/emission was attempted; publication requires separate readback."
+echo "This timestamp does not authorize dispatch; the transcript documentation check remains separate."

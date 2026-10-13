@@ -1,0 +1,109 @@
+{
+  "author": "Codex briefing audit worker",
+  "investigation_id": "session-briefing-audit-2026-10-13",
+  "base": "f965fdf8438e21d9178a0a6d2ea298c49b904fdf",
+  "session_id": null,
+  "branch": "codex/session-briefing-audit",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "tests/test-briefing-pipeline.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-briefing-composition.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-briefing-dispatch.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-session-workflow.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/sync-briefing-doc.py",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/verify-docs-read.py",
+        "--self-test"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/driverless-watchdog.sh",
+        "--self-test"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        ".claude/hooks/enforce-briefing-ingestion.js"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "bash",
+        "-n",
+        "scripts/mark-briefing-ingested.sh"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "py_compile",
+        "scripts/compose-briefing.py",
+        "scripts/compose-briefing-doctor.py",
+        "scripts/briefing-self-audit.py",
+        "scripts/sync-briefing-doc.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    ".claude/hooks/enforce-briefing-ingestion.js": "c362a9f26084fffb9da2be00be91e8c4156bbf602f25770a1d1201c0d1900b31",
+    "scripts/compose-briefing.py": "f92846b86e65fa10c9863b1efaaa31d32e86f7461abdf6c29e6c910af1be2449",
+    "scripts/compose-briefing-doctor.py": "44e9c3dabaf021db6d9943384145c426618c7abcbcb469d04c637c2f0f0a5dfc",
+    "scripts/briefing-self-audit.py": "00664196c092325ed2e20f83534db7300344a11a507d72c2cc7593d26f93f78d",
+    "scripts/sync-briefing-doc.py": "4428ea553c9d70d7a3c590ad626b5fc62a50e714c6989d1ac70b2c960591c2fa",
+    "scripts/mark-briefing-ingested.sh": "d95dd5ccec2d852b6850d8f3893f689bf4b6080bae65f72ad5cbf410fad678ed",
+    "tests/test-briefing-composition.py": "9e2430027fe4f20b960bc0a47506bba2cece5fa44d298822fe747fcf6f94c2df",
+    "tests/test-briefing-dispatch.py": "ad91b22ba2af06a0d455ab5454dccb49b725787041e7a1b8c0d4aeda77ddb0d6",
+    "tests/test-briefing-pipeline.py": "bf9bd672a24326808a09d2fd67195efb5e3e899429139da00067b0b041a0306c"
+  },
+  "scope": "local fixture and read-only consistency checks; no lifecycle, live emission, integration, or publication"
+}
