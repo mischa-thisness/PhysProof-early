@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import importlib.util
 import re
 import subprocess
 import sys
@@ -79,9 +80,24 @@ def _load_json(path: Path, default=None):
     if not path.exists():
         return default
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else default
     except Exception:
         return default
+
+
+def _script_module(name):
+    spec = importlib.util.spec_from_file_location(name.replace("-", "_"),
+                                                Path(__file__).resolve().parent / (name + ".py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _recent_journals(sessions):
+    return sorted((p for p in JOURNAL_DIR.glob("session-*.md")
+                   if re.fullmatch(r"session-\d+\.md", p.name)),
+                  key=lambda p: int(p.stem.removeprefix("session-")))[-sessions:]
 
 
 def _now() -> datetime:
@@ -120,6 +136,7 @@ def is_due() -> Dict[str, Any]:
     cur_session = _current_session()
     now = _now()
     last_session = state.get("last_review_session")
+    last_session = last_session if type(last_session) is int else None
     last_date_s = state.get("last_review_date")
     last_date = _parse_iso(last_date_s) if last_date_s else None
 
@@ -133,8 +150,8 @@ def is_due() -> Dict[str, Any]:
     sessions_since = (cur_session - last_session) if (cur_session and last_session) else None
     days_since = (now - last_date).days if last_date else None
 
-    due = False
-    reason_parts = []
+    due = last_date is None
+    reason_parts = ["last review date missing or invalid"] if last_date is None else []
     if sessions_since is not None and sessions_since >= DUE_SESSIONS:
         due = True
         reason_parts.append(f"{sessions_since} sessions since last review (cadence {DUE_SESSIONS})")
@@ -158,9 +175,9 @@ def is_due() -> Dict[str, Any]:
 
 def check_anchor_progress(sessions: int) -> Dict[str, Any]:
     db = _load_json(SORRY_DB, {}) or {}
-    sorrys = db.get("sorrys", []) if isinstance(db, dict) else []
-    if not isinstance(sorrys, list):
-        return {"name": "anchor_progress", "status": "unaudited", "summary": "sorry-db shape unexpected"}
+    sorrys = db.get("sorrys") if isinstance(db, dict) else None
+    if not isinstance(sorrys, list) or any(not isinstance(row, dict) for row in sorrys):
+        return {"name": "anchor_progress", "status": "unaudited", "summary": ".sorry-db missing, unreadable or invalid"}
 
     def open_count(pattern: str) -> int:
         return sum(1 for s in sorrys if pattern in str(s.get("file", "")) and s.get("status") != "done")
@@ -204,8 +221,19 @@ def check_anchor_progress(sessions: int) -> Dict[str, Any]:
 
 def check_honest_count_health(sessions: int) -> Dict[str, Any]:
     data = _load_json(PROOF_KIND_SUMMARY, {}) or {}
-    counts = data.get("counts", {})
-    silent = data.get("silent_findings", {})
+    if (not isinstance(data, dict) or not isinstance(data.get("counts"), dict)
+            or not isinstance(data.get("silent_findings"), dict)
+            or not all(type(data["counts"].get(key)) is int and data["counts"][key] >= 0
+                       for key in ("genuine", "specified", "axiom_discharged", "vacuous", "stuck"))
+            or not all(type(data["silent_findings"].get(key)) is int
+                       for key in ("specified", "axiom_discharged", "vacuous"))):
+        return {"name": "honest_count_health", "status": "unaudited",
+                "summary": ".proof-kind-summary.json missing, unreadable or invalid"}
+    if data.get("census_current") is False:
+        return {"name": "honest_count_health", "status": "unaudited",
+                "summary": "proof-kind census is stale; refresh before assessing current health"}
+    counts = data["counts"]
+    silent = data["silent_findings"]
     genuine = counts.get("genuine", 0)
     specified = counts.get("specified", 0)
     axiom_discharged = counts.get("axiom_discharged", 0)
@@ -327,7 +355,11 @@ def check_emission_compliance(sessions: int) -> Dict[str, Any]:
     # Count the session_start markers in the window and divide by that. Report
     # the window actually used, so a short log reads as a short log.
     sessions_present = len(set(re.findall(r"session_start \| session_(\d+)", "\n".join(tail))))
-    divisor = max(1, sessions_present)
+    if not sessions_present:
+        return {"name": "emission_compliance", "status": "unaudited",
+                "summary": "no session_start markers; per-session averages are unknown",
+                "counts": counts}
+    divisor = sessions_present
     per_session = {k: v / divisor for k, v in counts.items()}
     # s891: `thinking` counts a literal event TYPE that nothing emits. The s310
     # protocol's "3 thinking" is a CLASS (pivot/discovery/calibration/
@@ -448,7 +480,7 @@ def _vocabulary_corpus(sessions: int) -> str:
 
     # Also scan recent journals
     journal_text = ""
-    for p in sorted(JOURNAL_DIR.glob("session-*.md"))[-sessions:]:
+    for p in _recent_journals(sessions):
         try:
             journal_text += "\n" + p.read_text(encoding="utf-8", errors="replace")
         except Exception:
@@ -602,7 +634,11 @@ def _commit_lines(sessions: int) -> List[Tuple[str, str]]:
 def check_contract_adherence(sessions: int) -> Dict[str, Any]:
     """Cross-reference git log for level-3/4 actions vs approved proposals."""
     data = _load_json(PROPOSALS, {}) or {}
-    approved_ids = [p["id"] for p in data.get("proposals", []) if p.get("status") == "approved"]
+    proposals = data.get("proposals")
+    if not isinstance(proposals, list) or any(not isinstance(row, dict) for row in proposals):
+        return {"name": "contract_adherence", "status": "unaudited",
+                "summary": "proposal queue missing, unreadable or invalid; approval comparison unavailable"}
+    approved_ids = [p["id"] for p in proposals if p.get("status") == "approved" and p.get("id")]
     # Heuristic level-3 action markers in recent commits
     try:
         out = subprocess.run(
@@ -758,11 +794,13 @@ def check_loop_health(sessions: int) -> Dict[str, Any]:
         windowed = all_lines
     stops_by_kind = _count(windowed)
 
-    # Phantom session check — sessions with auto-stub journals (< 1500 bytes)
+    # A short authored account is valid. Only an explicit draft marker can
+    # support the old phantom diagnostic; editorial details use the shared gate.
     phantom = 0
-    for p in sorted(JOURNAL_DIR.glob("session-*.md"))[-sessions:]:
+    for journal in _recent_journals(sessions):
         try:
-            if p.stat().st_size < 1500:
+            text = journal.read_text(encoding="utf-8", errors="replace")
+            if re.search(r"Auto-generated:\s*yes|\*\*Unreviewed automatic draft", text, re.I):
                 phantom += 1
         except OSError:
             pass
@@ -800,7 +838,7 @@ def check_loop_health(sessions: int) -> Dict[str, Any]:
     _life = f" (lifetime {sum(lifetime_by_kind.values())}: {lifetime_by_kind})"
     if phantom > 0:
         status = "warn"
-        summary = f"{phantom} short journals in last {sessions} sessions (possible phantoms)"
+        summary = f"{phantom} explicitly unreviewed journal drafts in last {sessions} sessions"
     elif other_stops > 0:
         status = "warn"
         summary = (f"{other_stops} unexpected stop reason(s) {_win}: "
@@ -823,19 +861,26 @@ def check_loop_health(sessions: int) -> Dict[str, Any]:
 
 
 def check_directive_adherence(sessions: int) -> Dict[str, Any]:
-    # Re-run directive-audit if stale or missing; reuse the existing output.
-    data = _load_json(DIRECTIVE_AUDIT, {}) or {}
-    if not data or "counts_by_status" not in data:
-        # Trigger a fresh run
-        try:
-            subprocess.run(
-                ["python3", str(ROOT / "scripts" / "directive-audit.py"), "--sessions", str(sessions)],
-                cwd=str(ROOT), capture_output=True, timeout=60, check=False,
-            )
-            data = _load_json(DIRECTIVE_AUDIT, {}) or {}
-        except Exception:
-            return {"name": "directive_adherence", "status": "unaudited", "summary": "directive-audit.py failed"}
-    counts = data.get("counts_by_status", {})
+    # Compute from current inputs without writing a report. Reusing an old
+    # cache masked changed directives; spawning its CLI also made --dry-run write.
+    try:
+        auditor = _script_module("directive-audit")
+        auditor.ROOT = ROOT
+        auditor.DIRECTIVES = ROOT / "DIRECTIVES.md"
+        auditor.ACTIVITY = ACTIVITY
+        auditor.JOURNAL_DIR = JOURNAL_DIR
+        auditor.STOP_LOG = STOP_LOG
+        data = auditor.audit_all(sessions)
+    except Exception as exc:
+        return {"name": "directive_adherence", "status": "unaudited",
+                "summary": f"directive audit unavailable: {exc}"}
+    if "error" in data or not data.get("counts_by_status"):
+        return {"name": "directive_adherence", "status": "unaudited",
+                "summary": data.get("error", "no directives were audited")}
+    counts = data["counts_by_status"]
+    if counts.get("error"):
+        return {"name": "directive_adherence", "status": "unaudited",
+                "summary": "directive audit rule errors; adherence unknown", "counts": counts}
     fails = counts.get("fail", 0)
     warns = counts.get("warn", 0)
     passes = counts.get("pass", 0)
@@ -939,6 +984,10 @@ def auto_propose_if_drift(report: Dict[str, Any]) -> Optional[str]:
         c["summary"] for c in report["checks"] if c.get("status") == "warn"
     )
     title = f"Address {severity} drift detected by meta-review {report['generated_at'][:10]}"
+    queue = _load_json(PROPOSALS, {}) or {}
+    if any(isinstance(row, dict) and row.get("title") == title and
+           row.get("status") in {"open", "approved"} for row in queue.get("proposals", [])):
+        return None
     rationale = (
         f"Meta-review flagged {severity} drift. "
         f"FAIL: {fails_summary or 'none'}. WARN: {warns_summary or 'none'}. "
@@ -975,7 +1024,8 @@ def record_run(sessions_reviewed: int, report: Dict[str, Any]) -> None:
         "anchor_snapshot": anchor_snapshot,
         "prior_state": state,
     }
-    STATE.write_text(json.dumps(new_state, indent=2) + "\n", encoding="utf-8")
+    from _atomic_json import write_json
+    write_json(STATE, new_state, trailing_newline=True)
 
 
 def main() -> int:
@@ -991,23 +1041,25 @@ def main() -> int:
     if args.self_test:
         return self_test()
 
+    if args.sessions < 1:
+        p.error("--sessions must be positive")
     due = is_due()
     if not due["due"] and not args.force:
-        print(f"meta-review not due: {due['reason']}")
+        print(json.dumps(due) if args.json else f"meta-review not due: {due['reason']}")
         return 0
 
-    print(f"meta-review running: {due['reason']}")
+    print(f"meta-review running: {due['reason']}", file=sys.stderr if args.json else sys.stdout)
     report = run_all_checks(args.sessions)
 
     if not args.dry_run:
         META_DIR.mkdir(exist_ok=True)
         outpath = META_DIR / f"review-{report['generated_at'][:10]}.md"
         outpath.write_text(render_markdown(report), encoding="utf-8")
-        print(f"report written: {outpath}")
+        print(f"report written: {outpath}", file=sys.stderr if args.json else sys.stdout)
         record_run(args.sessions, report)
         proposal_out = auto_propose_if_drift(report)
         if proposal_out:
-            print(f"drift proposal created: {proposal_out}")
+            print(f"drift proposal created: {proposal_out}", file=sys.stderr if args.json else sys.stdout)
 
     if args.json:
         print(json.dumps(report, indent=2))

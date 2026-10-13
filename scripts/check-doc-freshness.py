@@ -35,16 +35,13 @@ from pathlib import Path
 from typing import Callable
 
 
-# The pre-existing helpers below open cwd-relative paths (this script has
-# always assumed it runs from the repo root). The s789 lookups read the
-# Makefile and scripts/, so they resolve from __file__ instead — strictly more
-# robust, and it leaves the existing convention untouched.
+# Resolve evidence from this checkout, regardless of the caller's directory.
 ROOT = Path(__file__).resolve().parent.parent
 
 
 def _load_json(path: str) -> dict:
     try:
-        with open(path) as f:
+        with (ROOT / path).open() as f:
             return json.load(f)
     except (FileNotFoundError, json.JSONDecodeError):
         return {}
@@ -151,7 +148,7 @@ def live_sorry_stat(key: str) -> int | None:
 def live_session_number() -> int | None:
     """Current session from .session-number (single int, source of truth)."""
     try:
-        return int(Path(".session-number").read_text().strip())
+        return int((ROOT / ".session-number").read_text().strip())
     except (FileNotFoundError, ValueError):
         return None
 
@@ -396,168 +393,168 @@ def lint_file(
     return findings
 
 
-# Some fixtures need to reference the *current* live values so they
-# don't go stale every time the benchmark moves. Lazy lookups via
-# lambdas mean fixtures evaluate against whatever the live source
-# currently reports.
+# Fixtures read a controlled evidence tree created by self_test, so missing
+# generated reports or a changing project count cannot alter their assertions.
 def _live_or(default: int, fn: Callable[[], int | float | None]) -> int | float:
     val = fn()
     return val if val is not None else default
 
 
-SELF_TEST_FIXTURES = [
-    (
-        "s296-pre-fix",
-        "Benchmark spans 163 experiments across 53 files as of session 273.",
-        # expected stale detections depend on live data; we assert at
-        # least 1 finding for 163 vs current live (regardless of 53/files)
-        lambda ns: ns >= 1,
-    ),
-    (
-        # s335: dynamic — reference live value so this stays green
-        # across benchmark growth (was hardcoded 176 pre-s335; failed
-        # silently after s331 grew benchmark to 184).
-        "experiments-fresh-dynamic",
-        f"Benchmark spans {_live_or(0, live_benchmark_experiments)} "
-        f"experiments across {_live_or(0, live_benchmark_files)} files.",
-        lambda ns: ns == 0,
-    ),
-    (
-        "no-numeric-claim",
-        "Some prose about proofs and axioms without explicit counts.",
-        lambda ns: ns == 0,
-    ),
-    (
-        "double-literal",
-        "Extract 163 experiments to data/experiment-benchmark.json.",
-        lambda ns: ns >= 1,
-    ),
-    (
-        "code-example-guard",
-        "in code: `benchmark.total = 176;`",
-        # narrow pattern doesn't match bare numbers in code examples
-        lambda ns: ns == 0,
-    ),
-    # Session 335: stratification + trust-avg fixtures.
-    (
-        "stratification-stale-L2",
-        "Stratification levels: 10 at mathlib-debt (L2 — historical pre-s333),"
-        " 27 at physics-standard (L3), 27 at physics-extended (L4).",
-        # 3 stale literals (10/27/27) — at minimum L2 will mismatch live
-        lambda ns: ns >= 1,
-    ),
-    (
-        "stratification-fresh-dynamic",
-        f"Stratification levels: {_live_or(0, lambda: live_axiom_level(2))} "
-        f"at mathlib-debt (L2), "
-        f"{_live_or(0, lambda: live_axiom_level(3))} at physics-standard (L3), "
-        f"{_live_or(0, lambda: live_axiom_level(4))} at physics-extended (L4), "
-        f"{_live_or(0, lambda: live_axiom_level(5))} at placeholder (L5).",
-        lambda ns: ns == 0,
-    ),
-    (
-        "trust-avg-stale",
-        "Average trust level **≈2.55** (was 2.55 before s333 stratification fix).",
-        # 2.55 is well outside tolerance (0.05) of any plausible current
-        # live value (~2.34), so this should flag at least once
-        lambda ns: ns >= 1,
-    ),
-    (
-        "trust-avg-rounding-tolerance",
-        # CLAUDE.md uses ≈2.35 while live may report 2.34 — within
-        # tolerance, should NOT flag
-        f"Average trust level **≈{_live_or(0.0, live_axiom_trust_avg) + 0.01:.2f}**.",
-        lambda ns: ns == 0,
-    ),
-    # Session 646: session-count fixtures.
-    (
-        "sessions-completed-stale",
-        "### Sessions Completed\n       613 sessions",
-        # 613 vs any plausible current value (≥646) is far outside lag 2
-        lambda ns: ns >= 1,
-    ),
-    (
-        "sessions-completed-fresh-lag1",
-        f"### Sessions Completed\n       "
-        f"{_live_or(2, live_session_number) - 1} sessions",
-        lambda ns: ns == 0,
-    ),
-    # ── Session 789 fixtures ──────────────────────────────────────────────
-    # Each pins one of the drifts the s789 audit found in the wild, using the
-    # exact wording that was live at the time.
-    (
-        "integrity-standalone-stale",
-        "PhysProof uses an automated integrity system: `make integrity` "
-        "runs 24 standalone checks (22 reported dimensions).",
-        lambda ns: ns >= 1,
-    ),
-    (
-        "integrity-standalone-fresh-dynamic",
-        f"`make integrity` runs "
-        f"{_live_or(0, live_integrity_check_count)} standalone checks.",
-        lambda ns: ns == 0,
-    ),
-    (
-        # THE GUARD ON THE GUARD. The 22 reported dimensions are frozen to
-        # integrity-summary.py's CHECKS list; "23" is retired branding that
-        # keeps trying to come back. A future session raising 22 toward the
-        # standalone count must fail here.
-        "integrity-dimensions-frozen-23-must-fail",
-        "Reference document for the integrity system (23 documented dimensions).",
-        lambda ns: ns >= 1,
-    ),
-    (
-        "integrity-dimensions-frozen-ok-dynamic",
-        f"Reference document for the integrity system "
-        f"({_live_or(22, live_integrity_dimension_count)} documented dimensions).",
-        lambda ns: ns == 0,
-    ),
-    (
-        # The lookahead must not fire on unrelated "N standalone <noun>".
-        "integrity-standalone-decoy",
-        "The guide ships 18 standalone pages of reference material.",
-        lambda ns: ns == 0,
-    ),
-    (
-        "dashboard-nodes-stale",
-        "| Dashboard nodes | 253 (across phases 0-11) |",
-        lambda ns: ns >= 1,
-    ),
-    (
-        "dashboard-nodes-fresh-dynamic",
-        f"| Dashboard nodes | {_live_or(0, live_dashboard_nodes)} (across phases 0-11) |",
-        lambda ns: ns == 0,
-    ),
-    (
-        "heartbeats-stale",
-        "| Heartbeats ([`heartbeats.md`](heartbeats.md)) | 287 |",
-        lambda ns: ns >= 1,
-    ),
-    (
-        "heartbeats-fresh-dynamic",
-        f"| Heartbeats ([`heartbeats.md`](heartbeats.md)) | "
-        f"{_live_or(0, live_heartbeat_count)} |",
-        lambda ns: ns == 0,
-    ),
-    (
-        # The pragma must suppress a real finding, and only on its own line.
-        "freshness-ok-pragma-suppresses",
-        "`make integrity` runs 24 standalone checks. "
-        "<!-- freshness-ok: historical citation, s789 audit -->",
-        lambda ns: ns == 0,
-    ),
-    (
-        "freshness-ok-pragma-is-line-scoped",
-        "<!-- freshness-ok: this reason covers THIS line only -->\n"
-        "`make integrity` runs 24 standalone checks.",
-        lambda ns: ns >= 1,
-    ),
-]
+def self_test_fixtures():
+    return [
+        (
+            "s296-pre-fix",
+            "Benchmark spans 163 experiments across 53 files as of session 273.",
+            # expected stale detections depend on live data; we assert at
+            # least 1 finding for 163 vs current live (regardless of 53/files)
+            lambda ns: ns >= 1,
+        ),
+        (
+            # s335: dynamic — reference live value so this stays green
+            # across benchmark growth (was hardcoded 176 pre-s335; failed
+            # silently after s331 grew benchmark to 184).
+            "experiments-fresh-dynamic",
+            f"Benchmark spans {_live_or(0, live_benchmark_experiments)} "
+            f"experiments across {_live_or(0, live_benchmark_files)} files.",
+            lambda ns: ns == 0,
+        ),
+        (
+            "no-numeric-claim",
+            "Some prose about proofs and axioms without explicit counts.",
+            lambda ns: ns == 0,
+        ),
+        (
+            "double-literal",
+            "Extract 163 experiments to data/experiment-benchmark.json.",
+            lambda ns: ns >= 1,
+        ),
+        (
+            "code-example-guard",
+            "in code: `benchmark.total = 176;`",
+            # narrow pattern doesn't match bare numbers in code examples
+            lambda ns: ns == 0,
+        ),
+        # Session 335: stratification + trust-avg fixtures.
+        (
+            "stratification-stale-L2",
+            "Stratification levels: 10 at mathlib-debt (L2 — historical pre-s333),"
+            " 27 at physics-standard (L3), 27 at physics-extended (L4).",
+            # 3 stale literals (10/27/27) — at minimum L2 will mismatch live
+            lambda ns: ns >= 1,
+        ),
+        (
+            "stratification-fresh-dynamic",
+            f"Stratification levels: {_live_or(0, lambda: live_axiom_level(2))} "
+            f"at mathlib-debt (L2), "
+            f"{_live_or(0, lambda: live_axiom_level(3))} at physics-standard (L3), "
+            f"{_live_or(0, lambda: live_axiom_level(4))} at physics-extended (L4), "
+            f"{_live_or(0, lambda: live_axiom_level(5))} at placeholder (L5).",
+            lambda ns: ns == 0,
+        ),
+        (
+            "trust-avg-stale",
+            "Average trust level **≈2.55** (was 2.55 before s333 stratification fix).",
+            # 2.55 is well outside tolerance (0.05) of any plausible current
+            # live value (~2.34), so this should flag at least once
+            lambda ns: ns >= 1,
+        ),
+        (
+            "trust-avg-rounding-tolerance",
+            # CLAUDE.md uses ≈2.35 while live may report 2.34 — within
+            # tolerance, should NOT flag
+            f"Average trust level **≈{_live_or(0.0, live_axiom_trust_avg) + 0.01:.2f}**.",
+            lambda ns: ns == 0,
+        ),
+        # Session 646: session-count fixtures.
+        (
+            "sessions-completed-stale",
+            "### Sessions Completed\n       613 sessions",
+            # 613 vs any plausible current value (≥646) is far outside lag 2
+            lambda ns: ns >= 1,
+        ),
+        (
+            "sessions-completed-fresh-lag1",
+            f"### Sessions Completed\n       "
+            f"{_live_or(2, live_session_number) - 1} sessions",
+            lambda ns: ns == 0,
+        ),
+        # ── Session 789 fixtures ──────────────────────────────────────────────
+        # Each pins one of the drifts the s789 audit found in the wild, using the
+        # exact wording that was live at the time.
+        (
+            "integrity-standalone-stale",
+            "PhysProof uses an automated integrity system: `make integrity` "
+            "runs 24 standalone checks (22 reported dimensions).",
+            lambda ns: ns >= 1,
+        ),
+        (
+            "integrity-standalone-fresh-dynamic",
+            f"`make integrity` runs "
+            f"{_live_or(0, live_integrity_check_count)} standalone checks.",
+            lambda ns: ns == 0,
+        ),
+        (
+            # THE GUARD ON THE GUARD. The 22 reported dimensions are frozen to
+            # integrity-summary.py's CHECKS list; "23" is retired branding that
+            # keeps trying to come back. A future session raising 22 toward the
+            # standalone count must fail here.
+            "integrity-dimensions-frozen-23-must-fail",
+            "Reference document for the integrity system (23 documented dimensions).",
+            lambda ns: ns >= 1,
+        ),
+        (
+            "integrity-dimensions-frozen-ok-dynamic",
+            f"Reference document for the integrity system "
+            f"({_live_or(22, live_integrity_dimension_count)} documented dimensions).",
+            lambda ns: ns == 0,
+        ),
+        (
+            # The lookahead must not fire on unrelated "N standalone <noun>".
+            "integrity-standalone-decoy",
+            "The guide ships 18 standalone pages of reference material.",
+            lambda ns: ns == 0,
+        ),
+        (
+            "dashboard-nodes-stale",
+            "| Dashboard nodes | 253 (across phases 0-11) |",
+            lambda ns: ns >= 1,
+        ),
+        (
+            "dashboard-nodes-fresh-dynamic",
+            f"| Dashboard nodes | {_live_or(0, live_dashboard_nodes)} (across phases 0-11) |",
+            lambda ns: ns == 0,
+        ),
+        (
+            "heartbeats-stale",
+            "| Heartbeats ([`heartbeats.md`](heartbeats.md)) | 287 |",
+            lambda ns: ns >= 1,
+        ),
+        (
+            "heartbeats-fresh-dynamic",
+            f"| Heartbeats ([`heartbeats.md`](heartbeats.md)) | "
+            f"{_live_or(0, live_heartbeat_count)} |",
+            lambda ns: ns == 0,
+        ),
+        (
+            # The pragma must suppress a real finding, and only on its own line.
+            "freshness-ok-pragma-suppresses",
+            "`make integrity` runs 24 standalone checks. "
+            "<!-- freshness-ok: historical citation, s789 audit -->",
+            lambda ns: ns == 0,
+        ),
+        (
+            "freshness-ok-pragma-is-line-scoped",
+            "<!-- freshness-ok: this reason covers THIS line only -->\n"
+            "`make integrity` runs 24 standalone checks.",
+            lambda ns: ns >= 1,
+        ),
+    ]
 
 
-def self_test() -> int:
+def _run_self_test() -> int:
+    fixtures = self_test_fixtures()
     failures: list[str] = []
-    for name, content, assertion in SELF_TEST_FIXTURES:
+    for name, content, assertion in fixtures:
         with tempfile.NamedTemporaryFile(
             mode="w", suffix=".md", delete=False
         ) as f:
@@ -576,8 +573,39 @@ def self_test() -> int:
         for f in failures:
             print(f"  - {f}")
         return 2
-    print(f"SELF-TEST: {len(SELF_TEST_FIXTURES)} fixtures PASS")
+    print(f"SELF-TEST: {len(fixtures)} fixtures PASS")
     return 0
+
+
+def self_test() -> int:
+    """Exercise real loaders and rules against disposable, deterministic evidence."""
+    global ROOT
+    original_root = ROOT
+    # Keep the independent source contract from the original self-test:
+    # reported integrity dimensions are deliberately fixed at 22. A standalone
+    # script copy can test its algorithms without the rest of the repository.
+    if (ROOT / "scripts/integrity-summary.py").exists() and live_integrity_dimension_count() != 22:
+        print("SELF-TEST FAILURES: integrity source must retain 22 reported dimensions")
+        return 2
+    with tempfile.TemporaryDirectory(prefix="doc-freshness-selftest-") as tmp:
+        ROOT = Path(tmp)
+        try:
+            (ROOT / "data").mkdir()
+            (ROOT / "scripts").mkdir()
+            evidence = {
+                "data/experiment-benchmark.json": {"stats": {"total_experiments": 321, "total_files": 72}},
+                ".axiom-stratification.json": {"stats": {"total_axioms": 100, "nodes_total": 700,
+                    "by_level": {"2": 4, "3": 8, "4": 12, "5": 16}, "avg_trust_level": 1.75}},
+                "heartbeats.json": {"count": 500},
+            }
+            for name, data in evidence.items():
+                (ROOT / name).write_text(json.dumps(data))
+            (ROOT / ".session-number").write_text("900")
+            (ROOT / "Makefile").write_text("INTEGRITY_CHECKS := " + " ".join(f"check-{i}" for i in range(37)) + "\n")
+            (ROOT / "scripts/integrity-summary.py").write_text("CHECKS = [\n" + "    ('fixture',),\n" * 22 + "]\n")
+            return _run_self_test()
+        finally:
+            ROOT = original_root
 
 
 def main(argv: list[str]) -> int:
@@ -639,12 +667,22 @@ def main(argv: list[str]) -> int:
         ]
     total = 0
     scanned = 0
+    unverified = 0
     for path in args:
         if not Path(path).exists():
             print(f"skip: {path} not found")
             continue
         scanned += 1
         findings = lint_file(path)
+        content = Path(path).read_text()
+        lines = content.splitlines()
+        unavailable = sorted({label for pattern, label, lookup, _ in CHECKS
+                              if lookup() is None and any(
+                                  not FRESHNESS_OK.search(lines[content.count("\n", 0, match.start())])
+                                  for match in pattern.finditer(content))})
+        if unavailable:
+            unverified += 1
+            print(f"{path}: UNVERIFIED numeric claims — source unavailable: " + "; ".join(unavailable))
         if findings:
             print(f"{path}:")
             for line_num, label, literal, claimed, live in findings:
@@ -663,7 +701,7 @@ def main(argv: list[str]) -> int:
                     f"literal: {literal!r}"
                 )
             total += len(findings)
-        else:
+        elif not unavailable:
             print(f"{path}: fresh")
     # Denominator assertion ({scanned: N} pattern, 2026-08-06 audit): this
     # guard used to print "All doc files pass" and exit 0 after scanning ZERO
@@ -682,7 +720,10 @@ def main(argv: list[str]) -> int:
             "and refresh against the live source (see session 296)"
         )
         return 1
-    print("All doc files pass numeric-freshness check")
+    if unverified:
+        print(f"No detected drift; {unverified} doc file(s) remain UNVERIFIED (advisory).")
+    else:
+        print("All doc files pass numeric-freshness check")
     return 0
 
 

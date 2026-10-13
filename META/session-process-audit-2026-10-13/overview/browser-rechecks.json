@@ -1,0 +1,26 @@
+{
+  "dependencies": "/home/mischa/projects/PhysProof/tests/node_modules",
+  "results": [
+    {
+      "command": [
+        "node",
+        "tests/dashboard-browser-selection.js"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "node",
+        "tests/session-continuity-browser.js"
+      ],
+      "exit_code": 1
+    },
+    {
+      "command": [
+        "node",
+        "tests/import-overlay-regression.js"
+      ],
+      "exit_code": 1
+    }
+  ]
+}

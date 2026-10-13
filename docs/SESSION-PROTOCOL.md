@@ -61,9 +61,11 @@ bash scripts/lake-build.sh PhysProof.Test
 
 # Session lifecycle — named integrator only
 make session               # prepare new Claude Code session (build + scan + integrity + briefing)
+make audit-session         # read-only syntax and reference inventory of scripts/
+make test-session          # isolated lifecycle, briefing and governance regressions
 make end                   # wrap up session (scan + commit + push)
 make superend              # EVERYTHING: end + full integrity suite + calibrate + regen + deploy + verify
-make parallel              # parallel session (default: 12 agents; AGENTS=6 to override)
+make parallel              # canonical startup plus advisory worker assignments (AGENTS=N)
 make quick                 # quick session: build + scan + commit + push (no full audit)
 make status                # project status at a glance (~2 seconds)
 make backfill              # backfill sorry-db strategy/attempts from journal history
@@ -73,7 +75,7 @@ make loop-start            # cold start autonomous loop (writes protocol + brief
 make loop-start-bg         # same, detached + logged to .loop-start.log (use from an agent)
 make loop-end MSG="..."    # clean teardown of loop state
 # Mid-loop (called by Claude, not by human):
-# bash scripts/session-loop.sh resume "summary"   # warm end→start, auto-stops on regime=LAND
+# bash scripts/session-loop.sh resume "summary"   # warm end→start; LAND redirects to charter work
 # bash scripts/session-loop.sh budget              # report 5h reset countdown (informational)
 
 # Build & query
@@ -134,7 +136,7 @@ Prepares a session briefing (`.session-briefing.md`) using the v2 composer
 (`scripts/compose-briefing.py`, shipped session 267). Pipeline:
 
 0. **Freshness check** — `freshness-watchdog.py --repair` auto-repairs stale strategy index, dead daemons, oversized activity log
-0c. **Governance opening (session 311)** — auto-wired Step 0c runs 4 governance scripts in parallel (<5s total): `temporal-check.sh` (writes `.temporal-state.json`), `proposal-queue.py list`, `extract-heartbeat-signals.py`, then `governance-state.py` (consumes `.temporal-state.json`). State files are picked up by `compose-briefing.py` for the Governance + Temporal capsules. Manual form: `make governance-full`.
+0c. **Governance opening** — Step 0c refreshes temporal state, proposal and heartbeat signals before the aggregate governance snapshot. Command failures are retained in per-run logs and surfaced in the briefing; they cannot silently become a clean capsule. Manual form: `make governance-full`, which orders the directive audit before meta-review and waits for producers before writing governance state.
 1. **Build** — `bash scripts/lake-build.sh`; Lake checks source dependencies. A recent wrapper timestamp/exit code alone is not source-bound verification.
 2. **Sorry scan** — updates `.sorry-db` with dependency-aware `blocks/blocked_by` fields
 3. **Stats** — sorry counts from `.sorry-db`
@@ -177,9 +179,9 @@ Pipeline:
   - **Honesty audit (session 247)**: axiom-discharge, exfalso-vacuous, unused-hypothesis detectors (parallel), then the proof-kind classifier consuming them → `.proof-kind-summary.json`.
   - **Intelligence loop**: auto-calibrate difficulty, auto-emit thinking events, emission analytics update.
   - **Truth audit (session 311)**: `validate-statements.py` (catches vacuous/false statements per CLAUDE.md's 12 % rate) + mathlib-gaps / glossary / doc-freshness checks; emits a `stuck` event on any `LIKELY_BUG` finding.
-  - **Governance closing (session 311)**: end-of-session governance snapshot, directive audit (honour `DIRECTIVES.md`?), meta-review drift detection; emits `stuck` on directive violations and `insight` on meta-review drift.
+  - **Governance closing**: refresh temporal state, audit directives, run meta-review, then write the aggregate state. A failed command stops closeout before commit/publication; reported directive findings and meta-review drift retain their existing advisory policy.
 
-  Read-only checks skip if no `.lean` files changed since `make session` (via `.session-scan-stamp`) or `--warm` flag.
+  Core scanner failures stop closeout before later learning and publication phases. Read-only checks may skip only when Lean/build inputs, including the root module, are unchanged since the scan stamp; `--warm` alone does not authorize skipping changed inputs.
 - **Phase B (parallel artifacts):** sorry regression guards, CLAUDE.md + README.md update, journal completeness validation, sorry documentation coverage, **named journal diagnostics** (placeholders, author review, plain-language gloss), **emission compliance recording** (tracks activity/thinking/SVG event counts vs protocol targets)
 - **Phase C (preservation):** retain worktrees and branches for explicit owner-reviewed cleanup after handoff; activity log rotation. Age alone does not authorize deletion.
 - **Phase D (commit):** `git add` + `git commit` + `git push origin main`. **Phantom-session guard (session 247)**: if the journal is a fresh auto-stub and `NEW_PROOFS == 0`, Phase D is SKIPPED (no commit, no push) so the next start-session reuses the session number. Override with `ALLOW_PHANTOM_COMMIT=1`.
@@ -249,18 +251,20 @@ For unattended proving over multiple 5-hour rate-limit windows. No human in the 
 
 The 5-hour window's "remaining minutes" is a *reset countdown* (when it
 elapses, the token allowance refreshes to 100%) — informational telemetry,
-separate from capacity gating. The loop stops on **content** signals:
-regime = LAND, attackable pool exhausted, or hard error. (Reframed
-session 320.)
+separate from capacity gating. Under the session-397 charter, LAND and an
+empty attackable pool redirect work to the construction queue. The loop stops
+on a genuine rate limit, a failed lifecycle step, `regime_error`, the SVG
+smoke gate, or an explicit `make loop-end`. A failed startup or closeout is
+incomplete work, not a successful iteration.
 
 ### How it works
 
 ```
 Human: make loop-start          # one command, walk away
-Claude: [reads protocol + briefing, picks targets, proves, emits 40-50 events]
-Claude: session-loop.sh resume  # warm end→start cycle, auto-stops on regime=LAND
+Claude: [reads protocol + briefing, picks targets, proves, emits meaningful updates]
+Claude: session-loop.sh resume  # warm end→start cycle after verified closeout
 Claude: [reads new briefing, picks next targets, proves, emits]
-Claude: session-loop.sh resume  # regime=LAND (no attackable work) → AUTO-STOP
+Claude: session-loop.sh resume  # LAND → continue with charter construction work
 ```
 
 ### Pipeline per iteration
@@ -282,10 +286,14 @@ Claude: session-loop.sh resume  # regime=LAND (no attackable work) → AUTO-STOP
 
 ### Budget management
 
-The loop reads the `limits` event from `JOURNAL/activity.log` (format: `5h:USED/CAP/SECS`). Auto-stops when:
-- **5h usage >= 85%** — leaves headroom for the end-session pipeline
-- **< 10 minutes remaining** in the 5h window
-- **regime = LAND** (session 308) — `check_regime` in `session-loop.sh` calls `scripts/regime-detect.py --loop-gate` after each iteration. If the regime detector says the ready-proof pool is exhausted AND no housekeeping signal remains, the loop stops with `stop_reason=regime_land` — regardless of budget. This is the fix for session 307's under-scoping (arc closed at 6 % budget because "loop mode no longer fits the remaining work").
+The loop reads the `limits` event from `JOURNAL/activity.log` (format:
+`5h:USED/CAP/SECS`) for telemetry. Neither a usage-percentage threshold nor
+minutes until reset stops the loop. A stale or missing sample remains unknown.
+`check_regime` calls `scripts/regime-detect.py --loop-gate`: PROOF,
+HOUSEKEEPING and LAND are valid classifications; detector failure remains a
+fail-closed error. LAND is logged as `regime_land_informational` and sends the
+next iteration to `make build-queue`. These rules supersede the historical
+85-percent, ten-minute and LAND stop rules.
 
 Check manually: `bash scripts/session-loop.sh budget` · `python3 scripts/regime-detect.py`
 
@@ -307,7 +315,7 @@ Every session opens in one of three regimes, written to `.regime.json`:
 |--------|---------|----------------|
 | **PROOF** | ≥ 1 attackable sorry | Continue normally |
 | **HOUSEKEEPING** | 0 attackable, ≥ 1 non-proof signal (doc drift, benchmark gap, SVG warnings) | Continue — expected arc is smaller |
-| **LAND** | 0 attackable, no housekeeping signal, or 3 consecutive zero-commit iterations | Auto-stop with `regime_land` |
+| **LAND** | 0 attackable and no housekeeping signal, with the remaining pool permanent/fatigued or a three-iteration zero-commit streak | Continue with charter construction work |
 
 See `docs/LAND-CRITERIA.md` for the full rule. The briefing composer surfaces the classification in a BRIEF-tier section above the heartbeat digest, so Claude sees "what kind of session is this?" before any tactical detail.
 

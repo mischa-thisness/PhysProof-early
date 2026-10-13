@@ -1,0 +1,36 @@
+$ node tests/header-stats-regression.mjs
+(node:2005914) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/session-header-fixture/PhysProof/dashboard/src/html/physics-metrics.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/session-header-fixture/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS header accounts for every failing row by its actual provenance
+PASS each flagged card explains its own source and unknown rows stay unclassified
+PASS missing verdict metadata does not turn unscored rows into failures
+PASS zero failures remain zero when the corpus includes an unscored row
+PASS session odometer is distinct from journal count and survives omitted journals
+PASS activity events cannot make old metric data look freshly synchronized
+PASS C3: the sync age is a ticking span coloured by the staleness band
+PASS C3: updateRelativeTimes rewrites ages and toggles live navigation activity
+PASS C4: the sync pill title names the published revision and dirty flag
+PASS C4: the last-sync report bands on the data sync, never on telemetry
+PASS C5: a session_start event raises the odometer, within a ghost cap
+PASS C8: the heartbeats pill shows the newer of its summaries, and repaints when a newer one arrives
+PASS C9: plain-lang reads the published aggregate first, and labels the browser fallback
+PASS C11: the rigor title gives the inputs age, not the aggregation time
+PASS C12: bundled checks disclose their implemented scope and separate ledger
+PASS C13: the closed pill says when the census was not current
+PASS R9 interim: the blocked pill says what it counts, not graph state
+PASS C4: with no data sync on record the report says "never synced", not "fresh"
+PASS C8: a payload with a newer stamp but fewer heartbeats does not roll the pill back
+PASS C2: the boot idle callback that loads intel has a timeout of at most 1.5 s
+PASS L2: Layer 4 probes the header routes as non-empty JSON objects
+PASS L2: Layer 5 sits after Layer 4 and before the verdict, and only exit 0 keeps the deploy verified
+FAIL derived naming census stays distinct from reviewed rows and benchmark records: The input did not match the regular expression /20 reviewed bound rows/. Input:
+PASS C1: intel landing after the first state render repaints the stats row
+PASS C1: an open phone "more" panel stays open across the repaint
+PASS C3: an idle lite poll keeps the header ages ticking (updateRelativeTimes in the early return)
+PASS C6 (i): a lite poll that sees a new sync refetches the Progress report
+PASS C2: a failed intel fetch is retried once after 5 s, then not again
+PASS C8: a successful heartbeats fetch repaints the header pill
+
+exit=1

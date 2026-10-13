@@ -1,0 +1,106 @@
+{
+  "started_at": "2026-10-13T21:38:32.621433+00:00",
+  "expected_commit": "9d9369955f1a719f9567c08eaa758aaa9373d4b7",
+  "clone": "/home/mischa/.cache/physproof-session-smoke-6rwu2uyy/checkout",
+  "commands": [
+    {
+      "name": "versions",
+      "argv": [
+        "node",
+        "-e",
+        "console.log(JSON.stringify({node:process.version,wrangler:require('./dashboard/node_modules/wrangler/package.json').version,esbuild:require('./dashboard/node_modules/esbuild/package.json').version,puppeteer:require('./tests/node_modules/puppeteer/package.json').version},null,2))"
+      ],
+      "cwd": "/home/mischa/.cache/physproof-session-smoke-6rwu2uyy/checkout",
+      "exit_code": 0,
+      "elapsed_seconds": 0.032,
+      "log": "/home/mischa/.cache/physproof-session-smoke-6rwu2uyy/evidence-pinned/versions.log"
+    },
+    {
+      "name": "dashboard-build",
+      "argv": [
+        "node",
+        "esbuild.config.mjs"
+      ],
+      "cwd": "/home/mischa/.cache/physproof-session-smoke-6rwu2uyy/checkout/dashboard",
+      "exit_code": 0,
+      "elapsed_seconds": 22.886,
+      "log": "/home/mischa/.cache/physproof-session-smoke-6rwu2uyy/evidence-pinned/dashboard-build.log"
+    },
+    {
+      "name": "dashboard-js-validation",
+      "argv": [
+        "node",
+        "scripts/validate-dashboard-js.js"
+      ],
+      "cwd": "/home/mischa/.cache/physproof-session-smoke-6rwu2uyy/checkout",
+      "exit_code": 0,
+      "elapsed_seconds": 0.215,
+      "log": "/home/mischa/.cache/physproof-session-smoke-6rwu2uyy/evidence-pinned/dashboard-js-validation.log"
+    },
+    {
+      "name": "smoke-runner-syntax",
+      "argv": [
+        "node",
+        "--check",
+        "tests/dashboard-smoke.js"
+      ],
+      "cwd": "/home/mischa/.cache/physproof-session-smoke-6rwu2uyy/checkout",
+      "exit_code": 0,
+      "elapsed_seconds": 0.033,
+      "log": "/home/mischa/.cache/physproof-session-smoke-6rwu2uyy/evidence-pinned/smoke-runner-syntax.log"
+    },
+    {
+      "name": "dashboard-smoke-strict",
+      "argv": [
+        "node",
+        "tests/dashboard-smoke.js",
+        "--skip-server",
+        "--url",
+        "http://127.0.0.1:46437"
+      ],
+      "cwd": "/home/mischa/.cache/physproof-session-smoke-6rwu2uyy/checkout",
+      "exit_code": 0,
+      "elapsed_seconds": 10.851,
+      "log": "/home/mischa/.cache/physproof-session-smoke-6rwu2uyy/evidence-pinned/dashboard-smoke-strict.log"
+    }
+  ],
+  "isolation": "Disposable shared-object clone; dashboard dependencies installed via candidate npm lockfile; tests Node dependencies symlinked; isolated HOME; environment allowlist; no deployment credentials copied; local Worker only.",
+  "dependency_sources": [
+    "/home/mischa/.cache/physproof-session-smoke-6rwu2uyy/checkout/dashboard/node_modules",
+    "/home/mischa/projects/PhysProof/tests/node_modules"
+  ],
+  "commit": "9d9369955f1a719f9567c08eaa758aaa9373d4b7",
+  "tree": "d66d6821e304cfcced01538cbd97e061242ea18d",
+  "dashboard_lock_sha256": "9d2778c3b89ba2e0f58ca30f01c8863914606506774326e7253bd096e032e424",
+  "tests_lock_sha256": "cf054271f2160c6d1e2d2d85546ff4de76ebe97e7525ab76a056a69f9cab5e4d",
+  "worker_sha256": "16eb5805ffe85d8360a9784c162aac6741c689798cdd154e13da05af009a5955",
+  "worker": {
+    "pid": 1921077,
+    "argv": [
+      "/home/mischa/.cache/physproof-session-smoke-6rwu2uyy/checkout/dashboard/node_modules/.bin/wrangler",
+      "dev",
+      "--local",
+      "--config",
+      "./wrangler.toml",
+      "--ip",
+      "127.0.0.1",
+      "--port",
+      "46437",
+      "--inspector-port",
+      "35131"
+    ],
+    "port": 46437,
+    "inspector_port": 35131,
+    "url": "http://127.0.0.1:46437",
+    "ready_response_bytes": 3011113,
+    "ready": true,
+    "final_exit_code": 0,
+    "owned_process_group_stopped": true
+  },
+  "status": "passed",
+  "tracked_changes_after": [
+    " M dashboard/src/html/glossary.js",
+    " M docs/generated/dashboard-glossary.md"
+  ],
+  "finished_at": "2026-10-13T21:39:07.973348+00:00"
+}

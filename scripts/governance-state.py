@@ -22,6 +22,7 @@ Safe to run repeatedly. < 2 seconds on a warm filesystem.
 from __future__ import annotations
 
 import json
+import importlib.util
 import re
 import sys
 import time
@@ -46,8 +47,9 @@ def _load_json(path: Path) -> dict[str, Any] | None:
         return None
     try:
         with path.open() as f:
-            return json.load(f)
-    except json.JSONDecodeError:
+            data = json.load(f)
+            return data if isinstance(data, dict) else None
+    except (OSError, ValueError):
         return None
 
 
@@ -144,7 +146,7 @@ def _live_budget() -> dict[str, Any] | None:
                         "used_pct": pct,
                         "secs_remaining": secs,
                         "age_seconds": age,
-                        "stale": age is not None and age > STALE_AFTER_SECONDS,
+                        "stale": age is None or age > STALE_AFTER_SECONDS,
                     }
         return None
     except Exception:
@@ -154,27 +156,19 @@ def _live_budget() -> dict[str, Any] | None:
 def _count_directives() -> int:
     if not DIRECTIVES.exists():
         return 0
-    text = DIRECTIVES.read_text()
-    # Count lines in the Active section that start with `- [`
-    in_active = False
-    count = 0
-    for line in text.splitlines():
-        stripped = line.strip()
-        if stripped.startswith("## Active"):
-            in_active = True
-            continue
-        if stripped.startswith("## ") and in_active:
-            in_active = False
-            continue
-        if in_active and stripped.startswith("- ["):
-            count += 1
-    return count
+    spec = importlib.util.spec_from_file_location("directive_audit",
+                                                Path(__file__).resolve().parent / "directive-audit.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return len(module.parse_active_directives(DIRECTIVES.read_text()))
 
 
 def _proposal_summary() -> dict[str, Any]:
     data = _load_json(PROPOSALS)
-    if not data or "proposals" not in data:
-        return {"open": 0, "open_ids": [], "by_status": {}}
+    if not data or not isinstance(data.get("proposals"), list) or any(
+            not isinstance(row, dict) or not isinstance(row.get("status"), str)
+            or not isinstance(row.get("id"), str) for row in data.get("proposals", [])):
+        return {"available": False, "open": None, "open_ids": [], "by_status": {}}
     by_status: dict[str, int] = {}
     open_ids: list[str] = []
     for p in data["proposals"]:
@@ -182,7 +176,7 @@ def _proposal_summary() -> dict[str, Any]:
         by_status[st] = by_status.get(st, 0) + 1
         if st == "open":
             open_ids.append(p["id"])
-    return {"open": by_status.get("open", 0), "open_ids": open_ids, "by_status": by_status}
+    return {"available": True, "open": by_status.get("open", 0), "open_ids": open_ids, "by_status": by_status}
 
 
 def _anchor_health() -> dict[str, str]:
@@ -201,7 +195,7 @@ def _anchor_health() -> dict[str, str]:
         }
 
     entries = sorry_db["sorrys"]
-    if not isinstance(entries, list):
+    if not isinstance(entries, list) or any(not isinstance(e, dict) for e in entries):
         return {
             "yang_mills": "unknown (sorry-db shape unexpected)",
             "it_from_bit": "unknown",
@@ -220,7 +214,7 @@ def _anchor_health() -> dict[str, str]:
     aware = _open_in("Awareness")
 
     def _fmt(count: int) -> str:
-        return "clean" if count == 0 else f"{count} open sorry"
+        return f"{count} open sorry records (path heuristic; not kernel health)"
 
     return {
         "yang_mills": _fmt(ym),
@@ -231,29 +225,40 @@ def _anchor_health() -> dict[str, str]:
 
 def _meta_review_due(current_session: int | None) -> dict[str, Any]:
     data = _load_json(META_REVIEW)
-    if not data:
-        # Not initialized yet — propose session 330 as the first due date
-        return {
-            "initialized": False,
-            "last_review_session": None,
-            "next_due_session": (current_session + 20) if current_session else None,
-            "sessions_until_due": 20 if current_session else None,
-        }
-    last = data.get("last_review_session")
-    next_due = (last + 20) if last else None
-    sessions_until = (next_due - current_session) if (next_due and current_session) else None
+    last = data.get("last_review_session") if data else None
+    date_text = data.get("last_review_date") if data else None
+    try:
+        last_date = datetime.fromisoformat(date_text.replace("Z", "+00:00")) if date_text else None
+        if last_date and last_date.tzinfo is None:
+            last_date = None
+    except (ValueError, TypeError, AttributeError):
+        last_date = None
+    last = last if type(last) is int else None
+    current_session = current_session if type(current_session) is int else None
+    next_due = last + 20 if last is not None else None
+    sessions_until = next_due - current_session if next_due is not None and current_session is not None else None
+    due_date = last_date + timedelta(days=30) if last_date else None
+    due = last is None or last_date is None or (sessions_until is not None and sessions_until <= 0) or (due_date is not None and _now() >= due_date)
     return {
-        "initialized": True,
+        "initialized": last is not None,
         "last_review_session": last,
-        "last_review_date": data.get("last_review_date"),
+        "last_review_date": date_text,
         "next_due_session": next_due,
         "sessions_until_due": sessions_until,
+        "next_due_date": _iso(due_date) if due_date else None,
+        "due": bool(due),
     }
 
 
 def _honest_count() -> dict[str, Any]:
     data = _load_json(PROOF_KIND)
-    if not data:
+    if (not data or not isinstance(data.get("counts"), dict)
+            or not isinstance(data.get("silent_findings"), dict)
+            or not all(type(data["counts"].get(key)) is int and data["counts"][key] >= 0 for key in
+                       ("genuine", "specified", "axiom_discharged", "vacuous", "stuck", "open"))
+            or not all(type(data["silent_findings"].get(key)) is int for key in
+                       ("specified", "axiom_discharged", "vacuous"))
+            or data.get("census_current") is False):
         return {"available": False}
     counts = data.get("counts", {})
     silent = data.get("silent_findings", {})
@@ -279,6 +284,12 @@ def build_state() -> dict[str, Any]:
     temporal = _load_json(TEMPORAL) or {}
     regime = _load_json(REGIME) or {}
     current_session = temporal.get("session_number")
+    # Older snapshots derived end time from log mtime; they cannot establish
+    # session completion. Require the dated-event provenance written by temporal-check.
+    end_source = temporal.get("last_session_end_source")
+    last_end = temporal.get("last_session_end") if end_source else None
+    hours_since = temporal.get("hours_since_last_session") if last_end else None
+    gap_class = temporal.get("gap_class") if last_end else "unknown"
 
     state = {
         "version": 1,
@@ -286,9 +297,11 @@ def build_state() -> dict[str, Any]:
         "temporal": {
             "date": temporal.get("date"),
             "day_of_week": temporal.get("day_of_week"),
-            "last_session_end": temporal.get("last_session_end"),
-            "hours_since_last_session": temporal.get("hours_since_last_session"),
-            "gap_class": temporal.get("gap_class"),
+            "captured_at": temporal.get("captured_at"),
+            "last_session_end": last_end,
+            "last_session_end_source": end_source,
+            "hours_since_last_session": hours_since,
+            "gap_class": gap_class,
             "session_number": current_session,
         },
         # Prefer the LIVE limits line (60s daemon refresh) over the
@@ -333,33 +346,38 @@ def render(state: dict[str, Any]) -> str:
         mins = (bud.get("secs_remaining") or 0) // 60
         stale_tag = ""
         if bud.get("source") == "stale-activity-log":
-            age_m = (bud.get("data_age_seconds") or 0) // 60
-            stale_tag = f"  [STALE — limits line {age_m}m old, daemon likely dead]"
-        lines.append(f"Reset countdown:     {mins}m until refresh ({bud['used_pct']}% of 5h window elapsed){stale_tag}")
+            age = bud.get("data_age_seconds")
+            stale_tag = (f"  [STALE — limits line {age // 60}m old]" if age is not None
+                         else "  [UNKNOWN AGE — limits timestamp unavailable]")
+        lines.append(f"Reset countdown:     {mins}m until refresh ({bud['used_pct']}% of 5h allowance used){stale_tag}")
     else:
         lines.append("Reset countdown:     unknown")
 
     temp = state["temporal"]
     if temp.get("session_number"):
         lines.append(f"Session:             {temp['session_number']}")
+    if temp.get("captured_at"):
+        lines.append(f"Temporal snapshot:   {temp['captured_at']}")
     if temp.get("last_session_end"):
         gap = temp.get("gap_class") or "?"
         hrs = temp.get("hours_since_last_session")
-        lines.append(f"Last session end:    {temp['last_session_end']}  ({gap}, {hrs}h ago)")
+        lines.append(f"Last session end:    {temp['last_session_end']}  ({gap}, {hrs}h before snapshot)")
+    else:
+        lines.append("Last session end:    unknown (no dated completion evidence)")
 
     lines.append(f"Directives in force: {state['directives_active']}")
 
     props = state["proposals"]
-    lines.append(f"Open proposals:      {props['open']}")
+    lines.append(f"Open proposals:      {props['open'] if props.get('available') else 'unknown (queue unavailable or invalid)'}")
     if props["open_ids"]:
         for pid in props["open_ids"]:
             lines.append(f"                     - {pid}")
 
     mr = state["meta_review"]
     if mr.get("initialized"):
-        lines.append(f"Meta-review due:     session {mr['next_due_session']} ({mr['sessions_until_due']} away)")
+        lines.append(f"Meta-review due:     {'NOW; ' if mr['due'] else ''}session {mr['next_due_session']} or {mr['next_due_date']} (whichever first)")
     else:
-        lines.append(f"Meta-review:         not yet initialized (first due ~session {mr.get('next_due_session')})")
+        lines.append("Meta-review:         due now (first review or state unavailable)")
 
     lines.append("")
     lines.append("Anchors:")
@@ -380,14 +398,16 @@ def render(state: dict[str, Any]) -> str:
         sil_mark = "✓" if hc["silent"] == 0 else "⚠"
         lines.append(f"  silent           : {hc['silent']} {sil_mark}")
 
+    else:
+        lines.append("Honest-count:        unknown (report missing, invalid or stale)")
+
     return "\n".join(lines)
 
 
 def main() -> None:
     state = build_state()
-    with STATE_OUT.open("w") as f:
-        json.dump(state, f, indent=2, sort_keys=False)
-        f.write("\n")
+    from _atomic_json import write_json
+    write_json(STATE_OUT, state, trailing_newline=True)
     if "--json" in sys.argv:
         print(json.dumps(state, indent=2))
     else:

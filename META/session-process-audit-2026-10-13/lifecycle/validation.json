@@ -1,0 +1,82 @@
+{
+  "scope": "Local isolated lifecycle fixtures; no live lifecycle, build, LLM, daemon or publication",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "scripts/tests/test-session-lifecycle.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-session-workflow.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-session-continuity.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-root-module-lifecycle.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-end-session-commit-refusal.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/end-session-assigned-artifacts.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "bash",
+        "tests/end-session-proof-delta.sh"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "bash",
+        "tests/end-session-deploy-notice.sh"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "bash",
+        "-n",
+        "scripts/start-session.sh",
+        "scripts/end-session.sh",
+        "scripts/superend-session.sh",
+        "scripts/session-loop.sh",
+        "scripts/_session-lib.sh",
+        "scripts/start-parallel-session.sh"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "returncode": 0
+    }
+  ]
+}

@@ -44,18 +44,9 @@
 #        bash scripts/end-session.sh "session 010: prove spectrum_real"
 
 set -euo pipefail
-cd "$(git rev-parse --show-toplevel)"
-
-# Source shared library
 . "$(dirname "$0")/_session-lib.sh"
-
-# Verify we're on main — never run make end from a worktree branch
-CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
-if [ "$CURRENT_BRANCH" != "main" ]; then
-    echo "ERROR: You are on branch '$CURRENT_BRANCH', not main"
-    echo "       Switch to main first: git checkout main"
-    exit 1
-fi
+require_canonical_lifecycle "end-session.sh" || exit 1
+cd "$PROJECT_DIR"
 
 # Parse flags
 WARM_END=false
@@ -73,6 +64,7 @@ PHASE_FAILURES=0
 SID="?"
 
 # A failed closeout is a lifecycle diagnostic, not a completed session.
+TMPDIR_END=""
 cleanup_on_exit() {
     local exit_code=$?
     if [ $exit_code -ne 0 ]; then
@@ -82,12 +74,14 @@ cleanup_on_exit() {
         SID="${CURRENT_SID:-${PHYSPROOF_SESSION_ID:-unknown}}"
         bash scripts/emit.sh pipeline_step "session_${SID}_closeout" "closeout incomplete (exit $exit_code): $MSG" 2>/dev/null || true
     fi
+    if [ -n "${TMPDIR_END:-}" ]; then
+        rm -rf -- "$TMPDIR_END" || true
+    fi
 }
 trap cleanup_on_exit EXIT
 
 # Temp dir for parallel output
 TMPDIR_END=$(umask 077 && mktemp -d /tmp/physproof-end-XXXXXX)
-trap 'rm -rf "$TMPDIR_END"; cleanup_on_exit' EXIT
 
 echo "+==========================================+"
 echo "|   Session End — Full Pipeline            |"
@@ -163,13 +157,10 @@ BEFORE_VACUOUS="${BEFORE_VACUOUS//[!0-9-]/}"; BEFORE_VACUOUS="${BEFORE_VACUOUS:-
 
 # Check if scans can be skipped (no .lean changes since make session, or warm mode)
 SKIP_REDUNDANT=false
-if $WARM_END; then
+# Warm closeout still verifies changed inputs. A mode flag cannot certify that
+# work performed since startup preserved theorem signatures or axiom closure.
+if [ -f .session-scan-stamp ] && ! check_lean_changes .session-scan-stamp; then
     SKIP_REDUNDANT=true
-elif [ -f .session-scan-stamp ]; then
-    LEAN_CHANGES=$(find PhysProof/ -name '*.lean' -newer .session-scan-stamp -print -quit 2>/dev/null || true)
-    if [ -z "$LEAN_CHANGES" ]; then
-        SKIP_REDUNDANT=true
-    fi
 fi
 
 # ══════════════════════════════════════════════════════════════════════
@@ -204,7 +195,7 @@ import json
 with open('.sorry-db') as f:
     s = json.load(f).get('stats', {})
 print(f\"{s.get('total',0)}|{s.get('done',0)}|{s.get('ready',0)}\")
-" 2>/dev/null || echo "0|0|0"
+" 2>/dev/null || SCAN_OK=0
     [ "$SCAN_OK" -eq 1 ]
 ) > "$TMPDIR_END/sorry-stats" &
 PID_SORRY=$!
@@ -221,8 +212,9 @@ try:
     with open('.references-db') as f:
         s = json.load(f).get('stats', {})
     print(f\"{s.get('files_with_references',0)} files, {s.get('total_entries',0)} entries\")
-except: print('unknown')
-" 2>/dev/null || echo "(reference scan skipped)"
+except Exception:
+    raise SystemExit(1)
+" 2>/dev/null || REFS_OK=0
     else
         echo "(reference scan skipped)"
     fi
@@ -242,9 +234,8 @@ else
     if python3 scripts/detect-vacuous.py --json > "$TMPDIR_END/vacuous-raw" 2>/dev/null; then
         python3 -c "
 import json, sys
-try: print(json.load(sys.stdin).get('total', 0))
-except: print(0)
-" < "$TMPDIR_END/vacuous-raw" 2>/dev/null || echo "0"
+print(json.load(sys.stdin)['total'])
+" < "$TMPDIR_END/vacuous-raw" 2>/dev/null
     else
         echo "0"
         exit 1
@@ -368,6 +359,13 @@ wait $PID_INSTANCE_SORRYS || echo "  (instance sorry audit failed)"
 wait $PID_TAUTOLOGIES || echo "  (tautology audit failed)"
 wait $PID_VACUOUS_AXIOMS || echo "  (vacuous axiom audit failed)"
 wait $PID_NOLINT         || echo "  (nolint audit failed)"
+
+# A failed producer cannot authorize committing or publishing stale reports.
+# Wait for all children above, then stop before learning/cleanup/publication.
+if [ "$PHASE_FAILURES" -gt 0 ]; then
+    echo "ERROR: $PHASE_FAILURES core integrity step(s) failed; closeout stopped before commit/publication." >&2
+    exit 1
+fi
 
 # Narrative-cache eviction (session 845, hb-558 structural fix): the same
 # close-out scan that records a file's sorry-count change evicts that file's
@@ -762,7 +760,7 @@ fi
 # Blocks `make end` if any target was touched this session without an
 # attempt_history entry. Override with EFFORT_AUDIT_SKIP=1 for emergencies.
 # See docs/EFFORT-PROTOCOL.md.
-SESSION_NUM_FOR_AUDIT=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 | grep -oE '[0-9]+' | tail -1 || echo "")
+SESSION_NUM_FOR_AUDIT="$CURRENT_SID"
 if [ -n "$SESSION_NUM_FOR_AUDIT" ]; then
     # Separate assignment from exit-code capture: under `set -e`, we need
     # the `&& / ||` construct so a non-zero audit exit doesn't abort the script.
@@ -801,21 +799,23 @@ echo "  Governance closing:"
 # concurrent close-outs clobber each other's gate inputs). Stable copies
 # of the two operator-facing logs land under .state/cache/ — TMPDIR_END
 # is removed on exit, so the emit messages must point somewhere durable.
-(
-    python3 scripts/governance-state.py > "$TMPDIR_END/governance-state-close.log" 2>&1 || true
-) > "$TMPDIR_END/gov-state" &
-PID_GOV_STATE=$!
-(
-    python3 scripts/directive-audit.py > "$TMPDIR_END/directive-audit-close.log" 2>&1 || true
-) > "$TMPDIR_END/gov-directive" &
-PID_GOV_DIR=$!
-(
-    python3 scripts/meta-review.py > "$TMPDIR_END/meta-review-close.log" 2>&1 || true
-) > "$TMPDIR_END/gov-meta" &
-PID_GOV_META=$!
-wait $PID_GOV_STATE $PID_GOV_DIR $PID_GOV_META 2>/dev/null || true
-mkdir -p .state/cache 2>/dev/null || true
-cp "$TMPDIR_END/directive-audit-close.log" "$TMPDIR_END/meta-review-close.log" .state/cache/ 2>/dev/null || true
+# Producers have real dependencies: meta-review consumes directive results,
+# and the final state snapshot consumes all refreshed governance inputs.
+GOV_FAILURES=0
+bash scripts/temporal-check.sh > "$TMPDIR_END/temporal-close.log" 2>&1 || GOV_FAILURES=$((GOV_FAILURES + 1))
+python3 scripts/directive-audit.py > "$TMPDIR_END/directive-audit-close.log" 2>&1 || GOV_FAILURES=$((GOV_FAILURES + 1))
+if [ "$GOV_FAILURES" -eq 0 ]; then
+    python3 scripts/meta-review.py > "$TMPDIR_END/meta-review-close.log" 2>&1 || GOV_FAILURES=$((GOV_FAILURES + 1))
+fi
+if [ "$GOV_FAILURES" -eq 0 ]; then
+    python3 scripts/governance-state.py > "$TMPDIR_END/governance-state-close.log" 2>&1 || GOV_FAILURES=$((GOV_FAILURES + 1))
+fi
+mkdir -p .state/cache
+cp "$TMPDIR_END/"*-close.log .state/cache/
+if [ "$GOV_FAILURES" -gt 0 ]; then
+    echo "ERROR: governance closing command failed; no commit/publication. See .state/cache/*-close.log." >&2
+    exit 1
+fi
 # Count genuine directive violations from the JSON the run above wrote (audit
 # 2026-06-16, #10): the old grep matched 'VIOLAT|violation|_NOT_ HONOURED' —
 # tokens directive-audit.py's renderer never emits — so it always reported
@@ -825,7 +825,7 @@ try:
     r = json.load(open(".directive-audit.json"))
     print(sum(1 for x in r.get("results", []) if x.get("status") in ("fail", "error")))
 except Exception:
-    print(0)' 2>/dev/null || true); DIR_VIOL=${DIR_VIOL:-0}
+    raise SystemExit(1)' 2>/dev/null) || { echo 'ERROR: directive report unavailable; no commit/publication.' >&2; exit 1; }
 # Same dead-grep class (audit 2026-06-16, #10): meta-review emits "Drift
 # severity: **moderate**/**critical**", which the all-caps 'DRIFT|...|CRITICAL'
 # pattern never matched. Match the actual emitted severity line (case-insensitive).
@@ -1921,7 +1921,10 @@ if [ -n "$DASH_SRC_FILES" ]; then
 fi
 # END deploy-notice block (s903)
 
-sysmetrics_stop
+if ! sysmetrics_stop; then
+    echo "ERROR: daemon shutdown incomplete after earlier closeout phases; PID records retained for review." >&2
+    exit 1
+fi
 
 fi  # end COMMIT_OK gate for Phase E
 

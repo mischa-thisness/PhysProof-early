@@ -1,0 +1,3879 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "scope": "All Python, shell and JavaScript files under scripts/, including archive/",
+  "limits": "Syntax and textual references only; no runtime, Lean build, LLM, network or publication verification",
+  "script_count": 369,
+  "language_counts": {
+    ".js": 30,
+    ".mjs": 5,
+    ".py": 270,
+    ".sh": 64
+  },
+  "entrypoints": [
+    "scripts/start-session.sh",
+    "scripts/end-session.sh",
+    "scripts/superend-session.sh",
+    "scripts/session-loop.sh",
+    "scripts/start-parallel-session.sh",
+    "scripts/compose-briefing.py"
+  ],
+  "lifecycle_reference_count": 241,
+  "lifecycle_references": [
+    "scripts/_atomic_json.py",
+    "scripts/_build_status.py",
+    "scripts/_daemon_identity.py",
+    "scripts/_heartbeat_re.py",
+    "scripts/_input_fingerprint.py",
+    "scripts/_lean_comments.py",
+    "scripts/_lean_decl_re.py",
+    "scripts/_ledger_lists.py",
+    "scripts/_nature_meta.py",
+    "scripts/_persistence_score.py",
+    "scripts/_session-lib.sh",
+    "scripts/_session_active.py",
+    "scripts/_session_continuity.py",
+    "scripts/_sorry_classify.py",
+    "scripts/_sorry_stats.py",
+    "scripts/_statement_repairs.py",
+    "scripts/_tree_identity.py",
+    "scripts/_warrant_lib.py",
+    "scripts/activity_log.py",
+    "scripts/annotate-corrupt-stubs.py",
+    "scripts/archive/_cognitive_silence.py",
+    "scripts/archive/generate-session-svg.py",
+    "scripts/assign-targets.py",
+    "scripts/atlas_format.py",
+    "scripts/attempt-log.py",
+    "scripts/audit-scan.sh",
+    "scripts/audit-scripts.py",
+    "scripts/audit-state-paths.py",
+    "scripts/auto-emit-thinking.py",
+    "scripts/axiom-audit.sh",
+    "scripts/axiom-closure-census.py",
+    "scripts/axiom-contagion.py",
+    "scripts/axiom-debt.py",
+    "scripts/axiom-dependency-matrix.py",
+    "scripts/axiom-stratification.py",
+    "scripts/axiom-target-deps.py",
+    "scripts/axle.py",
+    "scripts/backfill-compliance.py",
+    "scripts/backfill-sorry-from-journals.py",
+    "scripts/backup-offsite.sh",
+    "scripts/blocker-reverify-trigger.py",
+    "scripts/bridge-journals.py",
+    "scripts/briefing-self-audit.py",
+    "scripts/brute-prove.py",
+    "scripts/budget-capsule.py",
+    "scripts/budget-guard.py",
+    "scripts/build-decl-index.py",
+    "scripts/build-progress-observatory.py",
+    "scripts/build-proof-atlas.py",
+    "scripts/build-search-index.py",
+    "scripts/build-session-continuity.py",
+    "scripts/build-status.py",
+    "scripts/build-unified-validation.py",
+    "scripts/calibrate-difficulty.py",
+    "scripts/calibration-delta.py",
+    "scripts/check-bound-widening.py",
+    "scripts/check-dashboard-build.sh",
+    "scripts/check-dashboard-freshness.py",
+    "scripts/check-doc-freshness.py",
+    "scripts/check-doc-staleness.py",
+    "scripts/check-glossary-coverage.py",
+    "scripts/check-glossary-publication.py",
+    "scripts/check-glossary-semantic.py",
+    "scripts/check-imports.sh",
+    "scripts/check-orphans.py",
+    "scripts/check-orphans.sh",
+    "scripts/citation-lint.sh",
+    "scripts/classify-proof-kind.py",
+    "scripts/closeout-build-guard.sh",
+    "scripts/compile-report.py",
+    "scripts/compiler-trust-scan.py",
+    "scripts/compose-briefing-doctor.py",
+    "scripts/compose-briefing.py",
+    "scripts/compute-trust-weighted.py",
+    "scripts/compute-universe-metrics.py",
+    "scripts/contagion-priority.py",
+    "scripts/coordination.py",
+    "scripts/cross-session-digest.py",
+    "scripts/csimp-scan.sh",
+    "scripts/daemon-supervisor.py",
+    "scripts/daemon-watchdog.sh",
+    "scripts/dashboard-autosync.sh",
+    "scripts/dashboard-freshness/render_header.mjs",
+    "scripts/dashboard-freshness/sandbox.py",
+    "scripts/dashboard-freshness/worker_shim.mjs",
+    "scripts/dashboard-yaml-lint.sh",
+    "scripts/deploy-dashboard.sh",
+    "scripts/detect-axiom-discharge.py",
+    "scripts/detect-conclusion-defeq-axiom.py",
+    "scripts/detect-conditional-form.py",
+    "scripts/detect-conjunct-dependence.py",
+    "scripts/detect-construction-tautology.py",
+    "scripts/detect-degenerate-witness.py",
+    "scripts/detect-dimensional-inconsistency.py",
+    "scripts/detect-empirical-slack.py",
+    "scripts/detect-exfalso-vacuous.py",
+    "scripts/detect-kernel-trust-extension.py",
+    "scripts/detect-measurement-hygiene.py",
+    "scripts/detect-orphan-premise.py",
+    "scripts/detect-phantom-enforcement.py",
+    "scripts/detect-totalised-operator-axiom.py",
+    "scripts/detect-unfalsifiable-prediction.py",
+    "scripts/detect-unused-hypothesis.py",
+    "scripts/detect-vacuous.py",
+    "scripts/detect-warrant-empty.py",
+    "scripts/detect-witness-depth.py",
+    "scripts/directive-audit.py",
+    "scripts/doc-freshness-guard.sh",
+    "scripts/docs-excerpts.py",
+    "scripts/driverless-watchdog.sh",
+    "scripts/effort-check.py",
+    "scripts/effort-rot.py",
+    "scripts/effort-session-audit.py",
+    "scripts/emission-analytics.py",
+    "scripts/emission-compliance.py",
+    "scripts/emission-schema.py",
+    "scripts/emit-heartbeat.sh",
+    "scripts/emit-honesty-events.sh",
+    "scripts/emit-sysmetrics.py",
+    "scripts/emit.sh",
+    "scripts/end-session.sh",
+    "scripts/envcheck.sh",
+    "scripts/evict-stale-narratives.py",
+    "scripts/export-module-import-graph.py",
+    "scripts/extract-carryforward.py",
+    "scripts/extract-experiment-benchmark.py",
+    "scripts/extract-heartbeat-digest.py",
+    "scripts/extract-heartbeat-signals.py",
+    "scripts/extract-heartbeats.py",
+    "scripts/extract-literature.py",
+    "scripts/extract-session-errors.py",
+    "scripts/extract-sketches.py",
+    "scripts/fetch-hypothesis-docs.py",
+    "scripts/freshness-watchdog.py",
+    "scripts/generate-auto-journal.py",
+    "scripts/generate-briefing-svg.py",
+    "scripts/generate-celebration-svg.py",
+    "scripts/generate-guards.py",
+    "scripts/generate-journal-stub.sh",
+    "scripts/generate-narratives.py",
+    "scripts/generate-papers.py",
+    "scripts/generate-research-report.py",
+    "scripts/generate-validation-omnibus.py",
+    "scripts/genuine-closure-check.py",
+    "scripts/governance-state.py",
+    "scripts/graph-audit.py",
+    "scripts/heartbeat-lint.py",
+    "scripts/instance-sorry-audit.py",
+    "scripts/integrity-summary.py",
+    "scripts/journal-quality.py",
+    "scripts/journal_utils.py",
+    "scripts/knowledge-query.py",
+    "scripts/lake-build.sh",
+    "scripts/lemma-search.py",
+    "scripts/lint-name-claim.py",
+    "scripts/llm-narrative-synthesis.py",
+    "scripts/mandatory_docs.py",
+    "scripts/mark-briefing-ingested.sh",
+    "scripts/mathlib-blocker-inventory.py",
+    "scripts/mathlib-gaps.py",
+    "scripts/meta-review.py",
+    "scripts/narrative-audit.py",
+    "scripts/next-target.py",
+    "scripts/next_priority.py",
+    "scripts/nolint-audit.sh",
+    "scripts/noncomputable-audit.py",
+    "scripts/paper-numbers.py",
+    "scripts/papers-coverage-audit.py",
+    "scripts/papers-index.py",
+    "scripts/parallel-outcomes.py",
+    "scripts/parallel-prove.sh",
+    "scripts/pillar-progress.py",
+    "scripts/plausible-plays.py",
+    "scripts/plg_lib.py",
+    "scripts/process-experiment.py",
+    "scripts/proof-chain-lint.py",
+    "scripts/proof-delta.sh",
+    "scripts/proof-metrics.sh",
+    "scripts/proposal-queue.py",
+    "scripts/prune-stale-oleans.py",
+    "scripts/push-dashboard.sh",
+    "scripts/push-diagrams.sh",
+    "scripts/push-inverter.sh",
+    "scripts/push-reports.sh",
+    "scripts/query-history.py",
+    "scripts/reclassify-unblocked.py",
+    "scripts/refresh-dashboard-metrics.sh",
+    "scripts/regime-detect.py",
+    "scripts/register-axiom-discharged.py",
+    "scripts/release-audit.py",
+    "scripts/research-target.py",
+    "scripts/retrospective.py",
+    "scripts/rigor-summary.py",
+    "scripts/road.py",
+    "scripts/rotate-activity-log.sh",
+    "scripts/rotate-crash-log.py",
+    "scripts/run-lint.sh",
+    "scripts/scan-references.py",
+    "scripts/scholarly-search.py",
+    "scripts/scope-creep-detect.py",
+    "scripts/seats.py",
+    "scripts/session-loop.sh",
+    "scripts/session-record.py",
+    "scripts/session-vitals.py",
+    "scripts/session_helpers.py",
+    "scripts/signature-registry.py",
+    "scripts/smoke-session-svg.py",
+    "scripts/sorry-doc-audit.py",
+    "scripts/sorry-scan.sh",
+    "scripts/start-daemons.sh",
+    "scripts/start-parallel-session.sh",
+    "scripts/start-session.sh",
+    "scripts/statement-repairs.py",
+    "scripts/strategy-card.py",
+    "scripts/strategy-index.py",
+    "scripts/structure-field-audit.py",
+    "scripts/superend-session.sh",
+    "scripts/svg_physics_common.py",
+    "scripts/sync-annotations.py",
+    "scripts/sync-briefing-doc.py",
+    "scripts/sync-heartbeats.sh",
+    "scripts/sync-nature.sh",
+    "scripts/sync-sourcehut.sh",
+    "scripts/synthesize-history.py",
+    "scripts/target-knowledge.py",
+    "scripts/tautology-audit.py",
+    "scripts/temporal-check.sh",
+    "scripts/test-honesty-detectors.py",
+    "scripts/triage-statements.py",
+    "scripts/trust-factor.py",
+    "scripts/update-claude-context.sh",
+    "scripts/update-doc-state.py",
+    "scripts/update-sorry.py",
+    "scripts/usage-stats.sh",
+    "scripts/vacuous-axiom-audit.py",
+    "scripts/validate-dashboard-js.js",
+    "scripts/validate-deps.py",
+    "scripts/validate-statements.py",
+    "scripts/validation_axiom_evidence.py",
+    "scripts/verify-docs-read.py",
+    "scripts/watch-build.sh"
+  ],
+  "reference_edges": {
+    "scripts/_atomic_json.py": [
+      "scripts/register-axiom-discharged.py",
+      "scripts/rotate-crash-log.py",
+      "scripts/scan-references.py",
+      "scripts/sorry-scan.sh",
+      "scripts/update-sorry.py"
+    ],
+    "scripts/_build_status.py": [
+      "scripts/lake-build.sh",
+      "scripts/session-vitals.py"
+    ],
+    "scripts/_daemon_identity.py": [
+      "scripts/emit-sysmetrics.py",
+      "scripts/push-inverter.sh"
+    ],
+    "scripts/_heartbeat_re.py": [
+      "scripts/emit-heartbeat.sh",
+      "scripts/extract-heartbeat-digest.py",
+      "scripts/extract-heartbeat-signals.py",
+      "scripts/extract-heartbeats.py",
+      "scripts/heartbeat-lint.py"
+    ],
+    "scripts/_input_fingerprint.py": [
+      "scripts/build-unified-validation.py",
+      "scripts/check-dashboard-freshness.py",
+      "scripts/push-dashboard.sh"
+    ],
+    "scripts/_lean_comments.py": [
+      "scripts/narrative-audit.py",
+      "scripts/sorry-doc-audit.py",
+      "scripts/tautology-audit.py"
+    ],
+    "scripts/_lean_decl_re.py": [
+      "scripts/_heartbeat_re.py",
+      "scripts/axiom-dependency-matrix.py",
+      "scripts/axiom-stratification.py",
+      "scripts/detect-conditional-form.py",
+      "scripts/detect-vacuous.py",
+      "scripts/tautology-audit.py"
+    ],
+    "scripts/_ledger_lists.py": [
+      "scripts/axiom-stratification.py",
+      "scripts/push-dashboard.sh"
+    ],
+    "scripts/_nature_meta.py": [
+      "scripts/push-dashboard.sh",
+      "scripts/sync-nature.sh"
+    ],
+    "scripts/_persistence_score.py": [
+      "scripts/next-target.py"
+    ],
+    "scripts/_session-lib.sh": [
+      "scripts/_build_status.py",
+      "scripts/_daemon_identity.py",
+      "scripts/emit-sysmetrics.py",
+      "scripts/emit.sh",
+      "scripts/end-session.sh",
+      "scripts/push-inverter.sh",
+      "scripts/regime-detect.py",
+      "scripts/session-loop.sh",
+      "scripts/start-session.sh"
+    ],
+    "scripts/_session_active.py": [
+      "scripts/emission-analytics.py",
+      "scripts/emit.sh",
+      "scripts/mark-briefing-ingested.sh",
+      "scripts/start-session.sh"
+    ],
+    "scripts/_session_continuity.py": [],
+    "scripts/_sorry_classify.py": [
+      "scripts/attempt-log.py",
+      "scripts/compose-briefing.py",
+      "scripts/effort-check.py",
+      "scripts/plausible-plays.py",
+      "scripts/strategy-card.py"
+    ],
+    "scripts/_sorry_stats.py": [
+      "scripts/register-axiom-discharged.py",
+      "scripts/sorry-scan.sh",
+      "scripts/update-sorry.py"
+    ],
+    "scripts/_statement_repairs.py": [],
+    "scripts/_tree_identity.py": [
+      "scripts/axiom-closure-census.py",
+      "scripts/dashboard-autosync.sh",
+      "scripts/freshness-watchdog.py",
+      "scripts/push-dashboard.sh"
+    ],
+    "scripts/_warrant_lib.py": [
+      "scripts/classify-proof-kind.py",
+      "scripts/detect-warrant-empty.py"
+    ],
+    "scripts/activity_log.py": [
+      "scripts/rotate-activity-log.sh",
+      "scripts/start-session.sh"
+    ],
+    "scripts/annotate-corrupt-stubs.py": [
+      "scripts/generate-auto-journal.py"
+    ],
+    "scripts/archive/_cognitive_silence.py": [
+      "scripts/budget-guard.py",
+      "scripts/emit.sh"
+    ],
+    "scripts/archive/generate-session-svg.py": [],
+    "scripts/assign-targets.py": [
+      "scripts/next-target.py"
+    ],
+    "scripts/atlas_format.py": [
+      "scripts/build-proof-atlas.py"
+    ],
+    "scripts/attempt-log.py": [
+      "scripts/brute-prove.py",
+      "scripts/daemon-supervisor.py",
+      "scripts/effort-rot.py",
+      "scripts/effort-session-audit.py"
+    ],
+    "scripts/audit-scan.sh": [
+      "scripts/sorry-scan.sh"
+    ],
+    "scripts/audit-scripts.py": [
+      "scripts/attempt-log.py",
+      "scripts/effort-check.py",
+      "scripts/emit.sh",
+      "scripts/end-session.sh",
+      "scripts/knowledge-query.py",
+      "scripts/lake-build.sh",
+      "scripts/parallel-prove.sh",
+      "scripts/query-history.py",
+      "scripts/research-target.py",
+      "scripts/session-loop.sh",
+      "scripts/start-session.sh",
+      "scripts/watch-build.sh"
+    ],
+    "scripts/audit-state-paths.py": [],
+    "scripts/auto-emit-thinking.py": [
+      "scripts/emission-analytics.py",
+      "scripts/emission-compliance.py",
+      "scripts/emit.sh"
+    ],
+    "scripts/axiom-audit.sh": [],
+    "scripts/axiom-closure-census.py": [
+      "scripts/build-proof-atlas.py",
+      "scripts/classify-proof-kind.py",
+      "scripts/generate-guards.py",
+      "scripts/genuine-closure-check.py",
+      "scripts/lake-build.sh"
+    ],
+    "scripts/axiom-contagion.py": [
+      "scripts/detect-vacuous.py"
+    ],
+    "scripts/axiom-debt.py": [
+      "scripts/_lean_comments.py",
+      "scripts/_lean_decl_re.py",
+      "scripts/axiom-stratification.py"
+    ],
+    "scripts/axiom-dependency-matrix.py": [
+      "scripts/_input_fingerprint.py",
+      "scripts/_lean_decl_re.py",
+      "scripts/detect-kernel-trust-extension.py",
+      "scripts/extract-experiment-benchmark.py",
+      "scripts/generate-validation-omnibus.py",
+      "scripts/validation_axiom_evidence.py"
+    ],
+    "scripts/axiom-stratification.py": [
+      "scripts/_lean_decl_re.py",
+      "scripts/_ledger_lists.py",
+      "scripts/detect-kernel-trust-extension.py"
+    ],
+    "scripts/axiom-target-deps.py": [],
+    "scripts/axle.py": [
+      "scripts/_sorry_classify.py",
+      "scripts/archive/_cognitive_silence.py",
+      "scripts/axiom-audit.sh",
+      "scripts/emission-compliance.py",
+      "scripts/emit.sh",
+      "scripts/sync-annotations.py"
+    ],
+    "scripts/backfill-compliance.py": [
+      "scripts/activity_log.py",
+      "scripts/emission-compliance.py"
+    ],
+    "scripts/backfill-sorry-from-journals.py": [],
+    "scripts/backup-offsite.sh": [],
+    "scripts/blocker-reverify-trigger.py": [],
+    "scripts/bridge-journals.py": [
+      "scripts/push-dashboard.sh",
+      "scripts/start-session.sh"
+    ],
+    "scripts/briefing-self-audit.py": [
+      "scripts/_heartbeat_re.py",
+      "scripts/_sorry_classify.py",
+      "scripts/compose-briefing.py",
+      "scripts/effort-check.py",
+      "scripts/lake-build.sh",
+      "scripts/regime-detect.py",
+      "scripts/start-daemons.sh",
+      "scripts/start-session.sh",
+      "scripts/sync-briefing-doc.py"
+    ],
+    "scripts/brute-prove.py": [
+      "scripts/attempt-log.py",
+      "scripts/axle.py",
+      "scripts/lake-build.sh",
+      "scripts/parallel-prove.sh",
+      "scripts/road.py"
+    ],
+    "scripts/budget-capsule.py": [
+      "scripts/session-loop.sh"
+    ],
+    "scripts/budget-guard.py": [
+      "scripts/emit-sysmetrics.py",
+      "scripts/emit.sh"
+    ],
+    "scripts/build-decl-index.py": [],
+    "scripts/build-progress-observatory.py": [
+      "scripts/_input_fingerprint.py",
+      "scripts/_lean_comments.py",
+      "scripts/_lean_decl_re.py",
+      "scripts/_session_continuity.py",
+      "scripts/envcheck.sh",
+      "scripts/push-dashboard.sh"
+    ],
+    "scripts/build-proof-atlas.py": [
+      "scripts/atlas_format.py",
+      "scripts/axiom-closure-census.py",
+      "scripts/build-decl-index.py",
+      "scripts/deploy-dashboard.sh",
+      "scripts/detect-empirical-slack.py",
+      "scripts/graph-audit.py",
+      "scripts/lake-build.sh",
+      "scripts/plg_lib.py",
+      "scripts/push-dashboard.sh",
+      "scripts/scan-references.py"
+    ],
+    "scripts/build-search-index.py": [],
+    "scripts/build-session-continuity.py": [
+      "scripts/_session_continuity.py"
+    ],
+    "scripts/build-status.py": [
+      "scripts/lake-build.sh"
+    ],
+    "scripts/build-unified-validation.py": [
+      "scripts/extract-experiment-benchmark.py",
+      "scripts/generate-validation-omnibus.py",
+      "scripts/lake-build.sh"
+    ],
+    "scripts/calibrate-difficulty.py": [
+      "scripts/attempt-log.py",
+      "scripts/update-sorry.py"
+    ],
+    "scripts/calibration-delta.py": [
+      "scripts/compose-briefing.py",
+      "scripts/plausible-plays.py"
+    ],
+    "scripts/check-bound-widening.py": [],
+    "scripts/check-dashboard-build.sh": [
+      "scripts/check-doc-freshness.py",
+      "scripts/doc-freshness-guard.sh",
+      "scripts/validate-dashboard-js.js"
+    ],
+    "scripts/check-dashboard-freshness.py": [
+      "scripts/_build_status.py",
+      "scripts/_input_fingerprint.py",
+      "scripts/axiom-closure-census.py",
+      "scripts/dashboard-freshness/render_header.mjs",
+      "scripts/dashboard-freshness/sandbox.py",
+      "scripts/dashboard-freshness/worker_shim.mjs",
+      "scripts/push-dashboard.sh",
+      "scripts/refresh-dashboard-metrics.sh",
+      "scripts/rigor-summary.py"
+    ],
+    "scripts/check-doc-freshness.py": [
+      "scripts/check-doc-staleness.py",
+      "scripts/check-glossary-semantic.py",
+      "scripts/end-session.sh",
+      "scripts/integrity-summary.py",
+      "scripts/paper-numbers.py"
+    ],
+    "scripts/check-doc-staleness.py": [
+      "scripts/update-doc-state.py"
+    ],
+    "scripts/check-glossary-coverage.py": [
+      "scripts/mandatory_docs.py"
+    ],
+    "scripts/check-glossary-publication.py": [
+      "scripts/check-glossary-coverage.py"
+    ],
+    "scripts/check-glossary-semantic.py": [],
+    "scripts/check-imports.sh": [
+      "scripts/run-lint.sh"
+    ],
+    "scripts/check-orphans.py": [],
+    "scripts/check-orphans.sh": [],
+    "scripts/citation-lint.sh": [],
+    "scripts/classify-proof-kind.py": [
+      "scripts/_warrant_lib.py",
+      "scripts/axiom-closure-census.py",
+      "scripts/compute-trust-weighted.py",
+      "scripts/detect-axiom-discharge.py",
+      "scripts/detect-conclusion-defeq-axiom.py",
+      "scripts/detect-conditional-form.py",
+      "scripts/detect-exfalso-vacuous.py",
+      "scripts/detect-vacuous.py",
+      "scripts/detect-warrant-empty.py",
+      "scripts/meta-review.py",
+      "scripts/push-dashboard.sh",
+      "scripts/register-axiom-discharged.py",
+      "scripts/sorry-scan.sh"
+    ],
+    "scripts/closeout-build-guard.sh": [
+      "scripts/_build_status.py",
+      "scripts/doc-freshness-guard.sh",
+      "scripts/end-session.sh",
+      "scripts/lake-build.sh",
+      "scripts/prune-stale-oleans.py",
+      "scripts/start-session.sh"
+    ],
+    "scripts/compile-report.py": [
+      "scripts/push-reports.sh"
+    ],
+    "scripts/compiler-trust-scan.py": [
+      "scripts/axiom-contagion.py",
+      "scripts/csimp-scan.sh"
+    ],
+    "scripts/compose-briefing-doctor.py": [
+      "scripts/_sorry_classify.py",
+      "scripts/compose-briefing.py",
+      "scripts/start-session.sh"
+    ],
+    "scripts/compose-briefing.py": [
+      "scripts/_sorry_classify.py",
+      "scripts/attempt-log.py",
+      "scripts/axiom-dependency-matrix.py",
+      "scripts/axiom-stratification.py",
+      "scripts/axiom-target-deps.py",
+      "scripts/blocker-reverify-trigger.py",
+      "scripts/briefing-self-audit.py",
+      "scripts/budget-capsule.py",
+      "scripts/calibration-delta.py",
+      "scripts/classify-proof-kind.py",
+      "scripts/contagion-priority.py",
+      "scripts/cross-session-digest.py",
+      "scripts/detect-conditional-form.py",
+      "scripts/directive-audit.py",
+      "scripts/docs-excerpts.py",
+      "scripts/effort-check.py",
+      "scripts/effort-rot.py",
+      "scripts/emission-analytics.py",
+      "scripts/emission-compliance.py",
+      "scripts/emit.sh",
+      "scripts/extract-carryforward.py",
+      "scripts/extract-experiment-benchmark.py",
+      "scripts/extract-heartbeats.py",
+      "scripts/extract-sketches.py",
+      "scripts/governance-state.py",
+      "scripts/heartbeat-lint.py",
+      "scripts/integrity-summary.py",
+      "scripts/journal-quality.py",
+      "scripts/lake-build.sh",
+      "scripts/llm-narrative-synthesis.py",
+      "scripts/mandatory_docs.py",
+      "scripts/mark-briefing-ingested.sh",
+      "scripts/mathlib-blocker-inventory.py",
+      "scripts/next-target.py",
+      "scripts/papers-coverage-audit.py",
+      "scripts/papers-index.py",
+      "scripts/plausible-plays.py",
+      "scripts/process-experiment.py",
+      "scripts/regime-detect.py",
+      "scripts/release-audit.py",
+      "scripts/retrospective.py",
+      "scripts/road.py",
+      "scripts/session-loop.sh",
+      "scripts/session-record.py",
+      "scripts/session_helpers.py",
+      "scripts/start-daemons.sh",
+      "scripts/start-session.sh",
+      "scripts/statement-repairs.py",
+      "scripts/strategy-card.py",
+      "scripts/synthesize-history.py",
+      "scripts/triage-statements.py",
+      "scripts/trust-factor.py"
+    ],
+    "scripts/compute-trust-weighted.py": [],
+    "scripts/compute-universe-metrics.py": [
+      "scripts/build-proof-atlas.py"
+    ],
+    "scripts/contagion-priority.py": [
+      "scripts/_persistence_score.py",
+      "scripts/detect-vacuous.py",
+      "scripts/next-target.py"
+    ],
+    "scripts/coordination.py": [],
+    "scripts/cross-session-digest.py": [
+      "scripts/activity_log.py",
+      "scripts/rotate-activity-log.sh"
+    ],
+    "scripts/csimp-scan.sh": [
+      "scripts/compiler-trust-scan.py",
+      "scripts/start-session.sh",
+      "scripts/superend-session.sh"
+    ],
+    "scripts/daemon-supervisor.py": [
+      "scripts/_daemon_identity.py",
+      "scripts/emit-sysmetrics.py",
+      "scripts/push-inverter.sh",
+      "scripts/start-daemons.sh"
+    ],
+    "scripts/daemon-watchdog.sh": [
+      "scripts/driverless-watchdog.sh",
+      "scripts/emit.sh",
+      "scripts/session-loop.sh",
+      "scripts/start-daemons.sh"
+    ],
+    "scripts/dashboard-autosync.sh": [
+      "scripts/_tree_identity.py",
+      "scripts/deploy-dashboard.sh",
+      "scripts/end-session.sh",
+      "scripts/freshness-watchdog.py",
+      "scripts/push-dashboard.sh",
+      "scripts/refresh-dashboard-metrics.sh",
+      "scripts/start-session.sh",
+      "scripts/superend-session.sh"
+    ],
+    "scripts/dashboard-freshness/render_header.mjs": [],
+    "scripts/dashboard-freshness/sandbox.py": [
+      "scripts/_input_fingerprint.py",
+      "scripts/_session_continuity.py",
+      "scripts/check-dashboard-freshness.py"
+    ],
+    "scripts/dashboard-freshness/worker_shim.mjs": [
+      "scripts/check-dashboard-freshness.py"
+    ],
+    "scripts/dashboard-yaml-lint.sh": [],
+    "scripts/deploy-dashboard.sh": [
+      "scripts/build-decl-index.py",
+      "scripts/build-proof-atlas.py",
+      "scripts/check-dashboard-freshness.py",
+      "scripts/check-glossary-publication.py",
+      "scripts/narrative-audit.py",
+      "scripts/push-dashboard.sh",
+      "scripts/push-inverter.sh",
+      "scripts/refresh-dashboard-metrics.sh",
+      "scripts/validate-dashboard-js.js"
+    ],
+    "scripts/detect-axiom-discharge.py": [
+      "scripts/_lean_decl_re.py"
+    ],
+    "scripts/detect-conclusion-defeq-axiom.py": [
+      "scripts/_lean_decl_re.py",
+      "scripts/detect-axiom-discharge.py",
+      "scripts/detect-kernel-trust-extension.py"
+    ],
+    "scripts/detect-conditional-form.py": [
+      "scripts/_lean_decl_re.py",
+      "scripts/classify-proof-kind.py"
+    ],
+    "scripts/detect-conjunct-dependence.py": [
+      "scripts/_lean_decl_re.py"
+    ],
+    "scripts/detect-construction-tautology.py": [
+      "scripts/_lean_decl_re.py",
+      "scripts/detect-kernel-trust-extension.py",
+      "scripts/tautology-audit.py"
+    ],
+    "scripts/detect-degenerate-witness.py": [
+      "scripts/_lean_decl_re.py",
+      "scripts/detect-vacuous.py",
+      "scripts/test-honesty-detectors.py"
+    ],
+    "scripts/detect-dimensional-inconsistency.py": [
+      "scripts/_lean_decl_re.py",
+      "scripts/detect-degenerate-witness.py",
+      "scripts/detect-vacuous.py"
+    ],
+    "scripts/detect-empirical-slack.py": [
+      "scripts/check-bound-widening.py",
+      "scripts/detect-degenerate-witness.py",
+      "scripts/detect-unfalsifiable-prediction.py",
+      "scripts/detect-vacuous.py"
+    ],
+    "scripts/detect-exfalso-vacuous.py": [
+      "scripts/_lean_decl_re.py"
+    ],
+    "scripts/detect-kernel-trust-extension.py": [
+      "scripts/_lean_decl_re.py",
+      "scripts/axiom-contagion.py",
+      "scripts/axiom-stratification.py",
+      "scripts/csimp-scan.sh",
+      "scripts/export-module-import-graph.py",
+      "scripts/integrity-summary.py",
+      "scripts/trust-factor.py"
+    ],
+    "scripts/detect-measurement-hygiene.py": [
+      "scripts/detect-degenerate-witness.py",
+      "scripts/detect-vacuous.py"
+    ],
+    "scripts/detect-orphan-premise.py": [
+      "scripts/_lean_comments.py",
+      "scripts/_lean_decl_re.py",
+      "scripts/detect-axiom-discharge.py",
+      "scripts/detect-conditional-form.py",
+      "scripts/detect-degenerate-witness.py",
+      "scripts/detect-unused-hypothesis.py",
+      "scripts/detect-vacuous.py",
+      "scripts/triage-statements.py"
+    ],
+    "scripts/detect-phantom-enforcement.py": [
+      "scripts/axiom-contagion.py",
+      "scripts/classify-proof-kind.py",
+      "scripts/narrative-audit.py"
+    ],
+    "scripts/detect-totalised-operator-axiom.py": [
+      "scripts/_lean_decl_re.py",
+      "scripts/axle.py"
+    ],
+    "scripts/detect-unfalsifiable-prediction.py": [
+      "scripts/_lean_decl_re.py",
+      "scripts/check-bound-widening.py",
+      "scripts/detect-conditional-form.py",
+      "scripts/detect-empirical-slack.py",
+      "scripts/detect-exfalso-vacuous.py",
+      "scripts/detect-measurement-hygiene.py",
+      "scripts/detect-vacuous.py",
+      "scripts/lint-name-claim.py"
+    ],
+    "scripts/detect-unused-hypothesis.py": [
+      "scripts/detect-conditional-form.py"
+    ],
+    "scripts/detect-vacuous.py": [
+      "scripts/_lean_decl_re.py"
+    ],
+    "scripts/detect-warrant-empty.py": [
+      "scripts/_warrant_lib.py",
+      "scripts/axiom-closure-census.py",
+      "scripts/build-proof-atlas.py",
+      "scripts/classify-proof-kind.py"
+    ],
+    "scripts/detect-witness-depth.py": [],
+    "scripts/directive-audit.py": [
+      "scripts/_atomic_json.py",
+      "scripts/lake-build.sh"
+    ],
+    "scripts/doc-freshness-guard.sh": [
+      "scripts/_build_status.py",
+      "scripts/check-doc-freshness.py",
+      "scripts/end-session.sh",
+      "scripts/start-session.sh",
+      "scripts/update-claude-context.sh",
+      "scripts/update-doc-state.py"
+    ],
+    "scripts/docs-excerpts.py": [],
+    "scripts/driverless-watchdog.sh": [
+      "scripts/daemon-watchdog.sh",
+      "scripts/deploy-dashboard.sh",
+      "scripts/emit.sh",
+      "scripts/mark-briefing-ingested.sh"
+    ],
+    "scripts/effort-check.py": [
+      "scripts/_sorry_classify.py",
+      "scripts/attempt-log.py",
+      "scripts/brute-prove.py"
+    ],
+    "scripts/effort-rot.py": [
+      "scripts/_persistence_score.py",
+      "scripts/_sorry_classify.py",
+      "scripts/attempt-log.py",
+      "scripts/effort-session-audit.py"
+    ],
+    "scripts/effort-session-audit.py": [
+      "scripts/attempt-log.py",
+      "scripts/brute-prove.py",
+      "scripts/effort-rot.py"
+    ],
+    "scripts/emission-analytics.py": [
+      "scripts/activity_log.py",
+      "scripts/auto-emit-thinking.py",
+      "scripts/backfill-compliance.py",
+      "scripts/mark-briefing-ingested.sh"
+    ],
+    "scripts/emission-compliance.py": [
+      "scripts/auto-emit-thinking.py",
+      "scripts/emit.sh",
+      "scripts/end-session.sh"
+    ],
+    "scripts/emission-schema.py": [
+      "scripts/emission-compliance.py",
+      "scripts/emit.sh",
+      "scripts/plg_lib.py"
+    ],
+    "scripts/emit-heartbeat.sh": [
+      "scripts/emit.sh",
+      "scripts/extract-heartbeat-signals.py",
+      "scripts/extract-heartbeats.py",
+      "scripts/sync-heartbeats.sh"
+    ],
+    "scripts/emit-honesty-events.sh": [
+      "scripts/classify-proof-kind.py",
+      "scripts/detect-axiom-discharge.py",
+      "scripts/emit.sh"
+    ],
+    "scripts/emit-sysmetrics.py": [
+      "scripts/_daemon_identity.py",
+      "scripts/auto-emit-thinking.py",
+      "scripts/daemon-supervisor.py",
+      "scripts/emit.sh",
+      "scripts/push-inverter.sh",
+      "scripts/start-daemons.sh"
+    ],
+    "scripts/emit.sh": [
+      "scripts/_session_active.py",
+      "scripts/budget-guard.py",
+      "scripts/emission-analytics.py",
+      "scripts/emission-compliance.py",
+      "scripts/emission-schema.py",
+      "scripts/generate-celebration-svg.py",
+      "scripts/push-inverter.sh",
+      "scripts/rotate-activity-log.sh",
+      "scripts/session-record.py",
+      "scripts/session-vitals.py",
+      "scripts/sync-nature.sh",
+      "scripts/usage-stats.sh"
+    ],
+    "scripts/end-session.sh": [
+      "scripts/_build_status.py",
+      "scripts/_session-lib.sh",
+      "scripts/attempt-log.py",
+      "scripts/auto-emit-thinking.py",
+      "scripts/axiom-closure-census.py",
+      "scripts/axiom-contagion.py",
+      "scripts/axiom-debt.py",
+      "scripts/axiom-dependency-matrix.py",
+      "scripts/axiom-stratification.py",
+      "scripts/backfill-sorry-from-journals.py",
+      "scripts/backup-offsite.sh",
+      "scripts/blocker-reverify-trigger.py",
+      "scripts/bridge-journals.py",
+      "scripts/briefing-self-audit.py",
+      "scripts/calibrate-difficulty.py",
+      "scripts/check-dashboard-build.sh",
+      "scripts/check-dashboard-freshness.py",
+      "scripts/check-doc-freshness.py",
+      "scripts/check-doc-staleness.py",
+      "scripts/check-glossary-coverage.py",
+      "scripts/check-glossary-semantic.py",
+      "scripts/classify-proof-kind.py",
+      "scripts/compose-briefing.py",
+      "scripts/compute-trust-weighted.py",
+      "scripts/contagion-priority.py",
+      "scripts/detect-axiom-discharge.py",
+      "scripts/detect-conditional-form.py",
+      "scripts/detect-exfalso-vacuous.py",
+      "scripts/detect-unused-hypothesis.py",
+      "scripts/detect-vacuous.py",
+      "scripts/detect-witness-depth.py",
+      "scripts/directive-audit.py",
+      "scripts/doc-freshness-guard.sh",
+      "scripts/effort-check.py",
+      "scripts/effort-session-audit.py",
+      "scripts/emission-analytics.py",
+      "scripts/emission-compliance.py",
+      "scripts/emit-honesty-events.sh",
+      "scripts/emit.sh",
+      "scripts/evict-stale-narratives.py",
+      "scripts/export-module-import-graph.py",
+      "scripts/extract-experiment-benchmark.py",
+      "scripts/extract-literature.py",
+      "scripts/extract-session-errors.py",
+      "scripts/extract-sketches.py",
+      "scripts/generate-auto-journal.py",
+      "scripts/generate-guards.py",
+      "scripts/governance-state.py",
+      "scripts/instance-sorry-audit.py",
+      "scripts/journal-quality.py",
+      "scripts/mathlib-gaps.py",
+      "scripts/meta-review.py",
+      "scripts/nolint-audit.sh",
+      "scripts/parallel-outcomes.py",
+      "scripts/pillar-progress.py",
+      "scripts/process-experiment.py",
+      "scripts/proof-delta.sh",
+      "scripts/proposal-queue.py",
+      "scripts/push-dashboard.sh",
+      "scripts/reclassify-unblocked.py",
+      "scripts/refresh-dashboard-metrics.sh",
+      "scripts/retrospective.py",
+      "scripts/rigor-summary.py",
+      "scripts/scan-references.py",
+      "scripts/session-loop.sh",
+      "scripts/session_helpers.py",
+      "scripts/signature-registry.py",
+      "scripts/smoke-session-svg.py",
+      "scripts/sorry-doc-audit.py",
+      "scripts/sorry-scan.sh",
+      "scripts/start-session.sh",
+      "scripts/strategy-index.py",
+      "scripts/structure-field-audit.py",
+      "scripts/superend-session.sh",
+      "scripts/sync-briefing-doc.py",
+      "scripts/sync-sourcehut.sh",
+      "scripts/tautology-audit.py",
+      "scripts/temporal-check.sh",
+      "scripts/test-honesty-detectors.py",
+      "scripts/triage-statements.py",
+      "scripts/trust-factor.py",
+      "scripts/update-claude-context.sh",
+      "scripts/update-doc-state.py",
+      "scripts/update-sorry.py",
+      "scripts/vacuous-axiom-audit.py",
+      "scripts/validate-statements.py"
+    ],
+    "scripts/envcheck.sh": [
+      "scripts/build-progress-observatory.py",
+      "scripts/dashboard-yaml-lint.sh"
+    ],
+    "scripts/evict-stale-narratives.py": [
+      "scripts/generate-narratives.py",
+      "scripts/narrative-audit.py"
+    ],
+    "scripts/export-module-import-graph.py": [
+      "scripts/push-dashboard.sh"
+    ],
+    "scripts/extract-carryforward.py": [
+      "scripts/_session_continuity.py"
+    ],
+    "scripts/extract-experiment-benchmark.py": [
+      "scripts/generate-validation-omnibus.py"
+    ],
+    "scripts/extract-heartbeat-digest.py": [
+      "scripts/_heartbeat_re.py"
+    ],
+    "scripts/extract-heartbeat-signals.py": [
+      "scripts/_heartbeat_re.py",
+      "scripts/extract-heartbeats.py"
+    ],
+    "scripts/extract-heartbeats.py": [
+      "scripts/_heartbeat_re.py",
+      "scripts/plg_lib.py"
+    ],
+    "scripts/extract-literature.py": [],
+    "scripts/extract-session-errors.py": [
+      "scripts/attempt-log.py",
+      "scripts/sorry-scan.sh"
+    ],
+    "scripts/extract-sketches.py": [],
+    "scripts/fetch-hypothesis-docs.py": [
+      "scripts/emit.sh"
+    ],
+    "scripts/freshness-watchdog.py": [
+      "scripts/_tree_identity.py",
+      "scripts/axiom-contagion.py",
+      "scripts/check-dashboard-freshness.py",
+      "scripts/dashboard-autosync.sh",
+      "scripts/emission-analytics.py",
+      "scripts/emit.sh",
+      "scripts/push-dashboard.sh",
+      "scripts/rotate-activity-log.sh",
+      "scripts/start-daemons.sh",
+      "scripts/strategy-index.py"
+    ],
+    "scripts/generate-auto-journal.py": [
+      "scripts/next-target.py",
+      "scripts/session-record.py",
+      "scripts/svg_physics_common.py"
+    ],
+    "scripts/generate-briefing-svg.py": [
+      "scripts/svg_physics_common.py"
+    ],
+    "scripts/generate-celebration-svg.py": [
+      "scripts/emit.sh",
+      "scripts/svg_physics_common.py"
+    ],
+    "scripts/generate-guards.py": [],
+    "scripts/generate-journal-stub.sh": [
+      "scripts/end-session.sh",
+      "scripts/next-target.py"
+    ],
+    "scripts/generate-narratives.py": [
+      "scripts/scan-references.py"
+    ],
+    "scripts/generate-papers.py": [
+      "scripts/generate-narratives.py"
+    ],
+    "scripts/generate-research-report.py": [
+      "scripts/compile-report.py",
+      "scripts/push-reports.sh",
+      "scripts/scholarly-search.py"
+    ],
+    "scripts/generate-validation-omnibus.py": [],
+    "scripts/genuine-closure-check.py": [
+      "scripts/axiom-closure-census.py",
+      "scripts/classify-proof-kind.py"
+    ],
+    "scripts/governance-state.py": [
+      "scripts/_atomic_json.py",
+      "scripts/budget-guard.py",
+      "scripts/directive-audit.py",
+      "scripts/emit.sh",
+      "scripts/temporal-check.sh"
+    ],
+    "scripts/graph-audit.py": [
+      "scripts/build-proof-atlas.py",
+      "scripts/check-doc-freshness.py",
+      "scripts/export-module-import-graph.py",
+      "scripts/narrative-audit.py",
+      "scripts/push-dashboard.sh"
+    ],
+    "scripts/heartbeat-lint.py": [
+      "scripts/_heartbeat_re.py",
+      "scripts/emit-heartbeat.sh",
+      "scripts/plg_lib.py"
+    ],
+    "scripts/instance-sorry-audit.py": [
+      "scripts/axiom-contagion.py"
+    ],
+    "scripts/integrity-summary.py": [],
+    "scripts/journal-quality.py": [
+      "scripts/end-session.sh",
+      "scripts/plg_lib.py",
+      "scripts/session_helpers.py"
+    ],
+    "scripts/journal_utils.py": [
+      "scripts/archive/generate-session-svg.py",
+      "scripts/backfill-sorry-from-journals.py",
+      "scripts/end-session.sh",
+      "scripts/extract-carryforward.py",
+      "scripts/next_priority.py",
+      "scripts/push-dashboard.sh",
+      "scripts/synthesize-history.py"
+    ],
+    "scripts/knowledge-query.py": [
+      "scripts/target-knowledge.py"
+    ],
+    "scripts/lake-build.sh": [
+      "scripts/build-status.py",
+      "scripts/closeout-build-guard.sh",
+      "scripts/emit.sh",
+      "scripts/start-session.sh"
+    ],
+    "scripts/lemma-search.py": [],
+    "scripts/lint-name-claim.py": [
+      "scripts/_lean_decl_re.py"
+    ],
+    "scripts/llm-narrative-synthesis.py": [
+      "scripts/attempt-log.py",
+      "scripts/cross-session-digest.py",
+      "scripts/emit.sh",
+      "scripts/extract-heartbeat-digest.py",
+      "scripts/process-experiment.py"
+    ],
+    "scripts/mandatory_docs.py": [],
+    "scripts/mark-briefing-ingested.sh": [
+      "scripts/_session_active.py",
+      "scripts/driverless-watchdog.sh",
+      "scripts/emit.sh",
+      "scripts/generate-briefing-svg.py",
+      "scripts/scope-creep-detect.py",
+      "scripts/verify-docs-read.py"
+    ],
+    "scripts/mathlib-blocker-inventory.py": [],
+    "scripts/mathlib-gaps.py": [],
+    "scripts/meta-review.py": [
+      "scripts/_atomic_json.py",
+      "scripts/classify-proof-kind.py",
+      "scripts/emission-compliance.py",
+      "scripts/emission-schema.py",
+      "scripts/emit.sh",
+      "scripts/end-session.sh",
+      "scripts/proposal-queue.py",
+      "scripts/update-claude-context.sh"
+    ],
+    "scripts/narrative-audit.py": [
+      "scripts/_lean_comments.py"
+    ],
+    "scripts/next-target.py": [
+      "scripts/_persistence_score.py",
+      "scripts/_sorry_classify.py",
+      "scripts/_statement_repairs.py",
+      "scripts/instance-sorry-audit.py",
+      "scripts/sorry-scan.sh",
+      "scripts/structure-field-audit.py",
+      "scripts/tautology-audit.py"
+    ],
+    "scripts/next_priority.py": [
+      "scripts/_session_continuity.py",
+      "scripts/extract-carryforward.py",
+      "scripts/journal_utils.py",
+      "scripts/update-claude-context.sh"
+    ],
+    "scripts/nolint-audit.sh": [],
+    "scripts/noncomputable-audit.py": [],
+    "scripts/paper-numbers.py": [],
+    "scripts/papers-coverage-audit.py": [],
+    "scripts/papers-index.py": [
+      "scripts/generate-papers.py"
+    ],
+    "scripts/parallel-outcomes.py": [
+      "scripts/parallel-prove.sh"
+    ],
+    "scripts/parallel-prove.sh": [
+      "scripts/attempt-log.py",
+      "scripts/brute-prove.py",
+      "scripts/contagion-priority.py",
+      "scripts/emit.sh",
+      "scripts/extract-heartbeat-digest.py",
+      "scripts/lake-build.sh",
+      "scripts/lemma-search.py"
+    ],
+    "scripts/pillar-progress.py": [
+      "scripts/compose-briefing.py",
+      "scripts/release-audit.py"
+    ],
+    "scripts/plausible-plays.py": [
+      "scripts/_heartbeat_re.py",
+      "scripts/_sorry_classify.py"
+    ],
+    "scripts/plg_lib.py": [
+      "scripts/emission-compliance.py",
+      "scripts/heartbeat-lint.py",
+      "scripts/journal-quality.py",
+      "scripts/narrative-audit.py",
+      "scripts/session_helpers.py"
+    ],
+    "scripts/process-experiment.py": [
+      "scripts/_session_active.py",
+      "scripts/meta-review.py"
+    ],
+    "scripts/proof-chain-lint.py": [],
+    "scripts/proof-delta.sh": [
+      "scripts/_sorry_stats.py",
+      "scripts/classify-proof-kind.py",
+      "scripts/end-session.sh",
+      "scripts/register-axiom-discharged.py",
+      "scripts/sorry-scan.sh",
+      "scripts/superend-session.sh",
+      "scripts/update-sorry.py"
+    ],
+    "scripts/proof-metrics.sh": [],
+    "scripts/proposal-queue.py": [
+      "scripts/_atomic_json.py"
+    ],
+    "scripts/prune-stale-oleans.py": [],
+    "scripts/push-dashboard.sh": [
+      "scripts/_build_status.py",
+      "scripts/_nature_meta.py",
+      "scripts/_tree_identity.py",
+      "scripts/axiom-closure-census.py",
+      "scripts/axiom-dependency-matrix.py",
+      "scripts/bridge-journals.py",
+      "scripts/check-dashboard-freshness.py",
+      "scripts/dashboard-autosync.sh",
+      "scripts/deploy-dashboard.sh",
+      "scripts/emit.sh",
+      "scripts/end-session.sh",
+      "scripts/extract-heartbeats.py",
+      "scripts/extract-literature.py",
+      "scripts/instance-sorry-audit.py",
+      "scripts/lake-build.sh",
+      "scripts/refresh-dashboard-metrics.sh",
+      "scripts/session-vitals.py",
+      "scripts/start-session.sh",
+      "scripts/structure-field-audit.py",
+      "scripts/sync-heartbeats.sh",
+      "scripts/sync-nature.sh",
+      "scripts/tautology-audit.py"
+    ],
+    "scripts/push-diagrams.sh": [
+      "scripts/deploy-dashboard.sh"
+    ],
+    "scripts/push-inverter.sh": [
+      "scripts/_daemon_identity.py",
+      "scripts/emit.sh"
+    ],
+    "scripts/push-reports.sh": [],
+    "scripts/query-history.py": [],
+    "scripts/reclassify-unblocked.py": [],
+    "scripts/refresh-dashboard-metrics.sh": [
+      "scripts/axiom-closure-census.py",
+      "scripts/axiom-dependency-matrix.py",
+      "scripts/axiom-stratification.py",
+      "scripts/backfill-compliance.py",
+      "scripts/build-decl-index.py",
+      "scripts/build-progress-observatory.py",
+      "scripts/build-session-continuity.py",
+      "scripts/check-dashboard-freshness.py",
+      "scripts/classify-proof-kind.py",
+      "scripts/compute-trust-weighted.py",
+      "scripts/compute-universe-metrics.py",
+      "scripts/deploy-dashboard.sh",
+      "scripts/detect-axiom-discharge.py",
+      "scripts/detect-conclusion-defeq-axiom.py",
+      "scripts/detect-conditional-form.py",
+      "scripts/detect-exfalso-vacuous.py",
+      "scripts/effort-check.py",
+      "scripts/emission-analytics.py",
+      "scripts/export-module-import-graph.py",
+      "scripts/extract-experiment-benchmark.py",
+      "scripts/extract-heartbeats.py",
+      "scripts/extract-literature.py",
+      "scripts/pillar-progress.py",
+      "scripts/push-dashboard.sh",
+      "scripts/rigor-summary.py",
+      "scripts/scan-references.py",
+      "scripts/signature-registry.py",
+      "scripts/sorry-scan.sh",
+      "scripts/test-honesty-detectors.py",
+      "scripts/update-doc-state.py"
+    ],
+    "scripts/regime-detect.py": [
+      "scripts/_atomic_json.py",
+      "scripts/_sorry_classify.py",
+      "scripts/check-doc-freshness.py",
+      "scripts/check-glossary-coverage.py",
+      "scripts/effort-rot.py",
+      "scripts/release-audit.py",
+      "scripts/session-loop.sh"
+    ],
+    "scripts/register-axiom-discharged.py": [
+      "scripts/_sorry_stats.py",
+      "scripts/classify-proof-kind.py",
+      "scripts/detect-axiom-discharge.py",
+      "scripts/detect-conclusion-defeq-axiom.py",
+      "scripts/sorry-scan.sh",
+      "scripts/update-sorry.py"
+    ],
+    "scripts/release-audit.py": [
+      "scripts/_warrant_lib.py",
+      "scripts/regime-detect.py"
+    ],
+    "scripts/research-target.py": [
+      "scripts/next-target.py"
+    ],
+    "scripts/retrospective.py": [
+      "scripts/_atomic_json.py",
+      "scripts/activity_log.py",
+      "scripts/journal-quality.py",
+      "scripts/start-session.sh"
+    ],
+    "scripts/rigor-summary.py": [
+      "scripts/_input_fingerprint.py",
+      "scripts/_lean_comments.py",
+      "scripts/_lean_decl_re.py",
+      "scripts/detect-conjunct-dependence.py",
+      "scripts/detect-construction-tautology.py",
+      "scripts/detect-dimensional-inconsistency.py",
+      "scripts/detect-empirical-slack.py",
+      "scripts/detect-kernel-trust-extension.py",
+      "scripts/detect-measurement-hygiene.py",
+      "scripts/detect-orphan-premise.py",
+      "scripts/detect-phantom-enforcement.py",
+      "scripts/detect-unfalsifiable-prediction.py",
+      "scripts/push-dashboard.sh",
+      "scripts/refresh-dashboard-metrics.sh",
+      "scripts/test-honesty-detectors.py"
+    ],
+    "scripts/road.py": [
+      "scripts/_sorry_classify.py"
+    ],
+    "scripts/rotate-activity-log.sh": [
+      "scripts/emit.sh",
+      "scripts/session-loop.sh",
+      "scripts/start-session.sh"
+    ],
+    "scripts/rotate-crash-log.py": [
+      "scripts/compose-briefing.py",
+      "scripts/start-session.sh"
+    ],
+    "scripts/run-lint.sh": [
+      "scripts/lake-build.sh",
+      "scripts/start-session.sh"
+    ],
+    "scripts/scan-references.py": [
+      "scripts/plg_lib.py",
+      "scripts/sorry-scan.sh"
+    ],
+    "scripts/scholarly-search.py": [],
+    "scripts/scope-creep-detect.py": [
+      "scripts/emit.sh",
+      "scripts/session-loop.sh"
+    ],
+    "scripts/seats.py": [
+      "scripts/dashboard-autosync.sh",
+      "scripts/deploy-dashboard.sh",
+      "scripts/emit-sysmetrics.py",
+      "scripts/end-session.sh",
+      "scripts/lake-build.sh",
+      "scripts/push-dashboard.sh",
+      "scripts/push-inverter.sh",
+      "scripts/session-loop.sh",
+      "scripts/start-session.sh",
+      "scripts/superend-session.sh"
+    ],
+    "scripts/session-loop.sh": [
+      "scripts/_session-lib.sh",
+      "scripts/archive/generate-session-svg.py",
+      "scripts/attempt-log.py",
+      "scripts/axle.py",
+      "scripts/backup-offsite.sh",
+      "scripts/compose-briefing.py",
+      "scripts/deploy-dashboard.sh",
+      "scripts/emit.sh",
+      "scripts/end-session.sh",
+      "scripts/generate-auto-journal.py",
+      "scripts/lake-build.sh",
+      "scripts/regime-detect.py",
+      "scripts/smoke-session-svg.py",
+      "scripts/start-daemons.sh",
+      "scripts/start-session.sh",
+      "scripts/update-sorry.py"
+    ],
+    "scripts/session-record.py": [
+      "scripts/_session_continuity.py",
+      "scripts/dashboard-autosync.sh"
+    ],
+    "scripts/session-vitals.py": [
+      "scripts/_build_status.py",
+      "scripts/push-dashboard.sh"
+    ],
+    "scripts/session_helpers.py": [
+      "scripts/end-session.sh",
+      "scripts/journal-quality.py",
+      "scripts/journal_utils.py",
+      "scripts/session-record.py",
+      "scripts/start-session.sh"
+    ],
+    "scripts/signature-registry.py": [
+      "scripts/_atomic_json.py"
+    ],
+    "scripts/smoke-session-svg.py": [
+      "scripts/emit.sh",
+      "scripts/end-session.sh",
+      "scripts/extract-heartbeats.py",
+      "scripts/generate-briefing-svg.py",
+      "scripts/generate-celebration-svg.py"
+    ],
+    "scripts/sorry-doc-audit.py": [
+      "scripts/_lean_comments.py"
+    ],
+    "scripts/sorry-scan.sh": [
+      "scripts/end-session.sh",
+      "scripts/lake-build.sh",
+      "scripts/update-sorry.py"
+    ],
+    "scripts/start-daemons.sh": [
+      "scripts/_daemon_identity.py",
+      "scripts/_session-lib.sh",
+      "scripts/daemon-supervisor.py",
+      "scripts/daemon-watchdog.sh",
+      "scripts/emit-sysmetrics.py",
+      "scripts/freshness-watchdog.py",
+      "scripts/push-inverter.sh",
+      "scripts/session-loop.sh"
+    ],
+    "scripts/start-parallel-session.sh": [
+      "scripts/_build_status.py",
+      "scripts/_session-lib.sh",
+      "scripts/assign-targets.py",
+      "scripts/coordination.py",
+      "scripts/lake-build.sh",
+      "scripts/seats.py",
+      "scripts/start-session.sh"
+    ],
+    "scripts/start-session.sh": [
+      "scripts/_build_status.py",
+      "scripts/_session-lib.sh",
+      "scripts/annotate-corrupt-stubs.py",
+      "scripts/audit-scan.sh",
+      "scripts/auto-emit-thinking.py",
+      "scripts/axiom-audit.sh",
+      "scripts/axiom-closure-census.py",
+      "scripts/axiom-contagion.py",
+      "scripts/axiom-dependency-matrix.py",
+      "scripts/axiom-stratification.py",
+      "scripts/blocker-reverify-trigger.py",
+      "scripts/briefing-self-audit.py",
+      "scripts/check-doc-freshness.py",
+      "scripts/check-imports.sh",
+      "scripts/check-orphans.sh",
+      "scripts/citation-lint.sh",
+      "scripts/classify-proof-kind.py",
+      "scripts/compose-briefing-doctor.py",
+      "scripts/compose-briefing.py",
+      "scripts/contagion-priority.py",
+      "scripts/csimp-scan.sh",
+      "scripts/dashboard-yaml-lint.sh",
+      "scripts/detect-axiom-discharge.py",
+      "scripts/detect-conditional-form.py",
+      "scripts/detect-exfalso-vacuous.py",
+      "scripts/detect-unused-hypothesis.py",
+      "scripts/detect-vacuous.py",
+      "scripts/effort-check.py",
+      "scripts/emission-compliance.py",
+      "scripts/emit-honesty-events.sh",
+      "scripts/emit.sh",
+      "scripts/end-session.sh",
+      "scripts/envcheck.sh",
+      "scripts/extract-experiment-benchmark.py",
+      "scripts/extract-heartbeat-signals.py",
+      "scripts/extract-sketches.py",
+      "scripts/fetch-hypothesis-docs.py",
+      "scripts/freshness-watchdog.py",
+      "scripts/generate-briefing-svg.py",
+      "scripts/governance-state.py",
+      "scripts/instance-sorry-audit.py",
+      "scripts/integrity-summary.py",
+      "scripts/lake-build.sh",
+      "scripts/mark-briefing-ingested.sh",
+      "scripts/mathlib-blocker-inventory.py",
+      "scripts/mathlib-gaps.py",
+      "scripts/next-target.py",
+      "scripts/nolint-audit.sh",
+      "scripts/noncomputable-audit.py",
+      "scripts/proof-chain-lint.py",
+      "scripts/proof-metrics.sh",
+      "scripts/proposal-queue.py",
+      "scripts/push-dashboard.sh",
+      "scripts/reclassify-unblocked.py",
+      "scripts/rotate-activity-log.sh",
+      "scripts/run-lint.sh",
+      "scripts/session_helpers.py",
+      "scripts/signature-registry.py",
+      "scripts/sorry-doc-audit.py",
+      "scripts/sorry-scan.sh",
+      "scripts/start-daemons.sh",
+      "scripts/structure-field-audit.py",
+      "scripts/sync-annotations.py",
+      "scripts/synthesize-history.py",
+      "scripts/target-knowledge.py",
+      "scripts/tautology-audit.py",
+      "scripts/temporal-check.sh",
+      "scripts/triage-statements.py",
+      "scripts/trust-factor.py",
+      "scripts/update-claude-context.sh",
+      "scripts/update-doc-state.py",
+      "scripts/vacuous-axiom-audit.py",
+      "scripts/validate-deps.py"
+    ],
+    "scripts/statement-repairs.py": [
+      "scripts/lake-build.sh"
+    ],
+    "scripts/strategy-card.py": [
+      "scripts/_sorry_classify.py"
+    ],
+    "scripts/strategy-index.py": [
+      "scripts/_atomic_json.py"
+    ],
+    "scripts/structure-field-audit.py": [],
+    "scripts/superend-session.sh": [
+      "scripts/_build_status.py",
+      "scripts/_session-lib.sh",
+      "scripts/archive/generate-session-svg.py",
+      "scripts/attempt-log.py",
+      "scripts/audit-scan.sh",
+      "scripts/audit-scripts.py",
+      "scripts/audit-state-paths.py",
+      "scripts/axiom-audit.sh",
+      "scripts/axiom-contagion.py",
+      "scripts/bridge-journals.py",
+      "scripts/build-search-index.py",
+      "scripts/calibrate-difficulty.py",
+      "scripts/check-doc-freshness.py",
+      "scripts/check-imports.sh",
+      "scripts/check-orphans.py",
+      "scripts/classify-proof-kind.py",
+      "scripts/csimp-scan.sh",
+      "scripts/deploy-dashboard.sh",
+      "scripts/detect-axiom-discharge.py",
+      "scripts/detect-exfalso-vacuous.py",
+      "scripts/detect-unused-hypothesis.py",
+      "scripts/detect-vacuous.py",
+      "scripts/emit-honesty-events.sh",
+      "scripts/emit.sh",
+      "scripts/end-session.sh",
+      "scripts/envcheck.sh",
+      "scripts/export-module-import-graph.py",
+      "scripts/extract-literature.py",
+      "scripts/generate-guards.py",
+      "scripts/generate-journal-stub.sh",
+      "scripts/generate-narratives.py",
+      "scripts/generate-research-report.py",
+      "scripts/lake-build.sh",
+      "scripts/noncomputable-audit.py",
+      "scripts/pillar-progress.py",
+      "scripts/proof-delta.sh",
+      "scripts/proof-metrics.sh",
+      "scripts/push-dashboard.sh",
+      "scripts/push-diagrams.sh",
+      "scripts/refresh-dashboard-metrics.sh",
+      "scripts/run-lint.sh",
+      "scripts/scan-references.py",
+      "scripts/session_helpers.py",
+      "scripts/signature-registry.py",
+      "scripts/sorry-doc-audit.py",
+      "scripts/sorry-scan.sh",
+      "scripts/sync-sourcehut.sh",
+      "scripts/test-honesty-detectors.py",
+      "scripts/update-claude-context.sh",
+      "scripts/update-doc-state.py",
+      "scripts/validate-deps.py"
+    ],
+    "scripts/svg_physics_common.py": [
+      "scripts/smoke-session-svg.py"
+    ],
+    "scripts/sync-annotations.py": [
+      "scripts/fetch-hypothesis-docs.py",
+      "scripts/push-dashboard.sh"
+    ],
+    "scripts/sync-briefing-doc.py": [
+      "scripts/briefing-self-audit.py",
+      "scripts/compose-briefing.py"
+    ],
+    "scripts/sync-heartbeats.sh": [
+      "scripts/emit-heartbeat.sh",
+      "scripts/extract-heartbeats.py",
+      "scripts/sync-nature.sh"
+    ],
+    "scripts/sync-nature.sh": [
+      "scripts/_nature_meta.py"
+    ],
+    "scripts/sync-sourcehut.sh": [
+      "scripts/superend-session.sh"
+    ],
+    "scripts/synthesize-history.py": [
+      "scripts/journal_utils.py"
+    ],
+    "scripts/target-knowledge.py": [
+      "scripts/extract-session-errors.py",
+      "scripts/next-target.py"
+    ],
+    "scripts/tautology-audit.py": [
+      "scripts/_lean_decl_re.py"
+    ],
+    "scripts/temporal-check.sh": [],
+    "scripts/test-honesty-detectors.py": [
+      "scripts/detect-axiom-discharge.py",
+      "scripts/detect-conditional-form.py",
+      "scripts/detect-degenerate-witness.py",
+      "scripts/detect-exfalso-vacuous.py",
+      "scripts/detect-totalised-operator-axiom.py",
+      "scripts/detect-unused-hypothesis.py",
+      "scripts/detect-vacuous.py",
+      "scripts/lint-name-claim.py",
+      "scripts/tautology-audit.py",
+      "scripts/trust-factor.py"
+    ],
+    "scripts/triage-statements.py": [
+      "scripts/_atomic_json.py",
+      "scripts/validate-statements.py"
+    ],
+    "scripts/trust-factor.py": [
+      "scripts/_lean_decl_re.py",
+      "scripts/classify-proof-kind.py",
+      "scripts/compute-trust-weighted.py"
+    ],
+    "scripts/update-claude-context.sh": [
+      "scripts/end-session.sh",
+      "scripts/generate-guards.py",
+      "scripts/lake-build.sh",
+      "scripts/next_priority.py",
+      "scripts/update-doc-state.py"
+    ],
+    "scripts/update-doc-state.py": [
+      "scripts/check-doc-freshness.py",
+      "scripts/check-doc-staleness.py",
+      "scripts/classify-proof-kind.py",
+      "scripts/mandatory_docs.py"
+    ],
+    "scripts/update-sorry.py": [
+      "scripts/_sorry_stats.py"
+    ],
+    "scripts/usage-stats.sh": [
+      "scripts/emit.sh"
+    ],
+    "scripts/vacuous-axiom-audit.py": [
+      "scripts/_lean_decl_re.py",
+      "scripts/structure-field-audit.py"
+    ],
+    "scripts/validate-dashboard-js.js": [],
+    "scripts/validate-deps.py": [
+      "scripts/audit-scan.sh"
+    ],
+    "scripts/validate-statements.py": [],
+    "scripts/validation_axiom_evidence.py": [
+      "scripts/axiom-closure-census.py",
+      "scripts/generate-validation-omnibus.py"
+    ],
+    "scripts/verify-docs-read.py": [
+      "scripts/mandatory_docs.py",
+      "scripts/mark-briefing-ingested.sh",
+      "scripts/session-vitals.py"
+    ],
+    "scripts/watch-build.sh": [
+      "scripts/emit.sh",
+      "scripts/lake-build.sh"
+    ]
+  },
+  "scripts": [
+    {
+      "path": "scripts/.envcheck-cache-test.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "e0a95c858979d6483368682a33f662a3ea40b96742da6a51f86a97ca1b458cf1"
+    },
+    {
+      "path": "scripts/_atomic_json.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "93de7b50e1b64fe83cbd151c57b0dcc9b19187be8350e65b136220d6d374b4b0"
+    },
+    {
+      "path": "scripts/_build_status.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "6b29038f516d04b1f714a7d3a8972e46c016d2f2807eee0facd1fceec91c14c5"
+    },
+    {
+      "path": "scripts/_daemon_identity.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "9a105f27d98d490439d53285cc79386bfcc0a017973ee6e5bce66632c1e5d102"
+    },
+    {
+      "path": "scripts/_heartbeat_re.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "2c17564a6c0a224bb4a4e0f6dc8c3ee4cfe1ed1400fbfe377f1f54d09e8da4ca"
+    },
+    {
+      "path": "scripts/_input_fingerprint.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "7c419977efa2f9fd160f74ec31d2f607fc81ae84788adf971029fa5272d77361"
+    },
+    {
+      "path": "scripts/_lean_comments.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "97bb6b0a8fd42e2144f90864663425e4bd572af89d9f5037b46428b999ef89dc"
+    },
+    {
+      "path": "scripts/_lean_decl_re.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "4b95d12fa452c06e5f74e7cac35d258667bcb5e24941de3d69d96f5c15c817fd"
+    },
+    {
+      "path": "scripts/_ledger_lists.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "96dad3008f98ab1189e07e15267426d5fc25a4a65dd29b8226d290ec140eb054"
+    },
+    {
+      "path": "scripts/_nature_meta.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "9feea82d8d756bc82c45c62559beec2169618ddc89243f6bcd5cffc1c3a55313"
+    },
+    {
+      "path": "scripts/_persistence_score.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "811a74f5ec70d5bbce1c6c28c00b3ff05160077aee5fcd814bc62a81326fb8ca"
+    },
+    {
+      "path": "scripts/_session-lib.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "1c4dcfb3185f889a6508609835141754a7e141ee6ff72e3cd4062cc72b918395"
+    },
+    {
+      "path": "scripts/_session_active.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "4cf4383135b046c9c48675614f8a23d87a8f608da1c7b30dbd86418ccab077a6"
+    },
+    {
+      "path": "scripts/_session_continuity.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "dc1717adc1046d513f800d33e1e0f570a258befb38b787c5db9738426620e8e3"
+    },
+    {
+      "path": "scripts/_sorry_classify.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "83dc6b49c681ee2d20c2baa42905774a1ed3b5aa5482d5e06728a70b66ee6257"
+    },
+    {
+      "path": "scripts/_sorry_stats.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "ed53381f83bc7e991ac8856d645537e32c7dba2c5242152edefb8f788daad6b5"
+    },
+    {
+      "path": "scripts/_statement_repairs.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "31ea1b6dd795577976aa81889d2590cf5b473b7674dbc451ed5244d057e358dd"
+    },
+    {
+      "path": "scripts/_tree_identity.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "fd63b3f41bf42800cf21549a3fccc84d4c2d24d8a805cc10c9235b1f64ecb216"
+    },
+    {
+      "path": "scripts/_warrant_lib.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "8fddf5149a58da34ab179adc3582d4273f1336267e0d36547c4cee6e15bfba40"
+    },
+    {
+      "path": "scripts/activity_log.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "e1dace7b9c26b7ba2ffc3b3374f09f5e5b799216e4e83ef84eb756cb6a0a29ae"
+    },
+    {
+      "path": "scripts/agent-status.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "f268b14428856b04fa8d408a5691657908da87bb8121c37e8ad7d43854b00071"
+    },
+    {
+      "path": "scripts/analytics-audit.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "b6885198d647fb311788b1a721f749a05d9d9e34dbb9b44a9e40c6e6a2850f90"
+    },
+    {
+      "path": "scripts/annotate-corrupt-stubs.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "2e1fde8d757bff74ba7f65630670608ccd9f76f1ee41b1f9e8170a4865bb53f6"
+    },
+    {
+      "path": "scripts/apply-paper-links.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "26b474532206d60e87f77e11bb8b2778675d74dbe208e1dfd2ed7fc332c9a3ec"
+    },
+    {
+      "path": "scripts/archive/_cognitive_silence.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "f3ae4cbb062143c27311f1b85c1bb2953dee7d5ab44fc57b1b8c1206fd37dc34"
+    },
+    {
+      "path": "scripts/archive/active-hypothesis.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "a4c182040d81801d6b10d86c8630544e0a4be4f77c53c6cd326514ccef33bee5"
+    },
+    {
+      "path": "scripts/archive/analyze-annotations.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "32d65dbf4692493b50f493dc001f6bc55c6fb71aac845b5787f835e8febafbe2"
+    },
+    {
+      "path": "scripts/archive/backfill-journal-plg.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "e4fc84da77f0144b3dd208380ee38e8a83407c1c2b4470a0a808f5701d694ec4"
+    },
+    {
+      "path": "scripts/archive/backfill-narratives-loop.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "b8d82f6714321397286d430616bf637188fa63930789977c3eb55881e1b84f87"
+    },
+    {
+      "path": "scripts/archive/backfill-session-svgs.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "60626b91e44fe22957866b363504ddb12263cf339a04613cb916114651db18b9"
+    },
+    {
+      "path": "scripts/archive/banner-empty-cycle-stubs.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "78796cfc19dbf5b8c4082169ab4567285497bd56bdd31811ca0a3360d0a207ad"
+    },
+    {
+      "path": "scripts/archive/context-probe.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "0f9a30aa402d3be6971b18f6c8c2f5b735844cf1d9ad69f28e4ce9ed10f2e652"
+    },
+    {
+      "path": "scripts/archive/detect-two-name-objects.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "9ab7cd6cb0241c433f9fd856ca0cc4b849f10e50494a22a2bbee2b3d31de200c"
+    },
+    {
+      "path": "scripts/archive/domain-histogram.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "fc80ffb63795942ee907e8e806a2b168cc4c8af6b70c1e7a4ea5b6371413d8dc"
+    },
+    {
+      "path": "scripts/archive/fix-paper-mobile-math2.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "089ff676beeb4d4f1481675ddcd7f27403b7003b26e2ee4434a2a64c847e4be9"
+    },
+    {
+      "path": "scripts/archive/fix-paper-overflow-contain.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "7198c106e526153c57f489898d28dd8060575a848d4cdcac558355f4cc255dd0"
+    },
+    {
+      "path": "scripts/archive/fix-paper-typography.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "07274a500b3499f2fe608ef10a2abc0c143b31e08a24e77e6bbad48e338ae965"
+    },
+    {
+      "path": "scripts/archive/generate-session-svg.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "774f9d848691a2a1908ae297562595c2345d97f646baab2c9a0283e6c45f8067"
+    },
+    {
+      "path": "scripts/archive/koan-drift.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "9b82b806fa0f8fd00189a40e82b81997369f7e53596577331e0e65a434723cba"
+    },
+    {
+      "path": "scripts/archive/mathlib-watch.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "674fe922d1c08daa9d1f77ff53604609fc433e4316d48d928d770d87ddbe43c0"
+    },
+    {
+      "path": "scripts/archive/play-retro-rank.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "a8dd6c669a0740574bf0ab06ccbf7795a4bcf160036e1f6a4edac2945a870ff5"
+    },
+    {
+      "path": "scripts/archive/plg-journal-insert.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "9c3680345d6165788916995141575d5b1f470cf523250f43d86868ef0c1470e8"
+    },
+    {
+      "path": "scripts/archive/plg-journal-manifest.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "0f06249067cd41caed73c78123d1896a2ee6aa57dd853784f7703cf3dff776e5"
+    },
+    {
+      "path": "scripts/archive/plg-merge-narratives.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "d6b3b803878910143ac9fed49b482e7926d184b46874652106c9b8d4bc94dee4"
+    },
+    {
+      "path": "scripts/archive/plg-prep-manifest.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "e9ccdda654c308b7b3d6c6aa6459ad564048831c0aa162047f1c0d7a486bf5d1"
+    },
+    {
+      "path": "scripts/archive/plg-svg-insert.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "c20e87a087cf34a05f7187409ff1bf4b78296da925c804c5fbd685833fdbec7b"
+    },
+    {
+      "path": "scripts/archive/plg-svg-manifest.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "c4a338be88fbca2de815449f3e0274b9b42b95e0e037073cde790b2db2b23cf9"
+    },
+    {
+      "path": "scripts/archive/predictive-prevention.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "4f81bee475e23140e38b4e9f5302038bfe5114ff53095197d4059fb82ffb2ce6"
+    },
+    {
+      "path": "scripts/archive/prune-stale-worktrees.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "c39ff6ef06dfea7263f815939b6810b22c6d59b839edcf66be659cb999eb34b8"
+    },
+    {
+      "path": "scripts/archive/sim-commensurability-density.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "9d4b3d2937b645633f6d0c9b56af4d72f527513fb2e69f803d0640084da16f11"
+    },
+    {
+      "path": "scripts/archive/sim-cyclic-universe.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "8faabea7162fb5c78e967f9e07c4e96d4e6a20bceb5517bd0a595f452ac6fe43"
+    },
+    {
+      "path": "scripts/archive/sorry-scan-incremental.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "cf1108a352ea521efa86b0fd00473a91d1e3fdbcde14b4a0c0bc48c16ff6b4f1"
+    },
+    {
+      "path": "scripts/archive/suggest-honest-companion.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "47860c8b667f533d3b8e663d2592128df82b3f3b8c4b87545132b95441df07dd"
+    },
+    {
+      "path": "scripts/archive/worktree-pool.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "a27d0fde52f73f175bd1636469d4c36e6fa25155cc3efa616bb90f07da2f1c54"
+    },
+    {
+      "path": "scripts/archive-stale.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "6daf2a300431db64bcb6f27a7b11c14bc4d88fb9479321397a03c4403e69a5f1"
+    },
+    {
+      "path": "scripts/assign-targets.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "1ba6aa6331135eda94222e29762596edc3e22f6bfb7493bb002d7b24b0683516"
+    },
+    {
+      "path": "scripts/atlas-gloss-gen.mjs",
+      "language": ".mjs",
+      "status": "pass",
+      "sha256": "990811156e37148b623a30b8e19b4820e10851354c76f4e7c163aa102678ee97"
+    },
+    {
+      "path": "scripts/atlas_format.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "6c0e8adae6b9e64d844aea3ddd79b38155e4aeb97c61f058d7eec81b7a44ff4d"
+    },
+    {
+      "path": "scripts/attempt-log.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "7f298960709c4dc512731886cdd2fb77deceb4fad780bc046ff12054c92db98b"
+    },
+    {
+      "path": "scripts/audit-scan.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "763e37d747fa03e1042fde8fd10f0afb03e73673b6fe4e94fd8bb1dad4e58e50"
+    },
+    {
+      "path": "scripts/audit-scripts.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "2e125cc278c5961448660e2ec84a859b5c4afaafddfa8e5130d01e9496297c08"
+    },
+    {
+      "path": "scripts/audit-selftest-coverage.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "2a507d34f1ab00670ba89839a37fae48cd414bb7d1854956e38d4eca0f9ed9e9"
+    },
+    {
+      "path": "scripts/audit-session-process.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "5f93cc3528fc7ccad24c602962e150dc63975810d301f0223f433663140ac3d3"
+    },
+    {
+      "path": "scripts/audit-state-paths.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "e761efde05e4f48767698af179f28e0b2f2c67ece305d89056c7a2aff23dc28f"
+    },
+    {
+      "path": "scripts/audit-the-audits.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "af48fc8a038307efa8e495b6b79177c8598e1f9a2d3926501a85d00dddd99cb8"
+    },
+    {
+      "path": "scripts/auto-emit-thinking.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "0bf966ab7e2db023d01377ae67a13b2756e216daebae3df4d708bafe82b16b42"
+    },
+    {
+      "path": "scripts/axiom-audit.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "cfd956a2660497becd387eeadac3702245c837054002486054d3d1927bc0f377"
+    },
+    {
+      "path": "scripts/axiom-closure-census.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "ac7e278b12ba9827741c3949e164f7b389635b60aa061ad63a531e4b1cc8f23a"
+    },
+    {
+      "path": "scripts/axiom-contagion.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "c59f68edf502b27748c50c8a2b265ccc2ad5f2201570b3a430593252ee80b210"
+    },
+    {
+      "path": "scripts/axiom-debt.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "89258e4dc237b70294bed30f5d694c0ef0a2b19ed0a976d1189b1d87e76530c5"
+    },
+    {
+      "path": "scripts/axiom-dependency-matrix.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "0e56fee199d95f4b70b64a4e78234ec02c9d775795592f285e125ba6f6569228"
+    },
+    {
+      "path": "scripts/axiom-impact.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "7970dde0785709c17da91e468f4f37e18c27424f6d944fd77855d90e6a73867b"
+    },
+    {
+      "path": "scripts/axiom-stratification.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "e6e94084919c981e097d3cf7cd7985d5b07b58de93c0ec95d3d3000880f0841e"
+    },
+    {
+      "path": "scripts/axiom-target-deps.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "e8ffd7a1775f63cbabbecb993aa3108095ee1a2be8c6d1164b0d08b2934b38b2"
+    },
+    {
+      "path": "scripts/axle-audit.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "15716f33c4b9d194bdf6834fd51a281cb7e7cb68f8edab025e933466adcd6610"
+    },
+    {
+      "path": "scripts/axle-smoke.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "01e7a9990158570a7c17e3d2baaa9cd08ca196110e07fa4a5c5df7e06d35cbf5"
+    },
+    {
+      "path": "scripts/axle.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "54bfb89045b7de8f751aae8cf9ed8a81d96bddda91a0f56f1c87a06435389814"
+    },
+    {
+      "path": "scripts/backfill-compliance.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "ce46a20a091e9e2d11f91948ce3079669e39944e16383191a659784cfd1c9b03"
+    },
+    {
+      "path": "scripts/backfill-sorry-from-journals.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "c80de74d4e09bfe791f9274519c47a96e5a838ab541eadf9c294e2d048bfb370"
+    },
+    {
+      "path": "scripts/backup-offsite.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "f899c0042fa671f3bef7e76c9a650176212074d9116e22ac2d89e6bc32a02285"
+    },
+    {
+      "path": "scripts/blocker-reverify-trigger.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "b89013da12c704cd04e4bee27c0930600563fd606df306ccda8bf3a43f53e20f"
+    },
+    {
+      "path": "scripts/bridge-journals.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "95050b79d5c377cc2763241065210885d25b391f7ab5818933ace7b2cdee25c2"
+    },
+    {
+      "path": "scripts/briefing-self-audit.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "00664196c092325ed2e20f83534db7300344a11a507d72c2cc7593d26f93f78d"
+    },
+    {
+      "path": "scripts/brute-prove.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "71b572fa1738944c781193c5d56da395f5273521077f4856716e77b48ebf8dce"
+    },
+    {
+      "path": "scripts/budget-capsule.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "9c686ec7fa014871ffc096e3fdcac0f6de873a16fe286e3fdc8ac85f74d9f5ff"
+    },
+    {
+      "path": "scripts/budget-guard.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "7bb527f56de1e65c7a8b33c69368ec65d2949cefb3d7a6bdc156780a7638e721"
+    },
+    {
+      "path": "scripts/build-astra-nature.mjs",
+      "language": ".mjs",
+      "status": "pass",
+      "sha256": "02850720f4ecd23de22df72b326cd71f28314da179ef1d4e3a6891add4cbf75a"
+    },
+    {
+      "path": "scripts/build-decl-index.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "c6ea1603749e5c91ee2047e87100567c11a523705ac97e9334c9e93b787fa336"
+    },
+    {
+      "path": "scripts/build-glossary.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "b188ac8a9c98446a2c0e66501cd0c6150e6b2dd1376c303510c4c6659dbbcfbc"
+    },
+    {
+      "path": "scripts/build-openai-math-dashboard.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "b26d83dde077c2303ead9d41d72d1548f0fbfe7105f3c7a5b2727d1e01a1147d"
+    },
+    {
+      "path": "scripts/build-progress-observatory.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "249951a9525d9b7474b337ea3b681f5bc0e8c34ce2b103a5f58a97fd1ea533bd"
+    },
+    {
+      "path": "scripts/build-proof-atlas.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "c878faba39ac0580076fff600eba6f5cebbee334310278add63bb27399732d9d"
+    },
+    {
+      "path": "scripts/build-queue.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "d19841e3377c4c5275469c5705798c3a0ed377d7c2337b39bc495ffa702fb9e0"
+    },
+    {
+      "path": "scripts/build-search-index.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "583b612b25aac28df54714fcf7b0f6db52a18e401b6a19532bb2943911d5886b"
+    },
+    {
+      "path": "scripts/build-session-continuity.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "cf1502fdde7ce9177e5f8ac788dde2d6f393d01a1238aa4f506368d44e2487fe"
+    },
+    {
+      "path": "scripts/build-status.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "70d44881b2a949df29cbbb65bb19730111c5ed5e2bf7cca15cf0311d37593430"
+    },
+    {
+      "path": "scripts/build-surface-receipt.mjs",
+      "language": ".mjs",
+      "status": "pass",
+      "sha256": "8cf4a4258ace4d4eb6ef2587eb7f78376139bb17459425c00bb3e75862918ef5"
+    },
+    {
+      "path": "scripts/build-unified-validation.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "5e4c300a9151c499f72a3ac09b3f14c973e0ea4e5997fb5d9c833a680b59df40"
+    },
+    {
+      "path": "scripts/bundle-aware-sun-paper.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "fa9fd5dece17fa583e174823bbe8fd8e5b5bb21a87262221b45df78eb0ef9014"
+    },
+    {
+      "path": "scripts/bundle-awareness-paper.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "ca7a9095353f8910957a804fc222a3baac95f8481b7a7fc218b1d3e6aeb827f5"
+    },
+    {
+      "path": "scripts/bundle-bootstrap-paper.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "5b9934b1e3a9f7ec6b4113db8566a7b119c14487c80056991eda3c789c448ba2"
+    },
+    {
+      "path": "scripts/bundle-cardreader-essay.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "865792474fd52d401866397c1f54e22ed5b0fff75e53220f307d8643e003070c"
+    },
+    {
+      "path": "scripts/bundle-chiang-reply-paper.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "7479bbe1288314b55e6b04a2070b0bbeea6c7dc5bc60d0ff05706af0d9a31037"
+    },
+    {
+      "path": "scripts/bundle-common-model-paper.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "7be5cba8091267ca9d8632a55d18390b427bd1e9194b110a6491ccf27f50d679"
+    },
+    {
+      "path": "scripts/bundle-compression-intelligence-paper.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "489d294c49f9debff0ba21ea72d552e83bfb1b11f518904323a61a0b3b4f664c"
+    },
+    {
+      "path": "scripts/bundle-cyclic-universe-paper.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "76fee0fab49bbe0632f0a40b4c99b8af357eae506b1084f8f4f5df0005da4ff8"
+    },
+    {
+      "path": "scripts/bundle-einselection-coarse-grained-paper.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "7cfcbd819334cdf0a854be1019181c5628137f414e165624049122c20697a537"
+    },
+    {
+      "path": "scripts/bundle-extractable-fraction-paper.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "2151974f390e03fac75e1aab71644de134ac0f9fa7e2b2f229343aceaeb7c2ea"
+    },
+    {
+      "path": "scripts/bundle-field-essay.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "2c3968fc4e4bea486ec7dbcf73d8d42968236b9d697aff43f068b19a403ded37"
+    },
+    {
+      "path": "scripts/bundle-gup-paper.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "26f6201cc944ab8302467fbb9c7b4196fab31136f02623f9c1a2c0b95c8087ad"
+    },
+    {
+      "path": "scripts/bundle-in-verse-paper.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "8a282ebba073d600c63a213b3119f13212ec40dbb2d1e602ecddb9f3a1d6ab7c"
+    },
+    {
+      "path": "scripts/bundle-language-of-thought-paper.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "093881185ef8a03ae9eb5841086102c4cecae4b9db0a35bdf0dd58fadce6a036"
+    },
+    {
+      "path": "scripts/bundle-learning-curve-paper.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "5ca9b947089336d2432d4f604798a50e3cde24d0ce0b347b60faa90e656dbe72"
+    },
+    {
+      "path": "scripts/bundle-math-2-0-paper.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "91b892191aebd05a0c0546575dd50e2977c261700efd8c6504f20afac58d9305"
+    },
+    {
+      "path": "scripts/bundle-objectivity-geometry-paper.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "98888fbe6b08820369f9c21289546e3d0e21371ecd9c4ef87671ecdf34dca83b"
+    },
+    {
+      "path": "scripts/bundle-p-vs-np-paper.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "fabc2914be0a31bb99b2fa6f000b21c690f209fda8889eeba1abf16b85da5a6d"
+    },
+    {
+      "path": "scripts/bundle-proof-indigestion-paper.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "a4af1611179fbff4a2e8fccb023ea42343df0a504ab2089c092ba9e6d95fed2f"
+    },
+    {
+      "path": "scripts/bundle-riemann-paper.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "05b4b48896eeef2692b21dbcebda9d5222d76432366e2c5f4598d462b68cc208"
+    },
+    {
+      "path": "scripts/bundle-signed-riesz-paper.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "12c5607de063e51e6cc20644d788971500720040c168b7f83a96cab90fb9fa0b"
+    },
+    {
+      "path": "scripts/bundle-validation-as-proof-paper.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "90de5d6800d9cdcbb2f6340b6a4dfd7703fe700d38f2c276e71ac1bb5478b7b6"
+    },
+    {
+      "path": "scripts/bundle-wheeler-essay.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "1d3a1da25081877ef759187e4c598f1ecc6d4e28e5adbe32ac7c2abafbdd1a7a"
+    },
+    {
+      "path": "scripts/bundle-workspace-essay.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "0ed751a377a67a9814a5b899a8335ea250366c9ada17423e4d7fc997f10e87fe"
+    },
+    {
+      "path": "scripts/bundle-yang-mills-paper.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "fa24b747f89c9ec54b570352b29a51cd5d8114075100c366489da754cd31af6f"
+    },
+    {
+      "path": "scripts/calibrate-difficulty.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "c56756319586926730549d2c69a99d7128a40523388195e6df062c10671d59d5"
+    },
+    {
+      "path": "scripts/calibration-delta.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "4df1e84d5187ce85027abecec8c58e32f81967aa657465efbcccf2e5f202b8bb"
+    },
+    {
+      "path": "scripts/check-admission-tags.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "4e29dc110576f32fa210e7995509f6a6aa057960388fecb0697da545e261b9a5"
+    },
+    {
+      "path": "scripts/check-architecture-layers.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "dbb8a3ae959d06919e3837f5e6c801ab04c2cbc3a323eb8f5a52fa929921023b"
+    },
+    {
+      "path": "scripts/check-bound-widening.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "55b8fb9f6b3fc7f45c24122b59d2c113d1db4109afc5ab31c62f7a2b485f97d2"
+    },
+    {
+      "path": "scripts/check-dashboard-build.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "e7fc586f11113b7e59cb1bf037e7b002c100e0ff8e5581127cfd180a41f77ca0"
+    },
+    {
+      "path": "scripts/check-dashboard-freshness.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "365cc063113fa35b84e4c5a514265081787e5329c3da5730d74cfc4c3a4a8121"
+    },
+    {
+      "path": "scripts/check-doc-freshness.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "b65aa721c5bbd0df500492f646575ddc606c703794ff5d9fec52f42f5df603ac"
+    },
+    {
+      "path": "scripts/check-doc-staleness.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "06c6d6df89ccd5d7f6176a1ff0b0525b44d271086da1cbd78512dfc221d7971d"
+    },
+    {
+      "path": "scripts/check-glossary-coverage.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "8c1cf128875bcf43bdcac1854542a9f37af891baed91bb195a1f8123ccf4e2bb"
+    },
+    {
+      "path": "scripts/check-glossary-publication.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "e8c0cda6451c4e89780b3ab298d0de672866c04b4a7af90419307a8d6745f0bf"
+    },
+    {
+      "path": "scripts/check-glossary-semantic.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "45c5bf5d378f0c64f02b04ba12971d8cb1a450daf1140f3c84253eb57eacfe5c"
+    },
+    {
+      "path": "scripts/check-imports.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "4d06af6282bc2e5834207ea0352b3d8bed550947e1197f739441f03dd5da18b4"
+    },
+    {
+      "path": "scripts/check-insider-density.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "506edc03aab05804f10e3f763241cfdb4c2b269210da63e365dc7ff536db2d3b"
+    },
+    {
+      "path": "scripts/check-module-header.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "e3589142912f3ff88e83216d0441b59f936170ed9ccde1514fc846acbe4b3369"
+    },
+    {
+      "path": "scripts/check-orphans.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "13c187661120e69c6f43375dee8d0d0172ec64156bc1e75ebd1c3b6d3ee3651d"
+    },
+    {
+      "path": "scripts/check-orphans.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "b00fd2dd5e715ff80e0e050fe5c1ba721e3d3c04b0c0eaef6ad55f2193674204"
+    },
+    {
+      "path": "scripts/check-pillar-links.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "82032e72e3cd0ac402671ae1b196750d60248f87677c3c5e152089a836657326"
+    },
+    {
+      "path": "scripts/citation-lint.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "b58a27c22de967ef037da9c609aede0a02125878f4f1d887c7ee819990148fa8"
+    },
+    {
+      "path": "scripts/classify-proof-kind.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "23976f7cc43e7e83c1fb30343e290428e515c7f51137ee44673b13673174a87d"
+    },
+    {
+      "path": "scripts/closeout-build-guard.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "d4bc883c8cccbbe224170268286603db29d8c0791a7eba3cb23e0c9ffb6a3093"
+    },
+    {
+      "path": "scripts/closure-check.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "2850db85b8f1a844ee30ea8eb7c32009055bd14971e8bf4fe1100027b4dab7a6"
+    },
+    {
+      "path": "scripts/compile-report.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "3df0594920a17380aa46e22e33ec5031910c65ec5a1d27583d622c0749254841"
+    },
+    {
+      "path": "scripts/compiler-trust-scan.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "301845ed3e2da83fe3dbfe7c3b94b996cb403975ca2802ec08196ec583c4687c"
+    },
+    {
+      "path": "scripts/compose-briefing-doctor.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "44e9c3dabaf021db6d9943384145c426618c7abcbcb469d04c637c2f0f0a5dfc"
+    },
+    {
+      "path": "scripts/compose-briefing.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "0fde30314428c154a59dd3b34c8fa67bc94efe17b40668585618c14ccd62b86c"
+    },
+    {
+      "path": "scripts/compute-trust-weighted.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "5e8ae51e0c1d74c9f5593ae0d46365a1205330353755a834f666bd4f1bd38def"
+    },
+    {
+      "path": "scripts/compute-universe-metrics.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "f744ff2e58b845920771c0180f8afa4ca357e5cc39ea2bc22f3cbd735772861a"
+    },
+    {
+      "path": "scripts/contagion-priority.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "bb9f754de9729da4d0e9200a527458d03b59d9096996bf9ded1a333a3f487a62"
+    },
+    {
+      "path": "scripts/coordination.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "282748ecefa6f84306852936edddecf3e16486cb30b4e2254463e10b7e104083"
+    },
+    {
+      "path": "scripts/cross-session-digest.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "de2384cbb61b6254840b36fb261101ea1cddf241c6787af9cb0f7e0232ad5451"
+    },
+    {
+      "path": "scripts/csimp-scan.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "9d10cd36d59a1757bfae62ad0076c36a2042ec5e67d103bb7171b1ac21909e74"
+    },
+    {
+      "path": "scripts/daemon-supervisor.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "5f9a1b08f62b6343c6dfd1af66849830af8527022a9f9ec462ad8fd85f7fff77"
+    },
+    {
+      "path": "scripts/daemon-watchdog.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "c413e1b3990788c5f75f3d9d11c904530146f58e3ee37a0e94540b391bddba68"
+    },
+    {
+      "path": "scripts/dashboard-autosync.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "0da0b977846ca9640dfdb3b04676307377cbed3228a27bf223146ffcc4e2cb9c"
+    },
+    {
+      "path": "scripts/dashboard-freshness/render_header.mjs",
+      "language": ".mjs",
+      "status": "pass",
+      "sha256": "e1a02d4917bf6bf9bb2872772a96c0fc914af59d4eb84147740e6e515deeaeec"
+    },
+    {
+      "path": "scripts/dashboard-freshness/sandbox.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "67f450168e639ab2d780b16950cda7e06dc3353b70f95ee716230b5066ec2376"
+    },
+    {
+      "path": "scripts/dashboard-freshness/worker_shim.mjs",
+      "language": ".mjs",
+      "status": "pass",
+      "sha256": "b4ae66f66dd724ffc4b2be120fa47e03cf58ab6b67b01ef12c7fac3d1e87af3c"
+    },
+    {
+      "path": "scripts/dashboard-yaml-lint.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "7babd25fa40396e1305176b7cdb5994917e30408a84dac3338e1ae023437b30a"
+    },
+    {
+      "path": "scripts/deploy-dashboard.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "8612fa054c983dc4e0f57f13d65941b45a287bb236fbc6b44619480c6badb405"
+    },
+    {
+      "path": "scripts/detect-allsets-quantification.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "eccac0977d9e2487504f4dd7c5ff8f72de7096fd91944d1b59f1db564e33902e"
+    },
+    {
+      "path": "scripts/detect-axiom-discharge.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "c08ee28cbaa837a7a68513221e0449c5c11debdd1141176b2ff034c6a320bc6a"
+    },
+    {
+      "path": "scripts/detect-conclusion-defeq-axiom.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "1ccf7d9af28bcedd4070af768a2f56ca17006da26bcc1223ed342d00e94525f7"
+    },
+    {
+      "path": "scripts/detect-conditional-form.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "72ee0b6449b478d48de1d5830efcbe36a9d3f1df90f1c70ac8dab8d84b3a0aa3"
+    },
+    {
+      "path": "scripts/detect-conjunct-dependence.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "178c3929f4699e000de301c142c9d0000cdb44943a84e9c349cab758ade825ea"
+    },
+    {
+      "path": "scripts/detect-construction-tautology.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "6103ec21f3eaf6fc463c62fff6ab4e661ee2917090ec449b3a2dc44812ebc3f1"
+    },
+    {
+      "path": "scripts/detect-degenerate-witness.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "5976c7b8413df89b1d6a94e2dd3e2573ed73cbe60400720d5bbd95ce05e3dc35"
+    },
+    {
+      "path": "scripts/detect-dimensional-inconsistency.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "fe95da3ed143555883dcabe5356d2c81b17513ea59957ef362a0cda32fe30e89"
+    },
+    {
+      "path": "scripts/detect-docstring-kind-mismatch.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "6c6e2add0475eca93d6434856486a98957da32dc368584f5a6f7924d8c662d4f"
+    },
+    {
+      "path": "scripts/detect-empirical-slack.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "a3d05801c6659f9aab852417da520947c51add09e3b349ad14d5d19f93da6be7"
+    },
+    {
+      "path": "scripts/detect-exfalso-vacuous.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "d56c6651ad2af6e7552b6a46e1ffd3d5fdf8a27fa9eddd5640b20c62bf02c6b2"
+    },
+    {
+      "path": "scripts/detect-hoisted-constant.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "cc9eb2958c36aa2e03f12181a185860f73aa96c92ff08b81d826e3201bb26e51"
+    },
+    {
+      "path": "scripts/detect-kernel-trust-extension.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "71138bcf834f126c7dc9f68a909ed88e584470398c96a2e198fabce043110945"
+    },
+    {
+      "path": "scripts/detect-measurement-hygiene.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "66483f34d0ca68e835633eb8c96cc3a95098946eaebbafb16669470324733787"
+    },
+    {
+      "path": "scripts/detect-modesty-drift.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "3bc2acb88a9d1880e1916cc16482dc752fe0eadc8abecdf963dd2b34e91994e3"
+    },
+    {
+      "path": "scripts/detect-orphan-premise.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "764fa1ea8758a18eff2cf4ff014401cd5bc36ab7e9ff4815df05cbd9b0c39509"
+    },
+    {
+      "path": "scripts/detect-phantom-enforcement.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "a2467ecade84b10a91435de610502afaf70b374d0c86351bd42f20c353d11693"
+    },
+    {
+      "path": "scripts/detect-phantom-params.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "6306529edfbb31a6d9151b6cb83c5a21efa1b70c863f5103585633c90fa817e4"
+    },
+    {
+      "path": "scripts/detect-prose-restriction.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "a6ed0eff6403af1011dcd1946ea6737f04316e5804c5856d3954f2cbc7b35c6e"
+    },
+    {
+      "path": "scripts/detect-refuted-called-debt.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "3655c2bad25bb05b8b6591c64d412905962424dda1182f551d727d644da798b1"
+    },
+    {
+      "path": "scripts/detect-totalised-operator-axiom.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "4d82b80b37b22ac57109dc52a0ae24234064de9505f9cf54ee35bdb4fd75bad9"
+    },
+    {
+      "path": "scripts/detect-unfalsifiable-prediction.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "c2c3efee4b3ac2ef1f11dc2588fec54fb7a81693a39c8a45c5e51ccfbb197dc0"
+    },
+    {
+      "path": "scripts/detect-unrealized-clause.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "32c18c508938ceb2fd386d838c861ea0d575a10f46d218cc85d4c744c799fa08"
+    },
+    {
+      "path": "scripts/detect-unused-hypothesis.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "49726583f89caff8abc2db7fcfef750c6d631a8611eb8e474acc51418d37f8e7"
+    },
+    {
+      "path": "scripts/detect-unwitnessed-structure.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "e2bfae6fde037087a1840ada1c09aebfe19a2bc3e0096b1f9bed15a8ac0b5626"
+    },
+    {
+      "path": "scripts/detect-vacuous.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "bbaa87e1d0b6ada611425f14d0a907a540c8f23e91e6264913d2fa44a420a8e0"
+    },
+    {
+      "path": "scripts/detect-warrant-empty.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "d06afe50eac3b569998531345379ca8a413a3531e2dd3f974dd20ae75e1a798a"
+    },
+    {
+      "path": "scripts/detect-witness-depth.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "8e613946be430c97913c803950d96c916d52dc34bc73f5c3b3dfde9f20393b50"
+    },
+    {
+      "path": "scripts/directive-audit.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "11490b3e2b4567d077cdc0fb17ac26d9fad6afd41443067697ed77d5913429b2"
+    },
+    {
+      "path": "scripts/doc-freshness-guard.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "824858bf5616fbf77b77d114944a0e4154f752286de6ca09d1715339f7d6846b"
+    },
+    {
+      "path": "scripts/docs-excerpts.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "73a6aa37ee47c8723a8408cc1a7626ab04c444002769b1f12db837b7aa32aa63"
+    },
+    {
+      "path": "scripts/driverless-watchdog.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "45d325eb5d048e79a90d48d2c74d0d9fdcf9ff97bc444468f21cb8a04a7433b1"
+    },
+    {
+      "path": "scripts/edge-provenance-diff.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "dcd47671021a20d2aa91b021237fa8aa035cd3043995da76cf4ea1d4a058cee5"
+    },
+    {
+      "path": "scripts/effort-check.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "408c400e0e892b06aa8f317d719669785a3be693d3f1a7b0b9f29e539b134f99"
+    },
+    {
+      "path": "scripts/effort-rot.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "61bcdb191aaf385c3e59cef1825b090c4ee061bc01b034fb4102083689f34e40"
+    },
+    {
+      "path": "scripts/effort-session-audit.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "d376717bdc7d833a1360c9f849735855b37ec4e408c0277be66f2e4f4fedef45"
+    },
+    {
+      "path": "scripts/emission-analytics.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "c67e8aff381fb15b4afe754786af725076fba60e061c9b290634536f10543700"
+    },
+    {
+      "path": "scripts/emission-compliance.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "6dbf520fb76c66afce3b07c781b7a30140710e41499b3f09f2f4c0929c704162"
+    },
+    {
+      "path": "scripts/emission-schema.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "31604fbbeb64529dfeb90213aa6dbbb1f3c8348bfea384c80227a81e4852c76f"
+    },
+    {
+      "path": "scripts/emit-heartbeat.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "14119606e9243f5f72827b515778ab2cbf6a6f2816f2ef8b5e3c36fbbfd150b7"
+    },
+    {
+      "path": "scripts/emit-honesty-events.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "ac5aa38c3093a8aa8a0c92fcf706eb2725c7b3a2ceac262a683208d9c2a3b75a"
+    },
+    {
+      "path": "scripts/emit-sysmetrics.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "1f8ca52a644ea0c8be444586f3f777a9644c840d12cf4739252e8ba270994bf0"
+    },
+    {
+      "path": "scripts/emit.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "e2ed3f097431353f540b4c98e1e1f7b5882ee43668a0404bc2d6feafd933d093"
+    },
+    {
+      "path": "scripts/end-session.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "163103c3b2b82095a94a4f9108a440f458dd45b4700d83447d041d298e12cdea"
+    },
+    {
+      "path": "scripts/enrich-references.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "24998d8cbb4d72f954ed974ef6d180ed105342b285cd0db709dfd414071cef40"
+    },
+    {
+      "path": "scripts/envcheck.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "373240b681af854ca989ae6c752efd5c0bcf815ff555291e4066e71da4c7beca"
+    },
+    {
+      "path": "scripts/evict-stale-narratives.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "d5df7508e1cfca17d56c4b848db3d366d0e8c65d8499c84ff675948c4b76a98a"
+    },
+    {
+      "path": "scripts/export-module-import-graph.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "8a7fecedf842234b7db06f4ffa03603d5c8cba135ace19c01df908cbd4658c30"
+    },
+    {
+      "path": "scripts/export-papers-html.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "c9520736bf7bc22c3010a108a8464ca6a2bd162a2e125a3acd54c97f1b1e0ce7"
+    },
+    {
+      "path": "scripts/export-validation-as-proof.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "caed66a7561c42979277fc9195efa4aa10477ad0bf5656127531873d245884da"
+    },
+    {
+      "path": "scripts/exposition-channel.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "ac794fd9d3a99e2cc9075eed7f65cf0ef90aef6858ae699df7f5e22640a1b04d"
+    },
+    {
+      "path": "scripts/extract-carryforward.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "4ce42d6879fddd726786dd4c327c12bb5c770d3e980311035a1440091aa2baa9"
+    },
+    {
+      "path": "scripts/extract-experiment-benchmark.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "6016a5df2237f0427166c387eb3dc1434416210647d52dc845936f5c160c28c8"
+    },
+    {
+      "path": "scripts/extract-growth-history.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "c9f919b0865b950dac8488aadc726bfe3b21e8ac802227cd7b5af61121c1cb43"
+    },
+    {
+      "path": "scripts/extract-heartbeat-digest.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "019e56b3f7fa4ec6b65f8d3c56225e44a00c19fc138ffb61cb1164398b5dd427"
+    },
+    {
+      "path": "scripts/extract-heartbeat-signals.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "10227bc1c72661341c3c82c9345f1230a49617a88453acd940f7e0196a58bbae"
+    },
+    {
+      "path": "scripts/extract-heartbeats.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "253be3ad343d485e11fd7604d8a01ae1ca48a6d63037778c21dd79d9538d8011"
+    },
+    {
+      "path": "scripts/extract-literature.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "0d973d5070105b00121844d4dadb596ac2b1e66db528243bad644b6532dd4abf"
+    },
+    {
+      "path": "scripts/extract-session-errors.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "736034ca48254b82ee205214471ca84534f93fba6e1b69e69a63825b0d07fb3c"
+    },
+    {
+      "path": "scripts/extract-sketches.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "2fd325bbc491c41ef690220ad2978d000969c65ed2f4364717cf29a083cba29a"
+    },
+    {
+      "path": "scripts/fetch-hypothesis-docs.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "18bfc52a9e846c3c4d3c8d3a136aaa01b20e04065b8c7d4087dbd1df45d53e88"
+    },
+    {
+      "path": "scripts/fix-paper-mobile-math.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "11bf545b5a4b980fd0e67d1a6ea776dcd868338f43f2e98a6208b0a2f708dc5f"
+    },
+    {
+      "path": "scripts/freshness-watchdog.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "72022a98a7c06ecc3c32478898489e63332f7341a8b813ad93d54c450eed9625"
+    },
+    {
+      "path": "scripts/generate-auto-journal.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "d9649fbd14e29a78e221b9f3b01db6cdd3713ce9df530bfea41188041fca3f07"
+    },
+    {
+      "path": "scripts/generate-briefing-svg.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "95eaf7a0e9d919f6ae6068efdbcc3c89e4b2e3576157edfbd522aed95bb3971a"
+    },
+    {
+      "path": "scripts/generate-celebration-svg.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "145a3ac9798e0a586d3937fd80bff343912c2f73a8c238303e409f19cdd891de"
+    },
+    {
+      "path": "scripts/generate-guards.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "3abf6b31cd5f2993b1c18245beabe8407b3078280795c10443cbdd215d06a01b"
+    },
+    {
+      "path": "scripts/generate-journal-stub.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "87fc94a1996ccb2dbf28ec8af6a3b586ce7040f77f8019a2c128d4d4af9e9e94"
+    },
+    {
+      "path": "scripts/generate-narratives.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "3059dfae2151d39566b0102ff7ff90664d51da5dc46654abe1320e3efa2cecd0"
+    },
+    {
+      "path": "scripts/generate-papers.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "c9e681fd90a8c27f952849020d6ec4b25bdc244c2fcdd8db9e993587a23c9e7c"
+    },
+    {
+      "path": "scripts/generate-research-report.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "a28b45c5431d8e4822f4850c9261e0ff19b83095075a64a3166b1a53975d6c49"
+    },
+    {
+      "path": "scripts/generate-validation-omnibus.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "0659eba7e7c5db7c5f5ab8439c38d409b0df63f104cd51d93f6fbe0d63be8f04"
+    },
+    {
+      "path": "scripts/genuine-closure-check.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "7741fa314733b1327d102c876f9bf9b16a09e89839694e48c216d0b58d2c7c7a"
+    },
+    {
+      "path": "scripts/governance-state.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "c35d74d2b5824657626ceaa54d040a1b7d6295957bad91b999c0411e0e41ad26"
+    },
+    {
+      "path": "scripts/graph-audit.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "8f8b7da9fe77a68900818da78c86d5ee58da72c59df123d083105e2dafbdaa6f"
+    },
+    {
+      "path": "scripts/graph-capacity.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "bdaa0a0710d19d1280488e7a21cd10643d0172089018e8912889c6e4b5093c1b"
+    },
+    {
+      "path": "scripts/heartbeat-lint.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "5165bfab2d69d1f686e6e5ece5892ae4e53cccd43432e420b543fa110924cf1e"
+    },
+    {
+      "path": "scripts/instance-sorry-audit.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "8cddaff0f9acc4a5c9c69c72467fed01552340b2a94349f8c5ec7048c80cc0e2"
+    },
+    {
+      "path": "scripts/integrity-summary.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "705f897e7192cfe227e33a1648c805608514e6a4401ac90d03d610abcfbe387e"
+    },
+    {
+      "path": "scripts/journal-quality.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "e1a763af40ce91cbd3007c9b6b3a750c5c289669efbdd34c3b4f2e3047015fb9"
+    },
+    {
+      "path": "scripts/journal_utils.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "b4a2f23e6643f286a676f2d6e230b761d92080384c4393233f6e470841cad90f"
+    },
+    {
+      "path": "scripts/knowledge-query.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "8fde7efe4728d5db7a33b12a0fc0fbc28b17a232d3182af168518d9e3255cdfb"
+    },
+    {
+      "path": "scripts/lake-build.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    },
+    {
+      "path": "scripts/lean-oracle.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "5d54a205063fd3621a3ed3ac0796228bcf90fe9150393b193bee312b6106d14a"
+    },
+    {
+      "path": "scripts/lei-audit.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "beb5df09fe159c7f34bd39662d0b184a963cb907b01dc98dc32e77d1a2c4ec5d"
+    },
+    {
+      "path": "scripts/lei_lib.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "1eb9c46be3aaee99a99143cceb377534af65113e8a370e45905b87e175521444"
+    },
+    {
+      "path": "scripts/lemma-search.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "4fbe0ab285418c568cc7625db0237db376c1833d1e996d6e2198801e74228a1c"
+    },
+    {
+      "path": "scripts/lift-module-header.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "ad08d8b793bc5488a97e0a6a5f4f76ea98c7b5fab31dfdb4cea8abc54feed6fb"
+    },
+    {
+      "path": "scripts/lint-name-claim.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "6dac408a9e2e7f17b6c43f20605cf4857dd15687f14f94ac59aa83460a0e874e"
+    },
+    {
+      "path": "scripts/lint-name-existence.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "476b6c26950b617057a6d424fddaece4f62d345ce5bbe41fd51843f13084723c"
+    },
+    {
+      "path": "scripts/llm-narrative-synthesis.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "05cae5236de4e2f7fd2bae88e9b87a7829ee8813e980823f072c698f7f50f7f8"
+    },
+    {
+      "path": "scripts/mandatory_docs.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "c0c5150a3a98d05e0f34c3f9066e8ec4ffe2b391948d3b3cb03d6d9861db5749"
+    },
+    {
+      "path": "scripts/mark-briefing-ingested.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "d95dd5ccec2d852b6850d8f3893f689bf4b6080bae65f72ad5cbf410fad678ed"
+    },
+    {
+      "path": "scripts/mathlib-blocker-inventory.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "45bf96e25bf06fcb6ca4518e63b52593ae69693b768b8c0ec5728edd6e5657e2"
+    },
+    {
+      "path": "scripts/mathlib-contribution-tracker.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "6c50801b2047f16589ca04f957dd3f34d81bf258856fbe0600bf80dec6301921"
+    },
+    {
+      "path": "scripts/mathlib-gaps.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "2b92dbcb625bf8770775e41d57698c20f099733e9b11e7d65628215c027a3822"
+    },
+    {
+      "path": "scripts/meta-orchestrator.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "9b27aa41f5096d2eb229660db341c575a99805d477c897a435c19eb5f877315f"
+    },
+    {
+      "path": "scripts/meta-review.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "76d5b85e33073f79a3e07fb71de16dc5419feb5240b470dcccb4e53cf7e35915"
+    },
+    {
+      "path": "scripts/narrative-audit.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "f5bbbc1c4eff4c5dac518ed6cbf0d2a6f0701dea3fcada228dd747171ad1bc0d"
+    },
+    {
+      "path": "scripts/next-target.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "40d2b97a48eabf93b6ac415f745b1d8f90ef99acfacb2d4a5a4b3001a04d81b2"
+    },
+    {
+      "path": "scripts/next_priority.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "05d7d00c7a7736762574d7b4b3deee3f751bd2159255c7d1bce116521231b103"
+    },
+    {
+      "path": "scripts/nolint-audit.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "3837c7735b26242982bfe8805d1bf5d5172320a21d6d5a9cf63c985a8e1458ba"
+    },
+    {
+      "path": "scripts/noncomputable-audit.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "374aaab78b2038f0ff3b61be70731bb8134c856ec0639675113422af8dab2002"
+    },
+    {
+      "path": "scripts/paper-manifests.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "6e865e9e514567963798df2548c52e9c8848ab35350ba44f00236df87346282c"
+    },
+    {
+      "path": "scripts/paper-numbers.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "03b416805e89aaebe77fbae2065a835cc1c9845843034af91266b03517d05f27"
+    },
+    {
+      "path": "scripts/papers-coverage-audit.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "544f1f043719e1ef4fa3b86cdf3a058c7a4f48fb885ca42f2df8898856ceaf6e"
+    },
+    {
+      "path": "scripts/papers-index.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "582a9b0bed17045c8107d8a5619c4e4808a4e5d8b8057fe2d61e88e7376fce60"
+    },
+    {
+      "path": "scripts/parallel-outcomes.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "6cb0ce30651cdefbfa4e71ca05627fd9354496cdaf90ab17d2816850584dba4d"
+    },
+    {
+      "path": "scripts/parallel-prove.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "ef18be59262193ab7003c47ba4401210bf02044b4a03b293a64031ea3f0f5485"
+    },
+    {
+      "path": "scripts/pillar-progress.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "adb8632c738020327a3f0b99d34b8947e1bd477293add1250e42d326c16dd524"
+    },
+    {
+      "path": "scripts/plausible-plays.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "bbb14f3e2cf3964dfb25d11f26e5c6ad51c714ff63bcc8441a772fb216815ba7"
+    },
+    {
+      "path": "scripts/plg-confidence-metric.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "980db93600cd6172dadd51d9884fe4884fb0ad8fffac0e005a106d449f20e3f7"
+    },
+    {
+      "path": "scripts/plg_lib.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "9912c4e57093f445f564b35ad109a896476080c9997d146980c1231358ce8dd6"
+    },
+    {
+      "path": "scripts/process-experiment.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "1f15aedd45385e893fe51966d9d9e292cf1410e3aea8d22274d023ee05b639d4"
+    },
+    {
+      "path": "scripts/proof-chain-lint.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "c1db64929f2ac124ca6c92871733f24fe516a06a27fe4a7dc3e7b995c80139c8"
+    },
+    {
+      "path": "scripts/proof-delta.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "bb0c8c2891a4b7f89d37632feaf619c9f09cb6b074c912e7733af59a4df806a8"
+    },
+    {
+      "path": "scripts/proof-metrics-gate.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "6c83216ec3f274321993768ab49666d031f41c5b8c215916d74031f17185ebc1"
+    },
+    {
+      "path": "scripts/proof-metrics.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "86e0e8e7dbfca9cf8938fd1c8754d901f21a055e70ff4b80391e8a990626f09e"
+    },
+    {
+      "path": "scripts/proof-obligations.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "4f969ccee22005117010fd5b1446373768d3c0c6bc0437768bf0f1532613b3f3"
+    },
+    {
+      "path": "scripts/proposal-queue.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "2583edd7fc23bf170f4fe938c798949f77cdcd753ebc26489852d810d9462b37"
+    },
+    {
+      "path": "scripts/prune-stale-oleans.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "1a5d643d91256188f107093d3c1eae9033f4fe2538a2b0d040b8c1a5bfb6ce6b"
+    },
+    {
+      "path": "scripts/push-annotations.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "599e1c8b6cb9a253fbe7ae669ed64805789e2c111d8349230325d4c5ccdc3c39"
+    },
+    {
+      "path": "scripts/push-dashboard.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "747f6279c3ec930f58fd7b77f487a57cd0f6ab8f5364d6024fd78235209fd5a0"
+    },
+    {
+      "path": "scripts/push-diagrams.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "bfa50886972ad7690093fb90f9103a5bea7516d2ddb0a26e25a1ae55ff74baee"
+    },
+    {
+      "path": "scripts/push-inverter.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "431f64f49e5d9be1ed3a73c486c86caf7d64c2968b467c1c522d652c8e821be3"
+    },
+    {
+      "path": "scripts/push-reports.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "de19c33ae6c507c31b3c5cf324b8095eedbe35f6c120a8e0687e549324580a31"
+    },
+    {
+      "path": "scripts/push.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "be6e1c9d0e4c6f311f651256b03e2bd2bef33e617318e7e9e0fcb89caa1a41b9"
+    },
+    {
+      "path": "scripts/query-history.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "cfc337c57a38475f9d919edd18d250b73f649743629e995dfa2f2fc16057ea30"
+    },
+    {
+      "path": "scripts/reclassify-unblocked.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "f1704581c7e31c61f1ac6f57cbd3f895fa07db3b418ff6208311bc68783d702b"
+    },
+    {
+      "path": "scripts/refresh-dashboard-metrics.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "5b6c2db680a49ee295228f4f7ee3e7eb4d973fc65b4e3fb366e18884d82021ef"
+    },
+    {
+      "path": "scripts/regime-detect.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "970835fd0265bbce9ebe55abec5c48a866d12fcfd1278243b2b84f3f13e6e677"
+    },
+    {
+      "path": "scripts/register-axiom-discharged.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "59406c46d4ec0ee5744e349c86c44a6ab093f0ea173c973d48518eb0b6485643"
+    },
+    {
+      "path": "scripts/release-audit.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "615f2e8a41d6eb1b856f900c9713915493b8f2a67c58ea4292ecc6803f1baea2"
+    },
+    {
+      "path": "scripts/render-figure1-bootstrap.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "9b0a900e8b28847281b772c70eef7fa582cd7fbd8f14acd214d0dd1fcf298ff3"
+    },
+    {
+      "path": "scripts/render-figure1-gup.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "d10b37161f01fa4a13f84ba859181f481f553acd17a2854af123cd965287e931"
+    },
+    {
+      "path": "scripts/render-figure1-riemann.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "fd3e0da261fbe8afc2eb02d890989b8301077e3acceb8f660841b64f44f6c7d0"
+    },
+    {
+      "path": "scripts/render-figure1-yang-mills.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "2507a1cde8828a887917612a9d77d79e8644738710c276ad56d388586e592974"
+    },
+    {
+      "path": "scripts/render-paper.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "f4fe83b701474d1fdecf4629c1ed98e55fed69b1485beb0339c34a3a0fbc2738"
+    },
+    {
+      "path": "scripts/replay-agent-transcript.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "e55cf29e0bd843950328bf0fce08970796c1e3e395bccef77d1ae0cd20a570bc"
+    },
+    {
+      "path": "scripts/replay-frozen-capstones.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "3d2e15c248d9535036fed13c8b353b029076795f5709eb1de4174b636453ab18"
+    },
+    {
+      "path": "scripts/repo_state.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "3e7dd372ab82b300a265d059d97edef00c408efe1783c83bfe2e94cfca21d460"
+    },
+    {
+      "path": "scripts/research-target.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "e76754dd10e34d48388c3d2c71049db5b5c02b03093796af05cb1a0ed09f53e5"
+    },
+    {
+      "path": "scripts/retrospective.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "182275d02a2a3feaa319c6bd3a3999acc16b3899ebfdb6346a357b9ea0e365db"
+    },
+    {
+      "path": "scripts/rigor-summary.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "e04d43e7f16c129a801253c8d1e5683936d85aa4db85bc1dcb791e8f0c9cb645"
+    },
+    {
+      "path": "scripts/road.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "1f5bf0921f441e0cf5c984a221464151c73cf5876d229db6eaf395b10becc1d4"
+    },
+    {
+      "path": "scripts/rotate-activity-log.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "ddaf2c33821c1bdd96582c4159d34ac20eed5b2948470897528a8d813052005f"
+    },
+    {
+      "path": "scripts/rotate-crash-log.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "677008a307464396bbe3cec62b332c3c0c6c929f464cea3c73165969de5bb696"
+    },
+    {
+      "path": "scripts/run-lint.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "27c5a2087c5f2940cbcd76bcf7827da862547db4ab7748ba42f0cb3bdcd0a97a"
+    },
+    {
+      "path": "scripts/sample-selfcertifying.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "c12a2f47ea710a40616d0994e0b56adff5cf0e7be03584a85bc06a551f03c7fe"
+    },
+    {
+      "path": "scripts/sat-hardness.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "fe8cf7241b4fca6a20e4b42008b8d0cab5c33c0d57dd66382029fd067a623622"
+    },
+    {
+      "path": "scripts/scan-references.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "e659ef36c1548a6215416fcf388fe6c6f4b96b9ec4e2eb0b9995e80fbc5fd7e0"
+    },
+    {
+      "path": "scripts/scholarly-search.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "6c94788cb65ef080cc8bc183f435fe0319f16f05fcc39a516c61754ae128fba2"
+    },
+    {
+      "path": "scripts/scope-creep-detect.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "1c90b22081b7b96cba9f915511046d3515dd28a4155d325f3d149079f7dffb04"
+    },
+    {
+      "path": "scripts/seats.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "17e1382d2806191ef6a4cc1da531ae14f050871280b0350d5b2ba47dad74f7ce"
+    },
+    {
+      "path": "scripts/session-loop.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "ec7ffb3b04952ff933fb4f981968fe9e199bd11c9d1bd1b2ffe4035f879cba05"
+    },
+    {
+      "path": "scripts/session-record.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "4fbb58e924b8d44cc05d374e66e6c8ead47e41acc068cad437a2db4a5558c47a"
+    },
+    {
+      "path": "scripts/session-vitals.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "c6aa540097d8c78b0b94bfbf094e597c4b96e504f97ae10b95a5941297684444"
+    },
+    {
+      "path": "scripts/session_helpers.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "0764c7c871e9515164d8ba3aa1dbc1f08820d6b367ae8620240d24f01cf50bbd"
+    },
+    {
+      "path": "scripts/setup-worktree.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "fcbc3c7de7b2020711db63ac1316af45eb02be67380473336ff8980efefe4852"
+    },
+    {
+      "path": "scripts/signal-health.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "2cb4b8cad35f374c0b363f9882a33dc24dc3d13de05b9f24db5f923c7b42ee40"
+    },
+    {
+      "path": "scripts/signature-registry.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "6edbccab0b98348a30efb04d0001c312ff5dfa6a0291d1235480995fa8f5234a"
+    },
+    {
+      "path": "scripts/smoke-session-svg.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "97a75aa39e65e90d052f93a4fcb624a87c2be094c637ae3572e2a14db324f747"
+    },
+    {
+      "path": "scripts/sorry-db-guard.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "60078920e80f7c407db65a496be98415c45782b1dd220db60098a98586c793e8"
+    },
+    {
+      "path": "scripts/sorry-doc-audit.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "9be215e2c1f42658ede28c27503748ef23893766154bd3bc74cff12bb0634356"
+    },
+    {
+      "path": "scripts/sorry-scan.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "cf22d3b41590131dcfecdee47d6bc33f683b29f4dfc3a26a542c17fd1cb0126f"
+    },
+    {
+      "path": "scripts/start-daemons.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "469c06ebe0c166422c0a76c4dd8b57e6331a7e38ca0c1e83aa046f366e1a3b3a"
+    },
+    {
+      "path": "scripts/start-parallel-session.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "5f4051e77e248e44d67ad8a55c0d50aa7f9b9a481a4268b7635ff21d1c362de8"
+    },
+    {
+      "path": "scripts/start-session.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "815bd460de5a491a3cc4b2229ae975b1b3866a5a135343aba96d56300b7a3d07"
+    },
+    {
+      "path": "scripts/statement-audit-scaffold.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "2950ce04a060ba531a921964aebad553d1b1b2a80a123990ad9f67af031d6a76"
+    },
+    {
+      "path": "scripts/statement-repairs.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "f971681785149d09f7d121dd5f830a7a114b1bfd0fc3640b12f662b7cb5925a4"
+    },
+    {
+      "path": "scripts/status.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "dd7240feab484e92f01dfc7566172d78aa0f73b8bc1375bf7ca702ed8fc1642a"
+    },
+    {
+      "path": "scripts/strategy-card.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "cf661b3ec3d497dc848f1406d00786dd38269fe7569b62543a1b02c1f89c815e"
+    },
+    {
+      "path": "scripts/strategy-index.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "540756459d9a2427c9cd45ed6a257963ae9d192f4aaa0d3021c9fe93b0acdf3a"
+    },
+    {
+      "path": "scripts/structure-field-audit.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "6a1b5e2a20af64084998e06a5a38418e149ab4fac241684e6e4017df1daa1267"
+    },
+    {
+      "path": "scripts/superend-session.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "2f4893dd14fb78ff0b26d0f7d2d053f7520a4aa37697930338d8da42e397e250"
+    },
+    {
+      "path": "scripts/svg_physics_common.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "865df2297aa9a5f1dbb5373236271ae3689e1d42767e3eb8656cc3a68c65a5d5"
+    },
+    {
+      "path": "scripts/sync-annotations.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "9c9588b0ddb1c287cd083f719b0e59944de993fe59f68aca04dfb5172dda85a6"
+    },
+    {
+      "path": "scripts/sync-briefing-doc.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "4428ea553c9d70d7a3c590ad626b5fc62a50e714c6989d1ac70b2c960591c2fa"
+    },
+    {
+      "path": "scripts/sync-heartbeats.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "c267300c58c681f431ee996816f4bad7b35945830df218908f00355e7950ad59"
+    },
+    {
+      "path": "scripts/sync-nature.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "b18ece4bccf1659c25e4c61eae7100801d893a06a934d8b78876ca03bb8f80d2"
+    },
+    {
+      "path": "scripts/sync-sourcehut.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "144e0298c8f3acf88fca08b6a224794b8a77e54f42c513f0d990dc496f9277ec"
+    },
+    {
+      "path": "scripts/synthesize-history.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "c8183abbc6068b38f90a7d532bbe0323d97b3e8e2210f249c4c3cfb5a7b77b93"
+    },
+    {
+      "path": "scripts/target-knowledge.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "bc85f078b75d9b3895eb4abf9d260bde0d9f6fe88c749ff4b20b621228f8cad9"
+    },
+    {
+      "path": "scripts/tautology-audit.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "9c12779d300f14c58483d9091d0a2749c5adc2f51db50a62197a1278db6c04ce"
+    },
+    {
+      "path": "scripts/temporal-check.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "d61f374352a515196c74c65bd41ea700d50a441143b22cc0f23f665b78186561"
+    },
+    {
+      "path": "scripts/test-bound-widening.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "c8e67598accf99abfcaab8a8286129c411e2e6b63085112278912d358b3dc3f2"
+    },
+    {
+      "path": "scripts/test-honesty-detectors.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "154b025fa80552ad8c092494ae4def767410b4bab8fd66412c11c3c25687eb6a"
+    },
+    {
+      "path": "scripts/tests/test-session-governance.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "bd9daaabcd6c75408b9b59373c935f6e84d3a1e2bdd12a55e153173425b076c7"
+    },
+    {
+      "path": "scripts/tests/test-session-lifecycle.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "96ff58a419a6df7323fd675f64e22cf37ad6931190e175043fd47a75323d40d3"
+    },
+    {
+      "path": "scripts/triage-statements.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "b55d4cee66f3f3ac0706febd4cd379c14b25e0dd7b80e0c6502eee8ec582f0b6"
+    },
+    {
+      "path": "scripts/trust-factor.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "027e1bde0ff77e5784a4185a370b2643cf24f296ddaa68874f2d7c5100a74890"
+    },
+    {
+      "path": "scripts/update-claude-context.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "7738c09cd5d1c2f909fe030a7cab3edd0e5cbece63c57df8fd9def53795f70af"
+    },
+    {
+      "path": "scripts/update-doc-state.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "13dbac0add1e4aa0f8319415ae56ce13ed6aede54c8b33a03933058c9b5265dc"
+    },
+    {
+      "path": "scripts/update-sorry.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "21835cb97122b02c7d3c9a4716a0cba84c6b8bdaa212cc1c993f31a60f2e1e6a"
+    },
+    {
+      "path": "scripts/usage-stats.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "2441c8df4bf13a60037d411a8c642757153b9252d010f1cc934ed0b2aefa89b2"
+    },
+    {
+      "path": "scripts/vacuous-axiom-audit.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "74c340a61172faf6408103e798c05b2f18e6d2f811ac7cb7674f8e34d3592e62"
+    },
+    {
+      "path": "scripts/validate-dashboard-js.js",
+      "language": ".js",
+      "status": "pass",
+      "sha256": "b371873607ebe17f838eb8e5305a9698f27677824aa9e5a026c993d461582a86"
+    },
+    {
+      "path": "scripts/validate-deps.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "4888dd19baa495137068e5f1bc077d37d55838e4d66ee609d7cebf5aefc5922f"
+    },
+    {
+      "path": "scripts/validate-statements.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "76c089203a50cc34a90cb906fc343f7e8203f89a348a9c05e88ac41f583c6440"
+    },
+    {
+      "path": "scripts/validation_axiom_evidence.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "71a4c4025aa8c98290aeb722dc27d89ce3db6662b0f8d4a7ac63aa7506d8f9a4"
+    },
+    {
+      "path": "scripts/verify-checkout.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "d3dff28cf3274280980ec5082d4f25cb00186e21bf4f88c0b897d49ae7afe337"
+    },
+    {
+      "path": "scripts/verify-docs-read.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "0bf01a7edcbb0cd421d5fcae4e66bfe219056b47374b9a98550ae49bb6f3b2c0"
+    },
+    {
+      "path": "scripts/verify-paper-quotes.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "bcea106ee4db07d50d02d0ac9786b53984bdeca7e65dc34e23746fe214e74d1f"
+    },
+    {
+      "path": "scripts/watch-build.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "c07fd2cf618422ab1ef4c8f145d1585bbbe4c0bc0af2fb478154d62cd78c966b"
+    },
+    {
+      "path": "scripts/worktree-reaper-selftest.sh",
+      "language": ".sh",
+      "status": "pass",
+      "sha256": "07bd5cfa598c98f4d0c24faa25867e93d0dd00997ec721b1d2a2701182ce7704"
+    },
+    {
+      "path": "scripts/zero-consumer-scan.py",
+      "language": ".py",
+      "status": "pass",
+      "sha256": "f95ad671f5570a8fa27e0fc04072cc5d43b6de8e3f16fc2bebb29fc5fb961480"
+    }
+  ],
+  "findings": []
+}

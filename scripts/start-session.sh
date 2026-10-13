@@ -11,22 +11,39 @@
 
 set -euo pipefail
 
-# s711: incomplete-run sentinel. If any un-guarded step aborts the script,
-# leave a breadcrumb so the next compose's self-audit (and the operator) can
-# see the previous session start was HALF-FINISHED (the s711 failure died
-# after the briefing was written but before daemons started, with no signal).
-# Cleared at the successful end of this script.
-trap 'echo "session=${SESSION_ID:-?} line=$LINENO time=$(date -Is)" > .session-start-incomplete' ERR
-
-# Source shared library
 . "$(dirname "$0")/_session-lib.sh"
+require_canonical_lifecycle "make session" || exit 1
+cd "$PROJECT_DIR"
+
+# Keep prior failed-start evidence visible to the composer until this run
+# succeeds. Creating the marker at entry makes a healthy startup diagnose
+# itself as a previous failure. EXIT covers explicit failures (such as the
+# sorry scanner gate) as well as commands stopped by errexit.
+TMPDIR_SESSION=""
+session_start_exit() {
+    local status="$1" line="$2"
+    if [ "$status" -ne 0 ]; then
+        printf 'session=%s exit=%s line=%s time=%s\n' \
+            "${SESSION_ID:-?}" "$status" "$line" "$(date -Is)" \
+            >> "$PROJECT_DIR/.session-start-incomplete" || true
+    else
+        rm -f "$PROJECT_DIR/.session-start-incomplete" 2>/dev/null || true
+    fi
+    if [ -n "$TMPDIR_SESSION" ]; then
+        rm -rf -- "$TMPDIR_SESSION" || true
+    fi
+    return "$status"
+}
+trap 'session_start_exit "$?" "$LINENO"' EXIT
 
 # Parse flags
 WARM_START=false
 if [ "${1:-}" = "--warm" ]; then
     WARM_START=true
     # Check if warm start is valid (loop state exists and is fresh)
-    if read_loop_state 2>/dev/null && [ "${LOOP_AGE_S:-9999}" -lt 300 ]; then
+    if read_loop_state 2>/dev/null && [ "$LOOP_BUILD_CLEAN" = true ] \
+       && [ "${LOOP_AGE_S:-9999}" -lt 300 ] \
+       && ! check_lean_changes .session-scan-stamp; then
         echo "(warm start — skipping redundant checks)"
     else
         WARM_START=false  # state too old, fall back to cold
@@ -45,7 +62,6 @@ fi
 
 # ── Temp file cleanup ─────────────────────────────────────────────────
 TMPDIR_SESSION=$(umask 077 && mktemp -d /tmp/physproof-session-XXXXXX)
-trap 'rm -rf "$TMPDIR_SESSION"' EXIT
 
 # ── Foreign-lean snapshot (prop-2026-08-05-003, approved 2026-08-06) ──
 # Record every ALREADY-DIRTY tracked .lean file with its content hash.
@@ -227,18 +243,31 @@ bash "$(dirname "$0")/rotate-activity-log.sh" 2>/dev/null || true
 # consumed by compose-briefing.py: .temporal-state.json, .governance-state
 # snapshot, proposal queue, heartbeat signals. Parallel — <5s total.
 echo "-> [0c/10] Governance opening (temporal + state + proposals + heartbeats)..."
-bash scripts/temporal-check.sh 2>/dev/null &
+GOV_OPEN_FAILURES=0
+bash scripts/temporal-check.sh > "$TMPDIR_SESSION/temporal-open.log" 2>&1 &
 GOV_PID_TEMP=$!
-python3 scripts/proposal-queue.py list > /tmp/proposal-queue-open.log 2>&1 &
+python3 scripts/proposal-queue.py list > "$TMPDIR_SESSION/proposal-queue-open.log" 2>&1 &
 GOV_PID_PROP=$!
-python3 scripts/extract-heartbeat-signals.py > /tmp/heartbeat-signals-open.log 2>&1 &
+python3 scripts/extract-heartbeat-signals.py > "$TMPDIR_SESSION/heartbeat-signals-open.log" 2>&1 &
 GOV_PID_HB=$!
-wait "$GOV_PID_TEMP" "$GOV_PID_PROP" "$GOV_PID_HB" 2>/dev/null || true
-# governance-state reads .temporal-state.json — must run after temporal-check.
-python3 scripts/governance-state.py > /tmp/governance-state-open.log 2>&1 || true
-PROP_OPEN=$(grep -cE '^\s+prop-.*\[.*OPEN' /tmp/proposal-queue-open.log 2>/dev/null || true)
-PROP_OPEN=${PROP_OPEN:-0}
-echo "   Temporal + state captured; proposals open: ${PROP_OPEN}"
+for gov_pid in "$GOV_PID_TEMP" "$GOV_PID_PROP" "$GOV_PID_HB"; do
+    wait "$gov_pid" || GOV_OPEN_FAILURES=$((GOV_OPEN_FAILURES + 1))
+done
+# The state reader runs only when its current producers succeeded.
+if [ "$GOV_OPEN_FAILURES" -eq 0 ]; then
+    python3 scripts/governance-state.py > "$TMPDIR_SESSION/governance-state-open.log" 2>&1 \
+        || GOV_OPEN_FAILURES=$((GOV_OPEN_FAILURES + 1))
+fi
+mkdir -p .state/cache
+cp "$TMPDIR_SESSION/"*-open.log .state/cache/
+if [ "$GOV_OPEN_FAILURES" -gt 0 ]; then
+    printf '%s governance opening command(s) failed; see .state/cache/*-open.log\n' "$GOV_OPEN_FAILURES" > .governance-open-incomplete
+    echo "   WARNING: governance opening unavailable; prior reports are stale (see .governance-open-incomplete)."
+else
+    rm -f .governance-open-incomplete
+    PROP_OPEN=$(grep -cE '^\s+prop-.*\[.*OPEN' "$TMPDIR_SESSION/proposal-queue-open.log" 2>/dev/null || true)
+    echo "   Temporal + state captured; proposals open: ${PROP_OPEN:-0}"
+fi
 
 # ── Step 0c+: Blocker re-derivation gate (s887, process-reform R4) ──
 # Runs at SELECTION time, not only close-out: blocker records are inherited
@@ -246,7 +275,7 @@ echo "   Temporal + state captured; proposals open: ${PROP_OPEN}"
 # re-reading a 116-session-stale record. Writes .blocker-reverify-report.json
 # (pairs = proposal-touched names; unverified = records >= 20 sessions old).
 # Advisory; consumed by compose-briefing.py. See docs/EFFORT-PROTOCOL.md.
-python3 scripts/blocker-reverify-trigger.py --quiet > /tmp/blocker-reverify-open.log 2>&1 || true
+python3 scripts/blocker-reverify-trigger.py --quiet > "$TMPDIR_SESSION/blocker-reverify-open.log" 2>&1 || true
 REVERIFY_STALE=$(python3 -c "import json;print(len(json.load(open('.blocker-reverify-report.json')).get('unverified',[])))" 2>/dev/null || echo 0)
 echo "   Blocker re-verify: ${REVERIFY_STALE:-0} UNVERIFIED record(s) (>=20 sessions old)"
 
@@ -368,7 +397,8 @@ echo "-> [2/10] Scanning sorry's..."
 SORRY_SCAN_ERR=""
 if ! bash scripts/sorry-scan.sh 2>.sorry-scan-errors; then
     SORRY_SCAN_ERR=$(cat .sorry-scan-errors 2>/dev/null || echo "unknown error")
-    echo "   (scan failed: $SORRY_SCAN_ERR)"
+    echo "ERROR: sorry scan failed; refusing a briefing from stale counts: $SORRY_SCAN_ERR" >&2
+    exit 1
 fi
 
 # ══════════════════════════════════════════════════════════════════════
@@ -1185,5 +1215,4 @@ if [ -f .session-briefing.self-audit.md ]; then
     fi
 fi
 
-# s711: session start reached the end — clear the incomplete-run sentinel.
-rm -f .session-start-incomplete 2>/dev/null || true
+# The EXIT handler clears prior incomplete-run evidence on successful exit.

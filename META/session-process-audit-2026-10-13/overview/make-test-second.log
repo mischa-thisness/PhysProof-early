@@ -1,0 +1,146 @@
+10:43AM INF 0 commits scanned.
+10:43AM INF scanned ~796 bytes (796 bytes) in 17ms
+10:43AM INF no leaks found
+test-bound-widening: /tmp/tmp.zifaOdwv0j
+
+Case A — widen one bound (expect exit 1):
+  ok   — exit code is 1
+  ok   — names the widened bound
+  ok   — does not flag the tightened bound
+  ok   — does not flag the unchanged bound
+  ok   — reports an upper-bound widening
+
+Case B — tighten one bound only (expect exit 0):
+  ok   — exit code is 0
+  ok   — reports no widenings
+
+Case C — changed bound is not a rational literal (expect exit 2):
+  ok   — exit code is 2
+  ok   — reports a parse error
+  ok   — names the offending bound
+
+Case D — widen theoreticalBound:= and ⊆ Set.Icc forms (expect exit 1):
+  ok   — exit code is 1
+  ok   — names the widened field bound
+  ok   — names the widened subset bound
+  ok   — reports a lower-bound widening
+  ok   — reports an upper-bound widening
+
+Case E — insert an anonymous instance above another (expect exit 0):
+10:43AM INF 0 commits scanned.
+10:43AM INF scanned ~102 bytes (102 bytes) in 16.9ms
+10:43AM INF no leaks found
+  ok   — exit code is 0
+  ok   — reports no widenings
+
+PASS — all assertions held.
+================================================================
+HONESTY MACHINERY SELF-TEST — 10/10 detectors pass
+================================================================
+  [PASS] conditional-form       flagged=4
+  [PASS] axiom-discharge        flagged=7
+  [PASS] exfalso-vacuous        flagged=4
+  [PASS] vacuous                flagged=38
+  [PASS] unused-hypothesis      flagged=3
+  [PASS] totalised-operator-axiom flagged=2
+  [PASS] tautology              flagged=22
+  [PASS] degenerate-witness     flagged=6
+  [PASS] name-claim             flagged=3
+  [PASS] trust-factor           flagged=5
+================================================================
+Report: .honesty-self-test.json
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.056s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.135s
+
+OK
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.114s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.075s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.884s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.066s
+
+OK
+Briefing composed: 6995 bytes (6KB)
+Briefing composed: 7250 bytes (7KB)
+...........................
+----------------------------------------------------------------------
+Ran 27 tests in 0.310s
+
+OK
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.461s
+
+OK
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 1.156s
+
+OK
+........................
+----------------------------------------------------------------------
+Ran 24 tests in 2.660s
+
+OK
+.............................................
+----------------------------------------------------------------------
+Ran 45 tests in 0.063s
+
+OK
+SELF-TEST: 8 fixtures PASS
+SELF-TEST: 22 fixtures PASS
+SELF-TEST: 6 fixtures PASS
+  PASS  zero-read          status=incomplete   exit=1  (POSITIVE CONTROL: nothing read must NOT pass)
+  PASS  all-read           status=ok           exit=0  (every file fully read must pass)
+  PASS  all-partial        status=incomplete   exit=1  (non-tiling bounded reads must NOT satisfy the contract)
+  PASS  one-short          status=incomplete   exit=1  (omitting one mandated file must NOT pass)
+  PASS  irrelevant-reads   status=incomplete   exit=1  (reading unmandated files must NOT pass)
+  PASS  tiled-full         status=ok           exit=0  (bounded reads tiling the WHOLE file must pass)
+  PASS  tiled-gap          status=incomplete   exit=1  (tiles with a one-line gap must NOT pass)
+  PASS  truncated-bare     status=incomplete   exit=1  (a token-capped bare read alone must NOT pass)
+  PASS  truncated-then-tiled status=ok           exit=0  (a capped page plus a tile covering the rest must pass)
+  PASS  missing-transcript status=undetermined exit=2  (absent transcript is UNDETERMINED, not compliant)
+  all fixtures pass
+  [PASS] backtick admission (the s901 bug): clean=False expected=False
+  [PASS] straight-quote admission: clean=False expected=False
+  [PASS] curly-quote admission: clean=False expected=False
+  [PASS] sorryAx named directly: clean=False expected=False
+  [PASS] genuinely clean: clean=True expected=True
+  [PASS] compile error: clean=False expected=False
+  [PASS] nonzero exit: clean=False expected=False
+brute-prove self-test: 7/7 passed
+refuted-debt-prose self-test: all fixtures pass
+  signature-registry self-test: PASS
+  pass  list_block reads all five entries past unbalanced brackets in line comments, block comments, a nested block comment and a string
+  pass  entry_lines agrees with list_block
+  pass  mutation control: the pre-s913 regex stops at the first comment bracket
+  pass  an unclosed list returns None, not a truncated block
+  pass  a missing def returns None
+  pass  a second list is read independently
+_ledger_lists self-test: all 6 cases pass
+plg-emit-guard self-test: all 8 cases pass
+  FAIL  gate returned 'approve' on unmet contract
+  PASS  gate approves on met contract
+  PASS  gate ignores non-dispatch tools
+  PASS  gate fails open on malformed input
+make[1]: *** [Makefile:1671: docs-gate-selftest] Error 1
+make: *** [Makefile:550: test] Error 2

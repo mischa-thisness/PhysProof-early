@@ -1,0 +1,207 @@
+$ python3 scripts/tests/test-session-lifecycle.py
+
+........................
+----------------------------------------------------------------------
+Ran 24 tests in 2.466s
+
+OK
+
+exit=0
+$ python3 tests/test-session-workflow.py
+
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 0.256s
+
+OK
+
+exit=0
+$ python3 tests/test-session-continuity.py
+
+test_affirmative_followup_requires_evidence (__main__.ContinuityTests.test_affirmative_followup_requires_evidence) ... ok
+test_atomic_concurrent_distinct_records_both_survive (__main__.ContinuityTests.test_atomic_concurrent_distinct_records_both_survive) ... ok
+test_boolean_schema_version_is_not_version_one (__main__.ContinuityTests.test_boolean_schema_version_is_not_version_one) ... ok
+test_builder_does_not_read_through_symlinked_journal (__main__.ContinuityTests.test_builder_does_not_read_through_symlinked_journal) ... ok
+test_compatible_followups_do_not_conflict_merely_because_prose_differs (__main__.ContinuityTests.test_compatible_followups_do_not_conflict_merely_because_prose_differs) ... ok
+test_concurrent_same_id_has_exactly_one_winner (__main__.ContinuityTests.test_concurrent_same_id_has_exactly_one_winner) ... ok
+test_conflicting_capsules_are_visible_not_last_writer_wins (__main__.ContinuityTests.test_conflicting_capsules_are_visible_not_last_writer_wins) ... ok
+test_conflicting_followups_keep_decision_pending (__main__.ContinuityTests.test_conflicting_followups_keep_decision_pending) ... ok
+test_deleted_evidence_preserves_record_but_disables_resolution (__main__.ContinuityTests.test_deleted_evidence_preserves_record_but_disables_resolution) ... ok
+test_distinct_investigations_share_a_session_and_preserve_every_account (__main__.ContinuityTests.test_distinct_investigations_share_a_session_and_preserve_every_account) ... ok
+test_duplicate_id_rejects_without_overwrite (__main__.ContinuityTests.test_duplicate_id_rejects_without_overwrite) ... ok
+test_event_fallback_explicit_overrides_and_stable_retry (__main__.ContinuityTests.test_event_fallback_explicit_overrides_and_stable_retry) ... ok
+test_event_id_cannot_be_reused_in_another_session (__main__.ContinuityTests.test_event_id_cannot_be_reused_in_another_session) ... ok
+test_exact_event_selector_cannot_resolve_ambiguous_events (__main__.ContinuityTests.test_exact_event_selector_cannot_resolve_ambiguous_events) ... ok
+test_legacy_capsule_and_explicit_investigation_are_not_conflated (__main__.ContinuityTests.test_legacy_capsule_and_explicit_investigation_are_not_conflated) ... ok
+test_missing_authored_capsule_is_legacy_only_before_916 (__main__.ContinuityTests.test_missing_authored_capsule_is_legacy_only_before_916) ... ok
+test_new_archived_events_require_explicit_utc_timestamp (__main__.ContinuityTests.test_new_archived_events_require_explicit_utc_timestamp) ... ok
+test_overlapping_plural_scopes_cannot_hide_disagreement (__main__.ContinuityTests.test_overlapping_plural_scopes_cannot_hide_disagreement) ... ok
+test_report_preserves_original_event_payloads_exactly (__main__.ContinuityTests.test_report_preserves_original_event_payloads_exactly) ... ok
+test_scope_order_and_singular_plural_alias_do_not_create_disagreement (__main__.ContinuityTests.test_scope_order_and_singular_plural_alias_do_not_create_disagreement) ... ok
+test_shared_investigation_disagreement_is_flagged_across_authors (__main__.ContinuityTests.test_shared_investigation_disagreement_is_flagged_across_authors) ... ok
+test_symlink_record_directory_is_not_followed (__main__.ContinuityTests.test_symlink_record_directory_is_not_followed) ... ok
+test_unassigned_event_does_not_invent_session_from_title (__main__.ContinuityTests.test_unassigned_event_does_not_invent_session_from_title) ... ok
+test_unsafe_ids_paths_urls_and_symlinks_reject (__main__.ContinuityTests.test_unsafe_ids_paths_urls_and_symlinks_reject) ... ok
+test_unscoped_disagreement_stays_flagged_across_authors (__main__.ContinuityTests.test_unscoped_disagreement_stays_flagged_across_authors) ... ok
+test_valid_later_account_cannot_hide_missing_evidence_in_another_scope (__main__.ContinuityTests.test_valid_later_account_cannot_hide_missing_evidence_in_another_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.037s
+
+OK
+
+exit=0
+$ python3 tests/test-root-module-lifecycle.py
+
+test_control_current_root_passes_and_keys_the_cache_on_it (__main__.AtlasStageOneRootModule.test_control_current_root_passes_and_keys_the_cache_on_it) ... ok
+test_root_module_moves_the_inputs_sha (__main__.AtlasStageOneRootModule.test_root_module_moves_the_inputs_sha) ... ok
+test_unbuilt_root_edit_fails_stage_one_as_stale (__main__.AtlasStageOneRootModule.test_unbuilt_root_edit_fails_stage_one_as_stale) ... [atlas] STALE ilean: PhysProof.lean
+[atlas] 1 stale / 0 missing ileans — run scripts/lake-build.sh, or pass --allow-stale
+ok
+test_control_current_record_does_not_trigger (__main__.AutosyncTrigger.test_control_current_record_does_not_trigger) ... ok
+test_failed_identity_check_republishes (__main__.AutosyncTrigger.test_failed_identity_check_republishes) ... ok
+test_root_only_commit_triggers (__main__.AutosyncTrigger.test_root_only_commit_triggers) ... ok
+test_submodule_commit_still_triggers (__main__.AutosyncTrigger.test_submodule_commit_still_triggers) ... ok
+test_unknown_or_unreadable_record_triggers (__main__.AutosyncTrigger.test_unknown_or_unreadable_record_triggers) ... ok
+test_unreadable_head_gives_no_identity_verdict (__main__.AutosyncTrigger.test_unreadable_head_gives_no_identity_verdict) ... ok
+test_agrees_with_the_pill_derivation (__main__.BuildInputsNewerThan.test_agrees_with_the_pill_derivation) ... ok
+test_cli_lists_and_fails_closed (__main__.BuildInputsNewerThan.test_cli_lists_and_fails_closed) ... ok
+test_control_nothing_newer (__main__.BuildInputsNewerThan.test_control_nothing_newer) ... ok
+test_each_input_kind_is_seen_alone (__main__.BuildInputsNewerThan.test_each_input_kind_is_seen_alone) ... ok
+test_control_no_warning (__main__.CloseoutBuildGuard.test_control_no_warning) ... ok
+test_every_build_input_change_warns_and_names_it (__main__.CloseoutBuildGuard.test_every_build_input_change_warns_and_names_it) ... ok
+test_unanswerable_check_warns (__main__.CloseoutBuildGuard.test_unanswerable_check_warns) ... ok
+test_control_regenerates_as_clean (__main__.DocFreshnessGuard.test_control_regenerates_as_clean) ... ok
+test_no_build_input_change_regenerates_as_clean (__main__.DocFreshnessGuard.test_no_build_input_change_regenerates_as_clean) ... ok
+test_unanswerable_check_never_regenerates_as_clean (__main__.DocFreshnessGuard.test_unanswerable_check_never_regenerates_as_clean) ... ok
+test_dirty_flags (__main__.PushDashboardIdentity.test_dirty_flags) ... ok
+test_dirty_flags_are_unknown_when_git_fails (__main__.PushDashboardIdentity.test_dirty_flags_are_unknown_when_git_fails) ... ok
+test_record_carries_the_root_and_autosync_reads_it (__main__.PushDashboardIdentity.test_record_carries_the_root_and_autosync_reads_it) ... ok
+test_control_clean (__main__.SessionLibCheckLeanChanges.test_control_clean) ... ok
+test_every_build_input_is_a_change (__main__.SessionLibCheckLeanChanges.test_every_build_input_is_a_change) ... ok
+test_missing_stamp_and_unanswerable_check_assume_changes (__main__.SessionLibCheckLeanChanges.test_missing_stamp_and_unanswerable_check_assume_changes) ... ok
+test_control_cache_hit (__main__.StartSessionBuildCache.test_control_cache_hit) ... ok
+test_every_build_input_change_rebuilds (__main__.StartSessionBuildCache.test_every_build_input_change_rebuilds) ... ok
+test_control_not_behind (__main__.WatchdogBehindHead.test_control_not_behind) ... ok
+test_root_only_commit_is_behind (__main__.WatchdogBehindHead.test_root_only_commit_is_behind) ... ok
+test_submodule_commit_is_behind (__main__.WatchdogBehindHead.test_submodule_commit_is_behind) ... ok
+test_unknown_root_is_behind (__main__.WatchdogBehindHead.test_unknown_root_is_behind) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 3.040s
+
+OK
+
+exit=0
+$ python3 tests/test-end-session-commit-refusal.py
+
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.039s
+
+OK
+
+exit=0
+$ python3 tests/end-session-assigned-artifacts.py
+
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.154s
+
+OK
+
+exit=0
+$ bash tests/end-session-proof-delta.sh
+proof-delta: the arithmetic, through the shipped functions
+  ok   1  zero-proof session (0)
+  ok   2  three-proof session (3)
+  ok   3  honest headline fell (-2)
+  ok   4  absent summary is unavailable, not a number (unavailable)
+  ok   5  non-integer headline is unavailable (unavailable)
+  ok   6  rendering never produces a doubled sign (+3/+0/-2/unavailable)
+proof-delta: host portability of the helpers
+  ok   7  portable mtime/size work here (age 987s, size 3369B); GNU 'stat -c' alone gives an epoch-sized age
+  ok   7b missing file yields 0, not an error (0)
+proof-delta: mutation control
+  ok   8  post-recount state (no headline_done) declines instead of guessing
+  ok   8b old raw-minus-honest gives 20 where the shipped path gives 0
+proof-delta: wiring of the two close-out scripts
+  ok   9  end-session.sh sources the helper
+  ok   9b end-session.sh takes its baseline from the single-writer field
+  ok   9c end-session.sh has no GNU-only stat -c
+  ok   9d end-session.sh has no hardcoded plus before the delta
+  ok   9  superend-session.sh sources the helper
+  ok   9b superend-session.sh takes its baseline from the single-writer field
+  ok   9c superend-session.sh has no GNU-only stat -c
+  ok   9d superend-session.sh has no hardcoded plus before the delta
+  ok   10  superend: raw delta at 396 < classifier at 587 < honest recompute at 589
+  ok   10b 2 real consumer(s) read the recomputed delta (past line 605, comments excluded)
+
+proof-delta: 20 passed, 0 failed
+
+
+exit=0
+$ bash tests/end-session-deploy-notice.sh
+extracted 30 lines of end-session.sh between the deploy-notice markers
+Case A: fresh commit touching dashboard/src
+  ok   block exits 0 under set -euo pipefail
+  ok   box printed
+  ok   box names make deploy
+  ok   box names the touched file
+  ok   exactly one pipeline_step deploy_needed emitted
+  ok   emission names the touched file
+    | 
+    |   ════════════════════════════════════════════════════════════
+    |   ⚠  DASHBOARD SOURCE COMMITTED BUT NOT DEPLOYED
+    |   ════════════════════════════════════════════════════════════
+    |        dashboard/src/html/glossary.js
+    | 
+    |      Phase E synced DATA only. The live page still serves the
+    |      previously built bundle. To publish these changes:
+    | 
+    |          make deploy
+    | 
+    |   ════════════════════════════════════════════════════════════
+Case B: fresh commit not touching dashboard/src
+  ok   block exits 0
+  ok   no box
+  ok   no output at all
+  ok   no new emission (still 1)
+Case C: nothing to commit while HEAD touched dashboard/src (s903 defect)
+  ok   block exits 0
+  ok   no box when Phase D committed nothing
+  ok   no new emission (still 1)
+  ok   planted: HEAD does touch dashboard/src, so an unconditional HEAD read would re-warn
+Case D: dashboard/src commit inside the autonomous loop
+  ok   block exits 0
+  ok   one-line loop note
+  ok   no box inside the loop
+  ok   no emission inside the loop (still 1)
+
+deploy-notice: 18 passed, 0 failed
+
+10:34AM INF 0 commits scanned.
+10:34AM INF scanned ~92 bytes (92 bytes) in 16ms
+10:34AM INF no leaks found
+10:34AM INF 0 commits scanned.
+10:34AM INF scanned ~6 bytes (6 bytes) in 14.8ms
+10:34AM INF no leaks found
+10:34AM INF 0 commits scanned.
+10:34AM INF scanned ~5 bytes (5 bytes) in 15.5ms
+10:34AM INF no leaks found
+10:34AM INF 0 commits scanned.
+10:34AM INF scanned ~6 bytes (6 bytes) in 15.9ms
+10:34AM INF no leaks found
+10:34AM INF 0 commits scanned.
+10:34AM INF scanned ~6 bytes (6 bytes) in 16.3ms
+10:34AM INF no leaks found
+
+exit=0
+$ bash -n scripts/start-session.sh scripts/end-session.sh scripts/superend-session.sh scripts/session-loop.sh scripts/_session-lib.sh scripts/start-parallel-session.sh
+
+
+exit=0
+$ git diff --check
+
+
+exit=0

@@ -43,6 +43,8 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
+import time
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -75,6 +77,8 @@ def _load_mandatory_docs():
     except Exception:
         return None
 TMPDIR_SESSION = Path(os.environ.get("TMPDIR_SESSION", "/tmp/physproof-session"))
+HAS_PRECOMPUTED_SECTIONS = bool(os.environ.get("TMPDIR_SESSION", "").strip())
+COMPOSE_STARTED = time.time()
 
 
 def _resolve_session_id() -> str:
@@ -85,6 +89,9 @@ def _resolve_session_id() -> str:
     (the `999` test-leak that produced `session 999` briefings). The
     briefing must name the right session no matter how compose is invoked
     — direct, warm `--warm`, or a loop iteration."""
+    assigned = os.environ.get("PHYSPROOF_SESSION_ID", "").strip()
+    if assigned:
+        return assigned
     env = os.environ.get("SESSION_ID", "").strip()
     disk = ""
     try:
@@ -120,14 +127,14 @@ BUILD_STATUS_SOURCE = "env"
 if _ERRORS_ENV is None or _ERRORS_ENV == "":
     BUILD_STATUS_SOURCE = "disk"
     try:
-        _exit_file = Path(os.environ.get("PROJECT_DIR", ".")) / ".last-build-output.exit"
-        _log_file = Path(os.environ.get("PROJECT_DIR", ".")) / ".last-build-output"
+        _exit_file = PROJECT_DIR / ".last-build-output.exit"
+        _log_file = PROJECT_DIR / ".last-build-output"
         _exit = int(_exit_file.read_text().strip()) if _exit_file.exists() else None
-        if _exit == 0:
-            ERRORS = 0
-        elif _log_file.exists():
+        if _log_file.exists():
             ERRORS = sum(1 for ln in _log_file.read_text(errors="replace").splitlines()
                          if "error:" in ln) or (1 if _exit not in (0, None) else 0)
+            if _exit is None:
+                BUILD_STATUS_SOURCE = "unknown"
         else:
             ERRORS = 0
             BUILD_STATUS_SOURCE = "unknown"
@@ -135,7 +142,13 @@ if _ERRORS_ENV is None or _ERRORS_ENV == "":
         ERRORS = 0
         BUILD_STATUS_SOURCE = "unknown"
 else:
-    ERRORS = int(_ERRORS_ENV or "0")
+    try:
+        ERRORS = int(_ERRORS_ENV)
+        if ERRORS < 0:
+            raise ValueError("negative error count")
+    except ValueError:
+        ERRORS = 0
+        BUILD_STATUS_SOURCE = "unknown"
 
 # Sorry counts (TOTAL/DONE/READY/BLOCKED/STUCK/SORRY_COUNT/WEAK_AXIOMS) are
 # resolved by _resolve_counts() just below get_sorry_db() — they prefer the
@@ -176,6 +189,8 @@ def get_sorry_db() -> Optional[dict]:
     try:
         parsed = json.loads(db_path.read_text(encoding="utf-8", errors="replace"))
     except Exception:
+        return None
+    if not isinstance(parsed, dict):
         return None
     _SORRY_DB_CACHE = (mtime, parsed)
     return parsed
@@ -222,6 +237,11 @@ def read_section(name: str, fallback: str = "") -> str:
     """Read a pre-computed scanner output from TMPDIR_SESSION.
     Tries .out first (default for Python helpers), then .md (used for
     markdown-producing scanners like targets/history/proof-kind)."""
+    # The startup harness supplies a unique temporary directory. Direct callers
+    # have no such provenance and must not reuse a global /tmp directory left by
+    # another session or checkout.
+    if not HAS_PRECOMPUTED_SECTIONS:
+        return fallback
     for ext in (".out", ".md"):
         p = TMPDIR_SESSION / f"{name}{ext}"
         if p.exists():
@@ -247,15 +267,7 @@ def section_or_generate(name: str, argv: Tuple[str, ...], timeout: int = 45) -> 
     raw = read_section(name)
     if raw.strip():
         return raw
-    try:
-        r = subprocess.run(
-            ["python3", str(PROJECT_DIR / "scripts" / argv[0]), *argv[1:]],
-            cwd=str(PROJECT_DIR), capture_output=True, text=True,
-            timeout=timeout, check=False,
-        )
-        return (r.stdout or "").strip()
-    except Exception:
-        return ""
+    return _execute_helper(argv[0], tuple(argv[1:]), timeout)
 
 
 # QW-12 (session 470): parallel helper fan-out cache.
@@ -277,12 +289,80 @@ def section_or_generate(name: str, argv: Tuple[str, ...], timeout: int = 45) -> 
 # fall through to the original serial path — no behaviour change for
 # unwarmed callers.
 _HELPER_CACHE: Dict[Tuple[str, Tuple[str, ...]], str] = {}
+_REGIME_READY = False
+_REGIME_ATTEMPTED = False
+
+
+def _execute_regime(args: Tuple[str, ...], timeout: int) -> str:
+    """Validate the detector's classified exits against this invocation's payload.
+
+    HOUSEKEEPING=1 and LAND=2 are informational statuses, not process failures.
+    A fresh private output prevents a prior valid .regime.json from laundering a
+    crashed invocation into success. Only validated state reaches its consumers.
+    """
+    global _REGIME_READY, _REGIME_ATTEMPTED
+    _REGIME_READY = False
+    _REGIME_ATTEMPTED = True
+    temporary = None
+    destination = PROJECT_DIR / ".regime.json"
+    try:
+        index = args.index("--write-json") + 1
+        destination = Path(args[index])
+        if not destination.is_absolute():
+            destination = PROJECT_DIR / destination
+        fd, name = tempfile.mkstemp(prefix=".regime-compose-", suffix=".json", dir=destination.parent)
+        os.close(fd)
+        temporary = Path(name)
+        call_args = list(args)
+        call_args[index] = str(temporary)
+        result = subprocess.run(
+            ["python3", str(PROJECT_DIR / "scripts" / "regime-detect.py"), *call_args],
+            cwd=str(PROJECT_DIR), capture_output=True, text=True, timeout=timeout,
+            check=False,
+        )
+        if result.stderr.strip():
+            raise ValueError(f"exit {result.returncode}: {result.stderr.strip()[:300]}")
+        payload = json.loads(temporary.read_text(encoding="utf-8"))
+        expected = {0: "PROOF", 1: "HOUSEKEEPING", 2: "LAND"}.get(result.returncode)
+        if (not isinstance(payload, dict) or expected is None
+                or payload.get("regime") != expected
+                or payload.get("confidence") not in ("low", "medium", "high")
+                or not isinstance(payload.get("reason"), str) or not payload["reason"].strip()
+                or not all(key in payload and (payload[key] is None or
+                           (type(payload[key]) is int and payload[key] >= 0))
+                           for key in ("attackable", "fatigued", "permanent"))
+                or not isinstance(payload.get("housekeeping_signals"), list)
+                or not all(isinstance(value, str) for value in payload["housekeeping_signals"])
+                or not result.stdout.strip().startswith(f"**Regime: {expected}**")):
+            raise ValueError(f"exit {result.returncode} without a matching valid regime payload/capsule")
+        os.replace(temporary, destination)
+        _REGIME_READY = True
+        return result.stdout.strip()
+    except Exception as exc:
+        # Consumers outside s_governance also read this file (objective/plan).
+        # Persist an explicit failed classification instead of exposing old state
+        # as the current result. This is generated state, not authored history.
+        detail = str(exc)
+        error = {"regime": "regime_error", "confidence": "low",
+                 "reason": f"briefing regime producer failed: {detail}",
+                 "attackable": None, "fatigued": None, "permanent": None,
+                 "housekeeping_signals": []}
+        try:
+            atomic_write_text(destination, json.dumps(error, indent=2) + "\n")
+        except OSError as write_error:
+            detail += f"; could not invalidate prior regime state: {write_error}"
+        return f"_(helper `regime-detect.py` failed: {detail})_"
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 def _execute_helper(script: str, args: Tuple[str, ...], timeout: int) -> str:
     """The serial executor extracted as a private helper so both
     `run_helper` and `warmup_helpers_parallel` share a single
     code path for the actual subprocess invocation + error handling."""
+    if script == "regime-detect.py":
+        return _execute_regime(args, timeout)
     cmd = ["python3", str(PROJECT_DIR / "scripts" / script), *args]
     try:
         r = subprocess.run(
@@ -294,6 +374,11 @@ def _execute_helper(script: str, args: Tuple[str, ...], timeout: int) -> str:
             check=False,
         )
         out = r.stdout.strip()
+        if r.returncode != 0:
+            detail = r.stderr.strip()[:300]
+            diagnostic = f"_(helper `{script}` failed with exit {r.returncode}"
+            diagnostic += f": {detail})_" if detail else ")_"
+            return diagnostic + ("\n\n" + out if out else "")
         if not out and r.stderr:
             return f"_(helper `{script}` stderr: {r.stderr.strip()[:300]})_"
         return out or f"_(helper `{script}` produced no output)_"
@@ -620,8 +705,19 @@ def write_lazy_tier(filename: str, tier_label: str, tier_blocks: List[Tuple[str,
     out.append("```")
     text = "\n".join(out)
     path = PROJECT_DIR / filename
-    path.write_text(text, encoding="utf-8")
+    atomic_write_text(path, text)
     return path.stat().st_size
+
+
+def atomic_write_text(path: Path, text: str) -> None:
+    """Replace one generated artifact without exposing a partial write."""
+    fd, name = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            stream.write(text)
+        os.replace(name, path)
+    finally:
+        Path(name).unlink(missing_ok=True)
 
 
 def creative_header() -> str:
@@ -731,7 +827,14 @@ def s_governance() -> str:
     Placed in the BRIEF tier so governance state is the first thing Claude
     reads after mandatory docs + meta. See AUTONOMY.md + docs/AUTONOMOUS-GOVERNANCE.md.
     """
-    return run_helper("governance-state.py")
+    s_regime()  # cached after the producer has completed; never race its write
+    output = (run_helper("governance-state.py") if _REGIME_READY else
+              "**Governance unavailable:** the current regime producer failed; "
+              "prior governance state is not a current snapshot.")
+    if (PROJECT_DIR / ".governance-open-incomplete").exists():
+        return ("**GOVERNANCE START INCOMPLETE:** startup producer failure; inputs may "
+                "be stale. Inspect `.state/cache/*-open.log`.\n\n" + output)
+    return output
 
 
 def s_process_experiments() -> str:
@@ -776,6 +879,8 @@ def _session_objective_data() -> dict:
         regime = json.loads((PROJECT_DIR / ".regime.json").read_text(encoding="utf-8"))
     except Exception:
         pass
+    if _REGIME_ATTEMPTED and not _REGIME_READY:
+        regime = {"regime": "regime_error", "reason": "current briefing regime producer failed"}
     db = get_sorry_db() or {}
     by_name: Dict[str, dict] = {}
     if isinstance(db.get("sorrys"), list):
@@ -1360,8 +1465,10 @@ def s_effort_audit() -> str:
 
 
 def s_build_status() -> str:
-    if ERRORS == 0:
-        head = "✅ Project compiles cleanly."
+    if BUILD_STATUS_SOURCE == "unknown":
+        head = "⚪ Build status UNVERIFIED — completed build evidence is unavailable."
+    elif ERRORS == 0:
+        head = "✅ Last recorded build completed without errors."
     else:
         head = f"❌ **{ERRORS} build errors — FIX THESE FIRST**"
     lines = [head]
@@ -1376,13 +1483,15 @@ def s_build_status() -> str:
         ).stdout.strip() or "?"
     except Exception:
         sha = "?"
-    stamp_bits = [f"verdict for HEAD `{sha}` at {now_iso()}"]
+    stamp_bits = [f"briefing checkout HEAD `{sha}` · composed {now_iso()}"]
     if BUILD_STATUS_SOURCE == "disk":
-        stamp_bits.append("resolved from `.last-build-output` on disk (direct/warm compose — no fresh build ran)")
+        stamp_bits.append("historical `.last-build-output` on disk; no fresh build ran and no commit match is established")
     elif BUILD_STATUS_SOURCE == "unknown":
         stamp_bits.append("⚪ UNVERIFIED — no build artifacts found for this compose; run `bash scripts/lake-build.sh`")
     if BUILD_CACHED:
-        stamp_bits.append("build cached — no changes since last clean compile")
+        stamp_bits.append("harness reports cached build; this briefing does not verify its source identity")
+    if BUILD_STATUS_SOURCE == "env":
+        stamp_bits.append("harness-reported result; this briefing does not independently bind it to HEAD")
     if BUILD_RETRIED:
         stamp_bits.append(
             "first build attempt failed and was retried once (stale-state guard); "
@@ -1538,17 +1647,12 @@ def s_honest_breakdown() -> str:
 
 
 def s_integrity() -> str:
+    if not HAS_PRECOMPUTED_SECTIONS:
+        return "Integrity checks were not run for this compose; no startup scanner directory was supplied."
     raw = read_section("integrity-summary") or read_section("integrity")
     if not raw:
         # try to call integrity-summary.py with TMPDIR as arg
-        try:
-            r = subprocess.run(
-                ["python3", str(PROJECT_DIR / "scripts" / "integrity-summary.py"), str(TMPDIR_SESSION)],
-                capture_output=True, text=True, timeout=30, check=False
-            )
-            raw = r.stdout.strip()
-        except Exception:
-            raw = ""
+        raw = _execute_helper("integrity-summary.py", (str(TMPDIR_SESSION),), 30)
     raw = strip_ascii_banners(raw)
     # Honest-skip rendering (WS-1, session 576): the 23-dimension audit needs
     # the build + scan waves, which a direct / warm / loop compose skips. When
@@ -2089,7 +2193,11 @@ def s_mandatory_docs() -> str:
     if md is None:
         return "MANIFEST UNAVAILABLE — the reading contract cannot be established."
     topics = md.selected_topics()
-    rows = [md.describe(p) for p in md.session_tier()]
+    rows = []
+    for rel in md.session_tier():
+        path = PROJECT_DIR / rel
+        rows.append({"path": rel, "exists": path.is_file(),
+                     "bytes": path.stat().st_size if path.is_file() else 0})
     out = [
         "Read the full core and the manuals selected for this task before work.",
         "The former all-docs rule was superseded by Mischa in s920.",
@@ -2455,7 +2563,8 @@ def s_lean_index() -> str:
 
 
 def s_self_audit() -> str:
-    return run_helper("briefing-self-audit.py")
+    return run_helper("briefing-self-audit.py", "--project-dir", str(PROJECT_DIR),
+                      "--compose-started", str(COMPOSE_STARTED))
 
 
 def s_instructions(session_file: str) -> str:
@@ -2465,7 +2574,7 @@ def s_instructions(session_file: str) -> str:
         f"2. **Emit session_start** with chosen play → "
         f"`./scripts/emit.sh session_start \"{SESSION_ID}\" \"<play name + strategy>\"`",
         f"3. **Build is broken?** fix compilation errors first "
-        f"(currently: {'clean' if ERRORS == 0 else f'{ERRORS} errors'})",
+        f"(recorded status: {'unverified' if BUILD_STATUS_SOURCE == 'unknown' else ('no errors' if ERRORS == 0 else f'{ERRORS} errors')})",
         f"4. **Hypothesis annotations** — if any were fresh, incorporate them + emit "
         f"`insight` event tagged `[hypothesis]`",
         f"5. **Pick a play** from §'Today's plausible plays' OR propose another and emit "
@@ -2476,12 +2585,14 @@ def s_instructions(session_file: str) -> str:
         f"7. **Log every attempt**: "
         f"`python3 scripts/attempt-log.py <name> --session {SESSION_ID} "
         f"--strategy '<prefix>:<what>' --result <fail|partial|success> --reason '<why>'`",
-        f"8. **Emit 25-40 events** throughout the session — see "
-        f"`docs/DASHBOARD-GUIDE.md` for types + depth levels",
+        f"8. **Emit meaningful updates** when the question, evidence, approach or outcome changes; "
+        f"frequency is not an event quota. See `docs/SESSION-CONTINUITY.md`.",
         f"9. **Before ending**, hand-write `{session_file}` — template: "
-        f"`JOURNAL/TEMPLATE.md`, required sections: 12+ from `docs/SESSION-PROTOCOL.md`",
-        f"10. **End the session**: `make end MSG=\"session {SESSION_ID}: "
-        f"[one-sentence what-you-did]\"` (must run on `main` branch)",
+        f"`JOURNAL/TEMPLATE.md`. Supply an authored capsule, evidence and uncertainty; "
+        f"no length, bullet, section or prediction quota.",
+        f"10. **Integrator closeout only**: `make end MSG=\"session {SESSION_ID}: "
+        f"[one-sentence what-you-did]\"`. Workers submit scoped commits and evidence under "
+        f"`docs/COORDINATION.md`; they do not run global lifecycle.",
     ])
 
 
@@ -2521,7 +2632,6 @@ def compose() -> str:
     warmup_helpers_parallel([
         ("budget-capsule.py", (), 30),
         ("regime-detect.py", ("--write-json", str(PROJECT_DIR / ".regime.json")), 30),
-        ("governance-state.py", (), 30),
         ("directive-audit.py", ("--brief", "--sessions", "10"), 30),
         ("extract-carryforward.py", ("--last", "20", "--top", "24"), 30),
         ("plausible-plays.py", (), 30),
@@ -2533,7 +2643,6 @@ def compose() -> str:
         ("cross-session-digest.py",
          ("--last-sessions", "80", "--top", "20"), 120),
         ("docs-excerpts.py", (), 10),
-        ("briefing-self-audit.py", (), 30),
     ])
 
     # ── BRIEF layer ────────────────────────────────────────────────────────
@@ -2824,9 +2933,7 @@ def main() -> int:
             shutil.copy2(current, prev)
         except Exception:
             pass
-    tmp = current.parent / (current.name + ".tmp")
-    tmp.write_text(text, encoding="utf-8")
-    os.replace(tmp, current)
+    atomic_write_text(current, text)
     size = current.stat().st_size
     section_count = sum(1 for ln in text.splitlines() if ln.startswith("## "))
     print(f"Briefing composed: {size} bytes ({size // 1024}KB)", file=sys.stderr)

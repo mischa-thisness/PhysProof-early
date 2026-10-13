@@ -1,0 +1,18 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: no-op-refresh must fail only the targeted C3 behavior
+
+2 !== 1
+
+    at file:///home/mischa/.codex/worktrees/session-process-audit/PhysProof/META/session-process-integration-2026-10-13/header/verify-mutations.mjs:36:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 2,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.11.1
