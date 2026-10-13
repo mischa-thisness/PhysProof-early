@@ -171,6 +171,8 @@ def controlPath : List (Edge 4 4 × Bool) :=
 theorem controlPath_isWalk : IsWalk controlPath controlSite (shift controlSite 0) := by
   simp [controlPath, controlEdge, IsWalk, edgeSrc, edgeTgt]
 
+/-- The kernel checks by definitional reduction of the finite decision procedure that the
+origin differs from its one-step shift in coordinate zero on the side-four torus. -/
 theorem control_endpoints_ne : controlSite ≠ shift controlSite 0 := by decide
 
 /-- A positive-coupling four-dimensional full-action example retains actual fluctuations. -/

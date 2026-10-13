@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_fingerprint": "4b85b93d8ec97b336284f66fff6225a4dee93d8c866eb5dcad12efb2683af541",
+  "source_fingerprint": "aa488367ff255da7c607c99958f0b24a081fc91c6707bf7ca70d41b1c2f8fcc1",
   "hub": {
     "name": "PhysProof.unified_validation_with_finite_mass",
     "file": "PhysProof/Validation/Unified.lean",
@@ -55,8 +55,8 @@
   },
   "verification": {
     "local_build": true,
-    "receipt": "META/session-954-integration/combined-build-receipt.json",
-    "checked_at": "2026-10-13T16:51:23.118903+00:00",
+    "receipt": "META/session-954-integration/repaired-build-receipt.json",
+    "checked_at": "2026-10-13T17:20:04.197527+00:00",
     "scope": "Local full Lean build; no independent replay attested."
   },
   "rows": [
@@ -22486,28 +22486,28 @@
         {
           "name": "PhysProof.Quantum.MargolusLevitinFinite.evolve_hasDerivAt",
           "file": "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean",
-          "line": 194,
+          "line": 185,
           "role": "law",
           "label": "Coordinate Schrodinger evolution"
         },
         {
           "name": "PhysProof.Quantum.MargolusLevitinFinite.norm_evolve",
           "file": "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean",
-          "line": 221,
+          "line": 212,
           "role": "law",
           "label": "Evolution preserves the state norm"
         },
         {
           "name": "PhysProof.Quantum.MargolusLevitinFinite.state_action_bound",
           "file": "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean",
-          "line": 232,
+          "line": 223,
           "role": "prediction",
           "label": "Finite-state mean-energy action bound"
         },
         {
           "name": "PhysProof.Quantum.MargolusLevitinFinite.balancedState_saturates",
           "file": "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean",
-          "line": 269,
+          "line": 260,
           "role": "witness",
           "label": "Two-level state attains the bound"
         },
