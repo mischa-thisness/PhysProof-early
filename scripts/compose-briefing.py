@@ -289,12 +289,80 @@ def section_or_generate(name: str, argv: Tuple[str, ...], timeout: int = 45) -> 
 # fall through to the original serial path — no behaviour change for
 # unwarmed callers.
 _HELPER_CACHE: Dict[Tuple[str, Tuple[str, ...]], str] = {}
+_REGIME_READY = False
+_REGIME_ATTEMPTED = False
+
+
+def _execute_regime(args: Tuple[str, ...], timeout: int) -> str:
+    """Validate the detector's classified exits against this invocation's payload.
+
+    HOUSEKEEPING=1 and LAND=2 are informational statuses, not process failures.
+    A fresh private output prevents a prior valid .regime.json from laundering a
+    crashed invocation into success. Only validated state reaches its consumers.
+    """
+    global _REGIME_READY, _REGIME_ATTEMPTED
+    _REGIME_READY = False
+    _REGIME_ATTEMPTED = True
+    temporary = None
+    destination = PROJECT_DIR / ".regime.json"
+    try:
+        index = args.index("--write-json") + 1
+        destination = Path(args[index])
+        if not destination.is_absolute():
+            destination = PROJECT_DIR / destination
+        fd, name = tempfile.mkstemp(prefix=".regime-compose-", suffix=".json", dir=destination.parent)
+        os.close(fd)
+        temporary = Path(name)
+        call_args = list(args)
+        call_args[index] = str(temporary)
+        result = subprocess.run(
+            ["python3", str(PROJECT_DIR / "scripts" / "regime-detect.py"), *call_args],
+            cwd=str(PROJECT_DIR), capture_output=True, text=True, timeout=timeout,
+            check=False,
+        )
+        if result.stderr.strip():
+            raise ValueError(f"exit {result.returncode}: {result.stderr.strip()[:300]}")
+        payload = json.loads(temporary.read_text(encoding="utf-8"))
+        expected = {0: "PROOF", 1: "HOUSEKEEPING", 2: "LAND"}.get(result.returncode)
+        if (not isinstance(payload, dict) or expected is None
+                or payload.get("regime") != expected
+                or payload.get("confidence") not in ("low", "medium", "high")
+                or not isinstance(payload.get("reason"), str) or not payload["reason"].strip()
+                or not all(key in payload and (payload[key] is None or
+                           (type(payload[key]) is int and payload[key] >= 0))
+                           for key in ("attackable", "fatigued", "permanent"))
+                or not isinstance(payload.get("housekeeping_signals"), list)
+                or not all(isinstance(value, str) for value in payload["housekeeping_signals"])
+                or not result.stdout.strip().startswith(f"**Regime: {expected}**")):
+            raise ValueError(f"exit {result.returncode} without a matching valid regime payload/capsule")
+        os.replace(temporary, destination)
+        _REGIME_READY = True
+        return result.stdout.strip()
+    except Exception as exc:
+        # Consumers outside s_governance also read this file (objective/plan).
+        # Persist an explicit failed classification instead of exposing old state
+        # as the current result. This is generated state, not authored history.
+        detail = str(exc)
+        error = {"regime": "regime_error", "confidence": "low",
+                 "reason": f"briefing regime producer failed: {detail}",
+                 "attackable": None, "fatigued": None, "permanent": None,
+                 "housekeeping_signals": []}
+        try:
+            atomic_write_text(destination, json.dumps(error, indent=2) + "\n")
+        except OSError as write_error:
+            detail += f"; could not invalidate prior regime state: {write_error}"
+        return f"_(helper `regime-detect.py` failed: {detail})_"
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 def _execute_helper(script: str, args: Tuple[str, ...], timeout: int) -> str:
     """The serial executor extracted as a private helper so both
     `run_helper` and `warmup_helpers_parallel` share a single
     code path for the actual subprocess invocation + error handling."""
+    if script == "regime-detect.py":
+        return _execute_regime(args, timeout)
     cmd = ["python3", str(PROJECT_DIR / "scripts" / script), *args]
     try:
         r = subprocess.run(
@@ -759,7 +827,10 @@ def s_governance() -> str:
     Placed in the BRIEF tier so governance state is the first thing Claude
     reads after mandatory docs + meta. See AUTONOMY.md + docs/AUTONOMOUS-GOVERNANCE.md.
     """
-    output = run_helper("governance-state.py")
+    s_regime()  # cached after the producer has completed; never race its write
+    output = (run_helper("governance-state.py") if _REGIME_READY else
+              "**Governance unavailable:** the current regime producer failed; "
+              "prior governance state is not a current snapshot.")
     if (PROJECT_DIR / ".governance-open-incomplete").exists():
         return ("**GOVERNANCE START INCOMPLETE:** startup producer failure; inputs may "
                 "be stale. Inspect `.state/cache/*-open.log`.\n\n" + output)
@@ -808,6 +879,8 @@ def _session_objective_data() -> dict:
         regime = json.loads((PROJECT_DIR / ".regime.json").read_text(encoding="utf-8"))
     except Exception:
         pass
+    if _REGIME_ATTEMPTED and not _REGIME_READY:
+        regime = {"regime": "regime_error", "reason": "current briefing regime producer failed"}
     db = get_sorry_db() or {}
     by_name: Dict[str, dict] = {}
     if isinstance(db.get("sorrys"), list):
@@ -2559,7 +2632,6 @@ def compose() -> str:
     warmup_helpers_parallel([
         ("budget-capsule.py", (), 30),
         ("regime-detect.py", ("--write-json", str(PROJECT_DIR / ".regime.json")), 30),
-        ("governance-state.py", (), 30),
         ("directive-audit.py", ("--brief", "--sessions", "10"), 30),
         ("extract-carryforward.py", ("--last", "20", "--top", "24"), 30),
         ("plausible-plays.py", (), 30),
@@ -2571,8 +2643,6 @@ def compose() -> str:
         ("cross-session-digest.py",
          ("--last-sessions", "80", "--top", "20"), 120),
         ("docs-excerpts.py", (), 10),
-        ("briefing-self-audit.py", ("--project-dir", str(PROJECT_DIR),
-                                    "--compose-started", str(COMPOSE_STARTED)), 30),
     ])
 
     # ── BRIEF layer ────────────────────────────────────────────────────────
