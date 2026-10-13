@@ -27,7 +27,14 @@ function functionSource(name) {
 function fakeElement(id) {
   const attrs = {};
   return {
-    id, innerHTML: '', textContent: '', style: {}, classList: { _s: new Set(), add(c) { this._s.add(c); }, contains(c) { return this._s.has(c); }, toggle(c, on) { if(on) this._s.add(c); else this._s.delete(c); } },
+    id, innerHTML: '', textContent: '', style: {}, classList: {
+      _s: new Set(), add(c) { this._s.add(c); }, contains(c) { return this._s.has(c); },
+      toggle(c, force) {
+        const on = arguments.length > 1 ? Boolean(force) : !this._s.has(c);
+        if (on) this._s.add(c); else this._s.delete(c);
+        return on;
+      },
+    },
     getAttribute: k => (k in attrs ? attrs[k] : null), setAttribute(k, v) { attrs[k] = String(v); }, hasAttribute: k => k in attrs,
     addEventListener() {}, contains: () => false, querySelectorAll: () => [],
   };
@@ -75,7 +82,7 @@ function harness(rows, stats = {}, db = {}, opts = {}) {
   vm.runInContext(PHYSICS_METRICS_JS, context);
   const names = ['refreshLiveActivity', 'renderDerivedModal', 'experimentFlagInfo', 'experimentVerdicts', 'experimentFlagSummary', 'renderStats', 'renderValidationModal',
     'ppAgeBandColor', 'ppHbStamp', 'ppHbNewer', 'ppHeartbeatsSummary', 'refreshHeartbeatsPill', 'ppRerenderStatsRow',
-    'loadIntelData', '_intelRetryOnce', 'updateRelativeTimes', 'ppLiveRecent', 'ppLiveDotHtml', 'refreshLiveDot',
+    'loadIntelData', '_intelRetryOnce', 'updateRelativeTimes', 'ppLiveRecent',
     'renderMetricReport', 'showStatTip', ...(opts.functions || [])];
   for (const name of names) {
     if (CLIENT_APP_JS.includes('\nfunction ' + name + '(')) vm.runInContext(functionSource(name), context);
@@ -162,22 +169,26 @@ test('C3: the sync age is a ticking span coloured by the staleness band', () => 
     else assert.equal(span[1], '', 'a fresh sync is not coloured');
   }
 });
-test('C3: updateRelativeTimes rewrites data-reltime text and band, and recomputes the live dot', () => {
+test('C3: updateRelativeTimes rewrites ages and toggles live navigation activity', () => {
+  const now = Date.now();
   const ages = [fakeElement('a')];
   ages[0].setAttribute('data-reltime', iso(400)); ages[0].setAttribute('data-age-band', '1');
-  const dot = fakeElement('dot');
+  const liveLink = fakeElement('live-nav');
   const h = harness([], {}, {}, {
+    context: { Date: class extends Date { static now() { return now; } } },
     querySelectorAll: sel => (sel === '[data-reltime]' ? ages : []),
-    querySelector: sel => (sel === '#header [data-nav="live"]' ? dot : null),
+    querySelector: sel => (sel === '#header [data-nav="live"]' ? liveLink : null),
   });
   h.context.appData.lastActivity = iso(0.5);
   vm.runInContext('updateRelativeTimes()', h.context);
   assert.equal(ages[0].textContent, ages[0].getAttribute('data-reltime'), 'text recomputed from the ISO attribute');
   assert.equal(ages[0].style.color, 'var(--red)');
-  assert.equal(dot.classList.contains('is-live'), true, 'recent activity lights the live navigation link');
+  assert.equal(liveLink.classList.contains('is-live'), true, 'recent activity lights the live navigation link');
+  assert.equal(h.context.isSessionLive, true, 'shared activity state follows the recent event');
+  assert.equal(liveLink.style.animationDelay, '-' + (now % 12000) + 'ms', 'live navigation preserves animation phase');
   h.context.appData.lastActivity = iso(10);
   vm.runInContext('updateRelativeTimes()', h.context);
-  assert.equal(dot.classList.contains('is-live'), false, 'the live navigation link goes quiet after 2 min');
+  assert.equal(liveLink.classList.contains('is-live'), false, 'the live navigation link goes quiet after 2 min');
   assert.equal(h.context.isSessionLive, false);
 });
 test('C4: the sync pill title names the published revision and dirty flag', () => {
