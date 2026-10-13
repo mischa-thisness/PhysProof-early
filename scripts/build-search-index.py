@@ -3,7 +3,7 @@
 
 Reads all .lean files under PhysProof/, chunks them by declaration blocks
 (including docstrings and comments), and POSTs the chunks to the dashboard
-API for embedding via Workers AI and storage in KV.
+API for lexical search and storage in KV.
 
 Usage:
   python3 scripts/build-search-index.py
@@ -18,11 +18,15 @@ import re
 import runpy
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 LEAN_DIR = PROJECT_ROOT / "PhysProof"
 ENV_FILE = PROJECT_ROOT / ".env"
+# The endpoint and the serialized KV value use the same byte budget, leaving
+# 1 MiB below Cloudflare KV's 25 MiB value limit. Never truncate to fit.
+MAX_INDEX_BYTES = 24 * 1024 * 1024
 
 
 def load_env() -> dict[str, str]:
@@ -203,6 +207,35 @@ def chunk_papers() -> list[dict]:
     return chunks
 
 
+def encode_payload(chunks: list[dict]) -> bytes:
+    """Compact UTF-8 preserves every existing chunk and measures actual bytes."""
+    payload = json.dumps({"chunks": chunks}, ensure_ascii=False,
+                         separators=(",", ":"), allow_nan=False).encode("utf-8")
+    if len(payload) > MAX_INDEX_BYTES:
+        raise ValueError(f"Search payload is {len(payload)} bytes; limit is {MAX_INDEX_BYTES}. No upload attempted.")
+    return payload
+
+
+def upload_payload(dash_url: str, sync_key: str, payload: bytes):
+    """Keep credentials out of argv; curl reads private, short-lived files."""
+    if "\r" in sync_key or "\n" in sync_key:
+        raise ValueError("Sync key must be a single header value")
+    with tempfile.TemporaryDirectory(prefix="physproof-search-") as tmp:
+        headers = Path(tmp) / "headers"
+        body = Path(tmp) / "payload.json"
+        for path, data in [(headers, f"Content-Type: application/json\nX-Sync-Key: {sync_key}\n".encode()),
+                           (body, payload)]:
+            fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            with os.fdopen(fd, "wb") as stream:
+                stream.write(data)
+        return subprocess.run(
+            ["curl", "-s", "-w", "\n%{http_code}", "-X", "POST",
+             f"{dash_url}/api/search-index", "-H", "@" + str(headers),
+             "--data-binary", "@" + str(body), "--max-time", "120"],
+            capture_output=True,
+        )
+
+
 def main() -> None:
     env = load_env()
     # Shell env vars override .env file
@@ -233,20 +266,13 @@ def main() -> None:
     print(f"\nTotal chunks: {len(all_chunks)}")
 
     # POST to dashboard via curl (urllib blocked by Cloudflare bot detection)
-    payload = json.dumps({"chunks": all_chunks})
-    result = subprocess.run(
-        [
-            "curl", "-s", "-w", "\n%{http_code}",
-            "-X", "POST",
-            f"{dash_url}/api/search-index",
-            "-H", "Content-Type: application/json",
-            "-H", f"X-Sync-Key: {sync_key}",
-            "--data-binary", "@-",
-            "--max-time", "120",
-        ],
-        input=payload.encode("utf-8"),
-        capture_output=True,
-    )
+    try:
+        payload = encode_payload(all_chunks)
+        print(f"Payload: {len(payload)} UTF-8 bytes (limit {MAX_INDEX_BYTES})")
+        result = upload_payload(dash_url, sync_key, payload)
+    except ValueError as error:
+        print(f"\nError: {error}")
+        sys.exit(1)
 
     output = result.stdout.decode("utf-8").strip()
     lines = output.rsplit("\n", 1)
