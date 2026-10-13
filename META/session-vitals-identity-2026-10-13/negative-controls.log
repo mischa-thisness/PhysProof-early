@@ -1,0 +1,53 @@
+latest-start-reset
+test_duplicate_starts_do_not_reset_clock_or_proof_count (vitals_tests.SessionIdentity.test_duplicate_starts_do_not_reset_clock_or_proof_count) ... FAIL
+
+======================================================================
+FAIL: test_duplicate_starts_do_not_reset_clock_or_proof_count (vitals_tests.SessionIdentity.test_duplicate_starts_do_not_reset_clock_or_proof_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-vitals-identity/PhysProof/tests/session-vitals-regression.py", line 71, in test_duplicate_starts_do_not_reset_clock_or_proof_count
+    self.assertEqual((result['session_elapsed_min'], result['session_proofs']), (20, 1))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (10, 0) != (20, 1)
+
+First differing element 0:
+10
+20
+
+- (10, 0)
++ (20, 1)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+
+completed-clock-keeps-ticking
+test_first_end_stops_clock_despite_later_ingestion_start (vitals_tests.SessionIdentity.test_first_end_stops_clock_despite_later_ingestion_start) ... FAIL
+
+======================================================================
+FAIL: test_first_end_stops_clock_despite_later_ingestion_start (vitals_tests.SessionIdentity.test_first_end_stops_clock_despite_later_ingestion_start)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-vitals-identity/PhysProof/tests/session-vitals-regression.py", line 81, in test_first_end_stops_clock_despite_later_ingestion_start
+    self.assertEqual((result['session_state'], result['session_elapsed_min'], result['session_proofs']),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     ('completed', 8, 0))
+                     ^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('completed', 20, 1) != ('completed', 8, 0)
+
+First differing element 1:
+20
+8
+
+- ('completed', 20, 1)
+?               ^ ---
+
++ ('completed', 8, 0)
+?               ^^^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
