@@ -74,7 +74,7 @@ class EvidenceBoundaries(unittest.TestCase):
         self.assertEqual(sum(r['metadata_pass'] is False for r in audited), 6)
         self.assertTrue(all(r['review_status'] == 'unreviewed' for r in audited if r['name'] != 'hydrogen_2s_6p_2026'))
         self.assertEqual(sum(r['review_status'] == 'reviewed_bound' for r in audited), 1)
-        self.assertEqual(data['counts']['reviewed'], 16)
+        self.assertEqual(data['counts']['reviewed'], 20)
         for row in audited:
             for step in row['evidence_audit']['steps']:
                 line = (ROOT / step['file']).read_text().splitlines()[step['line'] - 1]
@@ -88,6 +88,64 @@ class EvidenceBoundaries(unittest.TestCase):
         result = unified.join_claims(rows, scanned)
         self.assertEqual(len(result['a']), 1)
         self.assertEqual(result['b'], [])
+
+    def test_derivation_batch_reviews_only_the_four_justified_rows(self):
+        data = json.loads((ROOT / unified.OUTPUT).read_text())
+        rows = {r['lean_def']: r for r in data['rows']}
+        expected = {
+            'margolus_levitin_saturation_coefficient':
+                'PhysProof.margolus_levitin_attained_coefficient_mem_interval',
+            'bcs_gap_ratio': 'PhysProof.bcs_gap_ratio_prediction_mem_measurement',
+            'buzek_hillery_universal_1to2_ceiling':
+                'PhysProof.buzek_hillery_optimality_matches_derived',
+            'lamas_linares_photon_cloning_fidelity':
+                'PhysProof.lamas_linares_below_derived_cloning_ceiling',
+        }
+        for name, declaration in expected.items():
+            with self.subTest(row=name):
+                row = rows[name]
+                self.assertEqual(row['review_status'], 'reviewed_bound')
+                self.assertIn(declaration, {s['name'] for s in row['trail']})
+                self.assertNotIn('evidence_audit', row)
+                self.assertIn('external inputs', row['review']['inputs_note'])
+        for name in ['mandelstam_tamm_saturation_coefficient',
+                     'lloyd_computation_ceiling_coefficient',
+                     'cummins_nmr_cloning_fidelity',
+                     'sciarrino_1to3_phase_covariant_cloning',
+                     'london_penetration_al', 'nb_critical_temp', 'ybco_critical_temp']:
+            with self.subTest(unreviewed_neighbor=name):
+                self.assertEqual(rows[name]['review_status'], 'unreviewed')
+                self.assertNotIn('review', rows[name])
+
+        # A mathematical review must preserve the independently extracted
+        # benchmark census and the numerical inputs to each comparison.
+        benchmark = json.loads((ROOT / 'data/experiment-benchmark.json').read_text())
+        identity = lambda row: (row['source_path'], row['name'])
+        original = {identity(r): r for r in benchmark['experiments']}
+        self.assertEqual(set(original), {identity(r) for r in data['rows']})
+        self.assertEqual(data['counts']['rows'], len(original))
+        for name in expected:
+            row = rows[name]
+            for field in ['value', 'uncertainty', 'theory_bound']:
+                self.assertEqual(row.get(field), original[identity(row)].get(field))
+
+    def test_derivation_batch_reviews_bind_every_cited_source_and_pin(self):
+        authored = json.loads((ROOT / unified.REVIEW).read_text())
+        names = {'margolus_levitin_saturation_coefficient', 'bcs_gap_ratio',
+                 'buzek_hillery_universal_1to2_ceiling',
+                 'lamas_linares_photon_cloning_fidelity'}
+        reviews = [r for r in authored['trails'] if names.intersection(r['measurements'])]
+        self.assertEqual(len(reviews), 4)
+        for review in reviews:
+            required = {review['file'], 'lean-toolchain', 'lake-manifest.json'}
+            required.update(s['file'] for s in review['steps'])
+            self.assertTrue(required <= set(review['inputs']))
+            self.assertTrue(unified.review_current(ROOT, review))
+            for source in review['inputs']:
+                with self.subTest(row=review['measurements'], stale_source=source):
+                    changed = deepcopy(review)
+                    changed['inputs'][source] = '0' * 64
+                    self.assertFalse(unified.review_current(ROOT, changed))
 
     def test_parameterized_formula_does_not_cover_two_rows_by_name(self):
         rows = [dict(id=id, source_path='A.lean', lean_def='formula') for id in ['x1', 'x2']]

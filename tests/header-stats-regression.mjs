@@ -5,7 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { CLIENT_APP_JS } from '../dashboard/src/html/client-app.js';
+// Optional module supports reviewing a prepared patch before a reserved source path is handed off.
+const { CLIENT_APP_JS } = await import(process.env.PHYSPROOF_CLIENT_MODULE || '../dashboard/src/html/client-app.js');
 import { PHYSICS_METRICS_JS } from '../dashboard/src/html/physics-metrics.js';
 import { VALIDATION_REPORT_JS } from '../dashboard/src/html/validation-report.js';
 
@@ -26,7 +27,7 @@ function functionSource(name) {
 function fakeElement(id) {
   const attrs = {};
   return {
-    id, innerHTML: '', textContent: '', style: {}, classList: { _s: new Set(), add(c) { this._s.add(c); }, contains(c) { return this._s.has(c); }, toggle() {} },
+    id, innerHTML: '', textContent: '', style: {}, classList: { _s: new Set(), add(c) { this._s.add(c); }, contains(c) { return this._s.has(c); }, toggle(c, on) { if(on) this._s.add(c); else this._s.delete(c); } },
     getAttribute: k => (k in attrs ? attrs[k] : null), setAttribute(k, v) { attrs[k] = String(v); }, hasAttribute: k => k in attrs,
     addEventListener() {}, contains: () => false, querySelectorAll: () => [],
   };
@@ -72,7 +73,7 @@ function harness(rows, stats = {}, db = {}, opts = {}) {
   });
   vm.runInContext(VALIDATION_REPORT_JS, context);
   vm.runInContext(PHYSICS_METRICS_JS, context);
-  const names = ['experimentFlagInfo', 'experimentVerdicts', 'experimentFlagSummary', 'renderStats', 'renderValidationModal',
+  const names = ['refreshLiveActivity', 'renderDerivedModal', 'experimentFlagInfo', 'experimentVerdicts', 'experimentFlagSummary', 'renderStats', 'renderValidationModal',
     'ppAgeBandColor', 'ppHbStamp', 'ppHbNewer', 'ppHeartbeatsSummary', 'refreshHeartbeatsPill', 'ppRerenderStatsRow',
     'loadIntelData', '_intelRetryOnce', 'updateRelativeTimes', 'ppLiveRecent', 'ppLiveDotHtml', 'refreshLiveDot',
     'renderMetricReport', 'showStatTip', ...(opts.functions || [])];
@@ -167,17 +168,16 @@ test('C3: updateRelativeTimes rewrites data-reltime text and band, and recompute
   const dot = fakeElement('dot');
   const h = harness([], {}, {}, {
     querySelectorAll: sel => (sel === '[data-reltime]' ? ages : []),
-    querySelector: sel => (sel === '#header .pp-live-dot' ? dot : null),
+    querySelector: sel => (sel === '#header [data-nav="live"]' ? dot : null),
   });
   h.context.appData.lastActivity = iso(0.5);
   vm.runInContext('updateRelativeTimes()', h.context);
   assert.equal(ages[0].textContent, ages[0].getAttribute('data-reltime'), 'text recomputed from the ISO attribute');
   assert.equal(ages[0].style.color, 'var(--red)');
-  assert.match(dot.innerHTML, /claude-spinner/, 'recent activity lights the dot');
-  assert.equal(h.context.spinnerStarts, 1);
+  assert.equal(dot.classList.contains('is-live'), true, 'recent activity lights the live navigation link');
   h.context.appData.lastActivity = iso(10);
   vm.runInContext('updateRelativeTimes()', h.context);
-  assert.match(dot.innerHTML, /&bull;/, 'the dot goes dark when activity ages past 2 min');
+  assert.equal(dot.classList.contains('is-live'), false, 'the live navigation link goes quiet after 2 min');
   assert.equal(h.context.isSessionLive, false);
 });
 test('C4: the sync pill title names the published revision and dirty flag', () => {
@@ -503,6 +503,25 @@ test('L2: Layer 5 sits after Layer 4 and before the verdict, and only exit 0 kee
       assert.equal(run(2, bsd).prodOk, false);
     }
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});
+
+// These assertions also validate a prepared module before a reserved source edit lands.
+test('derived naming census stays distinct from reviewed rows and benchmark records', () => {
+  const h=harness([{name:'reference',source_file:'QuantumCloningTest.lean',domain:'quantum_info'}],{total_experiments:359},{derived_bounds:{count:94,items:[{thm:'buzek_hillery_optimality_matches_derived',file:'Validation/QuantumCloningTest.lean'}],files_with:47,files_total:90}});
+  h.context.evLoadReviews=()=>Promise.resolve();
+  h.context.evEvidence={status:'ready',rows:JSON.parse(fs.readFileSync(path.join(REPO,'dashboard/src/data/unified-validation.json'))).rows};
+  h.elements.set('derived-modal-body',fakeElement('derived-modal-body'));
+  const header=h.render('renderStats','stats-inline');
+  assert.match(header,/Source-marked derivation bridges: 94/);
+  assert.doesNotMatch(header,/94 validation bounds re-derived/);
+  const modal=h.render('renderDerivedModal','derived-modal-body');
+  assert.match(modal,/94 <span[^>]*>named theorem markers/);
+  assert.match(modal,/20 reviewed bound rows/);
+  assert.equal((modal.match(/Reviewed derivation trail/g)||[]).length,4);
+  assert.match(modal,/microscopic gap equation/);
+  assert.doesNotMatch(modal,/falls out of BCS theory itself|Up is the only good direction|bounds derived, not quoted/);
+  h.context.evEvidence={status:'unavailable',rows:[]};
+  assert.doesNotMatch(h.render('renderDerivedModal','derived-modal-body'),/Reviewed derivation trail|20 reviewed bound rows/);
 });
 
 await Promise.all(pending);
