@@ -38,12 +38,16 @@ function evReviewedAdvances() {
     ['PhysProof/Validation/QuantumSpeedLimitTest.lean', 'margolus_levitin_saturation_coefficient'],
     ['PhysProof/Validation/CondensedMatter/SuperconductorTest.lean', 'bcs_gap_ratio'],
     ['PhysProof/Validation/QuantumCloningTest.lean', 'buzek_hillery_universal_1to2_ceiling'],
-    ['PhysProof/Validation/QuantumCloningTest.lean', 'lamas_linares_photon_cloning_fidelity']
+    ['PhysProof/Validation/QuantumCloningTest.lean', 'lamas_linares_photon_cloning_fidelity'],
+    ['PhysProof/Validation/QuantumInfo/TeleportationTest.lean', 'teleportation_fidelity'],
+    ['PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean', 'sdc_quantum_theoretical_maximum']
   ];
+  var hom = evReviewedRow({source_path:'PhysProof/Validation/QuantumInfo/HOMDipTest.lean', name:'hom_dip_hom_1987'}, true);
+  var homModel = hom && Array.isArray(hom.source_leads) && hom.source_leads.some(function(s) { return s.name === 'PhysProof.hom_polarization_visibility_matches_derived'; });
   return evReviewSummary() + targets.map(function(t) {
     var r = evReviewedRow({source_path:t[0], name:t[1]}, true);
     return r ? '<article style="border:1px solid var(--border);border-radius:6px;margin:12px 0;padding:14px 16px;font-size:13px;line-height:1.65"><details><summary style="cursor:pointer;color:var(--text);font-weight:600;min-height:28px">' + evEscape(r.display_name || r.name) + '</summary><div style="padding-top:12px;overflow-wrap:anywhere">' + evReviewDetails(r) + '</div></details></article>' : '';
-  }).join('');
+  }).join('') + (homModel ? '<aside class="ev-note" data-ev-model-law="hom"><strong>Separate HOM model law.</strong> Unitary two-photon evolution derives the interference dip and polarization-overlap visibility. The recorded visibility windows remain unreviewed as derived bounds: this formalization does not supply an independently measured overlap parameter that predicts those windows. <a href="/?file=PhysProof%2FPhysics%2FQuantum%2FHongOuMandel.lean" target="_blank" rel="noopener">Inspect the finite HOM state derivation ↗</a></aside>' : '');
 }
 
 function evUpdateReviewRegion(region, html) {

@@ -1,0 +1,74 @@
+{
+  "source_commit": "add8b652ac539b04de6490baabed89bc7f7070ca",
+  "records": [
+    {
+      "author": "Codex",
+      "date": "2026-10-09",
+      "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+      "measurements": [
+        "williams2017_sdc_capacity"
+      ],
+      "claim": "The reported fitted capacity interval lies strictly above log2(3) and below log2(4)=2. The logarithms are derived in-house; the ideal four-state reference also has a separate Bell-state operator derivation.",
+      "inputs_note": "Fitted conditional channel probabilities and the reported capacity uncertainty are external inputs. Three outcome classes (two resolved Bell states and an unresolved pair) describe a restricted conventional analyzer. Williams uses time-polarization hyperentanglement as an extra resource.",
+      "limits": "The source fits channel capacity by maximum likelihood and includes accidental coincidences. Its \u00b1 convention was not established. The resource-restricted analyzer no-go and a general operational capacity theorem are not proved here. Primary source: https://arxiv.org/abs/1609.00713.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "name": "PhysProof.sdc_log2_three_bracket",
+          "role": "law",
+          "label": "Integer powers bracket log2(3)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "name": "PhysProof.sdc_quantum_max_matches_derived",
+          "role": "law",
+          "label": "Four orthogonal Bell states and log2(4)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+          "name": "PhysProof.williams2017_excludes_three_state_rates",
+          "role": "bridge",
+          "label": "Fitted interval exceeds the three-state reference"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean": "321f73f8712176b1a0d05b28e9e9597597c4467cef7bb0b6ab33df0f2363c1c7",
+        "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean": "b766f03bef61453e491b744a94cc68d715efe9c682a124d28dcf943c9d0109cc"
+      }
+    },
+    {
+      "author": "Codex",
+      "date": "2026-10-09",
+      "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+      "measurements": [
+        "barreiro_2008_sdc_capacity"
+      ],
+      "claim": "The measured 1.630(6) interval lies strictly above the in-house logarithm bracket for log2(3) and below log2(4)=2. The earlier stored width 0.02 confused the measured result with a separate modeled estimate 1.64(2); the corrected width is 0.006.",
+      "inputs_note": "Measured channel probabilities, fitted capacity and statistical uncertainty are external inputs. The conventional restricted analyzer has three outcome classes (two resolved Bell states and an unresolved pair). Polarization and orbital-angular-momentum hyperentanglement add resources beyond that model.",
+      "limits": "The primary paper uses Monte Carlo error propagation; Fig. 4 defines statistical errors as plus or minus one standard deviation. The exact interval comparison assigns no extra significance. The physical restricted-analyzer no-go and general operational channel-capacity upper bound are cited, not derived here. Source: https://arxiv.org/abs/1009.5128, p. 3 and Fig. 4; DOI 10.1038/nphys919.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "name": "PhysProof.sdc_log2_three_bracket",
+          "role": "law",
+          "label": "Exact powers bracket the three-message logarithm"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "name": "PhysProof.sdc_quantum_max_matches_derived",
+          "role": "law",
+          "label": "Four orthogonal Bell states and log2(4)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "name": "PhysProof.barreiro2008_window_matches_derived",
+          "role": "bridge",
+          "label": "Corrected measured interval lies within the derived logarithms"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean": "321f73f8712176b1a0d05b28e9e9597597c4467cef7bb0b6ab33df0f2363c1c7"
+      }
+    }
+  ]
+}
