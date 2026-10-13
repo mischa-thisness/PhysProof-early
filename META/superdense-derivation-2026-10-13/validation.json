@@ -32,5 +32,86 @@
   "source_scans": "35 theorems; zero conditional-form, tautology, axiom-discharge, exfalso and unused-hypothesis findings",
   "preservation": "Original executable validation code unchanged modulo comments/whitespace and added import/section; all three experiment blocks byte-identical",
   "build_limitation": "Private writable COW cache reused. Local full build, not anonymous fresh bootstrap or external kernel replay. Final signed source binding follows in signed-source-receipt.json.",
-  "integrator": "Choose a work topic chat; main, canonical reports, lifecycle and publication remain separate"
+  "integrator": "Choose a work topic chat; main, canonical reports, lifecycle and publication remain separate",
+  "signed_source_commit": "727b29e73b9c865d9540bffe7c757e8986fdbb48",
+  "clean_source_build": {
+    "state": "passed",
+    "pid": 1704470,
+    "process_started_at": 1791922759.34,
+    "log": "/home/mischa/.codex/worktrees/validation-next-batch/PhysProof/.last-build-output",
+    "target": "",
+    "started_at": "2026-10-13T20:19:19.429394+00:00",
+    "revision": "727b29e73b9c865d9540bffe7c757e8986fdbb48",
+    "source_fingerprint": "eda0712653a6d8326c5d1225d43145ddb05047da098b1fa441497f6dc94bd726",
+    "sources_clean": true,
+    "exit_code": 0,
+    "finished_at": "2026-10-13T20:19:21.839579+00:00",
+    "inputs_unchanged": true
+  },
+  "artifacts": {
+    "HANDOFF.md": {
+      "sha256": "9f94b6a768600c140a606a467faef32786c01934334c361d7fd30ae4111a9bd2",
+      "bytes": 3996
+    },
+    "axiom-discharge.json": {
+      "sha256": "8a85a9b1e7f0d3fb00b2c7aa548006b5889bcd8d421ec92c8a16dae55dc01599",
+      "bytes": 116
+    },
+    "bound-widening.json": {
+      "sha256": "d9d086fc02622734717611719821c9ed49fca2e96dbb2614a15e45e13ff47e17",
+      "bytes": 190
+    },
+    "clean-source-build-status.json": {
+      "sha256": "7ab1d27d46da4a7305c351c8cf879fdd14268423067a08e44a7a3d6bc9e44f62",
+      "bytes": 489
+    },
+    "clean-source-build.log.gz": {
+      "sha256": "f07f4aef36c9ac3ba14288d0665567e66749b5f07fa7f43f6290ee8dfc450a01",
+      "bytes": 299490
+    },
+    "conditional-form.json": {
+      "sha256": "e9ccb7c58cfe5a715229a84ad6b5477f070f78c4054cb7f711d4bad714889ea8",
+      "bytes": 426
+    },
+    "exfalso-vacuous.json": {
+      "sha256": "40577cfd7309a6604e01443205f92499596423adaae9f7a3a4162b0f4ade3cd2",
+      "bytes": 117
+    },
+    "full-build-status.json": {
+      "sha256": "034f005381809dd3b33b3adcd4eb605368b958713a1335cd21b54559b5933e31",
+      "bytes": 490
+    },
+    "full-build.log.gz": {
+      "sha256": "1b2a90fa8143de03d89752d549d12e9875b66baf275fc029a0cc57172e3f62d1",
+      "bytes": 299490
+    },
+    "independent-review.json": {
+      "sha256": "b41e7f057b18976e4280a6260b9c820823742c8878d16a8fb19b32d37111653f",
+      "bytes": 1006
+    },
+    "lean-input-manifest.json": {
+      "sha256": "e8e8291dde4ce7561c80c76ca3772f0ec2276c60aad52b19e6b2c989b9702c2a",
+      "bytes": 94878
+    },
+    "plan.md": {
+      "sha256": "e125dcb9a81635b83652ef293a10e285e00482bd8b1fc4f1860e8fa971d5aeff",
+      "bytes": 1298
+    },
+    "preservation.json": {
+      "sha256": "39885314a7569d08f507fa24892165226128b8dea220c6b08be90a3ffa0dc730",
+      "bytes": 209
+    },
+    "signed-source-receipt.json": {
+      "sha256": "c529bbcdf4eb48d5329c41c955c4d8a424dc6df9787bb4afcbab5cfcf667a6b3",
+      "bytes": 1078
+    },
+    "targeted-build.log.gz": {
+      "sha256": "365e4dd354e93d9fb514e4c506b258a1f8024b937196b1de4d4090f62ee34ced",
+      "bytes": 11088
+    },
+    "unused-hypothesis.json": {
+      "sha256": "d92c34797fea1795839cf92da39446b59e8bff538e6c6bae447c062e9c7fbcd9",
+      "bytes": 227
+    }
+  }
 }
