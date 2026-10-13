@@ -1,0 +1,2799 @@
+{
+  "schema_version": 1,
+  "kind": "finite_model_experiment",
+  "source": "https://theory.stanford.edu/~aiken/publications/papers/asplos13.pdf",
+  "errata": "https://theory.stanford.edu/~aiken/publications/papers/asplos_13_errata.txt",
+  "script_sha256": "2e646f7a029338fe106ca366792d97c66d0095acbc9cc7e8a8fed9ce548f74ea",
+  "python_version": "3.14.7",
+  "bits": 4,
+  "domain": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "opcodes": [
+    "nop",
+    "add1",
+    "add2",
+    "xor1",
+    "xor2",
+    "xor3",
+    "shl1",
+    "shr1",
+    "not"
+  ],
+  "slots": 4,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "steps_per_phase": 500,
+  "cost": "non-nop instruction count; no measured latency or energy",
+  "diagnostic_note": "accepted_incorrect_moves uses additional exhaustive checks outside the search gate; runtime is not benchmarked",
+  "limits": [
+    "toy total ISA, not x86 or Brainfuck",
+    "finite oracle implemented in Python, not a Lean certificate",
+    "no MCMC convergence claim under adaptive tests",
+    "no physics validation or proof-count update",
+    "correct-only comparison starts at the target; stochastic synthesis starts randomly, so initialization and acceptance both differ",
+    "targets deliberately expose disconnected correct regions; this is not a representative optimizer benchmark",
+    "shift_after_increment is already optimal; retaining it is not a discovered improvement"
+  ],
+  "barrier_control": {
+    "start": [
+      "add1",
+      "add1"
+    ],
+    "goal": [
+      "nop",
+      "add2"
+    ],
+    "intermediate": [
+      "nop",
+      "add1"
+    ],
+    "equivalent_programs": [
+      [
+        "nop",
+        "add2"
+      ],
+      [
+        "add1",
+        "add1"
+      ],
+      [
+        "add2",
+        "nop"
+      ]
+    ],
+    "correct_one_slot_neighbors": [],
+    "goal_equivalent": true,
+    "intermediate_counterexample": 0,
+    "start_cost": 2,
+    "goal_cost": 1,
+    "enumerated_programs": 9
+  },
+  "finite_optima": {
+    "increment_twice": {
+      "program": [
+        "nop",
+        "nop",
+        "nop",
+        "add2"
+      ],
+      "cost": 1,
+      "equivalent_program_count": 75,
+      "correct_component_size": 1,
+      "correct_component_min_cost": 2,
+      "space_size": 6561,
+      "scope": "exactly four slots over the listed nine opcodes"
+    },
+    "cancel_xors": {
+      "program": [
+        "nop",
+        "nop",
+        "nop",
+        "xor1"
+      ],
+      "cost": 1,
+      "equivalent_program_count": 88,
+      "correct_component_size": 1,
+      "correct_component_min_cost": 3,
+      "space_size": 6561,
+      "scope": "exactly four slots over the listed nine opcodes"
+    },
+    "shift_after_increment": {
+      "program": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "cost": 2,
+      "equivalent_program_count": 59,
+      "correct_component_size": 1,
+      "correct_component_min_cost": 2,
+      "space_size": 6561,
+      "scope": "exactly four slots over the listed nine opcodes"
+    }
+  },
+  "runs": [
+    {
+      "benchmark": "increment_twice",
+      "seed": 0,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1,
+        2,
+        6
+      ],
+      "refinements": [
+        {
+          "proposal": 33,
+          "input": 2,
+          "candidate": [
+            "xor2",
+            "xor2",
+            "nop",
+            "xor2"
+          ]
+        },
+        {
+          "proposal": 350,
+          "input": 6,
+          "candidate": [
+            "nop",
+            "add2",
+            "shl1",
+            "shr1"
+          ]
+        }
+      ],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "add1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 218,
+      "accepted_incorrect_moves": 161,
+      "validator_calls": 59,
+      "validator_passes": 57,
+      "sample_false_positives": 2
+    },
+    {
+      "benchmark": "increment_twice",
+      "seed": 0,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "add1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 105,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 105,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "increment_twice",
+      "seed": 1,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1,
+        2,
+        8
+      ],
+      "refinements": [
+        {
+          "proposal": 36,
+          "input": 2,
+          "candidate": [
+            "xor2",
+            "nop",
+            "shl1",
+            "shr1"
+          ]
+        },
+        {
+          "proposal": 82,
+          "input": 8,
+          "candidate": [
+            "shl1",
+            "shr1",
+            "add1",
+            "add1"
+          ]
+        }
+      ],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "add1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 181,
+      "accepted_incorrect_moves": 78,
+      "validator_calls": 105,
+      "validator_passes": 103,
+      "sample_false_positives": 2
+    },
+    {
+      "benchmark": "increment_twice",
+      "seed": 1,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "add1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 99,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 99,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "increment_twice",
+      "seed": 2,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "nop",
+        "add2",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 1,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1,
+        2,
+        8
+      ],
+      "refinements": [
+        {
+          "proposal": 9,
+          "input": 2,
+          "candidate": [
+            "nop",
+            "xor1",
+            "nop",
+            "xor3"
+          ]
+        },
+        {
+          "proposal": 588,
+          "input": 8,
+          "candidate": [
+            "shl1",
+            "nop",
+            "shr1",
+            "add2"
+          ]
+        }
+      ],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "add1",
+            "nop",
+            "nop"
+          ]
+        },
+        {
+          "proposal": 256,
+          "cost": 1,
+          "program": [
+            "nop",
+            "add2",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 248,
+      "accepted_incorrect_moves": 196,
+      "validator_calls": 54,
+      "validator_passes": 52,
+      "sample_false_positives": 2
+    },
+    {
+      "benchmark": "increment_twice",
+      "seed": 2,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "add1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 113,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 113,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "increment_twice",
+      "seed": 3,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1,
+        2
+      ],
+      "refinements": [
+        {
+          "proposal": 39,
+          "input": 2,
+          "candidate": [
+            "xor3",
+            "not",
+            "xor1",
+            "not"
+          ]
+        }
+      ],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "add1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 316,
+      "accepted_incorrect_moves": 280,
+      "validator_calls": 37,
+      "validator_passes": 36,
+      "sample_false_positives": 1
+    },
+    {
+      "benchmark": "increment_twice",
+      "seed": 3,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "add1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 111,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 111,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "increment_twice",
+      "seed": 4,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "nop",
+        "nop",
+        "nop",
+        "add2"
+      ],
+      "best_cost": 1,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1,
+        2
+      ],
+      "refinements": [
+        {
+          "proposal": 22,
+          "input": 2,
+          "candidate": [
+            "add1",
+            "shr1",
+            "xor1",
+            "xor3"
+          ]
+        }
+      ],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "add1",
+            "nop",
+            "nop"
+          ]
+        },
+        {
+          "proposal": 657,
+          "cost": 1,
+          "program": [
+            "nop",
+            "nop",
+            "nop",
+            "add2"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 248,
+      "accepted_incorrect_moves": 192,
+      "validator_calls": 57,
+      "validator_passes": 56,
+      "sample_false_positives": 1
+    },
+    {
+      "benchmark": "increment_twice",
+      "seed": 4,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "add1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 97,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 97,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "increment_twice",
+      "seed": 5,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1,
+        2,
+        6
+      ],
+      "refinements": [
+        {
+          "proposal": 72,
+          "input": 2,
+          "candidate": [
+            "add2",
+            "xor1",
+            "xor3",
+            "add2"
+          ]
+        },
+        {
+          "proposal": 777,
+          "input": 6,
+          "candidate": [
+            "shl1",
+            "add2",
+            "add2",
+            "shr1"
+          ]
+        }
+      ],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "add1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 244,
+      "accepted_incorrect_moves": 203,
+      "validator_calls": 43,
+      "validator_passes": 41,
+      "sample_false_positives": 2
+    },
+    {
+      "benchmark": "increment_twice",
+      "seed": 5,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "add1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 107,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 107,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "increment_twice",
+      "seed": 6,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1,
+        2,
+        8
+      ],
+      "refinements": [
+        {
+          "proposal": 15,
+          "input": 2,
+          "candidate": [
+            "add1",
+            "shr1",
+            "xor2",
+            "nop"
+          ]
+        },
+        {
+          "proposal": 237,
+          "input": 8,
+          "candidate": [
+            "nop",
+            "shl1",
+            "shr1",
+            "add2"
+          ]
+        }
+      ],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "add1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 192,
+      "accepted_incorrect_moves": 155,
+      "validator_calls": 39,
+      "validator_passes": 37,
+      "sample_false_positives": 2
+    },
+    {
+      "benchmark": "increment_twice",
+      "seed": 6,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "add1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 118,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 118,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "increment_twice",
+      "seed": 7,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1,
+        2,
+        8
+      ],
+      "refinements": [
+        {
+          "proposal": 48,
+          "input": 2,
+          "candidate": [
+            "add2",
+            "xor3",
+            "add2",
+            "xor1"
+          ]
+        },
+        {
+          "proposal": 665,
+          "input": 8,
+          "candidate": [
+            "shl1",
+            "shr1",
+            "add2",
+            "nop"
+          ]
+        }
+      ],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "add1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 311,
+      "accepted_incorrect_moves": 253,
+      "validator_calls": 60,
+      "validator_passes": 58,
+      "sample_false_positives": 2
+    },
+    {
+      "benchmark": "increment_twice",
+      "seed": 7,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "add1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "add1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 105,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 105,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "cancel_xors",
+      "seed": 0,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "target_cost": 3,
+      "best": [
+        "nop",
+        "xor2",
+        "xor3",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1,
+        8,
+        2,
+        3
+      ],
+      "refinements": [
+        {
+          "proposal": 101,
+          "input": 8,
+          "candidate": [
+            "shl1",
+            "add1",
+            "xor3",
+            "shr1"
+          ]
+        },
+        {
+          "proposal": 241,
+          "input": 2,
+          "candidate": [
+            "xor1",
+            "add2",
+            "xor2",
+            "nop"
+          ]
+        },
+        {
+          "proposal": 852,
+          "input": 3,
+          "candidate": [
+            "add1",
+            "xor3",
+            "add1",
+            "xor2"
+          ]
+        }
+      ],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 3,
+          "program": [
+            "xor3",
+            "xor1",
+            "xor3",
+            "nop"
+          ]
+        },
+        {
+          "proposal": 389,
+          "cost": 2,
+          "program": [
+            "nop",
+            "xor2",
+            "xor3",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 283,
+      "accepted_incorrect_moves": 244,
+      "validator_calls": 42,
+      "validator_passes": 39,
+      "sample_false_positives": 3
+    },
+    {
+      "benchmark": "cancel_xors",
+      "seed": 0,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "target_cost": 3,
+      "best": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "best_cost": 3,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 3,
+          "program": [
+            "xor3",
+            "xor1",
+            "xor3",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 95,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 95,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "cancel_xors",
+      "seed": 1,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "target_cost": 3,
+      "best": [
+        "nop",
+        "xor2",
+        "xor3",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1,
+        8,
+        2
+      ],
+      "refinements": [
+        {
+          "proposal": 6,
+          "input": 8,
+          "candidate": [
+            "nop",
+            "shl1",
+            "xor2",
+            "shr1"
+          ]
+        },
+        {
+          "proposal": 78,
+          "input": 2,
+          "candidate": [
+            "nop",
+            "add2",
+            "xor3",
+            "nop"
+          ]
+        }
+      ],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 3,
+          "program": [
+            "xor3",
+            "xor1",
+            "xor3",
+            "nop"
+          ]
+        },
+        {
+          "proposal": 101,
+          "cost": 2,
+          "program": [
+            "nop",
+            "xor2",
+            "xor3",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 161,
+      "accepted_incorrect_moves": 83,
+      "validator_calls": 80,
+      "validator_passes": 78,
+      "sample_false_positives": 2
+    },
+    {
+      "benchmark": "cancel_xors",
+      "seed": 1,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "target_cost": 3,
+      "best": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "best_cost": 3,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 3,
+          "program": [
+            "xor3",
+            "xor1",
+            "xor3",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 96,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 96,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "cancel_xors",
+      "seed": 2,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "target_cost": 3,
+      "best": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "best_cost": 3,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1,
+        2,
+        8
+      ],
+      "refinements": [
+        {
+          "proposal": 7,
+          "input": 2,
+          "candidate": [
+            "nop",
+            "add1",
+            "add1",
+            "xor3"
+          ]
+        },
+        {
+          "proposal": 71,
+          "input": 8,
+          "candidate": [
+            "shl1",
+            "add1",
+            "xor3",
+            "shr1"
+          ]
+        }
+      ],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 3,
+          "program": [
+            "xor3",
+            "xor1",
+            "xor3",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 216,
+      "accepted_incorrect_moves": 176,
+      "validator_calls": 42,
+      "validator_passes": 40,
+      "sample_false_positives": 2
+    },
+    {
+      "benchmark": "cancel_xors",
+      "seed": 2,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "target_cost": 3,
+      "best": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "best_cost": 3,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 3,
+          "program": [
+            "xor3",
+            "xor1",
+            "xor3",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 131,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 131,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "cancel_xors",
+      "seed": 3,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "target_cost": 3,
+      "best": [
+        "xor3",
+        "xor2",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1,
+        2,
+        8
+      ],
+      "refinements": [
+        {
+          "proposal": 3,
+          "input": 2,
+          "candidate": [
+            "xor1",
+            "not",
+            "add2",
+            "xor1"
+          ]
+        },
+        {
+          "proposal": 200,
+          "input": 8,
+          "candidate": [
+            "xor2",
+            "xor3",
+            "shl1",
+            "shr1"
+          ]
+        }
+      ],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 3,
+          "program": [
+            "xor3",
+            "xor1",
+            "xor3",
+            "nop"
+          ]
+        },
+        {
+          "proposal": 86,
+          "cost": 2,
+          "program": [
+            "xor3",
+            "xor2",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 243,
+      "accepted_incorrect_moves": 187,
+      "validator_calls": 58,
+      "validator_passes": 56,
+      "sample_false_positives": 2
+    },
+    {
+      "benchmark": "cancel_xors",
+      "seed": 3,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "target_cost": 3,
+      "best": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "best_cost": 3,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 3,
+          "program": [
+            "xor3",
+            "xor1",
+            "xor3",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 111,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 111,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "cancel_xors",
+      "seed": 4,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "target_cost": 3,
+      "best": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "best_cost": 3,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1,
+        2,
+        8
+      ],
+      "refinements": [
+        {
+          "proposal": 15,
+          "input": 2,
+          "candidate": [
+            "xor1",
+            "add2",
+            "xor1",
+            "xor3"
+          ]
+        },
+        {
+          "proposal": 259,
+          "input": 8,
+          "candidate": [
+            "shl1",
+            "add1",
+            "xor3",
+            "shr1"
+          ]
+        }
+      ],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 3,
+          "program": [
+            "xor3",
+            "xor1",
+            "xor3",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 206,
+      "accepted_incorrect_moves": 133,
+      "validator_calls": 75,
+      "validator_passes": 73,
+      "sample_false_positives": 2
+    },
+    {
+      "benchmark": "cancel_xors",
+      "seed": 4,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "target_cost": 3,
+      "best": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "best_cost": 3,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 3,
+          "program": [
+            "xor3",
+            "xor1",
+            "xor3",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 108,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 108,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "cancel_xors",
+      "seed": 5,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "target_cost": 3,
+      "best": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "best_cost": 3,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1,
+        2,
+        8
+      ],
+      "refinements": [
+        {
+          "proposal": 14,
+          "input": 2,
+          "candidate": [
+            "xor1",
+            "xor1",
+            "add2",
+            "xor3"
+          ]
+        },
+        {
+          "proposal": 191,
+          "input": 8,
+          "candidate": [
+            "xor1",
+            "shl1",
+            "nop",
+            "shr1"
+          ]
+        }
+      ],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 3,
+          "program": [
+            "xor3",
+            "xor1",
+            "xor3",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 197,
+      "accepted_incorrect_moves": 144,
+      "validator_calls": 55,
+      "validator_passes": 53,
+      "sample_false_positives": 2
+    },
+    {
+      "benchmark": "cancel_xors",
+      "seed": 5,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "target_cost": 3,
+      "best": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "best_cost": 3,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 3,
+          "program": [
+            "xor3",
+            "xor1",
+            "xor3",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 123,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 123,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "cancel_xors",
+      "seed": 6,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "target_cost": 3,
+      "best": [
+        "nop",
+        "nop",
+        "nop",
+        "xor1"
+      ],
+      "best_cost": 1,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1,
+        2,
+        8
+      ],
+      "refinements": [
+        {
+          "proposal": 95,
+          "input": 2,
+          "candidate": [
+            "add2",
+            "xor1",
+            "xor2",
+            "nop"
+          ]
+        },
+        {
+          "proposal": 561,
+          "input": 8,
+          "candidate": [
+            "xor1",
+            "nop",
+            "shl1",
+            "shr1"
+          ]
+        }
+      ],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 3,
+          "program": [
+            "xor3",
+            "xor1",
+            "xor3",
+            "nop"
+          ]
+        },
+        {
+          "proposal": 491,
+          "cost": 1,
+          "program": [
+            "nop",
+            "nop",
+            "nop",
+            "xor1"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 252,
+      "accepted_incorrect_moves": 197,
+      "validator_calls": 57,
+      "validator_passes": 55,
+      "sample_false_positives": 2
+    },
+    {
+      "benchmark": "cancel_xors",
+      "seed": 6,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "target_cost": 3,
+      "best": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "best_cost": 3,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 3,
+          "program": [
+            "xor3",
+            "xor1",
+            "xor3",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 112,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 112,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "cancel_xors",
+      "seed": 7,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "target_cost": 3,
+      "best": [
+        "xor1",
+        "nop",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 1,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1,
+        2,
+        8
+      ],
+      "refinements": [
+        {
+          "proposal": 9,
+          "input": 2,
+          "candidate": [
+            "not",
+            "nop",
+            "add2",
+            "nop"
+          ]
+        },
+        {
+          "proposal": 53,
+          "input": 8,
+          "candidate": [
+            "nop",
+            "shl1",
+            "xor3",
+            "shr1"
+          ]
+        }
+      ],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 3,
+          "program": [
+            "xor3",
+            "xor1",
+            "xor3",
+            "nop"
+          ]
+        },
+        {
+          "proposal": 757,
+          "cost": 1,
+          "program": [
+            "xor1",
+            "nop",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 229,
+      "accepted_incorrect_moves": 155,
+      "validator_calls": 76,
+      "validator_passes": 74,
+      "sample_false_positives": 2
+    },
+    {
+      "benchmark": "cancel_xors",
+      "seed": 7,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "target_cost": 3,
+      "best": [
+        "xor3",
+        "xor1",
+        "xor3",
+        "nop"
+      ],
+      "best_cost": 3,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 3,
+          "program": [
+            "xor3",
+            "xor1",
+            "xor3",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 106,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 106,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "shift_after_increment",
+      "seed": 0,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1,
+        2
+      ],
+      "refinements": [
+        {
+          "proposal": 435,
+          "input": 2,
+          "candidate": [
+            "add1",
+            "add2",
+            "shr1",
+            "shl1"
+          ]
+        }
+      ],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "shl1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 296,
+      "accepted_incorrect_moves": 225,
+      "validator_calls": 72,
+      "validator_passes": 71,
+      "sample_false_positives": 1
+    },
+    {
+      "benchmark": "shift_after_increment",
+      "seed": 0,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "shl1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 100,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 100,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "shift_after_increment",
+      "seed": 1,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "shl1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 479,
+      "accepted_incorrect_moves": 464,
+      "validator_calls": 15,
+      "validator_passes": 15,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "shift_after_increment",
+      "seed": 1,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "shl1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 97,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 97,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "shift_after_increment",
+      "seed": 2,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1,
+        2
+      ],
+      "refinements": [
+        {
+          "proposal": 561,
+          "input": 2,
+          "candidate": [
+            "add1",
+            "add2",
+            "shr1",
+            "shl1"
+          ]
+        }
+      ],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "shl1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 412,
+      "accepted_incorrect_moves": 377,
+      "validator_calls": 36,
+      "validator_passes": 35,
+      "sample_false_positives": 1
+    },
+    {
+      "benchmark": "shift_after_increment",
+      "seed": 2,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "shl1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 115,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 115,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "shift_after_increment",
+      "seed": 3,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "refinements": [
+        {
+          "proposal": 449,
+          "input": 2,
+          "candidate": [
+            "xor2",
+            "add1",
+            "shr1",
+            "shl1"
+          ]
+        },
+        {
+          "proposal": 568,
+          "input": 4,
+          "candidate": [
+            "shl1",
+            "shl1",
+            "shr1",
+            "add2"
+          ]
+        }
+      ],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "shl1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 362,
+      "accepted_incorrect_moves": 328,
+      "validator_calls": 36,
+      "validator_passes": 34,
+      "sample_false_positives": 2
+    },
+    {
+      "benchmark": "shift_after_increment",
+      "seed": 3,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "shl1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 109,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 109,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "shift_after_increment",
+      "seed": 4,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "shl1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 545,
+      "accepted_incorrect_moves": 516,
+      "validator_calls": 29,
+      "validator_passes": 29,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "shift_after_increment",
+      "seed": 4,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "shl1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 99,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 99,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "shift_after_increment",
+      "seed": 5,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1,
+        2
+      ],
+      "refinements": [
+        {
+          "proposal": 113,
+          "input": 2,
+          "candidate": [
+            "add2",
+            "add1",
+            "shr1",
+            "shl1"
+          ]
+        }
+      ],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "shl1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 283,
+      "accepted_incorrect_moves": 225,
+      "validator_calls": 59,
+      "validator_passes": 58,
+      "sample_false_positives": 1
+    },
+    {
+      "benchmark": "shift_after_increment",
+      "seed": 5,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "shl1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 109,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 109,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "shift_after_increment",
+      "seed": 6,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1,
+        2
+      ],
+      "refinements": [
+        {
+          "proposal": 141,
+          "input": 2,
+          "candidate": [
+            "xor2",
+            "add1",
+            "shr1",
+            "shl1"
+          ]
+        }
+      ],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "shl1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 324,
+      "accepted_incorrect_moves": 299,
+      "validator_calls": 26,
+      "validator_passes": 25,
+      "sample_false_positives": 1
+    },
+    {
+      "benchmark": "shift_after_increment",
+      "seed": 6,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "shl1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 105,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 105,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "shift_after_increment",
+      "seed": 7,
+      "mode": "stochastic",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "shl1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 558,
+      "accepted_incorrect_moves": 548,
+      "validator_calls": 10,
+      "validator_passes": 10,
+      "sample_false_positives": 0
+    },
+    {
+      "benchmark": "shift_after_increment",
+      "seed": 7,
+      "mode": "correct_only",
+      "steps_per_phase": 500,
+      "target": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "target_cost": 2,
+      "best": [
+        "add1",
+        "shl1",
+        "nop",
+        "nop"
+      ],
+      "best_cost": 2,
+      "exhaustively_valid": true,
+      "synthesis_found": true,
+      "samples": [
+        0,
+        1
+      ],
+      "refinements": [],
+      "trajectory": [
+        {
+          "proposal": 0,
+          "cost": 2,
+          "program": [
+            "add1",
+            "shl1",
+            "nop",
+            "nop"
+          ]
+        }
+      ],
+      "proposals": 1000,
+      "accepted_moves": 110,
+      "accepted_incorrect_moves": 0,
+      "validator_calls": 1000,
+      "validator_passes": 110,
+      "sample_false_positives": 0
+    }
+  ]
+}
