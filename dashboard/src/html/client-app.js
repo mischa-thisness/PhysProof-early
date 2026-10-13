@@ -14797,29 +14797,113 @@ function renderInlineLimitPlaceholder(label) {
     + '</span>';
 }
 
-function renderJournalHeaderVitals() {
+// Session timing is project evidence. A fresh transport receipt alone cannot
+// make an old or differently attributed measurement current.
+function ppVitalsSessionId(value) {
+  if (typeof value === 'number') return Number.isSafeInteger(value) && value > 0 ? String(value) : null;
+  return typeof value === 'string' && /^[1-9][0-9]*$/.test(value) && Number.isSafeInteger(Number(value)) ? value : null;
+}
+
+function ppVitalsUtcMs(value) {
+  if (typeof value !== 'string' || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?(?:Z|\\+00:00)$/.test(value)) return null;
+  var ms = Date.parse(value);
+  // Date.parse normalizes invalid dates such as February 30; reject those.
+  return Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 19) === value.slice(0, 19) ? ms : null;
+}
+
+function ppVitalsCurrentSession() {
+  var data = typeof appData !== 'undefined' && appData;
+  if (!data) return null;
+  var id = ppVitalsSessionId(data.state && data.state.sorry_db && data.state.sorry_db.session);
+  (data.sessions || []).forEach(function(s) {
+    var sid = s && ppVitalsSessionId(s.session_id || s.id);
+    if (sid && (!id || Number(sid) > Number(id))) id = sid;
+  });
+  // A dated start arrives before the first journal/data push. Match its
+  // explicit attribution and the existing odometer's bounded advance.
+  var cap = id ? Number(id) + 2 : null;
+  (data.events || []).forEach(function(e) {
+    if (!e || e.type !== 'session_start') return;
+    var sid = ppVitalsSessionId(e.session_id);
+    var target = String(e.target || '').match(/^(?:session[_-]?)?([1-9][0-9]*)$/);
+    var stamp = ppVitalsUtcMs(e.timestamp);
+    if (!sid || !target || target[1] !== sid || stamp === null || stamp > Date.now()) return;
+    if ((!cap || Number(sid) <= cap) && (!id || Number(sid) > Number(id))) id = sid;
+  });
+  return id;
+}
+
+function ppSessionVitalsState() {
   var v = appData && appData.sessionVitals;
-  if (!v) return '';
-  var ageMs = v.received_at ? Date.now() - new Date(v.received_at).getTime() : 999999;
-  if (ageMs > 1800000) return ''; // hide if >30min stale
+  var state = { value: v, session: null, visible: !!v, fresh: false, valid: false, elapsed: null, reason: 'Session measurements are unavailable.' };
+  if (!v) return state;
+  var sid = ppVitalsSessionId(v.session_id);
+  state.session = sid;
+  if (typeof SC !== 'undefined' && ((SC.session && SC.session !== sid) || SC.investigation)) {
+    state.visible = false;
+    return state;
+  }
+  var now = Date.now(), measured = ppVitalsUtcMs(v.ts), received = ppVitalsUtcMs(v.received_at);
+  if (measured === null || received === null || measured > now || received > now || received < measured) return state;
+  if (now - measured > 1800000 || now - received > 1800000) {
+    state.reason = 'Session measurements are older than 30 minutes.';
+    return state;
+  }
+  state.fresh = true;
+  if (v.schema_version !== 2 || typeof v.session_id !== 'string' || !sid || sid !== ppVitalsCurrentSession()) {
+    state.reason = 'These measurements do not identify the current published session.';
+    return state;
+  }
+  if (v.session_state !== 'active' && v.session_state !== 'completed') return state;
+  var start = ppVitalsUtcMs(v.session_started_at), end = ppVitalsUtcMs(v.session_ended_at);
+  var snapshotEnd = v.session_state === 'completed' ? end : measured;
+  if (v.session_clock_source !== 'dated-session-events' || start === null || start > measured || snapshotEnd === null || snapshotEnd < start || snapshotEnd > measured) return state;
+  if (v.session_state === 'active' && v.session_ended_at !== null) return state;
+  if (!Number.isSafeInteger(v.session_elapsed_min) || v.session_elapsed_min < 0 || v.session_elapsed_min !== Math.floor((snapshotEnd - start) / 60000)) return state;
+  state.valid = true;
+  state.elapsed = Math.floor(((v.session_state === 'active' ? now : end) - start) / 60000);
+  return state;
+}
+
+function renderSessionElapsedVitals() {
+  var state = ppSessionVitalsState();
+  if (!state.visible) return '';
+  var label = state.session ? 'Session ' + state.session : 'Session';
+  var value = 'Elapsed unavailable';
+  if (state.valid) {
+    var el = state.elapsed;
+    value = (el < 60 ? el + 'm' : Math.floor(el / 60) + 'h ' + (el % 60) + 'm')
+      + (state.value.session_state === 'completed' ? ' (completed)' : '');
+  }
+  return '<div class="feed-header-sep">|</div><div class="feed-ctx-title">' + label + '</div>'
+    + '<span class="feed-ctx-pct" style="font-weight:600"' + (state.valid ? '' : ' title="' + esc(state.reason) + '"') + '>' + value + '</span>';
+}
+
+function refreshSessionElapsedVitals() {
+  var slot = document.getElementById('session-elapsed-vitals');
+  if (slot) slot.innerHTML = renderSessionElapsedVitals();
+}
+
+function renderJournalHeaderVitals() {
+  var state = ppSessionVitalsState(), v = state.value;
+  if (!state.visible || !state.fresh) return '';
   var html = '';
-  // Proofs
-  var proofColor = v.session_proofs > 0 ? 'var(--green)' : 'var(--text3)';
-  html += '<span style="color:' + proofColor + ';font-weight:600">' + (v.session_proofs || 0) + ' proved</span>';
+  var proofs = state.valid && Number.isSafeInteger(v.session_proofs) && v.session_proofs >= 0 ? v.session_proofs : null;
+  var proofColor = proofs > 0 ? 'var(--green)' : 'var(--text3)';
+  html += '<span style="color:' + proofColor + ';font-weight:600">' + (proofs === null ? 'Proof count unavailable' : proofs + ' recorded proof events') + '</span>';
   html += '<div class="feed-header-sep">|</div>';
-  // Velocity
-  var vel = v.proof_velocity_h || 0;
-  html += '<span style="color:var(--text3)">' + vel.toFixed(1) + '/hr</span>';
+  var vel = state.valid && typeof v.proof_velocity_h === 'number' && Number.isFinite(v.proof_velocity_h) && v.proof_velocity_h >= 0 ? v.proof_velocity_h : null;
+  html += '<span style="color:var(--text3)">' + (vel === null ? 'Rate unavailable' : vel.toFixed(1) + '/hr') + '</span>';
   html += '<div class="feed-header-sep">|</div>';
-  // Build
+  // Project build/count fields retain their independent meanings.
   var buildColor = v.build_status === 'clean' ? 'var(--green)' : 'var(--red)';
   html += '<span style="color:' + buildColor + '">' + (v.build_status || '?') + '</span>';
-  // Agents
-  if (v.active_agents > 0) {
-    html += '<div class="feed-header-sep">|</div>';
+  html += '<div class="feed-header-sep">|</div>';
+  if (state.valid && v.harness_metrics_status === 'verified' && Number.isSafeInteger(v.active_agents) && Number.isSafeInteger(v.total_agents) && v.active_agents >= 0 && v.total_agents >= v.active_agents) {
     html += '<span style="color:var(--blue)">' + v.active_agents + '/' + v.total_agents + ' agents</span>';
+  } else {
+    html += '<span style="color:var(--text3)">Agent metrics unavailable</span>';
   }
-  // Sorrys
   html += '<div class="feed-header-sep">|</div>';
   html += '<span style="color:var(--text3)">' + (v.sorrys_open || 0) + ' open</span>';
   return html;
@@ -15661,6 +15745,7 @@ function updateRelativeTimes() {
     if (el.hasAttribute('data-age-band')) el.style.color = ppAgeBandColor(iso);
   });
   refreshLiveActivity();
+  if (typeof refreshSessionElapsedVitals === 'function') refreshSessionElapsedVitals();
 }
 
 // Sync-age band, the thresholds of the last-sync report: under 30 min plain,
@@ -15938,21 +16023,7 @@ function renderLiveView() {
     + '<div class="feed-header">'
     + '<div class="feed-title-block" role="button" tabindex="0" title="Click to read the current session briefing" onclick="openBriefingModal(this)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();openBriefingModal(this);}"><span class="feed-title">Recorded activity</span></div>'
     + ppFeedLensPills()
-    + (function() {
-        var v = appData && appData.sessionVitals;
-        if (!v || !v.received_at) return '';
-        var vAge = Date.now() - new Date(v.received_at).getTime();
-        if (vAge > 1800000) return '';
-        var parts = '';
-        // Session elapsed — the stored value is a snapshot taken at received_at;
-        // add the age since then so the reading stays live between emits.
-        var el = (v.session_elapsed_min || 0) + Math.floor(vAge / 60000);
-        var elStr = el < 60 ? el + 'm' : Math.floor(el / 60) + 'h ' + (el % 60) + 'm';
-        parts += '<div class="feed-header-sep">|</div>'
-          + '<div class="feed-ctx-title">Session</div>'
-          + '<span class="feed-ctx-pct" style="font-weight:600">' + elStr + '</span>';
-        return parts;
-      })()
+    + '<div id="session-elapsed-vitals" style="display:contents">' + renderSessionElapsedVitals() + '</div>'
     + '<div style="font-size:9px;color:var(--text3);white-space:nowrap;margin-left:auto">last ' + evts.length + ' events</div>'
     + '</div>'
     + renderInverterWidget()
