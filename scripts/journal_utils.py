@@ -13,7 +13,7 @@ Used by: push-dashboard.sh, end-session.sh, generate-session-svg.py,
 import re
 
 
-_JOURNAL_NUM_RE = re.compile(r"session-(\d+)(.*)\.md$")
+_JOURNAL_NUM_RE = re.compile(r"(?:^|/)session-(\d+)([^/]*)\.md$")
 
 
 def journal_sort_key(path: str) -> tuple[int, int]:
@@ -148,7 +148,40 @@ NEXT_STEP_HEADINGS = (
 # says "Previous predictions" must not be copied into future instructions.
 _RETROSPECTIVE_SUBSECTIONS = ("previous predictions",)
 
-_HEADING = re.compile(r'^(#{1,6})\s+(.+?)\s*#*\s*$')
+# CommonMark-shaped line classes, enough for journal prose. An ATX heading has
+# at most three leading spaces, so an indented "# comment" in a code block is
+# not one. A fence is a run of three or more backticks or tildes; it closes on
+# a run of the same character at least as long, with nothing after it.
+_HEADING = re.compile(r'^ {0,3}(#{1,6})[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$')
+_FENCE = re.compile(r'^ {0,3}(`{3,}|~{3,})(.*)$')
+
+
+def _fence_opener(line: str) -> str | None:
+    m = _FENCE.match(line)
+    if not m or (m[1][0] == '`' and '`' in m[2]):
+        return None
+    return m[1]
+
+
+def _fence_closes(line: str, opener: str) -> bool:
+    m = _FENCE.match(line)
+    return bool(m and m[1][0] == opener[0] and len(m[1]) >= len(opener)
+                and not m[2].strip())
+
+
+def close_open_fence(text: str) -> str:
+    """Append a closing fence if `text` ends inside fenced code.
+
+    An excerpt cut mid-fence would otherwise swallow whatever a consumer
+    prints after it (CLAUDE.md appends the decision list).
+    """
+    fence = None
+    for line in text.split('\n'):
+        if fence is None:
+            fence = _fence_opener(line)
+        elif _fence_closes(line, fence):
+            fence = None
+    return text if fence is None else text + '\n' + fence
 
 
 def next_step_heading(title: str) -> str | None:
@@ -159,13 +192,13 @@ def next_step_heading(title: str) -> str | None:
     "Next session should" is not "Next session", and "Next-generation
     lattices" is not "Next".
     """
-    text = title.strip().replace('’', "'")
+    text = title.strip().replace('\u2019', "'")
     low = text.lower()
     for heading in sorted(NEXT_STEP_HEADINGS, key=len, reverse=True):
         if not low.startswith(heading.lower()):
             continue
         rest = text[len(heading):]
-        if (not rest.strip() or re.match(r'\s*[(\[:—–·]', rest)
+        if (not rest.strip() or re.match(r'\s*[(\[:\u2014\u2013\u00b7]', rest)
                 or re.match(r'\s+-\s', rest)):
             return heading
     return None
@@ -176,42 +209,64 @@ def next_step_sections(content: str) -> list[tuple[str, str]]:
 
     A body runs to the next level-1 or level-2 heading. Level-3+ subsections
     stay in it, except retrospective ones ("### Previous predictions"), which
-    are dropped with their text. Headings inside fenced code are ignored.
+    are dropped with everything under them. Headings in fenced code or HTML
+    comments do not open sections, and comment lines are dropped. A
+    column-0 "## " line inside a fence still ends the body, as the old
+    extractors' `\n## ` boundary did, so a quoted heading never reaches
+    CLAUDE.md or the briefing's history blocks; the cut excerpt gets a
+    closing fence.
     """
     sections: list[tuple[str, str]] = []
     title = None
     body: list[str] = []
-    skipping = False
-    fence = None
+    skip_level = None   # level of a retrospective subsection being dropped
+    fence = None        # opener run while inside fenced code
+    in_comment = False
 
     def close() -> None:
         if title is not None:
-            sections.append((title, '\n'.join(body).strip()))
+            sections.append((title, close_open_fence('\n'.join(body).strip())))
 
-    for line in content.split('\n'):
-        stripped = line.strip()
-        if stripped.startswith(('```', '~~~')):
-            marker = stripped[:3]
-            if fence is None:
-                fence = marker
-            elif fence == marker:
+    for raw in content.split('\n'):
+        line = raw.rstrip('\r')
+        keep = title is not None and skip_level is None
+        if fence is not None:
+            if _fence_closes(line, fence):
                 fence = None
-            if title is not None and not skipping:
+            elif line.startswith('## '):
+                close()
+                title, body, skip_level = None, [], None
+                continue
+            if keep:
                 body.append(line)
             continue
-        heading = None if fence is not None else _HEADING.match(stripped)
-        if heading and len(heading[1]) <= 2:
-            close()
-            title = heading[2] if len(heading[1]) == 2 and next_step_heading(heading[2]) else None
-            body, skipping = [], False
+        if in_comment:
+            in_comment = '-->' not in line
             continue
-        if title is None:
+        opener = _fence_opener(line)
+        if opener:
+            fence = opener
+            if keep:
+                body.append(line)
             continue
+        if line.lstrip().startswith('<!--') and '-->' not in line.split('<!--', 1)[1]:
+            in_comment = True
+            continue
+        heading = _HEADING.match(line)
         if heading:
-            skipping = heading[2].strip().lower().startswith(_RETROSPECTIVE_SUBSECTIONS)
-            if skipping:
+            level = len(heading[1])
+            if level <= 2:
+                close()
+                title = heading[2] if level == 2 and next_step_heading(heading[2]) else None
+                body, skip_level = [], None
                 continue
-        if not skipping:
+            if title is None or (skip_level is not None and level > skip_level):
+                continue
+            retro = heading[2].strip().lower().startswith(_RETROSPECTIVE_SUBSECTIONS)
+            skip_level = level if retro else None
+            if retro:
+                continue
+        if title is not None and skip_level is None:
             body.append(line)
     close()
     return sections
