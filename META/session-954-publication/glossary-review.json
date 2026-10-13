@@ -1,0 +1,14 @@
+{
+  "revision": "15e749010bc3c4f576abc1d6db7570e9d2355a8e",
+  "reviewed_entries": [
+    "empirical-pill",
+    "precision-ladder"
+  ],
+  "findings": {
+    "empirical-pill": "The inspector now recognizes the actual compact public records, whose projection omits reference and lean_def. Source path, name, value, uncertainty, unit and bound remain exact; supplied optional provenance and recorded DOI must agree. Review status still comes from the validated source-hash-bound catalogue. The distinction between recorded pass, reviewed derivation and source authentication is unchanged.",
+    "precision-ladder": "The repair only changes evReviewedRow provenance matching. evPrecision and uncertainty-atlas inclusion, domain grouping, logarithmic scale and uncertainty semantics are unchanged. The existing definition and uncertainty caveats remain faithful."
+  },
+  "retained_reader_fingerprints": 631,
+  "validation_report_sha256": "2a4bb27fbf2388605bacbf178f425adad3dde0fafba824b9ec0bc014ff964c76",
+  "prior_receipts_preserved": true
+}
