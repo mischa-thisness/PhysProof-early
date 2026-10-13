@@ -1,0 +1,37 @@
+{
+  "status": "pass",
+  "browser": "Chrome/131.0.6778.204",
+  "scope": "Local self-contained file; public routing tested separately by parent",
+  "checks": [
+    {
+      "width": 1440,
+      "no_horizontal_overflow": true,
+      "keyboard_not_path": true,
+      "expensive_rejection": true,
+      "reset": true,
+      "plain_language_expand_collapse": true
+    },
+    {
+      "width": 768,
+      "no_horizontal_overflow": true,
+      "keyboard_not_path": true,
+      "expensive_rejection": true,
+      "reset": true,
+      "plain_language_expand_collapse": true
+    },
+    {
+      "width": 360,
+      "no_horizontal_overflow": true,
+      "keyboard_not_path": true,
+      "expensive_rejection": true,
+      "reset": true,
+      "plain_language_expand_collapse": true
+    }
+  ],
+  "no_javascript": {
+    "controls_hidden": true,
+    "static_walkthrough": true,
+    "ten_plain_language_sections_open": true
+  },
+  "page_errors": []
+}
