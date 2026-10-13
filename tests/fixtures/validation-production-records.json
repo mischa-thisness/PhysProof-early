@@ -1,0 +1,79 @@
+{
+  "provenance": {
+    "endpoint": "https://physproof.thisness.us/api/intelligence",
+    "source_commit": "bef7984792809a6d1908740e854585b7dfd4f9ff",
+    "sync_nonce": "664ea38271704a0f9ecefc458335a528",
+    "response_sha256": "b00a52c21be78613f8c0532d362157bf8cf3d9d2e860b902f3c88a7958afdc7e",
+    "purpose": "Actual compact production rows: reference and lean_def are omitted by the publisher."
+  },
+  "experiments": [
+    {
+      "display_name": "Margolus-Levitin speed-limit coefficient (τ·<E> / ℏ min = π/2)",
+      "name": "margolus_levitin_saturation_coefficient",
+      "source_path": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "source_file": "QuantumSpeedLimitTest.lean",
+      "domain": "information_theory",
+      "pass": true,
+      "sorry_free": true,
+      "year": 1998,
+      "lab": "Theoretical (quantum-circuit derivation)",
+      "doi": "10.1016/S0167-2789(98)00054-2",
+      "unit": "dimensionless (τ·<E> / ℏ minimum value = π/2 ≈ 1.5708)",
+      "value": 1.5708,
+      "uncertainty": 0.0001,
+      "theory_bound_name": "ML lower bound π/2 ≈ 1.5708 — minimum orthogonalization time in terms of mean energy",
+      "theory_bound": "[1.5, 1.6]"
+    },
+    {
+      "display_name": "BCS gap ratio 2Delta/kT_c (conventional)",
+      "name": "bcs_gap_ratio",
+      "source_path": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+      "source_file": "SuperconductorTest.lean",
+      "domain": "condensed_matter",
+      "pass": true,
+      "sorry_free": true,
+      "year": 1962,
+      "lab": "Cambridge (electron tunneling in Nb, Ta, Sn, Pb)",
+      "doi": "10.1103/PhysRev.128.591",
+      "unit": "dimensionless",
+      "value": 3.53,
+      "uncertainty": 0.02,
+      "theory_bound_name": "BCS universal prediction 3.528",
+      "theory_bound": "[3.50, 3.56]"
+    },
+    {
+      "display_name": "Bužek-Hillery 1->2 universal cloning ceiling F = 5/6 ≈ 0.8333",
+      "name": "buzek_hillery_universal_1to2_ceiling",
+      "source_path": "PhysProof/Validation/QuantumCloningTest.lean",
+      "source_file": "QuantumCloningTest.lean",
+      "domain": "information_theory",
+      "pass": true,
+      "sorry_free": true,
+      "year": 1996,
+      "lab": "Theoretical (optimal universal cloning bound)",
+      "doi": "10.1103/PhysRevA.54.1844",
+      "unit": "dimensionless cloning fidelity (5/6)",
+      "value": 0.8333,
+      "uncertainty": 0.0001,
+      "theory_bound_name": "Bužek-Hillery 1996 / Werner 1998: optimal universal 1->2 cloning fidelity = 5/6",
+      "theory_bound": "[0.83, 0.84]"
+    },
+    {
+      "display_name": "Lamas-Linares 2002 single-photon parametric cloning (F)",
+      "name": "lamas_linares_photon_cloning_fidelity",
+      "source_path": "PhysProof/Validation/QuantumCloningTest.lean",
+      "source_file": "QuantumCloningTest.lean",
+      "domain": "information_theory",
+      "pass": true,
+      "sorry_free": true,
+      "year": 2002,
+      "lab": "Oxford / Geneva — single-photon parametric down-conversion",
+      "doi": "10.1126/science.1068972",
+      "unit": "dimensionless cloning fidelity",
+      "value": 0.81,
+      "uncertainty": 0.01,
+      "theory_bound_name": "Bužek-Hillery: F <= 5/6 ≈ 0.8333 for any 1->2 universal cloner",
+      "theory_bound": "[0, 0.8333]"
+    }
+  ]
+}

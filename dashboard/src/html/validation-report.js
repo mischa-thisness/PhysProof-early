@@ -11,8 +11,11 @@ function evReviewedRow(row, identityOnly) {
   if (evEvidence.status !== 'ready') return null;
   return evEvidence.rows.find(function(r) {
     return r.source_path === row.source_path && r.name === row.name
-      && (identityOnly || ((row.lean_def === undefined || r.lean_def === row.lean_def)
-        && ['value', 'uncertainty', 'unit', 'theory_bound', 'reference'].every(function(k) { return r[k] === row[k]; })));
+      // The public benchmark projection omits citation text and declaration names.
+      // Supplied provenance must match; scientific fields and recorded DOI stay exact.
+      && (identityOnly || (['lean_def', 'reference'].every(function(k) { return !Object.hasOwn(row, k) || r[k] === row[k]; })
+        && ['value', 'uncertainty', 'unit', 'theory_bound'].every(function(k) { return r[k] === row[k]; })
+        && (r.doi || '') === (row.doi || '')));
   }) || null;
 }
 
