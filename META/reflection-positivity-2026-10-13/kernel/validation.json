@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "task": "rp-a2-product-kernel-2026-10-13",
+  "author": "Codex reflection-positivity session coordinator",
+  "session_id": "954",
+  "investigation_id": "reflection-positivity-2026-10-13",
+  "recorded_at": "2026-10-13T14:46:17.976901+00:00",
+  "base_commit": "f965fdf8438e21d9178a0a6d2ea298c49b904fdf",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean",
+  "source_sha256": "dc06de463cea4c985bfe3d47fe29bbaa757885d07329bb7db2db609000173ee5",
+  "command": "PHYSPROOF_SESSION_ID=954 PHYSPROOF_AGENT=\"Codex reflection-positivity session coordinator\" PHYSPROOF_INVESTIGATION_ID=reflection-positivity-2026-10-13 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonReflectionKernel",
+  "exit_code": 0,
+  "jobs": 2503,
+  "pure_kernel_guards": 4,
+  "headline_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "controls": [
+    "finite nonconstant sign observable with zero pairing",
+    "positive constant observable with strictly positive pairing"
+  ],
+  "logs": {
+    "targeted-build-2.log": {
+      "sha256": "d88d56366c020f70b7a681c06416a7ebb069e71b184dcad273806c775d7f6fb7",
+      "complete_log": "targeted-build-2.log.gz"
+    },
+    "targeted-build-3.log": {
+      "sha256": "c75c67294e2710362ded9da453d00e4b2263005ead8f50f228571a9ff95de52a",
+      "complete_log": "targeted-build-3.log.gz"
+    },
+    "targeted-build-4.log": {
+      "sha256": "7ac2b6468db8efa3062964e3de97f3a9a1bcb21eda0b5c7991f62ce85f8398fb",
+      "complete_log": "targeted-build-4.log.gz"
+    },
+    "targeted-build-final.log": {
+      "sha256": "10df6b49e890fadb59f7f2b3df28b65a39b983c1207c036cfc0f125dfc4c83cf",
+      "complete_log": "targeted-build-final.log.gz"
+    },
+    "targeted-build.log": {
+      "sha256": "14c33a14a46a8d2c5ed6ee2755f3f63caa05519c4bc653ff4489d4be6a3dc217",
+      "complete_log": "targeted-build.log.gz"
+    }
+  },
+  "limits": [
+    "Generic product integration only; actual Wilson link partition and action factorization remain A2 obligations.",
+    "Targeted build using private copy-on-write .lake cache; no public clean-clone CI or whole-library build claimed.",
+    "Source submission is not integration or publication."
+  ]
+}

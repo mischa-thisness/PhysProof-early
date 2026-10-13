@@ -1,0 +1,37 @@
+Focused excerpt; the .gz companion preserves the complete original output.
+
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean:43:0: PhysProof.WilsonReflectionKernel.integral_pairing_eq.{u_1, u_2} {Z : Type u_1} {X : Type u_2} [MeasurableSpace Z]
+  [MeasurableSpace X] (μ : Measure Z) (ν : Measure X) [SFinite μ] [SFinite ν] (c : Z → ℝ) (f g : Z → X → ℝ)
+  (h : Integrable (fun p ↦ c p.1 * (f p.1 p.2.1 * g p.1 p.2.2)) (μ.prod (ν.prod ν))) :
+  ∫ (p : Z × X × X), c p.1 * (f p.1 p.2.1 * g p.1 p.2.2) ∂μ.prod (ν.prod ν) =
+    ∫ (z : Z), c z * ((∫ (x : X), f z x ∂ν) * ∫ (y : X), g z y ∂ν) ∂μ
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean:56:0: PhysProof.WilsonReflectionKernel.integral_self_pairing_nonneg.{u_1, u_2} {Z : Type u_1} {X : Type u_2}
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean:56:0: PhysProof.WilsonReflectionKernel.integral_self_pairing_nonneg.{u_1, u_2} {Z : Type u_1} {X : Type u_2}
+  [MeasurableSpace Z] [MeasurableSpace X] (μ : Measure Z) (ν : Measure X) [SFinite μ] [SFinite ν] (c : Z → ℝ)
+  (f : Z → X → ℝ) (hc : ∀ (z : Z), 0 ≤ c z)
+  (h : Integrable (fun p ↦ c p.1 * (f p.1 p.2.1 * f p.1 p.2.2)) (μ.prod (ν.prod ν))) :
+  0 ≤ ∫ (p : Z × X × X), c p.1 * (f p.1 p.2.1 * f p.1 p.2.2) ∂μ.prod (ν.prod ν)
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean:58:77: unexpected token 'omit'; expected 'lemma'
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean:58:77: unexpected token 'omit'; expected 'lemma'
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean:100:39: Application type mismatch: The argument
+  measurable_prodMk_left
+has type
+  Measurable (Prod.mk ?m.81)
+but is expected to have type
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean:100:39: Application type mismatch: The argument
+  measurable_prodMk_left
+has type
+  Measurable (Prod.mk ?m.81)
+but is expected to have type
+  AEMeasurable ?m.76 ?m.73
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean:99:74: unsolved goals
+Z : Type u_1
+X : Type u_2
+inst✝³ : MeasurableSpace Z
+inst✝² : MeasurableSpace X
+μ : Measure Z
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.Constructive.WilsonReflectionKernel
+error: build failed
+error: build failed
