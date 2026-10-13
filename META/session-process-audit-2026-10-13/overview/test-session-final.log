@@ -1,0 +1,292 @@
+Session script audit: PASS — 369 scripts; 241 in the static lifecycle reference map
+Syntax and textual references only; no runtime, Lean build, LLM, network or publication verification
+........................
+----------------------------------------------------------------------
+Ran 24 tests in 0.130s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.154s
+
+OK
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.095s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.041s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.891s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.065s
+
+OK
+Briefing composed: 6995 bytes (6KB)
+Briefing composed: 7250 bytes (7KB)
+..................................
+----------------------------------------------------------------------
+Ran 34 tests in 0.709s
+
+OK
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 0.637s
+
+OK
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.792s
+
+OK
+............................
+----------------------------------------------------------------------
+Ran 28 tests in 3.969s
+
+OK
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 0.260s
+
+OK
+test_affirmative_followup_requires_evidence (__main__.ContinuityTests.test_affirmative_followup_requires_evidence) ... ok
+test_atomic_concurrent_distinct_records_both_survive (__main__.ContinuityTests.test_atomic_concurrent_distinct_records_both_survive) ... ok
+test_boolean_schema_version_is_not_version_one (__main__.ContinuityTests.test_boolean_schema_version_is_not_version_one) ... ok
+test_builder_does_not_read_through_symlinked_journal (__main__.ContinuityTests.test_builder_does_not_read_through_symlinked_journal) ... ok
+test_compatible_followups_do_not_conflict_merely_because_prose_differs (__main__.ContinuityTests.test_compatible_followups_do_not_conflict_merely_because_prose_differs) ... ok
+test_concurrent_same_id_has_exactly_one_winner (__main__.ContinuityTests.test_concurrent_same_id_has_exactly_one_winner) ... ok
+test_conflicting_capsules_are_visible_not_last_writer_wins (__main__.ContinuityTests.test_conflicting_capsules_are_visible_not_last_writer_wins) ... ok
+test_conflicting_followups_keep_decision_pending (__main__.ContinuityTests.test_conflicting_followups_keep_decision_pending) ... ok
+test_deleted_evidence_preserves_record_but_disables_resolution (__main__.ContinuityTests.test_deleted_evidence_preserves_record_but_disables_resolution) ... ok
+test_distinct_investigations_share_a_session_and_preserve_every_account (__main__.ContinuityTests.test_distinct_investigations_share_a_session_and_preserve_every_account) ... ok
+test_duplicate_id_rejects_without_overwrite (__main__.ContinuityTests.test_duplicate_id_rejects_without_overwrite) ... ok
+test_event_fallback_explicit_overrides_and_stable_retry (__main__.ContinuityTests.test_event_fallback_explicit_overrides_and_stable_retry) ... ok
+test_event_id_cannot_be_reused_in_another_session (__main__.ContinuityTests.test_event_id_cannot_be_reused_in_another_session) ... ok
+test_exact_event_selector_cannot_resolve_ambiguous_events (__main__.ContinuityTests.test_exact_event_selector_cannot_resolve_ambiguous_events) ... ok
+test_legacy_capsule_and_explicit_investigation_are_not_conflated (__main__.ContinuityTests.test_legacy_capsule_and_explicit_investigation_are_not_conflated) ... ok
+test_missing_authored_capsule_is_legacy_only_before_916 (__main__.ContinuityTests.test_missing_authored_capsule_is_legacy_only_before_916) ... ok
+test_new_archived_events_require_explicit_utc_timestamp (__main__.ContinuityTests.test_new_archived_events_require_explicit_utc_timestamp) ... ok
+test_overlapping_plural_scopes_cannot_hide_disagreement (__main__.ContinuityTests.test_overlapping_plural_scopes_cannot_hide_disagreement) ... ok
+test_report_preserves_original_event_payloads_exactly (__main__.ContinuityTests.test_report_preserves_original_event_payloads_exactly) ... ok
+test_scope_order_and_singular_plural_alias_do_not_create_disagreement (__main__.ContinuityTests.test_scope_order_and_singular_plural_alias_do_not_create_disagreement) ... ok
+test_shared_investigation_disagreement_is_flagged_across_authors (__main__.ContinuityTests.test_shared_investigation_disagreement_is_flagged_across_authors) ... ok
+test_symlink_record_directory_is_not_followed (__main__.ContinuityTests.test_symlink_record_directory_is_not_followed) ... ok
+test_unassigned_event_does_not_invent_session_from_title (__main__.ContinuityTests.test_unassigned_event_does_not_invent_session_from_title) ... ok
+test_unsafe_ids_paths_urls_and_symlinks_reject (__main__.ContinuityTests.test_unsafe_ids_paths_urls_and_symlinks_reject) ... ok
+test_unscoped_disagreement_stays_flagged_across_authors (__main__.ContinuityTests.test_unscoped_disagreement_stays_flagged_across_authors) ... ok
+test_valid_later_account_cannot_hide_missing_evidence_in_another_scope (__main__.ContinuityTests.test_valid_later_account_cannot_hide_missing_evidence_in_another_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.039s
+
+OK
+test_control_current_root_passes_and_keys_the_cache_on_it (__main__.AtlasStageOneRootModule.test_control_current_root_passes_and_keys_the_cache_on_it) ... ok
+test_root_module_moves_the_inputs_sha (__main__.AtlasStageOneRootModule.test_root_module_moves_the_inputs_sha) ... ok
+test_unbuilt_root_edit_fails_stage_one_as_stale (__main__.AtlasStageOneRootModule.test_unbuilt_root_edit_fails_stage_one_as_stale) ... [atlas] STALE ilean: PhysProof.lean
+[atlas] 1 stale / 0 missing ileans — run scripts/lake-build.sh, or pass --allow-stale
+ok
+test_control_current_record_does_not_trigger (__main__.AutosyncTrigger.test_control_current_record_does_not_trigger) ... ok
+test_failed_identity_check_republishes (__main__.AutosyncTrigger.test_failed_identity_check_republishes) ... ok
+test_root_only_commit_triggers (__main__.AutosyncTrigger.test_root_only_commit_triggers) ... ok
+test_submodule_commit_still_triggers (__main__.AutosyncTrigger.test_submodule_commit_still_triggers) ... ok
+test_unknown_or_unreadable_record_triggers (__main__.AutosyncTrigger.test_unknown_or_unreadable_record_triggers) ... ok
+test_unreadable_head_gives_no_identity_verdict (__main__.AutosyncTrigger.test_unreadable_head_gives_no_identity_verdict) ... ok
+test_agrees_with_the_pill_derivation (__main__.BuildInputsNewerThan.test_agrees_with_the_pill_derivation) ... ok
+test_cli_lists_and_fails_closed (__main__.BuildInputsNewerThan.test_cli_lists_and_fails_closed) ... ok
+test_control_nothing_newer (__main__.BuildInputsNewerThan.test_control_nothing_newer) ... ok
+test_each_input_kind_is_seen_alone (__main__.BuildInputsNewerThan.test_each_input_kind_is_seen_alone) ... ok
+test_control_no_warning (__main__.CloseoutBuildGuard.test_control_no_warning) ... ok
+test_every_build_input_change_warns_and_names_it (__main__.CloseoutBuildGuard.test_every_build_input_change_warns_and_names_it) ... ok
+test_unanswerable_check_warns (__main__.CloseoutBuildGuard.test_unanswerable_check_warns) ... ok
+test_control_regenerates_as_clean (__main__.DocFreshnessGuard.test_control_regenerates_as_clean) ... ok
+test_no_build_input_change_regenerates_as_clean (__main__.DocFreshnessGuard.test_no_build_input_change_regenerates_as_clean) ... ok
+test_unanswerable_check_never_regenerates_as_clean (__main__.DocFreshnessGuard.test_unanswerable_check_never_regenerates_as_clean) ... ok
+test_dirty_flags (__main__.PushDashboardIdentity.test_dirty_flags) ... ok
+test_dirty_flags_are_unknown_when_git_fails (__main__.PushDashboardIdentity.test_dirty_flags_are_unknown_when_git_fails) ... ok
+test_record_carries_the_root_and_autosync_reads_it (__main__.PushDashboardIdentity.test_record_carries_the_root_and_autosync_reads_it) ... ok
+test_control_clean (__main__.SessionLibCheckLeanChanges.test_control_clean) ... ok
+test_every_build_input_is_a_change (__main__.SessionLibCheckLeanChanges.test_every_build_input_is_a_change) ... ok
+test_missing_stamp_and_unanswerable_check_assume_changes (__main__.SessionLibCheckLeanChanges.test_missing_stamp_and_unanswerable_check_assume_changes) ... ok
+test_control_cache_hit (__main__.StartSessionBuildCache.test_control_cache_hit) ... ok
+test_every_build_input_change_rebuilds (__main__.StartSessionBuildCache.test_every_build_input_change_rebuilds) ... ok
+test_control_not_behind (__main__.WatchdogBehindHead.test_control_not_behind) ... ok
+test_root_only_commit_is_behind (__main__.WatchdogBehindHead.test_root_only_commit_is_behind) ... ok
+test_submodule_commit_is_behind (__main__.WatchdogBehindHead.test_submodule_commit_is_behind) ... ok
+test_unknown_root_is_behind (__main__.WatchdogBehindHead.test_unknown_root_is_behind) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 3.102s
+
+OK
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.031s
+
+OK
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.166s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.120s
+
+OK
+test_cli_overrides_environment_attribution (__main__.EmissionIdentityTests.test_cli_overrides_environment_attribution) ... ok
+test_failed_transport_queue_retains_the_archived_identity (__main__.EmissionIdentityTests.test_failed_transport_queue_retains_the_archived_identity) ... ok
+test_offline_event_has_archive_and_explicit_session_fallback (__main__.EmissionIdentityTests.test_offline_event_has_archive_and_explicit_session_fallback) ... ok
+test_queue_horizon_handles_utc_and_legacy_local_timestamps (__main__.EmissionIdentityTests.test_queue_horizon_handles_utc_and_legacy_local_timestamps) ... ok
+test_unassigned_is_not_filled_from_message_or_clock (__main__.EmissionIdentityTests.test_unassigned_is_not_filled_from_message_or_clock) ... ok
+test_unsafe_session_is_rejected_without_escape (__main__.EmissionIdentityTests.test_unsafe_session_is_rejected_without_escape) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.439s
+
+OK
+test_caller_waits_for_sync_acknowledgement (__main__.HeartbeatPublicationTests.test_caller_waits_for_sync_acknowledgement) ... ok
+test_missing_sync_script_is_explicit_failure_with_local_entry (__main__.HeartbeatPublicationTests.test_missing_sync_script_is_explicit_failure_with_local_entry) ... ok
+test_named_label_is_extracted_before_sync (__main__.HeartbeatPublicationTests.test_named_label_is_extracted_before_sync) ... ok
+test_sync_failure_is_awaited_and_propagated_without_losing_entry (__main__.HeartbeatPublicationTests.test_sync_failure_is_awaited_and_propagated_without_losing_entry) ... ok
+test_zero_exit_without_acknowledgement_is_not_publication_success (__main__.HeartbeatPublicationTests.test_zero_exit_without_acknowledgement_is_not_publication_success) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.739s
+
+OK
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.062s
+
+OK
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.006s
+
+OK
+test_claude_md_section_carries_the_journal_text (__main__.Generator.test_claude_md_section_carries_the_journal_text) ... ok
+test_codex_loop_journals_yield_their_next_steps (__main__.RealCorpus.test_codex_loop_journals_yield_their_next_steps) ... ok
+test_absence_is_stated_and_older_journal_is_not_used (__main__.Render.test_absence_is_stated_and_older_journal_is_not_used) ... ok
+test_clip_inside_a_list_item_fence_closes_at_its_indent (__main__.Render.test_clip_inside_a_list_item_fence_closes_at_its_indent) ... ok
+test_continuity_failure_is_reported_not_raised (__main__.Render.test_continuity_failure_is_reported_not_raised) ... ok
+test_cut_inside_a_fence_is_closed_before_the_decisions (__main__.Render.test_cut_inside_a_fence_is_closed_before_the_decisions) ... ok
+test_decision_list_is_capped (__main__.Render.test_decision_list_is_capped) ... ok
+test_decisions_for_the_newest_session_and_a_count_of_the_rest (__main__.Render.test_decisions_for_the_newest_session_and_a_count_of_the_rest) ... ok
+test_long_text_is_cut_at_whole_lines (__main__.Render.test_long_text_is_cut_at_whole_lines) ... ok
+test_newest_journal_by_number_not_name (__main__.Render.test_newest_journal_by_number_not_name) ... ok
+test_no_journals (__main__.Render.test_no_journals) ... ok
+test_repository_path_containing_session_number (__main__.Render.test_repository_path_containing_session_number) ... ok
+test_single_long_line_is_kept_whole (__main__.Render.test_single_long_line_is_kept_whole) ... ok
+test_suffixed_newest_journal_matches_numeric_records (__main__.Render.test_suffixed_newest_journal_matches_numeric_records) ... ok
+test_unread_records_qualify_the_absence (__main__.Render.test_unread_records_qualify_the_absence) ... ok
+test_closer_keeps_a_list_item_fence_indented (__main__.Sections.test_closer_keeps_a_list_item_fence_indented) ... ok
+test_crlf_and_trailing_hashes (__main__.Sections.test_crlf_and_trailing_hashes) ... ok
+test_empty_section_does_not_count (__main__.Sections.test_empty_section_does_not_count) ... ok
+test_fenced_level_two_line_ends_the_body_and_closes_the_fence (__main__.Sections.test_fenced_level_two_line_ends_the_body_and_closes_the_fence) ... ok
+test_fenced_lines_stay_in_the_body (__main__.Sections.test_fenced_lines_stay_in_the_body) ... ok
+test_headings_inside_code_fences_do_not_open_sections (__main__.Sections.test_headings_inside_code_fences_do_not_open_sections) ... ok
+test_html_comments_neither_open_sections_nor_leak (__main__.Sections.test_html_comments_neither_open_sections_nor_leak) ... ok
+test_indented_hash_line_is_not_a_heading (__main__.Sections.test_indented_hash_line_is_not_a_heading) ... ok
+test_inline_backticks_do_not_open_a_fence (__main__.Sections.test_inline_backticks_do_not_open_a_fence) ... ok
+test_last_section_wins_and_retrospective_is_dropped (__main__.Sections.test_last_section_wins_and_retrospective_is_dropped) ... ok
+test_level_one_heading_ends_a_section (__main__.Sections.test_level_one_heading_ends_a_section) ... ok
+test_single_line_comment_is_dropped (__main__.Sections.test_single_line_comment_is_dropped) ... ok
+test_carryforward_list_stays_inside_the_shared_vocabulary (__main__.SharedConsumers.test_carryforward_list_stays_inside_the_shared_vocabulary) ... ok
+test_history_synthesis_uses_the_shared_vocabulary (__main__.SharedConsumers.test_history_synthesis_uses_the_shared_vocabulary) ... ok
+test_codex_loop_headings_are_recognised (__main__.Vocabulary.test_codex_loop_headings_are_recognised) ... ok
+test_every_heading_names_itself (__main__.Vocabulary.test_every_heading_names_itself) ... ok
+test_longer_titles_are_not_shortened (__main__.Vocabulary.test_longer_titles_are_not_shortened) ... ok
+test_qualifiers_are_accepted (__main__.Vocabulary.test_qualifiers_are_accepted) ... ok
+test_sort_key_reads_the_file_name_only (__main__.Vocabulary.test_sort_key_reads_the_file_name_only) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.091s
+
+OK
+proof-delta: the arithmetic, through the shipped functions
+  ok   1  zero-proof session (0)
+  ok   2  three-proof session (3)
+  ok   3  honest headline fell (-2)
+  ok   4  absent summary is unavailable, not a number (unavailable)
+  ok   5  non-integer headline is unavailable (unavailable)
+  ok   6  rendering never produces a doubled sign (+3/+0/-2/unavailable)
+proof-delta: host portability of the helpers
+  ok   7  portable mtime/size work here (age 2048s, size 3369B); GNU 'stat -c' alone gives an epoch-sized age
+  ok   7b missing file yields 0, not an error (0)
+proof-delta: mutation control
+  ok   8  post-recount state (no headline_done) declines instead of guessing
+  ok   8b old raw-minus-honest gives 20 where the shipped path gives 0
+proof-delta: wiring of the two close-out scripts
+  ok   9  end-session.sh sources the helper
+  ok   9b end-session.sh takes its baseline from the single-writer field
+  ok   9c end-session.sh has no GNU-only stat -c
+  ok   9d end-session.sh has no hardcoded plus before the delta
+  ok   9  superend-session.sh sources the helper
+  ok   9b superend-session.sh takes its baseline from the single-writer field
+  ok   9c superend-session.sh has no GNU-only stat -c
+  ok   9d superend-session.sh has no hardcoded plus before the delta
+  ok   10  superend: raw delta at 396 < classifier at 587 < honest recompute at 589
+  ok   10b 2 real consumer(s) read the recomputed delta (past line 605, comments excluded)
+
+proof-delta: 20 passed, 0 failed
+extracted 30 lines of end-session.sh between the deploy-notice markers
+10:51AM INF 0 commits scanned.
+10:51AM INF scanned ~92 bytes (92 bytes) in 15.7ms
+10:51AM INF no leaks found
+Case A: fresh commit touching dashboard/src
+10:51AM INF 0 commits scanned.
+10:51AM INF scanned ~6 bytes (6 bytes) in 15.4ms
+10:51AM INF no leaks found
+  ok   block exits 0 under set -euo pipefail
+  ok   box printed
+  ok   box names make deploy
+  ok   box names the touched file
+  ok   exactly one pipeline_step deploy_needed emitted
+  ok   emission names the touched file
+    | 
+    |   ════════════════════════════════════════════════════════════
+    |   ⚠  DASHBOARD SOURCE COMMITTED BUT NOT DEPLOYED
+    |   ════════════════════════════════════════════════════════════
+    |        dashboard/src/html/glossary.js
+    | 
+    |      Phase E synced DATA only. The live page still serves the
+    |      previously built bundle. To publish these changes:
+    | 
+    |          make deploy
+    | 
+    |   ════════════════════════════════════════════════════════════
+Case B: fresh commit not touching dashboard/src
+10:51AM INF 0 commits scanned.
+10:51AM INF scanned ~5 bytes (5 bytes) in 16.2ms
+10:51AM INF no leaks found
+  ok   block exits 0
+  ok   no box
+  ok   no output at all
+  ok   no new emission (still 1)
+Case C: nothing to commit while HEAD touched dashboard/src (s903 defect)
+10:51AM INF 0 commits scanned.
+10:51AM INF scanned ~6 bytes (6 bytes) in 15.7ms
+10:51AM INF no leaks found
+  ok   block exits 0
+  ok   no box when Phase D committed nothing
+  ok   no new emission (still 1)
+  ok   planted: HEAD does touch dashboard/src, so an unconditional HEAD read would re-warn
+Case D: dashboard/src commit inside the autonomous loop
+10:51AM INF 0 commits scanned.
+10:51AM INF scanned ~6 bytes (6 bytes) in 15.8ms
+10:51AM INF no leaks found
+  ok   block exits 0
+  ok   one-line loop note
+  ok   no box inside the loop
+  ok   no emission inside the loop (still 1)
+
+deploy-notice: 18 passed, 0 failed
+Session fixture suites passed; production build/publication remain separate checks.

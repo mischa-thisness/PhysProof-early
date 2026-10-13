@@ -1,0 +1,32 @@
+.FF.F
+======================================================================
+FAIL: test_governance_crash_fails_aggregator (__main__.GovernanceMakeTests.test_governance_crash_fails_aggregator)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/session-make-control-8q8jkm8h/tests/test-governance-make-ordering.py", line 58, in test_governance_crash_fails_aggregator
+    self.assertNotEqual(result.returncode, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_meta_review_crash_blocks_snapshot (__main__.GovernanceMakeTests.test_meta_review_crash_blocks_snapshot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/session-make-control-8q8jkm8h/tests/test-governance-make-ordering.py", line 63, in test_meta_review_crash_blocks_snapshot
+    self.assertNotEqual(result.returncode, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_parallel_aggregator_waits_for_producers (__main__.GovernanceMakeTests.test_parallel_aggregator_waits_for_producers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/session-make-control-8q8jkm8h/tests/test-governance-make-ordering.py", line 53, in test_parallel_aggregator_waits_for_producers
+    self.assertTrue((self.root / "state.done").exists())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.469s
+
+FAILED (failures=3)
