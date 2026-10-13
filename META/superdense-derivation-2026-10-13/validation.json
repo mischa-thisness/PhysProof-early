@@ -1,0 +1,36 @@
+{
+  "investigation_id": "superdense-derivation-2026-10-13",
+  "author": "Codex superdense validation worker",
+  "session_id": null,
+  "base": "add8b652ac539b04de6490baabed89bc7f7070ca",
+  "branch": "codex/validation-next-batch",
+  "source_hashes": {
+    "PhysProof/Physics/Quantum/SuperdenseCoding.lean": "889ce6246573870947bc75323d1470b8b97e139d4f3062a52857c90a1c31a3de",
+    "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean": "436f270e8e90d1be2f521d8b080199ec27307e08ed446e66404c08ddf1d483f4"
+  },
+  "build": {
+    "state": "passed",
+    "pid": 1700982,
+    "process_started_at": 1791922608.92,
+    "log": "/home/mischa/.codex/worktrees/validation-next-batch/PhysProof/.last-build-output",
+    "target": "",
+    "started_at": "2026-10-13T20:16:48.998470+00:00",
+    "revision": "add8b652ac539b04de6490baabed89bc7f7070ca",
+    "source_fingerprint": "eda0712653a6d8326c5d1225d43145ddb05047da098b1fa441497f6dc94bd726",
+    "sources_clean": false,
+    "exit_code": 0,
+    "finished_at": "2026-10-13T20:17:54.276478+00:00",
+    "inputs_unchanged": true
+  },
+  "full_build_jobs": 9055,
+  "intermediate_targeted_build_jobs": 8315,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_scans": "35 theorems; zero conditional-form, tautology, axiom-discharge, exfalso and unused-hypothesis findings",
+  "preservation": "Original executable validation code unchanged modulo comments/whitespace and added import/section; all three experiment blocks byte-identical",
+  "build_limitation": "Private writable COW cache reused. Local full build, not anonymous fresh bootstrap or external kernel replay. Final signed source binding follows in signed-source-receipt.json.",
+  "integrator": "Choose a work topic chat; main, canonical reports, lifecycle and publication remain separate"
+}
