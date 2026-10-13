@@ -1,0 +1,32 @@
+{
+  "session": 954,
+  "investigation": "wilson-link-reflection-2026-10-13",
+  "owner": "Codex doubled Haar worker",
+  "task": "rp-b1-link-haar-2026-10-13",
+  "base_commit": "210389f1f0bc0172fd1fda71b7f40d2ab404e0ad",
+  "reviewed_dependency": "d1ec5e609849e607269d26f60ef15bdcdf3dc1f0",
+  "source": "PhysProof/Physics/QFT/Constructive/WilsonLinkHaar.lean",
+  "source_sha256": "391da993766159179e3df9a6e447732f15a7b3cd829fbf7e8facd433783ca559",
+  "command": "PHYSPROOF_AGENT=\"Codex doubled Haar worker\" PHYSPROOF_SESSION_ID=954 PHYSPROOF_INVESTIGATION_ID=wilson-link-reflection-2026-10-13 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonLinkHaar",
+  "result": "PASS",
+  "jobs": 3381,
+  "strict_guards": 69,
+  "no_sorry_guards": 5,
+  "target_warnings": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "build_log_sha256": "080ba4215b9c43526dabc38a4974fb0f0420507b2417da6d967b8f040807ac21",
+  "scope": "Generic SU(N), generic lattice dimension d, side length four; exact doubled product-Haar reconstruction, continuity, reflection swap, actual full normalized Wilson Gibbs pushforward for every real beta, measurable real integral and integrability transport. No reflection positivity asserted or assumed.",
+  "control": "Concrete SU(2), d=4 noninjectivity proved from the center element minus identity; no measurable-embedding inference is used for glue.",
+  "review": {
+    "reviewer": "Codex link geometry worker",
+    "verdict": "PASS",
+    "source_sha256": "391da993766159179e3df9a6e447732f15a7b3cd829fbf7e8facd433783ca559",
+    "scope": "Independent read-only review of all 649 lines and all 69 named declarations matched to guards; exact edge bijection, crossing orientation, negative-link inversion, independent product-Haar pushforward, actual normalized Wilson density and all-real-beta transport, nonembedding integral_map use and concrete SU(2) noninjectivity control. No issues.",
+    "compiler": "Reviewer read the worker 3381-job final log; no separate reviewer compiler execution."
+  }
+}
