@@ -79,7 +79,8 @@ in. Line numbers will drift, so each item is re-measured before it is changed.
 >    disposition note and `release` the claim; never `integrate` it.
 > 6. **Smaller follow-ups**, one claim each, all in the work list: `reissue`
 >    accepting a caller from a linked worktree nested inside the owner's
->    worktree; glossary items F-3 to F-5; the glossary publication gate's
+>    worktree; glossary items F-3 to F-5, including renewing the three
+>    reviews the integration of this file staled; the glossary publication gate's
 >    tests and premise; guard generation after a skipped contagion refresh;
 >    the heartbeat confidence-marker form; and `verify-docs-read.py` scoring
 >    a stale Claude transcript for a Codex seat.
@@ -267,7 +268,10 @@ root import, the module would be an orphan: `scripts/check-orphans.sh` (in
   Keep freshness out of the compared bytes, but note that nothing in the
   Makefile, lifecycle or default deploy runs `--require-reviewed`, and the
   ordinary `--gate` treats stale reviews as advisory; don't weaken anything
-  that does run.
+  that does run. It already happened once: adding one `make test` line when
+  this file landed staled the `supersession`, `integrity` and `obligations`
+  reviews, which cite the Makefile, so the integration commit regenerated the
+  outputs with "Source review needs renewal". Renew those three.
 - **F-4, three glossary entries.** `no-cloning` should say the theorem is the
   one-dimensional witness case (S = ℂ;
   `InformationMedium.lean:269-301`). `supersession` should name the
