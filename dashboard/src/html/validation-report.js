@@ -43,7 +43,7 @@ function evReviewedAdvances() {
     ['PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean', 'sdc_quantum_theoretical_maximum']
   ];
   var hom = evReviewedRow({source_path:'PhysProof/Validation/QuantumInfo/HOMDipTest.lean', name:'hom_dip_hom_1987'}, true);
-  var homModel = hom && Array.isArray(hom.source_leads) && hom.source_leads.some(function(s) { return s.name === 'PhysProof.hom_polarization_visibility_matches_derived'; });
+  var homModel = hom && Array.isArray(hom.source_leads) && hom.source_leads.some(function(s) { return s && s.name === 'PhysProof.hom_polarization_visibility_matches_derived'; });
   return evReviewSummary() + targets.map(function(t) {
     var r = evReviewedRow({source_path:t[0], name:t[1]}, true);
     return r ? '<article style="border:1px solid var(--border);border-radius:6px;margin:12px 0;padding:14px 16px;font-size:13px;line-height:1.65"><details><summary style="cursor:pointer;color:var(--text);font-weight:600;min-height:28px">' + evEscape(r.display_name || r.name) + '</summary><div style="padding-top:12px;overflow-wrap:anywhere">' + evReviewDetails(r) + '</div></details></article>' : '';
