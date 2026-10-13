@@ -1,0 +1,30 @@
+{
+  "recorded_at": "2026-10-13T21:28:54.745286+00:00",
+  "source_commit": "df10c05c9e9d108ba0a85f6a5854268f9fd886c2",
+  "scope": "Relevant advisory findings retained; no suppression, signature weakening or claim of globally clean scans.",
+  "findings": [
+    {
+      "file": "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+      "declaration": "ceiling_below_two_thirds_rejected",
+      "scanner": "name-claim polarity medium",
+      "disposition": "Negative-control theorem deliberately negates a bound below2/3; exact name includes rejected. Retain original claim and scanner finding."
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+      "declaration": "teleportation_interval_above_classical_channel",
+      "scanner": "name-claim documentation informational",
+      "disposition": "Comment describes classical ceiling below measured lower endpoint while theorem names interval above ceiling. Same strict inequality; retain."
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+      "scanner": "empirical-slack and source-citation warnings",
+      "disposition": "Known observation-window tautologies and unauthenticated modern datum remain explicitly unreviewed; finite HOM law is kept separate."
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/SuperdenseCoding.lean",
+      "scanner": "conjunct independence",
+      "disposition": "Search evidence gap, not contradiction; independent theorem review verifies finite protocol premises and attaining example. No independence completeness claim."
+    }
+  ],
+  "metrics_worktree_limitation": "Source-identical private cached artifacts passed fullwrapper, butmtime-only legacycensus guard rejected copiedcache. Do not publish these candidate derivedreports; canonical regeneration afterfreshwrapper required."
+}

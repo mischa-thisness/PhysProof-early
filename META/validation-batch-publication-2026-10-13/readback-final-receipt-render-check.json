@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-10-13T21:32:28.658Z",
+  "status": "PASS",
+  "network_used": false,
+  "rows": [
+    {
+      "route": "/stochastic-superoptimization",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "route": "/wheeler-universe",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "route": "/",
+      "status": 200,
+      "pass": true,
+      "current_surface_receipt_embedded": true
+    }
+  ],
+  "qualification": "The receipt is embedded in the main app shell, not the standalone paper readers; the private test was corrected to inspect its real consumer.",
+  "harness_hashes": {
+    "content-readback.py": "77cbf016b408beb05273d9b6f8fc5c9ae8487d25ae33daa4177beb702d281743",
+    "content-expected.mjs": "c95d655853ec3abe1e3d149e0e6d451d8b5a7a57f08ca55486d0a47da410f780"
+  }
+}
