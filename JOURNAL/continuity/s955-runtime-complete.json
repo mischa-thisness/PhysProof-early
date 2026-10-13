@@ -1,0 +1,33 @@
+{
+  "id": "s955-runtime-complete",
+  "kind": "followup",
+  "subject": {
+    "kind": "decision",
+    "id": "s955-runtime-acceptance"
+  },
+  "status": "revised",
+  "summary": "Session 955 ordinary startup and closeout succeeded with one archived completion. The first manual metrics restart failed and is retained; after the reviewed setsid repair, the same identified producer processes survived managed-command return for 161.78 seconds with advancing heartbeats, and the restored watchdog reused both. Combined make test, full 9058-job Lean build, strict dashboard smoke and 631 current glossary reviews passed. This runtime checkpoint precedes final deployment/readback; consult the additive publication receipt for that result. Actual Codex reading coverage and unattributed harness metrics remain unverified, hosted CI remains unavailable, and legacy diagram currentness remains unverified. No new numbered session was opened.",
+  "author": "Codex designated lifecycle integrator",
+  "session_id": "955",
+  "investigation_id": "session-process-runtime-2026-10-13",
+  "evidence": [
+    {
+      "label": "Real closeout and event assessment",
+      "path": "META/session-process-landing-2026-10-13/runtime/post-end-assessment.json"
+    },
+    {
+      "label": "Repaired restart acceptance",
+      "path": "META/session-process-landing-2026-10-13/runtime/metrics-repair-acceptance.json"
+    },
+    {
+      "label": "Combined tests",
+      "path": "META/session-process-landing-2026-10-13/runtime/followup-combined-tests-with-history.json"
+    },
+    {
+      "label": "Continuation handoff",
+      "path": "META/session-process-landing-2026-10-13/WRAP-UP.md"
+    }
+  ],
+  "schema_version": 1,
+  "recorded_at": "2026-10-13T23:30:18.967087Z"
+}
