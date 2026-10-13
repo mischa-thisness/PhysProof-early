@@ -1,0 +1,723 @@
+{
+  "checked_at": "2026-10-13T21:56:27.477122+00:00",
+  "scope": "Independent read-only public catalogue, six source files, sync provenance and source-marker verification; no deployment, source edits, Lean build or independent replay. Receipt log verification reads canonical local evidence referenced by public catalogue.",
+  "expected_release": "59f2bda17c14121040a3c36e2143b58b258e377c",
+  "expected_publish_nonce": "55f5b2cc723440c2822e59d2dc29446c",
+  "canonical_head": "59f2bda17c14121040a3c36e2143b58b258e377c",
+  "result": "PASS",
+  "checks": {
+    "all_requests_http_200": true,
+    "catalogue_exact_semantic_equality": true,
+    "catalogue_numeric_canonical_hash_equal": true,
+    "359_rows": true,
+    "22_reviewed": true,
+    "10_audited": true,
+    "zero_stale_reviews": true,
+    "protocol_rows_reviewed": true,
+    "hom_rows_unreviewed_no_badge": true,
+    "hom_model_leads_present": true,
+    "all_scientific_fields_unchanged_from_base": true,
+    "all359_identities_unchanged": true,
+    "six_public_sources_equal_canonical": true,
+    "state_release_matches": true,
+    "publish_nonce_matches": true,
+    "97_markers_48of104": true,
+    "marker_items_equal_current_source": true,
+    "marker_counts_equal_current_source": true,
+    "public_verification_local_full_build": true,
+    "receipt_source_fingerprint_matches": true,
+    "receipt_log_hash_verified": true,
+    "9058_job_success_in_log": true,
+    "receipt_exit_code_zero": true
+  },
+  "http": {
+    "/api/unified-validation": {
+      "url": "https://physproof.thisness.us/api/unified-validation?independent_readback=1791928584790534363",
+      "status": 200,
+      "headers": {
+        "Date": "Tue, 13 Oct 2026 21:56:24 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "public, max-age=60"
+      }
+    },
+    "/api/state": {
+      "url": "https://physproof.thisness.us/api/state?independent_readback=1791928584790534363",
+      "status": 200,
+      "headers": {
+        "Date": "Tue, 13 Oct 2026 21:56:25 GMT",
+        "Content-Type": "application/json",
+        "Cache-Control": "public, max-age=10, stale-while-revalidate=60",
+        "ETag": "\"s50-2f43ff20\""
+      }
+    },
+    "/api/file?path=PhysProof%2FPhysics%2FQuantum%2FClassicalTeleportationBound.lean": {
+      "url": "https://physproof.thisness.us/api/file?path=PhysProof%2FPhysics%2FQuantum%2FClassicalTeleportationBound.lean&independent_readback=1791928584790534363",
+      "status": 200,
+      "headers": {
+        "Date": "Tue, 13 Oct 2026 21:56:25 GMT",
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-cache, no-store"
+      }
+    },
+    "/api/file?path=PhysProof%2FValidation%2FQuantumInfo%2FTeleportationTest.lean": {
+      "url": "https://physproof.thisness.us/api/file?path=PhysProof%2FValidation%2FQuantumInfo%2FTeleportationTest.lean&independent_readback=1791928584790534363",
+      "status": 200,
+      "headers": {
+        "Date": "Tue, 13 Oct 2026 21:56:25 GMT",
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-cache, no-store"
+      }
+    },
+    "/api/file?path=PhysProof%2FPhysics%2FQuantum%2FHongOuMandel.lean": {
+      "url": "https://physproof.thisness.us/api/file?path=PhysProof%2FPhysics%2FQuantum%2FHongOuMandel.lean&independent_readback=1791928584790534363",
+      "status": 200,
+      "headers": {
+        "Date": "Tue, 13 Oct 2026 21:56:25 GMT",
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-cache, no-store"
+      }
+    },
+    "/api/file?path=PhysProof%2FValidation%2FQuantumInfo%2FHOMDipTest.lean": {
+      "url": "https://physproof.thisness.us/api/file?path=PhysProof%2FValidation%2FQuantumInfo%2FHOMDipTest.lean&independent_readback=1791928584790534363",
+      "status": 200,
+      "headers": {
+        "Date": "Tue, 13 Oct 2026 21:56:25 GMT",
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-cache, no-store"
+      }
+    },
+    "/api/file?path=PhysProof%2FPhysics%2FQuantum%2FSuperdenseCoding.lean": {
+      "url": "https://physproof.thisness.us/api/file?path=PhysProof%2FPhysics%2FQuantum%2FSuperdenseCoding.lean&independent_readback=1791928584790534363",
+      "status": 200,
+      "headers": {
+        "Date": "Tue, 13 Oct 2026 21:56:25 GMT",
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-cache, no-store"
+      }
+    },
+    "/api/file?path=PhysProof%2FValidation%2FQuantumInfo%2FSuperDenseCodingTest.lean": {
+      "url": "https://physproof.thisness.us/api/file?path=PhysProof%2FValidation%2FQuantumInfo%2FSuperDenseCodingTest.lean&independent_readback=1791928584790534363",
+      "status": 200,
+      "headers": {
+        "Date": "Tue, 13 Oct 2026 21:56:25 GMT",
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-cache, no-store"
+      }
+    }
+  },
+  "catalogue": {
+    "counts": {
+      "rows": 359,
+      "registered": 261,
+      "reviewed": 22,
+      "source_audited": 10,
+      "predictions": 249,
+      "bands": 60,
+      "refutations": 88,
+      "domains": {
+        "information_theory": 47,
+        "other": 77,
+        "condensed_matter": 28,
+        "cosmology_gravity": 42,
+        "particle_physics": 88,
+        "quantum_info": 43,
+        "quantum_gravity": 34
+      }
+    },
+    "source_fingerprint": "5022e10c78683fcd9ba4e42e0e21ab43c5827d5200a975080724083af106c0f7",
+    "numeric_canonical_sha256": "53bb935790f0ef92bb918fe70b3da108dbf3ac62d078c11dfe494d505879fff5",
+    "verification": {
+      "local_build": true,
+      "receipt": "META/validation-batch-publication-2026-10-13/validation-build-final.json",
+      "checked_at": "2026-10-13T21:20:56.524138+00:00",
+      "scope": "Local full Lean build; no independent replay attested."
+    }
+  },
+  "state": {
+    "git_hash": "59f2bda17",
+    "build_status": "clean",
+    "synced_at": "2026-10-13T21:52:40.134Z",
+    "publish": {
+      "nonce": "55f5b2cc723440c2822e59d2dc29446c",
+      "git_hash_full": "59f2bda17c14121040a3c36e2143b58b258e377c",
+      "physproof_tree": "bf851376c660c1e06e9e4efc49028f8267d671f8",
+      "physproof_root": "4030f8d0bc08e5c525d68fab5ba2b8ca9b664300",
+      "tree_dirty": false,
+      "source_dirty": false,
+      "seat": "legion-cachy",
+      "refresh_started_at": "2026-10-13T21:51:36.924946+00:00",
+      "refresh_finished_at": "2026-10-13T21:52:30.400742+00:00"
+    },
+    "derived_bounds": {
+      "count": 97,
+      "items": [
+        {
+          "thm": "awareness_A3_matches_derived",
+          "file": "Validation/AwarenessTest.lean"
+        },
+        {
+          "thm": "co_harmonic_prediction_matches_derived",
+          "file": "Validation/COVibrationTest.lean"
+        },
+        {
+          "thm": "bcs_weak_coupling_band_matches_derived",
+          "file": "Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean"
+        },
+        {
+          "thm": "josephson_KJ_band_matches_derived",
+          "file": "Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean"
+        },
+        {
+          "thm": "von_klitzing_RK_band_matches_derived",
+          "file": "Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean"
+        },
+        {
+          "thm": "laughlin_fraction_matches_derived",
+          "file": "Validation/CondensedMatter/FQHEFractionalChargeTest.lean"
+        },
+        {
+          "thm": "dolev_fraction_matches_derived",
+          "file": "Validation/CondensedMatter/FQHEFractionalChargeTest.lean"
+        },
+        {
+          "thm": "graphene_berry_phase_matches_derived",
+          "file": "Validation/CondensedMatter/GrapheneQHETest.lean"
+        },
+        {
+          "thm": "josephson_constant_matches_derived",
+          "file": "Validation/CondensedMatter/JosephsonTest.lean"
+        },
+        {
+          "thm": "flux_quantum_matches_derived",
+          "file": "Validation/CondensedMatter/JosephsonTest.lean"
+        },
+        {
+          "thm": "shapiro_step_matches_derived",
+          "file": "Validation/CondensedMatter/JosephsonTest.lean"
+        },
+        {
+          "thm": "bcs_gap_ratio_matches_derived",
+          "file": "Validation/CondensedMatter/SuperconductorTest.lean"
+        },
+        {
+          "thm": "kerr_shadow_coefficient_matches_derived",
+          "file": "Validation/CosmologyGravity/BlackHoleShadowTest.lean"
+        },
+        {
+          "thm": "sgra_kerr_diameter_matches_derived",
+          "file": "Validation/CosmologyGravity/BlackHoleTest.lean"
+        },
+        {
+          "thm": "de_sitter_entropy_log10_matches_derived",
+          "file": "Validation/CosmologyGravity/CyclicUniverseTest.lean"
+        },
+        {
+          "thm": "de_sitter_temperature_log10_matches_derived",
+          "file": "Validation/CosmologyGravity/CyclicUniverseTest.lean"
+        },
+        {
+          "thm": "gw250114_initial_area_matches_derived",
+          "file": "Validation/CosmologyGravity/GW250114MassesTest.lean"
+        },
+        {
+          "thm": "planck_length_band_matches_derived",
+          "file": "Validation/DigitalTest.lean"
+        },
+        {
+          "thm": "planck_length_1sigma_matches_derived",
+          "file": "Validation/DigitalTest.lean"
+        },
+        {
+          "thm": "gut_normalization_weinberg_matches_derived",
+          "file": "Validation/FundamentalConstantsTest.lean"
+        },
+        {
+          "thm": "heisenberg_to_sql_ratio_n4_matches_derived",
+          "file": "Validation/HeisenbergMetrologyTest.lean"
+        },
+        {
+          "thm": "heisenberg_to_sql_ratio_n3_matches_derived",
+          "file": "Validation/HeisenbergMetrologyTest.lean"
+        },
+        {
+          "thm": "nagata_visibility_exact_threshold_matches_derived",
+          "file": "Validation/HeisenbergMetrologyTest.lean"
+        },
+        {
+          "thm": "toyabe_fraction_of_ceiling_matches_derived",
+          "file": "Validation/InformationEngineTest.lean"
+        },
+        {
+          "thm": "szilard_ceiling_matches_derived",
+          "file": "Validation/InformationEngineTest.lean"
+        },
+        {
+          "thm": "toyabe_koski_exact_szilard_band_matches_derived",
+          "file": "Validation/InformationEngineTest.lean"
+        },
+        {
+          "thm": "shannon_ratio_matches_derived",
+          "file": "Validation/InformationTheoryBenchmarksTest.lean"
+        },
+        {
+          "thm": "landauer_ladder_floor_matches_derived",
+          "file": "Validation/LandauerLadderTest.lean"
+        },
+        {
+          "thm": "landauer_hong2016_encoding_matches_derived",
+          "file": "Validation/LandauerLadderTest.lean"
+        },
+        {
+          "thm": "landauer_jun2014_encoding_matches_derived",
+          "file": "Validation/LandauerLadderTest.lean"
+        },
+        {
+          "thm": "landauer_gaudenzi2018_encoding_matches_derived",
+          "file": "Validation/LandauerLadderTest.lean"
+        },
+        {
+          "thm": "landauer_hong2016_band_lower_edge_matches_derived",
+          "file": "Validation/LandauerLadderTest.lean"
+        },
+        {
+          "thm": "landauer_jun2014_band_lower_edge_matches_derived",
+          "file": "Validation/LandauerLadderTest.lean"
+        },
+        {
+          "thm": "landauer_gaudenzi2018_band_lower_edge_matches_derived",
+          "file": "Validation/LandauerLadderTest.lean"
+        },
+        {
+          "thm": "berut_encoding_matches_derived",
+          "file": "Validation/LandauerTest.lean"
+        },
+        {
+          "thm": "landauer_band_lower_edge_matches_derived",
+          "file": "Validation/LandauerTest.lean"
+        },
+        {
+          "thm": "page_wootters_ceiling_matches_derived",
+          "file": "Validation/PageWoottersTimeEmergenceTest.lean"
+        },
+        {
+          "thm": "asymptotic_freedom_matches_derived",
+          "file": "Validation/ParticlePhysics/AsymptoticFreedomTest.lean"
+        },
+        {
+          "thm": "singlet_correlation_matches_derived",
+          "file": "Validation/ParticlePhysics/BellTest.lean"
+        },
+        {
+          "thm": "chsh_tsirelson_matches_derived",
+          "file": "Validation/ParticlePhysics/BellTest.lean"
+        },
+        {
+          "thm": "ckm_unitarity_row1_matches_derived",
+          "file": "Validation/ParticlePhysics/CPViolationTest.lean"
+        },
+        {
+          "thm": "three_generations_required_matches_derived",
+          "file": "Validation/ParticlePhysics/CPViolationTest.lean"
+        },
+        {
+          "thm": "neutron_charge_matches_derived",
+          "file": "Validation/ParticlePhysics/ChargeAndUnitarityTest.lean"
+        },
+        {
+          "thm": "matter_neutrality_matches_derived",
+          "file": "Validation/ParticlePhysics/ChargeAndUnitarityTest.lean"
+        },
+        {
+          "thm": "ckm_row1_direct_sum_matches_derived",
+          "file": "Validation/ParticlePhysics/ChargeAndUnitarityTest.lean"
+        },
+        {
+          "thm": "neutrino_count_corrected_matches_derived",
+          "file": "Validation/ParticlePhysics/ChargeAndUnitarityTest.lean"
+        },
+        {
+          "thm": "beta_su2_matches_derived",
+          "file": "Validation/ParticlePhysics/ConstructiveQFTTest.lean"
+        },
+        {
+          "thm": "weak_mixing_angle_matches_derived",
+          "file": "Validation/ParticlePhysics/GUTTest.lean"
+        },
+        {
+          "thm": "higgs_vev_matches_derived",
+          "file": "Validation/ParticlePhysics/HiggsTest.lean"
+        },
+        {
+          "thm": "hydrogen_correction_residual_matches_derived",
+          "file": "Validation/ParticlePhysics/Hydrogen2026Test.lean"
+        },
+        {
+          "thm": "ladder_ratio_1s3s_over_1s2s_matches_derived",
+          "file": "Validation/ParticlePhysics/HydrogenLikeLadderTest.lean"
+        },
+        {
+          "thm": "ladder_rival_band_edges_matches_derived",
+          "file": "Validation/ParticlePhysics/HydrogenLikeLadderTest.lean"
+        },
+        {
+          "thm": "hydrogen_1s_3s_reducedMass_matches_derived",
+          "file": "Validation/ParticlePhysics/HydrogenLikeLadderTest.lean"
+        },
+        {
+          "thm": "hydrogen_1s_3s_bohr_band_matches_derived",
+          "file": "Validation/ParticlePhysics/HydrogenLikeLadderTest.lean"
+        },
+        {
+          "thm": "lamb_1s_band_matches_derived",
+          "file": "Validation/ParticlePhysics/HydrogenLikeLadderTest.lean"
+        },
+        {
+          "thm": "muoniumPrediction_1s_2s_matches_derived",
+          "file": "Validation/ParticlePhysics/HydrogenLikeLadderTest.lean"
+        },
+        {
+          "thm": "muonium_bohr_band_matches_derived",
+          "file": "Validation/ParticlePhysics/HydrogenLikeLadderTest.lean"
+        },
+        {
+          "thm": "positroniumPrediction_1s_2s_matches_derived",
+          "file": "Validation/ParticlePhysics/HydrogenLikeLadderTest.lean"
+        },
+        {
+          "thm": "positronium_band_edges_matches_derived",
+          "file": "Validation/ParticlePhysics/HydrogenLikeLadderTest.lean"
+        },
+        {
+          "thm": "rydbergEnergy_eV_matches_derived",
+          "file": "Validation/ParticlePhysics/HydrogenSpectrumTest.lean"
+        },
+        {
+          "thm": "hydrogen_ground_state_matches_derived",
+          "file": "Validation/ParticlePhysics/HydrogenSpectrumTest.lean"
+        },
+        {
+          "thm": "hydrogen_lyman_alpha_matches_derived",
+          "file": "Validation/ParticlePhysics/HydrogenSpectrumTest.lean"
+        },
+        {
+          "thm": "hydrogen_balmer_alpha_matches_derived",
+          "file": "Validation/ParticlePhysics/HydrogenSpectrumTest.lean"
+        },
+        {
+          "thm": "rydbergFrequency_matches_derived",
+          "file": "Validation/ParticlePhysics/SpectralTest.lean"
+        },
+        {
+          "thm": "top_yukawa_matches_derived_via_fermi",
+          "file": "Validation/ParticlePhysics/TopQuarkTest.lean"
+        },
+        {
+          "thm": "universal_cloning_matches_derived",
+          "file": "Validation/QuantumCloningTest.lean"
+        },
+        {
+          "thm": "buzek_hillery_achievability_matches_derived",
+          "file": "Validation/QuantumCloningTest.lean"
+        },
+        {
+          "thm": "buzek_hillery_optimality_matches_derived",
+          "file": "Validation/QuantumCloningTest.lean"
+        },
+        {
+          "thm": "bd_2d_chain_action_matches_derived",
+          "file": "Validation/QuantumGravity/BenincasaDowkerTest.lean"
+        },
+        {
+          "thm": "schwarzschild_bousso_saturation_ratio_matches_derived",
+          "file": "Validation/QuantumGravity/BoussoBoundTest.lean"
+        },
+        {
+          "thm": "cosmic_horizon_bousso_bound_log10_matches_derived",
+          "file": "Validation/QuantumGravity/BoussoBoundTest.lean"
+        },
+        {
+          "thm": "cosmic_horizon_bousso_bound_log10_matches_derived_tight",
+          "file": "Validation/QuantumGravity/BoussoBoundTest.lean"
+        },
+        {
+          "thm": "immirzi_dreyer_matches_derived",
+          "file": "Validation/QuantumGravity/ImmirziBarberoTest.lean"
+        },
+        {
+          "thm": "lqc_critical_density_matches_derived",
+          "file": "Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean"
+        },
+        {
+          "thm": "lqc_area_gap_matches_derived",
+          "file": "Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean"
+        },
+        {
+          "thm": "somaschi2016_window_matches_derived",
+          "file": "Validation/QuantumInfo/AntibunchingSourceTest.lean"
+        },
+        {
+          "thm": "chshCorpus_window_matches_derived",
+          "file": "Validation/QuantumInfo/CHSHCorpusTest.lean"
+        },
+        {
+          "thm": "chshPredictionCorpus_matches_derived",
+          "file": "Validation/QuantumInfo/CHSHPrediction.lean"
+        },
+        {
+          "thm": "hom_classical_ceiling_matches_derived",
+          "file": "Validation/QuantumInfo/HOMDipTest.lean"
+        },
+        {
+          "thm": "hom_bosonic_ideal_matches_derived",
+          "file": "Validation/QuantumInfo/HOMDipTest.lean"
+        },
+        {
+          "thm": "hom_polarization_visibility_matches_derived",
+          "file": "Validation/QuantumInfo/HOMDipTest.lean"
+        },
+        {
+          "thm": "mermin_expansion_matches_derived",
+          "file": "Validation/QuantumInfo/MerminCorpusTest.lean"
+        },
+        {
+          "thm": "mermin_quantum_value_matches_derived",
+          "file": "Validation/QuantumInfo/MerminGHZTest.lean"
+        },
+        {
+          "thm": "mermin_ceiling_matches_derived",
+          "file": "Validation/QuantumInfo/MerminGHZTest.lean"
+        },
+        {
+          "thm": "mermin_lhv_ceiling_matches_derived",
+          "file": "Validation/QuantumInfo/MerminGHZTest.lean"
+        },
+        {
+          "thm": "grover_3qubit_iterations_matches_derived",
+          "file": "Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean"
+        },
+        {
+          "thm": "sorkin_kappa_kauten_matches_derived",
+          "file": "Validation/QuantumInfo/SorkinThreeSlitTest.lean"
+        },
+        {
+          "thm": "sdc_quantum_max_matches_derived",
+          "file": "Validation/QuantumInfo/SuperDenseCodingTest.lean"
+        },
+        {
+          "thm": "sdc_linear_optics_bound_matches_derived",
+          "file": "Validation/QuantumInfo/SuperDenseCodingTest.lean"
+        },
+        {
+          "thm": "barreiro2008_window_matches_derived",
+          "file": "Validation/QuantumInfo/SuperDenseCodingTest.lean"
+        },
+        {
+          "thm": "sdc_quantum_max_operational_matches_derived",
+          "file": "Validation/QuantumInfo/SuperDenseCodingTest.lean"
+        },
+        {
+          "thm": "teleportation_classical_ceiling_matches_derived",
+          "file": "Validation/QuantumInfo/TeleportationTest.lean"
+        },
+        {
+          "thm": "mandelstam_tamm_matches_derived",
+          "file": "Validation/QuantumSpeedLimitTest.lean"
+        },
+        {
+          "thm": "margolus_levitin_matches_derived",
+          "file": "Validation/QuantumSpeedLimitTest.lean"
+        },
+        {
+          "thm": "lloyd_matches_derived",
+          "file": "Validation/QuantumSpeedLimitTest.lean"
+        },
+        {
+          "thm": "lloyd_literal_matches_derived_4digit",
+          "file": "Validation/UltimateLaptopTest.lean"
+        },
+        {
+          "thm": "lloyd_gaia_sibling_matches_derived_4digit",
+          "file": "Validation/UltimateLaptopTest.lean"
+        }
+      ],
+      "files_with": 48,
+      "files_total": 104
+    },
+    "lean_file_index_entry_count": 732,
+    "lean_file_index_count_note": "Basename-keyed index may collapse duplicate basenames; not an independent count of all synced source payloads."
+  },
+  "scientific_comparison": {
+    "base": "add8b652ac539b04de6490baabed89bc7f7070ca",
+    "fields": [
+      "value",
+      "uncertainty",
+      "unit",
+      "theory_bound",
+      "theory_bound_name",
+      "reference",
+      "doi",
+      "year",
+      "lab",
+      "lean_def"
+    ],
+    "differences": []
+  },
+  "selected_rows": {
+    "teleportation_fidelity": {
+      "review_status": "reviewed_bound",
+      "source_leads": [
+        {
+          "name": "PhysProof.teleportation_classical_ceiling_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+          "line": 286
+        }
+      ],
+      "has_review": true,
+      "has_source_audit": false
+    },
+    "sdc_quantum_theoretical_maximum": {
+      "review_status": "reviewed_bound",
+      "source_leads": [
+        {
+          "name": "PhysProof.sdc_quantum_max_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "line": 459
+        },
+        {
+          "name": "PhysProof.sdc_linear_optics_bound_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "line": 529
+        },
+        {
+          "name": "PhysProof.barreiro2008_window_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "line": 553
+        },
+        {
+          "name": "PhysProof.sdc_quantum_max_operational_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "line": 593
+        }
+      ],
+      "has_review": true,
+      "has_source_audit": false
+    },
+    "hom_dip_hom_1987": {
+      "review_status": "unreviewed",
+      "source_leads": [
+        {
+          "name": "PhysProof.hom_classical_ceiling_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+          "line": 482
+        },
+        {
+          "name": "PhysProof.hom_bosonic_ideal_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+          "line": 547
+        },
+        {
+          "name": "PhysProof.hom_polarization_visibility_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+          "line": 561
+        }
+      ],
+      "has_review": false,
+      "has_source_audit": false
+    },
+    "hom_dip_on_chip_modern": {
+      "review_status": "unreviewed",
+      "source_leads": [
+        {
+          "name": "PhysProof.hom_classical_ceiling_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+          "line": 482
+        },
+        {
+          "name": "PhysProof.hom_bosonic_ideal_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+          "line": 547
+        },
+        {
+          "name": "PhysProof.hom_polarization_visibility_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+          "line": 561
+        }
+      ],
+      "has_review": false,
+      "has_source_audit": false
+    },
+    "hom_classical_ceiling": {
+      "review_status": "unreviewed",
+      "source_leads": [
+        {
+          "name": "PhysProof.hom_classical_ceiling_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+          "line": 482
+        },
+        {
+          "name": "PhysProof.hom_bosonic_ideal_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+          "line": 547
+        },
+        {
+          "name": "PhysProof.hom_polarization_visibility_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+          "line": 561
+        }
+      ],
+      "has_review": false,
+      "has_source_audit": false
+    }
+  },
+  "sources": {
+    "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean": {
+      "public_sha256": "7cb8ec61f8cc48871ed26ce9fe03af3aa76d8f8ce61cd051b58b0e80d960f72a",
+      "canonical_sha256": "7cb8ec61f8cc48871ed26ce9fe03af3aa76d8f8ce61cd051b58b0e80d960f72a",
+      "exact_bytes_equal": true,
+      "http_status": 200
+    },
+    "PhysProof/Validation/QuantumInfo/TeleportationTest.lean": {
+      "public_sha256": "ec9abc01f078a7be3375e50f8cb12c693d5b4bf5c2d1ba9ac779ae3ae172139c",
+      "canonical_sha256": "ec9abc01f078a7be3375e50f8cb12c693d5b4bf5c2d1ba9ac779ae3ae172139c",
+      "exact_bytes_equal": true,
+      "http_status": 200
+    },
+    "PhysProof/Physics/Quantum/HongOuMandel.lean": {
+      "public_sha256": "e2b3ea21bb7f1655988ea0051cf1d5e5f5c48befc08f73da2e6b07af58f6abe3",
+      "canonical_sha256": "e2b3ea21bb7f1655988ea0051cf1d5e5f5c48befc08f73da2e6b07af58f6abe3",
+      "exact_bytes_equal": true,
+      "http_status": 200
+    },
+    "PhysProof/Validation/QuantumInfo/HOMDipTest.lean": {
+      "public_sha256": "4a9498c593d65947747a36ba4b9dab961933725c98da15590c0cc055e4c3fe52",
+      "canonical_sha256": "4a9498c593d65947747a36ba4b9dab961933725c98da15590c0cc055e4c3fe52",
+      "exact_bytes_equal": true,
+      "http_status": 200
+    },
+    "PhysProof/Physics/Quantum/SuperdenseCoding.lean": {
+      "public_sha256": "889ce6246573870947bc75323d1470b8b97e139d4f3062a52857c90a1c31a3de",
+      "canonical_sha256": "889ce6246573870947bc75323d1470b8b97e139d4f3062a52857c90a1c31a3de",
+      "exact_bytes_equal": true,
+      "http_status": 200
+    },
+    "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean": {
+      "public_sha256": "436f270e8e90d1be2f521d8b080199ec27307e08ed446e66404c08ddf1d483f4",
+      "canonical_sha256": "436f270e8e90d1be2f521d8b080199ec27307e08ed446e66404c08ddf1d483f4",
+      "exact_bytes_equal": true,
+      "http_status": 200
+    }
+  },
+  "canonical_build_receipt": {
+    "path": "META/validation-batch-publication-2026-10-13/validation-build-final.json",
+    "sha256": "68e82e5f0440968f37ef6e49697e83dcc9f1bcd9d08046b054a4bc7056ffe357",
+    "exit_code": 0,
+    "command": "bash scripts/lake-build.sh",
+    "author": "Codex",
+    "checked_at": "2026-10-13T21:20:56.524138+00:00",
+    "source_fingerprint": "5022e10c78683fcd9ba4e42e0e21ab43c5827d5200a975080724083af106c0f7",
+    "log": "META/validation-batch-publication-2026-10-13/validation-build-final.log",
+    "log_sha256": "ca9a70b6d5b4f8d4923ff5d70ae2e8f8d54c3a8f30cc34df94a0349db19e3db4",
+    "full_log_sha256": "ca9a70b6d5b4f8d4923ff5d70ae2e8f8d54c3a8f30cc34df94a0349db19e3db4",
+    "scope": "Local source-tree evidence, not an independent exact-commit replay."
+  }
+}

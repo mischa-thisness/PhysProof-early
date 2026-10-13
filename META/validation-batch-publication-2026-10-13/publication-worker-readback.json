@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-10-13T21:52:13.600978+00:00",
+  "provider": "Cloudflare",
+  "worker": "physproof-dash",
+  "source_commit_role": "local_build_provenance",
+  "exact_bundle_match": true,
+  "claim": "Authenticated provider readback compares deployed Worker module bytes to the locally built bundle; source commit is local build provenance, not a public Worker commit stamp.",
+  "source_commit": "59f2bda17c14121040a3c36e2143b58b258e377c",
+  "local_bundle_sha256": "2feb975b4dfc51503a1e8c5b48af56bfecb03d000f9169bd37c8645e7f11aeab",
+  "local_bundle_bytes": 16337789,
+  "etag": "\"b611698373cf5609c32d21a7b960816470e81b71755c6695bd8b419fb60cd588\"",
+  "content_type": "multipart/form-data",
+  "parts": [
+    {
+      "name": "index.js",
+      "sha256": "2feb975b4dfc51503a1e8c5b48af56bfecb03d000f9169bd37c8645e7f11aeab",
+      "bytes": 16337789,
+      "matches_local_bundle": true
+    }
+  ],
+  "local_provenance_stable_during_readback": true
+}

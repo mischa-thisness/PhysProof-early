@@ -1,0 +1,455 @@
+{
+  "status": "PASS",
+  "completed_at": "2026-10-13T21:58:45.264850+00:00",
+  "base": "https://physproof.thisness.us",
+  "coordinator_uploaded_revision": "59f2bda17c14121040a3c36e2143b58b258e377c",
+  "coordinator_data_nonce": "55f5b2cc723440c2822e59d2dc29446c",
+  "scope": "Actual public pages and API, no interception or substitution; desktop1440 and phone390. Provider-byte identity and complete freshness remain coordinator evidence.",
+  "counts": {
+    "source_markers": 97,
+    "catalogue_rows": 359,
+    "reviewed_bound_rows": 22,
+    "source_audited_rows": 10
+  },
+  "checks": {
+    "completed_surface_checks": 10,
+    "expanded_card_interactions": 12,
+    "modal_records_checked": 10,
+    "catalogue_records_checked": 10,
+    "exact_bridge_source_openings": 4,
+    "uncaught_page_errors": 0,
+    "math_errors": 0,
+    "horizontal_document_overflow": false,
+    "horizontal_modal_content_overflow": false
+  },
+  "boundaries": "Six reviewed highlight cards; finite deterministic six-Pauli average and postselection limits retained; single-use perfect-decoding dense-coding limits retained; separate HOM model-law note and all three HOM rows unreviewed.",
+  "source_anchors": {
+    "teleportation": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean:296 theorem teleportation_interval_above_classical_channel",
+    "dense_coding": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:593 theorem sdc_quantum_max_operational_matches_derived"
+  },
+  "receipts": [
+    {
+      "width": 1440,
+      "path": "/home/mischa/.codex/tmp/validation-batch-publication-2026-10-13/browser/live-59f2bda17-r3/report.json",
+      "sha256": "66818020b8d0a1cdfd4a8a3837e0513808a7c1121b3683f60fb61bdd9d52e3e0",
+      "selected_scope": "Completed 1440px records only; 5 surface/anchor checks",
+      "parent_run_status": "FAIL"
+    },
+    {
+      "width": 390,
+      "path": "/home/mischa/.codex/tmp/validation-batch-publication-2026-10-13/browser/live-59f2bda17-phone-r4/report.json",
+      "sha256": "2e64bd100bfa7a483d1b6aee3a85b4476925091ea8fdeec25560e9e1bf283896",
+      "selected_scope": "Completed 390px records only; 5 surface/anchor checks",
+      "parent_run_status": "PASS"
+    }
+  ],
+  "expanded_screenshots": [
+    {
+      "path": "/home/mischa/.codex/tmp/validation-batch-publication-2026-10-13/browser/live-59f2bda17-expanded/expanded-six-cards-hom-1440.png",
+      "sha256": "4ae831c607afb1b4dbccce9a867767543b3e8f0cf29419d03cbc9a56f79e99bd"
+    },
+    {
+      "path": "/home/mischa/.codex/tmp/validation-batch-publication-2026-10-13/browser/live-59f2bda17-expanded-phone-centered/expanded-six-cards-hom-390.png",
+      "sha256": "b65d26dda4ed2f83b8ce4616ce5f8ca38b52ba6b7c348f88e85426001b6e4445"
+    }
+  ],
+  "screenshot_note": "Both complete six-card/22-review sections plus HOM note were visually inspected. Extra viewport height was used only for complete section captures; standard interaction/layout checks use 1440x1000 and390x1000.",
+  "harness_followups": "Original failures are preserved separately: CSS-uppercase innerText badge, asynchronous benchmark header readiness, and phone More stats control. These were harness assumptions, not app defects. The desktop completed set from r3 is retained; corrected phone-only r4 passes. A phone polling request aborted when the failed earlier harness closed the browser; final phone run has no request failures.",
+  "app_source_writes": false,
+  "records": [
+    {
+      "surface": "derived-modal",
+      "width": 1440,
+      "header": [
+        {
+          "text": "359\u25b26\nempirical",
+          "title": "Empirical validation \u2014 359 benchmark rows across 7 domains \u2014 352 pass, 6 flagged (1 model mismatch + 1 open tension + 1 refuted prediction + 2 negative controls + 1 flagged comparison), 1 unscored \u00b7 12/22 bundled comparisons return pass under their implemented rules; unsupported types are unevaluated (separate from the Lean benchmark rows) \u00b7 Click to explore records, exceptions, and the bundled checks.",
+          "onclick": "showStatTip('validation')"
+        },
+        {
+          "text": "\u22a2 97\nderived",
+          "title": "Source-marked derivation bridges: 97 theorem names matching *_matches_derived*. Naming markers are distinct from reviewed bound rows and build evidence \u2014 markers in 48 of 104 validation files. Click for reviewed trails, scope, and the name-marker ledger.",
+          "onclick": "showStatTip('derived')"
+        }
+      ],
+      "hero": "\u22a2 97 NAMED THEOREM MARKERS",
+      "disclosures": [
+        {
+          "title": "Margolus-Levitin speed-limit coefficient (\u03c4\u00b7<E> / \u210f min = \u03c0/2)",
+          "text": "Margolus-Levitin speed-limit coefficient (\u03c4\u00b7<E> / \u210f min = \u03c0/2)\nReviewed derivation trail\n\nEvery normalized finite complex state with nonnegative fixed spectral energies, positive hbar, nonnegative time and an evolved state orthogonal to its initial state obeys pi*hbar/2 <= mean(E)*t. A balanced two-level state attains equality, and its exact pi/2 coefficient lies in the stored rounding interval.\n\nInputs. The finite spectral evolution, normalization and energy assumptions specify the mathematical model. The recorded coefficient and rounding interval are external inputs to the comparison: this row is a theoretical reference, not an apparatus observation.\n\nLimits. This finite-state result does not retire the opaque general-carrier Margolus-Levitin axiom or cover general driven, open or infinite-spectrum dynamics. Exact membership in the stored interval is an arithmetic comparison, not a new observation or independent experimental validation.\n\nReview by Codex validation dashboard worker \u00b7 2026-10-13. A source review is separate from a build receipt and from experimental source authentication.\n\nOpen this validation trail \u2197",
+          "href": "/validation?experiment=margolus_levitin_saturation_coefficient-911d950a"
+        },
+        {
+          "title": "BCS gap ratio 2Delta/kT_c (conventional)",
+          "text": "BCS gap ratio 2Delta/kT_c (conventional)\nReviewed derivation trail\n\nThe specified closed form 2*pi*exp(-gamma) lies in [3.52, 3.54], inside the stored measurement interval [3.51, 3.55]. Its difference from the recorded central value 3.53 is at most 0.01; adding 0.10 to the formula places it outside that interval.\n\nInputs. The stored central value and uncertainty are external inputs. The formula is specified mathematically; harmonic-sum and exponential estimates certify its numerical enclosure.\n\nLimits. This proves a formula enclosure and deterministic interval comparison. It does not derive the microscopic BCS gap equation, its weak-coupling limit or material applicability, authenticate the stored source value, or establish a statistical confidence level.\n\nReview by Codex validation dashboard worker \u00b7 2026-10-13. A source review is separate from a build receipt and from experimental source authentication.\n\nOpen this validation trail \u2197",
+          "href": "/validation?experiment=bcs_gap_ratio-98814e70"
+        },
+        {
+          "title": "Bu\u017eek-Hillery 1->2 universal cloning ceiling F = 5/6 \u2248 0.8333",
+          "text": "Bu\u017eek-Hillery 1->2 universal cloning ceiling F = 5/6 \u2248 0.8333\nReviewed derivation trail\n\nFor every CPTP channel from one qubit to two qubits, any common fidelity guaranteed for both clones on every pure input is at most 5/6. An explicit CPTP Bu\u017eek-Hillery channel attains 5/6 on both clones for every pure input, and the stored theoretical reference differs from 5/6 by at most 0.0001.\n\nInputs. Complete positivity, trace preservation and normalized pure qubit inputs specify the channel model. The rounded reference coefficient is among the external inputs to the comparison; it is not an apparatus observation. The universal upper bound assumes neither covariance nor exchange symmetry.\n\nLimits. The finite six-Pauli-state Choi certificate proves the worst-case common guarantee bound and the explicit channel proves sharpness. It does not establish a Haar-integral identity, general 1-to-N or phase-covariant optimality, or that a postselected apparatus is a deterministic CPTP channel.\n\nReview by Codex validation dashboard worker \u00b7 2026-10-13. A source review is separate from a build receipt and from experimental source authentication.\n\nOpen this validation trail \u2197",
+          "href": "/validation?experiment=buzek_hillery_universal_1to2_ceiling-87e9d8be"
+        },
+        {
+          "title": "Lamas-Linares 2002 single-photon parametric cloning (F)",
+          "text": "Lamas-Linares 2002 single-photon parametric cloning (F)\nReviewed derivation trail\n\nThe entire encoded Lamas-Linares value-plus-or-minus-uncertainty interval lies below 5/6, the proved upper bound on a common fidelity guaranteed for both outputs of every universal CPTP one-to-two-qubit cloner.\n\nInputs. The measured fidelity and encoded uncertainty are external inputs. The channel theorem quantifies over all completely positive trace-preserving qubit-to-two-qubit maps and pure inputs; it does not infer this model from the recorded experiment.\n\nLimits. Interval containment is a deterministic comparison, not authentication of the measurement or its uncertainty and not a statistical significance result. In particular, this review does not identify the postselected apparatus with a deterministic CPTP channel or prove that the reported fidelity is a universal worst-case common guarantee. It does not review the neighboring NMR or phase-covariant records.\n\nReview by Codex validation dashboard worker \u00b7 2026-10-13. A source review is separate from a build receipt and from experimental source authentication.\n\nOpen this validation trail \u2197",
+          "href": "/validation?experiment=lamas_linares_photon_cloning_fidelity-f54bbd01"
+        },
+        {
+          "title": "Quantum teleportation fidelity (Micius 2017)",
+          "text": "Quantum teleportation fidelity (Micius 2017)\nReviewed derivation trail\n\nEvery finite deterministic measure-and-prepare qubit channel has equal-weight six-Pauli-input average fidelity at most 2/3. An explicit Pauli measurement-and-preparation channel attains 2/3 on every pure input. The entire encoded Micius interval [0.79, 0.81] lies above every such classical six-state mean.\n\nInputs. The stored central value and uncertainty are external inputs. The theorem specifies arbitrary finite positive measurement effects summing to identity and positive trace-one prepared states, and verifies the corresponding CPTP channel action.\n\nLimits. The ceiling bounds the six-state average and a uniform pure-input guarantee, not the score on one known state. A fixed-output channel can score one on a known input. Identifying the postselected optical experiment with this deterministic channel score requires external apparatus, sampling and postselection justification. No Haar-integral theorem, continuous-outcome result, source-authentication claim or statistical confidence level is established.\n\nReview by Codex validation trail reviewer \u00b7 2026-10-13. A source review is separate from a build receipt and from experimental source authentication.\n\nOpen this validation trail \u2197",
+          "href": "/validation?experiment=teleportation_fidelity-61ac9314"
+        },
+        {
+          "title": "Superdense coding quantum maximum 2 bits/qubit (Bennett-Wiesner 1992)",
+          "text": "Superdense coding quantum maximum 2 bits/qubit (Bennett-Wiesner 1992)\nReviewed derivation trail\n\nOne transmitted qubit supports at most four perfectly distinguishable messages under arbitrary finite pre-shared entanglement, local CPTP encoding and a joint POVM decoder. The explicit local Pauli encoding and normalized Bell measurement achieve four, so the ideal single-use zero-error alphabet carries log2(4) = 2 bits.\n\nInputs. The stored two-bit value is an exact theoretical reference, not an apparatus observation. Quantum state, CPTP and Born/POVM rules specify the finite operational model. Measured noisy channel capacities in neighboring rows remain external inputs.\n\nLimits. This is a sharp single-use, perfect-decoding theorem. It does not derive a general mutual-information or asymptotic capacity theorem for noisy channels, the restricted linear-optics analyzer no-go, the Barreiro/Williams fitted capacities, or source provenance. The message family shares Bob's initial marginal; a separate theorem derives that property from local CPTP encoding.\n\nReview by Codex validation trail reviewer \u00b7 2026-10-13. A source review is separate from a build receipt and from experimental source authentication.\n\nOpen this validation trail \u2197",
+          "href": "/validation?experiment=sdc_quantum_theoretical_maximum-01b1edcb"
+        }
+      ],
+      "hom": {
+        "text": "Separate HOM model law. Unitary two-photon evolution derives the interference dip and polarization-overlap visibility. The recorded visibility windows remain unreviewed as derived bounds: this formalization does not supply an independently measured overlap parameter that predicts those windows. Inspect the finite HOM state derivation \u2197",
+        "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FHongOuMandel.lean"
+      },
+      "layout": {
+        "innerWidth": 1440,
+        "documentWidth": 1440,
+        "scopeWidth": 1366,
+        "scopeScrollWidth": 1366,
+        "mathErrors": []
+      },
+      "interaction": "Keyboard Space/Enter open all six disclosures"
+    },
+    {
+      "surface": "validation-modal",
+      "width": 1440,
+      "records": [
+        {
+          "name": "teleportation_fidelity",
+          "text": "RECORD 300 / 359\n\u2713 recorded pass\nQuantum teleportation fidelity (Micius 2017)\n\nThis is the verdict recorded in the benchmark metadata. Inspect the source for the exact statement, premises, and proof.\n\nThe stated band is preserved below. This record has no finite interval diagram.\n\nREVIEWED DERIVATION TRAIL\n\nEvery finite deterministic measure-and-prepare qubit channel has equal-weight six-Pauli-input average fidelity at most 2/3. An explicit Pauli measurement-and-preparation channel attains 2/3 on every pure input. The entire encoded Micius interval [0.79, 0.81] lies above every such classical six-state mean.\n\nInputs. The stored central value and uncertainty are external inputs. The theorem specifies arbitrary finite positive measurement effects summing to identity and positive trace-one prepared states, and verifies the corresponding CPTP channel action.\n\nLimits. The ceiling bounds the six-state average and a uniform pure-input guarantee, not the score on one known state. A fixed-output channel can score one on a known input. Identifying the postselected optical experiment with this deterministic channel score requires external apparatus, sampling and postselection justification. No Haar-integral theorem, continuous-outcome result, source-authentication claim or statistical confidence level is established.\n\nReview by Codex validation trail reviewer \u00b7 2026-10-13. A source review is separate from a build receipt and from experimental source authentication.\n\nOpen this validation trail \u2197\nStored value\n0.8\n\u00b1 0.01\nUnit\ndimensionless\nStated band\n[2/3, 1]\n\nQM fidelity > classical limit\n\nPROVENANCE SUPPLIED WITH THIS RECORD\n\nSee the Lean source for reference details.\n\nUSTC/Micius \u00b7 2017\n\nOpen Lean source \u2197\nRead reference \u2197",
+          "link": "/validation?experiment=teleportation_fidelity-61ac9314"
+        },
+        {
+          "name": "sdc_quantum_theoretical_maximum",
+          "text": "RECORD 298 / 359\n\u2713 recorded pass\nSuperdense coding quantum maximum 2 bits/qubit (Bennett-Wiesner 1992)\n\nThis is the verdict recorded in the benchmark metadata. Inspect the source for the exact statement, premises, and proof.\n\nSTATED BAND\nVALUE \u00b1 UNCERTAINTY\nSame horizontal scale. Values below retain the stored precision.\nREVIEWED DERIVATION TRAIL\n\nOne transmitted qubit supports at most four perfectly distinguishable messages under arbitrary finite pre-shared entanglement, local CPTP encoding and a joint POVM decoder. The explicit local Pauli encoding and normalized Bell measurement achieve four, so the ideal single-use zero-error alphabet carries log2(4) = 2 bits.\n\nInputs. The stored two-bit value is an exact theoretical reference, not an apparatus observation. Quantum state, CPTP and Born/POVM rules specify the finite operational model. Measured noisy channel capacities in neighboring rows remain external inputs.\n\nLimits. This is a sharp single-use, perfect-decoding theorem. It does not derive a general mutual-information or asymptotic capacity theorem for noisy channels, the restricted linear-optics analyzer no-go, the Barreiro/Williams fitted capacities, or source provenance. The message family shares Bob's initial marginal; a separate theorem derives that property from local CPTP encoding.\n\nReview by Codex validation trail reviewer \u00b7 2026-10-13. A source review is separate from a build receipt and from experimental source authentication.\n\nOpen this validation trail \u2197\nStored value\n2\n\u00b1 0\nUnit\nbits per transmitted qubit\nStated band\n[2, 2]\n\nBennett-Wiesner: perfect 4-outcome Bell-state measurement saturates 2 bits/qubit\n\nPROVENANCE SUPPLIED WITH THIS RECORD\n\nSee the Lean source for reference details.\n\nTheoretical (protocol definitional maximum) \u00b7 1992\n\nOpen Lean source \u2197\nRead reference \u2197",
+          "link": "/validation?experiment=sdc_quantum_theoretical_maximum-01b1edcb"
+        },
+        {
+          "name": "hom_dip_hom_1987",
+          "text": "RECORD 281 / 359\n\u2713 recorded pass\nHOM dip visibility (Hong-Ou-Mandel 1987 original)\n\nThis is the verdict recorded in the benchmark metadata. Inspect the source for the exact statement, premises, and proof.\n\nSTATED BAND\nVALUE \u00b1 UNCERTAINTY\nSame horizontal scale. Values below retain the stored precision.\nDERIVATION TRAIL UNREVIEWED\n\nA recorded pass does not establish a reviewed derivation.\n\nOpen this validation trail \u2197\nStored value\n0.83\n\u00b1 0.05\nUnit\ndimensionless (visibility V)\nStated band\n[0.78, 0.88]\n\noriginal HOM 1987 observation window\n\nPROVENANCE SUPPLIED WITH THIS RECORD\n\nSee the Lean source for reference details.\n\nUniversity of Rochester \u00b7 1987\n\nOpen Lean source \u2197\nRead reference \u2197",
+          "link": "/validation?experiment=hom_dip_hom_1987-2358cfc6"
+        },
+        {
+          "name": "hom_dip_on_chip_modern",
+          "text": "RECORD 282 / 359\n\u2713 recorded pass\nHOM dip visibility (modern on-chip silicon photonics)\n\nThis is the verdict recorded in the benchmark metadata. Inspect the source for the exact statement, premises, and proof.\n\nSTATED BAND\nVALUE \u00b1 UNCERTAINTY\nSame horizontal scale. Values below retain the stored precision.\nDERIVATION TRAIL UNREVIEWED\n\nA recorded pass does not establish a reviewed derivation.\n\nOpen this validation trail \u2197\nStored value\n0.99\n\u00b1 0.01\nUnit\ndimensionless (visibility V)\nStated band\n[0.98, 1.00]\n\nnear-ideal quantum indistinguishability\n\nPROVENANCE SUPPLIED WITH THIS RECORD\n\nSee the Lean source for reference details.\n\nNIST/NTU (as recorded; unverified) \u00b7 2022\n\nOpen Lean source \u2197\nNo DOI recorded",
+          "link": "/validation?experiment=hom_dip_on_chip_modern-7680c957"
+        },
+        {
+          "name": "hom_classical_ceiling",
+          "text": "RECORD 283 / 359\n\u2713 recorded pass\nClassical (distinguishable-photon) ceiling on HOM visibility\n\nThis is the verdict recorded in the benchmark metadata. Inspect the source for the exact statement, premises, and proof.\n\nSTATED BAND\nVALUE \u00b1 UNCERTAINTY\nSame horizontal scale. Values below retain the stored precision.\nDERIVATION TRAIL UNREVIEWED\n\nA recorded pass does not establish a reviewed derivation.\n\nOpen this validation trail \u2197\nStored value\n0.5\n\u00b1 0\nUnit\ndimensionless (visibility V)\nStated band\n[0, 0.5]\n\nFearn-Loudon 1989 classical bound\n\nPROVENANCE SUPPLIED WITH THIS RECORD\n\nSee the Lean source for reference details.\n\n(theoretical) \u00b7 1989\n\nOpen Lean source \u2197\nRead reference \u2197",
+          "link": "/validation?experiment=hom_classical_ceiling-b493bf44"
+        }
+      ],
+      "layout": {
+        "innerWidth": 1440,
+        "documentWidth": 1440,
+        "scopeWidth": 1318,
+        "scopeScrollWidth": 1318,
+        "mathErrors": []
+      }
+    },
+    {
+      "surface": "source-anchor",
+      "width": 1440,
+      "name": "teleportation_fidelity",
+      "expected": {
+        "name": "PhysProof.teleportation_interval_above_classical_channel",
+        "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+        "line": 296,
+        "role": "bridge",
+        "label": "Every classical six-state mean lies below the recorded interval"
+      },
+      "opened": {
+        "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+        "url": "https://physproof.thisness.us/?file=PhysProof%2FValidation%2FQuantumInfo%2FTeleportationTest.lean#L296",
+        "line": "296theorem teleportation_interval_above_classical_channel {\u03b9 : Type*} [Fintype \u03b9]"
+      },
+      "layout": {
+        "innerWidth": 1440,
+        "documentWidth": 1440,
+        "mathErrors": []
+      }
+    },
+    {
+      "surface": "source-anchor",
+      "width": 1440,
+      "name": "sdc_quantum_theoretical_maximum",
+      "expected": {
+        "name": "PhysProof.sdc_quantum_max_operational_matches_derived",
+        "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+        "line": 593,
+        "role": "bridge",
+        "label": "Stored two-bit reference equals the sharp finite protocol value"
+      },
+      "opened": {
+        "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+        "url": "https://physproof.thisness.us/?file=PhysProof%2FValidation%2FQuantumInfo%2FSuperDenseCodingTest.lean#L593",
+        "line": "593theorem sdc_quantum_max_operational_matches_derived :"
+      },
+      "layout": {
+        "innerWidth": 1440,
+        "documentWidth": 1440,
+        "mathErrors": []
+      }
+    },
+    {
+      "surface": "validation-catalogue",
+      "width": 1440,
+      "counts": {
+        "rows": 359,
+        "registered": 261,
+        "reviewed": 22,
+        "source_audited": 10,
+        "predictions": 249,
+        "bands": 60,
+        "refutations": 88,
+        "domains": {
+          "information_theory": 47,
+          "other": 77,
+          "condensed_matter": 28,
+          "cosmology_gravity": 42,
+          "particle_physics": 88,
+          "quantum_info": 43,
+          "quantum_gravity": 34
+        }
+      },
+      "selections": [
+        {
+          "name": "teleportation_fidelity",
+          "badge": "Reviewed bound trail",
+          "text": "Benchmark annotation: true. This metadata is distinct from the registered theorem and derivation review.\n\nQUANTUM INFO / 2017\nQuantum teleportation fidelity (Micius 2017)\nReviewed bound trail\n0.8 \u00b1 0.01\ndimensionless\n\nDeclared band: [2/3, 1]\n\nEvery finite deterministic measure-and-prepare qubit channel has equal-weight six-Pauli-input average fidelity at most 2/3. An explicit Pauli measurement-and-preparation channel attains 2/3 on every pure input. The entire encoded Micius interval [0.79, 0.81] lies above every such classical six-state mean.\n\nFinite measure-and-prepare action is an actual CPTP map\nPhysProof.Quantum.ClassicalTeleportation.Channel.toCPTP_map\nExact six-Pauli-state second moment\nPhysProof.Quantum.ClassicalTeleportation.pauli_second_moment\nArbitrary finite classical channel mean is at most 2/3\nPhysProof.Quantum.ClassicalTeleportation.sixStateFidelity_le\nExplicit channel attains 2/3 on every pure input\nPhysProof.Quantum.ClassicalTeleportation.pauliChannel_fidelity\nEvery classical six-state mean lies below the recorded interval\nPhysProof.teleportation_interval_above_classical_channel\nKnown-state counterexample rejects a pointwise reading\nPhysProof.Quantum.ClassicalTeleportation.individual_input_can_exceed_ceiling\nA downward-shifted interval loses the claimed advantage\nPhysProof.teleportation_shifted_interval_rejected\nRecorded input\nPhysProof.teleportation_fidelity\nRegistered comparison\nPhysProof.teleportationTest_consistent\nSingle theorem\nPhysProof.unified_validation_with_finite_mass\n\nThe trail is a reading guide. Its links do not assert that one step logically implies the next.\n\nThe stored central value and uncertainty are external inputs. The theorem specifies arbitrary finite positive measurement effects summing to identity and positive trace-one prepared states, and verifies the corresponding CPTP channel action.\n\nScope and review limits\n\nThe ceiling bounds the six-state average and a uniform pure-input guarantee, not the score on one known state. A fixed-output channel can score one on a known input. Identifying the postselected optical experiment with this deterministic channel score requires external apparatus, sampling and postselection justification. No Haar-integral theorem, continuous-outcome result, source-authentication claim or statistical confidence level is established.\n\nSource review: Codex validation trail reviewer \u00b7 2026-10-13\n\n1 registered claims \u00b7 1 source leads\n\nRen et al., Nature 549, 70-73 (2017) Source \u2197\n\nTrace in Atlas \u2197\nLean source"
+        },
+        {
+          "name": "sdc_quantum_theoretical_maximum",
+          "badge": "Reviewed bound trail",
+          "text": "Benchmark annotation: true. This metadata is distinct from the registered theorem and derivation review.\n\nQUANTUM INFO / 1992\nSuperdense coding quantum maximum 2 bits/qubit (Bennett-Wiesner 1992)\nReviewed bound trail\n2 \u00b1 0\nbits per transmitted qubit\n\nDeclared band: [2, 2]\n\nOne transmitted qubit supports at most four perfectly distinguishable messages under arbitrary finite pre-shared entanglement, local CPTP encoding and a joint POVM decoder. The explicit local Pauli encoding and normalized Bell measurement achieve four, so the ideal single-use zero-error alphabet carries log2(4) = 2 bits.\n\nLocal CPTP encoding preserves Bob's marginal\nPhysProof.Quantum.SuperdenseCoding.local_channel_marginal\nSum of decoding success probabilities is at most four\nPhysProof.Quantum.SuperdenseCoding.total_success_le_four\nAt most four perfectly decoded local-channel messages\nPhysProof.Quantum.SuperdenseCoding.local_channels_perfect_bound\nLocal Pauli operations create the four encoded Bell states\nPhysProof.Quantum.SuperdenseCoding.bell_encoding_local\nNormalized Bell POVM decodes the four messages exactly\nPhysProof.Quantum.SuperdenseCoding.bellCode_perfect\nStored two-bit reference equals the sharp finite protocol value\nPhysProof.sdc_quantum_max_operational_matches_derived\nFive perfectly decoded messages are impossible\nPhysProof.Quantum.SuperdenseCoding.five_messages_rejected\nRecorded input\nPhysProof.sdc_quantum_theoretical_maximum\nRegistered comparison\nPhysProof.sdcQuantumMaxTest_consistent\nSingle theorem\nPhysProof.unified_validation_with_finite_mass\n\nThe trail is a reading guide. Its links do not assert that one step logically implies the next.\n\nThe stored two-bit value is an exact theoretical reference, not an apparatus observation. Quantum state, CPTP and Born/POVM rules specify the finite operational model. Measured noisy channel capacities in neighboring rows remain external inputs.\n\nScope and review limits\n\nThis is a sharp single-use, perfect-decoding theorem. It does not derive a general mutual-information or asymptotic capacity theorem for noisy channels, the restricted linear-optics analyzer no-go, the Barreiro/Williams fitted capacities, or source provenance. The message family shares Bob's initial marginal; a separate theorem derives that property from local CPTP encoding.\n\nSource review: Codex validation trail reviewer \u00b7 2026-10-13\n\n1 registered claims \u00b7 4 source leads\n\nBennett & Wiesner, PRL 69, 2881 (1992) Source \u2197\n\nTrace in Atlas \u2197\nLean source"
+        },
+        {
+          "name": "hom_dip_hom_1987",
+          "badge": "Derivation trail unreviewed",
+          "text": "Benchmark annotation: true. This metadata is distinct from the registered theorem and derivation review.\n\nQUANTUM INFO / 1987\nHOM dip visibility (Hong-Ou-Mandel 1987 original)\nDerivation trail unreviewed\n0.83 \u00b1 0.05\ndimensionless (visibility V)\n\nDeclared band: [0.78, 0.88]\n\nThe formal comparison and the derivation of its physical prediction are separate checks. This row has no current authored derivation review.\n\nRecorded input\nPhysProof.hom_dip_hom_1987\nRegistered comparison\nPhysProof.homDipTest_consistent\nSingle theorem\nPhysProof.unified_validation_with_finite_mass\n\nThe trail is a reading guide. Its links do not assert that one step logically implies the next.\n\nValues and uncertainties are encoded inputs. A source reference or metadata pass flag alone does not certify the experiment or derive its prediction.\n\n3 registered claims \u00b7 3 source leads\n\nHong, Ou & Mandel, PRL 59, 2044 (1987) Source \u2197\n\nTrace in Atlas \u2197\nLean source"
+        },
+        {
+          "name": "hom_dip_on_chip_modern",
+          "badge": "Derivation trail unreviewed",
+          "text": "Benchmark annotation: true. This metadata is distinct from the registered theorem and derivation review.\n\nQUANTUM INFO / 2022\nHOM dip visibility (modern on-chip silicon photonics)\nDerivation trail unreviewed\n0.99 \u00b1 0.01\ndimensionless (visibility V)\n\nDeclared band: [0.98, 1.00]\n\nThe formal comparison and the derivation of its physical prediction are separate checks. This row has no current authored derivation review.\n\nRecorded input\nPhysProof.hom_dip_on_chip_modern\nRegistered comparison\nPhysProof.homDipModernTest_consistent\nSingle theorem\nPhysProof.unified_validation_with_finite_mass\n\nThe trail is a reading guide. Its links do not assert that one step logically implies the next.\n\nValues and uncertainties are encoded inputs. A source reference or metadata pass flag alone does not certify the experiment or derive its prediction.\n\n3 registered claims \u00b7 3 source leads\n\nLang et al., Optics Express 30, 26 (2022) (as previously cited). CITATION DEFECT (s921): the DOI 10.1364/OE.462442 does not resolve and no matching 2022 Optics Express on-chip HOM paper by Lang was found; numbers kept unchanged pending owner decision \u2014 see META/experimental-validation-2026-10-07/ledger-quantum_info.md\n\nTrace in Atlas \u2197\nLean source"
+        },
+        {
+          "name": "hom_classical_ceiling",
+          "badge": "Derivation trail unreviewed",
+          "text": "Benchmark annotation: true. This metadata is distinct from the registered theorem and derivation review.\n\nQUANTUM INFO / 1989\nClassical (distinguishable-photon) ceiling on HOM visibility\nDerivation trail unreviewed\n0.5 \u00b1 0\ndimensionless (visibility V)\n\nDeclared band: [0, 0.5]\n\nThe formal comparison and the derivation of its physical prediction are separate checks. This row has no current authored derivation review.\n\nRecorded input\nPhysProof.hom_classical_ceiling\nRegistered comparison\nPhysProof.homClassicalCeilingTest_consistent\nSingle theorem\nPhysProof.unified_validation_with_finite_mass\n\nThe trail is a reading guide. Its links do not assert that one step logically implies the next.\n\nValues and uncertainties are encoded inputs. A source reference or metadata pass flag alone does not certify the experiment or derive its prediction.\n\n1 registered claims \u00b7 3 source leads\n\nFearn & Loudon, JOSA B 6, 917 (1989) Source \u2197\n\nTrace in Atlas \u2197\nLean source"
+        }
+      ],
+      "layout": {
+        "innerWidth": 1440,
+        "documentWidth": 1440,
+        "mathErrors": []
+      }
+    },
+    {
+      "surface": "derived-modal",
+      "width": 390,
+      "header": [
+        {
+          "text": "3597 domains by benchmark record count\u25b26empirical",
+          "title": "Empirical validation \u2014 359 benchmark rows across 7 domains \u2014 352 pass, 6 flagged (1 model mismatch + 1 open tension + 1 refuted prediction + 2 negative controls + 1 flagged comparison), 1 unscored \u00b7 12/22 bundled comparisons return pass under their implemented rules; unsupported types are unevaluated (separate from the Lean benchmark rows) \u00b7 Click to explore records, exceptions, and the bundled checks.",
+          "onclick": "showStatTip('validation')"
+        },
+        {
+          "text": "\u22a2 9748/104 validation files carry a name markerderived",
+          "title": "Source-marked derivation bridges: 97 theorem names matching *_matches_derived*. Naming markers are distinct from reviewed bound rows and build evidence \u2014 markers in 48 of 104 validation files. Click for reviewed trails, scope, and the name-marker ledger.",
+          "onclick": "showStatTip('derived')"
+        }
+      ],
+      "hero": "\u22a2 97 NAMED THEOREM MARKERS",
+      "disclosures": [
+        {
+          "title": "Margolus-Levitin speed-limit coefficient (\u03c4\u00b7<E> / \u210f min = \u03c0/2)",
+          "text": "Margolus-Levitin speed-limit coefficient (\u03c4\u00b7<E> / \u210f min = \u03c0/2)\nReviewed derivation trail\n\nEvery normalized finite complex state with nonnegative fixed spectral energies, positive hbar, nonnegative time and an evolved state orthogonal to its initial state obeys pi*hbar/2 <= mean(E)*t. A balanced two-level state attains equality, and its exact pi/2 coefficient lies in the stored rounding interval.\n\nInputs. The finite spectral evolution, normalization and energy assumptions specify the mathematical model. The recorded coefficient and rounding interval are external inputs to the comparison: this row is a theoretical reference, not an apparatus observation.\n\nLimits. This finite-state result does not retire the opaque general-carrier Margolus-Levitin axiom or cover general driven, open or infinite-spectrum dynamics. Exact membership in the stored interval is an arithmetic comparison, not a new observation or independent experimental validation.\n\nReview by Codex validation dashboard worker \u00b7 2026-10-13. A source review is separate from a build receipt and from experimental source authentication.\n\nOpen this validation trail \u2197",
+          "href": "/validation?experiment=margolus_levitin_saturation_coefficient-911d950a"
+        },
+        {
+          "title": "BCS gap ratio 2Delta/kT_c (conventional)",
+          "text": "BCS gap ratio 2Delta/kT_c (conventional)\nReviewed derivation trail\n\nThe specified closed form 2*pi*exp(-gamma) lies in [3.52, 3.54], inside the stored measurement interval [3.51, 3.55]. Its difference from the recorded central value 3.53 is at most 0.01; adding 0.10 to the formula places it outside that interval.\n\nInputs. The stored central value and uncertainty are external inputs. The formula is specified mathematically; harmonic-sum and exponential estimates certify its numerical enclosure.\n\nLimits. This proves a formula enclosure and deterministic interval comparison. It does not derive the microscopic BCS gap equation, its weak-coupling limit or material applicability, authenticate the stored source value, or establish a statistical confidence level.\n\nReview by Codex validation dashboard worker \u00b7 2026-10-13. A source review is separate from a build receipt and from experimental source authentication.\n\nOpen this validation trail \u2197",
+          "href": "/validation?experiment=bcs_gap_ratio-98814e70"
+        },
+        {
+          "title": "Bu\u017eek-Hillery 1->2 universal cloning ceiling F = 5/6 \u2248 0.8333",
+          "text": "Bu\u017eek-Hillery 1->2 universal cloning ceiling F = 5/6 \u2248 0.8333\nReviewed derivation trail\n\nFor every CPTP channel from one qubit to two qubits, any common fidelity guaranteed for both clones on every pure input is at most 5/6. An explicit CPTP Bu\u017eek-Hillery channel attains 5/6 on both clones for every pure input, and the stored theoretical reference differs from 5/6 by at most 0.0001.\n\nInputs. Complete positivity, trace preservation and normalized pure qubit inputs specify the channel model. The rounded reference coefficient is among the external inputs to the comparison; it is not an apparatus observation. The universal upper bound assumes neither covariance nor exchange symmetry.\n\nLimits. The finite six-Pauli-state Choi certificate proves the worst-case common guarantee bound and the explicit channel proves sharpness. It does not establish a Haar-integral identity, general 1-to-N or phase-covariant optimality, or that a postselected apparatus is a deterministic CPTP channel.\n\nReview by Codex validation dashboard worker \u00b7 2026-10-13. A source review is separate from a build receipt and from experimental source authentication.\n\nOpen this validation trail \u2197",
+          "href": "/validation?experiment=buzek_hillery_universal_1to2_ceiling-87e9d8be"
+        },
+        {
+          "title": "Lamas-Linares 2002 single-photon parametric cloning (F)",
+          "text": "Lamas-Linares 2002 single-photon parametric cloning (F)\nReviewed derivation trail\n\nThe entire encoded Lamas-Linares value-plus-or-minus-uncertainty interval lies below 5/6, the proved upper bound on a common fidelity guaranteed for both outputs of every universal CPTP one-to-two-qubit cloner.\n\nInputs. The measured fidelity and encoded uncertainty are external inputs. The channel theorem quantifies over all completely positive trace-preserving qubit-to-two-qubit maps and pure inputs; it does not infer this model from the recorded experiment.\n\nLimits. Interval containment is a deterministic comparison, not authentication of the measurement or its uncertainty and not a statistical significance result. In particular, this review does not identify the postselected apparatus with a deterministic CPTP channel or prove that the reported fidelity is a universal worst-case common guarantee. It does not review the neighboring NMR or phase-covariant records.\n\nReview by Codex validation dashboard worker \u00b7 2026-10-13. A source review is separate from a build receipt and from experimental source authentication.\n\nOpen this validation trail \u2197",
+          "href": "/validation?experiment=lamas_linares_photon_cloning_fidelity-f54bbd01"
+        },
+        {
+          "title": "Quantum teleportation fidelity (Micius 2017)",
+          "text": "Quantum teleportation fidelity (Micius 2017)\nReviewed derivation trail\n\nEvery finite deterministic measure-and-prepare qubit channel has equal-weight six-Pauli-input average fidelity at most 2/3. An explicit Pauli measurement-and-preparation channel attains 2/3 on every pure input. The entire encoded Micius interval [0.79, 0.81] lies above every such classical six-state mean.\n\nInputs. The stored central value and uncertainty are external inputs. The theorem specifies arbitrary finite positive measurement effects summing to identity and positive trace-one prepared states, and verifies the corresponding CPTP channel action.\n\nLimits. The ceiling bounds the six-state average and a uniform pure-input guarantee, not the score on one known state. A fixed-output channel can score one on a known input. Identifying the postselected optical experiment with this deterministic channel score requires external apparatus, sampling and postselection justification. No Haar-integral theorem, continuous-outcome result, source-authentication claim or statistical confidence level is established.\n\nReview by Codex validation trail reviewer \u00b7 2026-10-13. A source review is separate from a build receipt and from experimental source authentication.\n\nOpen this validation trail \u2197",
+          "href": "/validation?experiment=teleportation_fidelity-61ac9314"
+        },
+        {
+          "title": "Superdense coding quantum maximum 2 bits/qubit (Bennett-Wiesner 1992)",
+          "text": "Superdense coding quantum maximum 2 bits/qubit (Bennett-Wiesner 1992)\nReviewed derivation trail\n\nOne transmitted qubit supports at most four perfectly distinguishable messages under arbitrary finite pre-shared entanglement, local CPTP encoding and a joint POVM decoder. The explicit local Pauli encoding and normalized Bell measurement achieve four, so the ideal single-use zero-error alphabet carries log2(4) = 2 bits.\n\nInputs. The stored two-bit value is an exact theoretical reference, not an apparatus observation. Quantum state, CPTP and Born/POVM rules specify the finite operational model. Measured noisy channel capacities in neighboring rows remain external inputs.\n\nLimits. This is a sharp single-use, perfect-decoding theorem. It does not derive a general mutual-information or asymptotic capacity theorem for noisy channels, the restricted linear-optics analyzer no-go, the Barreiro/Williams fitted capacities, or source provenance. The message family shares Bob's initial marginal; a separate theorem derives that property from local CPTP encoding.\n\nReview by Codex validation trail reviewer \u00b7 2026-10-13. A source review is separate from a build receipt and from experimental source authentication.\n\nOpen this validation trail \u2197",
+          "href": "/validation?experiment=sdc_quantum_theoretical_maximum-01b1edcb"
+        }
+      ],
+      "hom": {
+        "text": "Separate HOM model law. Unitary two-photon evolution derives the interference dip and polarization-overlap visibility. The recorded visibility windows remain unreviewed as derived bounds: this formalization does not supply an independently measured overlap parameter that predicts those windows. Inspect the finite HOM state derivation \u2197",
+        "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FHongOuMandel.lean"
+      },
+      "layout": {
+        "innerWidth": 390,
+        "documentWidth": 390,
+        "scopeWidth": 369,
+        "scopeScrollWidth": 369,
+        "mathErrors": []
+      },
+      "interaction": "Native touch taps open all six disclosures"
+    },
+    {
+      "surface": "validation-modal",
+      "width": 390,
+      "records": [
+        {
+          "name": "teleportation_fidelity",
+          "text": "RECORD 300 / 359\n\u2713 recorded pass\nQuantum teleportation fidelity (Micius 2017)\n\nThis is the verdict recorded in the benchmark metadata. Inspect the source for the exact statement, premises, and proof.\n\nThe stated band is preserved below. This record has no finite interval diagram.\n\nREVIEWED DERIVATION TRAIL\n\nEvery finite deterministic measure-and-prepare qubit channel has equal-weight six-Pauli-input average fidelity at most 2/3. An explicit Pauli measurement-and-preparation channel attains 2/3 on every pure input. The entire encoded Micius interval [0.79, 0.81] lies above every such classical six-state mean.\n\nInputs. The stored central value and uncertainty are external inputs. The theorem specifies arbitrary finite positive measurement effects summing to identity and positive trace-one prepared states, and verifies the corresponding CPTP channel action.\n\nLimits. The ceiling bounds the six-state average and a uniform pure-input guarantee, not the score on one known state. A fixed-output channel can score one on a known input. Identifying the postselected optical experiment with this deterministic channel score requires external apparatus, sampling and postselection justification. No Haar-integral theorem, continuous-outcome result, source-authentication claim or statistical confidence level is established.\n\nReview by Codex validation trail reviewer \u00b7 2026-10-13. A source review is separate from a build receipt and from experimental source authentication.\n\nOpen this validation trail \u2197\nStored value\n0.8\n\u00b1 0.01\nUnit\ndimensionless\nStated band\n[2/3, 1]\n\nQM fidelity > classical limit\n\nPROVENANCE SUPPLIED WITH THIS RECORD\n\nSee the Lean source for reference details.\n\nUSTC/Micius \u00b7 2017\n\nOpen Lean source \u2197\nRead reference \u2197",
+          "link": "/validation?experiment=teleportation_fidelity-61ac9314"
+        },
+        {
+          "name": "sdc_quantum_theoretical_maximum",
+          "text": "RECORD 298 / 359\n\u2713 recorded pass\nSuperdense coding quantum maximum 2 bits/qubit (Bennett-Wiesner 1992)\n\nThis is the verdict recorded in the benchmark metadata. Inspect the source for the exact statement, premises, and proof.\n\nSTATED BAND\nVALUE \u00b1 UNCERTAINTY\nSame horizontal scale. Values below retain the stored precision.\nREVIEWED DERIVATION TRAIL\n\nOne transmitted qubit supports at most four perfectly distinguishable messages under arbitrary finite pre-shared entanglement, local CPTP encoding and a joint POVM decoder. The explicit local Pauli encoding and normalized Bell measurement achieve four, so the ideal single-use zero-error alphabet carries log2(4) = 2 bits.\n\nInputs. The stored two-bit value is an exact theoretical reference, not an apparatus observation. Quantum state, CPTP and Born/POVM rules specify the finite operational model. Measured noisy channel capacities in neighboring rows remain external inputs.\n\nLimits. This is a sharp single-use, perfect-decoding theorem. It does not derive a general mutual-information or asymptotic capacity theorem for noisy channels, the restricted linear-optics analyzer no-go, the Barreiro/Williams fitted capacities, or source provenance. The message family shares Bob's initial marginal; a separate theorem derives that property from local CPTP encoding.\n\nReview by Codex validation trail reviewer \u00b7 2026-10-13. A source review is separate from a build receipt and from experimental source authentication.\n\nOpen this validation trail \u2197\nStored value\n2\n\u00b1 0\nUnit\nbits per transmitted qubit\nStated band\n[2, 2]\n\nBennett-Wiesner: perfect 4-outcome Bell-state measurement saturates 2 bits/qubit\n\nPROVENANCE SUPPLIED WITH THIS RECORD\n\nSee the Lean source for reference details.\n\nTheoretical (protocol definitional maximum) \u00b7 1992\n\nOpen Lean source \u2197\nRead reference \u2197",
+          "link": "/validation?experiment=sdc_quantum_theoretical_maximum-01b1edcb"
+        },
+        {
+          "name": "hom_dip_hom_1987",
+          "text": "RECORD 281 / 359\n\u2713 recorded pass\nHOM dip visibility (Hong-Ou-Mandel 1987 original)\n\nThis is the verdict recorded in the benchmark metadata. Inspect the source for the exact statement, premises, and proof.\n\nSTATED BAND\nVALUE \u00b1 UNCERTAINTY\nSame horizontal scale. Values below retain the stored precision.\nDERIVATION TRAIL UNREVIEWED\n\nA recorded pass does not establish a reviewed derivation.\n\nOpen this validation trail \u2197\nStored value\n0.83\n\u00b1 0.05\nUnit\ndimensionless (visibility V)\nStated band\n[0.78, 0.88]\n\noriginal HOM 1987 observation window\n\nPROVENANCE SUPPLIED WITH THIS RECORD\n\nSee the Lean source for reference details.\n\nUniversity of Rochester \u00b7 1987\n\nOpen Lean source \u2197\nRead reference \u2197",
+          "link": "/validation?experiment=hom_dip_hom_1987-2358cfc6"
+        },
+        {
+          "name": "hom_dip_on_chip_modern",
+          "text": "RECORD 282 / 359\n\u2713 recorded pass\nHOM dip visibility (modern on-chip silicon photonics)\n\nThis is the verdict recorded in the benchmark metadata. Inspect the source for the exact statement, premises, and proof.\n\nSTATED BAND\nVALUE \u00b1 UNCERTAINTY\nSame horizontal scale. Values below retain the stored precision.\nDERIVATION TRAIL UNREVIEWED\n\nA recorded pass does not establish a reviewed derivation.\n\nOpen this validation trail \u2197\nStored value\n0.99\n\u00b1 0.01\nUnit\ndimensionless (visibility V)\nStated band\n[0.98, 1.00]\n\nnear-ideal quantum indistinguishability\n\nPROVENANCE SUPPLIED WITH THIS RECORD\n\nSee the Lean source for reference details.\n\nNIST/NTU (as recorded; unverified) \u00b7 2022\n\nOpen Lean source \u2197\nNo DOI recorded",
+          "link": "/validation?experiment=hom_dip_on_chip_modern-7680c957"
+        },
+        {
+          "name": "hom_classical_ceiling",
+          "text": "RECORD 283 / 359\n\u2713 recorded pass\nClassical (distinguishable-photon) ceiling on HOM visibility\n\nThis is the verdict recorded in the benchmark metadata. Inspect the source for the exact statement, premises, and proof.\n\nSTATED BAND\nVALUE \u00b1 UNCERTAINTY\nSame horizontal scale. Values below retain the stored precision.\nDERIVATION TRAIL UNREVIEWED\n\nA recorded pass does not establish a reviewed derivation.\n\nOpen this validation trail \u2197\nStored value\n0.5\n\u00b1 0\nUnit\ndimensionless (visibility V)\nStated band\n[0, 0.5]\n\nFearn-Loudon 1989 classical bound\n\nPROVENANCE SUPPLIED WITH THIS RECORD\n\nSee the Lean source for reference details.\n\n(theoretical) \u00b7 1989\n\nOpen Lean source \u2197\nRead reference \u2197",
+          "link": "/validation?experiment=hom_classical_ceiling-b493bf44"
+        }
+      ],
+      "layout": {
+        "innerWidth": 390,
+        "documentWidth": 390,
+        "scopeWidth": 369,
+        "scopeScrollWidth": 369,
+        "mathErrors": []
+      }
+    },
+    {
+      "surface": "source-anchor",
+      "width": 390,
+      "name": "teleportation_fidelity",
+      "expected": {
+        "name": "PhysProof.teleportation_interval_above_classical_channel",
+        "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+        "line": 296,
+        "role": "bridge",
+        "label": "Every classical six-state mean lies below the recorded interval"
+      },
+      "opened": {
+        "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+        "url": "https://physproof.thisness.us/?file=PhysProof%2FValidation%2FQuantumInfo%2FTeleportationTest.lean#L296",
+        "line": "296theorem teleportation_interval_above_classical_channel {\u03b9 : Type*} [Fintype \u03b9]"
+      },
+      "layout": {
+        "innerWidth": 390,
+        "documentWidth": 390,
+        "mathErrors": []
+      }
+    },
+    {
+      "surface": "source-anchor",
+      "width": 390,
+      "name": "sdc_quantum_theoretical_maximum",
+      "expected": {
+        "name": "PhysProof.sdc_quantum_max_operational_matches_derived",
+        "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+        "line": 593,
+        "role": "bridge",
+        "label": "Stored two-bit reference equals the sharp finite protocol value"
+      },
+      "opened": {
+        "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+        "url": "https://physproof.thisness.us/?file=PhysProof%2FValidation%2FQuantumInfo%2FSuperDenseCodingTest.lean#L593",
+        "line": "593theorem sdc_quantum_max_operational_matches_derived :"
+      },
+      "layout": {
+        "innerWidth": 390,
+        "documentWidth": 390,
+        "mathErrors": []
+      }
+    },
+    {
+      "surface": "validation-catalogue",
+      "width": 390,
+      "counts": {
+        "rows": 359,
+        "registered": 261,
+        "reviewed": 22,
+        "source_audited": 10,
+        "predictions": 249,
+        "bands": 60,
+        "refutations": 88,
+        "domains": {
+          "information_theory": 47,
+          "other": 77,
+          "condensed_matter": 28,
+          "cosmology_gravity": 42,
+          "particle_physics": 88,
+          "quantum_info": 43,
+          "quantum_gravity": 34
+        }
+      },
+      "selections": [
+        {
+          "name": "teleportation_fidelity",
+          "badge": "Reviewed bound trail",
+          "text": "Benchmark annotation: true. This metadata is distinct from the registered theorem and derivation review.\n\nQUANTUM INFO / 2017\nQuantum teleportation fidelity (Micius 2017)\nReviewed bound trail\n0.8 \u00b1 0.01\ndimensionless\n\nDeclared band: [2/3, 1]\n\nEvery finite deterministic measure-and-prepare qubit channel has equal-weight six-Pauli-input average fidelity at most 2/3. An explicit Pauli measurement-and-preparation channel attains 2/3 on every pure input. The entire encoded Micius interval [0.79, 0.81] lies above every such classical six-state mean.\n\nFinite measure-and-prepare action is an actual CPTP map\nPhysProof.Quantum.ClassicalTeleportation.Channel.toCPTP_map\nExact six-Pauli-state second moment\nPhysProof.Quantum.ClassicalTeleportation.pauli_second_moment\nArbitrary finite classical channel mean is at most 2/3\nPhysProof.Quantum.ClassicalTeleportation.sixStateFidelity_le\nExplicit channel attains 2/3 on every pure input\nPhysProof.Quantum.ClassicalTeleportation.pauliChannel_fidelity\nEvery classical six-state mean lies below the recorded interval\nPhysProof.teleportation_interval_above_classical_channel\nKnown-state counterexample rejects a pointwise reading\nPhysProof.Quantum.ClassicalTeleportation.individual_input_can_exceed_ceiling\nA downward-shifted interval loses the claimed advantage\nPhysProof.teleportation_shifted_interval_rejected\nRecorded input\nPhysProof.teleportation_fidelity\nRegistered comparison\nPhysProof.teleportationTest_consistent\nSingle theorem\nPhysProof.unified_validation_with_finite_mass\n\nThe trail is a reading guide. Its links do not assert that one step logically implies the next.\n\nThe stored central value and uncertainty are external inputs. The theorem specifies arbitrary finite positive measurement effects summing to identity and positive trace-one prepared states, and verifies the corresponding CPTP channel action.\n\nScope and review limits\n\nThe ceiling bounds the six-state average and a uniform pure-input guarantee, not the score on one known state. A fixed-output channel can score one on a known input. Identifying the postselected optical experiment with this deterministic channel score requires external apparatus, sampling and postselection justification. No Haar-integral theorem, continuous-outcome result, source-authentication claim or statistical confidence level is established.\n\nSource review: Codex validation trail reviewer \u00b7 2026-10-13\n\n1 registered claims \u00b7 1 source leads\n\nRen et al., Nature 549, 70-73 (2017) Source \u2197\n\nTrace in Atlas \u2197\nLean source"
+        },
+        {
+          "name": "sdc_quantum_theoretical_maximum",
+          "badge": "Reviewed bound trail",
+          "text": "Benchmark annotation: true. This metadata is distinct from the registered theorem and derivation review.\n\nQUANTUM INFO / 1992\nSuperdense coding quantum maximum 2 bits/qubit (Bennett-Wiesner 1992)\nReviewed bound trail\n2 \u00b1 0\nbits per transmitted qubit\n\nDeclared band: [2, 2]\n\nOne transmitted qubit supports at most four perfectly distinguishable messages under arbitrary finite pre-shared entanglement, local CPTP encoding and a joint POVM decoder. The explicit local Pauli encoding and normalized Bell measurement achieve four, so the ideal single-use zero-error alphabet carries log2(4) = 2 bits.\n\nLocal CPTP encoding preserves Bob's marginal\nPhysProof.Quantum.SuperdenseCoding.local_channel_marginal\nSum of decoding success probabilities is at most four\nPhysProof.Quantum.SuperdenseCoding.total_success_le_four\nAt most four perfectly decoded local-channel messages\nPhysProof.Quantum.SuperdenseCoding.local_channels_perfect_bound\nLocal Pauli operations create the four encoded Bell states\nPhysProof.Quantum.SuperdenseCoding.bell_encoding_local\nNormalized Bell POVM decodes the four messages exactly\nPhysProof.Quantum.SuperdenseCoding.bellCode_perfect\nStored two-bit reference equals the sharp finite protocol value\nPhysProof.sdc_quantum_max_operational_matches_derived\nFive perfectly decoded messages are impossible\nPhysProof.Quantum.SuperdenseCoding.five_messages_rejected\nRecorded input\nPhysProof.sdc_quantum_theoretical_maximum\nRegistered comparison\nPhysProof.sdcQuantumMaxTest_consistent\nSingle theorem\nPhysProof.unified_validation_with_finite_mass\n\nThe trail is a reading guide. Its links do not assert that one step logically implies the next.\n\nThe stored two-bit value is an exact theoretical reference, not an apparatus observation. Quantum state, CPTP and Born/POVM rules specify the finite operational model. Measured noisy channel capacities in neighboring rows remain external inputs.\n\nScope and review limits\n\nThis is a sharp single-use, perfect-decoding theorem. It does not derive a general mutual-information or asymptotic capacity theorem for noisy channels, the restricted linear-optics analyzer no-go, the Barreiro/Williams fitted capacities, or source provenance. The message family shares Bob's initial marginal; a separate theorem derives that property from local CPTP encoding.\n\nSource review: Codex validation trail reviewer \u00b7 2026-10-13\n\n1 registered claims \u00b7 4 source leads\n\nBennett & Wiesner, PRL 69, 2881 (1992) Source \u2197\n\nTrace in Atlas \u2197\nLean source"
+        },
+        {
+          "name": "hom_dip_hom_1987",
+          "badge": "Derivation trail unreviewed",
+          "text": "Benchmark annotation: true. This metadata is distinct from the registered theorem and derivation review.\n\nQUANTUM INFO / 1987\nHOM dip visibility (Hong-Ou-Mandel 1987 original)\nDerivation trail unreviewed\n0.83 \u00b1 0.05\ndimensionless (visibility V)\n\nDeclared band: [0.78, 0.88]\n\nThe formal comparison and the derivation of its physical prediction are separate checks. This row has no current authored derivation review.\n\nRecorded input\nPhysProof.hom_dip_hom_1987\nRegistered comparison\nPhysProof.homDipTest_consistent\nSingle theorem\nPhysProof.unified_validation_with_finite_mass\n\nThe trail is a reading guide. Its links do not assert that one step logically implies the next.\n\nValues and uncertainties are encoded inputs. A source reference or metadata pass flag alone does not certify the experiment or derive its prediction.\n\n3 registered claims \u00b7 3 source leads\n\nHong, Ou & Mandel, PRL 59, 2044 (1987) Source \u2197\n\nTrace in Atlas \u2197\nLean source"
+        },
+        {
+          "name": "hom_dip_on_chip_modern",
+          "badge": "Derivation trail unreviewed",
+          "text": "Benchmark annotation: true. This metadata is distinct from the registered theorem and derivation review.\n\nQUANTUM INFO / 2022\nHOM dip visibility (modern on-chip silicon photonics)\nDerivation trail unreviewed\n0.99 \u00b1 0.01\ndimensionless (visibility V)\n\nDeclared band: [0.98, 1.00]\n\nThe formal comparison and the derivation of its physical prediction are separate checks. This row has no current authored derivation review.\n\nRecorded input\nPhysProof.hom_dip_on_chip_modern\nRegistered comparison\nPhysProof.homDipModernTest_consistent\nSingle theorem\nPhysProof.unified_validation_with_finite_mass\n\nThe trail is a reading guide. Its links do not assert that one step logically implies the next.\n\nValues and uncertainties are encoded inputs. A source reference or metadata pass flag alone does not certify the experiment or derive its prediction.\n\n3 registered claims \u00b7 3 source leads\n\nLang et al., Optics Express 30, 26 (2022) (as previously cited). CITATION DEFECT (s921): the DOI 10.1364/OE.462442 does not resolve and no matching 2022 Optics Express on-chip HOM paper by Lang was found; numbers kept unchanged pending owner decision \u2014 see META/experimental-validation-2026-10-07/ledger-quantum_info.md\n\nTrace in Atlas \u2197\nLean source"
+        },
+        {
+          "name": "hom_classical_ceiling",
+          "badge": "Derivation trail unreviewed",
+          "text": "Benchmark annotation: true. This metadata is distinct from the registered theorem and derivation review.\n\nQUANTUM INFO / 1989\nClassical (distinguishable-photon) ceiling on HOM visibility\nDerivation trail unreviewed\n0.5 \u00b1 0\ndimensionless (visibility V)\n\nDeclared band: [0, 0.5]\n\nThe formal comparison and the derivation of its physical prediction are separate checks. This row has no current authored derivation review.\n\nRecorded input\nPhysProof.hom_classical_ceiling\nRegistered comparison\nPhysProof.homClassicalCeilingTest_consistent\nSingle theorem\nPhysProof.unified_validation_with_finite_mass\n\nThe trail is a reading guide. Its links do not assert that one step logically implies the next.\n\nValues and uncertainties are encoded inputs. A source reference or metadata pass flag alone does not certify the experiment or derive its prediction.\n\n1 registered claims \u00b7 3 source leads\n\nFearn & Loudon, JOSA B 6, 917 (1989) Source \u2197\n\nTrace in Atlas \u2197\nLean source"
+        }
+      ],
+      "layout": {
+        "innerWidth": 390,
+        "documentWidth": 390,
+        "mathErrors": []
+      }
+    }
+  ]
+}
