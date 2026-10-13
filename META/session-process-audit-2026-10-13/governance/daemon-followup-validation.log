@@ -1,0 +1,88 @@
+$ /usr/bin/python3 /home/mischa/.codex/worktrees/session-governance-audit/PhysProof/META/session-process-audit-2026-10-13/governance/daemon-followup-fixtures.py
+F.FFFF..FF
+======================================================================
+FAIL: test_delayed_singleton_receipt_is_required_before_registering (__main__.LauncherReadinessTests.test_delayed_singleton_receipt_is_required_before_registering)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-governance-audit/PhysProof/META/session-process-audit-2026-10-13/governance/daemon-followup-fixtures.py", line 143, in test_delayed_singleton_receipt_is_required_before_registering
+    self.assertIn("ticks=3", result.stdout)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ticks=3' not found in '   Sysmetrics daemon: PID 1330852 (30s interval)\nticks=1\n'
+
+======================================================================
+FAIL: test_failed_duplicate_signal_preserves_failure (__main__.LauncherReadinessTests.test_failed_duplicate_signal_preserves_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-governance-audit/PhysProof/META/session-process-audit-2026-10-13/governance/daemon-followup-fixtures.py", line 71, in test_failed_duplicate_signal_preserves_failure
+    self.assertNotEqual(result.returncode, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_lock_timeout_cannot_create_registry_receipt (__main__.LauncherReadinessTests.test_lock_timeout_cannot_create_registry_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-governance-audit/PhysProof/META/session-process-audit-2026-10-13/governance/daemon-followup-fixtures.py", line 134, in test_lock_timeout_cannot_create_registry_receipt
+    self.assertNotEqual(result.returncode, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_matching_signal_failure_is_not_success (__main__.LauncherReadinessTests.test_matching_signal_failure_is_not_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-governance-audit/PhysProof/META/session-process-audit-2026-10-13/governance/daemon-followup-fixtures.py", line 40, in test_matching_signal_failure_is_not_success
+    self.assertNotEqual(result.returncode, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_missing_readiness_times_out_and_cleans_launched_process (__main__.LauncherReadinessTests.test_missing_readiness_times_out_and_cleans_launched_process)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-governance-audit/PhysProof/META/session-process-audit-2026-10-13/governance/daemon-followup-fixtures.py", line 149, in test_missing_readiness_times_out_and_cleans_launched_process
+    self.assertNotEqual(result.returncode, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_surviving_duplicate_prevents_success (__main__.LauncherReadinessTests.test_surviving_duplicate_prevents_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-governance-audit/PhysProof/META/session-process-audit-2026-10-13/governance/daemon-followup-fixtures.py", line 78, in test_surviving_duplicate_prevents_success
+    self.assertNotEqual(result.returncode, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_surviving_wedged_daemon_is_not_replaced (__main__.LauncherReadinessTests.test_surviving_wedged_daemon_is_not_replaced)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-governance-audit/PhysProof/META/session-process-audit-2026-10-13/governance/daemon-followup-fixtures.py", line 96, in test_surviving_wedged_daemon_is_not_replaced
+    self.assertNotEqual(result.returncode, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.037s
+
+FAILED (failures=7)
+exit: 1
+$ git apply --check /home/mischa/.codex/worktrees/session-governance-audit/PhysProof/META/session-process-audit-2026-10-13/governance/daemon-followup.patch
+exit: 0
+$ git apply /home/mischa/.codex/worktrees/session-governance-audit/PhysProof/META/session-process-audit-2026-10-13/governance/daemon-followup.patch
+exit: 0
+$ bash -n scripts/start-daemons.sh
+exit: 0
+$ /usr/bin/python3 tests/test-session-daemons.py
+........................
+----------------------------------------------------------------------
+Ran 24 tests in 0.143s
+
+OK
+exit: 0
+$ bash -c <extracted launcher functions> fixture <temporary source>
+   Sysmetrics daemon: FAILED to start (PID 1331120 exited before readiness) — NOT registered
+exit: 1
+actual producer held-lock elapsed: 10.105s
+Actual producer lock timeout rejected without PID/registry publication.
