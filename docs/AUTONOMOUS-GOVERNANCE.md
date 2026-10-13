@@ -167,13 +167,15 @@ Last updated: 2026-04-24 (session 310)
 
 **At session start** (`start-session.sh` Step 0c):
 1. `temporal-check.sh` writes `.temporal-state.json`
-2. `proposal-queue.py list` → `/tmp/proposal-queue-open.log`
-3. `extract-heartbeat-signals.py` → `/tmp/heartbeat-signals-open.log`
-4. `governance-state.py` (after temporal) → `/tmp/governance-state-open.log`
+2. `proposal-queue.py list` → `$TMPDIR_SESSION/proposal-queue-open.log`
+3. `extract-heartbeat-signals.py` → `$TMPDIR_SESSION/heartbeat-signals-open.log`
+4. `governance-state.py` (after all three producers) → `$TMPDIR_SESSION/governance-state-open.log`
 5. The agent reads `DIRECTIVES.md` as part of the mandatory core
 6. Briefing composer injects Governance + Temporal capsules into briefing
 
-These steps produce inputs consumed by `compose-briefing.py`. Runtime depends
+Per-run logs are copied to `.state/cache/`; failed commands leave
+`.governance-open-incomplete`, which the briefing surfaces. These steps produce
+inputs consumed by `compose-briefing.py`. Runtime depends
 on the current checkout and tools; the original timing is not a performance
 guarantee. The standalone `make governance-full` has explicit dependencies:
 directive audit before meta-review, and temporal capture plus meta-review
@@ -187,7 +189,7 @@ this ordering and its failure paths with local fixtures.
   other actions follow the applicable proposal/approval level
 - Level-1 actions proceed normally; live feed carries the audit trail
 
-**At session end** (`end-session.sh` — *auto-wired*, two new parallel blocks):
+**At session end** (`end-session.sh`):
 
 *Truth audit* (before integrity gate):
 - `validate-statements.py` — catches vacuous/false/circular statements
@@ -197,9 +199,11 @@ this ordering and its failure paths with local fixtures.
 - Emits a `stuck` live-feed event on any `LIKELY_BUG` finding
 
 *Governance closing* (after Effort Protocol gate):
-- `governance-state.py` — end-of-session snapshot
-- `directive-audit.py` — did the session honour DIRECTIVES.md?
-- `meta-review.py` — drift detection (self-gates on cadence)
+- `temporal-check.sh` refreshes temporal evidence
+- `directive-audit.py` checks the current directives
+- `meta-review.py` consumes the refreshed audit (self-gates on cadence)
+- `governance-state.py` captures the final aggregate state
+- Command failures stop closeout before commit/publication; findings retain their advisory policy
 - Emits `stuck` on directive violations, `insight` on meta-review drift
 
 Learning loop, proposal expirations, and phantom-session guard continue as before.

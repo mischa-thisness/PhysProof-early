@@ -96,7 +96,30 @@ signal_daemon() {
     local pid="$1" name="$2" sig="$3"
     # Recheck at each signal, including after a grace period. A basename match
     # is insufficient: another checkout can legitimately run the same script.
-    pid_matches "$pid" "$name" && kill "-$sig" "$pid" 2>/dev/null || true
+    pid_matches "$pid" "$name" || return 0
+    if kill "-$sig" "$pid" 2>/dev/null; then
+        return 0
+    fi
+    # A process can exit between the identity check and the signal. Only a
+    # still-matching process makes a rejected signal an operational failure.
+    pid_matches "$pid" "$name" || return 0
+    echo "   $name: failed to send SIG$sig to matching PID $pid" >&2
+    return 1
+}
+
+stop_matching_daemon() {
+    local pid="$1" name="$2" grace="$3" attempt
+    signal_daemon "$pid" "$name" TERM || return 1
+    sleep "$grace"
+    signal_daemon "$pid" "$name" KILL || return 1
+    # Signal delivery is not evidence of termination. Do not replace a wedged
+    # process or claim deduplication while the original script still survives.
+    for attempt in {1..20}; do
+        pid_matches "$pid" "$name" || return 0
+        sleep 0.05
+    done
+    echo "   $name: matching PID $pid survived termination" >&2
+    return 1
 }
 
 interval_for() { case "$1" in sysmetrics) echo 30 ;; inverter) echo 60 ;; *) echo 60 ;; esac; }
@@ -166,9 +189,9 @@ ensure_daemon() {
         extras="$(printf '%s\n' "$pids" | tail -n +2)"
         if [ -n "$extras" ]; then
             echo "   $name: killing $(printf '%s\n' "$extras" | grep -c .) duplicate(s): $(printf '%s' "$extras" | tr '\n' ' ')"
-            for extra in $extras; do signal_daemon "$extra" "$name" TERM; done
-            sleep 0.3
-            for extra in $extras; do signal_daemon "$extra" "$name" KILL; done
+            for extra in $extras; do
+                stop_matching_daemon "$extra" "$name" 0.3 || return 1
+            done
         fi
 
         if heartbeat_fresh "$name"; then
@@ -186,9 +209,7 @@ ensure_daemon() {
 
         # Alive but heartbeat hasn't advanced → wedged. Kill, then restart below.
         echo "   $name: PID $keep alive but heartbeat stale — restarting"
-        signal_daemon "$keep" "$name" TERM
-        sleep 1
-        signal_daemon "$keep" "$name" KILL
+        stop_matching_daemon "$keep" "$name" 1 || return 1
     fi
 
     # Dead or just-killed-wedged → clean the leftover PID file and (re)start.
@@ -205,17 +226,28 @@ start_sysmetrics() {
         nohup python3 "$SCRIPT_DIR/emit-sysmetrics.py" --interval 30 \
             </dev/null >/dev/null 2>&1 9>&- &
         local pid=$!
-        # Verify the process survived startup before registering it — a daemon
-        # that exits on its own flock failure used to be registered with a
-        # fresh heartbeat, masking its death for 3x interval (2026-08-06 audit).
-        sleep 1
-        if ! kill -0 "$pid" 2>/dev/null; then
-            echo "   Sysmetrics daemon: FAILED to start (PID $pid exited immediately) — NOT registered"
-            return 1
-        fi
-        echo "$pid" > "$PROJECT_DIR/.sysmetrics.pid" || return 1
-        update_registry sysmetrics "$pid" 30 || return 1
-        echo "   Sysmetrics daemon: PID $pid (30s interval)"
+        # The producer writes its PID only AFTER acquiring .sysmetrics.lock.
+        # A live process alone is insufficient: it can be waiting for that
+        # lock and then exit after its ten-second deadline. Allow twelve
+        # seconds for acquisition/startup, then fail without a fresh registry.
+        local attempt ready_pid
+        for attempt in {1..24}; do
+            if ! kill -0 "$pid" 2>/dev/null; then
+                echo "   Sysmetrics daemon: FAILED to start (PID $pid exited before readiness) — NOT registered" >&2
+                wait "$pid" 2>/dev/null || true
+                return 1
+            fi
+            ready_pid="$(cat "$PROJECT_DIR/.sysmetrics.pid" 2>/dev/null || true)"
+            if [ "$ready_pid" = "$pid" ] && pid_matches "$pid" sysmetrics; then
+                update_registry sysmetrics "$pid" 30 || return 1
+                echo "   Sysmetrics daemon: PID $pid (30s interval)"
+                return 0
+            fi
+            sleep 0.5
+        done
+        echo "   Sysmetrics daemon: FAILED to become ready (PID $pid has no singleton-lock receipt) — NOT registered" >&2
+        stop_matching_daemon "$pid" sysmetrics 0.3 || return 1
+        return 1
     else
         echo "   Sysmetrics: skipped (psutil not installed)"
     fi

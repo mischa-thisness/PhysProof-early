@@ -44,5 +44,27 @@ class FreshnessSelfTests(unittest.TestCase):
             (Path(tmp) / 'heartbeats.json').write_text('{"count": 481}')
             self.assertEqual(module.live_heartbeat_count(), 481)
 
+    def test_real_dimension_contract_cannot_be_hidden_by_fixtures(self):
+        module = load()
+        with tempfile.TemporaryDirectory() as tmp, patch.object(module, 'ROOT', Path(tmp)):
+            source = Path(tmp) / 'scripts/integrity-summary.py'
+            source.parent.mkdir()
+            for value in ('CHECKS = [\n' + "    ('fixture',),\n" * 23 + ']\n', 'invalid'):
+                source.write_text(value)
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(module.self_test(), 2)
+
+    def test_missing_evidence_cannot_print_fresh_cli_verdict(self):
+        module = load()
+        with tempfile.TemporaryDirectory() as tmp, patch.object(module, 'ROOT', Path(tmp)):
+            doc = Path(tmp) / 'claim.md'
+            doc.write_text('| Heartbeats | 481 |')
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                self.assertEqual(module.main(['check-doc-freshness.py', str(doc)]), 0)
+            self.assertIn('UNVERIFIED', output.getvalue())
+            self.assertNotIn('All doc files pass', output.getvalue())
+            self.assertNotIn(': fresh', output.getvalue())
+
 if __name__ == '__main__':
     unittest.main()
