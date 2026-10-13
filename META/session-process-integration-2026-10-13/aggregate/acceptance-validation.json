@@ -1,0 +1,69 @@
+{
+  "created_at": "2026-10-13T21:59:55.915666+00:00",
+  "source_sha": "40f983829e0f662dc153ac1eea0d3e38473685ee",
+  "checks": {
+    "acceptance-make-test": {
+      "command": [
+        "make",
+        "test"
+      ],
+      "exit_code": 0,
+      "source_sha": "40f983829e0f662dc153ac1eea0d3e38473685ee",
+      "fixture": "/home/mischa/.cache/session-acceptance-tests-2oh0fukb",
+      "elapsed_seconds": 173.4
+    },
+    "acceptance-header-mutations": {
+      "command": [
+        "node",
+        "META/session-process-integration-2026-10-13/header/verify-mutations.mjs"
+      ],
+      "exit_code": 0,
+      "source_sha": "40f983829e0f662dc153ac1eea0d3e38473685ee",
+      "fixture": "/home/mischa/.cache/session-acceptance-tests-2oh0fukb",
+      "elapsed_seconds": 1.83
+    },
+    "acceptance-bounds-mutations": {
+      "command": [
+        "node",
+        "META/session-process-integration-2026-10-13/header/verify-bounds-mutations.mjs"
+      ],
+      "exit_code": 0,
+      "source_sha": "40f983829e0f662dc153ac1eea0d3e38473685ee",
+      "fixture": "/home/mischa/.cache/session-acceptance-tests-2oh0fukb",
+      "elapsed_seconds": 3.58
+    },
+    "final-script-audit": {
+      "command": [
+        "python3",
+        "scripts/audit-session-process.py",
+        "--out",
+        "/home/mischa/.codex/worktrees/session-process-audit/PhysProof/META/session-process-integration-2026-10-13/aggregate/final-script-inventory.json"
+      ],
+      "exit_code": 0,
+      "source_sha": "b867fe83fbd8249263396a6f6ce792853e582e85",
+      "fixture": "/home/mischa/.cache/session-final-tests-v85ds_6d",
+      "elapsed_seconds": 2.66
+    }
+  },
+  "script_inventory": {
+    "script_count": 371,
+    "textual_lifecycle_references": 242,
+    "finding_count": 0
+  },
+  "browser_smoke": {
+    "receipt": "final-browser-smoke/result.json",
+    "tested_source": "b867fe83fbd8249263396a6f6ce792853e582e85",
+    "passes": 16,
+    "hard_failures": 0,
+    "built_in_soft_warnings": 1,
+    "strict": true,
+    "unchanged_source_equivalence_receipt": "acceptance-source-receipt.json"
+  },
+  "pending": {
+    "full_lean_build": "held until integrator publication finishes",
+    "landing": "designated integrator queue accepted; not yet landed",
+    "glossary_review": "exact correction and9review evidence handed to current authored-file owner",
+    "real_session_and_closeout": "integrator must reconcile954 then use canonical runtime window",
+    "publication": "not claimed by worker"
+  }
+}
