@@ -1,0 +1,292 @@
+#!/usr/bin/env python3
+"""Run lifecycle entrypoints in disposable repositories with external work stubbed.
+
+No production startup, daemon, network, publisher, LLM, or Lean build is run.
+"""
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+ENTRYPOINTS = ('start-session.sh', 'end-session.sh', 'superend-session.sh', 'session-loop.sh', 'start-parallel-session.sh')
+
+
+class LifecycleTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix='physproof-lifecycle-fixture-')
+        self.addCleanup(self.tmp.cleanup)
+        self.repo = Path(self.tmp.name) / 'repo'
+        self.repo.mkdir()
+        self.env = {k: v for k, v in os.environ.items()
+                    if not k.startswith(('GIT_', 'PHYSPROOF_', 'LOOP_', 'ALLOW_'))}
+        self.env.update(GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL=os.devnull,
+                        GIT_AUTHOR_NAME='Fixture', GIT_AUTHOR_EMAIL='fixture@example.invalid',
+                        GIT_COMMITTER_NAME='Fixture', GIT_COMMITTER_EMAIL='fixture@example.invalid')
+        self.git('init', '-q', '-b', 'main')
+        (self.repo / 'scripts').mkdir()
+        (self.repo / 'JOURNAL').mkdir()
+        (self.repo / 'PhysProof').mkdir()
+        # Every script reachable through a literal call becomes a local stub.
+        # Selected scripts below are replaced with the real implementations.
+        names = set()
+        for entry in ENTRYPOINTS:
+            names.update(re.findall(r'scripts/([\w-]+\.(?:sh|py))', (ROOT / 'scripts' / entry).read_text()))
+        shell_stub = '''#!/bin/bash
+name=$(basename "$0")
+printf '%s %s\\n' "$name" "$*" >> calls
+if [ "${STUB_FAIL:-}" = "$name" ]; then exit 7; fi
+if [ "$name" = lake-build.sh ]; then echo '0 errors, 1 declarations' > "$LAKE_BUILD_LOG"; fi
+exit 0
+'''
+        py_stub = '''import json, os, pathlib, sys
+name = pathlib.Path(__file__).name
+with open('calls', 'a') as f: f.write(name + ' ' + ' '.join(sys.argv[1:]) + '\\n')
+if os.environ.get('STUB_FAIL') == name: sys.exit(7)
+if name == 'detect-vacuous.py': print('{"total": 0}')
+if name == 'regime-detect.py': print('{"regime":"PROOF"}')
+'''
+        for name in names:
+            (self.repo / 'scripts' / name).write_text(py_stub if name.endswith('.py') else shell_stub)
+        for name in (*ENTRYPOINTS, '_session-lib.sh', 'proof-delta.sh', '_build_status.py'):
+            shutil.copy2(ROOT / 'scripts' / name, self.repo / 'scripts' / name)
+        (self.repo / '.session-number').write_text('916\n')
+        (self.repo / '.sorry-db').write_text('{"sorrys":[],"stats":{"total":0,"done":0,"ready":0}}')
+        (self.repo / '.references-db').write_text('{"stats":{}}')
+        (self.repo / 'JOURNAL/session-916.md').write_text('Authored fixture journal.\n')
+        (self.repo / 'PhysProof.lean').write_text('-- fixture root\n')
+        self.git('add', '.')
+        self.git('commit', '-qm', 'fixture')
+        self.initial_head = self.git('rev-parse', 'HEAD').stdout.strip()
+
+    def git(self, *args):
+        return subprocess.run(['git', *args], cwd=self.repo, env=self.env,
+                              text=True, capture_output=True, check=True)
+
+    def run_script(self, name, *args, **env):
+        return subprocess.run(['bash', str(self.repo / 'scripts' / name), *args],
+                              cwd=self.repo, env={**self.env, **env}, text=True,
+                              capture_output=True, timeout=20)
+
+    def calls(self):
+        path = self.repo / 'calls'
+        return path.read_text() if path.exists() else ''
+
+    def assert_no_publish(self):
+        self.assertEqual(self.git('rev-parse', 'HEAD').stdout.strip(), self.initial_head)
+        self.assertNotIn('push-dashboard.sh', self.calls())
+        self.assertNotIn('deploy-dashboard.sh', self.calls())
+        self.assertNotIn('session_end ', self.calls())
+
+    def test_worker_entrypoints_fail_before_mutation(self):
+        self.git('switch', '-qc', 'codex/fixture')
+        for entry in ENTRYPOINTS:
+            with self.subTest(entry=entry):
+                before = self.git('status', '--porcelain', '--untracked-files=all').stdout
+                result = self.run_script(entry)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('assigned integrator', result.stderr)
+                self.assertEqual(self.git('status', '--porcelain', '--untracked-files=all').stdout, before)
+                self.assertEqual(self.calls(), '')
+
+    def test_linked_main_checkout_is_not_canonical(self):
+        self.git('switch', '-qc', 'codex/fixture')
+        linked = Path(self.tmp.name) / 'linked'
+        self.git('worktree', 'add', '-q', str(linked), 'main')
+        result = subprocess.run(['bash', str(linked / 'scripts/start-session.sh')],
+                                cwd=linked, env=self.env, text=True, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('assigned integrator', result.stderr)
+        self.assertFalse((linked / '.session-start-incomplete').exists())
+
+    def test_explicit_worker_role_cannot_mutate_canonical_checkout(self):
+        result = self.run_script('start-session.sh', PHYSPROOF_COORDINATION_ROLE='worker')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.calls(), '')
+
+    def stub_start(self, text):
+        (self.repo / 'scripts/start-session.sh').write_text(text)
+
+    def test_cold_loop_start_propagates_startup_failure(self):
+        self.stub_start('exit 23\n')
+        result = self.run_script('session-loop.sh', 'start')
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn('start_session_failed', (self.repo / '.session-loop-stops.log').read_text())
+        for name in ('.loop-start-ok', '.session-loop-yield', '.session-loop-state.json', '.session-loop-protocol.md'):
+            self.assertFalse((self.repo / name).exists(), name)
+        self.assertNotIn('start-daemons.sh', self.calls())
+        self.assert_no_publish()
+
+    def test_cold_loop_start_refuses_degraded_briefing(self):
+        self.stub_start('touch .briefing-degraded\n')
+        result = self.run_script('session-loop.sh', 'start')
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('briefing_degraded', (self.repo / '.session-loop-stops.log').read_text())
+        self.assertFalse((self.repo / '.loop-start-ok').exists())
+        self.assertFalse((self.repo / '.session-loop-state.json').exists())
+
+    def test_valid_cold_loop_start_yields(self):
+        self.stub_start('printf "917\\n" > .session-number\n')
+        result = self.run_script('session-loop.sh', 'start')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertTrue((self.repo / '.loop-start-ok').exists())
+        self.assertTrue((self.repo / '.session-loop-yield').exists())
+        state = json.loads((self.repo / '.session-loop-state.json').read_text())
+        self.assertEqual(str(state['last_session_id']), '917')
+        self.assertIn('bash scripts/lake-build.sh PhysProof.Module.Name',
+                      (self.repo / '.session-loop-protocol.md').read_text())
+
+    def test_end_core_failure_stops_before_commit_and_completion(self):
+        for failed in ('sorry-scan.sh', 'scan-references.py', 'signature-registry.py'):
+            with self.subTest(failed=failed):
+                result = self.run_script('end-session.sh', STUB_FAIL=failed)
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertIn('core integrity step(s) failed', result.stderr)
+                self.assert_no_publish()
+
+    def test_warm_end_still_checks_changed_signatures(self):
+        (self.repo / '.session-scan-stamp').touch()
+        time.sleep(0.02)
+        (self.repo / 'PhysProof.lean').write_text('-- changed input\n')
+        result = self.run_script('end-session.sh', '--warm', STUB_FAIL='signature-registry.py')
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn('signature-registry.py --summary', self.calls())
+        self.assert_no_publish()
+
+    def test_superend_requires_authored_continuity_before_build(self):
+        result = self.run_script('superend-session.sh', STUB_FAIL='session_helpers.py')
+        self.assertEqual(result.returncode, 1)
+        self.assertNotIn('lake-build.sh', self.calls())
+        self.assert_no_publish()
+
+    def test_superend_core_and_replay_failure_stop_publication(self):
+        for failed in ('sorry-scan.sh', 'signature-registry.py', 'envcheck.sh'):
+            with self.subTest(failed=failed):
+                result = self.run_script('superend-session.sh', STUB_FAIL=failed)
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertIn('core integrity/replay check(s) failed', result.stderr)
+                self.assert_no_publish()
+
+    def test_startup_scan_failure_cannot_feed_stale_briefing_counts(self):
+        source = (ROOT / 'scripts/start-session.sh').read_text()
+        start = source.index('SORRY_SCAN_ERR=""')
+        end = source.index('# STEP 3: STATS', start)
+        block = source[start:end]
+        result = subprocess.run(['bash', '-c', 'set -euo pipefail\n' + block], cwd=self.repo,
+                                env={**self.env, 'STUB_FAIL': 'sorry-scan.sh'}, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('stale counts', result.stderr)
+
+    def test_parallel_wrapper_preserves_full_briefing_and_uses_canonical_session(self):
+        self.stub_start('printf "917\\n" > .session-number\n'
+                        'printf "complete governance briefing\\n" > .session-briefing.md\n')
+        (self.repo / 'scripts/_build_status.py').write_text('print("clean")\n')
+        targets = [{'file': 'PhysProof/Example.lean', 'module': 'PhysProof.Example',
+                    'targets': [{'name': "quoted'lemma", 'line': 3, 'difficulty': 'easy'}]}]
+        (self.repo / 'scripts/assign-targets.py').write_text('print(' + repr(json.dumps(targets)) + ')\n')
+        result = self.run_script('start-parallel-session.sh', '2')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual((self.repo / '.session-briefing.md').read_text(), 'complete governance briefing\n')
+        supplement = (self.repo / '.parallel-session-assignments.md').read_text()
+        self.assertIn('session 917', supplement)
+        self.assertIn("quoted'lemma", supplement)
+        self.assertIn('atomic exact-path claim', supplement)
+        self.assertIn('bash scripts/lake-build.sh', supplement)
+
+    def test_parallel_wrapper_refuses_failed_or_unverified_startup(self):
+        self.stub_start('exit 7\n')
+        self.assertNotEqual(self.run_script('start-parallel-session.sh').returncode, 0)
+        self.stub_start('true\n')
+        (self.repo / 'scripts/_build_status.py').write_text('print("unknown")\n')
+        self.assertNotEqual(self.run_script('start-parallel-session.sh').returncode, 0)
+        self.assertFalse((self.repo / '.parallel-session-assignments.md').exists())
+
+    def governance_block(self, phase, failed=None):
+        entry = 'start-session.sh' if phase == 'open' else 'end-session.sh'
+        source = (ROOT / 'scripts' / entry).read_text()
+        if phase == 'open':
+            block = source[source.index('GOV_OPEN_FAILURES=0'):source.index('# ── Step 0c+:')]
+        else:
+            block = source[source.index('GOV_FAILURES=0'):source.index('# Count genuine directive violations')]
+        logs = self.repo / 'logs'
+        logs.mkdir(exist_ok=True)
+        return subprocess.run(['bash', '-c', 'set -euo pipefail\nTMPDIR_SESSION=logs\nTMPDIR_END=logs\n' + block],
+                              cwd=self.repo, env={**self.env, 'STUB_FAIL': failed or ''},
+                              text=True, capture_output=True)
+
+    def test_governance_close_orders_dependencies(self):
+        result = self.governance_block('close')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        calls = self.calls()
+        names = ['temporal-check.sh', 'directive-audit.py', 'meta-review.py', 'governance-state.py']
+        self.assertEqual(sorted(names, key=calls.index), names)
+
+    def test_governance_close_failure_blocks_readers(self):
+        result = self.governance_block('close', 'directive-audit.py')
+        self.assertEqual(result.returncode, 1)
+        self.assertNotIn('meta-review.py', self.calls())
+        self.assertNotIn('governance-state.py', self.calls())
+        self.assertTrue((self.repo / '.state/cache/directive-audit-close.log').exists())
+
+    def test_governance_open_failure_is_explicit_and_does_not_refresh_stale_reader(self):
+        result = self.governance_block('open', 'temporal-check.sh')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue((self.repo / '.governance-open-incomplete').exists())
+        self.assertIn('unavailable', result.stdout)
+        self.assertNotIn('governance-state.py', self.calls())
+        self.assertTrue((self.repo / '.state/cache/temporal-open.log').exists())
+        result = self.governance_block('open')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse((self.repo / '.governance-open-incomplete').exists())
+
+    def test_journal_cli_reports_invalid_content(self):
+        result = subprocess.run([sys.executable, str(ROOT / 'scripts/session_helpers.py'),
+                                 'validate-journal', str(self.repo / 'missing.md')],
+                                cwd=self.repo, env=self.env, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+
+    def test_failed_cold_restart_clears_old_readiness_sentinels(self):
+        for name in ('.loop-start-ok', '.session-loop-yield'):
+            (self.repo / name).touch()
+        self.stub_start('exit 23\n')
+        result = self.run_script('session-loop.sh', 'start')
+        self.assertEqual(result.returncode, 1)
+        self.assertFalse((self.repo / '.loop-start-ok').exists())
+        self.assertFalse((self.repo / '.session-loop-yield').exists())
+
+    def read_state(self, value):
+        path = self.repo / '.session-loop-state.json'
+        path.write_text(value)
+        return subprocess.run(['bash', '-c', '. scripts/_session-lib.sh; read_loop_state; rc=$?; '
+                               'printf "rc=%s clean=%s session=%s age=%s\\n" "$rc" "$LOOP_BUILD_CLEAN" "$LOOP_SESSION_ID" "$LOOP_AGE_S"; exit "$rc"'],
+                              cwd=self.repo, env=self.env, text=True, capture_output=True)
+
+    def test_corrupt_state_returns_nonzero_and_retains_evidence(self):
+        result = self.read_state('{not json')
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('clean=false', result.stdout)
+        self.assertEqual((self.repo / '.session-loop-state.corrupt').read_text(), '{not json')
+
+    def test_state_data_cannot_execute_shell(self):
+        for key, val in [('last_session_id', '$(touch compromised)'), ('loop_iteration', '1; touch compromised'),
+                         ('last_tick_head_sha', '`touch compromised`'), ('last_build_clean', 'false')]:
+            with self.subTest(key=key):
+                result = self.read_state(json.dumps({key: val}))
+                self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+                self.assertFalse((self.repo / 'compromised').exists())
+
+    def test_valid_state_round_trip(self):
+        result = self.read_state(json.dumps({'last_session_id': '0916', 'last_build_clean': False,
+                                             'last_end_time': int(time.time()), 'loop_iteration': 3}))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('clean=false session=0916', result.stdout)
+
+
+if __name__ == '__main__':
+    unittest.main()
