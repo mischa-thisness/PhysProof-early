@@ -36,11 +36,17 @@
 # The Makefile wires this as: make loop
 
 set -uo pipefail
-cd "$(git rev-parse --show-toplevel)"
 . "$(dirname "$0")/_session-lib.sh"
 
 ACTION="${1:-start}"
 MSG="${2:-"loop session"}"
+
+case "$ACTION" in
+    start|resume|end) require_canonical_lifecycle "loop $ACTION" || exit 1 ;;
+    budget) ;;
+    *) echo "Unknown loop action: $ACTION" >&2; exit 1 ;;
+esac
+cd "$PROJECT_DIR"
 
 # ── Reset-countdown reporter ─────────────────────────────────────────
 # Reports the 5-hour rate-limit window state as INFORMATIONAL TELEMETRY.
@@ -268,8 +274,8 @@ loop_publish() {
     # unpushed, the live dashboard would advance to a state no git remote
     # backs (the public "done" counts would lead every off-machine copy).
     # Skip the deploy in that window; the next successful push re-enables it.
-    if [ "$push_ok" -eq 0 ] && [ "${ahead:-0}" -gt 0 ] 2>/dev/null; then
-        echo "   ⏭ deploy SKIPPED — $ahead commit(s) unpushed; not publishing state no remote backs"
+    if [ "$push_ok" -eq 0 ]; then
+        echo "   ⏭ deploy SKIPPED — push failed; remote source verification is unavailable"
         bash scripts/emit.sh pipeline_step "loop_deploy_skip" \
             "deploy skipped: $ahead commit(s) unpushed (provenance-lag guard)" 2>/dev/null || true
     elif PHYSPROOF_DASH_URL="${PHYSPROOF_DASH_URL:-https://physproof.thisness.us}" \
@@ -384,6 +390,7 @@ fi
 case "$ACTION" in
     start)
         # Cold start: first iteration of a loop
+        rm -f .loop-start-ok .session-loop-yield
         echo "╔══════════════════════════════════════════════════════════════╗"
         echo "║  SESSION LOOP — iteration 1 (cold start)                   ║"
         echo "╚══════════════════════════════════════════════════════════════╝"
@@ -402,7 +409,14 @@ case "$ACTION" in
         # Snapshot sorry-db for auto-journal diffing
         snapshot_sorry_db
 
-        bash scripts/start-session.sh 8>&-   # 8>&-: ~40 backgrounded subshells must not inherit the loop lock
+        if ! bash scripts/start-session.sh 8>&-; then
+            log_stop_reason "start_session_failed" "cold start-session.sh failed; no loop state or yield created"
+            exit 1
+        fi
+        if [ -f .briefing-degraded ] && [ "${ALLOW_DEGRADED_BRIEFING:-0}" != "1" ]; then
+            log_stop_reason "briefing_degraded" "cold start produced a degraded briefing; no loop state or yield created"
+            exit 1
+        fi
         bash scripts/start-daemons.sh 8>&- 2>/dev/null || true  # 8>&-: don't leak the loop lock into the daemons
 
         # Write loop state.
@@ -485,7 +499,7 @@ Priority order:
 
 ### 4. Prove + Emit (under the Effort Protocol)
 - Edit the file, try the approach
-- Use `lake build PhysProof.Module.Name` for fast iteration (NOT full `lake build`)
+- Use `bash scripts/lake-build.sh PhysProof.Module.Name` for fast iteration
 - EMIT after each build attempt: what happened, what you learned
 - **Log every attempt** to `.sorry-db`: `python3 scripts/attempt-log.py <name> --session $SESSION_ID --strategy '<prefix>:<what>' --result <fail|partial|success> --reason '<why>'`
   - Strategy prefixes (the attempt ladder): `mathlib-lookup:`, `direct:`, `decomposition:`, `alt:`, `parallel:`, `verification:`, `probe:`, `axle:`, `POSTMORTEM`
@@ -573,6 +587,7 @@ PROTOCOL
         # single line — without this sentinel a skipped iteration and a real
         # cold start are indistinguishable to the caller, and the banner
         # announced the loop was running either way.
+        : > .session-loop-yield
         : > .loop-start-ok
 
         echo ""
@@ -803,7 +818,7 @@ PROTOCOL
         # Fail-closed (audit 2026-06-10): a failed warm-start means the next
         # iteration would work from a stale briefing. Stop loudly instead of
         # yielding; the previous session already ended + published cleanly.
-        if ! bash scripts/start-session.sh --warm; then
+        if ! bash scripts/start-session.sh --warm 8>&-; then
             echo ""
             echo "  !! LOOP STOPPED — start-session.sh --warm exited non-zero (fail-closed)."
             echo "     The previous session ended + published cleanly, but no fresh"

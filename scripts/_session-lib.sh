@@ -12,35 +12,67 @@
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 
+# Cooperative lifecycle boundary: the assigned integrator runs these entrypoints
+# from the primary checkout on main. This checks location, not human identity,
+# and is not a lifecycle lease or a cross-machine publication fence.
+require_canonical_lifecycle() {
+    local action="$1" root common branch
+    root=$(git -C "$PROJECT_DIR" rev-parse --show-toplevel 2>/dev/null) || return 1
+    common=$(git -C "$PROJECT_DIR" rev-parse --path-format=absolute --git-common-dir 2>/dev/null) || return 1
+    branch=$(git -C "$PROJECT_DIR" symbolic-ref --quiet --short HEAD 2>/dev/null) || branch="detached"
+    if [ "${PHYSPROOF_COORDINATION_ROLE:-}" = "worker" ] \
+       || [ "$branch" != "main" ] \
+       || [ "$(realpath "$root")" != "$(realpath "$common/..")" ]; then
+        echo "ERROR: $action belongs to the assigned integrator in the canonical checkout on main." >&2
+        echo "       Current checkout: $root ($branch). Submit worker evidence through coordination.py." >&2
+        return 1
+    fi
+}
+
 # ── Daemon management ────────────────────────────────────────────────
 
+session_daemon_matches() {
+    local name
+    case "$2" in
+        emit-sysmetrics.py) name=sysmetrics ;;
+        push-inverter.sh) name=inverter ;;
+        *) return 1 ;;
+    esac
+    python3 "$SCRIPT_DIR/_daemon_identity.py" --root "$PROJECT_DIR" --pid "$1" --name "$name"
+}
+
 sysmetrics_stop() {
-    # Kill sysmetrics + inverter daemons via PID file, fallback to pkill
-    local daemon_stopped=false
-    for pidfile in "$PROJECT_DIR/.sysmetrics.pid" "$PROJECT_DIR/.inverter.pid"; do
+    local daemon_stopped=false pidfile pid script
+    for script in emit-sysmetrics.py push-inverter.sh; do
+        case "$script" in
+            emit-sysmetrics.py) pidfile="$PROJECT_DIR/.sysmetrics.pid" ;;
+            push-inverter.sh) pidfile="$PROJECT_DIR/.inverter.pid" ;;
+        esac
         [ -f "$pidfile" ] || continue
-        local pid
         pid=$(cat "$pidfile" 2>/dev/null)
-        if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
-            kill "$pid" 2>/dev/null
-            # Wait up to 6s for graceful shutdown
+        if ! [[ "$pid" =~ ^[0-9]+$ ]] || [ "$pid" -le 1 ]; then
+            echo "  WARNING: invalid daemon PID in $pidfile; preserved for review" >&2
+            continue
+        fi
+        if kill -0 "$pid" 2>/dev/null; then
+            if ! session_daemon_matches "$pid" "$script"; then
+                echo "  WARNING: PID $pid does not identify this checkout's $script; leaving it running" >&2
+                continue
+            fi
+            kill "$pid" 2>/dev/null || true
             for _ in $(seq 1 12); do
                 kill -0 "$pid" 2>/dev/null || break
                 sleep 0.5
             done
-            kill -0 "$pid" 2>/dev/null && kill -9 "$pid" 2>/dev/null
+            if kill -0 "$pid" 2>/dev/null && session_daemon_matches "$pid" "$script"; then
+                kill -9 "$pid" 2>/dev/null || true
+            fi
             daemon_stopped=true
         fi
         rm -f "$pidfile"
     done
-
-    # Fallback: pkill any orphaned processes
-    if ! $daemon_stopped; then
-        pkill -f 'emit-sysmetrics.py' 2>/dev/null || true
-        pkill -f 'push-inverter.sh.*--loop' 2>/dev/null || true
-    fi
-
-    $daemon_stopped && echo "  Daemons: stopped" || echo "  Daemons: none running"
+    # Missing bookkeeping is not authorization to kill every matching process.
+    $daemon_stopped && echo "  Daemons: stopped" || echo "  Daemons: none stopped"
 }
 
 # ── Git staging ──────────────────────────────────────────────────────
@@ -279,31 +311,52 @@ read_loop_state() {
     # empty-cycle gating).
     if [ ! -f "$PROJECT_DIR/.session-loop-state.json" ]; then
         LOOP_LAST_END=0; LOOP_SESSION_ID=""; LOOP_BUILD_CLEAN=false; LOOP_ITERATION=0
-        LOOP_TICK_HEAD_SHA=""; LOOP_TICK_DONE_COUNT=0; LOOP_ZERO_STREAK=0
+        LOOP_TICK_HEAD_SHA=""; LOOP_TICK_DONE_COUNT=0; LOOP_ZERO_STREAK=0; LOOP_AGE_S=99999
         return 1
     fi
-    eval "$(python3 -c "
-import json, time
-with open('.session-loop-state.json') as f:
+    local assignments
+    if ! assignments=$(python3 - "$PROJECT_DIR/.session-loop-state.json" <<'PY_STATE'
+import json, re, shlex, sys, time
+with open(sys.argv[1]) as f:
     s = json.load(f)
-age = int(time.time()) - s.get('last_end_time', 0)
-print(f'LOOP_LAST_END={s.get(\"last_end_time\", 0)}')
-print(f'LOOP_SESSION_ID={s.get(\"last_session_id\", \"\")}')
-print(f'LOOP_BUILD_CLEAN={\"true\" if s.get(\"last_build_clean\") else \"false\"}')
-print(f'LOOP_ITERATION={s.get(\"loop_iteration\", 0)}')
-print(f'LOOP_AGE_S={age}')
-print(f'LOOP_TICK_HEAD_SHA={s.get(\"last_tick_head_sha\", \"\")}')
-print(f'LOOP_TICK_DONE_COUNT={s.get(\"last_tick_done_count\", 0)}')
-print(f'LOOP_ZERO_STREAK={s.get(\"consecutive_zero_commit_iters\", 0)}')
-" 2>/dev/null)" || {
-        # Parse failure on a file that EXISTS = corruption. Fail loud.
-        echo "  !! read_loop_state: .session-loop-state.json is present but unparseable (corrupt)." >&2
-        echo "     Defaulting to zero-state; prior loop counters lost. See .session-loop-state.corrupt." >&2
+if not isinstance(s, dict):
+    raise ValueError('loop state must be an object')
+def integer(key):
+    value = s.get(key, 0)
+    if type(value) is not int or value < 0:
+        raise ValueError(f'{key} must be a nonnegative integer')
+    return value
+session = s.get('last_session_id', '')
+if not isinstance(session, (int, str)) or not re.fullmatch(r'[0-9]*', str(session)):
+    raise ValueError('invalid last_session_id')
+head = s.get('last_tick_head_sha', '')
+if not isinstance(head, str) or (head and not re.fullmatch(r'[0-9a-f]{40,64}', head)):
+    raise ValueError('invalid last_tick_head_sha')
+clean = s.get('last_build_clean', False)
+if type(clean) is not bool:
+    raise ValueError('last_build_clean must be boolean')
+values = {
+    'LOOP_LAST_END': integer('last_end_time'),
+    'LOOP_SESSION_ID': str(session),
+    'LOOP_BUILD_CLEAN': 'true' if clean else 'false',
+    'LOOP_ITERATION': integer('loop_iteration'),
+    'LOOP_AGE_S': max(0, int(time.time()) - integer('last_end_time')),
+    'LOOP_TICK_HEAD_SHA': head,
+    'LOOP_TICK_DONE_COUNT': integer('last_tick_done_count'),
+    'LOOP_ZERO_STREAK': integer('consecutive_zero_commit_iters'),
+}
+for key, value in values.items():
+    print(f'{key}={shlex.quote(str(value))}')
+PY_STATE
+    ); then
+        echo "  !! read_loop_state: invalid .session-loop-state.json; warm state unavailable." >&2
         cp -f "$PROJECT_DIR/.session-loop-state.json" "$PROJECT_DIR/.session-loop-state.corrupt" 2>/dev/null || true
         LOOP_LAST_END=0; LOOP_SESSION_ID=""; LOOP_BUILD_CLEAN=false; LOOP_ITERATION=0
-        LOOP_TICK_HEAD_SHA=""; LOOP_TICK_DONE_COUNT=0; LOOP_ZERO_STREAK=0
+        LOOP_TICK_HEAD_SHA=""; LOOP_TICK_DONE_COUNT=0; LOOP_ZERO_STREAK=0; LOOP_AGE_S=99999
         return 2
-    }
+    fi
+    eval "$assignments"
+
 }
 
 # ── F1.2 — Empty-cycle gating ───────────────────────────────────────
