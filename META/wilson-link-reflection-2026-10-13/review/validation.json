@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-13T16:34:22.672977+00:00",
+  "author": "Codex link-reflection coordinator",
+  "session_id": "954",
+  "investigation_id": "wilson-link-reflection-2026-10-13",
+  "source_commit": "38ce4c9a0827db56744bcc480d6885bd66e0382a",
+  "sources": {
+    "WilsonPositiveKernel": {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean",
+      "sha256": "631ff4ac6de1f9f8942cc59e9c5d8dd263eda703bef0a88f912443137382d21b",
+      "guards": 22,
+      "lines": 387
+    },
+    "WilsonPositivePairing": {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean",
+      "sha256": "1c1ceec1e8b19c0738193ef8e0c0e0e741fb6ad2fc88b9c7ae08d69279e7747f",
+      "guards": 21,
+      "lines": 303
+    },
+    "WilsonLinkReflection": {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonLinkReflection.lean",
+      "sha256": "3ed17a5c1e4422adfcf2a6c73e89e863f869a6bea3ed0708364db54e2c9442b6",
+      "guards": 36,
+      "lines": 313
+    },
+    "WilsonLinkHaar": {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonLinkHaar.lean",
+      "sha256": "391da993766159179e3df9a6e447732f15a7b3cd829fbf7e8facd433783ca559",
+      "guards": 69,
+      "lines": 649
+    },
+    "WilsonLinkAction": {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonLinkAction.lean",
+      "sha256": "6167a532f4f9c98fbabbe1ccf69a0809b96874529f769bd5cfa2713ca230997d",
+      "guards": 22,
+      "lines": 222
+    },
+    "WilsonLinkRectangle": {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonLinkRectangle.lean",
+      "sha256": "e8231db5e5dcc41937b39046fcd1dbf40acee3caead470cf2e92f491d542eb44",
+      "guards": 19,
+      "lines": 321
+    },
+    "WilsonLinkInteraction": {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonLinkInteraction.lean",
+      "sha256": "04193cf23ecb40ceba153e05a9e1ab729b32d3c1259431bd41b6e7d5980d3ea3",
+      "guards": 20,
+      "lines": 258
+    },
+    "WilsonLinkReflectionPositivity": {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonLinkReflectionPositivity.lean",
+      "sha256": "321809b1375dfcc2e1b9a1c953013980f571adc175c761dc52df19d868d61fee",
+      "guards": 20,
+      "lines": 264
+    },
+    "WilsonLinkReflectionBounds": {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonLinkReflectionBounds.lean",
+      "sha256": "1f857070d00f16030fc72fcba63d38a2ebc04276a2936161df7c8b1d3d24d734",
+      "guards": 9,
+      "lines": 190
+    }
+  },
+  "total_strict_guards": 238,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "targeted_build": {
+    "command": "bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionBounds",
+    "exit_code": 0,
+    "jobs": 3395,
+    "new_module_warnings": 0
+  },
+  "full_build": {
+    "command": "bash scripts/lake-build.sh",
+    "exit_code": 0,
+    "jobs": 9036,
+    "scope": "Existing root plus separate new-chain target; root imports are next integration step."
+  },
+  "logs": {
+    "assembly-final.log": {
+      "sha256": "e5a95243b7bbcbd6092499a78f81c6d7beafbfa530a5e00deab38e9d77c61399",
+      "gzip": "META/wilson-link-reflection-2026-10-13/review/assembly-final.log.gz"
+    },
+    "full-build.log": {
+      "sha256": "872b3dc85a7663aae049acbaa4c2282136755387ce5c20a307d82990fe52ea5a",
+      "gzip": "META/wilson-link-reflection-2026-10-13/review/full-build.log.gz"
+    },
+    "haar-independent.log": {
+      "sha256": "840b9d6e3a4715d96d6540c465736fc44fb9f9148d208e61ce6764d6b7befe7f",
+      "gzip": "META/wilson-link-reflection-2026-10-13/review/haar-independent.log.gz"
+    },
+    "rectangle-independent.log": {
+      "sha256": "65a29c453759a41b9d2173eacb7d7ca474c0269ce433ea93fa6bfcd747bc69b0",
+      "gzip": "META/wilson-link-reflection-2026-10-13/review/rectangle-independent.log.gz"
+    }
+  },
+  "independent_review": {
+    "reviewer": "Codex doubled Haar worker",
+    "result": "PASS",
+    "kind": "complete source and log review; not separate full kernel replay"
+  },
+  "limits": [
+    "SU(2), d=4,L=4,I,J<=4,beta>0",
+    "No arbitrary even L, infinite volume, continuum or mass gap",
+    "Local cached dependency build, not external clean-room replay",
+    "Integration and publication are subsequent stages"
+  ],
+  "honesty": {
+    "conditional_form": 0,
+    "tautological": 0,
+    "axiom_discharge": 0,
+    "exfalso_vacuous": 0,
+    "low_confidence_unused_hypothesis_findings": 6,
+    "review": "Lexical false positives: interval_cases consumes hn; positivity consumes ht in exp coefficient; omega consumes support ha; linarith consumes positive/negative ht. All premises preserved."
+  }
+}
