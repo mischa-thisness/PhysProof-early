@@ -4,8 +4,8 @@ export const PAPER_MANIFESTS = {
  "awareness": {
   "title": "The Participatory Proof",
   "anchor_modules": 15,
-  "closure_modules": 65,
-  "node_bearing": 67,
+  "closure_modules": 66,
+  "node_bearing": 68,
   "axiom_count_sum": 16,
   "sorry_count_sum": 6,
   "debt_nodes": [
@@ -197,8 +197,8 @@ export const PAPER_MANIFESTS = {
  "aware-sun": {
   "title": "The Aware Sun, Compiled",
   "anchor_modules": 5,
-  "closure_modules": 34,
-  "node_bearing": 34,
+  "closure_modules": 35,
+  "node_bearing": 35,
   "axiom_count_sum": 0,
   "sorry_count_sum": 5,
   "debt_nodes": [
@@ -307,8 +307,8 @@ export const PAPER_MANIFESTS = {
  "p-vs-np": {
   "title": "The Polynomial Haystack, Compiled",
   "anchor_modules": 6,
-  "closure_modules": 27,
-  "node_bearing": 24,
+  "closure_modules": 28,
+  "node_bearing": 25,
   "axiom_count_sum": 0,
   "sorry_count_sum": 3,
   "debt_nodes": [
@@ -326,6 +326,16 @@ export const PAPER_MANIFESTS = {
   "anchor_modules": 8,
   "closure_modules": 25,
   "node_bearing": 25,
+  "axiom_count_sum": 0,
+  "sorry_count_sum": 0,
+  "debt_nodes": [],
+  "missing_anchors": []
+ },
+ "stochastic-superoptimization": {
+  "title": "Let Search Wander",
+  "anchor_modules": 1,
+  "closure_modules": 14,
+  "node_bearing": 14,
   "axiom_count_sum": 0,
   "sorry_count_sum": 0,
   "debt_nodes": [],

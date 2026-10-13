@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-13T11:40:31.810858",
+  "generated": "2026-10-13T13:59:28.929151",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -7425,6 +7425,45 @@
         "confidence": 80,
         "breaks": "The loop shows only the proven print-then-parse direction; it omits the module's small-step semantics and determinism and the un-proved parse-then-print direction.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"8\" y=\"30\" width=\"16\" height=\"6\" rx=\"1\" stroke=\"var(--green)\"/>\n  <rect x=\"8\" y=\"38\" width=\"16\" height=\"6\" rx=\"1\" stroke=\"var(--green)\"/>\n  <rect x=\"8\" y=\"46\" width=\"16\" height=\"6\" rx=\"1\" stroke=\"var(--green)\"/>\n  <rect x=\"52\" y=\"30\" width=\"20\" height=\"22\" rx=\"1.5\" stroke=\"var(--text2)\"/>\n  <line x1=\"56\" y1=\"37\" x2=\"68\" y2=\"37\" stroke=\"var(--text2)\"/>\n  <line x1=\"56\" y1=\"41\" x2=\"68\" y2=\"41\" stroke=\"var(--text2)\"/>\n  <line x1=\"56\" y1=\"45\" x2=\"64\" y2=\"45\" stroke=\"var(--text2)\"/>\n  <path d=\"M 24 33 C 34 20, 44 20, 52 33\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <polyline points=\"47,30 52,33 47,37\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <path d=\"M 52 50 C 44 63, 34 63, 24 50\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <polyline points=\"29,47 24,50 29,54\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Schkufza, Sharma, Aiken, Stochastic Superoptimization (ASPLOS 2013), pp. 305-316.",
+          "url": "https://theory.stanford.edu/~aiken/publications/papers/asplos13.pdf",
+          "doi": "10.1145/2451116.2451150",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Source for untrusted stochastic candidate exploration followed by validation.",
+          "urls": [
+            "https://theory.stanford.edu/~aiken/publications/papers/asplos13.pdf"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Schkufza, Sharma, Aiken, official errata to Stochastic Superoptimization.",
+          "url": "https://theory.stanford.edu/~aiken/publications/papers/asplos_13_errata.txt",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Equations 6 and 14 use cost differences rather than the printed ratios.",
+          "urls": [
+            "https://theory.stanford.edu/~aiken/publications/papers/asplos_13_errata.txt"
+          ]
+        }
+      ],
+      "narrative": "STOKE explores candidate programs that need not preserve semantics at each\nmutation, then validates replacements. Here the candidate sequence is arbitrary:\nthe proof makes no assumption about how proposals are produced. An executable\nfinite-domain check gates changes to the incumbent, whose successful outputs\nand cost bound survive the entire sequence. Counterexample refinement excludes\na failed candidate and strictly increases a previously passing test set.\n\nThe concrete application consumes PhysProof's existing interpreter and its\n19-versus-102 instruction gap-detector result. Its domain is unary encodings of\nthe declared finite spectrum set, at an explicit common fuel budget. The oracle\nalways returns some output; two timeouts cannot pass it. The infinite family of\nencoded inputs is supported by the existing correctness theorem, not by claiming\nthat one finite test set is complete. An off-image tape refutes unrestricted\nequivalence. Nothing establishes machine-code correctness, runtime improvement,\nminimal program size, an MCMC stationary distribution, or stochastic convergence.",
+      "plain": {
+        "text": "A workshop tries many replacement keys, including unfinished keys that do not\nopen the lock. It keeps the working key in a separate drawer. A replacement\nenters that drawer only after it opens every lock on the declared list and has\nno more teeth than the current key. Experiments may wander, but the drawer\nkeeps a working key. A newly discovered lock that defeats a trial key belongs\non the test list; it eliminates that key without deleting any older tests.\nThe theorem covers the listed locks and the chosen count of teeth. It does\nnot show that the list covers every possible lock or that a smaller key opens\nlocks faster.\n\n  just opening a lock; the cost is a chosen numerical measure, and a finite\n  list of successful tests establishes nothing about unlisted inputs.",
+        "confidence": 92,
+        "breaks": "successful execution is represented by an explicit output rather than",
+        "svg": null
       }
     },
     "PhysProof/Foundations/ItFromBit/Compiler.lean": {
@@ -24425,12 +24464,12 @@
     }
   },
   "stats": {
-    "files_with_references": 301,
-    "files_with_narratives": 392,
-    "files_with_plain": 449,
-    "total_entries": 1426,
+    "files_with_references": 302,
+    "files_with_narratives": 393,
+    "files_with_plain": 450,
+    "total_entries": 1428,
     "by_type": {
-      "PAPER": 1206,
+      "PAPER": 1208,
       "TEXTBOOK": 210,
       "EXPERIMENT": 3,
       "OPEN": 7

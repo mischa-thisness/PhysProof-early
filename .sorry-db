@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-13T11:40:42.261600",
+  "generated": "2026-10-13T13:57:05.942580",
   "stats": {
     "total": 9,
     "open": 8,
@@ -46933,6 +46933,28 @@
           "type": "wiki"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+      "id": "certified_superoptimization",
+      "label": "Certified Superoptimization",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "short_gap_detector",
+        "fuel_bounded_agree_bf"
+      ],
+      "witness_level": "intended",
+      "domain": "information_theory",
+      "desc": "Certified incumbents stay correct and no costlier across arbitrary program proposals.",
+      "relevance": "Finite-domain search and counterexample refinement on the actual Brainfuck interpreter.",
+      "diffRationale": "List induction, finite-set cardinality, and existing gap-detector correctness.",
+      "ref": "Schkufza, Sharma, Aiken, Stochastic Superoptimization (ASPLOS 2013), pp. 305-316; errata.",
+      "url": "https://theory.stanford.edu/~aiken/publications/papers/asplos13.pdf",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
