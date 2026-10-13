@@ -64,6 +64,7 @@ PHASE_FAILURES=0
 SID="?"
 
 # A failed closeout is a lifecycle diagnostic, not a completed session.
+TMPDIR_END=""
 cleanup_on_exit() {
     local exit_code=$?
     if [ $exit_code -ne 0 ]; then
@@ -73,12 +74,14 @@ cleanup_on_exit() {
         SID="${CURRENT_SID:-${PHYSPROOF_SESSION_ID:-unknown}}"
         bash scripts/emit.sh pipeline_step "session_${SID}_closeout" "closeout incomplete (exit $exit_code): $MSG" 2>/dev/null || true
     fi
+    if [ -n "${TMPDIR_END:-}" ]; then
+        rm -rf -- "$TMPDIR_END" || true
+    fi
 }
 trap cleanup_on_exit EXIT
 
 # Temp dir for parallel output
 TMPDIR_END=$(umask 077 && mktemp -d /tmp/physproof-end-XXXXXX)
-trap 'rm -rf "$TMPDIR_END"; cleanup_on_exit' EXIT
 
 echo "+==========================================+"
 echo "|   Session End — Full Pipeline            |"
@@ -1918,7 +1921,10 @@ if [ -n "$DASH_SRC_FILES" ]; then
 fi
 # END deploy-notice block (s903)
 
-sysmetrics_stop
+if ! sysmetrics_stop; then
+    echo "ERROR: daemon shutdown incomplete after earlier closeout phases; PID records retained for review." >&2
+    exit 1
+fi
 
 fi  # end COMMIT_OK gate for Phase E
 

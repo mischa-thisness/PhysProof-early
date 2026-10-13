@@ -1,0 +1,52 @@
+$ python3 scripts/tests/test-session-lifecycle.py
+..........................................
+----------------------------------------------------------------------
+Ran 42 tests in 4.732s
+
+OK
+exit=0
+
+$ python3 tests/test-session-daemons.py
+........................
+----------------------------------------------------------------------
+Ran 24 tests in 0.181s
+
+OK
+exit=0
+
+$ python3 tests/test-session-workflow.py
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 0.371s
+
+OK
+exit=0
+
+$ python3 tests/test-end-session-commit-refusal.py
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.043s
+
+OK
+exit=0
+
+$ python3 tests/end-session-assigned-artifacts.py
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.233s
+
+OK
+exit=0
+
+$ python3 META/session-process-audit-2026-10-13/lifecycle/daemon-teardown-control.py
+Old-code control: 4 tests; 5 assertion failures; 0 harness errors (expected rejection)
+Actual EXIT-trap control (old): status 7 retained; incomplete event missing; temporary directory removed
+Actual EXIT-trap control (fixed): status 7 retained; incomplete event present; temporary directory removed
+exit=0
+
+$ bash -n scripts/_session-lib.sh scripts/end-session.sh scripts/superend-session.sh
+exit=0
+
+$ git diff --check
+exit=0
+
