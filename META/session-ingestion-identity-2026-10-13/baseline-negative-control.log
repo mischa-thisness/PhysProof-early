@@ -1,0 +1,18 @@
+test_marker_without_caller_never_samples_compliant_peer (marker_tests.BriefingPipelineTests.test_marker_without_caller_never_samples_compliant_peer) ... FAIL
+
+======================================================================
+FAIL: test_marker_without_caller_never_samples_compliant_peer (marker_tests.BriefingPipelineTests.test_marker_without_caller_never_samples_compliant_peer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-ingestion-identity/PhysProof/tests/test-briefing-pipeline.py", line 412, in test_marker_without_caller_never_samples_compliant_peer
+    self.assert_marker_unverified(self.marker(env_extra=env))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/session-ingestion-identity/PhysProof/tests/test-briefing-pipeline.py", line 402, in assert_marker_unverified
+    self.assertIn('UNDETERMINED', result.stdout)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNDETERMINED' not found in 'Session briefing: 2 lines\nWriting session-start timestamp: .state/stamps/briefing-ingested\nSession anchored at 2026-10-13T17:08:54-06:00 (timestamp only — not a compliance claim)\n\nCONTRACT MET: 4/4 mandated docs fully read (0 partial, 0 unread)\n\n\nACTIVITY REMINDER: report meaningful changes and evidence; frequency is not an event quota.\n  emit.sh strategy <target> "..."       — declare approach before acting\n  emit.sh discovery <target> "..."      — found key lemma / structure\n  emit.sh pivot <target> "..."          — strategy failed, switching\n  emit.sh stuck <target> "..."          — hit hard blocker with named referent\n  emit.sh counterexample <target> "..." — statement is false (concrete witness)\n  emit.sh calibration <target> "..."    — prediction vs reality mismatch\n  emit.sh connection <target> "..."     — cross-domain link (subsumes question/translation)\n  emit.sh pattern <target> "..."        — reusable approach\n  emit.sh insight <target> "<svg...>"   — unexpected finding (SVG payloads welcome)\n  emit.sh explain <target> "..." 1      — physics intuition, depth 1 (general audience)\n  emit.sh milestone <target> "..."      — module sorry-free\n\nBriefing SVG generation/emission was attempted; publication requires separate readback.\nThis timestamp does not authorize dispatch; the transcript documentation check remains separate.\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.078s
+
+FAILED (failures=1)
