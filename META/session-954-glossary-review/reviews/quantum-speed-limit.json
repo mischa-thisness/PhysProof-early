@@ -1,0 +1,72 @@
+{
+  "id": "quantum-speed-limit",
+  "author": "Codex session 954 integrator, with independent source reviews a1_reflection_map and u0_rectangle_audit",
+  "recorded_at": "2026-10-13T17:00:43.918539+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/coordinator/entries/quantum-speed-limit.json",
+    "sha256": "093b97c89f504dc21853653e6e6eb1153dd4bf855cb5e7a80c313159c4ba20b4"
+  },
+  "entry": {
+    "id": "quantum-speed-limit",
+    "title": "quantum speed limit (Margolus-Levitin / Mandelstam-Tamm)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A quantum speed limit bounds how quickly a state can evolve. For pure-state orthogonalization under a time-independent Hamiltonian, Mandelstam–Tamm uses energy spread ΔE and Margolus–Levitin uses mean energy above the ground state.</p>\n<p class=\"entry-scope\">Where both apply, τ is at least the maximum of πℏ/(2ΔE) and πℏ/(2(E−E0)). This joint lower bound need not be attained by a given state.</p>\n\n<p>Source: <code>PhysProof/Validation/QuantumSpeedLimitTest.lean</code></p>\n<p class=\"entry-references\"><a href=\"https://arxiv.org/abs/1705.08023\" target=\"_blank\" rel=\"noopener\">Primary reference 1</a> · <a href=\"https://arxiv.org/abs/2301.10063\" target=\"_blank\" rel=\"noopener\">Primary reference 2</a></p>\n",
+    "review": {
+      "source": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "sources": [
+        "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+        "https://arxiv.org/abs/1705.08023",
+        "https://arxiv.org/abs/2301.10063"
+      ],
+      "date": "2026-10-13",
+      "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+      "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification."
+    },
+    "match_terms": [
+      "quantum speed limit",
+      "quantum speed limits"
+    ],
+    "source_references": [
+      "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "https://arxiv.org/abs/1705.08023",
+      "https://arxiv.org/abs/2301.10063"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+        "sha256_if_local": "87fa7394c85fc181b9d1024128451bcfbe7717ef7aa73474b177afdd022b9134",
+        "revision_or_access_date": "Git revision 0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+        "lines_or_sections": "587-631; MargolusLevitinFinite.lean:232,269",
+        "supports": "The finite-spectrum ML theorem requires normalized state and actual orthogonality and has a saturation witness. It does not make every state attain the bound or retire the opaque-carrier axiom."
+      },
+      {
+        "path_or_url": "https://arxiv.org/abs/1705.08023",
+        "revision_or_access_date": "2026-10-10",
+        "lines_or_sections": "Earlier recorded review",
+        "supports": "Inherited citation, not fetched again during the identity comparison."
+      },
+      {
+        "path_or_url": "https://arxiv.org/abs/2301.10063",
+        "revision_or_access_date": "2026-10-10",
+        "lines_or_sections": "Earlier recorded review",
+        "supports": "Inherited citation, not fetched again during the identity comparison."
+      }
+    ],
+    "findings": [
+      "The finite-spectrum ML theorem requires normalized state and actual orthogonality and has a saturation witness. It does not make every state attain the bound or retire the opaque-carrier axiom.",
+      "Reader-facing prose, matching forms and pictographs retained byte for byte."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Local source comparison. Prior external-source reviews are inherited with their existing dates, not re-fetched. No new physical validation or independent kernel replay."
+  }
+}

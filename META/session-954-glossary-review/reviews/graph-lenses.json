@@ -1,0 +1,55 @@
+{
+  "id": "graph-lenses",
+  "author": "Codex session 954 integrator, with independent source reviews a1_reflection_map and u0_rectangle_audit",
+  "recorded_at": "2026-10-13T17:00:43.918212+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/graph-lenses.json",
+    "sha256": "4d474752cae8b9f518a87defa6778f37a856ca21ac848a9c3432d1ca860ec7dd"
+  },
+  "entry": {
+    "id": "graph-lenses",
+    "title": "layer / track / phase (graph lenses)",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"24\" cy=\"22\" r=\"4\" stroke=\"var(--fg-dim)\"></circle><circle cx=\"52\" cy=\"18\" r=\"4\" stroke=\"var(--fg-dim)\"></circle><circle cx=\"58\" cy=\"42\" r=\"4\" stroke=\"var(--fg-dim)\"></circle><circle cx=\"30\" cy=\"48\" r=\"4\" stroke=\"var(--fg-dim)\"></circle><path d=\"M27 25 l21 -5 M55 21 l2 17 M55 44 l-22 4 M28 45 l-3 -19\" stroke=\"var(--rule)\" stroke-width=\"1.4\"></path><circle cx=\"30\" cy=\"66\" fill=\"currentColor\" r=\"5\" stroke=\"none\"></circle><circle cx=\"44\" cy=\"66\" fill=\"var(--accent2)\" r=\"5\" stroke=\"none\"></circle><circle cx=\"58\" cy=\"66\" fill=\"var(--ok)\" r=\"5\" stroke=\"none\"></circle></svg>\n<p class=\"entry-definition\">Graph lenses organize the module graph by different metadata: layer, mathematical track, project pillar, cluster or historical phase. The frontier lens selects unfinished work and its immediate context.</p>\n<p>A lens can change band placement, colors and which nodes are shown. It does not change the underlying proof dependencies. Layer and track labels are project organization choices, not mathematical proofs that the displayed graph has that structure.</p>\n<p>Intuition: the same city can be grouped by district or transport network, or cropped around current roadworks. Changing the view helps inspection without changing the roads.</p>",
+    "review": {
+      "source": "dashboard/src/html/client-app.js",
+      "sources": [
+        "dashboard/src/html/client-app.js"
+      ],
+      "date": "2026-10-13",
+      "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+      "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification."
+    },
+    "match_terms": [
+      "graph lenses",
+      "layer lens",
+      "track lens",
+      "phase lens"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Corrected the claim that lenses merely recolor fixed nodes and that only three or four exist."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "dashboard/src/html/client-app.js",
+        "revision_or_access_date": "Git revision 0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+        "sha256_if_local": "ffc26b04a509bc5f50bb1b3f2dbbc4092c4a676bbdd9e89f3b6199f4a2d162be",
+        "lines_or_sections": "_bandKeyForLens,1730-1763",
+        "supports": "The grouping function retains layer,track,pillar,cluster,frontier and phase; grouping does not change dependency edges."
+      }
+    ],
+    "findings": [
+      "The grouping function retains layer,track,pillar,cluster,frontier and phase; grouping does not change dependency edges.",
+      "Reader-facing prose, matching forms and pictographs retained byte for byte."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Local source comparison. Prior external-source reviews are inherited with their existing dates, not re-fetched. No new physical validation or independent kernel replay."
+  }
+}

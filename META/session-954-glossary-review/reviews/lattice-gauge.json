@@ -1,0 +1,54 @@
+{
+  "id": "lattice-gauge",
+  "author": "Codex session 954 integrator, with independent source reviews a1_reflection_map and u0_rectangle_audit",
+  "recorded_at": "2026-10-13T17:00:43.921423+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/lattice-gauge.json",
+    "sha256": "7d669cc84055756e1fce93c0dee3d2e03e2f8f3ab7e2d4599e50f2c09d051a06"
+  },
+  "entry": {
+    "id": "lattice-gauge",
+    "title": "lattice gauge theory",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Lattice gauge theory assigns group elements to oriented edges, with inverse elements for reversed transport. Ordered products around plaquettes enter a gauge-invariant Wilson action; the lattice provides a regulator for studying a gauge theory.</p>\n<p class=\"entry-scope\">PhysProof’s inspected lattice module uses integer-coordinate site labels and an explicitly supplied finite plaquette set. It proves conjugation covariance and Wilson-action invariance assuming a conjugation-invariant trace. These algebraic results do not by themselves give a finite periodic lattice, a constructed continuum quantum field theory or restored Poincaré symmetry; those require additional measure and limit arguments.</p>\n<!--P:lattice-gauge--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Each edge records transport between nearby sites. Multiplying around a small loop detects curvature; refining the grid is a further analytic problem, not a consequence of drawing the loops.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean</code>.</p>\n",
+    "review": {
+      "source": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "sources": [],
+      "date": "2026-10-13",
+      "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+      "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification."
+    },
+    "match_terms": [
+      "lattice gauge theory",
+      "lattice gauge"
+    ],
+    "source_references": [
+      "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+        "revision_or_access_date": "Git revision 0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+        "sha256_if_local": "bd5bc655c2fc192a4c56bc7e2b930f6644def8423bfded952227e2bd2d831bb3",
+        "lines_or_sections": "245,300,367-470",
+        "supports": "The module retains integer-coordinate labels, an explicit finite plaquette set and a conjugation-invariant trace hypothesis. Changes since the prior pin are comments near707-751. These algebraic results alone do not construct periodic or continuum theory; the separate finite-torus modules remain distinct."
+      }
+    ],
+    "findings": [
+      "The module retains integer-coordinate labels, an explicit finite plaquette set and a conjugation-invariant trace hypothesis. Changes since the prior pin are comments near707-751. These algebraic results alone do not construct periodic or continuum theory; the separate finite-torus modules remain distinct.",
+      "Reader-facing prose, matching forms and pictographs retained byte for byte."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Local source comparison. Prior external-source reviews are inherited with their existing dates, not re-fetched. No new physical validation or independent kernel replay."
+  }
+}

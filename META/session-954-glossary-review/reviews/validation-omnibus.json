@@ -1,0 +1,55 @@
+{
+  "id": "validation-omnibus",
+  "author": "Codex session 954 integrator, with independent source reviews a1_reflection_map and u0_rectangle_audit",
+  "recorded_at": "2026-10-13T17:00:43.921740+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/coordinator/entries/validation-omnibus.json",
+    "sha256": "1edbebe57db00ca3ac830f70cf19d4d7f56a4e82b0a614d72a878f6398c1e3f5"
+  },
+  "entry": {
+    "id": "validation-omnibus",
+    "title": "Validation omnibus",
+    "category": {
+      "id": "sec-data",
+      "title": "Data sources"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The validation omnibus is a generated Lean registry and aggregate that assembles registered consistency results with their declarations and provenance.</p>\n<p class=\"entry-scope\">Its conjunction proves the listed statements under their recorded dependencies. It does not derive all physics, certify every measurement source, or cover unregistered experiments. Coverage uses an explicit denominator that must be refreshed with the registry.</p>\n\n<p>Source: <code>PhysProof/Validation/Omnibus.lean</code></p>\n",
+    "review": {
+      "source": "PhysProof/Validation/Omnibus.lean",
+      "sources": [],
+      "date": "2026-10-13",
+      "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+      "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification."
+    },
+    "match_terms": [
+      "validation omnibus",
+      "omnibus theorem",
+      "validation_omnibus_conj"
+    ],
+    "source_references": [
+      "PhysProof/Validation/Omnibus.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Validation/Omnibus.lean",
+        "revision_or_access_date": "Git revision 0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+        "lines_or_sections": "24-36,173-189,1050-1064,1317-1329",
+        "supports": "The definitions assemble registered claims without deriving their physical models or authenticating empirical premises. The location refresh leaves executable Lean unchanged.",
+        "sha256_if_local": "94788cd4b0c96b847b565cd361d2177181e75b685d65420d53a2bd2e3263936b"
+      }
+    ],
+    "findings": [
+      "The definitions assemble registered claims without deriving their physical models or authenticating empirical premises. The location refresh leaves executable Lean unchanged.",
+      "Reader-facing prose, matching forms and pictographs retained byte for byte."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Local source comparison. Prior external-source reviews are inherited with their existing dates, not re-fetched. No new physical validation or independent kernel replay."
+  }
+}
