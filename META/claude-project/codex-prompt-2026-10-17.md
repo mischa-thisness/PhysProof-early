@@ -5,8 +5,10 @@
 to paste into Codex after 2026-10-17 22:07 MDT (2026-10-18 04:07 UTC)
 
 Mischa chose this on 2026-10-12 at 23:37 UTC ("do all if this, all sub agents
-are Opus 5.5 ultracode"). Part 1 is the prompt; the project thread carries the
-same text as a card, with the `origin/main` commit that landed this file.
+are Opus 5.5 ultracode"). Item 7 was added on 2026-10-13 after Mischa answered
+the M1 route study with "reflect" (01:20 UTC, in the "M1 route options"
+thread); the road it names was recorded in `.roads.json` the same day. Part 1 is the prompt; the latest card in the project thread carries the
+same text, with the `origin/main` commit that landed this version.
 Part 2 is the work list it points to. Every item in Part 2 was measured
 read-only at `b6bd625ff` (= `origin/main` on 2026-10-12) by one agent and
 checked by an independent skeptic; corrections from the skeptics are folded
@@ -24,7 +26,8 @@ in. Line numbers will drift, so each item is re-measured before it is changed.
 > Each numbered item gets its own claim, worktree, branch and one fixed-SHA
 > submission, in this order. Put changes to integrator paths (`.sorry-db`,
 > `.proposals.json`, `PhysProof.lean`, canonical reports, the Makefile) in the
-> submission as requests.
+> submission as requests; `.roads.json` is the integrator's too, so request
+> `road.py land <road> <unit>` in a submission instead of running it.
 >
 > 1. **Metric mismatches (`prop-2026-09-12-003`, approved by Mischa on
 >    2026-10-12).** Make the surfaces that print the sorry census as "open"
@@ -39,7 +42,7 @@ in. Line numbers will drift, so each item is re-measured before it is changed.
 >    recap) need Mischa's yes by name, so list them in the submission as a
 >    separate request. The briefing's "Proven (done)" row is caused upstream,
 >    by start-session.sh exporting `DONE` before the classifier runs. Out of
->    scope: item 7 as written, and retiring the `stats.total` key in the
+>    scope: the proposal's own item 7 (D7) as written, and retiring the `stats.total` key in the
 >    writers; propose those instead. Add one regression test whose fixture
 >    has an orphaned and a stuck or ready record and done ≠ headline_done,
 >    with a mutation control. If a public series changes value, draft the
@@ -69,8 +72,11 @@ in. Line numbers will drift, so each item is re-measured before it is changed.
 > 5. **Parked Wilson draft** (`wilson-finite-torus-sign-2026-10-12`, head
 >    `d4876795c`, on origin but not on SourceHut). Resume in the claim's
 >    recorded worktree on `codex/wilson-finite-torus-sign`; its base
->    `183485c75` is a recorded predecessor and no Lean input has changed on
->    main since. Build it with
+>    `183485c75` is a recorded predecessor. On 2026-10-13 the
+>    `WilsonLoopExpectation` docstring in `LatticeGaugeTheory.lean` (a
+>    transitive import) changed, comment only, so merge current `origin/main`
+>    (no rebase) and record the new base before the build that backs your
+>    receipt. Build it with
 >    `bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonFiniteTorusSign`,
 >    repair elaboration without changing any public statement (the work list
 >    names the likely failures; three are certain), record every attempt, renew
@@ -79,15 +85,47 @@ in. Line numbers will drift, so each item is re-measured before it is changed.
 >    disposition note and `release` the claim; never `integrate` it.
 > 6. **Smaller follow-ups**, one claim each, all in the work list: `reissue`
 >    accepting a caller from a linked worktree nested inside the owner's
->    worktree; glossary items F-3 to F-5, including renewing the three
+>    worktree; glossary items F-3 to F-5, including renewing the five
 >    reviews the integration of this file staled; the glossary publication gate's
 >    tests and premise; guard generation after a skipped contagion refresh;
 >    the heartbeat confidence-marker form; and `verify-docs-read.py` scoring
 >    a stale Claude transcript for a Codex seat.
+> 7. **Reflection-positivity road `road-2026-10-13-001`, Stage A** (Mischa
+>    chose "reflect" for M1 on 2026-10-13). M1's last unit needed every
+>    Wilson rectangle positive on the side-4 torus, and that is false:
+>    W(5,5) = −β⁷/65536 + O(β⁹), at evidence grade, not kernel-checked. M1 is
+>    now closed at its proven scope (`road-2026-08-26-003`, see its
+>    `scope_note`). The new road builds site-reflection positivity
+>    (Menotti–Pelissetto; Osterwalder–Seiler's link reflections are Stage B)
+>    for the tree's actual `wilsonGibbs` measure. Read
+>    `META/claude-project/m1-route-options-2026-10-12.md` and the road entry
+>    in `.roads.json`. Before you start, re-measure the declarations the
+>    road's units name and run `git log -S "road-2026-10-13-001" --oneline`
+>    (and `-S` on each unit's key name); don't run `road.py reverify`, which
+>    writes the record; the integrator stamps it. Do units U0, A1, A2,
+>    A3 and A4 in that order, one claim, worktree and fixed-SHA submission
+>    each; start U0 from
+>    `META/claude-project/m1-route-options-2026-10-12-evidence/agents/degen/degen_rect.lean`.
+>    Prove; never assume a positivity premise. Every strict theorem needs
+>    μ ≠ ν and must use β > 0. The μ = ν vacuous instance appears only as an
+>    `example`. Never change `WilsonLoopExpectation`'s fields and never feed a
+>    W ≥ 0 result into a `0 ≤` field. Stop after A4 and report what the box
+>    covers and whether general even L is feasible (useful if item 5's
+>    general-L sign theorem has landed); B1 (link reflections) is not yours
+>    until Mischa says yes.
 >
-> Not yours unless Mischa assigns them: the M1 route (a separate Claude study
-> is mapping it), the M2 non-degeneracy clause, and the session 952 and 953
-> publication checks and replay (integrator work).
+> **Proof-writing gate (items 5 and 7).** The 2026-10-12 direction audit
+> (`META/wilson-tower-integration-2026-10-12/direction-audit.md`) says
+> "Further proof writing remains paused until the existing publication queue
+> catches up." The open part of that queue is the session 952 and 953
+> publication checks. The integrator asks you to start items 5 and 7 only
+> after it confirms those checks are done; if Mischa restarts the loop and
+> you hold the integrator seat, do them first. Items 1 to 4 and 6 are not
+> proof writing and can start at once.
+>
+> Not yours unless Mischa assigns them: Stage B of the new road, the M2
+> non-degeneracy clause, and the session 952 and 953 publication checks and
+> replay (integrator work).
 >
 > Never print, paste or commit a claim token, `~/.codex/config.toml`,
 > `auth.json` or any `.env`.
@@ -110,7 +148,7 @@ integration report cites the same SHA.
 Approved scope, from the proposal's resolution note: the six filed defects,
 and the non-public sibling sites that print the same raw census as "open" or
 "done". The public sibling sites listed below need Mischa's yes by name.
-Item 7 as written is not approved, and neither is retiring or renaming
+The proposal's own item 7 (D7) as written is not approved, and neither is retiring or renaming
 `stats.total` in the writers.
 
 Two definitions of "open" are in use. CLAUDE.md prints records whose status
@@ -232,7 +270,10 @@ expectation is strictly increasing in β, positive for β > 0, negative for
 β < 0 and zero exactly at β = 0 (`plaqExpectation_strictMono`, `_pos`,
 `_neg`, `_eq_zero_iff`). It generalises main's d = L = 4 results
 (`WilsonTorusSymmetry.four_plaqExpectation_pos`); nothing on main depends on
-it. No Lean input changed on main since its base.
+it. No Lean input changed on main from its base until 2026-10-13, when the
+`WilsonLoopExpectation` docstring in `LatticeGaugeTheory.lean`, a transitive
+import, changed (comment only); merge current `origin/main` before the
+receipt build.
 
 Read from the pinned Mathlib, not compiled:
 - certain: `Finset.eq_empty_iff_forall_not_mem` (l.182) is now
@@ -271,7 +312,9 @@ root import, the module would be an orphan: `scripts/check-orphans.sh` (in
   that does run. It already happened once: adding one `make test` line when
   this file landed staled the `supersession`, `integrity` and `obligations`
   reviews, which cite the Makefile, so the integration commit regenerated the
-  outputs with "Source review needs renewal". Renew those three.
+  outputs with "Source review needs renewal". The 2026-10-13 docstring change
+  in `LatticeGaugeTheory.lean` (item 7) did the same to `lattice-gauge` and
+  `transfer-matrix`. Renew those five.
 - **F-4, three glossary entries.** `no-cloning` should say the theorem is the
   one-dimensional witness case (S = ℂ;
   `InformationMedium.lean:269-301`). `supersession` should name the
@@ -299,6 +342,66 @@ root import, the module would be an orphan: `scripts/check-orphans.sh` (in
   scores the newest Claude transcript even when the active seat is Codex;
   return "could not determine" instead.
 
+### 7. Reflection-positivity road, Stage A (`road-2026-10-13-001`)
+
+Source: `META/claude-project/m1-route-options-2026-10-12.md` (study by the
+"M1 route options" Claude thread against `b6bd625ff`), its evidence folder
+`META/claude-project/m1-route-options-2026-10-12-evidence/`, and
+`META/claude-project/m1-reflect-execution-2026-10-13.md` (the records that
+carried out Mischa's "reflect", 2026-10-13 01:20 UTC). The road entry in
+`.roads.json` is authoritative for units, verify commands and kill rules.
+
+**Why a new road.** U4b-iii needed `∀ I J, 0 < wilsonW … I J` on the side-4
+torus for every β > 0. W(5,5) is negative for small β and for β between 1.5
+and 2, at evidence grade, not kernel-checked (exact leading term
+−β⁷/65536; heat-bath and Monte Carlo checks; no Lean proof). The unit's
+verify clause is also met vacuously by μ = ν (`wilsonW_self`, kernel-checked
+in scratch). So it cannot be discharged honestly on the side-4 carrier
+(other sides were not examined), and M1 is closed at its proven scope with
+U4b-iii superseded. The tree
+has never had reflection positivity for its constructed measure: OS and
+transfer positivity rest on the axiom
+`transferMatrix_spectral_square_root_exists`
+(`PhysProof/Physics/QFT/Constructive/TransferMatrix.lean:582`) and the
+degenerate witness `trivialOSKernelDecomposition` (`:1016`). This road is the
+first genuine reflection-positivity ingredient for the actual measure. Its
+candidate consumer is a future OS and transfer-matrix construction for
+`wilsonGibbs`; none exists, the abstract machinery in `TransferMatrix.lean`
+is not reusable as is, and this road does not by itself retire that axiom.
+It is not `WilsonLoopExpectation`.
+
+**Targets** (nothing proved), for SU(2), d = L = 4,
+`wilsonW (N := 2) (torusPlaquettes 4 4)`, μ ≠ ν. The scratch file
+`agents/draft-reflect/rp_box.lean` typechecks the full-box Stage A plus B
+Props (`M1BoxLowerBound`, `M1BoxPositivity`, `M1StripNonneg`); state A4's
+Stage A forms yourself and don't reuse the `M1`-prefixed names. Stage A: W(1,1)^(I·J) ≤ W(I,J), hence 0 < W(I,J) for β > 0, on
+I, J ∈ {0, 1, 2, 4}; and 0 ≤ W(I,J) for every real β when the extent in the
+reflected direction is 0, 2 or 4. Extents 1 and 3 in the reflected direction
+need Stage B. (3,3) is the fragile cell and is not claimed.
+
+**Units** (road entry): U0 ports the scratch audit (`wilsonW_self`, the
+I = 0 and J = 0 rows, `wilsonW_one_one_pos`); A1 `WilsonTorusReflection.lean`
+(site reflection, `reflectConfig` preserving the measure, reflected loop
+holonomy, no positivity); A2 site reflection positivity
+0 ≤ ∫ F·(F∘θ) for every real β; A3 the pairing identities; A4 the
+Cauchy–Schwarz chain W(I,1)² ≤ W(I,2), W(I,2)² ≤ W(I,4) in both directions.
+About 1,200 to 1,850 lines in all, roughly 1.5 to 2.5 sessions at the M2
+road's pace. Templates: `WilsonTorusSymmetry.lean` (434 lines),
+`WilsonBlockResampling.lean` (497), `RectangleHaarPoint.lean` (641).
+
+**Stop and report** if A2 is not kernel-checked within 2 sessions after A1,
+if the A3 pairing identity cannot be stated without redefining
+`rectangleLoop` or `plaqTuple`, or if any unit would need a `0 ≤` field, a
+weakened statement or a named degenerate instance. Stop after A4 in any
+case. B1 (link reflections, about 450 to 800+ lines, no anchor in the tree,
+Mathlib lacks positive-definite-kernel support) is blocked until Mischa says
+yes.
+
+**Conditions:** label the (5,5) refutation "evidence grade, not
+kernel-checked" wherever it is cited; never define a named in-tree
+`WilsonLoopExpectation` instance from the μ = ν case; never feed a W ≥ 0
+strip theorem into a `0 ≤` field of `WilsonLoopExpectation`.
+
 ### Not in this prompt
 
 - **Integrator work, whoever holds the seat:** answer decision
@@ -307,5 +410,9 @@ root import, the module would be an orphan: `scripts/check-orphans.sh` (in
   readback of the live site; run a fresh kernel replay of the 720-source
   tree in a quiet window; add followups closing the s939-s943 M2 decisions
   that s944 answered.
-- **Mischa's decisions:** the M1 route, the M2 non-degeneracy clause, the
-  overdue process experiments, and whether the trim plan in item 3 lands.
+- **Mischa's decisions:** the M2 non-degeneracy clause, the overdue process
+  experiments, whether the trim plan in item 3 lands, and Stage B of the
+  reflection-positivity road.
+- **Done for you:** M1 is closed at its proven scope (`.roads.json`
+  `road-2026-08-26-003` scope note and unit annotations, and the
+  `WilsonLoopExpectation` docstring in `LatticeGaugeTheory.lean`).
