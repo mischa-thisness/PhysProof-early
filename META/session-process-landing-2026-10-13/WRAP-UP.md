@@ -34,8 +34,9 @@ The named integrator is Codex chat **Choose a work topic**
 | `session-vitals-identity-2026-10-13` | `f1209b2da5ba459b8b4354b3d808c1c718ee74ef` |
 | `session-vitals-ui-2026-10-13` | `9904519da1bea92c49aeac92cf7ea500ed6681a1` |
 | `session-ingestion-identity-2026-10-13` | `33bdd3901aa6ba0d5c1f0d2d76ee5b5976a96c19` |
+| `session-daemon-detach-2026-10-13` | `a681a41bee8683f1fc9f8cc51a62d1ce240e54e2` |
 
-All three signatures and remote tips were independently verified. They are
+All four signatures and remote tips were independently verified. They are
 combined in the isolated integrator worktree
 `/home/mischa/.codex/worktrees/session-process-landing/PhysProof` on
 `codex/session-process-landing`, initially at
@@ -95,7 +96,13 @@ not evidence of a visible banner.
 - **Validation unification milestone**: chat **Finish experimental validations**
   (`01a135ec-7374-72e3-8ffe-3ebd2bf3ac3c`) owns proof, paper and modal workers
   under `validation-unification-{proof,paper,modal}` worktrees/claims. Retrieve
-  its final fixed-SHA handoff. Do not mix partial proof results or pending labels
+  its final fixed-SHA handoff. Paper: `66a5bacfc1d0d0434d62352ffa8f82c1fd018d69`;
+  modal: `ebe8fbbc4a351c8b3d2279c6cfe397eca3bcc26a`;
+  proof: `c85334a4f8a15585dce32bdd4d720a63b5ab1ef8`. These are submitted worker
+  commits, not landed or deployed. The proof handoff reports 18 pure-kernel
+  guards for the new HOM module. `Unified.lean` is unchanged; the repaired
+  aggregate is only `unified-pending.patch`, awaiting the ComplexOrder fix and
+  targeted/full validation. Preserve its original failed aggregate-build log. Do not mix partial proof results or pending labels
   into this release. The broad unified physical model and certified executable
   numerics remain open. Read `papers-index` before paper work. Review genuine
   HOM state/channel/POVM premises and proof evidence before upgrading claims.
