@@ -262,7 +262,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Replaced theorem-count an
 <p>Source: <code>docs/PROJECT-CONTEXT.md</code></p>
 
 
-Source reviewed 2026-10-13 at revision 5d9317799819 · Local semantic review of the final app freshness and interaction repairs by Codex integrator and independent reviewer a1_reflection_map. Reader-facing definitions retained; external source dates inherited, not re-fetched.
+Source reviewed 2026-10-13 at revision 35613c237893 · Integrator and independent semantic review of finite quantum protocol integration; reader content retained. External access dates inherited, not re-fetched.
 
 ## layer / track / phase (graph lenses) {#graph-lenses}
 
@@ -271,7 +271,7 @@ Source reviewed 2026-10-13 at revision 5d9317799819 · Local semantic review of 
 <p>A lens can change band placement, colors and which nodes are shown. It does not change the underlying proof dependencies. Layer and track labels are project organization choices, not mathematical proofs that the displayed graph has that structure.</p>
 <p>Intuition: the same city can be grouped by district or transport network, or cropped around current roadworks. Changing the view helps inspection without changing the roads.</p>
 
-Source reviewed 2026-10-13 at revision 5d9317799819 · Local semantic review of the final app freshness and interaction repairs by Codex integrator and independent reviewer a1_reflection_map. Reader-facing definitions retained; external source dates inherited, not re-fetched.
+Source reviewed 2026-10-13 at revision 35613c237893 · Integrator and independent semantic review of finite quantum protocol integration; reader content retained. External access dates inherited, not re-fetched.
 
 ## the Living Proof {#living-proof}
 
@@ -3150,7 +3150,7 @@ Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, s
 <p>The context group is the one-hop neighborhood of these frontier nodes; it is not a proof that every prerequisite is already established or that a cascade will close.</p>
 <p>Intuition: the lens crops a map around unfinished work. It changes the presentation, not the dependencies or proof obligations.</p>
 
-Source reviewed 2026-10-13 at revision 5d9317799819 · Local semantic review of the final app freshness and interaction repairs by Codex integrator and independent reviewer a1_reflection_map. Reader-facing definitions retained; external source dates inherited, not re-fetched.
+Source reviewed 2026-10-13 at revision 35613c237893 · Integrator and independent semantic review of finite quantum protocol integration; reader content retained. External access dates inherited, not re-fetched.
 
 ## heat / recency (graph color modes) {#graph-color-modes}
 
@@ -3159,7 +3159,7 @@ Source reviewed 2026-10-13 at revision 5d9317799819 · Local semantic review of 
 <p>These are display overlays. A high dependent count does not prove that resolving the node will complete its dependents, and a recent session value is not always a newly completed proof.</p>
 <p>Intuition: the same map can be shaded by connectivity or recorded activity. Neither shading changes its roads or certifies their condition.</p>
 
-Source reviewed 2026-10-13 at revision 5d9317799819 · Local semantic review of the final app freshness and interaction repairs by Codex integrator and independent reviewer a1_reflection_map. Reader-facing definitions retained; external source dates inherited, not re-fetched.
+Source reviewed 2026-10-13 at revision 35613c237893 · Integrator and independent semantic review of finite quantum protocol integration; reader content retained. External access dates inherited, not re-fetched.
 
 ## Proof Atlas (the /atlas view) {#proof-atlas}
 
@@ -3479,7 +3479,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Disjointness proves no co
 <p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>
 
 
-Source reviewed 2026-10-13 at revision 5d9317799819 · Local semantic review of the final app freshness and interaction repairs by Codex integrator and independent reviewer a1_reflection_map. Reader-facing definitions retained; external source dates inherited, not re-fetched.
+Source reviewed 2026-10-13 at revision 35613c237893 · Integrator and independent semantic review of finite quantum protocol integration; reader content retained. External access dates inherited, not re-fetched.
 
 ## Precision ladder {#precision-ladder}
 
@@ -3488,7 +3488,7 @@ Source reviewed 2026-10-13 at revision 5d9317799819 · Local semantic review of 
 <p>Sources: <code>dashboard/src/html/client-app.js</code> (older precision-ladder function), <code>dashboard/src/html/validation-report.js</code> (current uncertainty atlas), <code>docs/DASHBOARD-GUIDE.md</code> and <a href="https://physics.nist.gov/cuu/Uncertainty/coverage.html" target="_blank" rel="noopener">NIST uncertainty conventions</a>.</p>
 
 
-Source reviewed 2026-10-13 at revision 5d9317799819 · Local semantic review of the final app freshness and interaction repairs by Codex integrator and independent reviewer a1_reflection_map. Reader-facing definitions retained; external source dates inherited, not re-fetched.
+Source reviewed 2026-10-13 at revision 35613c237893 · Integrator and independent semantic review of finite quantum protocol integration; reader content retained. External access dates inherited, not re-fetched.
 
 ## build-queue {#build-queue}
 
@@ -5381,7 +5381,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p>Source: <code>PhysProof/Validation/Omnibus.lean</code></p>
 
 
-Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
+Source reviewed 2026-10-13 at revision df10c05c9e9d · Independent review of generated source-location changes only; no logical statements changed.
 
 ## Source revision {#source-revision}
 
@@ -5441,7 +5441,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Validation/QuantumInfo/TeleportationTest.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source reviewed 2026-10-13 at revision 35613c237893 · Integrator and independent semantic review of finite quantum protocol integration; reader content retained. External access dates inherited, not re-fetched.
 
 ## Superdense coding {#superdense-coding}
 

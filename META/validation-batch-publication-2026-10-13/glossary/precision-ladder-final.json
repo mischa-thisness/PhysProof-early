@@ -1,0 +1,82 @@
+{
+  "id": "precision-ladder",
+  "author": "Codex designated integrator with independent reviewer a1_reflection_map",
+  "recorded_at": "2026-10-13T21:25:16.613827+00:00",
+  "supersedes_receipt": {
+    "path": "META/validation-batch-publication-2026-10-13/glossary/precision-ladder.json",
+    "sha256": "95d1d34cb7ac44120369ab5785e164935111d930020b9b0dd82a3bb28b36eafd"
+  },
+  "entry": {
+    "id": "precision-ladder",
+    "title": "Precision ladder",
+    "category": {
+      "id": "sec-data",
+      "title": "Data sources"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A precision ladder compares reported relative uncertainties, uncertainty divided by the absolute central value, on a logarithmic axis. PhysProof’s current empirical report presents this comparison as an uncertainty atlas, grouped by domain.</p>\n<p class=\"entry-scope\">A plotted record needs a finite nonzero central value and a finite positive uncertainty. Records without a usable ratio remain available in the list. The displayed uncertainty is not automatically a standard deviation or confidence interval, and smaller relative uncertainty is not a uniform measure of statistical significance or proof strength.</p>\n<p>Sources: <code>dashboard/src/html/client-app.js</code> (older precision-ladder function), <code>dashboard/src/html/validation-report.js</code> (current uncertainty atlas), <code>docs/DASHBOARD-GUIDE.md</code> and <a href=\"https://physics.nist.gov/cuu/Uncertainty/coverage.html\" target=\"_blank\" rel=\"noopener\">NIST uncertainty conventions</a>.</p>\n",
+    "review": {
+      "source": "dashboard/src/html/client-app.js",
+      "sources": [
+        "dashboard/src/html/validation-report.js",
+        "docs/DASHBOARD-GUIDE.md",
+        "https://physics.nist.gov/cuu/Uncertainty/coverage.html"
+      ],
+      "date": "2026-10-13",
+      "source_revision": "35613c237893d0334b9eee7ab48295cfde5d7726",
+      "scope": "Integrator and independent semantic review of finite quantum protocol integration; reader content retained. External access dates inherited, not re-fetched."
+    },
+    "match_terms": [
+      "precision ladder",
+      "relative uncertainty"
+    ],
+    "source_references": [
+      "dashboard/src/html/client-app.js",
+      "dashboard/src/html/validation-report.js",
+      "docs/DASHBOARD-GUIDE.md",
+      "https://physics.nist.gov/cuu/Uncertainty/coverage.html"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Distinguished the older named precision ladder from the current uncertainty atlas; checked ratio eligibility and uncertainty-convention limits."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "dashboard/src/html/client-app.js",
+        "lines_or_sections": "dashboard/src/html/validation-report.js:evRelative,197-218; docs/DASHBOARD-GUIDE.md:125-138",
+        "supports": "Reviewed protocol cards and the HOM notice do not change evRelative eligibility, uncertainty/value ratio, domain grouping or log10 scale. Nonplottable records remain in the list. The definition correctly denies a uniform uncertainty convention or proof-strength interpretation. The null-lead guard does not affect plotting.",
+        "revision_or_access_date": "Git revision 35613c237893d0334b9eee7ab48295cfde5d7726",
+        "sha256_if_local": "04642fd31a5b26ae2996499c2431fdfc04f2fea91d95df38a2b522fce66f8f8c"
+      },
+      {
+        "path_or_url": "dashboard/src/html/validation-report.js",
+        "lines_or_sections": "dashboard/src/html/validation-report.js:evRelative,197-218; docs/DASHBOARD-GUIDE.md:125-138",
+        "supports": "Reviewed protocol cards and the HOM notice do not change evRelative eligibility, uncertainty/value ratio, domain grouping or log10 scale. Nonplottable records remain in the list. The definition correctly denies a uniform uncertainty convention or proof-strength interpretation. The null-lead guard does not affect plotting.",
+        "revision_or_access_date": "Git revision 35613c237893d0334b9eee7ab48295cfde5d7726",
+        "sha256_if_local": "7e6acbde4a0d2872b58d15c7dcf74b844d7315a93e4675d3a433726136989db8"
+      },
+      {
+        "path_or_url": "docs/DASHBOARD-GUIDE.md",
+        "lines_or_sections": "125-138",
+        "supports": "Names the current empirical report an uncertainty atlas.",
+        "revision_or_access_date": "Git revision 35613c237893d0334b9eee7ab48295cfde5d7726",
+        "sha256_if_local": "b188cf56dd9c45814c24743f78041e0c96e0127bed7f248803d42add836fb6e9"
+      },
+      {
+        "path_or_url": "https://physics.nist.gov/cuu/Uncertainty/coverage.html",
+        "lines_or_sections": "Expanded uncertainty and coverage factor",
+        "supports": "Distinguishes standard and expanded uncertainty and their confidence conventions.",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null
+      }
+    ],
+    "findings": [
+      "Reviewed protocol cards and the HOM notice do not change evRelative eligibility, uncertainty/value ratio, domain grouping or log10 scale. Nonplottable records remain in the list. The definition correctly denies a uniform uncertainty convention or proof-strength interpretation. The null-lead guard does not affect plotting.",
+      "Supporting document locators corrected to their own sections; earlier prepared receipt preserved."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Local source review only; no apparatus identification, external source authentication or statistical validation."
+  }
+}

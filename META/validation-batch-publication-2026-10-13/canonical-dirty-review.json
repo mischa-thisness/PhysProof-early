@@ -1,0 +1,497 @@
+{
+  "status": "PASS_FOR_EXACT_SCOPED_PRESERVATION_THEN_FF",
+  "reviewer": "Codex independent reviewer a1_reflection_map",
+  "recorded_at": "2026-10-13T21:30:37.803563+00:00",
+  "canonical_root": "/home/mischa/projects/PhysProof",
+  "head": "14dda2569e251008e31ed2cab4933f610ac7e40d",
+  "candidate": "b98b61f83451ce1d04803ed0ece859a8e63fda4e",
+  "candidate_is_descendant": true,
+  "tracked_dirty_count": 20,
+  "staged_paths": [],
+  "candidate_overlap_with_dirty_paths": [],
+  "classification_counts": {
+    "regenerable_report_deltas": 13,
+    "generated_timestamp_only_deltas_in_retained_research_or_source_stores": 5,
+    "exact_copyback_history_files": 2
+  },
+  "files": [
+    {
+      "path": ".axiom-discharge-report.json",
+      "repository_state_classification": "report",
+      "head_sha256": "6a6386ce18fbd1fdf13a56f902568014fcb24528c3f4d60f49e0923c55f50657",
+      "candidate_sha256": "6a6386ce18fbd1fdf13a56f902568014fcb24528c3f4d60f49e0923c55f50657",
+      "working_sha256": "72d78a264830c49b7cf00cf2d77c7bca8a2df8686fe078d7f80ee8a621ee4a63",
+      "head_bytes": 23946,
+      "working_bytes": 23946,
+      "candidate_unchanged_from_head": true,
+      "difference": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T20:51:09.627937+00:00",
+          "after": "2026-10-13T21:00:25.677618+00:00"
+        }
+      ],
+      "disposition": "privately_snapshot_then_restore_HEAD_and_regenerate_after_ff",
+      "authored_delta": "Derived report output only; no authored source changed."
+    },
+    {
+      "path": ".axiom-stratification.json",
+      "repository_state_classification": "research-state",
+      "head_sha256": "6fc7cf9c90ca2029fa9978d1614c98b80779abe45c119b9704753c381add5481",
+      "candidate_sha256": "6fc7cf9c90ca2029fa9978d1614c98b80779abe45c119b9704753c381add5481",
+      "working_sha256": "c5360fae6e03de887171109097b817d81e4087524651b07844b8d2c4aa4dcd39",
+      "head_bytes": 154358,
+      "working_bytes": 154358,
+      "candidate_unchanged_from_head": true,
+      "difference": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T20:51:22.274993+00:00",
+          "after": "2026-10-13T21:00:38.342759+00:00"
+        }
+      ],
+      "disposition": "privately_snapshot_then_restore_only_reviewed_generated_metadata_delta_and_regenerate_after_ff",
+      "authored_delta": "Store remains retained research/source state. Current delta changes only generated timestamp; every other JSON field is identical."
+    },
+    {
+      "path": ".conclusion-defeq-report.json",
+      "repository_state_classification": "report",
+      "head_sha256": "9139972d2f358d68c4e23b7e906de734103ad35b0f941eedad49043cb215e15d",
+      "candidate_sha256": "9139972d2f358d68c4e23b7e906de734103ad35b0f941eedad49043cb215e15d",
+      "working_sha256": "dcb070ad2a0962d900b49b18738adff7ed291ce302fb0b83ddfae70429226cd9",
+      "head_bytes": 3585,
+      "working_bytes": 3585,
+      "candidate_unchanged_from_head": true,
+      "difference": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T20:51:17.653073+00:00",
+          "after": "2026-10-13T21:00:33.759414+00:00"
+        }
+      ],
+      "disposition": "privately_snapshot_then_restore_HEAD_and_regenerate_after_ff",
+      "authored_delta": "Derived report output only; no authored source changed."
+    },
+    {
+      "path": ".conditional-form-report.json",
+      "repository_state_classification": "report",
+      "head_sha256": "bd7b7b64a4dce1782661e7139ecdf0f6d70123f47c8fc009dcd2ea320a844d70",
+      "candidate_sha256": "bd7b7b64a4dce1782661e7139ecdf0f6d70123f47c8fc009dcd2ea320a844d70",
+      "working_sha256": "ab9c754c77596f299e12d2ceff13456724ea28f2f510f7ec317408ea7e825b7f",
+      "head_bytes": 11427,
+      "working_bytes": 11427,
+      "candidate_unchanged_from_head": true,
+      "difference": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T20:51:04.011138+00:00",
+          "after": "2026-10-13T21:00:19.860041+00:00"
+        }
+      ],
+      "disposition": "privately_snapshot_then_restore_HEAD_and_regenerate_after_ff",
+      "authored_delta": "Derived report output only; no authored source changed."
+    },
+    {
+      "path": ".effort-summary.json",
+      "repository_state_classification": "report",
+      "head_sha256": "463d01d8b62cd133855cbbc0a96f6892f80c812670e908ad5c3954668ce5443a",
+      "candidate_sha256": "463d01d8b62cd133855cbbc0a96f6892f80c812670e908ad5c3954668ce5443a",
+      "working_sha256": "469ca25d32bc5c4b12c08113dae102dcbffd29d5bbcb92f725661439a2a529c0",
+      "head_bytes": 32694,
+      "working_bytes": 32694,
+      "candidate_unchanged_from_head": true,
+      "difference": [
+        {
+          "path": "/generated_at",
+          "before": "2026-10-13T20:51:17Z",
+          "after": "2026-10-13T21:00:33Z"
+        }
+      ],
+      "disposition": "privately_snapshot_then_restore_HEAD_and_regenerate_after_ff",
+      "authored_delta": "Derived report output only; no authored source changed."
+    },
+    {
+      "path": ".emission-analytics.json",
+      "repository_state_classification": "report",
+      "head_sha256": "c00dbcf883910c99605edc4e6ab4f09d73935da709aa1ea7d85b69fb1e5cee13",
+      "candidate_sha256": "c00dbcf883910c99605edc4e6ab4f09d73935da709aa1ea7d85b69fb1e5cee13",
+      "working_sha256": "6d2a56fed94046eff6d505513b45530cff8cfa3f126786e7e32cd0a8ef4270ed",
+      "head_bytes": 20980,
+      "working_bytes": 20979,
+      "candidate_unchanged_from_head": true,
+      "difference": [
+        {
+          "path": "/session_stats/49/auto_events",
+          "before": 1093,
+          "after": 1099
+        },
+        {
+          "path": "/session_stats/49/signal_ratio",
+          "before": 0.071,
+          "after": 0.07
+        },
+        {
+          "path": "/session_stats/49/total_events",
+          "before": 1229,
+          "after": 1235
+        },
+        {
+          "path": "/updated",
+          "before": "2026-10-13T14:58:54.267410",
+          "after": "2026-10-13T15:00:56.095624"
+        }
+      ],
+      "disposition": "privately_snapshot_then_restore_HEAD_and_regenerate_after_ff",
+      "authored_delta": "Derived report output only; no authored source changed."
+    },
+    {
+      "path": ".exfalso-vacuous-report.json",
+      "repository_state_classification": "report",
+      "head_sha256": "980ef966cb6792637c8375c42092d81f4ae2afcfdd5e68970f8d2dd58e15effd",
+      "candidate_sha256": "980ef966cb6792637c8375c42092d81f4ae2afcfdd5e68970f8d2dd58e15effd",
+      "working_sha256": "95ab80c9adb76307ada5cd38ba84925ab23a53204107d1ca02144f4298d68506",
+      "head_bytes": 585,
+      "working_bytes": 585,
+      "candidate_unchanged_from_head": true,
+      "difference": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T20:51:09.987455+00:00",
+          "after": "2026-10-13T21:00:26.041077+00:00"
+        }
+      ],
+      "disposition": "privately_snapshot_then_restore_HEAD_and_regenerate_after_ff",
+      "authored_delta": "Derived report output only; no authored source changed."
+    },
+    {
+      "path": ".honesty-self-test.json",
+      "repository_state_classification": "report",
+      "head_sha256": "ce6908196a33044af383372a9e6b7e256475a5a309b7bd2387fd409d122a1e7b",
+      "candidate_sha256": "ce6908196a33044af383372a9e6b7e256475a5a309b7bd2387fd409d122a1e7b",
+      "working_sha256": "1a03a63c66bda548e0e6be2fc5fea1a12f407c7483efbe28d0c62681d9a51b74",
+      "head_bytes": 5671,
+      "working_bytes": 5671,
+      "candidate_unchanged_from_head": true,
+      "difference": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T20:51:24.596786+00:00",
+          "after": "2026-10-13T21:00:40.530412+00:00"
+        }
+      ],
+      "disposition": "privately_snapshot_then_restore_HEAD_and_regenerate_after_ff",
+      "authored_delta": "Derived report output only; no authored source changed."
+    },
+    {
+      "path": ".module-import-graph.json",
+      "repository_state_classification": "report",
+      "head_sha256": "56d1ac1bd144d2a4fef58807a13f0268d7faa88480dcdeea3c12e66d8286892b",
+      "candidate_sha256": "56d1ac1bd144d2a4fef58807a13f0268d7faa88480dcdeea3c12e66d8286892b",
+      "working_sha256": "8c2ff6129789a1f245f6dc5e25ee84dcf7df78a13bfa92b5b7a1053b40131d41",
+      "head_bytes": 286010,
+      "working_bytes": 286010,
+      "candidate_unchanged_from_head": true,
+      "difference": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T20:51:17.935257+00:00",
+          "after": "2026-10-13T21:00:34.035863+00:00"
+        }
+      ],
+      "disposition": "privately_snapshot_then_restore_HEAD_and_regenerate_after_ff",
+      "authored_delta": "Derived report output only; no authored source changed."
+    },
+    {
+      "path": ".progress-observatory.json",
+      "repository_state_classification": "report",
+      "head_sha256": "73de31fa353c292f6ccd69016d0405bc26abbbec1db7eb06d4a0e78d07b6e461",
+      "candidate_sha256": "73de31fa353c292f6ccd69016d0405bc26abbbec1db7eb06d4a0e78d07b6e461",
+      "working_sha256": "441584061153dab3012f1ac11b2010eb4797f7ab625aeb6688ad92472066ee26",
+      "head_bytes": 78312,
+      "working_bytes": 79094,
+      "candidate_unchanged_from_head": true,
+      "difference": [
+        {
+          "path": "/evidence/source/revision",
+          "before": "56d9e52b6fb9eb744aa6f33fcd7a6d25d101fe1c",
+          "after": "14dda2569e251008e31ed2cab4933f610ac7e40d"
+        },
+        {
+          "path": "/frontier/movement/items/0/to_revision",
+          "before": "56d9e52b6fb9eb744aa6f33fcd7a6d25d101fe1c",
+          "after": "14dda2569e251008e31ed2cab4933f610ac7e40d"
+        },
+        {
+          "path": "/frontier/movement/to_revision",
+          "before": "56d9e52b6fb9eb744aa6f33fcd7a6d25d101fe1c",
+          "after": "14dda2569e251008e31ed2cab4933f610ac7e40d"
+        },
+        {
+          "path": "/generated_at",
+          "before": "2026-10-13T20:51:37.092226+00:00",
+          "after": "2026-10-13T21:00:53.466172+00:00"
+        },
+        {
+          "path": "/methodology/review_lag_commits",
+          "before": 318,
+          "after": 320
+        },
+        {
+          "path": "/session_activity/followups",
+          "before_length": 3,
+          "after_length": 4,
+          "added": [
+            {
+              "id": "s954-codex-app-current-followup",
+              "author": "Codex",
+              "recorded_at": "2026-10-13T20:56:50.685541Z",
+              "summary": "Published the approved STOKE and Wheeler work and repaired app freshness, complete search upload, source links, touch popups, Roadmap scrolling and retained archive rendering. Final signed code 56d9e52b6fb9eb744aa6f33fcd7a6d25d101fe1c passed normal deployment, 28 full freshness checks, 1351 content checks, six search probes, actual public browser checks and authenticated Worker byte equality. Full Lean wrapper completed 9055 jobs. Historical generated claims remain labeled; later experimental work is queued separately.",
+              "status": "verified",
+              "evidence_valid": true,
+              "conflict": false
+            }
+          ],
+          "removed": []
+        },
+        {
+          "path": "/source_revision",
+          "before": "56d9e52b6fb9eb744aa6f33fcd7a6d25d101fe1c",
+          "after": "14dda2569e251008e31ed2cab4933f610ac7e40d"
+        }
+      ],
+      "disposition": "privately_snapshot_then_restore_HEAD_and_regenerate_after_ff",
+      "authored_delta": "Derived report output only; no authored source changed."
+    },
+    {
+      "path": ".proof-kind-history.jsonl",
+      "repository_state_classification": "research-state",
+      "head_sha256": "841256260fd89a32d5d0ddd6450f4f3297834c0a4d5852c6d243ed981ec935af",
+      "candidate_sha256": "841256260fd89a32d5d0ddd6450f4f3297834c0a4d5852c6d243ed981ec935af",
+      "working_sha256": "76b5c64aa74d377fd666d54ed5ceaf07fd8b3468492af28556c21de93c1c6fed",
+      "head_bytes": 72451,
+      "working_bytes": 72451,
+      "candidate_unchanged_from_head": true,
+      "disposition": "preserve_exact_working_bytes_and_copy_back_after_ff",
+      "difference": {
+        "head_is_exact_byte_prefix": false,
+        "identical_initial_lines": 373,
+        "head_lines": 374,
+        "working_lines": 374,
+        "last_record_delta": [
+          {
+            "path": "/date",
+            "before": "2026-10-13T20:51:22.690336+00:00",
+            "after": "2026-10-13T21:00:38.743508+00:00"
+          }
+        ],
+        "scientific_metrics_unchanged": true
+      },
+      "authored_delta": "No authored prose change. Existing producer updates the keyed current-session observation; do not describe as a new appended row.",
+      "producer_evidence": "scripts/push-dashboard.sh:1266-1317 (read records, replace by session key, sort and rewrite)."
+    },
+    {
+      "path": ".proof-kind-summary.json",
+      "repository_state_classification": "report",
+      "head_sha256": "931d3c3b6742fbaa8c0a5c85ec55e0509f0d0cf1e5c76f8a8ef2650dd009ea17",
+      "candidate_sha256": "931d3c3b6742fbaa8c0a5c85ec55e0509f0d0cf1e5c76f8a8ef2650dd009ea17",
+      "working_sha256": "faa77cc2e731faefc518cc59d2da7ba3a64a52c1e5cc2a043a9c5a0666c79399",
+      "head_bytes": 3145,
+      "working_bytes": 3145,
+      "candidate_unchanged_from_head": true,
+      "difference": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T20:51:17.774597+00:00",
+          "after": "2026-10-13T21:00:33.877882+00:00"
+        }
+      ],
+      "disposition": "privately_snapshot_then_restore_HEAD_and_regenerate_after_ff",
+      "authored_delta": "Derived report output only; no authored source changed."
+    },
+    {
+      "path": ".references-db",
+      "repository_state_classification": "research-state",
+      "head_sha256": "4baec9665d47d55f2327e002766b9acecdf84391fbee1898cc31a0c4c2ae4988",
+      "candidate_sha256": "4baec9665d47d55f2327e002766b9acecdf84391fbee1898cc31a0c4c2ae4988",
+      "working_sha256": "2149493f82b5a7782e47edfe1c7247e052efbf5d7d0e082299204ec833ef9f20",
+      "head_bytes": 2646572,
+      "working_bytes": 2646572,
+      "candidate_unchanged_from_head": true,
+      "difference": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T14:51:22.768954",
+          "after": "2026-10-13T15:00:38.820916"
+        }
+      ],
+      "disposition": "privately_snapshot_then_restore_only_reviewed_generated_metadata_delta_and_regenerate_after_ff",
+      "authored_delta": "Store remains retained research/source state. Current delta changes only generated timestamp; every other JSON field is identical."
+    },
+    {
+      "path": ".session-continuity.json",
+      "repository_state_classification": "report",
+      "head_sha256": "ba08d3fdd6482ee65345b9225afc966ab028d51f914d2dd01d0ae01e823ac5ee",
+      "candidate_sha256": "ba08d3fdd6482ee65345b9225afc966ab028d51f914d2dd01d0ae01e823ac5ee",
+      "working_sha256": "2a92db8cd23b2b1b7dfaf702a18dcfb010fae47732fd1467359baf9091ec415f",
+      "head_bytes": 1976770,
+      "working_bytes": 1976770,
+      "candidate_unchanged_from_head": true,
+      "difference": [
+        {
+          "path": "/generated_at",
+          "before": "2026-10-13T20:58:52.058005Z",
+          "after": "2026-10-13T21:00:53.720570Z"
+        },
+        {
+          "path": "/source_revision",
+          "before": "ba99c94cef694c9ce402996c8da905e7aac892ec",
+          "after": "14dda2569e251008e31ed2cab4933f610ac7e40d"
+        }
+      ],
+      "disposition": "privately_snapshot_then_restore_HEAD_and_regenerate_after_ff",
+      "authored_delta": "Derived report output only; no authored source changed."
+    },
+    {
+      "path": ".signature-drift.json",
+      "repository_state_classification": "report",
+      "head_sha256": "c892a9c0ad974a79ac476dc18e0a196079b69ca92715f94fa5c8c97726f15338",
+      "candidate_sha256": "c892a9c0ad974a79ac476dc18e0a196079b69ca92715f94fa5c8c97726f15338",
+      "working_sha256": "9b364446925d65e2dc7b4b6bb1c51dd6de523cbf6dc6e34ad48d19e2202699d0",
+      "head_bytes": 162,
+      "working_bytes": 162,
+      "candidate_unchanged_from_head": true,
+      "difference": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T14:51:23.679617",
+          "after": "2026-10-13T15:00:39.605555"
+        },
+        {
+          "path": "/previous_snapshot",
+          "before": "2026-10-13T14:47:13.718465",
+          "after": "2026-10-13T14:51:23.679885"
+        }
+      ],
+      "disposition": "privately_snapshot_then_restore_HEAD_and_regenerate_after_ff",
+      "authored_delta": "Derived report output only; no authored source changed."
+    },
+    {
+      "path": ".signature-registry",
+      "repository_state_classification": "research-state",
+      "head_sha256": "0259f9ef81390c1e19f3ed39325248d6b6219c379b584233e7c220ae5e14a0e0",
+      "candidate_sha256": "0259f9ef81390c1e19f3ed39325248d6b6219c379b584233e7c220ae5e14a0e0",
+      "working_sha256": "27fe5ceaf2cc9f8684d36eebd4c54bea5105bd89c95970e8439b598fd71fc432",
+      "head_bytes": 9511693,
+      "working_bytes": 9511693,
+      "candidate_unchanged_from_head": true,
+      "difference": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T14:51:23.679885",
+          "after": "2026-10-13T15:00:39.605805"
+        }
+      ],
+      "disposition": "privately_snapshot_then_restore_only_reviewed_generated_metadata_delta_and_regenerate_after_ff",
+      "authored_delta": "Store remains retained research/source state. Current delta changes only generated timestamp; every other JSON field is identical."
+    },
+    {
+      "path": ".sorry-db",
+      "repository_state_classification": "research-state",
+      "head_sha256": "ee07f6217d152b6766f96c2c753816b2186cde6813c2f70c6a84256246f1d6a3",
+      "candidate_sha256": "ee07f6217d152b6766f96c2c753816b2186cde6813c2f70c6a84256246f1d6a3",
+      "working_sha256": "dd36726b496906a2655934c04474f17869b64cc24282d66b49dd3aba211fb05a",
+      "head_bytes": 3416514,
+      "working_bytes": 3416514,
+      "candidate_unchanged_from_head": true,
+      "difference": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T14:51:01.251638",
+          "after": "2026-10-13T15:00:17.207348"
+        }
+      ],
+      "disposition": "privately_snapshot_then_restore_only_reviewed_generated_metadata_delta_and_regenerate_after_ff",
+      "authored_delta": "Store remains retained research/source state. Current delta changes only generated timestamp; every other JSON field is identical."
+    },
+    {
+      "path": ".trust-weighted.json",
+      "repository_state_classification": "report",
+      "head_sha256": "da08a8459bdc502daedf159284190fba294cd4215b2694d0e3a7ab4fb3f368a9",
+      "candidate_sha256": "da08a8459bdc502daedf159284190fba294cd4215b2694d0e3a7ab4fb3f368a9",
+      "working_sha256": "9941f0294ea4e1404a4374f7382e01bab676c3eef661e311900526647983c387",
+      "head_bytes": 3328,
+      "working_bytes": 3328,
+      "candidate_unchanged_from_head": true,
+      "difference": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T20:51:22.690336+00:00",
+          "after": "2026-10-13T21:00:38.743508+00:00"
+        }
+      ],
+      "disposition": "privately_snapshot_then_restore_HEAD_and_regenerate_after_ff",
+      "authored_delta": "Derived report output only; no authored source changed."
+    },
+    {
+      "path": "JOURNAL/activity.log",
+      "repository_state_classification": "source",
+      "head_sha256": "5e5c2e36b9af2c9f78a45075b25d199209f792414e127e5164947714feb639b2",
+      "candidate_sha256": "5e5c2e36b9af2c9f78a45075b25d199209f792414e127e5164947714feb639b2",
+      "working_sha256": "00c93a14033f6d865367fb2ae559b11b9abc9e73b1392eddf617cc9f2836f23f",
+      "head_bytes": 1045767,
+      "working_bytes": 1062236,
+      "candidate_unchanged_from_head": true,
+      "disposition": "preserve_exact_working_bytes_and_copy_back_after_ff",
+      "difference": {
+        "head_is_exact_byte_prefix": true,
+        "head_lines": 5459,
+        "added_lines": 88,
+        "added_tail_sha256": "efa36427d81309be4d1228cd8cf9a74b17a949207aa12fbcce0eea34c69a8dbd",
+        "event_types": {
+          "context": 28,
+          "limits": 28,
+          "vitals": 28,
+          "milestone": 3,
+          "decision": 1
+        }
+      },
+      "authored_delta": "Three attributed milestone events and one integration decision, plus automatic telemetry; all must be retained."
+    },
+    {
+      "path": "data/experiment-benchmark.json",
+      "repository_state_classification": "source",
+      "head_sha256": "87085caa39b8dd881bf529ae7bfb679fd618dc8267b9e77ef2c924f16df7df6d",
+      "candidate_sha256": "87085caa39b8dd881bf529ae7bfb679fd618dc8267b9e77ef2c924f16df7df6d",
+      "working_sha256": "fce5b304ed90c86d12d5c240fe825a6cb6e61c84c7384af30dee81a44a412dfc",
+      "head_bytes": 329847,
+      "working_bytes": 329847,
+      "candidate_unchanged_from_head": true,
+      "difference": [
+        {
+          "path": "/generated",
+          "before": "2026-10-13T20:51:18.192468+00:00",
+          "after": "2026-10-13T21:00:34.276245+00:00"
+        }
+      ],
+      "disposition": "privately_snapshot_then_restore_only_reviewed_generated_metadata_delta_and_regenerate_after_ff",
+      "authored_delta": "Store remains retained research/source state. Current delta changes only generated timestamp; every other JSON field is identical."
+    }
+  ],
+  "scope_finding": "No authored Lean, application, documentation or numeric measurement change among the20 tracked paths. The activity-log delta contains3 authored live milestones and1 integration decision and must be copied back intact. All JSON measurement/admission/attempt/signature/reference contents are unchanged except generated report fields listed here.",
+  "derived_followup_source": {
+    "path": "JOURNAL/continuity/s954-codex-app-current-followup.json",
+    "sha256": "248767321350afc1f41742b675c1abf6a2bfc36e2064f5188e6e669fd548f49d",
+    "committed_at_head": true
+  },
+  "execution_guidance": [
+    "Before any canonical restore, integrator makes a private byte-for-byte snapshot of all20 named working files and verifies its hashes against this review. This review itself does not create backups.",
+    "Restore only the explicit20 tracked paths to verified HEAD after snapshot. Do not run broad clean/reset or touch untracked files/agent directories.",
+    "Perform ff-only landing of the exact candidate. Its blobs for all20 paths are identical to the previous HEAD.",
+    "Copy the preserved .proof-kind-history.jsonl and JOURNAL/activity.log back exactly before report regeneration. Current-session history changes only its date; previous373 records are untouched.",
+    "Regenerate the18 report or timestamp-only deltas from landed source. The5 non-report stores remain retained state; this approves only their verified metadata-only deltas, not deletion or wholesale replacement of research content.",
+    "Recheck working hashes and dirty-path inventory immediately before preservation/restoration. If live emissions or any writer changes files, preserve the latest bytes and repeat the comparison; avoid losing writes between snapshot and copyback."
+  ],
+  "repository_mutations": [],
+  "backup_created_by_reviewer": false,
+  "validation_scope": "Read-only git ancestry/blob checks, full JSON recursive deltas, exact log prefix and JSONL-record comparisons; no builds, producers or lifecycle calls."
+}

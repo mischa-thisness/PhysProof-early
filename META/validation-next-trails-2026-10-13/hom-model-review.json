@@ -1,0 +1,67 @@
+{
+  "status": "model_law_review_only",
+  "reason": "The catalogue currently labels every current trail as Bound reviewed. The recorded HOM [0.78, 0.88] window is self-consistency of external data, not an independently predicted model bound. Preserve this model-law review without promoting the row.",
+  "review": {
+    "author": "Codex validation trail reviewer",
+    "date": "2026-10-13",
+    "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+    "measurements": [
+      "hom_dip_hom_1987"
+    ],
+    "claim": "A normalized symmetric two-photon state evolved by an explicit lossless unitary beam splitter has coincidence probability (r\u00b2-t\u00b2)\u00b2. Balanced splitting gives zero coincidence versus a distinguishable baseline 1/2, hence ideal visibility one. Adding a normalized internal polarization state gives visibility equal to its squared overlap. The stored 1987 interval [0.78, 0.88] is retained as external arithmetic, not a prediction derived from independently measured overlap parameters.",
+    "inputs_note": "The stored central value and uncertainty are external inputs. The model assumes two spatial modes, normalized symmetric input, the specified beam-splitter action and Born detection probabilities. The original window is formed from the same recorded central value and uncertainty.",
+    "limits": "Review covers the finite state-to-probability law and its legacy validation interface. It does not derive the recorded 0.83 or its uncertainty: every visibility in [0,1] is attainable by choosing an internal overlap. The recorded window containment is self-consistency. Apparatus identification, spectral/temporal dip profiles, losses, detector behavior, source authentication and a universal classical-field visibility ceiling remain outside this result. The modern row retains its citation defect and remains unreviewed.",
+    "steps": [
+      {
+        "file": "PhysProof/Physics/Quantum/HongOuMandel.lean",
+        "name": "PhysProof.Quantum.HongOuMandel.twoPhotonUnitary_unitary",
+        "role": "law",
+        "label": "Tensor-square beam-splitter evolution is unitary"
+      },
+      {
+        "file": "PhysProof/Physics/Quantum/HongOuMandel.lean",
+        "name": "PhysProof.Quantum.HongOuMandel.evolve_symmetric",
+        "role": "law",
+        "label": "Evolution preserves the bosonic symmetric sector"
+      },
+      {
+        "file": "PhysProof/Physics/Quantum/HongOuMandel.lean",
+        "name": "PhysProof.Quantum.HongOuMandel.balanced_coincidence",
+        "role": "prediction",
+        "label": "Balanced normalized bosons give zero coincidence; distinguishable input gives 1/2"
+      },
+      {
+        "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+        "name": "PhysProof.homCoincidenceProb_matches_state_derived",
+        "role": "bridge",
+        "label": "Legacy coincidence polynomial equals the evolved-state Born probability"
+      },
+      {
+        "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+        "name": "PhysProof.hom_polarization_visibility_matches_derived",
+        "role": "law",
+        "label": "Internal-state squared overlap determines visibility"
+      },
+      {
+        "file": "PhysProof/Physics/Quantum/HongOuMandel.lean",
+        "name": "PhysProof.Quantum.HongOuMandel.every_visibility_attainable",
+        "role": "robustness",
+        "label": "Model flexibility exposes the need for independently justified input overlap"
+      },
+      {
+        "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+        "name": "PhysProof.hom_1987_within_observation_window",
+        "role": "bridge",
+        "label": "Recorded window containment only; no independent numerical prediction"
+      }
+    ],
+    "inputs": {
+      "PhysProof/Physics/Quantum/HongOuMandel.lean": "e2b3ea21bb7f1655988ea0051cf1d5e5f5c48befc08f73da2e6b07af58f6abe3",
+      "PhysProof/Validation/Measurement.lean": "1dedd62f6e61ad4499addf4637167154bbcd24cbb5b7b8d76fdaee1937940e75",
+      "PhysProof/Validation/QuantumInfo/HOMDipTest.lean": "4a9498c593d65947747a36ba4b9dab961933725c98da15590c0cc055e4c3fe52",
+      "PhysProof/Validation/TestablePrediction.lean": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577",
+      "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+    }
+  }
+}

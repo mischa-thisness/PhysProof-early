@@ -1,0 +1,43 @@
+{
+  "recorded_at": "2026-10-13T21:27:03.566595+00:00",
+  "source_commit": "df10c05c9e9d108ba0a85f6a5854268f9fd886c2",
+  "full_build_receipt": "META/validation-batch-publication-2026-10-13/full-build-final.json",
+  "jobs": 9058,
+  "root_linters": {
+    "errors": 0,
+    "declarations": 20427,
+    "generated_declarations": 21420,
+    "linters": 6
+  },
+  "catalogue": {
+    "rows": 359,
+    "reviewed_bounds": 22,
+    "source_audits": 10,
+    "local_build": true
+  },
+  "checks": {
+    "glossary-renewal-review.json": "3926522fd853d2021fd0d275a56a8cf7e090d3d269dff393b16a14d36e4c0dc5",
+    "dashboard-build.log": "ec7fb78a0bfc4d3858359fcc8680abb8f79e31c2f60ff629258e599472a45fae",
+    "dashboard-js.log": "d855f07495eef7d5051ece8be63a8308dab6ad736bc655ab16d5acda90efe4d7",
+    "dashboard-smoke.log": "58aad0ee2139e657f1c0abaaa61cf60408dc0e9774b03c18dc855b1e3124a288",
+    "glossary-tests.log": "362924e4fe0690f97a2a159c28d9a8141aa6ebec77ac79af23a8ebb113e32ad9",
+    "unified-tests-final.log": "007fbec11c2fc03e916a0549ee9e707b492bae31751b33ca68fee5fd4c9e72ea",
+    "report-tests-merged-final.log": "def15d0ce28a5ab56f23c49fa393a84dd0749e220dcd5d5911f1dc45095ed58d",
+    "omnibus-final-check.log": "7456dbe05846b09443dccbf88f7e2f278dea99404a661b0d462c43884b20fd6c"
+  },
+  "glossary": {
+    "entries": 631,
+    "pictographs": 232,
+    "stale_reviews": 0,
+    "hard_findings": 0,
+    "advisory_findings": 0
+  },
+  "limitations": [
+    "Local full build with private cache reuse, not clean remote bootstrap.",
+    "Integrity/kernel replay still pending at this record; a separate final receipt is required.",
+    "Actual deployed resources not yet verified at this record.",
+    "HOM observation windows remain unreviewed derived bounds."
+  ],
+  "receipt_index_prefix_preserved": 13,
+  "receipt_index_appended": 2
+}

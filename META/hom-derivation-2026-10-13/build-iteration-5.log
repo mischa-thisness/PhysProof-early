@@ -1,0 +1,163 @@
+⚠ [3286/3286] Built PhysProof.Physics.Quantum.HongOuMandel (2.6s)
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:92:0: PhysProof.Quantum.HongOuMandel.beamSplitter (t r : ℝ) : Matrix Mode Mode ℂ
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:93:0: PhysProof.Quantum.HongOuMandel.twoPhotonUnitary (t r : ℝ) : Matrix (Mode × Mode) (Mode × Mode) ℂ
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:94:0: PhysProof.Quantum.HongOuMandel.evolve (t r : ℝ) (ψ : State) : State
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:95:0: PhysProof.Quantum.HongOuMandel.bosonInput (s : ℝ) : State
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:96:0: PhysProof.Quantum.HongOuMandel.coincidence (ψ : State) : ℝ
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: 'simp [beamSplitter, Matrix.mul_apply, Fin.sum_univ_two]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue, one_apply_eq]
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:111:4: '(solve
+  | ring
+  | linear_combination hc)' uses '⊢'!
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: 'simp [beamSplitter, Matrix.mul_apply, Fin.sum_univ_two]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, ne_eq, zero_ne_one, not_false_eq_true, one_apply_ne]
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:111:4: '(solve
+  | ring
+  | linear_combination hc)' uses '⊢'!
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: 'simp [beamSplitter, Matrix.mul_apply, Fin.sum_univ_two]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta, ne_eq, one_ne_zero, not_false_eq_true, one_apply_ne]
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:111:4: '(solve
+  | ring
+  | linear_combination hc)' uses '⊢'!
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: 'simp [beamSplitter, Matrix.mul_apply, Fin.sum_univ_two]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, one_apply_eq]
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:111:4: '(solve
+  | ring
+  | linear_combination hc)' uses '⊢'!
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:243:2: 'simp [polarizedTotalProbability, totalProbability, polarizedInput,
+    Fintype.sum_prod_type, Fin.sum_univ_two, Complex.normSq_mul, Complex.normSq_ofReal]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:245:2: 'calc
+  _ = (2 * s ^ 2) * (Complex.normSq a + Complex.normSq b) := by ring
+  _ = 1 := by rw [hs, hab]; norm_num' uses '⊢'!
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:241:11: missing space in the source
+
+This part of the code
+  '2*s^2 = 1)'
+should be written as
+  '2 * s'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:250:57: missing space in the source
+
+This part of the code
+  't^2+r^2 = 1)'
+should be written as
+  't ^ 2'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:257:59: missing space in the source
+
+This part of the code
+  '2*s^2 = 1)'
+should be written as
+  '2 * s'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:267:11: missing space in the source
+
+This part of the code
+  't^2 = 1/2)'
+should be written as
+  't ^ 2'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:267:17: missing space in the source
+
+This part of the code
+  '1/2) (hr'
+should be written as
+  '1 / 2)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:267:28: missing space in the source
+
+This part of the code
+  'r^2 = 1/2)'
+should be written as
+  'r ^ 2'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:267:34: missing space in the source
+
+This part of the code
+  '1/2) (hs'
+should be written as
+  '1 / 2)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:267:45: missing space in the source
+
+This part of the code
+  '2*s^2 = 1)'
+should be written as
+  '2 * s'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:279:11: missing space in the source
+
+This part of the code
+  't^2 = 1/2)'
+should be written as
+  't ^ 2'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:279:17: missing space in the source
+
+This part of the code
+  '1/2) (hr'
+should be written as
+  '1 / 2)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:279:28: missing space in the source
+
+This part of the code
+  'r^2 = 1/2)'
+should be written as
+  'r ^ 2'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:279:34: missing space in the source
+
+This part of the code
+  '1/2) (hs'
+should be written as
+  '1 / 2)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:279:45: missing space in the source
+
+This part of the code
+  '2*s^2 = 1)'
+should be written as
+  '2 * s'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+Build completed successfully (3286 jobs).

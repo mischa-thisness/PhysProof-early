@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-13T19:59:34.534353+00:00",
+  "generated": "2026-10-13T21:40:27.049144+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -7445,6 +7445,63 @@
       "total_fields": 7
     },
     {
+      "name": "Channel",
+      "file": "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+      "line": 71,
+      "kind": "structure-fields",
+      "advertised_arity": 3,
+      "top_level_arity": 3,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        null,
+        null,
+        "IdentityChannel.IsState"
+      ],
+      "conjuncts": [
+        "\u2200 i, (effect i).PosSemidef",
+        "\u2211 i, effect i = 1",
+        "\u2200 i, IdentityChannel.IsState (prepared i)"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": "IdentityChannel.IsState",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 0,
+        "searchable_conjuncts": 1,
+        "not_applicable": 2,
+        "verdict": "independence NOT established \u2014 0/1 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak",
+      "field_names": [
+        "effect_pos",
+        "effect_sum",
+        "prepared_state"
+      ],
+      "total_fields": 5
+    },
+    {
       "name": "RegularPolynomialLevel",
       "file": "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean",
       "line": 149,
@@ -7937,6 +7994,73 @@
         "bilin_right"
       ],
       "total_fields": 4
+    },
+    {
+      "name": "Code",
+      "file": "PhysProof/Physics/Quantum/SuperdenseCoding.lean",
+      "line": 104,
+      "kind": "structure-fields",
+      "advertised_arity": 4,
+      "top_level_arity": 4,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        "IsState",
+        null,
+        null,
+        null
+      ],
+      "conjuncts": [
+        "\u2200 a, IsState (encoding a)",
+        "\u2200 a, (encoding a).traceLeft = bob",
+        "\u2200 a, (decoding a).PosSemidef",
+        "\u2211 a, decoding a = 1"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": "IsState",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 3,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 0,
+        "searchable_conjuncts": 1,
+        "not_applicable": 3,
+        "verdict": "independence NOT established \u2014 0/1 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak",
+      "field_names": [
+        "encoding_state",
+        "common_marginal",
+        "decoding_pos",
+        "decoding_sum"
+      ],
+      "total_fields": 9
     },
     {
       "name": "IsPureInput",
@@ -9028,7 +9152,7 @@
           "witness": {
             "name": "trans_quantum_sdc_rate_falsified",
             "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-            "line": 350,
+            "line": 351,
             "instance": null
           }
         },
@@ -10934,19 +11058,36 @@
         }
       ],
       "reading": "advertised as 4 components but only 3 distinct values are supplied"
+    },
+    {
+      "name": "bellCode",
+      "file": "PhysProof/Physics/Quantum/SuperdenseCoding.lean",
+      "line": 232,
+      "assigned_fields": 9,
+      "distinct_values": 8,
+      "duplicates": [
+        {
+          "value": "bellDensity",
+          "fields": [
+            "encoding",
+            "decoding"
+          ]
+        }
+      ],
+      "reading": "advertised as 9 components but only 8 distinct values are supplied"
     }
   ],
   "stats": {
-    "files_scanned": 738,
-    "declarations_scanned": 17972,
-    "predicates_with_arity_ge_3": 127,
+    "files_scanned": 741,
+    "declarations_scanned": 18076,
+    "predicates_with_arity_ge_3": 129,
     "arity_earned": 1,
     "arity_partially_earned": 0,
-    "arity_unaudited": 118,
+    "arity_unaudited": 120,
     "predicates_with_suspicious_pairs": 9,
-    "theorem_conjunctions_seen": 450,
+    "theorem_conjunctions_seen": 454,
     "theorem_conjunctions_flagged": 19,
-    "instance_duplicate_components": 50,
-    "total_findings": 78
+    "instance_duplicate_components": 51,
+    "total_findings": 79
   }
 }

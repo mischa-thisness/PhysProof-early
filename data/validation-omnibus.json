@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-13T16:50:15.618459+00:00",
+  "generated": "2026-10-13T21:19:21.428449+00:00",
   "module": "PhysProof/Validation/Omnibus.lean",
   "registered_predictions": 249,
   "registered_refutations": 88,
@@ -2084,21 +2084,21 @@
       "theorem": "homDipTest_consistent",
       "alpha": "HOMDipTest",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 315,
+      "line": 314,
       "measurement": "hom_dip_hom_1987"
     },
     {
       "theorem": "homDipModernTest_consistent",
       "alpha": "HOMDipModernTest",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 333,
+      "line": 332,
       "measurement": "hom_dip_on_chip_modern"
     },
     {
       "theorem": "homClassicalCeilingTest_consistent",
       "alpha": "HOMClassicalCeilingTest",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 356,
+      "line": 355,
       "measurement": "hom_classical_ceiling"
     },
     {
@@ -2189,21 +2189,21 @@
       "theorem": "barreiro2008SDCTest_consistent",
       "alpha": "Barreiro2008SDCTest",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 321,
+      "line": 322,
       "measurement": "barreiro_2008_sdc_capacity"
     },
     {
       "theorem": "sdcLinearOpticsBoundTest_consistent",
       "alpha": "SDCLinearOpticsBoundTest",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 329,
+      "line": 330,
       "measurement": "sdc_linear_optics_classical_bound"
     },
     {
       "theorem": "sdcQuantumMaxTest_consistent",
       "alpha": "SDCQuantumMaxTest",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 336,
+      "line": 337,
       "measurement": "sdc_quantum_theoretical_maximum"
     },
     {
@@ -2217,14 +2217,14 @@
       "theorem": "teleportationTest_consistent",
       "alpha": "TeleportationTest",
       "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-      "line": 224,
+      "line": 220,
       "measurement": "teleportation_fidelity"
     },
     {
       "theorem": "sycamoreXebTest_consistent",
       "alpha": "SycamoreXebTest",
       "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-      "line": 251,
+      "line": 247,
       "measurement": "sycamore_xeb"
     },
     {
@@ -2940,7 +2940,7 @@
       "bound": "(Set.Icc (0 : ℝ) (1 / 2))",
       "module": "PhysProof.Validation.QuantumInfo.HOMDipTest",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 263
+      "line": 262
     },
     {
       "theorem": "classical_strongly_falsified",
@@ -2948,7 +2948,7 @@
       "bound": "(Set.Icc (0 : ℝ) (1 / 2))",
       "module": "PhysProof.Validation.QuantumInfo.HOMDipTest",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 284
+      "line": 283
     },
     {
       "theorem": "erven2014_mermin_refutes_classical",
@@ -2988,7 +2988,7 @@
       "bound": "(Set.Ici (21/10 : ℝ))",
       "module": "PhysProof.Validation.QuantumInfo.SuperDenseCodingTest",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 342
+      "line": 343
     },
     {
       "theorem": "williams2017_refutes_three_state_band",
@@ -3494,7 +3494,7 @@
       "bound": "(Set.Icc (78 / 100 : ℝ) (88 / 100))",
       "module": "PhysProof.Validation.QuantumInfo.HOMDipTest",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 224
+      "line": 223
     },
     {
       "theorem": "hom_modern_near_unity",
@@ -3502,7 +3502,7 @@
       "bound": "(Set.Icc (98 / 100 : ℝ) (100 / 100))",
       "module": "PhysProof.Validation.QuantumInfo.HOMDipTest",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 250
+      "line": 249
     },
     {
       "theorem": "mermin_pan_consistent_quantum",
@@ -3518,7 +3518,7 @@
       "bound": "(Set.Ioc (Real.logb 2 3) (Real.logb 2 4))",
       "module": "PhysProof.Validation.QuantumInfo.SuperDenseCodingTest",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 547
+      "line": 548
     }
   ]
 }

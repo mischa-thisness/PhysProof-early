@@ -4,7 +4,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
-const receiptPath = 'META/app-current-2026-10-13/full-build.json';
+const receiptPath = 'META/validation-batch-publication-2026-10-13/full-build-final.json';
 const hashPattern = /^[a-f0-9]{64}$/;
 const failures = [];
 const requireCheck = (condition, reason) => { if (!condition) throw new Error(reason); };

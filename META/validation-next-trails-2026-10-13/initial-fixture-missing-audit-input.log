@@ -1,0 +1,26 @@
+.......F....F.
+======================================================================
+FAIL: test_failed_hydrogen_approximation_remains_a_refutation (__main__.EvidenceBoundaries.test_failed_hydrogen_approximation_remains_a_refutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/validation-next-trails/PhysProof/.work/validation-trails-wb69f_1y/tests/test-unified-validation.py", line 261, in test_failed_hydrogen_approximation_remains_a_refutation
+    self.assertEqual(row['review_status'], 'reviewed_bound')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'stale_review' != 'reviewed_bound'
+- stale_review
++ reviewed_bound
+
+
+======================================================================
+FAIL: test_source_audits_do_not_promote_derivation_reviews (__main__.EvidenceBoundaries.test_source_audits_do_not_promote_derivation_reviews)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/validation-next-trails/PhysProof/.work/validation-trails-wb69f_1y/tests/test-unified-validation.py", line 72, in test_source_audits_do_not_promote_derivation_reviews
+    self.assertEqual(data['counts']['source_audited'], 10)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 9 != 10
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.091s
+
+FAILED (failures=2)
