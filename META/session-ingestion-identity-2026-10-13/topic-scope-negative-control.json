@@ -1,0 +1,13 @@
+{
+  "baseline_commit": "4f300f1ca25ea6810ae023a95c4fdd64dbdd41f2",
+  "command": [
+    "python3",
+    "tests/test-briefing-pipeline.py",
+    "BriefingPipelineTests.test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core"
+  ],
+  "exit": 1,
+  "expected_failures": 7,
+  "errors": 0,
+  "false_core_confirmation_observed": true,
+  "scope": "Disposable synthetic caller and peer controls only; no real ingestion or reading evidence."
+}

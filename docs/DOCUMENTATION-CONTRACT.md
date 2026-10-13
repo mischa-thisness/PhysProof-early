@@ -51,8 +51,16 @@ For a runtime check, pass the calling session's actual harness transcript with
 the newest transcript in this checkout's Claude transcript directory. That
 legacy discovery is advisory and cannot establish the identity or reading
 coverage of a calling Codex session or another concurrent seat. The ingestion
-marker's current advisory invocation uses this discovery; its timestamp and
-liveness handshake do not certify reading. Do not translate or author a
+marker instead requires an explicit caller path:
+`bash scripts/mark-briefing-ingested.sh --transcript PATH`. Without that path it
+prints UNDETERMINED / UNVERIFIED and never samples a peer transcript. Its
+advisory check uses the generated briefing's selected topics; an explicitly set
+`PHYSPROOF_DOC_TOPICS` must agree with that scope. Missing or ambiguous scope,
+unsupported transcripts and verifier failures remain unverified. The timestamp
+and strategy/session-start events still occur; this advisory does not grant
+dispatch permission or predict a later check with different inputs.
+`--verify` remains a separate read-only liveness check. Neither the timestamp
+nor liveness handshake certifies reading. Do not translate or author a
 replacement transcript to make a session appear compliant.
 
 AGENTS.md contains the core rules; CLAUDE.md points there. PROJECT-CONTEXT.md

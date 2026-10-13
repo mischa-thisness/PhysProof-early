@@ -1,0 +1,47 @@
+$ bash -n scripts/mark-briefing-ingested.sh
+
+$ python3 tests/test-briefing-pipeline.py
+...........................................
+----------------------------------------------------------------------
+Ran 43 tests in 2.607s
+
+OK
+
+$ python3 tests/test-briefing-dispatch.py
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 0.752s
+
+OK
+
+$ python3 tests/test-docs-transcript-classification.py
+........
+----------------------------------------------------------------------
+Ran 8 tests in 4.672s
+
+OK
+
+$ python3 scripts/verify-docs-read.py --self-test
+  PASS  zero-read          status=incomplete   exit=1  (POSITIVE CONTROL: nothing read must NOT pass)
+  PASS  all-read           status=ok           exit=0  (every file fully read must pass)
+  PASS  all-partial        status=incomplete   exit=1  (non-tiling bounded reads must NOT satisfy the contract)
+  PASS  one-short          status=incomplete   exit=1  (omitting one mandated file must NOT pass)
+  PASS  irrelevant-reads   status=incomplete   exit=1  (reading unmandated files must NOT pass)
+  PASS  tiled-full         status=ok           exit=0  (bounded reads tiling the WHOLE file must pass)
+  PASS  tiled-gap          status=incomplete   exit=1  (tiles with a one-line gap must NOT pass)
+  PASS  truncated-bare     status=incomplete   exit=1  (a token-capped bare read alone must NOT pass)
+  PASS  truncated-then-tiled status=ok           exit=0  (a capped page plus a tile covering the rest must pass)
+  PASS  missing-transcript status=undetermined exit=2  (absent transcript is UNDETERMINED, not compliant)
+  PASS  empty              status=undetermined (synthetic transcript-format control)
+  PASS  unknown-object     status=undetermined (synthetic transcript-format control)
+  PASS  non-object         status=undetermined (synthetic transcript-format control)
+  PASS  malformed-json     status=undetermined (synthetic transcript-format control)
+  PASS  malformed-claude   status=undetermined (synthetic transcript-format control)
+  PASS  codex              status=undetermined (synthetic transcript-format control)
+  PASS  mixed-formats      status=undetermined (synthetic transcript-format control)
+  PASS  metadata-cannot-expand status=incomplete   (synthetic transcript-format control)
+  PASS  claude-bash-only   status=incomplete   (synthetic transcript-format control)
+  PASS  claude-metadata    status=ok           (synthetic transcript-format control)
+  all fixtures pass
+
+$ git diff --check

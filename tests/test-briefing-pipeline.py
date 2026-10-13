@@ -373,6 +373,123 @@ class BriefingPipelineTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertFalse((self.root / '.state/stamps').exists())
 
+    def reading_marker_fixture(self, topics='lifecycle,briefing,governance,coordination'):
+        self.marker_fixture()
+        for name in ['verify-docs-read.py', 'mandatory_docs.py']:
+            shutil.copyfile(SCRIPTS / name, self.root / 'scripts' / name)
+        import mandatory_docs
+        selected = topics.split(',') if topics else []
+        files = mandatory_docs.session_tier(selected)
+        for name in files:
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text('Synthetic documentation control.\n' * 8)
+        (self.root / '.session-briefing.md').write_text(
+            '# Session 17 Briefing — fixture\nSelected topics: ' +
+            (topics.replace(',', ', ') if topics else 'core only; select topics before specialist work') + '\n')
+        transcript = self.root / 'caller.jsonl'
+        transcript.write_text(''.join(json.dumps({'type': 'assistant', 'message': {'content': [
+            {'type': 'tool_use', 'name': 'Read', 'input': {'file_path': str(self.root / name)}}]}}) + '\n'
+            for name in files))
+        home = self.root / 'home'
+        peer = home / '.claude/projects' / ('-' + str(self.root).replace('/', '-').lstrip('-'))
+        peer.mkdir(parents=True)
+        shutil.copyfile(transcript, peer / 'compliant-peer.jsonl')
+        return transcript, {'HOME': str(home), 'PYTHONDONTWRITEBYTECODE': '1'}, len(files)
+
+    def assert_marker_unverified(self, result):
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('UNDETERMINED', result.stdout)
+        self.assertIn('UNVERIFIED', result.stdout)
+        self.assertNotIn('CONTRACT MET:', result.stdout)
+        self.assertTrue((self.root / '.state/stamps/briefing-ingested').is_file())
+        emitted = (self.root / 'emitted').read_text()
+        self.assertIn('17:strategy session_17', emitted)
+        self.assertIn('17:session_start session_17', emitted)
+
+    def test_marker_without_caller_never_samples_compliant_peer(self):
+        _, env, _ = self.reading_marker_fixture()
+        self.assert_marker_unverified(self.marker(env_extra=env))
+        self.assertIn('No peer transcript was sampled', self.marker(env_extra=env).stdout)
+
+    def test_marker_supported_caller_uses_full_briefing_route(self):
+        transcript, env, count = self.reading_marker_fixture()
+        self.assertGreater(count, 4)
+        result = self.marker('--transcript', str(transcript), env_extra=env)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(f'CONTRACT MET: {count}/{count}', result.stdout)
+        self.assertIn('Advisory topic scope: lifecycle, briefing, governance, coordination', result.stdout)
+        self.assertIn('no dispatch permission', result.stdout)
+        self.assertNotIn('what the agent-dispatch gate will say', result.stdout)
+
+    def test_marker_core_only_is_explicit_and_supported(self):
+        transcript, env, count = self.reading_marker_fixture(topics='')
+        result = self.marker('--transcript', str(transcript), env_extra={**env, 'PHYSPROOF_DOC_TOPICS': ''})
+        self.assertIn(f'CONTRACT MET: {count}/{count}', result.stdout)
+        self.assertIn('Advisory topic scope: core only', result.stdout)
+
+    def test_marker_missing_codex_and_malformed_callers_are_unverified(self):
+        transcript, env, _ = self.reading_marker_fixture()
+        for raw in [None, '{"type":"response_item","payload":{"type":"custom_tool_call","name":"exec","input":"opaque"}}\n',
+                    '[]\n', '{invalid JSON\n']:
+            with self.subTest(raw=raw):
+                if raw is None:
+                    transcript.unlink(missing_ok=True)
+                else:
+                    transcript.write_text(raw)
+                self.assert_marker_unverified(self.marker('--transcript', str(transcript), env_extra=env))
+
+    def test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core(self):
+        transcript, env, _ = self.reading_marker_fixture(topics='')
+        for topics in ['', '   ', ',', ' , , ', 'proof,', ',proof', 'proof, ,lifecycle']:
+            with self.subTest(topics=topics):
+                (self.root / '.session-briefing.md').write_text(
+                    '# Session 17 Briefing — fixture\nSelected topics: ' + topics + '\n')
+                self.assert_marker_unverified(self.marker('--transcript', str(transcript), env_extra=env))
+
+    def test_marker_incomplete_caller_cannot_borrow_peer_reads(self):
+        transcript, env, _ = self.reading_marker_fixture()
+        transcript.write_text('{"type":"assistant","message":{"content":[{"type":"text","text":"Synthetic zero-read control"}]}}\n')
+        result = self.marker('--transcript', str(transcript), env_extra=env)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('CONTRACT NOT MET:', result.stdout)
+        self.assertNotIn('CONTRACT MET:', result.stdout)
+
+    def test_marker_scope_mismatch_and_unavailable_scope_remain_unverified(self):
+        transcript, env, _ = self.reading_marker_fixture()
+        for topics in ['', 'proof', 'invalid-topic']:
+            with self.subTest(topics=topics):
+                self.assert_marker_unverified(self.marker('--transcript', str(transcript),
+                    env_extra={**env, 'PHYSPROOF_DOC_TOPICS': topics}))
+        (self.root / '.session-briefing.md').write_text('# Session 17 Briefing — missing scope fixture\n')
+        self.assert_marker_unverified(self.marker('--transcript', str(transcript), env_extra=env))
+
+    def test_marker_verifier_failure_or_mismatched_claim_cannot_confirm(self):
+        transcript, env, count = self.reading_marker_fixture()
+        verifier = self.root / 'scripts/verify-docs-read.py'
+        success = {'status': 'ok', 'transcript_format': 'claude', 'transcript': str(transcript),
+                   'mandated': count, 'read': count, 'partial_count': 0, 'unread_count': 0,
+                   'partial': [], 'unread': []}
+        for verdict, code in [(success, 1), ({**success, 'transcript': str(self.root / 'peer.jsonl')}, 0),
+                              ({**success, 'mandated': 4, 'read': 4}, 0),
+                              ({**success, 'read': True}, 0), ([], 0)]:
+            with self.subTest(verdict=verdict, code=code):
+                verifier.write_text('import json,sys\nprint(json.dumps(' + repr(verdict) + '))\nsys.exit(' + str(code) + ')\n')
+                self.assert_marker_unverified(self.marker('--transcript', str(transcript), env_extra=env))
+        verifier.write_text('print("CONTRACT MET: forged failing stdout")\nraise RuntimeError("synthetic failure")\n')
+        self.assert_marker_unverified(self.marker('--transcript', str(transcript), env_extra=env))
+        verifier.unlink()
+        self.assert_marker_unverified(self.marker('--transcript', str(transcript), env_extra=env))
+
+    def test_marker_bad_transcript_options_fail_before_mutation(self):
+        self.marker_fixture()
+        for args in [('--transcript',), ('--transcript', '--verify'), ('--verify', '--transcript', 'caller.jsonl')]:
+            with self.subTest(args=args):
+                result = self.marker(*args)
+                self.assertEqual(result.returncode, 2)
+                self.assertFalse((self.root / '.state/stamps').exists())
+                self.assertFalse((self.root / 'emitted').exists())
+
 
 if __name__ == '__main__':
     unittest.main()
