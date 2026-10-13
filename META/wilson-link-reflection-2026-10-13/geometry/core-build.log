@@ -1,0 +1,20 @@
+ℹ [3380/3380] Built PhysProof.Physics.QFT.Constructive.WilsonLinkReflection (1.6s)
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkReflection.lean:263:0: @linkReflectConfig_eq_comp : ∀ {N d L : ℕ} (ν : Fin d),
+  linkReflectConfig ν = reflectConfig ν ∘ spatialConfig (Equiv.refl (Fin d)) (shift 0 ν)
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkReflection.lean:264:0: @measurePreserving_linkReflectConfig_wilsonGibbs : ∀ {N d L : ℕ} [inst : NeZero L] (ν : Fin d) (β : ℝ),
+  MeasurePreserving (linkReflectConfig ν) (wilsonGibbs (torusPlaquettes d L) β) (wilsonGibbs (torusPlaquettes d L) β)
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkReflection.lean:265:0: @plaqObservable_linkReflectConfig : ∀ {N d L : ℕ} (ν : Fin d) (p : TorusPlaq d L) (U : ConfigSpace N (Edge d L)),
+  plaqObservable (plaqTuple p) (linkReflectConfig ν U) = plaqObservable (plaqTuple (linkReflectPlaquette ν p)) U
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkReflection.lean:266:0: @legHolonomy_linkReflect_normal : ∀ {N d L : ℕ} (ν : Fin d) (U : ConfigSpace N (Edge d L)) (x : Site d L) (n : ℕ),
+  loopHolonomy (linkReflectConfig ν U) (forwardLeg x ν n) =
+    (loopHolonomy U (forwardLeg (backBy (linkReflectSite ν x) ν n) ν n))⁻¹
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkReflection.lean:309:0: 'PhysProof.WilsonLinkReflection.measurePreserving_linkReflectConfig_wilsonGibbs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkReflection.lean:310:0: 'PhysProof.WilsonLinkReflection.plaqObservable_linkReflectConfig' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkReflection.lean:311:0: 'PhysProof.WilsonLinkReflection.legHolonomy_linkReflect_normal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3380 jobs).
