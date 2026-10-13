@@ -156,10 +156,16 @@ assert.match(advances, /general mutual-information or asymptotic capacity/);
 assert.match(advances, /Separate HOM model law/);
 assert.match(advances, /recorded visibility windows remain unreviewed as derived bounds/);
 assert.ok(advances.includes('/?file=PhysProof%2FPhysics%2FQuantum%2FHongOuMandel.lean'));
-for (const source_leads of [undefined, [], [{name:'PhysProof.unrelated_declaration'}]]) {
+for (const source_leads of [undefined, [], [null], [{name:'PhysProof.unrelated_declaration'}]]) {
   ctx.evEvidence={status:'ready',rows:catalogue.rows.map(r=>r.name==='hom_dip_hom_1987'?{...r,source_leads}:r)};
+  assert.equal(ctx.evValidCatalogue({...catalogue,rows:ctx.evEvidence.rows}),true);
   assert.doesNotMatch(ctx.evReviewedAdvances(), /data-ev-model-law=|Separate HOM model law/);
 }
+const expectedHomLead={name:'PhysProof.hom_polarization_visibility_matches_derived'};
+ctx.evEvidence={status:'ready',rows:catalogue.rows.map(r=>r.name==='hom_dip_hom_1987'?{...r,source_leads:[null,expectedHomLead]}:r)};
+assert.equal(ctx.evValidCatalogue({...catalogue,rows:ctx.evEvidence.rows}),true);
+assert.match(ctx.evReviewedAdvances(), /Separate HOM model law/);
+console.log('PASS null HOM source lead hides safely; null before matching lead preserves model note');
 ctx.evEvidence={status:'ready',rows:catalogue.rows};
 for (const name of ['hom_dip_hom_1987','hom_dip_on_chip_modern','hom_classical_ceiling']) {
   assert.match(ctx.evInspector(ctx.evRows.find(r=>r.name===name),0), /Derivation trail unreviewed/);
