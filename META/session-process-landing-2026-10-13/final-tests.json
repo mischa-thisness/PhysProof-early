@@ -1,0 +1,42 @@
+{
+  "revision": "4460e41db27c465ea55d0064bf0a388fec8cc8e3",
+  "fixture": "/home/mischa/.cache/session-955-combined-tests-91dd9sho",
+  "checks": [
+    {
+      "command": [
+        "make",
+        "test"
+      ],
+      "log": "META/session-process-landing-2026-10-13/validation/final-make-test.log",
+      "exit_code": 0,
+      "elapsed_seconds": 167.38,
+      "sha256": "01038e62e0fb84ede6fa33a0a5d627eea0ebe92167e9fd265c33df112dc24d31",
+      "uncompressed_sha256": "01038e62e0fb84ede6fa33a0a5d627eea0ebe92167e9fd265c33df112dc24d31"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-docs-transcript-classification.py",
+        "-v"
+      ],
+      "log": "META/session-process-landing-2026-10-13/validation/final-transcript-cli-hooks.log",
+      "exit_code": 0,
+      "elapsed_seconds": 3.66,
+      "sha256": "334e6972d38184b2d03df7084336bf7e50618ce53dded26fe45631bdec3c6e4f",
+      "uncompressed_sha256": "334e6972d38184b2d03df7084336bf7e50618ce53dded26fe45631bdec3c6e4f"
+    },
+    {
+      "command": [
+        "make",
+        "glossary-test"
+      ],
+      "log": "META/session-process-landing-2026-10-13/validation/final-glossary-tests.log",
+      "exit_code": 0,
+      "elapsed_seconds": 17.72,
+      "sha256": "b9bc3024d2d33197cdcebc49b440f56a40027f2d1c09d056b3594d05f03a6497",
+      "uncompressed_sha256": "b9bc3024d2d33197cdcebc49b440f56a40027f2d1c09d056b3594d05f03a6497"
+    }
+  ],
+  "recorded_at": "2026-10-13T22:37:19.846938+00:00",
+  "source_changes_after_checks": []
+}
