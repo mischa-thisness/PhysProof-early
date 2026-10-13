@@ -1,0 +1,61 @@
+{
+  "id": "reproducibility",
+  "author": "Codex designated lifecycle integrator with independent reviewer suggest_direction",
+  "recorded_at": "2026-10-13T22:40:08.491495+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/coordinator/entries/reproducibility.json",
+    "sha256": "68428c9552450bba31c7e1c7d536ed88720ff2c8eae2d3ab2f0b2589231b493d"
+  },
+  "entry": {
+    "id": "reproducibility",
+    "title": "Reproducibility",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Reproducibility is the ability to repeat a stated check using identified inputs and a sufficiently specified procedure, then compare the resulting evidence.</p>\n<p class=\"entry-scope\">PhysProof’s checkout procedure identifies the exact commit, dependencies, tools, commands and generated changes. Cache reuse, a clean public bootstrap, independent kernel replay and public-byte verification remain separate claims. A local success does not certify a remote run or scientific replication.</p>\n<!--P:reproducibility--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"10\" y=\"18\" width=\"22\" height=\"44\" rx=\"3\"/><path d=\"M16 28H26M16 36H26M16 44H26M34 40H48M42 34L48 40L42 46\"/><circle cx=\"60\" cy=\"40\" r=\"11\"/></svg></div><p class=\"plain-text\">A recipe with weighed ingredients and recorded oven settings helps another cook repeat a preparation. Matching those instructions and outputs does not independently establish the recipe’s nutritional claims.</p></div></details><!--/P-->\n<p>Source: <code>docs/REPRODUCIBILITY.md</code> · <code>docs/DOCUMENTATION-CONTRACT.md</code></p>\n",
+    "review": {
+      "source": "docs/REPRODUCIBILITY.md",
+      "sources": [
+        "docs/REPRODUCIBILITY.md",
+        "docs/DOCUMENTATION-CONTRACT.md"
+      ],
+      "date": "2026-10-13",
+      "source_revision": "4460e41db27c465ea55d0064bf0a388fec8cc8e3",
+      "scope": "RETAIN. The definition correctly describes repetition with identified inputs and procedure while separating cache reuse, clean public bootstrap, independent kernel replay, public-byte verification and scientific replication. The new documentation-verifier limitations are compatible with those distinctions and do not require changing reader wording or imagery."
+    },
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy written and checked together against the cited workflow manuals."
+    },
+    "match_terms": [
+      "reproducibility",
+      "reproducible check",
+      "reproducible verification"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/REPRODUCIBILITY.md",
+        "lines_or_sections": "3-16,18-58",
+        "supports": "The exact-commit procedure identifies pinned dependencies and actual tools, records command exits and generated changes, and distinguishes cached reruns from clean bootstrap, independent replay, remote CI and public deployment.",
+        "revision_or_access_date": "Git revision 4460e41db27c465ea55d0064bf0a388fec8cc8e3",
+        "sha256_if_local": "a9f4a0b775499bd512456104e0d7a6096edb99639cb52fab884dd057ca56308e"
+      },
+      {
+        "path_or_url": "docs/DOCUMENTATION-CONTRACT.md",
+        "lines_or_sections": "30-56",
+        "supports": "Evidence classification depends on the actual supported transcript, identified calling context and stated verifier limits. Synthetic fixtures, unsupported formats and discovery of another transcript do not establish the actual session evidence.",
+        "revision_or_access_date": "Git revision 4460e41db27c465ea55d0064bf0a388fec8cc8e3",
+        "sha256_if_local": "3d4b753cdebca91f62c44ef8fe3ddee7308b8c6f0ec0773e26a54147898287a1"
+      }
+    ],
+    "findings": [
+      "RETAIN. The definition correctly describes repetition with identified inputs and procedure while separating cache reuse, clean public bootstrap, independent kernel replay, public-byte verification and scientific replication. The new documentation-verifier limitations are compatible with those distinctions and do not require changing reader wording or imagery."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Source-review renewal only. Actual Codex reading coverage remains unverified; no runtime or publication claim."
+  }
+}

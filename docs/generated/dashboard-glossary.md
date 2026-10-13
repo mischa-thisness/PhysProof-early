@@ -5850,7 +5850,7 @@ Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison 
 <p>Source: <code>docs/SESSION-CONTINUITY.md</code> · <code>docs/DOCUMENTATION-CONTRACT.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
+Source reviewed 2026-10-13 at revision 4460e41db27c · RETAIN. The definition correctly separates an identifiable supporting reference from semantic support and actual reading. The additive transcript-recognition and advisory-discovery limits reinforce its existing warning against mechanically accepted evidence fields and self-authored reading flags. No wording, matching forms, editorial record or pictograph changes are needed.
 
 ## Reproducibility {#reproducibility}
 
@@ -5860,7 +5860,7 @@ Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison 
 <p>Source: <code>docs/REPRODUCIBILITY.md</code> · <code>docs/DOCUMENTATION-CONTRACT.md</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and project workflow scope compared directly with the cited current manuals. No new build, replay or publication claimed.
+Source reviewed 2026-10-13 at revision 4460e41db27c · RETAIN. The definition correctly describes repetition with identified inputs and procedure while separating cache reuse, clean public bootstrap, independent kernel replay, public-byte verification and scientific replication. The new documentation-verifier limitations are compatible with those distinctions and do not require changing reader wording or imagery.
 
 ## Entanglement area law {#entanglement-area-law}
 

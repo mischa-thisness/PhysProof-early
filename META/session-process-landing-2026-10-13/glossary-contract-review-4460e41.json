@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex independent glossary reviewer /root/suggest_direction",
+  "checked_at": "2026-10-13T22:39:30.282220+00:00",
+  "status": "PASS_RETAIN_BOTH; two additive source-review renewals required",
+  "source_head": "4dc64a479a8b0333e550fbea591f1c194b974190",
+  "source_revision": "4460e41db27c465ea55d0064bf0a388fec8cc8e3",
+  "documentation_verifier_commit": "d51285ebb6eccd9bf228dddd618289c2d3207191",
+  "canonical_reader_baseline": "0f2368c1969f3a5fcf39506fa41c6d8956ca8518",
+  "authored_glossary_sha256": "70308a78d232c30fa7dd4537455d40101bc39918b653740debc5e19229bc241f",
+  "stale_reviews": [
+    {
+      "id": "citation",
+      "verdict": "source-reviewed-retained",
+      "finding": "RETAIN. The definition correctly separates an identifiable supporting reference from semantic support and actual reading. The additive transcript-recognition and advisory-discovery limits reinforce its existing warning against mechanically accepted evidence fields and self-authored reading flags. No wording, matching forms, editorial record or pictograph changes are needed.",
+      "stale": [
+        "source changed: docs/DOCUMENTATION-CONTRACT.md"
+      ],
+      "before_reader_fingerprint": "f5373406cceb9fc27a76efccb0379ee79cd2975fc99756f779bd11bc09aef88c",
+      "expected_reader_fingerprint": "f5373406cceb9fc27a76efccb0379ee79cd2975fc99756f779bd11bc09aef88c",
+      "html_sha256": "13632ea71ca5960070883d3d03735f55c2f31221e3e64695366cd766dd3dd8c1",
+      "embedded_svg_count": 1,
+      "reader_fields_and_editorial_unchanged_from_original": true,
+      "supersedes_receipt": {
+        "path": "META/glossary-source-verification-2026-10-11/coordinator/entries/citation.json",
+        "sha256": "adf204b40aac966ef692636e6880f06152b6ef9650794753326a18c7c36bc028"
+      },
+      "sources": [
+        {
+          "path_or_url": "docs/SESSION-CONTINUITY.md",
+          "lines_or_sections": "108-112,150-153,162-166",
+          "supports": "Evidence paths and URLs identify supporting records; the author owns the claim and mechanical validation does not establish that a citation proves it. Source inspection, checking, replay and verified publication have distinct evidence requirements.",
+          "revision_or_access_date": "Git revision 4460e41db27c465ea55d0064bf0a388fec8cc8e3",
+          "sha256_if_local": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e"
+        },
+        {
+          "path_or_url": "docs/DOCUMENTATION-CONTRACT.md",
+          "lines_or_sections": "17-22,30-56",
+          "supports": "Relevant source material must be read. Unsupported or absent transcripts, self-authored flags, quoted JSON and summaries cannot certify reading; format/range limitations and advisory discovery preserve uncertainty rather than establish compliance.",
+          "revision_or_access_date": "Git revision 4460e41db27c465ea55d0064bf0a388fec8cc8e3",
+          "sha256_if_local": "3d4b753cdebca91f62c44ef8fe3ddee7308b8c6f0ec0773e26a54147898287a1"
+        }
+      ]
+    },
+    {
+      "id": "reproducibility",
+      "verdict": "source-reviewed-retained",
+      "finding": "RETAIN. The definition correctly describes repetition with identified inputs and procedure while separating cache reuse, clean public bootstrap, independent kernel replay, public-byte verification and scientific replication. The new documentation-verifier limitations are compatible with those distinctions and do not require changing reader wording or imagery.",
+      "stale": [
+        "source changed: docs/DOCUMENTATION-CONTRACT.md"
+      ],
+      "before_reader_fingerprint": "9d1085c077b46803746b82a9c268d4c175378e228e9760e632b36aeda9110c5a",
+      "expected_reader_fingerprint": "9d1085c077b46803746b82a9c268d4c175378e228e9760e632b36aeda9110c5a",
+      "html_sha256": "bb94f6765d69200cf651c9bc46753309b9effb863567852d33cabc495022306e",
+      "embedded_svg_count": 1,
+      "reader_fields_and_editorial_unchanged_from_original": true,
+      "supersedes_receipt": {
+        "path": "META/glossary-source-verification-2026-10-11/coordinator/entries/reproducibility.json",
+        "sha256": "68428c9552450bba31c7e1c7d536ed88720ff2c8eae2d3ab2f0b2589231b493d"
+      },
+      "sources": [
+        {
+          "path_or_url": "docs/REPRODUCIBILITY.md",
+          "lines_or_sections": "3-16,18-58",
+          "supports": "The exact-commit procedure identifies pinned dependencies and actual tools, records command exits and generated changes, and distinguishes cached reruns from clean bootstrap, independent replay, remote CI and public deployment.",
+          "revision_or_access_date": "Git revision 4460e41db27c465ea55d0064bf0a388fec8cc8e3",
+          "sha256_if_local": "a9f4a0b775499bd512456104e0d7a6096edb99639cb52fab884dd057ca56308e"
+        },
+        {
+          "path_or_url": "docs/DOCUMENTATION-CONTRACT.md",
+          "lines_or_sections": "30-56",
+          "supports": "Evidence classification depends on the actual supported transcript, identified calling context and stated verifier limits. Synthetic fixtures, unsupported formats and discovery of another transcript do not establish the actual session evidence.",
+          "revision_or_access_date": "Git revision 4460e41db27c465ea55d0064bf0a388fec8cc8e3",
+          "sha256_if_local": "3d4b753cdebca91f62c44ef8fe3ddee7308b8c6f0ec0773e26a54147898287a1"
+        }
+      ]
+    }
+  ],
+  "coverage_observation": {
+    "entries": 631,
+    "bound_reviews": 631,
+    "malformed_reviews": 0,
+    "stale_review_ids": [
+      "citation",
+      "reproducibility"
+    ],
+    "remaining_current_reviews": 629
+  },
+  "renewal_instructions": [
+    "Create two new immutable receipts with supersedes_receipt links and retain every historical receipt byte.",
+    "Retain all reader fields, editorial metadata, HTML and the one embedded pictograph in each entry. No generated reader-index change is expected.",
+    "Use each source-specific locator and supports text above; replace the old generic or inherited-only locators with the actual source reading recorded here.",
+    "The three inspected source files are byte-identical at d51285, merge4460e41 and the current head. Bind to the exact merge revision and current source hashes; re-review if any changes.",
+    "After receipt creation, refresh active review bindings and source snapshots without overwriting the original receipts. The integrator owns generation and strict coverage checks."
+  ],
+  "limits": [
+    "No repository changes, generators, test suites, builds, network fetches or lifecycle actions were performed.",
+    "This is semantic source review, not a claim that the repository transcript verifier certifies this Codex session as having read the manuals.",
+    "The receipt does not claim runtime execution, remote CI, publication, physical validation or a new independent kernel replay."
+  ]
+}
