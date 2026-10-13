@@ -1,0 +1,64 @@
+{
+  "base": "42b7d926ea00fdbb3a572c13bc2c178683605f2d",
+  "author": "Codex briefing audit worker",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "tests/test-briefing-pipeline.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-briefing-composition.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-briefing-dispatch.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-session-workflow.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/sync-briefing-doc.py",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "py_compile",
+        "scripts/compose-briefing.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "scripts/compose-briefing.py": "0fde30314428c154a59dd3b34c8fa67bc94efe17b40668585618c14ccd62b86c",
+    "tests/test-briefing-pipeline.py": "4ea3ac101dfa1834c24b27a0521efbf3b08a6d36abbfb5d320c8de6f847bb859"
+  },
+  "limits": "Disposable fixture execution; no live lifecycle or publication"
+}

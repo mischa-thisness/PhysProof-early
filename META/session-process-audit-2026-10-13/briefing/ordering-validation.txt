@@ -1,0 +1,43 @@
+$ python3 tests/test-briefing-pipeline.py
+Exit: 0
+..................................
+----------------------------------------------------------------------
+Ran 34 tests in 0.981s
+
+OK
+
+$ python3 tests/test-briefing-composition.py
+Exit: 0
+Briefing composed: 6995 bytes (6KB)
+Briefing composed: 7250 bytes (7KB)
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.102s
+
+OK
+
+$ python3 tests/test-briefing-dispatch.py
+Exit: 0
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.504s
+
+OK
+
+$ python3 tests/test-session-workflow.py
+Exit: 0
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 0.294s
+
+OK
+
+$ python3 scripts/sync-briefing-doc.py --check
+Exit: 0
+✓ briefing sections in sync (64 sections)
+
+$ python3 -m py_compile scripts/compose-briefing.py
+Exit: 0
+
+$ git diff --check
+Exit: 0

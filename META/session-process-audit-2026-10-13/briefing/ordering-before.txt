@@ -1,0 +1,127 @@
+Baseline: 42b7d926ea00fdbb3a572c13bc2c178683605f2d
+Exit: 1
+F.........F.........F..EFFEEEEEEF.......
+======================================================================
+ERROR: test_regime_informational_exit_codes_have_matching_fresh_payloads (__main__.BriefingPipelineTests.test_regime_informational_exit_codes_have_matching_fresh_payloads) (regime='PROOF')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 133, in test_regime_informational_exit_codes_have_matching_fresh_payloads
+    self.assertTrue(self.composer._REGIME_READY)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'compose-briefing' has no attribute '_REGIME_READY'
+
+======================================================================
+ERROR: test_regime_nonzero_is_not_exempt_without_valid_current_payload (__main__.BriefingPipelineTests.test_regime_nonzero_is_not_exempt_without_valid_current_payload) (kwargs={'write': False})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 146, in test_regime_nonzero_is_not_exempt_without_valid_current_payload
+    self.assertFalse(self.composer._REGIME_READY)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'compose-briefing' has no attribute '_REGIME_READY'
+
+======================================================================
+ERROR: test_regime_nonzero_is_not_exempt_without_valid_current_payload (__main__.BriefingPipelineTests.test_regime_nonzero_is_not_exempt_without_valid_current_payload) (kwargs={'regime': 'LAND', 'code': 1})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 146, in test_regime_nonzero_is_not_exempt_without_valid_current_payload
+    self.assertFalse(self.composer._REGIME_READY)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'compose-briefing' has no attribute '_REGIME_READY'
+
+======================================================================
+ERROR: test_regime_nonzero_is_not_exempt_without_valid_current_payload (__main__.BriefingPipelineTests.test_regime_nonzero_is_not_exempt_without_valid_current_payload) (kwargs={'code': 3})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 146, in test_regime_nonzero_is_not_exempt_without_valid_current_payload
+    self.assertFalse(self.composer._REGIME_READY)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'compose-briefing' has no attribute '_REGIME_READY'
+
+======================================================================
+ERROR: test_regime_nonzero_is_not_exempt_without_valid_current_payload (__main__.BriefingPipelineTests.test_regime_nonzero_is_not_exempt_without_valid_current_payload) (kwargs={'stderr': 'write-json failed'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 146, in test_regime_nonzero_is_not_exempt_without_valid_current_payload
+    self.assertFalse(self.composer._REGIME_READY)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'compose-briefing' has no attribute '_REGIME_READY'
+
+======================================================================
+ERROR: test_regime_nonzero_is_not_exempt_without_valid_current_payload (__main__.BriefingPipelineTests.test_regime_nonzero_is_not_exempt_without_valid_current_payload) (kwargs={'crash': True})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 146, in test_regime_nonzero_is_not_exempt_without_valid_current_payload
+    self.assertFalse(self.composer._REGIME_READY)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'compose-briefing' has no attribute '_REGIME_READY'
+
+======================================================================
+ERROR: test_regime_rejects_bad_schema_even_with_matching_code_and_heading (__main__.BriefingPipelineTests.test_regime_rejects_bad_schema_even_with_matching_code_and_heading)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 161, in test_regime_rejects_bad_schema_even_with_matching_code_and_heading
+    self.assertFalse(self.composer._REGIME_READY)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'compose-briefing' has no attribute '_REGIME_READY'
+
+======================================================================
+FAIL: test_compose_waits_for_regime_and_audits_after_governance (__main__.BriefingPipelineTests.test_compose_waits_for_regime_and_audits_after_governance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 196, in test_compose_waits_for_regime_and_audits_after_governance
+    self.assertIn('Governance regime: PROOF', text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Governance regime: PROOF' not found in "# Session 17 Briefing — 2026-10-13 10:45\n\n```\n╔══════════════════════════════════════════════════════════════════════╗\n║  PhysProof · Session 17                                              ║\n║  briefing v2 — comprehensive · creative · intelligent                ║\n║  ordering: brief → awareness → investigative → reference → self-audit ║\n╚══════════════════════════════════════════════════════════════════════╝\n```\n\n## MANDATORY DOCS — read before any action   <!-- fp:7eab56b6 -->\n\nFixture s_mandatory_docs\n\n## Session objective (THIS SESSION)   <!-- fp:a8768cf1 -->\n\nFixture s_session_objective\n\n## Briefing meta   <!-- fp:e14316d0 -->\n\nFixture s_meta\n\n## Budget capsule   <!-- fp:7c93c6bb -->\n\nFixture s_budget\n\n## LEI capsule   <!-- fp:1c5ad521 -->\n\nFixture s_lei_capsule\n\n## Regime & scope (this session)   <!-- fp:2b066bc0 -->\n\n**Regime: PROOF**  — fixture classification\n\n## Governance state (collaboration at a glance)   <!-- fp:d00fd86d -->\n\nGovernance regime: LAND\n\n## Process experiments (did past process changes help?)   <!-- fp:57b96848 -->\n\nFixture s_process_experiments\n\n## Δ since last briefing   <!-- fp:94584187 -->\n\n_(no previous briefing — first run or fresh clone)_\n- Section fingerprints: no previous briefing to diff against.\n\n## Your prior voice — read at source (`heartbeats.md` · `Claude.Nature.md`)   <!-- fp:f2431e37 -->\n\nFixture s_heartbeat_digest\n\n## LLM-synthesized narrative (cross-session threads · texture · tensions)   <!-- fp:3a1c0942 -->\n\nFixture s_llm_narrative\n\n## Connected session records — shared standing contract   <!-- fp:51c92679 -->\n\nFixture s_session_continuity\n\n## Recorded decisions and legacy suggestions   <!-- fp:de40a53a -->\n\nFixture s_carryforward\n\n## Plausible plays (tactical menu — fallbacks if the objective is blocked)   <!-- fp:dfcd79c8 -->\n\nFixture s_plausible_plays\n\n## Per-target strategy cards   <!-- fp:1d28647e -->\n\nFixture s_strategy_cards\n\n## Statement repairs — resolve types before retrying proofs   <!-- fp:3ad0543c -->\n\n_(helper `statement-repairs.py` failed with exit 2: python3: can't open file '/tmp/briefing-pipeline-vd0gvs7m/scripts/statement-repairs.py': [Errno 2] No such file or directory)_\n\n## Top proof targets (ranked by impact)   <!-- fp:c7c8f9d6 -->\n\nFixture s_top_targets\n\n## Roads (construction-shaped work — salvage units)   <!-- fp:6b864942 -->\n\nFixture s_roads\n\n## Re-derivation unit (this session)   <!-- fp:127b5b44 -->\n\nFixture s_rederivation_unit\n\n## Effort audit — under-invested targets   <!-- fp:aa8eb7be -->\n\nFixture s_effort_audit\n\n## Confidence frontier — bottom-5 files (cheapest mechanical wins)   <!-- fp:52951b74 -->\n\nFixture s_confidence_frontier\n\n## Confidence Δ since last briefing (top-3 movers)   <!-- fp:dbc2e7da -->\n\nFixture s_confidence_delta\n\n## Build status   <!-- fp:9df79f52 -->\n\nFixture s_build_status\n\n## Sorry progress   <!-- fp:1fe46d19 -->\n\nFixture s_sorry_table\n\n## Honest proof-kind breakdown   <!-- fp:098c4825 -->\n\nFixture s_honest_breakdown\n\n## Confidence histogram (per-file 8-axis rating)   <!-- fp:f1d2d72f -->\n\nFixture s_confidence_histogram\n\n## Integrity check (22 dimensions)   <!-- fp:e6d857a0 -->\n\nFixture s_integrity\n\n## In-house build-queue inventory (shared across open sorrys)   <!-- fp:d736040d -->\n\nFixture s_mathlib_blockers\n\n## Permanent admissions (preserve as written)   <!-- fp:ea4a90fa -->\n\nFixture s_permanent_admissions\n\n## Statement-level findings (need reformulation, not proof effort)   <!-- fp:bea01837 -->\n\nFixture s_statement_findings\n\n## Directive-drift audit (last 10 sessions)   <!-- fp:d98baa7d -->\n\nFixture s_directive_audit\n\n## Contagion-aware priority ranking   <!-- fp:d7651c1f -->\n\nFixture s_priority\n\n## Statement triage   <!-- fp:565ee70a -->\n\nFixture s_triage\n\n## Dead-ends index (sorrys with 2+ failed attempts)   <!-- fp:21ecd3ce -->\n\nFixture s_deadends\n\n## Near-complete proof sketches (>70% done)   <!-- fp:1ba33344 -->\n\nFixture s_sketches\n\n## Axiom stratification (trust levels)   <!-- fp:b01b171b -->\n\nFixture s_stratification\n\n## Conditional-form tautologies (done-count inflation check)   <!-- fp:5d3b8cb4 -->\n\nFixture s_conditional\n\n## Calibration delta (sorry-db changes since last briefing)   <!-- fp:877c28e8 -->\n\nFixture s_calibration_delta\n\n## Axiom-experiment dependency matrix   <!-- fp:67b2f553 -->\n\nFixture s_axiom_matrix\n\n## Experiment benchmark (empirical grounding)   <!-- fp:fbf540a6 -->\n\nFixture s_benchmark\n\n## Cross-session digest (last 80 sessions)   <!-- fp:3f440258 -->\n\nFixture s_cross_session_digest\n\n## Difficulty calibration errors (last 160 events)   <!-- fp:c232b617 -->\n\nFixture s_difficulty_calibrations\n\n## Target knowledge (accumulated, per target)   <!-- fp:7ffefae5 -->\n\nFixture s_target_knowledge\n\n## Batch targets (easy/trivial grouped by file)   <!-- fp:2c4244d1 -->\n\nFixture s_batch_targets\n\n## Codebase audit (dynamic, by difficulty + file)   <!-- fp:19bde333 -->\n\nFixture s_codebase_audit\n\n## REFERENCE tier (lazy-loaded)   <!-- fp:e5df32e1 -->\n\n_Lazy-loaded to keep the main briefing fast (15 sections in separate file)._\n\n**Full content → `.session-briefing.reference.md`**\n\nSections available (Read that file on demand):\n\n- Blocker re-derivation gate (UNVERIFIED records — re-derive before attempting)\n- Papers coverage (3 surfaces: literature · modal · render)\n- Axiom dependency per target (trust + experiments)\n- Cheat detectors (unused-hyp · axiom-discharge · exfalso)\n- Trust distribution (per-declaration composite, s711)\n- Open questions carried forward (unresolved koans)\n- Docs excerpts (pitfalls · pillars · effort ladder)\n- Papers index (184 formal scholarship papers in `Papers/`)\n- Intelligence summary (compliance · retro · journal · analytics)\n- Emission health (daemons · queue · last activity)\n- Recent session context (last 16, compact)\n- Session history synthesis (last 30, full bodies)\n- Changes since last session (git)\n- Hypothesis annotations\n- Lean file index (filtered: open-sorrys + recent)\n\n```\n# To load the full REFERENCE tier, Read: .session-briefing.reference.md\n```\n\n## SELF-AUDIT tier (lazy-loaded)   <!-- fp:fdd775c9 -->\n\n_Lazy-loaded to keep the main briefing fast (2 sections in separate file)._\n\n**Full content → `.session-briefing.self-audit.md`**\n\nSections available (Read that file on demand):\n\n- Known blind spots (what this briefing didn't tell you)\n- Your instructions for session 17\n\n```\n# To load the full SELF-AUDIT tier, Read: .session-briefing.self-audit.md\n```\n\n```\n· end of briefing · session 17 · 47 sections · 2689 bytes · REFERENCE + SELF-AUDIT in sidecar files · 2026-10-13 10:45 ·\n```"
+
+======================================================================
+FAIL: test_failed_regime_does_not_run_governance_against_prior_state (__main__.BriefingPipelineTests.test_failed_regime_does_not_run_governance_against_prior_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 173, in test_failed_regime_does_not_run_governance_against_prior_state
+    self.assertIn('Governance unavailable', self.composer.s_governance())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Governance unavailable' not found in '_(helper `governance-state.py` produced no output)_'
+
+======================================================================
+FAIL: test_objective_cannot_use_old_regime_when_failed_state_cannot_be_written (__main__.BriefingPipelineTests.test_objective_cannot_use_old_regime_when_failed_state_cannot_be_written)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 168, in test_objective_cannot_use_old_regime_when_failed_state_cannot_be_written
+    self.assertEqual(self.composer._session_objective_data()['regime'], 'regime_error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'HOUSEKEEPING' != 'regime_error'
+- HOUSEKEEPING
++ regime_error
+
+
+======================================================================
+FAIL: test_regime_informational_exit_codes_have_matching_fresh_payloads (__main__.BriefingPipelineTests.test_regime_informational_exit_codes_have_matching_fresh_payloads) (regime='HOUSEKEEPING')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 131, in test_regime_informational_exit_codes_have_matching_fresh_payloads
+    self.assertNotIn('failed', output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'failed' unexpectedly found in '_(helper `regime-detect.py` failed with exit 1)_\n\n**Regime: HOUSEKEEPING**  — fixture classification'
+
+======================================================================
+FAIL: test_regime_informational_exit_codes_have_matching_fresh_payloads (__main__.BriefingPipelineTests.test_regime_informational_exit_codes_have_matching_fresh_payloads) (regime='LAND')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 131, in test_regime_informational_exit_codes_have_matching_fresh_payloads
+    self.assertNotIn('failed', output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'failed' unexpectedly found in '_(helper `regime-detect.py` failed with exit 2)_\n\n**Regime: LAND**  — fixture classification'
+
+======================================================================
+FAIL: test_regime_timeout_remains_failure_and_invalidates_prior_classification (__main__.BriefingPipelineTests.test_regime_timeout_remains_failure_and_invalidates_prior_classification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-briefing-audit/PhysProof/tests/test-briefing-pipeline.py", line 152, in test_regime_timeout_remains_failure_and_invalidates_prior_classification
+    self.assertIn('failed', output)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'failed' not found in '_(helper `regime-detect.py` timed out after 0.01s)_'
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.759s
+
+FAILED (failures=6, errors=7)
