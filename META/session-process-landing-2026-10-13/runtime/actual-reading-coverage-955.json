@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-13T22:44:33.524021+00:00",
+  "session_id": "955",
+  "command": [
+    "python3",
+    "scripts/verify-docs-read.py",
+    "--json",
+    "--transcript",
+    "/home/mischa/.codex/sessions/2026/10/13/rollout-2026-10-13T08-20-53-01a135a3-3ee5-72c3-8288-2f558995790d.jsonl"
+  ],
+  "exit_code": 2,
+  "result": {
+    "status": "undetermined",
+    "reason": "Codex transcript has no supported typed file-read evidence",
+    "transcript": "/home/mischa/.codex/sessions/2026/10/13/rollout-2026-10-13T08-20-53-01a135a3-3ee5-72c3-8288-2f558995790d.jsonl",
+    "transcript_format": "codex",
+    "tier": "session",
+    "mandated": 17
+  },
+  "actual_harness_identity_verified": true,
+  "limits": "Actual calling Codex transcript; no replacement transcript, no shell-read inference, no awarded coverage."
+}

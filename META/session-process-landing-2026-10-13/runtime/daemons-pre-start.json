@@ -1,0 +1,61 @@
+{
+  "label": "pre-start",
+  "observed_at": "2026-10-13T22:41:33.609344+00:00",
+  "epoch": 1791931293.609355,
+  "boot_id": "8dbfc6ff-4332-478e-ba0d-cba0dd4d2d18",
+  "source_revision": "501f82d79826ff9e0852037e1668b2ec44fe2721",
+  "session_number": "954",
+  "aliases": {
+    ".sysmetrics.pid": 1503854,
+    ".inverter.pid": 1503884,
+    ".push-inverter.pid": 1503884
+  },
+  "registry": {
+    "inverter": {
+      "pid": 1503884,
+      "interval": 60,
+      "started": 1791913478,
+      "heartbeat": 1791931177
+    },
+    "sysmetrics": {
+      "pid": 1503854,
+      "interval": 30,
+      "started": 1791913467,
+      "heartbeat": 1791931271
+    }
+  },
+  "processes": {
+    "1503854": {
+      "exists": true,
+      "argv": [
+        "python3",
+        "/home/mischa/projects/PhysProof/scripts/emit-sysmetrics.py",
+        "--interval",
+        "30"
+      ],
+      "cwd": "/home/mischa/projects/PhysProof",
+      "state": "S",
+      "starttime_ticks": 8339728,
+      "identity_exit": {
+        "sysmetrics": 0,
+        "inverter": 1
+      }
+    },
+    "1503884": {
+      "exists": true,
+      "argv": [
+        "bash",
+        "/home/mischa/projects/PhysProof/scripts/push-inverter.sh",
+        "--loop",
+        "60"
+      ],
+      "cwd": "/home/mischa/projects/PhysProof",
+      "state": "S",
+      "starttime_ticks": 8339834,
+      "identity_exit": {
+        "sysmetrics": 1,
+        "inverter": 0
+      }
+    }
+  }
+}
