@@ -2607,27 +2607,12 @@ function renderDerivedModal() {
 
   var html = '<div class="vz-report">';
 
-  // ── header ──
-  html += '<div class="mreport-header">';
-  html += '<div class="mreport-title" style="color:' + accent + '">Derived Node-Bounds &mdash; the witness-depth campaign</div>';
-  html += '<div class="mreport-value vz-hero-val" style="color:' + accent + '">&#8866; ' + count + ' <span class="mreport-unit">bounds derived, not quoted</span></div>';
-  html += '<div class="mreport-subtitle">Every validation node shows a measured value inside a theoretical band. For most nodes that band is a <strong>number typed from the literature</strong>; each theorem counted here replaces one with a band <strong>proved from first principles inside Lean</strong> &mdash; the same green checkmark, earned instead of asserted.</div>';
-  html += '</div>';
-
-  // ── hook + mission ──
-  html += '<div class="mreport-hook" style="border-left-color:' + accent + '">A speed limit you looked up on a sign, versus one you re-derived from the physics of the road. Both put the car inside the limit &mdash; only one <em>explains</em> the limit. Each derivation is a <a href="/glossary#witness-depth" target="_blank">witness-depth</a> upgrade: the number the experiment must hit now falls out of the theory, so a wrong theory could no longer hide behind a well-typed quotation. Where the analogy leaks: the re-derivation happens inside Lean from formal theory, not by re-running the experiment.</div>';
-  html += '<div class="mreport-mission"><span class="mreport-mission-label">campaign</span>'
-    + '<span class="mreport-mission-chip" style="border-color:var(--cyan);color:var(--cyan)">Validation-as-proof</span>'
-    + '<span class="mreport-mission-chip" style="border-color:var(--red);color:var(--red)">Honest count</span>'
-    + '<span class="mreport-mission-note">Core progress metric of the validation-derivation campaign (DIRECTIVES.md s676, 28 passes and counting): quoted bounds upgraded to first-principles theorems, pass by pass, until every reachable bound is derived.</span></div>';
-
-  // ── the upgrade, concretely ──
-  html += '<div class="vz-sec"><div class="mreport-section-title" style="color:' + accent + '">The upgrade, concretely</div>';
-  html += '<div class="vz-updown">';
-  html += '<div class="vz-upcard" style="border:1px dashed var(--amber);background:color-mix(in srgb, var(--amber) 6%, transparent)"><div style="font-size:8.5px;font-weight:700;letter-spacing:0.06em;color:var(--amber);text-transform:uppercase;margin-bottom:4px">asserted</div><code style="font-size:9.5px">theoreticalBound := 3.52&nbsp;&nbsp;-- BCS, quoted</code><div style="margin-top:4px;color:var(--text3)">A literal from a paper. Typechecks identically whether the theory is right or wrong.</div></div>';
-  html += '<div class="vz-uparrow">&#8594;</div>';
-  html += '<div class="vz-upcard" style="border:1px solid var(--green);background:color-mix(in srgb, var(--green) 7%, transparent)"><div style="font-size:8.5px;font-weight:700;letter-spacing:0.06em;color:var(--green);text-transform:uppercase;margin-bottom:4px">derived</div><code style="font-size:9.5px">&#8866; bcs_gap_ratio_matches_derived :<br>&nbsp;&nbsp;(2&Delta;/kT&#8347; derived &isin; band) &and; (measured &isin; band)</code><div style="margin-top:4px;color:var(--text3)">The band now falls out of BCS theory itself; the measurement clears a bound the library <em>proved</em>.</div></div>';
-  html += '</div></div>';
+  // Name markers are an inventory; authored catalogue reviews carry the scope.
+  html += '<div class="mreport-header"><div class="mreport-title" style="color:' + accent + '">Source-marked derivation bridges</div>';
+  html += '<div class="mreport-value vz-hero-val" style="color:' + accent + '">&#8866; ' + count + ' <span class="mreport-unit">named theorem markers</span></div>';
+  html += '<div class="mreport-subtitle">This index counts validation declarations whose names contain <code>_matches_derived</code>. It helps locate derivation bridges. The name alone establishes neither a first-principles derivation nor a checked proof dependency.</div></div>';
+  html += '<div class="mreport-hook" style="border-left-color:' + accent + '">A mathematical bound, its comparison with an encoded value, and the evidence that an apparatus realizes the model are separate claims. The reviewed trails below state the inputs and limits of each result.</div>';
+  html += '<div class="vz-sec"><div class="mreport-section-title" style="color:' + accent + '">Finite speed limit, BCS formula, and optimal cloning</div><div id="dv-review-summary">' + evReviewedAdvances() + '</div></div>';
 
   // ── campaign map ──
   if (allFiles.length) {
@@ -2640,21 +2625,21 @@ function renderDerivedModal() {
     sortedFiles.forEach(function(f) {
       var n = (byFile[f] || []).length;
       var bg, ttl;
-      if (n >= 4) { bg = 'var(--green)'; ttl = f + ' — ' + n + ' derived bounds'; }
-      else if (n >= 2) { bg = 'color-mix(in srgb, var(--green) 72%, transparent)'; ttl = f + ' — ' + n + ' derived bounds'; }
-      else if (n === 1) { bg = 'color-mix(in srgb, var(--green) 42%, transparent)'; ttl = f + ' — 1 derived bound'; }
-      else { bg = 'transparent'; ttl = f + ' — no derived bound yet'; }
+      if (n >= 4) { bg = 'var(--green)'; ttl = f + ' — ' + n + ' named bridges'; }
+      else if (n >= 2) { bg = 'color-mix(in srgb, var(--green) 72%, transparent)'; ttl = f + ' — ' + n + ' named bridges'; }
+      else if (n === 1) { bg = 'color-mix(in srgb, var(--green) 42%, transparent)'; ttl = f + ' — 1 named bridge'; }
+      else { bg = 'transparent'; ttl = f + ' — no matching name marker'; }
       var openPath = filePath[f] || ('PhysProof/Validation/' + f);
       cellsHtml += '<div class="vz-cell' + (n > 0 ? ' vz-cell-on' : '') + '" style="background:' + bg + '" title="' + esc(ttl) + '" onclick="openLeanFile(&apos;' + esc(openPath) + '&apos;)"></div>';
     });
-    html += '<div class="vz-sec"><div class="mreport-section-title" style="color:' + accent + '">Campaign map &mdash; ' + filesWith + ' of ' + filesTotal + ' anchored validation files reached</div>';
-    html += '<div style="font-size:10.5px;color:var(--text3);line-height:1.55;margin-bottom:8px;max-width:80ch">One cell per <code>Validation/</code> file carrying a pinned experiment or a derivation. Green depth = how many of its bounds are derived; hollow cells are the campaign&rsquo;s remaining frontier. Hover for the file, click to read its Lean source.' + (infraFiles > 0 ? ' (' + infraFiles + ' further infrastructure files under <code>Validation/</code> carry no pinned experiment &mdash; framework code, not campaign targets, not shown.)' : '') + '</div>';
+    html += '<div class="vz-sec"><div class="mreport-section-title" style="color:' + accent + '">Marker map &mdash; ' + filesWith + ' of ' + filesTotal + ' anchored validation files with markers</div>';
+    html += '<div style="font-size:10.5px;color:var(--text3);line-height:1.55;margin-bottom:8px;max-width:80ch">One cell per <code>Validation/</code> file carrying a benchmark record or a naming marker. Green depth shows the number of matching theorem names; hollow cells have no matching name marker. Hover for the file, click to read its Lean source.' + (infraFiles > 0 ? ' (' + infraFiles + ' further infrastructure files under <code>Validation/</code> carry no pinned experiment &mdash; framework code, not campaign targets, not shown.)' : '') + '</div>';
     html += '<div class="vz-waffle">' + cellsHtml + '</div>';
     html += '<div class="vz-legend">';
-    html += '<span class="vz-key"><span class="vz-swatch" style="background:color-mix(in srgb, var(--green) 42%, transparent)"></span>1 bound</span>';
+    html += '<span class="vz-key"><span class="vz-swatch" style="background:color-mix(in srgb, var(--green) 42%, transparent)"></span>1 marker</span>';
     html += '<span class="vz-key"><span class="vz-swatch" style="background:color-mix(in srgb, var(--green) 72%, transparent)"></span>2&ndash;3</span>';
     html += '<span class="vz-key"><span class="vz-swatch" style="background:var(--green)"></span>4+</span>';
-    html += '<span class="vz-key"><span class="vz-swatch" style="border:1px solid color-mix(in srgb, var(--text3) 40%, transparent)"></span>not yet derived</span>';
+    html += '<span class="vz-key"><span class="vz-swatch" style="border:1px solid color-mix(in srgb, var(--text3) 40%, transparent)"></span>no marker</span>';
     html += '</div></div>';
   }
 
@@ -2669,7 +2654,7 @@ function renderDerivedModal() {
   });
   var domReachKeys = Object.keys(domAgg).sort(function(a, b) { return domAgg[b].thms - domAgg[a].thms; });
   if (domReachKeys.length > 1 && ebExps.length) {
-    html += '<div class="vz-sec"><div class="mreport-section-title" style="color:' + accent + '">How deep each domain goes</div>';
+    html += '<div class="vz-sec"><div class="mreport-section-title" style="color:' + accent + '">Marker coverage by domain</div>';
     domReachKeys.forEach(function(d) {
       var a = domAgg[d];
       var frac = a.files ? a.withD / a.files : 0;
@@ -2679,13 +2664,13 @@ function renderDerivedModal() {
       html += '<span style="font-size:9.5px;color:var(--text3);white-space:nowrap;font-variant-numeric:tabular-nums">' + a.withD + '/' + a.files + ' files &middot; ' + a.thms + ' thm' + (a.thms === 1 ? '' : 's') + '</span>';
       html += '</div>';
     });
-    html += '<div class="vz-foot">Files are attributed to the domain of their experiments. The genuinely-open set &mdash; Standard-Model free parameters and the mass gap itself &mdash; stays honest typed sorrys and is never counted here.</div>';
+    html += '<div class="vz-foot">Files are attributed to the domain of their benchmark records. Marker coverage does not measure the completeness of a physical derivation or the absence of proof assumptions.</div>';
     html += '</div>';
   }
 
   // ── theorem ledger grouped by file ──
   if (derivedFiles.length) {
-    html += '<div class="vz-sec"><div class="mreport-section-title" style="color:' + accent + '">The ledger &mdash; every derivation theorem</div>';
+    html += '<div class="vz-sec"><div class="mreport-section-title" style="color:' + accent + '">The ledger &mdash; matching theorem names</div>';
     var ledgerFiles = derivedFiles.slice().sort(function(a, b) {
       var d = (byFile[b] || []).length - (byFile[a] || []).length;
       if (d !== 0) return d;
@@ -2714,17 +2699,10 @@ function renderDerivedModal() {
     html += '</div>';
   }
 
-  // ── honest scope ──
-  html += '<div class="vz-sec"><div class="mreport-section-title" style="color:' + accent + '">Honest scope &mdash; what this number refuses to count</div>';
-  html += '<div class="mreport-prose"><p>This counts <em>measured-value-inside-a-derived-band</em> matches only: the marker is a <code>*_matches_derived</code> theorem proving <em>(derived closed form &isin; band) &and; (measured value &isin; band)</em>, recomputed live from source by <code>push-dashboard.sh</code> &mdash; never hand-entered. The campaign also produced genuine derivations in <em>other</em> idioms that are deliberately <strong>not</strong> counted, to keep the number precise: exact-equality value &harr; closed-form (Myrheim&ndash;Meyer dimension ratios, Holevo log<sub>2</sub>d), derived ceilings the measurement respects (Tsirelson 2&radic;2), and structural no-measurement derivations (no-cloning, su(3) dim = 8). Counting those as band-matches would be the metric-gaming this campaign exists to prevent &mdash; so the pill <em>undercounts</em> the campaign rather than overstate it.</p>'
-    + '<p><strong>Direction.</strong> Up is the only good direction, and only a landed derivation moves it &mdash; never a widened band, which the bound-tightening guard forbids. A flat count between passes is normal; a <em>shrinking</em> count would mean a derivation was retracted, and the commit that did it is worth reading.</p></div></div>';
-
-  // ── formula ──
-  html += '<div class="vz-sec"><div class="mreport-section-title" style="color:' + accent + '">Formula / computation</div>';
-  html += '<div class="mreport-formula" style="border-left-color:' + accent + '">';
-  html += '<div class="mreport-formula-display">derived = #{ theorem N_matches_derived : (derived &isin; band) &and; (measured &isin; band) }</div>';
-  html += '<div class="mreport-formula-code"># scripts/push-dashboard.sh<br># count ^theorem w+_matches_derived across PhysProof/Validation/</div>';
-  html += '</div></div>';
+  // ── scope and computation ──
+  html += '<div class="vz-sec"><div class="mreport-section-title" style="color:' + accent + '">What the counter establishes</div>';
+  html += '<div class="mreport-prose"><p>The producer scans theorem names under <code>PhysProof/Validation/</code>, including suffixes after <code>_matches_derived</code>. It does not inspect their type, prove that adjacent source links imply one another, or audit kernel axioms. Other theorem names are absent from this inventory even when their mathematics is relevant.</p><p>The finite Margolus–Levitin state bound and the tighter BCS formula enclosure add reviewed evidence without adding naming markers. The cloning optimality bridge adds a marker. Reviewed rows count record-level trails, so one mathematical advance can support more than one row; theoretical references are not new experiments.</p><p>A numerical enclosure of the specified BCS formula is not a derivation of that formula from a microscopic gap equation. A finite closed-system speed bound does not establish open or driven dynamics. A universal cloning channel theorem does not establish that a laboratory apparatus realizes its model.</p><p>Corrections and retractions can legitimately lower either count. Inspect the statements, review freshness, build evidence, and source provenance separately.</p></div></div>';
+  html += '<div class="vz-sec"><div class="mreport-section-title" style="color:' + accent + '">Computation</div><div class="mreport-formula" style="border-left-color:' + accent + '"><div class="mreport-formula-display">derived = number of theorem names matching *_matches_derived*</div><div class="mreport-formula-code">scripts/push-dashboard.sh scans PhysProof/Validation/ on every data push.</div></div></div>';
 
   // ── related + refs ──
   html += '<div class="vz-sec"><div class="mreport-section-title">Related metrics</div><div class="mreport-related">';
@@ -2742,6 +2720,7 @@ function renderDerivedModal() {
   html += '</div>';
   bodyEl.innerHTML = html;
   openModal('derived-modal');
+  evLoadReviews();
 }
 
 // ── Axiom Ledger report (rebuilt from scratch, s724) ──
@@ -7529,12 +7508,12 @@ function renderStats() {
   if (derivedB && derivedB.count > 0) {
     var dvFilesWith = derivedB.files_with || 0;
     var dvFilesTotal = derivedB.files_total || 0;
-    var dvTitle = 'Derived node-bounds: ' + derivedB.count + ' validation bounds re-derived in Lean from first principles instead of quoted from a paper'
-      + (dvFilesWith && dvFilesTotal ? ' — campaign has reached ' + dvFilesWith + ' of ' + dvFilesTotal + ' validation files' : '')
-      + '. Click for the campaign map + theorem ledger.';
+    var dvTitle = 'Source-marked derivation bridges: ' + derivedB.count + ' theorem names matching *_matches_derived*. Naming markers are distinct from reviewed bound rows and build evidence'
+      + (dvFilesWith && dvFilesTotal ? ' — markers in ' + dvFilesWith + ' of ' + dvFilesTotal + ' validation files' : '')
+      + '. Click for reviewed trails, scope, and the name-marker ledger.';
     var dvPillVal = '⊢ ' + derivedB.count;
     if (dvFilesWith && dvFilesTotal && typeof vzMeterSvg === 'function') {
-      dvPillVal += vzMeterSvg(dvFilesWith / dvFilesTotal, 26, 7, 'var(--green)', 'color-mix(in srgb, var(--green) 15%, transparent)', dvFilesWith + '/' + dvFilesTotal + ' validation files carry a derived bound');
+      dvPillVal += vzMeterSvg(dvFilesWith / dvFilesTotal, 26, 7, 'var(--green)', 'color-mix(in srgb, var(--green) 15%, transparent)', dvFilesWith + '/' + dvFilesTotal + ' validation files carry a name marker');
     }
     html += sep;
     html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;derived&apos;)" title="' + dvTitle + '" style="cursor:pointer">'
