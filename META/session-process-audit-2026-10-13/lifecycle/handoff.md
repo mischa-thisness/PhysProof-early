@@ -59,7 +59,7 @@ fixture repositories with external commands replaced by local stubs.
 `validation.log` contains actual output; `validation.json` records each command
 and exit status. All 10 commands passed:
 
-- New lifecycle fixture suite: 21 behavioral tests.
+- New lifecycle fixture suite: 22 behavioral tests.
 - Existing session workflow: 23 tests; continuity: 26 tests.
 - Root-module lifecycle: 31 tests; commit refusal: 4 tests.
 - Assigned journal/artifacts: 4 tests.
