@@ -1,0 +1,89 @@
+⚠ [3286/3286] Built PhysProof.Physics.Quantum.HongOuMandel (3.0s)
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:92:0: PhysProof.Quantum.HongOuMandel.beamSplitter (t r : ℝ) : Matrix Mode Mode ℂ
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:93:0: PhysProof.Quantum.HongOuMandel.twoPhotonUnitary (t r : ℝ) : Matrix (Mode × Mode) (Mode × Mode) ℂ
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:94:0: PhysProof.Quantum.HongOuMandel.evolve (t r : ℝ) (ψ : State) : State
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:95:0: PhysProof.Quantum.HongOuMandel.bosonInput (s : ℝ) : State
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:96:0: PhysProof.Quantum.HongOuMandel.coincidence (ψ : State) : ℝ
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: 'simp [beamSplitter, Matrix.mul_apply, Fin.sum_univ_two]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue, one_apply_eq]
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:111:4: '(solve
+  | ring
+  | linear_combination hc)' uses '⊢'!
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: 'simp [beamSplitter, Matrix.mul_apply, Fin.sum_univ_two]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, ne_eq, zero_ne_one, not_false_eq_true, one_apply_ne]
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:111:4: '(solve
+  | ring
+  | linear_combination hc)' uses '⊢'!
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: 'simp [beamSplitter, Matrix.mul_apply, Fin.sum_univ_two]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta, ne_eq, one_ne_zero, not_false_eq_true, one_apply_ne]
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:111:4: '(solve
+  | ring
+  | linear_combination hc)' uses '⊢'!
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: 'simp [beamSplitter, Matrix.mul_apply, Fin.sum_univ_two]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:110:4: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, one_apply_eq]
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:111:4: '(solve
+  | ring
+  | linear_combination hc)' uses '⊢'!
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:241:2: 'simp [polarizedTotalProbability, totalProbability, polarizedInput,
+    Fintype.sum_prod_type, Fin.sum_univ_two, Complex.normSq_mul, Complex.normSq_ofReal]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:243:2: 'calc
+  _ = (2 * s ^ 2) * (Complex.normSq a + Complex.normSq b) := by ring
+  _ = 1 := by rw [hs, hab]; norm_num' uses '⊢'!
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:331:46: This simp argument is unused:
+  pow_two
+
+Hint: Omit it from the simp argument list.
+  simp [coincidence, evolve_apply, beamSplitter, antisymmetricInput,
+  ̵  ̵ ̵ ̵ ̵ ̵Fin.sum_univ_two,
+  ̲  ̲ ̲ ̲Complex.normSq_apply,̵ ̵p̵o̵w̵_̵t̵w̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/HongOuMandel.lean:330:4: 'simp [coincidence, evolve_apply, beamSplitter, antisymmetricInput,
+      Fin.sum_univ_two, Complex.normSq_apply, pow_two]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:332:4: 'calc
+  _ = (2 * s ^ 2) * (t ^ 2 + r ^ 2) ^ 2 := by ring
+  _ = 1 := by rw [h, hs]; norm_num' uses '⊢'!
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:368:0: PhysProof.Quantum.HongOuMandel.beamSplitter_unitary (t r : ℝ) (h : t ^ 2 + r ^ 2 = 1) :
+  (beamSplitter t r)ᴴ * beamSplitter t r = 1
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:369:0: PhysProof.Quantum.HongOuMandel.evolve_totalProbability (t r : ℝ) (h : t ^ 2 + r ^ 2 = 1) (ψ : State) :
+  totalProbability (evolve t r ψ) = totalProbability ψ
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:370:0: PhysProof.Quantum.HongOuMandel.boson_coincidence (t r s : ℝ) (hs : 2 * s ^ 2 = 1) :
+  coincidence (evolve t r (bosonInput s)) = (r ^ 2 - t ^ 2) ^ 2
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:371:0: PhysProof.Quantum.HongOuMandel.polarized_coincidence (t r s : ℝ) (a b : ℂ) (hs : 2 * s ^ 2 = 1) :
+  polarizedCoincidence (evolvePolarized t r (polarizedInput s a b)) =
+    Complex.normSq a * (r ^ 2 - t ^ 2) ^ 2 + Complex.normSq b * (t ^ 4 + r ^ 4)
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:372:0: PhysProof.Quantum.HongOuMandel.polarized_visibility (t r s : ℝ) (a b : ℂ) (ht : t ^ 2 = 1 / 2) (hr : r ^ 2 = 1 / 2)
+  (hs : 2 * s ^ 2 = 1) (hab : Complex.normSq a + Complex.normSq b = 1) :
+  1 -
+      polarizedCoincidence (evolvePolarized t r (polarizedInput s a b)) /
+        coincidence (evolve t r distinguishableInput) =
+    Complex.normSq a
+info: PhysProof/Physics/Quantum/HongOuMandel.lean:373:0: PhysProof.Quantum.HongOuMandel.every_visibility_attainable (v : ℝ) (hv0 : 0 ≤ v) (hv1 : v ≤ 1) :
+  ∃ a b,
+    Complex.normSq a + Complex.normSq b = 1 ∧
+      polarizedTotalProbability (polarizedInput balancedAmplitude a b) = 1 ∧
+        polarizedCoincidence
+              (evolvePolarized balancedAmplitude balancedAmplitude (polarizedInput balancedAmplitude a b)) =
+            (1 - v) / 2 ∧
+          1 -
+              polarizedCoincidence
+                  (evolvePolarized balancedAmplitude balancedAmplitude (polarizedInput balancedAmplitude a b)) /
+                coincidence (evolve balancedAmplitude balancedAmplitude distinguishableInput) =
+            v
+Build completed successfully (3286 jobs).

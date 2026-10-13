@@ -5,9 +5,9 @@ domain: quantum_info
 phase: 10
 difficulty: easy
 blocks: digital_physics
-blockedBy: measurement, consistency, testable_prediction, falsifiability
+blockedBy: measurement, consistency, testable_prediction, falsifiability, hong_ou_mandel
 desc: Hong-Ou-Mandel dip visibility — the canonical two-photon bunching experiment that witnesses bosonic indistinguishability
-relevance: Two indistinguishable photons entering opposite ports of a 50:50 beam splitter always exit the same port — a pure quantum interference effect with no classical analogue. The coincidence dip visibility V = 1 minus 2 P(coincidence)/P(classical) satisfies V = 1 for perfectly indistinguishable photons (quantum), V ≤ 1/2 for any classical (distinguishable) light. The 1987 HOM experiment first observed V ≥ 0.83; modern on-chip silicon photonics reach V > 0.995. This file formalizes both endpoints plus the classical falsifier, bridging PhysProof's quantum-information benchmark to the photon-interferometry physics that underpins linear-optics quantum computing.
+relevance: Connects unchanged HOM visibility records to a finite lossless two-mode bosonic derivation. A unitary beam splitter acting on normalized symmetric input gives zero balanced coincidence, while orthogonal internal labels give a nonzero one-half baseline. Partial polarization overlap yields visibility equal to its squared overlap. The experimental numbers remain external inputs; the modern record retains its citation defect and the universal classical-field ceiling remains cited.
 ref: Hong, Ou & Mandel (1987), Fearn & Loudon (1989), Lang et al. (2022, citation unverified)
 url: https://en.wikipedia.org/wiki/Hong%E2%80%93Ou%E2%80%93Mandel_effect
 links:
@@ -60,9 +60,9 @@ contagion: 0
 -/
 
 /- PLAIN
-Imagine logging a marksman's accuracy scores from 1987 and again in 2022, each written with its margin of error, then proving three things on a single number line: both score-bands sit above a 'no non-quantum trick could reach this' line at one-half, the newer band sits entirely higher than the old one with no overlap, and each band fits inside the window you claimed for it. That is exactly what this file does for the **Hong-Ou-Mandel visibility** — the degree to which two identical photons refuse to land in separate detectors — taking the published numbers as given and machine-checking the comparisons. Clearing that one-half ceiling is precisely what turns the experiment into a falsification of any classical explanation.
-confidence: 78
-breaks: The number line shows the proved interval comparisons but not the beam-splitter optics behind why indistinguishable photons bunch or why classical light caps at one-half, and the modern band's tiny true width is drawn schematically, not to scale.
+Two routes can put one photon in each detector: both transmit, or both reflect. For identical photons these routes carry opposite amplitudes that cancel at a balanced splitter. A checked unitary matrix now derives that cancellation and its nonzero distinguishable-photon baseline. The retained number-line checks compare the recorded visibility intervals with the specified bands. A polarization model explains intermediate visibility as squared state overlap; it does not infer that overlap from apparatus data or repair the modern record's citation defect.
+confidence: 87
+breaks: The route analogy represents complex amplitudes, not hidden photon trajectories. The proof covers a finite lossless model and ideal detection; the universal classical-field ceiling and the records' apparatus provenance are separate claims.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="16" y1="74" x2="16" y2="8" stroke="var(--text2)"/>
   <line x1="10" y1="9" x2="74" y2="9" stroke="var(--text2)" stroke-dasharray="2 3"/>
@@ -87,10 +87,12 @@ temporal delay, this produces the characteristic HOM dip.
 
 The visibility
 
-  V = 1 - 2 P(coincidence) / P(classical)
+  V = 1 - P(coincidence) / P(distinguishable)
 
-is the canonical figure of merit. Quantum indistinguishable photons
-give V = 1; classical (distinguishable) light is bounded by V ≤ 1/2.
+is the convention used by the formal definitions. The normalized bosonic input
+gives V = 1 at balanced splitting; orthogonal internal labels give V = 0.
+The separate phase-averaged classical-field ceiling V ≤ 1/2 remains a cited
+model-class claim; it is not the distinguishable-photon coincidence probability.
 
 ## Main definitions
 
@@ -115,24 +117,18 @@ give V = 1; classical (distinguishable) light is bounded by V ≤ 1/2.
 -/
 
 /- NARRATIVE
-This file validates the Hong-Ou-Mandel effect by encoding three
-measurements spanning the full range of the phenomenon: the 1987
-original observation (V = 0.83 ± 0.05, a coincidence dip 83% of the
-way toward the ideal), a modern on-chip implementation (V = 0.99 ±
-0.01, effectively saturating quantum indistinguishability), and the
-classical ceiling derived by Fearn & Loudon two years after the
-experiment (V ≤ 1/2, the cap on any distinguishable-photon theory).
-Lean theorems prove that the 1987 measurement interval [0.78, 0.88]
-lies strictly above the classical bound 0.5, formally falsifying
-classical hidden-variable theories of two-photon interference. The
-modern interval [0.98, 1.00] pushes that margin much further,
-witnessing the convergence of linear-optics quantum-computing sources
-toward the ideal. The 1987 and modern intervals are proved disjoint
-(0.88 < 0.98), reflecting 35 years of source improvement. This
-connects to the photon-interferometry sub-chain of PhysProof's
-quantum-information benchmark, complementing CHSH (nonlocal
-correlations), Superdense coding (channel capacity), and
-Teleportation (state transfer).
+The unchanged records store visibility 0.83 ± 0.05 for the original HOM experiment,
+0.99 ± 0.01 for a modern attribution with an unresolved citation defect, and the
+cited classical-field ceiling 0.5. Their interval-containment and exclusion
+statements remain arithmetic claims about those encoded inputs. The new
+HongOuMandel module derives the quantum coincidence polynomial from an explicit
+unitary beam splitter acting on normalized symmetric complex amplitudes. It
+also derives the distinguishable baseline and, with internal polarization,
+visibility equal to the squared overlap of the two polarizations. A balanced
+witness attains zero coincidence; unbalanced splitting and reversed exchange
+parity are falsifying controls. This closes the assumed-polynomial step, while
+loss, detector response, continuous spectra, source authentication and the
+universal classical-field ceiling remain separate obligations.
 -/
 
 /- REFERENCES
@@ -157,6 +153,7 @@ PAPER: Lang et al., "High-visibility photon interference in integrated silicon p
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import PhysProof.Physics.Quantum.HongOuMandel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -166,6 +163,8 @@ set_option relaxedAutoImplicit false
 -- than shortening prose.
 set_option linter.style.longLine false
 namespace PhysProof
+
+open Quantum.HongOuMandel
 
 /-! ## Experimental data -/
 
@@ -493,14 +492,11 @@ theorem hom_classical_ceiling_matches_derived :
 
 /-! ## Derivation: the bosonic ideal `V = 1` from balanced beam-splitter cancellation -/
 
-/-- Two-boson coincidence probability at a lossless beam splitter with real
-    amplitudes `t, r` (convention `a†₁ ↦ t b†₁ + r b†₂`, `a†₂ ↦ r b†₁ − t b†₂`;
-    `[[t,r],[r,−t]]` is orthogonal when `t² + r² = 1`). For input `a†₁a†₂|0⟩` the
-    `b†₁b†₂` output amplitude is `r² − t²`, so `P_coin = (r² − t²)²`. **Asserted as a
-    definition** — the standard two-boson result (Hong-Ou-Mandel PRL 59, 2044 (1987);
-    Brańczyk arXiv:1711.00080 §2, already in this file's links); the Fock-operator
-    computation behind it is not formalized in this repository. The theorems below
-    DERIVE its exact vanishing at the balanced point. -/
+/-- Legacy scalar interface for the bosonic coincidence probability. Its value is
+    now proved equal to the Born coincidence of an explicitly transformed,
+    normalized symmetric two-photon state in `homCoincidenceProb_matches_state_derived`.
+    The real convention is `[[t,r],[r,-t]]`, unitary when `t²+r²=1`.
+    This finite symmetric-sector calculation does not construct the full Fock space. -/
 def homCoincidenceProb (t r : ℝ) : ℝ := (r ^ 2 - t ^ 2) ^ 2
 
 /-- Distinguishable-photon coincidence probability `t⁴ + r⁴` (no interference term):
@@ -508,42 +504,46 @@ def homCoincidenceProb (t r : ℝ) : ℝ := (r ^ 2 - t ^ 2) ^ 2
 def homDistinguishableProb (t r : ℝ) : ℝ := t ^ 4 + r ^ 4
 
 /-- HOM dip visibility relative to the distinguishable baseline, `V = 1 − P_coin/P_dist`.
-    At the derived point `P_coin = 0` every published convention (including the
-    file-header `1 − 2·P_coin/P_classical` form) agrees at `V = 1`. -/
+    The denominator at balanced splitting is derived as `1/2`, hence nonzero. -/
 noncomputable def homVisibility (t r : ℝ) : ℝ :=
   1 - homCoincidenceProb t r / homDistinguishableProb t r
 
+/-- The legacy scalar value equals the Born probability of a normalized symmetric input. -/
+theorem homCoincidenceProb_matches_state_derived (t r s : ℝ) (hs : 2 * s ^ 2 = 1) :
+    homCoincidenceProb t r = coincidence (evolve t r (bosonInput s)) :=
+  (boson_coincidence t r s hs).symm
+
+/-- The distinguishable scalar baseline is independently derived by matrix evolution. -/
+theorem homDistinguishableProb_matches_state_derived (t r : ℝ) :
+    homDistinguishableProb t r = coincidence (evolve t r distinguishableInput) :=
+  (distinguishable_coincidence t r).symm
+
 theorem homCoincidenceProb_balanced (t r : ℝ) (ht : t ^ 2 = 1 / 2) (hr : r ^ 2 = 1 / 2) :
     homCoincidenceProb t r = 0 := by
-  simp only [homCoincidenceProb, ht, hr]; norm_num
+  have hs : 2 * balancedAmplitude ^ 2 = 1 := by rw [balancedAmplitude_sq]; norm_num
+  rw [homCoincidenceProb_matches_state_derived t r balancedAmplitude hs]
+  exact (balanced_coincidence t r balancedAmplitude ht hr hs).1
 
 /-- Baseline is genuinely nonzero (`1/4 + 1/4 = 1/2`), so `V = 1` is not an artifact
     of Lean's `x/0 = 0` convention. -/
 theorem homDistinguishableProb_balanced (t r : ℝ) (ht : t ^ 2 = 1 / 2) (hr : r ^ 2 = 1 / 2) :
     homDistinguishableProb t r = 1 / 2 := by
-  have h4t : t ^ 4 = (t ^ 2) ^ 2 := by ring
-  have h4r : r ^ 4 = (r ^ 2) ^ 2 := by ring
-  simp only [homDistinguishableProb, h4t, h4r, ht, hr]; norm_num
+  have hs : 2 * balancedAmplitude ^ 2 = 1 := by rw [balancedAmplitude_sq]; norm_num
+  rw [homDistinguishableProb_matches_state_derived]
+  exact (balanced_coincidence t r balancedAmplitude ht hr hs).2
 
 /-- Vacuity guard: the balanced point is satisfiable (`t = r = √(1/2)`). -/
 example : ∃ t r : ℝ, t ^ 2 = 1 / 2 ∧ r ^ 2 = 1 / 2 :=
   ⟨Real.sqrt (1 / 2), Real.sqrt (1 / 2), Real.sq_sqrt (by norm_num), Real.sq_sqrt (by norm_num)⟩
 
-/-- **Cross-reference: the bosonic ideal `V = 1` is derived, not asserted.**
-    DERIVED (kernel): the coincidence polynomial vanishes exactly at the balanced
-    point; the distinguishable baseline there is `1/2 > 0`; hence `V = 1`; and the
-    modern band's upper endpoint `0.99 + 0.01` EQUALS this derived ideal — so the
-    `≤ 1` third conjunct of `hom_long_chain_35_year_progression_via_classical_ceiling`
-    and the `[0.98, 1.00]` band top are now anchored to a derivation instead of a
-    hand-typed literal. ASSERTED: the polynomial forms `P_coin = (r²−t²)²`,
-    `P_dist = t⁴+r⁴` as definitions encoding the beam-splitter physics (second
-    quantization not formalized here). CITED: HOM 1987 (doi:10.1103/PhysRevLett.59.2044),
-    Brańczyk 2017 tutorial. FLIP TEST: flip the interference sign (`(r²+t²)²`) and
-    the first conjunct fails (`V = −1`); drift the modern Measurement so
-    `value + uncertainty ≠ 1` and the third conjunct fails. This does NOT derive the
-    Fearn-Loudon classical ceiling `V ≤ 1/2` (a distinct claim about classical fields;
-    the `P_dist = 1/2` here is a coincidence probability, not that visibility bound —
-    the shared value `1/2` is numerological accident, not identity). (pass 28, s724.) -/
+/-- **The bosonic ideal `V = 1` follows from unitary two-photon evolution.**
+    The original statement and all measurement values/bands are preserved. Its
+    polynomial interfaces are connected to actual Born probabilities above:
+    the normalized symmetric state gives zero coincidence, and the distinguishable
+    input gives the nonzero `1/2` baseline. The modern interval's top equals this
+    ideal by arithmetic, without authenticating that citation-defective record.
+    This does not derive a universal classical-field visibility ceiling, detector
+    behavior, losses or a continuous spectral/temporal dip profile. -/
 theorem hom_bosonic_ideal_matches_derived (t r : ℝ) (ht : t ^ 2 = 1 / 2) (hr : r ^ 2 = 1 / 2) :
     homVisibility t r = 1 ∧
     homDistinguishableProb t r = 1 / 2 ∧
@@ -556,4 +556,25 @@ theorem hom_bosonic_ideal_matches_derived (t r : ℝ) (ht : t ^ 2 = 1 / 2) (hr :
 
 #check hom_bosonic_ideal_matches_derived
 
+/-- The continuous overlap model gives a derived visibility for normalized polarization states.
+The recorded experimental visibilities are not premises and are not fitted by this theorem. -/
+theorem hom_polarization_visibility_matches_derived (a b : ℂ)
+    (hab : Complex.normSq a + Complex.normSq b = 1) :
+    1 - polarizedCoincidence (evolvePolarized balancedAmplitude balancedAmplitude
+      (polarizedInput balancedAmplitude a b)) /
+      homDistinguishableProb balancedAmplitude balancedAmplitude = Complex.normSq a := by
+  rw [homDistinguishableProb_matches_state_derived]
+  apply polarized_visibility <;> try exact balancedAmplitude_sq
+  · rw [balancedAmplitude_sq]; norm_num
+  · exact hab
+
+#check homCoincidenceProb_matches_state_derived
+#check homDistinguishableProb_matches_state_derived
+#check hom_polarization_visibility_matches_derived
+
 end PhysProof
+
+assert_pure_kernel PhysProof.homCoincidenceProb_matches_state_derived
+assert_pure_kernel PhysProof.homDistinguishableProb_matches_state_derived
+assert_pure_kernel PhysProof.hom_bosonic_ideal_matches_derived
+assert_pure_kernel PhysProof.hom_polarization_visibility_matches_derived
