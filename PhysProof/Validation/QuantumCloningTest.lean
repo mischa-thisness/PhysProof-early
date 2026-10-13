@@ -23,7 +23,7 @@ contagion: 0
 /- PLAIN
 Think of a photocopier that, by a law of nature, can never make a flawless copy of a page whose contents it does not already know — the best possible machine still smudges, and there is a hard ceiling of about five parts in six on how faithful the smudge can be. The green line is that ceiling; three real lab attempts (with light, with magnetic spins, with a triple copier) rest right at or just under it, exactly where they should. Above the ceiling the perfect copy is struck out in red: this file proves outright that a flawless copier simply cannot exist. That impossibility proof is the small but genuine **no-cloning** kernel; the rest is faithful bookkeeping, confronting measured numbers against allowed ranges.
 confidence: 72
-breaks: The photocopier image evokes a physical copier, whereas the Lean content is mostly rational fidelity numbers checked against intervals plus a one-line inner-product impossibility over the complex numbers — not the full Hilbert-space cloning machinery nor the optimality proof of the five-parts-in-six bound.
+breaks: The photocopier image hides the distinction between universal and restricted-input cloning. The one-to-two-qubit ceiling and its attainment are now proved over actual CPTP channels; general one-to-N and phase-covariant optimality remain separate. Encoded experimental intervals are observations, not derived data.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="10" y1="68" x2="72" y2="68" stroke="var(--text2)"/>
   <rect x="9" y="46" width="12" height="20" stroke="var(--text2)"/>
@@ -285,6 +285,7 @@ PAPER: Sciarrino & De Martini, "Realization of the optimal phase-covariant quant
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Physics.Quantum.MerminGHZ
 import PhysProof.Physics.Quantum.BuzekHillery
+import PhysProof.Physics.Quantum.UniversalCloningBound
 import Mathlib.Analysis.RCLike.Inner
 
 set_option autoImplicit false
@@ -851,13 +852,11 @@ Measurement literal and Werner-law instance. -/
     (within `10⁻⁴`).
 
     **Honest scope:** this is the ACHIEVABILITY half of the optimal-cloning
-    theorem — the max over cloners is `≥ 5/6`, witnessed. OPTIMALITY
-    (`≤ 5/6`, Werner 1998 / Bruß-Ekert-Macchiavello 1998) remains cited,
-    not yet formalized (multi-session symmetric-subspace build; the
-    kinematic substrate — SWAP, P± projector algebra, two-clone joint
-    state supported in Sym²(ℂ²) — landed s709 in
-    `Physics/Quantum/CloningOptimality.lean`; the channel-quantified
-    bound is the remaining open referent there). Flip
+    theorem — the max over cloners is `≥ 5/6`, witnessed. The universal
+    `≤ 5/6` ceiling and a saturating CPTP channel are now proved in
+    `Physics/Quantum/UniversalCloningBound.lean`; the new validation bridge
+    below joins that channel theorem to this same benchmark. The earlier
+    SWAP and symmetric-projector substrate remains in `CloningOptimality.lean`. Flip
     test: `5/6 → 4/6` breaks conjuncts (1) and (2); drifting the `8333`
     literal breaks conjunct (3). -/
 theorem buzek_hillery_achievability_matches_derived :
@@ -922,8 +921,8 @@ theorem phase_covariant_beats_universal_1to3 :
     the exact law value: `|833/1000 − 5/6| = 1/3000 ≤ 1/1000` (membership,
     not equality — the literal is a rendering). Derived: the bracket, exact
     ℚ arithmetic. Asserted: the Measurement literal `833/1000`.
-    Cited-not-formalized: optimality of both laws (Werner 1998 /
-    D'Ariano–Macchiavello 2003). Flip test: drifting the Sciarrino literal
+    Cited-not-formalized: the general 1→N universal law and the 1→3
+    phase-covariant optimality law. The universal 1→2 case is proved below. Flip test: drifting the Sciarrino literal
     by even one digit breaks this 1/3000-tight bracket. -/
 theorem sciarrino_literal_matches_phase_covariant_law :
     |(sciarrino_1to3_phase_covariant_cloning.value : ℝ) -
@@ -937,5 +936,65 @@ theorem sciarrino_literal_matches_phase_covariant_law :
 #check phase_covariant_1to3_eq_universal_1to2
 #check phase_covariant_beats_universal_1to3
 #check sciarrino_literal_matches_phase_covariant_law
+
+/-! ## Universal 1→2 optimality from all physical channels -/
+
+/-- The ceiling used by this benchmark is derived over all CPTP qubit-to-two-qubit
+channels. Any fidelity guaranteed on both clones for every pure input is at most
+`wernerUniversalFidelity 2`. No output symmetry or covariance is assumed. -/
+theorem universal_cloning_ceiling_from_channels
+    (C : Quantum.UniversalCloning.Channel) (F : ℝ)
+    (hF : ∀ P : Quantum.UniversalCloning.QMatrix,
+      Quantum.UniversalCloning.IsPureInput P →
+      F ≤ Quantum.UniversalCloning.fidelityA C P ∧
+      F ≤ Quantum.UniversalCloning.fidelityB C P) :
+    F ≤ ((wernerUniversalFidelity 2 : ℚ) : ℝ) := by
+  rw [wernerUniversalFidelity_two]
+  norm_num
+  exact Quantum.UniversalCloning.universal_cloning_fidelity_le C F hF
+
+/-- The explicit CPTP channel attains the very ceiling represented by the
+benchmark. The final conjunct records the disclosed rounding of its literal. -/
+theorem buzek_hillery_optimality_matches_derived :
+    (∀ P : Quantum.UniversalCloning.QMatrix,
+      Quantum.UniversalCloning.IsPureInput P →
+      Quantum.UniversalCloning.fidelityA Quantum.UniversalCloning.bhChannel P =
+        ((wernerUniversalFidelity 2 : ℚ) : ℝ) ∧
+      Quantum.UniversalCloning.fidelityB Quantum.UniversalCloning.bhChannel P =
+        ((wernerUniversalFidelity 2 : ℚ) : ℝ)) ∧
+    |(buzek_hillery_universal_1to2_ceiling.value : ℝ) - 5/6| ≤ 1/10000 := by
+  constructor
+  · intro P hP
+    simpa [wernerUniversalFidelity_two] using
+      Quantum.UniversalCloning.bhChannel_fidelity P hP
+  · exact buzek_hillery_achievability_matches_derived.2.2
+
+/-- The whole encoded Lamas-Linares one-sigma interval lies below the derived
+universal ceiling. This is agreement with that ceiling, not a derivation of the
+experimental data or an independent proof of the apparatus's channel model. -/
+theorem lamas_linares_below_derived_cloning_ceiling :
+    (lamas_linares_photon_cloning_fidelity.value : ℝ) +
+      lamas_linares_photon_cloning_fidelity.uncertainty <
+      ((wernerUniversalFidelity 2 : ℚ) : ℝ) := by
+  rw [wernerUniversalFidelity_two]
+  norm_num [lamas_linares_photon_cloning_fidelity]
+
+/-- A purported universal guarantee strictly above the derived ceiling cannot
+be realized by any CPTP qubit-to-two-qubit channel. -/
+theorem supra_derived_universal_cloner_impossible
+    (C : Quantum.UniversalCloning.Channel) (F : ℝ) (hF : 5/6 < F) :
+    ¬ (∀ P : Quantum.UniversalCloning.QMatrix,
+      Quantum.UniversalCloning.IsPureInput P →
+      F ≤ Quantum.UniversalCloning.fidelityA C P ∧
+      F ≤ Quantum.UniversalCloning.fidelityB C P) := by
+  intro h
+  exact (not_le_of_gt hF) (Quantum.UniversalCloning.universal_cloning_fidelity_le C F h)
+
+#check universal_cloning_ceiling_from_channels
+#check buzek_hillery_optimality_matches_derived
+assert_pure_kernel universal_cloning_ceiling_from_channels
+assert_pure_kernel buzek_hillery_optimality_matches_derived
+assert_pure_kernel lamas_linares_below_derived_cloning_ceiling
+assert_pure_kernel supra_derived_universal_cloner_impossible
 
 end PhysProof

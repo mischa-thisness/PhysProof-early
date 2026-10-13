@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-13T16:13:51.290420+00:00",
+  "task": "cloning-validation-optimality-2026-10-13",
+  "investigation_id": "experimental-derivations-2026-10-13",
+  "author": "Codex cloning derivation worker",
+  "closeout_author": "Codex cloning closeout worker (/root/cloning_closeout)",
+  "authorship_and_continuation": {
+    "recorded_at": "2026-10-13T16:12:47.284599+00:00",
+    "assigned_by": "root experimental-derivations coordinator",
+    "original_source_author": "Codex cloning derivation worker",
+    "closeout_author": "Codex cloning closeout worker (/root/cloning_closeout)",
+    "authorization": "Root explicitly replaced the disconnected original agent for closeout, then confirmed same-task continuation under the recorded role, branch and worktree after inspection established that coordination.py handoff requires a different worktree. Claim token retained; normal check/renew used. No lease-based abandonment inference or registry bypass.",
+    "registry_owner": "Codex cloning derivation worker"
+  },
+  "session_id": null,
+  "branch": "codex/cloning-validation-optimality",
+  "worktree": "/home/mischa/.codex/worktrees/cloning-validation-optimality/PhysProof",
+  "base_commit": "f965fdf8438e21d9178a0a6d2ea298c49b904fdf",
+  "source_commit": "358a42e126e1ef930db26934008f94456349d6dc",
+  "source_tree": "9819711af57564644de9dd66316701c2e7c02672",
+  "physproof_tree": "1bd62020d6353aa69b472fb5e2d2ff8d56ab0673",
+  "root_module_blob": "714c39aec0ceeb74091228ce3523299c1a09cb9b",
+  "owned_paths": [
+    "META/experimental-derivations-2026-10-13/cloning",
+    "PhysProof/Physics/Quantum/CloningOptimality.lean",
+    "PhysProof/Physics/Quantum/UniversalCloningBound.lean",
+    "PhysProof/Validation/QuantumCloningTest.lean"
+  ],
+  "build": {
+    "kind": "targeted local wrapper build with existing dependency and module caches",
+    "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.Quantum.UniversalCloningBound PhysProof.Physics.Quantum.CloningOptimality PhysProof.Validation.QuantumCloningTest",
+    "command_note": "Target list and exit are recorded by wrapper sidecars; LAKE_NO_EMIT=1 is the original worker-reported invocation setting. Retained log contains Lake output, not a shell command transcript.",
+    "exit_code": 0,
+    "jobs": 8317,
+    "started_at": "2026-10-13T16:05:14.101257+00:00",
+    "finished_at": "2026-10-13T16:06:12.388618+00:00",
+    "build_time_head": "f965fdf8438e21d9178a0a6d2ea298c49b904fdf",
+    "build_time_sources_clean": false,
+    "inputs_unchanged": true,
+    "source_fingerprint": "e9e3fba3be7525f8194529a6a106e4d06de150c671daa0ed8ca53b7a99cd7d0c",
+    "binding": "Build ran before the signed source commit, on dirty sources at the base HEAD. The wrapper recorded identical pre/post source fingerprints. Closeout recomputed the same fingerprint from both current files and git archive of the exact signed source commit; every one of the 723 inputs matches. Original logs are retained unchanged. No repeat build was necessary.",
+    "fingerprint_input_count": 723,
+    "fingerprint_algorithm": "SHA256 of concatenated UTF-8 repository-relative path then raw bytes for PhysProof/**/*.lean, PhysProof.lean, lean-toolchain, lake-manifest.json, using Python pathlib.Path sort order, exactly as scripts/build-status.py. Lexical string order differs. The historical fingerprint omits lakefile.toml and external dependency files; their current hashes and revisions are separately recorded, not asserted as historical before/after checks.",
+    "log_path": "META/experimental-derivations-2026-10-13/cloning/targeted-build.log",
+    "log_sha256": "1117ec7fc2a8afc8033dabe8a0374912443a10503a31c2eee102e0d07b23a58e",
+    "status_path": "META/experimental-derivations-2026-10-13/cloning/build-status.json",
+    "status_sha256": "0b53cb0ecd509e90b944d6664832aaba0a0b7ec26957a2738945279b43b728c6",
+    "cache_reuse": true,
+    "separate_writable_lake": true,
+    "full_project_build": false,
+    "independent_kernel_replay": false
+  },
+  "toolchain": {
+    "pin": "leanprover/lean4:v4.30.0-rc1",
+    "lean_version_observed_at_closeout": "Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+    "lake_version_observed_at_closeout": "Lake version 5.0.0-src+714601b (Lean version 4.30.0-rc1)",
+    "dependencies_observed_at_closeout": [
+      {
+        "name": "quantumInfo",
+        "pinned_revision": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+        "observed_revision": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+        "tracked_clean_at_closeout": true
+      },
+      {
+        "name": "mathlib",
+        "pinned_revision": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "observed_revision": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "tracked_clean_at_closeout": true
+      },
+      {
+        "name": "plausible",
+        "pinned_revision": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+        "observed_revision": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+        "tracked_clean_at_closeout": true
+      },
+      {
+        "name": "LeanSearchClient",
+        "pinned_revision": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+        "observed_revision": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+        "tracked_clean_at_closeout": true
+      },
+      {
+        "name": "importGraph",
+        "pinned_revision": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+        "observed_revision": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+        "tracked_clean_at_closeout": true
+      },
+      {
+        "name": "proofwidgets",
+        "pinned_revision": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+        "observed_revision": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+        "tracked_clean_at_closeout": true
+      },
+      {
+        "name": "aesop",
+        "pinned_revision": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+        "observed_revision": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+        "tracked_clean_at_closeout": true
+      },
+      {
+        "name": "Qq",
+        "pinned_revision": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+        "observed_revision": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+        "tracked_clean_at_closeout": true
+      },
+      {
+        "name": "batteries",
+        "pinned_revision": "bf597c77bf9b8e66720d724928207f5911533113",
+        "observed_revision": "bf597c77bf9b8e66720d724928207f5911533113",
+        "tracked_clean_at_closeout": true
+      },
+      {
+        "name": "Cli",
+        "pinned_revision": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+        "observed_revision": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+        "tracked_clean_at_closeout": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "path": "PhysProof/Physics/Quantum/UniversalCloningBound.lean",
+      "sha256": "e8051abaacb894e8c6e6c82b5dd1a0057148656258ccf0f1424aa9e31e4bc2fb",
+      "git_blob": "2b65313e6bc028b8f947cbbeabe7ae8dfad2a35a",
+      "bytes": 15266,
+      "matches_source_commit": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "sha256": "b7e519db8a9423a2b8bc39e4b83f1afc45931efa55e3df8280f1c5fdc9d2e049",
+      "git_blob": "fc4eef144ed48e87721c7ffcfd740076bfe65e1a",
+      "bytes": 17863,
+      "matches_source_commit": true
+    },
+    {
+      "path": "PhysProof/Validation/QuantumCloningTest.lean",
+      "sha256": "9b23a63c019303e8ded87874fa41d54a45ff88f2720e0d99be9db0ae9481bfc1",
+      "git_blob": "1b62e80d0c281af6ec99006672e1b176b1bdfed2",
+      "bytes": 53793,
+      "matches_source_commit": true
+    },
+    {
+      "path": "PhysProof.lean",
+      "sha256": "5f4ce35263fc316c7380efc6506758abf881310f4f24513061f0d1d02caff081",
+      "git_blob": "714c39aec0ceeb74091228ce3523299c1a09cb9b",
+      "bytes": 81571,
+      "matches_source_commit": true
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "git_blob": "2210cba4ff1d0d6de554d9ae30e6beec4639726a",
+      "bytes": 29,
+      "matches_source_commit": true
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "git_blob": "c94b9ce23412572eb92746944efc90d6958c51c5",
+      "bytes": 3523,
+      "matches_source_commit": true
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+      "git_blob": "78524f6c57534f45a0656be4b9a054983d66c447",
+      "bytes": 699,
+      "matches_source_commit": true
+    },
+    {
+      "path": "scripts/lake-build.sh",
+      "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "git_blob": "55a5316605c2641063ca49b47a951c8a4ebf9bd1",
+      "bytes": 9546,
+      "matches_source_commit": true
+    },
+    {
+      "path": "scripts/build-status.py",
+      "sha256": "70d44881b2a949df29cbbb65bb19730111c5ed5e2bf7cca15cf0311d37593430",
+      "git_blob": "e18d128242ca3485a63cab5f1aa9c87399de6f5c",
+      "bytes": 2142,
+      "matches_source_commit": true
+    }
+  ],
+  "axiom_evidence": {
+    "declaration": "PhysProof.Quantum.UniversalCloning.universal_cloning_optimal",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log_lines": [
+      1191,
+      1192,
+      1193
+    ],
+    "compile_time_guards": "UniversalCloningBound.lean lines 297-306 and QuantumCloningTest.lean lines 995-998 assert_pure_kernel; passed with targeted build.",
+    "scope": "No sorryAx or custom axioms in guarded result closures; warnings or sorry notes elsewhere in imported packages are not a claim about these closures."
+  },
+  "preserved": {
+    "experiment_blocks_identical": true,
+    "experiment_block_count": 3,
+    "original_measurements_uncertainties_and_accepted_bands": "Unchanged; exact experiment-block comparison, source diff review and bound-widening check.",
+    "existing_theorem_signatures": "Unchanged; new validation bridges are appended.",
+    "new_experiments": 0
+  },
+  "scientific_scope": "Every CPTP map from one qubit to two qubits has universal both-clone pure-input guarantee at most 5/6, and an explicit CPTP Buzek-Hillery channel attains 5/6 for every pure input. No covariance or output-symmetry hypothesis.",
+  "limitations": [
+    "General one-to-N and phase-covariant optimality remain separate.",
+    "Encoded interval agreement does not derive measurement data or independently validate the apparatus channel model.",
+    "Local cached elaboration is not independent kernel replay or hosted CI.",
+    "Full combined build, canonical store regeneration, main integration and publication remain pending the designated integrator."
+  ],
+  "source_review": {
+    "reviewer": "Codex independent read-only reviewer (/root/validation_inventory)",
+    "reported_status": "Source scientifically accepted at exact source commit; independently reconstructed all 723 exact-commit inputs and accepted original build fingerprint and log hash.",
+    "review_scope": "CPTP quantifier, finite dual certificate, explicit sharp witness, experiment preservation and exact source/build binding."
+  },
+  "evidence_commit_note": "This receipt identifies the earlier source commit to avoid self-reference. The registry submission pins the later evidence commit, tree and evidence file hashes."
+}

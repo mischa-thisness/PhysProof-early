@@ -7,7 +7,7 @@ difficulty: easy
 blocks: ym_mass_gap
 blockedBy: measurement, consistency, testable_prediction, falsifiability
 desc: BCS gap ratio and critical temperatures — quantum macroscopic coherence
-relevance: The BCS universal gap ratio 2Δ/kT_c = 3.528 is one of the most successful predictions in condensed matter physics, analogous to the Tsirelson bound in quantum information. High-Tc superconductors (YBCO at 92 K) falsify simple BCS limits, demonstrating that quantum coherence persists to surprisingly high temperatures. Connects to our condensed matter validation suite.
+relevance: The weak-coupling BCS formula gives a gap-to-temperature ratio approximately 3.528. The specified formula is proved to lie in the stored measurement interval; its physical derivation and the record's source-table verification remain separate. YBCO at 92 K excludes the recorded [0, 40] K cap, without establishing a universal BCS temperature bound. Connects to our condensed matter validation suite.
 ref: BCS (1957), Townsend & Sutton (1962), Wu et al. (1987)
 url: https://en.wikipedia.org/wiki/BCS_theory
 links:
@@ -73,9 +73,9 @@ contagion: 0
 -/
 
 /- PLAIN
-Picture a ruler with an 'allowed' zone painted on it. This file takes four measured superconductor numbers — a universal **gap ratio** of 3.53 and three temperatures — and proves each lands inside its zone, except the high-temperature YBCO crystal, which is proved to sit pointedly outside the simpler textbook ceiling and so breaks the simpler theory. It also shows the painted zone for the gap ratio comes from a derived formula (the wider band above it) rather than a copied-in number, and that the conventional and high-temperature materials occupy non-overlapping bands on the ruler.
-confidence: 73
-breaks: The painted-zone ruler captures the interval and falsification checks but not what a superconducting gap ratio physically is, and the wider derived band looks loose only because Mathlib's Euler-Mascheroni constant is coarsely bracketed.
+Picture a ruler with a measurement and its uncertainty marked on it. The exact gap-ratio formula is proved to land between 3.52 and 3.54, inside the recorded measurement interval from 3.51 to 3.55. Shifting the formula by 0.10 moves it outside and the check rejects it. Other theorems compare the stored London penetration depth and critical temperatures with cited bands.
+confidence: 84
+breaks: The ruler checks numerical relations. It does not derive the superconducting gap equation, authenticate the experimental record, or assign a statistical confidence level.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="6" y1="62" x2="74" y2="62" stroke="var(--text2)"/>
   <line x1="16" y1="62" x2="16" y2="57" stroke="var(--text2)"/>
@@ -106,12 +106,14 @@ high-Tc superconductors, testing quantum macroscopic coherence.
 
 - `bcs_gap_ratio_consistent`     : gap ratio in BCS prediction window [3.50, 3.56]
 - `bcs_gap_ratio_near_universal` : ratio value in [3.50, 3.56]
-- `bcs_gap_ratio_matches_derived`: measured window [3.50, 3.56] contained in the
-  DERIVED band [3, 252/65] from 2π·e^{−γ} (band width reflects Mathlib's loose γ bracket)
+- `bcs_gap_ratio_matches_derived`: original coarse-band comparison, retained
+- `bcs_gap_ratio_prediction_mem_measurement`: actual formula lies in [3.51, 3.55]
+- `bcs_gap_ratio_prediction_error`: absolute error from the stored center is at most 0.01
+- `bcs_gap_ratio_shifted_prediction_rejected`: a +0.10 formula mutation is excluded
 - `nb_is_conventional`           : Nb T_c in [9, 10] K
 - `ybco_above_nitrogen`          : YBCO T_c > 77 K (liquid nitrogen boiling point)
 - `ybco_critical_temp_consistent`: YBCO 1σ interval [91, 93] ⊆ the node band [85, 100]
-- `ybco_exceeds_bcs_limit_violates` : falsify simple BCS limit T_c < 40 K
+- `ybco_exceeds_bcs_limit_violates` : recorded interval excludes the [0, 40] K cap
 - `ybco_exceeds_bcs_limit_falsified` : any theory predicting T_c(YBCO) ∈ [0, 40] K is refuted
 - `london_penetration_al_consistent` : 1σ interval [45, 55] ⊆ cited band [30, 70]
   (containment, not a derived λ_L prediction)
@@ -131,19 +133,16 @@ high-Tc superconductors, testing quantum macroscopic coherence.
 -/
 
 /- NARRATIVE
-This file validates the BCS theory of superconductivity and its high-temperature
-extensions by encoding four measurements spanning conventional and unconventional
-superconductors. The BCS universal gap ratio 2*Delta/(k_B*T_c) = 3.53 +- 0.02
-(Townsend & Sutton 1961) confirms the weak-coupling BCS prediction of 3.528 = 2*pi/e^gamma
--- one of the most successful predictions in condensed matter physics. The London
-penetration depth for aluminum (50 +- 5 nm) characterizes the Meissner effect. Niobium
-(T_c = 9.25 K, highest elemental superconductor) is proved consistent with the
-conventional BCS range, while YBCO (T_c = 92 K, Wu et al. 1987) is proved to exceed
-both the liquid nitrogen temperature (77 K) and the simple BCS limit (~40 K), formally
-falsifying weak-coupling BCS theory for cuprate superconductors. The Nb and YBCO
-temperature intervals are proved disjoint, confirming they belong to different
-superconductor classes. This connects to spectral gap physics in BandGap.lean and
-BlochTheory.lean.
+This file compares four stored superconductor measurements with numerical bands.
+The specified weak-coupling BCS formula 2*pi*exp(-gamma_E) is analytically enclosed
+in [3.52, 3.54], so its actual value lies within the stored gap-ratio interval
+[3.51, 3.55]. The summary measurement 3.53 +- 0.02 still needs verification against
+the Townsend & Sutton (1962) table. The microscopic gap equation is not derived.
+The London depth and critical-temperature bands remain cited inputs. YBCO's
+recorded [91, 93] K interval excludes the illustrative [0, 40] K band; this is a
+refutation of that numerical cap, not of every BCS or electron-phonon model.
+The Nb and YBCO temperature intervals are proved disjoint, which by itself does
+not determine the pairing mechanism or classify a superconductor.
 -/
 
 /- REFERENCES
@@ -186,8 +185,8 @@ namespace PhysProof
 /-! ## Experimental data -/
 
 /-- BCS gap ratio for conventional superconductors.
-    2Delta/(k_B T_c) = 3.53 +- 0.02. The BCS universal prediction is 3.528 = 2*pi/e^gamma.
-    This is one of the most precisely confirmed predictions in condensed matter physics.
+    2Delta/(k_B T_c) = 3.53 +- 0.02. The BCS universal prediction is 3.528 approximately equals 2*pi/e^gamma.
+    The direct numerical comparison is proved below; the source-table caveat remains.
     **CITATION REPAIRED (s921):** this record cited "Proc. R. Soc. A 264, 119 (1961)",
     DOI 10.1098/rspa.1961.0189, which resolves to a polynomial-zeros paper; the electron-
     tunneling measurement is Townsend & Sutton, Phys. Rev. 128, 591 (1962). The summary
@@ -272,17 +271,10 @@ theorem bcs_gap_ratio_near_universal :
     (bcs_gap_ratio.value : ℝ) ∈ Set.Icc (350/100 : ℝ) (356/100) := by
   simp [bcs_gap_ratio]; norm_num
 
-/-- **The measured BCS gap ratio is consistent with the DERIVED closed form
-    `2π·e^{−γ_E}`.** `bcsGapRatio` (in `Physics/CondensedMatter/BCSGapRatio.lean`)
-    is the kernel-derived weak-coupling prediction; it lies in the rational band
-    `[3, 252/65]` (`bcsGapRatio_mem_band` — lower edge tightened `11/5 → 3` in
-    pass 21 via `e^{2/3} < 2`, tightening only, ratchet-legal), and the measured
-    window `[3.50, 3.56]` is contained in that derived band — so the measurement
-    is consistent with the *derived* constant, not merely with a hand-entered
-    "3.528". The band's residual width reflects Mathlib's loose
-    `γ_E ∈ (1/2, 2/3)` (see the `BCSGapRatio` docstring), not a proof defect.
-    This realises the cross-reference part of the TestablePrediction scaffold:
-    the theoretical bound is now a theorem, not an assertion. -/
+/-- The closed-form value and measured value share the original coarse band.
+    This compatibility theorem preserves its original statement. Common membership
+    in a broad interval alone does not establish agreement at measurement precision;
+    `bcs_gap_ratio_prediction_mem_measurement` below proves the direct comparison. -/
 theorem bcs_gap_ratio_matches_derived :
     bcsGapRatio ∈ Set.Icc ((3 : ℝ)) ((252 : ℝ) / 65) ∧
     Set.Icc (350 / 100 : ℝ) (356 / 100) ⊆ Set.Icc ((3 : ℝ)) ((252 : ℝ) / 65) ∧
@@ -294,6 +286,46 @@ theorem bcs_gap_ratio_matches_derived :
   · have h := bcs_gap_ratio_near_universal
     rw [Set.mem_Icc] at h ⊢
     exact ⟨by linarith [h.1], by linarith [h.2]⟩
+
+/-- The specified BCS closed-form prediction itself lies in the recorded
+    measurement interval [3.51, 3.55], using its analytic enclosure [3.52, 3.54].
+    This is a numerical comparison with the stored measurement; it does not
+    verify the source table or derive the microscopic BCS gap equation. -/
+theorem bcs_gap_ratio_prediction_mem_measurement :
+    bcsGapRatio ∈ bcs_gap_ratio.interval := by
+  have h := bcsGapRatio_mem_precise_band
+  norm_num [Measurement.interval, bcs_gap_ratio, Set.mem_Icc] at *
+  constructor <;> linarith [h.1, h.2]
+
+/-- The formula differs from the recorded central value by at most 0.01,
+    less than the stored uncertainty 0.02. No statistical significance or
+    confidence level is inferred from this deterministic interval statement. -/
+theorem bcs_gap_ratio_prediction_error :
+    |bcsGapRatio - (bcs_gap_ratio.value : ℝ)| ≤ (1 / 100 : ℝ) := by
+  have h := bcsGapRatio_mem_precise_band
+  rw [abs_le]
+  norm_num [bcs_gap_ratio] at *
+  constructor <;> linarith [h.1, h.2]
+
+/-- Negative control: adding 0.10 to the actual formula is rejected by the
+    recorded measurement interval. The comparison depends on the formula value. -/
+theorem bcs_gap_ratio_shifted_prediction_rejected :
+    bcsGapRatio + (1 / 10 : ℝ) ∉ bcs_gap_ratio.interval := by
+  intro h
+  have hlo := bcsGapRatio_mem_precise_band.1
+  norm_num [Measurement.interval, bcs_gap_ratio, Set.mem_Icc] at h
+  linarith [h.2]
+
+assert_pure_kernel bcs_gap_ratio_prediction_mem_measurement
+assert_pure_kernel bcs_gap_ratio_prediction_error
+assert_pure_kernel bcs_gap_ratio_shifted_prediction_rejected
+
+#check bcs_gap_ratio_prediction_mem_measurement
+#check bcs_gap_ratio_prediction_error
+#check bcs_gap_ratio_shifted_prediction_rejected
+
+example : |bcsGapRatio - (353 / 100 : ℝ)| ≤ (1 / 100 : ℝ) := by
+  simpa [bcs_gap_ratio] using bcs_gap_ratio_prediction_error
 
 /-! ## London penetration depth consistency -/
 
@@ -348,10 +380,9 @@ theorem ybco_critical_temp_consistent :
 
 /-! ## Falsification -/
 
-/-- Simple BCS theory predicts T_c < ~40 K for conventional superconductors.
-    YBCO at T_c = 92 +- 1 K (interval [91, 93]) is NOT consistent with [0, 40].
-    This falsifies the simple BCS limit: unconventional pairing mechanisms
-    (e.g., d-wave in cuprates) allow much higher T_c.
+/-- The recorded YBCO interval [91, 93] K excludes the illustrative [0, 40] K
+    cap. No universal 40 K upper bound is derived for BCS theory here, so this
+    arithmetic theorem alone does not identify or refute a pairing mechanism.
 
     Proof: assume [91, 93] subset of [0, 40]. By Icc decomposition,
     92 + 1 <= 40, i.e., 93 <= 40. Contradiction. -/
@@ -362,7 +393,7 @@ theorem ybco_exceeds_bcs_limit_violates :
   simp [ybco_critical_temp] at this
   linarith
 
-/-- Any theory T predicting T_c(YBCO) in [0, 40] K (the simple BCS limit)
+/-- Any theory T predicting T_c(YBCO) in the specified [0, 40] K band
     is falsified by the Wu et al. (1987) measurement. -/
 theorem ybco_exceeds_bcs_limit_falsified (T : Prop)
     (hT : T → ybco_critical_temp.consistentWith (Set.Icc (0 : ℝ) 40)) : ¬ T :=
@@ -370,8 +401,8 @@ theorem ybco_exceeds_bcs_limit_falsified (T : Prop)
 
 /-! ## Disjointness -/
 
-/-- The Nb and YBCO temperature intervals are disjoint, confirming they
-    belong to different superconductor classes.
+/-- The Nb and YBCO temperature intervals are disjoint. This numerical separation
+    alone does not determine their pairing mechanisms.
     Nb interval: [9.23, 9.27] K (conventional BCS)
     YBCO interval: [91, 93] K (high-Tc cuprate)
     Since 9.27 < 91, the intervals do not overlap. -/
@@ -480,7 +511,7 @@ theorem ybcoCriticalTempTest_consistent :
 
 /-- **Long-chain reasoning theorem** bundling BCS universality + Nb
     conventional + YBCO above-nitrogen + Nb/YBCO disjointness +
-    cuprate-BCS-limit falsification.
+    exclusion of the illustrative [0, 40] K cap.
 
     ### The chain
 
@@ -490,9 +521,9 @@ theorem ybcoCriticalTempTest_consistent :
     3. **YBCO high-T_c** (`ybco_above_nitrogen`): T_c 1σ lower > 77 K
        (above liquid nitrogen).
     4. **Two-class disjointness** (`high_tc_low_tc_disjoint`): Nb and
-       YBCO intervals disjoint — distinct superconductor classes.
-    5. **Cuprate-BCS falsification** (`ybco_exceeds_bcs_limit_violates`):
-       YBCO cannot fit in `[0, 40] K` simple-BCS limit.
+       YBCO temperature intervals do not overlap.
+    5. **Specified temperature-cap exclusion** (`ybco_exceeds_bcs_limit_violates`):
+       YBCO cannot fit in the specified `[0, 40] K` band.
 
     Chain depth: 5 named cross-refs → bundle. -/
 theorem superconductor_long_chain_bcs_vs_cuprate :
