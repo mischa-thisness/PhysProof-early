@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "unit": "A3-matrix-reflection-pairing",
+  "task": "rp-a3-matrix-pairing-2026-10-13",
+  "author": "Codex matrix-reflection pairing worker",
+  "session_id": "954",
+  "investigation_id": "reflection-positivity-2026-10-13",
+  "recorded_at": "2026-10-13T15:06:35.781751+00:00",
+  "base": "c199b5146c784bc4bb461cd5b910c258d39b3541",
+  "base_reason": "Reviewed A1 reflection-map predecessor explicitly supplied by integrator.",
+  "branch": "codex/wilson-reflection-pairing",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean",
+  "source_sha256": "79b067a7a24680a9eda32dd4877f57e6fe72b7e8bd3be0b1d1f14471601c1ffe",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "command": "PHYSPROOF_AGENT=\"Codex matrix-reflection pairing worker\" PHYSPROOF_SESSION_ID=954 PHYSPROOF_INVESTIGATION_ID=reflection-positivity-2026-10-13 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonReflectionPairing",
+  "exit_code": 0,
+  "jobs": 3379,
+  "build_kind": "Targeted local compiler build with transitive axiom guards; not independent kernel replay or integrated full-library build.",
+  "build_log": "META/reflection-positivity-2026-10-13/a3-pairing/final-build.log",
+  "full_build_log": "META/reflection-positivity-2026-10-13/a3-pairing/final-build.log.gz",
+  "kernel_guards": [
+    "realEntry",
+    "continuous_realEntry",
+    "abs_realEntry_le_one",
+    "normalizedTrace_mul_inv_entries",
+    "normalizedTrace_mul_inv_realEntry",
+    "BoundedMeasurable",
+    "BoundedMeasurable.lincomb",
+    "boundedMeasurable_realEntry",
+    "scalarPairing",
+    "integrable_scalarPairing",
+    "scalarPairing_symm",
+    "scalarPairing_lincomb",
+    "ScalarReflectionPositive",
+    "dependsOn_realEntry",
+    "dependsOn_lincomb",
+    "matrixPairing",
+    "matrixPairing_eq_sum",
+    "sum_scalarPairing_sq_le_of_scalar_RP",
+    "matrixPairing_self_nonneg_of_scalar_RP",
+    "matrixPairing_sq_le_of_scalar_RP",
+    "matrixPairing_symm",
+    "quarterTurnSU2",
+    "trace_pairing_not_product_of_traces",
+    "matrixPairing_one"
+  ],
+  "no_sorry_guards": [
+    "normalizedTrace_mul_inv_entries",
+    "matrixPairing_self_nonneg_of_scalar_RP",
+    "matrixPairing_sq_le_of_scalar_RP",
+    "trace_pairing_not_product_of_traces"
+  ],
+  "printed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "existing_definitions_and_signatures": "unchanged; one additive module",
+  "controls": [
+    "Exact SU2 diag(i,-i): separate normalized traces have product zero, normalizedTrace(A*A^-1)=1",
+    "Actual SU2 d4 L4 Gibbs matrix pairing of constant identity is one for every real beta"
+  ],
+  "limitations": [
+    "Matrix positivity and CS are explicit intermediate reductions from scalar reflection positivity on the specified common locality set. Actual scalar RP is supplied by A2 later.",
+    "No unconditional rectangle inequality, continuum, infinite-volume, or mass-gap claim.",
+    "Root import, integrated full build and publication belong to the integrator."
+  ],
+  "source_review_status": "pass: independent root frozen-source mathematical and guard review"
+}
