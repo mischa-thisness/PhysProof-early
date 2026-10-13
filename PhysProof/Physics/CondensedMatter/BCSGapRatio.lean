@@ -1,13 +1,13 @@
 /- @dashboard
 id: bcs_gap_ratio
-label: BCS Universal Gap Ratio (derived)
+label: BCS Gap Ratio Enclosure
 domain: condensed_matter
 phase: 10
 difficulty: easy
 blockedBy:
 blocks:
-desc: First-principles derivation of the BCS universal gap-to-Tc ratio 2*Delta(0)/(k_B T_c) = 2*pi*e^{-gamma_E} from the Euler-Mascheroni constant, enclosed in a kernel-checked rational band.
-relevance: The weak-coupling BCS ratio 3.528 = 2*pi*e^{-gamma_E} is one of the most successful parameter-free predictions in condensed-matter physics. Previously the validation node SuperconductorTest asserted 3.528 as a hand-entered literal; this module instead DEFINES the closed form bcsGapRatio := 2*pi*exp(-gamma_E) and proves it lies in a rational band derived from Mathlib's bounds on gamma_E, pi and exp. A witness-depth upgrade (docs/WITNESS-DEPTH.md): the theoretical bound is now a theorem, not an assertion. The band is wide because Mathlib only pins gamma_E to (1/2, 2/3); that looseness is honestly documented, not a proof defect.
+desc: Kernel-checked enclosure [3.52, 3.54] of the specified weak-coupling BCS formula 2*pi*e^{-gamma_E}; deriving that formula from the microscopic gap equation remains separate.
+relevance: The exact closed form bcsGapRatio := 2*pi*exp(-gamma_E) is enclosed using harmonic-sum/logarithm sandwiches at 255 and 256, certified bounds on log 2 and pi, and finite exponential series with a proved remainder. This proves numerical bounds on the mathematical constant used by weak-coupling BCS theory. It does not construct the superconducting model or derive its gap equation.
 ref: Bardeen-Cooper-Schrieffer (Phys. Rev. 108, 1175, 1957); Tinkham, Introduction to Superconductivity
 url: https://en.wikipedia.org/wiki/BCS_theory
 integrity: 100
@@ -16,9 +16,9 @@ contagion: 0
 -/
 
 /- PLAIN
-Every conventional superconductor, whatever it is made of, shows the same fixed ratio between two of its key numbers — about 3.53, drawn here as a tall green bar roughly three-and-a-half times a short one — like finding that every tree, whatever its height, keeps its trunk and its noon shadow in the exact same proportion. This file writes that ratio down not as a hand-typed decimal but as the **exact formula** 2 pi e^(−gamma_E) built from famous mathematical constants, and proves the true value is guaranteed to land inside a checked numerical band: the green dot on the line, caught between the two amber brackets.
+The weak-coupling BCS model assigns the same gap-to-temperature ratio to materials in its domain. This file checks the numerical value of its exact formula, 2 pi e^(−gamma_E), like tightening the brackets around a point on a ruler. The point is proved to lie between 3.52 and 3.54. Deriving why the physical model gives this formula is a separate task.
 confidence: 78
-breaks: The proportion-and-band image hides WHY the ratio is universal (the weak-coupling gap equation) and that the band is amber-wide only because Mathlib pins gamma_E loosely to (1/2, 2/3).
+breaks: The ruler shows certified arithmetic on a specified formula; it does not show a microscopic superconducting model or establish the physical applicability of weak coupling.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="20" y1="41" x2="42" y2="41" stroke="var(--text2)"/>
   <line x1="27" y1="40" x2="27" y2="12" stroke="var(--green)" stroke-width="2.6"/>
@@ -31,7 +31,7 @@ breaks: The proportion-and-band image hides WHY the ratio is universal (the weak
 </svg>
 -/
 /-
-# The BCS universal gap ratio, derived
+# The BCS universal gap ratio: a closed-form enclosure
 
 Weak-coupling BCS theory predicts a *parameter-free* universal ratio between the
 zero-temperature energy gap `Δ(0)` and the critical temperature `T_c`:
@@ -42,21 +42,19 @@ where `γ_E` is the Euler-Mascheroni constant. This file pins the closed form
 `bcsGapRatio := 2π · e^{−γ_E}` as a Lean definition and *derives* a rational
 enclosure of it, rather than asserting the number `3.528`.
 
-## Precision note (honest)
+## Numerical result and physical scope
 
-Mathlib currently proves only the loose bound `1/2 < γ_E < 2/3`
-(`Real.one_half_lt_eulerMascheroniConstant`,
-`Real.eulerMascheroniConstant_lt_two_thirds`). Because `e^{−γ}` is decreasing in
-`γ`, that ~0.167-wide window is the sole bottleneck and forces a wide provable
-band, `[3, 252/65] ≈ [3.00, 3.88]` (lower edge tightened `11/5 → 3` in pass 21
-via `exp_two_thirds_lt_two`, the sharpening an earlier revision of this note
-deferred). The band genuinely *contains* the true value `2π·e^{−γ} ≈ 3.52775`
-and the measured experimental window `[3.50, 3.56]`, so the wiring into
-`SuperconductorTest` goes through — but it is not tight to two decimals. A
-tighter band would require an in-house higher-precision γ enclosure (a higher
-truncation of `harmonic n − log n`, e.g. the n=16 sandwich giving
-`γ ∈ (0.546, 0.608)` and a `[3.40, 3.70]` band), which remains deferred. π and
-e contribute negligible error here.
+The harmonic/log sandwiches at n = 255 and 256, together with
+`log 256 = 8 log 2`, give `γ_E ∈ [0.5752, 0.5792]`. Finite exponential
+Taylor sums and their analytic remainder give `exp γ_E ∈ [1.7774, 1.7847]`.
+Combining this with certified π bounds proves `bcsGapRatio ∈ [3.52, 3.54]`.
+The earlier `[3, 252/65]` theorem is retained with its original signature.
+
+This is a numerical derivation from the specified closed-form formula. It does
+not derive the BCS gap equation, its weak-coupling limit, or the applicability of
+that model to a material. `SuperconductorTest` uses the tighter enclosure to prove
+that the actual formula value lies in the recorded measurement interval; source
+verification of that record remains an independent obligation.
 
 ## References
 * J. Bardeen, L. N. Cooper, J. R. Schrieffer, *Theory of Superconductivity*,
@@ -68,6 +66,7 @@ import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.Complex.ExponentialBounds
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 -- The @dashboard YAML block carries long prose/DOI lines by design.
@@ -77,8 +76,8 @@ namespace PhysProof
 
 /-- The BCS universal gap-to-`T_c` ratio in closed form:
     `2Δ(0)/(k_B T_c) = 2π · e^{−γ_E}`, where `γ_E` is the Euler-Mascheroni
-    constant. Numerically ≈ 3.52775. This is a genuine *derivation* (a closed
-    form built from `Real.eulerMascheroniConstant`), not a hand-entered number. -/
+    constant. Numerically ≈ 3.52775. This defines the specified formula; the
+    enclosure is proved below, while the microscopic physical derivation remains separate. -/
 noncomputable def bcsGapRatio : ℝ :=
   2 * Real.pi * Real.exp (-Real.eulerMascheroniConstant)
 
@@ -119,7 +118,7 @@ theorem exp_two_thirds_lt_two : Real.exp ((2 : ℝ) / 3) < 2 := by
     rw [hsq]
     nlinarith [Real.exp_one_lt_d9, Real.exp_pos 1]
   by_contra h
-  push_neg at h
+  push Not at h
   have ha : (0 : ℝ) < Real.exp ((2 : ℝ) / 3) := Real.exp_pos _
   have hsq' : (4 : ℝ) ≤ Real.exp ((2 : ℝ) / 3) ^ 2 := by nlinarith [h]
   have hcube' : (8 : ℝ) ≤ Real.exp ((2 : ℝ) / 3) ^ 3 := by nlinarith [h, hsq']
@@ -143,10 +142,9 @@ theorem bcsGapRatio_pos : 0 < bcsGapRatio := by
     `2π·e^{−γ} ≈ 3.52775` and the experimental window `[3.50, 3.56]`. The
     lower edge was tightened from `11/5` to `3` in pass 21 via
     `exp_eulerMascheroni_upper_sharp` (`e^{γ} < 2`, so `b = 2π/e^{γ} > π > 3`)
-    — tightening only, ratchet-legal. The residual width is set by Mathlib's
-    loose `γ ∈ (1/2, 2/3)`; see the module docstring. The derivation is
-    genuine: `bcsGapRatio` is the closed form `2π·e^{−γ_E}`, and the band is
-    proved from Mathlib's bounds on `γ_E`, `π`, and `exp`. -/
+    — tightening only, ratchet-legal. This original
+    coarse theorem is retained for compatibility. The tighter theorem
+    `bcsGapRatio_mem_precise_band` below uses higher harmonic truncations. -/
 theorem bcsGapRatio_mem_band :
     bcsGapRatio ∈ Set.Icc ((3 : ℝ)) ((252 : ℝ) / 65) := by
   have key := bcsGapRatio_mul_exp_eulerMascheroni
@@ -162,10 +160,74 @@ theorem bcsGapRatio_mem_band :
   · -- upper edge: e^{γ} ≥ 13/8 and b·e^{γ} = 2π < 6.3 ⟹ b < 252/65
     nlinarith [key, mul_le_mul_of_nonneg_left hElb hbpos.le, hπub]
 
+/-! ### A numerical enclosure at experimental precision -/
+
+set_option maxRecDepth 4096 in
+/-- The harmonic sum at 255, bounded by rational arithmetic. The local recursion
+    allowance lets `norm_num` expand the 255 finite reciprocal terms. -/
+theorem bcs_harmonic_255_lower : (612043 : ℝ) / 100000 < (harmonic 255 : ℝ) := by
+  norm_num [harmonic, Finset.sum_range_succ]
+
+set_option maxRecDepth 4096 in
+/-- The harmonic sum at 256, bounded by rational arithmetic. The local recursion
+    allowance lets `norm_num` expand the 256 finite reciprocal terms. -/
+theorem bcs_harmonic_256_upper : (harmonic 256 : ℝ) < (612435 : ℝ) / 100000 := by
+  norm_num [harmonic, Finset.sum_range_succ]
+
+/-- A higher-precision Euler-Mascheroni enclosure. The harmonic/log sandwiches at
+    255 and 256 share `log 256 = 8 log 2`, with a certified decimal bound for log 2. -/
+theorem bcs_eulerMascheroni_mem_interval :
+    Real.eulerMascheroniConstant ∈ Set.Icc (5752 / 10000 : ℝ) (5792 / 10000) := by
+  have hlo := Real.eulerMascheroniSeq_lt_eulerMascheroniConstant 255
+  have hhi := Real.eulerMascheroniConstant_lt_eulerMascheroniSeq' 256
+  have hlog : Real.log 256 = 8 * Real.log 2 := by
+    have h := Real.log_pow (2 : ℝ) 8
+    norm_num at h
+    exact h
+  norm_num only [Real.eulerMascheroniSeq, Real.eulerMascheroniSeq', Nat.cast_ofNat,
+    OfNat.ofNat_ne_zero, if_false] at hlo hhi
+  rw [hlog] at hlo hhi
+  constructor
+  · linarith [bcs_harmonic_255_lower, Real.log_two_lt_d9]
+  · linarith [bcs_harmonic_256_upper, Real.log_two_gt_d9]
+
+/-- Exponentiating the certified gamma enclosure using a finite Taylor sum and
+    its analytic remainder gives bounds precise enough for the BCS measurement. -/
+theorem bcs_exp_eulerMascheroni_mem_interval :
+    Real.exp Real.eulerMascheroniConstant ∈ Set.Icc (17774 / 10000 : ℝ) (17847 / 10000) := by
+  have hlo := Real.sum_le_exp_of_nonneg (x := (5752 / 10000 : ℝ)) (by norm_num) 7
+  have hhi := Real.exp_bound' (x := (5792 / 10000 : ℝ)) (by norm_num) (by norm_num)
+    (n := 8) (by norm_num)
+  norm_num [Finset.sum_range_succ, Nat.factorial_succ] at hlo hhi
+  have hg := bcs_eulerMascheroni_mem_interval
+  have hmonoLo := Real.exp_le_exp.mpr hg.1
+  have hmonoHi := Real.exp_le_exp.mpr hg.2
+  constructor <;> linarith
+
+/-- The closed-form weak-coupling BCS ratio lies in [3.52, 3.54]. This is an
+    analytic enclosure of the specified formula; the microscopic gap equation
+    and its weak-coupling limit are not derived in this module. -/
+theorem bcsGapRatio_mem_precise_band :
+    bcsGapRatio ∈ Set.Icc (352 / 100 : ℝ) (354 / 100) := by
+  have hmul := bcsGapRatio_mul_exp_eulerMascheroni
+  have he := bcs_exp_eulerMascheroni_mem_interval
+  have hp := bcsGapRatio_pos
+  constructor
+  · nlinarith [Real.pi_gt_d6, mul_le_mul_of_nonneg_left he.2 hp.le]
+  · nlinarith [Real.pi_lt_d6, mul_le_mul_of_nonneg_left he.1 hp.le]
+
+assert_pure_kernel bcs_eulerMascheroni_mem_interval
+assert_pure_kernel bcs_exp_eulerMascheroni_mem_interval
+assert_pure_kernel bcsGapRatio_mem_precise_band
+
 /-! ### Type checks -/
 
 #check bcsGapRatio
 #check bcsGapRatio_mul_exp_eulerMascheroni
 #check bcsGapRatio_mem_band
+#check bcsGapRatio_mem_precise_band
+
+example : (352 / 100 : ℝ) ≤ 2 * Real.pi * Real.exp (-Real.eulerMascheroniConstant) :=
+  bcsGapRatio_mem_precise_band.1
 
 end PhysProof
