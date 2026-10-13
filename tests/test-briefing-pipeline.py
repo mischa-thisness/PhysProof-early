@@ -106,6 +106,99 @@ class BriefingPipelineTests(unittest.TestCase):
             self.assertIn('timed out', self.composer.section_or_generate('missing', ('probe.py',), 3))
         self.assertIn('failed with exit', self.composer.run_helper('absent.py'))
 
+    def regime_fixture(self, regime='HOUSEKEEPING', code=1, *, write=True, stderr='', crash=False, delay=0):
+        payload = {'regime': regime, 'confidence': 'high', 'reason': 'fixture classification',
+                   'attackable': 1 if regime == 'PROOF' else 0, 'fatigued': 0,
+                   'permanent': 0, 'housekeeping_signals': []}
+        script = ('import json,pathlib,sys,time\n'
+                  'with open("producer-order", "a") as stream: stream.write("regime-start\\n")\n'
+                  f'time.sleep({delay})\n')
+        if write:
+            script += 'pathlib.Path(sys.argv[sys.argv.index("--write-json")+1]).write_text(' + repr(json.dumps(payload)) + ')\n'
+        script += f'print("**Regime: {regime}**  — fixture classification", flush=True)\n'
+        if stderr:
+            script += f'print({stderr!r}, file=sys.stderr)\n'
+        script += 'with open("producer-order", "a") as stream: stream.write("regime-finish\\n")\n'
+        script += 'raise RuntimeError("injected exception")\n' if crash else f'sys.exit({code})\n'
+        (self.root / 'scripts/regime-detect.py').write_text(script)
+        self.composer._HELPER_CACHE.clear()
+
+    def test_regime_informational_exit_codes_have_matching_fresh_payloads(self):
+        for regime, code in [('PROOF', 0), ('HOUSEKEEPING', 1), ('LAND', 2)]:
+            with self.subTest(regime=regime):
+                self.regime_fixture(regime, code)
+                output = self.composer.s_regime()
+                self.assertNotIn('failed', output)
+                self.assertIn(f'**Regime: {regime}**', output)
+                self.assertTrue(self.composer._REGIME_READY)
+                self.assertEqual(json.loads((self.root / '.regime.json').read_text())['regime'], regime)
+                self.assertEqual(list(self.root.glob('.regime-compose-*')), [])
+
+    def test_regime_nonzero_is_not_exempt_without_valid_current_payload(self):
+        for kwargs in [dict(write=False), dict(regime='LAND', code=1), dict(code=3),
+                       dict(stderr='write-json failed'), dict(crash=True)]:
+            with self.subTest(kwargs=kwargs):
+                # A prior valid file must never satisfy the current invocation.
+                (self.root / '.regime.json').write_text('{"regime":"HOUSEKEEPING"}')
+                self.regime_fixture(**kwargs)
+                output = self.composer.s_regime()
+                self.assertIn('failed', output)
+                self.assertFalse(self.composer._REGIME_READY)
+                self.assertEqual(json.loads((self.root / '.regime.json').read_text())['regime'], 'regime_error')
+
+    def test_regime_timeout_remains_failure_and_invalidates_prior_classification(self):
+        self.regime_fixture(delay=1)
+        output = self.composer._execute_helper('regime-detect.py', ('--write-json', str(self.root / '.regime.json')), 0.01)
+        self.assertIn('failed', output)
+        self.assertFalse(self.composer._REGIME_READY)
+        self.assertEqual(json.loads((self.root / '.regime.json').read_text())['regime'], 'regime_error')
+
+    def test_regime_rejects_bad_schema_even_with_matching_code_and_heading(self):
+        self.regime_fixture()
+        path = self.root / 'scripts/regime-detect.py'
+        path.write_text(path.read_text().replace('"confidence": "high"', '"confidence": 17'))
+        self.assertIn('failed', self.composer.s_regime())
+        self.assertFalse(self.composer._REGIME_READY)
+
+    def test_objective_cannot_use_old_regime_when_failed_state_cannot_be_written(self):
+        self.regime_fixture(crash=True)
+        (self.root / '.regime.json').write_text('{"regime":"LAND"}')
+        with mock.patch.object(self.composer, 'atomic_write_text', side_effect=OSError('fixture read-only state')):
+            self.assertIn('failed', self.composer.s_regime())
+        self.assertEqual(self.composer._session_objective_data()['regime'], 'regime_error')
+
+    def test_failed_regime_does_not_run_governance_against_prior_state(self):
+        self.regime_fixture(crash=True)
+        (self.root / 'scripts/governance-state.py').write_text('from pathlib import Path\nPath("governance-ran").touch()\n')
+        self.assertIn('Governance unavailable', self.composer.s_governance())
+        self.assertFalse((self.root / 'governance-ran').exists())
+
+    def test_compose_waits_for_regime_and_audits_after_governance(self):
+        self.regime_fixture('PROOF', 0, delay=0.15)
+        (self.root / '.regime.json').write_text('{"regime":"LAND"}')
+        (self.root / 'scripts/governance-state.py').write_text(
+            'import json,pathlib\n'
+            'regime=json.loads(pathlib.Path(".regime.json").read_text())["regime"]\n'
+            'print("Governance regime: " + regime)\n'
+            'pathlib.Path("governance-ran").touch()\n'
+            'with open("producer-order", "a") as stream: stream.write("governance\\n")\n')
+        (self.root / 'scripts/briefing-self-audit.py').write_text(
+            'import pathlib\n'
+            'assert pathlib.Path("governance-ran").exists(), "audited before producer finished"\n'
+            'print("Audit observed completed governance")\n'
+            'with open("producer-order", "a") as stream: stream.write("self-audit\\n")\n')
+        with contextlib.ExitStack() as stack:
+            stack.enter_context(mock.patch.object(self.composer, 'emit'))
+            for name in dir(self.composer):
+                if name.startswith('s_') and callable(getattr(self.composer, name)) and name not in {'s_regime', 's_governance', 's_self_audit'}:
+                    stack.enter_context(mock.patch.object(self.composer, name, return_value=f'Fixture {name}'))
+            text = self.composer.compose()
+        self.assertIn('Governance regime: PROOF', text)
+        self.assertNotIn('Governance regime: LAND', text)
+        self.assertIn('Audit observed completed governance', (self.root / '.session-briefing.self-audit.md').read_text())
+        self.assertEqual((self.root / 'producer-order').read_text().splitlines(),
+                         ['regime-start', 'regime-finish', 'governance', 'self-audit'])
+
     def test_current_continuity_contract(self):
         text = self.composer.s_instructions('JOURNAL/session-017.md')
         self.assertNotIn('25-40', text)
