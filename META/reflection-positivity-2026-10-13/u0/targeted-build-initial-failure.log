@@ -1,0 +1,31 @@
+✖ [3369/3369] Building PhysProof.Physics.QFT.Constructive.WilsonRectangleAudit (11s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/wilson-reflection-positivity/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-reflection-positivity/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-reflection-positivity/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-reflection-positivity/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-reflection-positivity/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-reflection-positivity/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-reflection-positivity/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-reflection-positivity/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-reflection-positivity/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-reflection-positivity/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-reflection-positivity/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/wilson-reflection-positivity/PhysProof/PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean -o /home/mischa/.codex/worktrees/wilson-reflection-positivity/PhysProof/.lake/build/lib/lean/PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.olean -i /home/mischa/.codex/worktrees/wilson-reflection-positivity/PhysProof/.lake/build/lib/lean/PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.ilean -c /home/mischa/.codex/worktrees/wilson-reflection-positivity/PhysProof/.lake/build/ir/PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.c --setup /home/mischa/.codex/worktrees/wilson-reflection-positivity/PhysProof/.lake/build/ir/PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.setup.json --json
+error: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:156:8: Unknown identifier `WilsonTorusSymmetry.four_plaqExpectation_zero`
+info: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:163:0: @loopHolonomy_reverseWalk : ∀ {N d L : ℕ} (U : ConfigSpace N (Edge d L)) (l : List (Edge d L × Bool)),
+  loopHolonomy U (reverseWalk l) = (loopHolonomy U l)⁻¹
+info: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:164:0: @forwardLeg_add : ∀ {d L : ℕ} (x : Site d L) (μ : Fin d) (a b : ℕ),
+  forwardLeg x μ (a + b) = forwardLeg x μ a ++ forwardLeg (shiftBy x μ a) μ b
+info: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:165:0: @wilsonW_self : ∀ {N d L : ℕ} [inst : NeZero L],
+  0 < N →
+    ∀ (P : Finset (Fin 4 → Edge d L × Bool)) (β : ℝ) (x : Site d L) (μ : Fin d) (I J : ℕ), wilsonW P β x μ μ I J = 1
+info: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:166:0: @wilsonW_I_zero : ∀ {N d L : ℕ} [inst : NeZero L],
+  0 < N →
+    ∀ (P : Finset (Fin 4 → Edge d L × Bool)) (β : ℝ) (x : Site d L) (μ ν : Fin d) (I : ℕ), wilsonW P β x μ ν I 0 = 1
+info: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:167:0: @wilsonW_zero_J : ∀ {N d L : ℕ} [inst : NeZero L],
+  0 < N →
+    ∀ (P : Finset (Fin 4 → Edge d L × Bool)) (β : ℝ) (x : Site d L) (μ ν : Fin d) (J : ℕ), wilsonW P β x μ ν 0 J = 1
+info: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:168:0: @wilsonW_one_one_pos : ∀ {β : ℝ},
+  0 < β → ∀ (x : Site 4 4) (μ ν : Fin 4), μ ≠ ν → 0 < wilsonW (torusPlaquettes 4 4) β x μ ν 1 1
+error: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:182:0: assert_pure_kernel failed: 'PhysProof.WilsonRectangleAudit.unit_square_haar_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:183:0: 'PhysProof.WilsonRectangleAudit.wilsonW_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:184:0: 'PhysProof.WilsonRectangleAudit.wilsonW_I_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:185:0: 'PhysProof.WilsonRectangleAudit.wilsonW_zero_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:186:0: 'PhysProof.WilsonRectangleAudit.wilsonW_one_one_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:187:0: 'PhysProof.WilsonRectangleAudit.unit_square_haar_control' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.Constructive.WilsonRectangleAudit
+error: build failed
