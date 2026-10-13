@@ -1,0 +1,74 @@
+{
+  "captured_at": 1791933255.6589534,
+  "launcher": {
+    "time": 1791933190.908067,
+    "pid": 2284726,
+    "ppid": 74970,
+    "pgid": 2284726,
+    "sid": 2284726,
+    "start_ticks": "10312183",
+    "cgroup": "1:net_cls:/\n0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-org.chromium.Chromium-74639.scope\n"
+  },
+  "controls": {
+    "nohup": {
+      "first": {
+        "kind": "started",
+        "name": "nohup",
+        "time": 1791933190.9389791,
+        "pid": 2284748,
+        "ppid": 2284726,
+        "pgid": 2284726,
+        "sid": 2284726,
+        "start_ticks": "10312189",
+        "hup_ignored": true,
+        "cgroup": "1:net_cls:/\n0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-org.chromium.Chromium-74639.scope\n"
+      },
+      "last": {
+        "kind": "heartbeat",
+        "name": "nohup",
+        "time": 1791933190.939129,
+        "pid": 2284748,
+        "ppid": 2284726,
+        "pgid": 2284726,
+        "sid": 2284726,
+        "start_ticks": "10312189",
+        "hup_ignored": true
+      },
+      "heartbeat_count": 1,
+      "age_seconds": 64.72,
+      "proc_exists": false,
+      "current_state": null,
+      "current_ticks": null
+    },
+    "setsid": {
+      "first": {
+        "kind": "started",
+        "name": "setsid",
+        "time": 1791933190.9389782,
+        "pid": 2284749,
+        "ppid": 2284726,
+        "pgid": 2284749,
+        "sid": 2284749,
+        "start_ticks": "10312189",
+        "hup_ignored": true,
+        "cgroup": "1:net_cls:/\n0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-org.chromium.Chromium-74639.scope\n"
+      },
+      "last": {
+        "kind": "heartbeat",
+        "name": "setsid",
+        "time": 1791933254.9627533,
+        "pid": 2284749,
+        "ppid": 1248,
+        "pgid": 2284749,
+        "sid": 2284749,
+        "start_ticks": "10312189",
+        "hup_ignored": true
+      },
+      "heartbeat_count": 65,
+      "age_seconds": 64.72,
+      "proc_exists": true,
+      "current_state": "S",
+      "current_ticks": "10312189"
+    }
+  }
+}

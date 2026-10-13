@@ -1,0 +1,122 @@
+{
+  "interpretation": "The original make metrics command returned zero but its exact processes were absent by the later heartbeat snapshot. Later systemd replacements are distinct generations; they do not retroactively pass this restart. The tool probe demonstrates the process-group lifetime defect, but cannot establish the exact signal used against the earlier production PIDs.",
+  "files": {
+    "metrics-command.json": {
+      "sha256": "7e2115d61d0d19bf2eb88ea4e4bf0496b014ce7e9e61b818994ea3943521e09a",
+      "metadata": {
+        "command": [
+          "make",
+          "metrics"
+        ],
+        "started_at": "2026-10-13T23:07:10.862037+00:00",
+        "source_revision": "6e6a59ec36c05874dc43829382b87d164657e56e",
+        "session_before": "955",
+        "exit_code": 0,
+        "elapsed_seconds": 11.72,
+        "finished_at": "2026-10-13T23:07:22.582167+00:00",
+        "session_after": "955",
+        "lifecycle_boundaries_unchanged": true
+      }
+    },
+    "daemons-post-metrics-launch.json": {
+      "sha256": "a1b3bbdfc5721e3e98e48945a69add8fae46862dff25d9b46f2db1f102371974",
+      "metadata": {
+        "boot_id": "8dbfc6ff-4332-478e-ba0d-cba0dd4d2d18",
+        "session_number": "955",
+        "registry": {
+          "inverter": {
+            "pid": 2252057,
+            "interval": 60,
+            "started": 1791932842,
+            "heartbeat": 1791932842
+          },
+          "sysmetrics": {
+            "pid": 2252036,
+            "interval": 30,
+            "started": 1791932831,
+            "heartbeat": 1791932831
+          }
+        },
+        "processes": {
+          "2252036": {
+            "exists": true,
+            "argv": [
+              "python3",
+              "/home/mischa/projects/PhysProof/scripts/emit-sysmetrics.py",
+              "--interval",
+              "30"
+            ],
+            "cwd": "/home/mischa/projects/PhysProof",
+            "state": "S",
+            "starttime_ticks": 10276194,
+            "identity_exit": {
+              "sysmetrics": 0,
+              "inverter": 1
+            }
+          },
+          "2252057": {
+            "exists": true,
+            "argv": [
+              "bash",
+              "/home/mischa/projects/PhysProof/scripts/push-inverter.sh",
+              "--loop",
+              "60"
+            ],
+            "cwd": "/home/mischa/projects/PhysProof",
+            "state": "S",
+            "starttime_ticks": 10276253,
+            "identity_exit": {
+              "sysmetrics": 1,
+              "inverter": 0
+            }
+          }
+        },
+        "label": "post-metrics-launch",
+        "observed_at": "2026-10-13T23:07:22.754007+00:00",
+        "source_revision": "6e6a59ec36c05874dc43829382b87d164657e56e",
+        "aliases": {
+          ".sysmetrics.pid": 2252036,
+          ".inverter.pid": 2252057,
+          ".push-inverter.pid": 2252057
+        }
+      }
+    },
+    "daemons-post-metrics-heartbeat.json": {
+      "sha256": "b1d2b0cef4462cf7489159d4f44fc17dd6737c7a0c7b69a9aeeee5ea87f91e0f",
+      "metadata": {
+        "boot_id": "8dbfc6ff-4332-478e-ba0d-cba0dd4d2d18",
+        "session_number": "955",
+        "registry": {
+          "inverter": {
+            "pid": 2252057,
+            "interval": 60,
+            "started": 1791932842,
+            "heartbeat": 1791932842
+          },
+          "sysmetrics": {
+            "pid": 2252036,
+            "interval": 30,
+            "started": 1791932831,
+            "heartbeat": 1791932867
+          }
+        },
+        "processes": {
+          "2252036": {
+            "exists": false
+          },
+          "2252057": {
+            "exists": false
+          }
+        },
+        "label": "post-metrics-heartbeat",
+        "observed_at": "2026-10-13T23:08:43.715405+00:00",
+        "source_revision": "6e6a59ec36c05874dc43829382b87d164657e56e",
+        "aliases": {
+          ".sysmetrics.pid": 2252036,
+          ".inverter.pid": 2252057,
+          ".push-inverter.pid": 2252057
+        }
+      }
+    }
+  }
+}

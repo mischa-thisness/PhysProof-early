@@ -5,10 +5,14 @@ import ast
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
+import shutil
+import signal
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
@@ -303,6 +307,150 @@ update_registry() {{ echo "$2" > "$PROJECT_DIR/registered.pid"; }}
         self.assertIn("no singleton-lock receipt", result.stderr)
         self.assertTrue((self.root / "gone").exists())
         self.assertFalse((self.root / "registered.pid").exists())
+
+
+class LauncherLifetimeTests(unittest.TestCase):
+    """Run the actual launcher functions against harmless temporary producers."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name) / "checkout with spaces"
+        (self.root / "scripts").mkdir(parents=True)
+        self.source = (ROOT / "scripts/start-daemons.sh").read_text()
+
+    def test_missing_setsid_fails_before_daemon_state_changes(self):
+        (self.root / "scripts/start-daemons.sh").write_text(self.source)
+        (self.root / "scripts/_session-lib.sh").write_text(
+            'require_canonical_lifecycle() { echo guard-checked >&2; return "${GUARD_STATUS:-0}"; }\n')
+        binary = self.root / "bin"
+        binary.mkdir()
+        (binary / "dirname").symlink_to(shutil.which("dirname"))
+        (self.root / ".sysmetrics.pid").write_text("preserve sysmetrics\n")
+        (self.root / ".inverter.pid").write_text("preserve inverter\n")
+        before = sorted(str(p.relative_to(self.root)) for p in self.root.rglob("*"))
+        for guard_status in (0, 1):
+            with self.subTest(guard_status=guard_status):
+                result = subprocess.run(
+                    ["/bin/bash", str(self.root / "scripts/start-daemons.sh")],
+                    cwd=self.root, env={**os.environ, "PATH": str(binary),
+                                        "GUARD_STATUS": str(guard_status)},
+                    capture_output=True, text=True, timeout=5)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("guard-checked", result.stderr)
+                if guard_status == 0:
+                    self.assertIn("setsid is required", result.stderr)
+                else:
+                    self.assertNotIn("setsid is required", result.stderr)
+                self.assertEqual(before, sorted(str(p.relative_to(self.root))
+                                                for p in self.root.rglob("*")))
+                self.assertEqual((self.root / ".sysmetrics.pid").read_text(), "preserve sysmetrics\n")
+                self.assertEqual((self.root / ".inverter.pid").read_text(), "preserve inverter\n")
+
+    @unittest.skipUnless(shutil.which("setsid") and Path("/proc").is_dir(),
+                         "process-session fixture requires Linux /proc and setsid")
+    def test_launcher_children_survive_caller_group_cleanup(self):
+        # All scripts, receipts, locks and signals in this test belong to this
+        # temporary fixture. No production daemon or global entrypoint runs.
+        probe = '''import json, os, pathlib, sys, time
+root = pathlib.Path(__file__).resolve().parent.parent
+name = sys.argv[1] if pathlib.Path(__file__).name == 'probe.py' else 'sysmetrics'
+pid = int(sys.argv[2]) if name == 'inverter' else os.getpid()
+proc = pathlib.Path('/proc') / str(pid)
+stat = proc.joinpath('stat').read_text().split(') ', 1)[1].split()
+fds = {str(n): os.readlink(proc / 'fd' / str(n)) if (proc / 'fd' / str(n)).exists() else None
+       for n in (0, 1, 2, 9)}
+receipt = dict(pid=pid, pgid=os.getpgid(pid), sid=os.getsid(pid), start_ticks=stat[19], fds=fds)
+root.joinpath(name + '.identity.json').write_text(json.dumps(receipt))
+if name == 'sysmetrics': root.joinpath('.sysmetrics.pid').write_text(str(pid))
+for tick in range(200):
+    with root.joinpath(name + '.heartbeats').open('a') as f: f.write(str(tick) + '\\n')
+    time.sleep(0.05)
+'''
+        (self.root / "scripts/probe.py").write_text(probe)
+        (self.root / "scripts/emit-sysmetrics.py").write_text(probe)
+        (self.root / "scripts/push-inverter.sh").write_text(
+            'printf "%s\\n" "$$" > "$PROJECT_DIR/.push-inverter.pid"\n'
+            'python3 "$PROJECT_DIR/scripts/probe.py" inverter "$$"\n')
+        (self.root / ".env").write_text("HA_URL=fixture-no-network\n")
+        body = self.source[self.source.index("start_sysmetrics() {"):
+                           self.source.index("# ── Ensure both daemons")]
+        wrapper = '''set -uo pipefail
+export PROJECT_DIR="$1"
+SCRIPT_DIR="$1/scripts"
+exec 9>"$PROJECT_DIR/fixture.lock"
+flock 9
+python3() { if [ "${1:-}" = -c ]; then return 0; else command python3 "$@"; fi; }
+sleep() { command sleep 0.05; }
+update_registry() { printf '%s\\n' "$2" > "$PROJECT_DIR/$1.registered"; }
+pid_matches() { command python3 "$2" --root "$PROJECT_DIR" --pid "$1" --name sysmetrics; }
+stop_matching_daemon() { return 1; }
+'''
+        # Use the real identity helper, with the fixture checkout as its root.
+        wrapper = wrapper.replace('command python3 "$2" --root',
+                                  'command python3 "$IDENTITY_HELPER" --root')
+        wrapper += body + '\nstart_sysmetrics && start_inverter\n'
+        child_env = {**os.environ, "IDENTITY_HELPER": str(ROOT / "scripts/_daemon_identity.py")}
+        process = subprocess.Popen(["bash", "-c", wrapper, "fixture", str(self.root)],
+                                   cwd=self.root, env=child_env, start_new_session=True,
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        identities = {}
+        try:
+            stdout, stderr = process.communicate(timeout=5)
+            self.assertEqual(process.returncode, 0, stdout + stderr)
+            for name in ("sysmetrics", "inverter"):
+                identity = json.loads((self.root / f"{name}.identity.json").read_text())
+                identities[name] = identity
+                self.assertEqual(int((self.root / f"{name}.registered").read_text()), identity["pid"])
+                self.assertEqual(identity["pgid"], identity["pid"], name)
+                self.assertEqual(identity["sid"], identity["pid"], name)
+                self.assertNotEqual(identity["pgid"], process.pid, name)
+                self.assertEqual(identity["fds"], {"0": "/dev/null", "1": "/dev/null",
+                                                   "2": "/dev/null", "9": None}, name)
+                self.assertTrue(matches_daemon(identity["pid"], name, self.root), name)
+            self.assertEqual(int((self.root / ".push-inverter.pid").read_text()),
+                             identities["inverter"]["pid"])
+            # The caller's flock is released while both children still run.
+            self.assertEqual(subprocess.run(["flock", "-n", str(self.root / "fixture.lock"),
+                                              "true"]).returncode, 0)
+            before = {name: (self.root / f"{name}.heartbeats").read_text()
+                      for name in identities}
+            # Model command-runner cleanup of exactly the group we created.
+            # setsid children must remain alive and advance their heartbeats.
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            time.sleep(0.15)
+            for name, identity in identities.items():
+                stat = Path(f'/proc/{identity["pid"]}/stat').read_text().split(') ', 1)[1].split()
+                self.assertEqual(stat[19], identity["start_ticks"], name)
+                self.assertNotEqual(stat[0], "Z", name)
+                self.assertGreater(len((self.root / f"{name}.heartbeats").read_text()), len(before[name]))
+        finally:
+            if process.poll() is None:
+                process.kill()
+                process.communicate(timeout=5)
+            # Discover receipts even when an earlier assertion failed. Signal
+            # only a known fixture generation, including any probe children.
+            groups = {process.pid}
+            for name in ("sysmetrics", "inverter"):
+                file = self.root / f"{name}.identity.json"
+                if not file.exists():
+                    continue
+                identity = json.loads(file.read_text())
+                proc = Path(f'/proc/{identity["pid"]}')
+                try:
+                    stat = proc.joinpath("stat").read_text().split(') ', 1)[1].split()
+                    if stat[19] == identity["start_ticks"] and proc.joinpath("cwd").resolve() == self.root:
+                        groups.add(identity["pgid"])
+                except FileNotFoundError:
+                    pass
+            for group in groups:
+                try:
+                    os.killpg(group, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
 
 
 if __name__ == "__main__":

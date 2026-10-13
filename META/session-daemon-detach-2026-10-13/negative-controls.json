@@ -1,0 +1,23 @@
+{
+  "captured_at": "2026-10-13T23:17:27.719062+00:00",
+  "controls": [
+    {
+      "name": "sysmetrics-inherits-caller-group",
+      "source_sha256": "6b7213ccb50a1a38e6d8222f78ff8f4c70acfa498221918523a2b2f71f41a724",
+      "exit_code": 1,
+      "output": "F.\n======================================================================\nFAIL: test_launcher_children_survive_caller_group_cleanup (__main__.LauncherLifetimeTests.test_launcher_children_survive_caller_group_cleanup)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/daemon-detach-mutant-1p8trd53/tests/test-session-daemons.py\", line 405, in test_launcher_children_survive_caller_group_cleanup\n    self.assertEqual(identity[\"pgid\"], identity[\"pid\"], name)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2316055 != 2316057 : sysmetrics\n\n----------------------------------------------------------------------\nRan 2 tests in 0.190s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "inverter-inherits-caller-group",
+      "source_sha256": "d6ad3422525e06f2399f30ca26d889829478262012f0798098720ce23fc55bed",
+      "exit_code": 1,
+      "output": "F.\n======================================================================\nFAIL: test_launcher_children_survive_caller_group_cleanup (__main__.LauncherLifetimeTests.test_launcher_children_survive_caller_group_cleanup)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/daemon-detach-mutant-z0jz9_35/tests/test-session-daemons.py\", line 405, in test_launcher_children_survive_caller_group_cleanup\n    self.assertEqual(identity[\"pgid\"], identity[\"pid\"], name)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2316080 != 2316090 : inverter\n\n----------------------------------------------------------------------\nRan 2 tests in 0.158s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "missing-detachment-dependency-accepted",
+      "source_sha256": "0cdff1b09aad38969014418701eb8cd8cedc919127554f2d5f8869641f17cda4",
+      "exit_code": 1,
+      "output": ".FF\n======================================================================\nFAIL: test_missing_setsid_fails_before_daemon_state_changes (__main__.LauncherLifetimeTests.test_missing_setsid_fails_before_daemon_state_changes) (guard_status=0)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/daemon-detach-mutant-_7m61r34/tests/test-session-daemons.py\", line 342, in test_missing_setsid_fails_before_daemon_state_changes\n    self.assertIn(\"setsid is required\", result.stderr)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'setsid is required' not found in 'guard-checked\\n/tmp/tmp1zpzezp0/checkout with spaces/scripts/start-daemons.sh: line 53: flock: command not found\\n'\n\n======================================================================\nFAIL: test_missing_setsid_fails_before_daemon_state_changes (__main__.LauncherLifetimeTests.test_missing_setsid_fails_before_daemon_state_changes) (guard_status=1)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/daemon-detach-mutant-_7m61r34/tests/test-session-daemons.py\", line 345, in test_missing_setsid_fails_before_daemon_state_changes\n    self.assertEqual(before, sorted(str(p.relative_to(self.root))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                    for p in self.root.rglob(\"*\")))\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: ['.inverter.pid', '.sysmetrics.pid', 'bin', 'bin/dirname', 'sc[57 chars].sh'] != ['.inverter.pid', '.start-daemons.lock', '.sysmetrics.pid', 'b[80 chars].sh']\n\nFirst differing element 1:\n'.sysmetrics.pid'\n'.start-daemons.lock'\n\nSecond list contains 1 additional elements.\nFirst extra element 7:\n'scripts/start-daemons.sh'\n\n  ['.inverter.pid',\n+  '.start-daemons.lock',\n   '.sysmetrics.pid',\n   'bin',\n   'bin/dirname',\n   'scripts',\n   'scripts/_session-lib.sh',\n   'scripts/start-daemons.sh']\n\n----------------------------------------------------------------------\nRan 2 tests in 0.311s\n\nFAILED (failures=2)\n"
+    }
+  ]
+}
