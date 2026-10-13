@@ -723,6 +723,7 @@ import PhysProof.Foundations.InformationTheory.CompressionProgress
 import PhysProof.Foundations.AlgorithmicInfo.KolmogorovUncomputable
 import PhysProof.Foundations.InformationTheory.BayesMixture
 import PhysProof.Foundations.ItFromBit.ShortGapDetector
+import PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization
 import PhysProof.Foundations.InformationTheory.CuriosityRewards
 import PhysProof.Foundations.InformationTheory.CompassionateDecision
 import PhysProof.Foundations.InformationTheory.CompassionateDecisionAudit

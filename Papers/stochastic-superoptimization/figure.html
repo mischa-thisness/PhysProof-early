@@ -1,0 +1,11 @@
+<figure id="not-lab" class="not-lab" aria-labelledby="not-title">
+<div class="lab-header"><div><p class="eyebrow">Explanatory model · Boolean identity</p><h3 id="not-title">A wrong step can lead to a correct improvement.</h3></div><span class="lab-label">NOT-only language</span></div>
+<p>One local move inserts or deletes one NOT. Two and zero NOTs preserve both Boolean inputs; one NOT reverses them. The search may visit all three. The checked incumbent accepts only a correct candidate whose cost does not increase.</p>
+<div class="not-cards" aria-label="Three programs and their behavior">
+<div class="not-card" data-card="2"><span class="card-step">Start / correct</span><strong>2 NOTs</strong><p>0 → 0<br>1 → 1</p><span class="card-cost">Cost 2</span></div>
+<div class="not-card wrong" data-card="1"><span class="card-step">Intermediate / wrong</span><strong>1 NOT</strong><p>0 → 1<br>1 → 0</p><span class="card-cost">Cost 1 · fails the contract</span></div>
+<div class="not-card" data-card="0"><span class="card-step">Destination / correct</span><strong>0 NOTs</strong><p>0 → 0<br>1 → 1</p><span class="card-cost">Cost 0</span></div>
+</div>
+<div class="lab-interactive" hidden><div class="proposal-controls" aria-label="Offer a candidate"><button type="button" data-not-count="2">Offer 2 NOTs</button><button type="button" data-not-count="1">Offer 1 NOT</button><button type="button" data-not-count="0">Offer 0 NOTs</button><button type="button" id="not-reset">Reset</button></div><div class="lab-result"><p id="not-status" role="status" aria-live="polite">Start with the correct two-NOT incumbent. Offer the one-NOT candidate first.</p><p>Retained incumbent: <strong id="not-incumbent">2 NOTs · correct · cost 2</strong></p></div><p class="lab-fine">The buttons offer candidates to the acceptance gate; they do not restrict the order of proposals. The displayed local path is 2 → 1 → 0. No theorem is executed in your browser.</p></div>
+<p class="static-account"><strong>Static walkthrough:</strong> offer 1 NOT: rejected, incumbent stays 2. Then offer 0 NOTs: accepted, incumbent becomes 0. Correct local search cannot make its first move; unrestricted proposals can cross the incorrect intermediate.</p>
+</figure>
