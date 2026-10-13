@@ -1,0 +1,69 @@
+$ node tests/session-vitals-ui.mjs
+PASS Live displays numbered project elapsed from measurement/start, not receipt age
+PASS completed session clock freezes
+PASS legacy conversation-age payload cannot appear as project elapsed
+PASS missing and unknown clock remains unavailable
+PASS fresh delivery does not renew queued old measurement
+PASS stale delivery is unavailable
+PASS future, malformed, non-UTC and impossible timestamps are unavailable
+PASS invalid elapsed and inconsistent clock states are unavailable
+PASS mismatched or missing published session cannot inherit timing/proofs
+PASS fresh attributed start supplies current id before first journal push
+PASS journal index can establish current id; ghost start cannot supersede it
+PASS historical and investigation selection never inherit current metrics
+PASS unverified harness fields cannot be presented as agents
+PASS known zero proofs differs from unknown count and rate
+PASS age ticker refreshes elapsed and completion without a full Live render
+15 session vitals UI checks passed
+
+$ node tests/header-stats-regression.mjs
+PASS header accounts for every failing row by its actual provenance
+PASS each flagged card explains its own source and unknown rows stay unclassified
+PASS missing verdict metadata does not turn unscored rows into failures
+PASS zero failures remain zero when the corpus includes an unscored row
+PASS session odometer is distinct from journal count and survives omitted journals
+PASS activity events cannot make old metric data look freshly synchronized
+PASS C3: the sync age is a ticking span coloured by the staleness band
+PASS C3: updateRelativeTimes rewrites ages and toggles live navigation activity
+PASS C4: the sync pill title names the published revision and dirty flag
+PASS C4: the last-sync report bands on the data sync, never on telemetry
+PASS C5: a session_start event raises the odometer, within a ghost cap
+PASS C8: the heartbeats pill shows the newer of its summaries, and repaints when a newer one arrives
+PASS C9: plain-lang reads the published aggregate first, and labels the browser fallback
+PASS C11: the rigor title gives the inputs age, not the aggregation time
+PASS C12: bundled checks disclose their implemented scope and separate ledger
+PASS C13: the closed pill says when the census was not current
+PASS R9 interim: the blocked pill says what it counts, not graph state
+PASS C4: with no data sync on record the report says "never synced", not "fresh"
+PASS C8: a payload with a newer stamp but fewer heartbeats does not roll the pill back
+PASS C2: the boot idle callback that loads intel has a timeout of at most 1.5 s
+PASS L2: Layer 4 probes the header routes as non-empty JSON objects
+PASS L2: Layer 5 sits after Layer 4 and before the verdict, and only exit 0 keeps the deploy verified
+PASS derived naming census stays distinct from reviewed rows and benchmark records
+PASS C1: intel landing after the first state render repaints the stats row
+PASS C1: an open phone "more" panel stays open across the repaint
+PASS C3: an idle lite poll keeps the header ages ticking (updateRelativeTimes in the early return)
+PASS C6 (i): a lite poll that sees a new sync refetches the Progress report
+PASS C2: a failed intel fetch is retried once after 5 s, then not again
+PASS C8: a successful heartbeats fetch repaints the header pill
+
+$ node META/session-vitals-ui-2026-10-13/verify-mutations.mjs
+PASS negative control completed-keeps-ticking
+PASS negative control queued-receipt-renews-measurement
+PASS negative control ignore-session-mismatch
+PASS negative control historical-feed-inherits-current
+PASS negative control unknown-proofs-become-zero
+PASS negative control ticker-no-refresh
+
+$ node --check dashboard/src/html/client-app.js
+
+$ node --check tests/session-vitals-ui.mjs
+
+$ node scripts/validate-dashboard-js.js
+  Source checks (shell.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  Source checks (client-app.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  esbuild config: minify is true
+  ✅ All pre-deploy validation checks passed
+WARNING: Built worker not found at /home/mischa/.codex/worktrees/session-vitals-ui/PhysProof/dashboard/dist/index.js
+
+$ git diff --check

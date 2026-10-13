@@ -1,0 +1,106 @@
+{
+  "base_commit": "501f82d79826ff9e0852037e1668b2ec44fe2721",
+  "dependency_task": "session-vitals-identity-2026-10-13",
+  "commands": [
+    {
+      "command": [
+        "node",
+        "tests/session-vitals-ui.mjs"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "node",
+        "tests/header-stats-regression.mjs"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "node",
+        "META/session-vitals-ui-2026-10-13/verify-mutations.mjs"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "dashboard/src/html/client-app.js"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/session-vitals-ui.mjs"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "node",
+        "scripts/validate-dashboard-js.js"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0
+    }
+  ],
+  "source_sha256": {
+    "dashboard/src/html/client-app.js": "94e7f7f9f28a74f77213739454273ee2c1171c72c057976f33f4b3f803bda810",
+    "tests/session-vitals-ui.mjs": "9d5b9cbc673b78b37faff0b2134c196ff965d7e18248e67aceca8ba8969eac8a"
+  },
+  "source_shell_smoke": {
+    "baseline": "all hard assertions passed; no uncaught page errors",
+    "candidate": "all hard assertions passed; no uncaught page errors",
+    "warnings": "Five expected soft warnings: D3 fallback and unserved Atlas fixture. This is not the generated Worker or public deployment.",
+    "command": "PHYSPROOF_TEST_DEPS=/home/mischa/.cache/physproof-session-suite-uyja7cin node META/session-vitals-ui-2026-10-13/source-smoke.mjs"
+  },
+  "browser_controls": {
+    "active": "|Session 95510m",
+    "completed": "|Session 9557m (completed)",
+    "unknown": "|Session 955Elapsed unavailable",
+    "historical": ""
+  },
+  "mutation_controls": [
+    {
+      "control": "completed-keeps-ticking",
+      "expected_failure_observed": true,
+      "exit": 1
+    },
+    {
+      "control": "queued-receipt-renews-measurement",
+      "expected_failure_observed": true,
+      "exit": 1
+    },
+    {
+      "control": "ignore-session-mismatch",
+      "expected_failure_observed": true,
+      "exit": 1
+    },
+    {
+      "control": "historical-feed-inherits-current",
+      "expected_failure_observed": true,
+      "exit": 1
+    },
+    {
+      "control": "unknown-proofs-become-zero",
+      "expected_failure_observed": true,
+      "exit": 1
+    },
+    {
+      "control": "ticker-no-refresh",
+      "expected_failure_observed": true,
+      "exit": 1
+    }
+  ]
+}
