@@ -65,7 +65,7 @@ make audit-session         # read-only syntax and reference inventory of scripts
 make test-session          # isolated lifecycle, briefing and governance regressions
 make end                   # wrap up session (scan + commit + push)
 make superend              # EVERYTHING: end + full integrity suite + calibrate + regen + deploy + verify
-make parallel              # parallel session (default: 6 agents; AGENTS=N to override)
+make parallel              # canonical startup plus advisory worker assignments (AGENTS=N)
 make quick                 # quick session: build + scan + commit + push (no full audit)
 make status                # project status at a glance (~2 seconds)
 make backfill              # backfill sorry-db strategy/attempts from journal history
@@ -136,7 +136,7 @@ Prepares a session briefing (`.session-briefing.md`) using the v2 composer
 (`scripts/compose-briefing.py`, shipped session 267). Pipeline:
 
 0. **Freshness check** — `freshness-watchdog.py --repair` auto-repairs stale strategy index, dead daemons, oversized activity log
-0c. **Governance opening (session 311)** — auto-wired Step 0c runs 4 governance scripts in parallel (<5s total): `temporal-check.sh` (writes `.temporal-state.json`), `proposal-queue.py list`, `extract-heartbeat-signals.py`, then `governance-state.py` (consumes `.temporal-state.json`). State files are picked up by `compose-briefing.py` for the Governance + Temporal capsules. Manual form: `make governance-full`.
+0c. **Governance opening** — Step 0c refreshes temporal state, proposal and heartbeat signals before the aggregate governance snapshot. Command failures are retained in per-run logs and surfaced in the briefing; they cannot silently become a clean capsule. Manual form: `make governance-full`, which orders the directive audit before meta-review and waits for producers before writing governance state.
 1. **Build** — `bash scripts/lake-build.sh`; Lake checks source dependencies. A recent wrapper timestamp/exit code alone is not source-bound verification.
 2. **Sorry scan** — updates `.sorry-db` with dependency-aware `blocks/blocked_by` fields
 3. **Stats** — sorry counts from `.sorry-db`
@@ -179,9 +179,9 @@ Pipeline:
   - **Honesty audit (session 247)**: axiom-discharge, exfalso-vacuous, unused-hypothesis detectors (parallel), then the proof-kind classifier consuming them → `.proof-kind-summary.json`.
   - **Intelligence loop**: auto-calibrate difficulty, auto-emit thinking events, emission analytics update.
   - **Truth audit (session 311)**: `validate-statements.py` (catches vacuous/false statements per CLAUDE.md's 12 % rate) + mathlib-gaps / glossary / doc-freshness checks; emits a `stuck` event on any `LIKELY_BUG` finding.
-  - **Governance closing (session 311)**: end-of-session governance snapshot, directive audit (honour `DIRECTIVES.md`?), meta-review drift detection; emits `stuck` on directive violations and `insight` on meta-review drift.
+  - **Governance closing**: refresh temporal state, audit directives, run meta-review, then write the aggregate state. A failed command stops closeout before commit/publication; reported directive findings and meta-review drift retain their existing advisory policy.
 
-  Read-only checks skip if no `.lean` files changed since `make session` (via `.session-scan-stamp`) or `--warm` flag.
+  Core scanner failures stop closeout before later learning and publication phases. Read-only checks may skip only when Lean/build inputs, including the root module, are unchanged since the scan stamp; `--warm` alone does not authorize skipping changed inputs.
 - **Phase B (parallel artifacts):** sorry regression guards, CLAUDE.md + README.md update, journal completeness validation, sorry documentation coverage, **named journal diagnostics** (placeholders, author review, plain-language gloss), **emission compliance recording** (tracks activity/thinking/SVG event counts vs protocol targets)
 - **Phase C (preservation):** retain worktrees and branches for explicit owner-reviewed cleanup after handoff; activity log rotation. Age alone does not authorize deletion.
 - **Phase D (commit):** `git add` + `git commit` + `git push origin main`. **Phantom-session guard (session 247)**: if the journal is a fresh auto-stub and `NEW_PROOFS == 0`, Phase D is SKIPPED (no commit, no push) so the next start-session reuses the session number. Override with `ALLOW_PHANTOM_COMMIT=1`.

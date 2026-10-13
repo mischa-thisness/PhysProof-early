@@ -530,6 +530,7 @@ test: test-bound-widening honesty-self-test
 	@python3 tests/test-session-daemons.py
 	@python3 tests/test-session-make-boundaries.py
 	@python3 tests/test-session-process-audit.py
+	@python3 tests/test-doc-freshness-selftest.py
 	@python3 tests/test-governance-make-ordering.py
 	@python3 tests/test-briefing-composition.py
 	@python3 tests/test-briefing-pipeline.py
@@ -610,6 +611,7 @@ test-session: audit-session
 	@python3 tests/test-session-daemons.py
 	@python3 tests/test-session-make-boundaries.py
 	@python3 tests/test-session-process-audit.py
+	@python3 tests/test-doc-freshness-selftest.py
 	@python3 tests/test-governance-make-ordering.py
 	@python3 tests/test-briefing-composition.py
 	@python3 tests/test-briefing-pipeline.py
