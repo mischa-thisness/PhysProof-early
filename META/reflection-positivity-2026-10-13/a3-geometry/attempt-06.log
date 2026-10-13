@@ -1,0 +1,47 @@
+✖ [3379/3379] Building PhysProof.Physics.QFT.Constructive.WilsonReflectedRectangle (2.2s)
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:366:81: unsolved goals
+h : ∀ eb ∈ staple 0 1 0 1 3, eb.1 ∈ ClosedPositiveLinks 0
+hm : ((shiftBy 0 0 2, 0), true) ∈ staple 0 1 0 1 3
+⊢ ¬2 = 0 ∧ ¬2 = 1
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:395:0: @staple_pair_observable : ∀ {N d L : ℕ} (x : Site d L) (μ ν : Fin d),
+  μ ≠ ν →
+    x ν = 0 →
+      ∀ (I a b : ℕ) (U : ConfigSpace N (Edge d L)),
+        normalizedTrace (stapleHolonomy x μ ν I a U * (stapleHolonomy x μ ν I b (reflectConfig ν U))⁻¹) =
+          loopObservable (rectangleLoop (backBy x ν b) μ ν I (a + b)) U
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:396:0: @integral_staple_pair_torus : ∀ {N d L : ℕ} [inst : NeZero L] (β : ℝ) (x : Site d L) (μ ν : Fin d),
+  μ ≠ ν →
+    x ν = 0 →
+      ∀ (I a b : ℕ),
+        ∫ (U : ConfigSpace N (Edge d L)),
+            normalizedTrace
+              (stapleHolonomy x μ ν I a U *
+                (stapleHolonomy x μ ν I b (reflectConfig ν U))⁻¹) ∂wilsonGibbs (torusPlaquettes d L) β =
+          wilsonW (torusPlaquettes d L) β x μ ν I (a + b)
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:397:0: @stapleHolonomy_eq_of_eqOn : ∀ {N d : ℕ} (x : Site d 4) (μ ν : Fin d),
+  μ ≠ ν →
+    x ν = 0 →
+      ∀ (I a : ℕ),
+        a ≤ 2 →
+          ∀ (U V : ConfigSpace N (Edge d 4)),
+            Set.EqOn U V (ClosedPositiveLinks ν) → stapleHolonomy x μ ν I a U = stapleHolonomy x μ ν I a V
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:398:0: @measurable_stapleHolonomy : ∀ {N d L : ℕ} [NeZero L] (x : Site d L) (μ ν : Fin d) (I a : ℕ),
+  Measurable (stapleHolonomy x μ ν I a)
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:403:0: height_three_not_local contains sorry
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:443:0: assert_pure_kernel failed: 'PhysProof.WilsonReflectedRectangle.height_three_not_local' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:444:0: 'PhysProof.WilsonReflectedRectangle.staple_pair_holonomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:445:0: 'PhysProof.WilsonReflectedRectangle.staple_pair_observable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:446:0: 'PhysProof.WilsonReflectedRectangle.integral_staple_pair_torus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:447:0: 'PhysProof.WilsonReflectedRectangle.stapleHolonomy_eq_of_eqOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:448:0: 'PhysProof.WilsonReflectedRectangle.height_three_not_local' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.Constructive.WilsonReflectedRectangle
+error: build failed

@@ -1,0 +1,52 @@
+✖ [3379/3379] Building PhysProof.Physics.QFT.Constructive.WilsonReflectedRectangle (1.6s)
+warning: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:77:40: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:77:40: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:191:35: don't know how to synthesize implicit argument `N`
+  @wilsonW (?m.44 P β x μ ν hμ hx I a b) d L ⋯ P β (backBy x ν b) μ ν I (a + b)
+context:
+N d L : ℕ
+inst✝ : NeZero L
+P : Finset (Fin 4 → Edge d L × Bool)
+β : ℝ
+x : Site d L
+μ ν : Fin d
+hμ : μ ≠ ν
+hx : x ν = 0
+I a b : ℕ
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:238:6: don't know how to synthesize implicit argument `N`
+  @wilsonW (?m.13 β x y μ ν I J) d L ⋯ (torusPlaquettes d L) β y μ ν I J
+context:
+N d L : ℕ
+inst✝ : NeZero L
+β : ℝ
+x y : Site d L
+μ ν : Fin d
+I J : ℕ
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:258:6: don't know how to synthesize implicit argument `N`
+  @wilsonW (?m.42 β x μ ν hμ hx I a b) d L ⋯ (torusPlaquettes d L) β x μ ν I (a + b)
+context:
+N d L : ℕ
+inst✝ : NeZero L
+β : ℝ
+x : Site d L
+μ ν : Fin d
+hμ : μ ≠ ν
+hx : x ν = 0
+I a b : ℕ
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.Constructive.WilsonReflectedRectangle
+error: build failed
