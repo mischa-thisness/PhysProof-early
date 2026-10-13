@@ -1,0 +1,36 @@
+ℹ [3382/3382] Built PhysProof.Physics.QFT.Constructive.WilsonLinkRectangle (2.2s)
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkRectangle.lean:167:0: @connector_pair_holonomy : ∀ {N d L : ℕ} (x : Site d L) (μ ν : Fin d),
+  μ ≠ ν →
+    x ν = 1 →
+      ∀ (I a b : ℕ) (U : ConfigSpace N (Edge d L)),
+        U (back x ν, ν) * stapleHolonomy x μ ν I a U * (U (back (shiftBy x μ I) ν, ν))⁻¹ *
+            (stapleHolonomy x μ ν I b (linkReflectConfig ν U))⁻¹ =
+          (loopHolonomy U (forwardLeg (backBy x ν (b + 1)) ν b))⁻¹ *
+              (loopHolonomy U (rectangleLoop (backBy x ν (b + 1)) μ ν I (a + b + 1)))⁻¹ *
+            loopHolonomy U (forwardLeg (backBy x ν (b + 1)) ν b)
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkRectangle.lean:168:0: @integral_connector_pair_torus : ∀ {N d L : ℕ} [inst : NeZero L] (β : ℝ) (x : Site d L) (μ ν : Fin d),
+  μ ≠ ν →
+    x ν = 1 →
+      ∀ (I a b : ℕ),
+        ∫ (U : ConfigSpace N (Edge d L)),
+            normalizedTrace
+              (U (back x ν, ν) * stapleHolonomy x μ ν I a U * (U (back (shiftBy x μ I) ν, ν))⁻¹ *
+                (stapleHolonomy x μ ν I b (linkReflectConfig ν U))⁻¹) ∂wilsonGibbs (torusPlaquettes d L) β =
+          wilsonW (torusPlaquettes d L) β x μ ν I (a + b + 1)
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkRectangle.lean:169:0: @stapleHolonomy_eq_of_internal : ∀ {N d : ℕ} (x : Site d 4) (μ ν : Fin d),
+  μ ≠ ν →
+    x ν = 1 →
+      ∀ (I a : ℕ),
+        a ≤ 1 →
+          ∀ (U V : ConfigSpace N (Edge d 4)),
+            (∀ (e : Edge d 4), (if e.2 = ν then e.1 ν = 1 else e.1 ν = 1 ∨ e.1 ν = 2) → U e = V e) →
+              stapleHolonomy x μ ν I a U = stapleHolonomy x μ ν I a V
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkRectangle.lean:296:0: 'PhysProof.WilsonLinkRectangle.connector_pair_holonomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkRectangle.lean:297:0: 'PhysProof.WilsonLinkRectangle.integral_connector_pair_torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkRectangle.lean:298:0: 'PhysProof.WilsonLinkRectangle.stapleHolonomy_eq_of_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkRectangle.lean:314:0: 'PhysProof.WilsonLinkRectangle.extendedStaple_pair_observable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkRectangle.lean:315:0: 'PhysProof.WilsonLinkRectangle.continuous_extendedStaple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkRectangle.lean:319:0: 'PhysProof.WilsonLinkRectangle.integral_extendedStaple_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3382 jobs).
