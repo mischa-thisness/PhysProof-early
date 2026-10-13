@@ -9,6 +9,15 @@
 const fs = require('fs');
 const path = require('path');
 
+function unverified(reason) {
+  // Preserve the documented advisory policy without converting infrastructure
+  // failure into a successful measurement.
+  console.log(JSON.stringify({
+    decision: 'approve',
+    systemMessage: 'Docs-contract compliance is UNVERIFIED for this dispatch, not confirmed. ' + reason
+  }));
+}
+
 // Read hook input from stdin
 let input = '';
 process.stdin.setEncoding('utf8');
@@ -48,6 +57,14 @@ process.stdin.on('end', () => {
     // 1 = files unread, 2 = undetermined.
     const verifier = path.join(projectRoot, 'scripts', 'verify-docs-read.py');
     let verdict = null;
+    if (typeof data.transcript_path !== 'string' || !data.transcript_path.trim()) {
+      unverified('The calling session supplied no transcript path; no peer transcript was sampled.');
+      return;
+    }
+    if (!fs.existsSync(verifier)) {
+      unverified('The documentation verifier is unavailable.');
+      return;
+    }
     if (fs.existsSync(verifier)) {
       // Measure the SUBJECT, not the neighbour (s856). The hook input names
       // the CALLING session's transcript (data.transcript_path). Without it
@@ -67,6 +84,21 @@ process.stdin.on('end', () => {
         'python3', vArgs,
         { cwd: projectRoot, encoding: 'utf8', timeout: 10000 });
       try { verdict = JSON.parse(r.stdout); } catch (e) { verdict = null; }
+      const expectedExit = { ok: 0, incomplete: 1, undetermined: 2 };
+      if (r.error || r.signal || !verdict ||
+          !Object.prototype.hasOwnProperty.call(expectedExit, verdict.status) ||
+          r.status !== expectedExit[verdict.status]) {
+        unverified('The verifier failed or returned an inconsistent result.');
+        return;
+      }
+      if (verdict.status === 'ok' &&
+          (!Number.isInteger(verdict.mandated) || verdict.mandated <= 0 ||
+           verdict.read !== verdict.mandated || verdict.partial_count !== 0 ||
+           verdict.unread_count !== 0 || !Array.isArray(verdict.partial) ||
+           verdict.partial.length || !Array.isArray(verdict.unread) || verdict.unread.length)) {
+        unverified('The successful verifier response lacks complete coverage evidence.');
+        return;
+      }
     }
 
     if (verdict && verdict.status === 'incomplete') {
@@ -94,11 +126,7 @@ process.stdin.on('end', () => {
     if (verdict && verdict.status === 'undetermined') {
       // Cannot tell is not the same as compliant — say so, but do not wedge
       // the session on an infrastructure failure.
-      console.log(JSON.stringify({
-        decision: "approve",
-        systemMessage: "Docs-contract verifier could not find a transcript; " +
-          "compliance is UNVERIFIED for this dispatch, not confirmed."
-      }));
+      unverified('The verifier could not establish coverage of the calling transcript.');
       return;
     }
 
@@ -118,7 +146,7 @@ process.stdin.on('end', () => {
     // Both checks pass — allow the Agent call
     console.log(JSON.stringify({ decision: "approve" }));
   } catch (e) {
-    // On error, don't block
-    console.log(JSON.stringify({ decision: "approve" }));
+    // Infrastructure errors retain the advisory policy, explicitly labelled.
+    unverified('The dispatch check encountered an error.');
   }
 });
