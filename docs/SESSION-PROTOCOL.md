@@ -61,9 +61,11 @@ bash scripts/lake-build.sh PhysProof.Test
 
 # Session lifecycle — named integrator only
 make session               # prepare new Claude Code session (build + scan + integrity + briefing)
+make audit-session         # read-only syntax and reference inventory of scripts/
+make test-session          # isolated lifecycle, briefing and governance regressions
 make end                   # wrap up session (scan + commit + push)
 make superend              # EVERYTHING: end + full integrity suite + calibrate + regen + deploy + verify
-make parallel              # parallel session (default: 12 agents; AGENTS=6 to override)
+make parallel              # parallel session (default: 6 agents; AGENTS=N to override)
 make quick                 # quick session: build + scan + commit + push (no full audit)
 make status                # project status at a glance (~2 seconds)
 make backfill              # backfill sorry-db strategy/attempts from journal history
@@ -73,7 +75,7 @@ make loop-start            # cold start autonomous loop (writes protocol + brief
 make loop-start-bg         # same, detached + logged to .loop-start.log (use from an agent)
 make loop-end MSG="..."    # clean teardown of loop state
 # Mid-loop (called by Claude, not by human):
-# bash scripts/session-loop.sh resume "summary"   # warm end→start, auto-stops on regime=LAND
+# bash scripts/session-loop.sh resume "summary"   # warm end→start; LAND redirects to charter work
 # bash scripts/session-loop.sh budget              # report 5h reset countdown (informational)
 
 # Build & query
@@ -249,18 +251,20 @@ For unattended proving over multiple 5-hour rate-limit windows. No human in the 
 
 The 5-hour window's "remaining minutes" is a *reset countdown* (when it
 elapses, the token allowance refreshes to 100%) — informational telemetry,
-separate from capacity gating. The loop stops on **content** signals:
-regime = LAND, attackable pool exhausted, or hard error. (Reframed
-session 320.)
+separate from capacity gating. Under the session-397 charter, LAND and an
+empty attackable pool redirect work to the construction queue. The loop stops
+on a genuine rate limit, a failed lifecycle step, `regime_error`, the SVG
+smoke gate, or an explicit `make loop-end`. A failed startup or closeout is
+incomplete work, not a successful iteration.
 
 ### How it works
 
 ```
 Human: make loop-start          # one command, walk away
-Claude: [reads protocol + briefing, picks targets, proves, emits 40-50 events]
-Claude: session-loop.sh resume  # warm end→start cycle, auto-stops on regime=LAND
+Claude: [reads protocol + briefing, picks targets, proves, emits meaningful updates]
+Claude: session-loop.sh resume  # warm end→start cycle after verified closeout
 Claude: [reads new briefing, picks next targets, proves, emits]
-Claude: session-loop.sh resume  # regime=LAND (no attackable work) → AUTO-STOP
+Claude: session-loop.sh resume  # LAND → continue with charter construction work
 ```
 
 ### Pipeline per iteration
@@ -282,10 +286,14 @@ Claude: session-loop.sh resume  # regime=LAND (no attackable work) → AUTO-STOP
 
 ### Budget management
 
-The loop reads the `limits` event from `JOURNAL/activity.log` (format: `5h:USED/CAP/SECS`). Auto-stops when:
-- **5h usage >= 85%** — leaves headroom for the end-session pipeline
-- **< 10 minutes remaining** in the 5h window
-- **regime = LAND** (session 308) — `check_regime` in `session-loop.sh` calls `scripts/regime-detect.py --loop-gate` after each iteration. If the regime detector says the ready-proof pool is exhausted AND no housekeeping signal remains, the loop stops with `stop_reason=regime_land` — regardless of budget. This is the fix for session 307's under-scoping (arc closed at 6 % budget because "loop mode no longer fits the remaining work").
+The loop reads the `limits` event from `JOURNAL/activity.log` (format:
+`5h:USED/CAP/SECS`) for telemetry. Neither a usage-percentage threshold nor
+minutes until reset stops the loop. A stale or missing sample remains unknown.
+`check_regime` calls `scripts/regime-detect.py --loop-gate`: PROOF,
+HOUSEKEEPING and LAND are valid classifications; detector failure remains a
+fail-closed error. LAND is logged as `regime_land_informational` and sends the
+next iteration to `make build-queue`. These rules supersede the historical
+85-percent, ten-minute and LAND stop rules.
 
 Check manually: `bash scripts/session-loop.sh budget` · `python3 scripts/regime-detect.py`
 
@@ -307,7 +315,7 @@ Every session opens in one of three regimes, written to `.regime.json`:
 |--------|---------|----------------|
 | **PROOF** | ≥ 1 attackable sorry | Continue normally |
 | **HOUSEKEEPING** | 0 attackable, ≥ 1 non-proof signal (doc drift, benchmark gap, SVG warnings) | Continue — expected arc is smaller |
-| **LAND** | 0 attackable, no housekeeping signal, or 3 consecutive zero-commit iterations | Auto-stop with `regime_land` |
+| **LAND** | 0 attackable and no housekeeping signal, with the remaining pool permanent/fatigued or a three-iteration zero-commit streak | Continue with charter construction work |
 
 See `docs/LAND-CRITERIA.md` for the full rule. The briefing composer surfaces the classification in a BRIEF-tier section above the heartbeat digest, so Claude sees "what kind of session is this?" before any tactical detail.
 

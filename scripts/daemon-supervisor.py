@@ -43,6 +43,7 @@ import tempfile
 import time
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
+from _daemon_identity import matches_daemon
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = SCRIPT_DIR.parent
@@ -62,6 +63,7 @@ DAEMONS: Dict[str, Dict[str, object]] = {
     },
     "inverter": {
         "legacy_pid": ".push-inverter.pid",
+        "launcher_pid": ".inverter.pid",
         "interval": 60,
         "start_hook": ["bash", str(SCRIPT_DIR / "start-daemons.sh")],
         "process_pattern": "push-inverter.sh",
@@ -115,8 +117,9 @@ def resolve_pid(name: str) -> Tuple[Optional[int], str]:
     pid = reg.get("daemons", {}).get(name, {}).get("pid")
     if pid:
         return int(pid), "registry"
-    legacy = DAEMONS.get(name, {}).get("legacy_pid")
-    if legacy:
+    for legacy in (DAEMONS.get(name, {}).get("legacy_pid"), DAEMONS.get(name, {}).get("launcher_pid")):
+        if not legacy:
+            continue
         legacy_path = PROJECT_DIR / legacy
         if legacy_path.exists():
             try:
@@ -137,28 +140,8 @@ def pid_alive(pid: int) -> bool:
 
 
 def pid_matches_daemon(pid: int, name: str) -> bool:
-    """PID-reuse guard: /proc/<pid>/cmdline must be the daemon's interpreter
-    running the daemon's script.
-
-    Registry + PID files persist across reboots, so a recycled PID can belong
-    to any same-user process. Requiring interpreter + script name means an
-    editor with the filename in argv (vim scripts/emit-sysmetrics.py) does
-    NOT match.
-    """
-    cfg = DAEMONS.get(name, {})
-    pattern = str(cfg.get("process_pattern", ""))
-    interp = str(cfg.get("interpreter", ""))
-    if not pattern:
-        return False
-    try:
-        argv = Path(f"/proc/{pid}/cmdline").read_bytes().split(b"\0")
-    except OSError:
-        return False
-    if not argv or not argv[0]:
-        return False
-    argv0 = os.path.basename(argv[0]).decode("utf-8", "replace")
-    cmd = " ".join(a.decode("utf-8", "replace") for a in argv)
-    return argv0.startswith(interp) and pattern in cmd
+    """Check the actual script argument against this checkout, not its name."""
+    return matches_daemon(pid, name, PROJECT_DIR)
 
 
 # ── Status reporting ───────────────────────────────────────────────────────
@@ -263,12 +246,17 @@ def stop_daemon(name: str, signal_grace_s: float = 2.0) -> Tuple[bool, str]:
     deadline = time.time() + signal_grace_s
     while time.time() < deadline and pid_alive(pid):
         time.sleep(0.1)
-    if pid_alive(pid):
+    if pid_alive(pid) and pid_matches_daemon(pid, name):
         try:
             os.kill(pid, signal.SIGKILL)
-        except (OSError, ProcessLookupError):
+        except ProcessLookupError:
             pass
+        except OSError as exc:
+            return False, f"{name}: SIGKILL failed ({exc}); retained daemon records"
         time.sleep(0.2)
+
+    if pid_alive(pid) and pid_matches_daemon(pid, name):
+        return False, f"{name}: PID {pid} still running; retained daemon records"
 
     _clear_sentinels(name)
     return True, f"{name}: stopped (PID {pid})"
@@ -277,8 +265,9 @@ def stop_daemon(name: str, signal_grace_s: float = 2.0) -> Tuple[bool, str]:
 def _clear_sentinels(name: str) -> None:
     """Remove the daemon's entry from registry + delete its legacy .pid file."""
     locked_registry_update(lambda reg: reg.get("daemons", {}).pop(name, None))
-    legacy = DAEMONS.get(name, {}).get("legacy_pid")
-    if legacy:
+    for legacy in (DAEMONS.get(name, {}).get("legacy_pid"), DAEMONS.get(name, {}).get("launcher_pid")):
+        if not legacy:
+            continue
         legacy_path = PROJECT_DIR / legacy
         if legacy_path.exists():
             try:
@@ -295,19 +284,21 @@ def restart_daemon(name: str) -> Tuple[bool, str]:
     hook = cfg.get("start_hook")
     if not hook:
         return False, f"{name}: no direct start hook (likely spawned as a child)"
-    stop_ok, stop_msg = stop_daemon(name)
-    if not stop_ok:
-        return False, f"restart failed at stop: {stop_msg}"
+    if resolve_pid(name)[0] is not None:
+        stop_ok, stop_msg = stop_daemon(name)
+        if not stop_ok:
+            return False, f"restart failed at stop: {stop_msg}"
     try:
-        subprocess.Popen(hook, cwd=str(PROJECT_DIR),
-                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                         start_new_session=True)
+        # The inverter launcher verifies survival after its 10-second lock wait.
+        # Waiting one second raced that verification and reported a false failure.
+        launched = subprocess.run(hook, cwd=str(PROJECT_DIR), capture_output=True,
+                                  text=True, timeout=45, start_new_session=True)
     except Exception as e:
         return False, f"restart failed at spawn: {e}"
-    # Give the start hook a moment to register.
-    time.sleep(1.0)
+    if launched.returncode:
+        return False, f"restart hook failed (exit {launched.returncode}): {launched.stderr.strip()}"
     new_status = daemon_status(name)
-    return (new_status["status"] in ("alive", "stale")), f"{name}: {new_status['status']} after restart"
+    return new_status["status"] == "alive", f"{name}: {new_status['status']} after restart"
 
 
 # ── CLI ────────────────────────────────────────────────────────────────────
@@ -367,12 +358,12 @@ def main(argv: List[str]) -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_status = sub.add_parser("status", help="show daemon health")
-    p_status.add_argument("target", nargs="?", default="all")
+    p_status.add_argument("target", nargs="?", default="all", choices=["all", *DAEMONS])
     p_status.add_argument("--json", action="store_true")
     p_status.set_defaults(func=cmd_status)
 
     p_stop = sub.add_parser("stop", help="stop a daemon (or all)")
-    p_stop.add_argument("target", nargs="?", default="all")
+    p_stop.add_argument("target", nargs="?", default="all", choices=["all", *DAEMONS])
     p_stop.set_defaults(func=cmd_stop)
 
     p_restart = sub.add_parser("restart", help="stop then re-spawn one daemon")

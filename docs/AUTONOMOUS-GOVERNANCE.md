@@ -4,6 +4,15 @@
 > autonomous machinery into a governed, auditable collaboration between
 > Mischa and Claude. Established session 310.
 
+Current authority is `DIRECTIVES.md`, `AUTONOMY.md` and
+`docs/COORDINATION.md`. One named integrator owns the global lifecycle;
+Claude and Codex workers use isolated, claimed worktrees. The session-837
+directive authorizes infrastructure/tooling fixes without waiting on a
+level-2 proposal. Statement, public-count and taxonomy changes retain their
+gates. Session-916 records use content diagnostics rather than prose quotas.
+Historical examples and the implementation roadmap below describe their
+original sessions, not current census values or proof of enforcement.
+
 ## Motivation
 
 The session-loop infrastructure works: Claude can run unattended for hours, prove sorrys, emit events, write journals, and cycle. But the loop is a worker, not an executive. It doesn't know what day it is, whether the project is drifting from its stated anchors, or whether Claude has been acting within authorized scope. This document describes the layer that does.
@@ -156,20 +165,26 @@ Last updated: 2026-04-24 (session 310)
 
 ## How the pieces compose
 
-**At session start** (`start-session.sh` Step 0c — *auto-wired*, parallel):
+**At session start** (`start-session.sh` Step 0c):
 1. `temporal-check.sh` writes `.temporal-state.json`
 2. `proposal-queue.py list` → `/tmp/proposal-queue-open.log`
 3. `extract-heartbeat-signals.py` → `/tmp/heartbeat-signals-open.log`
 4. `governance-state.py` (after temporal) → `/tmp/governance-state-open.log`
-5. `DIRECTIVES.md` read into active-directives buffer
+5. The agent reads `DIRECTIVES.md` as part of the mandatory core
 6. Briefing composer injects Governance + Temporal capsules into briefing
 
-Total cost < 5s. Produces the state files consumed by `compose-briefing.py`.
-Also surfaced as `make governance-full` for manual invocation.
+These steps produce inputs consumed by `compose-briefing.py`. Runtime depends
+on the current checkout and tools; the original timing is not a performance
+guarantee. The standalone `make governance-full` has explicit dependencies:
+directive audit before meta-review, and temporal capture plus meta-review
+before the governance snapshot. Valid advisory findings remain report data;
+script execution failures make the target fail. `make test-session` exercises
+this ordering and its failure paths with local fixtures.
 
 **During proof work**:
 - Claude operates per AUTONOMY.md levels
-- Every level-2+ action creates a proposal before executing
+- Infrastructure/tooling work follows the standing s837 authorization;
+  other actions follow the applicable proposal/approval level
 - Level-1 actions proceed normally; live feed carries the audit trail
 
 **At session end** (`end-session.sh` — *auto-wired*, two new parallel blocks):
@@ -248,7 +263,8 @@ Each step after session 310 lands as a proposal in the queue. Nothing is force-d
 ## What this doesn't do
 
 - Doesn't replace human judgment on scope, direction, or external communication.
-- Doesn't turn PhysProof into a multi-agent system; still one Claude session at a time.
+- Doesn't establish a distributed lock or authenticate integrator designation;
+  concurrent seats follow `docs/COORDINATION.md` and its enforcement limits.
 - Doesn't remove the need for CLAUDE.md, docs/*, or Claude.Nature.md.
 - Doesn't add external dependencies or network calls.
 - Doesn't prevent all mistakes — only surfaces them faster.

@@ -26,6 +26,7 @@ SHELL := /bin/bash
 .PHONY: check-bounds
 # Audit 2026-06-10 wiring: test umbrella + gate self-tests + hooks installer
 .PHONY: test test-bound-widening honesty-self-test install-hooks
+.PHONY: audit-session test-session
 # Audit 2026-06: recipe-only targets that were missing from .PHONY. A root
 # `research/` directory (hyperresearch tooling) made `make research` a silent
 # "up to date" no-op; the rest are latent versions of the same bug. Every new
@@ -49,6 +50,8 @@ help:
 	@echo "  Session lifecycle"
 	@echo "  ─────────────────────────────────────────────────────────────"
 	@echo "  make session           Prepare new Claude Code session"
+	@echo "  make audit-session     Read-only syntax/inventory audit of all scripts"
+	@echo "  make test-session      Isolated lifecycle, briefing and governance regressions"
 	@echo "  make supersession      EVERYTHING: session + calibrate + guards + regenerate"
 	@echo "  make end               Wrap up session (scan + commit + push)"
 	@echo "  make superend          EVERYTHING: end + full integrity + calibrate + regen + deploy"
@@ -173,6 +176,11 @@ help:
 
 # ── Session lifecycle ────────────────────────────────────────
 
+# These recipes span separate shells. The shared script guard sanitizes its own
+# shell only, so refuse inherited Git overrides before a later recipe can use
+# them to stage/commit in a different repository or index.
+LIFECYCLE_MAKE_GUARD = if env | grep -Eq '^GIT_(DIR|WORK_TREE|COMMON_DIR|INDEX_FILE|OBJECT_DIRECTORY|ALTERNATE_OBJECT_DIRECTORIES|NAMESPACE|CONFIG(_.*)?|REPLACE_REF_BASE)='; then echo "ERROR: unset inherited GIT_* repository overrides before running lifecycle Make targets" >&2; exit 1; fi; . scripts/_session-lib.sh; require_canonical_lifecycle
+
 session:
 	@bash scripts/start-session.sh
 	@echo "-> Starting metric daemons..."
@@ -219,6 +227,7 @@ loop:
 # project already follows for `session-loop.sh resume` and for long builds:
 # detach, then follow the log in a SEPARATE call.
 loop-start-bg:
+	@$(LIFECYCLE_MAKE_GUARD) "make loop-start-bg" || exit 1
 	@rm -f .loop-start-ok .loop-start.log
 	@MAKEFLAGS= nohup setsid $(MAKE) loop-start > .loop-start.log 2>&1 < /dev/null &
 	@echo "loop-start launched detached."
@@ -226,6 +235,7 @@ loop-start-bg:
 	@echo "  done when: test -f .loop-start-ok  (absent + process gone = it failed)"
 
 loop-start:
+	@$(LIFECYCLE_MAKE_GUARD) "make loop-start" || exit 1
 	@rm -f .loop-start-ok
 	@bash scripts/session-loop.sh start
 	@if [ ! -f .loop-start-ok ]; then \
@@ -269,6 +279,7 @@ loop-end:
 	@bash scripts/session-loop.sh end "$(MSG)"
 
 supersession:
+	@$(LIFECYCLE_MAKE_GUARD) "make supersession" || exit 1
 	@echo "╔══════════════════════════════════════════════════════════════╗"
 	@echo "║  SUPER SESSION START — comprehensive audit + refresh       ║"
 	@echo "╚══════════════════════════════════════════════════════════════╝"
@@ -320,14 +331,20 @@ parallel:
 # hazard of s575, where a shared index swept a 17-file deletion into an
 # unrelated commit. See memory: project_concurrent_committer_main.)
 quick:
+	@$(LIFECYCLE_MAKE_GUARD) "make quick" || exit 1
 	@echo "Quick session: build → scan → commit"
 	@bash scripts/lake-build.sh
 	@bash scripts/sorry-scan.sh 2>/dev/null
 	@python3 -c "import json; s=json.load(open('.sorry-db')).get('stats',{}); print(f\"  Sorrys: {s.get('total',0)} open, {s.get('done',0)} done\")"
-	@git add PhysProof/ .sorry-db JOURNAL/ 2>/dev/null || true
-	@git diff --cached --stat | sed 's/^/  /' || true
-	@git commit -m "$(or $(MSG),quick session update)" 2>/dev/null && echo "  Committed" || echo "  (nothing to commit)"
-	@git push origin main 2>/dev/null && echo "  Pushed (origin)" || echo "  (origin push failed)"
+	@git add PhysProof/ .sorry-db JOURNAL/
+	@git diff --cached --stat | sed 's/^/  /'
+	@git diff --cached --quiet; rc=$$?; \
+	case $$rc in \
+	  0) echo "  (nothing to commit)" ;; \
+	  1) git commit -m "$(or $(MSG),quick session update)" || exit $$? ;; \
+	  *) echo "ERROR: staged changes could not be inspected; refusing commit/push" >&2; exit $$rc ;; \
+	esac
+	@git push origin main
 	@git push sourcehut main 2>/dev/null && echo "  Pushed (sourcehut)" || echo "  (sourcehut push failed)"
 
 status:
@@ -510,6 +527,15 @@ test-bound-widening:
 # corpus (audit 2026-06-10 found 12/15 tests/ files orphaned). Stops at
 # the first red test; honesty-self-test is defined under Honest-count.
 test: test-bound-widening honesty-self-test
+	@python3 tests/test-session-daemons.py
+	@python3 tests/test-session-make-boundaries.py
+	@python3 tests/test-session-process-audit.py
+	@python3 tests/test-governance-make-ordering.py
+	@python3 tests/test-briefing-composition.py
+	@python3 tests/test-briefing-pipeline.py
+	@python3 tests/test-briefing-dispatch.py
+	@python3 scripts/tests/test-session-governance.py
+	@python3 scripts/tests/test-session-lifecycle.py
 	@python3 scripts/check-glossary-coverage.py --self-test
 	@python3 scripts/check-glossary-semantic.py --self-test
 	@python3 scripts/check-doc-freshness.py --self-test
@@ -575,6 +601,35 @@ test: test-bound-widening honesty-self-test
 	@node tests/import-overlay-regression.js
 	@echo ""
 	@echo "Test umbrella green (gate, lifecycle and release-planning checks)"
+
+# Safe audit entrypoints: neither reserves sessions nor runs production lifecycle.
+audit-session:
+	@python3 scripts/audit-session-process.py
+
+test-session: audit-session
+	@python3 tests/test-session-daemons.py
+	@python3 tests/test-session-make-boundaries.py
+	@python3 tests/test-session-process-audit.py
+	@python3 tests/test-governance-make-ordering.py
+	@python3 tests/test-briefing-composition.py
+	@python3 tests/test-briefing-pipeline.py
+	@python3 tests/test-briefing-dispatch.py
+	@python3 scripts/tests/test-session-governance.py
+	@python3 scripts/tests/test-session-lifecycle.py
+	@python3 tests/test-session-workflow.py
+	@python3 tests/test-session-continuity.py
+	@python3 tests/test-root-module-lifecycle.py
+	@python3 tests/test-end-session-commit-refusal.py
+	@python3 tests/end-session-assigned-artifacts.py
+	@python3 tests/test-worker-harness-boundaries.py
+	@python3 tests/test-emission-identity.py
+	@python3 tests/test-heartbeat-publication.py
+	@python3 tests/test-continuity-staging.py
+	@python3 tests/session-vitals-regression.py
+	@python3 tests/test-next-priority.py
+	@bash tests/end-session-proof-delta.sh
+	@bash tests/end-session-deploy-notice.sh
+	@echo "Session fixture suites passed; production build/publication remain separate checks."
 
 vacuous:
 ifdef UPDATE
@@ -683,7 +738,8 @@ process-list:
 # Aggregator: run the full session-310 governance layer in parallel.
 # Writes .temporal-state.json, .governance-state, proposal queue report,
 # .directive-audit.json, meta-review check, heartbeat signals index.
-# Called by start-session.sh (opening) and end-session.sh (closing).
+# Standalone aggregator; lifecycle scripts orchestrate their own phases.
+# Explicit dependencies keep snapshots behind their producers even under -j.
 GOVERNANCE_FULL := temporal-check-run governance-state-run proposals directive-audit heartbeat-signals meta-review-silent
 
 .PHONY: governance-full temporal-check-run governance-state-run meta-review-silent
@@ -696,12 +752,12 @@ governance-full:
 temporal-check-run:
 	@bash scripts/temporal-check.sh
 
-governance-state-run:
-	@python3 scripts/governance-state.py 2>&1 || true
+governance-state-run: temporal-check-run meta-review-silent
+	@python3 scripts/governance-state.py 2>&1
 
 # meta-review self-gates on due-session cadence; keep stdout quiet when not due.
-meta-review-silent:
-	@python3 scripts/meta-review.py $(ARGS) 2>&1 | grep -v '^meta-review not due:' || true
+meta-review-silent: directive-audit
+	@python3 scripts/meta-review.py $(ARGS) 2>&1 | sed '/^meta-review not due:/d'
 
 deps:
 	@python3 scripts/validate-deps.py

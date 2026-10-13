@@ -26,6 +26,10 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 REGISTRY="$PROJECT_DIR/.daemon-registry.json"
 
+# Reject worker callers before creating locks or inspecting/signalling daemons.
+. "$SCRIPT_DIR/_session-lib.sh"
+require_canonical_lifecycle "start-daemons.sh" || exit 1
+
 # ── Serialize concurrent invocations ──────────────────────────────
 # Many callers can fire at once (session start + the loop + both watchdogs).
 # Without a lock they race: one reads the registry before another writes, both
@@ -37,10 +41,10 @@ REGISTRY="$PROJECT_DIR/.daemon-registry.json"
 # CRUCIAL: the lock fd must NOT be inherited by the long-lived daemons we spawn,
 # or flock stays held for the daemon's entire lifetime and the next invocation
 # blocks 30s every time. Each daemon launch closes the fd with `9>&-`.
-exec 9>"$PROJECT_DIR/.start-daemons.lock" || exit 0
+exec 9>"$PROJECT_DIR/.start-daemons.lock" || exit 1
 if ! flock -w 30 9; then
     echo "   start-daemons: another instance holds the lock (>30s) — skipping"
-    exit 0
+    exit 1
 fi
 
 # Reap orphaned registry tmp files (2026-06-18). The four registry writers
@@ -84,28 +88,15 @@ PY
 }
 
 pid_matches() {
-    # PID-reuse guard: before trusting (or killing) a registry/pidfile PID,
-    # argv[0] must be the daemon's interpreter AND an argv element must name
-    # its script. Rejects e.g. `vim scripts/emit-sysmetrics.py` after reboot
-    # PID recycling — registry + PID files persist across reboots.
-    local pid="$1" name="$2" interp="" script=""
-    case "$name" in
-        sysmetrics) interp="python" script="emit-sysmetrics.py" ;;
-        inverter)   interp="bash"   script="push-inverter.sh" ;;
-        *) return 1 ;;
-    esac
-    local cmd argv0
-    cmd=$(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null) || return 1
-    [ -n "$cmd" ] || return 1
-    case "$cmd" in
-        *"$script"*) ;;
-        *) return 1 ;;
-    esac
-    argv0="${cmd%% *}"
-    case "${argv0##*/}" in
-        "$interp"*) return 0 ;;
-        *) return 1 ;;
-    esac
+    python3 "$SCRIPT_DIR/_daemon_identity.py" --root "$PROJECT_DIR" \
+        --pid "$1" --name "$2"
+}
+
+signal_daemon() {
+    local pid="$1" name="$2" sig="$3"
+    # Recheck at each signal, including after a grace period. A basename match
+    # is insufficient: another checkout can legitimately run the same script.
+    pid_matches "$pid" "$name" && kill "-$sig" "$pid" 2>/dev/null || true
 }
 
 interval_for() { case "$1" in sysmetrics) echo 30 ;; inverter) echo 60 ;; *) echo 60 ;; esac; }
@@ -175,17 +166,17 @@ ensure_daemon() {
         extras="$(printf '%s\n' "$pids" | tail -n +2)"
         if [ -n "$extras" ]; then
             echo "   $name: killing $(printf '%s\n' "$extras" | grep -c .) duplicate(s): $(printf '%s' "$extras" | tr '\n' ' ')"
-            printf '%s\n' "$extras" | xargs -r kill 2>/dev/null || true
+            for extra in $extras; do signal_daemon "$extra" "$name" TERM; done
             sleep 0.3
-            printf '%s\n' "$extras" | xargs -r kill -9 2>/dev/null || true
+            for extra in $extras; do signal_daemon "$extra" "$name" KILL; done
         fi
 
         if heartbeat_fresh "$name"; then
             # Healthy. Re-sync registry/PID-file to the survivor ONLY if drifted
             # — never kill a working daemon just because bookkeeping is stale.
             if [ "$keep" != "$(registry_pid "$name")" ]; then
-                echo "$keep" > "$PROJECT_DIR/.${name}.pid"
-                update_registry "$name" "$keep" "$(interval_for "$name")"
+                echo "$keep" > "$PROJECT_DIR/.${name}.pid" || return 1
+                update_registry "$name" "$keep" "$(interval_for "$name")" || return 1
                 echo "   $name: already running (PID $keep) — registry re-synced"
             else
                 echo "   $name: already running (PID $keep, heartbeat fresh)"
@@ -195,7 +186,9 @@ ensure_daemon() {
 
         # Alive but heartbeat hasn't advanced → wedged. Kill, then restart below.
         echo "   $name: PID $keep alive but heartbeat stale — restarting"
-        kill "$keep" 2>/dev/null; sleep 1; kill -9 "$keep" 2>/dev/null || true
+        signal_daemon "$keep" "$name" TERM
+        sleep 1
+        signal_daemon "$keep" "$name" KILL
     fi
 
     # Dead or just-killed-wedged → clean the leftover PID file and (re)start.
@@ -220,8 +213,8 @@ start_sysmetrics() {
             echo "   Sysmetrics daemon: FAILED to start (PID $pid exited immediately) — NOT registered"
             return 1
         fi
-        echo "$pid" > "$PROJECT_DIR/.sysmetrics.pid"
-        update_registry sysmetrics "$pid" 30
+        echo "$pid" > "$PROJECT_DIR/.sysmetrics.pid" || return 1
+        update_registry sysmetrics "$pid" 30 || return 1
         echo "   Sysmetrics daemon: PID $pid (30s interval)"
     else
         echo "   Sysmetrics: skipped (psutil not installed)"
@@ -241,8 +234,8 @@ start_inverter() {
             echo "   Inverter daemon: FAILED to start (PID $pid exited — likely lock held by an orphan; check: fuser .push-inverter.lock) — NOT registered"
             return 1
         fi
-        echo "$pid" > "$PROJECT_DIR/.inverter.pid"
-        update_registry inverter "$pid" 60
+        echo "$pid" > "$PROJECT_DIR/.inverter.pid" || return 1
+        update_registry inverter "$pid" 60 || return 1
         echo "   Inverter daemon: PID $pid (60s interval)"
     else
         echo "   Inverter: skipped (no .env or HA_URL)"
@@ -250,5 +243,7 @@ start_inverter() {
 }
 
 # ── Ensure both daemons ───────────────────────────────────────────
-ensure_daemon sysmetrics start_sysmetrics
-ensure_daemon inverter   start_inverter
+DAEMON_FAILURE=0
+ensure_daemon sysmetrics start_sysmetrics || DAEMON_FAILURE=1
+ensure_daemon inverter   start_inverter || DAEMON_FAILURE=1
+exit "$DAEMON_FAILURE"
