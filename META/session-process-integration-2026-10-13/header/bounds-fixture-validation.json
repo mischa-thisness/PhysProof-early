@@ -1,0 +1,70 @@
+{
+  "dependency": "b867fe83fbd8249263396a6f6ce792853e582e85",
+  "dependency_adoption": "normal fast-forward merge; no rebase",
+  "claim": "session-header-fixture-2026-10-13",
+  "assigned_session": null,
+  "baseline": {
+    "pass": 28,
+    "fail": 1,
+    "reason": "stale global reviewed-bound count20 versus22"
+  },
+  "after": {
+    "pass": 29,
+    "fail": 0,
+    "activity_mutations_detected": 2,
+    "count_mutations_detected": 4
+  },
+  "commands": [
+    {
+      "command": [
+        "node",
+        "tests/header-stats-regression.mjs"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "node",
+        "META/session-process-integration-2026-10-13/header/verify-mutations.mjs"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "node",
+        "META/session-process-integration-2026-10-13/header/verify-bounds-mutations.mjs"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/header-stats-regression.mjs"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "META/session-process-integration-2026-10-13/header/verify-bounds-mutations.mjs"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "returncode": 0
+    }
+  ],
+  "sha256": {
+    "tests/header-stats-regression.mjs": "debae39dbb1ea58c36826930776f8016258a3e5e46c5aa205d14253f9b0575f9",
+    "META/session-process-integration-2026-10-13/header/verify-bounds-mutations.mjs": "2b433da7db5f8f64be5e7a179fe425b89698f6fa59dab0f77bc3c0e3dd077b11",
+    "dashboard/src/html/client-app.js": "04642fd31a5b26ae2996499c2431fdfc04f2fea91d95df38a2b522fce66f8f8c",
+    "dashboard/src/html/validation-report.js": "7e6acbde4a0d2872b58d15c7dcf74b844d7315a93e4675d3a433726136989db8"
+  }
+}
