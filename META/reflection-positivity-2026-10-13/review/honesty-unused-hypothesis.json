@@ -1,0 +1,36 @@
+{
+  "generated": "2026-10-13T15:15:16.935139+00:00",
+  "findings": [
+    {
+      "name": "normal_leg_mem_closedPositive",
+      "file": "../../../tmp/reflection-positivity-2026-10-13/honesty-scope/WilsonReflectedRectangle.lean",
+      "line": 297,
+      "unused": [
+        "ha"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8k, hk, rfl\u27e9 := List.mem_map.mp heb   have hk' : k < a := List.mem_range.mp hk   have hk01 : k = 0 \u2228 k = 1 := by omega   rcases hk01 with rfl | rfl "
+    },
+    {
+      "name": "tangent_leg_mem_closedPositive",
+      "file": "../../../tmp/reflection-positivity-2026-10-13/honesty-scope/WilsonReflectedRectangle.lean",
+      "line": 307,
+      "unused": [
+        "ha"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8k, _, rfl\u27e9 := List.mem_map.mp heb   have ha012 : a = 0 \u2228 a = 1 \u2228 a = 2 := by omega   rcases ha012 with rfl | rfl | rfl <;>     simp [ClosedPositive"
+    }
+  ],
+  "stats": {
+    "total_findings": 2,
+    "findings_with_3plus": 0,
+    "high_confidence": 0,
+    "low_confidence": 2,
+    "high_confidence_3plus": 0
+  }
+}
