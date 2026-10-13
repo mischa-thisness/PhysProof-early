@@ -1,0 +1,82 @@
+{
+  "id": "precision-ladder",
+  "author": "Codex session 954 integrator, with independent source reviews a1_reflection_map and u0_rectangle_audit",
+  "recorded_at": "2026-10-13T17:00:43.920783+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/precision-ladder.json",
+    "sha256": "c9c696e9433ae1611624b1df54a06561b99e43fff437e5d4a46e09a246b56a7b"
+  },
+  "entry": {
+    "id": "precision-ladder",
+    "title": "Precision ladder",
+    "category": {
+      "id": "sec-data",
+      "title": "Data sources"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A precision ladder compares reported relative uncertainties, uncertainty divided by the absolute central value, on a logarithmic axis. PhysProof’s current empirical report presents this comparison as an uncertainty atlas, grouped by domain.</p>\n<p class=\"entry-scope\">A plotted record needs a finite nonzero central value and a finite positive uncertainty. Records without a usable ratio remain available in the list. The displayed uncertainty is not automatically a standard deviation or confidence interval, and smaller relative uncertainty is not a uniform measure of statistical significance or proof strength.</p>\n<p>Sources: <code>dashboard/src/html/client-app.js</code> (older precision-ladder function), <code>dashboard/src/html/validation-report.js</code> (current uncertainty atlas), <code>docs/DASHBOARD-GUIDE.md</code> and <a href=\"https://physics.nist.gov/cuu/Uncertainty/coverage.html\" target=\"_blank\" rel=\"noopener\">NIST uncertainty conventions</a>.</p>\n",
+    "review": {
+      "source": "dashboard/src/html/client-app.js",
+      "sources": [
+        "dashboard/src/html/validation-report.js",
+        "docs/DASHBOARD-GUIDE.md",
+        "https://physics.nist.gov/cuu/Uncertainty/coverage.html"
+      ],
+      "date": "2026-10-13",
+      "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+      "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification."
+    },
+    "match_terms": [
+      "precision ladder",
+      "relative uncertainty"
+    ],
+    "source_references": [
+      "dashboard/src/html/client-app.js",
+      "dashboard/src/html/validation-report.js",
+      "docs/DASHBOARD-GUIDE.md",
+      "https://physics.nist.gov/cuu/Uncertainty/coverage.html"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Distinguished the older named precision ladder from the current uncertainty atlas; checked ratio eligibility and uncertainty-convention limits."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "dashboard/src/html/client-app.js",
+        "lines_or_sections": "legacy precision ladder,2344 onward",
+        "supports": "The older ladder remains distinct from the current empirical atlas.",
+        "revision_or_access_date": "Git revision 0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+        "sha256_if_local": "ffc26b04a509bc5f50bb1b3f2dbbc4092c4a676bbdd9e89f3b6199f4a2d162be"
+      },
+      {
+        "path_or_url": "dashboard/src/html/validation-report.js",
+        "lines_or_sections": "133-136,190-211",
+        "supports": "The older ladder remains; the current atlas requires finite nonzero central value and positive finite uncertainty,plots the ratio logarithmically,and retains unplottable records.",
+        "revision_or_access_date": "Git revision 0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+        "sha256_if_local": "a8332803db20d06418188c30c4f45f544e533fa2f84372875bd8c31dd134cb54"
+      },
+      {
+        "path_or_url": "docs/DASHBOARD-GUIDE.md",
+        "lines_or_sections": "125-138",
+        "supports": "Names the current empirical report an uncertainty atlas.",
+        "revision_or_access_date": "Git revision 0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+        "sha256_if_local": "b188cf56dd9c45814c24743f78041e0c96e0127bed7f248803d42add836fb6e9"
+      },
+      {
+        "path_or_url": "https://physics.nist.gov/cuu/Uncertainty/coverage.html",
+        "lines_or_sections": "Expanded uncertainty and coverage factor",
+        "supports": "Distinguishes standard and expanded uncertainty and their confidence conventions.",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null
+      }
+    ],
+    "findings": [
+      "The older ladder remains; the current atlas requires finite nonzero central value and positive finite uncertainty,plots the ratio logarithmically,and retains unplottable records.",
+      "Reader-facing prose, matching forms and pictographs retained byte for byte."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Local source comparison. Prior external-source reviews are inherited with their existing dates, not re-fetched. No new physical validation or independent kernel replay."
+  }
+}

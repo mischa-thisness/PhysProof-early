@@ -1,0 +1,71 @@
+{
+  "id": "superconductivity",
+  "author": "Codex session 954 integrator, with independent source reviews a1_reflection_map and u0_rectangle_audit",
+  "recorded_at": "2026-10-13T17:00:43.921868+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/physics/entries/superconductivity.json",
+    "sha256": "97c6fcdc11bc87fb633bf3e74be63499396afa943343b5e6ee2d316d616ddaab"
+  },
+  "entry": {
+    "id": "superconductivity",
+    "title": "Superconductivity",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Superconductivity is a phase characterized by electrical transport without DC resistance and magnetic-field expulsion under appropriate conditions. Conventional superconductors are commonly modeled through paired electrons and a coherent condensate.</p>\n<p class=\"entry-scope\">Critical temperature, field and current depend on the material. A simple gap or transition-temperature benchmark does not by itself establish a general microscopic theory of superconductivity.</p>\n\n<p>Source: <code>PhysProof/Validation/CondensedMatter/SuperconductorTest.lean</code></p>\n",
+    "review": {
+      "source": "https://journals.aps.org/pr/abstract/10.1103/PhysRev.108.1175",
+      "date": "2026-10-13",
+      "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+      "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification."
+    },
+    "match_terms": [
+      "superconductivity",
+      "superconductor",
+      "superconductors",
+      "Meissner effect"
+    ],
+    "source_references": [
+      "https://journals.aps.org/pr/abstract/10.1103/PhysRev.108.1175",
+      "https://www.nist.gov/ncnr/flux-lattice-superconductors-and-melting",
+      "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://journals.aps.org/pr/abstract/10.1103/PhysRev.108.1175",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Bardeen–Cooper–Schrieffer1957 abstract",
+        "supports": "Pair-correlated superconducting phase and Meissner effect within conventional microscopic model."
+      },
+      {
+        "path_or_url": "https://www.nist.gov/ncnr/flux-lattice-superconductors-and-melting",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Opening research description",
+        "supports": "Small-field Meissner expulsion and type-II vortex/pinning qualifications."
+      },
+      {
+        "path_or_url": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+        "revision_or_access_date": "Git revision 0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+        "sha256_if_local": "5ee24bff82a296be68dfa874ea506990b820227a67ea80ef34b622b0c9d49072",
+        "lines_or_sections": "185-253,294-318,389-400; BCSGapRatio.lean:210",
+        "supports": "The BCS formula enclosure and stored interval comparison do not establish a microscopic theory. Measurement-source caveats remain; YBCO rejects a specified cap without identifying a pairing mechanism."
+      }
+    ],
+    "findings": [
+      "The BCS formula enclosure and stored interval comparison do not establish a microscopic theory. Measurement-source caveats remain; YBCO rejects a specified cap without identifying a pairing mechanism.",
+      "Reader-facing prose, matching forms and pictographs retained byte for byte."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Local source comparison. Prior external-source reviews are inherited with their existing dates, not re-fetched. No new physical validation or independent kernel replay."
+  }
+}

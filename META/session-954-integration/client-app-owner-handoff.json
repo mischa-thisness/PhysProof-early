@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "Owner-approved narrow release after signed branch submission",
+  "owner": "codex-stoke-paper-web",
+  "original_claim": "stoke-paper-catalog-2026-10-13",
+  "released_path": "dashboard/src/html/client-app.js",
+  "retained_paths": [
+    ".agents/skills/papers-index/SKILL.md",
+    "dashboard/src/data/glossary-coverage.json"
+  ],
+  "replacement_claim": "stoke-paper-catalog-retained-2026-10-13",
+  "authorization": "Direct human reply in Choose a work topic: Yes—coordinate the file handoff. Verified through read_thread, userMessage 01a1362a-b886-7253-874a-d5decff1c004.",
+  "recipient_thread": "01a135a3-3ee5-72c3-8288-2f558995790d",
+  "recipient_worktree": "/home/mischa/.codex/worktrees/session-954-landing/PhysProof",
+  "proposed_patch": "META/validation-dashboard-finish-2026-10-13/client-app.patch",
+  "proposed_patch_sha256": "5b32b7dc5d2405db836b25f7a067909247430747a282a2386c61d74b7ad64295",
+  "overlap_review": "Paper change adds exactly one PP_PAPERS card. Proposed patch modifies separate experimental-display sections. git apply --check succeeds against tested source 2addaa05157a6ca27d72af5f763c4496a0bf128a. It has not been applied or independently validated here.",
+  "preservation": "The signed submitted paper branch and web-claim evidence preserve the Papers card and remaining integration work. Release permits the recipient to claim client-app.js; it does not discard the card, certify the recipient patch, or authorize publication of unrelated STOKE work.",
+  "completion_evidence": "Registry history records submission, owner release and replacement claim. The recipient receives the exact pushed SHA and release state through the authorized thread handoff."
+}

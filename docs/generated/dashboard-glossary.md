@@ -262,7 +262,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Replaced theorem-count an
 <p>Source: <code>docs/PROJECT-CONTEXT.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Confirmed strategic grouping against implementation rather than inferring a connected component or a completed proof.
+Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
 
 ## layer / track / phase (graph lenses) {#graph-lenses}
 
@@ -271,7 +271,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Confirmed strategic group
 <p>A lens can change band placement, colors and which nodes are shown. It does not change the underlying proof dependencies. Layer and track labels are project organization choices, not mathematical proofs that the displayed graph has that structure.</p>
 <p>Intuition: the same city can be grouped by district or transport network, or cropped around current roadworks. Changing the view helps inspection without changing the roads.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected the claim that lenses merely recolor fixed nodes and that only three or four exist.
+Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
 
 ## the Living Proof {#living-proof}
 
@@ -1723,7 +1723,7 @@ Source reviewed 2026-10-11 at revision 72557a81c957 · Corrected the encoded Lan
 <p class="entry-references"><a href="https://arxiv.org/abs/1705.08023" target="_blank" rel="noopener">Primary reference 1</a></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed.
+Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
 
 ## Landauer's principle {#landauer}
 
@@ -1919,7 +1919,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p class="entry-references"><a href="https://arxiv.org/abs/1705.08023" target="_blank" rel="noopener">Primary reference 1</a> · <a href="https://arxiv.org/abs/2301.10063" target="_blank" rel="noopener">Primary reference 2</a></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed.
+Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
 
 ## ultimate laptop (Lloyd) {#ultimate-laptop}
 
@@ -3150,7 +3150,7 @@ Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, s
 <p>The context group is the one-hop neighborhood of these frontier nodes; it is not a proof that every prerequisite is already established or that a cascade will close.</p>
 <p>Intuition: the lens crops a map around unfinished work. It changes the presentation, not the dependencies or proof obligations.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected context from neighbors of attackable-only nodes to neighbors of all displayed frontier nodes.
+Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
 
 ## heat / recency (graph color modes) {#graph-color-modes}
 
@@ -3159,7 +3159,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected context from ne
 <p>These are display overlays. A high dependent count does not prove that resolving the node will complete its dependents, and a recent session value is not always a newly completed proof.</p>
 <p>Intuition: the same map can be shaded by connectivity or recorded activity. Neither shading changes its roads or certifies their condition.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Replaced guaranteed cascade interpretation with the actual color inputs and recency fallback.
+Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
 
 ## Proof Atlas (the /atlas view) {#proof-atlas}
 
@@ -3479,7 +3479,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Disjointness proves no co
 <p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.
+Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
 
 ## Precision ladder {#precision-ladder}
 
@@ -3488,7 +3488,7 @@ Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, s
 <p>Sources: <code>dashboard/src/html/client-app.js</code> (older precision-ladder function), <code>dashboard/src/html/validation-report.js</code> (current uncertainty atlas), <code>docs/DASHBOARD-GUIDE.md</code> and <a href="https://physics.nist.gov/cuu/Uncertainty/coverage.html" target="_blank" rel="noopener">NIST uncertainty conventions</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 72557a81c957 · Distinguished the older named precision ladder from the current uncertainty atlas; checked ratio eligibility and uncertainty-convention limits.
+Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
 
 ## build-queue {#build-queue}
 
@@ -3543,7 +3543,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The full entry correctly 
 <p>Under the coordination contract, the named integrator owns this global workflow. A worker supplies scoped changes and evidence from its own worktree rather than invoking supersession independently.</p>
 <p>Like an opening inspection, it records the checks that ran; a completed checklist does not guarantee every mathematical statement or physical interpretation is correct.</p>
 
-Source review needs renewal · source changed: Makefile
+Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
 
 ## TestablePrediction {#testable-prediction}
 
@@ -3631,7 +3631,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The entry correctly separ
 <p>Source: <code>docs/AUDIT-PROTOCOL.md</code></p>
 
 
-Source review needs renewal · source changed: Makefile
+Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
 
 ## difficulty calibration {#calibration}
 
@@ -3875,7 +3875,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected the implication
 <p>These are source and ledger summaries, not a complete kernel-generated list of all mathematical prerequisites. The report consumes Sketch DB information; it does not verify the sketch or produce its completion estimate.</p>
 <p>It resembles an itemized work note assembled from several ledgers, whose entries still need checking against the actual job.</p>
 
-Source review needs renewal · source changed: Makefile
+Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
 
 ## Lean 4 (proof assistant) {#lean4}
 
@@ -3924,7 +3924,7 @@ Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source r
 <p class="entry-references">Source review: <code>PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean</code>.</p>
 
 
-Source review needs renewal · source changed: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean
+Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
 
 ## transfer matrix {#transfer-matrix}
 
@@ -3934,7 +3934,7 @@ Source review needs renewal · source changed: PhysProof/Physics/QFT/Constructiv
 <p class="entry-references">Source review: <code>PhysProof/Physics/QFT/Constructive/TransferMatrix.lean</code>, <code>PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean</code>.</p>
 
 
-Source review needs renewal · source changed: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean
+Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
 
 ## reflection positivity {#reflection-positivity}
 
@@ -5381,7 +5381,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p>Source: <code>PhysProof/Validation/Omnibus.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
+Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
 
 ## Source revision {#source-revision}
 
@@ -5489,7 +5489,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Validation/CondensedMatter/SuperconductorTest.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
 
 ## Quantum Hall effect {#quantum-hall-effect}
 

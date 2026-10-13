@@ -1,0 +1,64 @@
+{
+  "id": "transfer-matrix",
+  "author": "Codex session 954 integrator, with independent source reviews a1_reflection_map and u0_rectangle_audit",
+  "recorded_at": "2026-10-13T17:00:43.921580+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/transfer-matrix.json",
+    "sha256": "f7b56bf51f9ebbf3ecb1f6b20217d7021e35569174a6b756ce9adbdada768d03"
+  },
+  "entry": {
+    "id": "transfer-matrix",
+    "title": "transfer matrix",
+    "category": {
+      "id": "sec-extended",
+      "title": "Physics & information theory (extended)"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A transfer operator advances a lattice system by one Euclidean time step. When $T=e^{-aH}$ with suitable positive spectral data, the gap between energies corresponding to eigenvalues $\\lambda_0&gt;\\lambda_1&gt;0$ is $a^{-1}\\log(\\lambda_0/\\lambda_1)$.</p>\n<p class=\"entry-scope\">PhysProof’s SpatialLatticeHilbert here is an unrestricted function type, without the claimed L² quotient and completion. Its integral kernel accepts arbitrary measure and temporal action; operator boundedness, integrability and positivity are separate obligations. The exported two-dimensional formulas define selected exponential functions and verify their log-ratio algebra; they do not construct the two largest eigenvalues of the general four-dimensional Wilson operator.</p>\n<!--P:transfer-matrix--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Imagine advancing a stack of lattice slices one slice at a time. Reading physical decay rates from that advance requires a genuine operator and its spectrum, not just numbers shaped like exponentials.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/QFT/Constructive/TransferMatrix.lean</code>, <code>PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean</code>.</p>\n",
+    "review": {
+      "source": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "sources": [
+        "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean"
+      ],
+      "date": "2026-10-13",
+      "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+      "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification."
+    },
+    "match_terms": [
+      "transfer matrix",
+      "transfer matrices"
+    ],
+    "source_references": [
+      "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full original definition and surrounding prose examined; corrected definition, scope and analogy reviewed together against the cited evidence."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+        "revision_or_access_date": "Git revision 0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+        "sha256_if_local": "4355a5c2a047b894e2f862e47a4566d5af9868b089765e0c1c84cb3c571296cd",
+        "lines_or_sections": "136–193;354–374;1153–1228",
+        "supports": "Function carrier, arbitrary integral kernel, conditional factorization and selected 2D formulas."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+        "revision_or_access_date": "Git revision 0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+        "sha256_if_local": "bd5bc655c2fc192a4c56bc7e2b930f6644def8423bfded952227e2bd2d831bb3",
+        "lines_or_sections": "500; TransferMatrix.lean:136,174,354,582,1160-1219",
+        "supports": "The unrestricted function carrier and conditional or axiom-dependent factorization remain. Exponential formulas and log-ratio algebra do not construct the general four-dimensional spectrum; TransferMatrix source itself is unchanged."
+      }
+    ],
+    "findings": [
+      "The unrestricted function carrier and conditional or axiom-dependent factorization remain. Exponential formulas and log-ratio algebra do not construct the general four-dimensional spectrum; TransferMatrix source itself is unchanged.",
+      "Reader-facing prose, matching forms and pictographs retained byte for byte."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Local source comparison. Prior external-source reviews are inherited with their existing dates, not re-fetched. No new physical validation or independent kernel replay."
+  }
+}
