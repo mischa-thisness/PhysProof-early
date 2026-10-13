@@ -1,8 +1,8 @@
 $ python3 scripts/tests/test-session-lifecycle.py
 
-.....................
+......................
 ----------------------------------------------------------------------
-Ran 21 tests in 2.241s
+Ran 22 tests in 2.159s
 
 OK
 
@@ -11,7 +11,7 @@ $ python3 tests/test-session-workflow.py
 
 .......................
 ----------------------------------------------------------------------
-Ran 23 tests in 0.252s
+Ran 23 tests in 0.232s
 
 OK
 
@@ -46,7 +46,7 @@ test_unscoped_disagreement_stays_flagged_across_authors (__main__.ContinuityTest
 test_valid_later_account_cannot_hide_missing_evidence_in_another_scope (__main__.ContinuityTests.test_valid_later_account_cannot_hide_missing_evidence_in_another_scope) ... ok
 
 ----------------------------------------------------------------------
-Ran 26 tests in 0.033s
+Ran 26 tests in 0.039s
 
 OK
 
@@ -88,7 +88,7 @@ test_submodule_commit_is_behind (__main__.WatchdogBehindHead.test_submodule_comm
 test_unknown_root_is_behind (__main__.WatchdogBehindHead.test_unknown_root_is_behind) ... ok
 
 ----------------------------------------------------------------------
-Ran 31 tests in 2.899s
+Ran 31 tests in 2.939s
 
 OK
 
@@ -97,7 +97,7 @@ $ python3 tests/test-end-session-commit-refusal.py
 
 ....
 ----------------------------------------------------------------------
-Ran 4 tests in 0.034s
+Ran 4 tests in 0.033s
 
 OK
 
@@ -106,7 +106,7 @@ $ python3 tests/end-session-assigned-artifacts.py
 
 ....
 ----------------------------------------------------------------------
-Ran 4 tests in 0.156s
+Ran 4 tests in 0.155s
 
 OK
 
@@ -120,7 +120,7 @@ proof-delta: the arithmetic, through the shipped functions
   ok   5  non-integer headline is unavailable (unavailable)
   ok   6  rendering never produces a doubled sign (+3/+0/-2/unavailable)
 proof-delta: host portability of the helpers
-  ok   7  portable mtime/size work here (age 703s, size 3369B); GNU 'stat -c' alone gives an epoch-sized age
+  ok   7  portable mtime/size work here (age 857s, size 3369B); GNU 'stat -c' alone gives an epoch-sized age
   ok   7b missing file yields 0, not an error (0)
 proof-delta: mutation control
   ok   8  post-recount state (no headline_done) declines instead of guessing
@@ -180,21 +180,21 @@ Case D: dashboard/src commit inside the autonomous loop
 
 deploy-notice: 18 passed, 0 failed
 
-10:30AM INF 0 commits scanned.
-10:30AM INF scanned ~92 bytes (92 bytes) in 17.5ms
-10:30AM INF no leaks found
-10:30AM INF 0 commits scanned.
-10:30AM INF scanned ~6 bytes (6 bytes) in 17.3ms
-10:30AM INF no leaks found
-10:30AM INF 0 commits scanned.
-10:30AM INF scanned ~5 bytes (5 bytes) in 17.1ms
-10:30AM INF no leaks found
-10:30AM INF 0 commits scanned.
-10:30AM INF scanned ~6 bytes (6 bytes) in 16.8ms
-10:30AM INF no leaks found
-10:30AM INF 0 commits scanned.
-10:30AM INF scanned ~6 bytes (6 bytes) in 17.5ms
-10:30AM INF no leaks found
+10:32AM INF 0 commits scanned.
+10:32AM INF scanned ~92 bytes (92 bytes) in 16.7ms
+10:32AM INF no leaks found
+10:32AM INF 0 commits scanned.
+10:32AM INF scanned ~6 bytes (6 bytes) in 16.3ms
+10:32AM INF no leaks found
+10:32AM INF 0 commits scanned.
+10:32AM INF scanned ~5 bytes (5 bytes) in 15.6ms
+10:32AM INF no leaks found
+10:32AM INF 0 commits scanned.
+10:32AM INF scanned ~6 bytes (6 bytes) in 15.9ms
+10:32AM INF no leaks found
+10:32AM INF 0 commits scanned.
+10:32AM INF scanned ~6 bytes (6 bytes) in 16ms
+10:32AM INF no leaks found
 
 exit=0
 $ bash -n scripts/start-session.sh scripts/end-session.sh scripts/superend-session.sh scripts/session-loop.sh scripts/_session-lib.sh scripts/start-parallel-session.sh
