@@ -74,7 +74,7 @@ class EvidenceBoundaries(unittest.TestCase):
         self.assertEqual(sum(r['metadata_pass'] is False for r in audited), 6)
         self.assertTrue(all(r['review_status'] == 'unreviewed' for r in audited if r['name'] != 'hydrogen_2s_6p_2026'))
         self.assertEqual(sum(r['review_status'] == 'reviewed_bound' for r in audited), 1)
-        self.assertEqual(data['counts']['reviewed'], 20)
+        self.assertEqual(data['counts']['reviewed'], 22)
         for row in audited:
             for step in row['evidence_audit']['steps']:
                 line = (ROOT / step['file']).read_text().splitlines()[step['line'] - 1]
@@ -134,6 +134,58 @@ class EvidenceBoundaries(unittest.TestCase):
         names = {'margolus_levitin_saturation_coefficient', 'bcs_gap_ratio',
                  'buzek_hillery_universal_1to2_ceiling',
                  'lamas_linares_photon_cloning_fidelity'}
+        reviews = [r for r in authored['trails'] if names.intersection(r['measurements'])]
+        self.assertEqual(len(reviews), 4)
+        for review in reviews:
+            required = {review['file'], 'lean-toolchain', 'lake-manifest.json'}
+            required.update(s['file'] for s in review['steps'])
+            self.assertTrue(required <= set(review['inputs']))
+            self.assertTrue(unified.review_current(ROOT, review))
+            for source in review['inputs']:
+                with self.subTest(row=review['measurements'], stale_source=source):
+                    changed = deepcopy(review)
+                    changed['inputs'][source] = '0' * 64
+                    self.assertFalse(unified.review_current(ROOT, changed))
+
+    def test_quantum_protocol_reviews_preserve_model_and_record_boundaries(self):
+        data = json.loads((ROOT / unified.OUTPUT).read_text())
+        rows = {r['lean_def']: r for r in data['rows']}
+        expected = {
+            'teleportation_fidelity': 'PhysProof.teleportation_interval_above_classical_channel',
+            'sdc_quantum_theoretical_maximum':
+                'PhysProof.sdc_quantum_max_operational_matches_derived',
+        }
+        for name, declaration in expected.items():
+            row = rows[name]
+            self.assertEqual(row['review_status'], 'reviewed_bound')
+            self.assertIn(declaration, {s['name'] for s in row['trail']})
+            self.assertNotIn('evidence_audit', row)
+        self.assertIn('six-Pauli-input average', rows['teleportation_fidelity']['review']['claim'])
+        self.assertIn('postselection', rows['teleportation_fidelity']['review']['limits'])
+        self.assertIn('single-use', rows['sdc_quantum_theoretical_maximum']['review']['claim'])
+        self.assertIn('asymptotic', rows['sdc_quantum_theoretical_maximum']['review']['limits'])
+        for name in ['hom_dip_hom_1987', 'hom_dip_on_chip_modern', 'hom_classical_ceiling',
+                     'entanglement_distance', 'sycamore_xeb', 'sdc_linear_optics_classical_bound']:
+            with self.subTest(unreviewed_neighbor=name):
+                self.assertEqual(rows[name]['review_status'], 'unreviewed')
+                self.assertNotIn('review', rows[name])
+                self.assertNotIn('evidence_audit', rows[name])
+        self.assertIn('CITATION DEFECT', rows['hom_dip_on_chip_modern']['reference'])
+        for name in ['barreiro_2008_sdc_capacity', 'williams2017_sdc_capacity']:
+            row = rows[name]
+            self.assertEqual(row['review_status'], 'reviewed_bound')
+            self.assertIn('does not derive this noisy fitted capacity', row['review']['limits'])
+        original = {(r['source_path'], r['name']): r for r in
+                    json.loads((ROOT / 'data/experiment-benchmark.json').read_text())['experiments']}
+        self.assertEqual(set(original), {(r['source_path'], r['name']) for r in data['rows']})
+        for row in data['rows']:
+            for field in ['value', 'uncertainty', 'theory_bound']:
+                self.assertEqual(row.get(field), original[(row['source_path'], row['name'])].get(field))
+
+    def test_quantum_protocol_reviews_bind_every_cited_source_and_pin(self):
+        authored = json.loads((ROOT / unified.REVIEW).read_text())
+        names = {'teleportation_fidelity', 'sdc_quantum_theoretical_maximum',
+                 'barreiro_2008_sdc_capacity', 'williams2017_sdc_capacity'}
         reviews = [r for r in authored['trails'] if names.intersection(r['measurements'])]
         self.assertEqual(len(reviews), 4)
         for review in reviews:

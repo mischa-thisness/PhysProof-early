@@ -1,0 +1,26 @@
+{
+  "reviewer": "Codex independent validation inventory reviewer (/root/validation_inventory)",
+  "date": "2026-10-13",
+  "status": "accepted_frozen_source_before_commit",
+  "combined_dependency_parent": "5c36c78ea8192f85134034feae83f6be275c5a0c",
+  "reviewed_source_hashes": {
+    "data/validation-trails.json": "f1274cdce268ceefeb61fe5403b941585cebc969e73389286e1ba92f93b5c670",
+    "scripts/build-unified-validation.py": "c45bbe23450cb6a6342601ac5a20414e5766d73df10891d61ea09308f8f06f0c",
+    "tests/test-unified-validation.py": "99d272b43877a11f1e089735ad4ba9d63a3c52769d23ac8440eb18f35817abc9",
+    "dashboard/src/html/validation-report.js": "cf161d75a32f4da70a15da83035444199fe1ba849bea4842a25f7826c713ba0e",
+    "tests/validation-report-test.mjs": "06a2f3cea1deb6f2b4f4662a7b32f3d697ab6df57e473ef5b1b7f2eae4d6bfe0"
+  },
+  "method": "Independent read-only semantic, source-pin, historical-preservation, route and rendered-evidence inspection; did not run new Lean builds.",
+  "findings": [
+    "Two new reviewed-bound rows only; all HOM rows stay unreviewed under current binary schema.",
+    "Teleportation six-Pauli average, known-input and postselection limits retained.",
+    "Superdense single-use zero-error four-message bound kept separate from noisy/asymptotic capacities.",
+    "Previous coding reviews preserved exactly in historical archive, with dated scoped followups.",
+    "All six dependency proof blobs retain exact accepted hashes and signed lineage.",
+    "Existing source-viewer route and scientific field matching preserved; missing/renamed HOM source-lead negative controls present.",
+    "All five current source hashes match tested-copy receipt.",
+    "Corrected desktop and phone captures inspected: UTF-8 clean, desktop complete, phone fits.",
+    "Fourteen catalogue tests and report regressions pass; source-shell smoke has zero page errors, with five documented fixture soft warnings; real bundle build passes."
+  ],
+  "remaining": "Exact signed final commit and submission verification, then integrator-owned combined release gates and publication."
+}
