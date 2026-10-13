@@ -6,9 +6,9 @@ phase: 10
 difficulty: easy
 blocks:
 blockedBy: testable_prediction
-desc: Three superdense-coding benchmark values testing whether a single qubit + prior entanglement can carry more than 1 classical bit — Barreiro 2008 (Nature Physics 4, 282) experimental 1.63 ± 0.006 bits/qubit via hyperentanglement-assisted Bell-state measurement, classical linear-optics bound log2(3) ≈ 1.585 bits/qubit (three outcome classes in a restricted Bell-state analyzer), and the quantum theoretical maximum 2 bits/qubit (perfect 4-state Bell-state measurement). A separate refutation shows that the encoded Barreiro interval is not contained in the rival band [2.1, infinity).
-relevance: Superdense coding (Bennett-Wiesner 1992) is one of the simplest quantum-information protocols: two shared qubits of entanglement let Alice send 2 classical bits to Bob while physically transmitting only 1 qubit. The trick is that Alice applies one of 4 Pauli operators to her half of a Bell pair, which rotates the joint state to one of 4 orthogonal Bell states; Bob then performs a Bell-state measurement to recover 2 bits. The classical capacity of a 1-qubit channel is 1 bit (Holevo bound for a qubit alone), so superdense coding doubles it via entanglement. Experimentally the catch is Bell-state measurement: in linear optics, a Bell-state analyzer using only beamsplitters and detectors resolves two Bell states and groups the other two into a third outcome class (the conventional restricted analyzer described by Barreiro et al.), capping the capacity at log2(3) ≈ 1.585 bits/qubit. Barreiro, Wei, and Kwiat (2008) circumvented this by encoding in two degrees of freedom (polarization + orbital angular momentum, a.k.a. hyperentanglement) to achieve a 1.630 ± 0.006 bits/qubit capacity, beating the linear-optics bound and approaching the full quantum max of 2 bits/qubit. This file publishes the three key numbers as rational literals with appropriate theoretical bounds.
-diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency theorems + two secondary identity theorems (Barreiro beats classical bound; quantum max > classical bound) + one rival-band refutation for the encoded Barreiro datum. All numeric facts are rational literals (Barreiro 163/100 ± 6/1000; classical log2(3) ≈ 1585/1000 ± 1/1000 truncation; quantum 2 ± 0); containment checks close by norm_num. Zero sorrys, zero project axioms beyond standard Lean foundations. Uses Dimension.dimensionless throughout (all three observables are bits-per-qubit rates). Domain override via @dashboard YAML specifies quantum_info (filename prefix "SuperDense" doesn't match the ["Bell", "Teleportation"] prefix rule).
+desc: An imported operator proof establishes a sharp four-message single-use zero-error limit for arbitrary finite shared states and deterministic local CPTP encoders, with an explicit Bell decoder attaining it. Three superdense-coding benchmark values testing whether a single qubit + prior entanglement can carry more than 1 classical bit — Barreiro 2008 (Nature Physics 4, 282) experimental 1.63 ± 0.006 bits/qubit via hyperentanglement-assisted Bell-state measurement, classical linear-optics bound log2(3) ≈ 1.585 bits/qubit (three outcome classes in a restricted Bell-state analyzer), and the quantum theoretical maximum 2 bits/qubit (perfect 4-state Bell-state measurement). A separate refutation shows that the encoded Barreiro interval is not contained in the rival band [2.1, infinity).
+relevance: Superdense coding (Bennett-Wiesner 1992) is one of the simplest quantum-information protocols: one shared Bell pair lets Alice send 2 classical bits to Bob while physically transmitting only 1 qubit. The trick is that Alice applies one of 4 Pauli operators to her half of a Bell pair, which rotates the joint state to one of 4 orthogonal Bell states; Bob then performs a Bell-state measurement to recover 2 bits. The classical capacity of a 1-qubit channel is 1 bit (Holevo bound for a qubit alone), so superdense coding doubles it via entanglement. Experimentally the catch is Bell-state measurement: in linear optics, a Bell-state analyzer using only beamsplitters and detectors resolves two Bell states and groups the other two into a third outcome class (the conventional restricted analyzer described by Barreiro et al.), capping the capacity at log2(3) ≈ 1.585 bits/qubit. Barreiro, Wei, and Kwiat (2008) circumvented this by encoding in two degrees of freedom (polarization + orbital angular momentum, a.k.a. hyperentanglement) to achieve a 1.630 ± 0.006 bits/qubit capacity, beating the linear-optics bound and approaching the full quantum max of 2 bits/qubit. This file publishes the three key numbers as rational literals with appropriate theoretical bounds.
+diffRationale: Preserves three measurements, three TestablePrediction instances, numeric comparisons and the fixed-datum rival-band refutation. Adds an operational bridge from the exact two-bit benchmark to normalized Bell encoding/decoding and the arbitrary-code upper bound. The imported derivation uses a Pauli twirl, local CPTP marginal preservation and positive trace pairing; strict pure-kernel guards check the new results. No noisy asymptotic capacity or restricted-analyzer no-go is inferred. All recorded values and bands remain unchanged.
 ref: Bennett & Wiesner PRL 69 (1992); Lütkenhaus et al. PRA 59 (1999); Barreiro et al. Nature Physics 4 (2008)
 url: https://doi.org/10.1038/nphys919
 links:
@@ -22,7 +22,7 @@ contagion: 0
 /- PLAIN
 Imagine you and a friend each tore off half of a matching ticket stub in advance; later you mail only your half, but by flipping it one of four ways first you let your friend read off two letters instead of one. This file is the **record book** for that trick, drawn here as a rising scale of bits-per-qubit: it pins three exact marks in order — the restricted-analyzer reference (1.585), one lab result (1.63) sitting just above it, and the ideal two-qubit protocol reference (2) — and proves they line up that way, with a check that a reported interval above the ceiling would require revisiting the model or measurement assumptions.
 confidence: 80
-breaks: The rising scale and ticket halves dramatize the protocol, but the file only kernel-proves the numeric ordering 1.585 < 1.63 < 2 plus the fixed-datum rival-band refutation and the log2(4)=2 cross-reference; the actual two-bits-from-one-qubit mechanism is cited prose, not formalized here.
+breaks: The rising scale compares distinct resource models. A separate imported operator proof now constructs the four-message Bell protocol and derives its sharp single-use zero-error limit for arbitrary finite shared states and local quantum channels. The measured noisy capacity, detector assumptions and restricted linear-optics no-go remain external to that theorem.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="16" y1="66" x2="16" y2="18" stroke="var(--text2)"/>
   <line x1="12" y1="62" x2="20" y2="62" stroke="var(--text2)"/>
@@ -154,7 +154,7 @@ rational literals with appropriate theoretical bounds. The Barreiro
 hyperentanglement can surpass the linear-optics bound log₂(3) ≈ 1.585
 bits/qubit (Lütkenhaus-Calsamiglia-Suominen 1999) and approach the
 Bennett-Wiesner quantum maximum of 2 bits/qubit. A rival-band refutation proves that the encoded Barreiro interval is not
-contained in [2.1, infinity); no general physical impossibility theorem is claimed. Zero sorrys, zero project axioms. Domain: quantum_info.
+contained in [2.1, infinity); that comparison is a fixed-datum refutation. The imported SuperdenseCoding theorem now proves at most four perfectly decoded messages for arbitrary finite shared states and deterministic local CPTP encoders, with a Bell protocol attaining four. Noisy/asymptotic capacities and analyzer applicability remain external. Zero sorrys, zero project axioms. Domain: quantum_info.
 -/
 
 /- REFERENCES
@@ -185,6 +185,7 @@ PAPER: Barreiro, Wei & Kwiat, "Beating the channel capacity limit for linear pho
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Physics.Quantum.MerminGHZ
+import PhysProof.Physics.Quantum.SuperdenseCoding
 import Mathlib.Analysis.SpecialFunctions.Log.Base
 
 set_option autoImplicit false
@@ -452,9 +453,9 @@ theorem log2_four_eq_two : Real.logb 2 4 = 2 := by
 
 /-- The encoded value equals log₂ four, and the four explicitly constructed
 Bell states are pairwise orthogonal. The equality and matrix facts are
-kernel checked. A channel model, decoding rule and capacity theorem are
-additional steps; this conjunction alone does not prove a general
-operational upper bound. -/
+kernel checked. This older conjunction alone is not an operational upper
+bound; `sdc_quantum_max_operational_matches_derived` below adds a normalized
+decoder and the sharp single-use bound from `SuperdenseCoding`. -/
 theorem sdc_quantum_max_matches_derived :
     (sdc_quantum_theoretical_maximum.value : ℝ) = Real.logb 2 4
     ∧ ( (star Quantum.MerminGHZ.bellPhiPlus) ⬝ᵥ Quantum.MerminGHZ.bellPsiPlus = 0 ∧
@@ -564,5 +565,50 @@ example : (barreiro_2008_sdc_capacity.value : ℝ) > Real.logb 2 3 :=
   (barreiro2008_window_matches_derived barreiro_2008_sdc_capacity.value_mem_interval).1
 
 assert_no_sorry barreiro2008_window_matches_derived
+
+/-! ## Sharp single-use operational benchmark
+
+The new model quantifies over arbitrary finite shared states, local CPTP
+encoders producing one transmitted qubit, and arbitrary joint POVMs. Its
+perfect-transmission alphabet has at most four messages, and the Bell code
+attains four. No noisy asymptotic capacity or hyperentangled apparatus model
+is inferred from this single-use theorem.
+-/
+
+/-- Every perfectly decoded common-marginal code carries at most the encoded
+two-bit ideal reference. The physical local-CPTP subclass is constructed in
+`SuperdenseCoding.channelCode`; its marginal premise is derived there. -/
+theorem sdc_perfect_code_bits_le_derived {B : Type*} [Fintype B] [DecidableEq B]
+    (C : Quantum.SuperdenseCoding.Code B) (hpos : 0 < C.messages)
+    (hperfect : ∀ a, (C.decoding a * C.encoding a).trace.re = 1) :
+    Real.logb 2 (C.messages : ℝ) ≤ (sdc_quantum_theoretical_maximum.value : ℝ) := by
+  have hm : (C.messages : ℝ) ≤ 4 := by
+    exact_mod_cast Quantum.SuperdenseCoding.perfect_messages_le_four C hperfect
+  have hl := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
+    (by exact_mod_cast hpos : (0 : ℝ) < C.messages) hm
+  simpa only [log2_four_eq_two, sdc_quantum_theoretical_maximum_value] using hl
+
+/-- The stored two-bit value equals the size of an explicitly encoded,
+perfectly decoded alphabet, with a matching arbitrary-code upper bound. -/
+theorem sdc_quantum_max_operational_matches_derived :
+    (sdc_quantum_theoretical_maximum.value : ℝ) =
+      Real.logb 2 (Quantum.SuperdenseCoding.bellCode.messages : ℝ) ∧
+    (∀ a, (Quantum.SuperdenseCoding.bellCode.decoding a *
+      Quantum.SuperdenseCoding.bellCode.encoding a).trace.re = 1) ∧
+    (∀ (B : Type) [Fintype B] [DecidableEq B] (C : Quantum.SuperdenseCoding.Code B),
+      (∀ a, (C.decoding a * C.encoding a).trace.re = 1) → C.messages ≤ 4) := by
+  refine ⟨?_, Quantum.SuperdenseCoding.bellCode_perfect,
+    fun _ _ _ C h ↦ Quantum.SuperdenseCoding.perfect_messages_le_four C h⟩
+  change (sdc_quantum_theoretical_maximum.value : ℝ) = Real.logb 2 4
+  rw [sdc_quantum_theoretical_maximum_value, log2_four_eq_two]
+
+#check sdc_quantum_max_operational_matches_derived
+example : Real.logb 2 (Quantum.SuperdenseCoding.bellCode.messages : ℝ) =
+    (sdc_quantum_theoretical_maximum.value : ℝ) :=
+  sdc_quantum_max_operational_matches_derived.1.symm
+
+assert_pure_kernel sdc_perfect_code_bits_le_derived
+assert_pure_kernel sdc_quantum_max_operational_matches_derived
+#print axioms sdc_quantum_max_operational_matches_derived
 
 end PhysProof
