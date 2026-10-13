@@ -247,13 +247,13 @@ noncomputable def validationChunk0 : List ValidatedPrediction :=
     { Experiment := FluxQuantumDeaverFairbankTest, consistent := fluxQuantumDeaverFairbankTest_consistent },
     -- PhysProof/Validation/CondensedMatter/JosephsonTest.lean:665
     { Experiment := ShapiroStep10GHzTest, consistent := shapiroStep10GHzTest_consistent },
-    -- PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:392
+    -- PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:423
     { Experiment := BCSGapRatioTest, consistent := bcsGapRatioTest_consistent },
-    -- PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:412
+    -- PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:443
     { Experiment := NbCriticalTempTest, consistent := nbCriticalTempTest_consistent },
-    -- PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:431
+    -- PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:462
     { Experiment := LondonPenetrationAlTest, consistent := londonPenetrationAlTest_consistent },
-    -- PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:449
+    -- PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:480
     { Experiment := YBCOCriticalTempTest, consistent := ybcoCriticalTempTest_consistent },
     -- PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean:353
     { Experiment := BBNDeuteriumTest, consistent := bbnDeuteriumTest_consistent },
@@ -543,13 +543,13 @@ noncomputable def validationChunk4 : List ValidatedPrediction :=
     { Experiment := NeutronLifetimeTest, consistent := neutronLifetimeTest_consistent },
     -- PhysProof/Validation/ParticleZooTest.lean:912
     { Experiment := MuonLifetimeTest, consistent := muonLifetimeTest_consistent },
-    -- PhysProof/Validation/QuantumCloningTest.lean:461
+    -- PhysProof/Validation/QuantumCloningTest.lean:462
     { Experiment := BuzekHilleryCeilingTest, consistent := buzekHilleryCeilingTest_consistent },
-    -- PhysProof/Validation/QuantumCloningTest.lean:470
+    -- PhysProof/Validation/QuantumCloningTest.lean:471
     { Experiment := LamasLinaresCloningTest, consistent := lamasLinaresCloningTest_consistent },
-    -- PhysProof/Validation/QuantumCloningTest.lean:477
+    -- PhysProof/Validation/QuantumCloningTest.lean:478
     { Experiment := CumminsNMRCloningTest, consistent := cumminsNMRCloningTest_consistent },
-    -- PhysProof/Validation/QuantumCloningTest.lean:484
+    -- PhysProof/Validation/QuantumCloningTest.lean:485
     { Experiment := SciarrinoPhaseCovariantTest, consistent := sciarrinoPhaseCovariantTest_consistent },
     -- PhysProof/Validation/QuantumGravity/BekensteinTest.lean:420
     { Experiment := SgrABekensteinTest, consistent := sgrABekensteinTest_consistent },
@@ -684,11 +684,11 @@ noncomputable def validationChunk5 : List ValidatedPrediction :=
     { Experiment := TeleportationTest, consistent := teleportationTest_consistent },
     -- PhysProof/Validation/QuantumInfo/TeleportationTest.lean:251
     { Experiment := SycamoreXebTest, consistent := sycamoreXebTest_consistent },
-    -- PhysProof/Validation/QuantumSpeedLimitTest.lean:356
+    -- PhysProof/Validation/QuantumSpeedLimitTest.lean:355
     { Experiment := MandelstamTammCoefficientTest, consistent := mandelstamTammCoefficientTest_consistent },
-    -- PhysProof/Validation/QuantumSpeedLimitTest.lean:365
+    -- PhysProof/Validation/QuantumSpeedLimitTest.lean:364
     { Experiment := MargolusLevitinCoefficientTest, consistent := margolusLevitinCoefficientTest_consistent },
-    -- PhysProof/Validation/QuantumSpeedLimitTest.lean:372
+    -- PhysProof/Validation/QuantumSpeedLimitTest.lean:371
     { Experiment := LloydComputationCoefficientTest, consistent := lloydComputationCoefficientTest_consistent },
     -- PhysProof/Validation/SATHardnessTest.lean:635
     { Experiment := Sat3FirstMomentN60Test, consistent := sat3FirstMomentN60Test_consistent },
@@ -740,7 +740,7 @@ noncomputable def refutationRegistry : List RefutedBound :=
     { datum := josephson_cgpm_1988, rivalBand := (Set.Icc (0 : ℝ) 0), refuted := josephson_excludes_zero },
     -- PhysProof/Validation/CondensedMatter/JosephsonTest.lean:549
     { datum := josephson_cgpm_1988, rivalBand := (Set.Icc (0 : ℝ) 1), refuted := josephson_cgpm_disjoint_from_classical },
-    -- PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:348
+    -- PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:380
     { datum := ybco_critical_temp, rivalBand := (Set.Icc (0 : ℝ) 40), refuted := ybco_exceeds_bcs_limit_violates },
     -- PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean:423
     { datum := bbn_lithium7_observed, rivalBand := (Set.Icc (537 / 100 : ℝ) (587 / 100)), refuted := bbn_lithium7_not_consistent_with_sbbn_band },
@@ -851,11 +851,11 @@ noncomputable def refutationRegistry : List RefutedBound :=
     { datum := top_mass_world, rivalBand := (Set.Icc (0 : ℝ) 100), refuted := technicolor_light_top_violates },
     -- PhysProof/Validation/ParticlePhysics/WBosonTest.lean:249
     { datum := w_boson_mass_cms, rivalBand := (Set.Icc (8042/100) (8045/100)), refuted := cdf_anomaly_inconsistent },
-    -- PhysProof/Validation/QuantumCloningTest.lean:493
+    -- PhysProof/Validation/QuantumCloningTest.lean:494
     { datum := sciarrino_1to3_phase_covariant_cloning, rivalBand := (Set.Icc (7 / 9 : ℝ) (85 / 100)), refuted := sciarrino_yaml_085_bound_unprovable },
-    -- PhysProof/Validation/QuantumCloningTest.lean:541
+    -- PhysProof/Validation/QuantumCloningTest.lean:542
     { datum := lamas_linares_photon_cloning_fidelity, rivalBand := (Set.Ici (95 / 100 : ℝ)), refuted := perfect_cloning_falsified },
-    -- PhysProof/Validation/QuantumCloningTest.lean:567
+    -- PhysProof/Validation/QuantumCloningTest.lean:568
     { datum := lamas_linares_photon_cloning_fidelity, rivalBand := (Set.Ici (96 / 100 : ℝ)), refuted := supra_buzek_hillery_falsified },
     -- PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean:288
     { datum := lqc_critical_density_ratio, rivalBand := (Set.Ici (1 : ℝ)), refuted := lqc_transplanckian_bounce_falsified },
@@ -897,11 +897,11 @@ noncomputable def refutationRegistry : List RefutedBound :=
     { datum := barreiro_2008_sdc_capacity, rivalBand := (Set.Ici (21/10 : ℝ)), refuted := trans_quantum_sdc_rate_falsified },
     -- PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean:90
     { datum := williams2017_sdc_capacity, rivalBand := (Set.Iic (Real.logb 2 3)), refuted := williams2017_refutes_three_state_band },
-    -- PhysProof/Validation/QuantumSpeedLimitTest.lean:379
+    -- PhysProof/Validation/QuantumSpeedLimitTest.lean:378
     { datum := mandelstam_tamm_saturation_coefficient, rivalBand := (Set.Iic (1 : ℝ)), refuted := sub_mandelstam_tamm_evolution_falsified },
-    -- PhysProof/Validation/QuantumSpeedLimitTest.lean:403
+    -- PhysProof/Validation/QuantumSpeedLimitTest.lean:402
     { datum := mandelstam_tamm_saturation_coefficient, rivalBand := (Set.Iio mtSaturationCoefficient), refuted := sub_mandelstam_tamm_evolution_falsified_tight },
-    -- PhysProof/Validation/QuantumSpeedLimitTest.lean:434
+    -- PhysProof/Validation/QuantumSpeedLimitTest.lean:433
     { datum := mandelstam_tamm_saturation_coefficient, rivalBand := (Set.Iio ((15707 : ℝ) / 10000)), refuted := sub_mandelstam_tamm_evolution_falsified_rational },
     -- PhysProof/Validation/SolarComputeTest.lean:378
     { datum := biosphere_neuronal_rate_measurement, rivalBand := (Set.Ici ((69 : ℝ) * 10 ^ 44)), refuted := biosphere_below_sun_compute_ceiling_falsified },
@@ -936,13 +936,13 @@ noncomputable def bandRegistry : List BandClaim :=
     { datum := flux_quantum_deaver_fairbank, band := (Set.Icc (204 / 100 : ℝ) (210 / 100)), holds := flux_quantum_matches_h_over_2e },
     -- PhysProof/Validation/CondensedMatter/JosephsonTest.lean:440
     { datum := shapiro_step_10ghz, band := (Set.Icc (202 / 10 : ℝ) (212 / 10)), holds := shapiro_step_confirms_josephson_relation },
-    -- PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:256
+    -- PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:255
     { datum := bcs_gap_ratio, band := (Set.Icc (350/100 : ℝ) (356/100)), holds := bcs_gap_ratio_consistent },
-    -- PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:297
+    -- PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:329
     { datum := london_penetration_al, band := (Set.Icc (30 : ℝ) 70), holds := london_penetration_al_consistent },
-    -- PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:313
+    -- PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:345
     { datum := nb_critical_temp, band := (Set.Icc (9 : ℝ) 10), holds := nb_is_conventional },
-    -- PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:332
+    -- PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:364
     { datum := ybco_critical_temp, band := (Set.Icc (85 : ℝ) 100), holds := ybco_critical_temp_consistent },
     -- PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean:203
     { datum := m87_shadow_diameter, band := (Set.Icc (38 : ℝ) 46), holds := m87_shadow_consistent_with_gr },

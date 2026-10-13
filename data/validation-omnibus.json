@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-11T20:00:42.446925+00:00",
+  "generated": "2026-10-13T16:50:15.618459+00:00",
   "module": "PhysProof/Validation/Omnibus.lean",
   "registered_predictions": 249,
   "registered_refutations": 88,
@@ -789,28 +789,28 @@
       "theorem": "bcsGapRatioTest_consistent",
       "alpha": "BCSGapRatioTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 392,
+      "line": 423,
       "measurement": "bcs_gap_ratio"
     },
     {
       "theorem": "nbCriticalTempTest_consistent",
       "alpha": "NbCriticalTempTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 412,
+      "line": 443,
       "measurement": "nb_critical_temp"
     },
     {
       "theorem": "londonPenetrationAlTest_consistent",
       "alpha": "LondonPenetrationAlTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 431,
+      "line": 462,
       "measurement": "london_penetration_al"
     },
     {
       "theorem": "ybcoCriticalTempTest_consistent",
       "alpha": "YBCOCriticalTempTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 449,
+      "line": 480,
       "measurement": "ybco_critical_temp"
     },
     {
@@ -1755,28 +1755,28 @@
       "theorem": "buzekHilleryCeilingTest_consistent",
       "alpha": "BuzekHilleryCeilingTest",
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 461,
+      "line": 462,
       "measurement": "buzek_hillery_universal_1to2_ceiling"
     },
     {
       "theorem": "lamasLinaresCloningTest_consistent",
       "alpha": "LamasLinaresCloningTest",
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 470,
+      "line": 471,
       "measurement": "lamas_linares_photon_cloning_fidelity"
     },
     {
       "theorem": "cumminsNMRCloningTest_consistent",
       "alpha": "CumminsNMRCloningTest",
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 477,
+      "line": 478,
       "measurement": "cummins_nmr_cloning_fidelity"
     },
     {
       "theorem": "sciarrinoPhaseCovariantTest_consistent",
       "alpha": "SciarrinoPhaseCovariantTest",
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 484,
+      "line": 485,
       "measurement": "sciarrino_1to3_phase_covariant_cloning"
     },
     {
@@ -2231,21 +2231,21 @@
       "theorem": "mandelstamTammCoefficientTest_consistent",
       "alpha": "MandelstamTammCoefficientTest",
       "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-      "line": 356,
+      "line": 355,
       "measurement": "mandelstam_tamm_saturation_coefficient"
     },
     {
       "theorem": "margolusLevitinCoefficientTest_consistent",
       "alpha": "MargolusLevitinCoefficientTest",
       "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-      "line": 365,
+      "line": 364,
       "measurement": "margolus_levitin_saturation_coefficient"
     },
     {
       "theorem": "lloydComputationCoefficientTest_consistent",
       "alpha": "LloydComputationCoefficientTest",
       "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-      "line": 372,
+      "line": 371,
       "measurement": "lloyd_computation_ceiling_coefficient"
     },
     {
@@ -2380,7 +2380,7 @@
       "bound": "(Set.Icc (0 : ℝ) 40)",
       "module": "PhysProof.Validation.CondensedMatter.SuperconductorTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 348
+      "line": 380
     },
     {
       "theorem": "bbn_lithium7_not_consistent_with_sbbn_band",
@@ -2820,7 +2820,7 @@
       "bound": "(Set.Icc (7 / 9 : ℝ) (85 / 100))",
       "module": "PhysProof.Validation.QuantumCloningTest",
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 493
+      "line": 494
     },
     {
       "theorem": "perfect_cloning_falsified",
@@ -2828,7 +2828,7 @@
       "bound": "(Set.Ici (95 / 100 : ℝ))",
       "module": "PhysProof.Validation.QuantumCloningTest",
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 541
+      "line": 542
     },
     {
       "theorem": "supra_buzek_hillery_falsified",
@@ -2836,7 +2836,7 @@
       "bound": "(Set.Ici (96 / 100 : ℝ))",
       "module": "PhysProof.Validation.QuantumCloningTest",
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 567
+      "line": 568
     },
     {
       "theorem": "lqc_transplanckian_bounce_falsified",
@@ -3004,7 +3004,7 @@
       "bound": "(Set.Iic (1 : ℝ))",
       "module": "PhysProof.Validation.QuantumSpeedLimitTest",
       "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-      "line": 379
+      "line": 378
     },
     {
       "theorem": "sub_mandelstam_tamm_evolution_falsified_tight",
@@ -3012,7 +3012,7 @@
       "bound": "(Set.Iio mtSaturationCoefficient)",
       "module": "PhysProof.Validation.QuantumSpeedLimitTest",
       "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-      "line": 403
+      "line": 402
     },
     {
       "theorem": "sub_mandelstam_tamm_evolution_falsified_rational",
@@ -3020,7 +3020,7 @@
       "bound": "(Set.Iio ((15707 : ℝ) / 10000))",
       "module": "PhysProof.Validation.QuantumSpeedLimitTest",
       "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-      "line": 434
+      "line": 433
     },
     {
       "theorem": "biosphere_below_sun_compute_ceiling_falsified",
@@ -3094,7 +3094,7 @@
       "bound": "(Set.Icc (350/100 : ℝ) (356/100))",
       "module": "PhysProof.Validation.CondensedMatter.SuperconductorTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 256
+      "line": 255
     },
     {
       "theorem": "london_penetration_al_consistent",
@@ -3102,7 +3102,7 @@
       "bound": "(Set.Icc (30 : ℝ) 70)",
       "module": "PhysProof.Validation.CondensedMatter.SuperconductorTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 297
+      "line": 329
     },
     {
       "theorem": "nb_is_conventional",
@@ -3110,7 +3110,7 @@
       "bound": "(Set.Icc (9 : ℝ) 10)",
       "module": "PhysProof.Validation.CondensedMatter.SuperconductorTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 313
+      "line": 345
     },
     {
       "theorem": "ybco_critical_temp_consistent",
@@ -3118,7 +3118,7 @@
       "bound": "(Set.Icc (85 : ℝ) 100)",
       "module": "PhysProof.Validation.CondensedMatter.SuperconductorTest",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 332
+      "line": 364
     },
     {
       "theorem": "m87_shadow_consistent_with_gr",
