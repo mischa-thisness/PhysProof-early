@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-13T22:29:25.342194+00:00",
+  "reviewer": "Codex independent lifecycle/glossary reviewer (/root/a1_reflection_map)",
+  "status": "PASS_GUIDE_CORRECTION_AND_FOUR_READER_RETENTIONS",
+  "source_head": "359e06189ca4d1c7cfca2f41f8f2aec1bae814da",
+  "guide_path": "docs/DASHBOARD-GUIDE.md",
+  "guide_sha256": "a0eb330a6b6c353626e034cf725b977147d3123e9f4d10214571514b8fd30ebf",
+  "guide_change_numstat": "36\t14\tdocs/DASHBOARD-GUIDE.md",
+  "scope": "Read-only review of exact uncommitted guide bytes against integrated source. No source edits, test/build/generator/lifecycle execution or runtime health assertion.",
+  "prior_reader_review": {
+    "path": "/home/mischa/.codex/tmp/session-process-landing-2026-10-13/dashboard-guide-four-glossary-review.json",
+    "sha256": "4a83278fe9d89a67673447ed31dc5d6f230ba3c4af021736b065d2d92b7b4260"
+  },
+  "findings": [
+    "PASS: corrected make session tree separates startup from daemon launcher;30s sysmetrics and60s inverter cadence match actual launcher arguments. Stats cadence is correctly approximate.",
+    "PASS: startup reuses healthy exact-checkout processes and checks replacement termination; shutdown describes shared locking, all three PID receipt paths, identity checks, observed exit and preservation of unresolved records. No global pkill fallback remains.",
+    "PASS: ownership wording now states cooperative location/identity checks without asserting universal fencing. Readiness distinguishes startup banner from complete make result and observed daemon health.",
+    "PASS: removed nonexistent explicit closeout --flush step; bounded automatic replay and possible residual queue are correctly described.",
+    "PASS: content before Telemetry Pipeline and from Security onward is byte-identical. All four glossary supporting manual sections occur before the edit and retain their exact text and line locators.",
+    "PASS: trust-pyramid, empirical-pill, precision-ladder and universe-metrics reader fields can stay unchanged. Their definitions and limits remain supported by current code. Their current bodies contain no embedded pictographs."
+  ],
+  "code_locators": {
+    "Makefile": "184-190,1008-1014,1340",
+    "scripts/start-session.sh": "1139-1161",
+    "scripts/start-daemons.sh": "25-89,186-296",
+    "scripts/_session-lib.sh": "15-39,43-188",
+    "scripts/end-session.sh": "1702-1711,1924-1927",
+    "scripts/superend-session.sh": "1067-1075,1119-1125",
+    "scripts/emit-sysmetrics.py": "528-535,586-594,635-643",
+    "scripts/emit.sh": "205-336,798-799"
+  },
+  "binding_count": 4,
+  "binding_ids": [
+    "trust-pyramid",
+    "empirical-pill",
+    "precision-ladder",
+    "universe-metrics"
+  ],
+  "required_renewal": "Commit/freeze this guide, append four immutable source-review receipts with its final hash/commit, retain old receipts and all reader/pictograph fields, preserve unchanged supporting source locators and external access dates. Source review does not itself establish lifecycle execution or public publication."
+}

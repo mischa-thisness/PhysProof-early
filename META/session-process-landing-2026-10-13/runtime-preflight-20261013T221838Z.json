@@ -1,0 +1,154 @@
+{
+  "reviewer": "Codex U0 read-only lifecycle preflight reviewer",
+  "recorded_at": "2026-10-13T22:18:38.576039+00:00",
+  "canonical_head": "0f2368c1969f3a5fcf39506fa41c6d8956ca8518",
+  "candidate_head": "5f0ffba901c0f819bd2577d087e9664c01455af8",
+  "runtime_acceptance_sha256": "2edb5b15065d86c09c5370df1813ba1dc3975f088bc88717fc6bf5223935fd13",
+  "session954": {
+    "ended": true,
+    "archived_end_events": [
+      {
+        "type": "session_end",
+        "target": "954",
+        "message": "Mischa requested `make session && do that && emit often on the live activity monitor`. Startup allocated 954 and completed. The authorized work was Stage A, U0 and A1\u2013A4, of the actual SU(2) side-four. 9 open, 651 done",
+        "timestamp": "2026-10-13T17:41:48.713688+00:00",
+        "git_hash": "bef798479",
+        "branch": "main",
+        "channel": "lifecycle",
+        "depth": 2,
+        "event_id": "9e13b4aa-038d-4c7e-aa36-cf3292064988",
+        "session_id": "954",
+        "investigation_id": "wilson-link-reflection-2026-10-13",
+        "agent": "Codex session 954 designated integrator",
+        "attribution": "explicit"
+      }
+    ],
+    "events_after_end": 31,
+    "continuity_check": {
+      "command": "python3 scripts/session-record.py check --session 954",
+      "exit_code": 0,
+      "result": {
+        "ok": true,
+        "legacy": false,
+        "session_id": "954",
+        "errors": []
+      }
+    },
+    "loop_state": {
+      "last_end_time": 1791913390,
+      "last_session_id": "954",
+      "last_build_clean": true,
+      "loop_iteration": 0,
+      "last_tick_head_sha": "bef7984792809a6d1908740e854585b7dfd4f9ff",
+      "last_tick_done_count": 825,
+      "consecutive_zero_commit_iters": 0
+    },
+    "max_numeric_journal": 954,
+    "next_normal_startup_expected_number": 955,
+    "journal_status": "Real authored Wilson journal plus StageB followup. Original ending still says publication pending, but verified immutable combined-publication, app-current, and validation-batch followups exist. Preserve original and append a bridge note if needed; do not emit another954 session_end."
+  },
+  "processes": {
+    "running_lifecycle_or_deploy_found": false,
+    "loop_pid_file_exists": false,
+    "daemon_receipts": [
+      {
+        "name": "inverter",
+        "pid": 1503884,
+        "interval": 60,
+        "started": 1791913478,
+        "heartbeat": 1791929850,
+        "heartbeat_age_seconds": 68,
+        "process_exists": true,
+        "argv": [
+          "bash",
+          "/home/mischa/projects/PhysProof/scripts/push-inverter.sh",
+          "--loop",
+          "60"
+        ],
+        "cwd": "/home/mischa/projects/PhysProof"
+      },
+      {
+        "name": "sysmetrics",
+        "pid": 1503854,
+        "interval": 30,
+        "started": 1791913467,
+        "heartbeat": 1791929896,
+        "heartbeat_age_seconds": 22,
+        "process_exists": true,
+        "argv": [
+          "python3",
+          "/home/mischa/projects/PhysProof/scripts/emit-sysmetrics.py",
+          "--interval",
+          "30"
+        ],
+        "cwd": "/home/mischa/projects/PhysProof"
+      }
+    ],
+    "preserve": "Both healthy canonical daemons and transient inverter polling subshells; do not treat subshells as duplicate daemons. Preserve every unrelated app/worker process. Normal next startup should reuse healthy daemons; normal end must independently confirm their actual exit."
+  },
+  "dirty_tracked_paths": [
+    ".axiom-discharge-report.json",
+    ".axiom-stratification.json",
+    ".conclusion-defeq-report.json",
+    ".conditional-form-report.json",
+    ".effort-summary.json",
+    ".emission-analytics.json",
+    ".exfalso-vacuous-report.json",
+    ".honesty-self-test.json",
+    ".module-import-graph.json",
+    ".progress-observatory.json",
+    ".proof-kind-history.jsonl",
+    ".proof-kind-summary.json",
+    ".references-db",
+    ".session-continuity.json",
+    ".signature-drift.json",
+    ".signature-registry",
+    ".sorry-db",
+    ".trust-weighted.json",
+    "JOURNAL/activity.log",
+    "data/experiment-benchmark.json"
+  ],
+  "reading_verification": {
+    "actual_transcript": "/home/mischa/.codex/sessions/2026/10/13/rollout-2026-10-13T08-20-53-01a135a3-3ee5-72c3-8288-2f558995790d.jsonl",
+    "metadata_id": "01a135a3-3ee5-72c3-8288-2f558995790d",
+    "metadata_originator": "Codex Desktop",
+    "metadata_cwd": "/home/mischa/projects/PhysProof",
+    "actual_format": "response_item/custom_tool_call and custom_tool_call_output; zero Claude assistant/message/content tool_use Read records",
+    "candidate_parser": "Claude Read only; newest Claude-project transcript fallback without --transcript",
+    "explicit_run_exit_code": 1,
+    "explicit_run_status": "incomplete",
+    "reported_read": 0,
+    "mandated": 17,
+    "interpretation": "Unsupported Codex transcript coverage remains unverified, not evidence of unread content and never compliant. No synthetic conversion/checklist can substitute for an actual calling transcript.",
+    "recommended_topics": "lifecycle,dashboard,briefing,governance,reproducibility",
+    "mandated_files": [
+      "AGENTS.md",
+      "DIRECTIVES.md",
+      "AUTONOMY.md",
+      "docs/SESSION-CONTINUITY.md",
+      "OPERATIONS.md",
+      "docs/SESSION-PROTOCOL.md",
+      "docs/LAND-CRITERIA.md",
+      "docs/NEXT-LOOP-INSTRUCTIONS.md",
+      "docs/PLAIN-LANGUAGE-PROTOCOL.md",
+      "docs/COORDINATION.md",
+      "docs/DASHBOARD-GUIDE.md",
+      "docs/SVG-PROTOCOL.md",
+      "docs/BRIEFING-SYSTEM.md",
+      "docs/DOCUMENTATION-CONTRACT.md",
+      "docs/AUTONOMOUS-GOVERNANCE.md",
+      "docs/REPRODUCIBILITY.md",
+      ".state/README.md"
+    ],
+    "additional_runtime_read": "New generated briefing BRIEF first10KB, required sidecar/helper findings and relevant investigative sections; authored heartbeat pointers. Root must actually read current complete routed manuals with untruncated outputs in its own transcript. Reviewer reading does not establish root reading."
+  },
+  "prerequisites": [
+    "Reconcile954 followups and ownership of20 dirty generated/history paths; preserve history by record and regenerate pure reports from landed sources.",
+    "Land exact reviewed candidate and any reviewed corrective descendants on canonical main with required test/build/smoke/signature gates; close claims only after source verification.",
+    "Recheck no active lifecycle/publication owner at execution time, use root explicit identity, unset inherited GIT repository overrides, and let exactly one canonical make session reserve the new number.",
+    "Capture full startup/closeout stdout/stderr and real exit codes, readiness/degraded-helper statuses, governance and temporal provenance, before/after process identities and heartbeat observations.",
+    "Write truthful new session journal/capsule/SVG and required continuity evidence before exactly one normal make end; no duplicate954 closeout and no loop-start/resume.",
+    "Keep local completion, remote commits, hosted checks, deployment and full public freshness separate; make end data sync does not deploy dashboard code."
+  ],
+  "changes_made": "Only this create-only private receipt; no source edits, generators, builds, lifecycle commands or signals."
+}

@@ -1,0 +1,62 @@
+{
+  "id": "trust-pyramid",
+  "author": "Codex designated lifecycle integrator with independent reviewer a1_reflection_map",
+  "recorded_at": "2026-10-13T22:30:22.456954+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/trust-pyramid.json",
+    "sha256": "133153d21ae10fb7d9f3f20a9097f3133017e111351d00dbfc194985a94b18a4"
+  },
+  "entry": {
+    "id": "trust-pyramid",
+    "title": "trust pyramid / paradigm page",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A trust pyramid is a presentation of different evidence grades: proved statements, conditional results, admitted assumptions and open gaps. Each grade describes what was checked and what remains assumed.</p>\n<p class=\"entry-scope\">The former standalone paradigm route is retired. Current proof-kind and axiom displays are the relevant dashboard surfaces; their classifications are audit data rather than a semantic guarantee that every specification is adequate.</p>\n\n<p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>\n",
+    "review": {
+      "source": "docs/DASHBOARD-GUIDE.md",
+      "sources": [
+        "scripts/classify-proof-kind.py"
+      ],
+      "date": "2026-10-13",
+      "source_revision": "bc6ed218fb8b104ec098d9b1b4819ef8a192daba",
+      "scope": "RETAIN. Evidence grades remain presentation of proved, conditional, assumed and open results. The genuine bucket is a default classifier label, not independent semantic review. Retired paradigm route and current proof-kind/axiom surfaces remain accurately described. Telemetry lifecycle changes do not alter this claim. Concept-specific guide sections remain unchanged; telemetry instructions corrected separately. Local review; inherited external access dates retained."
+    },
+    "match_terms": [
+      "trust pyramid"
+    ],
+    "source_references": [
+      "docs/DASHBOARD-GUIDE.md",
+      "scripts/classify-proof-kind.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Confirmed a presentation of evidence grades; retained the warning that a classification cannot establish semantic adequacy."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/DASHBOARD-GUIDE.md",
+        "lines_or_sections": "32,40,123,201-214",
+        "supports": "The paradigm route is retired; current proof-kind and axiom displays expose evidence grades.",
+        "revision_or_access_date": "Git revision bc6ed218fb8b104ec098d9b1b4819ef8a192daba",
+        "sha256_if_local": "a0eb330a6b6c353626e034cf725b977147d3123e9f4d10214571514b8fd30ebf"
+      },
+      {
+        "path_or_url": "scripts/classify-proof-kind.py",
+        "lines_or_sections": "3-27; classification rules and output summary",
+        "supports": "Classification consumes detector/ledger signals; it does not establish specification adequacy.",
+        "revision_or_access_date": "Git revision 72557a81c9577cd3c3826f29395f25cd3c78f63f",
+        "sha256_if_local": "23976f7cc43e7e83c1fb30343e290428e515c7f51137ee44673b13673174a87d"
+      }
+    ],
+    "findings": [
+      "RETAIN. Evidence grades remain presentation of proved, conditional, assumed and open results. The genuine bucket is a default classifier label, not independent semantic review. Retired paradigm route and current proof-kind/axiom surfaces remain accurately described. Telemetry lifecycle changes do not alter this claim."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Retained reader wording reviewed against current supporting source. Runtime lifecycle and publication have separate receipts."
+  }
+}

@@ -3141,7 +3141,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Removed guaranteed one-po
 <p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.
+Source reviewed 2026-10-13 at revision bc6ed218fb8b · RETAIN. Evidence grades remain presentation of proved, conditional, assumed and open results. The genuine bucket is a default classifier label, not independent semantic review. Retired paradigm route and current proof-kind/axiom surfaces remain accurately described. Telemetry lifecycle changes do not alter this claim. Concept-specific guide sections remain unchanged; telemetry instructions corrected separately. Local review; inherited external access dates retained.
 
 ## frontier / context (graph lenses) {#frontier-lens}
 
@@ -3479,7 +3479,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Disjointness proves no co
 <p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>
 
 
-Source reviewed 2026-10-13 at revision 35613c237893 · Integrator and independent semantic review of finite quantum protocol integration; reader content retained. External access dates inherited, not re-fetched.
+Source reviewed 2026-10-13 at revision bc6ed218fb8b · RETAIN. Current review renderer matches exact scientific fields and DOI, separates recorded pass from stale/unreviewed/current derivation review, and distinguishes review from build and source authentication. Definition correctly describes registry totals and denies automatic one-sigma statistical validation or independent replication. Concept-specific guide sections remain unchanged; telemetry instructions corrected separately. Local review; inherited external access dates retained.
 
 ## Precision ladder {#precision-ladder}
 
@@ -3488,7 +3488,7 @@ Source reviewed 2026-10-13 at revision 35613c237893 · Integrator and independen
 <p>Sources: <code>dashboard/src/html/client-app.js</code> (older precision-ladder function), <code>dashboard/src/html/validation-report.js</code> (current uncertainty atlas), <code>docs/DASHBOARD-GUIDE.md</code> and <a href="https://physics.nist.gov/cuu/Uncertainty/coverage.html" target="_blank" rel="noopener">NIST uncertainty conventions</a>.</p>
 
 
-Source reviewed 2026-10-13 at revision 35613c237893 · Integrator and independent semantic review of finite quantum protocol integration; reader content retained. External access dates inherited, not re-fetched.
+Source reviewed 2026-10-13 at revision bc6ed218fb8b · RETAIN. evRelative accepts finite nonzero values and finite positive uncertainties and divides uncertainty by absolute central value. evAtlas groups domains and plots log10, retaining nonplottable records in the filtered list. The existing limits correctly deny uniform confidence interpretation or proof-strength inference. Concept-specific guide sections remain unchanged; telemetry instructions corrected separately. Local review; inherited external access dates retained.
 
 ## build-queue {#build-queue}
 
@@ -3543,7 +3543,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The full entry correctly 
 <p>Under the coordination contract, the named integrator owns this global workflow. A worker supplies scoped changes and evidence from its own worktree rather than invoking supersession independently.</p>
 <p>Like an opening inspection, it records the checks that ran; a completed checklist does not guarantee every mathematical statement or physical interpretation is correct.</p>
 
-Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
+Source reviewed 2026-10-13 at revision 359e06189ca4 · Current target still runs calibration, core startup, guards and dashboard/report regeneration; integrator-only ownership is explicit. Local source review; external access dates, where present, are inherited rather than re-fetched.
 
 ## TestablePrediction {#testable-prediction}
 
@@ -3602,7 +3602,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The reporting-convention 
 <p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.
+Source reviewed 2026-10-13 at revision bc6ed218fb8b · RETAIN. Source gzip measurements, graph entropy/effective modes and dependent counts remain separated from assumed energy. compute_energy_estimate explicitly uses assumed45W/3h, measurement_status unmetered, and null Landauer-per-proof fields. Input/producer hashes establish snapshot provenance, not physical quantum coherence, Kolmogorov complexity or metered electricity. Actual daemon telemetry is a separate stream. Concept-specific guide sections remain unchanged; telemetry instructions corrected separately. Local review; inherited external access dates retained.
 
 ## live feed / emission events {#live-feed}
 
@@ -3631,7 +3631,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The entry correctly separ
 <p>Source: <code>docs/AUDIT-PROTOCOL.md</code></p>
 
 
-Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
+Source reviewed 2026-10-13 at revision 359e06189ca4 · The explicit integrity target inventory covers proof, metadata, documentation and workflow checks. The entry avoids a fixed count and any universal correctness guarantee. Local source review; external access dates, where present, are inherited rather than re-fetched.
 
 ## difficulty calibration {#calibration}
 
@@ -3671,7 +3671,7 @@ Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison 
 <p>Source: <code>scripts/proposal-queue.py</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Records remain present while their status/resolution fields mutate; the baseline correctly avoids immutable-record wording.
+Source reviewed 2026-10-13 at revision 359e06189ca4 · The validated mutable JSON store retains rationale, session, level and status; approval/rejection/withdrawal/expiry mutate state. Existing conversational authorization remains relevant. Local source review; external access dates, where present, are inherited rather than re-fetched.
 
 ## governance state {#governance-state}
 
@@ -3681,15 +3681,15 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Records remain present wh
 <p>Source: <code>scripts/governance-state.py</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Aggregates cached/generated inputs with freshness labels; it is a snapshot rather than proof of actions.
+Source reviewed 2026-10-13 at revision 359e06189ca4 · The generated snapshot aggregates regime, proposals, review timing, directives and audit summaries and now makes several unavailable/stale inputs explicit. It does not certify completed actions. Local source review; external access dates, where present, are inherited rather than re-fetched.
 
 ## temporal awareness {#temporal-awareness}
 
 <p class="entry-definition">Temporal awareness is the workflow’s recorded time and scheduling context, including timestamps, previous-activity estimates and usage-window telemetry.</p>
-<p>The temporal helper may approximate activity time from the log file’s modification time. A reset countdown is not a measure of remaining intellectual work or authorization to stop.</p>
+<p>The temporal helper identifies the latest recorded session end from a dated <code>session_end</code> event or an explicit epoch on a session-end log record. Without valid evidence, the end time remains unknown. A reset countdown is not a measure of remaining intellectual work or authorization to stop.</p>
 <p>It is a clock and a bookmark, not a reliable measurement of progress.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Qualified the previous-activity estimate with its actual mechanism.
+Source reviewed 2026-10-13 at revision 359e06189ca4 · The old mtime sentence is false for this candidate: only dated session_end records or explicit epochs establish prior completion; missing evidence remains unknown. Reset countdown remains neither work progress nor permission to stop. Local source review; external access dates, where present, are inherited rather than re-fetched.
 
 ## meta-review loop {#meta-review}
 
@@ -3698,7 +3698,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Qualified the previous-ac
 <p>The current due check uses twenty sessions or thirty days since the last recorded review. These are heuristic summaries of available records; a passing report does not establish complete policy compliance or scientific correctness.</p>
 <p>Like reviewing a voyage’s log, it helps identify patterns that are difficult to see during individual maneuvers.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Removed hard-coded timeout and exhaustive-review implications.
+Source reviewed 2026-10-13 at revision 359e06189ca4 · The seven named check families and cadence of 20 sessions or 30 days remain current. First/malformed state additionally forces review; the entry does not claim otherwise or certify exhaustive compliance. Local source review; external access dates, where present, are inherited rather than re-fetched.
 
 ## drift detection {#drift-detection}
 
@@ -3707,7 +3707,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Removed hard-coded timeou
 <p>These checks cover different risks, including stale narration, missing disclosures and operational deviations. They are limited by their inputs and patterns; the modesty audit specifically targets selected stale under-claims.</p>
 <p>A warning is a prompt to compare the story with its evidence, not an automatic verdict that the story is false.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected the claim that all meta-review drift checks only detect overclaims.
+Source reviewed 2026-10-13 at revision 359e06189ca4 · Periodic targeted checks compare records against policy; the modesty detector specifically covers selected stale under-claims using documented conservative patterns. Findings remain prompts for checking. Local source review; external access dates, where present, are inherited rather than re-fetched.
 
 ## modesty audit {#modesty-audit}
 
@@ -3734,7 +3734,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Narrowed absence findings
 <p>It is a plan to be revised as evidence changes, not proof that a selected statement is true or a license to reserve a session independently of the integrator.</p>
 <p>Like naming a destination before setting out, it helps explain a change of route without treating the original route as guaranteed.</p>
 
-Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.
+Source reviewed 2026-10-13 at revision 359e06189ca4 · The objective derives ranked primary/fallback targets and blocker/wall information from priority, regime and sorry records. The new producer failure state prevents stale-regime objective reuse. Integrator-only session ownership remains distinct from planning. Local source review; external access dates, where present, are inherited rather than re-fetched.
 
 ## priority ranking {#priority-ranking}
 
@@ -3875,7 +3875,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected the implication
 <p>These are source and ledger summaries, not a complete kernel-generated list of all mathematical prerequisites. The report consumes Sketch DB information; it does not verify the sketch or produce its completion estimate.</p>
 <p>It resembles an itemized work note assembled from several ledgers, whose entries still need checking against the actual job.</p>
 
-Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
+Source reviewed 2026-10-13 at revision 359e06189ca4 · Make delegates to source-and-ledger extraction of signature, hypotheses, blockers, contagion, sketches and strategy hints; it consumes sketch metadata rather than computing completeness or kernel prerequisites. Local source review; external access dates, where present, are inherited rather than re-fetched.
 
 ## Lean 4 (proof assistant) {#lean4}
 

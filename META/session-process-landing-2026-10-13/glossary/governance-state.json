@@ -1,0 +1,54 @@
+{
+  "id": "governance-state",
+  "author": "Codex designated lifecycle integrator with independent reviewer suggest_direction",
+  "recorded_at": "2026-10-13T22:20:35.554453+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/governance-state.json",
+    "sha256": "5ce4378e6282771478ca7a83d64894c5de933917ae78135f837f9d344e36f11b"
+  },
+  "entry": {
+    "id": "governance-state",
+    "title": "governance state",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Governance state aggregates operational information such as regime, open proposals, review timing, directives and current audit summaries for briefing and dashboard consumers.</p>\n<p class=\"entry-scope\">It is a generated snapshot. Its freshness and inputs must be checked; a status label or runtime estimate does not certify that every summarized action occurred.</p>\n\n<p>Source: <code>scripts/governance-state.py</code></p>\n",
+    "review": {
+      "source": "scripts/governance-state.py",
+      "sources": [
+        "scripts/governance-state.py"
+      ],
+      "date": "2026-10-13",
+      "source_revision": "359e06189ca4d1c7cfca2f41f8f2aec1bae814da",
+      "scope": "The generated snapshot aggregates regime, proposals, review timing, directives and audit summaries and now makes several unavailable/stale inputs explicit. It does not certify completed actions. Local source review; external access dates, where present, are inherited rather than re-fetched."
+    },
+    "match_terms": [
+      "governance state"
+    ],
+    "source_references": [
+      "scripts/governance-state.py"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Aggregates cached/generated inputs with freshness labels; it is a snapshot rather than proof of actions."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "scripts/governance-state.py",
+        "revision_or_access_date": "Git revision 359e06189ca4d1c7cfca2f41f8f2aec1bae814da",
+        "sha256_if_local": "c35d74d2b5824657626ceaa54d040a1b7d6295957bad91b999c0411e0e41ad26",
+        "lines_or_sections": "156-180,225-280,283-332,346-409",
+        "supports": "Aggregates cached/generated inputs with freshness labels; it is a snapshot rather than proof of actions."
+      }
+    ],
+    "findings": [
+      "The generated snapshot aggregates regime, proposals, review timing, directives and audit summaries and now makes several unavailable/stale inputs explicit. It does not certify completed actions."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Source review establishes the described implementation and policy scope; actual startup, closeout and publication are separate runtime receipts."
+  }
+}

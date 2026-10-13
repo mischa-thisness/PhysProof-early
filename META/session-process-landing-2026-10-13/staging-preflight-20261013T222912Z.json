@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-13T22:29:12.267145+00:00",
+  "author": "Codex read-only staging reviewer",
+  "scope": "Read-only canonical dirty-file classification and normal make-end staging review; no source/index changes, lifecycle, builds, signals, claims or emissions.",
+  "canonical_head": "0f2368c1969f3a5fcf39506fa41c6d8956ca8518",
+  "candidate_committed_head": "359e06189ca4d1c7cfca2f41f8f2aec1bae814da",
+  "canonical_ancestor_of_candidate": true,
+  "canonical_index_paths": [],
+  "candidate_committed_changed_paths_count": 179,
+  "candidate_overlap_dirty": [],
+  "candidate_overlap_untracked": [],
+  "tracked_generated_or_telemetry": [
+    {
+      "path": ".axiom-discharge-report.json",
+      "bytes": 23946,
+      "mode": "0o644",
+      "sha256": "0d98315443257a7ce091761be9d93d044684d78cf5b33e23df35ffc9e89002da"
+    },
+    {
+      "path": ".axiom-stratification.json",
+      "bytes": 154775,
+      "mode": "0o644",
+      "sha256": "aa93a4de0adbe3e208d2cc5e6d9d8cfe01272d51ced96dde9b26778966944d47"
+    },
+    {
+      "path": ".conclusion-defeq-report.json",
+      "bytes": 3585,
+      "mode": "0o644",
+      "sha256": "6e54182c61640c9985a04b0f063db4b2fb4ec79fb10d2a7769e8c59978b056ba"
+    },
+    {
+      "path": ".conditional-form-report.json",
+      "bytes": 11427,
+      "mode": "0o644",
+      "sha256": "e0e74fece241831d1955b92e4fcde7581c17a250fccc2a2d8ac9d264e32e8dfb"
+    },
+    {
+      "path": ".effort-summary.json",
+      "bytes": 32694,
+      "mode": "0o644",
+      "sha256": "11d24b0104958a30eaecf645ff712bca625be6434bcf44f98ba156c09a31c0ac"
+    },
+    {
+      "path": ".emission-analytics.json",
+      "bytes": 20980,
+      "mode": "0o644",
+      "sha256": "0c3d96a4614e668e1cbdcbead85c6d811e5f7c1f815c20a1d296c8bcc8d34e33"
+    },
+    {
+      "path": ".exfalso-vacuous-report.json",
+      "bytes": 585,
+      "mode": "0o644",
+      "sha256": "834c04999af01fe2df4a5ca77328c7285445e62a2142909f73bb4ad137ed0f68"
+    },
+    {
+      "path": ".honesty-self-test.json",
+      "bytes": 5671,
+      "mode": "0o644",
+      "sha256": "304a4833d61ba83561691ef003c88851966c458840fb3efa0ca07e3373f1f94b"
+    },
+    {
+      "path": ".module-import-graph.json",
+      "bytes": 287240,
+      "mode": "0o644",
+      "sha256": "a4f65ccbbe33e27781ae2a5d312538ae8c5fdeb70645b2dd2f6d80815ddfe426"
+    },
+    {
+      "path": ".progress-observatory.json",
+      "bytes": 79946,
+      "mode": "0o644",
+      "sha256": "d4018b073eadb0f305fd97355dfc5cb71f6340efd674d3b42e1a579432658812"
+    },
+    {
+      "path": ".proof-kind-history.jsonl",
+      "bytes": 72451,
+      "mode": "0o644",
+      "sha256": "337c53dffe02ef0b70878b5c72943a69095486ff2624e08ff8c8ee2dce0dc32e"
+    },
+    {
+      "path": ".proof-kind-summary.json",
+      "bytes": 3145,
+      "mode": "0o644",
+      "sha256": "4ffb0f115b6d23cae2a5d805ae13de663e4760d6d66148eb57d2fa10d1bc9b0b"
+    },
+    {
+      "path": ".references-db",
+      "bytes": 2651097,
+      "mode": "0o644",
+      "sha256": "b7554122990351d1a59b1b4773266980f4ee5ebb8db66e012bedb9fefee42abc"
+    },
+    {
+      "path": ".session-continuity.json",
+      "bytes": 1988097,
+      "mode": "0o600",
+      "sha256": "a2c7bfa5572aa34b0c8e2a5fa39433a74f88e5a448d332a3fa4e5c5eeed5ff53"
+    },
+    {
+      "path": ".signature-drift.json",
+      "bytes": 162,
+      "mode": "0o600",
+      "sha256": "06ec00e6aac59039ffff37b370b3dbd8a069ffce7e719317d140a0ae18ea737d"
+    },
+    {
+      "path": ".signature-registry",
+      "bytes": 9565350,
+      "mode": "0o600",
+      "sha256": "83d1200ede55a27def4574b54ea0998696a4ba4aa75d53a73a1e217291d3e630"
+    },
+    {
+      "path": ".sorry-db",
+      "bytes": 3420507,
+      "mode": "0o600",
+      "sha256": "f82bb97cc782843e9f28f8ef740b73736c765e15271e07a33045b8c426c66537"
+    },
+    {
+      "path": ".trust-weighted.json",
+      "bytes": 3328,
+      "mode": "0o644",
+      "sha256": "650249d584431b5b316f40bcda885453ed4b8fa9e292e00958b4a695850e81de"
+    },
+    {
+      "path": "JOURNAL/activity.log",
+      "bytes": 1093760,
+      "mode": "0o644",
+      "sha256": "c7ccebb2d2709778be25c1c0dca897f31c69757c1e3f2b2e65d1a4256e56fab4"
+    },
+    {
+      "path": "data/experiment-benchmark.json",
+      "bytes": 329847,
+      "mode": "0o644",
+      "sha256": "047326a71a38b15ff8623fa8c6bf2119a98541426c3c67ff17196bad62c68600"
+    }
+  ],
+  "tracked_semantic_findings": {
+    "timestamp_only": [
+      ".axiom-discharge-report.json",
+      ".axiom-stratification.json",
+      ".conclusion-defeq-report.json",
+      ".conditional-form-report.json",
+      ".effort-summary.json",
+      ".exfalso-vacuous-report.json",
+      ".honesty-self-test.json",
+      ".module-import-graph.json",
+      ".proof-kind-summary.json",
+      ".references-db",
+      ".signature-registry",
+      ".sorry-db",
+      ".trust-weighted.json",
+      "data/experiment-benchmark.json"
+    ],
+    "signature_drift": "Only generated and previous_snapshot timestamps changed; no findings/signatures changed.",
+    "proof_kind_history": {
+      "rows": 374,
+      "only_changed_field": "latest row date",
+      "all_other_rows_and_metrics_identical": true
+    },
+    "emission_analytics": "Session954 counts advance total1386 to1426, manual96 to97, cognitive117 to118, auto1237 to1276 and derived ratios; other sessions unchanged.",
+    "continuity": "Exactly one prior publication-readback event and its already committed verified followup added to generated index; no old entries removed. Source revision and generated timestamp advance.",
+    "progress_observatory": "Adds same verified publication followup; source/to revision move59f2bda17 to0f2368c19 and review lag341 to342; no scientific metrics change.",
+    "activity_log": {
+      "prior_bytes": 1080142,
+      "current_bytes": 1093760,
+      "prior_exact_prefix": true,
+      "appended_lines": 76
+    },
+    "scientific_or_application_source_edits": false
+  },
+  "untracked_owned_publication_event": [
+    {
+      "path": "JOURNAL/events/954/85875168-8d33-40b9-98df-6d8bcde1f893.json",
+      "bytes": 750,
+      "mode": "0o644",
+      "sha256": "5a6abc325a82ead0c87bf6e062fafea6fa647083209f4b867458b9e0bdd8c0a3"
+    }
+  ],
+  "untracked_foreign_preserve_in_place": [
+    {
+      "path": ".agents/skills/hyperresearch-1-decompose/SKILL.md",
+      "bytes": 12553,
+      "mode": "0o644",
+      "sha256": "b43bdf4516363d880c166b23543cb7e3c1473bc51e836b00b6496e3591e8c39a"
+    },
+    {
+      "path": ".agents/skills/hyperresearch-10-triple-draft/SKILL.md",
+      "bytes": 13269,
+      "mode": "0o644",
+      "sha256": "d2531ceb5c404a0bb6dfe854a241eab20629f73f05e52a03c0a088a36f6c8284"
+    },
+    {
+      "path": ".agents/skills/hyperresearch-11-synthesize/SKILL.md",
+      "bytes": 11234,
+      "mode": "0o644",
+      "sha256": "6c1e36db20cb3cdb19518acf8a53e8dcf43811f9555902dd46d2ce172dc23289"
+    },
+    {
+      "path": ".agents/skills/hyperresearch-12-critics/SKILL.md",
+      "bytes": 3331,
+      "mode": "0o644",
+      "sha256": "8c1eda0e311742239c92008ae0e55bd794bfc6a812bd23c3855ee85d1489d176"
+    },
+    {
+      "path": ".agents/skills/hyperresearch-13-gap-fetch/SKILL.md",
+      "bytes": 3972,
+      "mode": "0o644",
+      "sha256": "b2e11e7d75eefbd959fdb8cf8b8235b666b93e3dd251e1c4e63af1672af0fea1"
+    },
+    {
+      "path": ".agents/skills/hyperresearch-14-patcher/SKILL.md",
+      "bytes": 8009,
+      "mode": "0o644",
+      "sha256": "9cdeb905e7d559446edd7b065619c454a1969cf25660b221fb387c2cca5108ab"
+    },
+    {
+      "path": ".agents/skills/hyperresearch-15-polish/SKILL.md",
+      "bytes": 6632,
+      "mode": "0o644",
+      "sha256": "5875cce6af61defe82f81387b922762e21ed5b3a1e6d14c883c76c263d98f1ed"
+    },
+    {
+      "path": ".agents/skills/hyperresearch-16-readability-audit/SKILL.md",
+      "bytes": 7345,
+      "mode": "0o644",
+      "sha256": "dade539a5d3067703a7caa45c3a739d95eb95b5dc70931f3edfdab4f2044766d"
+    },
+    {
+      "path": ".agents/skills/hyperresearch-2-width-sweep/SKILL.md",
+      "bytes": 15632,
+      "mode": "0o644",
+      "sha256": "dfb6460b29f46297ace63d80b41c71a2aa869cda431f29b7a2aa56be9957c327"
+    },
+    {
+      "path": ".agents/skills/hyperresearch-3-contradiction-graph/SKILL.md",
+      "bytes": 3160,
+      "mode": "0o644",
+      "sha256": "7811c357982c6dc6dcfa10278d8a33023d6d207961f174ce72165fd8c42b2db1"
+    },
+    {
+      "path": ".agents/skills/hyperresearch-4-loci-analysis/SKILL.md",
+      "bytes": 5911,
+      "mode": "0o644",
+      "sha256": "6a9a62ab5762d5c28371983220fc423e90f51d76353c85c305c6d8e7a7af5f69"
+    },
+    {
+      "path": ".agents/skills/hyperresearch-5-depth-investigation/SKILL.md",
+      "bytes": 4250,
+      "mode": "0o644",
+      "sha256": "01466de1416be677e516c49bcf67cf340fa211621daf96ec3d70d010df3f6e0c"
+    },
+    {
+      "path": ".agents/skills/hyperresearch-6-cross-locus-reconcile/SKILL.md",
+      "bytes": 4643,
+      "mode": "0o644",
+      "sha256": "f20220dbc9d937e9bcf4b360b912042f66e30983c25fd67fbfa65a101369d9ff"
+    },
+    {
+      "path": ".agents/skills/hyperresearch-7-source-tensions/SKILL.md",
+      "bytes": 5319,
+      "mode": "0o644",
+      "sha256": "9c7f3eaa36532ddbf397bda6c23151185a1815727f7140f04f3370472e8c61d5"
+    },
+    {
+      "path": ".agents/skills/hyperresearch-8-corpus-critic/SKILL.md",
+      "bytes": 6296,
+      "mode": "0o644",
+      "sha256": "3bfaafb9d03925fbae433d95545c8d555e00dd57226a19ad81fb6629ac87c299"
+    },
+    {
+      "path": ".agents/skills/hyperresearch-9-evidence-digest/SKILL.md",
+      "bytes": 3746,
+      "mode": "0o644",
+      "sha256": "9570d6a2f788c1c0fada8afe7d108ff12ab0f28790f1a029bac5a2c9376c9dc8"
+    },
+    {
+      "path": ".agents/skills/hyperresearch/SKILL.md",
+      "bytes": 16525,
+      "mode": "0o644",
+      "sha256": "a472ccb3b0296521353a39e4b88d5468138ee6d2d6bf67082a7a35cd99de8c12"
+    },
+    {
+      "path": ".agents/skills/source-command-end/SKILL.md",
+      "bytes": 4486,
+      "mode": "0o644",
+      "sha256": "e30ffbed7a327051692170b1689e759b0d8c38ee279510e24ff29395cc36e916"
+    },
+    {
+      "path": ".brute-hl.log",
+      "bytes": 186,
+      "mode": "0o644",
+      "sha256": "f0003c09512c9b4e5c990c2cc899238c4faf5683cb01383583c36fd6f6b23185"
+    },
+    {
+      "path": ".emit-queue-archive",
+      "bytes": 722166,
+      "mode": "0o644",
+      "sha256": "7e91ce86636888727943e837c98bbe80b7668e4c451c8c0d1d9c2b8554a00be7"
+    },
+    {
+      "path": ".resume-900.log",
+      "bytes": 24069,
+      "mode": "0o644",
+      "sha256": "907375c9599dd8f21665cb22e33c3fe39731920f3d1efc45fca86137faf14fa5"
+    },
+    {
+      "path": ".resume-901.log",
+      "bytes": 16874,
+      "mode": "0o644",
+      "sha256": "da911e043711586a4f063b4f67d899ef529c0d230fe6e0dbace328000f0be219"
+    },
+    {
+      "path": ".resume-901b.log",
+      "bytes": 23804,
+      "mode": "0o644",
+      "sha256": "9cf10ba06f5912633260d74fdb7564f832699241a93bfd785f540b7a21c56bb5"
+    },
+    {
+      "path": ".session-921-start.log",
+      "bytes": 42648,
+      "mode": "0o644",
+      "sha256": "9234a075513670e0b975277c4e994a795fdf902374793f05ce1557c343c04971"
+    }
+  ],
+  "candidate_dirty_paths": [
+    "M dashboard/src/data/glossary-entries.json",
+    " M dashboard/src/html/glossary.js",
+    " M dashboard/src/lib/glossary-index.js",
+    " M docs/DASHBOARD-GUIDE.md",
+    " M docs/generated/dashboard-glossary.md",
+    "?? META/session-process-landing-2026-10-13/"
+  ],
+  "staging_review": {
+    "make_end_entry": "Makefile319-320 runs only bash scripts/end-session.sh.",
+    "helper": "scripts/_session-lib.sh192-282 stages all modified tracked files except unchanged startup-snapshot Lean files; explicit DBs, recursive project directories and named root files. .agents/ and six root-dot logs/archive are outside untracked-add scopes.",
+    "recursive_directories": [
+      "PhysProof/",
+      "JOURNAL/",
+      "scripts/",
+      "dashboard/",
+      "dashboard-v2/",
+      "docs/",
+      "tests/",
+      "Papers/",
+      "META/",
+      ".claude/sessions/",
+      ".devlog/"
+    ],
+    "foreign_guard": "end-session.sh1390-1407 snapshots index late, then1426 and1534 call broad staging.1535-1605 excludes pre-staged deletions or paths outside broad keep list only; this is not an ownership check and does not protect foreign non-Lean tracked files.",
+    "hooks": "core.hooksPath=.githooks. pre-commit doc-freshness guard can stage generated README/CLAUDE/root-manual/docs AUTO-STATE changes. update-doc-state default targets do not include .agents or root-dot logs. Other reviewed hooks do not broaden staging to those paths.",
+    "protected_untracked_would_be_staged": false,
+    "owned_event_would_be_staged": true
+  },
+  "safe_plan": [
+    "Freeze and review exact candidate tip including accepted candidate generated glossary/doc changes and owned META receipts; current359e06189 alone does not contain those uncommitted paths.",
+    "Immediately recheck heads, index, dirty/untracked manifests and changed-path intersection. If still disjoint and ancestor, integrator can fast-forward canonical to fixed reviewed tip while preserving existing dirty reports and foreign files in place. Do not blanket stash, clean, reset, git add . or git add -A.",
+    "Attribute these20 generated/telemetry paths and one954 publication event as pre-existing publication tail in entry receipt. Regenerate pure reports from integrated source; preserve history by record and activity prefix.",
+    "Run only the single newly authorized normal startup after954 reconciliation; do not re-close954. Preserve telemetry processes until normal lifecycle takes ownership and teardown validates identity.",
+    "Before normal make end, inspect ownership for every modified tracked path and every untracked path under broad staged directories. Existing24 foreign untracked files may remain exactly in place. A newly appearing foreign path under a staged directory is a blocker requiring owner handoff or narrow agreed isolation.",
+    "Allow normal hooks/signing and closeout; inspect committed paths and verify protected24 foreign paths remain untracked with identical hashes. Reconcile any postcommit telemetry tails without discarding them.",
+    "Keep command exit, archived current session_end, daemon exit, signed source push, hosted checks, deployment and public readback as distinct evidence."
+  ],
+  "remaining_conditions": [
+    "Final candidate source+generated changes/receipts must be reviewed and committed; do not land unrecorded working-tree state.",
+    "Recheck single integrator/process ownership and fresh status immediately before lifecycle because telemetry is active and no universal writer fence exists.",
+    "Actual Codex transcript verifier gap recorded in runtime-preflight-20261013T221838Z.json remains a separate acceptance condition; do not relabel unsupported/unverified reading as verified.",
+    "Full required landing/runtime tests and normal session evidence are parent integrator responsibilities; this audit did not execute them."
+  ],
+  "publication_evidence": "META/validation-batch-publication-2026-10-13/publication.json at canonical0f2368c19; published code59f2bda17 and nonce55f5b2cc723440c2822e59d2dc29446c."
+}

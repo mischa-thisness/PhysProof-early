@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex independent glossary reviewer /root/suggest_direction",
+  "checked_at": "2026-10-13T22:18:35.810295+00:00",
+  "status": "REVIEW COMPLETE; nine additive renewals and one prose correction required before strict glossary completion",
+  "candidate": "5f0ffba901c0f819bd2577d087e9664c01455af8",
+  "canonical_baseline": "0f2368c1969f3a5fcf39506fa41c6d8956ca8518",
+  "assessment": {
+    "path": "/home/mischa/.codex/worktrees/session-process-audit/PhysProof/META/session-process-integration-2026-10-13/aggregate/browser-smoke/glossary-review-assessment.json",
+    "sha256": "05aa8127f2d3ed42f2ab3365d793203876d9711be605d761ba5c4c15b92dc9af",
+    "recorded_candidate": "9d9369955f1a719f9567c08eaa758aaa9373d4b7",
+    "all_listed_source_bytes_match_current_candidate": true
+  },
+  "current_authored_source_sha256": "3a98cad066083f01290846a29820122e047c2521287561e128647e961ecc5883",
+  "baseline_reader_fingerprints_changed": [],
+  "stale_reviews": [
+    {
+      "id": "supersession",
+      "verdict": "source-reviewed-retained",
+      "finding": "Current target still runs calibration, core startup, guards and dashboard/report regeneration; integrator-only ownership is explicit.",
+      "stale": [
+        "source changed: Makefile"
+      ],
+      "before_reader_fingerprint": "be34286fa1c4bc4c73ff627f3e88556d90b4ff525769816b3429f348da895b57",
+      "expected_reader_fingerprint": "be34286fa1c4bc4c73ff627f3e88556d90b4ff525769816b3429f348da895b57",
+      "supersedes_receipt": {
+        "path": "META/session-954-glossary-review/reviews/supersession.json",
+        "sha256": "cfb504d1de7a90de7ff491a367d59f6d2d1419649977c51312e693457dda6fbf"
+      },
+      "sources": [
+        {
+          "path_or_url": "Makefile",
+          "lines_or_sections": "280-317",
+          "sha256_if_local": "0bb79dfe6a60b7ae7a9dccf7e21ced94270fc11dfaff712ec2574657e9d7df5f",
+          "revision_or_access_date": "Git revision 5f0ffba901c0f819bd2577d087e9664c01455af8"
+        },
+        {
+          "path_or_url": "docs/COORDINATION.md",
+          "lines_or_sections": "20-44",
+          "sha256_if_local": "3f39c9651d9cceeb0d4a8d9e0159c39faa24a47520f64bac3afcc0dc3a181676",
+          "revision_or_access_date": "Git revision 5f0ffba901c0f819bd2577d087e9664c01455af8"
+        }
+      ]
+    },
+    {
+      "id": "integrity",
+      "verdict": "source-reviewed-retained",
+      "finding": "The explicit integrity target inventory covers proof, metadata, documentation and workflow checks. The entry avoids a fixed count and any universal correctness guarantee.",
+      "stale": [
+        "source changed: Makefile"
+      ],
+      "before_reader_fingerprint": "b69c3740fbd330d339f27c80e1012ba5be47f441b373914130a3486dd937fe69",
+      "expected_reader_fingerprint": "b69c3740fbd330d339f27c80e1012ba5be47f441b373914130a3486dd937fe69",
+      "supersedes_receipt": {
+        "path": "META/session-954-glossary-review/reviews/integrity.json",
+        "sha256": "90a8c1f2d486b0d2cdc927585343e1739360e57153313408a01d7f6569e140a4"
+      },
+      "sources": [
+        {
+          "path_or_url": "Makefile",
+          "lines_or_sections": "403-409",
+          "sha256_if_local": "0bb79dfe6a60b7ae7a9dccf7e21ced94270fc11dfaff712ec2574657e9d7df5f",
+          "revision_or_access_date": "Git revision 5f0ffba901c0f819bd2577d087e9664c01455af8"
+        }
+      ]
+    },
+    {
+      "id": "proposal-queue",
+      "verdict": "source-reviewed-retained",
+      "finding": "The validated mutable JSON store retains rationale, session, level and status; approval/rejection/withdrawal/expiry mutate state. Existing conversational authorization remains relevant.",
+      "stale": [
+        "source changed: scripts/proposal-queue.py"
+      ],
+      "before_reader_fingerprint": "425d3778d87ca2c8bdfb06e7f16632cf18b7c950f101474c408f0bbdc336c55d",
+      "expected_reader_fingerprint": "425d3778d87ca2c8bdfb06e7f16632cf18b7c950f101474c408f0bbdc336c55d",
+      "supersedes_receipt": {
+        "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/proposal-queue.json",
+        "sha256": "d902a94f9127a71a0727b4c6ace8cd55d3c967e932df0232db0cede1dc9d89bd"
+      },
+      "sources": [
+        {
+          "path_or_url": "scripts/proposal-queue.py",
+          "lines_or_sections": "1-22,129-158,210-256",
+          "sha256_if_local": "2583edd7fc23bf170f4fe938c798949f77cdcd753ebc26489852d810d9462b37",
+          "revision_or_access_date": "Git revision 5f0ffba901c0f819bd2577d087e9664c01455af8"
+        }
+      ]
+    },
+    {
+      "id": "governance-state",
+      "verdict": "source-reviewed-retained",
+      "finding": "The generated snapshot aggregates regime, proposals, review timing, directives and audit summaries and now makes several unavailable/stale inputs explicit. It does not certify completed actions.",
+      "stale": [
+        "source changed: scripts/governance-state.py"
+      ],
+      "before_reader_fingerprint": "d0ebde7f9a4a4059b3c3f3e075a976d0ce26af9b6285d28f4eb680ee2ab5612d",
+      "expected_reader_fingerprint": "d0ebde7f9a4a4059b3c3f3e075a976d0ce26af9b6285d28f4eb680ee2ab5612d",
+      "supersedes_receipt": {
+        "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/governance-state.json",
+        "sha256": "5ce4378e6282771478ca7a83d64894c5de933917ae78135f837f9d344e36f11b"
+      },
+      "sources": [
+        {
+          "path_or_url": "scripts/governance-state.py",
+          "lines_or_sections": "156-180,225-280,283-332,346-409",
+          "sha256_if_local": "c35d74d2b5824657626ceaa54d040a1b7d6295957bad91b999c0411e0e41ad26",
+          "revision_or_access_date": "Git revision 5f0ffba901c0f819bd2577d087e9664c01455af8"
+        }
+      ]
+    },
+    {
+      "id": "temporal-awareness",
+      "verdict": "corrected-and-source-reviewed",
+      "finding": "The old mtime sentence is false for this candidate: only dated session_end records or explicit epochs establish prior completion; missing evidence remains unknown. Reset countdown remains neither work progress nor permission to stop.",
+      "stale": [
+        "source changed: scripts/temporal-check.sh"
+      ],
+      "before_reader_fingerprint": "e377a5fdcfe282de7666457eeea45991dcb39670b2e3422ed47cd696aaabe8eb",
+      "expected_reader_fingerprint": "0bcdbabbe5e8cc1af61f6f2827220602d2fcf4a1524d4189042c416d4b4038a0",
+      "supersedes_receipt": {
+        "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/temporal-awareness.json",
+        "sha256": "84629e9b08c5373775aa6ebb50be8c90ab819e403358b419d7ddcc2551420953"
+      },
+      "sources": [
+        {
+          "path_or_url": "scripts/temporal-check.sh",
+          "lines_or_sections": "1-3,21-65,98-111",
+          "sha256_if_local": "d61f374352a515196c74c65bd41ea700d50a441143b22cc0f23f665b78186561",
+          "revision_or_access_date": "Git revision 5f0ffba901c0f819bd2577d087e9664c01455af8"
+        },
+        {
+          "path_or_url": "DIRECTIVES.md",
+          "lines_or_sections": "Reset cycle vs capacity,379; current loop stop scope,54-60",
+          "sha256_if_local": "6871a0b3add26c63ed92ca7b70f688d08058ffbcd3414a77073c948c8182bad1",
+          "revision_or_access_date": "Git revision 5f0ffba901c0f819bd2577d087e9664c01455af8"
+        }
+      ]
+    },
+    {
+      "id": "meta-review",
+      "verdict": "source-reviewed-retained",
+      "finding": "The seven named check families and cadence of 20 sessions or 30 days remain current. First/malformed state additionally forces review; the entry does not claim otherwise or certify exhaustive compliance.",
+      "stale": [
+        "source changed: scripts/meta-review.py"
+      ],
+      "before_reader_fingerprint": "6738d091224e9ddced7e2c5ddf9f8b57a6b1b73b03c39294fddaee7941f4acc4",
+      "expected_reader_fingerprint": "6738d091224e9ddced7e2c5ddf9f8b57a6b1b73b03c39294fddaee7941f4acc4",
+      "supersedes_receipt": {
+        "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/meta-review.json",
+        "sha256": "9e595ce096562781f8f41ea188991e3cb023f8d4ef4d5d783b14c993bcc683a1"
+      },
+      "sources": [
+        {
+          "path_or_url": "scripts/meta-review.py",
+          "lines_or_sections": "55-57,134-169,909-918",
+          "sha256_if_local": "76d5b85e33073f79a3e07fb71de16dc5419feb5240b470dcccb4e53cf7e35915",
+          "revision_or_access_date": "Git revision 5f0ffba901c0f819bd2577d087e9664c01455af8"
+        }
+      ]
+    },
+    {
+      "id": "drift-detection",
+      "verdict": "source-reviewed-retained",
+      "finding": "Periodic targeted checks compare records against policy; the modesty detector specifically covers selected stale under-claims using documented conservative patterns. Findings remain prompts for checking.",
+      "stale": [
+        "source changed: scripts/meta-review.py"
+      ],
+      "before_reader_fingerprint": "69dc88a3f8ed6385aa070114f1328d7073e83ae5038a9cb3fd18d9185179b3f1",
+      "expected_reader_fingerprint": "69dc88a3f8ed6385aa070114f1328d7073e83ae5038a9cb3fd18d9185179b3f1",
+      "supersedes_receipt": {
+        "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/drift-detection.json",
+        "sha256": "a949a6da2c6c257f0c8594acb8861df63d47075c46a53e338c742b06f589b715"
+      },
+      "sources": [
+        {
+          "path_or_url": "scripts/meta-review.py",
+          "lines_or_sections": "176-222,492-633,863-918",
+          "sha256_if_local": "76d5b85e33073f79a3e07fb71de16dc5419feb5240b470dcccb4e53cf7e35915",
+          "revision_or_access_date": "Git revision 5f0ffba901c0f819bd2577d087e9664c01455af8"
+        },
+        {
+          "path_or_url": "scripts/detect-modesty-drift.py",
+          "lines_or_sections": "1-54",
+          "sha256_if_local": "3bc2acb88a9d1880e1916cc16482dc752fe0eadc8abecdf963dd2b34e91994e3",
+          "revision_or_access_date": "Git revision 5f0ffba901c0f819bd2577d087e9664c01455af8"
+        }
+      ]
+    },
+    {
+      "id": "session-objective",
+      "verdict": "source-reviewed-retained",
+      "finding": "The objective derives ranked primary/fallback targets and blocker/wall information from priority, regime and sorry records. The new producer failure state prevents stale-regime objective reuse. Integrator-only session ownership remains distinct from planning.",
+      "stale": [
+        "source changed: scripts/compose-briefing.py"
+      ],
+      "before_reader_fingerprint": "6d813c6fc3774787eb2b839512af828b2020c19f6f48c88c24cd17627273e6df",
+      "expected_reader_fingerprint": "6d813c6fc3774787eb2b839512af828b2020c19f6f48c88c24cd17627273e6df",
+      "supersedes_receipt": {
+        "path": "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/session-objective.json",
+        "sha256": "3d9283d9702226f3f65ffabd92696acc5672329e58638d1a8309b3692e9050df"
+      },
+      "sources": [
+        {
+          "path_or_url": "scripts/compose-briefing.py",
+          "lines_or_sections": "860-967,970-1005",
+          "sha256_if_local": "0fde30314428c154a59dd3b34c8fa67bc94efe17b40668585618c14ccd62b86c",
+          "revision_or_access_date": "Git revision 5f0ffba901c0f819bd2577d087e9664c01455af8"
+        },
+        {
+          "path_or_url": "docs/COORDINATION.md",
+          "lines_or_sections": "20-44",
+          "sha256_if_local": "3f39c9651d9cceeb0d4a8d9e0159c39faa24a47520f64bac3afcc0dc3a181676",
+          "revision_or_access_date": "Git revision 5f0ffba901c0f819bd2577d087e9664c01455af8"
+        }
+      ]
+    },
+    {
+      "id": "obligations",
+      "verdict": "source-reviewed-retained",
+      "finding": "Make delegates to source-and-ledger extraction of signature, hypotheses, blockers, contagion, sketches and strategy hints; it consumes sketch metadata rather than computing completeness or kernel prerequisites.",
+      "stale": [
+        "source changed: Makefile"
+      ],
+      "before_reader_fingerprint": "9b6c5351fe5b0f546e0951df266e4ae9cf72a7d3e3482108916ca50d72df65b7",
+      "expected_reader_fingerprint": "9b6c5351fe5b0f546e0951df266e4ae9cf72a7d3e3482108916ca50d72df65b7",
+      "supersedes_receipt": {
+        "path": "META/session-954-glossary-review/reviews/obligations.json",
+        "sha256": "a6b405e8538fea6529ac9c3bfc4440838cd03d3b0e8f43d322d83fd1781b4bd1"
+      },
+      "sources": [
+        {
+          "path_or_url": "scripts/proof-obligations.py",
+          "lines_or_sections": "1-19,50-102,145-243",
+          "sha256_if_local": "4f969ccee22005117010fd5b1446373768d3c0c6bc0437768bf0f1532613b3f3",
+          "revision_or_access_date": "Git revision 5f0ffba901c0f819bd2577d087e9664c01455af8"
+        },
+        {
+          "path_or_url": "Makefile",
+          "lines_or_sections": "1030-1035",
+          "sha256_if_local": "0bb79dfe6a60b7ae7a9dccf7e21ced94270fc11dfaff712ec2574657e9d7df5f",
+          "revision_or_access_date": "Git revision 5f0ffba901c0f819bd2577d087e9664c01455af8"
+        }
+      ]
+    }
+  ],
+  "temporal_proposal": {
+    "old_paragraph": "<p>The temporal helper may approximate activity time from the log file’s modification time. A reset countdown is not a measure of remaining intellectual work or authorization to stop.</p>",
+    "replacement_paragraph": "<p>The temporal helper identifies the latest recorded session end from a dated <code>session_end</code> event or an explicit epoch on a session-end log record. Without valid evidence, the end time remains unknown. A reset countdown is not a measure of remaining intellectual work or authorization to stop.</p>",
+    "complete_html": "<p class=\"entry-definition\">Temporal awareness is the workflow’s recorded time and scheduling context, including timestamps, previous-activity estimates and usage-window telemetry.</p>\n<p>The temporal helper identifies the latest recorded session end from a dated <code>session_end</code> event or an explicit epoch on a session-end log record. Without valid evidence, the end time remains unknown. A reset countdown is not a measure of remaining intellectual work or authorization to stop.</p>\n<p>It is a clock and a bookmark, not a reliable measurement of progress.</p>",
+    "before_reader_fingerprint": "e377a5fdcfe282de7666457eeea45991dcb39670b2e3422ed47cd696aaabe8eb",
+    "after_reader_fingerprint": "0bcdbabbe5e8cc1af61f6f2827220602d2fcf4a1524d4189042c416d4b4038a0",
+    "scope": "Latest recorded completion evidence, not proof of actual completed actions. Accept timezone-aware nonfuture event timestamps or explicit nonfuture epochs on session_end log lines; missing/invalid evidence stays unknown. No file-mtime inference."
+  },
+  "expected_preservation": {
+    "entries": 631,
+    "changed_reader_fingerprints": [
+      "temporal-awareness"
+    ],
+    "retained_reader_fingerprints": 630,
+    "unchanged_renewed_entry_fingerprints": 8,
+    "unaffected_review_objects": 622,
+    "inline_pictographs": 123,
+    "side_map_pictographs": 109,
+    "total_rendered_pictographs": 232,
+    "pictograph_source_sha256": "c41b006a5f293808ed2c8521c843bccdf1bc2206963d1eab0644fd242df302b0",
+    "all_prior_receipt_bytes_preserved": true
+  },
+  "renewal_recipe": [
+    "Use one new create-only receipt per entry in a newly claimed META directory; preserve every supersedes_receipt byte and hash. Existing historical renewal scripts are hardcoded to old sets/destinations and must not be rerun.",
+    "Receipt entry carries final intended HTML and unbound review metadata: date,source_revision,source,sources,scope. Use exact candidate source revision above only while source hashes still match; re-review any merge-time source change.",
+    "Each local authored source needs its own lines_or_sections,supports,revision_or_access_date,sha256_if_local. Copy retained secondary-source evidence and preserve original external access dates. Do not assign one shared locator to unrelated supporting files.",
+    "Use source-reviewed-retained for eight retained entries and corrected-and-source-reviewed for temporal-awareness. Give current author/time, actual finding/limits, and supersedes_receipt linking the prior active receipt.",
+    "After create-only receipt write, active entry.review gets schema_version2,entry_fingerprint(finalentry),receipt path+SHA256,and source_snapshots covering exactly all authored local sources. The receipt entry should not contain its own final receipt hash.",
+    "Keep editorial_review unchanged for the eight retained definitions; append/currently date an accurate temporal editorial review. Preserve matching forms,all HTML outside temporal paragraph,all inline SVG and side pictographs.",
+    "Optional policy corroboration for proposal-queue: add inspected AUTONOMY.md taxonomy and DIRECTIVES.md blanketL2/standing-authorization clauses as additional authored evidence and corresponding snapshots; this does not alter reader fingerprint.",
+    "Assert all631 current bindings valid with review_freshness; exact changed-reader ID set must be {temporal-awareness}. Preserve all prior receipts and622 unaffected review objects."
+  ],
+  "commands_after_authored_renewal": [
+    "python3 scripts/build-glossary.py",
+    "python3 scripts/build-glossary.py --check",
+    "python3 scripts/check-glossary-coverage.py --gate --require-reviewed --corpus --output NEW_CLAIMED_RECEIPT.json",
+    "node scripts/validate-dashboard-js.js",
+    "npm --prefix dashboard run build",
+    "make glossary-test",
+    "node tests/dashboard-smoke.js"
+  ],
+  "validation_limits": "No repo edits,generation,builds or network. Read-only function review_freshness was evaluated on all631 entries. The commands are integrator followup, not executed checks. New corpus/manual additions may require separate concept mapping; strict gate decides actual inventory."
+}
