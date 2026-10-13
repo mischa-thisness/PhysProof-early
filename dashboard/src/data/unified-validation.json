@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "source_fingerprint": "4b8e2c655d5f06f6adf93836203d7b488fa10dfeb93068a247869e1ae8d627b5",
+  "source_fingerprint": "5022e10c78683fcd9ba4e42e0e21ab43c5827d5200a975080724083af106c0f7",
   "hub": {
     "name": "PhysProof.unified_validation_with_finite_mass",
     "file": "PhysProof/Validation/Unified.lean",
     "line": 123
   },
-  "scope": "Registered comparisons and refutations, with reviewed finite-model bounds and specified-formula enclosures. These include CHSH, Mermin and classical-intensity bounds, logarithmic coding references, the finite-state Margolus-Levitin bound with an attaining state, the universal CPTP one-to-two-qubit cloning optimum, and a precise enclosure of the specified BCS formula. Hydrogen correction budgets, the radial-equation one-body Dirac correction, and the signed displayed finite-mass correction remain available; the latter still fails the recorded intervals. Measurements remain external inputs. Reviewed mathematical results do not add observations, authenticate sources or establish that an apparatus realizes a model. Universal physical derivation remains open.",
+  "scope": "Registered comparisons and refutations, with reviewed finite-model bounds and specified-formula enclosures. These include CHSH, Mermin and classical-intensity bounds, logarithmic coding references, the sharp six-Pauli-input classical teleportation ceiling, the sharp single-use zero-error four-message superdense-coding bound, the finite-state Margolus-Levitin bound with an attaining state, the universal CPTP one-to-two-qubit cloning optimum, and a precise enclosure of the specified BCS formula. The separate finite HOM state derivation establishes interference and polarization-overlap dependence; it does not promote the externally supplied HOM observation windows to derived bounds. Hydrogen correction budgets, the radial-equation one-body Dirac correction, and the signed displayed finite-mass correction remain available; the latter still fails the recorded intervals. Measurements remain external inputs. Reviewed mathematical results do not add observations, authenticate sources or establish that an apparatus realizes a model. Universal physical derivation remains open.",
   "chsh_certificate": {
     "title": "From operators to experimental scores",
     "rows": [
@@ -38,7 +38,7 @@
   "counts": {
     "rows": 359,
     "registered": 261,
-    "reviewed": 20,
+    "reviewed": 22,
     "source_audited": 10,
     "predictions": 249,
     "bands": 60,
@@ -55,8 +55,8 @@
   },
   "verification": {
     "local_build": true,
-    "receipt": "META/app-current-2026-10-13/validation-build.json",
-    "checked_at": "2026-10-13T20:20:02.388081+00:00",
+    "receipt": "META/validation-batch-publication-2026-10-13/validation-build-final.json",
+    "checked_at": "2026-10-13T21:20:56.524138+00:00",
     "scope": "Local full Lean build; no independent replay attested."
   },
   "rows": [
@@ -20585,27 +20585,27 @@
       "measurement": {
         "name": "PhysProof.hom_dip_hom_1987",
         "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-        "line": 177
+        "line": 176
       },
       "claims": [
         {
           "name": "PhysProof.homDipTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 317,
+          "line": 316,
           "kind": "prediction",
           "bound": "Set.Icc (78 / 100 : ℝ) (88 / 100)"
         },
         {
           "name": "PhysProof.hom_1987_within_observation_window",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 238,
+          "line": 237,
           "kind": "band",
           "bound": "(Set.Icc (78 / 100 : ℝ) (88 / 100))"
         },
         {
           "name": "PhysProof.classical_hom_interval_falsified",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 270,
+          "line": 269,
           "kind": "refutation",
           "bound": "(Set.Icc (0 : ℝ) (1 / 2))"
         }
@@ -20616,12 +20616,17 @@
         {
           "name": "PhysProof.hom_classical_ceiling_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 483
+          "line": 482
         },
         {
           "name": "PhysProof.hom_bosonic_ideal_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
           "line": 547
+        },
+        {
+          "name": "PhysProof.hom_polarization_visibility_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+          "line": 561
         }
       ],
       "review_status": "unreviewed",
@@ -20629,14 +20634,14 @@
         {
           "name": "PhysProof.hom_dip_hom_1987",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 177,
+          "line": 176,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.homDipTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 317,
+          "line": 316,
           "kind": "prediction",
           "bound": "Set.Icc (78 / 100 : ℝ) (88 / 100)",
           "role": "comparison",
@@ -20674,27 +20679,27 @@
       "measurement": {
         "name": "PhysProof.hom_dip_on_chip_modern",
         "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-        "line": 199
+        "line": 198
       },
       "claims": [
         {
           "name": "PhysProof.homDipModernTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 342,
+          "line": 341,
           "kind": "prediction",
           "bound": "Set.Icc (98 / 100 : ℝ) (100 / 100)"
         },
         {
           "name": "PhysProof.hom_modern_near_unity",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 257,
+          "line": 256,
           "kind": "band",
           "bound": "(Set.Icc (98 / 100 : ℝ) (100 / 100))"
         },
         {
           "name": "PhysProof.classical_strongly_falsified",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 288,
+          "line": 287,
           "kind": "refutation",
           "bound": "(Set.Icc (0 : ℝ) (1 / 2))"
         }
@@ -20705,12 +20710,17 @@
         {
           "name": "PhysProof.hom_classical_ceiling_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 483
+          "line": 482
         },
         {
           "name": "PhysProof.hom_bosonic_ideal_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
           "line": 547
+        },
+        {
+          "name": "PhysProof.hom_polarization_visibility_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+          "line": 561
         }
       ],
       "review_status": "unreviewed",
@@ -20718,14 +20728,14 @@
         {
           "name": "PhysProof.hom_dip_on_chip_modern",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 199,
+          "line": 198,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.homDipModernTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 342,
+          "line": 341,
           "kind": "prediction",
           "bound": "Set.Icc (98 / 100 : ℝ) (100 / 100)",
           "role": "comparison",
@@ -20763,13 +20773,13 @@
       "measurement": {
         "name": "PhysProof.hom_classical_ceiling",
         "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-        "line": 215
+        "line": 214
       },
       "claims": [
         {
           "name": "PhysProof.homClassicalCeilingTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 365,
+          "line": 364,
           "kind": "prediction",
           "bound": "Set.Icc (0 : ℝ) (1 / 2)"
         }
@@ -20780,12 +20790,17 @@
         {
           "name": "PhysProof.hom_classical_ceiling_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 483
+          "line": 482
         },
         {
           "name": "PhysProof.hom_bosonic_ideal_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
           "line": 547
+        },
+        {
+          "name": "PhysProof.hom_polarization_visibility_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+          "line": 561
         }
       ],
       "review_status": "unreviewed",
@@ -20793,14 +20808,14 @@
         {
           "name": "PhysProof.hom_classical_ceiling",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 215,
+          "line": 214,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.homClassicalCeilingTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 365,
+          "line": 364,
           "kind": "prediction",
           "bound": "Set.Icc (0 : ℝ) (1 / 2)",
           "role": "comparison",
@@ -21801,27 +21816,27 @@
       "measurement": {
         "name": "PhysProof.barreiro_2008_sdc_capacity",
         "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-        "line": 208
+        "line": 209
       },
       "claims": [
         {
           "name": "PhysProof.barreiro2008SDCTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 324,
+          "line": 325,
           "kind": "prediction",
           "bound": "Set.Icc (1585/1000) 2"
         },
         {
           "name": "PhysProof.barreiro2008_window_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 552,
+          "line": 553,
           "kind": "band",
           "bound": "(Set.Ioc (Real.logb 2 3) (Real.logb 2 4))"
         },
         {
           "name": "PhysProof.trans_quantum_sdc_rate_falsified",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 350,
+          "line": 351,
           "kind": "refutation",
           "bound": "(Set.Ici (21/10 : ℝ))"
         }
@@ -21832,17 +21847,22 @@
         {
           "name": "PhysProof.sdc_quantum_max_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 458
+          "line": 459
         },
         {
           "name": "PhysProof.sdc_linear_optics_bound_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 528
+          "line": 529
         },
         {
           "name": "PhysProof.barreiro2008_window_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 552
+          "line": 553
+        },
+        {
+          "name": "PhysProof.sdc_quantum_max_operational_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "line": 593
         }
       ],
       "review_status": "reviewed_bound",
@@ -21850,35 +21870,42 @@
         {
           "name": "PhysProof.sdc_log2_three_bracket",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 493,
+          "line": 494,
           "role": "law",
           "label": "Exact powers bracket the three-message logarithm"
         },
         {
           "name": "PhysProof.sdc_quantum_max_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 458,
+          "line": 459,
           "role": "law",
           "label": "Four orthogonal Bell states and log2(4)"
         },
         {
+          "name": "PhysProof.sdc_quantum_max_operational_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "line": 593,
+          "role": "law",
+          "label": "Separate ideal single-use four-message theorem; noisy fitted capacity remains external"
+        },
+        {
           "name": "PhysProof.barreiro2008_window_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 552,
+          "line": 553,
           "role": "bridge",
           "label": "Corrected measured interval lies within the derived logarithms"
         },
         {
           "name": "PhysProof.barreiro_2008_sdc_capacity",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 208,
+          "line": 209,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.barreiro2008SDCTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 324,
+          "line": 325,
           "kind": "prediction",
           "bound": "Set.Icc (1585/1000) 2",
           "role": "comparison",
@@ -21893,11 +21920,11 @@
         }
       ],
       "review": {
-        "author": "Codex",
-        "date": "2026-10-09",
+        "author": "Codex validation trail reviewer",
+        "date": "2026-10-13",
         "claim": "The measured 1.630(6) interval lies strictly above the in-house logarithm bracket for log2(3) and below log2(4)=2. The earlier stored width 0.02 confused the measured result with a separate modeled estimate 1.64(2); the corrected width is 0.006.",
         "inputs_note": "Measured channel probabilities, fitted capacity and statistical uncertainty are external inputs. The conventional restricted analyzer has three outcome classes (two resolved Bell states and an unresolved pair). Polarization and orbital-angular-momentum hyperentanglement add resources beyond that model.",
-        "limits": "The primary paper uses Monte Carlo error propagation; Fig. 4 defines statistical errors as plus or minus one standard deviation. The exact interval comparison assigns no extra significance. The physical restricted-analyzer no-go and general operational channel-capacity upper bound are cited, not derived here. Source: https://arxiv.org/abs/1009.5128, p. 3 and Fig. 4; DOI 10.1038/nphys919."
+        "limits": "The primary paper uses Monte Carlo error propagation; Fig. 4 defines statistical errors as plus or minus one standard deviation. The exact interval comparison assigns no extra significance. The physical restricted-analyzer no-go and a general noisy-channel capacity upper bound are cited, not derived here. Source: https://arxiv.org/abs/1009.5128, p. 3 and Fig. 4; DOI 10.1038/nphys919. Follow-up 2026-10-13: a separate finite single-use theorem now proves a sharp four-message zero-error limit for sending one qubit, arbitrary finite pre-shared entanglement, local CPTP encoding and a joint POVM decoder. That theorem does not derive this noisy fitted capacity or a general mutual-information/asymptotic capacity upper bound. The preceding review is preserved at META/validation-next-trails-2026-10-13/prior-coding-reviews.json."
       }
     },
     {
@@ -21923,13 +21950,13 @@
       "measurement": {
         "name": "PhysProof.sdc_linear_optics_classical_bound",
         "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-        "line": 223
+        "line": 224
       },
       "claims": [
         {
           "name": "PhysProof.sdcLinearOpticsBoundTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 330,
+          "line": 331,
           "kind": "prediction",
           "bound": "Set.Icc (1584/1000) (1586/1000)"
         }
@@ -21940,17 +21967,22 @@
         {
           "name": "PhysProof.sdc_quantum_max_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 458
+          "line": 459
         },
         {
           "name": "PhysProof.sdc_linear_optics_bound_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 528
+          "line": 529
         },
         {
           "name": "PhysProof.barreiro2008_window_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 552
+          "line": 553
+        },
+        {
+          "name": "PhysProof.sdc_quantum_max_operational_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "line": 593
         }
       ],
       "review_status": "unreviewed",
@@ -21958,14 +21990,14 @@
         {
           "name": "PhysProof.sdc_linear_optics_classical_bound",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 223,
+          "line": 224,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.sdcLinearOpticsBoundTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 330,
+          "line": 331,
           "kind": "prediction",
           "bound": "Set.Icc (1584/1000) (1586/1000)",
           "role": "comparison",
@@ -22003,13 +22035,13 @@
       "measurement": {
         "name": "PhysProof.sdc_quantum_theoretical_maximum",
         "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-        "line": 237
+        "line": 238
       },
       "claims": [
         {
           "name": "PhysProof.sdcQuantumMaxTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 337,
+          "line": 338,
           "kind": "prediction",
           "bound": "Set.Icc 2 2"
         }
@@ -22020,32 +22052,86 @@
         {
           "name": "PhysProof.sdc_quantum_max_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 458
+          "line": 459
         },
         {
           "name": "PhysProof.sdc_linear_optics_bound_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 528
+          "line": 529
         },
         {
           "name": "PhysProof.barreiro2008_window_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 552
+          "line": 553
+        },
+        {
+          "name": "PhysProof.sdc_quantum_max_operational_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "line": 593
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Quantum.SuperdenseCoding.local_channel_marginal",
+          "file": "PhysProof/Physics/Quantum/SuperdenseCoding.lean",
+          "line": 51,
+          "role": "law",
+          "label": "Local CPTP encoding preserves Bob's marginal"
+        },
+        {
+          "name": "PhysProof.Quantum.SuperdenseCoding.total_success_le_four",
+          "file": "PhysProof/Physics/Quantum/SuperdenseCoding.lean",
+          "line": 116,
+          "role": "law",
+          "label": "Sum of decoding success probabilities is at most four"
+        },
+        {
+          "name": "PhysProof.Quantum.SuperdenseCoding.local_channels_perfect_bound",
+          "file": "PhysProof/Physics/Quantum/SuperdenseCoding.lean",
+          "line": 159,
+          "role": "prediction",
+          "label": "At most four perfectly decoded local-channel messages"
+        },
+        {
+          "name": "PhysProof.Quantum.SuperdenseCoding.bell_encoding_local",
+          "file": "PhysProof/Physics/Quantum/SuperdenseCoding.lean",
+          "line": 220,
+          "role": "law",
+          "label": "Local Pauli operations create the four encoded Bell states"
+        },
+        {
+          "name": "PhysProof.Quantum.SuperdenseCoding.bellCode_perfect",
+          "file": "PhysProof/Physics/Quantum/SuperdenseCoding.lean",
+          "line": 243,
+          "role": "law",
+          "label": "Normalized Bell POVM decodes the four messages exactly"
+        },
+        {
+          "name": "PhysProof.sdc_quantum_max_operational_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "line": 593,
+          "role": "bridge",
+          "label": "Stored two-bit reference equals the sharp finite protocol value"
+        },
+        {
+          "name": "PhysProof.Quantum.SuperdenseCoding.five_messages_rejected",
+          "file": "PhysProof/Physics/Quantum/SuperdenseCoding.lean",
+          "line": 258,
+          "role": "robustness",
+          "label": "Five perfectly decoded messages are impossible"
+        },
         {
           "name": "PhysProof.sdc_quantum_theoretical_maximum",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 237,
+          "line": 238,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.sdcQuantumMaxTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 337,
+          "line": 338,
           "kind": "prediction",
           "bound": "Set.Icc 2 2",
           "role": "comparison",
@@ -22058,7 +22144,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Codex validation trail reviewer",
+        "date": "2026-10-13",
+        "claim": "One transmitted qubit supports at most four perfectly distinguishable messages under arbitrary finite pre-shared entanglement, local CPTP encoding and a joint POVM decoder. The explicit local Pauli encoding and normalized Bell measurement achieve four, so the ideal single-use zero-error alphabet carries log2(4) = 2 bits.",
+        "inputs_note": "The stored two-bit value is an exact theoretical reference, not an apparatus observation. Quantum state, CPTP and Born/POVM rules specify the finite operational model. Measured noisy channel capacities in neighboring rows remain external inputs.",
+        "limits": "This is a sharp single-use, perfect-decoding theorem. It does not derive a general mutual-information or asymptotic capacity theorem for noisy channels, the restricted linear-optics analyzer no-go, the Barreiro/Williams fitted capacities, or source provenance. The message family shares Bob's initial marginal; a separate theorem derives that property from local CPTP encoding."
+      }
     },
     {
       "name": "williams2017_sdc_capacity",
@@ -22109,16 +22202,23 @@
         {
           "name": "PhysProof.sdc_log2_three_bracket",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 493,
+          "line": 494,
           "role": "law",
           "label": "Integer powers bracket log2(3)"
         },
         {
           "name": "PhysProof.sdc_quantum_max_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 458,
+          "line": 459,
           "role": "law",
           "label": "Four orthogonal Bell states and log2(4)"
+        },
+        {
+          "name": "PhysProof.sdc_quantum_max_operational_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "line": 593,
+          "role": "law",
+          "label": "Separate ideal single-use four-message theorem; noisy fitted capacity remains external"
         },
         {
           "name": "PhysProof.williams2017_excludes_three_state_rates",
@@ -22152,11 +22252,11 @@
         }
       ],
       "review": {
-        "author": "Codex",
-        "date": "2026-10-09",
+        "author": "Codex validation trail reviewer",
+        "date": "2026-10-13",
         "claim": "The reported fitted capacity interval lies strictly above log2(3) and below log2(4)=2. The logarithms are derived in-house; the ideal four-state reference also has a separate Bell-state operator derivation.",
         "inputs_note": "Fitted conditional channel probabilities and the reported capacity uncertainty are external inputs. Three outcome classes (two resolved Bell states and an unresolved pair) describe a restricted conventional analyzer. Williams uses time-polarization hyperentanglement as an extra resource.",
-        "limits": "The source fits channel capacity by maximum likelihood and includes accidental coincidences. Its ± convention was not established. The resource-restricted analyzer no-go and a general operational capacity theorem are not proved here. Primary source: https://arxiv.org/abs/1609.00713."
+        "limits": "The source fits channel capacity by maximum likelihood and includes accidental coincidences. Its ± convention was not established. The resource-restricted analyzer no-go and a general operational capacity theorem are not proved here. Primary source: https://arxiv.org/abs/1609.00713. Follow-up 2026-10-13: a separate finite single-use theorem now proves a sharp four-message zero-error limit for sending one qubit, arbitrary finite pre-shared entanglement, local CPTP encoding and a joint POVM decoder. That theorem does not derive this noisy fitted capacity or a general mutual-information/asymptotic capacity upper bound. The preceding review is preserved at META/validation-next-trails-2026-10-13/prior-coding-reviews.json."
       }
     },
     {
@@ -22182,33 +22282,88 @@
       "measurement": {
         "name": "PhysProof.teleportation_fidelity",
         "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-        "line": 144
+        "line": 140
       },
       "claims": [
         {
           "name": "PhysProof.teleportationTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-          "line": 225,
+          "line": 221,
           "kind": "prediction",
           "bound": "Set.Icc (2/3) 1"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
-      "review_status": "unreviewed",
+      "source_leads": [
+        {
+          "name": "PhysProof.teleportation_classical_ceiling_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+          "line": 286
+        }
+      ],
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Quantum.ClassicalTeleportation.Channel.toCPTP_map",
+          "file": "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+          "line": 141,
+          "role": "law",
+          "label": "Finite measure-and-prepare action is an actual CPTP map"
+        },
+        {
+          "name": "PhysProof.Quantum.ClassicalTeleportation.pauli_second_moment",
+          "file": "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+          "line": 164,
+          "role": "law",
+          "label": "Exact six-Pauli-state second moment"
+        },
+        {
+          "name": "PhysProof.Quantum.ClassicalTeleportation.sixStateFidelity_le",
+          "file": "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+          "line": 186,
+          "role": "prediction",
+          "label": "Arbitrary finite classical channel mean is at most 2/3"
+        },
+        {
+          "name": "PhysProof.Quantum.ClassicalTeleportation.pauliChannel_fidelity",
+          "file": "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+          "line": 238,
+          "role": "law",
+          "label": "Explicit channel attains 2/3 on every pure input"
+        },
+        {
+          "name": "PhysProof.teleportation_interval_above_classical_channel",
+          "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+          "line": 296,
+          "role": "bridge",
+          "label": "Every classical six-state mean lies below the recorded interval"
+        },
+        {
+          "name": "PhysProof.Quantum.ClassicalTeleportation.individual_input_can_exceed_ceiling",
+          "file": "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+          "line": 266,
+          "role": "robustness",
+          "label": "Known-state counterexample rejects a pointwise reading"
+        },
+        {
+          "name": "PhysProof.teleportation_shifted_interval_rejected",
+          "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+          "line": 304,
+          "role": "robustness",
+          "label": "A downward-shifted interval loses the claimed advantage"
+        },
         {
           "name": "PhysProof.teleportation_fidelity",
           "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-          "line": 144,
+          "line": 140,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.teleportationTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-          "line": 225,
+          "line": 221,
           "kind": "prediction",
           "bound": "Set.Icc (2/3) 1",
           "role": "comparison",
@@ -22221,7 +22376,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Codex validation trail reviewer",
+        "date": "2026-10-13",
+        "claim": "Every finite deterministic measure-and-prepare qubit channel has equal-weight six-Pauli-input average fidelity at most 2/3. An explicit Pauli measurement-and-preparation channel attains 2/3 on every pure input. The entire encoded Micius interval [0.79, 0.81] lies above every such classical six-state mean.",
+        "inputs_note": "The stored central value and uncertainty are external inputs. The theorem specifies arbitrary finite positive measurement effects summing to identity and positive trace-one prepared states, and verifies the corresponding CPTP channel action.",
+        "limits": "The ceiling bounds the six-state average and a uniform pure-input guarantee, not the score on one known state. A fixed-output channel can score one on a known input. Identifying the postselected optical experiment with this deterministic channel score requires external apparatus, sampling and postselection justification. No Haar-integral theorem, continuous-outcome result, source-authentication claim or statistical confidence level is established."
+      }
     },
     {
       "name": "entanglement_distance",
@@ -22246,18 +22408,24 @@
       "measurement": {
         "name": "PhysProof.entanglement_distance",
         "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-        "line": 179
+        "line": 175
       },
       "claims": [],
       "registered": false,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.teleportation_classical_ceiling_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+          "line": 286
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.entanglement_distance",
           "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-          "line": 179,
+          "line": 175,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -22286,33 +22454,39 @@
       "measurement": {
         "name": "PhysProof.sycamore_xeb",
         "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-        "line": 192
+        "line": 188
       },
       "claims": [
         {
           "name": "PhysProof.sycamoreXebTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-          "line": 254,
+          "line": 250,
           "kind": "prediction",
           "bound": "Set.Ioo 0 1"
         }
       ],
       "registered": true,
       "metadata_pass": true,
-      "source_leads": [],
+      "source_leads": [
+        {
+          "name": "PhysProof.teleportation_classical_ceiling_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+          "line": 286
+        }
+      ],
       "review_status": "unreviewed",
       "trail": [
         {
           "name": "PhysProof.sycamore_xeb",
           "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-          "line": 192,
+          "line": 188,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.sycamoreXebTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-          "line": 254,
+          "line": 250,
           "kind": "prediction",
           "bound": "Set.Ioo 0 1",
           "role": "comparison",

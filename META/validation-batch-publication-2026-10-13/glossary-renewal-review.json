@@ -1,0 +1,376 @@
+{
+  "status": "PASS",
+  "reviewer": "Codex independent reviewer a1_reflection_map",
+  "recorded_at": "2026-10-13T21:26:27.214533+00:00",
+  "worktree": "/home/mischa/.codex/worktrees/validation-batch-publication/PhysProof",
+  "head": "df10c05c9e9d108ba0a85f6a5854268f9fd886c2",
+  "integration_baseline": "35613c237893d0334b9eee7ab48295cfde5d7726",
+  "published_reader_baseline": "56d9e52b6fb9eb744aa6f33fcd7a6d25d101fe1c",
+  "scope": "Independent exact-byte read-only verification of glossary review renewal; final prepared working-tree bytes bound below.",
+  "preservation": {
+    "entries": 631,
+    "reader_fingerprints_identical_to_both_baselines": 631,
+    "all_nonreview_fields_identical": true,
+    "prior_current_receipts_byte_identical": 631,
+    "seven_initial_renewal_receipts_preserved": 7,
+    "inline_svg": 123,
+    "external_pictographs": 109,
+    "total_pictographs": 232,
+    "pictograph_file_byte_identical": true,
+    "external_evidence_and_access_dates_unchanged": true
+  },
+  "receipt_binding_checks": {
+    "all631_current_reviews_bound": true,
+    "all631_current_review_errors": 0,
+    "all631_current_stale_reviews": 0,
+    "changed_entry_review_bindings": [
+      "empirical-pill",
+      "frontier-lens",
+      "graph-color-modes",
+      "graph-lenses",
+      "pillar",
+      "precision-ladder",
+      "quantum-teleportation",
+      "validation-omnibus"
+    ],
+    "effective_renewal_records": 8,
+    "initial_receipts_preserved": 7,
+    "additional_records": 4,
+    "total_new_receipts": 11,
+    "every_renewed_local_snapshot_matches_file_and_declared_git_revision": true,
+    "supporting_document_locator_corrections_verified": true
+  },
+  "entries": [
+    {
+      "id": "empirical-pill",
+      "status": "PASS",
+      "receipt": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/empirical-pill-final.json",
+        "sha256": "652e3b8c5a1d4cbadb1e7d55a4ba1556d859efc04776d1eb5311d45d53216024"
+      },
+      "source_revision": "35613c237893d0334b9eee7ab48295cfde5d7726",
+      "reader_fingerprint": "5a0edda076ba3f2813461b021a6fed626919d4556e5805ddc967aa1660f2ef9f",
+      "source_snapshots": [
+        {
+          "path": "dashboard/src/html/client-app.js",
+          "sha256": "04642fd31a5b26ae2996499c2431fdfc04f2fea91d95df38a2b522fce66f8f8c"
+        },
+        {
+          "path": "docs/VALIDATION-AS-PROOF.md",
+          "sha256": "5c6de0f99a47eb3794297f3563d5f3c5b78d6c8cc956d8d354ef9253852a00d8"
+        },
+        {
+          "path": "docs/DASHBOARD-GUIDE.md",
+          "sha256": "b188cf56dd9c45814c24743f78041e0c96e0127bed7f248803d42add836fb6e9"
+        },
+        {
+          "path": "dashboard/src/html/validation-report.js",
+          "sha256": "7e6acbde4a0d2872b58d15c7dcf74b844d7315a93e4675d3a433726136989db8"
+        }
+      ],
+      "external_evidence_and_access_dates_preserved": true,
+      "supersedes_receipt_verified": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/empirical-pill.json",
+        "sha256": "5eda74ebdf15b1f717d92d662c49b8ec054fcc53a518f861e301ff104b0f6d09"
+      },
+      "finding": [
+        "Two finite protocol cards add mathematically reviewed bounds, while HOM remains a separately described model law whose external observation windows are unreviewed. evReviewedRow/evReviewDetails still distinguish stored pass, current source-bound review and source authentication. The existing definition correctly describes registry totals and denies automatic statistical validation or replication. The null-lead guard only prevents malformed optional source leads from throwing.",
+        "Supporting document locators corrected to their own sections; earlier prepared receipt preserved."
+      ]
+    },
+    {
+      "id": "frontier-lens",
+      "status": "PASS",
+      "receipt": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/frontier-lens.json",
+        "sha256": "7048728e92b3a686605d521e9367d29b948ea018cbdeebacc9835cda3ee5a4f6"
+      },
+      "source_revision": "35613c237893d0334b9eee7ab48295cfde5d7726",
+      "reader_fingerprint": "47c326b55b7c1e9fddb9458dca6fab571e736d7b43ecd25e427aeb082374f944",
+      "source_snapshots": [
+        {
+          "path": "dashboard/src/html/client-app.js",
+          "sha256": "04642fd31a5b26ae2996499c2431fdfc04f2fea91d95df38a2b522fce66f8f8c"
+        }
+      ],
+      "external_evidence_and_access_dates_preserved": true,
+      "supersedes_receipt_verified": {
+        "path": "META/app-current-2026-10-13/glossary-final/frontier-lens.json",
+        "sha256": "4dac6d884965f2ed8e71adf254d45660328f19aa3b52521fff236a4e30808f5c"
+      },
+      "finding": [
+        "Frontier selection still includes open, stuck, ready and explicitly frontier-marked nodes; context is the one-hop neighborhood and other nodes are excluded. No finite protocol card supplies a prerequisite or changes the graph obligations."
+      ]
+    },
+    {
+      "id": "graph-color-modes",
+      "status": "PASS",
+      "receipt": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/graph-color-modes.json",
+        "sha256": "bd65f8f8d97b8e48a55d65313c859925dc1e46193f54668b83c623b90d3a5012"
+      },
+      "source_revision": "35613c237893d0334b9eee7ab48295cfde5d7726",
+      "reader_fingerprint": "5d7114163fe3f11bb46faa2270e92d0bdfb22efb2958e0389d51ff5a33b26951",
+      "source_snapshots": [
+        {
+          "path": "dashboard/src/html/client-app.js",
+          "sha256": "04642fd31a5b26ae2996499c2431fdfc04f2fea91d95df38a2b522fce66f8f8c"
+        }
+      ],
+      "external_evidence_and_access_dates_preserved": true,
+      "supersedes_receipt_verified": {
+        "path": "META/app-current-2026-10-13/glossary-final/graph-color-modes.json",
+        "sha256": "8a06bdeaf41dc4a27cc7dea96908903ec2fce030fb79c09de9ba352bd2082e83"
+      },
+      "finding": [
+        "Heat still uses blocks_count; recency still uses last_proved_session with session_last fallback. Updated reviewed-results prose changes neither calculation and confers no guarantee of a new proof or cascade."
+      ]
+    },
+    {
+      "id": "graph-lenses",
+      "status": "PASS",
+      "receipt": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/graph-lenses.json",
+        "sha256": "80f2a6e906127a0c3833aa1a5e92fa2b590065bae25f127571a7640231ce6d62"
+      },
+      "source_revision": "35613c237893d0334b9eee7ab48295cfde5d7726",
+      "reader_fingerprint": "7cc3d76964d2c24e0599b4933f13f190618cc515d2468b8f1f8a53cc2c4e834c",
+      "source_snapshots": [
+        {
+          "path": "dashboard/src/html/client-app.js",
+          "sha256": "04642fd31a5b26ae2996499c2431fdfc04f2fea91d95df38a2b522fce66f8f8c"
+        }
+      ],
+      "external_evidence_and_access_dates_preserved": true,
+      "supersedes_receipt_verified": {
+        "path": "META/app-current-2026-10-13/glossary-final/graph-lenses.json",
+        "sha256": "dcdf32a9f87eddcc852e7d45c251564b28e2e01deec438e6c4b005d61a4f68a2"
+      },
+      "finding": [
+        "The changed client text does not alter phase/layer/track/pillar/cluster/frontier grouping, node filtering or dependency data. Definition and city-map pictograph accurately separate presentation changes from underlying proof dependencies."
+      ]
+    },
+    {
+      "id": "pillar",
+      "status": "PASS",
+      "receipt": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/pillar-final.json",
+        "sha256": "175fe466b8ec34a93ad110f99f19eda18fae0e695fee8a27628b3e9cca9cb0ec"
+      },
+      "source_revision": "35613c237893d0334b9eee7ab48295cfde5d7726",
+      "reader_fingerprint": "2397b9e15885e9fea4cb17cedb06eaeddf4af6f3498f178213c3b87eb8523f16",
+      "source_snapshots": [
+        {
+          "path": "dashboard/src/html/client-app.js",
+          "sha256": "04642fd31a5b26ae2996499c2431fdfc04f2fea91d95df38a2b522fce66f8f8c"
+        },
+        {
+          "path": "docs/PROJECT-CONTEXT.md",
+          "sha256": "f7ebab892f970b8f323c8fdabb0a3c9aa38c0ac3db4f8b95a171b7b0140b7293"
+        }
+      ],
+      "external_evidence_and_access_dates_preserved": true,
+      "supersedes_receipt_verified": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/pillar.json",
+        "sha256": "c284f7c143f2dbe048af9130e93bda13a56301e33b42d740786f9478f20592ed"
+      },
+      "finding": [
+        "The changed client text expands the reviewed-results panel with finite protocol bounds. Pillar assignment and configured strategic groupings are unchanged; the definition explicitly avoids proof-completion or connected-component claims.",
+        "Supporting document locators corrected to their own sections; earlier prepared receipt preserved."
+      ]
+    },
+    {
+      "id": "precision-ladder",
+      "status": "PASS",
+      "receipt": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/precision-ladder-final.json",
+        "sha256": "6446f3631a75bbfc5d67aaac3b7b4bf63ba26bf7034fd91865e9e6863f23462f"
+      },
+      "source_revision": "35613c237893d0334b9eee7ab48295cfde5d7726",
+      "reader_fingerprint": "4a8ad94f9feccddc9f0489d51c063a11620336e72b7b47d02035f8cc83941465",
+      "source_snapshots": [
+        {
+          "path": "dashboard/src/html/client-app.js",
+          "sha256": "04642fd31a5b26ae2996499c2431fdfc04f2fea91d95df38a2b522fce66f8f8c"
+        },
+        {
+          "path": "dashboard/src/html/validation-report.js",
+          "sha256": "7e6acbde4a0d2872b58d15c7dcf74b844d7315a93e4675d3a433726136989db8"
+        },
+        {
+          "path": "docs/DASHBOARD-GUIDE.md",
+          "sha256": "b188cf56dd9c45814c24743f78041e0c96e0127bed7f248803d42add836fb6e9"
+        }
+      ],
+      "external_evidence_and_access_dates_preserved": true,
+      "supersedes_receipt_verified": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/precision-ladder.json",
+        "sha256": "95d1d34cb7ac44120369ab5785e164935111d930020b9b0dd82a3bb28b36eafd"
+      },
+      "finding": [
+        "Reviewed protocol cards and the HOM notice do not change evRelative eligibility, uncertainty/value ratio, domain grouping or log10 scale. Nonplottable records remain in the list. The definition correctly denies a uniform uncertainty convention or proof-strength interpretation. The null-lead guard does not affect plotting.",
+        "Supporting document locators corrected to their own sections; earlier prepared receipt preserved."
+      ]
+    },
+    {
+      "id": "quantum-teleportation",
+      "status": "PASS",
+      "receipt": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/quantum-teleportation.json",
+        "sha256": "e34cec0305c663b6976df84ad812521ca752c38676d9b5a5b49ff4e860672a14"
+      },
+      "source_revision": "35613c237893d0334b9eee7ab48295cfde5d7726",
+      "reader_fingerprint": "666fc43e807c026dccb6f670db337dc739bb76e7b74be37e3a4befa4ff48412b",
+      "source_snapshots": [
+        {
+          "path": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+          "sha256": "ec9abc01f078a7be3375e50f8cb12c693d5b4bf5c2d1ba9ac779ae3ae172139c"
+        },
+        {
+          "path": "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+          "sha256": "7cb8ec61f8cc48871ed26ce9fe03af3aa76d8f8ce61cd051b58b0e80d960f72a"
+        }
+      ],
+      "external_evidence_and_access_dates_preserved": true,
+      "supersedes_receipt_verified": {
+        "path": "META/glossary-source-verification-2026-10-11/batches/physics/entries/quantum-teleportation.json",
+        "sha256": "b3aefb4a33597a2f7fd0f8dfd402a8b0faa50654218d1d6a5e80899af18283f2"
+      },
+      "finding": [
+        "The retained generic definition and shared-entanglement/classical-message resources remain compatible with the inherited textbook evidence. The changed local validation source proves the sharp equal-weight six-Pauli-input ceiling for finite deterministic classical measure-and-prepare channels and compares the unchanged encoded interval. Its scope expressly excludes pointwise and postselected-apparatus interpretations. The existing glossary sentence requiring an input ensemble and threshold is accurate; it does not claim this module proves the complete ideal teleportation protocol or the laboratory premises."
+      ]
+    },
+    {
+      "id": "validation-omnibus",
+      "status": "PASS",
+      "receipt": {
+        "path": "META/validation-batch-publication-2026-10-13/glossary/validation-omnibus-final.json",
+        "sha256": "35738120a54323b1e43443d16d5edc398bb618729d7d706fbcfc6a14cfea5e93"
+      },
+      "source_revision": "df10c05c9e9d108ba0a85f6a5854268f9fd886c2",
+      "reader_fingerprint": "b5eaf7e88313aa5071d5e2f3c8930d14f5583cc7eadf7d3b877e355b33313fb4",
+      "source_snapshots": [
+        {
+          "path": "PhysProof/Validation/Omnibus.lean",
+          "sha256": "231dd827be99234c4a034097f782224346fd907dc4e55a7a05a76140dd1bddfc"
+        }
+      ],
+      "external_evidence_and_access_dates_preserved": true,
+      "supersedes_receipt_verified": {
+        "path": "META/session-954-glossary-review/reviews/validation-omnibus.json",
+        "sha256": "e3668ba4aaac75da0f053ee69df65d1487fbc12b0b7b8168f07b430736e9ac37"
+      },
+      "finding": [
+        "Retain the existing definition. Omnibus remains a generated registry of existing consistency, refutation and band claims; the explicit conjunction proves the registered constituent statements under their recorded dependencies. The change updates 14 source line-number comments only. It adds no theorem or experiment and does not establish all-physics coverage, apparatus identification, independent source authentication or new model derivations. The entry correctly requires an explicit refreshed coverage denominator."
+      ]
+    }
+  ],
+  "all_new_receipts": [
+    {
+      "path": "META/validation-batch-publication-2026-10-13/glossary/empirical-pill-final.json",
+      "sha256": "652e3b8c5a1d4cbadb1e7d55a4ba1556d859efc04776d1eb5311d45d53216024"
+    },
+    {
+      "path": "META/validation-batch-publication-2026-10-13/glossary/empirical-pill.json",
+      "sha256": "5eda74ebdf15b1f717d92d662c49b8ec054fcc53a518f861e301ff104b0f6d09"
+    },
+    {
+      "path": "META/validation-batch-publication-2026-10-13/glossary/frontier-lens.json",
+      "sha256": "7048728e92b3a686605d521e9367d29b948ea018cbdeebacc9835cda3ee5a4f6"
+    },
+    {
+      "path": "META/validation-batch-publication-2026-10-13/glossary/graph-color-modes.json",
+      "sha256": "bd65f8f8d97b8e48a55d65313c859925dc1e46193f54668b83c623b90d3a5012"
+    },
+    {
+      "path": "META/validation-batch-publication-2026-10-13/glossary/graph-lenses.json",
+      "sha256": "80f2a6e906127a0c3833aa1a5e92fa2b590065bae25f127571a7640231ce6d62"
+    },
+    {
+      "path": "META/validation-batch-publication-2026-10-13/glossary/pillar-final.json",
+      "sha256": "175fe466b8ec34a93ad110f99f19eda18fae0e695fee8a27628b3e9cca9cb0ec"
+    },
+    {
+      "path": "META/validation-batch-publication-2026-10-13/glossary/pillar.json",
+      "sha256": "c284f7c143f2dbe048af9130e93bda13a56301e33b42d740786f9478f20592ed"
+    },
+    {
+      "path": "META/validation-batch-publication-2026-10-13/glossary/precision-ladder-final.json",
+      "sha256": "6446f3631a75bbfc5d67aaac3b7b4bf63ba26bf7034fd91865e9e6863f23462f"
+    },
+    {
+      "path": "META/validation-batch-publication-2026-10-13/glossary/precision-ladder.json",
+      "sha256": "95d1d34cb7ac44120369ab5785e164935111d930020b9b0dd82a3bb28b36eafd"
+    },
+    {
+      "path": "META/validation-batch-publication-2026-10-13/glossary/quantum-teleportation.json",
+      "sha256": "e34cec0305c663b6976df84ad812521ca752c38676d9b5a5b49ff4e860672a14"
+    },
+    {
+      "path": "META/validation-batch-publication-2026-10-13/glossary/validation-omnibus-final.json",
+      "sha256": "35738120a54323b1e43443d16d5edc398bb618729d7d706fbcfc6a14cfea5e93"
+    }
+  ],
+  "source_sha256": {
+    "dashboard/src/html/client-app.js": "04642fd31a5b26ae2996499c2431fdfc04f2fea91d95df38a2b522fce66f8f8c",
+    "docs/VALIDATION-AS-PROOF.md": "5c6de0f99a47eb3794297f3563d5f3c5b78d6c8cc956d8d354ef9253852a00d8",
+    "docs/DASHBOARD-GUIDE.md": "b188cf56dd9c45814c24743f78041e0c96e0127bed7f248803d42add836fb6e9",
+    "dashboard/src/html/validation-report.js": "7e6acbde4a0d2872b58d15c7dcf74b844d7315a93e4675d3a433726136989db8",
+    "docs/PROJECT-CONTEXT.md": "f7ebab892f970b8f323c8fdabb0a3c9aa38c0ac3db4f8b95a171b7b0140b7293",
+    "PhysProof/Validation/QuantumInfo/TeleportationTest.lean": "ec9abc01f078a7be3375e50f8cb12c693d5b4bf5c2d1ba9ac779ae3ae172139c",
+    "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean": "7cb8ec61f8cc48871ed26ce9fe03af3aa76d8f8ce61cd051b58b0e80d960f72a",
+    "PhysProof/Validation/Omnibus.lean": "231dd827be99234c4a034097f782224346fd907dc4e55a7a05a76140dd1bddfc"
+  },
+  "reviewed_output_sha256": {
+    "dashboard/src/data/glossary-entries.json": "3a98cad066083f01290846a29820122e047c2521287561e128647e961ecc5883",
+    "dashboard/src/data/glossary-coverage.json": "97eb9ad4b950960b3032346e94bafa2d94df2e951120e9106b03c0863571c477",
+    "dashboard/src/data/glossary-pictographs.json": "c41b006a5f293808ed2c8521c843bccdf1bc2206963d1eab0644fd242df302b0",
+    "dashboard/src/html/glossary.js": "aed1224807d78eb173575f2d09925549c9508d4c42b74354024dd1fcc667dc17",
+    "docs/generated/dashboard-glossary.md": "120aac52ab69cd787ae51598e5bf28124f71b9a48a3ff059eabdef7757acdf35",
+    "scripts/check-glossary-coverage.py": "8c1cf128875bcf43bdcac1854542a9f37af891baed91bb195a1f8123ccf4e2bb"
+  },
+  "coverage": {
+    "schema_version": 1,
+    "module_inventory_additions": [
+      "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+      "PhysProof/Physics/Quantum/HongOuMandel.lean",
+      "PhysProof/Physics/Quantum/SuperdenseCoding.lean"
+    ],
+    "prior_inventory_subset_preserved": true,
+    "existing_domain_concepts_preserved": true,
+    "all_other_mapping_records_preserved": true,
+    "quantum_scope_matches_independently_reviewed_proposal": true,
+    "mapping_interpretation": "Directory-level existing concepts plus module discovery inventory; no per-theorem or experimental proof certification.",
+    "claim_limits": "Six-Pauli finite measure-and-prepare benchmark, explicit finite HOM evolution/overlap and single-use four-message dense coding. HOM observation windows remain unreviewed as derived bounds. Apparatus identification, losses, continuous spectra, and general noisy/asymptotic capacities remain outside these results."
+  },
+  "omnibus": {
+    "id": "validation-omnibus",
+    "status": "PASS_RETAIN_RENEW_LOCAL_PIN",
+    "source": {
+      "path": "PhysProof/Validation/Omnibus.lean",
+      "sha256": "231dd827be99234c4a034097f782224346fd907dc4e55a7a05a76140dd1bddfc"
+    },
+    "source_revision": "df10c05c9e9d108ba0a85f6a5854268f9fd886c2",
+    "prior_receipt": {
+      "path": "META/session-954-glossary-review/reviews/validation-omnibus.json",
+      "sha256": "e3668ba4aaac75da0f053ee69df65d1487fbc12b0b7b8168f07b430736e9ac37"
+    },
+    "reader_fingerprint": "b5eaf7e88313aa5071d5e2f3c8930d14f5583cc7eadf7d3b877e355b33313fb4",
+    "changed_source_locator_comments": 14,
+    "all_other_bytes_identical": true,
+    "source_locators": "24-36 narrative scope; 173-188 registry structures; 1050-1064 registry lengths and conjunction introduction; 1317-1329 registry/refutation/band aggregates",
+    "finding": "Retain the existing definition. Omnibus remains a generated registry of existing consistency, refutation and band claims; the explicit conjunction proves the registered constituent statements under their recorded dependencies. The change updates 14 source line-number comments only. It adds no theorem or experiment and does not establish all-physics coverage, apparatus identification, independent source authentication or new model derivations. The entry correctly requires an explicit refreshed coverage denominator.",
+    "external_fetch_performed": false
+  },
+  "blocking_findings": [],
+  "resolved_findings": [
+    "Three source-support records now cite their own supporting-document sections; all earlier authored records preserved.",
+    "Omnibus local pin renewed after independent confirmation that only14 source-line comments changed."
+  ],
+  "validation_scope": [
+    "Independently read retained entries, new evidence and source diffs; recomputed all631 reader fingerprints and review_freshness checks.",
+    "Verified8 effective receipt hashes,11 new authored files, complete local snapshot coverage and exact source-revision bytes.",
+    "No Lean build, whole-corpus strict gate, browser test, global lifecycle, producer refresh or public readback was run by this reviewer. Parent owns those separate checks."
+  ],
+  "repository_mutations": []
+}
