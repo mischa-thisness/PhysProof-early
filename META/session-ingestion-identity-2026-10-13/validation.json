@@ -1,0 +1,56 @@
+{
+  "base_commit": "6e6a59ec36c05874dc43829382b87d164657e56e",
+  "commands": [
+    {
+      "command": [
+        "bash",
+        "-n",
+        "scripts/mark-briefing-ingested.sh"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-briefing-pipeline.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-briefing-dispatch.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-docs-transcript-classification.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/verify-docs-read.py",
+        "--self-test"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0
+    }
+  ],
+  "source_sha256": {
+    "scripts/mark-briefing-ingested.sh": "f45225a780ab29c5f940f5106f3efef4566b31f92221c80762958a24bfab115e",
+    "docs/DOCUMENTATION-CONTRACT.md": "c653b0437b970f817ff71320f50ca3c6597b209f5252cb37368ea1358e7742e4",
+    "tests/test-briefing-pipeline.py": "922831cf1342eb957227c07ed4000f62ed40497ce8c3d15a4b1eba133f44cd7d"
+  },
+  "scope": "Real CLI/verifier/hook controls execute only in disposable synthetic fixture directories. No actual marker invocation, lifecycle or reading receipt was created."
+}
