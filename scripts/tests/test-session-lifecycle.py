@@ -105,6 +105,20 @@ if name == 'regime-detect.py': print('{"regime":"PROOF"}')
         self.assertIn('assigned integrator', result.stderr)
         self.assertFalse((linked / '.session-start-incomplete').exists())
 
+    def test_hostile_git_environment_cannot_disguise_worker_checkout(self):
+        linked = Path(self.tmp.name) / 'linked-worker'
+        self.git('worktree', 'add', '-q', '-b', 'codex/hostile', str(linked))
+        hostile = {**self.env, 'GIT_DIR': str(self.repo / '.git'),
+                   'GIT_COMMON_DIR': str(self.repo / '.git'), 'GIT_WORK_TREE': str(self.repo)}
+        for entry in ENTRYPOINTS:
+            with self.subTest(entry=entry):
+                result = subprocess.run(['bash', str(linked / 'scripts' / entry)], cwd=linked,
+                                        env=hostile, text=True, capture_output=True)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('assigned integrator', result.stderr)
+                self.assertFalse((linked / '.session-start-incomplete').exists())
+                self.assertEqual(self.calls(), '')
+
     def test_explicit_worker_role_cannot_mutate_canonical_checkout(self):
         result = self.run_script('start-session.sh', PHYSPROOF_COORDINATION_ROLE='worker')
         self.assertNotEqual(result.returncode, 0)
@@ -291,11 +305,20 @@ if name == 'regime-detect.py': print('{"regime":"PROOF"}')
         self.assertIn('clean=false', result.stdout)
         self.assertEqual((self.repo / '.session-loop-state.corrupt').read_text(), '{not json')
 
+    def test_incomplete_or_future_state_is_not_warm_start_evidence(self):
+        for state in ({}, {'last_session_id': '916', 'last_build_clean': True,
+                          'last_end_time': int(time.time()) + 1000, 'loop_iteration': 1}):
+            with self.subTest(state=state):
+                self.assertEqual(self.read_state(json.dumps(state)).returncode, 2)
+
     def test_state_data_cannot_execute_shell(self):
         for key, val in [('last_session_id', '$(touch compromised)'), ('loop_iteration', '1; touch compromised'),
                          ('last_tick_head_sha', '`touch compromised`'), ('last_build_clean', 'false')]:
             with self.subTest(key=key):
-                result = self.read_state(json.dumps({key: val}))
+                state = {'last_session_id': '916', 'last_build_clean': False,
+                         'last_end_time': int(time.time()), 'loop_iteration': 1}
+                state[key] = val
+                result = self.read_state(json.dumps(state))
                 self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
                 self.assertFalse((self.repo / 'compromised').exists())
 

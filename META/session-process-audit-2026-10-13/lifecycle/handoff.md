@@ -11,7 +11,8 @@ fixture repositories with external commands replaced by local stubs.
 - Startup, ordinary closeout, superend, loop mutations and parallel startup now
   reject worker branches, linked checkouts (even on main), and explicit worker
   roles before their first write. The shared helper checks checkout location
-  and branch; it does not authenticate the named integrator or supply a lease.
+  and branch, scrubs inherited Git redirection/configuration variables, and
+  requires the script checkout to match measured root/common directory. It does not authenticate the named integrator or supply a lease.
 - Cold loop startup used to ignore failed startup and degraded briefing,
   overwrite loop state and announce readiness. Both failures now stop the loop;
   successful cold startup writes the promised yield marker, and retries clear
@@ -21,7 +22,8 @@ fixture repositories with external commands replaced by local stubs.
   JSON because `eval` of empty output succeeds. It also interpolated arbitrary
   JSON values into shell code. The reader now validates scalar shapes, captures
   parser failure independently, shell-quotes assignments and retains invalid
-  bytes in the existing corruption receipt.
+  bytes in the existing corruption receipt. Incomplete/future states are rejected;
+  warm startup also requires a clean verdict and unchanged build inputs.
 - Ordinary closeout counted failed core producers but continued toward commit
   and publication before returning failure. It now waits for all Phase A jobs
   and stops immediately on a core failure. Unreadable producer JSON fails too.
@@ -59,7 +61,7 @@ fixture repositories with external commands replaced by local stubs.
 `validation.log` contains actual output; `validation.json` records each command
 and exit status. All 10 commands passed:
 
-- New lifecycle fixture suite: 22 behavioral tests.
+- New lifecycle fixture suite: 24 behavioral tests.
 - Existing session workflow: 23 tests; continuity: 26 tests.
 - Root-module lifecycle: 31 tests; commit refusal: 4 tests.
 - Assigned journal/artifacts: 4 tests.

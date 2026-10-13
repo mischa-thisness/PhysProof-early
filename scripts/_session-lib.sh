@@ -16,12 +16,20 @@ PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 # from the primary checkout on main. This checks location, not human identity,
 # and is not a lifecycle lease or a cross-machine publication fence.
 require_canonical_lifecycle() {
-    local action="$1" root common branch
+    local action="$1" root common git_dir branch inherited_git_var
+    # Parent shells/hooks must not redirect repository, index, objects or Git
+    # configuration. Keep this scrub in the calling shell for subsequent work.
+    for inherited_git_var in "${!GIT_@}"; do
+        unset "$inherited_git_var"
+    done
     root=$(git -C "$PROJECT_DIR" rev-parse --show-toplevel 2>/dev/null) || return 1
     common=$(git -C "$PROJECT_DIR" rev-parse --path-format=absolute --git-common-dir 2>/dev/null) || return 1
+    git_dir=$(git -C "$PROJECT_DIR" rev-parse --absolute-git-dir 2>/dev/null) || return 1
     branch=$(git -C "$PROJECT_DIR" symbolic-ref --quiet --short HEAD 2>/dev/null) || branch="detached"
     if [ "${PHYSPROOF_COORDINATION_ROLE:-}" = "worker" ] \
        || [ "$branch" != "main" ] \
+       || [ "$(realpath "$root")" != "$(realpath "$PROJECT_DIR")" ] \
+       || [ "$(realpath "$git_dir")" != "$(realpath "$common")" ] \
        || [ "$(realpath "$root")" != "$(realpath "$common/..")" ]; then
         echo "ERROR: $action belongs to the assigned integrator in the canonical checkout on main." >&2
         echo "       Current checkout: $root ($branch). Submit worker evidence through coordination.py." >&2
@@ -321,13 +329,18 @@ with open(sys.argv[1]) as f:
     s = json.load(f)
 if not isinstance(s, dict):
     raise ValueError('loop state must be an object')
+required = {'last_end_time', 'last_session_id', 'last_build_clean', 'loop_iteration'}
+if not required.issubset(s):
+    raise ValueError('incomplete loop state')
 def integer(key):
     value = s.get(key, 0)
     if type(value) is not int or value < 0:
         raise ValueError(f'{key} must be a nonnegative integer')
     return value
-session = s.get('last_session_id', '')
-if not isinstance(session, (int, str)) or not re.fullmatch(r'[0-9]*', str(session)):
+if integer('last_end_time') > int(time.time()):
+    raise ValueError('loop state timestamp is in the future')
+session = s['last_session_id']
+if not isinstance(session, (int, str)) or not re.fullmatch(r'[0-9]+', str(session)):
     raise ValueError('invalid last_session_id')
 head = s.get('last_tick_head_sha', '')
 if not isinstance(head, str) or (head and not re.fullmatch(r'[0-9a-f]{40,64}', head)):

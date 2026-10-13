@@ -28,7 +28,9 @@ WARM_START=false
 if [ "${1:-}" = "--warm" ]; then
     WARM_START=true
     # Check if warm start is valid (loop state exists and is fresh)
-    if read_loop_state 2>/dev/null && [ "${LOOP_AGE_S:-9999}" -lt 300 ]; then
+    if read_loop_state 2>/dev/null && [ "$LOOP_BUILD_CLEAN" = true ] \
+       && [ "${LOOP_AGE_S:-9999}" -lt 300 ] \
+       && ! check_lean_changes .session-scan-stamp; then
         echo "(warm start — skipping redundant checks)"
     else
         WARM_START=false  # state too old, fall back to cold
