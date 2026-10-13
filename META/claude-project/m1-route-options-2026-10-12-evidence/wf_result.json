@@ -1,0 +1,1267 @@
+{
+ "truth": {
+  "verdict_universal": "refuted",
+  "verdict_reason": "M1MissingTheorem is false. The 5x5 rectangle (I = J = 5, so it wraps once in both directions on the side-4 torus), at x = 0, mu = 0, nu = 1, has strictly negative expectation for small beta > 0 and for beta in [1.5, 2]. That violates the 0 < W required for all beta > 0 and all I, J.\n\n(A) Analytic argument (not Lean-checked, but every step can be checked by hand):\n- W(beta) = E0[f e^{beta X}] / E0[e^{beta X}], with X = sum_p (1/2) tr U_p. The denominator is at least 1 by Jensen, and the numerator is entire in beta.\n- Centre-flip parity (the tree's mechanism is RectangleHaarPoint.lean:201 loopExpectation_haar_zero; here it is applied to products with plaquette traces) kills E0[f X^k] unless the odd-power plaquettes O have mod-2 boundary equal to the loop's odd links.\n- Projecting O onto the (mu,nu) plane mod 2 is a chain map. So O contains at least min(|block|, |complement|) = min(9, 7) = 7 plaquettes of that plane. Equality holds only for O = C7, the complement of the 3x3 block (the cross formed by column 0 and row 0), lying in the loop's own plane.\n- Hence W(5,5) = 2^-7 E0[(1/2)tr H * prod_{p in C7} tr U_p] beta^7 + O(beta^9). Order 8 vanishes because |O| would have the wrong parity.\n- Exact SU(2) Haar gluing in 8 steps (trace in trace55.out; each rule checked numerically in rules_check.out) reduces the integral to (1/512) E[tr g * tr g^3], where g is the (0,0) plaquette holonomy. By character orthogonality this equals (1/512)(-1), since tr g^3 = chi_{3/2} - chi_{1/2}.\n- So W(5,5) = -beta^7/65536 + O(beta^9). It is negative on some interval (0, beta0).\n- Geometric reason: in the cover the loop bounds a 5x5 square. Subtracting the torus plane once leaves multiplicity 3 on one corner plaquette, and the fundamental-rep content of a triple winding has coefficient -1.\n\n(B) Independent numerical checks (evidence, not proof):\n- Brute-force Haar Monte Carlo of the same beta^7 integral, with no gluing: -0.00186 +- 0.000125, against the exact -1/512 = -0.00195 (about 15 sigma). The (3,3) control gives +0.00189 +- 0.000125, against exact +1/512.\n- SU(2) Kennedy-Pendleton heat bath on 4^4 with exactly the tree's action (all x, mu < nu; S = sum(1 - (1/2) tr U_p)), 3 x 40000 sweeps per beta, averaged over all 256 sites and 6 planes. W(5,5):\n\n| beta | W(5,5) | significance |\n|---|---|---|\n| 1.5 | -1.71e-4 +- 3.9e-5 | 4.4 sigma |\n| 1.75 | -5.32e-4 +- 3.8e-5 | 14 sigma |\n| 2.0 | -1.417e-3 +- 3.7e-5 | 38 sigma |\n| 2.25 | 0 +- 5e-5 | not resolved |\n| 2.5 | +9.8e-3 | positive |\n\n  The leading order -beta^7/2^16 predicts -2.6e-4, -7.7e-4 and -1.95e-3 at beta = 1.5, 1.75, 2.0, consistent in sign and magnitude.\n\nAll x and (mu,nu) give the same value by the torus symmetries (WilsonTorusSymmetry.lean:219 integral_spatialConfig). So no instance of WilsonLoopExpectation with expectation := wilsonW (N := 2) (torusPlaquettes 4 4) beta x mu nu (mu != nu) exists for small beta. The U4b-iii unit as specified (all beta > 0, side-4 torus, all I J) cannot be discharged honestly.",
+  "region_map": [
+   {
+    "region": "I = 0 or J = 0 (mu != nu)",
+    "status": "TRUE, W = 1 exactly for every beta; proved in tree only for (0,0); provable from tree facts",
+    "evidence": "Proved: wilsonW_zero_zero, RectangleExpectation.lean:223, covers only (0,0). For I = 0 or J = 0 the list rectangleLoop is l ++ reverseWalk l (checked combinatorially for I, J < 12 in degenerate_check.out). Its holonomy is identically 1 by a short induction using edgeFactor (WilsonGibbsMeasure.lean:144: false gives the inverse) and the definition of reverseWalk (LatticeRectangle.lean:190). No loopHolonomy(l ++ reverseWalk l) = 1 lemma exists in the tree (rg finds none), so roughly 20-40 lines are needed."
+   },
+   {
+    "region": "(1,1)",
+    "status": "proved in tree for mu < nu; provable in a few lines for mu > nu",
+    "evidence": "wilsonW_one_one (RectangleExpectation.lean:205) identifies W(1,1) with plaqExpectation of the tuple ![((x,mu),+),((x+mu,nu),+),((x+nu,mu),-),((x,nu),-)]. For mu < nu that tuple is plaqTuple (x,<(mu,nu),h>) (WilsonPlaquetteGraph.lean:95, plaqTuple_mk), and four_plaqExpectation_pos (WilsonTorusSymmetry.lean:316) gives > 0 for beta > 0. For mu > nu, use squareHolonomy_swap (WilsonTorusSymmetry.lean:151) and normalizedTrace_inv (:139). No existing theorem states it for wilsonW with arbitrary mu != nu (rg 'wilsonW' in WilsonTorusSymmetry/WilsonFullPlaquetteSign: none)."
+   },
+   {
+    "region": "1 <= I,J <= 4 (unwrapped; I = 4 or J = 4 closes once around the torus)",
+    "status": "expected >= 0 by reflection positivity (literature, not in tree); expected > 0; strict positivity unknown/unproved for intermediate beta",
+    "evidence": "RP: for J <= 4, reflect perpendicular to nu through the middle of the nu-legs. For even J this is a site reflection with partner plane at +2, and the half-loop spans J/2 <= 2 = L/2 steps. For odd J it is a link reflection, with the half-loop inside a 2-site half {x_nu, x_nu+1} when J <= 3. The reflection maps leg A to leg C and leg B onto itself, so W = <tr F theta(F)^dagger> >= 0. Small beta: the exact leading strong-coupling coefficient is positive for every (I,J) in this box (scan_odd_17.out, exact rationals; e.g. (2,2) 1/16, (3,3) 1/512 from the 7-plaquette complement surface, (3,4) 1/64). (4,4) has beta=0 value 1/4 > 0 (beta0.out), so it stays > 0 for small beta by differentiability (WilsonGibbsResponse.lean:154 hasDerivAt_wilsonGibbs_of_continuous). Heat bath gives W > 0 at every beta measured for (2,2), (3,3), (4,4) (hb_summary.out; (3,3) is unresolved at beta = 1.0). Note that W(4,4) is approximately 0.25 for beta <= 2 (the beta = 0 commutator value)."
+   },
+   {
+    "region": "exactly one extent > 4 (other in 1..4)",
+    "status": "expected >= 0 by reflection positivity in the short direction (literature, not in tree); > 0 unknown in general, expected for most",
+    "evidence": "Same RP argument with the reflection perpendicular to the short direction. The long legs wrap around a direction parallel to the reflection plane, which RP does not care about. beta = 0 values are >= 0 everywhere (beta0.out). Examples: (8,J<=3) = 1/4 and (8,4) = 1/2, so these are > 0 for small beta by continuity. Odd cases: leading coefficients are positive for all computed (I or J <= 4, other <= 17), e.g. (4,J) ~ 1/32 or ~0.0039, (1,5) 1/32, (9,1) 1/8 (also derived by hand). EXCEPTION: when the other extent is in {13,14,15,17} and the short one is in {1,2,3}, the spin-1/2 leading coefficient is exactly 0 (it reduces to E[tr Q^4]^2 = 0). The same holds for even-traversal cases such as (16,1..3), where the beta = 0 value is exactly 0 although every link is traversed an even number of times. For all of these the small-beta sign is undetermined at leading order; RP still gives >= 0. Heat bath: (5,1) > 0 at all six beta values."
+   },
+   {
+    "region": "both extents > 4 (wrapped in both directions)",
+    "status": "FALSE in general: (5,5) < 0. Other rectangles are mixed: some positive at leading order, some unknown.",
+    "evidence": "(5,5): W = -beta^7/65536 + O(beta^9), exact (trace55.out); confirmed by brute-force MC (brute_check.out) and by the heat bath at beta = 1.5, 1.75, 2.0 (negative at 4.4, 14 and 38 sigma; hb_summary.out). It is positive by beta = 2.5. Positive at leading order (exact or resolved): (5,6) 1/1024, (5,7), (5,9), (6,6), (7,7), (6,7), (5,11), (5,13) 2.19e-4 (91 sigma), (11,11) 7.5e-4 (105 sigma), (9,9), (10,10), (8,J) with beta = 0 value 1/4. Unknown: (13,13) (3 sigma after 2.4 sigma of the opposite sign with another seed; heavy-tailed integrand); (13,14..17), (14,14..17), (15,15), (15,17), (17,17) (unresolved MC); cases whose leading coefficient is exactly 0 (other extent in {13,14,15,17}); and even-traversal rectangles with beta = 0 value 0, e.g. (16,5), (16,6). Heat bath: (13,13) ~ 0 for beta <= 1.75 and > 0 for beta >= 2; (9,9), (6,6), (3,5) > 0 at all beta; (5,13) > 0 for beta >= 1.75. The only negative found in the exact leading-order scan over I <= J <= 17 is (5,5). The mechanism (minimal surface = complement, with corner multiplicity 3) suggests (L+1, L+1) behaves the same way on every side L >= 4; that is a conjecture, not computed."
+   }
+  ],
+  "counterexample_attempts": [
+   {
+    "case": "beta = 0 (product Haar) for all 0 <= I,J <= 20, looking for a strictly negative value to propagate by continuity",
+    "method": "Exact model of rectangleLoop on (Z/4)^4 (lattice.py mirrors LatticeRectangle.lean:205,240). Cases with an odd-traversed link give 0 by RectangleHaarPoint.lean:201. Even cases were derived in closed form and checked by Haar Monte Carlo with 2e5 samples each (beta0.py / beta0.out).",
+    "result": "No negative beta = 0 value; 315 odd cases are 0. Even cases:\n- I = 0 or J = 0: 1.\n- I = 4a, J = 4b: 1 - (4/3) e(a) e(b), with e(1) = 3/4 and e(>=2) = 1/2, giving 1/4, 1/2 or 2/3.\n- I = 4a with a even and 4 not dividing J (or the symmetric case): (E[(1/2) tr P^a])^2, which is 1/4 for a = 2 and 0 for a >= 4.\nAll formulas agree with MC within 5 sigma. So continuity from beta = 0 (WilsonGibbsResponse.lean:154) cannot give a counterexample."
+   },
+   {
+    "case": "Leading strong-coupling order for every odd-link rectangle with 1 <= I <= J <= 17",
+    "method": "Minimal centre-parity surface (block or complement in the loop plane; minimality by the mod-2 projection chain map). Exact SU(2) gluing engine (glue.py; rules verified in rules_check.out), with Monte Carlo only on the links left after gluing (scan_odd.py, big_rem.py).",
+    "result": "(5,5) is NEGATIVE: coefficient exactly -1/512 of (beta/2)^7, so W = -beta^7/65536 + O(beta^9). All other resolved cases are positive. Cases with an exactly-zero leading coefficient or unresolved remainder (I or J in {13,14,15,17}) remain unknown."
+   },
+   {
+    "case": "(5,5) beta^7 coefficient without the gluing engine",
+    "method": "Brute-force Haar MC over all 20 links of E0[(1/2) tr H * prod_{C7} tr U_p], 1.6e7 samples (brute_check.py / brute_check.out)",
+    "result": "-0.00186 +- 0.000125, against exact -1/512 = -0.001953. Controls: (3,3) +0.00189 +- 0.000125 vs +1/512; (5,1) 0.0315 vs 1/32; (9,1) 0.1247 vs 1/8."
+   },
+   {
+    "case": "Positive beta, full side-4 d = 4 SU(2) torus action",
+    "method": "numpy Kennedy-Pendleton heat bath with checkerboard updates, plaquettes = all (x, mu < nu) as in torusPlaquettes; 3 seeds x 40000 measured sweeps per beta; 150 bins of 800 sweeps; W averaged over 256 sites and 6 planes (heatbath.py, hb_analyze.py, hb_summary.out)",
+    "result": "W(5,5) = -1.71e-4 +- 3.9e-5 (beta = 1.5), -5.32e-4 +- 3.8e-5 (1.75), -1.417e-3 +- 3.7e-5 (2.0), 0 +- 5e-5 (2.25), +9.8e-3 (2.5). The other measured rectangles ((1,1), (2,2), (3,3), (4,4), (5,1), (3,5), (6,6), (9,9), (5,13), (13,13)) are positive or unresolved, never significantly negative. W(1,1) = 0.2432 at beta = 1 checks the leading behaviour beta/4 with corrections. Error bars assume weak autocorrelation, which is plausible on 4^4 at beta <= 2."
+   },
+   {
+    "case": "mu = nu (orchestrator observation 2)",
+    "method": "Combinatorial identity rectangleLoop x mu mu I J = l ++ reverseWalk l with l = forwardLeg x mu (I+J), checked for I, J < 12 (degenerate_check.out)",
+    "result": "Holonomy is identically 1, so wilsonW P beta x mu mu = 1 for all I, J, beta, P. A vacuous WilsonLoopExpectation instance exists and meets the U4b-iii verify clause literally."
+   }
+  ],
+  "preliminary_observations_check": "(1) HOLDS, sharpened. RP gives W(I,J) >= 0 whenever the extent in the reflected direction is <= L = 4. The other extent can be arbitrary, including several wraps parallel to the plane.\n- Even extent: use a site reflection; the half-torus is the closed 3-plane slab {c, c+1, c+2} containing both fixed planes. Width 2 suffices because the half-loop spans extent/2 <= 2 steps.\n- Odd extent (<= 3): use a link reflection; the half is a 2-site slab.\n- With wraps in both directions the bound is not just unavailable: it fails. (5,5) is negative for small beta and at beta = 1.5-2.0, so strictness cannot come from RP alone, and positivity in the doubly-wrapped region is false.\n- Correction: none of this is in the tree. It rests on Osterwalder-Seiler 1978 (link reflection), Menotti-Pelissetto 1987 (site reflection) and the Bachas 1986 use of RP for rectangular loops.\n\n(2) HOLDS. With mu = nu the loop is literally l ++ reverseWalk l with l = forwardLeg x mu (I+J). Its holonomy is 1, so wilsonW P beta x mu mu I J = 1 for every I, J, beta, P. The instance {expectation := wilsonW ... x mu mu, expectation_pos := 0 < 1, expectation_le_one := le_refl} satisfies the U4b-iii verify clause word for word: the expectation is defeq to wilsonW at a concrete lattice, and a beta > 0 binder can be added unused. The clause must require mu != nu. Given the (5,5) counterexample, though, mu != nu plus the side-4 torus plus all beta > 0 is unsatisfiable, so the clause needs a deeper redesign than a mu != nu patch.\n\n(3) HOLDS. stringTension (LatticeGaugeTheory.lean:701) is limUnder atTop of creutzRatio W n n (:683). On a side-4 torus, W(n,n) for n > 4 is a wrapped loop with no area-law meaning. Its value depends on (n div 4, n mod 4) and can be 0 or negative (e.g. n = 5). creutzRatio applies Real.log, which in Mathlib equals log|x| with log 0 = 0 (Mathlib/Analysis/SpecialFunctions/Log/Basic.lean:102 log_zero, :114 log_abs). limUnder returns a junk value when the limit does not exist (Mathlib/Topology/Basic.lean:224 limUnder_of_not_tendsto). So the WilsonLoopExpectation/stringTension pair is an infinite-volume interface; a fixed finite torus is the wrong carrier.\n\n(4) HOLDS for I = aL, J = bL, with exact values 1/4 (a = b = 1), 1/2 (one equal to 1, the other >= 2) and 2/3 (both >= 2), confirmed by MC. Additions:\n- The commutator is [P^a, Q^b], where P and Q are the 4-link Polyakov products through x in the mu and nu directions.\n- Other rectangles are also nonzero at beta = 0: I = 2L with any J gives (E[(1/2) tr P^2])^2 = 1/4 (similarly J = 2L).\n- I = 4L, 6L, ... with L not dividing J has beta = 0 value exactly 0 even though every link is traversed an even number of times. So 'even traversal' does not imply a nonzero beta = 0 value.\n- Every beta = 0 value is >= 0. A counterexample therefore cannot come from beta = 0 by continuity. It comes from the leading strong-coupling order instead ((5,5): -beta^7/65536).",
+  "literature": [
+   "K. Osterwalder, E. Seiler, 'Gauge field theories on a lattice', Ann. Phys. 110 (1978) 440-471 - RP of the Wilson action under link reflection. Volume and year confirmed by web search via citing works; page range from memory.",
+   "P. Menotti, A. Pelissetto, 'General proof of Osterwalder-Schrader positivity for the Wilson action', Commun. Math. Phys. 113 (1987) 369-373 - RP for reflections through planes containing sites. Journal and volume confirmed by web search; title and pages from memory.",
+   "C. Bachas, 'Convexity of the quarkonium potential', Phys. Rev. D 33 (1986) 2723 - reflection positivity applied to rectangular Wilson loops (Cauchy-Schwarz/convexity inequalities, which imply W >= 0 for reflection-symmetric loops). Confirmed via citing papers (e.g. arXiv hep-th/0702123).",
+   "M. Luscher, 'Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories', Commun. Math. Phys. 54 (1977) 283 - from memory, NOT verified in this study.",
+   "E. Seiler, 'Gauge Theories as a Problem of Constructive Quantum Field Theory and Statistical Mechanics', Lecture Notes in Physics 159 (Springer 1982) - from memory, NOT verified."
+  ],
+  "scratch_files": [
+   "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/truth/lattice.py",
+   "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/truth/beta0.py",
+   "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/truth/beta0.out",
+   "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/truth/glue.py",
+   "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/truth/rules_check.py",
+   "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/truth/rules_check.out",
+   "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/truth/lead.py",
+   "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/truth/scan_odd.py",
+   "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/truth/scan_odd_17.out",
+   "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/truth/trace55.py",
+   "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/truth/trace55.out",
+   "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/truth/brute_check.py",
+   "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/truth/brute_check.out",
+   "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/truth/big_rem.py",
+   "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/truth/big_rem.out",
+   "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/truth/show_rem.py",
+   "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/truth/heatbath.py",
+   "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/truth/hb_analyze.py",
+   "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/truth/hb_summary.out",
+   "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/truth/lead_vs_mc.out",
+   "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/truth/degenerate_check.out",
+   "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/truth/hb/"
+  ]
+ },
+ "degen": {
+  "results": [
+   {
+    "claim": "(a) Full backtracking when mu = nu: for N > 0 and every action P, coupling beta (any real, including beta <= 0), base site x, direction mu and extents I J, wilsonW (N := N) P beta x mu mu I J = 1. Proof: loopHolonomy U (reverseWalk l) = (loopHolonomy U l)^-1 (new helper, induction on l); forwardLeg x mu (a+b) = forwardLeg x mu a ++ forwardLeg (shiftBy x mu a) mu b (new helper, from core List.range_add plus LatticeRectangle.shiftBy_add, LatticeRectangle.lean:143); so A*B = D*C and the rectangleLoop (LatticeRectangle.lean:240) holonomy A*B*C^-1*D^-1 is 1 for every configuration. Then loopObservable = loopObservable [] = 1 (RectangleExpectation.lean loopObservable_nil) and the integral against the probability measure wilsonGibbs (WilsonGibbsMeasure.lean:206 wilsonGibbs_isProbability) is 1. No tree lemma for the holonomy of reverseWalk existed: rg found only hits_reverseWalk (RectangleHaarPoint.lean:233) and the two-edge loopObservable_backtrack (WilsonLoopSelection.lean:79). N > 0 is needed (at N = 0 the observable is (1/0)*... = 0).",
+    "status": "kernel-checked",
+    "lean_statement": "theorem wilsonW_self {N d L : ℕ} [NeZero L] (hN : 0 < N) (P : Finset (Fin 4 → Edge d L × Bool)) (β : ℝ) (x : Site d L) (μ : Fin d) (I J : ℕ) : wilsonW (N := N) P β x μ μ I J = 1",
+    "probe_file": "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/degen/degen_rect.lean",
+    "output_excerpt": "'DegenScratch.wilsonW_self' depends on axioms: [propext, Classical.choice, Quot.sound]  (whole file elaborated with no errors and no warnings, 5.5 s)"
+   },
+   {
+    "claim": "(b) The U4b-iii verify clause can be met by a vacuous instance as written. Constructive.WilsonLoopExpectation (LatticeGaugeTheory.lean:716; its fields are only expectation, expectation_pos and expectation_le_one, :718-737) is instantiated with expectation := wilsonW (N := 2) (torusPlaquettes 4 4) β 0 0 0 (mu = nu = 0). Every field is proved and no beta > 0 is used. expectation_pos comes from wilsonW_self, and expectation_le_one from abs_wilsonW_le_one (RectangleExpectation.lean:193). A second form, degenerateInstanceDressed (β) (_hβ : 0 < β), adds an unused 0 < β binder so that 'beta > 0 visible in the instance's type' is also met literally. `rfl` checks that its expectation field is definitionally wilsonW at the concrete side-4, d = 4 lattice. A separate example proves the instance's expectation is identically 1, so it carries no information. So the clause as written (defeq to wilsonW at a concrete lattice, expectation_pos proved, beta > 0 in the type) is met by a degenerate instance. It needs at least mu ≠ nu (and arguably that the beta hypothesis be used) to rule this out.",
+    "status": "kernel-checked",
+    "lean_statement": "noncomputable def degenerateInstance (β : ℝ) : Constructive.WilsonLoopExpectation where expectation := wilsonW (N := 2) (torusPlaquettes 4 4) β 0 0 0; expectation_pos := fun I J => by rw [wilsonW_self (by norm_num)]; norm_num; expectation_le_one := fun I J => (abs_le.mp (abs_wilsonW_le_one _ _ _ _ _ _ _)).2  --  plus  noncomputable def degenerateInstanceDressed (β : ℝ) (_hβ : 0 < β) : Constructive.WilsonLoopExpectation := degenerateInstance β  and  example (β) (hβ : 0 < β) : (degenerateInstanceDressed β hβ).expectation = wilsonW (N := 2) (torusPlaquettes 4 4) β 0 0 0 := rfl",
+    "probe_file": "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/degen/degen_rect.lean",
+    "output_excerpt": "'DegenScratch.degenerateInstance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DegenScratch.degenerateInstanceDressed' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   },
+   {
+    "claim": "(c) Zero-width and zero-length rectangles: wilsonW P beta x mu nu I 0 = 1 and wilsonW P beta x mu nu 0 J = 1 for N > 0. This holds for all mu, nu (mu ≠ nu not needed), every action and every real beta. The loop reduces to l ++ reverseWalk l via forwardLeg _ _ 0 = [] and shiftBy_zero (LatticeRectangle.lean:113). This extends wilsonW_zero_zero (RectangleExpectation.lean:223). So the M1MissingTheorem cases I = 0 or J = 0 are trivially positive; only I, J >= 1 carry content.",
+    "status": "kernel-checked",
+    "lean_statement": "theorem wilsonW_I_zero {N d L : ℕ} [NeZero L] (hN : 0 < N) (P : Finset (Fin 4 → Edge d L × Bool)) (β : ℝ) (x : Site d L) (μ ν : Fin d) (I : ℕ) : wilsonW (N := N) P β x μ ν I 0 = 1 ;  theorem wilsonW_zero_J {N d L : ℕ} [NeZero L] (hN : 0 < N) (P : Finset (Fin 4 → Edge d L × Bool)) (β : ℝ) (x : Site d L) (μ ν : Fin d) (J : ℕ) : wilsonW (N := N) P β x μ ν 0 J = 1",
+    "probe_file": "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/degen/degen_rect.lean",
+    "output_excerpt": "'DegenScratch.wilsonW_I_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DegenScratch.wilsonW_zero_J' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   },
+   {
+    "claim": "(d) Unit square at positive coupling on the full side-4, d = 4, SU(2) action: for mu ≠ nu and beta > 0, 0 < wilsonW (N := 2) (torusPlaquettes 4 4) beta x mu nu 1 1. Proof: rewrite with wilsonW_one_one (RectangleExpectation.lean:205). For mu < nu the tuple is plaqTuple (x, <(mu,nu),h>) by plaqTuple_mk/rfl (WilsonPlaquetteGraph.lean:94), and WilsonTorusSymmetry.four_plaqExpectation_pos (WilsonTorusSymmetry.lean:316) applies. For mu > nu the integrand is definitionally normalizedTrace (squareHolonomy U x mu nu). squareHolonomy_swap (:151) turns it into the inverse of the (nu,mu) square, normalizedTrace_inv (:139) removes the inverse, and four_plaqExpectation_pos at (x, <(nu,mu),h>) closes it. This is ONLY the 1x1 case. It says nothing about I or J >= 2 or about wrapped rectangles, which is the open M1MissingTheorem content.",
+    "status": "kernel-checked",
+    "lean_statement": "theorem wilsonW_one_one_pos {β : ℝ} (hβ : 0 < β) (x : Site 4 4) (μ ν : Fin 4) (hμν : μ ≠ ν) : 0 < wilsonW (N := 2) (torusPlaquettes 4 4) β x μ ν 1 1",
+    "probe_file": "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/degen/degen_rect.lean",
+    "output_excerpt": "'DegenScratch.wilsonW_one_one_pos' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   }
+  ],
+  "axioms_printed": "#print axioms on all six main declarations (wilsonW_self, wilsonW_I_zero, wilsonW_zero_J, degenerateInstance, degenerateInstanceDressed, wilsonW_one_one_pos) gives exactly [propext, Classical.choice, Quot.sound]. There are no sorryAx and no project axioms. The probe ran as `cd /home/mischa/projects/PhysProof && timeout 300 lake env lean -DmaxHeartbeats=400000 <probe>` against the existing oleans and finished in 5.5 s with no errors or warnings. Names checked at the pin: core List.range_add (toolchain v4.30.0-rc1, Init/Data/List/Range.lean:185); core List.map_congr_left (Init/Data/List/Lemmas.lean:1163); Mathlib mul_inv_rev (.lake/packages/mathlib/Mathlib/Algebra/Group/Defs.lean:1125); lt_or_gt_of_ne (Mathlib/Order/Defs/LinearOrder.lean:109); abs_le (to_additive of mabs_le, Mathlib/Algebra/Order/Group/Abs.lean:64).",
+  "implication": "Orchestrator observation (2) is confirmed in the kernel. With mu = nu the rectangle backtracks completely, so W = 1 for every I, J, action and beta, with no beta > 0 needed. The resulting WilsonLoopExpectation instance meets every clause of the U4b-iii verify text literally: expectation defeq to wilsonW at a concrete lattice, expectation_pos proved, and, in the dressed form, a 0 < beta binder in the type. That binder is decoration; the instance is identically 1 and carries no information. Any re-scoped U4b-iii verify clause should at least require mu ≠ nu at the instance's plane, and should require that the beta > 0 hypothesis is actually used, for example by also demanding a theorem that expectation 1 1 < 1 or that expectation equals 0 at beta = 0 for an odd loop. A clause asking only for 'some W(I,J) not identically 1' would still be gameable by I = 0 / J = 0 rows, which are 1 for every mu, nu by (c). For the genuine (mu ≠ nu) instance, (c) and (d) show that rows I = 0 or J = 0 and the 1x1 square are already settled. W(1,1) > 0 holds for both orientations of the square at beta > 0 on the full side-4 SU(2) action. The open content of M1MissingTheorem is therefore exactly I, J >= 1 with (I, J) ≠ (1, 1): every larger rectangle, including those that wrap the side-4 torus. These probes prove nothing about that case. Possible small landable additions are the helper lemmas loopHolonomy_reverseWalk and forwardLeg_add, which are not in the tree today; rg finds only hits_reverseWalk at RectangleHaarPoint.lean:233. The whole probe is 134 lines."
+ },
+ "routes": [
+  {
+   "key": "reflect",
+   "title": "Reflection positivity on the torus",
+   "draft": {
+    "key": "draft-reflect",
+    "one_word": "Reflect",
+    "title": "Osterwalder-Seiler reflection positivity for the actual torus Wilson law. It gives strict positivity on the box I,J ≤ 4 with the lower bound W(I,J) ≥ W(1,1)^(I·J), and W ≥ 0 when one side is ≤ 4. It does not reach M1MissingTheorem.",
+    "proves": "End statements (namespace to be chosen; probe-checked as Props in agents/draft-reflect/rp_box.lean; nothing is proved yet):\n\n(A) wilsonW_box_lower {β : ℝ} (hβ : 0 < β) (x : Site 4 4) {μ ν : Fin 4} (hμν : μ ≠ ν) {I J : ℕ} (hI : I ≤ 4) (hJ : J ≤ 4) :\n  wilsonW (N := 2) (torusPlaquettes 4 4) β x μ ν 1 1 ^ (I * J) ≤ wilsonW (N := 2) (torusPlaquettes 4 4) β x μ ν I J\n\n(B) wilsonW_box_pos, under the same hypotheses: 0 < wilsonW (N := 2) (torusPlaquettes 4 4) β x μ ν I J. This is M1BoxPositivity, obtained from (A) plus the landed base case four_plaqExpectation_pos. The probe checks that (A) plus the base case gives (B).\n\n(C) wilsonW_strip_nonneg {β} (hβ : 0 ≤ β) x (hμν : μ ≠ ν) {I J} (h : I ≤ 4 ∨ J ≤ 4) : 0 ≤ wilsonW (N := 2) (torusPlaquettes 4 4) β x μ ν I J. This is M1StripNonneg.\n\nIntermediate results:\n- Site reflection positivity: 0 ≤ ∫ U, F U * F (reflectConfig U) ∂wilsonGibbs (torusPlaquettes 4 4) β, for every real β and every bounded measurable F that depends only on the links of the closed half-torus.\n- Link reflection positivity: the same inequality for β ≥ 0.\n- The real Cauchy-Schwarz chain:\n  - W(I,1)² ≤ W(I,2) (site reflection)\n  - W(I,2)² ≤ W(I,4) (site reflection)\n  - W(I,2)² ≤ W(I,1)·W(I,3) (link reflection)\n  - the same three in the μ direction.\n\nWhere the coverage comes from:\n- Site reflections handle even extents (2 and 4) in the reflected direction. Link reflections handle odd extents (1 and 3).\n- The extent in the other direction is unrestricted, including wraps of any length.\n- So W ≥ 0 holds whenever min(I,J) ≤ 4. For example (4,4) and (4,9) are covered although they wrap in both directions.\n- Strictness inside the box needs no transfer-matrix injectivity. Cauchy-Schwarz against the straight leg in the fixed plane (whose pairing value is W(I,0) = 1) carries W(1,1) > 0 outward.\n\nDoes it reach M1MissingTheorem? No, only partially. Two gaps remain:\n1. Strictness is missing whenever min ≤ 4 < 5 ≤ max, for example W(5,1). That case gets only 0 ≤.\n2. The set I ≥ 5 ∧ J ≥ 5 is not touched at all.\n\nSo the WilsonLoopExpectation instance as typed (∀ I J, LatticeGaugeTheory.lean:716) cannot be built from this route.\n\nStaging:\n- Stage A uses site reflections only. It gives (A) and (B) on I,J ∈ {0,1,2,4}, and (C) when I or J is in {0,2,4}.\n- Stage B adds link reflections. That brings in extent 3 and the odd strips.",
+    "reaches_missing_theorem": "partially",
+    "honesty": {
+     "ends_in": "conditional or weakened form",
+     "detail": "This route ends in a restricted-range theorem. It does not prove M1MissingTheorem.\n\n- Strict 0 < W(I,J) holds only on the box I,J ≤ 4 (μ ≠ ν, β > 0), with the explicit bound W(I,J) ≥ W(1,1)^(I·J).\n- Only the non-strict 0 ≤ holds when exactly one side is ≥ 5. That is the weakened 0 ≤ form.\n- Nothing is proved for I,J ≥ 5.\n\nThe U4b-iii instance (expectation_pos for all I J) therefore cannot be built from it. Plugging in min I 4 / min J 4, or a piecewise expectation, would be closure by redefinition and is excluded.\n\nThe remaining set has no known route. Its truth is also unverified. At β = 0, W(5,5) = 0 by wilsonW_haar_zero (RectangleHaarPoint.lean:214), because for example μ-link 1→2 at the base is traversed once. For small β > 0 the sign depends on a strong-coupling leading term over a 9-plaquette chain with a multiplicity-3 plaquette, which I did not compute. So M1MissingTheorem itself may be false at I,J ≥ 5.\n\nThe orchestrator's observation (1) needs correcting. RP covers every rectangle whose extent in some direction is ≤ L = 4, including (4,4) and other loops wrapped in both directions. Strictness inside the box comes from Cauchy-Schwarz, not from transfer-matrix positivity.\n\nObservation (2) agrees with the holonomy algebra: for μ = ν the holonomy telescopes to 1, so W ≡ 1. Only the definitional unfolding was kernel-checked; the claim W = 1 itself was not.\n\nI agree with observation (3)."
+    },
+    "needs_from_tree": [
+     {
+      "decl": "LatticeRectangle.wilsonW (the target observable)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:186",
+      "verified": true
+     },
+     {
+      "decl": "loopExpectation / loopObservable",
+      "file_line": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:161 / :94",
+      "verified": true
+     },
+     {
+      "decl": "wilsonW_one_one (W(1,1) = plaqExpectation of the oriented square, the base case bridge)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:205",
+      "verified": true
+     },
+     {
+      "decl": "WilsonTorusSymmetry.four_plaqExpectation_pos (strict base W(1,1) > 0, SU(2), d = L = 4, β > 0)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean:316",
+      "verified": true
+     },
+     {
+      "decl": "normalizedTrace_inv, squareHolonomy_swap (orientation reversal keeps Re tr; needed for μ > ν and reflected plaquettes)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean:139, :151",
+      "verified": true
+     },
+     {
+      "decl": "measurePreserving_spatialConfig_wilsonGibbs (template for reflectConfig) and integral_spatialConfig (arbitrary F, gives translation invariance of wilsonW)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean:192, :219",
+      "verified": true
+     },
+     {
+      "decl": "WilsonGibbs.wilsonGibbs / wilsonGibbsAction / edgeFactor",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:199 / :183 / :144",
+      "verified": true
+     },
+     {
+      "decl": "WilsonConfiguration.configMeasure (Measure.pi of suHaar) / suHaar",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:92 / :61",
+      "verified": true
+     },
+     {
+      "decl": "torusPlaquettes / plaqTuple / wilsonGibbsAction_torusPlaquettes",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean:137 / :90 / :171",
+      "verified": true
+     },
+     {
+      "decl": "rectangleLoop, reverseWalk, loopHolonomy, loopHolonomy_append, shiftBy_comm",
+      "file_line": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:240, :190, :320, :331, :127",
+      "verified": true
+     },
+     {
+      "decl": "WilsonTorusGaugeMeasure.suHaar_right_invariant (feeds suHaar inversion invariance and the link-reflection doubling)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean:35",
+      "verified": true
+     },
+     {
+      "decl": "replaceBlock / fiberLaw / heatBath_ae_eq_condExp (partial reuse for the fixed-plane conditioning)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonBlockResampling.lean:33 / :85; WilsonBlockConditionalExpectation.lean:142",
+      "verified": true
+     },
+     {
+      "decl": "Constructive.WilsonLoopExpectation (unchanged consumer, which this route cannot inhabit)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:716",
+      "verified": true
+     },
+     {
+      "decl": "NOT reusable: transferMatrix takes an abstract temporalAction parameter; transferMatrix_spectral_square_root_exists is an axiom; trivialOSKernelDecomposition is a degenerate all-zero witness; transferMatrix_kernel_quadratic_nonneg assumes PSD as a hypothesis",
+      "file_line": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean:174, :582, :1016, :1108",
+      "verified": true
+     },
+     {
+      "decl": "NOT reusable: continuum ReflectionPositive (2-point form on ℝ^4 test functions), pointReflectionPositive (point-mass witness), OSHamiltonian_axiom; nothing references wilsonGibbs",
+      "file_line": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean:218, :291, :558",
+      "verified": true
+     }
+    ],
+    "needs_from_mathlib": [
+     {
+      "decl": "MeasureTheory.measurePreserving_piEquivPiSubtypeProd (split product Haar into fixed-plane / Λ+ / Λ- links)",
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Constructions/Pi.lean:727",
+      "verified": true
+     },
+     {
+      "decl": "MeasureTheory.measurePreserving_piCongrLeft (link permutation part of the reflection)",
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Constructions/Pi.lean:744",
+      "verified": true
+     },
+     {
+      "decl": "MeasureTheory.integral_prod (Fubini)",
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Prod.lean:494",
+      "verified": true
+     },
+     {
+      "decl": "MeasureTheory.Measure.measurePreserving_inv (needs an IsInvInvariant suHaar instance, to be built in-house)",
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Group/Measure.lean:331",
+      "verified": true
+     },
+     {
+      "decl": "MeasureTheory.Measure.inv.instIsMulLeftInvariant (a right-invariant measure has a left-invariant inverse)",
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Group/Measure.lean:380",
+      "verified": true
+     },
+     {
+      "decl": "MeasureTheory.Measure.isHaarMeasure_eq_of_isProbabilityMeasure (uniqueness, used to get suHaar.inv = suHaar)",
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Haar/Unique.lean:691",
+      "verified": true
+     },
+     {
+      "decl": "MeasureTheory.measurePreserving_prod_div / measurePreserving_div_prod (link-reflection doubling U_b = a_b·c_b)",
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Group/Prod.lean:368 / :382",
+      "verified": true
+     },
+     {
+      "decl": "MeasureTheory.integral_tsum (exp-series interchange for the crossing-plaquette kernel)",
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/DominatedConvergence.lean:109",
+      "verified": true
+     },
+     {
+      "decl": "Real.exp_eq_exp_ℝ and NormedSpace.exp_eq_tsum_div",
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Exponential.lean:215; Mathlib/Analysis/Normed/Algebra/Exponential.lean:261",
+      "verified": true
+     },
+     {
+      "decl": "discrim_le_zero (real Cauchy-Schwarz from a nonnegative quadratic form)",
+      "path": ".lake/packages/mathlib/Mathlib/Algebra/QuadraticDiscriminant.lean:124",
+      "verified": true
+     },
+     {
+      "decl": "ABSENT, not used: a Schur/Hadamard product theorem for Matrix.PosSemidef (Hadamard.lean has no PosSemidef lemma). Also not applicable: IsHaarMeasure.isInvInvariant_of_regular, which is abelian-only",
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Hadamard.lean; Mathlib/MeasureTheory/Measure/Haar/Unique.lean:961",
+      "verified": true
+     }
+    ],
+    "to_build": [
+     {
+      "item": "suHaar inversion invariance (IsInvInvariant from right invariance and probability-Haar uniqueness). Site and link reflections on Site 4 4 and on oriented Edge 4 4 (ν-links reversed). reflectConfig, its measure preservation on configMeasure and on wilsonGibbs (torusPlaquettes 4 4) for every real β, action invariance (reflected plaquettes have reversed orientation; normalizedTrace_inv), and loopHolonomy (reflectConfig U) l = loopHolonomy U (reflectPath l)",
+      "loc": "350-500",
+      "difficulty": "medium; same pattern as WilsonTorusSymmetry plus inversion"
+     },
+     {
+      "item": "Site RP: classify links into fixed-plane E0 (ν = 0, 2), E+ and E-; prove no plaquette mixes E+ and E-; split S = S0 + S+ + S- with S- = S+∘θ; Fubini via piEquivPiSubtypeProd; then 0 ≤ ∫ F·(F∘θ) for every real β, and the real Cauchy-Schwarz inequality",
+      "loc": "300-500",
+      "difficulty": "medium-hard; the bookkeeping on (ZMod 4)^4 is the bulk"
+     },
+     {
+      "item": "Rectangle half-paths and pairing identities: ∫ Σ_k f_k(A_a)·f_k(A_b)∘θ = W(I, a+b) at a shifted base. Needs cyclic rotation of loops (trace cyclicity), orientation reversal, translation invariance of wilsonW via integral_spatialConfig, and the W(I,0) = W(0,J) = 1 lemma (only wilsonW_zero_zero exists)",
+      "loc": "300-500",
+      "difficulty": "medium; error-prone conventions"
+     },
+     {
+      "item": "Stage B, link RP: double each crossing ν-link (U_b = a_b·c_b, measurePreserving_prod_div); rewrite the crossing plaquettes as Σ_k f_k·(f_k∘θ) with real f_k (Re/Im of matrix entries); prove PSD of exp(c·Σ f_k θf_k) for c = β/N ≥ 0 via the exp series and integral_tsum; then 0 ≤ ∫ F·(F∘θ) for β ≥ 0",
+      "loc": "450-800",
+      "difficulty": "hard; no Mathlib positive-definite-kernel or Schur product support"
+     },
+     {
+      "item": "Chains and final theorems: W(1,1) > 0 for all μ ≠ ν (orientation), the μ-chain W(2,1) ≥ W(1,1)², W(4,1) ≥ W(2,1)², W(3,1) ≥ W(2,1)²/W(1,1), then the ν-chain, giving W(I,J) ≥ W(1,1)^(I·J) on the box and the strip 0 ≤",
+      "loc": "200-300",
+      "difficulty": "easy-medium"
+     }
+    ],
+    "size": {
+     "loc_low": 1600,
+     "loc_high": 2600,
+     "sessions_low": 3,
+     "sessions_high": 7,
+     "basis": "Anchors:\n- WilsonTorusSymmetry.lean, 434 lines in one session, is the closest template for reflectConfig (unit 1).\n- The M2 road landed 14 modules, 5704 lines (wc -l), over sessions 939-944, about 950 lines per session.\n- WilsonActivatedTwoCopy.lean (813 lines) is the size anchor for the two-copy/doubling link-RP unit.\n- WilsonBlockResampling.lean (497 lines) is the anchor for the Fubini/conditioning unit.\n- RectangleHaarPoint.lean (641 lines) is the anchor for loop bookkeeping.\n\nTimeline:\n- Stage A (site RP only, strict on {0,1,2,4}²) is about 1000-1500 lines, 2-4 sessions.\n- Stage B (link RP) adds 450-800 lines, 1-3 sessions, and carries the most risk."
+    },
+    "governance": "Under AUTONOMY.md:78, this is level 3 (propose and wait) for Mischa. Building the proof modules is level 1 work (AUTONOMY.md:42) once a unit authorizes it.\n\nMischa must decide three things:\n1. Whether a box-restricted result, strict for I,J ≤ L = 4 and non-strict for min ≤ 4, is an acceptable M1 deliverable. That means rewording U4b-iii's verify clause, since its \"∀ I J instance\" cannot be met by this route. Any change to WilsonLoopExpectation, such as a range-restricted field or a second structure, reopens the question of the expired prop-2026-08-31-001 and is level 3.\n2. Whether to add μ ≠ ν to the verify clause. Without it, the vacuous μ = ν instance (W ≡ 1) satisfies the clause literally.\n3. Whether to authorize Stage B (link reflections, extent 3 and odd strips) or stop after Stage A.\n\nThe direction audit (META/wilson-tower-integration-2026-10-12/direction-audit.md) authorizes no next unit, so nothing starts without his approval.",
+    "risks": [
+     "The route cannot reach M1MissingTheorem. I,J ≥ 5 is untouched, and min ≤ 4 < max gets only 0 ≤. The WilsonLoopExpectation instance stays unbuilt unless the interface is restated.",
+     "M1MissingTheorem may be false. W(5,5) = 0 at β = 0 by wilsonW_haar_zero (RectangleHaarPoint.lean:214). The small-β sign comes from an uncomputed strong-coupling term with a multiplicity-3 plaquette, and no route is known for this region.",
+     "The link-reflection RP (Stage B) needs positive-definiteness of exp(β/N·Σ f_k θf_k) under the integral. Mathlib has no positive-definite-kernel, Schur product or Mercer support, so the series interchange and crossing-link doubling could exceed 800 lines. The fallback is Stage A only (strict on {0,1,2,4}²; non-strict when I or J is in {0,2,4}).",
+     "Orientation and convention bugs. Planes are stored with μ<ν, reflected ν-links are inverted, rectangleLoop starts at a corner rather than at a crossing point, and reflected plaquettes have reversed orientation. The pairing identity has to land exactly on wilsonW at a shifted base, so this is the most error-prone bookkeeping. The kernel will catch errors, but they cost time.",
+     "The base case four_plaqExpectation_pos is specific to d = L = 4 (via fullPlaquetteReading). Generalizing the box to other L, which a meaningful string tension would need, needs a new base case.",
+     "Even the full M1MissingTheorem would give a stringTension (limUnder over W(n,n), LatticeGaugeTheory.lean:701) with no physical meaning on a side-4 torus. The box result is the honest finite-volume content.",
+     "Usage: 3-7 sessions against limited weekly budget."
+    ],
+    "first_unit": "WilsonTorusReflection.lean, about 350-500 lines, one session.\n\nContents:\n- suHaar inversion invariance, via isHaarMeasure_eq_of_isProbabilityMeasure, inv.instIsMulLeftInvariant and suHaar_right_invariant.\n- Site reflection θ_ν about ν = 0 on Site 4 4 and on oriented Edge 4 4 (ν-links reversed).\n- reflectConfig U e := edgeFactor U (θ(e, true)).\n- MeasurePreserving reflectConfig (configMeasure 2 (Edge 4 4)) and MeasurePreserving reflectConfig (wilsonGibbs (torusPlaquettes 4 4) β) for every real β. The second is modelled on WilsonTorusSymmetry.lean:192.\n- loopHolonomy (reflectConfig U) l = loopHolonomy U (reflectPath l).\n\nVerify:\n- lake build of the module plus assert_pure_kernel.\n- Non-degeneracy: reflectConfig is not the identity on a concrete configuration, θ fixes the ν = 0 and ν = 2 planes pointwise, and reflectPath of the concrete half-rectangle of rectangleLoop 0 0 1 1 2 is computed by decide.\n\nNo positivity is claimed in this unit.",
+    "kill_criterion": "Do not start if Mischa requires the literal M1MissingTheorem or the unchanged ∀ I J WilsonLoopExpectation instance; this route provably stops at the box.\n\nStop and report in any of these cases:\n- Site RP (0 ≤ ∫ F·(F∘θ) on wilsonGibbs (torusPlaquettes 4 4)) is not kernel-checked within 2 sessions after unit 1.\n- The pairing identity ⟨A_1, A_0⟩ = W(I,1) cannot be stated against the existing rectangleLoop/plaqTuple conventions without redefining them.\n- Stage B link RP is not closed within 2 sessions. In that case stop at Stage A and record the box as {0,1,2,4}².",
+    "probes": [
+     "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/draft-reflect/rp_box.lean elaborates cleanly (lake env lean). It defines the Props M1BoxPositivity (strict, I,J ≤ 4), M1StripNonneg (0 ≤, I ≤ 4 ∨ J ≤ 4), SiteCSStep (W(I,1)^2 ≤ W(I,2)) and M1BoxLowerBound (W(1,1)^(I*J) ≤ W(I,J)). It proves in-probe that M1BoxLowerBound plus the base case W(1,1) > 0 gives M1BoxPositivity, and checks that wilsonW at μ = μ unfolds definitionally to the loop expectation of rectangleLoop x μ μ I J.",
+     "rg inventory: TransferMatrix.lean (1284 lines) is generic over an abstract temporalAction. Its positivity rests on the axiom at :582 and on a degenerate OSKernelDecomposition witness at :1016.",
+     "rg inventory: ReflectionPositivity.lean (579 lines) is a continuum 2-point structure with a point-mass witness. No file in PhysProof ties OS reflection to wilsonGibbs, so the reflection positivity has to be built from scratch.",
+     "rg: WilsonTorusSymmetry has translations and axis permutations only (affineSite :35, spatialConfig :94), with no reflections or link inversion. Inversion invariance of suHaar is not in the tree, and Mathlib's IsHaarMeasure.isInvInvariant_of_regular is abelian-only."
+    ]
+   },
+   "refute": {
+    "verdict": "survives-with-corrections",
+    "refuted_claims": [
+     {
+      "claim": "reaches_missing_theorem = \"partially\", and the card's risk line says \"M1MissingTheorem may be false\"",
+      "why": "The ground truth says M1MissingTheorem is false, not just possibly false. Its evidence is an analytic leading-order computation plus Monte Carlo; none of it is Lean-checked. No route can reach a false target, even partly. What this route delivers is a replacement theorem with a restricted range, not a partial step toward M1. The kill criterion \"do not start if Mischa requires the literal M1MissingTheorem\" is therefore moot: the literal target cannot be met by any route, so U4b-iii has to be re-specified first.",
+      "evidence": "Truth agent: W(5,5) = -β^7/65536 + O(β^9) at x=0, μ=0, ν=1 (agents/truth/trace55.out). A brute-force Haar MC of the β^7 coefficient gives -0.00186 ± 0.000125, against the exact value -1/512 (brute_check.out). A heat bath on 4^4 with the tree's action gives W(5,5) < 0 at β = 1.5, 1.75 and 2.0, at 4.4σ, 14σ and 38σ (hb_summary.out). By integral_spatialConfig (WilsonTorusSymmetry.lean:219) the same value holds for every x and every plane."
+     },
+     {
+      "claim": "(B) wilsonW_box_pos is \"obtained from (A) plus the landed base case four_plaqExpectation_pos\"; the probe \"checks that (A) plus the base case gives (B)\"",
+      "why": "No base case at the wilsonW level has landed. four_plaqExpectation_pos is stated about plaqExpectation on a TorusPlaq, not about wilsonW at an arbitrary μ ≠ ν. The bridge for μ > ν needs squareHolonomy_swap and normalizedTrace_inv, and it is not in the tree. The probe assumes the base case as a hypothesis instead of proving it.",
+      "evidence": "rg 'wilsonW' on WilsonTorusSymmetry.lean and WilsonFullPlaquetteSign.lean finds nothing. In agents/draft-reflect/rp_box.lean:37-41 the base case is the binder `hbase`. I re-ran rp_box.lean: it elaborates cleanly in 1.5 s. The bridge does exist in scratch, kernel-checked, as degen probe wilsonW_one_one_pos (agents/degen/degen_rect.lean; axioms only propext, Classical.choice and Quot.sound). It is small, but it is not landed."
+     },
+     {
+      "claim": "\"WilsonActivatedTwoCopy.lean (813 lines) is the size anchor for the two-copy/doubling link-RP unit\"",
+      "why": "The contents do not match. That module pushes forward two independent copies of the activated law and merges their activation marks. It contains no link doubling U_b = a_b·c_b, no exp-series kernel and no positive-semidefiniteness argument. Stage B's hardest step, showing that exp(β/N·Σ f_k θf_k) is positive semidefinite under the integral, has no comparable landed module, so the 450-800 line range has no anchor.",
+      "evidence": "WilsonActivatedTwoCopy.lean header, lines 8-16 (\"The actual two-copy activated Wilson law and its union mark ... Two independent copies of the constructed link/activation law are pushed\"). wc -l gives 813, which matches the card. Only the content comparison fails."
+     }
+    ],
+    "corrections": [
+     "Change reaches_missing_theorem to 'no'. The ground truth refutes the target at (5,5) for small β > 0 and for β in [1.5, 2]; that evidence is not Lean-checked. Reword the risk to say M1MissingTheorem is false at (5,5), not that it 'may be false'. U4b-iii cannot be discharged honestly as specified, whatever the route.",
+     "I re-derived the mathematical content of (A)-(C) and confirmed it. Site RP holds for every real β, because no plaquette mixes Λ+ and Λ- and S- = S+∘θ. That needs inversion invariance of suHaar, since reflected ν-links are inverted. Cauchy-Schwarz then gives W(I,a+b)^2 ≤ W(I,2a)·W(I,2b). On L = 4 there are two fixed planes, c and c+2. The extent-2 half-loop's μ-leg lies in plane c+2, and its pairing is tr(A Q^-1 A^-1 P). For SU(2) this equals W(I,4) at base ν = c+2, using tr M = tr M^-1. Link RP gives W(I,2)^2 ≤ W(I,1)·W(I,3). Together these give W(I,3) ≥ W(I,1)^3, W(I,4) ≥ W(I,1)^4 and hence W ≥ W(1,1)^(IJ) on the box. (A) and (C) are stated correctly and are not weakened.",
+     "The base case is not landed. Add a to_build item, 'wilsonW_one_one_pos for arbitrary μ ≠ ν (bridge via wilsonW_one_one, plaqTuple_mk, squareHolonomy_swap, normalizedTrace_inv)', of about 30 lines. It is already kernel-checked in scratch at agents/degen/degen_rect.lean.",
+     "The W(I,0) = W(0,J) = 1 piece of to_build item 3 is already kernel-checked in scratch: wilsonW_I_zero and wilsonW_zero_J, plus the helpers loopHolonomy_reverseWalk and forwardLeg_add. The whole probe is 134 lines. Lower item 3's estimate accordingly.",
+     "needs_from_tree leaves out the tree's site-gauge machinery: WilsonTorusGauge.lean:38 siteGauge, WilsonTorusGaugeMeasure.lean:57 measurePreserving_siteGauge_haar, :69 measurePreserving_siteGauge_wilsonGibbs and :102 integral_siteGauge. For Stage B these allow axial gauge fixing of the crossing ν-links as an alternative to the U_b = a_b·c_b doubling. On L = 4 the two crossing layers are disjoint edges, so they form a forest. This is not shown to be cheaper, and the exp-series PSD step remains either way, but the option should be listed.",
+     "Strength note: site RP is valid for every real β. Stage A's non-strict rows (I or J in {0,2,4}) therefore hold for all β ∈ ℝ, not just β ≥ 0. (A) also holds at β = 0, where W(1,1) = 0 and RP gives W ≥ 0. Only strictness needs β > 0.",
+     "Governance item 2 is necessary but not enough. The degen probe shows that rows with I = 0 or J = 0 equal 1 for every μ and ν, and that a 0 < β binder can sit unused in the type. A re-scoped clause for the box theorem should require μ ≠ ν, should carry content for I, J ≥ 1, and should actually use β > 0. An example check is W(1,1) = 0 at β = 0 via wilsonW_haar_zero (RectangleHaarPoint.lean:214), alongside W(1,1) > 0 for β > 0.",
+     "Size anchoring: at the M2 pace, which I re-measured as 14 modules and 5704 lines over s939-944, about 950 lines per session, 1600-2600 lines is 1.7-2.7 sessions. The card's 3-7 sessions is conservative. Stage A is well anchored by WilsonTorusSymmetry (434), WilsonBlockResampling (497) and RectangleHaarPoint (641). Stage B is unanchored and should say so."
+    ],
+    "honesty_flag": "The end statements hide no weakening, conditional form or degenerate instance. All three require μ ≠ ν. The card states the range restrictions plainly: strict on the box I,J ≤ 4, only 0 ≤ when exactly one side is ≥ 5, nothing for I,J ≥ 5. It also explicitly excludes min-clamps or a piecewise expectation as closure by redefinition. There are two framing problems:\n(1) 'reaches partially' and 'may be false' understate the ground truth. The target is false at (5,5) by non-Lean analytic and numerical evidence. The box theorem is a replacement deliverable, not a partial discharge of M1.\n(2) 'landed base case' overstates the tree. The base case at the wilsonW level, for arbitrary μ ≠ ν, is not in the tree. It exists only as a kernel-checked scratch proof, and rp_box.lean takes it as a hypothesis.\nAny restated WilsonLoopExpectation with a range-restricted field reopens the expired prop-2026-08-31-001. The card correctly marks that as level 3.",
+    "size_assessment": "The 1600-2600 lines are credible, and the 3-7 sessions are conservative. The M2 road anchor checks out: 14 modules, 5704 lines by wc -l, over sessions 939-944, about 950 lines per session. At that pace the line range is 1.7-2.7 sessions.\n\nStage A (site RP only, about 1000-1500 lines) is well anchored:\n- reflectConfig and its measure preservation follow WilsonTorusSymmetry.lean (434 lines, one session; template :192 measurePreserving_spatialConfig_wilsonGibbs).\n- The Fubini split follows WilsonBlockResampling.lean (497 lines; piEquivPiSubtypeProd is at Mathlib Pi.lean:727).\n- The loop bookkeeping follows RectangleHaarPoint.lean (641 lines).\nTwo scratch proofs from the degen probe cut part of unit 3 and the base case: W(I,0) = W(0,J) = 1 and wilsonW_one_one_pos.\n\nStage B (link RP, 450-800 lines) is unanchored. The cited WilsonActivatedTwoCopy.lean (813 lines) holds no PSD-kernel or exp-series content. Mathlib has no Schur product theorem for PosSemidef: the only Schur hits are the Schur complement at PosDef.lean:542-573. So Stage B could overrun. The card's fallback of stopping after Stage A, strict on {0,1,2,4}², is the cheaper variant with lower risk.\n\nInversion invariance of suHaar has to be built in-house. Mathlib's IsInvInvariant instances (Haar/Unique.lean:961 and :987) sit in section CommGroup (:952-1022), so they are abelian-only, as the card says. The pieces it needs do exist: isHaarMeasure_eq_of_isProbabilityMeasure (:691), inv.instIsMulLeftInvariant (Group/Measure.lean:380) and suHaar_right_invariant (WilsonTorusGaugeMeasure.lean:35). Expect well under 100 lines.",
+    "corrected_card": "Reflect: Osterwalder-Seiler reflection positivity for wilsonGibbs (torusPlaquettes 4 4), SU(2), d = L = 4. This route does NOT reach M1MissingTheorem. That theorem is false at (5,5) for small β > 0 and for β in [1.5, 2]; the evidence is non-Lean (truth agent: leading order -β^7/65536, heat bath at 38σ).\nDeliverable (a replacement theorem, not a partial discharge of M1):\n- (A) W(1,1)^(IJ) ≤ W(I,J) and (B) 0 < W(I,J) for μ ≠ ν, β > 0 and I,J ≤ 4.\n- (C) 0 ≤ W(I,J) for μ ≠ ν, β ≥ 0 and min(I,J) ≤ 4. Rows with I or J in {0,2,4} hold for every real β.\nMechanism:\n- Site RP holds for every real β; link RP holds for β ≥ 0.\n- The real Cauchy-Schwarz chain is W(I,1)^2 ≤ W(I,2), W(I,2)^2 ≤ W(I,4) and W(I,2)^2 ≤ W(I,1)·W(I,3), and the same in μ.\n- The base case is W(1,1) > 0 via a wilsonW_one_one_pos bridge (about 30 lines, kernel-checked in scratch, not yet in the tree) on top of four_plaqExpectation_pos (WilsonTorusSymmetry.lean:316).\nStage A (site RP only): strict on {0,1,2,4}², about 1000-1500 lines, 1.5-3 sessions, well anchored.\nStage B (link RP, crossing-link doubling or axial gauge fixing via integral_siteGauge, WilsonTorusGaugeMeasure.lean:102, then exp-series PSD): about 450-800+ lines, with no in-tree anchor and the highest risk.\nGovernance (level 3):\n- U4b-iii has to be re-specified, because the ∀ I J, all β > 0, side-4 instance is false.\n- Any re-scoped verify clause must require μ ≠ ν, content for I,J ≥ 1, and actual use of β > 0. The degen probe gives a vacuous μ = ν instance and shows that I = 0 / J = 0 rows equal 1.\nFirst unit: WilsonTorusReflection.lean (suHaar inversion invariance, site reflection, reflectConfig measure preservation, loopHolonomy of the reflected path), with no positivity claimed in that unit.",
+    "names_spot_checked": [
+     "RectangleExpectation.lean:186 wilsonW (verified)",
+     "RectangleExpectation.lean:94 loopObservable, :161 loopExpectation, :193 abs_wilsonW_le_one, :205 wilsonW_one_one, :223 wilsonW_zero_zero (verified)",
+     "WilsonTorusSymmetry.lean:139 normalizedTrace_inv, :151 squareHolonomy_swap, :192 measurePreserving_spatialConfig_wilsonGibbs, :219 integral_spatialConfig, :269 plaqExpectation_torus_eq, :316 four_plaqExpectation_pos (verified)",
+     "WilsonGibbsMeasure.lean:144 edgeFactor, :183 wilsonGibbsAction, :199 wilsonGibbs (verified)",
+     "WilsonConfiguration.lean:61 suHaar = haarMeasure ⊤, :92 configMeasure (verified)",
+     "WilsonPlaquetteGraph.lean:90 plaqTuple, :137 torusPlaquettes, :171 wilsonGibbsAction_torusPlaquettes (verified)",
+     "LatticeRectangle.lean:127 shiftBy_comm, :190 reverseWalk, :240 rectangleLoop, :320 loopHolonomy, :331 loopHolonomy_append (verified)",
+     "WilsonTorusGaugeMeasure.lean:35 suHaar_right_invariant (verified); :57/:69/:102 siteGauge measure lemmas (omitted by the card)",
+     "RectangleHaarPoint.lean:201 loopExpectation_haar_zero, :214 wilsonW_haar_zero (verified; hypothesis Odd (hits ...))",
+     "WilsonBlockResampling.lean:33 replaceBlock, :85 fiberLaw; WilsonBlockConditionalExpectation.lean:142 heatBath_ae_eq_condExp (verified)",
+     "TransferMatrix.lean:174 transferMatrix, :582 axiom transferMatrix_spectral_square_root_exists, :1016 trivialOSKernelDecomposition, :1108 transferMatrix_kernel_quadratic_nonneg (verified)",
+     "Analysis/FunctionalIntegral/ReflectionPositivity.lean:218 ReflectionPositive, :291 pointReflectionPositive, :558 axiom OSHamiltonian_axiom (verified); no file combines wilsonGibbs with reflection (rg)",
+     "LatticeGaugeTheory.lean:716 WilsonLoopExpectation, fields expectation_pos ∀ I J (verified)",
+     "Mathlib Pi.lean:727 measurePreserving_piEquivPiSubtypeProd, :744 measurePreserving_piCongrLeft (verified)",
+     "Mathlib Integral/Prod.lean:494 integral_prod (verified)",
+     "Mathlib Group/Measure.lean:331 measurePreserving_inv, :380 inv.instIsMulLeftInvariant (verified)",
+     "Mathlib Haar/Unique.lean:691 isHaarMeasure_eq_of_isProbabilityMeasure (verified); :961/:987 IsInvInvariant instances are inside section CommGroup :952-1022 (abelian-only, confirmed)",
+     "Mathlib Group/Prod.lean:368 measurePreserving_prod_div, :382 measurePreserving_div_prod (verified)",
+     "Mathlib DominatedConvergence.lean:109 integral_tsum; QuadraticDiscriminant.lean:124 discrim_le_zero; SpecialFunctions/Exponential.lean:215 Real.exp_eq_exp_ℝ; Normed/Algebra/Exponential.lean:261 exp_eq_tsum_div (verified)",
+     "Mathlib PosDef.lean: only Schur complement (:542-573), no Hadamard/Schur product PosSemidef lemma (absence confirmed)",
+     "Drafter probe agents/draft-reflect/rp_box.lean re-run: elaborates cleanly (1.5 s); base case is a hypothesis hbase at :37-41",
+     "M2 size anchor: 14 modules listed in road-2026-10-07-001.json, wc -l total 5704 (verified)"
+    ]
+   }
+  },
+  {
+   "key": "expand",
+   "title": "Small-coupling strong-coupling expansion",
+   "draft": {
+    "key": "draft-expand",
+    "one_word": "restrict",
+    "title": "Strong-coupling expansion: refutes the all-rectangle target at (5,5) and proves positivity only for unwrapped I,J<4 at 0<β≤β₀",
+    "proves": "This route cannot reach M1MissingTheorem, because M1MissingTheorem is FALSE. The doubly wrapped 5x5 rectangle on the side-4 torus has a negative leading strong-coupling term.\n\nEnd statements, in tree names. All of them elaborate in the probe scratchpad/agents/draft-expand/m1_expand_statements.lean.\n\n(R) Refutation, a full theorem:\n  WrappedFiveNegative : ∃ β₀ : ℝ, 0 < β₀ ∧ ∀ β, 0 < β → β ≤ β₀ → wilsonW (N := 2) (torusPlaquettes 4 4) β 0 0 1 5 5 < 0\n  The implication not_M1MissingTheorem_of_wrapped : WrappedFiveNegative → ¬ M1MissingTheorem is already kernel-checked in the probe. Its axioms are only propext, Classical.choice and Quot.sound.\n  Content: W(5,5) = −(β/2)^7 · 2^-9 + O(β^9).\n  - Center parity kills every order below 7. The mod-2 loop chain has 12 odd links (A1-3, B1-3, C1-3, D1-3). By projecting 4D Z2 2-chains onto the (0,1)-plane, its minimal filling is the planar 7-plaquette cross (row 0 ∪ column 0), and that filling is unique. Every filling has odd size.\n  - The order-7 coefficient is the exact Haar integral K = E[(1/2)tr U_C · Π_cross tr U_p]. I derived it by hand: merge rows 1-3 and columns 1-3, then integrate a, b, c and d. The result is (1/64)·(1/8)·E[tr g³ · tr g] with g Haar, which gives −1/512.\n  - Two independent Monte Carlo runs agree: −0.00204±0.00025 (z=−8.2) and −0.001997±0.000144 (z=−13.9).\n  - The same hand computation gives W(L+1,L+1) ≈ −(β/2)^(2L−1)·2^-(2L+1) on every periodic side L ≥ 4. This is the probe's Prop WrappedNegativeEverySide, a hand generalisation that I verified numerically only at L=4.\n\n(P) Restricted positivity, a weakened form:\n  M1UnwrappedSmallBeta : ∃ β₀ : ℝ, 0 < β₀ ∧ ∀ β, 0 < β → β ≤ β₀ → ∀ (x : Site 4 4) (μ ν : Fin 4), μ ≠ ν → ∀ I J : ℕ, I < 4 → J < 4 → 0 < wilsonW (N := 2) (torusPlaquettes 4 4) β x μ ν I J\n  Leading terms:\n  - Disc rectangles with IJ ≤ 6 have K = 2^-IJ, so W ≈ (β/4)^IJ. MC confirms 1x2, 1x3, 2x2 and 2x3.\n  - 3x3 is different. The minimal surface is the 7-plaquette complement, a punctured torus, not the 9-plaquette disc. W(3,3) ≈ +(β/2)^7·K with K = +0.00237±0.00025 (MC, z=9.4). The exact value is conjectured to be 2^-9.\n  - I=0 or J=0 is a backtracking loop with W=1.\n\nWhat M2 contributes: no sign information. abs_covariance_four_uniform (WilsonStrongCouplingDecay.lean:169) bounds only |Cov|. activationBound (WilsonActivatedDomination) gives only upper bounds on activation. An activated-law argument would give area-law UPPER bounds on |W|, which is the wrong direction. So the route is a fixed-volume Taylor expansion with exact SU(2) Haar integrals, not a reuse of the M2 polymer machinery.\n\nWrapped leading terms:\n- Multiples (4a,4b): W(0) = 1 − (4/3)s_a·s_b ∈ {1/4, 1/2, 2/3} (MC confirms W(4,4)=0.2498).\n- Singly wrapped loops tested — (4,1), (4,2), (4,3), (4,5), (5,1), (5,2), (5,3), (5,4), (5,7) — all have K>0.\n- Doubly wrapped loops have mixed signs: (5,5) is negative; (6,6), (7,7) and (9,9) are positive; (6,5) is +0.00074±0.00025, which is marginal.\n- No β₀ can be uniform over all I and J.",
+    "reaches_missing_theorem": "replaces it",
+    "honesty": {
+     "ends_in": "conditional or weakened form",
+     "detail": "M1MissingTheorem is false: the (5,5) rectangle is negative for small β>0. No route can prove it, so this card replaces it with two results.\n\nThe refutation (R) is a full theorem. Its sign rests on an exact hand computation (−1/512) and two Monte Carlo runs. None of it is Lean-proved yet; only the implication R → ¬M1MissingTheorem is kernel-checked.\n\nThe positive part (P) is weaker on three counts:\n- It covers only I,J < 4 (unwrapped rectangles).\n- It holds only for 0 < β ≤ β₀, with β₀ astronomically small: about 1e-26 with the crude Real.exp_bound remainder (|x| ≤ 1536β, truncated at order 8), or about 1e-14 using the parity of the orders. Nothing is said about any physically relevant β.\n- It does NOT give a WilsonLoopExpectation instance.\n\nThe verify clause of road-2026-08-26-003 U4b-iii asks for the expectation field defeq to wilsonW at a concrete lattice, expectation_pos proved, and β>0 visible in the type. That clause is unsatisfiable at small β on the side-4 torus, and by the hand generalisation on every periodic side L ≥ 4. Closing U4b-iii needs a retargeted unit, not more proof.\n\nThe orchestrator's observations:\n- (2) is correct. With μ=ν the word is u0…u_{n−1}u_{n−1}⁻¹…u0⁻¹ = 1, so W = 1: a vacuous instance exists, and the clause must require μ≠ν.\n- (3) is correct. stringTension is an n→∞ limit, so on a finite torus it only sees wrapped loops.\n- (4) is confirmed numerically.\n- (1): reflection positivity is not in the tree, and (5,5) shows doubly wrapped loops really can be negative."
+    },
+    "needs_from_tree": [
+     {
+      "decl": "PhysProof.LatticeRectangle.wilsonW",
+      "file_line": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:186",
+      "verified": true
+     },
+     {
+      "decl": "PhysProof.LatticeRectangle.loopExpectation / loopObservable",
+      "file_line": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:161 / :94",
+      "verified": true
+     },
+     {
+      "decl": "PhysProof.LatticeRectangle.rectangleLoop (forwardLeg, reverseWalk)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:240 (forwardLeg :205)",
+      "verified": true
+     },
+     {
+      "decl": "PhysProof.WilsonPlaquetteGraph.torusPlaquettes / plaqTuple / DirPair",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean:137 / :90 / :78",
+      "verified": true
+     },
+     {
+      "decl": "card_torusPlaquettes_four (|P| = 1536 for the remainder constant)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean:393",
+      "verified": true
+     },
+     {
+      "decl": "WilsonGibbs.wilsonGibbs / gibbsMeasure / wilsonGibbsAction / edgeFactor / wilsonGibbs_isProbability",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:199 / :113 / :183 / :144 / :206",
+      "verified": true
+     },
+     {
+      "decl": "WilsonConfiguration.suHaar (SU(N) Haar, left invariant)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:61",
+      "verified": true
+     },
+     {
+      "decl": "WilsonTorusGaugeMeasure.suHaar_right_invariant",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean:35",
+      "verified": true
+     },
+     {
+      "decl": "negOneSU2 / centerFlip (center trick)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:83 / :98",
+      "verified": true
+     },
+     {
+      "decl": "loopHolonomy_centerFlip / loopObservable_centerFlip_mul / hits",
+      "file_line": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean:165 / :182 / :95",
+      "verified": true
+     },
+     {
+      "decl": "WilsonTorusSymmetry.spatialConfig / measurePreserving_spatialConfig_wilsonGibbs / integral_spatialConfig / normalizedTrace_inv",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean:94 / :192 / :219 / :139",
+      "verified": true
+     },
+     {
+      "decl": "WilsonTorusSymmetry.four_plaqExpectation_pos (1x1 case already proved for all β>0)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean:316",
+      "verified": true
+     },
+     {
+      "decl": "exp_neg_wilsonGibbsAction_eq_prod (optional activated bookkeeping)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:193",
+      "verified": true
+     },
+     {
+      "decl": "Constructive.WilsonLoopExpectation (the interface this route can NOT instantiate)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:716",
+      "verified": true
+     }
+    ],
+    "needs_from_mathlib": [
+     {
+      "decl": "Real.exp_bound",
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Complex/Exponential.lean:531",
+      "verified": true
+     },
+     {
+      "decl": "MeasureTheory.integral_mul_left_eq_self",
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Group/Integral.lean:91",
+      "verified": true
+     },
+     {
+      "decl": "MeasureTheory.integral_mul_right_eq_self",
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Group/Integral.lean:101",
+      "verified": true
+     },
+     {
+      "decl": "MeasureTheory.integral_finset_sum",
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean:248",
+      "verified": true
+     },
+     {
+      "decl": "MeasureTheory.measurePreserving_mul_left",
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Group/Measure.lean:81",
+      "verified": true
+     },
+     {
+      "decl": "Haar moments or Schur orthogonality for SU(2): NOT in Mathlib (no Peter-Weyl for compact groups); built in-house from invariance",
+      "path": "absent",
+      "verified": true
+     }
+    ],
+    "to_build": [
+     {
+      "item": "SU(2) Haar second moments for suHaar 2: ∫U_ij·conj U_kl = δ_ik δ_jl/2, derived from left/right invariance (diagonal phases plus [[0,1],[-1,0]]) and unitarity. Then three trace identities: ∫tr(XU)tr(U⁻¹Y) = tr(XY)/2, ∫tr(XU)tr(YU) = tr(XY⁻¹)/2 (pseudo-real twist), and ∫tr(U⁻¹XUY) = trX·trY/2",
+      "loc": "300-450",
+      "difficulty": "medium (matrix-entry plumbing on Matrix.specialUnitaryGroup; no anchor in Mathlib)"
+     },
+     {
+      "item": "Center-parity vanishing: E[loopObservable C · Π_{p∈T} plaqObservable p] = 0 whenever some link has odd total incidence. Generalises RectangleHaarPoint.loopObservable_centerFlip_mul to products",
+      "loc": "200-300",
+      "difficulty": "easy-medium (anchor: RectangleHaarPoint ~500 lines)"
+     },
+     {
+      "item": "Z2 filling theory on the d=4 side-4 torus: mod-2 boundary map; 2D cycle lemma (cycles = {0, whole plane}); projection chain map from 4D; minimal-filling lower bound and uniqueness for the needed loop chains (7 for (5,5); 1, 2, 3, 4, 6, 7 for the unwrapped shapes)",
+      "loc": "500-900",
+      "difficulty": "hard (no in-tree anchor; nearest is WilsonPlaquetteGraph 516 lines)"
+     },
+     {
+      "item": "Taylor expansion of the Gibbs numerator ∫ w_C·exp(−βS) with an explicit Real.exp_bound remainder, |βS| ≤ 3072β. Expand S^m into plaquette-word sums. Z>0 converts sign(numerator) into sign(W)",
+      "loc": "300-500",
+      "difficulty": "medium"
+     },
+     {
+      "item": "Exact leading coefficients: K(5,5) = −1/512 (refutation); K = 2^-IJ for the disc shapes 1x2, 1x3, 2x2, 2x3; K(3,3) on the 7-plaquette punctured-torus complement (conjectured 2^-9)",
+      "loc": "500-900",
+      "difficulty": "medium (repeated gluing; 3x3 and 5x5 need the twist and conjugation identities)"
+     },
+     {
+      "item": "Loop symmetry: transport W over x and plane choice using spatialConfig; μ>ν orientation reversal using normalizedTrace_inv; I=0 or J=0 backtracking gives W=1",
+      "loc": "200-400",
+      "difficulty": "medium"
+     },
+     {
+      "item": "Assembly with an explicit β₀: WrappedFiveNegative, not_M1MissingTheorem_of_wrapped (already elaborates), M1UnwrappedSmallBeta",
+      "loc": "150-250",
+      "difficulty": "easy"
+     }
+    ],
+    "size": {
+     "loc_low": 2200,
+     "loc_high": 3800,
+     "sessions_low": 3,
+     "sessions_high": 6,
+     "basis": "Anchor: the M2 road landed about 5,900 lines of Wilson* modules (WilsonActivated*, WilsonPlaquetteGraph/Paths/Bounds, WilsonCovarianceComparison, WilsonStrongCoupling*, WilsonTorusGauge*, WilsonTorusNondegenerate) over sessions 938-944, about 850 lines per session. WilsonTorusSymmetry.lean (434 lines) landed in one session (s953). RectangleHaarPoint.lean (~500 lines) anchors the center-trick item. The Z2 filling item has no anchor and carries most of the spread. The refutation alone (items 1-5 for (5,5) only, plus 7) is about 1,400-2,300 lines, 2-3 sessions."
+    },
+    "governance": "Writing the Lean (new theorems in new modules) is Level 1 under AUTONOMY.md, but no writing unit is authorized at present: META/wilson-tower-integration-2026-10-12/direction-audit.md says \"No next writing unit is authorized\". Mischa must approve three things.\n(1) Authorize the unit. At minimum the refutation half; the restricted positive half is optional.\n(2) Restate road-2026-08-26-003 U4b-iii. This is a Level 3 change to an approved road's target and to the honest status of WilsonLoopExpectation. The current verify clause cannot be satisfied: by the (5,5) refutation on the side-4 torus, and by the hand generalisation (WrappedNegativeEverySide) at small β on every periodic side L ≥ 4. The retarget choices are:\n- a restricted statement such as M1UnwrappedSmallBeta;\n- a growing-volume W, which needs a volume-uniform cluster expansion, is much larger, and is not \"a concrete lattice\";\n- an interface revision of WilsonLoopExpectation. The expired prop-2026-08-31-001 authorizes none of these.\n(3) Accept an explicit, tiny β₀ window as part of any restricted statement.",
+    "risks": [
+     "The exact (5,5) coefficient −1/512 is a hand derivation, backed by two independent Monte Carlo runs (z = −8.2 and −13.9). If the Lean evaluation contradicts it, the refutation half falls back to being unproved.",
+     "K(3,3) is known only from Monte Carlo (+0.00237±0.00025, z=9.4); the exact value 2^-9 is conjectured from punctured-torus topology. A sign surprise there would remove 3x3 from the positive half.",
+     "The Z2 minimal-filling lower bound and uniqueness on the 4D torus has no in-tree anchor and could balloon. Fallback: the ad hoc per-loop covering count that works by hand for (5,5) (each plaquette covers at most 2 of the 12 odd links, and the 6-plaquette case is excluded).",
+     "Haar second-moment calculus for SU(2) is absent from Mathlib and the tree. Measurability and integrability plumbing on Matrix.specialUnitaryGroup may cost more than estimated.",
+     "The positive half is weak: β₀ is about 1e-26 (crude) or 1e-14 (parity refined), it covers only I,J<4, and it does not instantiate WilsonLoopExpectation. It may not justify 2-3 extra sessions beyond the refutation.",
+     "The premise of reusing M2 mostly fails: M2 has only absolute covariance bounds and activation upper bounds, so it provides no lower-bound or sign mechanism.",
+     "Wrapped-loop sign map is incomplete: about 20 (I,J) pairs were tested. (6,5) is only +3σ. The claim that leading orders grow without bound for (i,4b) with b even ≥ 4, so that no perturbative β₀ is uniform, is a heuristic and was not computed.",
+     "The every-side generalisation W(L+1,L+1) < 0 for L ≥ 4 was Monte Carlo checked only at L=4."
+    ],
+    "first_unit": "One session, about 450-700 lines; this is the decisive and falsifiable piece. Prove the SU(2) Haar second moments for suHaar 2 and the three trace-gluing identities. Then prove the exact Haar value\nE_configMeasure 2 (Edge 4 4)[ loopObservable (rectangleLoop 0 0 1 5 5) · Π_{p ∈ cross} 2·plaqObservable (plaqTuple p) ] = −1/512,\nwhere cross = row 0 ∪ column 0 of the (0,1)-plane at x2 = x3 = 0, 7 plaquettes.",
+    "kill_criterion": "Each half has its own kill condition, plus one for the whole route:\n- Refutation half: kill it if the Lean value of the (5,5) leading coefficient is ≥ 0, contradicting the hand result −1/512 and both Monte Carlo runs.\n- Positive half: kill it if any unwrapped shape's exact leading coefficient is ≤ 0 (watch 3x3), or if the Z2 filling lemma passes 900 lines without closing.\n- Whole route: if Mischa declines to restate U4b-iii, land only the refutation (WrappedFiveNegative and ¬M1MissingTheorem) and drop the positive half.",
+    "probes": [
+     "scratchpad/agents/draft-expand/lead.py: Monte Carlo for the leading strong-coupling coefficient K = E_Haar[(1/2)tr U_C · Π_{minimal Z2 filling} tr U_p] on the (0,1)-plane of the side-4 torus. The loop word follows LatticeRectangle.rectangleLoop exactly. Controls reproduce exact values: K(1,1)=0.50046 (1/2), K(1,2)=0.2502 (1/4), K(2,3)=0.01569 (1/64), W(4,4)|β=0 = 0.24982 (1/4).",
+     "(5,5): k=7, unique cross filling, K = −0.00204±0.00025 (z=−8.2). Second seed, 12M samples (seed2.py): −0.001997±0.000144 (z=−13.9). Exact hand derivation gives −1/512 = −0.001953.",
+     "Scan results (K, all positive): (1,3), (2,2), (3,3) [complement filling, k=7, +0.00237], (4,1), (4,2) [two minimal fillings, k=8], (4,3), (4,5), (5,1), (5,2), (5,3), (5,4), (5,7), (6,6), (7,7), (9,9); (6,5) is +0.00074±0.00025, marginal.",
+     "scratchpad/agents/draft-expand/m1_expand_statements.lean elaborates cleanly with lake env lean. It contains WrappedFiveNegative, M1UnwrappedSmallBeta and WrappedNegativeEverySide as Props, plus the proved theorem not_M1MissingTheorem_of_wrapped : WrappedFiveNegative → ¬M1MissingTheorem (axioms: propext, Classical.choice, Quot.sound).",
+     "4D validity of the planar leading term. Projection T⁴→T² onto the (0,1)-plane is a Z2 chain map: vertical plaquettes map to 0, and |π(c)| ≤ |c|. So every 4D filling has at least 7 plaquettes, with equality only for the planar cross. Every filling has odd size, so W(5,5) = −(β/2)^7/512 + O(β^9). Definitions checked: density exp(−βS) (WilsonGibbsMeasure.lean:113), S = Σ(1 − (1/2)Re tr U_p) (:183), edgeFactor true↦U, false↦U⁻¹ (:144), DirPair μ<ν so each plaquette appears once (WilsonPlaquetteGraph.lean:78)."
+    ]
+   },
+   "refute": {
+    "verdict": "survives-with-corrections",
+    "refuted_claims": [
+     {
+      "claim": "(R) Refutation, a full theorem: WrappedFiveNegative",
+      "why": "WrappedFiveNegative is stated at full strength, but it is not proved. It is a well-typed Prop. Only the trivial implication WrappedFiveNegative -> not M1MissingTheorem is kernel-checked. The heading 'a full theorem' reads as if it were proved. The card's own honesty section admits that 'None of it is Lean-proved yet', so the card contradicts itself.",
+      "evidence": "I re-ran scratchpad/agents/draft-expand/m1_expand_statements.lean with lake env lean. It elaborates, and only not_M1MissingTheorem_of_wrapped is a theorem (axioms propext, Classical.choice, Quot.sound). WrappedFiveNegative is a `def ... : Prop`. Its own docstring says 'not yet a Lean theorem'."
+     },
+     {
+      "claim": "The U4b-iii verify clause 'is unsatisfiable at small beta on the side-4 torus, and by the hand generalisation on every periodic side L >= 4'",
+      "why": "Read literally, the clause can be satisfied. The degeneracy agent kernel-checked a vacuous instance with mu = nu, degenerateInstanceDressed. It has the expectation field defeq to wilsonW at the concrete d=4, L=4 lattice, expectation_pos, and an unused 0 < beta binder. The honest form of the claim is narrower. No mu != nu instance exists for N=2, d=4, L=4. L >= 5 is only conjectured. Sides L <= 3 and other N or d were never examined, and an instance on such a tiny lattice would be another degenerate closure.",
+      "evidence": "degen/degen_rect.lean: degenerateInstance and degenerateInstanceDressed, axioms [propext, Classical.choice, Quot.sound]. The verify clause in road-2026-08-26-003 does not fix N, d or L. WrappedNegativeEverySide is only a Prop in the drafter probe."
+     },
+     {
+      "claim": "First unit: SU(2) Haar second moments plus the three trace-gluing identities, then the exact value -1/512, in one session of about 450-700 lines",
+      "why": "The final gluing step leaves E[tr g * tr g^3], a degree-4 Haar moment. That equals E[(tr g)^4] - 3E[(tr g)^2] = 2 - 3 by Cayley-Hamilton. No identity that is quadratic in a single link can produce E[(tr g)^4] = 2. A fourth-moment or character-orthogonality item is missing from to_build. Neither the tree nor Mathlib has one. The gluing also needs a Fubini step that integrates out one coordinate of configMeasure (a product over all edges), and the tree has no such lemma.",
+      "evidence": "truth/trace55.out, final line: '1/512 * tr(h00 v10 h01' v00') * tr((same)^3)'. truth/scan_odd_17.out:53 marks (5,5) exact=False, with a remainder of 2 links at degree 4 left to Monte Carlo. truth/rules_check.out reports 'E tr g tr g^3 -0.99992'. Running rg on PhysProof/Physics/QFT/Constructive finds only measurePreserving_pi and measurePreserving_piCongrLeft, with no single-coordinate integration lemma. The Mathlib split exists: measurePreserving_piEquivPiSubtypeProd at Mathlib/MeasureTheory/Constructions/Pi.lean:727."
+     },
+     {
+      "claim": "K(3,3) is known only from Monte Carlo (+0.00237 +- 0.00025); the exact value 2^-9 is conjectured",
+      "why": "The truth agent's exact SU(2) gluing engine computed it as exactly +1/512, with no Monte Carlo remainder. The risk is resolved, and the drafter's Monte Carlo value lies 1.7 sigma from that exact value.",
+      "evidence": "truth/scan_odd_17.out:30: 'I= 3 J= 3 n= 7 c=0.00195312 +- 0 POS exact=True rem=[(7, '1/512', 0, 0)]'."
+     },
+     {
+      "claim": "(6,5) is +0.00074 +- 0.00025, marginal",
+      "why": "W(6,5) equals W(5,6) by orientation reversal plus the torus symmetries, and (5,6) has the exact leading coefficient 1/1024 > 0. The case is not marginal.",
+      "evidence": "truth/scan_odd_17.out:54: 'I= 5 J= 6 n= 6 c=0.000976562 POS exact=True'."
+     },
+     {
+      "claim": "Two independent Monte Carlo runs agree",
+      "why": "Both runs use the same script (lead.py, with seed2.py changing only the seed). They are independent samples, not independent methods. Independence of method comes only from the truth agent: exact gluing, brute-force Monte Carlo over 20 links, and a heat bath.",
+      "evidence": "draft-expand/ contains lead.py, seed2.py and seed2.txt ('(5,5) seed7 k=7 K=-0.001997 +- 0.000144'). truth/brute_check.out gives -0.00186 +- 0.000125."
+     },
+     {
+      "claim": "WrappedNegativeEverySide is a hand generalisation verified numerically only at L=4",
+      "why": "The L=4 check is the (5,5) base case itself, so the generalisation to L >= 5 has no independent support. The truth agent also marks it as a conjecture that was not computed.",
+      "evidence": "The truth region map says the (L+1, L+1) mechanism on every side L >= 4 'is a conjecture, not computed'."
+     }
+    ],
+    "corrections": [
+     "Relabel (R) as an unproved full-strength target. What is kernel-checked is only WrappedFiveNegative -> not M1MissingTheorem. The evidence for (R) is the drafter's hand derivation and one Monte Carlo script, plus the truth agent's independent exact gluing (trace55.out), brute-force MC and heat bath. In the heat bath, W(5,5) < 0 at beta = 1.5, 1.75 and 2.0, at 4.4, 14 and 38 sigma.",
+     "Replace 'the clause is unsatisfiable' with this: the clause is literally met by the vacuous mu = nu instance (degen probe, kernel-checked). With mu != nu it is unmeetable for N=2, d=4, L=4 once (R) is proved. It is conjecturally unmeetable for L >= 5, and L <= 3 was not examined. A restated clause must require mu != nu, a non-degenerate side, and actual use of the beta hypothesis.",
+     "Add a to_build item: the SU(2) degree-4 Haar moment E[(tr g)^4] = 2, equivalently E[tr g * tr g^3] = -1. It can be derived from left and right invariance under the quaternion 45-degree rotation (E x1^4 = 3 E x1^2 x2^2, and the sum of x_i^2 is 1, so E x1^4 = 1/8). Estimate 150-300 lines with no in-tree anchor.",
+     "Add a to_build item: integrating out one coordinate of configMeasure over the 1024 edges of Edge 4 4, via measurePreserving_piEquivPiSubtypeProd (Mathlib/MeasureTheory/Constructions/Pi.lean:727). Estimate 100-200 lines.",
+     "Rescope the first unit. It needs second moments (300-450), the fourth moment (150-300), coordinate Fubini (100-200) and the 8-step concrete gluing (200-400). That is about 750-1,350 lines, so 1-2 sessions rather than one session of 450-700 lines.",
+     "Mark K(3,3) = +1/512 exact (truth scan_odd_17.out:30) and (5,6)/(6,5) = +1/1024 exact (:54). Remove those two risks.",
+     "RectangleHaarPoint.lean is 641 lines, not about 500 (wc -l).",
+     "Explain how the fallback excludes the 6-plaquette case. Use the parity 1-cochain phi(x,mu) = sum_{kappa<mu} x_kappa mod 2, which is well defined because L = 4 is even. Every plaquette has phi-boundary sum 1, so |O| = phi(loop chain) = 1 mod 2 for every filling. Together with the covering bound |O| >= 6 (no plaquette contains more than 2 of the 12 odd links), this gives |O| >= 7 cheaply. Uniqueness at 7 still needs the projection plus the 2D lemma that the cycles are exactly 0 and the whole plane.",
+     "Cheaper variant to consider (my suggestion, not built): average over Z2 center flips to get the exact identity N(beta) = sum over O with dO = C mod 2 of E0[f * prod_{p in O} sinh(beta X_p) * prod_{p not in O} cosh(beta X_p)]. Finset.prod_add (Mathlib/Algebra/BigOperators/Ring/Finset.lean:169) supplies the expansion. This replaces the Taylor item and the separate parity-vanishing item, avoids the multinomial plaquette-word expansion, and gives beta0 about 1e-14 directly.",
+     "Drop the positive half (P), or keep it optional and below the refutation. It is a weakened form: I,J < 4, beta0 about 1e-26 to 1e-14, and no WilsonLoopExpectation instance. It closes no road unit, and reflection positivity (literature, not in the tree) would give W >= 0 for all beta on a larger region."
+    ],
+    "honesty_flag": "The card hides no degenerate instance and closes nothing by redefinition. It rejects the mu = nu instance and labels (P) as weakened (I,J < 4, tiny beta0, no instance). It has three honesty defects. (1) The heading 'a full theorem' for the unproved WrappedFiveNegative overstates its status, contradicting the card's own honesty section. (2) It claims the verify clause is unsatisfiable, but a kernel-checked vacuous mu = nu instance satisfies it literally, and the refutation covers only N=2, d=4, L=4 (L >= 5 is conjecture; L <= 3 was not examined). (3) Repeat runs of one script are called 'independent Monte Carlo runs'. The mathematical core survives: the truth agent's independent methods agree that W(5,5) = -beta^7/65536 + O(beta^9) < 0. My own checks agree: the 12 odd links bound the 3x3 block, the 7-plaquette complement is the cross, and the parity cochain shows every filling has odd size.",
+    "size_assessment": "The anchor checks out. The M2 modules the card lists sum to 5,905 lines by wc -l: WilsonActivated* 2,978, PlaquetteGraph/Paths/Bounds 1,294, CovarianceComparison 457, StrongCoupling* 464, TorusGauge* 488, TorusNondegenerate 224. Over s938-944 that is about 840 lines per session, so the card's rate is honest. WilsonTorusSymmetry.lean is 434 lines and RectangleHaarPoint.lean is 641 (not about 500). The total of 2,200-3,800 lines over 3-6 sessions is plausible, but the refutation-only figure (1,400-2,300) omits the degree-4 Haar moment (150-300) and single-coordinate Fubini on configMeasure (100-200). The parity-cochain filling argument could save about 200-400 lines on the Z2 item. Net refutation-only estimate: about 1,600-2,600 lines over 2-3 sessions. The first unit is under-scoped at 450-700 lines in one session; a realistic figure is 750-1,350 lines over 1-2 sessions, with the fourth-moment and product-measure plumbing as the main risk. Neither has an anchor in the tree or Mathlib.",
+    "corrected_card": "1. Target: M1MissingTheorem is false. The kernel-checked part is only WrappedFiveNegative -> not M1MissingTheorem. WrappedFiveNegative (W(5,5) < 0 for 0 < beta <= beta0 at N=2, d=4, L=4, x=0, (mu,nu)=(0,1)) is an unproved full-strength target. It is supported by an exact hand and engine gluing (-beta^7/65536) and by independent brute-force Monte Carlo and heat-bath evidence (negative at beta = 1.5-2.0).\n2. Lean route for (R): (a) SU(2) Haar second moments and the trace-gluing identities; (b) the degree-4 moment E[(tr g)^4] = 2, i.e. E[tr g tr g^3] = -1; (c) single-coordinate Fubini on configMeasure; (d) center-parity vanishing, either for products or via the Z2-averaged sinh/cosh identity; (e) the filling bound by covering count plus the parity cochain, with uniqueness by projection; (f) a remainder bound giving an explicit beta0 of about 1e-26 to 1e-14.\n3. First unit (1-2 sessions, about 750-1,350 lines): (a)+(b)+(c) plus the exact value E[(1/2)tr U_C * prod_cross tr U_p] = -1/512 on the concrete 16-link word.\n4. The positive half (P) (I,J < 4, tiny beta0, no instance) is optional and weakened. Drop it unless Mischa wants it. K(3,3) = +1/512 and K(5,6) = +1/1024 are exact.\n5. Governance: no unit is authorized. Restating U4b-iii is a Level 3 change. The clause as written is met by a vacuous mu = nu instance. With mu != nu it fails at L=4 once (R) is proved, L >= 5 is conjectural and L <= 3 was not examined. A restated clause must require mu != nu, a non-degenerate side, and real use of beta > 0, or must move WilsonLoopExpectation to an infinite-volume carrier.\n6. Kill rules: kill (R) if the Lean value of the order-7 coefficient is >= 0, or if (b)+(c) pass about 600 lines without closing.",
+    "names_spot_checked": [
+     "PhysProof.LatticeRectangle.wilsonW RectangleExpectation.lean:186 (ok)",
+     "loopExpectation RectangleExpectation.lean:161 (ok)",
+     "loopObservable RectangleExpectation.lean:94 (ok)",
+     "rectangleLoop LatticeRectangle.lean:240 (ok); forwardLeg :205 (ok)",
+     "torusPlaquettes WilsonPlaquetteGraph.lean:137, plaqTuple :90, DirPair :78 (ok)",
+     "card_torusPlaquettes_four WilsonPlaquetteGraph.lean:393 (= L^4 * 6, i.e. 1536 at L=4; ok)",
+     "wilsonGibbsAction WilsonGibbsMeasure.lean:183 (sum of 1 - (1/N) Re tr; ok); edgeFactor :144, gibbsMeasure :113, wilsonGibbs :199, wilsonGibbs_isProbability :206 (ok)",
+     "suHaar WilsonConfiguration.lean:61 (Measure.haarMeasure top; ok); suHaar_right_invariant WilsonTorusGaugeMeasure.lean:35 (ok)",
+     "negOneSU2 HaarPointExpectation.lean:83, centerFlip :98 (ok)",
+     "hits RectangleHaarPoint.lean:95, loopHolonomy_centerFlip :165, loopObservable_centerFlip_mul :182 (ok)",
+     "spatialConfig WilsonTorusSymmetry.lean:94, normalizedTrace_inv :139, measurePreserving_spatialConfig_wilsonGibbs :192, integral_spatialConfig :219, four_plaqExpectation_pos :316 (ok)",
+     "exp_neg_wilsonGibbsAction_eq_prod WilsonPlaquetteBounds.lean:193 (ok)",
+     "abs_covariance_four_uniform WilsonStrongCouplingDecay.lean:169 (ok)",
+     "Constructive.WilsonLoopExpectation LatticeGaugeTheory.lean:716 (ok)",
+     "haarMoment_rectangle_pos HaarMomentDerivative.lean:190 (self-action only, not the torus action; not a shortcut)",
+     "Mathlib Real.exp_bound .lake/packages/mathlib/Mathlib/Analysis/Complex/Exponential.lean:531 (ok, nonrec, |x| <= 1)",
+     "Mathlib MeasureTheory.integral_mul_left_eq_self Mathlib/MeasureTheory/Group/Integral.lean:91 (ok); integral_mul_right_eq_self :101 (ok)",
+     "Mathlib MeasureTheory.integral_finset_sum Mathlib/MeasureTheory/Integral/Bochner/Basic.lean:248 (ok)",
+     "Mathlib MeasureTheory.measurePreserving_mul_left Mathlib/MeasureTheory/Group/Measure.lean:81 (ok)",
+     "Mathlib MeasureTheory.measurePreserving_piEquivPiSubtypeProd Mathlib/MeasureTheory/Constructions/Pi.lean:727 (needed, not cited by card)",
+     "Mathlib Finset.prod_add Mathlib/Algebra/BigOperators/Ring/Finset.lean:169 (for the Z2-averaged variant)",
+     "Mathlib MeasureTheory.integral_fintype_prod_eq_prod Mathlib/MeasureTheory/Integral/Pi.lean:106",
+     "Absent: SU(2) Haar moments, Schur orthogonality or Weyl integration for compact groups (rg finds no such lemma in Mathlib or the PhysProof tree)"
+    ]
+   }
+  },
+  {
+   "key": "restate",
+   "title": "Restate the consumer interface (level 3)",
+   "draft": {
+    "key": "draft-restate",
+    "one_word": "yes",
+    "title": "Restate the M1 consumer: keep WilsonLoopExpectation as the infinite-volume interface and replace U4b-iii with an open finite-volume target for non-wrapped rectangles (β>0, μ≠ν, I,J<L)",
+    "proves": "This route proves no new positivity result. It corrects the statement, and the corrected target stays OPEN.\n\nKernel-checked in the probe (axioms: propext, Classical.choice, Quot.sound):\n(1) wilsonW_diag : ∀ P β x μ I J, wilsonW (N := 2) P β x μ μ I J = 1. Hence vacuousInstance (β) (_hβ : 0 < β) : Constructive.WilsonLoopExpectation := { expectation := wilsonW (N := 2) (torusPlaquettes 4 4) β 0 0 0, .. } exists today. It meets the current U4b-iii verify clause word for word: the expectation is defeq to wilsonW at a concrete lattice, expectation_pos is proved, and 0 < β is in the type. hβ is never used.\n(2) restated_of_missing : M1MissingTheorem → M1RestatedTarget.\n\nProposed end statement (open):\ndef M1RestatedTarget : Prop := ∀ (β : ℝ), 0 < β → ∀ (x : Site 4 4) (μ ν : Fin 4), μ ≠ ν → ∀ I J : ℕ, I < 4 → J < 4 → 0 < wilsonW (N := 2) (torusPlaquettes 4 4) β x μ ν I J\nIt has an optional consumer shape, also type-checked: structure TorusWilsonLoopExpectation (L) [NeZero L] with fields β, β_pos, x, μ, ν, hμν, and expectation_pos : ∀ I J, I < L → J < L → 0 < wilsonW (N := 2) (torusPlaquettes 4 L) β x μ ν I J. Here expectation is pinned to wilsonW, not a free field.\n\nCells provable today inside the range:\n- (1,1): wilsonW_one_one plus WilsonTorusSymmetry.four_plaqExpectation_pos, checked at x=0, μ=0, ν=1. μ>ν needs a reversal lemma that is still to build.\n- (0,0): wilsonW_zero_zero.\n- I=0 or J=0: backtracking loops, still to build, trivial.\n\nThe 8 nontrivial non-wrapped shapes are NOT proved: 1×2, 2×1, 1×3, 3×1, 2×2, 2×3, 3×2, 3×3.\n\nDoes NOT reach M1MissingTheorem. It replaces it with a statement that M1MissingTheorem implies: it asks for strictly less because it drops every rectangle with I ≥ 4 or J ≥ 4.",
+    "reaches_missing_theorem": "replaces it",
+    "honesty": {
+     "ends_in": "restated statement (Mischa decides)",
+     "detail": "Plainly: as a proposition the restated target is WEAKER than M1MissingTheorem (restated_of_missing, kernel-checked). It is a correction rather than a principle-5 weakening only under one reading: WilsonLoopExpectation (LatticeGaugeTheory.lean:716) was never a finite-torus statement. Evidence for that reading: it has no L and no β, its docstring cites the infinite-volume strong-coupling area law, and it feeds stringTension (:701), an n→∞ limit. On a side-4 torus every n≥4 in that limit is a wrapped loop. A hand computation shows wrapped loops behave qualitatively unlike rectangles: at β=0, W(4,4) = E[(tr B)^2]/4 = 1/4 (B, C independent Haar Polyakov lines, commutator loop), while every non-wrapped I,J≥1 rectangle has W=0 (loopExpectation_haar_zero). This matches the orchestrator's claim-(4) formula at a=b=1.\n\nThe restriction is set by the geometry, not by what is proved. Today only (1,1) is proved, and the restricted target still needs 8 new shapes at L=4. So it is not closure by redefinition at L=4. At L≤2, however, the range I,J<L collapses to the 1×1 cell, and any instance there would be degenerate. The clause must pin L=4.\n\nThe β>0 addition is forced by kernel refutations (haar_point_refutes_positivity, loopExpectation_haar_zero). μ≠ν STRENGTHENS the clause by excluding the vacuous instance.\n\nOption (c) (0 ≤) stays rejected. It is forbidden, and it is also not reachable: the tree has no reflection positivity for wilsonGibbs, and no ≥0 theorem is known for loops wrapped in both directions.\n\nOption (ii) alone, declaring the interface infinite-volume and letting M1 land, would close M1 with no new mathematics. That is a re-scoping and must not be presented as progress. The open item moves to a road that does not exist.\n\nThe restated target itself remains unproved. It needs reflection positivity (gives ≥0) plus a strictness argument, for example strict positivity of the transfer matrix. That is research-grade formalization outside this card."
+    },
+    "needs_from_tree": [
+     {
+      "decl": "PhysProof.Constructive.WilsonLoopExpectation (fields expectation, expectation_pos, expectation_le_one)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:716",
+      "verified": true
+     },
+     {
+      "decl": "PhysProof.Constructive.stringTension (limUnder atTop of creutzRatio W n n); 0 code consumers",
+      "file_line": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:701",
+      "verified": true
+     },
+     {
+      "decl": "PhysProof.Constructive.creutzRatio; only code consumer anchorCreutzRatio RectangleExpectation.lean:257",
+      "file_line": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:683",
+      "verified": true
+     },
+     {
+      "decl": "PhysProof.LatticeRectangle.wilsonW",
+      "file_line": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:186",
+      "verified": true
+     },
+     {
+      "decl": "PhysProof.LatticeRectangle.wilsonW_one_one",
+      "file_line": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:205",
+      "verified": true
+     },
+     {
+      "decl": "PhysProof.LatticeRectangle.wilsonW_zero_zero",
+      "file_line": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:223",
+      "verified": true
+     },
+     {
+      "decl": "PhysProof.LatticeRectangle.abs_wilsonW_le_one",
+      "file_line": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:193",
+      "verified": true
+     },
+     {
+      "decl": "PhysProof.LatticeRectangle.loopObservable_nil",
+      "file_line": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:127",
+      "verified": true
+     },
+     {
+      "decl": "PhysProof.LatticeRectangle.rectangleLoop / forwardLeg / reverseWalk",
+      "file_line": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:240 / :205 / :190",
+      "verified": true
+     },
+     {
+      "decl": "PhysProof.LatticeRectangle.loopHolonomy_append, shiftBy_add",
+      "file_line": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:331, :143",
+      "verified": true
+     },
+     {
+      "decl": "PhysProof.WilsonGibbs.edgeFactor",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:144",
+      "verified": true
+     },
+     {
+      "decl": "PhysProof.WilsonGibbs.wilsonGibbs_isProbability",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:206",
+      "verified": true
+     },
+     {
+      "decl": "PhysProof.WilsonTorusSymmetry.four_plaqExpectation_pos",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean:316",
+      "verified": true
+     },
+     {
+      "decl": "PhysProof.WilsonPlaquetteGraph.torusPlaquettes / plaqTuple / DirPair",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean:137 / :90 / :78",
+      "verified": true
+     },
+     {
+      "decl": "loopExpectation_haar_zero (β=0 refutation, any P)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean:201",
+      "verified": true
+     },
+     {
+      "decl": "haar_point_refutes_positivity",
+      "file_line": "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:163",
+      "verified": true
+     },
+     {
+      "decl": "selection_rectangle_eq_zero (singleton action, W(2,1)=0 at all β)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonLoopSelection.lean:123",
+      "verified": true
+     },
+     {
+      "decl": "WilsonGibbsResponse.fourAction_response_neg (context only)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean:250",
+      "verified": true
+     }
+    ],
+    "needs_from_mathlib": [
+     {
+      "decl": "mul_inv_rev",
+      "path": ".lake/packages/mathlib/Mathlib/Algebra/Group/Defs.lean:1125",
+      "verified": true
+     },
+     {
+      "decl": "tactic `group`",
+      "path": ".lake/packages/mathlib/Mathlib/Tactic/Group.lean:91",
+      "verified": true
+     },
+     {
+      "decl": "Filter.limUnder (used by stringTension)",
+      "path": ".lake/packages/mathlib/Mathlib/Topology/Defs/Filter.lean",
+      "verified": true
+     },
+     {
+      "decl": "List.range_add (Lean core, not Mathlib)",
+      "path": "~/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/src/lean/Init/Data/List/Range.lean:185",
+      "verified": true
+     }
+    ],
+    "to_build": [
+     {
+      "item": "Rewrite the WilsonLoopExpectation docstring at LatticeGaugeTheory.lean:704-737 with fields UNCHANGED, so .signature-registry:131256 does not drift. Declare it the infinite-volume interface feeding stringTension and list the refutations: β=0 (loopExpectation_haar_zero), singleton action (selection_rectangle_eq_zero), μ=ν (wilsonW_diag), and wrapped loops (category error on a finite torus).",
+      "loc": "20-30",
+      "difficulty": "easy (L3-gated)"
+     },
+     {
+      "item": "New additive module, e.g. WilsonRectangleScope.lean, holding: forwardLeg_add, loopHolonomy_reverseWalk, loopHolonomy_rectangle_diag, wilsonW_diag plus the vacuity control; wilsonW at I=0 or J=0 equals 1; the reversal lemma W_{μν}(I,J) = W_{νμ}(J,I) (Re tr U⁻¹ = Re tr U); and the (1,1) cell for every μ≠ν on the full side-4 action.",
+      "loc": "120-180",
+      "difficulty": "easy-moderate (the first four lemmas already elaborate in the probe at about 45 lines)"
+     },
+     {
+      "item": "State M1RestatedTarget as a `def … : Prop` (no sorry) and amend the U4b-iii verify clause in .roads.json through road.py. The clause pins L=4, μ≠ν, I,J<4 and strict 0 <, and states that μ=ν and L≤2 instances do not count.",
+      "loc": "10-20 + road edit",
+      "difficulty": "easy (L3-gated)"
+     },
+     {
+      "item": "Stale-surface fixes, in prose only. The refuted justification 'strictly positive on opens' sits at Papers/modules/PhysProof_Physics_QFT_Constructive_LatticeGaugeTheory.html:174 and .papers-db:538; regenerate both together (papers_export_traps). The data/progress-evidence.json:445 limits text calls U4b-iii 'not a missing positivity proof', which the direction audit contradicts. The 26 Lean prose mentions across 9 Constructive modules should be swept or left as history.",
+      "loc": "~10 prose edits",
+      "difficulty": "easy"
+     },
+     {
+      "item": "NOT in this route: a proof of M1RestatedTarget. That needs Osterwalder–Seiler reflection positivity for wilsonGibbs on the even torus (absent; TransferMatrix.lean and ThermodynamicLimit.lean never reference wilsonGibbs) plus strictness for all β>0.",
+      "loc": "est. 1500-4000 (separate road)",
+      "difficulty": "research-grade"
+     }
+    ],
+    "size": {
+     "loc_low": 150,
+     "loc_high": 250,
+     "sessions_low": 0.5,
+     "sessions_high": 1,
+     "basis": "Covers the restatement only. The probe already proves the μ=ν lemma chain and the vacuous instance in about 45 lines. WilsonFullPlaquetteSign.lean (239 lines) landed in one session; this is smaller and needs no new analysis. The follow-on proof of the restated target is NOT included. As a rough guide, it is comparable to the M2 road: about 20 Wilson* modules over sessions 939-944, and the largest current Wilson* modules run 433-813 lines (wc). It is likely 4-10 sessions with the strictness step at real risk."
+    },
+    "governance": "Level 3.\n\n- The change alters a statement and a road target. DIRECTIVES.md:92 (s837): \"Statement changes and public-count changes stay gated.\"\n- prop-2026-08-31-001 expired on 2026-10-04 (= rejection per AUTONOMY.md:80), so a fresh proposal carrying the new facts is required.\n- The additive lemma module is L1-compatible on its own, but the direction audit has proof writing paused until the publication queue clears.\n\nDraft proposal for Mischa:\n\"M1 U4b-iii is mis-stated. Its verify clause is met today by a vacuous instance: a μ=ν 'rectangle' backtracks, so W≡1. This is kernel-checked. Its ∀ I J on the side-4 torus also covers wrapped loops, which are not rectangles; at β=0, W(4,4)=1/4.\nApprove all three:\n(1) Keep WilsonLoopExpectation's fields unchanged, re-documented as the infinite-volume interface behind stringTension. Its honest instance waits on a thermodynamic-limit road that does not exist yet.\n(2) Replace U4b-iii's verify clause with the OPEN target: ∀ β>0, x, μ≠ν, I<4, J<4: 0 < wilsonW (N:=2) (torusPlaquettes 4 4) β x μ ν I J. Strict, with L=4 pinned. Only the 1×1 and degenerate cells are proved.\n(3) Record that this drops wrapped loops as a scope correction, and that M1 stays active until the target is proved.\nReply yes / no / (1) only.\"",
+    "risks": [
+     "As a Prop, the restated target is strictly weaker than M1MissingTheorem (restated_of_missing). If Mischa reads WilsonLoopExpectation as a finite-torus claim that includes wrapped loops, the restatement is a principle-5 weakening, not a correction.",
+     "The route proves no new positivity. If option (ii) is approved without (2)/(3), M1 could be marked landed by re-scoping alone, which is closure-by-redefinition. The card requires M1 to stay active.",
+     "Degenerate-lattice trap: at L≤2 the non-wrapped range collapses to the already-proved 1×1 cell. The verify clause must pin L=4 (or L≥3) and exclude μ=ν, otherwise vacuousInstance-style closures remain available.",
+     "The restated target may stay open a long time. Reflection positivity for wilsonGibbs is absent from the tree. Even with RP it gives only ≥0, for extent ≤ L−1 in the reflected direction with L even. This corrects the orchestrator's claim (1), which said '≤ L': extent exactly L is already a wrapped loop. My RP analysis is unverified against literature. Strictness for all β>0 has no short argument: the aggregate-response trick (fourAction_response_neg) only signs the action's own observable.",
+     "No thermodynamic-limit road exists (.roads.json has 5 roads, none infinite-volume), so option (ii)'s 'honest instance' has no scheduled owner.",
+     "Stale-surface sweep is unchecked by the build: 26 docstring mentions in 9 .lean files, the paper page plus .papers-db, and progress-evidence.json. Misses are silent.",
+     "The previous identical-shaped decision expired unanswered. A proposal without the new kernel facts (vacuous instance, wrapped loops) would likely expire again."
+    ],
+    "first_unit": "File the L3 proposal above. Attach the probe /tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/draft-restate/restate_check.lean as evidence; it is in tmpfs, so copy it to META/ before it is lost.\n\nOn approval, one session lands the following:\n- The new module with wilsonW_diag. The vacuous instance becomes a named regression control proving the old clause was satisfiable.\n- The I=0 / J=0 lemmas and the reversal lemma.\n- The (1,1) cell for all μ≠ν.\n- M1RestatedTarget as a def Prop.\n- The WilsonLoopExpectation docstring rewrite.\n- The road.py amendment of the U4b-iii verify clause.\n- The paper and .papers-db sentence fix.",
+    "kill_criterion": "Kill the route in any of these cases:\n- Mischa rejects the scope-correction reading, holding that wrapped loops belong to the claim, or the proposal expires in 30 days. M1 then needs M1MissingTheorem as stated.\n- A kernel-checked computation shows some non-wrapped rectangle (1≤I,J≤3, μ≠ν) has W ≤ 0 at some β>0 for the full side-4 SU(2) action. The restated target would then be false and the interface needs a different shape, e.g. strict positivity only for small β or only for reflection-symmetric cells.",
+    "probes": [
+     "Probe /tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/draft-restate/restate_check.lean elaborates with 0 errors (1 linter warning). Contents: forwardLeg_add, loopHolonomy_reverseWalk, loopHolonomy_rectangle_diag, wilsonW_diag, vacuousInstance (#print axioms: propext, Classical.choice, Quot.sound), M1RestatedTarget, restated_of_missing (same axioms), TorusWilsonLoopExpectation plus an instance from M1RestatedTarget, and the (1,1) cell at x=0, μ=0, ν=1 from wilsonW_one_one + four_plaqExpectation_pos.",
+     "Orchestrator claim (2) CONFIRMED in kernel: wilsonW P β x μ μ I J = 1 for every P, β, I, J (any N=2 torus), and the U4b-iii verify clause is met literally by a μ=ν instance that never uses hβ.",
+     "Claim (3) CONFIRMED by reading. stringTension (:701) is limUnder atTop of creutzRatio W n n, and rectangleLoop legs wrap through ZMod L. stringTension has 0 code consumers; creutzRatio has 1 (anchorCreutzRatio, RectangleExpectation.lean:257).",
+     "Claim (4) checked by hand at a=b=1. W(4,4) at β=0 = (1/4)·E[(tr B)^2] = 1/4, and the orchestrator's formula gives the same: 1 − (4/3)(3/4)(3/4) = 1/4.",
+     "Claim (1) CORRECTED, not verified: RP would give ≥0 for extent ≤ L−1 in the reflected direction (L even), i.e. any rectangle not wrapped in both directions. Extent L is itself wrapped. The tree has no RP for wilsonGibbs: rg finds no wilsonGibbs reference in TransferMatrix.lean or ThermodynamicLimit.lean.",
+     "Blast radius, measured:\n- Lean code: 1 occurrence (comment-stripped scan of PhysProof/**/*.lean), the structure line :716.\n- Lean prose: 26 occurrences across 9 Constructive modules.\n- docs/: 0. Papers/modules/…LatticeGaugeTheory.html:174: 1. .papers-db:538: 1, the same stale refuted sentence.\n- .signature-registry:131256: 1 entry.\n- data/progress-evidence.json: 2, in the frontier 'wilson-positive-interface'.\n- .roads.json and .proposals.json: history.\n- Derived reports: .progress-observatory, .lei-audit*, .insider-density, .session-continuity, .sorry-db.\n- JOURNAL/META/heartbeats: history only."
+    ]
+   },
+   "refute": {
+    "verdict": "survives-with-corrections",
+    "refuted_claims": [
+     {
+      "claim": "Correction of orchestrator claim (1): reflection positivity gives W >= 0 only for extent <= L-1 in the reflected direction, because 'extent exactly L is already a wrapped loop'; the I,J<4 cut is 'set by the geometry'.",
+      "why": "With J = L = 4, use the site reflection x_nu -> -x_nu (mod 4). Its fixed planes are 0 and 2, and the half-torus is {0,1,2}. The mu-legs A and C then coincide, and both lie in fixed plane 0. The loop factors as theta(H)^-1 * H, where H = D_lower^-1 * A * B_lower is supported on {0,1,2}. So site-reflection RP (Menotti-Pelissetto) covers extent <= L, and the other extent can be arbitrary. The I,J<4 box is therefore neither the place where RP stops (<= 4) nor the place where positivity fails (both extents > 4). It is a free choice and should be stated as one.",
+      "evidence": "My hand decomposition of rectangleLoop (LatticeRectangle.lean:240) at J=4 agrees with the truth agent's preliminary_observations_check (1): 'RP gives W(I,J) >= 0 whenever the extent in the reflected direction is <= L = 4'. Heat bath W(4,4) = 0.2499 +- 0.0001 at beta = 1 and 1.5 (agents/truth/hb_summary.out). Literature only; nothing is in the tree. rg finds no wilsonGibbs in TransferMatrix.lean or ThermodynamicLimit.lean."
+     },
+     {
+      "claim": "M1MissingTheorem is a viable stronger statement that the restatement merely weakens. The card says 'it asks for strictly less', the kill criterion says 'M1 then needs M1MissingTheorem as stated', and the honesty block says 'no >=0 theorem is known for loops wrapped in both directions'.",
+      "why": "M1MissingTheorem is false, so it is not a fallback. W(5,5) at x=0, mu=0, nu=1 equals -beta^7/65536 + O(beta^9). The restatement is forced by a refutation; it is not optional scope-trimming. The doubly-wrapped region is not 'unknown': it contains a negative value. This evidence is analytic and numerical, NOT kernel-checked.",
+      "evidence": "agents/truth/trace55.out final line '1/512 * tr(g) * tr(g g g)' with g the (0,0) plaquette holonomy. Since tr g^3 = chi_{3/2} - chi_{1/2}, character orthogonality gives E = -1/512. I re-derived the minimal-surface step: the mod-2 projection onto the (mu,nu) plane forces |O| >= 7, with equality only for the 7-plaquette complement C7. The parity step also holds, since every mod-2 2-cycle on the hypercubic torus is even, being generated by cubes (6) and planes (16). hb_summary.out: W(5,5) = -1.71e-4 +- 3.9e-5 at beta=1.5 and -5.32e-4 +- 3.8e-5 at beta=1.75 (NEG). The sign convention matches the tree: exp(-beta*S) (WilsonGibbsMeasure.lean:75-88), and four_plaqExpectation_pos (WilsonTorusSymmetry.lean:316) gives W(1,1) > 0, consistent with heat-bath W(1,1) = 0.243 at beta=1."
+     },
+     {
+      "claim": "Reading under which the restatement is a 'correction, not a weakening': 'WilsonLoopExpectation was never a finite-torus statement'.",
+      "why": "M1's own approved road text says the opposite. Re-documenting WilsonLoopExpectation as an infinite-volume interface therefore changes M1's approved consumer. It does not clarify it.",
+      "evidence": "road-2026-08-26-003 (scratchpad JSON). target_claim: 'For a finite lattice ... plaquette expectations are genuine integrals with proved positivity/normalization ... (WilsonLoopExpectation currently has ASSUMED fields)'. consumer: 'LatticeGaugeTheory.lean (WilsonLoopExpectation instantiated, fields proved)'. non_degeneracy: 'The 2x2 SU(2) lattice instance must be fully instantiable'. Approved by D1, prop-2026-08-26-001, s888. The docstring at LatticeGaugeTheory.lean:704-715 does cite the infinite-volume area law, so the card's evidence is real, but the road text overrides it."
+     },
+     {
+      "claim": "The (1,1) cell for mu > nu 'needs a reversal lemma that is still to build'.",
+      "why": "Not needed. The tree already has squareHolonomy_swap and normalizedTrace_inv. Combined with wilsonW_one_one and four_plaqExpectation_pos, they give W(1,1) > 0 for every mu != nu.",
+      "evidence": "WilsonTorusSymmetry.lean:151 squareHolonomy_swap and :139 normalizedTrace_inv (both verified). The degeneracy agent kernel-checked wilsonW_one_one_pos (hmu nu : mu != nu) in agents/degen/degen_rect.lean (134 lines; axioms propext, Classical.choice, Quot.sound)."
+     }
+    ],
+    "corrections": [
+     "Lead the L3 proposal with the refutation, not the scope argument. U4b-iii as specified (side 4, all beta > 0, all I J, mu != nu) is FALSE: W(5,5) = -beta^7/65536 + O(beta^9), and the heat bath is negative at beta = 1.5-2.0. Label this plainly as analytic plus Monte Carlo, NOT kernel-checked. Separately, the clause is vacuously satisfiable at mu = nu (kernel-checked). The two facts together make the old clause both false and gameable.",
+     "Delete the kill-criterion branch 'Mischa holds wrapped loops belong, so M1 needs M1MissingTheorem as stated'. That target is refuted, so the only alternatives are re-targeting M1 or retiring U4b-iii as refuted.",
+     "Remove restated_of_missing from the evidence list, or relabel it. M1MissingTheorem is false, so the implication holds ex falso and carries no information.",
+     "Replace 'RP gives >= 0 only for extent <= L-1' with 'RP (literature, absent from the tree) gives >= 0 whenever min(I,J) <= L'. State that the I,J < 4 box is a chosen strict target. Name the alternative boxes: I,J <= 4 (which adds (4,4), with beta=0 value 1/4) and min(I,J) <= 4 (where only >= 0 is expected and some leading coefficients vanish exactly).",
+     "State explicitly that the proposal re-targets M1's approved consumer. The road says 'WilsonLoopExpectation instantiated, fields proved'. Proving M1RestatedTarget will never instantiate WilsonLoopExpectation, so landing M1 on it is a consumer change that must be approved as one. It must not be reported as delivering the original consumer. The non_degeneracy line ('2x2 SU(2) lattice instance') also has to be reconciled with pinning L = 4.",
+     "The proposed TorusWilsonLoopExpectation (L) [NeZero L] is generic in L. At L = 1 it is instantiable with only the (0,0) cell, where W = 1. Pin L = 4 in the type, or drop the generic-L structure. A prose clause saying 'L <= 2 does not count' does not prevent the degenerate instance.",
+     "Change 'Only the 1x1 and degenerate cells are proved' to 'proved in scratch probes; in the tree only (0,0) (wilsonW_zero_zero, RectangleExpectation.lean:223) and, by composition with no single theorem, (1,1) for mu < nu'. The I=0/J=0 rows and (1,1) for all mu != nu are kernel-checked only in agents/degen/degen_rect.lean (tmpfs).",
+     "Name the most fragile cell in the restated range: (3,3). Its leading term, +beta^7/65536, comes from the same 7-plaquette complement surface that makes (5,5) negative. The heat bath gives 3.6e-5 +- 3.8e-5 at beta = 1, which is unresolved. RP would give >= 0, but strictness at intermediate beta is genuinely open.",
+     "Replace the follow-on estimate (1500-4000 LOC, 4-10 sessions) with 'unpriced, research-grade, may fail'. No landed module does reflection positivity or a strictness argument for wilsonGibbs, so nothing anchors that estimate.",
+     "Note the sequencing constraint. The direction audit (META/wilson-tower-integration-2026-10-12/direction-audit.md:3) says 'Further proof writing remains paused until the existing publication queue catches up'. So even the additive lemma module waits on that, not only on L3 approval."
+    ],
+    "honesty_flag": "The card does not overclaim positivity. It says plainly that nothing new is proved and that the restated target stays open, and it correctly flags the mu=nu vacuous instance and the risk of an option-(ii)-only closure. Four honesty defects remain.\n(1) It presents the restatement as a weakening of a viable target. In fact the original is false ((5,5) < 0; analytic plus numerical, not kernel-checked).\n(2) It offers restated_of_missing as kernel-checked evidence, but the implication holds ex falso.\n(3) Its own proposed consumer type, TorusWilsonLoopExpectation with generic L, admits a degenerate L=1 instance.\n(4) It does not say that landing M1 on M1RestatedTarget would replace M1's approved consumer, 'WilsonLoopExpectation instantiated, fields proved'. Without that disclosure, M1 landing on the new target would be closure by redefinition of the road's consumer.\nNo sorry or 0 <= weakening is hidden.",
+    "size_assessment": "The restatement-only part is credible, and probably at the low end of 150-250 LOC.\n- agents/degen/degen_rect.lean (134 lines, kernel-checked, standard axioms only) already covers wilsonW_self, wilsonW_I_zero, wilsonW_zero_J, the vacuous-instance control and (1,1) for all mu != nu.\n- agents/draft-restate/restate_check.lean (4.9 KB) adds the Prop definitions.\n- Anchor: WilsonFullPlaquetteSign.lean is 239 lines (wc), landed in one session.\n- Docstring and road edits are small.\nCalendar time is set by gates, not size: L3 approval is required (DIRECTIVES.md:92; AUTONOMY.md:80, 30-day silence = rejection, and prop-2026-08-31-001 already expired), and the direction audit (direction-audit.md:3) pauses proof writing.\nThe follow-on proof of M1RestatedTarget has no credible estimate. Reflection positivity for wilsonGibbs is absent from the tree, and strictness for all beta > 0 has no known short argument. The (3,3) cell is about 1e-5 at beta = 1. The only nearby anchor is the M2 road (27 Wilson*.lean files, 9328 lines total, sessions 939-944), and it has no sign theorems. '4-10 sessions' should read 'unpriced, research-grade'.",
+    "corrected_card": "Route (L3, proposal only; nothing proved toward positivity; proof writing currently paused per direction-audit.md:3):\n\n1. Evidence:\n   - U4b-iii as specified (side 4, all beta > 0, all I J) is FALSE: W(5,5) = -beta^7/65536 + O(beta^9), heat-bath negative at beta = 1.5-2.0. Analytic plus Monte Carlo, NOT kernel-checked.\n   - The clause is also vacuously met at mu = nu (wilsonW_self; kernel-checked in scratch).\n\n2. Proposal (a): retire U4b-iii as refuted, and record that M1's approved consumer, 'WilsonLoopExpectation instantiated, fields proved', is unattainable on the side-4 torus. Expected on every finite torus via (L+1, L+1); that is a conjecture.\n\n3. Proposal (b): re-target M1 to the OPEN strict statement ∀ beta > 0, x, mu != nu, I < 4, J < 4: 0 < wilsonW (N := 2) (torusPlaquettes 4 4) beta x mu nu I J.\n   - L = 4 is pinned in the type, so the generic-L structure goes.\n   - The proposal must say this changes M1's consumer.\n   - The box I,J < 4 is a choice. Reflection positivity (literature) would reach min(I,J) <= 4, but only as >= 0.\n\n4. Proposal (c): re-document WilsonLoopExpectation as the infinite-volume interface behind stringTension, fields unchanged. It has no finite-volume instance and no scheduled road.\n\n5. On approval, land degen_rect.lean (about 134 lines; copy it out of tmpfs to META/ now) as an additive module:\n   - wilsonW_self plus the vacuity control;\n   - the I=0 / J=0 rows;\n   - (1,1) for all mu != nu, via squareHolonomy_swap :151 and normalizedTrace_inv :139;\n   - M1RestatedTarget as a def Prop.\n\n6. Open cells: 1x2, 2x1, 1x3, 3x1, 2x2, 2x3, 3x2, 3x3. They need reflection positivity for wilsonGibbs, which the tree does not have, plus a strictness argument. (3,3) is the most fragile cell. Unpriced.\n\n7. Kill criteria: the proposal is rejected or expires, or a non-wrapped cell has W <= 0 at some beta > 0.",
+    "names_spot_checked": [
+     "PhysProof.Constructive.creutzRatio LatticeGaugeTheory.lean:683 (verified)",
+     "PhysProof.Constructive.stringTension LatticeGaugeTheory.lean:701 = Filter.limUnder atTop (verified)",
+     "PhysProof.Constructive.WilsonLoopExpectation LatticeGaugeTheory.lean:716, docstring 704-737 (verified)",
+     "LatticeRectangle.wilsonW RectangleExpectation.lean:186; abs_wilsonW_le_one :193; wilsonW_one_one :205; wilsonW_zero_zero :223; loopObservable_nil :127; anchorCreutzRatio :257 (all verified)",
+     "WilsonTorusSymmetry: normalizedTrace_inv :139, squareHolonomy_swap :151, integral_spatialConfig :219, plaqExpectation_torus_eq :269, four_plaqExpectation_pos :316 (verified)",
+     "WilsonPlaquetteGraph: DirPair :78, plaqTuple :90, plaqTuple_mk :94, torusPlaquettes :137 (verified)",
+     "RectangleHaarPoint.loopExpectation_haar_zero :201, hits_reverseWalk :233; HaarPointExpectation.haar_point_refutes_positivity :163; WilsonLoopSelection.selection_rectangle_eq_zero :123 (verified)",
+     "WilsonGibbsMeasure.edgeFactor :144, wilsonGibbs_isProbability :206, density exp(-beta*S) :75-88 (verified)",
+     "LatticeRectangle: shiftBy_zero :113, shiftBy_add :143, reverseWalk :190, forwardLeg :205, rectangleLoop :240, loopHolonomy_append :331 (verified)",
+     "WilsonGibbsResponse.hasDerivAt_wilsonGibbs_of_continuous :154, fourAction_response_neg :250 (verified)",
+     "Mathlib mul_inv_rev .lake/packages/mathlib/Mathlib/Algebra/Group/Defs.lean:1125 (verified)",
+     "Mathlib Filter.limUnder .lake/packages/mathlib/Mathlib/Topology/Defs/Filter.lean:252 (verified)",
+     "Mathlib limUnder_of_not_tendsto .lake/packages/mathlib/Mathlib/Topology/Basic.lean:224 (verified)",
+     "Mathlib Real.log_zero / Real.log_abs .lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean:102/:114 (verified)",
+     "Mathlib mabs_le .lake/packages/mathlib/Mathlib/Algebra/Order/Group/Abs.lean:64; tactic group Mathlib/Tactic/Group.lean:91 (verified)",
+     "core List.range_add Init/Data/List/Range.lean:185 (verified)",
+     "DIRECTIVES.md:92 'Statement changes and public-count changes stay gated.' (verified); AUTONOMY.md:80 '30 days = rejection' (verified)",
+     ".signature-registry:131256, Papers/modules/...LatticeGaugeTheory.html:174, .papers-db:538, data/progress-evidence.json:445 (all verified as cited)",
+     "direction-audit.md:3 'Further proof writing remains paused...' (verified)",
+     ".roads.json: 5 roads, M1 the only active one, none infinite-volume (verified)"
+    ]
+   }
+  },
+  {
+   "key": "close",
+   "title": "Close M1 at its proven scope and pick the next consumer",
+   "draft": {
+    "key": "draft-close",
+    "one_word": "close",
+    "title": "M1: retire U4b-iii on a statement finding, record M1 as landed only at the scope actually proved (with an optional one-session SU(N) unit-plaquette generalization), and choose the infinite-volume local-limit road as the next consumer",
+    "proves": "The route proves no new sign theorem toward the instance, and it does NOT reach M1MissingTheorem. What it records, all in tree names:\n(1) Already landed, and this is the scope the close would state. WilsonGibbs.wilsonGibbs_isProbability (any N, Fintype E, P, β; WilsonGibbsMeasure.lean:206) and partitionZ_pos (:94). LatticeRectangle.abs_wilsonW_le_one (RectangleExpectation.lean:193), wilsonW_zero_zero (:223, needs 0 < N) and wilsonW_one_one (:205). WilsonTorusSymmetry.plaqExpectation_torus_eq (WilsonTorusSymmetry.lean:269, all N d L, [NeZero L]). WilsonTorusSymmetry.four_plaqExpectation_pos : 0 < β → ∀ p : TorusPlaq 4 4, 0 < plaqExpectation (N := 2) (torusPlaquettes 4 4) β (plaqTuple p) (:316). Singleton-action PlaquettePositivity.plaqExpectation_pos (PlaquettePositivity.lean:103, N = 2). haar_point_refutes_positivity (HaarPointExpectation.lean:163). In wilsonW terms this gives only the 1×1 slice. The probe checks: 0 < β → μ < ν → 0 < wilsonW (N := 2) (torusPlaquettes 4 4) β x μ ν 1 1, via wilsonW_one_one plus four_plaqExpectation_pos.\n(2) The statement finding that justifies retiring U4b-iii, kernel-checked in the probe and pure-kernel: DraftClose.wilsonW_self : 0 < N → wilsonW (N := N) P β x μ μ I J = 1. From it, DraftClose.vacuousInstance (β) (_ : 0 < β) : Constructive.WilsonLoopExpectation with expectation := wilsonW (N := 2) (torusPlaquettes 4 4) β 0 0 0. That instance meets the literal U4b-iii verify clause and certifies nothing.\n(3) Optional unit G1 (end statement typechecked as a Prop in the probe): UnitPlaquettePosGeneral := ∀ (N d L : ℕ) [NeZero L], 2 ≤ N → 2 ≤ L → ∀ β : ℝ, 0 < β → ∀ p : TorusPlaq d L, 0 < plaqExpectation (N := N) (torusPlaquettes d L) β (plaqTuple p). It goes through AggregatePosGeneral, the sum over torusPlaquettes d L for 2 ≤ d.\nAll three are strictly weaker than M1MissingTheorem: ∀ β > 0, x, μ ≠ ν, ∀ I J, 0 < wilsonW (N := 2) (torusPlaquettes 4 4) β x μ ν I J. They cover only I = J = 1 and say nothing about larger or wrapped rectangles. The route replaces M1MissingTheorem as the road's target by a recorded statement finding. It does not prove it.",
+    "reaches_missing_theorem": "replaces it",
+    "honesty": {
+     "ends_in": "restated statement (Mischa decides)",
+     "detail": "Closing M1 is an honest scope statement only if all of the following are written down. Without them it is closure-by-redefinition.\n(a) The original target_claim text stays verbatim. A dated scope note says what is proved: the measure, Z > 0 and |W| ≤ 1 for any N and any finite E; W(0,0) = 1; unit-plaquette positivity for SU(2), d = 4, L = 4 with the full action, plus the singleton-action results. It also says what is not proved: all-rectangle positivity, any WilsonLoopExpectation instance, SU(N ≥ 3) positivity unless G1 lands, and positivity for a general finite edge set with arbitrary P.\n(b) U4b-iii is marked superseded, not landed, and cites the statement finding. That finding has three parts. The verify clause is gameable (vacuousInstance, kernel-checked). ∀ I J on a periodic side-4 torus includes wrapped loops. stringTension = limUnder atTop (creutzRatio W n n) (LatticeGaugeTheory.lean:701-702) makes WilsonLoopExpectation read as an infinite-volume interface. The third part is interpretation, not a theorem.\n(c) U4's own verify clause (\"the LatticeGaugeTheory assumed-fields structure has a constructed instance\") was recorded landed at s888 but was never met; the s888 note itself re-priced it to U4b. It gets annotated.\n(d) M1MissingTheorem is recorded as an open named question. It is not refuted, and nothing here proves it.\nscripts/road.py:156-158 counts a superseded unit as complete, so the road will show landed/COMPLETE. The scope note is therefore the only thing that stops an overread. With G1, the word SU(N) in the claim becomes true for unit plaquettes on the periodic torus with L ≥ 2. Without G1, positivity is SU(2) only."
+    },
+    "needs_from_tree": [
+     {
+      "decl": "Constructive.WilsonLoopExpectation (fields expectation, expectation_pos : ∀ I J, 0 < _, expectation_le_one)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:716",
+      "verified": true
+     },
+     {
+      "decl": "creutzRatio / stringTension (limUnder atTop of creutzRatio W n n)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:683,701",
+      "verified": true
+     },
+     {
+      "decl": "LatticeRectangle.wilsonW, abs_wilsonW_le_one, wilsonW_one_one, wilsonW_zero_zero",
+      "file_line": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:186,193,205,223",
+      "verified": true
+     },
+     {
+      "decl": "LatticeRectangle.rectangleLoop, forwardLeg, reverseWalk, shiftBy_add, loopHolonomy_append",
+      "file_line": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:240,205,190,143,331",
+      "verified": true
+     },
+     {
+      "decl": "WilsonTorusSymmetry.plaqExpectation_torus_eq (generic N d L), aggregate_eq_card_mul (generic), four_plaqExpectation_pos (N=2,d=4,L=4)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean:269,285,316",
+      "verified": true
+     },
+     {
+      "decl": "WilsonFullPlaquetteSign.aggregatePlaquetteExpectation, meanAction_eq_card_sub_aggregate (generic); four_plaq_first_isolated, fullPlaquetteReading_strictMono (side-4 templates for G1)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean:37,43,83,128",
+      "verified": true
+     },
+     {
+      "decl": "WilsonGibbsResponse.deriv_meanAction_neg_of_nonconstant (generic N,E,P); fourAction_centerFlip_ge_two and fourAction_response_neg (hard-wired N=2, torusPlaquettes 4 4)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean:175,223,250",
+      "verified": true
+     },
+     {
+      "decl": "WilsonGibbs.negOneSU2, centerFlip (ConfigSpace 2 E only), plaqExpectation_haar_zero (N=2 only, real negation trick)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:83,98,139",
+      "verified": true
+     },
+     {
+      "decl": "WilsonConfiguration.suHaar_isMulLeftInvariant (generic N), ConfigSpace, configMeasure",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:79,86,93",
+      "verified": true
+     },
+     {
+      "decl": "WilsonGibbs.plaqObservable = (1/N)*Re tr, plaqExpectation",
+      "file_line": "PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:77,121",
+      "verified": true
+     },
+     {
+      "decl": "plaqAction, plaqAction_nonneg, plaqAction_one (0 < N)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:122,134,326",
+      "verified": true
+     },
+     {
+      "decl": "DirPair, plaqTuple, torusPlaquettes, card_torusPlaquettes_eq (= L^d * d.choose 2)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean:78,90,137,165",
+      "verified": true
+     },
+     {
+      "decl": "M2 headline abs_covariance_four_uniform (all L, 0 <= β <= 1/160, absolute bound, no sign)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecay.lean:169",
+      "verified": true
+     },
+     {
+      "decl": "latticeGapSurvivesContinuumLimit_unconditional + s856 NOTE (rung 3 needs a DEFINED 4-D transfer-operator eigenvalue pair, not the Gibbs measure)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean:198-220",
+      "verified": true
+     },
+     {
+      "decl": "uv_stability + s856 NOTE (rung 3 needs a DEFINED Wilson-action block-spin map)",
+      "file_line": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean:403,424-430",
+      "verified": true
+     },
+     {
+      "decl": "road.py unit status vocabulary incl. superseded; superseded counts toward road completion; no supersede subcommand (cmd_land only)",
+      "file_line": "scripts/road.py:56-57,144-161",
+      "verified": true
+     },
+     {
+      "decl": "Direction audit: U4b-iii hides a missing sign theorem; sampler target unproved and volume-deteriorating; no next unit authorized",
+      "file_line": "META/wilson-tower-integration-2026-10-12/direction-audit.md:11,25,27",
+      "verified": true
+     }
+    ],
+    "needs_from_mathlib": [
+     {
+      "decl": "Complex.isPrimitiveRoot_exp",
+      "path": ".lake/packages/mathlib/Mathlib/RingTheory/RootsOfUnity/Complex.lean:85",
+      "verified": true
+     },
+     {
+      "decl": "IsPrimitiveRoot.norm'_eq_one",
+      "path": ".lake/packages/mathlib/Mathlib/RingTheory/RootsOfUnity/Complex.lean:132",
+      "verified": true
+     },
+     {
+      "decl": "IsPrimitiveRoot.ne_one",
+      "path": ".lake/packages/mathlib/Mathlib/RingTheory/RootsOfUnity/PrimitiveRoots.lean:133",
+      "verified": true
+     },
+     {
+      "decl": "IsPrimitiveRoot.pow_eq_one (structure field)",
+      "path": ".lake/packages/mathlib/Mathlib/RingTheory/RootsOfUnity/PrimitiveRoots.lean:62",
+      "verified": true
+     },
+     {
+      "decl": "Matrix.det_smul",
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean:271",
+      "verified": true
+     },
+     {
+      "decl": "Matrix.trace_smul",
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Trace.lean:68",
+      "verified": true
+     },
+     {
+      "decl": "Matrix.mem_specialUnitaryGroup_iff",
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/UnitaryGroup.lean:262",
+      "verified": true
+     },
+     {
+      "decl": "MeasureTheory.integral_mul_left_eq_self",
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Group/Integral.lean:91",
+      "verified": true
+     },
+     {
+      "decl": "integral_re",
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Bochner/ContinuousLinearMap.lean:165",
+      "verified": true
+     },
+     {
+      "decl": "MeasureTheory.integral_const_mul (RCLike scalar)",
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean:296",
+      "verified": true
+     },
+     {
+      "decl": "strictAnti_of_deriv_neg",
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/MeanValue.lean:454",
+      "verified": true
+     },
+     {
+      "decl": "ZMod.nontrivial (Fact (1 < n))",
+      "path": ".lake/packages/mathlib/Mathlib/Data/ZMod/Basic.lean:692",
+      "verified": true
+     },
+     {
+      "decl": "MeasureTheory.Measure.infinitePi (only for consumer (a), infinite-volume product Haar)",
+      "path": ".lake/packages/mathlib/Mathlib/Probability/ProductMeasure.lean:355",
+      "verified": true
+     },
+     {
+      "decl": "List.range_add (Lean core, used by the green probe)",
+      "path": "~/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/src/lean/Init/Data/List/Range.lean:185",
+      "verified": true
+     }
+    ],
+    "to_build": [
+     {
+      "item": "Close record, no Lean. The integrator hand-edits .roads.json, since road.py has no supersede command. U4b-iii goes to status superseded with the statement finding as evidence. A dated scope note sits beside the unchanged target_claim. U4's unmet instance clause is annotated. The consumer field is corrected: the rung-3 restatements are blocked on a defined transfer operator and a defined block-spin map, not on M1's objects (LatticeLimit.lean NOTE at about :206; RenormalizationGroup.lean:424-430). Road status set to landed.",
+      "loc": "0 Lean; ~30-50 lines of JSON notes",
+      "difficulty": "trivial mechanically; governance-gated (Mischa)"
+     },
+     {
+      "item": "Statement-audit module (for example RectangleStatementAudit.lean). Ports the green probe's forwardLeg_add, loopHolonomy_reverseWalk, loopHolonomy_rectangle_self, wilsonW_self and the vacuousInstance witness, plus the W(1,1) > 0 slice for μ < ν and, via normalizedTrace_inv, for μ > ν. This guards the gameable verify clause in-tree, following the LatticeLimitStatementAudit / RenormalizationGroupStatementAudit pattern.",
+      "loc": "80-140",
+      "difficulty": "easy (probe already elaborates; pure-kernel axioms)"
+     },
+     {
+      "item": "G1, optional: the Z_N center in SU(N), centerZN N := ⟨exp(2πi/N) • 1, _⟩. Determinant via det_smul and pow_eq_one; unitarity via norm'_eq_one; ω ≠ 1 for N ≥ 2 via IsPrimitiveRoot.ne_one. This replaces negOneSU2.",
+      "loc": "30-50",
+      "difficulty": "easy-medium (coercion plumbing)"
+     },
+     {
+      "item": "G1: complex center trick. Show ∫ tr(H_p) d(configMeasure N E) = ω · ∫ tr(H_p), so it is 0, then pass to the real part with integral_re. This gives plaqExpectation_haar_zero for all N ≥ 2. The SU(2) proof cannot transfer: it negates the REAL observable, and Re tr(ωH) is not ±Re tr(H) for N ≥ 3.",
+      "loc": "70-110",
+      "difficulty": "medium (complex-valued integrability of the trace; left-invariance under a generalized centerFlip, using the generic suHaar_isMulLeftInvariant)"
+     },
+     {
+      "item": "G1: first-edge isolation for all d with L ≥ 2 (ZMod.nontrivial under Fact (1 < L)), generalizing four_plaq_first_isolated. Plus nonconstancy of the full torus action for N ≥ 2: the center flip on one link gives origin plaquette action 1 - Re ω > 0, using Finset.single_le_sum with plaqAction_nonneg.",
+      "loc": "50-90",
+      "difficulty": "easy-medium"
+     },
+     {
+      "item": "G1: generic aggregate. StrictMono, from deriv_meanAction_neg_of_nonconstant and strictAnti_of_deriv_neg; zero at β = 0. Then UnitPlaquettePosGeneral via aggregate_eq_card_mul and card_torusPlaquettes_eq > 0. Controls: zero at β = 0, negative at β < 0, and agreement with four_plaqExpectation_pos at N = 2, d = 4, L = 4.",
+      "loc": "70-120",
+      "difficulty": "easy (mirrors WilsonFullPlaquetteSign.lean:110-150 and WilsonTorusSymmetry.lean:285-320)"
+     }
+    ],
+    "size": {
+     "loc_low": 80,
+     "loc_high": 510,
+     "sessions_low": 0.5,
+     "sessions_high": 1.5,
+     "basis": "Low end: the close record plus the statement-audit module only. The probe m1_scope.lean (about 110 lines, green) already contains its proofs. High end adds G1. G1 has the shape of WilsonFullPlaquetteSign.lean (239 lines) plus the center section of HaarPointExpectation.lean (:83-150, about 70 lines), with a complex-valued twist. WilsonTorusSymmetry.lean (434 lines) and WilsonFullPlaquetteSign.lean (239 lines) each landed in one session. The next consumer is NOT inside this estimate. (a) Infinite-volume local limits: about 3-5 units, 1200-2500 lines, 4-8 sessions, anchored to M2's 6 units over s920-944, whose WilsonActivated* modules total about 2,978 lines. It needs new geometry (embedding a fixed box into Site 4 L for every L) and a two-volume coupling; neither is in the tree. (b) Sweep minorization: 600-1200 lines, 2-4 sessions, anchored to the WilsonBlock* chain (Kernel 333 + Resampling 497 + CondExp 263 + L2 218 + Tower 258 = 1,569 lines). (c) Rung-3 restatements: multi-road, not priceable as a next unit."
+    },
+    "governance": "L3 (propose-and-wait). This changes the scope of a road Mischa approved (D1, prop-2026-08-26-001). The previous L3 question on this exact interface, prop-2026-08-31-001, expired unanswered, and silence counts as rejection. This route therefore changes nothing about WilsonLoopExpectation's shape: no beta field, no second structure, no weakening to 0 <=.\n\nMischa approves three things:\n(1) Retiring U4b-iii as superseded on the statement finding, and recording M1 as landed at the scope note's extent, with the target_claim text kept verbatim.\n(2) Whether G1, the SU(N) unit-plaquette generalization, runs before the close. Without G1 the scope note must say SU(2), d = 4, L = 4.\n(3) Which next consumer gets a road.\n\nWho records what:\n- Only the named integrator writes .roads.json. It has to be a hand edit, because road.py has only cmd_land.\n- Lean writing (the audit module, G1) needs an explicit authorization. The direction audit authorizes no next unit and pauses proof writing until the publication queue catches up.\n- This study writes no proposal, road or queue entry.",
+    "risks": [
+     "road.py:156-158 counts superseded as complete, so M1 will display landed/COMPLETE. The restriction lives only in the scope note. If the integrator flips statuses without writing it, this is closure-by-redefinition.",
+     "The U4b-iii verify clause is gameable today. DraftClose.vacuousInstance, kernel-checked with axioms [propext, Classical.choice, Quot.sound], meets it literally through the μ = ν backtracking rectangle (wilsonW ≡ 1). Until the audit module lands it in-tree, a future agent can 'close' U4b-iii with it.",
+     "U4 (landed s888) also has an unmet verify clause ('assumed-fields structure has a constructed instance'). Leaving it unannotated carries the overclaim into the closed road.",
+     "M1's consumer field overstates readiness. The latticeGap and uv_stability rung-3 restatements are blocked on a defined 4-D transfer-operator eigenvalue pair and a defined Wilson-action block-spin map (s856 NOTEs), not on the Gibbs measure. Choosing (c) as next consumer would stall.",
+     "G1's complex center trick needs integrability of a complex-valued trace and integral_re through the SU(N) coercions. If that plumbing goes over ~150 lines, G1 overruns one session.",
+     "G1 needs L ≥ 2: at L = 1 the first edge is not isolated (shift x ν = x). The scope note must state L ≥ 2 and the periodic torus only. The aggregate/symmetry method gives nothing for a general finite E with arbitrary P.",
+     "Next consumer (a) does not give signs either. M2 bounds are absolute values (WilsonStrongCouplingDecay.lean:169). Infinite-volume positivity of W(I,J) for all I, J needs a strong-coupling lower bound with a leading term, which nothing in the tree provides. (a) supplies the right domain for the interface (no wrapping), not the instance.",
+     "The orchestrator's observation (1), that Osterwalder–Seiler reflection positivity gives W >= 0, is unverified. No Wilson-measure reflection positivity exists in the tree: rg finds 'reflection positivity' only in WickRotation, TransferMatrix and ThermodynamicLimit, none in Wilson*/Rectangle* modules. Observation (4) checks out by hand for a = b = 1: E[(1/2) Re tr(ABA⁻¹B⁻¹)] = 1/4 = 1 - (4/3)(3/4)^2.",
+     "Concurrency: Codex has parked an uncompiled draft d4876795c and the publication queue is paused. New modules need path claims in the coordination registry."
+    ],
+    "first_unit": "A statement-audit module that ports the green probe /tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/draft-close/m1_scope.lean. It would contain:\n- forwardLeg_add, edgeFactor_flip, loopHolonomy_reverseWalk, loopHolonomy_rectangle_self\n- wilsonW_self : 0 < N → wilsonW (N := N) P β x μ μ I J = 1\n- the vacuousInstance witness\n- 0 < wilsonW (N := 2) (torusPlaquettes 4 4) β x μ ν 1 1 for μ ≠ ν, with assert_pure_kernel guards.\nAbout 80-140 lines, under one session. The integrator then records the close in .roads.json once Mischa approves the scope note. G1 follows only if Mischa wants 'SU(N)' in the landed scope.",
+    "kill_criterion": "Do not close if any of these holds:\n- Someone produces, within about 2 sessions, a concrete proof plan for M1MissingTheorem, or for infinite-volume all-rectangle positivity, whose first lemma typechecks against actual tree objects.\n- Mischa rules that D1 requires the WilsonLoopExpectation instance. Then M1 stays open and U4b-iii is re-priced as a genuine multi-session mathematics unit, not a design question.\n- The integrator cannot record the scope note next to the status change. Do not supersede on status alone.\n\nKill G1, and close at SU(2), d = 4, L = 4 scope instead, if the Z_N complex center trick (plaqExpectation_haar_zero for N ≥ 2) is not green after about 1 session or about 150 lines.",
+    "probes": [
+     "/tmp/claude-1000/-home-mischa-projects-PhysProof/c7de41c1-388e-4857-8a31-bfb87529cf63/scratchpad/agents/draft-close/m1_scope.lean: run with `timeout 300 lake env lean -DmaxHeartbeats=400000`, it elaborates with 0 errors. #print axioms for DraftClose.wilsonW_self and DraftClose.vacuousInstance gives [propext, Classical.choice, Quot.sound], so no sorryAx. This confirms the orchestrator's observation (2) at kernel grade for every N > 0, P, β, x, I, J.",
+     "Same file: an example proves 0 < wilsonW (N := 2) (torusPlaquettes 4 4) β x μ ν 1 1 for μ < ν from wilsonW_one_one plus WilsonTorusSymmetry.four_plaqExpectation_pos. The 1×1 tuple is defeq to plaqTuple (x, ⟨(μ,ν),h⟩). This is the only slice of M1MissingTheorem the tree supports today.",
+     "Same file: the Props UnitPlaquettePosGeneral and AggregatePosGeneral typecheck against the actual objects. These are G1's end statement and its intermediate. #check confirms the generic signatures of plaqExpectation_torus_eq, deriv_meanAction_neg_of_nonconstant, meanAction_eq_card_sub_aggregate and partitionZ_pos.",
+     "The probe is in /tmp scratch (tmpfs). It was deliberately not copied into META/, because of the read-only rule. Copy it before the scratchpad is cleared if it is wanted."
+    ]
+   },
+   "refute": {
+    "verdict": "survives-with-corrections",
+    "refuted_claims": [
+     {
+      "claim": "Honesty item (d): 'M1MissingTheorem is recorded as an open named question. It is not refuted, and nothing here proves it.' The kill criterion 'someone produces a proof plan for M1MissingTheorem within ~2 sessions' depends on the same premise.",
+      "why": "The ground truth refutes M1MissingTheorem, though not at kernel grade. Take the 5x5 rectangle (I = J = 5, which wraps the side-4 torus in both directions) at x = 0, mu = 0, nu = 1. It has W = -beta^7/65536 + O(beta^9), so it is negative for small beta > 0. A heat bath on exactly the tree's full action also measures it negative at beta = 1.5, 1.75 and 2.0. Recording the target as 'open' understates the finding, and the first kill criterion is moot.",
+      "evidence": "truth/brute_check.out: the (5,5) beta^7 integral is -0.001857 +- 0.000125 by brute force, against the exact -1/512, with a (3,3) control at +0.001886. truth/hb_summary.out: W(5,5) = -0.000171 +- 0.000039 at beta = 1.5 and -0.000532 +- 0.000038 at beta = 1.75. truth/trace55.out reduces the integral to (1/512) tr g * tr g^3. I checked the last step by hand: E_Haar[tr g * tr g^3] = (2/pi) * integral over [0,pi] of sin^2(t) * 4cos(t)cos(3t) dt = -1. None of this is Lean-checked."
+     },
+     {
+      "claim": "Kill criterion: if 'Mischa rules that D1 requires the WilsonLoopExpectation instance', then 'U4b-iii is re-priced as a genuine multi-session mathematics unit, not a design question'.",
+      "why": "An instance with expectation := wilsonW (N := 2) (torusPlaquettes 4 4) beta x mu nu, mu != nu, for all beta > 0 cannot exist, because W(5,5) < 0 at small beta. All x and planes agree by the torus symmetry (WilsonTorusSymmetry.lean:269 machinery). No amount of mathematics on this carrier produces it. A D1 ruling would need a different carrier. WilsonLoopExpectation quantifies over all I J : N, so it cannot express a range restriction I, J <= L (LatticeGaugeTheory.lean:735). That leaves an infinite-volume carrier, where reflection positivity gives only >= 0 (literature, nothing in the tree).",
+      "evidence": "LatticeGaugeTheory.lean:735 `expectation_pos : ∀ I J, 0 < expectation I J`. Truth region map: both extents > 4 is FALSE in general. rg finds no Wilson reflection positivity in Constructive (hits only in WickRotation, TransferMatrix, ThermodynamicLimit)."
+     },
+     {
+      "claim": "Risk 1 / honesty: 'scripts/road.py:156-158 counts a superseded unit as complete, so the road will show landed/COMPLETE.'",
+      "why": "The completion recount runs only inside cmd_land (road.py:144-161). A hand edit that marks U4b-iii superseded recounts nothing: the road status changes only if the integrator also hand-sets it. cmd_list (road.py:101-114) counts only status == 'landed' units, so the listing would show 'units 7/8' next to [landed], which leaves a visible trace. The overread risk is real but comes from the hand-set road status, not from automation.",
+      "evidence": "road.py:156-158 is inside cmd_land. road.py:109 is `landed = sum(1 for u in units if u.get(\"status\") == \"landed\")`. There is no supersede command (grep def cmd_: list/show/next/land/reverify/briefing)."
+     },
+     {
+      "claim": "to_build item 1: the close record is '0 Lean; ~30-50 lines of JSON notes'.",
+      "why": "The expectation_pos docstring of the published structure promises that an instance will come from this unit: 'An honest constructed instance of THIS structure is road-2026-08-26-003 U4b; until it lands, every instance is spec-level data.' Retiring U4b-iii leaves that pointer stale in a .lean file. It has to be amended to cite the (5,5) finding and the infinite-volume reading. That edit is comment-only, but it is a Lean source change.",
+      "evidence": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:731-733"
+     },
+     {
+      "claim": "First unit: port 'the vacuousInstance witness' into the tree as a named def, which 'guards the gameable verify clause in-tree'.",
+      "why": "A named in-tree `noncomputable def ... : Constructive.WilsonLoopExpectation` with expectation := wilsonW ... 0 0 0 is itself the hazard. It literally meets U4's verify clause, which was recorded landed at s888: 'the LatticeGaugeTheory assumed-fields structure has a constructed instance'. It also meets U4b-iii's clause. Census or rg tools would find a constructed instance. The guard should be the lemma wilsonW_self plus an `example` (no declaration name), or a theorem that the mu = nu expectation equals fun _ _ => 1. Note also that the structure is trivially inhabited by the constant 1, so the instance adds nothing beyond wilsonW_self.",
+      "evidence": "Road JSON U4 verify: 'lake build; the LatticeGaugeTheory assumed-fields structure has a constructed instance' (status landed s888). Draft probe m1_scope.lean declares `noncomputable def vacuousInstance`, axioms [propext, Classical.choice, Quot.sound]."
+     }
+    ],
+    "corrections": [
+     "Make the (5,5) refutation the primary statement finding for retiring U4b-iii. Record M1MissingTheorem as REFUTED AT EVIDENCE GRADE (an exact hand-derived leading coefficient -beta^7/65536, brute-force MC at about 15 sigma, heat bath negative at 4.4, 14 and 38 sigma), not kernel-checked. Do not call it open. The three existing parts (gameable clause, wrapped loops, infinite-volume reading of stringTension) become supporting findings.",
+     "Drop the first kill criterion, which looks for a proof plan for M1MissingTheorem. Keep only the infinite-volume all-rectangle positivity part. Rewrite the second: if D1 requires an instance, a new carrier is required (infinite volume or a new interface shape, which is L3). U4b-iii is not re-priceable on the side-4 torus.",
+     "Also annotate U4b-ii. Its recorded verify clause '0 < wilsonW P beta x mu nu I J for beta > 0 on the SU(2) anchor' was met only at I = J = 1 with a singleton action (PlaquettePositivity.lean:103; WilsonLoopSelection.lean:136). WilsonLoopSelection.lean:153 proves that the all-(I,J) form fails for that action.",
+     "Add a comment-only amendment to LatticeGaugeTheory.lean:731-733, whose docstring still promises a U4b instance. It should cite the (5,5) finding and say the structure is an infinite-volume interface.",
+     "In the audit module, keep wilsonW_self as a theorem and show the degenerate instance only via `example`, not a named def. Merge the degen probe's kernel-checked wilsonW_I_zero / wilsonW_zero_J (rows I = 0 or J = 0 equal 1) and wilsonW_one_one_pos for mu != nu in both orientations (degen_rect.lean). Name M1MissingTheorem only as a def Prop with a docstring recording the refutation evidence. Never state it, or its negation, as a sorry-carrying theorem.",
+     "Correct risk 1: the superseded-counts-as-complete recount happens only in cmd_land (road.py:156-158). A hand edit must set the road status explicitly, and cmd_list (road.py:109) will show 7/8 landed units.",
+     "G1 is orthogonal to M1's open unit (a plaquette generalization, not rectangle progress). Run it as its own optional unit, not as part of the close. Its complex-integrability risk is smaller than stated: integral_mul_left_eq_self (Group/Integral.lean:91) and integral_const_mul (Bochner/Basic.lean:296) need no integrability, and only integral_re (ContinuousLinearMap.lean:165) does. A real-valued alternative averages over the Z_N center using IsPrimitiveRoot.geom_sum_eq_zero (PrimitiveRoots.lean:429).",
+     "Minor: the draft probe m1_scope.lean is 99 lines, not about 110. It re-elaborates green with 0 errors or warnings in 1.5 s, and its #print axioms gives only the kernel three for wilsonW_self and vacuousInstance."
+    ],
+    "honesty_flag": "There is no hidden weakening of a proved statement: the card says plainly that it proves nothing toward M1MissingTheorem and replaces it with a recorded finding. Four honesty defects remain. (1) It understates the finding: the target is false at (5,5) (evidence grade), not 'not refuted'. (2) It proposes landing a NAMED degenerate WilsonLoopExpectation instance in-tree. That instance literally satisfies U4's already-recorded verify clause ('has a constructed instance'), so it creates a closure-by-degenerate-instance hazard instead of guarding against one; use `example`. (3) Superseded-plus-landed is closure-by-redefinition unless the scope note, the U4 and U4b-ii annotations and the LatticeGaugeTheory.lean:731-733 docstring amendment land together. The card covers the scope note and U4 but misses U4b-ii and the docstring. (4) A kill criterion assumes the instance is reachable by more mathematics on the side-4 carrier, and it is not.",
+    "size_assessment": "The size is credible for what the card prices. Audit module: 80-140 lines, anchored to two green probes (draft-close/m1_scope.lean at 99 lines, re-run here in 1.5 s with 0 errors; degen/degen_rect.lean at 134 lines, 5.5 s). Adding the U4, U4b-ii and U4b-iii JSON notes plus the comment-only docstring edit at LatticeGaugeTheory.lean:731-733 brings it to about 0.5 session. G1: 220-370 lines, anchored to WilsonFullPlaquetteSign.lean (239 lines, one session) plus the HaarPointExpectation center section (:83-150). The generic pieces exist: deriv_meanAction_neg_of_nonconstant (WilsonGibbsResponse.lean:175, section variables {N} {E} [Fintype E] at :142), plaqExpectation_torus_eq and aggregate_eq_card_mul (WilsonTorusSymmetry.lean:269/285, variables {N d L} at :32), and meanAction_eq_card_sub_aggregate (WilsonFullPlaquetteSign.lean:43). That supports about 1 session, so 0.5-1.5 sessions total holds. The next-consumer estimates ((a) 4-8 sessions, (b) 2-4) lie outside the card's priced scope and are not validated here; (a) still yields no strict signs.",
+    "corrected_card": "M1 close (L3, Mischa decides): retire U4b-iii as superseded on a statement finding. Its main part: M1MissingTheorem is FALSE at evidence grade. W(5,5) = -beta^7/65536 + O(beta^9) on the side-4 SU(2) d = 4 torus, with heat-bath W(5,5) < 0 at beta = 1.5-2.0. This is not kernel-checked.\nSupporting parts: the verify clause can be met by mu = nu (wilsonW_self, kernel-checked); for all I J it includes wrapped loops; stringTension (LatticeGaugeTheory.lean:701) reads as an infinite-volume interface.\nProved scope to record verbatim beside the unchanged target_claim: measure, Z > 0 and |W| <= 1 (any N, E); W = 1 on the I = 0 / J = 0 rows; W(1,1) > 0 for mu != nu (SU(2), d = 4, L = 4, full action); singleton-action plaquette positivity. Not proved: any rectangle beyond 1x1, any instance, SU(N >= 3).\nAnnotate U4 (instance clause never met), U4b-ii (met only at 1x1 with a singleton action) and the LatticeGaugeTheory.lean:731-733 docstring. Hand-set the road status. cmd_list will show 7/8 landed.\nFirst unit, about 100-150 lines, under one session: an audit module with forwardLeg_add, loopHolonomy_reverseWalk, wilsonW_self, wilsonW_I_zero/zero_J, and wilsonW_one_one_pos for mu != nu. The degenerate instance appears only as an `example`. M1MissingTheorem is a def Prop whose docstring records the refutation evidence; no sorry'd statement or negation.\nOptional, separate unit G1: SU(N >= 2) unit-plaquette positivity on the periodic torus with L >= 2, about 220-370 lines, about 1 session. It does not count as progress on rectangles.\nNext consumer: an infinite-volume carrier is the only one on which an instance could exist. Even there, reflection positivity gives only >= 0, and strict positivity for all beta > 0 has no route in the tree.\nKill: do not close if the scope note and annotations cannot land with the status change, or if an independent re-check of the (5,5) coefficient gives >= 0.",
+    "names_spot_checked": [
+     "WilsonGibbsMeasure.lean:94 partitionZ_pos (match)",
+     "WilsonGibbsMeasure.lean:206 wilsonGibbs_isProbability (match)",
+     "RectangleExpectation.lean:186/193/205/223 wilsonW, abs_wilsonW_le_one, wilsonW_one_one, wilsonW_zero_zero (match)",
+     "WilsonTorusSymmetry.lean:269/285/316 plaqExpectation_torus_eq, aggregate_eq_card_mul, four_plaqExpectation_pos (match; generic {N d L} at :32)",
+     "WilsonFullPlaquetteSign.lean:37/43/83/128 aggregatePlaquetteExpectation, meanAction_eq_card_sub_aggregate, four_plaq_first_isolated, fullPlaquetteReading_strictMono (match)",
+     "WilsonGibbsResponse.lean:175/223/250 deriv_meanAction_neg_of_nonconstant (generic, hypothesis ∃ U V with distinct action), fourAction_centerFlip_ge_two, fourAction_response_neg (match)",
+     "HaarPointExpectation.lean:83/98/139/163 negOneSU2, centerFlip, plaqExpectation_haar_zero (N = 2, real negation), haar_point_refutes_positivity (match)",
+     "PlaquettePositivity.lean:103 plaqExpectation_pos (match)",
+     "WilsonPlaquetteGraph.lean:78/90/137/165 DirPair, plaqTuple, torusPlaquettes, card_torusPlaquettes_eq (match)",
+     "WilsonStrongCouplingDecay.lean:169 abs_covariance_four_uniform (match)",
+     "LatticeGaugeTheory.lean:683/701/716 creutzRatio, stringTension, WilsonLoopExpectation; docstring :731-733 still points to U4b",
+     "WilsonLoopSelection.lean:136/153 selection_plaquette_pos, selection_not_all_rectangle_pos",
+     "HaarMomentDerivative.lean:190 haarMoment_rectangle_pos (a Haar moment, not wilsonW under a plaquette action)",
+     "LatticeLimit.lean:205 s856 NOTE; RenormalizationGroup.lean:424-430 NOTE (match)",
+     "scripts/road.py:56-57, 109, 144-161 (recount only in cmd_land)",
+     "Mathlib Complex.isPrimitiveRoot_exp RootsOfUnity/Complex.lean:85",
+     "Mathlib IsPrimitiveRoot.norm'_eq_one RootsOfUnity/Complex.lean:132",
+     "Mathlib IsPrimitiveRoot.ne_one PrimitiveRoots.lean:133",
+     "Mathlib IsPrimitiveRoot.geom_sum_eq_zero PrimitiveRoots.lean:429",
+     "Mathlib Matrix.det_smul Determinant/Basic.lean:271",
+     "Mathlib Matrix.trace_smul Trace.lean:68",
+     "Mathlib Matrix.mem_specialUnitaryGroup_iff UnitaryGroup.lean:262",
+     "Mathlib MeasureTheory.integral_mul_left_eq_self Group/Integral.lean:91",
+     "Mathlib integral_re Bochner/ContinuousLinearMap.lean:165",
+     "Mathlib MeasureTheory.integral_const_mul Bochner/Basic.lean:296",
+     "Mathlib strictAnti_of_deriv_neg Deriv/MeanValue.lean:454",
+     "Mathlib ZMod.nontrivial Data/ZMod/Basic.lean:692",
+     "Mathlib Measure.infinitePi Probability/ProductMeasure.lean:355"
+    ]
+   }
+  }
+ ],
+ "critic": {
+  "missing_routes": [
+   {
+    "title": "Park: evidence-only record now, decide after 2026-10-18",
+    "why": "None of the cards prices the zero-Lean option for this week. In it the integrator copies the tmpfs evidence into META: degen/degen_rect.lean (134 lines, kernel-checked), draft-close/m1_scope.lean, draft-reflect/rp_box.lean, and truth/{trace55,brute_check,hb_summary,scan_odd_17,beta0}.out. One L3 question then goes out, saying four things: U4b-iii is false at evidence grade, its clause is vacuously satisfiable at mu = nu, it is not kernel-refuted, and the choice is between close and a separate RP road. No status changes and no module lands. This route is consistent with direction-audit.md:3 ('Further proof writing remains paused until the existing publication queue catches up') and with Codex's weekly limit. Risk: a fourth unanswered L3 question expires by silence and counts as rejection under AUTONOMY.md:80, as prop-2026-08-31-001 did. M1 would then stay 'active' with an unsatisfiable, gameable unit. So Park is a holding pattern, not an endpoint."
+   },
+   {
+    "title": "Hybrid: close M1 at proven scope, and propose Reflect Stage A as a SEPARATE road whose consumer is the transfer-matrix OS gap, not M1",
+    "why": "The Restate and Reflect cards both treat the box theorem as M1's new target. That puts a refuted road's unit back on an unpriced research target and changes M1's approved consumer ('WilsonLoopExpectation instantiated, fields proved', road JSON consumer). Site reflection positivity for wilsonGibbs is the only new mathematics any card offers. In the tree, OS/transfer positivity rests on axiom transferMatrix_spectral_square_root_exists (TransferMatrix.lean:582) and the degenerate witness trivialOSKernelDecomposition (:1016). The rung-3 latticeGap restatement M1 names as consumer is blocked on exactly that (LatticeLimit.lean:205-215 NOTE). A separate road can state site RP generically for even L and every real beta, with the 4^4 box W(1,1)^(IJ) <= W(I,J) as a corollary. The 4^4 pin is forced only by the base case four_plaqExpectation_pos (WilsonTorusSymmetry.lean:316). Even so, site RP alone does not construct the transfer operator or its spectrum, so the value toward rung 3 is an ingredient, not an unblock."
+   },
+   {
+    "title": "Infinite-volume carrier for WilsonLoopExpectation (small beta)",
+    "why": "This is the only carrier on which the interface's 'for all I J' (LatticeGaugeTheory.lean:735) and stringTension's n -> infinity limit (:701) mean what they say, and no card prices it. Close mentions it only as 'next consumer (a)', at 4-8 sessions and with no signs. Honest content would be a strong-coupling lower bound for unwrapped loops at 0 < beta <= beta0. The tree has none: M2 gives only absolute bounds (WilsonStrongCouplingDecay.lean:169). A beta-range restriction reopens the expired prop-2026-08-31-001 design question. All-beta strict positivity in infinite volume is not established by anything in the tree or this study. Multi-road, research-grade, unpriced."
+   },
+   {
+    "title": "Different concrete lattice: considered, not viable",
+    "why": "Every finite periodic carrier in the tree (Site d L = Fin d -> ZMod L) contains wrapped loops for large I, J. On side 4 the (5,5) loop is negative (truth: -beta^7/65536 + O(beta^9), heat bath negative at beta = 1.5-2.0). (L+1, L+1) negativity for L >= 4 is only a conjecture, and L <= 3 was not examined. The road's own non-degeneracy anchor is d = 2, L = 2 with a SINGLETON action (RectangleExpectation.lean:239 anchorW). For singleton actions, 'for all I J' fails through unused-edge zeros: kernel-checked on Site 2 4 at WilsonLoopSelection.lean:153 (selection_not_all_rectangle_pos); not checked on Site 2 2. A tiny carrier where the in-range set collapses (L <= 2) would be a degenerate closure. No finite lattice is a sound target for the unchanged interface, and the cards should say so explicitly instead of leaving 'a concrete lattice' open."
+   }
+  ],
+  "cross_route_issues": [
+   "Restate's box and Reflect's staging do not match. Restate's target is I,J < 4, so it contains extent 3: cells (1,3), (2,3), (3,3). Only Reflect's Stage B (link reflection, 450-800+ lines, no in-tree anchor, highest risk) reaches extent 3. Stage A (site reflection) gives strictness only on {0,1,2,4}^2. Choosing Restate's box therefore commits M1 to Reflect's worst part. Any restated box has to be chosen together with the RP staging: {0,1,2,4}^2 if Stage A only, I,J <= 4 with Stage B explicit otherwise.",
+   "Expand's positive half (P) is strictly dominated by Reflect. (P) covers I,J < 4 at beta <= ~1e-26 to 1e-14. Reflect's box covers I,J <= 4 for all beta > 0. (P) also costs the Z2 filling theory and the SU(2) moment calculus, so (P) should be dropped whichever route is chosen.",
+   "Close and Restate both make the same degenerate-instance mistake. Close's first unit ports 'the vacuousInstance witness'. Restate's first unit says 'The vacuous instance becomes a named regression control'. Only the Close refuter flagged it; the Restate refuter missed it. A named in-tree `def : Constructive.WilsonLoopExpectation` with expectation := wilsonW ... 0 0 0 literally meets U4's s888-landed verify clause ('has a constructed instance', road JSON U4) and U4b-iii's clause. Both routes must use the theorem wilsonW_self plus an unnamed `example`.",
+   "No draft card annotates the full set of governance overclaims. U4 (landed s888) never met its verify clause. U4b-ii's recorded clause ('0 < wilsonW P beta x mu nu I J for beta > 0 on the SU(2) anchor') was met only at (1,1) with a singleton action, and WilsonLoopSelection.lean:153 refutes the all-(I,J) form for that action. The docstring at LatticeGaugeTheory.lean:731-733 still promises an instance from U4b. Any route that touches M1 must fix U4, U4b-ii, U4b-iii and that docstring together, or the remaining text overclaims.",
+   "Every route retires or retargets U4b-iii on non-kernel evidence for (5,5): exact gluing, brute-force MC at ~15 sigma, heat bath at 4.4/14/38 sigma. Only Expand's refutation half would kernel-check it, at 1600-2600 lines. The kernel-checked facts available today (wilsonW_self, the I=0/J=0 rows, W(1,1) > 0 for mu != nu, all in degen_rect.lean) show the clause is gameable, NOT that it is false. Every governance record has to keep the two grades separate.",
+   "All four routes share one first unit: degen/degen_rect.lean (134 lines, axioms propext/Classical.choice/Quot.sound) with wilsonW_self, wilsonW_I_zero/zero_J, loopHolonomy_reverseWalk, forwardLeg_add and wilsonW_one_one_pos. It, every drafter probe and all truth/ evidence exist only in the tmpfs scratchpad. None was copied to META because of the read-only rule. Whichever route is chosen, an integrator should copy them out first.",
+   "One gate stack blocks every route that writes Lean, including Close's ~130-line audit module. Proof writing is paused (direction-audit.md:3: 'No next writing unit is authorized'). Codex has a parked uncompiled draft, d4876795c. Changing the target is L3 (DIRECTIVES.md:92). prop-2026-08-31-001 expired as a rejection. The cards' session estimates measure size, not calendar time.",
+   "road.py facts that matter for Close. VALID_ROAD_STATUS = {open, active, landed, superseded} (scripts/road.py:56). cmd_land auto-promotes the road to landed only when every unit is landed or superseded (:156-158). There is no supersede command, so every status change is a hand edit, and setting M1 to 'landed' is a deliberate choice, not automation. cmd_list counts only 'landed' units (:109), so it will show 7/8 next to [landed].",
+   "Scope mismatch with M1's own text. target_claim (road JSON) says 'gauge group SU(N)' and 'plaquette expectations ... with proved positivity'. In the tree, positivity is SU(2) only (four_plaqExpectation_pos at WilsonTorusSymmetry.lean:316; plaqExpectation_pos at PlaquettePositivity.lean:103). Only Close's optional G1 addresses SU(N); Restate and Reflect are SU(2) on 4^4. The non_degeneracy anchor is the d=2, L=2 singleton-action lattice (RectangleExpectation.lean:239), and none of the box theorems is stated there.",
+   "The routes use inconsistent size anchors. M2 is 14 modules in road-2026-10-07-001.json. The Reflect refuter counts 5704 lines. The Expand refuter counts 5905 (it adds WilsonTorusGaugeMeasure, which is not among the 14). The Restate refuter's 9328 lines is all 27 Wilson*.lean files, not M2. The rate of ~840-950 lines per session agrees across cards; the 9328 figure should not be used as the M2 anchor.",
+   "Value toward the Yang-Mills anchor is low for every route. M1's rung-3 consumer is blocked on the transfer-matrix spectral axiom (LatticeLimit.lean:205-215 NOTE; TransferMatrix.lean:582), not on WilsonLoopExpectation. No route lifts that axiom. Reflect is the only one that supplies a genuine OS-positivity ingredient for wilsonGibbs, and that helps only if site RP is stated for general even L rather than pinned to 4^4.",
+   "Reflect's (C), wilsonW_strip_nonneg (0 <=), is a legitimate standalone theorem. It must never be fed into a restatement of WilsonLoopExpectation with a 0 <= field: that is option (c) of the expired proposal, which is rejected. Any route that adopts RP results keeps the strict field or leaves the interface untouched.",
+   "(3,3) is the fragile cell in every restated box. Its leading term comes from the same 7-plaquette complement surface that makes (5,5) negative (exact +1/512, truth scan_odd_17.out:30). The heat bath at beta = 1 is unresolved (3.6e-5 +- 3.8e-5). Its strict positivity for all beta > 0 rests entirely on Stage B link RP (W(I,3) >= W(I,2)^2/W(I,1)). Strictness when exactly one extent is > 4 is also open: some leading coefficients there vanish exactly (truth region map, other extent in {13,14,15,17})."
+  ],
+  "ranking": [
+   {
+    "key": "close",
+    "reason": "Honest once the refuter's corrections are applied. It records the (5,5) refutation at evidence grade, keeps target_claim verbatim with a scope note (SU(2)-only unless G1 runs), annotates U4, U4b-ii, U4b-iii and the docstring at LatticeGaugeTheory.lean:731-733, and uses only an unnamed `example` for the vacuous instance. Cheapest: about 0.5 session, mostly governance plus a ~100-150-line audit module that already elaborates in scratch. It removes an unsatisfiable, gameable unit from the only active road. YM value is indirect: it frees attention, and M1's rung-3 consumer is blocked elsewhere (LatticeLimit.lean:205-215)."
+   },
+   {
+    "key": "reflect",
+    "reason": "Honest replacement theorem with no weakening of the interface. It is the only route with genuine new mathematics: the first OS reflection positivity for the tree's actual wilsonGibbs, where the tree's own OS/transfer positivity is an axiom (TransferMatrix.lean:582) plus a degenerate witness (:1016). Highest YM value. Costly: 1600-2600 lines, Stage A well anchored, Stage B unanchored. The work falls to Codex after 2026-10-18 and cannot start before the L3 re-specification that Close or Restate supplies. Best run as a separate road, not as M1's retarget."
+   },
+   {
+    "key": "restate",
+    "reason": "Honest only with its refuter's corrections (lead with the refutation, drop the ex-falso restated_of_missing, pin L=4 in the type, disclose that it replaces M1's approved consumer). It keeps M1 active indefinitely on an open box target that nobody prices. Its chosen box I,J<4 needs Reflect's riskiest Stage B. Its first unit repeats the named-vacuous-instance hazard. It is effectively Reflect's governance without Reflect's mathematics."
+   },
+   {
+    "key": "expand",
+    "reason": "Honest: it is the only route that would kernel-check the refutation. But it spends 1600-2600 lines, with an under-scoped first unit of 750-1350 lines needing unanchored degree-4 SU(2) Haar moments, on a negative result about one wrapped loop on a 4^4 torus. That result has no YM value beyond making a governance record kernel-grade. Its positive half is strictly dominated by Reflect."
+   }
+  ],
+  "recommendation": {
+   "key": "close",
+   "one_word": "close",
+   "why": "U4b-iii cannot be honestly discharged on any tree carrier. As specified (side-4, all beta > 0, all I J, mu != nu), it is false at (5,5) by three independent non-Lean methods, and literally it is met by a kernel-checked vacuous mu = nu instance. More proof cannot fix that, so the honest move is to record it. Closing at proven scope is the cheapest honest action available under this week's usage limit, and it is the governance prerequisite that Reflect (the valuable mathematics) needs anyway. Closing also matches M1's own target_claim, which is about the measure, Z > 0 and plaquette positivity. Those are landed, though for SU(2) only.",
+   "conditions": "The road-status edit, the scope note, and the annotations to U4, U4b-ii and U4b-iii (refutation labelled 'evidence grade, not kernel-checked'; vacuity labelled kernel-checked) land in one integrator edit.\n\nThe scope note says SU(2), d = L = 4, full action, plus singleton actions, unless G1 lands first. It says WilsonLoopExpectation has no instance and is re-documented as an infinite-volume interface. The comment at LatticeGaugeTheory.lean:731-733 is amended.\n\nThe audit module (wilsonW_self, wilsonW_I_zero/zero_J, wilsonW_one_one_pos) contains no named WilsonLoopExpectation def. The degenerate instance appears only as an `example`. M1MissingTheorem appears at most as a def Prop whose docstring records the evidence, never as a sorry'd theorem or negation. The module waits for the direction-audit proof-writing pause to lift and needs a registry path claim.\n\nThe tmpfs evidence is copied to META first.\n\nReflect Stage A goes to Mischa as a SEPARATE optional road for after 2026-10-18, with site RP stated for general even L if feasible. It is not M1's new target. Expand's positive half is dropped."
+  },
+  "objections_to_recommendation": [
+   "Closure by scope note. M1's named consumer ('WilsonLoopExpectation instantiated, fields proved') and its U4 verify clause were never met and are now known to be unmeetable. Even so, the road would show [landed] in cmd_list and on the dashboard. The only guard is prose that no build checks; nothing compiles a scope note. Leaving the road 'active' with U4b-iii marked superseded, and not hand-setting 'landed', may be the more honest bookkeeping. VALID_ROAD_STATUS allows that (road.py:56).",
+   "The retirement rests on a refutation that is not kernel-checked. If the (5,5) sign evidence were wrong, U4b-iii would have been retired early. The kernel-checked findings (vacuity, I=0/J=0 rows) show only that the clause is gameable, not that the target is false. Only Expand would make the record kernel-grade, and it costs 1600-2600 lines.",
+   "Close sets aside the one piece of new mathematics. Codex's direction audit says 'full-action positivity addresses the missing sign information most directly', and a close can be read as giving up on M1's mathematical gap. The follow-on RP road is only a proposal, and could itself expire.",
+   "Close is another L3 proposal, and the previous one on this interface (prop-2026-08-31-001) expired unanswered. Silence counts as rejection (AUTONOMY.md:80). That would leave M1 active with an unsatisfiable, gameable unit, the status quo, after usage was spent preparing the close.",
+   "No honest next consumer exists. The infinite-volume carrier has no road and, per M2, yields no signs. The rung-3 consumer is blocked on TransferMatrix.lean:582. WilsonLoopExpectation therefore stays spec-level data with no scheduled honest instance, and closing M1 ends the only road pointed at it.",
+   "Scope gap. target_claim says SU(N), but positivity is SU(2)-only. Without G1 (220-370 lines, about 1 session) the landed scope is visibly narrower than the claim, which adds to the closure-by-scope-note concern."
+  ]
+ }
+}
