@@ -7,24 +7,10 @@ blocks:
 blockedBy: short_gap_detector, fuel_bounded_agree_bf
 witness_level: intended
 domain: information_theory
-desc: >-
-  Executable certificate-gated selection over arbitrary candidate sequences.
-  Successful outputs and nonincreasing cost survive every accepted replacement.
-  Counterexamples enlarge a passing test set and eliminate the failed candidate.
-  A NOT-program example separates local correct paths from unrestricted search.
-  The existing 19-instruction gap detector is accepted against the 102-instruction
-  detector on finite unary-encoded spectrum domains; an off-image input prevents
-  unrestricted equivalence. No MCMC convergence or x86 correctness is proved.
-relevance: >-
-  Separates untrusted candidate exploration from a verified incumbent on the
-  actual Brainfuck interpreter. Requires successful outputs, so agreement of
-  two timeouts cannot certify correctness.
-diffRationale: >-
-  Finite decidable specifications, list induction, Finset cardinality, and the
-  existing gap-detector correctness and off-image results.
-ref: >-
-  Schkufza, Sharma, Aiken, Stochastic Superoptimization, ASPLOS 2013, pp. 305-316;
-  official errata.
+desc: Certified incumbents stay correct and no costlier across arbitrary program proposals.
+relevance: Finite-domain search and counterexample refinement on the actual Brainfuck interpreter.
+diffRationale: List induction, finite-set cardinality, and existing gap-detector correctness.
+ref: Schkufza, Sharma, Aiken, Stochastic Superoptimization (ASPLOS 2013), pp. 305-316; errata.
 url: https://theory.stanford.edu/~aiken/publications/papers/asplos13.pdf
 -/
 

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "investigation_id": "stoke-proof-2026-10-13",
+  "author": "Codex STOKE proof worker",
+  "recorded_at": "2026-10-13T15:58:36.237008+00:00",
+  "session_id": null,
+  "branch": "codex/stoke-proof",
+  "base": "f965fdf8438e21d9178a0a6d2ea298c49b904fdf",
+  "source": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+  "source_sha256": "bddc9b3e3f298e64f3b6a71fa631b8642f2d1a102433bf600ebf3799b618d6f3",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "validation": {
+    "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization",
+    "exit_code": 0,
+    "jobs": 870,
+    "actual_target_compiled": true,
+    "target_elapsed": "1.1s",
+    "log_excerpt": "META/stoke-2026-10-13/proof/build-target-final.log",
+    "full_log_sha256": "bcb083dc93c5b69ee8af3cd72dabe94cc8b185e904701ddea13a733c489fac81",
+    "private_full_log": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof13/stoke-proof-build-final-full.log",
+    "own_module_warnings": 0,
+    "prior_dependency_warnings_replayed": true,
+    "reference_parser_entries": 2,
+    "metadata_parser": "Executed actual parse_dashboard_block from scripts/sorry-scan.sh read-only; desc/relevance/diffRationale/ref all match intended single-line text."
+  },
+  "kernel_guards": {
+    "count": 13,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "custom_axioms": false,
+    "sorryAx": false,
+    "native_decide": false,
+    "evidence": "Build-gated assert_pure_kernel declarations plus six printed transitive axiom closures in build-target.log"
+  },
+  "boundaries": [
+    "Finite declared domain and chosen Option-valued observable semantics",
+    "Expected outputs always successful some values; failure/timeout never a passing output",
+    "Cost is Nat; BF specialization uses flat instruction count, not runtime",
+    "Existing 19-instruction program provided by hand, not discovered by this algorithm",
+    "Refinement bound requires genuine fresh failures and finite-domain inclusion; no search convergence",
+    "No MCMC convergence, x86 semantics, general equivalence or minimality theorem"
+  ],
+  "integration_requests": [
+    "Import PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization from canonical PhysProof.lean under integrator ownership",
+    "Full combined wrapper build, canonical generated reports, smoke, review, main integration and publication remain distinct pending work"
+  ],
+  "supersedes_source_receipt": "META/stoke-2026-10-13/proof/validation.json",
+  "followup": "Single-line dashboard fields restore actual parser compatibility; definitions and theorem/proof bodies unchanged. Original receipts retained."
+}
