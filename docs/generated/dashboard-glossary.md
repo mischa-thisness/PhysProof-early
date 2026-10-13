@@ -3479,7 +3479,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Disjointness proves no co
 <p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>
 
 
-Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
+Source reviewed 2026-10-13 at revision 15e749010bc3 · Local semantic review of the production-shaped inspector repair by Codex integrator and independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing definitions retained; external source dates inherited, not re-fetched.
 
 ## Precision ladder {#precision-ladder}
 
@@ -3488,7 +3488,7 @@ Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source rev
 <p>Sources: <code>dashboard/src/html/client-app.js</code> (older precision-ladder function), <code>dashboard/src/html/validation-report.js</code> (current uncertainty atlas), <code>docs/DASHBOARD-GUIDE.md</code> and <a href="https://physics.nist.gov/cuu/Uncertainty/coverage.html" target="_blank" rel="noopener">NIST uncertainty conventions</a>.</p>
 
 
-Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
+Source reviewed 2026-10-13 at revision 15e749010bc3 · Local semantic review of the production-shaped inspector repair by Codex integrator and independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing definitions retained; external source dates inherited, not re-fetched.
 
 ## build-queue {#build-queue}
 
