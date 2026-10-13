@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-13T17:41:17.338348+00:00",
+  "generated": "2026-10-13T22:59:41.803986+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -1857,6 +1857,18 @@
       "proof_preview": "by   field_simp"
     },
     {
+      "name": "every_visibility_attainable",
+      "file": "PhysProof/Physics/Quantum/HongOuMandel.lean",
+      "line": 363,
+      "unused": [
+        "hv1"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have ha : Complex.normSq (Real.sqrt v : \u2102) = v := by     rw [Complex.normSq_ofReal, \u2190 pow_two, Real.sq_sqrt hv0]   have hb : Complex.normSq (Real.sqrt (1 -"
+    },
+    {
       "name": "exists_band_representative_with_defect",
       "file": "PhysProof/Analysis/ModularTheory/Recovery.lean",
       "line": 187,
@@ -2925,6 +2937,18 @@
       "proof_preview": "by   have h2n : (0 : \u211d) < (2 : \u211d) ^ n := pow_pos (by norm_num) n   have hk\u2080_range : n * 2 ^ n \u2208 Finset.range (2 * n * 2 ^ n) := by     rw [Finset.mem_range]    "
     },
     {
+      "name": "polarized_balanced_coincidence",
+      "file": "PhysProof/Physics/Quantum/HongOuMandel.lean",
+      "line": 288,
+      "unused": [
+        "hab"
+      ],
+      "total_hypotheses": 9,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [polarized_coincidence t r s a b hs]   have ht4 : t ^ 4 = (1 / 2:\u211d) ^ 2 := by nlinarith   have hr4 : r ^ 4 = (1 / 2:\u211d) ^ 2 := by nlinarith   rw [ht4, hr"
+    },
+    {
       "name": "positiveSelfAdjoint_sqrtExists",
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
       "line": 462,
@@ -3850,10 +3874,10 @@
     }
   ],
   "stats": {
-    "total_findings": 312,
+    "total_findings": 314,
     "findings_with_3plus": 17,
     "high_confidence": 14,
-    "low_confidence": 298,
+    "low_confidence": 300,
     "high_confidence_3plus": 3
   }
 }

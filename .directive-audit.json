@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-10-13T17:41:36Z",
+  "generated_at": "2026-10-13T23:00:05Z",
   "sessions_audited": 10,
   "directives_total": 51,
   "counts_by_status": {
@@ -10,70 +10,63 @@
   },
   "results": [
     {
-      "directive": "[2026-10-06 s920] **Implement the five repository improvements.** Mischa's",
+      "directive": "[2026-10-06 s920] **Implement the five repository improvements.** Mischa's \u201cdo all of this\u201d approves a public Lean-QuantumInfo fork at the existing exact revision; clean-checkout CI with commit-bound receipts; a small mandatory documentation core plus task routing; classification of durable research, generated reports and disposable local state; and scoped repair projects for OSTheory collapse and the horizontal-lift pair. This supersedes older all-docs reading instructions. It does not change Lean/Mathlib pins, honest-count definitions or permanent admissions. The repair work establishes reviewed specifications, regression evidence and acceptance gates; migration of live QFT/geometry statements is a separate reviewed change.",
       "status": "unaudited",
       "evidence": "no rule registered",
       "count": 0,
       "rule": null
     },
     {
-      "directive": "[2026-05-03 s397] **Build all mathematics for Yang-Mills in-house.** PhysProof",
+      "directive": "[2026-05-03 s397] **Build all mathematics for Yang-Mills in-house.** PhysProof commits to constructing every layer of constructive 4-D QFT mathematics the mass-gap proof requires inside this repository, regardless of Mathlib status. The 15-layer construction stack is in `docs/YANG-MILLS-CONSTRUCTION.md`. Mathlib is a peer repository we cooperate with \u2014 not an upstream we wait on. **Why:** the Clay Millennium Prize has no Mathlib clause; the unconditional companion `yang_mills_existence_and_mass_gap_unconditional` closes only when we discharge `constructive_yang_mills_existence_axiom` against in-house mathematics, no smuggling. **How to apply:** every axiom-retirement plan, every strategy card, every \"blocked by Mathlib\" instinct routes through the build queue (charter \u00a73) with a named target file and rough LOC. The phrase \"waiting for Mathlib\" is banned outside historical context. Replace with \"scheduled in Layer N at file X.lean, ~Y LOC, current priority Z.\"",
       "status": "unaudited",
       "evidence": "no rule registered",
       "count": 0,
       "rule": null
     },
     {
-      "directive": "[2026-05-03 s397] **Autonomous loop runs until tokens exhaust.** The",
+      "directive": "[2026-05-03 s397] **Autonomous loop runs until tokens exhaust.** The loop runs until rate-limit hit (429/529, retry/pivot/wait for window reset), `regime_error` (fail-closed), the SVG smoke gate fails, or the user runs `make loop-end`. **Regime=LAND is informational** \u2014 when no attackable sorrys / no housekeeping signals remain, the iteration redirects to charter build-queue work (`make build-queue`, see `docs/YANG-MILLS-CONSTRUCTION.md` \u00a73). Supersedes the prior \"loop stops on regime=LAND or hard error\" rule. **Why:** the s397 charter commits the project to a ~100 k LOC in-house construction programme; layer-build work is always available, so \"no attackable sorry\" is never a true LAND signal. **How to apply:** when regime=LAND fires, pick the highest-priority charter target via `make build-queue --priority` and start the iteration. Real stops are content-agnostic (rate-limit, fail-closed) or user-driven (`make loop-end`).",
       "status": "unaudited",
       "evidence": "no rule registered",
       "count": 0,
       "rule": null
     },
     {
-      "directive": "[2026-08-13 s837 \u00b7 **SUPERSEDED 2026-09-25 s911**, with the s826 authorization",
+      "directive": "[2026-08-13 s837] **`prop-2026-08-08-003` (the horizontalLift ODE axiom pair) is the next proof-work target**, ahead of the spectral deletions. Mischa's s826 ordering stands and is reaffirmed: it goes before `prop-2026-08-08-006` (the Clay restatement), because it is a *migration* with both replacement theorems already proved rather than a restatement. **How to apply:** retire `horizontalLift_ode_existence` and `horizontalLift_ode_uniqueness` (`Connection.lean:1156`, `:1419`) against `horizontalLift_deriv_uniqueness` / `uniqueness_axiom_refutes_zero_witness`, with a two-sided gate on what remains.",
       "status": "unaudited",
       "evidence": "no rule registered",
       "count": 0,
       "rule": null
     },
     {
-      "directive": "[2026-08-13 s837] **`prop-2026-08-08-003` (the horizontalLift ODE axiom",
+      "directive": "[2026-08-13 s837] **Correct the published done count now** (`prop-2026-08-12-011`). The 684 printed in CLAUDE.md, README and the dashboard is 2 too high \u2014 the vacuous census cannot see carriers of a contradictory axiom set. Fix the number and name the two excluded declarations in the same commit; do not wait for the taxonomy change (`prop-2026-08-05-002`). **Why:** it is a public honesty claim, it is cheap, and it has been named the cheapest item on the queue for many sessions.",
       "status": "unaudited",
       "evidence": "no rule registered",
       "count": 0,
       "rule": null
     },
     {
-      "directive": "[2026-08-13 s837] **Correct the published done count now**",
+      "directive": "[2026-08-13 s837] **Blanket level-2 authorization for infrastructure and tooling proposals.** Deploy plumbing, mirror verification, detector wiring, meta-review drift items, session-lifecycle scripts: execute without filing and waiting. **Still gated (file and wait):** anything that changes a Lean *statement*, a public *count*, or the honest-count taxonomy. **Why:** 15 open L2s were within 24\u201329 days of auto-expiry, most of them measured infrastructure fixes, and under AUTONOMY silence is rejection \u2014 the queue was converting diligence into attrition. **How to apply:** still record the work in the journal and the live feed; the proposal step is what is dropped, not the audit trail.",
       "status": "unaudited",
       "evidence": "no rule registered",
       "count": 0,
       "rule": null
     },
     {
-      "directive": "[2026-08-13 s837] **Blanket level-2 authorization for infrastructure and",
+      "directive": "[2026-08-14 s840] **Delete the jointly-inconsistent `horizontalLift_ode_*` pair now; accept the resulting open sorrys; build the non-abelian extension on its own schedule.** Mischa's decision, answering the level-3 grade question s838 surfaced. **Why:** the live defect is that two axioms in the environment jointly derive `False` \u2014 a soundness problem, not debt \u2014 and both alternatives on the table left it in place: restating consumers at the abelian grade (`Multiplicative E`, a `CommGroup`) would have narrowed the Yang-Mills road to a gauge group Yang-Mills is not about while *looking* like progress, and building the non-abelian extension first would have kept `False` derivable for the multiple sessions that takes. Holes are honest; an inconsistency is not. **How to apply:** delete the axiom pair; give the two declarations that invoke them directly (`horizontalLift_exists`, `horizontalLift_unique` \u2014 measured s840, everything else carries them only transitively) honest open statements; let the ~13 downstream declarations inherit `sorryAx` rather than a false axiom; retire `assert_axiom_cooccurrence_confined` with the pair, which is its designed end state. Expect the published done count to fall \u2014 that is the honest direction, as in the s837 684\u2192682 correction. The abelian `parallelTransportAlong` (s838) stands as a separately-scoped result and does **not** claim to cover `SU(N)`.",
       "status": "unaudited",
       "evidence": "no rule registered",
       "count": 0,
       "rule": null
     },
     {
-      "directive": "[2026-08-14 s840] **Delete the jointly-inconsistent `horizontalLift_ode_*` pair",
+      "directive": "[2026-08-12 s826] **`prop-2026-08-08-003` (the jointly-inconsistent `horizontalLift` ODE axiom pair) outranks `prop-2026-08-08-006` (the Clay axiom restatement).** Both are approved-or-open L3 statements that a load-bearing axiom is FALSE as written; Mischa's ordering is that the `horizontalLift` pair goes first because it is a *migration* rather than a *restatement* \u2014 both replacement theorems are already proved and the cost is itemised \u2014 and because it calibrates how the Clay one would go. `prop-2026-08-08-006` stays open and deprioritised, **not** rejected.",
       "status": "unaudited",
       "evidence": "no rule registered",
       "count": 0,
       "rule": null
     },
     {
-      "directive": "[2026-08-12 s826] **`prop-2026-08-08-003` (the jointly-inconsistent",
-      "status": "unaudited",
-      "evidence": "no rule registered",
-      "count": 0,
-      "rule": null
-    },
-    {
-      "directive": "[2026-06-19 s676] **Continue the validation-physics derivation program as the",
+      "directive": "[2026-06-19 s676] **Continue the validation-physics derivation program as the loop's standing sidequest until every reachable node is derived.** Replace each `PhysProof/Validation/*.lean` node's ASSERTED theoretical bound with a first-principles DERIVATION (a witness-depth upgrade, `docs/WITNESS-DEPTH.md`). The program, per-pass execution logs, and S/M/L/XL/OPEN tier accounting live in `META/derive-all-validation-physics-roadmap-2026-06-18.md`; the running state + next-pass queue live in `memory/project_validation_physics_derivation_2026_06_19.md`. Passes 1\u20133 are DONE (s674\u2013s676); **next is pass 4** \u2014 `Pauli.lean` (X/Y/Z + Bell singlet + GHZ over `TensorProduct` \u2192 unlocks Mermin/GHZ + superdense), MT-from-Robertson as the real `\u03c4\u00b7\u0394E \u2265 \u03c0\u210f/2` inequality (general Ehrenfest + fidelity ODE), and AC Josephson `V = (\u210f/2e)d\u03c6/dt`. **Why:** the auto-ranked briefing scores the open *sorry* pool, but these targets are NEW modules to build, not sorrys, so they do not self-surface \u2014 without a standing pin the loop drifts off the sidequest. This is `docs/VALIDATION-AS-PROOF.md` made load-bearing: every node whose theoretical bound becomes a theorem tightens the link from the formal apex to the measured world. **How to apply:** each loop iteration, after the regime gate, prefer the next roadmap \u00a76 pass target over an unranked charter pick; verify done-status against `git log` first (a queued item may already be shipped \u2014 pass 2 was); preserve honest scope (prove the original claim, name the reach in-module; the OPEN ~21% \u2014 SM free parameters + the mass gap \u2014 stays permanent typed sorrys, never \"derived\"); log each landing as a new roadmap execution-pass section. **Retire this directive** (mark superseded, do not delete) once all reachable S/M/L-tier roadmap nodes are derived.",
       "status": "unaudited",
       "evidence": "no rule registered",
       "count": 0,
@@ -89,14 +82,14 @@
     {
       "directive": "[pre-s310] Let `make end` emit `session_end` automatically \u2014 it handles the lifecycle.",
       "status": "warn",
-      "evidence": "15 session_end events \u2014 verify not manual",
-      "count": 15,
+      "evidence": "16 session_end events \u2014 verify not manual",
+      "count": 16,
       "rule": "audit_no_manual_session_end"
     },
     {
       "directive": "[pre-s310] Always emit SVG art, physics diagrams, creative visuals to the live feed throughout sessions.",
       "status": "pass",
-      "evidence": "~4.0 SVG/session (30 feed + 10 session artworks over 10 sessions; target 1)",
+      "evidence": "~4.1 SVG/session (31 feed + 10 session artworks over 10 sessions; target 1)",
       "count": 4,
       "rule": "audit_svg_emissions"
     },
@@ -108,7 +101,7 @@
       "rule": null
     },
     {
-      "directive": "[2026-07-09 s711] **Favor Fable 5 for sub-agents and LLM plumbing.** Claude",
+      "directive": "[2026-07-09 s711] **Favor Fable 5 for sub-agents and LLM plumbing.** Claude Fable 5 (`claude-fable-5`, Anthropic's Mythos-class tier above Opus) is the preferred model for sub-agents, workflow fleets, and the repo's `claude -p` plumbing (LLM narrative, narrative generation). Opus remains the explicit fallback when Fable 5 is unavailable (CLI rejects the model id / older harness). Functional pins should read `PHYSPROOF_LLM_MODEL` with default `claude-fable-5` rather than hardcoding. **Why:** the session briefing and agent quality should track the best available model; Mischa's s711 directive (\"the session briefing should be more robust and favor Fable 5 model\"). **How to apply:** omit the `model` param on Agent/Workflow calls when the parent session already runs Fable 5 (inherit); set `--model` via the env default in scripts. Supersedes the pre-s310 \"Always use Opus\" entry below.",
       "status": "unaudited",
       "evidence": "no rule registered",
       "count": 0,
@@ -129,14 +122,14 @@
       "rule": "audit_no_raw_lake_build"
     },
     {
-      "directive": "[2026-08-12 s815] **Run the loop until session context is full \u2014 do not hand",
+      "directive": "[2026-08-12 s815] **Run the loop until session context is full \u2014 do not hand back between iterations.** The autonomous loop's contract is that no human is in the loop; returning to Mischa after each `session-loop.sh resume` turns a self-driving loop into a manually-cranked one. Keep cycling \u2014 orient, prove, emit, journal, SVG, close out, resume \u2014 until the conversation context is genuinely exhausted, a rate limit hits, a fail-closed gate fires, or a decision is reached that is Mischa's to make (level 3/4 under `AUTONOMY.md`). **Why:** sessions 809-814 each ended with a status report and a wait, and the wait was the only thing stopping the next iteration; the work was queued and the gates were green. **How to apply:** report at the END of the run, not between iterations; surface blocking decisions immediately via a proposal and keep working on the next item rather than idling on the answer. A long unbroken run is the intended shape, not an overrun.",
       "status": "unaudited",
       "evidence": "no rule registered",
       "count": 0,
       "rule": null
     },
     {
-      "directive": "[2026-06-04 s615] **The loop always commits + pushes + deploys after every",
+      "directive": "[2026-06-04 s615] **The loop always commits + pushes + deploys after every session iteration.** No iteration's work may sit local/invisible: each `session-loop.sh resume` (and the final `end`) runs `loop_publish` \u2014 `git push origin HEAD` (the CURRENT branch, not a hardcoded `main`) plus `make deploy` (code + data + full journal push + post-deploy verify) \u2014 right after `end-session.sh` commits. **Why:** s614 ran on a feature branch, and end-session.sh's hardcoded `git push origin main` is a no-op there, so the journal + heartbeat never reached the remote or the dashboard until pushed by hand; the directive-drift audit had also logged \"0 deploys\" across recent dashboard commits. **How to apply:** the helper is resilient (a push/deploy failure logs + emits a `loop_*_fail` event but never halts the loop \u2014 next iteration retries); skip only with `LOOP_SKIP_PUBLISH=1` (offline / no creds). Supersedes the gap where the cycle synced dashboard *data* but never deployed *code* or pushed the branch.",
       "status": "unaudited",
       "evidence": "no rule registered",
       "count": 0,
@@ -159,14 +152,14 @@
     {
       "directive": "[pre-s310] Write real journal content BEFORE `session-loop resume` or `make end` \u2014 stubs get published.",
       "status": "pass",
-      "evidence": "all recent journals have substantive content",
+      "evidence": "recent journals have no named editorial defects",
       "count": 0,
       "rule": "audit_journal_content"
     },
     {
       "directive": "[pre-s310] Auto-generated journals are STUBS \u2014 always enrich before cycling.",
       "status": "pass",
-      "evidence": "all recent journals have substantive content",
+      "evidence": "recent journals have no named editorial defects",
       "count": 0,
       "rule": "audit_stub_journal_before_cycle"
     },
@@ -178,7 +171,7 @@
       "rule": "audit_git_add_new"
     },
     {
-      "directive": "[2026-10-04 s916, direct user instruction] \u201cdo all of this and ensure that all future session work carries this forward(Claude Fable will also be working)\u201d. Carry the",
+      "directive": "[2026-10-04 s916, direct user instruction] \u201cdo all of this and ensure that all future session work carries this forward(Claude Fable will also be working)\u201d. Carry the approved connected journal/heartbeat/live-activity workflow into future Claude Fable and Codex sessions through the shared [SESSION-CONTINUITY contract](docs/SESSION-CONTINUITY.md), both agent entrypoints, startup/briefing/closeout, templates and behavioral checks. Authored capsules are required from session 916. Preserve prior observations; append attributed dated outcomes and evidence. Emit frequent meaningful observable updates, use optional hypotheses only when real, and distinguish source/local/build/ replay/publication receipts. Do not manufacture success, predictions or prose to clear numerical quotas. Editorial defects remain specific diagnostics; they are not scientific STUCK events. The approved improvements are: 1. Short journal outcome capsules, proper titles, hidden frontmatter, expandable detail. 2. Shared session selection and following one question across sessions. 3. Investigation-based live activity with current target, finding, pending check, and freshness. 4. Dated resolutions preserving history, with distinct recorded/build/replay/published evidence. 5. Meaningful heartbeat reflections linked to later outcomes, with flexible prose. 6. Correct carry-forward parsing and explicit decision IDs/outcomes. 7. Content diagnostics instead of length, bullet, or prediction quotas; documentation warnings never imply a stuck proof. Also improve readable prose, reader focus mode and duplicate-analogy rendering. One coordinator reserves the session number; cooperating agents use the assigned explicit session ID. Create-only records do not make global startup concurrent-safe.",
       "status": "unaudited",
       "evidence": "no rule registered",
       "count": 0,
@@ -269,7 +262,7 @@
       "rule": null
     },
     {
-      "directive": "[2026-10-06 s920, direct user instruction] \u201censure that all header stats,",
+      "directive": "[2026-10-06 s920, direct user instruction] \u201censure that all header stats, including the progress and roadmap, are always uptodate\u201d. Every number and summary in the dashboard header \u2014 the stat pills, the Progress and Roadmap status-line summaries, and the session/sync line \u2014 reflects the current tree whenever anything is published. **Why:** a published stat that only a manual `make end` re-measures is stale by construction in every other path (memory `feedback_publish_path_measures_nothing`). **How to apply:** every path that publishes dashboard data regenerates the stores the header reads before it sends them, and a post-publish check compares the live header inputs with a fresh local derivation and says so loudly when they differ. Do not fix a stale header number by hand; fix the wiring that let it go stale.",
       "status": "unaudited",
       "evidence": "no rule registered",
       "count": 0,
@@ -361,6 +354,13 @@
     },
     {
       "directive": "[2026-04-25 s322] **Emit live-feed events at the same cadence as before** \u2014 the dashboard remains the durable record. The desktop panels are the *live* view; emissions are the *replay*. Both matter.",
+      "status": "unaudited",
+      "evidence": "no rule registered",
+      "count": 0,
+      "rule": null
+    },
+    {
+      "directive": "[2026-10-11, direct user instruction; coordination investigation, no new session reserved] **Reconcile Claude Code and Codex coordination, test concurrent theorem proving, and update the shared agent/harness context.** Mischa asked: \u201cinvestigate and revise your coordination terms accordingly, come to concensus and test and verify conncurrent therom proving. update agents.md, and anyother harness and context documentation\u201d. This authorizes the scoped contract revision in `AUTONOMY.md` v1.5 and [docs/COORDINATION.md](docs/COORDINATION.md), registry/harness safeguards and an independently authored concurrent proof fixture. It does not authorize unrelated Lean statement/count changes or revisions to permanent admissions. The evidence record is `META/coordination-consensus-2026-10-11/report.md`; instructions are not evidence of successful tests or deployed enforcement. **Superseded in part for concurrent work:** s615's deployment of the current branch, the general auto-deploy instruction, s613's direct worker heartbeat publication, and historical \u201calways use main\u201d guidance now apply through the named integrator. `main` is the published branch. Workers use claimed paths in isolated worktrees, push their own branches and submit evidence. The integrator alone allocates sessions, updates canonical stores, integrates reviewed submissions, pushes `main`, and publishes landed `origin/main` from the canonical checkout after build/smoke checks and source verification. Catch up with fast-forward-only updates; preserve dirty work and divergence for review. No automatic autostash/rebase of pushed worker branches. Fresh work starts from fetched `origin/main`; an explicitly reviewed dependency/handoff may start from its recorded exact predecessor commit. Production handoffs name the branch/tip and require that tip reachable on `origin`. Shared registry claims fence cooperating writers on the same Git common directory; expiry never grants takeover/deletion. An unassigned investigation uses local evidence without emission fallback or a fabricated session. The s916 single-coordinator and immutable-record rules continue. Adopt only the bounded implemented mechanisms and verified receipts. The universal landing/publish gates, enforced lifecycle lease, cross-machine claims and shared heavy-job scheduler remain pending; this authorization record does not claim that they exist or that running hooks have reloaded. The original proposal and all preceding directive text remain historical evidence, with this entry specifying the current operational precedence.",
       "status": "unaudited",
       "evidence": "no rule registered",
       "count": 0,
