@@ -1,0 +1,69 @@
+$ python3 tests/session-vitals-regression.py
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 0.069s
+
+OK
+
+exit=0
+
+$ python3 tests/test-budget-capsule.py
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.131s
+
+OK
+
+exit=0
+
+$ python3 tests/test-briefing-pipeline.py
+..................................
+----------------------------------------------------------------------
+Ran 34 tests in 0.780s
+
+OK
+
+exit=0
+
+$ python3 tests/test-briefing-composition.py
+Briefing composed: 6995 bytes (6KB)
+Briefing composed: 7250 bytes (7KB)
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.055s
+
+OK
+
+exit=0
+
+$ python3 tests/test-briefing-dispatch.py
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 0.735s
+
+OK
+
+exit=0
+
+$ python3 tests/test-session-make-boundaries.py
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.170s
+
+OK
+
+exit=0
+
+$ python3 tests/test-session-process-audit.py
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.111s
+
+OK
+
+exit=0
+
+$ git diff --check
+
+exit=0
+
