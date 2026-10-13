@@ -41,3 +41,24 @@ import is needed. Regenerate canonical scientific/graph/reference/validation
 reports on the combined tip and review source pins as required. No generated
 store, dashboard code, registry data or public deployment was changed by this
 worker. Branch submission, integration and public readback are separate stages.
+
+The portable build binding is in `build-status-original.json` and
+`build-binding.json`, independently reproducible with `build-input-check.py`.
+The original full build ran on the dirty base `add8b652ac539b04de6490baabed89bc7f7070ca`;
+it did not run on an already committed clean checkout. The 741 complete Lean,
+root-module, toolchain and manifest inputs archived from signed source commit
+`5716ef0f720aae44f8e5d85c6db017d2ff416a7a` reproduce the wrapper fingerprint
+`39362212dda52527f44dc0afca8f39544b3b2e4a11abfbd289a34875dc540a0c` exactly.
+The wrapper reports passed/exit 0, full target, and unchanged inputs during the
+build. The packaged full log is byte-identical to the original wrapper output.
+The unchanged lakefile is checked separately because the wrapper fingerprint
+does not include it. This binds the full build to the signed source bytes; it
+does not claim a clean-checkout build, fresh dependencies or an independent
+kernel replay. The read-only reviewer independently reproduced this binding.
+
+The bounds scanner compared zero changed bands, so its clean result alone is
+inconclusive. `preservation.json` supplies the affirmative evidence: all three
+complete measurement and prediction definitions are unchanged. The metadata
+checker initially used string sorting; the followup corrects it to the same
+path-component sorting used by the wrapper, and supplies the successful result.
+No Lean source changed and no replacement build was run for this correction.
