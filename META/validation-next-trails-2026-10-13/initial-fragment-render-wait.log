@@ -1,0 +1,63 @@
+PASS changed source shell syntax: 4 inline scripts
+--skip-server: assuming http://127.0.0.1:38585 is already running.
+Launching headless browser ...
+Navigating to http://127.0.0.1:38585/ ...
+Waiting 5s for JS rendering ...
+Screenshot saved to /home/mischa/.codex/worktrees/validation-next-trails/PhysProof/tests/dashboard-screenshot.png
+Narrative screenshot saved to /home/mischa/.codex/worktrees/validation-next-trails/PhysProof/tests/narrative-screenshot.png
+D3 visualization screenshot saved to /home/mischa/.codex/worktrees/validation-next-trails/PhysProof/tests/narrative-d3-screenshot.png
+Contradiction screenshot saved to /home/mischa/.codex/worktrees/validation-next-trails/PhysProof/tests/dashboard-contradiction-screenshot.png
+
+--- Smoke Test Results ---
+  ✓ PASS: Page is not blank (body.innerText.length > 100) (body.innerText.length = 5261)
+  ✓ PASS: #app-shell exists and is visible (exists=true, visible=true)
+  ✓ PASS: #header exists and is visible (exists=true, visible=true)
+  ✓ PASS: #content exists and is visible (exists=true, visible=true)
+  ✓ PASS: NAR-06/D-07: Reduced motion CSS media query exists (soft) (@media (prefers-reduced-motion) found: true)
+  ✓ PASS: VIZ-D3-01: D3 CDN script tag present in HTML (soft) (script[src*="d3@7"] found: true)
+  ⚠ WARN: VIZ-D3-02: Fallback content renders when D3 blocked (soft) (graphic panels have content: false)
+  ✓ PASS: VIZ-D3-03: No d3-related console errors (graceful degradation) (no d3 errors (typeof d3 guard works))
+  ✓ PASS: PAGE-ERR: No uncaught page errors since load (soft) (no uncaught page errors)
+  ✓ PASS: CTR-02: Overlay created with graph + slider (soft -- D3 blocked) (overlay: true, graph: true, slider: true)
+  ✓ PASS: CTR-03: Close button removes overlay (soft -- depends on CTR-02) (overlay removed: true)
+  ⚠ WARN: ATLAS-01: /atlas renders its root element (route not deployed here (HTTP 404))
+  ⚠ WARN: ATLAS-02: /atlas has explanatory text (> 100 chars) (route not deployed here (HTTP 404))
+  ✓ PASS: ATLAS-03: no uncaught page errors on /atlas (clean)
+  ⚠ WARN: ATLAS-04: unpublished-data state shown, or points lit (soft) (status="" fallback=false lit=-1)
+  ⚠ WARN: ATLAS-05: same-origin atlas script tag present (soft) (script=false)
+  ✓ PASS: ATLAS-06: WebGL tier under headless Chrome (report only) (gl=unknown)
+
+All hard assertions passed (5 soft warnings).
+(node:1732341) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/validation-next-trails/PhysProof/.work/validation-trails-a_psuk5e/dashboard/src/html/shell.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/validation-next-trails/PhysProof/.work/validation-trails-a_psuk5e/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+/home/mischa/.codex/worktrees/validation-dashboard-finish/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/common/CallbackRegistry.js:80
+            this._reject(callback, new Errors_js_1.TargetCloseError('Target closed'));
+                                   ^
+
+TargetCloseError: Protocol error (Runtime.callFunctionOn): Target closed
+    at CallbackRegistry.clear (/home/mischa/.codex/worktrees/validation-dashboard-finish/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/common/CallbackRegistry.js:80:36)
+    at CdpCDPSession._onClosed (/home/mischa/.codex/worktrees/validation-dashboard-finish/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/cdp/CDPSession.js:108:25)
+    at #onClose (/home/mischa/.codex/worktrees/validation-dashboard-finish/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/cdp/Connection.js:175:21)
+    at WebSocket.<anonymous> (/home/mischa/.codex/worktrees/validation-dashboard-finish/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/node/NodeWebSocketTransport.js:49:30)
+    at callListener (/home/mischa/.codex/worktrees/validation-dashboard-finish/PhysProof/tests/node_modules/ws/lib/event-target.js:290:14)
+    at WebSocket.onClose (/home/mischa/.codex/worktrees/validation-dashboard-finish/PhysProof/tests/node_modules/ws/lib/event-target.js:220:9)
+    at WebSocket.emit (node:events:514:20)
+    at WebSocket.emitClose (/home/mischa/.codex/worktrees/validation-dashboard-finish/PhysProof/tests/node_modules/ws/lib/websocket.js:273:10)
+    at Socket.socketOnClose (/home/mischa/.codex/worktrees/validation-dashboard-finish/PhysProof/tests/node_modules/ws/lib/websocket.js:1346:15)
+    at Socket.emit (node:events:514:20) {
+  cause: ProtocolError
+      at <instance_members_initializer> (/home/mischa/.codex/worktrees/validation-dashboard-finish/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/common/CallbackRegistry.js:101:14)
+      at new Callback (/home/mischa/.codex/worktrees/validation-dashboard-finish/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/common/CallbackRegistry.js:105:16)
+      at CallbackRegistry.create (/home/mischa/.codex/worktrees/validation-dashboard-finish/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/common/CallbackRegistry.js:23:26)
+      at Connection._rawSend (/home/mischa/.codex/worktrees/validation-dashboard-finish/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/cdp/Connection.js:93:26)
+      at CdpCDPSession.send (/home/mischa/.codex/worktrees/validation-dashboard-finish/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/cdp/CDPSession.js:68:33)
+      at #evaluate (/home/mischa/.codex/worktrees/validation-dashboard-finish/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/cdp/ExecutionContext.js:363:50)
+      at ExecutionContext.evaluate (/home/mischa/.codex/worktrees/validation-dashboard-finish/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/cdp/ExecutionContext.js:278:36)
+      at IsolatedWorld.evaluate (/home/mischa/.codex/worktrees/validation-dashboard-finish/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/cdp/IsolatedWorld.js:100:30)
+      at CdpFrame.evaluate (/home/mischa/.codex/worktrees/validation-dashboard-finish/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/api/Frame.js:348:43)
+      at CdpFrame.<anonymous> (/home/mischa/.codex/worktrees/validation-dashboard-finish/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/util/decorators.js:109:27)
+}
+
+Node.js v26.11.1

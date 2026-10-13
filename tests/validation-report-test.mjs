@@ -106,7 +106,7 @@ console.log('PASS same-file jumps in an already open viewer preserve the existin
 const catalogue = JSON.parse(fs.readFileSync('dashboard/src/data/unified-validation.json','utf8'));
 assert.equal(ctx.evValidCatalogue(catalogue), true);
 ctx.evEvidence = {status:'ready', rows:catalogue.rows};
-for (const name of ['margolus_levitin_saturation_coefficient','bcs_gap_ratio','buzek_hillery_universal_1to2_ceiling','lamas_linares_photon_cloning_fidelity']) {
+for (const name of ['margolus_levitin_saturation_coefficient','bcs_gap_ratio','buzek_hillery_universal_1to2_ceiling','lamas_linares_photon_cloning_fidelity','teleportation_fidelity','sdc_quantum_theoretical_maximum']) {
   const record=ctx.evRows.find(r=>r.name===name);
   const reviewed=catalogue.rows.find(r=>r.name===name);
   assert.ok(record && reviewed);
@@ -146,8 +146,25 @@ const emptyDoi=catalogue.rows.find(r=>r.doi==='');assert.ok(emptyDoi);
 const compactEmptyDoi={...emptyDoi};delete compactEmptyDoi.doi;delete compactEmptyDoi.reference;delete compactEmptyDoi.lean_def;
 assert.equal(ctx.evReviewedRow(compactEmptyDoi)?.id,emptyDoi.id);
 console.log('PASS actual production rows omit optional citation/declaration; exact identity, numeric fields and recorded DOI remain required');
-assert.match(ctx.evReviewedAdvances(), /20 reviewed bound rows/);
-assert.equal((ctx.evReviewedAdvances().match(/Reviewed derivation trail/g)||[]).length,4);
+const advances=ctx.evReviewedAdvances();
+assert.match(advances, /22 reviewed bound rows/);
+assert.equal((advances.match(/Reviewed derivation trail/g)||[]).length,6);
+assert.match(advances, /six-Pauli-input average/);
+assert.match(advances, /postselection justification/);
+assert.match(advances, /single-use, perfect-decoding theorem/);
+assert.match(advances, /general mutual-information or asymptotic capacity/);
+assert.match(advances, /Separate HOM model law/);
+assert.match(advances, /recorded visibility windows remain unreviewed as derived bounds/);
+assert.ok(advances.includes('/?file=PhysProof%2FPhysics%2FQuantum%2FHongOuMandel.lean'));
+for (const source_leads of [undefined, [], [{name:'PhysProof.unrelated_declaration'}]]) {
+  ctx.evEvidence={status:'ready',rows:catalogue.rows.map(r=>r.name==='hom_dip_hom_1987'?{...r,source_leads}:r)};
+  assert.doesNotMatch(ctx.evReviewedAdvances(), /data-ev-model-law=|Separate HOM model law/);
+}
+ctx.evEvidence={status:'ready',rows:catalogue.rows};
+for (const name of ['hom_dip_hom_1987','hom_dip_on_chip_modern','hom_classical_ceiling']) {
+  assert.match(ctx.evInspector(ctx.evRows.find(r=>r.name===name),0), /Derivation trail unreviewed/);
+  assert.doesNotMatch(ctx.evInspector(ctx.evRows.find(r=>r.name===name),0), /Reviewed derivation trail/);
+}
 assert.doesNotMatch(ctx.evInspector({...ctx.evRows.find(r=>r.name==='bcs_gap_ratio'),source_path:'Other.lean'},0), /Reviewed derivation trail/);
 const reviewed=catalogue.rows.find(r=>r.name==='bcs_gap_ratio');
 const stale={...reviewed,review_status:'stale_review'};
