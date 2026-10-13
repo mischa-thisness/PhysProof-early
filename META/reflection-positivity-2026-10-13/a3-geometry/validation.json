@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "task": "rp-a3-rectangle-geometry-2026-10-13",
+  "author": "Codex reflected-rectangle geometry worker",
+  "session_id": "954",
+  "investigation_id": "reflection-positivity-2026-10-13",
+  "recorded_at": "2026-10-13T15:00:30.470548+00:00",
+  "base_commit": "c199b5146c784bc4bb461cd5b910c258d39b3541",
+  "base_reason": "Reviewed A1 reflection-map dependency explicitly assigned by coordinator.",
+  "branch": "codex/wilson-reflected-rectangles",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean",
+  "source_sha256": "d1758a2f4cdf11545e2e9f8136be3da3a8fca60c6eb2af20438d7ee33ec84afe",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "command": "PHYSPROOF_SESSION_ID=954 PHYSPROOF_AGENT=\"Codex reflected-rectangle geometry worker\" PHYSPROOF_INVESTIGATION_ID=reflection-positivity-2026-10-13 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonReflectedRectangle",
+  "exit_code": 0,
+  "jobs": 3379,
+  "pure_kernel_guards": 42,
+  "no_sorry_guards": 4,
+  "guard_coverage": "Every new named definition and theorem has an assert_pure_kernel guard.",
+  "printed_headline_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "controls": [
+    "height-zero staple equals actual tangential leg",
+    "width-zero holonomy equals identity",
+    "both endpoints lie on plane zero",
+    "height three traverses a normal link outside closed positive half",
+    "width-five height-two staple remains local",
+    "SU2 pointwise width3 height4 gluing",
+    "swapped-direction pointwise unit square with one zero-height staple",
+    "all-real-beta width5 height2 full-action expectation"
+  ],
+  "checks": {
+    "git_diff_check": 0,
+    "sorry_tokens": 0,
+    "native_decide_tokens": 0,
+    "new_axioms": 0,
+    "declarations": 42,
+    "guarded_declarations": 42
+  },
+  "logs": {
+    "attempt-01.log": "4219c817aba97a286c760a072f25f4550847285da63725d6e907c5543ec648c1",
+    "attempt-01.log.gz": "72f4ab54a7f6bf213d3fde2d5f918974f2661e7be9b286982fa0b7a2cf0a9729",
+    "attempt-02.log": "3c025ea1019b5c59f44eac929f4cb3fec826aa01851729e5d3663a092ff5724f",
+    "attempt-02.log.gz": "a4bb4a18df9005e4f9fb7439add97dc8df9a68c9b39c06ab6bc23481fab4607f",
+    "attempt-03.log": "7888fd0f2523542899d9d9e77772508e18d91d18610a02288039b5c8c15c9bd9",
+    "attempt-03.log.gz": "93dc3d96771c31daf77421e1e9ca2045b6a2ffe45abf46625d764abc6275c09b",
+    "attempt-04.log": "5601095aad41929f9c4709a4df9eabda16eda5f301a4f2f0aa4e72c771f451fb",
+    "attempt-04.log.gz": "1a664ace562f9c09fd8613f758894acf9816886bd603e2b3d2124d1ecfe15692",
+    "attempt-05.log": "0786e901789bfec78cecff091d71a95f600a90c3eb9fc82190ef64f05446c9fb",
+    "attempt-05.log.gz": "dce2fd5d09d418c4b7703e9c488eb50cdf091462c4b2c5f08d73de7fb68a90a5",
+    "attempt-06.log": "d6aa267a67d615da9298f6520ac2f0f16ce1442023951f883bb10f5cea7ca5fb",
+    "attempt-06.log.gz": "2dfc005176ad02aeb91cbf4f139dce495c196dc365de09a71d37f8fa5592c678",
+    "attempt-07.log": "93da3784bade85a31c5990277d1207a06525021b265fff6a9c80cc69e0f0e65d",
+    "attempt-07.log.gz": "62a63686e0a69f62b2a568d655f9f95876281a03e968364cb92779aadb099076",
+    "attempt-08.log": "070bfd04454f5b57e4b70ac682274c810e313505c4500e7c2e3b3050f6dc050d",
+    "attempt-08.log.gz": "cd3f4b8012ae4a18ea4200504d6599f5e2f3f3983f75519680c940bd1434032d"
+  },
+  "cache": {
+    "private_lake_directory": true,
+    "seed": "scripts/setup-worktree.sh copy-on-write seed; Lake replayed dependencies and compiled target"
+  },
+  "iteration_notes": [
+    "Attempts 1-2 corrected negated equality, arithmetic simplification, and gauge-rank inference in real-valued expectation equalities.",
+    "Attempts 3-4 corrected reversal membership ordering and added NeZero L to measurable configuration topology.",
+    "Attempts 5-6 unfolded the concrete closed-half predicate for kernel decidability.",
+    "Attempt 7 corrected the newly requested swap observable proof to retain normalizedTrace notation; all mathematical core statements already checked.",
+    "Attempt 8 passed, including all controls and every declaration guard."
+  ],
+  "limits": [
+    "Geometric gluing has arbitrary lengths; closed-positive locality is side-four and height at most two, with distinct directions and a plane-zero base.",
+    "Full-action expectation identification is all real beta; arbitrary-P identification retains the shifted base.",
+    "No scalar reflection positivity, Cauchy-Schwarz, rectangle positivity or mass-gap result is claimed by this module.",
+    "Targeted worker build only; root import, full integration build, integration and publication belong to the integrator.",
+    "Exact submitted commit is pinned by the shared registry; source push, integration and publication remain distinct."
+  ]
+}

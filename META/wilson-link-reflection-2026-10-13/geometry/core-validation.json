@@ -1,0 +1,28 @@
+{
+  "session": 954,
+  "investigation": "wilson-link-reflection-2026-10-13",
+  "owner": "Codex link geometry worker",
+  "task": "rp-b1-link-geometry-2026-10-13",
+  "phase": "reviewed core dependency",
+  "base_commit": "210389f1f0bc0172fd1fda71b7f40d2ab404e0ad",
+  "source": "PhysProof/Physics/QFT/Constructive/WilsonLinkReflection.lean",
+  "source_sha256": "3ed17a5c1e4422adfcf2a6c73e89e863f869a6bea3ed0708364db54e2c9442b6",
+  "command": "PHYSPROOF_SESSION_ID=954 PHYSPROOF_AGENT=\"Codex link geometry worker\" PHYSPROOF_INVESTIGATION_ID=wilson-link-reflection-2026-10-13 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonLinkReflection",
+  "result": "PASS",
+  "jobs": 3380,
+  "strict_guards": 36,
+  "target_warnings": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "build_log_sha256": "dedd119af11c5d68eb52892c31594e7f079bced49dafac8e2c8fb03cda14f85b",
+  "review": {
+    "reviewer": "Codex root coordinator",
+    "verdict": "PASS",
+    "scope": "Read-only review of all 313 source lines, all 36 guards, composition order, plaquette transport, normal-leg formula and nonidentity control; reviewer compiler replay separate/pending."
+  },
+  "remaining": "Raw crossing-connector and doubled-half extended-staple rectangle identities in separately claimed WilsonLinkRectangle.lean."
+}

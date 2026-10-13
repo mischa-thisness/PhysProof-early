@@ -1,0 +1,39 @@
+ Classical.choice,
+ Quot.sound]
+ Classical.choice,
+ Quot.sound]
+ Classical.choice,
+ Quot.sound]
+ Classical.choice,
+ Quot.sound]
+ Classical.choice,
+ Quot.sound]
+ Classical.choice,
+ Quot.sound]
+ Classical.choice,
+ Quot.sound]
+ Classical.choice,
+ Quot.sound]
+ Classical.choice,
+ Quot.sound]
+ Classical.choice,
+ Quot.sound]
+✖ [3378/3378] Building PhysProof.Physics.QFT.Constructive.WilsonTorusReflection (1.6s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/wilson-reflection-map/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-reflection-map/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-reflection-map/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-reflection-map/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-reflection-map/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-reflection-map/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-reflection-map/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-reflection-map/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-reflection-map/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-reflection-map/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/wilson-reflection-map/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/wilson-reflection-map/PhysProof/PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean -o /home/mischa/.codex/worktrees/wilson-reflection-map/PhysProof/.lake/build/lib/lean/PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.olean -i /home/mischa/.codex/worktrees/wilson-reflection-map/PhysProof/.lake/build/lib/lean/PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.ilean -c /home/mischa/.codex/worktrees/wilson-reflection-map/PhysProof/.lake/build/ir/PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.c --setup /home/mischa/.codex/worktrees/wilson-reflection-map/PhysProof/.lake/build/ir/PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.setup.json --json
+error: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:373:27: unsolved goals
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:422:0: @reflectConfigEquiv : {N d L : ℕ} → Fin d → ConfigSpace N (Edge d L) ≃ᵐ ConfigSpace N (Edge d L)
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:423:0: @measurePreserving_reflectConfig_haar : ∀ {N d L : ℕ} [inst : NeZero L] (ν : Fin d),
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:424:0: @measurePreserving_reflectConfig_wilsonGibbs : ∀ {N d L : ℕ} [inst : NeZero L] (ν : Fin d) (β : ℝ),
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:425:0: @loopHolonomy_reflectWalk : ∀ {N d L : ℕ} (ν : Fin d) (U : ConfigSpace N (Edge d L)) (l : List (Edge d L × Bool)),
+error: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:448:0: assert_pure_kernel failed: 'PhysProof.WilsonTorusReflection.reflectSite_fixed_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:450:0: 'PhysProof.WilsonTorusReflection.measurePreserving_reflectConfig_haar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:451:0: 'PhysProof.WilsonTorusReflection.measurePreserving_reflectConfig_wilsonGibbs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:452:0: 'PhysProof.WilsonTorusReflection.loopHolonomy_reflectWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:453:0: 'PhysProof.WilsonTorusReflection.reflection_moves_centerFlip' depends on axioms: [propext, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+- PhysProof.Physics.QFT.Constructive.WilsonTorusReflection
+error: build failed
