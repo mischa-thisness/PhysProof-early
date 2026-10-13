@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T19:12:44.054995",
+  "generated": "2026-10-12T20:28:55.358694",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -131255,7 +131255,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean::WilsonLoopExpectation": {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 716,
+      "line": 718,
       "name": "WilsonLoopExpectation",
       "kind": "structure",
       "signature": "structure WilsonLoopExpectation where expectation : \u2115 \u2192 \u2115 \u2192 \u211d expectation_pos : \u2200 I J, 0 < expectation I J expectation_le_one : \u2200 I J, expectation I J \u2264 1",
@@ -131266,7 +131266,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean::creutzRatio_areaLaw": {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 747,
+      "line": 760,
       "name": "creutzRatio_areaLaw",
       "kind": "theorem",
       "signature": "theorem creutzRatio_areaLaw (\u03c3 : \u211d) (I J : \u2115) (hI : 1 \u2264 I) (hJ : 1 \u2264 J) : creutzRatio (fun i j => Real.exp (-\u03c3 * \u2191i * \u2191j)) I J = \u03c3",
@@ -131277,7 +131277,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean::areaLaw_implies_confinement": {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 778,
+      "line": 791,
       "name": "areaLaw_implies_confinement",
       "kind": "theorem",
       "signature": "theorem areaLaw_implies_confinement (\u03c3 : \u211d) (h\u03c3 : 0 < \u03c3) (I J : \u2115) (hI : 1 \u2264 I) (hJ : 1 \u2264 J) : 0 < creutzRatio (fun i j => Real.exp (-\u03c3 * \u2191i * \u2191j)) I J",
@@ -131288,7 +131288,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean::perimeterLaw_creutzRatio_zero": {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 794,
+      "line": 807,
       "name": "perimeterLaw_creutzRatio_zero",
       "kind": "theorem",
       "signature": "theorem perimeterLaw_creutzRatio_zero (\u03bc : \u211d) (I J : \u2115) (hI : 1 \u2264 I) (hJ : 1 \u2264 J) : creutzRatio (fun i j => Real.exp (-\u03bc * (2 * \u2191i + 2 * \u2191j))) I J = 0",
