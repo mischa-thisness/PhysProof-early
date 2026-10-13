@@ -81,9 +81,12 @@ esac
 
     def test_large_environment_cannot_bypass_git_override_guard(self):
         extra = {f"FIXTURE_BLOAT_{i}": "x" * 65000 for i in range(16)}
+        extra.update({"GIT_" + key: str(self.root / "foreign") for key in (
+            "DIR", "WORK_TREE", "COMMON_DIR", "INDEX_FILE", "OBJECT_DIRECTORY",
+            "ALTERNATE_OBJECT_DIRECTORIES", "NAMESPACE", "CONFIG", "REPLACE_REF_BASE")})
         for target in ("quick", "supersession", "loop-start", "loop-start-bg"):
             with self.subTest(target=target):
-                result = self.run_make(target, GIT_INDEX_FILE=str(self.root / "foreign-index"), **extra)
+                result = self.run_make(target, **extra)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn("GIT_*", result.stderr)
                 self.assertFalse((self.root / "git-calls").exists())

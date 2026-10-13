@@ -66,5 +66,15 @@ class FreshnessSelfTests(unittest.TestCase):
             self.assertNotIn('All doc files pass', output.getvalue())
             self.assertNotIn(': fresh', output.getvalue())
 
+    def test_exempt_historical_claim_needs_no_current_report(self):
+        module = load()
+        with tempfile.TemporaryDirectory() as tmp, patch.object(module, 'ROOT', Path(tmp)):
+            doc = Path(tmp) / 'claim.md'
+            doc.write_text('| Heartbeats | 481 | <!-- freshness-ok: historical record -->')
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                self.assertEqual(module.main(['check-doc-freshness.py', str(doc)]), 0)
+            self.assertNotIn('UNVERIFIED', output.getvalue())
+
 if __name__ == '__main__':
     unittest.main()

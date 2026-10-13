@@ -675,8 +675,11 @@ def main(argv: list[str]) -> int:
         scanned += 1
         findings = lint_file(path)
         content = Path(path).read_text()
+        lines = content.splitlines()
         unavailable = sorted({label for pattern, label, lookup, _ in CHECKS
-                              if pattern.search(content) and lookup() is None})
+                              if lookup() is None and any(
+                                  not FRESHNESS_OK.search(lines[content.count("\n", 0, match.start())])
+                                  for match in pattern.finditer(content))})
         if unavailable:
             unverified += 1
             print(f"{path}: UNVERIFIED numeric claims — source unavailable: " + "; ".join(unavailable))
