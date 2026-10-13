@@ -44,6 +44,23 @@ assert.ok(archive.includes(html), 'historical prose retained exactly');
 assert.ok(archive.includes('/api/file?path=PhysProof%2FTest.lean'));
 assert.ok(archive.startsWith('<!DOCTYPE html>') && archive.includes('name="viewport"'));
 assert.ok(archive.includes('katex@0.16.21') && archive.includes('renderMathInElement'));
+assert.ok(archive.includes('article code{overflow-wrap:anywhere}'), 'long historical inline names wrap within the archive reader');
+// Execute the exact emitted inline script, including its JavaScript escaping.
+// Only math handed to KaTeX is normalized; the retained HTML above stays exact.
+const renderer = archive.match(/<script>(window\.addEventListener\("DOMContentLoaded"[\s\S]*?)<\/script>/)?.[1];
+assert.ok(renderer, 'archive renderer is present');
+let mathOptions;
+const renderMath = (_, options) => { mathOptions = options; };
+vm.runInNewContext(renderer, {
+  window: { renderMathInElement: renderMath, addEventListener: (_, ready) => ready() },
+  document: { querySelector: () => ({}) }, renderMathInElement: renderMath,
+});
+const smallMatrix = String.raw`A = \begin{psmallmatrix}0 & -1\\ 1 & 0\end{psmallmatrix}`;
+const normalizedMatrix = String.raw`A = \left(\begin{smallmatrix}0 & -1\\ 1 & 0\end{smallmatrix}\right)`;
+assert.equal(mathOptions.preProcess(smallMatrix), normalizedMatrix);
+assert.equal(mathOptions.preProcess(smallMatrix + ' + ' + smallMatrix), normalizedMatrix + ' + ' + normalizedMatrix);
+assert.equal(mathOptions.preProcess(String.raw`x^2 + \sin\theta`), String.raw`x^2 + \sin\theta`);
+assert.equal(stored.get('paper:' + path), html, 'math display compatibility does not rewrite retained HTML');
 
 stored.set('paper-currentness', JSON.stringify(manifest));
 stored.set('sync-meta', JSON.stringify({ nonce: 'e'.repeat(32) }));

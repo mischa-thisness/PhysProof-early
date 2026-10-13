@@ -1312,12 +1312,14 @@ export async function handleApiRequest(request, env, path, url) {
           const page = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
             + '<meta name="viewport" content="width=device-width,initial-scale=1">'
             + '<title>Archived draft — ' + paperText(filePath.split('/').pop()) + '</title>'
-            + '<style>body{max-width:850px;margin:2rem auto;padding:0 1rem;font:18px/1.65 Georgia,serif;color:#222;background:#fffdf8}aside{font:16px/1.5 system-ui;margin-bottom:2rem}a{color:#075985}.katex-display{overflow:auto}pre{overflow:auto}img,svg{max-width:100%;height:auto}</style>'
+            + '<style>body{max-width:850px;margin:2rem auto;padding:0 1rem;font:18px/1.65 Georgia,serif;color:#222;background:#fffdf8}aside{font:16px/1.5 system-ui;margin-bottom:2rem}a{color:#075985}.katex-display{overflow:auto}pre{overflow:auto}article code{overflow-wrap:anywhere}img,svg{max-width:100%;height:auto}</style>'
             + '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">'
             + '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>'
             + '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>'
             + '</head><body>' + notice + '<article>' + content + '</article>'
-            + '<script>window.addEventListener("DOMContentLoaded",function(){if(window.renderMathInElement)renderMathInElement(document.querySelector("article"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});});</script></body></html>';
+            // Render the historical mathtools shorthand without altering stored
+            // HTML or prose. String.raw preserves the emitted JavaScript escapes.
+            + String.raw`<script>window.addEventListener("DOMContentLoaded",function(){if(window.renderMathInElement)renderMathInElement(document.querySelector("article"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false,preProcess:function(math){return math.split("\\begin{psmallmatrix}").join("\\left(\\begin{smallmatrix}").split("\\end{psmallmatrix}").join("\\end{smallmatrix}\\right)");}});});</script></body></html>`;
           return new Response(withGlossaryTooltips(page), { headers: { ...apiHeaders,
             'Content-Type': 'text/html; charset=utf-8', 'X-Paper-Status': 'archived' } });
         }
