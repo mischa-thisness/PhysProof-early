@@ -119,7 +119,11 @@ def _pillar_blocker_count(pillar: str) -> Optional[int]:
         if r.returncode not in (0, 1):  # 0 = shaped, 1 = blocked, 2+ = error
             return None
         payload = json.loads(r.stdout or "{}")
-        blockers = payload.get("blockers") or []
+        if not isinstance(payload, dict) or payload.get("pillar") != pillar or not isinstance(payload.get("blockers"), list):
+            return None
+        blockers = payload["blockers"]
+        if bool(blockers) != (r.returncode == 1):
+            return None
         return len(blockers)
     except Exception:
         return None
@@ -142,6 +146,18 @@ def _load_sorry_db() -> Optional[dict]:
         raise CorruptSorryDB(f".sorry-db unparseable: {exc}") from exc
     if not isinstance(data, dict):
         raise CorruptSorryDB(".sorry-db parsed but is not a JSON object")
+    entries = data.get("sorrys")
+    if not isinstance(entries, list):
+        raise CorruptSorryDB(".sorry-db must contain a sorrys array")
+    for index, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            raise CorruptSorryDB(f".sorry-db sorrys[{index}] must be an object")
+        if not isinstance(entry.get("status"), str):
+            raise CorruptSorryDB(f".sorry-db sorrys[{index}] has no valid status")
+        tags = entry.get("tags")
+        if tags is not None and (not isinstance(tags, list) or
+                                 any(not isinstance(tag, str) for tag in tags)):
+            raise CorruptSorryDB(f".sorry-db sorrys[{index}] tags must be a string array")
     return data
 
 
@@ -244,7 +260,8 @@ def _loop_consecutive_zero_commits() -> int:
         js = json.loads(state.read_text(encoding="utf-8"))
     except Exception:
         return 0
-    return int(js.get("consecutive_zero_commit_iters") or 0)
+    value = js.get("consecutive_zero_commit_iters") if isinstance(js, dict) else None
+    return value if type(value) is int and value >= 0 else 0
 
 
 def detect() -> dict:
@@ -263,7 +280,7 @@ def detect() -> dict:
             "permanent": None,
             "housekeeping_signals": [],
         }
-    if not db:
+    if db is None:
         return {
             "regime": "PROOF",
             "confidence": "low",
@@ -316,7 +333,7 @@ def detect() -> dict:
         regime = "PROOF"
         reason = f"{attackable} attackable sorry(s) available"
         confidence = "high" if attackable >= 3 else "medium"
-    elif housekeeping_signals and zero_commit_streak < 3:
+    elif housekeeping_signals:
         regime = "HOUSEKEEPING"
         reason = "; ".join(housekeeping_signals)
         confidence = "medium"
@@ -450,7 +467,7 @@ def format_capsule(data: dict) -> str:
         lines.append(
             "**Action.** Per s397 charter, LAND is informational. The autonomous "
             "loop continues; the iteration's task is to pick from `make build-queue` "
-            "(charter §3 priority order — 31 L2 axioms, 15 construction layers). "
+            "(charter §3 priority order; live counts via `make build-queue`). "
             "Real loop-stop signals are content-agnostic (rate-limit hit, fail-closed "
             "regime_error, SVG smoke gate failure) or user-driven (`make loop-end`). "
             "Consult `docs/YANG-MILLS-CONSTRUCTION.md` and `docs/LAND-CRITERIA.md`."
@@ -476,9 +493,11 @@ def main() -> int:
 
     if args.write_json:
         try:
-            Path(args.write_json).write_text(json.dumps(data, indent=2), encoding="utf-8")
+            from _atomic_json import write_json
+            write_json(args.write_json, data, trailing_newline=True)
         except Exception as exc:
             print(f"_(write-json failed: {exc})_", file=sys.stderr)
+            return 1 if args.loop_gate else 3
 
     if args.loop_gate:
         # s397 charter: LAND no longer halts the loop. All three classified

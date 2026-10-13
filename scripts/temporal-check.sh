@@ -1,135 +1,115 @@
 #!/usr/bin/env bash
-# temporal-check.sh — capture temporal awareness at session start
-#
-# Writes .temporal-state.json with:
-#   - current timestamp (ISO + human)
-#   - last session end timestamp (from JOURNAL/activity.log)
-#   - hours-since-last-session (wall-clock)
-#   - budget window status (from activity.log limits events)
-#   - day-of-week, calendar context
-#
-# Consumed by:
-#   - compose-briefing.py (Temporal capsule — session 311+)
-#   - governance-state.py (aggregator)
-#   - session-loop.sh (resume vs cold-start decisions)
-#
-# Safe to run repeatedly. Idempotent. No side effects outside
-# the state file.
-
-set -uo pipefail
+# Capture temporal evidence in this checkout. Only dated session_end events
+# establish an end time; log mtime and dateless clock prefixes do not.
+set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
+python3 - <<'PY'
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+import re
+import subprocess
+import sys
 
-STATE=".temporal-state.json"
+root = Path.cwd()
+sys.path.insert(0, str(root / 'scripts'))
+from _atomic_json import write_json
 
-now_iso=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
-now_human=$(date '+%Y-%m-%d %H:%M:%S %Z')
-now_epoch=$(date '+%s')
-dow=$(date '+%A')
-date_only=$(date '+%Y-%m-%d')
+now = datetime.now(timezone.utc)
+local = now.astimezone()
 
-# Find last session end: look for the most recent `session_end` pipeline event
-# in activity.log, or failing that, the most recent `limits` line.
-last_end_ts=""
-last_end_epoch=0
-if [ -f JOURNAL/activity.log ]; then
-    # activity.log format: [HH:MM:SS] event_type | detail
-    # We need date context — get the last file modification as an anchor.
-    # Simpler: take the last line with timestamp; if wall-clock-ambiguous,
-    # fall back to mtime of the file.
-    last_line=$(tail -200 JOURNAL/activity.log 2>/dev/null | grep -E '^\[' | tail -1 || true)
-    if [ -n "$last_line" ]; then
-        # mtime approximation — activity.log updates on every emit,
-        # so its mtime is within seconds of the last event.
-        last_end_epoch=$(stat -c '%Y' JOURNAL/activity.log 2>/dev/null || echo 0)
-        if [ "$last_end_epoch" -gt 0 ]; then
-            last_end_ts=$(date -u -d "@$last_end_epoch" '+%Y-%m-%dT%H:%M:%SZ')
-        fi
-    fi
-fi
+def parse_timestamp(value):
+    try:
+        stamp = datetime.fromisoformat(str(value).replace('Z', '+00:00'))
+        if stamp.tzinfo is not None and stamp <= now:
+            return stamp.astimezone(timezone.utc)
+    except (ValueError, TypeError, OverflowError):
+        pass
+    return None
 
-# Hours since last session
-hours_since="null"
-gap_class="unknown"
-if [ "$last_end_epoch" -gt 0 ]; then
-    diff_sec=$((now_epoch - last_end_epoch))
-    hours_since=$(awk -v s="$diff_sec" 'BEGIN { printf "%.2f", s/3600 }')
-    # Classify the gap
-    if [ "$diff_sec" -lt 1800 ]; then
-        gap_class="active"       # < 30 min — same work stream
-    elif [ "$diff_sec" -lt 14400 ]; then
-        gap_class="warm"         # < 4 hr — same day
-    elif [ "$diff_sec" -lt 86400 ]; then
-        gap_class="overnight"    # < 24 hr — next session
-    elif [ "$diff_sec" -lt 604800 ]; then
-        gap_class="multi-day"    # < 1 week
-    else
-        gap_class="long-gap"     # 1+ week — expect context drift
-    fi
-fi
+# Identified events carry UTC dates. Legacy dateless activity lines remain
+# unknown unless they include the explicit epoch appended by their producer.
+ends = []
+activity = root / 'JOURNAL/activity.log'
+lines = activity.read_text(errors='replace').splitlines() if activity.is_file() else []
+for line in lines:
+    if not re.search(r'\]\s+session_end\s*\|', line):
+        continue
+    stamp = None
+    epoch = re.search(r'\bts:(\d{9,})\b', line)
+    if epoch:
+        try:
+            candidate = datetime.fromtimestamp(int(epoch.group(1)), timezone.utc)
+            stamp = candidate if candidate <= now else None
+        except (ValueError, OverflowError, OSError):
+            pass
+    if stamp is None:
+        prefix = re.match(r'^\[([^]]+)\]', line)
+        stamp = parse_timestamp(prefix.group(1)) if prefix else None
+    if stamp:
+        ends.append((stamp, 'JOURNAL/activity.log:session_end'))
 
-# Budget snapshot from activity.log
-budget_used_pct="null"
-budget_secs_left="null"
-latest_limits=$(grep '^\[.*\] limits' JOURNAL/activity.log 2>/dev/null | tail -1 || true)
-if [ -n "$latest_limits" ]; then
-    five_h=$(echo "$latest_limits" | grep -oP '5h:\K[0-9]+/[0-9]+/[0-9]+' || true)
-    if [ -n "$five_h" ]; then
-        used=$(echo "$five_h" | cut -d/ -f1)
-        cap=$(echo  "$five_h" | cut -d/ -f2)
-        secs=$(echo "$five_h" | cut -d/ -f3)
-        if [ "$cap" -gt 0 ] 2>/dev/null; then
-            budget_used_pct=$((used * 100 / cap))
-            budget_secs_left="$secs"
-        fi
-    fi
-fi
+for path in (root / 'JOURNAL/events').glob('*/*.json'):
+    try:
+        event = json.loads(path.read_text())
+    except (OSError, ValueError):
+        continue
+    if not isinstance(event, dict) or event.get('type') != 'session_end':
+        continue
+    stamp = parse_timestamp(event.get('timestamp'))
+    if stamp:
+        ends.append((stamp, path.relative_to(root).as_posix()))
 
-# Session number (best effort — from JOURNAL/ or .session-number)
-session_num="null"
-if [ -f .session-number ]; then
-    session_num=$(cat .session-number | tr -d '[:space:]')
-elif ls JOURNAL/session-*.md >/dev/null 2>&1; then
-    session_num=$(ls JOURNAL/session-*.md | sed 's/.*session-\([0-9]\+\).md/\1/' | sort -n | tail -1)
-fi
+last_end, end_source = max(ends) if ends else (None, None)
+seconds = (now - last_end).total_seconds() if last_end else None
+if seconds is None:
+    gap_class = 'unknown'
+else:
+    gap_class = next((name for upper, name in
+                      ((1800, 'active'), (14400, 'warm'), (86400, 'overnight'),
+                       (604800, 'multi-day')) if seconds < upper), 'long-gap')
 
-# Commits since last session
-commits_today=$(git log --since="24 hours ago" --oneline 2>/dev/null | wc -l)
-commits_7d=$(git log   --since="7 days ago"    --oneline 2>/dev/null | wc -l)
+budget_pct = budget_seconds = None
+for line in reversed(lines):
+    if not re.search(r'\]\s+limits\s*\|', line):
+        continue
+    match = re.search(r'5h:(\d+)/(\d+)/(\d+)', line)
+    if match:
+        used, cap, remaining = map(int, match.groups())
+        if cap > 0:
+            budget_pct, budget_seconds = used * 100 // cap, remaining
+        break
 
-# Write state file (compact JSON, machine-readable)
-cat > "$STATE" <<EOF
-{
-  "version": 1,
-  "captured_at": "$now_iso",
-  "captured_at_human": "$now_human",
-  "date": "$date_only",
-  "day_of_week": "$dow",
-  "last_session_end": $([ -n "$last_end_ts" ] && echo "\"$last_end_ts\"" || echo "null"),
-  "hours_since_last_session": $hours_since,
-  "gap_class": "$gap_class",
-  "budget_used_pct": $budget_used_pct,
-  "budget_secs_remaining": $budget_secs_left,
-  "session_number": $session_num,
-  "commits_24h": $commits_today,
-  "commits_7d": $commits_7d
+session = None
+session_path = root / '.session-number'
+if session_path.is_file():
+    text = session_path.read_text().strip()
+    session = int(text) if re.fullmatch(r'[0-9]+', text) else None
+else:
+    numbers = [int(match.group(1)) for path in (root / 'JOURNAL').glob('session-*.md')
+               if (match := re.fullmatch(r'session-(\d+)\.md', path.name))]
+    session = max(numbers, default=None)
+
+def commits(since):
+    result = subprocess.run(['git', 'log', '--since=' + since, '--format=%H'],
+                            capture_output=True, text=True, timeout=15, check=False)
+    return len(result.stdout.splitlines()) if result.returncode == 0 else None
+
+state = {
+    'version': 1, 'captured_at': now.strftime('%Y-%m-%dT%H:%M:%SZ'),
+    'captured_at_human': local.strftime('%Y-%m-%d %H:%M:%S %Z'),
+    'date': local.strftime('%Y-%m-%d'), 'day_of_week': local.strftime('%A'),
+    'last_session_end': last_end.strftime('%Y-%m-%dT%H:%M:%SZ') if last_end else None,
+    'last_session_end_source': end_source,
+    'hours_since_last_session': round(seconds / 3600, 2) if seconds is not None else None,
+    'gap_class': gap_class, 'budget_used_pct': budget_pct,
+    'budget_secs_remaining': budget_seconds, 'session_number': session,
+    'commits_24h': commits('24 hours ago'), 'commits_7d': commits('7 days ago'),
 }
-EOF
-
-# Human-readable preview (only if stdout is a tty, avoids spam in pipelines)
-if [ -t 1 ]; then
-    echo "Temporal state captured → $STATE"
-    echo "  Now:            $now_human ($dow)"
-    if [ -n "$last_end_ts" ]; then
-        echo "  Last session:   $last_end_ts ($gap_class — ${hours_since}h ago)"
-    else
-        echo "  Last session:   unknown"
-    fi
-    if [ "$budget_used_pct" != "null" ]; then
-        mins=$((budget_secs_left / 60))
-        echo "  Reset countdown: ${mins}m until refresh (${budget_used_pct}% of 5h window elapsed)"
-    fi
-    if [ "$session_num" != "null" ]; then
-        echo "  Session:        $session_num"
-    fi
-    echo "  Commits:        $commits_today (24h) / $commits_7d (7d)"
-fi
+write_json(root / '.temporal-state.json', state, trailing_newline=True)
+if sys.stdout.isatty():
+    print('Temporal state captured → .temporal-state.json')
+    print('  Now:          ' + state['captured_at_human'])
+    print('  Last session: ' + (state['last_session_end'] or 'unknown (no dated session_end evidence)'))
+    print('  Session:      ' + str(session if session is not None else 'unknown'))
+PY
