@@ -1,0 +1,107 @@
+10:37AM INF 0 commits scanned.
+10:37AM INF scanned ~796 bytes (796 bytes) in 22.2ms
+10:37AM INF no leaks found
+test-bound-widening: /tmp/tmp.CASX2fIvCj
+
+Case A — widen one bound (expect exit 1):
+  ok   — exit code is 1
+  ok   — names the widened bound
+  ok   — does not flag the tightened bound
+  ok   — does not flag the unchanged bound
+  ok   — reports an upper-bound widening
+
+Case B — tighten one bound only (expect exit 0):
+  ok   — exit code is 0
+  ok   — reports no widenings
+
+Case C — changed bound is not a rational literal (expect exit 2):
+  ok   — exit code is 2
+  ok   — reports a parse error
+  ok   — names the offending bound
+
+Case D — widen theoreticalBound:= and ⊆ Set.Icc forms (expect exit 1):
+  ok   — exit code is 1
+  ok   — names the widened field bound
+  ok   — names the widened subset bound
+  ok   — reports a lower-bound widening
+  ok   — reports an upper-bound widening
+
+Case E — insert an anonymous instance above another (expect exit 0):
+10:37AM INF 0 commits scanned.
+10:37AM INF scanned ~102 bytes (102 bytes) in 20.5ms
+10:37AM INF no leaks found
+  ok   — exit code is 0
+  ok   — reports no widenings
+
+PASS — all assertions held.
+================================================================
+HONESTY MACHINERY SELF-TEST — 10/10 detectors pass
+================================================================
+  [PASS] conditional-form       flagged=4
+  [PASS] axiom-discharge        flagged=7
+  [PASS] exfalso-vacuous        flagged=4
+  [PASS] vacuous                flagged=38
+  [PASS] unused-hypothesis      flagged=3
+  [PASS] totalised-operator-axiom flagged=2
+  [PASS] tautology              flagged=22
+  [PASS] degenerate-witness     flagged=6
+  [PASS] name-claim             flagged=3
+  [PASS] trust-factor           flagged=5
+================================================================
+Report: .honesty-self-test.json
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.068s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.154s
+
+OK
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.135s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.881s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.076s
+
+OK
+Briefing composed: 6995 bytes (6KB)
+Briefing composed: 7250 bytes (7KB)
+...........................
+----------------------------------------------------------------------
+Ran 27 tests in 0.294s
+
+OK
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.472s
+
+OK
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 1.117s
+
+OK
+........................
+----------------------------------------------------------------------
+Ran 24 tests in 3.126s
+
+OK
+.............................................
+----------------------------------------------------------------------
+Ran 45 tests in 0.082s
+
+OK
+SELF-TEST: 8 fixtures PASS
+SELF-TEST FAILURES:
+  - heartbeats-stale: assertion failed. findings=0: []
+make: *** [Makefile:541: test] Error 2

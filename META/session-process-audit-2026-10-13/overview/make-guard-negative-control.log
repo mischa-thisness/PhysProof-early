@@ -1,0 +1,41 @@
+FFFF
+======================================================================
+FAIL: test_large_environment_cannot_bypass_git_override_guard (boundaries.MakeBoundaryTests.test_large_environment_cannot_bypass_git_override_guard) (target='quick')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-process-audit/PhysProof/tests/test-session-make-boundaries.py", line 90, in test_large_environment_cannot_bypass_git_override_guard
+    self.assertNotEqual(result.returncode, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_large_environment_cannot_bypass_git_override_guard (boundaries.MakeBoundaryTests.test_large_environment_cannot_bypass_git_override_guard) (target='supersession')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-process-audit/PhysProof/tests/test-session-make-boundaries.py", line 91, in test_large_environment_cannot_bypass_git_override_guard
+    self.assertIn("GIT_*", result.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'GIT_*' not found in 'make: *** [Makefile:288: supersession] Error 2\n'
+
+======================================================================
+FAIL: test_large_environment_cannot_bypass_git_override_guard (boundaries.MakeBoundaryTests.test_large_environment_cannot_bypass_git_override_guard) (target='loop-start')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-process-audit/PhysProof/tests/test-session-make-boundaries.py", line 91, in test_large_environment_cannot_bypass_git_override_guard
+    self.assertIn("GIT_*", result.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'GIT_*' not found in 'bash: scripts/session-loop.sh: No such file or directory\nmake: *** [Makefile:240: loop-start] Error 127\n'
+
+======================================================================
+FAIL: test_large_environment_cannot_bypass_git_override_guard (boundaries.MakeBoundaryTests.test_large_environment_cannot_bypass_git_override_guard) (target='loop-start-bg')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-process-audit/PhysProof/tests/test-session-make-boundaries.py", line 90, in test_large_environment_cannot_bypass_git_override_guard
+    self.assertNotEqual(result.returncode, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.122s
+
+FAILED (failures=4)
