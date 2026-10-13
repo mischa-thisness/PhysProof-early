@@ -1,0 +1,11 @@
+# Briefing producer ordering followup — 2026-10-13
+
+Independent review of the combined parent branch found a real race after the startup governance-ordering repair: the composer still warmed `regime-detect.py` and `governance-state.py` concurrently. With an old LAND file and a delayed PROOF detector, the actual warmup executor returned a PROOF regime capsule alongside a LAND governance capsule. The self-audit also ran concurrently with the producers it was meant to inspect.
+
+Review also identified a regression introduced by the first briefing patch: `regime-detect.py` uses exits 1 and 2 to report valid HOUSEKEEPING and LAND classifications. The generic nonzero-helper diagnostic incorrectly labelled these as process failures.
+
+This followup removes governance and self-audit from parallel warmup. Governance runs after the detector completes; self-audit runs late, after the completed producers. The detector receives a unique temporary JSON output. Exit 0/1/2 is accepted only when the fresh payload has the corresponding PROOF/HOUSEKEEPING/LAND schema and matches the emitted capsule, with no stderr error. Only that validated payload replaces `.regime.json`. Missing/invalid output, conflicting status, exceptions and timeout remain failed classifications. On failure an explicit `regime_error` replaces stale generated state where writable, governance does not run against the old file, and the objective uses in-process failure state even if persisting that failure is itself impossible.
+
+The 34 pipeline cases pass, including seven new tests: legitimate classified exit codes, failed/missing/mismatched payloads, timeout, malformed schema, failed-state persistence refusal, governance refusal after failure, and delayed producer ordering through actual composition. The first fix's 27 cases continue to pass. Three composition tests, ten dispatch tests, 23 existing session-workflow tests, manifest consistency and syntax/whitespace checks also pass. `ordering-before.txt` applies the expanded suite to first-fix commit `42b7d926ea00fdbb3a572c13bc2c178683605f2d`; `ordering-validation.txt` records the repaired results and the JSON receipt binds source hashes.
+
+This is source/fixture evidence. No global lifecycle, live emission, deployment, publication or running-hook adoption was performed. Original audit evidence remains unchanged.
