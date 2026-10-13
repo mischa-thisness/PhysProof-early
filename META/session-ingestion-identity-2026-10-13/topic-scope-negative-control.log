@@ -1,0 +1,89 @@
+FFFFFFF
+======================================================================
+FAIL: test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core (__main__.BriefingPipelineTests.test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core) (topics='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-ingestion-identity/PhysProof/tests/test-briefing-pipeline.py", line 448, in test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core
+    self.assert_marker_unverified(self.marker('--transcript', str(transcript), env_extra=env))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/session-ingestion-identity/PhysProof/tests/test-briefing-pipeline.py", line 402, in assert_marker_unverified
+    self.assertIn('UNDETERMINED', result.stdout)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNDETERMINED' not found in 'Session briefing: 2 lines\nWriting session-start timestamp: .state/stamps/briefing-ingested\nSession anchored at 2026-10-13T17:13:47-06:00 (timestamp only — not a compliance claim)\n\nCONTRACT MET: 4/4 mandated docs fully read in the supplied transcript.\nAdvisory topic scope: core only; this snapshot grants no dispatch permission.\n\n\nACTIVITY REMINDER: report meaningful changes and evidence; frequency is not an event quota.\n  emit.sh strategy <target> "..."       — declare approach before acting\n  emit.sh discovery <target> "..."      — found key lemma / structure\n  emit.sh pivot <target> "..."          — strategy failed, switching\n  emit.sh stuck <target> "..."          — hit hard blocker with named referent\n  emit.sh counterexample <target> "..." — statement is false (concrete witness)\n  emit.sh calibration <target> "..."    — prediction vs reality mismatch\n  emit.sh connection <target> "..."     — cross-domain link (subsumes question/translation)\n  emit.sh pattern <target> "..."        — reusable approach\n  emit.sh insight <target> "<svg...>"   — unexpected finding (SVG payloads welcome)\n  emit.sh explain <target> "..." 1      — physics intuition, depth 1 (general audience)\n  emit.sh milestone <target> "..."      — module sorry-free\n\nBriefing SVG generation/emission was attempted; publication requires separate readback.\nThis timestamp does not authorize dispatch; the transcript documentation check remains separate.\n'
+
+======================================================================
+FAIL: test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core (__main__.BriefingPipelineTests.test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core) (topics='   ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-ingestion-identity/PhysProof/tests/test-briefing-pipeline.py", line 448, in test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core
+    self.assert_marker_unverified(self.marker('--transcript', str(transcript), env_extra=env))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/session-ingestion-identity/PhysProof/tests/test-briefing-pipeline.py", line 402, in assert_marker_unverified
+    self.assertIn('UNDETERMINED', result.stdout)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNDETERMINED' not found in 'Session briefing: 2 lines\nWriting session-start timestamp: .state/stamps/briefing-ingested\nSession anchored at 2026-10-13T17:13:47-06:00 (timestamp only — not a compliance claim)\n\nCONTRACT MET: 4/4 mandated docs fully read in the supplied transcript.\nAdvisory topic scope: core only; this snapshot grants no dispatch permission.\n\n\nACTIVITY REMINDER: report meaningful changes and evidence; frequency is not an event quota.\n  emit.sh strategy <target> "..."       — declare approach before acting\n  emit.sh discovery <target> "..."      — found key lemma / structure\n  emit.sh pivot <target> "..."          — strategy failed, switching\n  emit.sh stuck <target> "..."          — hit hard blocker with named referent\n  emit.sh counterexample <target> "..." — statement is false (concrete witness)\n  emit.sh calibration <target> "..."    — prediction vs reality mismatch\n  emit.sh connection <target> "..."     — cross-domain link (subsumes question/translation)\n  emit.sh pattern <target> "..."        — reusable approach\n  emit.sh insight <target> "<svg...>"   — unexpected finding (SVG payloads welcome)\n  emit.sh explain <target> "..." 1      — physics intuition, depth 1 (general audience)\n  emit.sh milestone <target> "..."      — module sorry-free\n\nBriefing SVG generation/emission was attempted; publication requires separate readback.\nThis timestamp does not authorize dispatch; the transcript documentation check remains separate.\n'
+
+======================================================================
+FAIL: test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core (__main__.BriefingPipelineTests.test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core) (topics=',')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-ingestion-identity/PhysProof/tests/test-briefing-pipeline.py", line 448, in test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core
+    self.assert_marker_unverified(self.marker('--transcript', str(transcript), env_extra=env))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/session-ingestion-identity/PhysProof/tests/test-briefing-pipeline.py", line 402, in assert_marker_unverified
+    self.assertIn('UNDETERMINED', result.stdout)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNDETERMINED' not found in 'Session briefing: 2 lines\nWriting session-start timestamp: .state/stamps/briefing-ingested\nSession anchored at 2026-10-13T17:13:47-06:00 (timestamp only — not a compliance claim)\n\nCONTRACT MET: 4/4 mandated docs fully read in the supplied transcript.\nAdvisory topic scope: core only; this snapshot grants no dispatch permission.\n\n\nACTIVITY REMINDER: report meaningful changes and evidence; frequency is not an event quota.\n  emit.sh strategy <target> "..."       — declare approach before acting\n  emit.sh discovery <target> "..."      — found key lemma / structure\n  emit.sh pivot <target> "..."          — strategy failed, switching\n  emit.sh stuck <target> "..."          — hit hard blocker with named referent\n  emit.sh counterexample <target> "..." — statement is false (concrete witness)\n  emit.sh calibration <target> "..."    — prediction vs reality mismatch\n  emit.sh connection <target> "..."     — cross-domain link (subsumes question/translation)\n  emit.sh pattern <target> "..."        — reusable approach\n  emit.sh insight <target> "<svg...>"   — unexpected finding (SVG payloads welcome)\n  emit.sh explain <target> "..." 1      — physics intuition, depth 1 (general audience)\n  emit.sh milestone <target> "..."      — module sorry-free\n\nBriefing SVG generation/emission was attempted; publication requires separate readback.\nThis timestamp does not authorize dispatch; the transcript documentation check remains separate.\n'
+
+======================================================================
+FAIL: test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core (__main__.BriefingPipelineTests.test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core) (topics=' , , ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-ingestion-identity/PhysProof/tests/test-briefing-pipeline.py", line 448, in test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core
+    self.assert_marker_unverified(self.marker('--transcript', str(transcript), env_extra=env))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/session-ingestion-identity/PhysProof/tests/test-briefing-pipeline.py", line 402, in assert_marker_unverified
+    self.assertIn('UNDETERMINED', result.stdout)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNDETERMINED' not found in 'Session briefing: 2 lines\nWriting session-start timestamp: .state/stamps/briefing-ingested\nSession anchored at 2026-10-13T17:13:47-06:00 (timestamp only — not a compliance claim)\n\nCONTRACT MET: 4/4 mandated docs fully read in the supplied transcript.\nAdvisory topic scope: core only; this snapshot grants no dispatch permission.\n\n\nACTIVITY REMINDER: report meaningful changes and evidence; frequency is not an event quota.\n  emit.sh strategy <target> "..."       — declare approach before acting\n  emit.sh discovery <target> "..."      — found key lemma / structure\n  emit.sh pivot <target> "..."          — strategy failed, switching\n  emit.sh stuck <target> "..."          — hit hard blocker with named referent\n  emit.sh counterexample <target> "..." — statement is false (concrete witness)\n  emit.sh calibration <target> "..."    — prediction vs reality mismatch\n  emit.sh connection <target> "..."     — cross-domain link (subsumes question/translation)\n  emit.sh pattern <target> "..."        — reusable approach\n  emit.sh insight <target> "<svg...>"   — unexpected finding (SVG payloads welcome)\n  emit.sh explain <target> "..." 1      — physics intuition, depth 1 (general audience)\n  emit.sh milestone <target> "..."      — module sorry-free\n\nBriefing SVG generation/emission was attempted; publication requires separate readback.\nThis timestamp does not authorize dispatch; the transcript documentation check remains separate.\n'
+
+======================================================================
+FAIL: test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core (__main__.BriefingPipelineTests.test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core) (topics='proof,')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-ingestion-identity/PhysProof/tests/test-briefing-pipeline.py", line 448, in test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core
+    self.assert_marker_unverified(self.marker('--transcript', str(transcript), env_extra=env))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/session-ingestion-identity/PhysProof/tests/test-briefing-pipeline.py", line 402, in assert_marker_unverified
+    self.assertIn('UNDETERMINED', result.stdout)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNDETERMINED' not found in 'Session briefing: 2 lines\nWriting session-start timestamp: .state/stamps/briefing-ingested\nSession anchored at 2026-10-13T17:13:47-06:00 (timestamp only — not a compliance claim)\n\nCONTRACT NOT MET: supplied transcript has unread or partial files (10 mandated).\nAdvisory topic scope: proof; this snapshot grants no dispatch permission.\n\n\nACTIVITY REMINDER: report meaningful changes and evidence; frequency is not an event quota.\n  emit.sh strategy <target> "..."       — declare approach before acting\n  emit.sh discovery <target> "..."      — found key lemma / structure\n  emit.sh pivot <target> "..."          — strategy failed, switching\n  emit.sh stuck <target> "..."          — hit hard blocker with named referent\n  emit.sh counterexample <target> "..." — statement is false (concrete witness)\n  emit.sh calibration <target> "..."    — prediction vs reality mismatch\n  emit.sh connection <target> "..."     — cross-domain link (subsumes question/translation)\n  emit.sh pattern <target> "..."        — reusable approach\n  emit.sh insight <target> "<svg...>"   — unexpected finding (SVG payloads welcome)\n  emit.sh explain <target> "..." 1      — physics intuition, depth 1 (general audience)\n  emit.sh milestone <target> "..."      — module sorry-free\n\nBriefing SVG generation/emission was attempted; publication requires separate readback.\nThis timestamp does not authorize dispatch; the transcript documentation check remains separate.\n'
+
+======================================================================
+FAIL: test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core (__main__.BriefingPipelineTests.test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core) (topics=',proof')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-ingestion-identity/PhysProof/tests/test-briefing-pipeline.py", line 448, in test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core
+    self.assert_marker_unverified(self.marker('--transcript', str(transcript), env_extra=env))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/session-ingestion-identity/PhysProof/tests/test-briefing-pipeline.py", line 402, in assert_marker_unverified
+    self.assertIn('UNDETERMINED', result.stdout)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNDETERMINED' not found in 'Session briefing: 2 lines\nWriting session-start timestamp: .state/stamps/briefing-ingested\nSession anchored at 2026-10-13T17:13:48-06:00 (timestamp only — not a compliance claim)\n\nCONTRACT NOT MET: supplied transcript has unread or partial files (10 mandated).\nAdvisory topic scope: proof; this snapshot grants no dispatch permission.\n\n\nACTIVITY REMINDER: report meaningful changes and evidence; frequency is not an event quota.\n  emit.sh strategy <target> "..."       — declare approach before acting\n  emit.sh discovery <target> "..."      — found key lemma / structure\n  emit.sh pivot <target> "..."          — strategy failed, switching\n  emit.sh stuck <target> "..."          — hit hard blocker with named referent\n  emit.sh counterexample <target> "..." — statement is false (concrete witness)\n  emit.sh calibration <target> "..."    — prediction vs reality mismatch\n  emit.sh connection <target> "..."     — cross-domain link (subsumes question/translation)\n  emit.sh pattern <target> "..."        — reusable approach\n  emit.sh insight <target> "<svg...>"   — unexpected finding (SVG payloads welcome)\n  emit.sh explain <target> "..." 1      — physics intuition, depth 1 (general audience)\n  emit.sh milestone <target> "..."      — module sorry-free\n\nBriefing SVG generation/emission was attempted; publication requires separate readback.\nThis timestamp does not authorize dispatch; the transcript documentation check remains separate.\n'
+
+======================================================================
+FAIL: test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core (__main__.BriefingPipelineTests.test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core) (topics='proof, ,lifecycle')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/session-ingestion-identity/PhysProof/tests/test-briefing-pipeline.py", line 448, in test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core
+    self.assert_marker_unverified(self.marker('--transcript', str(transcript), env_extra=env))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/session-ingestion-identity/PhysProof/tests/test-briefing-pipeline.py", line 402, in assert_marker_unverified
+    self.assertIn('UNDETERMINED', result.stdout)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNDETERMINED' not found in 'Session briefing: 2 lines\nWriting session-start timestamp: .state/stamps/briefing-ingested\nSession anchored at 2026-10-13T17:13:48-06:00 (timestamp only — not a compliance claim)\n\nCONTRACT NOT MET: supplied transcript has unread or partial files (15 mandated).\nAdvisory topic scope: proof, lifecycle; this snapshot grants no dispatch permission.\n\n\nACTIVITY REMINDER: report meaningful changes and evidence; frequency is not an event quota.\n  emit.sh strategy <target> "..."       — declare approach before acting\n  emit.sh discovery <target> "..."      — found key lemma / structure\n  emit.sh pivot <target> "..."          — strategy failed, switching\n  emit.sh stuck <target> "..."          — hit hard blocker with named referent\n  emit.sh counterexample <target> "..." — statement is false (concrete witness)\n  emit.sh calibration <target> "..."    — prediction vs reality mismatch\n  emit.sh connection <target> "..."     — cross-domain link (subsumes question/translation)\n  emit.sh pattern <target> "..."        — reusable approach\n  emit.sh insight <target> "<svg...>"   — unexpected finding (SVG payloads welcome)\n  emit.sh explain <target> "..." 1      — physics intuition, depth 1 (general audience)\n  emit.sh milestone <target> "..."      — module sorry-free\n\nBriefing SVG generation/emission was attempted; publication requires separate readback.\nThis timestamp does not authorize dispatch; the transcript documentation check remains separate.\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.666s
+
+FAILED (failures=7)

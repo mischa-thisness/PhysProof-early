@@ -439,6 +439,14 @@ class BriefingPipelineTests(unittest.TestCase):
                     transcript.write_text(raw)
                 self.assert_marker_unverified(self.marker('--transcript', str(transcript), env_extra=env))
 
+    def test_marker_empty_or_malformed_topic_rows_cannot_shrink_to_core(self):
+        transcript, env, _ = self.reading_marker_fixture(topics='')
+        for topics in ['', '   ', ',', ' , , ', 'proof,', ',proof', 'proof, ,lifecycle']:
+            with self.subTest(topics=topics):
+                (self.root / '.session-briefing.md').write_text(
+                    '# Session 17 Briefing — fixture\nSelected topics: ' + topics + '\n')
+                self.assert_marker_unverified(self.marker('--transcript', str(transcript), env_extra=env))
+
     def test_marker_incomplete_caller_cannot_borrow_peer_reads(self):
         transcript, env, _ = self.reading_marker_fixture()
         transcript.write_text('{"type":"assistant","message":{"content":[{"type":"text","text":"Synthetic zero-read control"}]}}\n')
