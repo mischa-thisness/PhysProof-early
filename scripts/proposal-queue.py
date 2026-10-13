@@ -26,6 +26,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import fcntl
+import time
+from contextlib import contextmanager
 import sys
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -46,11 +49,48 @@ def _load() -> dict[str, Any]:
         return {"version": 1, "proposals": []}
     with QUEUE_PATH.open() as f:
         data = json.load(f)
-    if "proposals" not in data:
-        data["proposals"] = []
-    if "version" not in data:
-        data["version"] = 1
+    if not isinstance(data, dict) or data.get("version") != 1 or not isinstance(data.get("proposals"), list):
+        raise ValueError("proposal queue must be a version-1 object with a proposals array")
+    ids = set()
+    for entry in data["proposals"]:
+        if not isinstance(entry, dict):
+            raise ValueError("proposal entries must be objects")
+        for key in ("id", "title", "rationale", "created_at", "expires_at"):
+            if not isinstance(entry.get(key), str) or not entry[key].strip():
+                raise ValueError(f"proposal entry has no valid {key}")
+        if entry["id"] in ids:
+            raise ValueError(f"duplicate proposal id: {entry['id']}")
+        ids.add(entry["id"])
+        if entry.get("status") not in VALID_STATUSES or entry.get("level") not in (1, 2, 3):
+            raise ValueError(f"proposal {entry['id']} has invalid status or level")
+        _parse_iso(entry["created_at"])
+        _parse_iso(entry["expires_at"])
     return data
+
+
+@contextmanager
+def queue_lock():
+    """Serialize the full read/modify/write transaction, not only the rename.
+
+    The separate lock inode survives atomic replacement of QUEUE_PATH. This
+    coordinates cooperating commands in one checkout; task claims still govern
+    ownership and merges across worktrees.
+    """
+    with QUEUE_PATH.with_name(QUEUE_PATH.name + ".lock").open("a") as lock:
+        deadline = time.monotonic() + 10
+        while True:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("proposal queue lock timed out after 10 seconds")
+                time.sleep(0.05)
+        try:
+            yield
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
+
 
 
 def _save(data: dict[str, Any]) -> None:
@@ -74,7 +114,9 @@ def _parse_iso(s: str) -> datetime:
 def _next_id(data: dict[str, Any], now: datetime) -> str:
     prefix = f"prop-{now.strftime('%Y-%m-%d')}"
     same_day = [p["id"] for p in data["proposals"] if p["id"].startswith(prefix)]
-    seq = len(same_day) + 1
+    sequences = [int(pid.rsplit("-", 1)[1]) for pid in same_day
+                 if pid.rsplit("-", 1)[1].isdigit()]
+    seq = max(sequences, default=0) + 1
     return f"{prefix}-{seq:03d}"
 
 
@@ -87,7 +129,7 @@ def _find(data: dict[str, Any], proposal_id: str) -> dict[str, Any]:
 
 
 def cmd_new(args: argparse.Namespace) -> None:
-    if not args.title or not args.rationale:
+    if not args.title.strip() or not args.rationale.strip():
         print("error: --title and --rationale are required", file=sys.stderr)
         sys.exit(1)
     if args.level not in {1, 2, 3}:
@@ -273,7 +315,14 @@ def main() -> None:
     p_stats.set_defaults(func=cmd_stats)
 
     args = parser.parse_args()
-    args.func(args)
+    try:
+        if args.cmd in {"new", "approve", "reject", "withdraw", "expire"}:
+            with queue_lock():
+                args.func(args)
+        else:
+            args.func(args)
+    except (ValueError, OSError, TimeoutError) as exc:
+        parser.exit(1, f"error: {exc}\n")
 
 
 if __name__ == "__main__":

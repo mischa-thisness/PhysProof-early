@@ -1,0 +1,30 @@
+# Session governance audit — 2026-10-13
+
+Seven governance and temporal scripts now reject several false-success paths and preserve proposal updates under concurrent CLI use. Twenty isolated regression tests pass; the original seven-test subset reproduced eight assertion failures and three crashes before repair. The historical proposal queue, scientific records, contracts and canonical session state were not edited.
+
+The worker branch is `codex/session-governance-audit`, based on fetched `origin/main` at `f965fdf8438e21d9178a0a6d2ea298c49b904fdf`. Claims are `session-governance-audit-2026-10-13` and `session-temporal-audit-2026-10-13`. Author: Codex governance audit worker. No session was allocated; no emitters or global lifecycle ran. The exact submitted revision is the signed commit containing this report, to be supplied separately in the handoff.
+
+## Repairs and evidence
+
+- `directive-audit.py`: reads complete multiline directives, excludes superseded prefixes even when wrapped, and retains explicitly active amendments after the historical section. Recent journals sort by numeric session ID. It calls the existing content-diagnostic validator instead of treating short journals as phantom sessions. Documented stop reasons remain visible with explicit lifetime scope. Missing directives and rule exceptions produce a nonzero CLI status; advisory warnings still return zero. Report replacement is atomic.
+- `governance-state.py`: unavailable proposal and proof-kind evidence remains unknown instead of implying zero findings; stale census evidence is unavailable. Anchor summaries explicitly identify their path-count heuristic rather than claiming kernel cleanliness. Uses the same directive parser as the audit. First review is due immediately and monthly cadence is represented. Legacy temporal snapshots without dated-event provenance no longer establish session completion; snapshot capture time remains visible. Budget percentage is allowance usage, not elapsed time. JSON writes are atomic.
+- `proposal-queue.py`: a bounded cooperative lock covers the entire CLI read/modify/write transaction. Twenty simultaneous fixture writers retained all twenty unique entries. IDs advance beyond the largest existing daily suffix rather than colliding after gaps. Invalid store shape/duplicate IDs and whitespace-only new entries are rejected. Approval, expiry and repeated-resolution tests preserve prior records and unknown fields. The lock is local to one checkout; registry ownership still governs worktree writes and merges.
+- `meta-review.py`: missing/invalid scientific or approval inputs remain unaudited; stale scientific census remains unaudited. Numeric journal ordering avoids the session-1000 boundary error. Only explicit unreviewed-draft markers support phantom diagnostics. Directive checks use current inputs in memory, eliminating stale-cache success and writes during `--dry-run`. `--json` is parseable even when due-state notices are printed. Empty activity windows do not produce fabricated per-session averages. State writes are atomic, and an identical already-open/approved daily drift proposal is not duplicated.
+- `regime-detect.py`: malformed sorry arrays, row shapes/statuses/tags reach the documented `regime_error` path with empty JSON stdout and failing loop gate. Valid local sorry data still passes schema validation. A zero-commit streak does not hide known housekeeping work. Invalid pillar result shapes cannot claim SHAPED, and a failed requested JSON receipt write exits nonzero. The LAND capsule uses live build-queue counts instead of a stale literal.
+- `mandatory_docs.py`: normalizes dot components and symlinks before routing files, rejects paths outside the project, and handles invalid selection consistently for full-inventory JSON output.
+- `temporal-check.sh`: obtains last completion only from explicitly dated/epoch-bearing `session_end` activity or archived events. Dateless logs and their mtimes remain unknown. Malformed session numbers produce JSON null. Python serialization and atomic replacement prevent malformed or truncated state files. Git errors report unavailable commit counts rather than zero.
+
+## Validation
+
+`validation.json` binds the source hashes to commands and saved outputs. `baseline-tests.log` preserves the reproduced pre-repair failures. The regression suite uses temporary fixture repositories, mocked input readers, and concurrent local subprocesses; it does not invoke live startup, closeout, daemons, publication or a Lean compiler.
+
+- `python3 scripts/tests/test-session-governance.py`: 20 tests passed.
+- `python3 scripts/meta-review.py --self-test`: 13 must-fire, 23 must-not-fire and two check-level vocabulary fixtures passed.
+- Python compilation of the six changed Python scripts, shell parsing, full documentation inventory validation, and `git diff --check`: passed.
+- Read-only import checks against this checkout accepted the actual 866-row sorry DB schema and rendered current advisory checks without exceptions. This is input compatibility evidence, not scientific revalidation. `current-read-only-audit.json` preserves the local advisory output.
+
+## Remaining boundaries
+
+The directive and meta-review engines remain advisory heuristics; commit-message references do not establish actions or human authorization. Activity-window estimates and path-based anchor counts are not a complete event or Lean dependency audit. Proposal auto-deduplication is best effort around the existing single governance lifecycle; it is not a distributed transaction across separate checkouts. No canonical generated data, contracts, Lean declarations or scientific counts changed.
+
+Producer order remains the parent workstream's responsibility: temporal and directive generation precede the consumers; meta-review precedes the final governance snapshot because it may update review state and the proposal queue. Main integration, branch publication, canonical build/smoke and public readback are separate pending stages.

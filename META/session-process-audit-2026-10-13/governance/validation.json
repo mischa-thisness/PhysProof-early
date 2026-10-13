@@ -1,0 +1,85 @@
+{
+  "investigation": "session-process-audit-2026-10-13",
+  "author": "Codex governance audit worker",
+  "generated_at": "2026-10-13T16:31:29.393327+00:00",
+  "base": "f965fdf8438e21d9178a0a6d2ea298c49b904fdf",
+  "branch": "codex/session-governance-audit",
+  "session_id": null,
+  "results": [
+    {
+      "command": [
+        "python3",
+        "scripts/tests/test-session-governance.py"
+      ],
+      "exit_code": 0,
+      "log": "META/session-process-audit-2026-10-13/governance/validation-1.log"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/meta-review.py",
+        "--self-test"
+      ],
+      "exit_code": 0,
+      "log": "META/session-process-audit-2026-10-13/governance/validation-2.log"
+    },
+    {
+      "command": [
+        "bash",
+        "-n",
+        "scripts/temporal-check.sh"
+      ],
+      "exit_code": 0,
+      "log": "META/session-process-audit-2026-10-13/governance/validation-3.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "py_compile",
+        "scripts/governance-state.py",
+        "scripts/directive-audit.py",
+        "scripts/proposal-queue.py",
+        "scripts/meta-review.py",
+        "scripts/mandatory_docs.py",
+        "scripts/regime-detect.py"
+      ],
+      "exit_code": 0,
+      "log": "META/session-process-audit-2026-10-13/governance/validation-4.log"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "META/session-process-audit-2026-10-13/governance/validation-5.log"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/mandatory_docs.py",
+        "--all",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log": "META/session-process-audit-2026-10-13/governance/validation-6.log"
+    }
+  ],
+  "source_sha256": {
+    "scripts/governance-state.py": "c35d74d2b5824657626ceaa54d040a1b7d6295957bad91b999c0411e0e41ad26",
+    "scripts/directive-audit.py": "11490b3e2b4567d077cdc0fb17ac26d9fad6afd41443067697ed77d5913429b2",
+    "scripts/proposal-queue.py": "2583edd7fc23bf170f4fe938c798949f77cdcd753ebc26489852d810d9462b37",
+    "scripts/meta-review.py": "76d5b85e33073f79a3e07fb71de16dc5419feb5240b470dcccb4e53cf7e35915",
+    "scripts/mandatory_docs.py": "c0c5150a3a98d05e0f34c3f9066e8ec4ffe2b391948d3b3cb03d6d9861db5749",
+    "scripts/regime-detect.py": "970835fd0265bbce9ebe55abec5c48a866d12fcfd1278243b2b84f3f13e6e677",
+    "scripts/temporal-check.sh": "d61f374352a515196c74c65bd41ea700d50a441143b22cc0f23f665b78186561",
+    "scripts/tests/test-session-governance.py": "bd9daaabcd6c75408b9b59373c935f6e84d3a1e2bdd12a55e153173425b076c7"
+  },
+  "limitations": [
+    "No global lifecycle, Lean build, network publication, push or integration performed.",
+    "Fixtures test CLI behavior and local advisory reports; no scientific proof or counts changed.",
+    "Proposal lock coordinates cooperating processes in one checkout only."
+  ]
+}
