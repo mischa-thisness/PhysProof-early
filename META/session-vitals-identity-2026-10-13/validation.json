@@ -1,0 +1,72 @@
+{
+  "base_commit": "501f82d79826ff9e0852037e1668b2ec44fe2721",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "tests/session-vitals-regression.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-budget-capsule.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-briefing-pipeline.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-briefing-composition.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-briefing-dispatch.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-session-make-boundaries.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-session-process-audit.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0
+    }
+  ],
+  "source_sha256": {
+    "scripts/_session_clock.py": "a3af5afd80bb896a55004bcc5e3018d390a7e43d2ea1d67c746b12b0bf54af00",
+    "scripts/session-vitals.py": "68f9c80829b4a6fc558f01bf1b902b0f6c491b70fb7e660ab171d528cfea5eef",
+    "scripts/budget-capsule.py": "4213e07f59cc9b863a8f81e0d24a73746c807a31e9f46772282215c85dcc5009",
+    "scripts/compose-briefing.py": "e25e518e397916327323f174901d861c733a2a93b686860ee3c704d52b55592b",
+    "tests/session-vitals-regression.py": "f80d5bed88e1907a1a02c69e45743e07bc8ffba7725c855265c3542fcdce1b8e",
+    "tests/test-budget-capsule.py": "44c7db6f59773821504b8a50823f9b41ab50eb367a102942da12fc7d8c39076b",
+    "Makefile": "88b7e4279f3b9892d6f7dd1a9297143e3a2db583692dbb1a002b13e1133a1c12"
+  },
+  "integration_dependency": "Companion node tests/session-vitals-ui.mjs supplied by session-vitals-ui worker; Makefile invokes it unconditionally in both umbrellas. Full combined umbrellas run after merge."
+}

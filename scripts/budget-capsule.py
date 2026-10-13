@@ -9,7 +9,8 @@ Reads JOURNAL/activity.log for:
   countdown to refresh, not a measure of work capacity. Window state
   never gates work — see scripts/session-loop.sh and CLAUDE.md.
 - Most recent `proved` event (age since last proof)
-- Recent `vitals` event (session elapsed, sorrys_open/done, velocity)
+- Fresh, session-bound `vitals` snapshot (project counts and recorded-event velocity)
+- Selected session clock from dated JOURNAL/events records
 - Session count (how many journals)
 """
 from __future__ import annotations
@@ -17,31 +18,28 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import math
 import re
 import sys
 from pathlib import Path
 from typing import Optional, Tuple
 
+from _session_clock import read_clock
+
 LIMITS_RE = re.compile(
-    r"^\[(?P<time>[0-9:]+)\] limits \| \| 5h:(?P<h5u>\d+)/(?P<h5c>\d+)/(?P<h5s>\d+),7d:(?P<d7u>\d+)/(?P<d7c>\d+)/(?P<d7s>\d+)"
+    r"^\[(?P<time>[0-9:]+)\]\s+limits\s*\|\s*(?:\|\s*)?5h:(?P<h5u>\d+)/(?P<h5c>\d+)/(?P<h5s>\d+),7d:(?P<d7u>\d+)/(?P<d7c>\d+)/(?P<d7s>\d+)"
 )
 PROVED_RE = re.compile(r"^\[(?P<time>[0-9:]+)\] proved \| (?P<name>[^|]+)")
 VITALS_RE = re.compile(r"^\[(?P<time>[0-9:]+)\] vitals \|\s*\|\s*(?P<json>\{.*)$")
 SESSION_START_RE = re.compile(r"^\[(?P<time>[0-9:]+)\] session_start \| session_(?P<n>\d+)")
 
 
-def last_match(lines, rx) -> Optional[re.Match]:
-    for ln in reversed(lines):
-        m = rx.match(ln)
-        if m:
-            return m
-    return None
-
-
 def vitals_last(lines):
     # vitals is JSON spread over multiple lines in activity.log. Find last start and accumulate.
     for i in range(len(lines) - 1, -1, -1):
         m = VITALS_RE.match(lines[i])
+        if re.match(r"^\[[^]]+\]\s+vitals\s*\|", lines[i]) and not m:
+            return None
         if m:
             # Accumulate until closing brace
             acc = m.group("json")
@@ -51,44 +49,22 @@ def vitals_last(lines):
                 j += 1
             try:
                 return json.loads(acc)
-            except Exception:
-                continue
+            except (ValueError, RecursionError):
+                return None
     return None
 
 
-def last_proof_session(lines, journal_dir: Path) -> Optional[Tuple[int, str]]:
-    """Find the most recent proved event and return the session it lived in.
-    Scan backwards from the end of the log for the last `proved` event, then
-    walk backwards further for the session_start just before it. Returns
-    (session_number, target_name) or None if no proof has been recorded."""
-    proved_idx = None
-    target = ""
-    for i in range(len(lines) - 1, -1, -1):
-        m = PROVED_RE.match(lines[i])
-        if m:
-            proved_idx = i
-            target = m.group("name").strip()
-            break
-    if proved_idx is None:
-        return None
+def last_proof_session(lines, journal_dir: Path) -> Optional[Tuple[Optional[int], str]]:
+    """Keep the last legacy log target without inventing session attribution.
 
-    # Walk backwards from proved_idx to find the governing session_start.
-    # Falls back to scanning journal_dir for the highest session number if no
-    # session_start precedes the proof (pre-session-270 logs lacked them).
-    for i in range(proved_idx, -1, -1):
-        m = SESSION_START_RE.match(lines[i])
-        if m:
-            try:
-                return int(m.group("n")), target
-            except ValueError:
-                continue
-
-    # Fallback: latest journal number that predates the proof line.
-    nums = [int(re.match(r"session-(\d+)\.md$", f.name).group(1))
-            for f in journal_dir.glob("session-*.md")
-            if re.match(r"session-(\d+)\.md$", f.name)]
-    if nums:
-        return max(nums), target
+    Dateless, unattributed log lines can interleave across peers. Neither a
+    preceding session_start nor the highest journal filename binds that proof
+    to a numbered session. Dated archive attribution is a separate channel.
+    """
+    for line in reversed(lines):
+        match = PROVED_RE.match(line)
+        if match:
+            return None, match.group('name').strip()
     return None
 
 
@@ -117,85 +93,127 @@ def count_sessions(journal_dir: Path) -> int:
     return len([f for f in journal_dir.glob("session-*.md") if re.match(r"session-\d+\.md$", f.name)])
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--activity-log", default="JOURNAL/activity.log")
-    ap.add_argument("--journal-dir", default="JOURNAL")
-    args = ap.parse_args()
+def sample_age(value, now):
+    try:
+        stamp = dt.datetime.fromisoformat(value.replace('Z', '+00:00'))
+        if stamp.tzinfo is None or stamp.utcoffset() != dt.timedelta(0):
+            return None
+        age = (now - stamp).total_seconds()
+        return age if age >= 0 else None
+    except (ValueError, TypeError, AttributeError, OverflowError):
+        return None
 
-    p = Path(args.activity_log)
-    if not p.exists():
-        print("_(activity.log unavailable)_")
-        return 0
-    lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
 
-    lim = last_match(lines, LIMITS_RE)
-    vit = vitals_last(lines)
+def valid_velocity(value):
+    if value is None:
+        return True
+    try:
+        return type(value) in (int, float) and math.isfinite(value) and value >= 0
+    except OverflowError:
+        return False
 
-    # Session 308 — richer proof-age signal. Before s308 the capsule printed
-    # "last proof at HH:MM:SS" which didn't tell Claude HOW STALE the proof
-    # frontier was across sessions. Now surfacing: last-proof session number,
-    # sessions-since-last-proof, and proofs-in-recent-tail. See
-    # session 307's "loop mode no longer fits the remaining work"
-    # diagnosis (the canonical phrasing was "6% budget" — but the budget
-    # number was incidental; the diagnosis is about content-shape, not
-    # capacity).
-    cur_session = _session_num(Path(args.journal_dir))
-    last_proof = last_proof_session(lines, Path(args.journal_dir))
-    proved_count_tail = count_proofs_tail(lines)
 
+def limits_capsule(lines, now):
+    # Only the latest limits record may supply a sample. Do not resurrect an
+    # older matching value when the newest record is malformed.
+    line = next((ln for ln in reversed(lines) if re.match(r"^\[[^]]+\]\s+limits\s*\|", ln)), '')
+    match = LIMITS_RE.match(line)
+    if not match:
+        return ['limits unavailable (no valid sample)']
+    epoch = re.search(r"(?:^|,)ts:(\d+)(?:,|$)", line)
+    age = None
+    if epoch:
+        try:
+            age = now.timestamp() - int(epoch.group(1))
+            if age < 0:
+                age = None
+        except (ValueError, OverflowError):
+            pass
+    freshness = ('sample age unknown' if age is None else
+                 f"{'stale sample' if age > 600 else 'sample'} {int(age)}s old")
     bits = []
-    bits.append(f"session {cur_session}")
+    for label, prefix in [('5h', 'h5'), ('7d', 'd7')]:
+        used, cap, reset = (int(match.group(prefix + suffix)) for suffix in ['u', 'c', 's'])
+        utilization = f'{100 * used / cap:g}%' if cap else 'unknown'
+        if not cap or age is None:
+            reset_text = 'reset countdown unknown'
+        elif reset <= age:
+            reset_text = 'recorded reset deadline passed; current countdown unknown'
+        else:
+            reset_text = 'reset in ' + humanize_seconds(int(reset - age))
+        bits.append(f'{label} utilization {utilization}, {reset_text} ({freshness})')
+    return bits
 
-    if lim:
-        h5u = int(lim.group("h5u"))
-        h5s = int(lim.group("h5s"))
-        d7u = int(lim.group("d7u"))
-        d7s = int(lim.group("d7s"))
-        # Reset countdown — informational. "Until refresh" is when the
-        # token allowance resets to 100%; not a work-capacity cap.
-        bits.append(f"5h reset in {humanize_seconds(h5s)} ({h5u}% of window elapsed)")
-        bits.append(f"7d reset in {humanize_seconds(d7s)} ({d7u}% of window elapsed)")
 
+def render_capsule(lines, journal_dir, selected=None, now=None):
+    now = now or dt.datetime.now(dt.timezone.utc)
+    clock = read_clock(journal_dir.resolve().parent, selected=selected, now=now)
+    cur_session = int(clock['session_id']) if clock['session_id'] else None
+    bits = [f"session {cur_session if cur_session is not None else 'unknown'}"]
+    bits.extend(limits_capsule(lines, now))
+    last_proof = last_proof_session(lines, journal_dir)
     if last_proof:
         last_sess, last_name = last_proof
-        gap = cur_session - last_sess
-        if gap == 0:
-            age_str = "this session"
-        elif gap == 1:
-            age_str = "1 session ago"
+        if last_sess is None or cur_session is None:
+            age_str = 'session attribution unknown'
         else:
-            age_str = f"{gap} sessions ago"
-        short_name = last_name[:60] + ("…" if len(last_name) > 60 else "")
-        bits.append(f"last proof: session {last_sess} ({age_str}, `{short_name}`)")
+            gap = cur_session - last_sess
+            age_str = ('this session' if gap == 0 else '1 session ago' if gap == 1
+                       else f'{gap} sessions ago' if gap > 0 else 'outside selected session')
+        short_name = last_name[:60] + ('…' if len(last_name) > 60 else '')
+        bits.append(f"last recorded proof: session {last_sess if last_sess is not None else 'unknown'} "
+                    f"({age_str}, `{short_name}`)")
     else:
-        bits.append("last proof: none recorded in activity.log")
-
-    if vit and isinstance(vit, dict):
-        if "sorrys_open" in vit:
-            bits.append(f"open/done {vit.get('sorrys_open')}/{vit.get('sorrys_done')}")
-        if "session_elapsed_min" in vit:
-            bits.append(f"session elapsed {vit['session_elapsed_min']}m")
-        if "proof_velocity_h" in vit:
-            bits.append(f"velocity {vit['proof_velocity_h']}/h")
-        if "contagion_count" in vit:
+        bits.append('last proof: none recorded in activity.log')
+    elapsed = clock['session_elapsed_min']
+    if elapsed is not None:
+        bits.append(f"session elapsed {elapsed}m ({clock['session_state']}; dated session events)")
+    else:
+        bits.append('session elapsed unknown (' + clock['session_clock_reason'] + ')')
+    # Legacy snapshots have neither project identity nor a usable source clock.
+    # Never label those values as the current session's metrics.
+    vit = vitals_last(lines)
+    age = sample_age(vit.get('ts'), now) if isinstance(vit, dict) else None
+    boundary = clock['session_ended_at'] or clock['session_started_at']
+    boundary_age = sample_age(boundary, now)
+    velocity = vit.get('proof_velocity_h') if isinstance(vit, dict) else None
+    valid_counts = isinstance(vit, dict) and all(
+        vit.get(key) is None or (type(vit[key]) is int and vit[key] >= 0)
+        for key in ('sorrys_open', 'sorrys_done', 'contagion_count'))
+    scoped = (isinstance(vit, dict) and vit.get('schema_version') == 2
+              and clock['session_id'] is not None and vit.get('session_id') == clock['session_id']
+              and age is not None and age <= 600
+              and boundary_age is not None and age <= boundary_age
+              and valid_velocity(velocity) and valid_counts
+              and clock['session_state'] != 'unknown'
+              and vit.get('session_clock_source') == 'dated-session-events'
+              and vit.get('session_started_at') == clock['session_started_at']
+              and vit.get('session_state') == clock['session_state']
+              and vit.get('session_ended_at') == clock['session_ended_at'])
+    if scoped:
+        if vit.get('sorrys_open') is not None and vit.get('sorrys_done') is not None:
+            bits.append(f"open/done {vit['sorrys_open']}/{vit['sorrys_done']} (snapshot {int(age)}s old)")
+        if vit.get('proof_velocity_h') is not None:
+            bits.append(f"recorded proof velocity {vit['proof_velocity_h']}/h")
+        if vit.get('contagion_count') is not None:
             bits.append(f"contagion {vit['contagion_count']}")
+    else:
+        bits.append('vitals unverified (no fresh session-bound snapshot)')
+    bits.append(f"journals banked: {count_sessions(journal_dir)}")
+    bits.append(f"`proved` events in recent-tail log: {count_proofs_tail(lines)}")
+    return ' · '.join(bits)
 
-    total_sessions = count_sessions(Path(args.journal_dir))
-    bits.append(f"journals banked: {total_sessions}")
-    bits.append(f"`proved` events in recent-tail log: {proved_count_tail}")
 
-    print(" · ".join(bits))
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--activity-log', default='JOURNAL/activity.log')
+    ap.add_argument('--journal-dir', default='JOURNAL')
+    ap.add_argument('--session', help='selected project session, supplied by the composer')
+    args = ap.parse_args()
+    p = Path(args.activity_log)
+    lines = p.read_text(encoding='utf-8', errors='replace').splitlines() if p.is_file() else []
+    print(render_capsule(lines, Path(args.journal_dir), args.session))
     return 0
-
-
-def _session_num(journal_dir: Path) -> int:
-    nums = []
-    for f in journal_dir.glob("session-*.md"):
-        m = re.match(r"session-(\d+)\.md$", f.name)
-        if m:
-            nums.append(int(m.group(1)))
-    return max(nums) if nums else 0
 
 
 if __name__ == "__main__":

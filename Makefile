@@ -562,6 +562,8 @@ test: test-bound-widening honesty-self-test
 	@python3 tests/test-backup-offsite.py
 	@python3 tests/header-producers-regression.py
 	@python3 tests/session-vitals-regression.py
+	@python3 tests/test-budget-capsule.py
+	@node tests/session-vitals-ui.mjs
 	@bash tests/envcheck-wrapper-regression.sh
 	@python3 tests/push-dashboard-prerequisites.py
 	@python3 tests/dashboard-freshness-check.py
@@ -628,6 +630,8 @@ test-session: audit-session
 	@python3 tests/test-heartbeat-publication.py
 	@python3 tests/test-continuity-staging.py
 	@python3 tests/session-vitals-regression.py
+	@python3 tests/test-budget-capsule.py
+	@node tests/session-vitals-ui.mjs
 	@python3 tests/test-next-priority.py
 	@bash tests/end-session-proof-delta.sh
 	@bash tests/end-session-deploy-notice.sh
