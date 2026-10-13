@@ -23,11 +23,13 @@ this order:
    before ordinary targets. Follow the acceptance gates in `docs/STATEMENT-REPAIRS.md`;
    do not retry the jointly refuted horizontal-lift pair or exploit OSTheory collapse.
    These are reviewed design projects, not permission to silently restate live types.
-1. **The latest `JOURNAL/session-NNN.md` tail.** Every session journal
-   closes with a carry-forward list — durable items (FockSpace refactor,
-   pending statement decisions, pending user-authorization needs) and
-   recent context (what was tried, what pivoted). `scripts/end-session.sh`
-   enforces that the tail is populated before the journal is accepted.
+1. **Authored decisions and the latest journal.** Explicit decision IDs and
+   dated outcomes carry actionable work forward under
+   `docs/SESSION-CONTINUITY.md`. Legacy journal suggestions retain disposition
+   unknown; they are not silently asserted to remain open. Include useful next
+   work in the journal when it exists. Closeout checks evidence, placeholders,
+   author review and the plain-language gloss, with no mandatory tail length
+   or list quota.
 2. **The briefing's priority-ranking section.** `make session` (the v2
    composer, shipped session 267) renders the current priority ranking
    live from `.priority-ranking.json` + `.sorry-db` + `.contagion-db` +
@@ -109,8 +111,10 @@ These don't change between sessions; they are the loop contract.
 - **Route every build invocation through `bash scripts/lake-build.sh`** —
   flock protection.
 - **Prefer Fable 5 (`claude-fable-5`) for sub-agents; Opus is the fallback.** (s711, supersedes "Always Opus".)
-- **Before `make loop-end` or cycling:** write a real journal with all
-  three acts so the published record reflects real work, not an auto-stub.
+- **Before `make loop-end` or cycling:** write the authored outcome capsule
+  and a real journal with evidence and a valid gloss. The three-act template
+  is optional structure; include the sections the work needs. Automatic
+  drafts remain unreviewed until an author checks their claims.
 
 ## When to extend this doc
 

@@ -18,6 +18,8 @@ import subprocess
 import sys
 import tempfile
 import time
+from pathlib import Path
+from _daemon_identity import matches_daemon
 
 # Ensure psutil is available
 try:
@@ -112,22 +114,8 @@ def cleanup_pid():
 
 
 def pid_is_our_daemon(pid):
-    """PID-reuse guard: argv must be a python interpreter running this script.
-
-    PID files survive reboots, so a recycled PID can belong to any same-user
-    process. Requiring interpreter + script name means an editor with the
-    filename in argv (e.g. `vim scripts/emit-sysmetrics.py`) does NOT match.
-    """
-    try:
-        with open(f"/proc/{pid}/cmdline", "rb") as f:
-            argv = f.read().split(b"\0")
-    except OSError:
-        return False
-    if not argv or not argv[0]:
-        return False
-    interp = os.path.basename(argv[0]).decode("utf-8", "replace")
-    return interp.startswith("python") and any(
-        a.decode("utf-8", "replace").endswith("emit-sysmetrics.py") for a in argv)
+    """Verify the actual script path belongs to this checkout before signalling."""
+    return matches_daemon(pid, "sysmetrics", Path(PROJECT_DIR))
 
 
 def kill_stale_daemon():
@@ -166,8 +154,9 @@ def kill_stale_daemon():
         # Force kill if still alive
         try:
             os.kill(old_pid, 0)
-            os.kill(old_pid, signal.SIGKILL)
-            print(f"emit-sysmetrics: force-killed stale daemon pid={old_pid}", file=sys.stderr)
+            if pid_is_our_daemon(old_pid):
+                os.kill(old_pid, signal.SIGKILL)
+                print(f"emit-sysmetrics: force-killed stale daemon pid={old_pid}", file=sys.stderr)
         except OSError:
             pass
     except (OSError, ValueError):
