@@ -1,0 +1,67 @@
+{
+  "id": "quantum-teleportation",
+  "author": "Codex designated integrator with independent reviewer a1_reflection_map",
+  "recorded_at": "2026-10-13T21:20:04.573017+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/physics/entries/quantum-teleportation.json",
+    "sha256": "b3aefb4a33597a2f7fd0f8dfd402a8b0faa50654218d1d6a5e80899af18283f2"
+  },
+  "entry": {
+    "id": "quantum-teleportation",
+    "title": "Quantum teleportation",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Quantum teleportation transfers an unknown quantum state using shared entanglement, a local measurement, classical communication and a conditional correction at the receiver.</p>\n<p class=\"entry-scope\">It transfers the state without creating an additional perfect copy, and the classical message prevents faster-than-light communication. A fidelity benchmark must specify its input ensemble and comparison threshold.</p>\n\n<p>Source: <code>PhysProof/Validation/QuantumInfo/TeleportationTest.lean</code></p>\n",
+    "review": {
+      "source": "https://www.preskill.caltech.edu/ph229/notes/chap4_01.pdf",
+      "date": "2026-10-13",
+      "source_revision": "35613c237893d0334b9eee7ab48295cfde5d7726",
+      "scope": "Integrator and independent semantic review of finite quantum protocol integration; reader content retained. External access dates inherited, not re-fetched."
+    },
+    "match_terms": [
+      "quantum teleportation",
+      "teleportation fidelity"
+    ],
+    "source_references": [
+      "https://www.preskill.caltech.edu/ph229/notes/chap4_01.pdf",
+      "PhysProof/Validation/QuantumInfo/TeleportationTest.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://www.preskill.caltech.edu/ph229/notes/chap4_01.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Section4.4.2, equations4.82–4.85, printed pp30–32",
+        "supports": "Bell measurement, two-bit message, Pauli correction and consumption of original state."
+      },
+      {
+        "path_or_url": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+        "revision_or_access_date": "Git revision 35613c237893d0334b9eee7ab48295cfde5d7726",
+        "sha256_if_local": "ec9abc01f078a7be3375e50f8cb12c693d5b4bf5c2d1ba9ac779ae3ae172139c",
+        "lines_or_sections": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean:88-103,281-321; PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean:71-82,186-213,251-292",
+        "supports": "The retained generic definition and shared-entanglement/classical-message resources remain compatible with the inherited textbook evidence. The changed local validation source proves the sharp equal-weight six-Pauli-input ceiling for finite deterministic classical measure-and-prepare channels and compares the unchanged encoded interval. Its scope expressly excludes pointwise and postselected-apparatus interpretations. The existing glossary sentence requiring an input ensemble and threshold is accurate; it does not claim this module proves the complete ideal teleportation protocol or the laboratory premises."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+        "sha256_if_local": "7cb8ec61f8cc48871ed26ce9fe03af3aa76d8f8ce61cd051b58b0e80d960f72a",
+        "revision_or_access_date": "Git revision 35613c237893d0334b9eee7ab48295cfde5d7726",
+        "lines_or_sections": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean:88-103,281-321; PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean:71-82,186-213,251-292",
+        "supports": "The retained generic definition and shared-entanglement/classical-message resources remain compatible with the inherited textbook evidence. The changed local validation source proves the sharp equal-weight six-Pauli-input ceiling for finite deterministic classical measure-and-prepare channels and compares the unchanged encoded interval. Its scope expressly excludes pointwise and postselected-apparatus interpretations. The existing glossary sentence requiring an input ensemble and threshold is accurate; it does not claim this module proves the complete ideal teleportation protocol or the laboratory premises."
+      }
+    ],
+    "findings": [
+      "The retained generic definition and shared-entanglement/classical-message resources remain compatible with the inherited textbook evidence. The changed local validation source proves the sharp equal-weight six-Pauli-input ceiling for finite deterministic classical measure-and-prepare channels and compares the unchanged encoded interval. Its scope expressly excludes pointwise and postselected-apparatus interpretations. The existing glossary sentence requiring an input ensemble and threshold is accurate; it does not claim this module proves the complete ideal teleportation protocol or the laboratory premises."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Local source review only; no apparatus identification, external source authentication or statistical validation."
+  }
+}
