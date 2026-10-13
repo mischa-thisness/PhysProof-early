@@ -97,3 +97,14 @@ reviewed experimental-display patch. The single new Papers card remains
 preserved in this submitted branch and must survive its eventual integration.
 The release is not a claim that the paper has landed. See
 `client-app-owner-handoff.json` and registry history for the precise scope.
+
+### Coverage-map ownership followup
+
+The retained catalog claim is subsequently split once more: the owner releases
+`dashboard/src/data/glossary-coverage.json` for the designated integrator and
+retains only the papers-index skill under
+`stoke-paper-index-retained-2026-10-13`. The coverage file is an authored
+requirements map and source inventory, not disposable generated output. Its
+three STOKE-specific additions remain preserved at signed source commit
+`4ab7775fa86c866c752f8e5ab29b1bc61905b040` for later paper integration. See
+`coverage-owner-handoff.json` for the precise preservation instructions.
