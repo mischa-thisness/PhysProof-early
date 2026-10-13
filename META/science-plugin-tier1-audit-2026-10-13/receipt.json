@@ -1,0 +1,149 @@
+{
+  "task_id": "science-plugin-tier1-audit-2026-10-13",
+  "date": "2026-10-13",
+  "base_commit": "6e6a59ec36c05874dc43829382b87d164657e56e",
+  "branch": "claude/science-plugin-tier1-audit",
+  "worktree": "/home/mischa/projects/PhysProof/.claude/worktrees/science-plugin-tier1-audit",
+  "owned_paths": [
+    "scripts/scholarly-search.py",
+    "scripts/enrich-references.py",
+    ".agents/skills/science-audit/SKILL.md",
+    "PhysProof/Validation/CollectiveComputationTest.lean",
+    "META/science-plugin-tier1-audit-2026-10-13/report.md",
+    "META/science-plugin-tier1-audit-2026-10-13/receipt.json"
+  ],
+  "file_sha256": {
+    "scripts/scholarly-search.py": "603118fb8a9cc81e55321515512763fce2a01ce6ec91dc95eea8d652c4799124",
+    "scripts/enrich-references.py": "1b74c68993c555e1466716c630bc2006e9593d4c5603873461be8d275f0b8839",
+    ".agents/skills/science-audit/SKILL.md": "8e836a2d62a9ac775bd09f402440afb0f25d2097cf16bfc5d12637640e9543f4",
+    "PhysProof/Validation/CollectiveComputationTest.lean": "d9e8cebeaa0dcc88c710f77ba57f4745bfa427da8c7daf04ebe75bced355144b"
+  },
+  "primary_source_artifacts": {
+    "arxiv:1201.0198/dubuis+al_11.tex": {
+      "sha256": "f429e00837dbbd44edfbd296b5015ce137c6a42559dbb61e83152a3a4eb99879",
+      "doi": "10.1073/pnas.1315642110",
+      "pmid": "24089448",
+      "pmcid": "PMC3799327",
+      "verified_values": {
+        "hunchback_bits": "2.26 +/- 0.04 (L92)",
+        "kruppel_bits": "1.95 +/- 0.07 (L93)",
+        "giant_bits": "1.84 +/- 0.05 (L94)",
+        "knirps_bits": "1.75 +/- 0.05 (L95)",
+        "decoded_gaussian_bits": "4.57 +/- 0.02 (L179)",
+        "unaligned_mc_bits": "4.97 +/- 0.23 (L179)"
+      }
+    },
+    "arxiv:1404.5599/pilong-20140420.tex": {
+      "sha256": "032f8323ea66ecf08bc4b1fc1551cb84e718543a2947590059c7d9766a50bb2e",
+      "doi": "10.1534/genetics.114.171850",
+      "pmid": "25361898",
+      "pmcid": "PMC4286692",
+      "verified_values": {
+        "table1_kn_mean_bits": "1.83 +/- 0.04 (L560)",
+        "table1_kr_mean_bits": "1.96 +/- 0.05 (L561)",
+        "table1_gt_mean_bits": "1.84 +/- 0.05 (L562)",
+        "table1_hb_mean_bits": "2.24 +/- 0.05 (L563)",
+        "quadruplet_datasetA_Y_bits": "4.2 +/- 0.03 (L600)",
+        "quadruplet_4dataset_Y_bits": "4.3 +/- 0.07 (L592)",
+        "quadruplet_XY_bits": "4.7 +/- 0.06 (L599)",
+        "quadruplet_XYT_bits": "4.8 +/- 0.06 (L602)",
+        "fractional_redundancy_R": "0.84 (L598)"
+      }
+    },
+    "PMC6016768": {
+      "doi": "10.1073/pnas.1711842115",
+      "pmid": "29784790",
+      "fulltext_chars": 36755,
+      "tables_extracted": 1,
+      "verified_values": {
+        "total_biomass_GtC": 550,
+        "plants_GtC": "450 (1.2-fold)",
+        "bacteria_GtC": "70 (10-fold)",
+        "fungi_GtC": "12 (3-fold)",
+        "archaea_GtC": "7 (13-fold)",
+        "uncertainty_convention": "multiplicative fold change from the mean, not additive"
+      }
+    },
+    "PMC4466264": {
+      "doi": "10.1371/journal.pbio.1002168",
+      "pmid": "26066900",
+      "fulltext_chars": 28550,
+      "verified_values": {
+        "total_biosphere_DNA_Mb": "5.3(3.6) x 10^31 Mb",
+        "prokaryotes_DNA_Mb": "1.6(1.1) x 10^31 Mb",
+        "unicellular_eukaryotes_DNA_Mb": "1.3(1.4) x 10^31 Mb",
+        "viruses_DNA_Mb": "4.2(4.2) x 10^29 Mb",
+        "transcription_rate_NOPS": "> 10^24 NOPS (yottaNOPS)"
+      }
+    },
+    "PMC5793882": {
+      "doi": "10.1016/j.cell.2017.12.022",
+      "pmid": "29328915",
+      "fulltext_source": "pmc_bioc",
+      "fulltext_chars": 72604
+    }
+  },
+  "tier2_proteomics_verification": {
+    "ARC_HUMAN": {
+      "uniprot_id": "Q7LC44",
+      "reviewed": true,
+      "score": 5.0,
+      "quickgo_annotations": 25,
+      "experimental_eco": [
+        "GO:0003729 (ECO:0000314 IDA, PMID:33175445)",
+        "GO:0005198 (ECO:0000314 IDA, PMID:33175445)",
+        "GO:0005515 (ECO:0000353 IPI, PMID:32296183)"
+      ]
+    },
+    "ARC1_DROME": {
+      "uniprot_id": "Q7K1U0",
+      "reviewed": true,
+      "score": 5.0,
+      "quickgo_annotations": 19,
+      "experimental_eco": [
+        "GO:0003729 (ECO:0000314 IDA, PMID:29328915)"
+      ]
+    },
+    "SYNA_MOUSE": {
+      "uniprot_id": "Q5G5D5",
+      "reviewed": true,
+      "score": 5.0,
+      "quickgo_annotations": 10,
+      "experimental_eco": [
+        "GO:0000768 (ECO:0000314 IDA, PMID:15644441)",
+        "GO:0000768 (ECO:0000315 IMP, PMID:19564597)",
+        "GO:0060711 (ECO:0000315 IMP, PMID:19564597)"
+      ]
+    },
+    "UCYNA_NIFH": {
+      "uniprot_id": "B7TB36",
+      "taxon_id": 1453429,
+      "refseq_accessions": [
+        "WP_040054948.1",
+        "WP_012954002.1"
+      ],
+      "quickgo_annotations": 4
+    },
+    "IPR001878": {
+      "name": "Zinc finger, CCHC-type",
+      "short_name": "Znf_CCHC",
+      "type": "domain"
+    }
+  },
+  "lean_declarations_added": [
+    "PhysProof.gapGeneHbMI",
+    "PhysProof.gapGeneKrMI",
+    "PhysProof.gapGeneGtMI",
+    "PhysProof.gapGeneKniMI",
+    "PhysProof.gapGeneQuadrupletMI",
+    "PhysProof.gapGene_single_exceeds_on_off_bound",
+    "PhysProof.gapGene_quadruplet_subadditive_redundancy"
+  ],
+  "validation": {
+    "scholarly_search_selftest": "ALL 6 TEST SUITES PASSED",
+    "enrich_references_selftest": "self-test: 14/14 OK",
+    "lake_build_target": "PhysProof.Validation.CollectiveComputationTest",
+    "lake_build_status": "Build completed successfully (8348 jobs)",
+    "sorrys_added": 0
+  }
+}
