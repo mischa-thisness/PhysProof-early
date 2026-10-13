@@ -1539,21 +1539,37 @@ ${items}
         try { siRawBody = await request.text(); } catch (e) {
           return Response.json({ error: "Failed to read body" }, { status: 400, headers: apiHeaders });
         }
-        if (siRawBody.length > 10 * 1024 * 1024) {
-          return new Response("Too large", { status: 413, headers: apiHeaders });
+        // Byte budget, not JS UTF-16 length: leave 1 MiB below the KV value
+        // limit. Reject before either write so the previous index survives.
+        const indexByteLimit = 24 * 1024 * 1024;
+        if (new TextEncoder().encode(siRawBody).byteLength > indexByteLimit) {
+          return new Response("Search index exceeds 24 MiB byte budget", { status: 413, headers: apiHeaders });
         }
         var siBody;
         try { siBody = JSON.parse(siRawBody); } catch (e) {
           return Response.json({ error: "Invalid JSON" }, { status: 400, headers: apiHeaders });
         }
-        var chunks = siBody.chunks || [];
-        // Store full index in KV (chunked if needed for 25MB KV limit)
-        await env.PHYSPROOF.put("search-index", JSON.stringify(chunks));
+        var chunks = siBody && siBody.chunks;
+        if (!Array.isArray(chunks) || !chunks.every(chunk => chunk && typeof chunk === 'object'
+          && typeof chunk.text === 'string' && paperPath(chunk.file) && typeof chunk.name === 'string'
+          && Number.isSafeInteger(chunk.lineStart) && chunk.lineStart >= 0
+          && Number.isSafeInteger(chunk.lineEnd) && chunk.lineEnd >= chunk.lineStart
+          && (chunk.type === undefined || chunk.type === 'source' || chunk.type === 'paper')
+          && (chunk.type !== 'paper' || paperHash(chunk.paper_sha256, 64)))) {
+          return Response.json({ error: "Invalid search chunks" }, { status: 400, headers: apiHeaders });
+        }
+        const serializedIndex = JSON.stringify(chunks);
+        const indexBytes = new TextEncoder().encode(serializedIndex).byteLength;
+        if (indexBytes > indexByteLimit) {
+          return new Response("Search index exceeds 24 MiB KV byte budget", { status: 413, headers: apiHeaders });
+        }
+        await env.PHYSPROOF.put("search-index", serializedIndex);
         await env.PHYSPROOF.put("search-index-meta", JSON.stringify({
           count: chunks.length,
+          bytes: indexBytes,
           updated: new Date().toISOString(),
         }));
-        return Response.json({ ok: true, indexed: chunks.length }, { headers: apiHeaders });
+        return Response.json({ ok: true, indexed: chunks.length, bytes: indexBytes }, { headers: apiHeaders });
       }
 
       if (path === "/api/search") {

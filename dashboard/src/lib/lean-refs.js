@@ -33,7 +33,7 @@ export const LEAN_REFS_JS = String.raw`
 
   var idx = null;          // raw /api/decl-index payload
   var state = 'idle';      // idle | loading | ready | failed
-  var byName = null;       // name -> [fileIdx, line, kindCode, distinctFileCount]
+  var byName = null;       // name -> [fileIdx, line, kindCode, fullName], or null when ambiguous
   var byBase = null;       // "Core.lean" -> full path, or null when ambiguous
   var pathSet = null;      // full path -> 1
   var waiters = [];
@@ -45,16 +45,18 @@ export const LEAN_REFS_JS = String.raw`
 
   // ---------------------------------------------------------------- index
 
-  function addName(name, fi, line, kind) {
+  function addName(name, fi, line, kind, fullName) {
     var cur = byName[name];
-    if (cur === undefined) { byName[name] = [fi, line, kind, 1]; return; }
-    if (cur[0] !== fi) cur[3]++;   // seen in another file: ambiguous
+    if (cur === undefined) { byName[name] = [fi, line, kind, fullName]; return; }
+    // Distinct declarations can share a file or even a source line. Only an
+    // exact repeated index entry is harmless; ambiguous names stay plain text.
+    if (cur && (cur[0] !== fi || cur[1] !== line || cur[2] !== kind || cur[3] !== fullName)) byName[name] = null;
   }
 
   function buildMaps(j) {
-    byName = {};
-    byBase = {};
-    pathSet = {};
+    byName = Object.create(null);
+    byBase = Object.create(null);
+    pathSet = Object.create(null);
     var files = j.f || [], ns = j.ns || [], outlines = j.o || [];
     for (var i = 0; i < files.length; i++) {
       pathSet[files[i]] = 1;
@@ -67,8 +69,9 @@ export const LEAN_REFS_JS = String.raw`
       var list = outlines[fi];
       for (var k = 0; k < list.length; k++) {
         var d = list[k];
-        addName(d[2], fi, d[0], d[1]);
-        if (d.length > 3 && ns[d[3]]) addName(ns[d[3]] + '.' + d[2], fi, d[0], d[1]);
+        var fullName = d.length > 3 && ns[d[3]] ? ns[d[3]] + '.' + d[2] : d[2];
+        addName(d[2], fi, d[0], d[1], fullName);
+        if (fullName !== d[2]) addName(fullName, fi, d[0], d[1], fullName);
       }
     }
   }
@@ -133,7 +136,7 @@ export const LEAN_REFS_JS = String.raw`
     if (!d) return null;
     return {
       file: idx.f[d[0]], line: d[1],
-      kind: KIND_LABEL[d[2]] || '', ambiguous: d[3] > 1
+      kind: KIND_LABEL[d[2]] || '', ambiguous: false
     };
   }
 
@@ -155,6 +158,11 @@ export const LEAN_REFS_JS = String.raw`
     var mod = resolveModule(t);
     if (mod) return { file: mod, line: 0, what: 'module' };
 
+    // Short bare tokens in prose are usually local variables. A unique index
+    // match alone is not evidence that C, D, or run refers to that declaration.
+    // Explicit qualified names and file references remain available.
+    if (t.indexOf('.') < 0 && t.length <= 3) return null;
+
     var d = resolveDecl(t);
     if (d) {
       return {
@@ -172,7 +180,6 @@ export const LEAN_REFS_JS = String.raw`
     var where = leaf + (hit.line ? ':' + hit.line : '');
     var t = 'View source: ' + where;
     if (hit.what && hit.what !== 'file' && hit.what !== 'module') t = hit.what + ' in ' + where;
-    if (hit.ambiguous) t += ' (name appears in more than one file; showing the first)';
     return t;
   }
 
