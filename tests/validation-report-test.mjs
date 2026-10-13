@@ -146,6 +146,44 @@ const emptyDoi=catalogue.rows.find(r=>r.doi==='');assert.ok(emptyDoi);
 const compactEmptyDoi={...emptyDoi};delete compactEmptyDoi.doi;delete compactEmptyDoi.reference;delete compactEmptyDoi.lean_def;
 assert.equal(ctx.evReviewedRow(compactEmptyDoi)?.id,emptyDoi.id);
 console.log('PASS actual production rows omit optional citation/declaration; exact identity, numeric fields and recorded DOI remain required');
+
+const milestone=ctx.evUnificationMilestone();
+assert.match(milestone,/Toward one computational model/);
+assert.match(milestone,/∃ θ ∈ Θ_cal · ∀ e ∈ C · agrees/);
+assert.match(milestone,/deterministic or statistical agreement rules/);
+assert.match(milestone,/correlations and the role of fitted parameters/);
+assert.match(milestone,/independently calibrated admissible parameter set/);
+assert.match(milestone,/separate per-record retuning does not meet this goal/);
+assert.match(milestone,/noncomputable Lean definition/);
+assert.match(milestone,/executable predictor with certified error bounds/);
+assert.match(milestone,/pending verification/);
+assert.ok(milestone.includes('/validation-as-proof#unification'));
+assert.equal((milestone.match(/data-ev-connection=/g)||[]).length,6);
+for(const boundary of ['uniform average over six Pauli eigenstates','product state','at most D times','single-use and zero-error','cited premise','opaque Bousso axiom','common scale','observed windows remain unreviewed']) assert.ok(milestone.includes(boundary),boundary);
+const sourceLinks=[...milestone.matchAll(/href="\/?\?file=([^"]+)"/g)].map(m=>decodeURIComponent(m[1]));
+assert.equal(sourceLinks.length,12);
+for(const file of sourceLinks) assert.ok(fs.existsSync(file),file);
+let progress=ctx.evUnificationProgress();
+const reviewedCount=catalogue.rows.filter(r=>r.review_status==='reviewed_bound').length;
+const auditedCount=catalogue.rows.filter(r=>r.evidence_audit?.current===true).length;
+for(const [kind,count] of [['records',catalogue.rows.length],['reviewed',reviewedCount],['audited',auditedCount]]) assert.ok(progress.includes('data-ev-unification-count="'+kind+'">'+count+'<'));
+assert.match(progress,/overlapping row counts/);
+assert.doesNotMatch(progress,/% complete|97 experiments/);
+// A stale audit is excluded; metrics always derive from the supplied row set.
+const sample={...catalogue.rows[0],review_status:'unreviewed',evidence_audit:{current:false}};
+ctx.evEvidence={status:'ready',rows:[sample]};
+progress=ctx.evUnificationProgress();
+assert.match(progress,/data-ev-unification-count="records">1</);
+assert.match(progress,/data-ev-unification-count="reviewed">0</);
+assert.match(progress,/data-ev-unification-count="audited">0</);
+for(const state of [{status:'idle',rows:[]},{status:'loading',rows:[]},{status:'unavailable',rows:catalogue.rows},{status:'ready',rows:[null]}]) {
+  ctx.evEvidence=state;
+  assert.doesNotMatch(ctx.evUnificationProgress(),/data-ev-unification-count=/);
+  assert.match(ctx.evUnificationMilestone(),/source-linked model map remain inspectable|Loading current evidence counts/);
+}
+ctx.evEvidence={status:'ready',rows:catalogue.rows};
+assert.match(ctx.evShell(ctx.bundle),/id="ev-unification-title"/);
+console.log('PASS shared-model goal, six scoped connections, source links, dynamic evidence counts and unavailable/stale-data boundaries');
 const advances=ctx.evReviewedAdvances();
 assert.match(advances, /22 reviewed bound rows/);
 assert.equal((advances.match(/Reviewed derivation trail/g)||[]).length,6);

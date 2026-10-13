@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "base_commit": "6e6a59ec36c05874dc43829382b87d164657e56e",
+  "branch": "codex/validation-unification-modal",
+  "source_sha256": {
+    "dashboard/src/html/validation-report.js": "e4f6bc7652892b79326a8f35ee76314ecf12fed0e88408f632b70e10b5ea1e62",
+    "dashboard/src/styles/validation-report.js": "1b76fd2abfe4eb26be43b1acd1ba81110f609a6b3773f9d00e085e158e684a4f",
+    "tests/validation-report-test.mjs": "5fc59b49c025cc7fb1fb1261b5670cbb00ba9568671c41ff64e1b799562e4056"
+  },
+  "evidence_sha256": {
+    "HANDOFF.md": "0984fb160aeb67c832abb26dbf6a4eec45ac9aa486e346046238b1da65df6e71",
+    "PLAN.md": "442c55e5381edfa13163b3867415fedabc81cf56676695fdceeeaa41587fc414",
+    "browser-check.log": "e491f0c6ee77fca3caf44396379182864dacea8709ebe9a785e237ab9ea86412",
+    "browser-check.mjs": "27cdd8cc3df81eaa0f4a056841c8c6d94f5fe30c4d21115467d2dd72ef7be7a0",
+    "dashboard-build.log": "91d676f49b22e073c6bdf025e11e77262fbcefed176fa36c7a2a237ddcfa18ae",
+    "dashboard-smoke.log": "bd3343998449e78bf6bfe49a3b996154fa8e1fd15c4eb0312018d9b017650fcb",
+    "modal-1440-dark.png": "6e82437f1cb98e13789d510e3032b6e364d7a4b5c30f3ed7f706efe7a2f0712a",
+    "modal-1440-light.png": "826aaf4878ad3c10ac1f81bef89a50ace67fb340e48e21a4f6e67141eaebbe0c",
+    "modal-1440-lower.png": "7e2155d7c74d609258d8fa5675141536eb4ff1f3774467de6fbe3dd92a6dca09",
+    "modal-390-dark.png": "1a2b573d562627378583bb9d4013ca602c76c5541f9587e26a854bbadbc0aa04",
+    "modal-390-light.png": "68c4a5fe0e6496c129210aec0ae2a920f6a55e6df46b4f33a47a2f4d4307aec6",
+    "modal-390-lower.png": "5b42c45294139374e284c770af01589936397cbcb998399a6f316d964f6a0224",
+    "report-tests.log": "504ef146d4620dcc90bfd290798ec52378d495f978787d120ff4d45942fa5f9f",
+    "syntax.log": "4b8b9ab993032821bc2e18fc0e811590d751c6a92d99961992daad2a1da1e2fc"
+  },
+  "outcome": "PASS scoped UI checks; publication deferred",
+  "scope": "No Lean or catalogue edits; pending proof bridge remains pending; source-map review only",
+  "browser_fixture_limits": [
+    "Local catalogue and source blobs; unrelated API {}",
+    "Declaration index unavailable503; remote assets stubbed",
+    "One standard smoke soft warning for blocked D3 fallback"
+  ],
+  "counts": {
+    "catalogue_records": 359,
+    "reviewed_bound_rows": 22,
+    "source_audited_rows": 10
+  },
+  "no_live_publication_claim": true
+}

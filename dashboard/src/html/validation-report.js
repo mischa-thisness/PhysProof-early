@@ -33,6 +33,59 @@ function evReviewSummary() {
   return '<p class="ev-note"><strong>' + reviewed + ' reviewed bound rows</strong> in the validation catalogue. This is a separate count from benchmark records and source-marked derivation bridges. <a href="/validation" target="_blank" rel="noopener">Inspect the review catalogue ↗</a></p>';
 }
 
+
+// These counts describe evidence rows; they are not a completion score.
+function evUnificationProgress() {
+  if (evEvidence.status !== 'ready' || !evValidCatalogue({schema_version:1, rows:evEvidence.rows})) {
+    return '<p class="ev-note" role="status">' + (evEvidence.status === 'loading' ? 'Loading current evidence counts…' : 'Current evidence counts unavailable. The goals and source-linked model map remain inspectable.') + '</p>';
+  }
+  var rows = evEvidence.rows;
+  var metrics = [
+    ['records', rows.length, 'catalogue records'],
+    ['reviewed', rows.filter(function(r) { return r.review_status === 'reviewed_bound'; }).length, 'reviewed bound rows'],
+    ['audited', rows.filter(function(r) { return r.evidence_audit && r.evidence_audit.current === true; }).length, 'source-audited rows']
+  ];
+  return '<dl class="ev-unification-metrics">' + metrics.map(function(m) {
+    return '<div><dt>' + m[2] + '</dt><dd data-ev-unification-count="' + m[0] + '">' + m[1] + '</dd></div>';
+  }).join('') + '</dl><p class="ev-note">These overlapping row counts describe the catalogue, not independent experiments or a percentage of physics unified. Source-name markers are a separate measure. An audit can establish a source limitation as well as support a record.</p>';
+}
+
+function evUnificationSource(file, label) {
+  return '<a href="/?file=' + encodeURIComponent(file) + '" target="_blank" rel="noopener">' + evEscape(label) + ' ↗</a>';
+}
+
+function evUnificationMilestone() {
+  var connections = [
+    {id:'quantum', status:'Proved in finite models', grade:'proved', title:'Quantum operations → communication limits',
+     copy:'A shared state-and-channel formalism supports the sharp classical teleportation average 2/3 and four perfectly distinguishable dense-coding messages: log₂(4) = 2 bits.',
+     limit:'Teleportation bounds the uniform average over six Pauli eigenstates, with a channel attaining 2/3 on every pure input; it is not an upper bound on one known input. Dense coding is single-use and zero-error, not a noisy-channel capacity theorem. The finite HOM law V = |a|² leaves the experimental overlap calibration external, so its observed windows remain unreviewed as derived bounds.',
+     links:[['PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean','Teleportation channel'],['PhysProof/Physics/Quantum/SuperdenseCoding.lean','Dense-coding protocol'],['PhysProof/Physics/Quantum/HongOuMandel.lean','HOM interference law']]},
+    {id:'energy-time', status:'Proved in a finite model', grade:'proved', title:'Energy → orthogonalization time',
+     copy:'Explicit diagonal Schrödinger evolution connects a normalized state’s mean energy to the time required to become orthogonal to its starting state.',
+     limit:'The bound Ēt ≥ πℏ/2 assumes nonnegative finite energies and genuine state orthogonality; a two-level state attains it. This does not establish an operation-rate limit for arbitrary computing hardware. The broader opaque Margolus–Levitin formulation remains axiom-backed.',
+     links:[['PhysProof/Physics/Quantum/MargolusLevitinFinite.lean','Finite evolution and bound'],['PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean','Broader assumptions']]},
+    {id:'atomic', status:'Proved model-specific exclusion', grade:'proved', title:'One atomic model → two spectral lines',
+     copy:'Regular radial states feed a displayed hydrogen approximation. One common scale cannot fit both recorded lines in the stated coupling range, for any positive mass parameter.',
+     limit:'The first line is independently shown fittable, so the exclusion is substantive. It rules out this approximation for the paired intervals and quantifies missing correction terms; it does not derive those terms from QED or reject full atomic physics.',
+     links:[['PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean','Paired-line exclusion'],['PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean','Radial-state bridge']]},
+    {id:'circuit', status:'Proved for prepared finite states', grade:'proved', title:'Circuit geometry → entanglement entropy',
+     copy:'A reduced density matrix connects to the quantum-state library. For a state prepared from a product state by a circuit using each grid edge at most D times, entropy is bounded by the region’s boundary.',
+     limit:'The coefficient depends on local dimension and edge-use budget. This is a theorem about that preparation procedure, not a general gapped-ground-state area law or a derivation of gravitational entropy.',
+     links:[['PhysProof/Physics/Quantum/GridEntropy.lean','Reduced density bridge'],['PhysProof/Targets/GridCircuitBoundary.lean','Circuit boundary theorem']]},
+    {id:'heat', status:'Model-conditional', grade:'conditional', title:'Information → heat and extracted work',
+     copy:'Certified ln 2 enclosures connect declared erasure budgets and recorded engine intervals to exact constants.',
+     limit:'The heat budget already assumes a Landauer floor, and the Szilard/Sagawa–Ueda work inequality is a cited premise. These checks do not derive heat or work from a common microscopic dynamics.',
+     links:[['PhysProof/Foundations/Awareness/Thermo.lean','Accounting premise'],['PhysProof/Validation/InformationEngineTest.lean','Engine comparison limits']]},
+    {id:'spacetime', status:'Open physical bridge', grade:'open', title:'Spacetime geometry → entropy',
+     copy:'A physical derivation connecting gravitational geometry to entropy remains an open connection in this map.',
+     limit:'The holographic statements retain an opaque Bousso axiom or an assumed S = A/(4G) relation. The finite circuit theorem above does not discharge these assumptions. Named similarities between formulas are not a common physical model.',
+     links:[['PhysProof/Targets/HolographicEntropy.lean','Gravitational assumptions']]}
+  ];
+  return '<section class="ev-unification" aria-labelledby="ev-unification-title"><span class="ev-kicker">The next milestone</span><h3 id="ev-unification-title">Toward one computational model.</h3><p class="ev-unification-goal">Fix a model <strong>M</strong>, a specified corpus <strong>C</strong>, an independently calibrated admissible parameter set <strong>Θ<sub>cal</sub></strong>, and each experimental setup independently of the result it tests. Seek <strong>one shared θ in Θ<sub>cal</sub> that works across C</strong> under declared deterministic or statistical agreement rules, including uncertainty, correlations and the role of fitted parameters.</p><p class="ev-unification-formula"><code>∃ θ ∈ Θ_cal · ∀ e ∈ C · agrees(M, θ, setup(e), data(e))</code><span>One shared choice across the corpus; separate per-record retuning does not meet this goal.</span></p><div id="ev-unification-progress" aria-live="polite">' + evUnificationProgress() + '</div><div class="ev-unification-heading"><h4>Connections we can inspect</h4><p class="ev-note">Source map reviewed 13 October 2026. Labels describe the linked statements and their assumptions.</p></div><div class="ev-unification-connections">' + connections.map(function(c) {
+    return '<details class="ev-unification-connection" data-ev-connection="' + c.id + '"><summary><span class="ev-unification-status ev-unification-' + c.grade + '">' + c.status + '</span><strong>' + c.title + '</strong><span class="ev-unification-open">Inspect scope and sources</span></summary><div><p>' + c.copy + '</p><p class="ev-note"><strong>Boundary.</strong> ' + c.limit + '</p><nav aria-label="' + evEscape(c.title) + ' sources">' + c.links.map(function(l) { return evUnificationSource(l[0], l[1]); }).join('') + '</nav></div></details>';
+  }).join('') + '</div><div class="ev-unification-next"><h4>What would advance the milestone?</h4><ol><li><strong>Share the model.</strong> Freeze the corpus, admissible parameter set and calibration rules before held-out comparisons.</li><li><strong>Connect the observables.</strong> Carry each setup through a common state, evolution and measurement model. The new three-protocol certificates and HOM density/channel/measurement adapter are pending verification.</li><li><strong>Compute with guarantees.</strong> Build an executable predictor with certified error bounds and test its outputs against the declared agreement rules and negative controls.</li></ol><p class="ev-note">A noncomputable Lean definition or a proof that a prediction exists does not itself provide an executable simulator. Shared-model computational unification remains open.</p><a href="/validation-as-proof#unification" target="_blank" rel="noopener">Read the unification goal and acceptance criteria ↗</a></div></section>';
+}
+
 function evReviewedAdvances() {
   var targets = [
     ['PhysProof/Validation/QuantumSpeedLimitTest.lean', 'margolus_levitin_saturation_coefficient'],
@@ -73,6 +126,8 @@ function evUpdateReviewRegion(region, html) {
 function evRefreshReviews() {
   var summary = document.getElementById('ev-review-summary');
   evUpdateReviewRegion(summary, evReviewSummary());
+  var progress = document.getElementById('ev-unification-progress');
+  evUpdateReviewRegion(progress, evUnificationProgress());
   var review = document.getElementById('ev-record-review');
   if (evRows[evState.selected]) evUpdateReviewRegion(review, evReviewDetails(evRows[evState.selected]));
   var advances = document.getElementById('dv-review-summary');
@@ -253,6 +308,7 @@ function evShell(bundle) {
   });
   var out = '<div class="ev-report"><header class="ev-hero"><div><span class="ev-kicker">PhysProof / Empirical evidence</span><h2 id="ev-title">Where the proof <br>meets the world<span>.</span></h2><p>Every comparison has a story.<br>A number. A chosen band.<br>And a claim whose reach we can inspect.</p><a href="/validation-as-proof" target="_blank" rel="noopener">How validation becomes a proof ↗</a></div><div class="ev-census"><span class="ev-kicker">The recorded ledger</span><div class="ev-big-number">' + (bundle ? verdicts.total : '—') + '</div><div class="ev-count-label">benchmark records</div><div class="ev-census-bar" aria-hidden="true"><span style="flex:' + verdicts.pass + '"></span><i style="flex:' + verdicts.fail + '"></i><em style="flex:' + verdicts.unscored + '"></em></div><div class="ev-counts"><span><b>' + verdicts.pass + '</b> recorded pass</span><span><b>' + verdicts.fail + '</b> flagged</span>' + (verdicts.unscored ? '<span><b>' + verdicts.unscored + '</b> unscored</span>' : '') + '</div><p class="ev-note">Measurements, theoretical identities, self-measurements, and controls. These are records, not a count of independent experiments.</p>' + (bundle && bundle.generated ? '<p class="ev-stamp">Index generated <time>' + evEscape(String(bundle.generated).slice(0,16).replace('T',' ')) + ' UTC</time></p>' : '') + '</div></header>';
   out += '<div id="ev-review-summary" aria-live="polite">' + evReviewSummary() + '</div>';
+  out += evUnificationMilestone();
   out += '<div class="ev-stories">' + storyHtml + '</div><nav class="ev-nav" aria-label="Evidence views"><button type="button" data-ev-mode="atlas" aria-pressed="true">Evidence atlas</button><button type="button" data-ev-mode="exceptions" aria-pressed="false">Read the exceptions <span>' + verdicts.fail + '</span></button><button type="button" data-ev-mode="checks" aria-pressed="false">Bundled checks</button></nav>';
   out += '<section id="ev-explore"><div class="ev-section-heading"><div><span class="ev-kicker" id="ev-view-kicker">Follow the evidence</span><h3 id="ev-view-title">From a constellation to one claim.</h3></div><span class="ev-map-key"><i></i> pass <i class="ev-key-flag"></i> flagged <i class="ev-key-unknown"></i> unscored</span></div><p class="ev-intro" id="ev-view-copy">Select a dot, follow a story, or search the ledger. The atlas places records by their reported relative uncertainty; the inspector shows the band each record actually uses.</p><div class="ev-controls"><label>Search the records<input id="ev-query" type="search" placeholder="Bell, lithium, a lab, a DOI…" autocomplete="off"></label><label>Domain<select id="ev-domain"><option value="">All domains</option>' + domains.map(function(d) { return '<option value="' + evEscape(d) + '">' + evEscape(evDomain(d)) + '</option>'; }).join('') + '</select></label><label>Recorded verdict<select id="ev-verdict"><option value="">All verdicts</option><option value="pass">Pass</option><option value="flagged">Flagged</option><option value="unscored">Unscored</option></select></label><button type="button" data-ev-reset>Reset</button></div><p id="ev-result-count" class="ev-note" role="status" aria-live="polite"></p><div class="ev-workbench"><div class="ev-main-column"><div id="ev-plot"></div><div id="ev-list"></div></div><aside class="ev-inspector" id="ev-inspector" aria-labelledby="ev-selected-title"></aside></div></section><section id="ev-checks" hidden>' + evChecksHtml() + '</section>';
   out += '<footer class="ev-footer"><div><span class="ev-kicker">Reading the evidence</span><h3>A green result has a boundary.</h3><p>A consistency proof establishes its encoded comparison under its premises. The source, uncertainty model, physical interpretation, and sensitivity to a wrong value each deserve their own inspection.</p></div><div><p>The atlas uses the extracted benchmark metadata. Diagrams use approximate browser arithmetic; the stored numbers and source links are available in each record. A failing comparison can be a control, a mismatch, or a physical tension.</p><a href="/validation" target="_blank" rel="noopener">Open the full validation catalogue ↗</a></div></footer></div>';
