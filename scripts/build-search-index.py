@@ -12,8 +12,10 @@ Requires .env with PHYSPROOF_DASH_URL and PHYSPROOF_SYNC_KEY.
 """
 
 import json
+import hashlib
 import os
 import re
+import runpy
 import subprocess
 import sys
 from pathlib import Path
@@ -156,7 +158,7 @@ PAPERS_DB = PROJECT_ROOT / ".papers-db"
 
 
 def chunk_papers() -> list[dict]:
-    """Extract searchable chunks from .papers-db (generated HTML papers)."""
+    """Index only current generated drafts; retain all historical cache bytes."""
     if not PAPERS_DB.exists():
         return []
     try:
@@ -164,10 +166,17 @@ def chunk_papers() -> list[dict]:
     except (json.JSONDecodeError, IOError):
         return []
     chunks = []
+    manifest = runpy.run_path(str(PROJECT_ROOT / "scripts/paper-currentness.py"))[
+        "build_manifest"](PROJECT_ROOT)
     files = db.get("files", {})
     for file_path, entry in files.items():
+        currentness = manifest["files"].get(file_path, {})
+        if currentness.get("status") != "current":
+            continue
         paper_html = entry.get("paper", "")
-        if not paper_html:
+        if not paper_html or hashlib.sha256(paper_html.encode("utf-8")).hexdigest() != currentness["paper_sha256"]:
+            # The cache can change between its read and the manifest read.
+            # Never attach a new draft's hash to chunks from old bytes.
             continue
         label = entry.get("label", file_path.split("/")[-1].replace(".lean", ""))
         # Strip HTML tags for searchable text
@@ -187,6 +196,7 @@ def chunk_papers() -> list[dict]:
                     "lineEnd": 0,
                     "name": f"{label} (paper)" if chunk_idx == 0 else f"{label} (paper pt.{chunk_idx + 1})",
                     "type": "paper",
+                    "paper_sha256": currentness["paper_sha256"],
                 })
             offset = end
             chunk_idx += 1

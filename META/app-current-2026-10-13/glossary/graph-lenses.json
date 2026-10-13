@@ -1,0 +1,55 @@
+{
+  "id": "graph-lenses",
+  "author": "Codex app publication integrator with independent source review",
+  "recorded_at": "2026-10-13T19:54:20.537182+00:00",
+  "supersedes_receipt": {
+    "path": "META/session-954-glossary-review/reviews/graph-lenses.json",
+    "sha256": "72219416604a24b8cc549ab696b17b47e1b4fdb661f04717e2475711406d4d30"
+  },
+  "entry": {
+    "id": "graph-lenses",
+    "title": "layer / track / phase (graph lenses)",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"24\" cy=\"22\" r=\"4\" stroke=\"var(--fg-dim)\"></circle><circle cx=\"52\" cy=\"18\" r=\"4\" stroke=\"var(--fg-dim)\"></circle><circle cx=\"58\" cy=\"42\" r=\"4\" stroke=\"var(--fg-dim)\"></circle><circle cx=\"30\" cy=\"48\" r=\"4\" stroke=\"var(--fg-dim)\"></circle><path d=\"M27 25 l21 -5 M55 21 l2 17 M55 44 l-22 4 M28 45 l-3 -19\" stroke=\"var(--rule)\" stroke-width=\"1.4\"></path><circle cx=\"30\" cy=\"66\" fill=\"currentColor\" r=\"5\" stroke=\"none\"></circle><circle cx=\"44\" cy=\"66\" fill=\"var(--accent2)\" r=\"5\" stroke=\"none\"></circle><circle cx=\"58\" cy=\"66\" fill=\"var(--ok)\" r=\"5\" stroke=\"none\"></circle></svg>\n<p class=\"entry-definition\">Graph lenses organize the module graph by different metadata: layer, mathematical track, project pillar, cluster or historical phase. The frontier lens selects unfinished work and its immediate context.</p>\n<p>A lens can change band placement, colors and which nodes are shown. It does not change the underlying proof dependencies. Layer and track labels are project organization choices, not mathematical proofs that the displayed graph has that structure.</p>\n<p>Intuition: the same city can be grouped by district or transport network, or cropped around current roadworks. Changing the view helps inspection without changing the roads.</p>",
+    "review": {
+      "source": "dashboard/src/html/client-app.js",
+      "sources": [
+        "dashboard/src/html/client-app.js"
+      ],
+      "date": "2026-10-13",
+      "source_revision": "949e2f55b49f4f5a8580d9828b2c9156bd8a4300",
+      "scope": "Local semantic review of the STOKE integration by Codex integrator and independent reviewer a1_reflection_map. Reader-facing definitions retained; external source dates inherited, not re-fetched."
+    },
+    "match_terms": [
+      "graph lenses",
+      "layer lens",
+      "track lens",
+      "phase lens"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Corrected the claim that lenses merely recolor fixed nodes and that only three or four exist."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "dashboard/src/html/client-app.js",
+        "revision_or_access_date": "Git revision 949e2f55b49f4f5a8580d9828b2c9156bd8a4300",
+        "sha256_if_local": "79623f26cfece5747e853f027a20fdae36cf1c11828a98db7931242868949e76",
+        "lines_or_sections": "STOKE integration diff and unchanged glossary-relevant source sections",
+        "supports": "The client diff adds one PP_PAPERS card only. Layer, track, pillar, cluster, historical phase and frontier grouping logic is byte-for-byte unchanged."
+      }
+    ],
+    "findings": [
+      "The client diff adds one PP_PAPERS card only. Layer, track, pillar, cluster, historical phase and frontier grouping logic is byte-for-byte unchanged.",
+      "All 631 reader-facing entry fingerprints and pictograph source bytes are retained."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Local semantic and production-shape review only; no new physical claim or external-source authentication."
+  }
+}

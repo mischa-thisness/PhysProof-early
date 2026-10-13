@@ -116,6 +116,39 @@ async function readSyncMeta(env) {
   } catch { return null; }
 }
 
+const paperPath = value => typeof value === 'string' && /^PhysProof(?:\.lean|\/[\w/-]+\.lean)$/.test(value);
+const paperHash = (value, size) => typeof value === 'string' && new RegExp('^[0-9a-f]{' + size + '}$').test(value);
+function supportedPaperCurrentness(report) {
+  return report && report.schema_version === 1 && typeof report.publish_nonce === 'string'
+    && /^[0-9a-f]{32}$/.test(report.publish_nonce) && typeof report.generated_at === 'string'
+    && Number.isFinite(Date.parse(report.generated_at)) && report.files && typeof report.files === 'object'
+    && !Array.isArray(report.files) && Object.keys(report.files).length <= 5000
+    && Object.entries(report.files).every(([path, row]) => paperPath(path) && row && typeof row === 'object'
+      && ['current', 'stale', 'unverified'].includes(row.status)
+      && (row.generated_at === null || (typeof row.generated_at === 'string' && row.generated_at.length <= 64))
+      && Array.isArray(row.reasons) && row.reasons.every(reason => ['source-missing', 'inputs-changed',
+        'full-source-changed', 'full-source-provenance-missing'].includes(reason))
+      && paperHash(row.paper_sha256, 64)
+      && [row.cached_input_hash, row.current_input_hash].every(hash => hash === null || paperHash(hash, 16))
+      && (row.current_source_sha256 === null || paperHash(row.current_source_sha256, 64))
+      && (row.status !== 'current' || (row.reasons.length === 0 && paperHash(row.current_input_hash, 16)
+        && row.cached_input_hash === row.current_input_hash && paperHash(row.current_source_sha256, 64))));
+}
+async function readPaperCurrentness(env) {
+  try {
+    const [report, sync] = await Promise.all([env.PHYSPROOF.get('paper-currentness', 'json'), readSyncMeta(env)]);
+    if (!supportedPaperCurrentness(report)) return { report: null, synced: false };
+    return { report, synced: !!sync && report.publish_nonce === sync.nonce };
+  } catch { return { report: null, synced: false }; }
+}
+async function paperContentHash(content) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(content));
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+}
+function paperText(text) {
+  return String(text || '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+}
+
 function supportedProgress(report) {
   return report && report.schema_version === 1
     && typeof report.source_revision === "string"
@@ -782,6 +815,10 @@ export async function handleApiRequest(request, env, path, url) {
           return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: apiHeaders });
         }
         const body = JSON.parse(rawBody);
+        if (Object.hasOwn(body, 'paper_currentness') && (!supportedPaperCurrentness(body.paper_currentness)
+            || body.paper_currentness.publish_nonce !== body.sorry_db?.publish?.nonce)) {
+          return Response.json({ error: 'Invalid paper currentness or publication nonce' }, { status: 400, headers: apiHeaders });
+        }
         if (Object.prototype.hasOwnProperty.call(body, "progress") && !supportedProgress(body.progress)) {
           return Response.json({ error: "Unsupported progress evidence schema" }, { status: 400, headers: apiHeaders });
         }
@@ -868,6 +905,7 @@ export async function handleApiRequest(request, env, path, url) {
         if (body.intelligence) kvWrites.push(env.PHYSPROOF.put("intelligence", JSON.stringify(body.intelligence)));
         if (body.progress) kvWrites.push(env.PHYSPROOF.put("progress-observatory", JSON.stringify(body.progress)));
         if (body.session_continuity) kvWrites.push(env.PHYSPROOF.put("session-continuity", JSON.stringify(body.session_continuity)));
+        if (body.paper_currentness) kvWrites.push(env.PHYSPROOF.put('paper-currentness', JSON.stringify(body.paper_currentness)));
         if (body.roadmap) kvWrites.push(env.PHYSPROOF.put("roadmap", JSON.stringify({ schema_version: 1, markdown: body.roadmap.markdown,
           revision: body.roadmap.revision || null, uncommitted: typeof body.roadmap.uncommitted === "boolean" ? body.roadmap.uncommitted : null,
           synced_at: syncedAt })));
@@ -1257,12 +1295,40 @@ export async function handleApiRequest(request, env, path, url) {
       if (path === "/api/paper") {
         const filePath = url.searchParams.get("path");
         if (!filePath) return new Response("Missing path", { status: 400, headers: apiHeaders });
-        if (!/^[a-zA-Z0-9\/_.\-]+$/.test(filePath) || filePath.includes("..")) {
+        if (!paperPath(filePath)) {
           return new Response("Invalid path", { status: 400, headers: apiHeaders });
         }
-        const content = await env.PHYSPROOF.get("paper:" + filePath);
-        if (!content) return new Response("Paper not found", { status: 404, headers: apiHeaders });
-        return new Response(withGlossaryTooltips(content), { headers: { ...apiHeaders, "Content-Type": "text/html; charset=utf-8" } });
+        const [{ report, synced }, content] = await Promise.all([
+          readPaperCurrentness(env), env.PHYSPROOF.get('paper:' + filePath),
+        ]);
+        const row = report?.files[filePath];
+        const matches = !!content && !!row && await paperContentHash(content) === row.paper_sha256;
+        const current = matches && synced && row.status === 'current';
+        if (url.searchParams.get('archive') === '1' && content && matches) {
+          const notice = '<aside role="note" style="padding:1rem;border:2px solid #b7791f">'
+            + '<strong>Archived generated draft</strong><p>Generated ' + paperText(row.generated_at || 'at an unrecorded date')
+            + '. This retained text may contain obsolete claims or proof status; matching inputs is not scientific review.</p>'
+            + '<a href="/api/file?path=' + encodeURIComponent(filePath) + '">Read the current Lean source</a></aside>';
+          const page = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+            + '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            + '<title>Archived draft — ' + paperText(filePath.split('/').pop()) + '</title>'
+            + '<style>body{max-width:850px;margin:2rem auto;padding:0 1rem;font:18px/1.65 Georgia,serif;color:#222;background:#fffdf8}aside{font:16px/1.5 system-ui;margin-bottom:2rem}a{color:#075985}.katex-display{overflow:auto}pre{overflow:auto}img,svg{max-width:100%;height:auto}</style>'
+            + '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">'
+            + '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>'
+            + '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>'
+            + '</head><body>' + notice + '<article>' + content + '</article>'
+            + '<script>window.addEventListener("DOMContentLoaded",function(){if(window.renderMathInElement)renderMathInElement(document.querySelector("article"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});});</script></body></html>';
+          return new Response(withGlossaryTooltips(page), { headers: { ...apiHeaders,
+            'Content-Type': 'text/html; charset=utf-8', 'X-Paper-Status': 'archived' } });
+        }
+        if (!current) {
+          return Response.json({ error: 'No current generated paper is available', paper_status: row?.status || 'unverified',
+            reasons: !synced ? ['publication-unverified'] : !matches ? ['paper-bytes-unverified'] : row.reasons,
+            generated_at: matches ? row.generated_at : null, archive_available: matches,
+          }, { status: 404, headers: apiHeaders });
+        }
+        return new Response(withGlossaryTooltips(content), { headers: { ...apiHeaders,
+          'Content-Type': 'text/html; charset=utf-8', 'X-Paper-Status': 'current-inputs' } });
       }
 
 
@@ -1500,6 +1566,9 @@ ${items}
         if (!index || !index.length) {
           return Response.json({ results: [], message: "Search index not built yet" }, { headers: apiHeaders });
         }
+        // Old indexes can outlive their paper inputs. Bind paper chunks to the
+        // current sync and exact draft bytes; source chunks retain their route.
+        const papers = index.some(chunk => chunk.type === 'paper') ? await readPaperCurrentness(env) : null;
         // Tokenize query into words
         var terms = q.split(/\s+/).filter(function(t) { return t.length > 1; });
         if (!terms.length) return Response.json({ results: [], message: "Query too short" }, { headers: apiHeaders });
@@ -1507,6 +1576,10 @@ ${items}
         var scored = [];
         for (var i = 0; i < index.length; i++) {
           var chunk = index[i];
+          if (chunk.type === 'paper') {
+            const row = papers?.report?.files[chunk.file];
+            if (!papers?.synced || row?.status !== 'current' || chunk.paper_sha256 !== row.paper_sha256) continue;
+          }
           var haystack = ((chunk.text || "") + " " + (chunk.name || "") + " " + (chunk.file || "")).toLowerCase();
           var hits = 0;
           var totalWeight = 0;
