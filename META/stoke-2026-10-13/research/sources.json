@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "retrieved_at_utc": "2026-10-13T15:45:52.347865+00:00",
+  "author": "Codex research worker",
+  "base_commit": "f965fdf8438e21d9178a0a6d2ea298c49b904fdf",
+  "sources": [
+    {
+      "id": "asplos13",
+      "title": "Stochastic Superoptimization",
+      "authors": [
+        "Eric Schkufza",
+        "Rahul Sharma",
+        "Alex Aiken"
+      ],
+      "year": 2013,
+      "url": "https://theory.stanford.edu/~aiken/publications/papers/asplos13.pdf",
+      "sha256": "9cbb445afa854e43e5cc8554abeb5f30dbd7dd1df7deddaf868c3005575cbd50",
+      "bytes": 642946,
+      "pdf_pages": 11,
+      "inspection": "Complete extracted text and all 11 rendered pages; equations 6 and 14 visually checked.",
+      "doi": "10.1145/2451116.2451150"
+    },
+    {
+      "id": "asplos13-errata",
+      "url": "https://theory.stanford.edu/~aiken/publications/papers/asplos_13_errata.txt",
+      "sha256": "f4768a446c532f169bf56d20bcc7fe0877b8aaff002b4d9f5ba6a6061fcd3ea0",
+      "bytes": 593,
+      "inspection": "Author-hosted errata fetched as UTF-8 text; confirms corrections to Eqs. 6 and 14, Figure 13, and citation before Eq. 4."
+    },
+    {
+      "id": "asplos17",
+      "title": "Sound Loop Superoptimization for Google Native Client",
+      "url": "https://theory.stanford.edu/~aiken/publications/papers/asplos17.pdf",
+      "inspection": "Pages 1-4 read through web extraction; followup architecture only, not full implementation reproduction."
+    },
+    {
+      "id": "crossref-metadata",
+      "url": "https://api.crossref.org/works/10.1145/2451116.2451150",
+      "inspection": "Publisher-deposited DOI metadata confirms title, authors and publication date 2013-03-16."
+    }
+  ],
+  "scope": "Source audit and project integration design; no benchmark reproduction or external code validation."
+}
