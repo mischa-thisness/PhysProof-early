@@ -1,0 +1,14 @@
+ℹ [3388/3388] Built PhysProof.Physics.QFT.Constructive.WilsonLinkInteraction (2.9s)
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkInteraction.lean:226:0: @crossing_plaq_glue : ∀ {N : ℕ} (ν : Fin 4) (p : CrossingPlaquette ν) (X Y : HalfConfig N ν),
+  plaqObservable (plaqTuple ↑p) (glue ν X Y) = normalizedTrace (crossingFeature ν p X * (crossingFeature ν p Y)⁻¹)
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkInteraction.lean:227:0: @continuous_crossingFeature : ∀ {N : ℕ} (ν : Fin 4) (p : CrossingPlaquette ν), Continuous (crossingFeature ν p)
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkInteraction.lean:228:0: @continuous_halfAction : ∀ {N : ℕ} (ν : Fin 4), Continuous (halfAction ν)
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkInteraction.lean:229:0: @wilsonAction_glue : ∀ {N : ℕ} (ν : Fin 4) (X Y : HalfConfig N ν),
+  wilsonGibbsAction (torusPlaquettes 4 4) (glue ν X Y) =
+    ↑(Fintype.card (CrossingPlaquette ν)) + halfAction ν X + halfAction ν Y -
+      ∑ p, normalizedTrace (crossingFeature ν p X * (crossingFeature ν p Y)⁻¹)
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkInteraction.lean:253:0: 'PhysProof.WilsonLinkInteraction.crossing_plaq_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkInteraction.lean:254:0: 'PhysProof.WilsonLinkInteraction.positiveAction_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkInteraction.lean:255:0: 'PhysProof.WilsonLinkInteraction.wilsonAction_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonLinkInteraction.lean:256:0: 'PhysProof.WilsonLinkInteraction.halfTransport_centerFlip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3388 jobs).
