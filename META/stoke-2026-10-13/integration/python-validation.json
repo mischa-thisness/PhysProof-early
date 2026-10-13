@@ -1,0 +1,26 @@
+{
+  "kind": "local-python-validation",
+  "author": "Codex STOKE integration worker",
+  "recorded_at": "2026-10-13T15:51:13.411792+00:00",
+  "base": "f965fdf8438e21d9178a0a6d2ea298c49b904fdf",
+  "python": "3.14.7",
+  "commands": [
+    {
+      "command": "python3 tests/test-stoke-superopt.py",
+      "exit_code": 0,
+      "log": "META/stoke-2026-10-13/integration/python-tests.log"
+    },
+    {
+      "command": "python3 scripts/stoke-superopt.py --output META/stoke-2026-10-13/integration/experiment.json",
+      "exit_code": 0
+    }
+  ],
+  "source_hashes": {
+    "scripts/stoke-superopt.py": "2e646f7a029338fe106ca366792d97c66d0095acbc9cc7e8a8fed9ce548f74ea",
+    "tests/test-stoke-superopt.py": "13845db253a35cb0ffd96367fd1234006e2dd305860cd642ed5385ac4351afae"
+  },
+  "limits": [
+    "Local Python evidence; no Lean certificate for Python execution",
+    "No hosted CI, main integration, deployment, or physics validation claimed"
+  ]
+}
