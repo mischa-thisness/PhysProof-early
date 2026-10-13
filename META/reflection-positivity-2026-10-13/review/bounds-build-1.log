@@ -1,0 +1,41 @@
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:69:67: Application type mismatch: The argument
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:70:2: Type mismatch: After simplification, term
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:80:67: Application type mismatch: The argument
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:81:2: Type mismatch: After simplification, term
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:101:0: PhysProof.WilsonReflectionBounds.DyadicExtent (n : ℕ) : Prop
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:171:62: unsolved goals
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:173:4: unexpected token '('; expected command
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:184:0: @wilsonW_reflection_sq_le : ∀ {N : ℕ} (β : ℝ) (x : Site 4 4) (μ ν : Fin 4),
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:185:0: @wilsonW_even_strip_nonneg : ∀ {N : ℕ} (β : ℝ) (x : Site 4 4) (μ ν : Fin 4),
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:186:0: @wilsonW_dyadic_box_lower : ∀ {β : ℝ},
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:187:0: @wilsonW_dyadic_box_pos : ∀ {β : ℝ},
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:194:0: assert_pure_kernel failed: 'PhysProof.WilsonReflectionBounds.wilsonW_reflection_sq_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:195:0: assert_pure_kernel failed: 'PhysProof.WilsonReflectionBounds.wilsonW_even_strip_nonneg' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:196:0: assert_pure_kernel failed: 'PhysProof.WilsonReflectionBounds.wilsonW_even_strip_swap_nonneg' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:197:0: assert_pure_kernel failed: 'PhysProof.WilsonReflectionBounds.wilsonW_doubling' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:201:0: assert_pure_kernel failed: 'PhysProof.WilsonReflectionBounds.wilsonW_dyadic_lower' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:202:0: assert_pure_kernel failed: 'PhysProof.WilsonReflectionBounds.wilsonW_dyadic_box_lower' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:203:0: assert_pure_kernel failed: 'PhysProof.WilsonReflectionBounds.wilsonW_dyadic_box_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:206:0: wilsonW_reflection_sq_le contains sorry
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:207:0: wilsonW_dyadic_box_lower contains sorry
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:208:0: wilsonW_dyadic_box_pos contains sorry
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:210:0: 'PhysProof.WilsonReflectionBounds.wilsonW_reflection_sq_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:211:0: 'PhysProof.WilsonReflectionBounds.wilsonW_dyadic_box_lower' depends on axioms: [propext,
+ sorryAx,
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:211:0: 'PhysProof.WilsonReflectionBounds.wilsonW_dyadic_box_lower' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:212:0: 'PhysProof.WilsonReflectionBounds.wilsonW_dyadic_box_pos' depends on axioms: [propext,
+ sorryAx,
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean:212:0: 'PhysProof.WilsonReflectionBounds.wilsonW_dyadic_box_pos' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+error: Lean exited with code 1
+error: build failed
