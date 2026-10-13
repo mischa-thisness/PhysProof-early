@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "investigation": "experimental-derivations-2026-10-13",
+  "task": "bcs-validation-derivation-2026-10-13",
+  "author": "Codex BCS precision worker",
+  "recorded_at": "2026-10-13T15:54:17.423786+00:00",
+  "base": "f965fdf8438e21d9178a0a6d2ea298c49b904fdf",
+  "source_commit": "190a270b0f2121bb28a914bab2fa8a0195b4c6f5",
+  "branch": "codex/bcs-validation-derivation",
+  "session_id": null,
+  "worktree": "/home/mischa/.codex/worktrees/bcs-validation-derivation/PhysProof",
+  "source_sha256": {
+    "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean": "422abbe54cdc5373c2d2594b5d35811b14afb529722a4c011617c4af05c711ba",
+    "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean": "5ee24bff82a296be68dfa874ea506990b820227a67ea80ef34b622b0c9d49072"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "lake_manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "cache": "Private cp -a --reflink=always copy of /home/mischa/projects/PhysProof/.lake; local dependency reuse, not a fresh public bootstrap or independent kernel replay.",
+  "command": "PHYSPROOF_AGENT=\"Codex BCS precision worker\" PHYSPROOF_INVESTIGATION_ID=experimental-derivations-2026-10-13 LAKE_NO_EMIT=1 LAKE_QUIET=1 LAKE_BUILD_LOG=META/experimental-derivations-2026-10-13/bcs/build.log bash scripts/lake-build.sh PhysProof.Physics.CondensedMatter.BCSGapRatio PhysProof.Validation.CondensedMatter.SuperconductorTest",
+  "build_exit": 0,
+  "build_result": "Build completed successfully (8272 jobs).",
+  "build_log_sha256": "3437ca01dc0249a03f1e44d3fee5aecc864df762a27fe3384ca14dfb8d68b193",
+  "pure_kernel_guards": [
+    "PhysProof.bcs_eulerMascheroni_mem_interval",
+    "PhysProof.bcs_exp_eulerMascheroni_mem_interval",
+    "PhysProof.bcsGapRatio_mem_precise_band",
+    "PhysProof.bcs_gap_ratio_prediction_mem_measurement",
+    "PhysProof.bcs_gap_ratio_prediction_error",
+    "PhysProof.bcs_gap_ratio_shifted_prediction_rejected"
+  ],
+  "result": {
+    "gamma_interval": [
+      "0.5752",
+      "0.5792"
+    ],
+    "exp_gamma_interval": [
+      "1.7774",
+      "1.7847"
+    ],
+    "bcs_formula_interval": [
+      "3.52",
+      "3.54"
+    ],
+    "stored_measurement_interval": [
+      "3.51",
+      "3.55"
+    ],
+    "max_error_from_stored_center": "0.01",
+    "negative_control": "bcsGapRatio + 0.10 is outside bcs_gap_ratio.interval"
+  },
+  "additional_checks": {
+    "named_signatures": "27 existing signatures preserved; 8 added named declarations",
+    "measurement_records": "All four original field sets unchanged",
+    "dashboard_headers": "Both parse with yaml.safe_load and required fields present",
+    "bounds_check": "clean; original registered bounds unchanged",
+    "git_diff_check": "pass"
+  },
+  "limitations": [
+    "The BCS closed form is specified; no microscopic gap equation or weak-coupling limiting derivation is supplied.",
+    "The stored 3.53 +/- 0.02 summary remains unverified against the cited Townsend & Sutton 1962 table.",
+    "No statistical confidence or pairing-mechanism classification follows from these interval theorems.",
+    "Full integrated build, canonical catalogue regeneration, independent replay, hosted CI, main integration and publication are separate."
+  ]
+}
