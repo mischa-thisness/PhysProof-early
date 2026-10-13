@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "existing_measurement_fields": "unchanged",
+  "files": [
+    {
+      "file": "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean",
+      "preserved_named_signatures": 8,
+      "added_named_declarations": [
+        "bcsGapRatio_mem_precise_band",
+        "bcs_eulerMascheroni_mem_interval",
+        "bcs_exp_eulerMascheroni_mem_interval",
+        "bcs_harmonic_255_lower",
+        "bcs_harmonic_256_upper"
+      ]
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+      "preserved_named_signatures": 19,
+      "added_named_declarations": [
+        "bcs_gap_ratio_prediction_error",
+        "bcs_gap_ratio_prediction_mem_measurement",
+        "bcs_gap_ratio_shifted_prediction_rejected"
+      ]
+    }
+  ]
+}
