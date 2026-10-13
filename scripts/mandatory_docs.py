@@ -44,10 +44,13 @@ def topics_for_paths(paths=()):
     """Conservative routing; explicit topics can add context for conceptual work."""
     selected = []
     for raw in paths:
-        p = Path(raw)
-        if p.is_absolute():
-            p = p.relative_to(PROJECT_ROOT)
-        rel = p.as_posix().removeprefix("./")
+        # Resolve dot components and symlinks before routing; otherwise
+        # scripts/../Papers/foo.md silently selects the wrong contract.
+        p = (PROJECT_ROOT / Path(raw)).resolve()
+        try:
+            rel = p.relative_to(PROJECT_ROOT.resolve()).as_posix()
+        except ValueError as exc:
+            raise ValueError(f"Documentation path is outside the project: {raw}") from exc
         if rel.startswith("PhysProof/") or rel.endswith(".lean"):
             selected += ["proof", "architecture"]
         if any(s in rel for s in ("/Axioms/", "HorizontalLift", "Osterwalder", "Reconstruction")):
@@ -123,13 +126,14 @@ def main():
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
     try:
-        files = all_docs() if args.all else tier(args.tier, args.topic, args.path)
+        topics = selected_topics(args.topic, args.path)
+        files = all_docs() if args.all else tier(args.tier, topics, args.path)
     except ValueError as exc:
         ap.error(str(exc))
     rows = [describe(f) for f in files]
     if args.json:
         print(json.dumps({"tier": args.tier, "count": len(rows),
-                          "topics": selected_topics(args.topic, args.path),
+                          "topics": topics,
                           "total_bytes": sum(r["bytes"] for r in rows),
                           "total_est_tokens": sum(r["est_tokens"] for r in rows),
                           "files": rows}, indent=2))
