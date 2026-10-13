@@ -65,15 +65,9 @@
 #        bash scripts/superend-session.sh "session 102: what was done"
 
 set -uo pipefail
-cd "$(git rev-parse --show-toplevel)"
-
-# ── Safety: must be on main ──
-CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
-if [ "$CURRENT_BRANCH" != "main" ]; then
-    echo "ERROR: You are on branch '$CURRENT_BRANCH', not main"
-    echo "       Switch to main first: git checkout main"
-    exit 1
-fi
+. "$(dirname "$0")/_session-lib.sh"
+require_canonical_lifecycle "superend-session.sh" || exit 1
+cd "$PROJECT_DIR"
 
 MSG=${1:-"session update"}
 START_TIME=$(date +%s)
@@ -87,7 +81,7 @@ cleanup_on_exit() {
     local exit_code=$?
     if [ $exit_code -ne 0 ]; then
         echo ""
-        echo "!! Pipeline failed (exit $exit_code) — emitting session_end anyway"
+        echo "!! Pipeline failed (exit $exit_code) — closeout remains incomplete"
         local SID
         # s920 R10 (same idiom fix as end-session.sh): under pipefail the old
         # `ls -t | head -1 | ... || echo "?"` parse took SIGPIPE on ls and
@@ -95,11 +89,25 @@ cleanup_on_exit() {
         # session being closed.
         SID=$(grep -E '^[0-9]+$' .session-number 2>/dev/null | head -1 || true)
         SID=${SID:-?}
-        bash scripts/emit.sh session_end "$SID" "superend failed (exit $exit_code): $MSG" 2>/dev/null || true
+        bash scripts/emit.sh pipeline_step "session_${SID}_closeout" "superend incomplete (exit $exit_code): $MSG" 2>/dev/null || true
     fi
     rm -rf "$TMPDIR_END"
 }
 trap cleanup_on_exit EXIT
+
+# Same authored-evidence gate as ordinary closeout, before build or mutation.
+CURRENT_SID=$(grep -E '^[0-9]+$' .session-number 2>/dev/null | head -1 || true)
+if [ -z "$CURRENT_SID" ]; then
+    echo "ERROR: superend requires an assigned .session-number" >&2
+    exit 1
+fi
+export PHYSPROOF_SESSION_ID="$CURRENT_SID"
+if ! python3 scripts/session_helpers.py continuity-check --session "$CURRENT_SID" --phase close; then
+    echo "ERROR: superend closeout needs authored journal/capsule evidence." >&2
+    exit 1
+fi
+CORE_FAILURES=0
+
 
 # ── Checklist tracking ──
 declare -A CHECKLIST_STATUS
@@ -239,13 +247,13 @@ echo "-> Phase A: Full integrity (21 dimensions)..."
 (
     # Scan stdout must not precede the stats line in the subshell's stdout
     # capture (first-line reader downstream) — s722 catch, see end-session.sh.
-    bash scripts/sorry-scan.sh >"$TMPDIR_END/sorry-scan-errors" 2>&1 || true
+    bash scripts/sorry-scan.sh >"$TMPDIR_END/sorry-scan-errors" 2>&1 || exit 1
     python3 -c "
 import json
 with open('.sorry-db') as f:
     s = json.load(f).get('stats', {})
 print(f\"{s.get('total',0)}|{s.get('done',0)}|{s.get('ready',0)}\")
-" 2>/dev/null || echo "0|0|0"
+" 2>/dev/null || exit 1
 ) > "$TMPDIR_END/sorry-stats" &
 PID_SORRY=$!
 
@@ -257,34 +265,31 @@ try:
     with open('.references-db') as f:
         s = json.load(f).get('stats', {})
     print(f\"{s.get('files_with_references',0)} files, {s.get('total_entries',0)} entries\")
-except FileNotFoundError: print('unknown')
-except json.JSONDecodeError as e:
-    print(f'references-db corrupt: {e}', file=sys.stderr)
-    print('unknown')
-" 2>/dev/null || echo "(reference scan skipped)"
+except (FileNotFoundError, json.JSONDecodeError) as e:
+    print(f'references-db unavailable: {e}', file=sys.stderr)
+    sys.exit(1)
+" 2>/dev/null || exit 1
 ) > "$TMPDIR_END/ref-stats" &
 PID_REFS=$!
 
-# 3. Vacuous regression
+# 3. Vacuous regression. Invalid JSON is unavailable evidence, not zero.
 (
     python3 scripts/detect-vacuous.py --json 2>/dev/null | python3 -c "
 import json, sys
-try: print(json.load(sys.stdin).get('total', 0))
-except json.JSONDecodeError: print(0)
-except (ValueError, KeyError): print(0)
-" 2>/dev/null || echo "0"
+print(json.load(sys.stdin)['total'])
+"
 ) > "$TMPDIR_END/vacuous-count" &
 PID_VACUOUS=$!
 
 # 4. Signature drift
 (
-    python3 scripts/signature-registry.py --summary 2>/dev/null || echo "(signature check failed)"
+    python3 scripts/signature-registry.py --summary 2>/dev/null || { echo "(signature check failed)"; exit 1; }
 ) > "$TMPDIR_END/sig-drift" &
 PID_SIG_DRIFT=$!
 
 # 5. Axiom contagion
 (
-    python3 scripts/axiom-contagion.py --summary 2>/dev/null || echo "(contagion check failed)"
+    python3 scripts/axiom-contagion.py --summary 2>/dev/null || { echo "(contagion check failed)"; exit 1; }
 ) > "$TMPDIR_END/contagion" &
 PID_CONTAGION=$!
 
@@ -325,11 +330,11 @@ PID_AUDIT=$!
 PID_BRIDGE=$!
 
 # Wait for Wave 1
-wait $PID_SORRY      || true
-wait $PID_REFS       || true
-wait $PID_VACUOUS    || true
-wait $PID_SIG_DRIFT  || true
-wait $PID_CONTAGION  || true
+wait $PID_SORRY || { CORE_FAILURES=$((CORE_FAILURES + 1)); echo "  ERROR: SORRY failed"; }
+wait $PID_REFS || { CORE_FAILURES=$((CORE_FAILURES + 1)); echo "  ERROR: REFS failed"; }
+wait $PID_VACUOUS || { CORE_FAILURES=$((CORE_FAILURES + 1)); echo "  ERROR: VACUOUS failed"; }
+wait $PID_SIG_DRIFT || { CORE_FAILURES=$((CORE_FAILURES + 1)); echo "  ERROR: SIG_DRIFT failed"; }
+wait $PID_CONTAGION || { CORE_FAILURES=$((CORE_FAILURES + 1)); echo "  ERROR: CONTAGION failed"; }
 wait $PID_SORRY_DOCS || true
 wait $PID_CSIMP      || true
 wait $PID_IMPORTS    || true
@@ -343,7 +348,7 @@ echo "  Wave 1 complete (11 checks)"
 
 # 12. Full axiom audit (Expr.hasSorry on all declarations)
 (
-    bash scripts/axiom-audit.sh --summary 2>/dev/null || echo "(axiom audit failed)"
+    bash scripts/axiom-audit.sh --summary 2>/dev/null || { echo "(axiom audit failed)"; exit 1; }
 ) > "$TMPDIR_END/axiom-audit" &
 PID_AXIOM_AUDIT=$!
 
@@ -354,7 +359,7 @@ PID_AXIOM_AUDIT=$!
 # rather than hanging forever, and the fingerprint cache makes a re-run free
 # when the oleans have not changed since the last completed replay.
 (
-    ENVCHECK_TIMEOUT="${ENVCHECK_TIMEOUT:-1800}" bash scripts/envcheck.sh 2>/dev/null || echo "(envcheck skipped)"
+    ENVCHECK_TIMEOUT="${ENVCHECK_TIMEOUT:-1800}" bash scripts/envcheck.sh 2>/dev/null || { echo "(envcheck skipped)"; exit 1; }
 ) > "$TMPDIR_END/envcheck" &
 PID_ENVCHECK=$!
 
@@ -371,12 +376,16 @@ PID_METRICS=$!
 PID_LINT=$!
 
 # Wait for Wave 2
-wait $PID_AXIOM_AUDIT || true
-wait $PID_ENVCHECK    || true
+wait $PID_AXIOM_AUDIT || { CORE_FAILURES=$((CORE_FAILURES + 1)); echo "  ERROR: AXIOM_AUDIT failed"; }
+wait $PID_ENVCHECK || { CORE_FAILURES=$((CORE_FAILURES + 1)); echo "  ERROR: ENVCHECK failed"; }
 wait $PID_METRICS     || true
 wait $PID_LINT        || true
 
 echo "  Wave 2 complete (4 checks)"
+if [ "$CORE_FAILURES" -gt 0 ]; then
+    echo "ERROR: $CORE_FAILURES core integrity/replay check(s) failed; no commit or publication." >&2
+    exit 1
+fi
 
 # ── Read Phase A results ──
 IFS='|' read -r TOTAL DONE READY <<< "$(tail -n 1 "$TMPDIR_END/sorry-stats" 2>/dev/null)" || { TOTAL=0; DONE=0; READY=0; }
@@ -502,6 +511,11 @@ if [ "$INTEGRITY_WARNINGS" -gt 0 ]; then
     echo ""
     echo "  *** $INTEGRITY_WARNINGS INTEGRITY WARNING(S) ***"
     echo ""
+fi
+
+if [ "$SIG_CRIT_COUNT" != "0" ] || echo "$AXIOM_AUDIT_OUT" | grep -qi "false.done\|FALSE_DONE"; then
+    echo "ERROR: truth-critical integrity finding; no commit or publication." >&2
+    exit 1
 fi
 
 # Store vacuous baseline
@@ -799,12 +813,18 @@ COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && {
     fi
 }
 
+if [ "$COMMIT_OK" != true ]; then
+    echo "ERROR: closeout commit failed; no push or publication." >&2
+    exit 1
+fi
+
 PUSH_ORIGIN_OK=false
 if retry_cmd "push-origin" "$MAX_RETRIES" git push origin main; then
     echo "  Forgejo: pushed ($(git rev-parse --short HEAD))"
     PUSH_ORIGIN_OK=true
 else
-    echo "  Forgejo: push failed after retries"
+    echo "  Forgejo: push failed after retries; no publication"
+    exit 1
 fi
 
 # sr.ht mirror — non-blocking, no retry
@@ -1096,23 +1116,7 @@ wait $PID_EMIT_STATS || true
 
 echo "  Live feed: $SESSION_RECAP"
 
-# Kill sysmetrics daemon via PID file (fallback to pkill)
-SYSMETRICS_PID_FILE=".sysmetrics.pid"
-if [ -f "$SYSMETRICS_PID_FILE" ]; then
-    SYSM_PID=$(cat "$SYSMETRICS_PID_FILE" 2>/dev/null)
-    if [ -n "$SYSM_PID" ] && kill -0 "$SYSM_PID" 2>/dev/null; then
-        kill "$SYSM_PID" 2>/dev/null
-        for i in $(seq 1 12); do
-            kill -0 "$SYSM_PID" 2>/dev/null || break
-            sleep 0.5
-        done
-        kill -0 "$SYSM_PID" 2>/dev/null && kill -9 "$SYSM_PID" 2>/dev/null
-        echo "  Sysmetrics: daemon stopped (pid $SYSM_PID)"
-    fi
-    rm -f "$SYSMETRICS_PID_FILE"
-else
-    pkill -f 'emit-sysmetrics.py' 2>/dev/null && echo "  Sysmetrics: daemon stopped (pkill)" || true
-fi
+sysmetrics_stop
 
 mark_phase "H_emit" "PASS" "recap ${PROOF_DELTA_STR} proved events"
 

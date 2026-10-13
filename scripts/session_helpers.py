@@ -315,7 +315,7 @@ def main():
     elif args.command == 'codebase-audit':
         codebase_audit()
     elif args.command == 'validate-journal':
-        validate_journal(args.filepath)
+        raise SystemExit(0 if validate_journal(args.filepath) else 1)
     elif args.command == 'continuity-check':
         raise SystemExit(continuity_check(args.session, args.phase))
     elif args.command == 'session-recap':
