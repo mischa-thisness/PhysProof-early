@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "finished_at": "2026-10-13T23:36:29.338Z",
+  "pass": false,
+  "revision": "32804b381d1cce01b1f87702de6ee35271211f8e",
+  "nonce": "a96a5dabcb5c427ca50bd1a004781cbd",
+  "read_only": true,
+  "credentials_used": false,
+  "expected_sha256": "505484dbda67976384e3878152d7bb327a7efce14b3479372f17d80eee7f3344",
+  "script_sha256": "204e4383b02e1088f12a1388d0b080556b17cf643dba1b3fa4e9d3893a304caa",
+  "checks": [
+    {
+      "route": "/api/state?include=",
+      "checked_at": "2026-10-13T23:36:20.878Z",
+      "status": 200,
+      "sha256": "ebea7f7c148c2b9f57f6d8fe539c30ec25aeedc03da5cf465dc8ada5ee4f6fea",
+      "bytes": 3570629,
+      "server_date": "Tue, 13 Oct 2026 23:36:21 GMT",
+      "observed_at": "2026-10-13T23:36:22.549Z",
+      "pass": true
+    },
+    {
+      "route": "/api/state?lite=true",
+      "checked_at": "2026-10-13T23:36:22.562Z",
+      "status": 200,
+      "sha256": "ebea7f7c148c2b9f57f6d8fe539c30ec25aeedc03da5cf465dc8ada5ee4f6fea",
+      "bytes": 3570629,
+      "server_date": "Tue, 13 Oct 2026 23:36:22 GMT",
+      "observed_at": "2026-10-13T23:36:23.812Z",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- true\n"
+    },
+    {
+      "route": "/glossary",
+      "checked_at": "2026-10-13T23:36:23.821Z",
+      "status": 200,
+      "sha256": "c1c58dd561d5128bd39754d2897619522bc0f4ea2ab043c2283cb5a9ee3f9336",
+      "bytes": 1902785,
+      "server_date": "Tue, 13 Oct 2026 23:36:23 GMT",
+      "observed_at": "2026-10-13T23:36:24.894Z",
+      "normalized_sha256": "3be2f27e83fafead03775d4fa89f156f0b29ef51cdf1912da9b17c6faaea38a4",
+      "removed_provider_script_sha256": [
+        "79e6f452689072975c76fde0a993be8b766aa2f8a6140e27d364370c1971f5b3"
+      ],
+      "pass": true
+    },
+    {
+      "route": "/glossary-tooltips.js",
+      "checked_at": "2026-10-13T23:36:24.900Z",
+      "status": 200,
+      "sha256": "1741639767056b41c2e316b05339f99cfcdbff820719769b1ea8e6982f492837",
+      "bytes": 475226,
+      "server_date": "Tue, 13 Oct 2026 23:36:24 GMT",
+      "observed_at": "2026-10-13T23:36:25.167Z",
+      "normalized_sha256": "1741639767056b41c2e316b05339f99cfcdbff820719769b1ea8e6982f492837",
+      "removed_provider_script_sha256": [],
+      "pass": true
+    },
+    {
+      "route": "/api/session/955",
+      "checked_at": "2026-10-13T23:36:25.168Z",
+      "status": 200,
+      "sha256": "5ac63be1667f34bb52c6f0f9c44314e9f39b75da4aa2737e5d810a35e435ef03",
+      "bytes": 17596,
+      "server_date": "Tue, 13 Oct 2026 23:36:25 GMT",
+      "observed_at": "2026-10-13T23:36:25.308Z",
+      "pass": true
+    },
+    {
+      "route": "/api/sessions",
+      "checked_at": "2026-10-13T23:36:25.308Z",
+      "status": 200,
+      "sha256": "7cec3ece6058f0bae8195d2d26de6d53801493301222adf05354875490549f3f",
+      "bytes": 119836,
+      "server_date": "Tue, 13 Oct 2026 23:36:25 GMT",
+      "observed_at": "2026-10-13T23:36:25.647Z",
+      "pass": true
+    },
+    {
+      "route": "/api/session-continuity",
+      "checked_at": "2026-10-13T23:36:25.648Z",
+      "status": 200,
+      "sha256": "c99ada48f61111af10119c939fd154e8e3f83aa212b651a57e6b77896ee3f36b",
+      "bytes": 1693838,
+      "server_date": "Tue, 13 Oct 2026 23:36:25 GMT",
+      "observed_at": "2026-10-13T23:36:26.436Z",
+      "pass": true
+    },
+    {
+      "route": "/api/heartbeats",
+      "checked_at": "2026-10-13T23:36:26.442Z",
+      "status": 200,
+      "sha256": "58142c67db346641c9fd46d2f6ae2dbe84e040e4aecb906bb96564592c39e9af",
+      "bytes": 2999467,
+      "server_date": "Tue, 13 Oct 2026 23:36:26 GMT",
+      "observed_at": "2026-10-13T23:36:27.749Z",
+      "pass": true
+    },
+    {
+      "route": "/api/state?include=",
+      "checked_at": "2026-10-13T23:36:27.754Z",
+      "status": 200,
+      "sha256": "7eb389b63629803efe0ed2c536155bc442a643671ecbfa35dd55d804c64031a7",
+      "bytes": 3570629,
+      "server_date": "Tue, 13 Oct 2026 23:36:27 GMT",
+      "observed_at": "2026-10-13T23:36:29.312Z",
+      "pass": true
+    }
+  ],
+  "ui": [
+    {
+      "pass": false,
+      "error": "Browser checks withheld because public API/source identity prerequisites failed"
+    }
+  ],
+  "local_stable": true,
+  "limits": "Supplement only: glossary/current assets, session955 journal and art, attributed continuity and heartbeat741, live controls at three widths, actual completed clock observed for at least70seconds, strict180second measurement freshness and null/unverified harness fields. Unused journal-header renderer does not establish a visible unavailable label. Live clock stability under advancing receipts is observational only; source and deterministic UI tests separately establish end-minus-start semantics. Local/server ordering is strict with no hidden skew tolerance. Does not replace full freshness, scientific catalogue, Worker-provider identity, kernel replay or CI checks. No API fixtures or source-response interception used publicly; only known provider-injected challenge/beacon scripts normalized for exact HTML comparison."
+}

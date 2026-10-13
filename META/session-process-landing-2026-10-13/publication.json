@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "status": "published_and_verified_with_explicit_limits",
+  "source_revision": "32804b381d1cce01b1f87702de6ee35271211f8e",
+  "url": "https://physproof.thisness.us",
+  "publish_nonce": "a96a5dabcb5c427ca50bd1a004781cbd",
+  "session": "955",
+  "deployment": {
+    "command": [
+      "make",
+      "deploy"
+    ],
+    "revision": "32804b381d1cce01b1f87702de6ee35271211f8e",
+    "started_at": "2026-10-13T23:30:34.342996+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 727.49,
+    "finished_at": "2026-10-13T23:42:41.830656+00:00"
+  },
+  "checks": {
+    "full_lean_build": {
+      "exit_code": 0,
+      "jobs": 9058,
+      "project_errors": 0
+    },
+    "combined_make_test": {
+      "exit_code": 0,
+      "seconds": 204.42,
+      "initial_fixture_failure_preserved": true
+    },
+    "glossary": {
+      "current_reviews": 631,
+      "hard_findings": 0,
+      "advisories": 0,
+      "pictographs_preserved": 232
+    },
+    "public_smoke": {
+      "hard_failures": 0,
+      "soft_warnings": 1,
+      "warning": "Optional D3 fallback"
+    },
+    "independent_freshness": {
+      "OK": 28,
+      "exit_code": 0
+    },
+    "deploy_builtin_freshness": {
+      "OK": 28,
+      "exit_code": 0
+    },
+    "content_readback": {
+      "passed": 19,
+      "total": 19
+    },
+    "supplemental_readback": {
+      "api_passed": 9,
+      "browser_passed": 4,
+      "viewports": [
+        "390x844",
+        "844x390",
+        "1280x900"
+      ],
+      "actual_completed_clock": "18m (completed), unchanged over at least 70 seconds"
+    },
+    "deployed_worker": {
+      "exact_local_bundle_match": true
+    },
+    "metrics_restart": {
+      "same_generations_for_seconds": 161.78,
+      "heartbeat_advances_seconds": [
+        164,
+        122
+      ],
+      "watchdog_reused_same_processes": true,
+      "prior_failed_manual_launch_preserved": true
+    }
+  },
+  "limits": [
+    "Actual Codex transcript reading coverage remains unverified; peer-Claude evidence is not credited.",
+    "Unattributed harness metrics are null/unverified.",
+    "Hosted CI is unavailable; local full build and prior fresh kernel replay are separate evidence.",
+    "Fourteen legacy diagram API payloads lack reproducible producers; currentness remains unverified.",
+    "New header removal and validation-unification proof/paper/modal submissions are queued, not included in this release."
+  ],
+  "preservation": {
+    "session_955_startup_count": 1,
+    "session_955_closeout_count": 1,
+    "completion_event": "2cd45e0a-834d-455c-947c-b0f0d7754b5b",
+    "no_session_956": true,
+    "canonical_unrelated_paths_preserved_during_landing": 51,
+    "worktrees_preserved": true,
+    "historical_records_unchanged": true,
+    "generated_reports_and_foreign_untracked_files_not_swept_into_final_metadata_commit": true
+  },
+  "receipts": {
+    "publication/content-readback.json": "fd04ec32fd39d0455f0619c64c54af6b77b1734bbe7ccf751b15763dbe6db4cd",
+    "publication/deploy-built-in-freshness.json": "d8abddaae508a0015934c4094c2a93afc36ee13e52c3428975ad866da8cceba8",
+    "publication/deploy-command.json": "a001a81a51bfb0d38fe318c4a00d9ff9284c8ca04fab7f6b368dcf43bef3b307",
+    "publication/freshness.json": "8ac701ff053264dd692f4473a2683a4c37a3316a27b57d9f35ff1e418166499e",
+    "publication/supplemental-harness-correction.json": "04baa816b41d6971619c24f4dd96d5d0e73bc4bbac236d6c2926262f9157178f",
+    "publication/supplemental-initial-harness-failure.json": "d419129938cb1c2521efb898da33b88d65b82505f11363dce03ffc19905a784e",
+    "publication/supplemental-readback.json": "695a9f75a1ecff5340d3e9dc6f2855334b4dbcc604cca1f270afff6a6c877506",
+    "publication/worker-readback.json": "f52ff4e85d918781e7675ab291278d0a298933da2d47a1dc290e8709f74e6d55"
+  },
+  "private_logs": "/home/mischa/.codex/tmp/session-process-landing-2026-10-13",
+  "recorded_at": "2026-10-13T23:43:58.981411+00:00"
+}
