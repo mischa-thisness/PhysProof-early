@@ -173,6 +173,24 @@ if name == 'regime-detect.py': print('{"regime":"PROOF"}')
                 self.assertIn('core integrity/replay check(s) failed', result.stderr)
                 self.assert_no_publish()
 
+    def test_stop_checks_both_inverter_pid_names_and_preserves_unrelated_process(self):
+        (self.repo / 'scripts/_daemon_identity.py').write_text(
+            'import pathlib,sys\n'
+            'with open("identity-calls", "a") as f: f.write(" ".join(sys.argv[1:]) + "\\n")\n'
+            'sys.exit(1)\n')
+        child = subprocess.Popen(['sleep', '30'])
+        try:
+            for name in ('.inverter.pid', '.push-inverter.pid'):
+                (self.repo / name).write_text(str(child.pid))
+            result = subprocess.run(['bash', '-c', '. scripts/_session-lib.sh; sysmetrics_stop'],
+                                    cwd=self.repo, env=self.env, text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIsNone(child.poll())
+            self.assertEqual((self.repo / 'identity-calls').read_text().count('--name inverter'), 2)
+        finally:
+            child.terminate()
+            child.wait()
+
     def test_startup_scan_failure_cannot_feed_stale_briefing_counts(self):
         source = (ROOT / 'scripts/start-session.sh').read_text()
         start = source.index('SORRY_SCAN_ERR=""')
