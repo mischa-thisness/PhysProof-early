@@ -1,0 +1,134 @@
+frozen-baseline-unsupported
+test_codex_envelopes_never_credit_shell_or_wrapped_reads (classification_controls.TranscriptClassificationTests.test_codex_envelopes_never_credit_shell_or_wrapped_reads) ... 
+  test_codex_envelopes_never_credit_shell_or_wrapped_reads (classification_controls.TranscriptClassificationTests.test_codex_envelopes_never_credit_shell_or_wrapped_reads) (kind='session_meta', payload_type=None) ... FAIL
+  test_codex_envelopes_never_credit_shell_or_wrapped_reads (classification_controls.TranscriptClassificationTests.test_codex_envelopes_never_credit_shell_or_wrapped_reads) (kind='turn_context', payload_type=None) ... FAIL
+  test_codex_envelopes_never_credit_shell_or_wrapped_reads (classification_controls.TranscriptClassificationTests.test_codex_envelopes_never_credit_shell_or_wrapped_reads) (kind='event_msg', payload_type='item_completed') ... FAIL
+  test_codex_envelopes_never_credit_shell_or_wrapped_reads (classification_controls.TranscriptClassificationTests.test_codex_envelopes_never_credit_shell_or_wrapped_reads) (kind='response_item', payload_type='custom_tool_call') ... FAIL
+  test_codex_envelopes_never_credit_shell_or_wrapped_reads (classification_controls.TranscriptClassificationTests.test_codex_envelopes_never_credit_shell_or_wrapped_reads) (kind='response_item', payload_type='function_call') ... FAIL
+
+======================================================================
+FAIL: test_codex_envelopes_never_credit_shell_or_wrapped_reads (classification_controls.TranscriptClassificationTests.test_codex_envelopes_never_credit_shell_or_wrapped_reads) (kind='session_meta', payload_type=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/docs-transcript-classification/PhysProof/tests/test-docs-transcript-classification.py", line 78, in test_codex_envelopes_never_credit_shell_or_wrapped_reads
+    self.assert_unknown('codex')
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/docs-transcript-classification/PhysProof/tests/test-docs-transcript-classification.py", line 59, in assert_unknown
+    self.assertEqual((code, verdict['status']), (2, 'undetermined'))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 'incomplete') != (2, 'undetermined')
+
+First differing element 0:
+1
+2
+
+- (1, 'incomplete')
++ (2, 'undetermined')
+
+======================================================================
+FAIL: test_codex_envelopes_never_credit_shell_or_wrapped_reads (classification_controls.TranscriptClassificationTests.test_codex_envelopes_never_credit_shell_or_wrapped_reads) (kind='turn_context', payload_type=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/docs-transcript-classification/PhysProof/tests/test-docs-transcript-classification.py", line 78, in test_codex_envelopes_never_credit_shell_or_wrapped_reads
+    self.assert_unknown('codex')
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/docs-transcript-classification/PhysProof/tests/test-docs-transcript-classification.py", line 59, in assert_unknown
+    self.assertEqual((code, verdict['status']), (2, 'undetermined'))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 'incomplete') != (2, 'undetermined')
+
+First differing element 0:
+1
+2
+
+- (1, 'incomplete')
++ (2, 'undetermined')
+
+======================================================================
+FAIL: test_codex_envelopes_never_credit_shell_or_wrapped_reads (classification_controls.TranscriptClassificationTests.test_codex_envelopes_never_credit_shell_or_wrapped_reads) (kind='event_msg', payload_type='item_completed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/docs-transcript-classification/PhysProof/tests/test-docs-transcript-classification.py", line 78, in test_codex_envelopes_never_credit_shell_or_wrapped_reads
+    self.assert_unknown('codex')
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/docs-transcript-classification/PhysProof/tests/test-docs-transcript-classification.py", line 59, in assert_unknown
+    self.assertEqual((code, verdict['status']), (2, 'undetermined'))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 'incomplete') != (2, 'undetermined')
+
+First differing element 0:
+1
+2
+
+- (1, 'incomplete')
++ (2, 'undetermined')
+
+======================================================================
+FAIL: test_codex_envelopes_never_credit_shell_or_wrapped_reads (classification_controls.TranscriptClassificationTests.test_codex_envelopes_never_credit_shell_or_wrapped_reads) (kind='response_item', payload_type='custom_tool_call')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/docs-transcript-classification/PhysProof/tests/test-docs-transcript-classification.py", line 78, in test_codex_envelopes_never_credit_shell_or_wrapped_reads
+    self.assert_unknown('codex')
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/docs-transcript-classification/PhysProof/tests/test-docs-transcript-classification.py", line 59, in assert_unknown
+    self.assertEqual((code, verdict['status']), (2, 'undetermined'))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 'incomplete') != (2, 'undetermined')
+
+First differing element 0:
+1
+2
+
+- (1, 'incomplete')
++ (2, 'undetermined')
+
+======================================================================
+FAIL: test_codex_envelopes_never_credit_shell_or_wrapped_reads (classification_controls.TranscriptClassificationTests.test_codex_envelopes_never_credit_shell_or_wrapped_reads) (kind='response_item', payload_type='function_call')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/docs-transcript-classification/PhysProof/tests/test-docs-transcript-classification.py", line 78, in test_codex_envelopes_never_credit_shell_or_wrapped_reads
+    self.assert_unknown('codex')
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/docs-transcript-classification/PhysProof/tests/test-docs-transcript-classification.py", line 59, in assert_unknown
+    self.assertEqual((code, verdict['status']), (2, 'undetermined'))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 'incomplete') != (2, 'undetermined')
+
+First differing element 0:
+1
+2
+
+- (1, 'incomplete')
++ (2, 'undetermined')
+
+----------------------------------------------------------------------
+Ran 1 test in 0.186s
+
+FAILED (failures=5)
+
+removed-attachment-filter
+test_metadata_cannot_expand_a_genuine_truncated_read (classification_controls.TranscriptClassificationTests.test_metadata_cannot_expand_a_genuine_truncated_read) ... 
+  test_metadata_cannot_expand_a_genuine_truncated_read (classification_controls.TranscriptClassificationTests.test_metadata_cannot_expand_a_genuine_truncated_read) (forged_metadata=True) ... FAIL
+
+======================================================================
+FAIL: test_metadata_cannot_expand_a_genuine_truncated_read (classification_controls.TranscriptClassificationTests.test_metadata_cannot_expand_a_genuine_truncated_read) (forged_metadata=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/docs-transcript-classification/PhysProof/tests/test-docs-transcript-classification.py", line 150, in test_metadata_cannot_expand_a_genuine_truncated_read
+    self.assertEqual((code, verdict['status'], verdict['partial']),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     (1, 'incomplete', [CORE[0]]))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'ok', []) != (1, 'incomplete', ['AGENTS.md'])
+
+First differing element 0:
+0
+1
+
+- (0, 'ok', [])
++ (1, 'incomplete', ['AGENTS.md'])
+
+----------------------------------------------------------------------
+Ran 1 test in 0.173s
+
+FAILED (failures=1)
