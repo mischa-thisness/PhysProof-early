@@ -7,8 +7,8 @@ difficulty: easy
 blocks:
 blockedBy: testable_prediction
 desc: Three fundamental information-theoretic quantum-speed-limit bounds as dimensionless rational coefficients — Mandelstam-Tamm (1945) lower bound τ × ΔE ≥ πℏ/2, Margolus-Levitin (1998) lower bound τ × <E> ≥ πℏ/2, and Lloyd (2000) ultimate computational ceiling ops/(E·τ) ≤ 2/(πℏ) for the maximum number of orthogonal state transitions per unit energy-time. All three bounds are saturated by specific physical systems; the falsifier states that τ × ΔE < πℏ/2 would violate MT.
-relevance: Quantum mechanics places hard lower bounds on how fast any physical system can evolve. The Mandelstam-Tamm inequality τ ≥ πℏ/(2ΔE) was the first: no quantum state can orthogonalize in time less than π/(2ΔE) where ΔE is the energy variance. Margolus-Levitin later proved a complementary bound τ ≥ πℏ/(2<E>) based on the mean energy above ground state. Seth Lloyd's 2000 *Nature* paper unified both into an "ultimate physical limits to computation" framework: the maximum number of quantum operations per second scales as 2<E>/(πℏ), and for a 1-kg ultimate laptop dissipating at c² that yields ≈ 10⁵⁰ ops/sec. The three coefficients — π/2 (MT), π/2 (ML), 2/π (Lloyd-ops) — are universal dimensionless constants that bound every physical computation, including this one. This file publishes them as rational literals to 5-digit precision with explicit truncation uncertainty. Domain information_theory extends from 14 to 17 entries, matching cosmology_gravity and quantum_gravity.
-diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency theorems + two identity theorems (MT = ML coefficient; MT × Lloyd = 1) + one Popper-style falsifier (τ·ΔE < πℏ/2 violates MT). All numeric facts are rational approximations to π/2 = 15708/10000 and 2/π = 6366/10000 to 5-digit accuracy; containment checks close by norm_num. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout since all three observables are dimensionless coefficients in natural (ℏ = 1) units. Domain override via @dashboard YAML specifies information_theory (filename prefix would fall back to "other").
+relevance: For isolated quantum systems with time-independent Hamiltonians, orthogonalization requires both τ·ΔE ≥ πℏ/2 and τ·<E> ≥ πℏ/2, where ΔE is the energy standard deviation and <E> is measured above the ground energy. This file connects the exact coefficients π/2 and 2/π to stored rational reference intervals. The finite-spectrum Margolus-Levitin theorem is derived from explicit normalized complex-state evolution, with a two-level state attaining equality. These coefficient records are theoretical reference values, not independent apparatus measurements.
+diffRationale: Existing Measurement records and TestablePrediction instances retain their rational values and bounds. Exact coefficient containment supplements the arithmetic checks. The finite-spectrum Margolus-Levitin theorem and saturating state are checked with pure-kernel guards; the older theorem over the opaque general evolution carrier remains axiomatic. No independent experimental observation is added.
 ref: Mandelstam-Tamm Izv. Akad. Nauk SSSR Ser. Fiz. 9 (1945); Margolus-Levitin Physica D 120 (1998); Lloyd Nature 406 (2000)
 url: https://doi.org/10.1038/35023282
 links:
@@ -20,9 +20,9 @@ contagion: 0
 -/
 
 /- PLAIN
-Think of a cosmic speedometer whose needle is pinned against a hard ceiling that no machine anywhere in the universe can push past — not even the machine reading its own dial. This file writes down three such universal limit numbers (the **quantum speed limit** coefficients π/2, π/2, and 2/π) to four decimals and double-checks the arithmetic: that two of the three sit at the very same mark, and that the third is the exact reciprocal-times-two of the first, so the two factors multiply to land on 1. It also plants the red flag a future experiment could trip — a reading below the limit would mean someone's report, or the rulebook, is wrong.
+Like weighted clock hands that must turn far enough before their arrows cancel, an isolated quantum system needs a minimum amount of energy times time to evolve into an orthogonal state. This file records three related reference coefficients: π/2 for the Mandelstam-Tamm and Margolus-Levitin bounds, and its reciprocal 2/π for the corresponding transition-rate ceiling. It checks their rounded values and derives the Margolus-Levitin bound for finite spectral evolution. An explicit normalized two-level state reaches equality.
 confidence: 75
-breaks: The gauge shows the limit as a fully enforced wall, but the file mainly records the three coefficients and cross-checks their identities (MT=ML, product=1) plus a falsifier; the physical inequality is a separate derivation and the Margolus-Levitin version stays an axiom.
+breaks: The finite-state proof assumes a time-independent spectrum, nonnegative energies above a reference, and unitary Schrödinger evolution. It does not cover arbitrary driven or open systems. The stored intervals describe reference-value rounding, not apparatus uncertainty; the older general-carrier Margolus-Levitin axiom remains unresolved.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <path d="M 10 56 A 30 30 0 0 1 70 56" stroke="var(--text2)"/>
   <line x1="33" y1="25" x2="47" y2="25" stroke="var(--green)" stroke-width="2.4"/>
@@ -80,9 +80,9 @@ breaks: The gauge shows the limit as a fully enforced wall, but the file mainly 
 /-
 # Quantum Speed Limits — Information-Theoretic Computation Bounds
 
-Three dimensionless saturation coefficients that bound every physical
-computation. Each is a pure rational approximation to a universal
-constant derived from quantum mechanics + information theory.
+Three dimensionless reference coefficients for orthogonal state transitions
+under isolated, time-independent quantum evolution. The stored rational
+intervals check rounding of π/2 and 2/π. They are not experimental observations.
 
 ## Main definitions
 
@@ -102,18 +102,19 @@ above ground state, sharper for low-energy states. Both bounds are
 saturated by specific two-level systems.
 
 Seth Lloyd's 2000 *Nature* paper converted these into a
-computational-capacity ceiling: any physical system can perform at
-most `2 <E> / (πℏ)` quantum operations per second. For a 1-kg
-"ultimate laptop" with energy dissipating at `mc² = 8.99 × 10¹⁶ J`,
+computational-capacity ceiling, interpreting operations as orthogonal
+state transitions under the bound's assumptions: at most `2 <E> / (πℏ)`
+per second. For a 1-kg "ultimate laptop" with available energy
+`mc² = 8.99 × 10¹⁶ J`,
 this gives `≈ 5.43 × 10⁵⁰ ops/sec`. Equivalently, the dimensionless
 ratio `ops / (E·τ)` is bounded above by `2/π ≈ 0.6366` in natural
 units.
 
-All three bounds are consequences of the unitary evolution of
-quantum states plus the Schrödinger equation. They cannot be violated
-without modifying either unitarity (open-system evolution is slower,
-not faster) or the Hamiltonian spectrum (which would change `<E>` or
-`ΔE` rather than violate the bounds).
+The finite Margolus-Levitin proof below uses explicit diagonal unitary
+evolution and verifies its coordinate Schrödinger equation. General driven
+and open-system speed limits require different hypotheses and are outside
+this theorem. The earlier axiom over an opaque evolution carrier is not
+discharged by this concrete finite-dimensional construction.
 
 ## Relation to other PhysProof files
 
@@ -121,10 +122,10 @@ not faster) or the Hamiltonian spectrum (which would change `<E>` or
   (kT ln 2 per bit).
 - `InformationEngineTest.lean` (session 271) bounds the *work
   extractable per bit* (kT ln 2 per bit, same constant).
-- This file bounds the *time required per bit of state change* (πℏ/(2E)).
+- This file bounds the *time required for an orthogonal state transition* (πℏ/(2E)).
 
-Together they close a three-axis information-thermodynamic envelope:
-energy per bit (Landauer), work per bit (Szilard), time per bit (QSL).
+These are related but distinct model constraints: erasure energy (Landauer),
+extractable work (Szilard), and orthogonalization time (QSL).
 
 ## References
 
@@ -142,16 +143,13 @@ energy per bit (Landauer), work per bit (Szilard), time per bit (QSL).
 -/
 
 /- NARRATIVE
-This file formalizes the three dimensionless coefficients bounding
-every physical computation: Mandelstam-Tamm (1945), Margolus-Levitin
-(1998), and Lloyd (2000). Each is stated as a rational literal to
-5-digit precision against the exact irrational π/2 or 2/π; containment
-in the designated bound bands is closed by norm_num. The file sits
-alongside LandauerTest (energy per bit) and InformationEngineTest
-(work per bit) to complete the information-thermodynamic triangle:
-energy, work, and time per bit of quantum evolution. Domain:
-information_theory, extending the domain from 14 to 17 entries and
-matching the current cosmology_gravity and quantum_gravity sizes.
+This file checks rational reference intervals for the Mandelstam-Tamm,
+Margolus-Levitin, and Lloyd coefficients. It also proves the finite-spectrum
+Margolus-Levitin inequality for normalized complex states and exhibits a
+state attaining π/2. Exact coefficient membership links that model theorem
+to the stored rounding interval. This is a mathematical derivation and a
+reference-value check; no independent experiment or new observation is added.
+The theorem over the older opaque general evolution carrier remains axiomatic.
 -/
 
 /- REFERENCES
@@ -183,6 +181,7 @@ PAPER: Deffner & Campbell, "Quantum speed limits: review", J. Phys. A 50, 453001
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Physics.Quantum.MandelstamTammConstant
 import PhysProof.Physics.Quantum.HilbertSpaceQM
+import PhysProof.Physics.Quantum.MargolusLevitinFinite
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -571,9 +570,10 @@ theorem qsl_long_chain_product_under_1sigma_box :
 
     **Scope note (honest).** This is the energy-*variance* (Mandelstam–Tamm 1945) bound.
     The energy-*mean* (Margolus–Levitin 1998) coefficient also published here as `π/2`
-    rides on a distinct spectral argument and remains asserted as
-    `margolus_levitin_action_lower_bound_axiom`; the variance derivation does **not**
-    retire it — they are independent inequalities. -/
+    rides on a distinct spectral argument. That argument is now derived below
+    for normalized finite-spectrum states. The axiom over the older opaque
+    `OrthogonalizingEvolution` carrier remains separate; neither finite-spectrum
+    ML nor the variance derivation identifies that carrier with a concrete model. -/
 theorem mandelstam_tamm_inequality_derived
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (H_op : Observable H) (ψ : QuantumState H) {τ : ℝ}
@@ -583,5 +583,52 @@ theorem mandelstam_tamm_inequality_derived
 
 #check qsl_long_chain_product_under_1sigma_box
 #check @mandelstam_tamm_inequality_derived
+
+/-! ## Mean-energy speed limit from a finite quantum evolution
+
+The recorded ML coefficient is an exact-theory reference rounded to a rational,
+not an apparatus datum. The following theorem derives its physical-model bound
+from nonnegative energies, Born populations, and an actual orthogonalizing state.
+The sharp two-level instance demonstrates that these hypotheses are inhabited.
+Infinite-spectrum/operator-domain extensions and the old opaque carrier's
+semantic bridge remain separate work. No measurement or uncertainty is changed.
+-/
+
+/-- Mean-energy ML bound for every finite-dimensional normalized state in an
+energy eigenbasis, with explicit positive Planck scale. -/
+theorem margolus_levitin_finite_inequality_derived
+    {ι : Type*} [Fintype ι] (E : ι → ℝ) (ψ : EuclideanSpace ℂ ι)
+    (hE : ∀ i, 0 ≤ E i) (hψ : ‖ψ‖ = 1)
+    {hbar t : ℝ} (hhbar : 0 < hbar) (ht : 0 ≤ t)
+    (horth : inner ℂ ψ (Quantum.MargolusLevitinFinite.evolve E hbar t ψ) = 0) :
+    Real.pi * hbar / 2 ≤
+      Quantum.MargolusLevitinFinite.meanEnergy
+        (Quantum.MargolusLevitinFinite.populations ψ) E * t :=
+  Quantum.MargolusLevitinFinite.state_action_bound E ψ hE hψ hhbar ht horth
+
+/-- The derived sharp coefficient lies in the stored rounding interval. This
+is a prediction-point enclosure, not a new independent observation. -/
+theorem margolus_levitin_derived_coefficient_mem_interval :
+    Real.pi / 2 ∈ margolus_levitin_saturation_coefficient.interval := by
+  have h := mtSaturationCoefficient_mem_band
+  norm_num [Measurement.interval, margolus_levitin_saturation_coefficient,
+    mtSaturationCoefficient] at h ⊢
+  exact h
+
+/-- An explicit normalized state realizes the recorded theoretical coefficient. -/
+theorem margolus_levitin_attained_coefficient_mem_interval :
+    Quantum.MargolusLevitinFinite.meanEnergy
+      (Quantum.MargolusLevitinFinite.populations Quantum.MargolusLevitinFinite.balancedState)
+      (fun i : Fin 2 => (i.val : ℝ)) * Real.pi ∈
+      margolus_levitin_saturation_coefficient.interval := by
+  rw [Quantum.MargolusLevitinFinite.balancedState_saturates.2.2]
+  exact margolus_levitin_derived_coefficient_mem_interval
+
+#check margolus_levitin_finite_inequality_derived
+#check margolus_levitin_attained_coefficient_mem_interval
+
+assert_pure_kernel margolus_levitin_finite_inequality_derived
+assert_pure_kernel margolus_levitin_derived_coefficient_mem_interval
+assert_pure_kernel margolus_levitin_attained_coefficient_mem_interval
 
 end PhysProof
