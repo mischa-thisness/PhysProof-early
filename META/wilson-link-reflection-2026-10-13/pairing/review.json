@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex root coordinator (/root)",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean",
+  "source_sha256": "1c1ceec1e8b19c0738193ef8e0c0e0e741fb6ad2fc88b9c7ae08d69279e7747f",
+  "verdict": "PASS",
+  "review_method": "Independent read-only inspection of all 303 source lines; no source edits.",
+  "findings": [
+    "Actual bounded integrability supplies every integral expansion.",
+    "Finite-coordinate Cauchy-Schwarz proof is valid.",
+    "ScalarPositive premise is explicit in abstract reductions and genuinely discharged in the exponential specialization.",
+    "Nonconstant SU2 control computes to nonzero self-pairing."
+  ],
+  "authorization": "Root instructed signed normal-hook commit with scoped evidence after passing source review.",
+  "limitations": "Exact-commit compiler replay and full lattice assembly remain distinct coordinator work."
+}

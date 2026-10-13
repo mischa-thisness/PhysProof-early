@@ -147,6 +147,11 @@ export const SITE_PAGES = [
     thesis: 'Tao’s Caltech 2026 lecture and AI-views page sorted into twenty-eight claims with seven verdicts: one precision identity read both as verification and as honest reporting, and a renewal model in which, for the undiscounted total, where renewal comes from decides the sign of speed’s effect. The models are elementary, their decisive parameters are empirical premises, and four value judgements stay open.',
   },
 
+  {
+    href: '/stochastic-superoptimization', label: 'Let Search Wander', section: 'paper', date: 'October 2026 · Companion paper', ownPaperStyle: true, fixedTheme: 'light',
+    thesis: 'Stochastic search may cross incorrect candidates while an exact acceptance gate preserves a correct incumbent: finite-domain Lean proofs, a reproducible small-machine experiment, and the limits of the analogy.',
+  },
+
   // ---- pillar / theorem papers (near-orphans until the /papers gallery) ---
   {
     href: '/yang-mills', label: 'Yang-Mills Mass Gap', section: 'pillar', date: 'May 2026 · V1',

@@ -1,0 +1,4867 @@
+{
+  "generated": "2026-10-13T10:42:43.366691",
+  "stats": {
+    "total_findings": 40,
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "weak": 0,
+    "low": 0,
+    "files_audited": 735,
+    "files_with_findings": 15,
+    "files_clean": 720,
+    "integrity_avg": 97
+  },
+  "findings": [
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1907,
+      "declaration": "polyFun"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean",
+      "line": 386,
+      "declaration": "unbounded_verification_asymmetry"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean",
+      "line": 388,
+      "declaration": "unbounded_verification_asymmetry"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean",
+      "line": 390,
+      "declaration": "unbounded_verification_asymmetry"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean",
+      "line": 392,
+      "declaration": "unbounded_verification_asymmetry"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean",
+      "line": 394,
+      "declaration": "unbounded_verification_asymmetry"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean",
+      "line": 331,
+      "declaration": "sqrt_search_exceeds_universe"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean",
+      "line": 333,
+      "declaration": "sqrt_search_exceeds_universe"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean",
+      "line": 335,
+      "declaration": "sqrt_search_exceeds_universe"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 510,
+      "declaration": "inNP_const_true"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 512,
+      "declaration": "inNP_const_true"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 514,
+      "declaration": "inNP_const_true"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 516,
+      "declaration": "inNP_const_true"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 518,
+      "declaration": "inNP_const_true"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 616,
+      "declaration": "first_moment_constant_bracket"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 618,
+      "declaration": "first_moment_constant_bracket"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 620,
+      "declaration": "first_moment_constant_bracket"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 622,
+      "declaration": "first_moment_constant_bracket"
+    },
+    {
+      "type": "axiom-trace",
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 901,
+      "declaration": "pvsnpPermanentGaps"
+    },
+    {
+      "type": "axiom-trace",
+      "file": "PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean",
+      "line": 1902,
+      "declaration": "schmidhuberPermanentGapPointers"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 261,
+      "declaration": "gauge_invariance_is_exact"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 288,
+      "declaration": "wilsonAction_classical_limit"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 510,
+      "declaration": "os1VanishingRate_tendsto_zero"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1741,
+      "declaration": "freeScalarField_twoPoint"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1743,
+      "declaration": "freeScalarField_twoPoint"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1745,
+      "declaration": "freeScalarField_twoPoint"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "kernel",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean",
+      "line": 998,
+      "declaration": "repaired_oneParticle_energy_pos"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "kernel",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean",
+      "line": 1001,
+      "declaration": "repaired_oneParticle_energy_pos"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "kernel",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean",
+      "line": 1003,
+      "declaration": "repaired_oneParticle_energy_pos"
+    },
+    {
+      "session": "197",
+      "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+      "line": 408,
+      "declaration": "coulombPotential"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 589,
+      "declaration": "grand_unified_bootstrap"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 591,
+      "declaration": "grand_unified_bootstrap"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 593,
+      "declaration": "grand_unified_bootstrap"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,BekensteinVerificationBoundHolds.placeholder",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 595,
+      "declaration": "grand_unified_bootstrap"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 1750,
+      "declaration": "lattice_to_wightman_unconditional"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Targets/MassGapFromOS.lean",
+      "line": 709,
+      "declaration": "ym_wightman_from_os"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 933,
+      "declaration": "yang_mills_it_from_bit_of_hasMassGap"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 935,
+      "declaration": "yang_mills_it_from_bit_of_hasMassGap"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 938,
+      "declaration": "yang_mills_it_from_bit_of_hasMassGap"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 940,
+      "declaration": "yang_mills_it_from_bit_of_hasMassGap"
+    }
+  ],
+  "nodes": [
+    {
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "id": "compact_simple",
+      "label": "Compact Simple Groups",
+      "phase": 2,
+      "integrity": 48,
+      "findings": 5,
+      "contagion": 3,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "id": "matrix_lie",
+      "label": "Matrix Lie Groups",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/Representations.lean",
+      "id": "representations",
+      "label": "Representations",
+      "phase": 2,
+      "integrity": 90,
+      "findings": 1,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "id": "so_connectivity",
+      "label": "SO(n) Connectivity & Simplicity",
+      "phase": 2,
+      "integrity": 48,
+      "findings": 5,
+      "contagion": 3,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "id": "su2_irreps",
+      "label": "SU(2) Spin-j Irreps",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+      "id": "special_orthogonal",
+      "label": "Special Orthogonal Groups",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Analysis/Distribution/OVDAdjointCounterexample.lean",
+      "id": "ovd_adjoint_counterexample",
+      "label": "Adjoint existence is a field, not a theorem",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-09-17"
+    },
+    {
+      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
+      "id": "ovd",
+      "label": "Op-Valued Distributions",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Analysis/Distribution/SchwartzSpace.lean",
+      "id": "schwartz",
+      "label": "Schwartz Space",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Analysis/Distribution/TemperedDistribution.lean",
+      "id": "tempered_dist",
+      "label": "Tempered Distributions",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+      "id": "gaussian",
+      "label": "Gaussian Measures",
+      "phase": 1,
+      "integrity": 67,
+      "findings": 1,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
+      "id": "refl_pos",
+      "label": "Reflection Positivity",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Analysis/Hermitian/CauchyInterlacing.lean",
+      "id": "cauchy_interlacing",
+      "label": "Cauchy interlacing by eigenvalue counts",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
+      "id": "courant_fischer_min_max",
+      "label": "Courant-Fischer min-max",
+      "phase": 1,
+      "integrity": 60,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-05-26"
+    },
+    {
+      "file": "PhysProof/Analysis/HilbertSchmidt.lean",
+      "id": "hilbert_schmidt",
+      "label": "Hilbert-Schmidt Operators",
+      "phase": 1,
+      "integrity": 0,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-21"
+    },
+    {
+      "file": "PhysProof/Analysis/Matrix/DeterminantDerivative.lean",
+      "id": "matrix_determinant_derivative",
+      "label": "Determinant Derivative (Jacobi / Liouville)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-18"
+    },
+    {
+      "file": "PhysProof/Analysis/Matrix/KroneckerMulVec.lean",
+      "id": "kronecker_mulvec",
+      "label": "Kronecker\u2013mulVec bridge",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean",
+      "id": "unitary_group_compact",
+      "label": "Compactness of U(n) and SU(n)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-26"
+    },
+    {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "id": "cylindrical_measure",
+      "label": "Cylindrical measures + Minlos (Cylindrical)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
+      "id": "signed_riesz",
+      "label": "Signed Riesz-Markov-Kakutani (SignedRiesz)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/PerronFrobenius.lean",
+      "id": "perron_frobenius",
+      "label": "Perron-Frobenius",
+      "phase": 1,
+      "integrity": 0,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-21"
+    },
+    {
+      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+      "id": "corr_decay",
+      "label": "Correlation Decay",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean",
+      "id": "borel_spectral_measure",
+      "label": "Borel-grade SpectralMeasureB / HasMassGapB",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
+      "id": "bounded_borel_integration",
+      "label": "Bounded-Borel Integration (BorelPVM)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "id": "bounded_transform_lift",
+      "label": "The bounded-transform lift (Stage 2)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "id": "pvm_bridge",
+      "label": "PVM Bridge",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "id": "rmk_spectral_construction",
+      "label": "Bounded spectral PVM via Riesz\u2013Markov (Stage 1)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "id": "spectral_measure_uniqueness",
+      "label": "Spectral Measure Uniqueness",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+      "id": "adjoint",
+      "label": "Adjoint & Self-Adjoint",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "id": "analytic_vector",
+      "label": "Analytic Vectors & Nelson's Theorem",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-05-07"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean",
+      "id": "antiunitary_borel_conjugation",
+      "label": "Antiunitary conjugation at Borel grade (the Stone bridge)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "id": "antiunitary_conjugation",
+      "label": "Antiunitary conjugation of PVMs (AntiunitaryConjugation)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
+      "id": "antiunitary_functional_calculus",
+      "label": "Antiunitary conjugation of the calculus (AntiunitaryFunctionalCalculus)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+      "id": "unbounded_basic",
+      "label": "Unbounded Operators",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "id": "borel_grade_calculus",
+      "label": "Bounded Borel spectral calculus",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "id": "borel_grade_unbounded",
+      "label": "Unbounded Borel spectral calculus",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "id": "borel_pvm",
+      "label": "Borel-grade PVM (BorelPVM)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean",
+      "id": "borel_spectral_support",
+      "label": "Spectral support from resolvents",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean",
+      "id": "bounded_multiplication",
+      "label": "Bounded multiplication on Hilbert sums (BoundedMultiplication)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/CalculusIdentification.lean",
+      "id": "calculus_identification",
+      "label": "Identification of two spectral calculi",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean",
+      "id": "clamped_integral",
+      "label": "Clamp-based unbounded calculus (ClampedIntegral)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "id": "operator_closure",
+      "label": "Closure of a closable operator (Closure)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
+      "id": "continuous_multiplication_l2",
+      "label": "Continuum multiplication spectrum (ContinuousMultiplicationOnL2)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean",
+      "id": "diagonal_adjoint_hb",
+      "label": "Diagonal adjoint + self-adjointness (DiagonalAdjointOnHilbertBasis)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalCPTInstance.lean",
+      "id": "diagonal_cpt_instance",
+      "label": "CPT Ladder Worked in the Diagonal Model (DiagonalCPTInstance)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalEigenstatesOnHilbertBasis.lean",
+      "id": "diagonal_eigenstates_hb",
+      "label": "Diagonal eigenstates + point spectrum (DiagonalEigenstatesOnHilbertBasis)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean",
+      "id": "diagonal_functional_calculus",
+      "label": "Diagonal functional calculus (DiagonalFunctionalCalculus)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalGapOnHilbertBasis.lean",
+      "id": "diagonal_gap_hb",
+      "label": "Diagonal spectral gap \u2014 mass-gap shape (DiagonalGapOnHilbertBasis)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean",
+      "id": "diagonal_mass_gap",
+      "label": "First HasMassGap Witness (DiagonalMassGap)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean",
+      "id": "diagonal_on_hb",
+      "label": "Abstract diagonal operator (DiagonalOnHilbertBasis)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "id": "diagonal_operator",
+      "label": "Diagonal Operator on \u2113\u00b2 (DiagonalOperator)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean",
+      "id": "diagonal_operator_maximal",
+      "label": "Maximal Multiplication Operator (DiagonalOperatorMaximal)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "id": "diagonal_operator_spectrum",
+      "label": "Diagonal Spectrum \u03c3(D_max) = closure{\u03bb\u2096} (DiagonalOperatorSpectrum)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean",
+      "id": "diagonal_pvm_hb",
+      "label": "Diagonal PVM (DiagonalPVMOnHilbertBasis)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalPointSpectrum.lean",
+      "id": "diagonal_point_spectrum",
+      "label": "Countable Sets as Point Spectra + Zeta-Ordinate Operator (DiagonalPointSpectrum)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
+      "id": "diagonal_represents",
+      "label": "Diagonal PVM Represents bridge (DiagonalRepresents)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean",
+      "id": "diagonal_spectrum_hb",
+      "label": "Diagonal operator spectrum (DiagonalSpectrumOnHilbertBasis)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "id": "dyadic_averaged_sampling",
+      "label": "One-point dyadic rules and Lebesgue averaging die at a Dirac (DyadicAveragedSampling)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-09-15"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "id": "dyadic_filtration",
+      "label": "Dyadic filtration and the cell-averaged rule (DyadicFiltration)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-09-15"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean",
+      "id": "hille_yosida",
+      "label": "Hille-Yosida Theorem",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-04-04"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
+      "id": "mass_gap_toy_model",
+      "label": "Mass-gap toy model (MassGapToyModel)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/MomentumOperatorSpectrum.lean",
+      "id": "momentum_operator_spectrum",
+      "label": "Momentum operator spectrum (MomentumOperatorSpectrum)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "id": "off_diag_operator",
+      "label": "Spectral integral operator off the diagonal (OffDiagOperator)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-09-15"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "id": "pvm_integration",
+      "label": "PVM Integration",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-04-04"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+      "id": "pvm_continuous_axiom_audit",
+      "label": "Continuous-f route axiom certificate",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean",
+      "id": "pvm_measure_integration",
+      "label": "PVM Measure Integration Bridge",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-04-14"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/PositionOperatorSpectrum.lean",
+      "id": "position_operator_spectrum",
+      "label": "Position operator spectrum (PositionOperatorSpectrum)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
+      "id": "semigroup",
+      "label": "C\u2080-Semigroups",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "id": "spectral_general_case_audit",
+      "label": "Spectral general-case axiom certificate",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "id": "spectral_measure",
+      "label": "Spectral Measures",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-04-04"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "id": "spectral_thm",
+      "label": "Spectral Theorem",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
+      "id": "spectrum",
+      "label": "Spectrum",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "id": "stones_thm",
+      "label": "Stone's Theorem",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-18"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "id": "unbounded_multiplication_l2",
+      "label": "Maximal multiplication operator: domain + LinearPMap (UnboundedMultiplicationOnL2)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
+      "id": "unbounded_multiplication_selfadjoint",
+      "label": "Self-adjointness of the maximal multiplication operator (UnboundedMultiplicationSelfAdjoint)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean",
+      "id": "unbounded_multiplication_spectrum",
+      "label": "Unbounded multiplication spectrum: \u03c3(M_\u03c6) = essRange \u03c6 (UnboundedMultiplicationSpectrum)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnitaryConjugation.lean",
+      "id": "unitary_conjugation",
+      "label": "Unitary conjugation and spectral transport (UnitaryConjugation)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Axioms/DegenerateStatements.lean",
+      "id": "degenerate_statements",
+      "label": "Degenerate-statement register (s919)",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Axioms/MathLibDebt.lean",
+      "id": "mathlib_debt",
+      "label": "In-House Build Queue (a.k.a. Mathlib-Debt Registry)",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Bridge/QuantumInfoBridge.lean",
+      "id": "pvm_povm_bridge",
+      "label": "PVM-POVM Bridge",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
+      "id": "cech_set_cohomology",
+      "label": "\u010cech set-cohomology (down-set nerve)",
+      "phase": 11,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-11"
+    },
+    {
+      "file": "PhysProof/Combinatorics/MoserSpindle.lean",
+      "id": "moser_spindle",
+      "label": "Moser Spindle (chromatic number of the plane, lower bound)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-26"
+    },
+    {
+      "file": "PhysProof/Computable/HydrogenSpectrum.lean",
+      "id": "computable_hydrogen",
+      "label": "Computable Hydrogen Spectrum",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
+      "id": "algorithmic_probability",
+      "label": "Algorithmic Probability",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+      "id": "kolmogorov_complexity",
+      "label": "Kolmogorov Complexity",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean",
+      "id": "kolmogorov_uncomputable",
+      "label": "Least-Index Complexity Is Uncomputable (Code numbering)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/A4Invariance.lean",
+      "id": "awareness_a4_invariance",
+      "label": "AWARENESS \u00b7 A4 invariance under benchmark revision (\u00a78.1)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/AlphabetRelativity.lean",
+      "id": "awareness_alphabet_relativity",
+      "label": "A1 alphabet-relativity \u2014 execution, not expression",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/Core.lean",
+      "id": "awareness_core",
+      "label": "AWARENESS \u2014 four-condition predicate",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/Empirical.lean",
+      "id": "awareness_capstone_empirical",
+      "label": "AWARENESS \u00b7 A4 at the intended (empirical) witness level",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/FixedPoint.lean",
+      "id": "awareness_kleene_fixed_point",
+      "label": "AWARENESS \u00b7 Kleene fixed-point anchor for A1 (\u00a77)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/Independence.lean",
+      "id": "awareness_independence",
+      "label": "AWARENESS \u00b7 A1\u2013A4 are mutually independent (irredundant)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/Markers.lean",
+      "id": "awareness_markers",
+      "label": "AWARENESS \u00b7 per-marker underdetermination (\u00a74 negatives, one anchor each)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+      "id": "awareness_capstone",
+      "label": "AWARENESS capstone \u00b7 PhysProof is AWARE",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "id": "awareness_rich",
+      "label": "AWARENESS \u00b7 rich capstone \u2014 IsAwareRich + the thermostat exclusion pair",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/RichBenchmark.lean",
+      "id": "awareness_rich_benchmark",
+      "label": "AWARENESS \u00b7 rich A4 \u2014 interval\u2192point bridge (s612 shape bug repaired)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/RichClassifier.lean",
+      "id": "awareness_rich_classifier",
+      "label": "AWARENESS \u00b7 rich A3 \u2014 behaviourally surjective five-bucket classifier",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "id": "awareness_rich_witness",
+      "label": "AWARENESS \u00b7 rich A1 witness (real BF gap detector wired in)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/Separation.lean",
+      "id": "awareness_separation",
+      "label": "AWARENESS \u00b7 underdetermination + falsifiability decomposition",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "id": "awareness_sun",
+      "label": "AWARENESS audit of the Sun \u2014 capacity yes, organization open",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/Thermo.lean",
+      "id": "awareness_thermo",
+      "label": "AWARENESS \u00b7 rich A2 \u2014 real Landauer accounting (CODATA k_B)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/CellularAutomata.lean",
+      "id": "cellular_automata",
+      "label": "Cellular Automata",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/A2Constraint.lean",
+      "id": "a2_constraint_adl",
+      "label": "The A2 constraint, in CogArch-ADL's own syntax",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean",
+      "id": "sigma_appraisal_surprisal",
+      "label": "Appraisal as unexpectedness: the Shannon clause and Sigma's own measure",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+      "id": "cmc_awareness_bridge",
+      "label": "CMC \u2194 AWARENESS bridge (A2 is the novel condition)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-29"
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/BisimUndecidable.lean",
+      "id": "cogarch_bisim_undecidable",
+      "label": "Architectural bisimilarity is undecidable (no general convergence test)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
+      "id": "cmc_cognitive_cycle",
+      "label": "Cognitive cycle (Newell bands + the 20 Hz ceiling)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-29"
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
+      "id": "common_model_graph",
+      "label": "Common Model of Cognition (hub theorems)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-29"
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/HolographicMemory.lean",
+      "id": "holographic_memory",
+      "label": "Holographic Declarative Memory (convolution algebra + fan law)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-29"
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/SuperTuring.lean",
+      "id": "super_turing_bands",
+      "label": "Super-Turing ARNNs (the finite-observation theorem)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-29"
+    },
+    {
+      "file": "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean",
+      "id": "bounded_verification_asymmetry",
+      "label": "Bounded Verification Asymmetry (the polynomial haystack)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-09-11"
+    },
+    {
+      "file": "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean",
+      "id": "physical_search_budget",
+      "label": "Physical Search Budget (2^n against the universe)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-09-11"
+    },
+    {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "id": "poly_time",
+      "label": "P and NP over Mathlib's TM2 (P \u2286 NP)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-09-11"
+    },
+    {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "id": "random_sat_first_moment",
+      "label": "Random 3-SAT, First Moment (the 7/8 clause and its threshold)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-09-11"
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+      "id": "certified_approx",
+      "label": "Certified Approximation",
+      "phase": 7,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-24"
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "id": "computable_real",
+      "label": "Computable Reals",
+      "phase": 7,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-24"
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean",
+      "id": "cybenko_lemma1",
+      "label": "ReLU discriminatory property (CybenkoLemma1)",
+      "phase": 7,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "id": "finite_dim_spectral",
+      "label": "Computable Spectral Theory",
+      "phase": 7,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-24"
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "id": "neural_approx",
+      "label": "Neural Approximation",
+      "phase": 7,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-24"
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapAxiomAudit.lean",
+      "id": "neural_gap_axiom_audit",
+      "label": "Spectral-gap n\u22644 axiom certificate",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
+      "id": "neural_gap_detection",
+      "label": "Neural Gap Detection Bridge",
+      "phase": 7,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-04-21"
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
+      "id": "prediction_equiv",
+      "label": "Prediction Equivalence",
+      "phase": 7,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-24"
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
+      "id": "sturm_count",
+      "label": "Jacobi eigenvalue count with a minor guard",
+      "phase": 7,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean",
+      "id": "constructor_impossibility_triangle",
+      "label": "Constructor Impossibility Triangle \u2014 No-Cloning / No-Signaling / Mass Gap",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
+      "id": "constructor_info_medium",
+      "label": "Information Medium",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
+      "id": "mass_gap_impossible",
+      "label": "Mass Gap as Impossibility",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/ConstructorTheory/Task.lean",
+      "id": "constructor_task",
+      "label": "Constructor Tasks",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/Convention.lean",
+      "id": "convention",
+      "label": "Conventions",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Foundations/Holography/AreaTheorem.lean",
+      "id": "hawking_area_theorem",
+      "label": "Hawking Area Theorem \u2014 GW150914 witness",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Holography/AreaTheoremGW250114.lean",
+      "id": "hawking_area_theorem_gw250114",
+      "label": "Hawking Area Theorem \u2014 GW250114 witness (LIGO 2025)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Holography/BekensteinBousso.lean",
+      "id": "bekenstein_bousso_triangle",
+      "label": "Bekenstein-Bousso Holographic Triangle",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/BayesLearnerProgress.lean",
+      "id": "bayes_learner_progress",
+      "label": "Bayes Learner Progress (mixture code minus final plug-in code)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/BayesMixture.lean",
+      "id": "bayes_mixture",
+      "label": "Bayes Mixture (posterior, information gain, Lindley's zero set)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/CompressionProgress.lean",
+      "id": "compression_progress",
+      "label": "Compression Progress (accounting lemmas)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "id": "cross_entropy_kl",
+      "label": "Cross-Entropy & KL Divergence",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-08"
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/CuriosityRewards.lean",
+      "id": "curiosity_rewards",
+      "label": "Curiosity Rewards (past and future, prediction gain, the known joke)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "id": "info_joint_distribution",
+      "label": "Joint Distributions & Mutual Information",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/LossUniqueness.lean",
+      "id": "loss_uniqueness",
+      "label": "Only Logarithms (Forced Loss)",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-23"
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/PrequentialProgress.lean",
+      "id": "prequential_progress",
+      "label": "Prequential Progress (per-symbol codes, dark room)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "id": "shannon_entropy",
+      "label": "Shannon Entropy",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-08"
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "id": "source_coding",
+      "label": "Noiseless Source-Coding Theorem",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-08"
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "id": "sparse_subframe",
+      "label": "Sparse Subframe (J-space geometry)",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-12"
+    },
+    {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "id": "gaia_simulation",
+      "label": "Engulfing Gaia \u2014 the atom budget to simulate the biosphere into AWARENESS",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
+      "id": "margolus_levitin_foundations",
+      "label": "Margolus-Levitin Bound (Structural)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "id": "solar_compute_substrate",
+      "label": "Solar Compute Substrate \u2014 the Sun's Landauer/Bekenstein capacity vs the biosphere",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
+      "id": "information_thermodynamic_triangle",
+      "label": "Information-Thermodynamic Triangle \u2014 Landauer / Szilard / Mandelstam-Tamm",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationThermodynamics/UltimateLaptop.lean",
+      "id": "ultimate_laptop",
+      "label": "Ultimate Laptop \u2014 Lloyd 2000 Computational Capacity Synthesis",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Interpretability/ClockRepresentation.lean",
+      "id": "clock_representation",
+      "label": "Clock Representation (the clock is an additive character)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "id": "fuel_bounded_agree_bf",
+      "label": "Fuel-Bounded Agreement on the Brainfuck Interpreter (it_from_bit as an instance)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean",
+      "id": "hidden_symmetry",
+      "label": "Hidden Symmetry (Gullstrand\u2013Painlev\u00e9 pullback)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Interpretability/ModularitySignature.lean",
+      "id": "modularity_signature",
+      "label": "Modularity Signature (the smoking gun is a chain rule)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "id": "pareto_mdl",
+      "label": "Pareto MDL (simplicity is a scalarization)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "id": "starvation_bound",
+      "label": "Starvation Bound (identification is counting)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean",
+      "id": "verification_asymmetry",
+      "label": "Verification Asymmetry (the needle and the haystack)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
+      "id": "bf_syntax",
+      "label": "BF Syntax & Semantics",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/Compiler.lean",
+      "id": "bf_compiler",
+      "label": "BF Compiler",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "id": "bf_gap_correctness",
+      "label": "Gap Correctness",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "id": "gap_corr_computation",
+      "label": "BF Gap Correctness -- Computation Backbone",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean",
+      "id": "gap_corr_frames",
+      "label": "BF Gap Correctness -- Scan Loop Frames",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "id": "gap_corr_structure",
+      "label": "BF Gap Correctness -- Active Targets",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
+      "id": "gap_corr_structure_native",
+      "label": "BF Gap Correctness -- native_decide Heavy",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+      "id": "gap_corr_structure_scan_checks",
+      "label": "BF Gap Correctness -- Scan Body Checks",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
+      "id": "bf_gap_detector",
+      "label": "Gap Detector BF",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean",
+      "id": "hardware_in_the_loop",
+      "label": "Hardware-in-the-Loop Verification",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
+      "id": "bf_interpreter",
+      "label": "BF Interpreter",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+      "id": "bf_it_from_bit",
+      "label": "It from Bit",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/RegisterMachine.lean",
+      "id": "register_machine",
+      "label": "Register Machine",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/ShortGapDetector.lean",
+      "id": "short_gap_detector",
+      "label": "Short Gap Detector (the encoding does the work)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "id": "bf_turing_complete",
+      "label": "Bounded BF Simulation",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
+      "id": "revelephant_bridge",
+      "label": "Awareness \u2194 RevElephant Bridge (\u00a74 closures)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-04-23"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "id": "chiang_test",
+      "label": "Chiang Test (AWARENESS adversarial audit)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-04"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/CommonModelCompiled.lean",
+      "id": "common_model_compiled",
+      "label": "The Common Model, Compiled (register sort)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-29"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "id": "compression_intelligence",
+      "label": "Compression Is Intelligence (series thesis audit)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-23"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "id": "global_workspace",
+      "label": "Global Workspace (J-lens paper, compiled)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-12"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+      "id": "honest_gaps",
+      "label": "Honest Open Gaps (In-Verse Elephant \u00a78)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-04-23"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/LanguageOfThought.lean",
+      "id": "language_of_thought_compiled",
+      "label": "Language of Thought (Kean et al. 2026, compiled)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+      "id": "metatheory_lean4lean_adapter",
+      "label": "Lean4Lean Adapter (Local Stub)",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-04-21"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "id": "live_import_hollow",
+      "label": "Live Import Hollow (\u0124\u00b9 motif on real data)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-22"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "id": "p_vs_np_compiled",
+      "label": "P versus NP, Compiled (the polynomial haystack)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-09-11"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
+      "id": "revelephant_taxonomy",
+      "label": "RevElephant Taxonomy (\u00a75 correspondence)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-04-23"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean",
+      "id": "schmidhuber_compiled",
+      "label": "Schmidhuber 2009, Compiled (the compression-progress claim register)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 1,
+      "auditDate": "2026-10-13"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "id": "sheaf_of_sorries",
+      "label": "Sheaf of Sorries (\u00a75-\u00a76 research direction)",
+      "phase": 11,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-04-23"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "id": "metatheory_soundness",
+      "label": "Lean4Lean Soundness",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-31"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/TaoICM.lean",
+      "id": "tao_icm_compiled",
+      "label": "Tao ICM 2026 (Proof Indigestion, compiled)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-26"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/TaoMath2.lean",
+      "id": "tao_math2_compiled",
+      "label": "Tao Math 2.0 (Caltech 2026, compiled)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-10-11"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "id": "tegmark_ipam_compiled",
+      "label": "Tegmark IPAM 2026 (The Extractable Fraction, compiled)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-09-03"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
+      "id": "metatheory_vexpr",
+      "label": "Lean4Lean VExpr",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-31"
+    },
+    {
+      "file": "PhysProof/Foundations/PhysicalConstants.lean",
+      "id": "phys_constants",
+      "label": "Physical Constants",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "id": "benincasa_dowker",
+      "label": "Benincasa-Dowker Action",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "id": "cdt",
+      "label": "Causal Dynamical Triangulations",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "id": "causal_set",
+      "label": "Causal Sets",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "id": "classical_sequential_growth",
+      "label": "Classical Sequential Growth",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "id": "dimensional_emergence",
+      "label": "Dimensional Emergence",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "id": "causal_embedding",
+      "label": "Faithful Embedding",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "id": "regge_calculus",
+      "label": "Regge Calculus",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "id": "spin_network",
+      "label": "Spin Networks & LQG Operators",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "id": "spinfoam_model",
+      "label": "Spinfoam Models",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "id": "sprinkling",
+      "label": "Sprinkling Process",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "id": "tensor_network",
+      "label": "Tensor Networks",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/Triangle.lean",
+      "id": "pregeometry_discrete_minimum_triangle",
+      "label": "Pregeometry Triangle \u2014 Discrete-Minimum Discretizations",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
+      "id": "born_rule_from_bits",
+      "label": "Born Rule from Bits",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "id": "martin_lof_randomness",
+      "label": "Martin-L\u00f6f Randomness",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/ProofEconomy/ExpositionChannel.lean",
+      "id": "exposition_channel",
+      "label": "Exposition as a Difficulty Channel",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-26"
+    },
+    {
+      "file": "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
+      "id": "filter_precision",
+      "label": "Filter Precision (verification, reporting, curation)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-10-11"
+    },
+    {
+      "file": "PhysProof/Foundations/ProofEconomy/Frontier.lean",
+      "id": "problem_frontier",
+      "label": "Problem Frontier (difficulty is unbounded)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-10-11"
+    },
+    {
+      "file": "PhysProof/Foundations/ProofEconomy/Goodhart.lean",
+      "id": "goodhart_divergence",
+      "label": "Goodhart Divergence (proxies and goals)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-26"
+    },
+    {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "id": "live_road",
+      "label": "The Live Road (capacity algebra on our own critical path)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-21"
+    },
+    {
+      "file": "PhysProof/Foundations/ProofEconomy/LivingNetwork.lean",
+      "id": "living_network",
+      "label": "Living Network (add, retract, no circular support)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-10-11"
+    },
+    {
+      "file": "PhysProof/Foundations/ProofEconomy/Pipeline.lean",
+      "id": "proof_pipeline",
+      "label": "Proof Pipeline (capacity algebra)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-26"
+    },
+    {
+      "file": "PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean",
+      "id": "red_blue_team",
+      "label": "Red Team / Blue Team (weakest link and additive review)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-10-11"
+    },
+    {
+      "file": "PhysProof/Foundations/ProofEconomy/Renewal.lean",
+      "id": "problem_renewal",
+      "label": "Problem Renewal (the renewable cycle as a geometric series)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-10-11"
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+      "id": "qd_broadcast_circuit",
+      "label": "GHZ Broadcast Circuit",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean",
+      "id": "qd_causal_records",
+      "label": "QD Causal Records",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-15"
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
+      "id": "classical_broadcast",
+      "label": "Classical Broadcast (CAS)",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+      "id": "qd_density_operator",
+      "label": "Density Operators",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEnergy.lean",
+      "id": "qd_diagonal_energy",
+      "label": "Diagonal Energy (Expectation of a Real-Diagonal Hamiltonian)",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+      "id": "qd_diagonal_entropy",
+      "label": "Diagonal Entropy (Shannon Bridge)",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
+      "id": "qd_einselection",
+      "label": "Einselection",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean",
+      "id": "qd_emergence_chain",
+      "label": "Classicality-to-Gravity Chain",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-15"
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+      "id": "qd_envariance",
+      "label": "Envariance",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean",
+      "id": "nonlocal_realism",
+      "label": "Nonlocal Realism",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "id": "qd_objectivity_bound",
+      "label": "QD Objectivity Bound",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-14"
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+      "id": "qd_objectivity_sharpness",
+      "label": "QD Sharp Constant",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-15"
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean",
+      "id": "qd_quantum_info_bridge",
+      "label": "QuantumInfo Bridge",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-31"
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
+      "id": "qd_redundancy",
+      "label": "QD Redundancy",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean",
+      "id": "qd_region_capacity",
+      "label": "Region Capacity (Confinement Premise Derived)",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+      "id": "qd_spectrum_broadcast",
+      "label": "Spectrum Broadcast",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean",
+      "id": "qd_synergy_broadcast",
+      "label": "Synergy Broadcast (CAS Counterexample)",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ReversibleComputation.lean",
+      "id": "reversible_computation",
+      "label": "Reversible Computation",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/TrianglePattern.lean",
+      "id": "triangle_pattern_meta",
+      "label": "Triangle Pattern \u2014 meta-theoretic abstraction (TriangleFamily)",
+      "phase": 11,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Units.lean",
+      "id": "units",
+      "label": "Units & Dimensions",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
+      "id": "associated_bundle",
+      "label": "Associated Bundle",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/BracketExtraction.lean",
+      "id": "bracket_extraction",
+      "label": "The commutator half, extracted at the corner",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
+      "id": "bundle_horizontal_lift",
+      "label": "Bundle-Level Horizontal Lift",
+      "phase": 2,
+      "integrity": 90,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-05"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "id": "connection",
+      "label": "Connections",
+      "phase": 2,
+      "integrity": 85,
+      "findings": 1,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/ConnectionKernelAudit.lean",
+      "id": "connection_kernel_audit",
+      "label": "Horizontal-lift pure-kernel certificate",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
+      "id": "cross_chart_lift",
+      "label": "Cross-Chart Equivariant Patching",
+      "phase": 2,
+      "integrity": 90,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-05"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean",
+      "id": "cubic_rate_refuted",
+      "label": "The cubic rate is refuted, not merely doubted",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "id": "curvature",
+      "label": "Curvature 2-Form",
+      "phase": 2,
+      "integrity": 73,
+      "findings": 2,
+      "contagion": 2,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/DerivativeExtraction.lean",
+      "id": "derivative_extraction",
+      "label": "The derivative extraction from the first-order term",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 1,
+      "contagion": 0,
+      "auditDate": "2026-08-26"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
+      "id": "exterior_derivative",
+      "label": "d\u03c9 Exterior Derivative (discrete-index prototype)",
+      "phase": 2,
+      "integrity": 70,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-05-23"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/GaugeQuotient.lean",
+      "id": "gauge_quotient",
+      "label": "Gauge Quotient Space",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "id": "gauge_transform",
+      "label": "Gauge Transformations",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-18"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/GeneralC1Assembly.lean",
+      "id": "general_c1_assembly",
+      "label": "The general C1 identification, proved",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "id": "holonomy_identification",
+      "label": "The \u2212\u03b5\u00b2\u00b7F identification for the constant connection",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyRateSharp.lean",
+      "id": "holonomy_rate_sharp",
+      "label": "The quaternion plaquette, exactly",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean",
+      "id": "horizontal_lift_gap",
+      "label": "Why horizontalLift_unique is underdetermined, as a theorem",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 1,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "id": "horizontal_lift_picard",
+      "label": "Horizontal Lift (smooth, Picard-Lindel\u00f6f)",
+      "phase": 2,
+      "integrity": 90,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-18"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
+      "id": "horizontal_velocity",
+      "label": "Horizontal velocity (derivative interface)",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/KillingForm.lean",
+      "id": "killing_form",
+      "label": "su(3) Killing form (KillingForm)",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/LocalTriviality.lean",
+      "id": "local_triviality",
+      "label": "Local Triviality (principal bundle charts)",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-02"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "id": "matrix_horizontal_lift",
+      "label": "Matrix Horizontal Lift",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-17"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean",
+      "id": "parallel_transport_along",
+      "label": "Parallel transport along a subdivision",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/PlanarConnectionC1.lean",
+      "id": "planar_connection_c1",
+      "label": "The C1 planar connection and the field strength F",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-26"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/PlaquetteModel.lean",
+      "id": "plaquette_model",
+      "label": "The four-edge second-order model, assembled",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
+      "id": "principal_bundle",
+      "label": "Principal G-Bundles",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderExpansion.lean",
+      "id": "second_order_expansion",
+      "label": "The exact non-commutative second-order product expansion",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 1,
+      "contagion": 0,
+      "auditDate": "2026-08-26"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderProduct.lean",
+      "id": "second_order_product",
+      "label": "The prodErr tower, one order deeper",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean",
+      "id": "second_order_transport",
+      "label": "The transport expanded to second order \u2014 the Dyson term",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "id": "unitary_bundle_lift",
+      "label": "Unitary Bundle Lift (non-abelian, U(n))",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-17"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLiftStatementAudit.lean",
+      "id": "unitarybundlelift_statement_audit_unitarybundlelift",
+      "label": "The \u2212\u03b5\u00b2\u00b7F identification, statement-audited",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-26"
+    },
+    {
+      "file": "PhysProof/Geometry/Riemannian/HodgeStar.lean",
+      "id": "hodge",
+      "label": "Hodge Star",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Interactive/Explore.lean",
+      "id": "interactive_explore",
+      "label": "Interactive Explorer",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Linter.lean",
+      "id": "linter",
+      "label": "PhysProof Compile-Time Linters",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Mathlib/HilbertTensorProduct.lean",
+      "id": "hilbert_tensor_product",
+      "label": "Hilbert Tensor Product (n-Particle Sector Completion)",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Mathlib/IteratedTensor.lean",
+      "id": "iterated_tensor",
+      "label": "Iterated Tensor Power (IPS)",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Mathlib/MatrixMeasurableSpace.lean",
+      "id": "matrix_measurable_space",
+      "label": "Borel measurable structure on complex matrices",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-26"
+    },
+    {
+      "file": "PhysProof/Mathlib/PermanentPosSemidef.lean",
+      "id": "permanent_pos_semidef",
+      "label": "Permanent of Positive-Semidefinite Matrix",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Mathlib/SchurHadamard.lean",
+      "id": "schur_hadamard",
+      "label": "Schur Product Theorem (Hadamard)",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Mathlib/SymMapDescent.lean",
+      "id": "sym_map_descent",
+      "label": "SymMap Descent (injective)",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Mathlib/ULiftInnerProduct.lean",
+      "id": "ulift_inner_product",
+      "label": "Inner Product on ULift",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Classical/Hamiltonian.lean",
+      "id": "hamiltonian",
+      "label": "Hamiltonian Mechanics",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/Classical/Lagrangian.lean",
+      "id": "lagrangian",
+      "label": "Lagrangian Mechanics",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/Classical/Maxwell.lean",
+      "id": "maxwell",
+      "label": "Maxwell / U(1) Gauge",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/Classical/Noether.lean",
+      "id": "noether",
+      "label": "Noether's Theorem",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+      "id": "ym_action",
+      "label": "Yang-Mills Action",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+      "id": "ym_equations",
+      "label": "Yang-Mills Equations",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean",
+      "id": "bcs_gap_ratio",
+      "label": "BCS Universal Gap Ratio (derived)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
+      "id": "band_gap",
+      "label": "Band Gap = Mass Gap",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/CondensedMatter/BlochTheory.lean",
+      "id": "bloch_theory",
+      "label": "Bloch Theory",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/CondensedMatter/CrystalLattice.lean",
+      "id": "crystal_lattice",
+      "label": "Crystal Lattice",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
+      "id": "josephson_relation",
+      "label": "Flux Quantum Phi_0 = h/(2e) (derived)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
+      "id": "tight_binding",
+      "label": "Tight Binding",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean",
+      "id": "cyclic_universe_bb_bound",
+      "label": "Quantum Cyclic Universe \u2014 BB Window & Capstone",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+      "id": "cyclic_universe_entropy",
+      "label": "Quantum Cyclic Universe \u2014 Boltzmann Entropy",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/CommensurabilityOrigin.lean",
+      "id": "cyclic_universe_commensurability_origin",
+      "label": "Quantum Cyclic Universe \u2014 Why Commensurability Is Not Fine-Tuned",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+      "id": "cyclic_universe_desitter_constraints",
+      "label": "Quantum Cyclic Universe \u2014 de Sitter Constraints on the Spacetime Map",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean",
+      "id": "cyclic_universe_fine_tuning",
+      "label": "Quantum Cyclic Universe \u2014 The Initial Condition, Quantified",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean",
+      "id": "cyclic_universe_periodicity",
+      "label": "Quantum Cyclic Universe \u2014 Exact Periodicity",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean",
+      "id": "cyclic_universe_spectrum",
+      "label": "Quantum Cyclic Universe \u2014 Spectrum & State",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/TimeSymmetry.lean",
+      "id": "cyclic_universe_time_symmetry",
+      "label": "Quantum Cyclic Universe \u2014 Bounce Time-Symmetry",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "id": "gut_anomaly",
+      "label": "Anomaly Cancellation",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
+      "id": "gut_coupling",
+      "label": "Coupling Unification",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "id": "gut_georgi_glashow",
+      "label": "Georgi-Glashow SU(5)",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "id": "gut_pati_salam",
+      "label": "Pati-Salam Model",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "id": "gut_spin10",
+      "label": "Spin(10) Model",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+      "id": "sm_gauge_group",
+      "label": "Standard Model Gauge Group",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "id": "gut_symmetry_breaking",
+      "label": "GUT Symmetry Breaking",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "id": "cpt_theorem",
+      "label": "CPT Theorem",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "id": "causal_mixin",
+      "label": "Causal order attached \u2014 the optional mixin",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalStructure.lean",
+      "id": "causal_structure",
+      "label": "Causal structure \u2014 the missing bracket",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "id": "haag_kastler",
+      "label": "Haag-Kastler AQFT",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "id": "lcqft",
+      "label": "Locally Covariant QFT",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean",
+      "id": "minkowski_causal",
+      "label": "Minkowski is a causal order",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
+      "id": "os_axioms",
+      "label": "OS Axioms",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+      "id": "poincare",
+      "label": "Poincare Group",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-18"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "id": "os_recon",
+      "label": "OS Reconstruction",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "id": "ope",
+      "label": "Operator Product Expansion",
+      "phase": 5,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "id": "short_distance",
+      "label": "Short-Distance Agreement",
+      "phase": 5,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "id": "local_op_assign",
+      "label": "Local Operator Map",
+      "phase": 5,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "id": "stress_tensor",
+      "label": "Stress-Energy Tensor",
+      "phase": 5,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "id": "clustering",
+      "label": "Clustering Property",
+      "phase": 5,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "id": "wightman",
+      "label": "Wightman Axioms",
+      "phase": 3,
+      "integrity": 80,
+      "findings": 2,
+      "contagion": 0,
+      "auditDate": "2026-03-18"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "id": "mass_gap_def",
+      "label": "Mass Gap Definition",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 10,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+      "id": "cluster_expansion",
+      "label": "Cluster Expansion",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "id": "continuum",
+      "label": "Continuum Limit",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean",
+      "id": "gibbs_density_integral",
+      "label": "The Gibbs expectation as a density-weighted integral, and the sign reduction",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean",
+      "id": "haar_moment_derivative",
+      "label": "g(\u03b2) = \u222b f\u00b7exp(\u03b2 f) is differentiable, with derivative \u222b f\u00b2\u00b7exp(\u03b2 f)",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean",
+      "id": "haar_point_expectation",
+      "label": "The Haar-point plaquette expectation vanishes (center trick)",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-26"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "id": "lattice",
+      "label": "Lattice Gauge Theory",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "id": "wilson",
+      "label": "Wilson Action",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "id": "lattice_gap",
+      "label": "Lattice Mass Gap",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "id": "lattice_limit",
+      "label": "Lattice Mass Gap Limit",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean",
+      "id": "lattice_limit_statement_audit",
+      "label": "latticeGap statement ladder \u2014 executed",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-19"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "id": "lattice_rectangle",
+      "label": "Rectangular Wilson loops on a finite periodic lattice",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-30"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean",
+      "id": "loop_observable_nondegenerate",
+      "label": "The Wilson observable is not almost-everywhere zero",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean",
+      "id": "plaquette_expectation",
+      "label": "The plaquette expectation against the Wilson-Gibbs measure",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 1,
+      "contagion": 0,
+      "auditDate": "2026-08-26"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean",
+      "id": "plaquette_positivity",
+      "label": "expectation_pos, proved for the constructed measure at \u03b2 > 0",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+      "id": "rectangle_expectation",
+      "label": "The rectangular Wilson loop expectation W(I,J), constructed",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "id": "rectangle_haar_point",
+      "label": "The Haar point kills every odd loop, not just the plaquette",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "id": "renormalization_group",
+      "label": "Renormalization Group",
+      "phase": 4,
+      "integrity": 0,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-21"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "id": "renormalization_group_statement_audit",
+      "label": "uv_stability gaming witness \u2014 executed",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-18"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "id": "symmetry_recovery",
+      "label": "Symmetry Recovery",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-25"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "id": "thermo_limit",
+      "label": "Thermodynamic Limit",
+      "phase": 4,
+      "integrity": 0,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-21"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "id": "transfer",
+      "label": "Transfer Matrix",
+      "phase": 4,
+      "integrity": 0,
+      "findings": 1,
+      "contagion": 2,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrixKernelAudit.lean",
+      "id": "transfer_matrix_kernel_audit",
+      "label": "Transfer-matrix path-\u03b2 pure-kernel certificate",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "id": "wick_rotation",
+      "label": "Wick Rotation",
+      "phase": 3,
+      "integrity": 0,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-21"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean",
+      "id": "wilson_configuration",
+      "label": "The Wilson configuration space with product Haar",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-26"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+      "id": "wilson_gibbs_measure",
+      "label": "The Wilson-Gibbs measure, constructed",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-26"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
+      "id": "wilson_plaquette_bounds",
+      "label": "The Wilson plaquette action lies in [0,2] and its weight factorises",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-10-11"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
+      "id": "wilson_plaquette_graph",
+      "label": "The plaquette graph of the periodic lattice, with a proved degree bound",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "id": "fock",
+      "label": "Fock Space",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean",
+      "id": "fockspace_continuity_harness",
+      "label": "FockSpace Continuity Harness (legacy \u2014 content migrated to FockSpace.lean s329)",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "id": "free_field",
+      "label": "Free Scalar Field",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean",
+      "id": "free_scalar_sign_defect",
+      "label": "Free Scalar Sign Defect (record of the pre-s919 inconsistency and its repair)",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-10-06"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
+      "id": "epstein_glaser",
+      "label": "Epstein-Glaser",
+      "phase": 3,
+      "integrity": 0,
+      "findings": 1,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "id": "yangmills_2d",
+      "label": "2D Yang-Mills",
+      "phase": 4,
+      "integrity": 0,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/BekensteinBound.lean",
+      "id": "bekenstein_bound",
+      "label": "Bekenstein Bound",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/BellTheorem.lean",
+      "id": "bell_theorem",
+      "label": "Bell's Theorem",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
+      "id": "buzek_hillery_cloner",
+      "label": "Bu\u017eek-Hillery Universal Cloner \u2014 5/6 Achieved",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/CHSHExpectation.lean",
+      "id": "chsh_expectation",
+      "label": "CHSH \u2014 from operators to predicted scores",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "id": "cloning_optimality_substrate",
+      "label": "Cloning Optimality \u2014 Symmetric-Subspace Substrate",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
+      "id": "coulomb_dirac_polynomial_witness",
+      "label": "Constructed Coulomb Dirac radial polynomials",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean",
+      "id": "coulomb_dirac_quantization",
+      "label": "Dirac Coulomb polynomial quantization",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+      "id": "coulomb_finite_mass",
+      "label": "Hydrogen \u2014 displayed finite-mass energy terms",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/DirichletBox.lean",
+      "id": "dirichlet_box",
+      "label": "Dirichlet Box (Frequency Floor from the Eigen-ODE)",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "id": "harmonic_osc",
+      "label": "Harmonic Oscillator",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "id": "hilbert_qm",
+      "label": "Hilbert Space QM",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "id": "jacobson_derivation",
+      "label": "Jacobson Derivation",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/MandelstamTammConstant.lean",
+      "id": "mandelstam_tamm_constant",
+      "label": "Quantum Speed Limit Coefficients pi/2, 2/pi (derived)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "id": "mermin_ghz_operator",
+      "label": "Mermin-GHZ all-versus-nothing identity",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "id": "pauli_algebra",
+      "label": "Pauli Matrix Algebra",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "id": "pauli_chsh",
+      "label": "Pauli CHSH operator (Tsirelson substrate)",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+      "id": "schrodinger",
+      "label": "Schrodinger Eq.",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/TsirelsonBound.lean",
+      "id": "tsirelson_operator_bound",
+      "label": "Tsirelson Bound (operator core)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "id": "wheeler_dewitt",
+      "label": "Wheeler-DeWitt",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Targets/CapstoneVacuityAudit.lean",
+      "id": "capstone_vacuity_audit",
+      "label": "Capstone vacuity certificate",
+      "phase": 11,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "id": "constructive_proof_chain",
+      "label": "Constructive Proof Chain",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "id": "digital_physics",
+      "label": "Digital Physics Bootstrap",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-18"
+    },
+    {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "id": "grand_unification",
+      "label": "Grand Unified Proof",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 4,
+      "auditDate": "2026-10-13"
+    },
+    {
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "id": "holographic_entropy",
+      "label": "Holographic Entropy",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "id": "holographic_entropy_cone",
+      "label": "Holographic Entropy Cone",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Targets/ItFromBitBridge.lean",
+      "id": "bf_bridge",
+      "label": "It<->Bit Bridge",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Targets/ItFromBitUAT.lean",
+      "id": "uat_it_from_bit",
+      "label": "UAT It-from-Bit Kernel",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-04-20"
+    },
+    {
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "id": "mass_gap_lattice",
+      "label": "Lattice Strategy",
+      "phase": 4,
+      "integrity": 45,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Targets/MassGapFromOS.lean",
+      "id": "mass_gap_os",
+      "label": "Euclidean Strategy",
+      "phase": 4,
+      "integrity": 25,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "id": "neural_verification",
+      "label": "Neural Verification Bridge",
+      "phase": 7,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-18"
+    },
+    {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "id": "pregeometry_target",
+      "label": "Pregeometry Capstone",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "id": "riemann_hypothesis",
+      "label": "Riemann Hypothesis (Spectral Bridge)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
+      "id": "spectral_hierarchy",
+      "label": "Spectral Hierarchy",
+      "phase": 5,
+      "integrity": 50,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "id": "gap_undecidability",
+      "label": "Gap Undecidability",
+      "phase": 4,
+      "integrity": 0,
+      "findings": 2,
+      "contagion": 2,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "id": "finite_mass",
+      "label": "Finite Mass (m < \u221e)",
+      "phase": 5,
+      "integrity": 100,
+      "findings": 4,
+      "auditDate": "2026-10-13"
+    },
+    {
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "id": "ym_mass_gap",
+      "label": "Yang-Mills Mass Gap",
+      "phase": 5,
+      "integrity": 67,
+      "findings": 1,
+      "contagion": 3,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Util/AssertNotAxiom.lean",
+      "id": "assert_not_axiom",
+      "label": "assert_not_axiom command",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Util/AssertNotVacuous.lean",
+      "id": "assert_not_vacuous",
+      "label": "assert_not_vacuous command",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Util/AssertPureKernel.lean",
+      "id": "assert_pure_kernel",
+      "label": "assert_pure_kernel command",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Util/AxiomCarriers.lean",
+      "id": "axiom_carriers",
+      "label": "axiom carrier sweep",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Util/AxiomCooccurrence.lean",
+      "id": "axiom_cooccurrence",
+      "label": "axiom co-occurrence guard",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/AwarenessTest.lean",
+      "id": "awareness_test",
+      "label": "AWARENESS Witness \u2014 Self-Measurements",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/COVibrationTest.lean",
+      "id": "co_vibration_test",
+      "label": "CO Vibrational Spacing \u2014 the harmonic oscillator's honest miss",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "id": "cognitive_architecture_test",
+      "label": "Cognitive Architecture Validation (HCP fMRI + Landauer)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-29"
+    },
+    {
+      "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+      "id": "collective_computation_test",
+      "label": "Collective Computation Test (CAS)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+      "id": "casimir_qhe_test",
+      "label": "Casimir Effect & Quantum Hall Validation",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+      "id": "condensed_matter_benchmarks_test",
+      "label": "Condensed-Matter Benchmarks \u2014 Josephson, von Klitzing, BCS",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+      "id": "condensed_matter_classics_test",
+      "label": "Condensed-Matter Classics \u2014 Lambda Point, BKT, Debye, Coherence Length",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+      "id": "fqhe_fractional_charge_test",
+      "label": "Fractional Quantum Hall \u2014 Quasiparticle Fractional Charge",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+      "id": "graphene_qhe_test",
+      "label": "Graphene Half-Integer Quantum Hall Effect",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+      "id": "josephson_test",
+      "label": "Josephson Effect Validation",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+      "id": "superconductor_test",
+      "label": "Superconductor BCS Validation",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/Consistency.lean",
+      "id": "consistency",
+      "label": "Consistency Predicate",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+      "id": "bbn_deuterium_test",
+      "label": "BBN Primordial Deuterium Validation",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+      "id": "black_hole_shadow_test",
+      "label": "Black Hole Shadows \u2014 EHT M87* & Sgr A* vs Kerr Geometry",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+      "id": "black_hole_test",
+      "label": "Black Hole Shadow Validation",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+      "id": "cmb_test",
+      "label": "CMB & Cosmological Validation",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+      "id": "classical_and_pta_test",
+      "label": "Classical GR + Pulsar Timing Array Tests",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "id": "cyclic_universe_test",
+      "label": "Quantum Cyclic Universe Validation",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114MassesTest.lean",
+      "id": "gw250114_masses_test",
+      "label": "GW250114 Component Masses \u2014 derived initial horizon area inside the recorded band",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "id": "gw250114_ringdown_test",
+      "label": "GW250114 Black-Hole Spectroscopy \u2014 Kerr deviations consistent with zero",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+      "id": "gravitational_wave_test",
+      "label": "Gravitational Wave Validation",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
+      "id": "neutron_interferometry_test",
+      "label": "Neutron Interferometry \u2014 Gravitational Quantum Phase (COW)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
+      "id": "precision_gr_test",
+      "label": "Precision Tests of General Relativity",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CrossValidation.lean",
+      "id": "cross_validation",
+      "label": "Cross-Experiment Validation",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/DigitalTest.lean",
+      "id": "digital_test",
+      "label": "Digital Physics & Spacetime Noise",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/EmpiricalDischarge.lean",
+      "id": "empirical_discharge",
+      "label": "Empirical Discharge -- the positive direction, honestly",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ExpositionChannelTest.lean",
+      "id": "exposition_channel_test",
+      "label": "Exposition Channel Measured (on this corpus)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-26"
+    },
+    {
+      "file": "PhysProof/Validation/Falsifiability.lean",
+      "id": "falsifiability",
+      "label": "Falsifiability Pattern",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "id": "fundamental_constants_test",
+      "label": "CODATA 2022 Constants",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+      "id": "heisenberg_metrology_test",
+      "label": "Heisenberg-Limit Metrology \u2014 NOON-State Phase Estimation",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/InformationEngineTest.lean",
+      "id": "information_engine_test",
+      "label": "Information Engines \u2014 Maxwell's Demon & Szilard's Bound",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+      "id": "information_theory_benchmarks_test",
+      "label": "Information-Theory Benchmarks \u2014 Shannon, Holevo, QKD",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/LandauerLadderTest.lean",
+      "id": "landauer_ladder_test",
+      "label": "Landauer Ladder \u2014 Hong 2016, Jun 2014 (corrected), Gaudenzi 2018 against the derived kT ln 2 floor",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/LandauerTest.lean",
+      "id": "landauer_test",
+      "label": "Landauer Erasure Validation",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
+      "id": "language_of_thought_test",
+      "label": "Language-of-Thought Validation (Kean et al. 2026)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/Math2Test.lean",
+      "id": "math2_test",
+      "label": "Math 2.0 Validation (ETP and IGP24 population counts)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-10-11"
+    },
+    {
+      "file": "PhysProof/Validation/Measurement.lean",
+      "id": "measurement",
+      "label": "Measurement",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/MutationTest.lean",
+      "id": "mutation_test",
+      "label": "Mutation Testing",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/Omnibus.lean",
+      "id": "validation_omnibus",
+      "label": "Validation Omnibus \u2014 every registered experiment in one theorem",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+      "id": "page_wootters_time_emergence_test",
+      "label": "Page-Wootters Time Emergence \u2014 Moreva 2014",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+      "id": "asymptotic_freedom_test",
+      "label": "Asymptotic Freedom Validation",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+      "id": "bell_test",
+      "label": "Bell Test Showcase",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+      "id": "chsh_loophole_free_test",
+      "label": "Loophole-Free CHSH Benchmarks",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
+      "id": "cpt_test",
+      "label": "CPT Invariance \u2014 three null tests across matter and antimatter",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+      "id": "cp_violation_test",
+      "label": "CP Violation & CKM Matrix",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+      "id": "charge_and_unitarity_test",
+      "label": "Charge Quantisation & CKM First-Row Unitarity \u2014 derived points 0 and 1",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
+      "id": "constructive_qft_test",
+      "label": "Constructive QFT Validation",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+      "id": "electron_gminus2_test",
+      "label": "Electron g-2 Precision Test",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
+      "id": "gut_test",
+      "label": "GUT & Symmetry Breaking Validation",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+      "id": "glueball_test",
+      "label": "Glueball Mass Gap Validation",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+      "id": "higgs_test",
+      "label": "Higgs Boson Mass Validation",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "id": "hydrogen_2026_test",
+      "label": "Hydrogen 2026 \u2014 experiment resolves the Rydberg approximation",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean",
+      "id": "hydrogen_dirac_enclosure",
+      "label": "Hydrogen Dirac correction \u2014 certified enclosure",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+      "id": "hydrogen_like_ladder_test",
+      "label": "Hydrogen-like Ladder \u2014 1S\u20133S/1S\u20132S ratio, 1S Lamb shift, muonium and positronium vs the derived Bohr prediction",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+      "id": "hydrogen_recoil_enclosure",
+      "label": "Hydrogen \u2014 certified quadratic mass correction",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+      "id": "hydrogen_recoil_test",
+      "label": "Hydrogen \u2014 finite-mass terms widen the missing correction",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+      "id": "hydrogen_spectrum_test",
+      "label": "Hydrogen Spectrum \u2014 Computable Bohr Ladder vs NIST Lines",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+      "id": "lamb_shift_test",
+      "label": "Hydrogen Lamb Shift Validation",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
+      "id": "muon_gminus2_test",
+      "label": "Muon g-2 Anomaly",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+      "id": "neutrino_test",
+      "label": "Neutrino Mass & LEP Validation",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
+      "id": "qcd_test",
+      "label": "QCD & Mass Gap Validation",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean",
+      "id": "quark_mass_test",
+      "label": "Quark Mass Spectrum",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
+      "id": "spectral_test",
+      "label": "Spectral Test",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+      "id": "top_quark_test",
+      "label": "Top Quark Mass Validation",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
+      "id": "wboson_test",
+      "label": "W Boson Mass Validation",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "id": "particle_zoo_test",
+      "label": "Particle Zoo (PDG 2024)",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ProofEconomyTest.lean",
+      "id": "proof_economy_test",
+      "label": "Proof Economy Validation (First Proof + self-measurement)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-26"
+    },
+    {
+      "file": "PhysProof/Validation/QuantumCloningTest.lean",
+      "id": "quantum_cloning_test",
+      "label": "Quantum Cloning Bounds \u2014 Bu\u017eek-Hillery, Werner, Sciarrino",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
+      "id": "bekenstein_test",
+      "label": "Bekenstein Test",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
+      "id": "benincasa_dowker_test",
+      "label": "Benincasa-Dowker Action \u2014 2-Chain Self-Measurement",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+      "id": "bousso_bound_test",
+      "label": "Bousso Covariant Entropy Bound \u2014 Egan-Lineweaver 2010",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+      "id": "grav_entanglement_test",
+      "label": "Gravitationally-Induced Entanglement (BMV) \u2014 proposed witness",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "id": "graviton_dispersion_test",
+      "label": "Graviton dispersion bound + analog Hawking radiation \u2014 QG channels",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
+      "id": "immirzi_barbero_test",
+      "label": "Immirzi-Barbero \u03b3 \u2014 LQG Derivation-Method Disagreement",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean",
+      "id": "loop_quantum_cosmology_bounce_test",
+      "label": "Loop Quantum Cosmology \u2014 Bounce Critical Density & Area Gap",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "id": "lorentz_violation_grb_test",
+      "label": "Lorentz-Invariance Violation bound (GRB 221009A) \u2014 QG energy scale",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
+      "id": "myrheim_meyer_high_dim_test",
+      "label": "Myrheim-Meyer Chain Ratio \u2014 High-Dimensional Extension (d=5,6,7)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+      "id": "myrheim_meyer_test",
+      "label": "Myrheim-Meyer Dimension Estimator \u2014 Chain Abundance Ratio",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+      "id": "spin_network_test",
+      "label": "LQG Spin Network \u2014 Area Quantization Self-Measurement",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+      "id": "aharonov_bohm_test",
+      "label": "Aharonov-Bohm Effect \u2014 Physical Reality of the Gauge Potential",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+      "id": "antibunching_source_test",
+      "label": "Quantum-dot antibunching \u2014 classical intensity mixtures excluded",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+      "id": "chsh_corpus_test",
+      "label": "CHSH Corpus \u2014 eight experiments inside the derived window (2, 2\u221a2]",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
+      "id": "chsh_prediction_certificate",
+      "label": "CHSH certificate \u2014 predictions and a sharp uncertainty threshold",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+      "id": "hbt_coherence_test",
+      "label": "Hanbury Brown-Twiss \u2014 g\u00b2(0) Photon Statistics Benchmarks",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+      "id": "hom_dip_test",
+      "label": "Hong-Ou-Mandel Two-Photon Interference",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "id": "mermin_corpus_test",
+      "label": "Mermin experiments \u2014 finite classical mixtures excluded",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+      "id": "mermin_ghz_test",
+      "label": "Mermin-GHZ Three-Particle Nonlocality",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
+      "id": "quantum_algorithm_benchmarks_test",
+      "label": "Quantum-Algorithm Benchmarks \u2014 Grover, Heisenberg, Magic-State",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "id": "qd_darwinism_test",
+      "label": "Quantum Darwinism Photonic Test",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-14"
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
+      "id": "sorkin_three_slit_test",
+      "label": "Sorkin Three-Slit Parameter \u2014 No Third-Order Interference",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+      "id": "super_dense_coding_test",
+      "label": "Superdense Coding \u2014 Channel Capacity Beyond the Classical Limit",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+      "id": "superdense_capacity_test",
+      "label": "Superdense coding \u2014 measured capacity and derived logarithms",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+      "id": "teleportation_test",
+      "label": "Quantum Teleportation Validation",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumSpeedLimitDatumTest.lean",
+      "id": "quantum_speed_limit_datum_test",
+      "label": "Margolus-Levitin Falsifier Chain \u2014 the axiom made refutable in form",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "id": "quantum_speed_limit_test",
+      "label": "Quantum Speed Limits \u2014 Mandelstam-Tamm, Margolus-Levitin, Lloyd",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "id": "sat_hardness_test",
+      "label": "Random 3-SAT Hardness Validation (the P versus NP paper's experiment)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-09-11"
+    },
+    {
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "id": "solar_compute_test",
+      "label": "Solar Compute Test \u2014 the Sun's capacity vs the biosphere (validation)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/TestablePrediction.lean",
+      "id": "testable_prediction",
+      "label": "TestablePrediction Typeclass",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+      "id": "ultimate_laptop_test",
+      "label": "Ultimate Laptop Test \u2014 Moore's Law Trajectory vs Lloyd Ceiling",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/Unified.lean",
+      "id": "unified_validation",
+      "label": "Unified Validation \u2014 comparisons and derived model tests",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "id": "vericoding_test",
+      "label": "Vericoding Validation (Tegmark IPAM 2026)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Wheeler/Architecture.lean",
+      "id": "wheeler_architecture",
+      "label": "Wheeler \u2014 Architecture of Computation (1\u20137, 13)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-02"
+    },
+    {
+      "file": "PhysProof/Wheeler/Basic.lean",
+      "id": "wheeler_basic",
+      "label": "Wheeler \u2014 Catalogue Scaffolding",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-02"
+    },
+    {
+      "file": "PhysProof/Wheeler/Catalogue.lean",
+      "id": "wheeler_catalogue",
+      "label": "Wheeler \u2014 Catalogue & Honest-Count Omnibus (all 48)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-02"
+    },
+    {
+      "file": "PhysProof/Wheeler/Discreteness.lean",
+      "id": "wheeler_discreteness",
+      "label": "Wheeler \u2014 Lattice / Cellular Automata / Finitism (14\u201315, 28, 30, 46)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-02"
+    },
+    {
+      "file": "PhysProof/Wheeler/InformationReduction.lean",
+      "id": "wheeler_inforeduction",
+      "label": "Wheeler \u2014 Reduction to Information / Logic / Math (8\u20139, 24\u201325, 34)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-02"
+    },
+    {
+      "file": "PhysProof/Wheeler/Reversibility.lean",
+      "id": "wheeler_reversibility",
+      "label": "Wheeler \u2014 Mechanism / Determinism / Reversibility (16, 22, 35, 36)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-02"
+    },
+    {
+      "file": "PhysProof/Wheeler/Simulation.lean",
+      "id": "wheeler_simulation",
+      "label": "Wheeler \u2014 Programmability / Simulation / Self-Model / Mind (10,12,17\u201320,26,29,38,39,43)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-02"
+    },
+    {
+      "file": "PhysProof/Wheeler/Thermodynamics.lean",
+      "id": "wheeler_thermodynamics",
+      "label": "Wheeler \u2014 Thermodynamic & Holographic Limits (7-refutation, 23, 47)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-02"
+    }
+  ]
+}

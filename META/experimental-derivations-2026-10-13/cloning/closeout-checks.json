@@ -1,0 +1,51 @@
+{
+  "recorded_at": "2026-10-13T16:13:51.290420+00:00",
+  "source_commit": "358a42e126e1ef930db26934008f94456349d6dc",
+  "checks": [
+    {
+      "command": [
+        "git",
+        "verify-commit",
+        "358a42e126e1ef930db26934008f94456349d6dc"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "gpg: Signature made Tue Oct 13 10:06:50 2026 MDT\ngpg:                using RSA key BF1D15B97643FB92777EABF40603BC876BB7E4B0\ngpg: Good signature from \"mischa <github+mischa@thisness.us>\" [ultimate]\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "f965fdf8438e21d9178a0a6d2ea298c49b904fdf",
+        "358a42e126e1ef930db26934008f94456349d6dc"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check-bound-widening.py",
+        "--base",
+        "f965fdf8438e21d9178a0a6d2ea298c49b904fdf",
+        "--target",
+        "358a42e126e1ef930db26934008f94456349d6dc"
+      ],
+      "exit_code": 0,
+      "stdout": "Bound-widening check  (f965fdf8438e21d9178a0a6d2ea298c49b904fdf \u2192 358a42e126e1ef930db26934008f94456349d6dc)\n  examined 1 validation file(s), compared 0 changed bound(s)\n  no bound widenings \u2713\n",
+      "stderr": ""
+    },
+    {
+      "check": "byte-identical original @experiment blocks",
+      "count": 3,
+      "passed": true,
+      "sha256_each": [
+        "58eb878b45032a2a251ca0bb167ece22dd44f3ff06fd9afcaa6ca7076172c805",
+        "b89079049db41d7c83eaf7740ce05d5d7bd263c2723122874edb05874ff063e2",
+        "ed4d386c316c12c2b2f6067df94450408cc925da7ba9e6985f3864e9682d44fc"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "checked_at": "2026-10-13T20:31:06.730260+00:00",
+  "chunks": 17268,
+  "paper_chunks": 0,
+  "old_payload_bytes": 17463131,
+  "new_payload_bytes": 16477091,
+  "serialized_kv_bytes": 16477080,
+  "byte_limit": 25165824,
+  "kv_limit_reference": "https://developers.cloudflare.com/kv/platform/limits/",
+  "official_25_MiB_limit_verified_by": "Root integrator on 2026-10-13",
+  "tests": [
+    {
+      "command": [
+        "python3",
+        "tests/search-index-upload.py"
+      ],
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/tmp/app-current-2026-10-13/search-upload/test-1.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/search-index-upload.mjs"
+      ],
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/tmp/app-current-2026-10-13/search-upload/test-2.log"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/paper-currentness.py"
+      ],
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/tmp/app-current-2026-10-13/search-upload/test-3.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/paper-currentness.mjs"
+      ],
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/tmp/app-current-2026-10-13/search-upload/test-4.log"
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "dashboard/src/api/routes.js"
+      ],
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/tmp/app-current-2026-10-13/search-upload/test-5.log"
+    }
+  ],
+  "files": {
+    "scripts/build-search-index.py": "bd9aabe81132fc3c86ace74962be870115c0b79b316fa9453828b18bc2d2980c",
+    "dashboard/src/api/routes.js": "d262789a89c98265fa1a33999da5eb737b5a86c9e2c7fb1d066d41cd156f8856",
+    "tests/search-index-upload.py": "79b5c2cb7047ad0be2fede2409edb3b4770969e80aad83592e9a8c3177e73b1f",
+    "tests/search-index-upload.mjs": "a2688c145b4d3dfea33b054d48f695acb567babcb7cb189a16c28b54059c0ee6"
+  },
+  "network_used": false,
+  "no_content_truncation_added": true
+}

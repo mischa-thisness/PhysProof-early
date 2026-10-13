@@ -7,7 +7,7 @@ difficulty: medium
 blockedBy: buzek_hillery_cloner
 blocks: quantum_cloning_test
 desc: The kinematic substrate for the optimality half of the optimal-cloning theorem (no universal 1→2 cloner exceeds fidelity 5/6, Werner 1998 / Bruß-Ekert-Macchiavello 1998). Builds the two-qubit exchange operator SWAP and the symmetric/antisymmetric projectors P± = (1 ± SWAP)/2 with their full projector algebra (involution, idempotence, orthogonality, Hermiticity, traces 3 and 1 = the dimensions of Sym² and Λ²), defines the Bužek-Hillery TWO-CLONE JOINT state ρ_AB by partial trace over the machine only, and proves the structural theorem the optimality argument consumes — ρ_AB is supported in the symmetric subspace (P₊ρ_AB = ρ_AB = ρ_ABP₊, P₋ρ_AB = 0) — plus consistency (both single-clone marginals of ρ_AB are exactly the cloneA/cloneB of BuzekHillery.lean; trace 1; Hermitian).
-relevance: Werner's optimality proof runs through the symmetric subspace — the optimal universal N→M cloner is the normalized compression P_sym(ρ⊗1)P_sym, and the fidelity ceiling (2N+1)/(3N) falls out of symmetric-projector trace identities. This module builds that stage for the 1→2 qubit case and proves the Bužek-Hillery output actually lives on it, turning "the BH cloner is the symmetric-subspace cloner" from prose into kernel-checked structure. The optimality theorem itself — quantified over ALL universal cloners, which requires channel (CPTP/Choi) formalism — remains the honestly-open multi-session referent, named here, NOT stated as a stub (a statement quantified over anything narrower than all channels would be witness-shallow, per docs/WITNESS-DEPTH.md).
+relevance: Werner's optimality proof runs through the symmetric subspace — the optimal universal N→M cloner is the normalized compression P_sym(ρ⊗1)P_sym, and the fidelity ceiling (2N+1)/(3N) falls out of symmetric-projector trace identities. This module builds that stage for the 1→2 qubit case and proves the Bužek-Hillery output actually lives on it, turning "the BH cloner is the symmetric-subspace cloner" from prose into kernel-checked structure. The universal 1→2 qubit optimality theorem is now proved in UniversalCloningBound.lean over all CPTP channels, with an explicit attaining channel. Its six-Pauli-state Choi certificate needs no covariance or output-symmetry hypothesis. This module retains the independent exchange-projector substrate.
 ref: Werner, PRA 58, 1827 (1998); Bruß, Ekert & Macchiavello, PRL 81, 2598 (1998); Scarani, Iblisdir, Gisin, Acín, Rev. Mod. Phys. 77, 1225 (2005) §II
 url: https://doi.org/10.1103/PhysRevA.58.1827
 integrity: 100
@@ -16,7 +16,7 @@ contagion: 0
 -/
 
 /- PLAIN
-Two copies coming out of the best quantum photocopier are perfectly interchangeable — swap them and nothing changes. This file builds the "swap test" as an honest mathematical object: an operator that exchanges the two copies, and a pair of sieves (projectors) that split any two-copy state into its swap-proof part and its swap-hating part. We prove the sieves behave like sieves (sifting twice = sifting once, the two sieves catch disjoint grain, together they catch everything, and their mesh sizes are 3 and 1), and then prove the actual Bužek-Hillery copier output passes ENTIRELY through the swap-proof sieve. That is the stage on which the "no copier can beat five-sixths" argument plays out; the argument itself (quantified over every possible copier) is the named next act, not yet performed here.
+Two copies coming out of the best quantum photocopier are perfectly interchangeable — swap them and nothing changes. This file builds the "swap test" as an honest mathematical object: an operator that exchanges the two copies, and a pair of sieves (projectors) that split any two-copy state into its swap-proof part and its swap-hating part. We prove the sieves behave like sieves (sifting twice = sifting once, the two sieves catch disjoint grain, together they catch everything, and their mesh sizes are 3 and 1), and then prove the actual Bužek-Hillery copier output passes ENTIRELY through the swap-proof sieve. This is useful structural information about the achieving copier. UniversalCloningBound.lean separately proves the five-sixths ceiling for every physical one-to-two-qubit channel using a finite Choi-matrix certificate.
 confidence: 78
 breaks: The sieve picture suggests physically separating grains; projectors act on amplitudes and the "mesh sizes" are subspace dimensions, not hole widths. Also "swap-proof" is exact permutation symmetry of the joint state, a stronger and sharper notion than everyday interchangeability — and nothing here yet bounds what other copiers can do.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -45,10 +45,11 @@ breaks: The sieve picture suggests physically separating grains; projectors act 
 
 `BuzekHillery.lean` (pass 23) closed the **achievability** half of the
 optimal-cloning theorem: an explicit cloner attains fidelity `5/6`.
-The **optimality** half — *no* universal 1→2 cloner exceeds `5/6`
-(Werner PRA 58 (1998); Bruß-Ekert-Macchiavello PRL 81 (1998)) — is a
-genuine multi-session build. This module lands its first bricks: the
-symmetric-subspace kinematics the Werner argument runs through.
+The **optimality** half is now proved in `UniversalCloningBound.lean`:
+all CPTP qubit-to-two-qubit channels obey the five-sixths universal fidelity
+ceiling, and an explicit CPTP channel attains it. That proof uses a finite
+six-Pauli-state Choi certificate. This module's symmetric-subspace kinematics
+remain independently useful facts about the achieving construction.
 
 ## What is proved here (all sorry-free, axiom-clean)
 
@@ -73,22 +74,13 @@ symmetric-subspace kinematics the Werner argument runs through.
   This is the structural property that characterizes the optimal
   universal cloner in Werner's proof.
 
-## Honest scope — what is NOT proved here
+## Scope
 
-**Optimality itself is neither proved nor stated.** The genuine
-statement quantifies over *all* completely positive trade-preserving
-cloning channels; PhysProof does not yet carry the CPTP/Choi-matrix
-formalism to state it at that witness level, and stating it over any
-narrower class (e.g. maps of the Bužek-Hillery algebraic shape) would
-be a witness-shallow stub masquerading as the theorem
-(docs/WITNESS-DEPTH.md). Named referent for the remaining build:
-qubit-channel formalism (Choi matrix on `Matrix (Fin 2 × Fin 2) ℂ`,
-complete positivity as PSD-ness of the Choi matrix) + the
-universality/covariance reduction + the symmetric-subspace fidelity
-bound, landing in this file across future sessions (~2-4 sessions
-estimated). Until then the `≤ 5/6` reading of the ceiling in
-`QuantumCloningTest.lean` rests on the Werner/BEM citations, as
-disclosed there.
+This module proves the exchange-projector algebra and the Bužek-Hillery joint
+state's support. `UniversalCloningBound.lean` proves the universal 1→2 qubit
+ceiling over the pinned dependency's actual CPTP maps, together with a
+saturating channel in that same type. The general 1→N and phase-covariant
+optimality laws remain separate claims; the new theorem does not cover them.
 -/
 
 import PhysProof.Physics.Quantum.BuzekHillery

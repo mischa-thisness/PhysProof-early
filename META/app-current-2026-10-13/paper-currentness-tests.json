@@ -1,0 +1,78 @@
+{
+  "checked_at": "2026-10-13T20:08:03.395136+00:00",
+  "tests": [
+    {
+      "command": [
+        "python3",
+        "tests/paper-currentness.py"
+      ],
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/tmp/app-current-2026-10-13/content/paper-repair-final-test-1.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/paper-currentness.mjs"
+      ],
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/tmp/app-current-2026-10-13/content/paper-repair-final-test-2.log"
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "dashboard/src/api/routes.js"
+      ],
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/tmp/app-current-2026-10-13/content/paper-repair-final-test-3.log"
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "dashboard/src/html/client-app.js"
+      ],
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/tmp/app-current-2026-10-13/content/paper-repair-final-test-4.log"
+    },
+    {
+      "command": [
+        "bash",
+        "-n",
+        "scripts/push-dashboard.sh"
+      ],
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/tmp/app-current-2026-10-13/content/paper-repair-final-test-5.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/session-continuity-api.mjs"
+      ],
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/tmp/app-current-2026-10-13/content/paper-repair-final-test-6.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/roadmap-api.mjs"
+      ],
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/tmp/app-current-2026-10-13/content/paper-repair-final-test-7.log"
+    }
+  ],
+  "files": {
+    "scripts/paper-currentness.py": "64bdce9eeeb14cdbc66fa4cfde6cb85e1c0d7ce48bf710d340e31c6d6e2b7b00",
+    "scripts/push-dashboard.sh": "bf7ef71fc82d632fec2f5203b15e5135b104753410ea12dca73db279c1d6b899",
+    "scripts/build-search-index.py": "949b93e2b4846e3b2ca56fc0d1f9a2dfb7c7fbaf6c8019f2725af3c555bd4f87",
+    "dashboard/src/api/routes.js": "dfdaceb76d7718755e120e88181b1549715ad36bcf112c95e7a1938bbcfa83a2",
+    "dashboard/src/html/client-app.js": "2c5a895e10556d39646fc90a80262c0e33a43f49aa1c52b5a2abfaabec81b1df",
+    "tests/paper-currentness.py": "5081142c07a3b94daabc62492f209b7fcb5fdd02550f3529c6772521584149f8",
+    "tests/paper-currentness.mjs": "06662c51fd77c49727bfd000c6ae835fea1b7a291e51f423a39358884eb6d3d9"
+  },
+  "preserved_data_sha256": {
+    ".papers-db": "0c33c7f4c40acdafcd27d727c05744c2c0dc29e736d39dee6e392d1ed93516a6",
+    ".narratives-db": "ce90e56f2dc5c1cc4741a404f6c5c15b42f8db13b110b579ed2f3b2f1518ccbd"
+  },
+  "scope": "No build, commit or publication; source-aware paper serving and source-first narrative rendering"
+}

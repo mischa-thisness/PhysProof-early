@@ -1,0 +1,54 @@
+{
+  "id": "integrity",
+  "author": "Codex session 954 integrator, with independent source reviews a1_reflection_map and u0_rectangle_audit",
+  "recorded_at": "2026-10-13T17:00:43.921124+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/integrity.json",
+    "sha256": "b0e88f2beb289f1f2868b22f41dfa9cf2a5019be9a497c3dfdbda886bf87f03b"
+  },
+  "entry": {
+    "id": "integrity",
+    "title": "integrity audit",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The integrity suite runs a collection of checks for known proof, metadata, documentation and workflow defects. Its results identify detected findings and the checks that ran on a given input.</p>\n<p class=\"entry-scope\">Passing the suite does not establish every specification’s meaning or guarantee no defect remains. The current target inventory and evidence receipt are preferable to a fixed glossary count.</p>\n\n<p>Source: <code>docs/AUDIT-PROTOCOL.md</code></p>\n",
+    "review": {
+      "source": "Makefile",
+      "sources": [],
+      "date": "2026-10-13",
+      "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+      "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification."
+    },
+    "match_terms": [
+      "integrity audit",
+      "integrity checks"
+    ],
+    "source_references": [
+      "Makefile"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; The suite invokes a current explicit target list. Entry avoids a fixed count and universal correctness claims."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "Makefile",
+        "lines_or_sections": "386-391",
+        "supports": "The explicit suite and dispatch remain; one regression was added to test since the prior review,without changing the glossary definition or guaranteeing universal correctness.",
+        "revision_or_access_date": "Git revision 0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+        "sha256_if_local": "57bfc1c300dba8ad16336b1bb158fc75990cdbb8745aae597811e4a1c395feee"
+      }
+    ],
+    "findings": [
+      "The explicit suite and dispatch remain; one regression was added to test since the prior review,without changing the glossary definition or guaranteeing universal correctness.",
+      "Reader-facing prose, matching forms and pictographs retained byte for byte."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Local source comparison. Prior external-source reviews are inherited with their existing dates, not re-fetched. No new physical validation or independent kernel replay."
+  }
+}

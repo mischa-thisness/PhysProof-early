@@ -1,0 +1,125 @@
+{
+  "base": "https://physproof.thisness.us",
+  "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+  "interception": false,
+  "records": [
+    {
+      "width": 1440,
+      "fallback": {
+        "text": "No current generated paper is available. Read the current Lean source below, alongside any available explanation and literature references.\n\nRead the current Lean source\n\nA historical generated draft is preserved (generated 2026-05-28T20:46:44.374886+00:00). Its inputs changed or its currentness cannot be verified; it may contain obsolete claims or proof status. Read the archived draft.\n\nNo source narrative or literature references are available for this module.",
+        "links": [
+          {
+            "label": "Read the current Lean source",
+            "href": "/api/file?path=PhysProof%2FAlgebra%2FLieGroup%2FCompactSimple.lean"
+          },
+          {
+            "label": "Read the archived draft",
+            "href": "/api/paper?path=PhysProof%2FAlgebra%2FLieGroup%2FCompactSimple.lean&archive=1"
+          }
+        ]
+      },
+      "archive": {
+        "text": "Archived generated draft\n\nGenerated 2026-05-28T20:46:44.374886+00:00. This retained text may contain obsolete claims or proof status; matching inputs is not scientific review.\n\nRead the current Lean source\nCompact Simple Lie Groups: The Killing–Cartan Alphabet of Gauge Theory\n\nWhen a physicist writes that the strong force is governed by \n𝑆\n𝑈\n(\n3\n)\nSU(3), that electroweak symmetry lives in \n𝑆\n𝑈\n(\n2\n)\n×\n𝑈\n(\n1\n)\nSU(2)×U(1), or that a grand unified theory might be built on \n𝑆\n𝑂\n(\n10\n)\nSO(10) or \n𝐸\n8\nE\n8\n\t​\n\n, they are invoking one of the deepest theorems of nineteenth- and twentieth-century mathematics: the Killing–Cartan classification of compact simple Lie groups. This theorem asserts that every such group, up to covering, belongs to one of four infinite families — \n𝐴\n𝑛\n=\n𝑆\n𝑈\n(\n𝑛\n+\n1\n)\nA\nn\n\t​\n\n=SU(n+1), \n𝐵\n𝑛\n=\n𝑆\n𝑂\n(\n2\n𝑛\n+\n1\n)\nB\nn\n\t​\n\n=SO(2n+1), \n𝐶\n𝑛\n=\n𝑆\n𝑝\n(\n2\n𝑛\n)\nC\nn\n\t​\n\n=Sp(2n), \n𝐷\n𝑛\n=\n𝑆\n𝑂\n(\n2\n𝑛\n)\nD\nn\n\t​\n\n=SO(2n) — or to one of exactly five exceptional groups",
+        "viewport": "width=device-width,initial-scale=1",
+        "bodyWidth": 1440,
+        "width": 1440,
+        "mathErrors": [],
+        "style": 3
+      }
+    },
+    {
+      "width": 390,
+      "fallback": {
+        "text": "No current generated paper is available. Read the current Lean source below, alongside any available explanation and literature references.\n\nRead the current Lean source\n\nA historical generated draft is preserved (generated 2026-05-28T20:46:44.374886+00:00). Its inputs changed or its currentness cannot be verified; it may contain obsolete claims or proof status. Read the archived draft.\n\nCompactSimple\n\nThis file formalizes compact simple Lie groups, the mathematical symmetry groups that govern all fundamental forces in physics — the Yang-Mills mass gap problem, a Millennium Prize question, asks whether quantum field theories built on any such group must exhibit a mass gap. Following the definition of Bröcker and tom Dieck (connected, non-abelian, no proper connected closed normal subgroups), the file establishes a CompactSimpleLieGroup typeclass and develops its structural theory: the center is proved totally disconnected via a simplicity argument that forces any connected closed normal subgroup of the center to be trivial (since otherwise G would be abelian), then finite by combining compactness with a no-small-subgroups condition and van Dantzig's theorem from Mathlib's profinite group library. Non-abelianness of SU(n) and SO(n) for all n is proved by constructing explicit injective block-diagonal embeddings from SU(2) and SO(3), where base-case non-commutativity is verified by computing specific matrix products — Pauli-type matrices for SU(2), orthogonal rotations for SO(3). The Killing-Cartan classification is encoded through a DynkinType inductive with all nine types (A through G2), root systems with full axioms (spanning, reduced, reflection-stable, integral Cartan matrix), and Givens rotations whose orthogonality and unit determinant are proved via a topological locally-constant argument on connected R. The physically essential groups SU(2) and SU(3), governing the weak and strong nuclear forces respectively, are direct instances. Of the 25 declarations that once carried sorry, 24 are fully proved; the last, compact_simple_classification — the deep theorem that every compact simple Lie group corresponds to some Dynkin type — has been a named Mathlib-debt axiom since session 210, so the file has zero open sorrys and the debt shows up in every #print axioms trace. Two honest caveats (session 647 audit): HasDynkinType is currently a G-independent consistency condition — it pins down the abstract root-system invariants of a Dynkin type (root count dim − rank, irreducibility) but does not yet tie them to G, which needs maximal tori and the adjoint representation — and killingForm_negative_definite is carried by an opaque placeholder Prop discharged by a named axiom, because the genuine Killing form needs a real tangent-space Lie algebra.\n\nReferences (18)\nKnapp, Lie Groups Beyond an Introduction (2nd ed.), Birkhauser 2002 — Ch. VI: classification of compact simple Lie groups via Dynkin diagrams\nBrocker & tom Dieck, Representations of Compact Lie Groups, Springer 1985 — Ch. I, Def. 3.11: simple Lie group definition \\\nAdams, Lectures on Lie Groups, University of Chicago Press 1969 — Classification of compact simple Lie groups: A_n, B_n, C_n, D_n, G2, F4, E6, E7, E8\nHall, Lie Groups, Lie Algebras, and Representations (2nd ed.), Springer 2015 — Ch. 7: root systems and Dynkin diagrams; Ch. 8: classification of simple Lie algebras\nKilling, Die Zusammensetzung der stetigen endlichen Transformationsgruppen, 1888-1890 — Original classification of simple Lie algebras via root systems\nCartan, Sur la structure des groupes de transformations finis et continus, 1894 — Completed and corrected Killing's classification; established the five exceptional types\nAdams, Lectures on Lie Groups (https://doi.org/10.1201/9781315276335)\nKnapp, Lie Groups Beyond an Introduction, Thm IV.8\nKnapp, Lie Groups Beyond an Introduction, Cor. IV.4.29\n[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)\nKnapp, Lie Groups Beyond an Introduction, Ch. VI\nKnapp, Ch. IV\nGolub & Van Loan, Matrix Computations, §5.1\nArtin, Algebra, Ch. 5; Hall, Lie Groups, Prop. 1.19\nArtin, Algebra, Ch. 5\nHall, Lie Groups, Prop. 3.23\nHall, Lie Groups, Lie Algebras, and Representations, Ch. 1 (https://doi.org/10.1007/978-3-319-13467-3)\nHall, Lie Groups, Cor. 3.47",
+        "links": [
+          {
+            "label": "Read the current Lean source",
+            "href": "/api/file?path=PhysProof%2FAlgebra%2FLieGroup%2FCompactSimple.lean"
+          },
+          {
+            "label": "Read the archived draft",
+            "href": "/api/paper?path=PhysProof%2FAlgebra%2FLieGroup%2FCompactSimple.lean&archive=1"
+          },
+          {
+            "label": "Knapp, Lie Groups Beyond an Introduction (2nd ed.), Birkhauser 2002",
+            "href": "https://doi.org/10.1007/978-1-4757-2453-0"
+          },
+          {
+            "label": "Brocker & tom Dieck, Representations of Compact Lie Groups, Springer 1985",
+            "href": "https://doi.org/10.1007/978-3-662-12918-0"
+          },
+          {
+            "label": "Adams, Lectures on Lie Groups, University of Chicago Press 1969",
+            "href": "https://doi.org/10.1112/s0024609398244742"
+          },
+          {
+            "label": "Hall, Lie Groups, Lie Algebras, and Representations (2nd ed.), Springer 2015",
+            "href": "https://doi.org/10.1007/978-3-319-13467-3_9"
+          },
+          {
+            "label": "Killing, Die Zusammensetzung der stetigen endlichen Transformationsgruppen, 1888-1890",
+            "href": "https://doi.org/10.1007/bf01207837"
+          },
+          {
+            "label": "Cartan, Sur la structure des groupes de transformations finis et continus, 1894",
+            "href": "https://doi.org/10.24033/asens.588"
+          },
+          {
+            "label": "Adams, Lectures on Lie Groups (https://doi.org/10.1201/9781315276335)",
+            "href": "https://doi.org/10.1201/9781315276335"
+          },
+          {
+            "label": "Knapp, Lie Groups Beyond an Introduction, Thm IV.8",
+            "href": "https://doi.org/10.1007/978-1-4757-2453-0"
+          },
+          {
+            "label": "Knapp, Lie Groups Beyond an Introduction, Cor. IV.4.29",
+            "href": "https://doi.org/10.1007/978-1-4757-2453-0"
+          },
+          {
+            "label": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
+            "href": "https://doi.org/10.1007/978-1-4757-2453-0_1"
+          },
+          {
+            "label": "Knapp, Lie Groups Beyond an Introduction, Ch. VI",
+            "href": "https://doi.org/10.1007/978-1-4757-2453-0"
+          },
+          {
+            "label": "Golub & Van Loan, Matrix Computations, §5.1",
+            "href": "https://doi.org/10.1137/1028073"
+          },
+          {
+            "label": "Artin, Algebra, Ch. 5; Hall, Lie Groups, Prop. 1.19",
+            "href": "https://doi.org/10.1007/978-3-0348-9124-0"
+          },
+          {
+            "label": "Artin, Algebra, Ch. 5",
+            "href": "https://doi.org/10.1007/978-3-0348-9124-0"
+          },
+          {
+            "label": "Hall, Lie Groups, Prop. 3.23",
+            "href": "https://doi.org/10.1007/978-0-387-21554-9_1"
+          },
+          {
+            "label": "Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1 (https://doi.org/10.1007/978-3-319-13467-3)",
+            "href": "https://doi.org/10.1007/978-3-319-13467-3"
+          },
+          {
+            "label": "Hall, Lie Groups, Cor. 3.47",
+            "href": "https://doi.org/10.1007/978-0-387-21554-9_1"
+          }
+        ]
+      },
+      "archive": {
+        "text": "Archived generated draft\n\nGenerated 2026-05-28T20:46:44.374886+00:00. This retained text may contain obsolete claims or proof status; matching inputs is not scientific review.\n\nRead the current Lean source\nCompact Simple Lie Groups: The Killing–Cartan Alphabet of Gauge Theory\n\nWhen a physicist writes that the strong force is governed by \n𝑆\n𝑈\n(\n3\n)\nSU(3), that electroweak symmetry lives in \n𝑆\n𝑈\n(\n2\n)\n×\n𝑈\n(\n1\n)\nSU(2)×U(1), or that a grand unified theory might be built on \n𝑆\n𝑂\n(\n10\n)\nSO(10) or \n𝐸\n8\nE\n8\n\t​\n\n, they are invoking one of the deepest theorems of nineteenth- and twentieth-century mathematics: the Killing–Cartan classification of compact simple Lie groups. This theorem asserts that every such group, up to covering, belongs to one of four infinite families — \n𝐴\n𝑛\n=\n𝑆\n𝑈\n(\n𝑛\n+\n1\n)\nA\nn\n\t​\n\n=SU(n+1), \n𝐵\n𝑛\n=\n𝑆\n𝑂\n(\n2\n𝑛\n+\n1\n)\nB\nn\n\t​\n\n=SO(2n+1), \n𝐶\n𝑛\n=\n𝑆\n𝑝\n(\n2\n𝑛\n)\nC\nn\n\t​\n\n=Sp(2n), \n𝐷\n𝑛\n=\n𝑆\n𝑂\n(\n2\n𝑛\n)\nD\nn\n\t​\n\n=SO(2n) — or to one of exactly five exceptional groups",
+        "viewport": "width=device-width,initial-scale=1",
+        "bodyWidth": 390,
+        "width": 390,
+        "mathErrors": [],
+        "style": 3
+      }
+    }
+  ],
+  "errors": [],
+  "status": "PASS"
+}

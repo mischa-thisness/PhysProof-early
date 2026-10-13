@@ -1,0 +1,35 @@
+ℹ [3379/3379] Built PhysProof.Physics.QFT.Constructive.WilsonReflectedRectangle (2.1s)
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:421:0: @staple_pair_observable : ∀ {N d L : ℕ} (x : Site d L) (μ ν : Fin d),
+  μ ≠ ν →
+    x ν = 0 →
+      ∀ (I a b : ℕ) (U : ConfigSpace N (Edge d L)),
+        normalizedTrace (stapleHolonomy x μ ν I a U * (stapleHolonomy x μ ν I b (reflectConfig ν U))⁻¹) =
+          loopObservable (rectangleLoop (backBy x ν b) μ ν I (a + b)) U
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:422:0: @integral_staple_pair_torus : ∀ {N d L : ℕ} [inst : NeZero L] (β : ℝ) (x : Site d L) (μ ν : Fin d),
+  μ ≠ ν →
+    x ν = 0 →
+      ∀ (I a b : ℕ),
+        ∫ (U : ConfigSpace N (Edge d L)),
+            normalizedTrace
+              (stapleHolonomy x μ ν I a U *
+                (stapleHolonomy x μ ν I b (reflectConfig ν U))⁻¹) ∂wilsonGibbs (torusPlaquettes d L) β =
+          wilsonW (torusPlaquettes d L) β x μ ν I (a + b)
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:423:0: @stapleHolonomy_eq_of_eqOn : ∀ {N d : ℕ} (x : Site d 4) (μ ν : Fin d),
+  μ ≠ ν →
+    x ν = 0 →
+      ∀ (I a : ℕ),
+        a ≤ 2 →
+          ∀ (U V : ConfigSpace N (Edge d 4)),
+            Set.EqOn U V (ClosedPositiveLinks ν) → stapleHolonomy x μ ν I a U = stapleHolonomy x μ ν I a V
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:424:0: @measurable_stapleHolonomy : ∀ {N d L : ℕ} [NeZero L] (x : Site d L) (μ ν : Fin d) (I a : ℕ),
+  Measurable (stapleHolonomy x μ ν I a)
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:473:0: 'PhysProof.WilsonReflectedRectangle.staple_pair_holonomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:474:0: 'PhysProof.WilsonReflectedRectangle.staple_pair_observable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:475:0: 'PhysProof.WilsonReflectedRectangle.integral_staple_pair_torus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:476:0: 'PhysProof.WilsonReflectedRectangle.stapleHolonomy_eq_of_eqOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:477:0: 'PhysProof.WilsonReflectedRectangle.height_three_not_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3379 jobs).

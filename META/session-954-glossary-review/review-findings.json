@@ -1,0 +1,77 @@
+{
+  "pillar": [
+    "Client lines 1704-1709 and 1739-1742 retain authored strategic categories; project context unchanged. Pillars are not connected components or completed targets.",
+    "dashboard/src/html/client-app.js",
+    "1704-1709,1739-1742"
+  ],
+  "graph-lenses": [
+    "The grouping function retains layer,track,pillar,cluster,frontier and phase; grouping does not change dependency edges.",
+    "dashboard/src/html/client-app.js",
+    "_bandKeyForLens,1730-1763"
+  ],
+  "frontier-lens": [
+    "Open,stuck,ready and explicitly marked frontier nodes plus their one-hop neighbors are retained; other nodes are excluded.",
+    "dashboard/src/html/client-app.js",
+    "1748-1759"
+  ],
+  "graph-color-modes": [
+    "Heat uses blocks_count and recency uses last_proved_session or session_last; neither guarantees a cascade or proof.",
+    "dashboard/src/html/client-app.js",
+    "7867-7888"
+  ],
+  "empirical-pill": [
+    "The pill routes to the empirical report, which distinguishes benchmark records,verdicts,derivation reviews and source authentication; the interval-containment caveat remains correct.",
+    "dashboard/src/html/client-app.js",
+    "2514-2530"
+  ],
+  "precision-ladder": [
+    "The older ladder remains; the current atlas requires finite nonzero central value and positive finite uncertainty,plots the ratio logarithmically,and retains unplottable records.",
+    "dashboard/src/html/validation-report.js",
+    "133-136,190-211"
+  ],
+  "supersession": [
+    "The target still performs calibration,startup,guards and regeneration. The named integrator owns global lifecycle under the coordination contract.",
+    "Makefile",
+    "271-303"
+  ],
+  "integrity": [
+    "The explicit suite and dispatch remain; one regression was added to test since the prior review,without changing the glossary definition or guaranteeing universal correctness.",
+    "Makefile",
+    "386-391"
+  ],
+  "obligations": [
+    "The target still dispatches selected targets or the top five; proof-obligations.py collects signature,hypothesis,blocker,contagion,sketch and strategy records without verifying their completeness.",
+    "Makefile",
+    "972-977"
+  ],
+  "mandelstam-tamm": [
+    "The bound uses energy standard deviation, and the operator theorem uses hbar=1 units. Its distinction from the mean-energy ML bound remains correct.",
+    "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+    "557-583; HilbertSpaceQM.lean:221,1294"
+  ],
+  "quantum-speed-limit": [
+    "The finite-spectrum ML theorem requires normalized state and actual orthogonality and has a saturation witness. It does not make every state attain the bound or retire the opaque-carrier axiom.",
+    "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+    "587-631; MargolusLevitinFinite.lean:232,269"
+  ],
+  "lattice-gauge": [
+    "The module retains integer-coordinate labels, an explicit finite plaquette set and a conjugation-invariant trace hypothesis. Changes since the prior pin are comments near707-751. These algebraic results alone do not construct periodic or continuum theory; the separate finite-torus modules remain distinct.",
+    "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+    "245,300,367-470"
+  ],
+  "transfer-matrix": [
+    "The unrestricted function carrier and conditional or axiom-dependent factorization remain. Exponential formulas and log-ratio algebra do not construct the general four-dimensional spectrum; TransferMatrix source itself is unchanged.",
+    "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+    "500; TransferMatrix.lean:136,174,354,582,1160-1219"
+  ],
+  "validation-omnibus": [
+    "The definitions assemble registered claims without deriving their physical models or authenticating empirical premises. The location refresh leaves executable Lean unchanged.",
+    "PhysProof/Validation/Omnibus.lean",
+    "24-36,173-189,1050-1064,1317-1329"
+  ],
+  "superconductivity": [
+    "The BCS formula enclosure and stored interval comparison do not establish a microscopic theory. Measurement-source caveats remain; YBCO rejects a specified cap without identifying a pairing mechanism.",
+    "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+    "185-253,294-318,389-400; BCSGapRatio.lean:210"
+  ]
+}

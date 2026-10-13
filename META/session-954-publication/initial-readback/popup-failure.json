@@ -1,0 +1,9 @@
+{
+  "classification": "Real production UI defect despite successful API and deployed-code readback",
+  "observed_on": "bef7984792809a6d1908740e854585b7dfd4f9ff",
+  "observation": "Derived summary and catalogue were correct, but the empirical inspector displayed No derivation review available for reviewed rows.",
+  "cause": "The production benchmark projection omits reference and lean_def; the inspector required reference equality against the full reviewed catalogue. Full-record local fixtures concealed the mismatch.",
+  "repair": "15e749010bc3c4f576abc1d6db7570e9d2355a8e accepts intentionally omitted optional provenance while rejecting supplied conflicts and preserving exact source identity and scientific-field comparisons.",
+  "mobile_module_diagnostic": "An initial mobile screenshot timing issue was separately resolved by using actual list clicks on fresh phone pages and waiting for drawer transitions; this was not a product source repair.",
+  "closure": "See corrected-publication.json for independent corrected deployment evidence."
+}

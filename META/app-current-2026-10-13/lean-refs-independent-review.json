@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "reviewer": "Codex independent source-link reviewer",
+  "checked_at": "2026-10-13T20:30:40.600847+00:00",
+  "root": "/home/mischa/.codex/worktrees/app-current-stoke/PhysProof",
+  "source_sha256": {
+    "dashboard/src/lib/lean-refs.js": "d0534d0c627a691cb84a1df524450527b24211c2f1a1db7f5fc6fb7be541d1d6",
+    "tests/lean-refs-resolution.mjs": "9908c2b8dc20e0de22894f0d0b16b58ee30413d2fb5a9173907a7b3947702899"
+  },
+  "decl_index": {
+    "path": "/home/mischa/projects/PhysProof/.decl-index.json",
+    "sha256": "6d3ad1c21ff89e708474fa2940a25b819fc0b075a4fe793d246a6d315965166a",
+    "files": 739,
+    "ambiguous_aliases_refused": 481
+  },
+  "findings": [
+    "Any distinct target identity (namespace-qualified name, file, line or kind) makes an alias permanently unresolved, including same-file collisions. Exact duplicate index records remain resolvable.",
+    "Ambiguity refusal is in resolveDecl and therefore protects both automatic spans and explicit client report-link consumers.",
+    "Automatic resolveToken leaves bare names of at most 3 characters plain after first considering explicit file/module references. Uniquely qualified short names remain usable.",
+    "Null-prototype lookup maps prevent inherited constructor, toString, __proto__ properties from becoming malformed source links.",
+    "Actual check_iff and accept_preserves still resolve to CertifiedSuperoptimization.lean lines 105 and 127, both bare and fully namespace-qualified. Explicit files, module paths and line references retain their existing behavior; no namespace suffix guessing is introduced."
+  ],
+  "independent_validation": [
+    {
+      "command": "node tests/lean-refs-resolution.mjs --index /home/mischa/projects/PhysProof/.decl-index.json",
+      "exit_code": 0,
+      "result": "All synthetic cases and all 481 real-index ambiguous aliases PASS; positives preserved."
+    },
+    {
+      "command": "node --check dashboard/src/lib/lean-refs.js",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check -- dashboard/src/lib/lean-refs.js tests/lean-refs-resolution.mjs",
+      "exit_code": 0
+    }
+  ],
+  "limits": [
+    "No full build, deployment or rendered browser test by this reviewer; root owns these checks.",
+    "Short-name suppression is an automatic prose-link heuristic; it does not infer the lexical binding of every longer bare identifier."
+  ]
+}

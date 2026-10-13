@@ -1,0 +1,364 @@
+{
+  "count": 29,
+  "claims": [
+    {
+      "task": "bcs-validation-derivation-2026-10-13",
+      "owner": "Codex BCS precision worker",
+      "head": "b18ea7fa26c38a9834a391b5e34041df2689e0c5",
+      "scopes": [
+        "META/experimental-derivations-2026-10-13/bcs",
+        "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean",
+        "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:14.154068+00:00"
+    },
+    {
+      "task": "cloning-validation-optimality-2026-10-13",
+      "owner": "Codex cloning derivation worker",
+      "head": "ab32d9de5f60f6cce0b0dc927d30864bfea89959",
+      "scopes": [
+        "META/experimental-derivations-2026-10-13/cloning",
+        "PhysProof/Physics/Quantum/CloningOptimality.lean",
+        "PhysProof/Physics/Quantum/UniversalCloningBound.lean",
+        "PhysProof/Validation/QuantumCloningTest.lean"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:14.282970+00:00"
+    },
+    {
+      "task": "rp-a1-reflection-map-2026-10-13",
+      "owner": "Codex A1 reflection-map worker",
+      "head": "c199b5146c784bc4bb461cd5b910c258d39b3541",
+      "scopes": [
+        "META/reflection-positivity-2026-10-13/a1",
+        "PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:14.397201+00:00"
+    },
+    {
+      "task": "rp-a2-product-kernel-2026-10-13",
+      "owner": "Codex reflection-positivity session coordinator",
+      "head": "2dceab01e56f172fee579839e37df21d5371ca92",
+      "scopes": [
+        "META/reflection-positivity-2026-10-13/kernel",
+        "PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:14.499412+00:00"
+    },
+    {
+      "task": "rp-a2-wilson-reflection-positivity-2026-10-13",
+      "owner": "Codex A2 reflection-positivity worker",
+      "head": "e09e352ad2cda992dc875cfb50f05d469600c0e1",
+      "scopes": [
+        "META/reflection-positivity-2026-10-13/a2",
+        "PhysProof/Physics/QFT/Constructive/WilsonReflectionPositivity.lean"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:14.596937+00:00"
+    },
+    {
+      "task": "rp-a3-matrix-pairing-2026-10-13",
+      "owner": "Codex matrix-reflection pairing worker",
+      "head": "88beb3179f27d9257bb636cd152c729d8b9cab5b",
+      "scopes": [
+        "META/reflection-positivity-2026-10-13/a3-pairing",
+        "PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:14.699579+00:00"
+    },
+    {
+      "task": "rp-a3-rectangle-geometry-2026-10-13",
+      "owner": "Codex reflected-rectangle geometry worker",
+      "head": "15586e62c11812276d7910c46fac2aaa2cdc0e8a",
+      "scopes": [
+        "META/reflection-positivity-2026-10-13/a3-geometry",
+        "PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:14.800992+00:00"
+    },
+    {
+      "task": "rp-b1-link-action-2026-10-13",
+      "owner": "Codex link-reflection coordinator",
+      "head": "37a7b243e166f91e400e59c8946d5083099179b6",
+      "scopes": [
+        "PhysProof/Physics/QFT/Constructive/WilsonLinkAction.lean"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:14.902795+00:00"
+    },
+    {
+      "task": "rp-b1-link-geometry-2026-10-13",
+      "owner": "Codex link geometry worker",
+      "head": "62a81ad6e754f42747508862dc5917378f1f93f9",
+      "scopes": [
+        "META/wilson-link-reflection-2026-10-13/geometry",
+        "PhysProof/Physics/QFT/Constructive/WilsonLinkReflection.lean"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:14.996945+00:00"
+    },
+    {
+      "task": "rp-b1-link-haar-2026-10-13",
+      "owner": "Codex doubled Haar worker",
+      "head": "fa4344067bedbed1a4e6099c6595cf54c842f39b",
+      "scopes": [
+        "META/wilson-link-reflection-2026-10-13/haar",
+        "PhysProof/Physics/QFT/Constructive/WilsonLinkHaar.lean"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:15.097076+00:00"
+    },
+    {
+      "task": "rp-b1-link-interaction-2026-10-13",
+      "owner": "Codex crossing-kernel worker",
+      "head": "c651b07df13f12c0f1aab3f44f6363db6df2fab5",
+      "scopes": [
+        "META/wilson-link-reflection-2026-10-13/interaction",
+        "PhysProof/Physics/QFT/Constructive/WilsonLinkInteraction.lean"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:15.193179+00:00"
+    },
+    {
+      "task": "rp-b1-link-positivity-2026-10-13",
+      "owner": "Codex link-reflection coordinator",
+      "head": "37a7b243e166f91e400e59c8946d5083099179b6",
+      "scopes": [
+        "META/wilson-link-reflection-2026-10-13/review",
+        "PhysProof/Physics/QFT/Constructive/WilsonLinkReflectionBounds.lean",
+        "PhysProof/Physics/QFT/Constructive/WilsonLinkReflectionPositivity.lean"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:15.283131+00:00"
+    },
+    {
+      "task": "rp-b1-link-rectangle-2026-10-13",
+      "owner": "Codex link geometry worker",
+      "head": "62a81ad6e754f42747508862dc5917378f1f93f9",
+      "scopes": [
+        "PhysProof/Physics/QFT/Constructive/WilsonLinkRectangle.lean"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:15.370197+00:00"
+    },
+    {
+      "task": "rp-b1-positive-kernel-2026-10-13",
+      "owner": "Codex crossing-kernel worker",
+      "head": "0dab537e08a0e2fcd84a4908591d9d3c69bef11b",
+      "scopes": [
+        "META/wilson-link-reflection-2026-10-13/kernel",
+        "PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:15.469759+00:00"
+    },
+    {
+      "task": "rp-b1-positive-pairing-2026-10-13",
+      "owner": "Codex crossing-kernel worker",
+      "head": "f8bac647a2f7b1874e75b145e6c7a45ffae84d90",
+      "scopes": [
+        "PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:15.565066+00:00"
+    },
+    {
+      "task": "rp-b1-positive-pairing-evidence-2026-10-13",
+      "owner": "Codex crossing-kernel worker",
+      "head": "f8bac647a2f7b1874e75b145e6c7a45ffae84d90",
+      "scopes": [
+        "META/wilson-link-reflection-2026-10-13/pairing"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:15.648980+00:00"
+    },
+    {
+      "task": "rp-u0-rectangle-audit-2026-10-13",
+      "owner": "Codex U0 rectangle-audit worker",
+      "head": "d8b023ae26d48fe131253af53dbe95d15a6f45c0",
+      "scopes": [
+        "META/reflection-positivity-2026-10-13/u0",
+        "PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:15.734641+00:00"
+    },
+    {
+      "task": "session-954-artwork",
+      "owner": "Codex session 954 designated integrator",
+      "head": "9c6b0b0c6fc9bfd0437e34a0807e040e06f88a1a",
+      "scopes": [
+        "JOURNAL/session-954.mobile.svg",
+        "JOURNAL/session-954.svg"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:15.822654+00:00"
+    },
+    {
+      "task": "session-954-client-header",
+      "owner": "Codex session 954 designated integrator",
+      "head": "9c6b0b0c6fc9bfd0437e34a0807e040e06f88a1a",
+      "scopes": [
+        "dashboard/src/html/client-app.js"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:15.906324+00:00"
+    },
+    {
+      "task": "session-954-combined-landing",
+      "owner": "Codex session 954 designated integrator",
+      "head": "9c6b0b0c6fc9bfd0437e34a0807e040e06f88a1a",
+      "scopes": [
+        "JOURNAL/continuity/s954-codex-combined-publication.json",
+        "JOURNAL/continuity/s954-codex-integrator-authorization.json",
+        "JOURNAL/continuity/s954-codex-link-outcome.json",
+        "META/session-954-integration"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:15.988468+00:00"
+    },
+    {
+      "task": "session-954-glossary-review",
+      "owner": "Codex session 954 designated integrator",
+      "head": "9c6b0b0c6fc9bfd0437e34a0807e040e06f88a1a",
+      "scopes": [
+        "META/session-954-glossary-review",
+        "dashboard/src/data/glossary-coverage.json",
+        "dashboard/src/data/glossary-entries.json",
+        "dashboard/src/html/glossary.js",
+        "docs/generated/dashboard-glossary.md"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:16.068069+00:00"
+    },
+    {
+      "task": "session-954-journal-followup",
+      "owner": "Codex session 954 designated integrator",
+      "head": "9c6b0b0c6fc9bfd0437e34a0807e040e06f88a1a",
+      "scopes": [
+        "JOURNAL/session-954.md"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:16.150377+00:00"
+    },
+    {
+      "task": "session-954-ml-metadata",
+      "owner": "Codex session 954 designated integrator",
+      "head": "9c6b0b0c6fc9bfd0437e34a0807e040e06f88a1a",
+      "scopes": [
+        "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:16.231802+00:00"
+    },
+    {
+      "task": "session-954-narrative-correction",
+      "owner": "Codex session 954 designated integrator",
+      "head": "9c6b0b0c6fc9bfd0437e34a0807e040e06f88a1a",
+      "scopes": [
+        ".narratives-db"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:16.312443+00:00"
+    },
+    {
+      "task": "session-954-popup-glossary-bindings",
+      "owner": "Codex session 954 designated integrator",
+      "head": "f75714184acd08d3d1ba7785872128b304842e3a",
+      "scopes": [
+        "dashboard/src/data/glossary-entries.json",
+        "dashboard/src/html/glossary.js",
+        "docs/generated/dashboard-glossary.md"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T18:11:48.551561+00:00"
+    },
+    {
+      "task": "session-954-validation-pin",
+      "owner": "Codex session 954 designated integrator",
+      "head": "9c6b0b0c6fc9bfd0437e34a0807e040e06f88a1a",
+      "scopes": [
+        "data/validation-trails.json"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:16.391899+00:00"
+    },
+    {
+      "task": "session-954-wilson-disclosures",
+      "owner": "Codex session 954 designated integrator",
+      "head": "9c6b0b0c6fc9bfd0437e34a0807e040e06f88a1a",
+      "scopes": [
+        "PhysProof/Physics/QFT/Constructive/WilsonActivatedDomination.lean",
+        "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+        "PhysProof/Physics/QFT/Constructive/WilsonOpenPathSelection.lean",
+        "PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean",
+        "PhysProof/Physics/QFT/Constructive/WilsonTorusNondegenerate.lean"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:16.471245+00:00"
+    },
+    {
+      "task": "validation-materials-review-2026-10-13",
+      "owner": "Codex validation dashboard worker",
+      "head": "ae7df458ce150da4d468858255b286d81e5aa81a",
+      "scopes": [
+        "Papers/materials-technology/build.py",
+        "Papers/materials-technology/claim-audit.json",
+        "Papers/materials-technology/content.json",
+        "Papers/materials-technology/index.html",
+        "Papers/materials-technology/paper.md",
+        "Papers/materials-technology/template.html"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T17:42:16.550918+00:00"
+    },
+    {
+      "task": "validation-popup-production-2026-10-13",
+      "owner": "Codex validation popup production worker",
+      "head": "15e749010bc3c4f576abc1d6db7570e9d2355a8e",
+      "scopes": [
+        "META/validation-popup-production-2026-10-13",
+        "dashboard/src/html/validation-report.js",
+        "tests/fixtures/validation-production-records.json",
+        "tests/validation-report-test.mjs"
+      ],
+      "state": "released",
+      "disposition": "integrated",
+      "released_at": "2026-10-13T18:11:48.467248+00:00"
+    }
+  ],
+  "limitation": "The publication-record and final-event archival claims close after the subsequent metadata commit lands; unrelated claims remain untouched."
+}

@@ -1,0 +1,102 @@
+{
+  "reviewer": "Codex independent source and receipt reviewer",
+  "reviewed_at": "2026-10-13T20:08:52.297262+00:00",
+  "disposition": "PASS",
+  "source_files_sha256": {
+    "scripts/paper-currentness.py": "64bdce9eeeb14cdbc66fa4cfde6cb85e1c0d7ce48bf710d340e31c6d6e2b7b00",
+    "scripts/push-dashboard.sh": "bf7ef71fc82d632fec2f5203b15e5135b104753410ea12dca73db279c1d6b899",
+    "scripts/build-search-index.py": "949b93e2b4846e3b2ca56fc0d1f9a2dfb7c7fbaf6c8019f2725af3c555bd4f87",
+    "dashboard/src/api/routes.js": "dfdaceb76d7718755e120e88181b1549715ad36bcf112c95e7a1938bbcfa83a2",
+    "dashboard/src/html/client-app.js": "2c5a895e10556d39646fc90a80262c0e33a43f49aa1c52b5a2abfaabec81b1df",
+    "tests/paper-currentness.py": "5081142c07a3b94daabc62492f209b7fcb5fdd02550f3529c6772521584149f8",
+    "tests/paper-currentness.mjs": "06662c51fd77c49727bfd000c6ae835fea1b7a291e51f423a39358884eb6d3d9"
+  },
+  "papers_db_sha256_unchanged": "0c33c7f4c40acdafcd27d727c05744c2c0dc29e736d39dee6e392d1ed93516a6",
+  "actual_manifest_status_counts": {
+    "stale": 235
+  },
+  "findings": [
+    {
+      "area": "Input currentness",
+      "verdict": "PASS",
+      "evidence": "paper-currentness.py recomputes the existing generator input hash over the exact prompt source, sorry statuses, references and narrative. Full source is read once; supplied publication objects override disk stores. No cache or historical provenance is rewritten."
+    },
+    {
+      "area": "Long sources",
+      "verdict": "PASS",
+      "evidence": "The generator cutoff is reproduced at 80000 normalized characters. A longer legacy file without a generation-time full-source SHA256 is unverified even when the truncated hash matches. A changed tail with a prior full hash is stale."
+    },
+    {
+      "area": "API identity and old sync",
+      "verdict": "PASS",
+      "evidence": "Current serving requires validated schema, current status, exact HTML SHA256 and the active publication nonce. Changed or missing sync nonce, malformed records, missing HTML or wrong draft bytes fail closed. Sync validates incoming currentness before any writes."
+    },
+    {
+      "area": "Archive",
+      "verdict": "PASS",
+      "evidence": "Historical HTML remains byte-preserved in storage. Explicit archive=1 can serve hash-matched historical bytes even when nonce is unavailable, with an archive label, obsolete-claims warning, generated date, current source link, responsive standalone document and KaTeX. No currentness or prose-review claim is attached."
+    },
+    {
+      "area": "Search",
+      "verdict": "PASS",
+      "evidence": "Producer excludes stale or unverified paper drafts and binds chunks to the exact HTML hash, rejecting cache/read races. Runtime removes chunks lacking a current synced manifest or whose draft hash differs. Source search remains available."
+    },
+    {
+      "area": "Source versus generated fallback",
+      "verdict": "PASS",
+      "evidence": "Final client prioritizes source-extracted NARRATIVE in detail and paper fallback. Generated prose receives its generation date (escaped, or explicitly absent) and a current-source verification limitation; generated PLAIN fallback is labeled Generated analogy. This is material for the 40 current generated fallback paths lacking source narrative. The generator cache hash omits docstrings consumed by the prompt, so the UI correctly makes no current-source claim for these retained drafts."
+    }
+  ],
+  "independent_checks": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 tests/paper-currentness.py",
+      "exit_code": 0,
+      "result": "5 tests PASS"
+    },
+    {
+      "command": "node tests/paper-currentness.mjs",
+      "exit_code": 0,
+      "result": "API, nonce, archive, schema, exact bytes and search controls PASS; existing Node module-type warning only"
+    },
+    {
+      "command": "Private Node VM extraction of _renderPaperFallback",
+      "exit_code": 0,
+      "result": "Empty/current/archived material and escaping PASS"
+    },
+    {
+      "command": "Read-only frozen hashes + actual manifest recomputation",
+      "exit_code": 0,
+      "result": "All 7 frozen file hashes match; 235 stale drafts; cache byte hash unchanged"
+    },
+    {
+      "command": "node tests/paper-currentness.mjs (final frozen bytes)",
+      "exit_code": 0,
+      "result": "PASS including actual CLIENT_APP_JS renderer functions: source-first selection, dated generated fallback, missing/escaped dates, analogy labels and empty material"
+    }
+  ],
+  "limits": [
+    "Current generation inputs are not a scientific or prose review.",
+    "No deployment, public browser check, full freshness run or Lean build performed by this reviewer."
+  ],
+  "preserved_data_sha256": {
+    ".papers-db": "0c33c7f4c40acdafcd27d727c05744c2c0dc29e736d39dee6e392d1ed93516a6",
+    ".narratives-db": "ce90e56f2dc5c1cc4741a404f6c5c15b42f8db13b110b579ed2f3b2f1518ccbd"
+  },
+  "supersedes": {
+    "path": "/home/mischa/.codex/tmp/app-current-2026-10-13/paper-freshness-independent-review.json",
+    "sha256": "323c416088b2ddab11bdbbdb1085696729c633ad1505a54070eb7158c5603c78",
+    "reason": "Final followup labels generated narratives and analogies separately from source-extracted prose."
+  },
+  "glossary_renewal_followup": {
+    "client_sha256": "2c5a895e10556d39646fc90a80262c0e33a43f49aa1c52b5a2abfaabec81b1df",
+    "ids": [
+      "pillar",
+      "graph-lenses",
+      "frontier-lens",
+      "graph-color-modes",
+      "empirical-pill",
+      "precision-ladder"
+    ],
+    "disposition": "Retain existing glossary prose, matching data and pictographs. The subsequent paper/narrative display changes leave the six reviewed supporting functions unchanged; renew their client source pins to this final hash."
+  }
+}

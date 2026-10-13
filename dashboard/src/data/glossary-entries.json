@@ -1198,28 +1198,28 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">A pillar is a strategic research objective used to organize related modules, open work and dashboard progress. The exact set of dashboard pillars is defined by its current configuration.</p>\n<p class=\"entry-scope\">A strategic grouping is not a connected-component theorem or an assurance that its target has been proved. Consult the current project context and criteria rather than a copied count of graph bands.</p>\n\n<p>Source: <code>docs/PROJECT-CONTEXT.md</code></p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "dashboard/src/html/client-app.js",
       "sources": [
         "dashboard/src/html/client-app.js",
         "docs/PROJECT-CONTEXT.md"
       ],
-      "scope": "Confirmed strategic grouping against implementation rather than inferring a connected component or a completed proof.",
+      "date": "2026-10-13",
+      "source_revision": "5d93177998194fdcc039aaf522a2ee29ed73503b",
+      "scope": "Local semantic review of the final app freshness and interaction repairs by Codex integrator and independent reviewer a1_reflection_map. Reader-facing definitions retained; external source dates inherited, not re-fetched.",
       "schema_version": 2,
       "content_sha256": "2397b9e15885e9fea4cb17cedb06eaeddf4af6f3498f178213c3b87eb8523f16",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/pillar.json",
-        "sha256": "5270c3e0c098a9f805181703d1e352f58e327e6bd8338abb6df1a1694b8bb4c8"
+        "path": "META/app-current-2026-10-13/glossary-final/pillar.json",
+        "sha256": "67899146a76cbbe8adaf5baf8c064081ba3edfa676c793f64aba416e157cf36c"
       },
       "source_snapshots": [
         {
           "path": "dashboard/src/html/client-app.js",
-          "sha256": "f46f2d6cc8317b0547bc6685d07cb4b2ed1a30254f8233f5061d8c4197b63fda"
+          "sha256": "2c5a895e10556d39646fc90a80262c0e33a43f49aa1c52b5a2abfaabec81b1df"
         },
         {
           "path": "docs/PROJECT-CONTEXT.md",
-          "sha256": "659023b7bfa11769f7f57812fe1140aa27c03e9d0706a76f8c2e99f7d8368fc0"
+          "sha256": "f7ebab892f970b8f323c8fdabb0a3c9aa38c0ac3db4f8b95a171b7b0140b7293"
         }
       ]
     },
@@ -1244,23 +1244,23 @@
     "aliases": [],
     "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"24\" cy=\"22\" r=\"4\" stroke=\"var(--fg-dim)\"></circle><circle cx=\"52\" cy=\"18\" r=\"4\" stroke=\"var(--fg-dim)\"></circle><circle cx=\"58\" cy=\"42\" r=\"4\" stroke=\"var(--fg-dim)\"></circle><circle cx=\"30\" cy=\"48\" r=\"4\" stroke=\"var(--fg-dim)\"></circle><path d=\"M27 25 l21 -5 M55 21 l2 17 M55 44 l-22 4 M28 45 l-3 -19\" stroke=\"var(--rule)\" stroke-width=\"1.4\"></path><circle cx=\"30\" cy=\"66\" fill=\"currentColor\" r=\"5\" stroke=\"none\"></circle><circle cx=\"44\" cy=\"66\" fill=\"var(--accent2)\" r=\"5\" stroke=\"none\"></circle><circle cx=\"58\" cy=\"66\" fill=\"var(--ok)\" r=\"5\" stroke=\"none\"></circle></svg>\n<p class=\"entry-definition\">Graph lenses organize the module graph by different metadata: layer, mathematical track, project pillar, cluster or historical phase. The frontier lens selects unfinished work and its immediate context.</p>\n<p>A lens can change band placement, colors and which nodes are shown. It does not change the underlying proof dependencies. Layer and track labels are project organization choices, not mathematical proofs that the displayed graph has that structure.</p>\n<p>Intuition: the same city can be grouped by district or transport network, or cropped around current roadworks. Changing the view helps inspection without changing the roads.</p>",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "dashboard/src/html/client-app.js",
       "sources": [
         "dashboard/src/html/client-app.js"
       ],
-      "scope": "Corrected the claim that lenses merely recolor fixed nodes and that only three or four exist.",
+      "date": "2026-10-13",
+      "source_revision": "5d93177998194fdcc039aaf522a2ee29ed73503b",
+      "scope": "Local semantic review of the final app freshness and interaction repairs by Codex integrator and independent reviewer a1_reflection_map. Reader-facing definitions retained; external source dates inherited, not re-fetched.",
       "schema_version": 2,
       "content_sha256": "7cc3d76964d2c24e0599b4933f13f190618cc515d2468b8f1f8a53cc2c4e834c",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/graph-lenses.json",
-        "sha256": "4d474752cae8b9f518a87defa6778f37a856ca21ac848a9c3432d1ca860ec7dd"
+        "path": "META/app-current-2026-10-13/glossary-final/graph-lenses.json",
+        "sha256": "dcdf32a9f87eddcc852e7d45c251564b28e2e01deec438e6c4b005d61a4f68a2"
       },
       "source_snapshots": [
         {
           "path": "dashboard/src/html/client-app.js",
-          "sha256": "f46f2d6cc8317b0547bc6685d07cb4b2ed1a30254f8233f5061d8c4197b63fda"
+          "sha256": "2c5a895e10556d39646fc90a80262c0e33a43f49aa1c52b5a2abfaabec81b1df"
         }
       ]
     },
@@ -7558,24 +7558,29 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">The Mandelstam–Tamm bound gives τ≥πℏ/(2ΔE) for orthogonalization of a pure state under a time-independent Hamiltonian, where ΔE is its energy standard deviation.</p>\n<p class=\"entry-scope\">Margolus–Levitin instead uses mean energy above the ground state. A theorem or axiom about one bound is not automatically a proof of the other.</p>\n\n<p>Source: <code>PhysProof/Validation/QuantumSpeedLimitTest.lean</code></p>\n<p class=\"entry-references\"><a href=\"https://arxiv.org/abs/1705.08023\" target=\"_blank\" rel=\"noopener\">Primary reference 1</a></p>\n",
     "review": {
-      "date": "2026-10-10",
-      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
       "source": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
       "sources": [
         "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-        "https://arxiv.org/abs/1705.08023"
+        "https://arxiv.org/abs/1705.08023",
+        "PhysProof/Physics/Quantum/HilbertSpaceQM.lean"
       ],
-      "scope": "Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed.",
+      "date": "2026-10-13",
+      "source_revision": "7a131237fff2b4b774a2d2c91062c68fa44f5a13",
+      "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.",
       "schema_version": 2,
       "content_sha256": "1c0f583351e6228f3ef1568a4fa284d832ef398c8ec1313643a22d731e5a3fcb",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/coordinator/entries/mandelstam-tamm.json",
-        "sha256": "4f855d4062e7cf229ac8c25c9da564a41d0799d6a9856ffbd6adc38cfb90203d"
+        "path": "META/session-954-glossary-review/final-binding/mandelstam-tamm.json",
+        "sha256": "6ffa230b5f84aa214d1e779bdeedc4158a3b463f0b38872256fd9d57d1d87604"
       },
       "source_snapshots": [
         {
           "path": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-          "sha256": "13ce458e31486d3348acb0fab548b1f6229b605863d45eb5379caa71e2eb3590"
+          "sha256": "87fa7394c85fc181b9d1024128451bcfbe7717ef7aa73474b177afdd022b9134"
+        },
+        {
+          "path": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+          "sha256": "d2dee72c735f28fa250188d7cafc27cad120c6d34c4451d5338afd55a40b2822"
         }
       ]
     },
@@ -8406,25 +8411,30 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">A quantum speed limit bounds how quickly a state can evolve. For pure-state orthogonalization under a time-independent Hamiltonian, Mandelstam–Tamm uses energy spread ΔE and Margolus–Levitin uses mean energy above the ground state.</p>\n<p class=\"entry-scope\">Where both apply, τ is at least the maximum of πℏ/(2ΔE) and πℏ/(2(E−E0)). This joint lower bound need not be attained by a given state.</p>\n\n<p>Source: <code>PhysProof/Validation/QuantumSpeedLimitTest.lean</code></p>\n<p class=\"entry-references\"><a href=\"https://arxiv.org/abs/1705.08023\" target=\"_blank\" rel=\"noopener\">Primary reference 1</a> · <a href=\"https://arxiv.org/abs/2301.10063\" target=\"_blank\" rel=\"noopener\">Primary reference 2</a></p>\n",
     "review": {
-      "date": "2026-10-10",
-      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
       "source": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
       "sources": [
         "PhysProof/Validation/QuantumSpeedLimitTest.lean",
         "https://arxiv.org/abs/1705.08023",
-        "https://arxiv.org/abs/2301.10063"
+        "https://arxiv.org/abs/2301.10063",
+        "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean"
       ],
-      "scope": "Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed.",
+      "date": "2026-10-13",
+      "source_revision": "7a131237fff2b4b774a2d2c91062c68fa44f5a13",
+      "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.",
       "schema_version": 2,
       "content_sha256": "1e87605d0f6ba6d9fafba8af52bb2922464dc5985c210c89fe3210f707d41720",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/coordinator/entries/quantum-speed-limit.json",
-        "sha256": "093b97c89f504dc21853653e6e6eb1153dd4bf855cb5e7a80c313159c4ba20b4"
+        "path": "META/session-954-glossary-review/final-binding/quantum-speed-limit.json",
+        "sha256": "1400d757fd7a9a8ed6f56e485a1152914037b8609613412df81dd23741da6df2"
       },
       "source_snapshots": [
         {
           "path": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-          "sha256": "13ce458e31486d3348acb0fab548b1f6229b605863d45eb5379caa71e2eb3590"
+          "sha256": "87fa7394c85fc181b9d1024128451bcfbe7717ef7aa73474b177afdd022b9134"
+        },
+        {
+          "path": "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean",
+          "sha256": "c1fffe78f34b58c6e7f7a2c4f1a8ba0507159b66759ce1eaa004ad75159b9c4f"
         }
       ]
     },
@@ -13706,23 +13716,23 @@
     "aliases": [],
     "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"20\" cy=\"20\" fill=\"none\" r=\"4\" stroke=\"var(--fg-dim)\"></circle><circle cx=\"34\" cy=\"30\" fill=\"none\" r=\"4\" stroke=\"var(--fg-dim)\"></circle><path d=\"M24 22 L30 28\" stroke=\"var(--rule)\" stroke-width=\"1.4\"></path><circle cx=\"50\" cy=\"50\" fill=\"none\" r=\"15\" stroke=\"currentColor\"></circle><path d=\"M61 61 L70 70\" stroke=\"currentColor\"></path><circle cx=\"46\" cy=\"46\" fill=\"var(--warn)\" r=\"3\" stroke=\"none\"></circle><circle cx=\"56\" cy=\"52\" fill=\"var(--ok)\" r=\"3\" stroke=\"none\"></circle><path d=\"M48 47 L54 51\" stroke=\"var(--rule)\" stroke-width=\"1.4\"></path></svg>\n<p class=\"entry-definition\">The module graph’s frontier lens groups open, stuck, ready and explicitly frontier-marked nodes with their immediate neighboring context. Other nodes are excluded from that view.</p>\n<p>The context group is the one-hop neighborhood of these frontier nodes; it is not a proof that every prerequisite is already established or that a cascade will close.</p>\n<p>Intuition: the lens crops a map around unfinished work. It changes the presentation, not the dependencies or proof obligations.</p>",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "dashboard/src/html/client-app.js",
       "sources": [
         "dashboard/src/html/client-app.js"
       ],
-      "scope": "Corrected context from neighbors of attackable-only nodes to neighbors of all displayed frontier nodes.",
+      "date": "2026-10-13",
+      "source_revision": "5d93177998194fdcc039aaf522a2ee29ed73503b",
+      "scope": "Local semantic review of the final app freshness and interaction repairs by Codex integrator and independent reviewer a1_reflection_map. Reader-facing definitions retained; external source dates inherited, not re-fetched.",
       "schema_version": 2,
       "content_sha256": "47c326b55b7c1e9fddb9458dca6fab571e736d7b43ecd25e427aeb082374f944",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/frontier-lens.json",
-        "sha256": "9753314effd568603062fd54dfdb0ac79af76c8d33861ce204c013860715dbf5"
+        "path": "META/app-current-2026-10-13/glossary-final/frontier-lens.json",
+        "sha256": "4dac6d884965f2ed8e71adf254d45660328f19aa3b52521fff236a4e30808f5c"
       },
       "source_snapshots": [
         {
           "path": "dashboard/src/html/client-app.js",
-          "sha256": "f46f2d6cc8317b0547bc6685d07cb4b2ed1a30254f8233f5061d8c4197b63fda"
+          "sha256": "2c5a895e10556d39646fc90a80262c0e33a43f49aa1c52b5a2abfaabec81b1df"
         }
       ]
     },
@@ -13745,23 +13755,23 @@
     "aliases": [],
     "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"30\" cy=\"30\" fill=\"var(--bad)\" opacity=\"0.5\" r=\"24\" stroke=\"none\"></circle><circle cx=\"30\" cy=\"30\" r=\"24\" stroke=\"var(--bad)\"></circle><circle cx=\"52\" cy=\"50\" fill=\"var(--ok)\" opacity=\"0.4\" r=\"24\" stroke=\"none\"></circle><circle cx=\"52\" cy=\"50\" r=\"24\" stroke=\"var(--ok)\"></circle><circle cx=\"30\" cy=\"30\" fill=\"currentColor\" r=\"4\" stroke=\"none\"></circle><circle cx=\"52\" cy=\"50\" fill=\"currentColor\" r=\"4\" stroke=\"none\"></circle></svg>\n<p class=\"entry-definition\">The module graph’s heat mode colors nodes by the recorded <code>blocks_count</code>. Recency colors them by the age of <code>last_proved_session</code>, falling back to <code>session_last</code> when needed.</p>\n<p>These are display overlays. A high dependent count does not prove that resolving the node will complete its dependents, and a recent session value is not always a newly completed proof.</p>\n<p>Intuition: the same map can be shaded by connectivity or recorded activity. Neither shading changes its roads or certifies their condition.</p>",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "dashboard/src/html/client-app.js",
       "sources": [
         "dashboard/src/html/client-app.js"
       ],
-      "scope": "Replaced guaranteed cascade interpretation with the actual color inputs and recency fallback.",
+      "date": "2026-10-13",
+      "source_revision": "5d93177998194fdcc039aaf522a2ee29ed73503b",
+      "scope": "Local semantic review of the final app freshness and interaction repairs by Codex integrator and independent reviewer a1_reflection_map. Reader-facing definitions retained; external source dates inherited, not re-fetched.",
       "schema_version": 2,
       "content_sha256": "5d7114163fe3f11bb46faa2270e92d0bdfb22efb2958e0389d51ff5a33b26951",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/graph-color-modes.json",
-        "sha256": "8ccf2455a20f5a508f985a8057c29ea141d0555b6d491d0f54f63a4f240427c9"
+        "path": "META/app-current-2026-10-13/glossary-final/graph-color-modes.json",
+        "sha256": "8a06bdeaf41dc4a27cc7dea96908903ec2fce030fb79c09de9ba352bd2082e83"
       },
       "source_snapshots": [
         {
           "path": "dashboard/src/html/client-app.js",
-          "sha256": "f46f2d6cc8317b0547bc6685d07cb4b2ed1a30254f8233f5061d8c4197b63fda"
+          "sha256": "2c5a895e10556d39646fc90a80262c0e33a43f49aa1c52b5a2abfaabec81b1df"
         }
       ]
     },
@@ -15184,24 +15194,25 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">The empirical pill summarizes the dashboard’s registered benchmark data and formal validation relations, with detail available in the validation view.</p>\n<p class=\"entry-scope\">Its totals describe the current registry. Passing interval containment is not automatically one-sigma statistical validation, independent experiment replication or a measure of how much of known physics is proved.</p>\n\n<p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "72557a81c9577cd3c3826f29395f25cd3c78f63f",
       "source": "dashboard/src/html/client-app.js",
       "sources": [
         "docs/VALIDATION-AS-PROOF.md",
-        "docs/DASHBOARD-GUIDE.md"
+        "docs/DASHBOARD-GUIDE.md",
+        "dashboard/src/html/validation-report.js"
       ],
-      "scope": "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.",
+      "date": "2026-10-13",
+      "source_revision": "5d93177998194fdcc039aaf522a2ee29ed73503b",
+      "scope": "Local semantic review of the final app freshness and interaction repairs by Codex integrator and independent reviewer a1_reflection_map. Reader-facing definitions retained; external source dates inherited, not re-fetched.",
       "schema_version": 2,
       "content_sha256": "5a0edda076ba3f2813461b021a6fed626919d4556e5805ddc967aa1660f2ef9f",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/empirical-pill.json",
-        "sha256": "2955b219a56c9b156b2e2bedda7c5d146ae8a567e51aa8d8112990bc1f7c35c8"
+        "path": "META/app-current-2026-10-13/glossary-final/empirical-pill.json",
+        "sha256": "329d4ace735ee3554651bb5b1f648de72cfcde03ea85e1e667e4bf89708c5fb3"
       },
       "source_snapshots": [
         {
           "path": "dashboard/src/html/client-app.js",
-          "sha256": "f46f2d6cc8317b0547bc6685d07cb4b2ed1a30254f8233f5061d8c4197b63fda"
+          "sha256": "2c5a895e10556d39646fc90a80262c0e33a43f49aa1c52b5a2abfaabec81b1df"
         },
         {
           "path": "docs/VALIDATION-AS-PROOF.md",
@@ -15210,6 +15221,10 @@
         {
           "path": "docs/DASHBOARD-GUIDE.md",
           "sha256": "b188cf56dd9c45814c24743f78041e0c96e0127bed7f248803d42add836fb6e9"
+        },
+        {
+          "path": "dashboard/src/html/validation-report.js",
+          "sha256": "2a4bb27fbf2388605bacbf178f425adad3dde0fafba824b9ec0bc014ff964c76"
         }
       ]
     },
@@ -15237,29 +15252,29 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">A precision ladder compares reported relative uncertainties, uncertainty divided by the absolute central value, on a logarithmic axis. PhysProof’s current empirical report presents this comparison as an uncertainty atlas, grouped by domain.</p>\n<p class=\"entry-scope\">A plotted record needs a finite nonzero central value and a finite positive uncertainty. Records without a usable ratio remain available in the list. The displayed uncertainty is not automatically a standard deviation or confidence interval, and smaller relative uncertainty is not a uniform measure of statistical significance or proof strength.</p>\n<p>Sources: <code>dashboard/src/html/client-app.js</code> (older precision-ladder function), <code>dashboard/src/html/validation-report.js</code> (current uncertainty atlas), <code>docs/DASHBOARD-GUIDE.md</code> and <a href=\"https://physics.nist.gov/cuu/Uncertainty/coverage.html\" target=\"_blank\" rel=\"noopener\">NIST uncertainty conventions</a>.</p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "72557a81c9577cd3c3826f29395f25cd3c78f63f",
       "source": "dashboard/src/html/client-app.js",
       "sources": [
         "dashboard/src/html/validation-report.js",
         "docs/DASHBOARD-GUIDE.md",
         "https://physics.nist.gov/cuu/Uncertainty/coverage.html"
       ],
-      "scope": "Distinguished the older named precision ladder from the current uncertainty atlas; checked ratio eligibility and uncertainty-convention limits.",
+      "date": "2026-10-13",
+      "source_revision": "5d93177998194fdcc039aaf522a2ee29ed73503b",
+      "scope": "Local semantic review of the final app freshness and interaction repairs by Codex integrator and independent reviewer a1_reflection_map. Reader-facing definitions retained; external source dates inherited, not re-fetched.",
       "schema_version": 2,
       "content_sha256": "4a8ad94f9feccddc9f0489d51c063a11620336e72b7b47d02035f8cc83941465",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/precision-ladder.json",
-        "sha256": "c9c696e9433ae1611624b1df54a06561b99e43fff437e5d4a46e09a246b56a7b"
+        "path": "META/app-current-2026-10-13/glossary-final/precision-ladder.json",
+        "sha256": "0f5784a120aeb027739563fe2ac0d772413f104c60caf75f7b1693996d88c471"
       },
       "source_snapshots": [
         {
           "path": "dashboard/src/html/client-app.js",
-          "sha256": "f46f2d6cc8317b0547bc6685d07cb4b2ed1a30254f8233f5061d8c4197b63fda"
+          "sha256": "2c5a895e10556d39646fc90a80262c0e33a43f49aa1c52b5a2abfaabec81b1df"
         },
         {
           "path": "dashboard/src/html/validation-report.js",
-          "sha256": "5458c40887684b310f9705313cffb45559048e4bf3e8ad8189a64a4338b79fab"
+          "sha256": "2a4bb27fbf2388605bacbf178f425adad3dde0fafba824b9ec0bc014ff964c76"
         },
         {
           "path": "docs/DASHBOARD-GUIDE.md",
@@ -15495,23 +15510,23 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">A supersession is the project’s expanded session-start workflow, combining calibration, core startup, guards and report or dashboard regeneration through the current Makefile target.</p>\n<p>Under the coordination contract, the named integrator owns this global workflow. A worker supplies scoped changes and evidence from its own worktree rather than invoking supersession independently.</p>\n<p>Like an opening inspection, it records the checks that ran; a completed checklist does not guarantee every mathematical statement or physical interpretation is correct.</p>",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "72557a81c9577cd3c3826f29395f25cd3c78f63f",
       "source": "Makefile",
       "sources": [
         "docs/COORDINATION.md"
       ],
-      "scope": "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.",
+      "date": "2026-10-13",
+      "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+      "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.",
       "schema_version": 2,
       "content_sha256": "be34286fa1c4bc4c73ff627f3e88556d90b4ff525769816b3429f348da895b57",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/supersession.json",
-        "sha256": "f28ae47b1dc76b1ee0c4903e74254918f9c0c96b235f46575d80d77a2a9ea8e2"
+        "path": "META/session-954-glossary-review/reviews/supersession.json",
+        "sha256": "cfb504d1de7a90de7ff491a367d59f6d2d1419649977c51312e693457dda6fbf"
       },
       "source_snapshots": [
         {
           "path": "Makefile",
-          "sha256": "d7b4cb5689bd9480694ace656ee0adba860cc337cb902fdb9610aec6f4fd4e55"
+          "sha256": "57bfc1c300dba8ad16336b1bb158fc75990cdbb8745aae597811e4a1c395feee"
         },
         {
           "path": "docs/COORDINATION.md",
@@ -15906,21 +15921,21 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">The integrity suite runs a collection of checks for known proof, metadata, documentation and workflow defects. Its results identify detected findings and the checks that ran on a given input.</p>\n<p class=\"entry-scope\">Passing the suite does not establish every specification’s meaning or guarantee no defect remains. The current target inventory and evidence receipt are preferable to a fixed glossary count.</p>\n\n<p>Source: <code>docs/AUDIT-PROTOCOL.md</code></p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "72557a81c9577cd3c3826f29395f25cd3c78f63f",
       "source": "Makefile",
       "sources": [],
-      "scope": "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.",
+      "date": "2026-10-13",
+      "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+      "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.",
       "schema_version": 2,
       "content_sha256": "b69c3740fbd330d339f27c80e1012ba5be47f441b373914130a3486dd937fe69",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/integrity.json",
-        "sha256": "b0e88f2beb289f1f2868b22f41dfa9cf2a5019be9a497c3dfdbda886bf87f03b"
+        "path": "META/session-954-glossary-review/reviews/integrity.json",
+        "sha256": "90a8c1f2d486b0d2cdc927585343e1739360e57153313408a01d7f6569e140a4"
       },
       "source_snapshots": [
         {
           "path": "Makefile",
-          "sha256": "d7b4cb5689bd9480694ace656ee0adba860cc337cb902fdb9610aec6f4fd4e55"
+          "sha256": "57bfc1c300dba8ad16336b1bb158fc75990cdbb8745aae597811e4a1c395feee"
         }
       ]
     },
@@ -16990,18 +17005,18 @@
     "aliases": [],
     "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><path d=\"M22 12 H58 V68 L50 62 L44 68 L38 62 L32 68 L26 62 L22 68 Z\" fill=\"none\" stroke=\"var(--fg-dim)\"></path><path d=\"M30 24 H50\" stroke=\"var(--heading)\" stroke-width=\"2.2\"></path><circle cx=\"31\" cy=\"34\" fill=\"var(--ok)\" r=\"2.4\" stroke=\"none\"></circle><path d=\"M37 34 H50\" stroke=\"currentColor\" stroke-width=\"1.6\"></path><circle cx=\"31\" cy=\"44\" fill=\"var(--ok)\" r=\"2.4\" stroke=\"none\"></circle><path d=\"M37 44 H50\" stroke=\"currentColor\" stroke-width=\"1.6\"></path><circle cx=\"31\" cy=\"54\" fill=\"none\" r=\"2.4\" stroke=\"var(--warn)\"></circle><path d=\"M37 54 H46\" stroke=\"currentColor\" stroke-width=\"1.6\"></path></svg>\n<p class=\"entry-definition\">The obligations report gathers a tracked target’s source signature, hypotheses, recorded blockers, contagion information, sketch progress and strategy hints into one planning view.</p>\n<p>These are source and ledger summaries, not a complete kernel-generated list of all mathematical prerequisites. The report consumes Sketch DB information; it does not verify the sketch or produce its completion estimate.</p>\n<p>It resembles an itemized work note assembled from several ledgers, whose entries still need checking against the actual job.</p>",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "72557a81c9577cd3c3826f29395f25cd3c78f63f",
       "source": "scripts/proof-obligations.py",
       "sources": [
         "Makefile"
       ],
-      "scope": "Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.",
+      "date": "2026-10-13",
+      "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+      "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.",
       "schema_version": 2,
       "content_sha256": "9b6c5351fe5b0f546e0951df266e4ae9cf72a7d3e3482108916ca50d72df65b7",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/coordinator/repair-2026-10-12/reviews/obligations.json",
-        "sha256": "0620cb1460303eb07de82aeb937ffe997e4e1a52413604294f84e0493e36221b"
+        "path": "META/session-954-glossary-review/reviews/obligations.json",
+        "sha256": "a6b405e8538fea6529ac9c3bfc4440838cd03d3b0e8f43d322d83fd1781b4bd1"
       },
       "source_snapshots": [
         {
@@ -17010,7 +17025,7 @@
         },
         {
           "path": "Makefile",
-          "sha256": "d7b4cb5689bd9480694ace656ee0adba860cc337cb902fdb9610aec6f4fd4e55"
+          "sha256": "57bfc1c300dba8ad16336b1bb158fc75990cdbb8745aae597811e4a1c395feee"
         }
       ]
     },
@@ -17215,21 +17230,21 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">Lattice gauge theory assigns group elements to oriented edges, with inverse elements for reversed transport. Ordered products around plaquettes enter a gauge-invariant Wilson action; the lattice provides a regulator for studying a gauge theory.</p>\n<p class=\"entry-scope\">PhysProof’s inspected lattice module uses integer-coordinate site labels and an explicitly supplied finite plaquette set. It proves conjugation covariance and Wilson-action invariance assuming a conjugation-invariant trace. These algebraic results do not by themselves give a finite periodic lattice, a constructed continuum quantum field theory or restored Poincaré symmetry; those require additional measure and limit arguments.</p>\n<!--P:lattice-gauge--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Each edge records transport between nearby sites. Multiplying around a small loop detects curvature; refining the grid is a further analytic problem, not a consequence of drawing the loops.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean</code>.</p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
       "sources": [],
-      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.",
+      "date": "2026-10-13",
+      "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+      "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.",
       "schema_version": 2,
       "content_sha256": "6bc81384d0d7130de50e304d745e4e9f8e3f76c1b049f5e018d8f2660d42d818",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/lattice-gauge.json",
-        "sha256": "7d669cc84055756e1fce93c0dee3d2e03e2f8f3ab7e2d4599e50f2c09d051a06"
+        "path": "META/session-954-glossary-review/reviews/lattice-gauge.json",
+        "sha256": "952a16525ac1cb589f8c0ad84bf16662f272718568275483dae1b043c7c7c508"
       },
       "source_snapshots": [
         {
           "path": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-          "sha256": "cd2fdd2f65764a3b25e1e14023400b87f62a282d03ec0ca90b057b688c79775d"
+          "sha256": "bd5bc655c2fc192a4c56bc7e2b930f6644def8423bfded952227e2bd2d831bb3"
         }
       ]
     },
@@ -17255,18 +17270,18 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">A transfer operator advances a lattice system by one Euclidean time step. When $T=e^{-aH}$ with suitable positive spectral data, the gap between energies corresponding to eigenvalues $\\lambda_0&gt;\\lambda_1&gt;0$ is $a^{-1}\\log(\\lambda_0/\\lambda_1)$.</p>\n<p class=\"entry-scope\">PhysProof’s SpatialLatticeHilbert here is an unrestricted function type, without the claimed L² quotient and completion. Its integral kernel accepts arbitrary measure and temporal action; operator boundedness, integrability and positivity are separate obligations. The exported two-dimensional formulas define selected exponential functions and verify their log-ratio algebra; they do not construct the two largest eigenvalues of the general four-dimensional Wilson operator.</p>\n<!--P:transfer-matrix--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Imagine advancing a stack of lattice slices one slice at a time. Reading physical decay rates from that advance requires a genuine operator and its spectrum, not just numbers shaped like exponentials.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/QFT/Constructive/TransferMatrix.lean</code>, <code>PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean</code>.</p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
       "sources": [
         "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean"
       ],
-      "scope": "Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.",
+      "date": "2026-10-13",
+      "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+      "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.",
       "schema_version": 2,
       "content_sha256": "67c6c9de65be1d06893ed8c651d08b86821bbde89e27966ca9f40af7244a0420",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/transfer-matrix.json",
-        "sha256": "f7b56bf51f9ebbf3ecb1f6b20217d7021e35569174a6b756ce9adbdada768d03"
+        "path": "META/session-954-glossary-review/reviews/transfer-matrix.json",
+        "sha256": "6c7dd196ca2449a5e6b3175b8c903fd041911a4f085c8e9529164190cd542bc5"
       },
       "source_snapshots": [
         {
@@ -17275,7 +17290,7 @@
         },
         {
           "path": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-          "sha256": "cd2fdd2f65764a3b25e1e14023400b87f62a282d03ec0ca90b057b688c79775d"
+          "sha256": "bd5bc655c2fc192a4c56bc7e2b930f6644def8423bfded952227e2bd2d831bb3"
         }
       ]
     },
@@ -23226,21 +23241,21 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">The validation omnibus is a generated Lean registry and aggregate that assembles registered consistency results with their declarations and provenance.</p>\n<p class=\"entry-scope\">Its conjunction proves the listed statements under their recorded dependencies. It does not derive all physics, certify every measurement source, or cover unregistered experiments. Coverage uses an explicit denominator that must be refreshed with the registry.</p>\n\n<p>Source: <code>PhysProof/Validation/Omnibus.lean</code></p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "6612b05aa026c3c750817b69ec72bf8bc2691ae0",
       "source": "PhysProof/Validation/Omnibus.lean",
       "sources": [],
-      "scope": "Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.",
+      "date": "2026-10-13",
+      "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+      "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.",
       "schema_version": 2,
       "content_sha256": "b5eaf7e88313aa5071d5e2f3c8930d14f5583cc7eadf7d3b877e355b33313fb4",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/coordinator/entries/validation-omnibus.json",
-        "sha256": "1edbebe57db00ca3ac830f70cf19d4d7f56a4e82b0a614d72a878f6398c1e3f5"
+        "path": "META/session-954-glossary-review/reviews/validation-omnibus.json",
+        "sha256": "e3668ba4aaac75da0f053ee69df65d1487fbc12b0b7b8168f07b430736e9ac37"
       },
       "source_snapshots": [
         {
           "path": "PhysProof/Validation/Omnibus.lean",
-          "sha256": "b2a44571bb23cb215cb522d81a861f10c9d5a6542a1c6a650cdb9f41f68fc2ab"
+          "sha256": "94788cd4b0c96b847b565cd361d2177181e75b685d65420d53a2bd2e3263936b"
         }
       ]
     },
@@ -23689,20 +23704,28 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\">Superconductivity is a phase characterized by electrical transport without DC resistance and magnetic-field expulsion under appropriate conditions. Conventional superconductors are commonly modeled through paired electrons and a coherent condensate.</p>\n<p class=\"entry-scope\">Critical temperature, field and current depend on the material. A simple gap or transition-temperature benchmark does not by itself establish a general microscopic theory of superconductivity.</p>\n\n<p>Source: <code>PhysProof/Validation/CondensedMatter/SuperconductorTest.lean</code></p>\n",
     "review": {
-      "date": "2026-10-11",
-      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
       "source": "https://journals.aps.org/pr/abstract/10.1103/PhysRev.108.1175",
+      "date": "2026-10-13",
+      "source_revision": "7a131237fff2b4b774a2d2c91062c68fa44f5a13",
+      "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.",
       "schema_version": 2,
       "content_sha256": "29a8622a105ea0c24cda170d30dafbf67eb777671a3b855a82283cbc70892868",
       "receipt": {
-        "path": "META/glossary-source-verification-2026-10-11/batches/physics/entries/superconductivity.json",
-        "sha256": "97c6fcdc11bc87fb633bf3e74be63499396afa943343b5e6ee2d316d616ddaab"
+        "path": "META/session-954-glossary-review/final-binding/superconductivity.json",
+        "sha256": "4ed151de4e294d6a21035d5f98bbf3b1aaa264e4486fa619026190042391d8f6"
       },
       "source_snapshots": [
         {
           "path": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "sha256": "619d14314a5905532e8aa815df8b9d79fbb12ed19ce07a7d018bea9d5a78e77b"
+          "sha256": "5ee24bff82a296be68dfa874ea506990b820227a67ea80ef34b622b0c9d49072"
+        },
+        {
+          "path": "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean",
+          "sha256": "422abbe54cdc5373c2d2594b5d35811b14afb529722a4c011617c4af05c711ba"
         }
+      ],
+      "sources": [
+        "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean"
       ]
     },
     "match_terms": [

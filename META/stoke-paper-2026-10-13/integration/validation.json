@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "status": "PASS with documented advisory and publication boundaries",
+  "created_at_utc": "2026-10-13T16:49:50.646157+00:00",
+  "investigation": "stoke-paper-2026-10-13",
+  "author": "Codex",
+  "session_id": null,
+  "tested_source_commit": "2addaa05157a6ca27d72af5f763c4496a0bf128a",
+  "dependency_commit": "0495096bf3ea7479c3612d27207a8dfaedb86f98",
+  "manuscript_submitted_commit": "e3c23b340f1f04015752222636d6dcc421368e2c",
+  "receipt_commit_note": "This receipt is committed after testing; the registry pins the final submission. Changes after the tested source commit are integration evidence only.",
+  "source_sha256": {
+    "dashboard/src/index.js": "a24b75dd823ecce90e1fede1ad55f0157f8dc2ea59bc2ce542483dcc1c5bbc49",
+    "dashboard/src/lib/site-registry.js": "1967b331e640205caa057574e1ca9575a3bfd485bd1c0f5d052862aed9b3bf7b",
+    "dashboard/src/lib/reading-guide.js": "6e293ecae53ad7dbfdadfffd5b4f6176e3e69e2ebab8b349ef724e08a0b5f34c",
+    "dashboard/esbuild.config.mjs": "149c2c33a418de34fb07b4b00a214716df5c5923da3f7a5cbc618cc8c8965f46",
+    "dashboard/src/html/client-app.js": "9e4c3b576a9a4fca3095b7fa21f73ae4b21440ec9ecfd22e9b8c420a84759428",
+    "dashboard/src/data/glossary-coverage.json": "945cd7ca34e7e6dc82ca1fe5eeb046ff9759c7d13f8b3df8af16df5529e14901",
+    ".agents/skills/papers-index/SKILL.md": "60586efeb6f0b1f3bbbc2760f4e55115565c31d427396c0b5510071bdfbe69ec",
+    "tests/stoke-paper-routes.mjs": "f58b5836d9cb1644cb56e5c6c660c253fa306209938d665f49d67c1951260e22"
+  },
+  "paper_artifact_sha256": {
+    "Papers/stochastic-superoptimization/README.md": "784ece9c36ff03f467f3e39873bccba5f3831aaad442466b306843b6f7a844f1",
+    "Papers/stochastic-superoptimization/build.py": "791e05c4e5ebbcfb7af08b37fbe0210a239f6b719708990215b37e9b46b6fa4e",
+    "Papers/stochastic-superoptimization/claim-audit.json": "7aa5e15c549e1d230b129a83918cb64fb67735177b84d05e8e2b205fcb938988",
+    "Papers/stochastic-superoptimization/figure.html": "f47611499975d1250af681ed487d0d8e005fba8d8218c385ecc8883a42c0ebb9",
+    "Papers/stochastic-superoptimization/index.html": "298ed2be51eb161a15d7313eaaea98b0ba7175e55cf686b0c703074c38b10f8f",
+    "Papers/stochastic-superoptimization/paper.css": "0f709956a9538b99a7f803bfdf2273845e1f2f0f93b3b6a4b07cc7dc37a70711",
+    "Papers/stochastic-superoptimization/paper.js": "78aecd4189fc5262f5b2a557285787d63d90d7a5f09cf5a9720c106f466e448c",
+    "Papers/stochastic-superoptimization/paper.md": "fcbc340563f6c64a0c3e2d85e478817c4ade483aef4f07386b13408d1a15f8fb",
+    "Papers/stochastic-superoptimization/paper.pdf": "1be828d9ad9da8ddec2f45dc2d5fb91020e942b0d60bcdaeb8dc4524d0b59397",
+    "Papers/stochastic-superoptimization/pdf-receipt.json": "4f20068260a587c898660a088050591cd0ee1a1267d2a11b5e2a83480b86a7fc",
+    "Papers/stochastic-superoptimization/plain-language.json": "9c6560f383c569b2f9bc027a491ab29b15c0c60ba0f4f0f81c822786c3d3f6b7",
+    "Papers/stochastic-superoptimization/plain-language.md": "b17440bc4582304027a5a7f88aea31d278cf6dd23ae5fc0a16cfcadd5f8e54ec",
+    "Papers/stochastic-superoptimization/refs.bib": "83bb9670352993b1971496a134701b0e2c334c2f7d7a0d94cb12cd77389bfab2",
+    "Papers/stochastic-superoptimization/render-pdf.mjs": "1102317d6058f274e625893b7127bbe3626d3e349e1025651e00d0e25cd0dcbb"
+  },
+  "checks": [
+    {
+      "command": "npm --prefix dashboard run build",
+      "exit_code": 0,
+      "log": "META/stoke-paper-2026-10-13/integration/dashboard-build-final.log",
+      "log_sha256": "741a4205483bdefb4a2b7132c8c5244beb878f2f16bb2ae7478ae9866f5e258a"
+    },
+    {
+      "command": "node scripts/validate-dashboard-js.js",
+      "exit_code": 0,
+      "log": "META/stoke-paper-2026-10-13/integration/dashboard-js-validation.log",
+      "log_sha256": "3be776bbbe63d5623b99fb392bfb753ec3d4a8482b3ac4888ebdb87e92a8ff32"
+    },
+    {
+      "command": "node tests/papers-reading-contract.mjs",
+      "exit_code": 0,
+      "log": "META/stoke-paper-2026-10-13/integration/papers-reading-contract-final.log",
+      "log_sha256": "559d46e0415e3cfb3cf3928426efa120c5220fd2be6fcd56dde734293742c3b9"
+    },
+    {
+      "command": "node tests/stoke-paper-routes.mjs",
+      "exit_code": 0,
+      "log": "META/stoke-paper-2026-10-13/integration/stoke-paper-routes-final.log",
+      "log_sha256": "b9ab849702ad697a8a218a76e16fbbb510a3b37f7a42cbc2228f72068664e4a1"
+    },
+    {
+      "command": "python3 scripts/check-glossary-coverage.py --gate",
+      "exit_code": 0,
+      "log": "META/stoke-paper-2026-10-13/integration/glossary-coverage.log",
+      "log_sha256": "6a825e927794a566574effbe732bfeb4ac6825f9f5d6533a5600fca09a7f3b60"
+    },
+    {
+      "command": "make glossary-test",
+      "exit_code": 0,
+      "log": "META/stoke-paper-2026-10-13/integration/glossary-test-final.log",
+      "log_sha256": "90667d98e204c90475c72e23a3cf7dda041cb3fc564866ba5f026b67f0c6a56b"
+    },
+    {
+      "command": "node tests/dashboard-smoke.js",
+      "exit_code": 0,
+      "log": "META/stoke-paper-2026-10-13/integration/dashboard-smoke-final.log",
+      "log_sha256": "0f6b072d0fee32a0b025c987cb6ac6e3b550940f1db5d1bb71467bfb1f7929a0"
+    }
+  ],
+  "paper_generation_check": {
+    "command": "python3 Papers/stochastic-superoptimization/build.py --check",
+    "exit_code": 0,
+    "receipt": "META/stoke-paper-2026-10-13/manuscript/validation.json"
+  },
+  "browser_receipt": "META/stoke-paper-2026-10-13/integration/browser-contract.json",
+  "browser_receipt_sha256": "5e26ab119b7d9a6fd1d0c4753947136e3f106cf1cbf0877b6ad988d186051d69",
+  "scientific_review": "META/stoke-paper-2026-10-13/integration/independent-math-review.json",
+  "source_review": "META/stoke-paper-2026-10-13/integration/independent-source-review.json",
+  "source_anchor_audit": "META/stoke-paper-2026-10-13/integration/claim-source-audit.json",
+  "pdf": {
+    "pages": 10,
+    "format": "A4",
+    "tagged": true,
+    "all_pages_rendered_and_visually_inspected": true,
+    "viewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "findings": "All equations, diagram, table, bibliography and source hashes readable with no clipped content. Increased table and diagram label print sizes to8pt; static walkthrough replaces interactive controls. Last page contains final references.",
+    "text_controls": [
+      "[2,1]",
+      "[2,2,1,2,1,2,2,2]",
+      "5,819",
+      "refinement_progress",
+      "10 / 10"
+    ],
+    "source_receipt": "Papers/stochastic-superoptimization/pdf-receipt.json"
+  },
+  "lean_scope": {
+    "source": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+    "sha256": "bddc9b3e3f298e64f3b6a71fa631b8642f2d1a102433bf600ebf3799b618d6f3",
+    "changed_since_dependency": false,
+    "validation": "Prior source-bound build and axiom receipts are retained in the dependency and paper claim audit. No new Lean source change or Lean build is claimed for this paper-only followup."
+  },
+  "generated_outputs_during_validation": {
+    "dashboard/src/data/unified-validation.json": "8139e07ec443e659f70b86b4553a63bf8759d89497df4376ba662425c5842078",
+    "dashboard/src/html/glossary.js": "4da07cbefdde3746ffbdb577a1d1c017bc3aecf6b8a8801b153b553f7bbebe6a",
+    "docs/generated/dashboard-glossary.md": "bd6ab43749ee3193c9776c972a7e79bb8d9e9d86ce56164a62a897966809cc81"
+  },
+  "generated_output_policy": "Build/test outputs outside worker claims are restored to the submitted base versions after validation. The integrator must regenerate them at the integrated tip. Hashes above identify the generated versions used by the tested bundle.",
+  "advisories": [
+    "Dashboard smoke passes all hard assertions; one soft warning remains for fallback graphic panels when D3 is blocked.",
+    "Glossary coverage gate has zero hard failures and 12 advisory findings, including 11 entries pending source verification. Six source-review fingerprints changed because client-app.js gained the Papers card; no renewal is claimed.",
+    "The initial focused browser run waited for networkidle0 and timed out on third-party resources. The final harness waits for DOM content and concrete ready selectors; its passing run is recorded separately."
+  ],
+  "limitations": [
+    "Local bundled Worker/browser validation uses null KV and mocks third-party CDN scripts. Same-origin scripts, style, routes, and downloads execute normally. This is not production-data or public readback evidence.",
+    "Author inspected all ten PDF pages; parent inspected desktop/mobile reading and catalog screenshots and selected PDF pages. Browser assertions independently cover widths 1440, 768 and 360, keyboard, no-JavaScript and print restoration.",
+    "The counterexample bound is not search termination; stochastic search is not globally optimal; Python execution has no verified Lean correspondence.",
+    "Root Lean import, canonical paper-manifest producer patch, canonical report regeneration, full integrated build, main landing and publication remain designated-integrator work. No production deployment or hosted CI is claimed."
+  ],
+  "handoff": "META/stoke-paper-2026-10-13/integration/HANDOFF.md"
+}

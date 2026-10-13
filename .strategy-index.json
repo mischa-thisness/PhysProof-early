@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T09:41:20.750045",
+  "generated": "2026-10-13T11:40:43.360182",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -44345,41 +44345,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_937",
-      "description": "session 937: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "uniform_area_law_unconditional",
-      "description": "Objective: the briefing's #1 target (regime PROOF, pillar riemann, no fallbacks listed). Five prior attempts (s932-933) built grid entropy, product-Hamiltonian and local-action infrastructure but no area-law argument. Plan: statement verification, literature status check, three probes, then prove or"
-    },
-    {
-      "type": "discovery",
-      "context": "uniform_area_law_unconditional",
-      "description": "Statement audit (2 reviewers): UniformAreaLaw is faithful to its source (openai/math adc7f124 Basic.lean:135) and not vacuous; locality, norm bound and the uniform quantifier order are enforced, and the Bell-gate witness forces C >= log 2 / 2. Literature (3 reviewers): as of 2026-10-11 the frustrate"
-    },
-    {
-      "type": "strategy",
-      "context": "session_938",
-      "description": "session 938: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "road-2026-10-07-001:U2",
-      "description": "Objective: M2 unit U2. Half 1, WilsonPlaquetteBounds.lean: each plaquette term 1 - (1/N) Re tr U_p lies in [0,2] (from abs_plaqObservable_le_one), the Wilson action is their sum, exp(-beta S) factors as exp(-2 beta)^|P| times a product of (1 + activity), and each activation probability is at most 2 "
-    },
-    {
-      "type": "discovery",
-      "context": "glossary-review",
-      "description": "Live glossary popups pass real journal and heartbeat hover, focus and tap checks at desktop and mobile sizes. Fresh-main build passes 9013 jobs; six missing concepts and 17-module inventory update are being checked on codex/glossary-final-review for integrator handoff."
-    },
-    {
-      "type": "discovery",
-      "context": "glossary-handoff",
-      "description": "Signed glossary followup 4aa3d046d pushed to origin/codex/glossary-final-review. Final catalog624, source-reviewed120, pending504; coverage and all reader checks pass. Public618-entry tooltips verified. Integrator handoff and continuity followup record the remaining merge/publication/readback work. "
-    },
-    {
-      "type": "strategy",
       "context": "session_939",
       "description": "session 939: briefing ingested; specific strategy events to follow as work begins"
     },
@@ -44557,6 +44522,131 @@
       "type": "discovery",
       "context": "reader verification and proof integration",
       "description": "The shipped glossary passes the exact compiled-body comparison with the recorded Cloudflare transport insertions. All three new-term desktop and touch interactions passed; a final assertion flagged blocked background POSTs, whose paths must be identified before closing the browser gate. The aggregat"
+    },
+    {
+      "type": "strategy",
+      "context": "reflection-positivity",
+      "description": "Session 954: user requested starting the reflection-positivity road now. First unit: audit rectangle backtracking and zero extents, then prove a genuine reflection preserves the constructed Wilson-Gibbs measure. Existing publication decisions remain explicitly unresolved."
+    },
+    {
+      "type": "strategy",
+      "context": "reflection-pairing",
+      "description": "Independent pre-proof review: the glued Wilson loop needs a Hilbert-Schmidt sum of matrix-entry pairings, not a product of normalized traces. We are checking that identity against the existing rectangleLoop conventions before the positivity proof."
+    },
+    {
+      "type": "strategy",
+      "context": "WilsonRectangleAudit",
+      "description": "The rectangle audit separates three cases before reflection positivity: backtracking in one direction gives W=1, zero extent gives W=1, and only the genuine unit square uses the existing full-action positivity theorem. In plain language: walking out and directly back erases the route; it does not te"
+    },
+    {
+      "type": "discovery",
+      "context": "WilsonRectangleAudit",
+      "description": "The U0 audit now compiles: arbitrary-action zero rows and coincident-direction rectangles equal one, while the full SU(2) unit square is positive for either direction ordering at positive coupling. A separate Haar-zero control rejects extending strict positivity to beta=0. In plain language: the bou"
+    },
+    {
+      "type": "strategy",
+      "context": "A1-reflection-map",
+      "description": "Prepared the geometric reflection: normal links move to the reflected endpoint and invert, tangential links only relabel. The next proof checks this is an involution and preserves the actual product-Haar and Wilson densities for every real coupling. || A mirror reverses a one-way arrow crossing its "
+    },
+    {
+      "type": "strategy",
+      "context": "session_954",
+      "description": "session 954: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "reflection-product-kernel",
+      "description": "A1 is compiling the true link reflection. In parallel, WilsonReflectionKernel formalizes the Fubini step: after fixing boundary links, the paired half-integral becomes a square. The actual link partition and Wilson-action factorization remain separate proof obligations."
+    },
+    {
+      "type": "discovery",
+      "context": "A1-reflection-map",
+      "description": "The first full reflection module checked the all-real-beta Wilson pushforward, product-Haar invariance and ordered path holonomy transport. One remaining coordinate-zero simplification in a concrete fixed-plane control is corrected; the complete module is being rebuilt with its strict kernel guards."
+    },
+    {
+      "type": "strategy",
+      "context": "WilsonReflectedRectangle",
+      "description": "The geometric pairing will glue two open staples into the existing rectangle. Matrix holonomies are multiplied before taking their normalized real trace; conjugation and inversion then identify the exact rectangle observable. Positive-half locality is a separate link-membership theorem. || Join an u"
+    },
+    {
+      "type": "strategy",
+      "context": "subagent:a2/WilsonReflectionPositivity",
+      "description": "The side-four site reflection fixes tangential links on planes 0 and 2. Conditioning on those links separates the actual Wilson action into two reflected half-actions, so the bounded observable pairing becomes an integral of squares for every real coupling."
+    },
+    {
+      "type": "discovery",
+      "context": "WilsonReflectedRectangle",
+      "description": "The exact noncommutative gluing identity compiles for arbitrary staple heights and widths. Its normalized trace is the existing rectangle observable at the lower shifted base. The height\u22642 restriction belongs only to positive-half locality; no rectangle convention had to change. || Two arches enclos"
+    },
+    {
+      "type": "strategy",
+      "context": "A3-matrix-pairing",
+      "description": "Building the exact matrix-entry bridge: trace(A times inverse(B)) is a sum of real and imaginary coordinate products. Measurability, bounds and link locality will justify every scalar integral, with scalar reflection positivity retained as an explicit intermediate premise. || Two matrix-valued paths"
+    },
+    {
+      "type": "discovery",
+      "context": "subagent:a2/WilsonReflectionPositivity",
+      "description": "The exact Haar split and Wilson action factorization now compile: boundary links plus two independent oriented half-configurations. No crossing plaquette couples the open halves. The final analytic assembly is a bounded-measurable integral of squares; a single-link trace will provide a nonconstant c"
+    },
+    {
+      "type": "discovery",
+      "context": "A3 pairing submitted",
+      "description": "Signed source 88beb3179f27d9257bb636cd152c729d8b9cab5b pushed and registry-submitted after frozen-source independent review. Exact matrix-entry pairing and conditional CS reduction are ready for A2 and staple-geometry integration; source tree clean. || The algebraic bridge is assembled and checked; "
+    },
+    {
+      "type": "discovery",
+      "context": "Stage A bounds independent review",
+      "description": "Source audit finds actual scalar RP fully discharged, exact half-support, direction-swap and sign-safe dyadic powers. Finite extents are explicitly0/1/2/4. First combined build reports only base-inference and negative-control syntax repairs; strict guards correctly reject failed elaboration. Awaitin"
+    },
+    {
+      "type": "strategy",
+      "context": "subagent:crossing-kernel/WilsonPositiveKernel",
+      "description": "Crossing plaquettes need a stronger analytic step than fixed-plane reflection. I am expanding exp(t times a finite feature pairing) into tensor monomials; each integrated coefficient is a sum of squares, and a summable bound justifies passing to the full exponential for t nonnegative."
+    },
+    {
+      "type": "strategy",
+      "context": "WilsonLinkReflection",
+      "description": "Stage B uses independent Haar half-links at both crossing planes. This avoids the false scalar-positivity statement obtained by assigning an entire inverted crossing link to one half. Kernel, exact Haar transport, and odd-rectangle geometry are being proved separately. || Cut each crossing edge at i"
+    },
+    {
+      "type": "discovery",
+      "context": "subagent:crossing-kernel/WilsonPositiveKernel",
+      "description": "The genuine integral positivity proof now compiles: every exponential-series coefficient is a finite sum of squares, and dominated series convergence reaches the full kernel. The same argument covers any finite family of SU(N) crossing features with bounded measurable observables. Coupling nonnegati"
+    },
+    {
+      "type": "strategy",
+      "context": "WilsonLinkReflection",
+      "description": "The link-reflection core now uses the exact site map x\u03bd\u21a61\u2212x\u03bd and inverts stored normal links at label \u2212x\u03bd. Its measure invariance is reduced to the reviewed site reflection and translation; the next build checks this interface before the doubled-Haar worker imports it. || Move the mirror halfway bet"
+    },
+    {
+      "type": "discovery",
+      "context": "WilsonPositiveKernel.signFeature_integral",
+      "description": "A nonconstant two-state control evaluates exactly to 2*(exp(t)-exp(-t)): positive for t>0, zero at t=0, negative for t<0. This checks that the nonnegative-coupling restriction in the new kernel theorem has real content. || The same tiny example passes for positive coupling and fails for negative cou"
+    },
+    {
+      "type": "strategy",
+      "context": "subagent:crossing-kernel/WilsonPositivePairing",
+      "description": "The next reduction treats a bounded symmetric weighted product kernel. Actual scalar integrability supports the quadratic expansion; matrix coordinates then inherit positivity and Cauchy-Schwarz. The scalar-positivity premise stays explicit until the exponential-kernel theorem or actual lattice deco"
+    },
+    {
+      "type": "strategy",
+      "context": "WilsonLinkRectangle",
+      "description": "The raw connector proof and locality boundary are kernel checked. The doubled-half extension has been drafted against the shared glue interface; compilation waits for its reviewed dependency commit. The target remains the original ordered odd rectangle, with an explicit 3-by-3 control. || Each half "
+    },
+    {
+      "type": "strategy",
+      "context": "subagent:crossing-kernel/WilsonLinkInteraction",
+      "description": "The actual crossing-interaction proof is drafted for both cuts of the side-four torus. The lower cut pairs half transports directly; the upper cut reverses them, with real trace symmetry restoring one formula. Positive internal plaquettes depend only on their own half variables. Compilation awaits t"
+    },
+    {
+      "type": "strategy",
+      "context": "session_954_landing",
+      "description": "The exact reviewed Wilson branch is now merged into an isolated landing candidate and imported by PhysProof.lean. Full root validation is running. Canonical dirty files were backed up; prose drift was verified to be generated AUTO-STATE counters. Dashboard patch ownership is being resolved separatel"
+    },
+    {
+      "type": "discovery",
+      "context": "session_954_glossary_review",
+      "description": "The assembled glossary gate exposed 15 stale source-review pins and 18 new module inventory entries. Independent reviewers are comparing UI, tooling and mathematical definitions with the accepted source. New immutable review receipts will preserve historical records; source hash equality alone is no"
     }
   ],
   "effectiveness": [
@@ -50126,7 +50216,7 @@
     "journal_insights": 5517,
     "successful_attempts": 332,
     "failed_attempts": 262,
-    "activity_events": 43,
+    "activity_events": 61,
     "effectiveness_scored": 362
   },
   "by_module": {

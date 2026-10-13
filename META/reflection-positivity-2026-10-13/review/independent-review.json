@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-13T15:18:39.810759+00:00",
+  "author": "Codex reflection-positivity session coordinator",
+  "reviewer": "Codex matrix-reflection pairing worker",
+  "result": "PASS",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean",
+  "source_sha256": "7d41d77cc7275d44d4a0dd8226a5096727ebd1959de75d9b1b516bf2597d9f83",
+  "checks": [
+    "Actual scalar RP discharged by constructed Wilson law, no assumed RP in final bounds.",
+    "Geometric and analytic supports agree exactly; reflected heights<=2, arbitrary tangent width.",
+    "Direction swap, zero-row normalization and Cauchy-Schwarz correct.",
+    "Two-stage power monotonicity uses positive unit-square seed and no signed-square error.",
+    "Finite extents0,1,2,4 explicit; beta0 and omitted-hbeta controls check.",
+    "All15 named declarations guarded,3no-sorry guards; printed closures standard3."
+  ],
+  "review_evidence": "Reviewer read entire source and final log; reversed final elaboration-only corrections in memory to reproduce original reviewed source hash a1f2c2cabac4e2cbc90db26fd85e91e239296f4cf3d0a85656ff740afd1f0563.",
+  "limits": "Source review with observed compiler evidence, not a second kernel replay."
+}

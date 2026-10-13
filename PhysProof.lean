@@ -373,6 +373,7 @@ import PhysProof.Physics.QFT.Constructive.WilsonOpenPathSelection
 import PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse
 import PhysProof.Physics.QFT.Constructive.WilsonFullPlaquetteSign
 import PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry
+import PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionBounds
 import PhysProof.Physics.QFT.Constructive.WilsonBlockResampling
 import PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation
 import PhysProof.Physics.QFT.Constructive.WilsonBlockL2
@@ -722,6 +723,7 @@ import PhysProof.Foundations.InformationTheory.CompressionProgress
 import PhysProof.Foundations.AlgorithmicInfo.KolmogorovUncomputable
 import PhysProof.Foundations.InformationTheory.BayesMixture
 import PhysProof.Foundations.ItFromBit.ShortGapDetector
+import PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization
 import PhysProof.Foundations.InformationTheory.CuriosityRewards
 import PhysProof.Foundations.InformationTheory.CompassionateDecision
 import PhysProof.Foundations.InformationTheory.CompassionateDecisionAudit

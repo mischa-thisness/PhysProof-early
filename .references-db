@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-12T20:50:21.173983",
+  "generated": "2026-10-13T14:51:22.768954",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -7427,6 +7427,45 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"8\" y=\"30\" width=\"16\" height=\"6\" rx=\"1\" stroke=\"var(--green)\"/>\n  <rect x=\"8\" y=\"38\" width=\"16\" height=\"6\" rx=\"1\" stroke=\"var(--green)\"/>\n  <rect x=\"8\" y=\"46\" width=\"16\" height=\"6\" rx=\"1\" stroke=\"var(--green)\"/>\n  <rect x=\"52\" y=\"30\" width=\"20\" height=\"22\" rx=\"1.5\" stroke=\"var(--text2)\"/>\n  <line x1=\"56\" y1=\"37\" x2=\"68\" y2=\"37\" stroke=\"var(--text2)\"/>\n  <line x1=\"56\" y1=\"41\" x2=\"68\" y2=\"41\" stroke=\"var(--text2)\"/>\n  <line x1=\"56\" y1=\"45\" x2=\"64\" y2=\"45\" stroke=\"var(--text2)\"/>\n  <path d=\"M 24 33 C 34 20, 44 20, 52 33\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <polyline points=\"47,30 52,33 47,37\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <path d=\"M 52 50 C 44 63, 34 63, 24 50\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <polyline points=\"29,47 24,50 29,54\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n</svg>"
       }
     },
+    "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Schkufza, Sharma, Aiken, Stochastic Superoptimization (ASPLOS 2013), pp. 305-316.",
+          "url": "https://theory.stanford.edu/~aiken/publications/papers/asplos13.pdf",
+          "doi": "10.1145/2451116.2451150",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Source for untrusted stochastic candidate exploration followed by validation.",
+          "urls": [
+            "https://theory.stanford.edu/~aiken/publications/papers/asplos13.pdf"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Schkufza, Sharma, Aiken, official errata to Stochastic Superoptimization.",
+          "url": "https://theory.stanford.edu/~aiken/publications/papers/asplos_13_errata.txt",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Equations 6 and 14 use cost differences rather than the printed ratios.",
+          "urls": [
+            "https://theory.stanford.edu/~aiken/publications/papers/asplos_13_errata.txt"
+          ]
+        }
+      ],
+      "narrative": "STOKE explores candidate programs that need not preserve semantics at each\nmutation, then validates replacements. Here the candidate sequence is arbitrary:\nthe proof makes no assumption about how proposals are produced. An executable\nfinite-domain check gates changes to the incumbent, whose successful outputs\nand cost bound survive the entire sequence. Counterexample refinement excludes\na failed candidate and strictly increases a previously passing test set.\n\nThe concrete application consumes PhysProof's existing interpreter and its\n19-versus-102 instruction gap-detector result. Its domain is unary encodings of\nthe declared finite spectrum set, at an explicit common fuel budget. The oracle\nalways returns some output; two timeouts cannot pass it. The infinite family of\nencoded inputs is supported by the existing correctness theorem, not by claiming\nthat one finite test set is complete. An off-image tape refutes unrestricted\nequivalence. Nothing establishes machine-code correctness, runtime improvement,\nminimal program size, an MCMC stationary distribution, or stochastic convergence.",
+      "plain": {
+        "text": "A workshop tries many replacement keys, including unfinished keys that do not\nopen the lock. It keeps the working key in a separate drawer. A replacement\nenters that drawer only after it opens every lock on the declared list and has\nno more teeth than the current key. Experiments may wander, but the drawer\nkeeps a working key. A newly discovered lock that defeats a trial key belongs\non the test list; it eliminates that key without deleting any older tests.\nThe theorem covers the listed locks and the chosen count of teeth. It does\nnot show that the list covers every possible lock or that a smaller key opens\nlocks faster.\n\n  just opening a lock; the cost is a chosen numerical measure, and a finite\n  list of successful tests establishes nothing about unlisted inputs.",
+        "confidence": 92,
+        "breaks": "successful execution is represented by an explicit output rather than",
+        "svg": null
+      }
+    },
     "PhysProof/Foundations/ItFromBit/Compiler.lean": {
       "references": [
         {
@@ -13356,9 +13395,9 @@
     },
     "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean": {
       "plain": {
-        "text": "Every conventional superconductor, whatever it is made of, shows the same fixed ratio between two of its key numbers \u2014 about 3.53, drawn here as a tall green bar roughly three-and-a-half times a short one \u2014 like finding that every tree, whatever its height, keeps its trunk and its noon shadow in the exact same proportion. This file writes that ratio down not as a hand-typed decimal but as the **exact formula** 2 pi e^(\u2212gamma_E) built from famous mathematical constants, and proves the true value is guaranteed to land inside a checked numerical band: the green dot on the line, caught between the two amber brackets.",
+        "text": "The weak-coupling BCS model assigns the same gap-to-temperature ratio to materials in its domain. This file checks the numerical value of its exact formula, 2 pi e^(\u2212gamma_E), like tightening the brackets around a point on a ruler. The point is proved to lie between 3.52 and 3.54. Deriving why the physical model gives this formula is a separate task.",
         "confidence": 78,
-        "breaks": "The proportion-and-band image hides WHY the ratio is universal (the weak-coupling gap equation) and that the band is amber-wide only because Mathlib pins gamma_E loosely to (1/2, 2/3).",
+        "breaks": "The ruler shows certified arithmetic on a specified formula; it does not show a microscopic superconducting model or establish the physical applicability of weak coupling.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"20\" y1=\"41\" x2=\"42\" y2=\"41\" stroke=\"var(--text2)\"/>\n  <line x1=\"27\" y1=\"40\" x2=\"27\" y2=\"12\" stroke=\"var(--green)\" stroke-width=\"2.6\"/>\n  <line x1=\"37\" y1=\"40\" x2=\"37\" y2=\"32\" stroke=\"var(--text2)\" stroke-width=\"2.6\"/>\n  <line x1=\"8\" y1=\"60\" x2=\"72\" y2=\"60\" stroke=\"var(--text2)\"/>\n  <polyline points=\"21 55 18 55 18 65 21 65\" stroke=\"var(--amber)\" stroke-width=\"2\"/>\n  <polyline points=\"61 55 64 55 64 65 61 65\" stroke=\"var(--amber)\" stroke-width=\"2\"/>\n  <line x1=\"50\" y1=\"64\" x2=\"58\" y2=\"64\" stroke=\"var(--green)\"/>\n  <circle cx=\"54\" cy=\"60\" r=\"3\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n</svg>"
       }
     },
@@ -16586,7 +16625,7 @@
     },
     "PhysProof/Physics/Quantum/CloningOptimality.lean": {
       "plain": {
-        "text": "Two copies coming out of the best quantum photocopier are perfectly interchangeable \u2014 swap them and nothing changes. This file builds the \"swap test\" as an honest mathematical object: an operator that exchanges the two copies, and a pair of sieves (projectors) that split any two-copy state into its swap-proof part and its swap-hating part. We prove the sieves behave like sieves (sifting twice = sifting once, the two sieves catch disjoint grain, together they catch everything, and their mesh sizes are 3 and 1), and then prove the actual Bu\u017eek-Hillery copier output passes ENTIRELY through the swap-proof sieve. That is the stage on which the \"no copier can beat five-sixths\" argument plays out; the argument itself (quantified over every possible copier) is the named next act, not yet performed here.",
+        "text": "Two copies coming out of the best quantum photocopier are perfectly interchangeable \u2014 swap them and nothing changes. This file builds the \"swap test\" as an honest mathematical object: an operator that exchanges the two copies, and a pair of sieves (projectors) that split any two-copy state into its swap-proof part and its swap-hating part. We prove the sieves behave like sieves (sifting twice = sifting once, the two sieves catch disjoint grain, together they catch everything, and their mesh sizes are 3 and 1), and then prove the actual Bu\u017eek-Hillery copier output passes ENTIRELY through the swap-proof sieve. This is useful structural information about the achieving copier. UniversalCloningBound.lean separately proves the five-sixths ceiling for every physical one-to-two-qubit channel using a finite Choi-matrix certificate.",
         "confidence": 78,
         "breaks": "The sieve picture suggests physically separating grains; projectors act on amplitudes and the \"mesh sizes\" are subspace dimensions, not hole widths. Also \"swap-proof\" is exact permutation symmetry of the joint state, a stronger and sharper notion than everyday interchangeability \u2014 and nothing here yet bounds what other copiers can do.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"14\" y=\"10\" width=\"14\" height=\"10\" rx=\"1\" stroke=\"var(--green)\"/>\n  <rect x=\"52\" y=\"10\" width=\"14\" height=\"10\" rx=\"1\" stroke=\"var(--green)\"/>\n  <path d=\"M 30 13 C 38 6, 42 6, 50 13\" stroke=\"var(--amber)\"/>\n  <polyline points=\"46 10 50 13 46 16\" stroke=\"var(--amber)\"/>\n  <path d=\"M 50 18 C 42 25, 38 25, 30 18\" stroke=\"var(--amber)\"/>\n  <polyline points=\"34 21 30 18 34 15\" stroke=\"var(--amber)\"/>\n  <line x1=\"16\" y1=\"38\" x2=\"64\" y2=\"38\" stroke=\"var(--text2)\"/>\n  <line x1=\"22\" y1=\"34\" x2=\"22\" y2=\"42\" stroke=\"var(--text2)\"/>\n  <line x1=\"34\" y1=\"34\" x2=\"34\" y2=\"42\" stroke=\"var(--text2)\"/>\n  <line x1=\"46\" y1=\"34\" x2=\"46\" y2=\"42\" stroke=\"var(--text2)\"/>\n  <line x1=\"58\" y1=\"34\" x2=\"58\" y2=\"42\" stroke=\"var(--text2)\"/>\n  <line x1=\"24\" y1=\"46\" x2=\"40\" y2=\"60\" stroke=\"var(--green)\"/>\n  <line x1=\"40\" y1=\"46\" x2=\"40\" y2=\"60\" stroke=\"var(--green)\"/>\n  <line x1=\"56\" y1=\"46\" x2=\"40\" y2=\"60\" stroke=\"var(--green)\"/>\n  <rect x=\"34\" y=\"60\" width=\"12\" height=\"10\" rx=\"1\" stroke=\"var(--green)\"/>\n  <text x=\"40\" y=\"68\" font-size=\"6.5\" fill=\"var(--green)\" stroke=\"none\" text-anchor=\"middle\">Sym</text>\n  <line x1=\"66\" y1=\"46\" x2=\"66\" y2=\"58\" stroke=\"var(--red)\" stroke-dasharray=\"2 2\"/>\n  <text x=\"66\" y=\"66\" font-size=\"6.5\" fill=\"var(--red)\" stroke=\"none\" text-anchor=\"middle\">0</text>\n</svg>"
@@ -17028,6 +17067,14 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M 14 52 A 26 26 0 0 1 66 52\" stroke=\"var(--text2)\"/>\n  <circle cx=\"40\" cy=\"52\" r=\"2.4\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <line x1=\"40\" y1=\"52\" x2=\"55\" y2=\"34\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <line x1=\"56.7\" y1=\"34.7\" x2=\"59.5\" y2=\"31.9\" stroke=\"var(--green)\"/>\n  <line x1=\"54.1\" y1=\"32.6\" x2=\"56.5\" y2=\"29.3\" stroke=\"var(--green)\"/>\n  <line x1=\"40\" y1=\"52\" x2=\"24\" y2=\"36\" stroke=\"var(--green)\"/>\n  <circle cx=\"21.6\" cy=\"33.6\" r=\"2.6\" stroke=\"var(--green)\"/>\n  <path d=\"M 22 68 L 56 68\" stroke=\"var(--amber)\" stroke-dasharray=\"3 3\"/>\n  <polyline points=\"52,64 58,68 52,72\" stroke=\"var(--amber)\"/>\n</svg>"
       }
     },
+    "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean": {
+      "plain": {
+        "text": "Imagine weighted clock hands all starting at noon. Each turns at a speed set by its energy. For\ntheir weighted arrows to cancel completely, their average turn must reach at least a quarter\ncircle. Two equally weighted hands, one stationary and one making a half turn, attain the limit.\nThe proof translates these rotating arrows into a normalized quantum state's overlap with its\ninitial state.",
+        "confidence": 90,
+        "breaks": "The arrows represent relative complex phases and Born probabilities; they are not literal moving objects. The proof covers finitely many fixed energies and isolated unitary evolution.",
+        "svg": null
+      }
+    },
     "PhysProof/Physics/Quantum/MerminGHZ.lean": {
       "narrative": "The Greenberger-Horne-Zeilinger contradiction is the sharpest form of Bell's\ntheorem: not a statistical inequality but a single deterministic equation that\nlocal realism and quantum mechanics answer with opposite signs. For three\nqubits, the four observables XYY, YXY, YYX (each a product of one \u03c3x and two \u03c3y\nacross the three particles) and XXX commute and are jointly measurable; each has\neigenvalues \u00b11. A local-hidden-variable theory would assign each a definite value\nin {\u00b11}, and since (XYY)(YXY)(YYX) multiplies, qubit by qubit, to XXX with all the\n\u03c3y\u00b2 = 1 cancelling, local realism predicts the product of the three values equals\nthe value of XXX. Quantum mechanics says the operators satisfy (XYY)(YXY)(YYX) =\n\u2212XXX \u2014 the opposite sign \u2014 because \u03c3y\u03c3x\u03c3y = \u2212\u03c3x on the middle qubit. This file\nbuilds the four observables as Kronecker products of the Pauli matrices and proves\nthe operator identity directly, the algebraic all-versus-nothing core of the GHZ\ntheorem on concrete matrices.",
       "plain": {
@@ -17197,6 +17244,14 @@
         "confidence": 72,
         "breaks": "The square's area cap of 8 is itself the deep result (the sum-of-squares identity C\u00b2 = 4 \u2212 [A0,A1][B0,B1] bounding a commutator product); the picture treats 8 as given and hides that C is a self-adjoint operator, not a number.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"10\" y=\"30\" width=\"28\" height=\"28\" stroke=\"var(--green)\"/>\n  <line x1=\"10\" y1=\"58\" x2=\"38\" y2=\"30\" stroke=\"var(--text2)\"/>\n  <polyline points=\"10,61 10,64 38,64 38,61\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <line x1=\"38\" y1=\"31\" x2=\"49\" y2=\"28\" stroke=\"var(--text2)\"/>\n  <line x1=\"56\" y1=\"64\" x2=\"56\" y2=\"22\" stroke=\"var(--text2)\"/>\n  <line x1=\"49\" y1=\"46\" x2=\"63\" y2=\"46\" stroke=\"var(--text2)\"/>\n  <line x1=\"47\" y1=\"28\" x2=\"66\" y2=\"28\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <line x1=\"56\" y1=\"64\" x2=\"56\" y2=\"46\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <line x1=\"56\" y1=\"46\" x2=\"56\" y2=\"28\" stroke=\"var(--amber)\" stroke-width=\"2.2\"/>\n  <polyline points=\"52,33 56,28 60,33\" stroke=\"var(--amber)\" stroke-width=\"2.2\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Physics/Quantum/UniversalCloningBound.lean": {
+      "plain": {
+        "text": "Imagine a copier that promises the same minimum quality for every original. Test it on six carefully chosen originals, score both copies, and add the twelve scores. The mathematics places a ceiling on that total for every physical quantum copier, whatever its internal design. A copier promising more than five-sixths on every original would exceed that total. We also build a copier that reaches the ceiling exactly, so the limit is sharp.",
+        "confidence": 86,
+        "breaks": "These originals are pure quantum states, and quality is the probability of passing the corresponding quantum-state test. Six experimental observations alone do not establish universality; the proof uses linearity and complete positivity of the whole channel.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M10 20H30M10 30H30M10 40H30M10 50H30M10 60H30M10 70H30\" stroke=\"var(--text2)\"/>\n  <rect x=\"30\" y=\"29\" width=\"20\" height=\"32\" rx=\"3\" stroke=\"var(--green)\"/>\n  <path d=\"M50 39H69M50 51H69\" stroke=\"var(--green)\"/>\n  <path d=\"M10 10H70\" stroke=\"var(--amber)\"/>\n  <text x=\"57\" y=\"26\" font-size=\"9\" fill=\"var(--amber)\" stroke=\"none\">5/6</text>\n</svg>"
       }
     },
     "PhysProof/Physics/Quantum/WheelerDeWitt.lean": {
@@ -19541,11 +19596,11 @@
           ]
         }
       ],
-      "narrative": "This file validates the BCS theory of superconductivity and its high-temperature\nextensions by encoding four measurements spanning conventional and unconventional\nsuperconductors. The BCS universal gap ratio 2*Delta/(k_B*T_c) = 3.53 +- 0.02\n(Townsend & Sutton 1961) confirms the weak-coupling BCS prediction of 3.528 = 2*pi/e^gamma\n-- one of the most successful predictions in condensed matter physics. The London\npenetration depth for aluminum (50 +- 5 nm) characterizes the Meissner effect. Niobium\n(T_c = 9.25 K, highest elemental superconductor) is proved consistent with the\nconventional BCS range, while YBCO (T_c = 92 K, Wu et al. 1987) is proved to exceed\nboth the liquid nitrogen temperature (77 K) and the simple BCS limit (~40 K), formally\nfalsifying weak-coupling BCS theory for cuprate superconductors. The Nb and YBCO\ntemperature intervals are proved disjoint, confirming they belong to different\nsuperconductor classes. This connects to spectral gap physics in BandGap.lean and\nBlochTheory.lean.",
+      "narrative": "This file compares four stored superconductor measurements with numerical bands.\nThe specified weak-coupling BCS formula 2*pi*exp(-gamma_E) is analytically enclosed\nin [3.52, 3.54], so its actual value lies within the stored gap-ratio interval\n[3.51, 3.55]. The summary measurement 3.53 +- 0.02 still needs verification against\nthe Townsend & Sutton (1962) table. The microscopic gap equation is not derived.\nThe London depth and critical-temperature bands remain cited inputs. YBCO's\nrecorded [91, 93] K interval excludes the illustrative [0, 40] K band; this is a\nrefutation of that numerical cap, not of every BCS or electron-phonon model.\nThe Nb and YBCO temperature intervals are proved disjoint, which by itself does\nnot determine the pairing mechanism or classify a superconductor.",
       "plain": {
-        "text": "Picture a ruler with an 'allowed' zone painted on it. This file takes four measured superconductor numbers \u2014 a universal **gap ratio** of 3.53 and three temperatures \u2014 and proves each lands inside its zone, except the high-temperature YBCO crystal, which is proved to sit pointedly outside the simpler textbook ceiling and so breaks the simpler theory. It also shows the painted zone for the gap ratio comes from a derived formula (the wider band above it) rather than a copied-in number, and that the conventional and high-temperature materials occupy non-overlapping bands on the ruler.",
-        "confidence": 73,
-        "breaks": "The painted-zone ruler captures the interval and falsification checks but not what a superconducting gap ratio physically is, and the wider derived band looks loose only because Mathlib's Euler-Mascheroni constant is coarsely bracketed.",
+        "text": "Picture a ruler with a measurement and its uncertainty marked on it. The exact gap-ratio formula is proved to land between 3.52 and 3.54, inside the recorded measurement interval from 3.51 to 3.55. Shifting the formula by 0.10 moves it outside and the check rejects it. Other theorems compare the stored London penetration depth and critical temperatures with cited bands.",
+        "confidence": 84,
+        "breaks": "The ruler checks numerical relations. It does not derive the superconducting gap equation, authenticate the experimental record, or assign a statistical confidence level.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"6\" y1=\"62\" x2=\"74\" y2=\"62\" stroke=\"var(--text2)\"/>\n  <line x1=\"16\" y1=\"62\" x2=\"16\" y2=\"57\" stroke=\"var(--text2)\"/>\n  <line x1=\"40\" y1=\"62\" x2=\"40\" y2=\"57\" stroke=\"var(--text2)\"/>\n  <line x1=\"64\" y1=\"62\" x2=\"64\" y2=\"57\" stroke=\"var(--text2)\"/>\n  <path d=\"M8 38 L8 34 L38 34 L38 38\" stroke=\"var(--amber)\"/>\n  <rect x=\"12\" y=\"40\" width=\"22\" height=\"14\" rx=\"1.5\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <circle cx=\"23\" cy=\"47\" r=\"3\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <rect x=\"44\" y=\"40\" width=\"14\" height=\"14\" rx=\"1.5\" stroke=\"var(--red)\"/>\n  <line x1=\"58\" y1=\"47\" x2=\"64\" y2=\"47\" stroke=\"var(--red)\"/>\n  <polyline points=\"61 44 65 47 61 50\" stroke=\"var(--red)\"/>\n  <circle cx=\"69\" cy=\"47\" r=\"3\" fill=\"var(--red)\" stroke=\"var(--red)\"/>\n</svg>"
       }
     },
@@ -22605,7 +22660,7 @@
       "plain": {
         "text": "Think of a photocopier that, by a law of nature, can never make a flawless copy of a page whose contents it does not already know \u2014 the best possible machine still smudges, and there is a hard ceiling of about five parts in six on how faithful the smudge can be. The green line is that ceiling; three real lab attempts (with light, with magnetic spins, with a triple copier) rest right at or just under it, exactly where they should. Above the ceiling the perfect copy is struck out in red: this file proves outright that a flawless copier simply cannot exist. That impossibility proof is the small but genuine **no-cloning** kernel; the rest is faithful bookkeeping, confronting measured numbers against allowed ranges.",
         "confidence": 72,
-        "breaks": "The photocopier image evokes a physical copier, whereas the Lean content is mostly rational fidelity numbers checked against intervals plus a one-line inner-product impossibility over the complex numbers \u2014 not the full Hilbert-space cloning machinery nor the optimality proof of the five-parts-in-six bound.",
+        "breaks": "The photocopier image hides the distinction between universal and restricted-input cloning. The one-to-two-qubit ceiling and its attainment are now proved over actual CPTP channels; general one-to-N and phase-covariant optimality remain separate. Encoded experimental intervals are observations, not derived data.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"10\" y1=\"68\" x2=\"72\" y2=\"68\" stroke=\"var(--text2)\"/>\n  <rect x=\"9\" y=\"46\" width=\"12\" height=\"20\" stroke=\"var(--text2)\"/>\n  <line x1=\"12\" y1=\"53\" x2=\"18\" y2=\"53\" stroke=\"var(--text2)\"/>\n  <line x1=\"12\" y1=\"59\" x2=\"18\" y2=\"59\" stroke=\"var(--text2)\"/>\n  <line x1=\"22\" y1=\"55\" x2=\"40\" y2=\"32\" stroke=\"var(--amber)\"/>\n  <line x1=\"40\" y1=\"32\" x2=\"35\" y2=\"33\" stroke=\"var(--amber)\"/>\n  <line x1=\"40\" y1=\"32\" x2=\"37.5\" y2=\"37\" stroke=\"var(--amber)\"/>\n  <line x1=\"30\" y1=\"28\" x2=\"72\" y2=\"28\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <circle cx=\"42\" cy=\"32\" r=\"2.8\" fill=\"var(--amber)\" stroke=\"var(--amber)\"/>\n  <circle cx=\"52\" cy=\"28\" r=\"2.8\" fill=\"var(--amber)\" stroke=\"var(--amber)\"/>\n  <circle cx=\"62\" cy=\"28\" r=\"2.8\" fill=\"var(--amber)\" stroke=\"var(--amber)\"/>\n  <line x1=\"30\" y1=\"13\" x2=\"60\" y2=\"13\" stroke=\"var(--red)\" stroke-dasharray=\"3 3\"/>\n  <circle cx=\"66\" cy=\"13\" r=\"4\" stroke=\"var(--red)\"/>\n  <line x1=\"63\" y1=\"16\" x2=\"69\" y2=\"10\" stroke=\"var(--red)\"/>\n</svg>"
       }
     },
@@ -23966,11 +24021,11 @@
           ]
         }
       ],
-      "narrative": "This file formalizes the three dimensionless coefficients bounding\nevery physical computation: Mandelstam-Tamm (1945), Margolus-Levitin\n(1998), and Lloyd (2000). Each is stated as a rational literal to\n5-digit precision against the exact irrational \u03c0/2 or 2/\u03c0; containment\nin the designated bound bands is closed by norm_num. The file sits\nalongside LandauerTest (energy per bit) and InformationEngineTest\n(work per bit) to complete the information-thermodynamic triangle:\nenergy, work, and time per bit of quantum evolution. Domain:\ninformation_theory, extending the domain from 14 to 17 entries and\nmatching the current cosmology_gravity and quantum_gravity sizes.",
+      "narrative": "This file checks rational reference intervals for the Mandelstam-Tamm,\nMargolus-Levitin, and Lloyd coefficients. It also proves the finite-spectrum\nMargolus-Levitin inequality for normalized complex states and exhibits a\nstate attaining \u03c0/2. Exact coefficient membership links that model theorem\nto the stored rounding interval. This is a mathematical derivation and a\nreference-value check; no independent experiment or new observation is added.\nThe theorem over the older opaque general evolution carrier remains axiomatic.",
       "plain": {
-        "text": "Think of a cosmic speedometer whose needle is pinned against a hard ceiling that no machine anywhere in the universe can push past \u2014 not even the machine reading its own dial. This file writes down three such universal limit numbers (the **quantum speed limit** coefficients \u03c0/2, \u03c0/2, and 2/\u03c0) to four decimals and double-checks the arithmetic: that two of the three sit at the very same mark, and that the third is the exact reciprocal-times-two of the first, so the two factors multiply to land on 1. It also plants the red flag a future experiment could trip \u2014 a reading below the limit would mean someone's report, or the rulebook, is wrong.",
+        "text": "Like weighted clock hands that must turn far enough before their arrows cancel, an isolated quantum system needs a minimum amount of energy times time to evolve into an orthogonal state. This file records three related reference coefficients: \u03c0/2 for the Mandelstam-Tamm and Margolus-Levitin bounds, and its reciprocal 2/\u03c0 for the corresponding transition-rate ceiling. It checks their rounded values and derives the Margolus-Levitin bound for finite spectral evolution. An explicit normalized two-level state reaches equality.",
         "confidence": 75,
-        "breaks": "The gauge shows the limit as a fully enforced wall, but the file mainly records the three coefficients and cross-checks their identities (MT=ML, product=1) plus a falsifier; the physical inequality is a separate derivation and the Margolus-Levitin version stays an axiom.",
+        "breaks": "The finite-state proof assumes a time-independent spectrum, nonnegative energies above a reference, and unitary Schr\u00f6dinger evolution. It does not cover arbitrary driven or open systems. The stored intervals describe reference-value rounding, not apparatus uncertainty; the older general-carrier Margolus-Levitin axiom remains unresolved.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M 10 56 A 30 30 0 0 1 70 56\" stroke=\"var(--text2)\"/>\n  <line x1=\"33\" y1=\"25\" x2=\"47\" y2=\"25\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <circle cx=\"38\" cy=\"25\" r=\"1.7\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"42\" cy=\"25\" r=\"1.7\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"40\" y1=\"53\" x2=\"40\" y2=\"27\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <line x1=\"40\" y1=\"53\" x2=\"62\" y2=\"42\" stroke=\"var(--amber)\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"41\" r=\"2.2\" fill=\"var(--amber)\" stroke=\"var(--amber)\"/>\n  <circle cx=\"40\" cy=\"56\" r=\"3\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"15\" y1=\"56\" x2=\"15\" y2=\"45\" stroke=\"var(--red)\"/>\n  <polygon points=\"15,45 24,48 15,51\" fill=\"var(--red)\" stroke=\"var(--red)\"/>\n</svg>"
       }
     },
@@ -24409,12 +24464,12 @@
     }
   },
   "stats": {
-    "files_with_references": 301,
-    "files_with_narratives": 392,
-    "files_with_plain": 447,
-    "total_entries": 1426,
+    "files_with_references": 302,
+    "files_with_narratives": 393,
+    "files_with_plain": 450,
+    "total_entries": 1428,
     "by_type": {
-      "PAPER": 1206,
+      "PAPER": 1208,
       "TEXTBOOK": 210,
       "EXPERIMENT": 3,
       "OPEN": 7
