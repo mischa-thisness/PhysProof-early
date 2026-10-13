@@ -1,0 +1,28 @@
+ℹ [3381/3381] Built PhysProof.Physics.QFT.Constructive.WilsonPositivePairing (1.8s)
+info: PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean:269:0: @integrable_matrixPairing : ∀ {X : Type u_2} [inst : MeasurableSpace X] {N : ℕ} (μ : Measure X) [IsFiniteMeasure μ]
+  {K : X × X → ℝ},
+  BoundedMeasurable K →
+    ∀ (F G : X → ↥(GaugeGroup N)),
+      Measurable F → Measurable G → Integrable (fun p ↦ K p * normalizedTrace (F p.1 * (G p.2)⁻¹)) (μ.prod μ)
+info: PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean:270:0: @matrixPairing_self_nonneg : ∀ {X : Type u_2} [inst : MeasurableSpace X] {N : ℕ} (μ : Measure X) [IsFiniteMeasure μ]
+  {K : X × X → ℝ},
+  BoundedMeasurable K → ScalarPositive μ K → ∀ (F : X → ↥(GaugeGroup N)), Measurable F → 0 ≤ matrixPairing μ K F F
+info: PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean:271:0: @matrixPairing_sq_le : ∀ {X : Type u_2} [inst : MeasurableSpace X] {N : ℕ} (μ : Measure X) [IsFiniteMeasure μ]
+  {K : X × X → ℝ},
+  BoundedMeasurable K →
+    (∀ (x y : X), K (x, y) = K (y, x)) →
+      ScalarPositive μ K →
+        ∀ (F G : X → ↥(GaugeGroup N)),
+          Measurable F → Measurable G → matrixPairing μ K F G ^ 2 ≤ matrixPairing μ K F F * matrixPairing μ K G G
+info: PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean:272:0: @scalarPositive_exp_sum_normalizedTrace : ∀ {X : Type u_2} [inst : MeasurableSpace X] {N : ℕ} {J : Type u_3}
+  [inst_1 : Fintype J] (μ : Measure X) [IsFiniteMeasure μ] (A : J → X → ↥(GaugeGroup N)),
+  (∀ (j : J), Measurable (A j)) →
+    ∀ {t : ℝ}, 0 ≤ t → ScalarPositive μ fun p ↦ Real.exp (t * ∑ j, normalizedTrace (A j p.1 * (A j p.2)⁻¹))
+info: PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean:297:0: 'PhysProof.WilsonPositivePairing.integrable_matrixPairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean:298:0: 'PhysProof.WilsonPositivePairing.matrixPairing_self_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean:299:0: 'PhysProof.WilsonPositivePairing.matrixPairing_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean:300:0: 'PhysProof.WilsonPositivePairing.scalarPositive_exp_sum_normalizedTrace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean:301:0: 'PhysProof.WilsonPositivePairing.twoPointSU2_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3381 jobs).

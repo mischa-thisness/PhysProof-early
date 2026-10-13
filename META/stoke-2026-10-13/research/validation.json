@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "kind": "research_source_and_document_validation",
+  "recorded_at_utc": "2026-10-13T15:56:04.223205+00:00",
+  "author": "Codex research worker",
+  "task": "stoke-research-2026-10-13",
+  "base": "f965fdf8438e21d9178a0a6d2ea298c49b904fdf",
+  "checks": {
+    "markdown_local_links": 40,
+    "missing_links": 0,
+    "git_diff_check": "pass",
+    "source_manifest_json": "parsed",
+    "original_pdf": "all 11 pages read and rendered",
+    "equation_corrections": "visually inspected and confirmed against official errata"
+  },
+  "document_sha256": {
+    "docs/STOCHASTIC-SUPEROPTIMIZATION.md": "b65fefe7b42913853173e7b25bd1e06fe42b1221028aec8dc267003236db674a",
+    "reports/Stochastic superoptimization for PhysProof.md": "2586b16d6f6f7391fcc408fee99e28231deb0450706508299edc1286ee8fa15a",
+    "META/stoke-2026-10-13/research/paper-notes.md": "506f2eae4afcf830bd8a48a23d4202fd5f277a57306b8991cf12567013933b40"
+  },
+  "links": [
+    {
+      "document": "docs/STOCHASTIC-SUPEROPTIMIZATION.md",
+      "target": "reports/Stochastic superoptimization for PhysProof.md",
+      "source_kind": "own-base-or-authored"
+    },
+    {
+      "document": "docs/STOCHASTIC-SUPEROPTIMIZATION.md",
+      "target": "META/stoke-2026-10-13/research/sources.json",
+      "source_kind": "own-base-or-authored"
+    },
+    {
+      "document": "docs/STOCHASTIC-SUPEROPTIMIZATION.md",
+      "target": "META/stoke-2026-10-13/integration",
+      "source_kind": "pending-worker-dependency"
+    },
+    {
+      "document": "docs/STOCHASTIC-SUPEROPTIMIZATION.md",
+      "target": "META/stoke-2026-10-13/proof/validation.json",
+      "source_kind": "pending-worker-dependency"
+    },
+    {
+      "document": "docs/STOCHASTIC-SUPEROPTIMIZATION.md",
+      "target": "META/stoke-2026-10-13/research/validation.json",
+      "source_kind": "own-base-or-authored"
+    },
+    {
+      "document": "docs/STOCHASTIC-SUPEROPTIMIZATION.md",
+      "target": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+      "source_kind": "pending-worker-dependency"
+    },
+    {
+      "document": "docs/STOCHASTIC-SUPEROPTIMIZATION.md",
+      "target": "scripts/stoke-superopt.py",
+      "source_kind": "pending-worker-dependency"
+    },
+    {
+      "document": "docs/STOCHASTIC-SUPEROPTIMIZATION.md",
+      "target": "tests/test-stoke-superopt.py",
+      "source_kind": "pending-worker-dependency"
+    },
+    {
+      "document": "docs/STOCHASTIC-SUPEROPTIMIZATION.md",
+      "target": "META/stoke-2026-10-13/integration/experiment.json",
+      "source_kind": "pending-worker-dependency"
+    },
+    {
+      "document": "docs/STOCHASTIC-SUPEROPTIMIZATION.md",
+      "target": "PhysProof/Foundations/ItFromBit/ShortGapDetector.lean",
+      "source_kind": "own-base-or-authored"
+    },
+    {
+      "document": "docs/STOCHASTIC-SUPEROPTIMIZATION.md",
+      "target": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "source_kind": "own-base-or-authored"
+    },
+    {
+      "document": "docs/STOCHASTIC-SUPEROPTIMIZATION.md",
+      "target": "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
+      "source_kind": "own-base-or-authored"
+    },
+    {
+      "document": "docs/STOCHASTIC-SUPEROPTIMIZATION.md",
+      "target": "PhysProof/Foundations/ProofEconomy/Goodhart.lean",
+      "source_kind": "own-base-or-authored"
+    },
+    {
+      "document": "docs/STOCHASTIC-SUPEROPTIMIZATION.md",
+      "target": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "source_kind": "own-base-or-authored"
+    },
+    {
+      "document": "docs/STOCHASTIC-SUPEROPTIMIZATION.md",
+      "target": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean",
+      "source_kind": "own-base-or-authored"
+    },
+    {
+      "document": "docs/STOCHASTIC-SUPEROPTIMIZATION.md",
+      "target": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+      "source_kind": "own-base-or-authored"
+    },
+    {
+      "document": "reports/Stochastic superoptimization for PhysProof.md",
+      "target": "META/stoke-2026-10-13/integration",
+      "source_kind": "pending-worker-dependency"
+    },
+    {
+      "document": "reports/Stochastic superoptimization for PhysProof.md",
+      "target": "PhysProof/Foundations/ItFromBit/ShortGapDetector.lean",
+      "source_kind": "own-base-or-authored"
+    },
+    {
+      "document": "reports/Stochastic superoptimization for PhysProof.md",
+      "target": "docs/STOCHASTIC-SUPEROPTIMIZATION.md",
+      "source_kind": "own-base-or-authored"
+    },
+    {
+      "document": "reports/Stochastic superoptimization for PhysProof.md",
+      "target": "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
+      "source_kind": "own-base-or-authored"
+    },
+    {
+      "document": "reports/Stochastic superoptimization for PhysProof.md",
+      "target": "PhysProof/Foundations/ItFromBit/ShortGapDetector.lean",
+      "source_kind": "own-base-or-authored"
+    },
+    {
+      "document": "reports/Stochastic superoptimization for PhysProof.md",
+      "target": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "source_kind": "own-base-or-authored"
+    },
+    {
+      "document": "reports/Stochastic superoptimization for PhysProof.md",
+      "target": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+      "source_kind": "pending-worker-dependency"
+    },
+    {
+      "document": "reports/Stochastic superoptimization for PhysProof.md",
+      "target": "scripts/stoke-superopt.py",
+      "source_kind": "pending-worker-dependency"
+    },
+    {
+      "document": "reports/Stochastic superoptimization for PhysProof.md",
+      "target": "META/stoke-2026-10-13/integration/experiment.json",
+      "source_kind": "pending-worker-dependency"
+    },
+    {
+      "document": "reports/Stochastic superoptimization for PhysProof.md",
+      "target": "META/stoke-2026-10-13/integration/experiment.json",
+      "source_kind": "pending-worker-dependency"
+    },
+    {
+      "document": "reports/Stochastic superoptimization for PhysProof.md",
+      "target": "META/stoke-2026-10-13/integration/experiment.json",
+      "source_kind": "pending-worker-dependency"
+    },
+    {
+      "document": "reports/Stochastic superoptimization for PhysProof.md",
+      "target": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+      "source_kind": "pending-worker-dependency"
+    },
+    {
+      "document": "reports/Stochastic superoptimization for PhysProof.md",
+      "target": "META/stoke-2026-10-13/proof/validation.json",
+      "source_kind": "pending-worker-dependency"
+    },
+    {
+      "document": "reports/Stochastic superoptimization for PhysProof.md",
+      "target": "scripts/stoke-superopt.py",
+      "source_kind": "pending-worker-dependency"
+    },
+    {
+      "document": "reports/Stochastic superoptimization for PhysProof.md",
+      "target": "tests/test-stoke-superopt.py",
+      "source_kind": "pending-worker-dependency"
+    },
+    {
+      "document": "reports/Stochastic superoptimization for PhysProof.md",
+      "target": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+      "source_kind": "own-base-or-authored"
+    },
+    {
+      "document": "META/stoke-2026-10-13/research/paper-notes.md",
+      "target": "PhysProof/Foundations/ItFromBit/ShortGapDetector.lean",
+      "source_kind": "own-base-or-authored"
+    },
+    {
+      "document": "META/stoke-2026-10-13/research/paper-notes.md",
+      "target": "PhysProof/Foundations/ItFromBit/ShortGapDetector.lean",
+      "source_kind": "own-base-or-authored"
+    },
+    {
+      "document": "META/stoke-2026-10-13/research/paper-notes.md",
+      "target": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "source_kind": "own-base-or-authored"
+    },
+    {
+      "document": "META/stoke-2026-10-13/research/paper-notes.md",
+      "target": "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
+      "source_kind": "own-base-or-authored"
+    },
+    {
+      "document": "META/stoke-2026-10-13/research/paper-notes.md",
+      "target": "PhysProof/Foundations/ProofEconomy/Goodhart.lean",
+      "source_kind": "own-base-or-authored"
+    },
+    {
+      "document": "META/stoke-2026-10-13/research/paper-notes.md",
+      "target": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "source_kind": "own-base-or-authored"
+    },
+    {
+      "document": "META/stoke-2026-10-13/research/paper-notes.md",
+      "target": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean",
+      "source_kind": "own-base-or-authored"
+    },
+    {
+      "document": "META/stoke-2026-10-13/research/paper-notes.md",
+      "target": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+      "source_kind": "own-base-or-authored"
+    }
+  ],
+  "limits": [
+    "No Lean build run by this documentation worker. See proof worker receipt and combined integration receipt.",
+    "Links to new proof/tool artifacts checked in their owning worker worktrees pending exact-commit integration.",
+    "Original STOKE benchmarks and x86 validator not reproduced.",
+    "No canonical-main landing or publication claim."
+  ],
+  "proof_evidence_inspected": {
+    "path": "META/stoke-2026-10-13/proof/validation.json",
+    "source_sha256": "e821dbbb43e32568fc4bacce2f939d58dd5fd5a62b3d32208aeb2ffb0e80f4ad",
+    "result": "870-job wrapper build passed;13pure-kernel guards",
+    "commit": "df4960e1791d75fe902318852d46beba0164d4ff"
+  }
+}

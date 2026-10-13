@@ -1,0 +1,82 @@
+{
+  "id": "precision-ladder",
+  "author": "Codex app publication integrator with independent source review",
+  "recorded_at": "2026-10-13T20:12:15.170826+00:00",
+  "supersedes_receipt": {
+    "path": "META/app-current-2026-10-13/glossary/precision-ladder.json",
+    "sha256": "cf1060bcafcbb8ef01b8d3afaa6b6a0702af304fb324aaf73948efcb8b30653b"
+  },
+  "entry": {
+    "id": "precision-ladder",
+    "title": "Precision ladder",
+    "category": {
+      "id": "sec-data",
+      "title": "Data sources"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A precision ladder compares reported relative uncertainties, uncertainty divided by the absolute central value, on a logarithmic axis. PhysProof’s current empirical report presents this comparison as an uncertainty atlas, grouped by domain.</p>\n<p class=\"entry-scope\">A plotted record needs a finite nonzero central value and a finite positive uncertainty. Records without a usable ratio remain available in the list. The displayed uncertainty is not automatically a standard deviation or confidence interval, and smaller relative uncertainty is not a uniform measure of statistical significance or proof strength.</p>\n<p>Sources: <code>dashboard/src/html/client-app.js</code> (older precision-ladder function), <code>dashboard/src/html/validation-report.js</code> (current uncertainty atlas), <code>docs/DASHBOARD-GUIDE.md</code> and <a href=\"https://physics.nist.gov/cuu/Uncertainty/coverage.html\" target=\"_blank\" rel=\"noopener\">NIST uncertainty conventions</a>.</p>\n",
+    "review": {
+      "source": "dashboard/src/html/client-app.js",
+      "sources": [
+        "dashboard/src/html/validation-report.js",
+        "docs/DASHBOARD-GUIDE.md",
+        "https://physics.nist.gov/cuu/Uncertainty/coverage.html"
+      ],
+      "date": "2026-10-13",
+      "source_revision": "5d93177998194fdcc039aaf522a2ee29ed73503b",
+      "scope": "Local semantic review of the final app freshness and interaction repairs by Codex integrator and independent reviewer a1_reflection_map. Reader-facing definitions retained; external source dates inherited, not re-fetched."
+    },
+    "match_terms": [
+      "precision ladder",
+      "relative uncertainty"
+    ],
+    "source_references": [
+      "dashboard/src/html/client-app.js",
+      "dashboard/src/html/validation-report.js",
+      "docs/DASHBOARD-GUIDE.md",
+      "https://physics.nist.gov/cuu/Uncertainty/coverage.html"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Distinguished the older named precision ladder from the current uncertainty atlas; checked ratio eligibility and uncertainty-convention limits."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "dashboard/src/html/client-app.js",
+        "lines_or_sections": "final app freshness and interaction repairs diff and unchanged glossary-relevant source sections",
+        "supports": "The final client leaves the uncertainty atlas and precision semantics unchanged. The retained definition still distinguishes uncertainty and logarithmic precision from proof completeness or independent experiment verification.",
+        "revision_or_access_date": "Git revision 5d93177998194fdcc039aaf522a2ee29ed73503b",
+        "sha256_if_local": "2c5a895e10556d39646fc90a80262c0e33a43f49aa1c52b5a2abfaabec81b1df"
+      },
+      {
+        "path_or_url": "dashboard/src/html/validation-report.js",
+        "lines_or_sections": "evReviewedRow and evReviewDetails; evPrecision and evAtlas",
+        "supports": "The repair only changes evReviewedRow provenance matching. evPrecision and uncertainty-atlas inclusion, domain grouping, logarithmic scale and uncertainty semantics are unchanged. The existing definition and uncertainty caveats remain faithful.",
+        "revision_or_access_date": "Git revision 5d93177998194fdcc039aaf522a2ee29ed73503b",
+        "sha256_if_local": "2a4bb27fbf2388605bacbf178f425adad3dde0fafba824b9ec0bc014ff964c76"
+      },
+      {
+        "path_or_url": "docs/DASHBOARD-GUIDE.md",
+        "lines_or_sections": "125-138",
+        "supports": "Names the current empirical report an uncertainty atlas.",
+        "revision_or_access_date": "Git revision 5d93177998194fdcc039aaf522a2ee29ed73503b",
+        "sha256_if_local": "b188cf56dd9c45814c24743f78041e0c96e0127bed7f248803d42add836fb6e9"
+      },
+      {
+        "path_or_url": "https://physics.nist.gov/cuu/Uncertainty/coverage.html",
+        "lines_or_sections": "Expanded uncertainty and coverage factor",
+        "supports": "Distinguishes standard and expanded uncertainty and their confidence conventions.",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null
+      }
+    ],
+    "findings": [
+      "The final client leaves the uncertainty atlas and precision semantics unchanged. The retained definition still distinguishes uncertainty and logarithmic precision from proof completeness or independent experiment verification.",
+      "All 631 reader-facing entry fingerprints and pictograph source bytes are retained."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Local semantic and production-shape review only; no new physical claim or external-source authentication."
+  }
+}

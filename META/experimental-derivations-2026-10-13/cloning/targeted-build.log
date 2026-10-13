@@ -1,0 +1,1300 @@
+⚠ [8267/8317] Replayed QuantumInfo.ForMathlib.Matrix
+warning: QuantumInfo/ForMathlib/Matrix.lean:323:6: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm
+warning: QuantumInfo/ForMathlib/Matrix.lean:323:6: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm
+warning: QuantumInfo/ForMathlib/Matrix.lean:1243:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: QuantumInfo/ForMathlib/Matrix.lean:1320:48: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  simp [Algebra.algebraMap_eq_smul_one,̵ ̵m̵u̵l̵_̵a̵s̵s̵o̵c̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1427:10: `IsSelfAdjoint.spectrum_nonempty` has been deprecated: Use `ContinuousFunctionalCalculus.spectrum_nonempty a ha` instead.
+⚠ [8268/8317] Replayed QuantumInfo.ForMathlib.IsMaximalSelfAdjoint
+warning: QuantumInfo/ForMathlib/IsMaximalSelfAdjoint.lean:6:7: 'Mathlib.Analysis.Matrix' has been deprecated: please replace this import by
+
+import Mathlib.Analysis.Matrix.Normed
+
+
+Note: This linter can be disabled with `set_option linter.deprecated.module false`
+⚠ [8271/8317] Replayed QuantumInfo.ForMathlib.HermitianMat.Basic
+warning: QuantumInfo/ForMathlib/HermitianMat/Basic.lean:452:2: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm
+⚠ [8276/8317] Replayed QuantumInfo.ForMathlib.HermitianMat.Inner
+warning: QuantumInfo/ForMathlib/HermitianMat/Inner.lean:276:17: This simp argument is unused:
+  LinearMap.mem_ker
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵e̵m̵_̵k̵e̵r̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵t̵o̵E̵u̵c̵l̵i̵d̵e̵a̵n̵L̵i̵n̵,̵[̲M̲a̲t̲r̲i̲x̲.̲t̲o̲E̲u̲c̲l̲i̲d̲e̲a̲n̲L̲i̲n̲,̲ Matrix.toLpLin_apply, Matrix.mulVec_mulVec] at h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/HermitianMat/Inner.lean:278:17: This simp argument is unused:
+  WithLp.ofLp_toLp
+
+Hint: Omit it from the simp argument list.
+  simp only [WithLp.ofLp_t̵o̵L̵p̵,̵ ̵W̵i̵t̵h̵L̵p̵.̵o̵f̵L̵p̵_̵zero, EuclideanSpace.single] at h2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/HermitianMat/Inner.lean:351:0: Definition `HermitianMat.InnerProductCore` of class type must be marked with `@[reducible]` or `@[implicit_reducible]`
+warning: QuantumInfo/ForMathlib/HermitianMat/Inner.lean:515:22: This simp argument is unused:
+  Finset.sum_ite_eq'
+
+Hint: Omit it from the simp argument list.
+  simp only [inner_eq_re_trace, mat_one, Matrix.trace, Matrix.diag_apply, Matrix.one_apply,
+  ̲  ̲ ̲ ̲F̵i̵n̵s̵e̵t̵.̵s̵u̵m̵_̵i̵t̵e̵_̵e̵q̵'̵,̵ ̵Finset.mem_univ, ↑reduceIte, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one,
+  ̲  ̲ ̲ ̲RCLike.natCast_re]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/HermitianMat/Inner.lean:515:42: This simp argument is unused:
+  Finset.mem_univ
+
+Hint: Omit it from the simp argument list.
+  simp only [inner_eq_re_trace, mat_one, Matrix.trace, Matrix.diag_apply,
+  ̵  ̵ ̵ ̵Matrix.one_apply,
+  ̲  ̲ ̲ ̲Finset.sum_ite_eq', F̵i̵n̵s̵e̵t̵.̵m̵e̵m̵_̵u̵n̵i̵v̵,̵ ̵↑reduceIte,
+  ̵  ̵ ̵ ̵Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one,
+  ̲  ̲ ̲ ̲RCLike.natCast_re]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8277/8317] Replayed QuantumInfo.ForMathlib.Isometry
+warning: QuantumInfo/ForMathlib/Isometry.lean:293:15: `Matrix.ofLp_toEuclideanLin_apply` has been deprecated: Use `Matrix.ofLp_toLpLin` instead
+
+Note: The updated constant has a different type:
+  ∀ {m : Type u_1} {n : Type u_2} {R : Type u_4} [inst : Fintype n] [inst_1 : DecidableEq n] [inst_2 : CommRing R]
+    (p q : ENNReal) (A : Matrix m n R) (x : WithLp p (n → R)), (((toLpLin p q) A) x).ofLp = (toLin' A) x.ofLp
+instead of
+  ∀ {𝕜 : Type u_3} [inst : RCLike 𝕜] {m : Type u_7} {n : Type u_8} [inst_1 : Fintype n] [inst_2 : DecidableEq n]
+    (M : Matrix m n 𝕜) (v : EuclideanSpace 𝕜 n), ((toEuclideanLin M) v).ofLp = M *ᵥ v.ofLp
+warning: QuantumInfo/ForMathlib/Isometry.lean:333:0: Definition `Commute.isSymmetric_directSumDecomposition` of class type must be marked with `@[reducible]` or `@[implicit_reducible]`
+warning: QuantumInfo/ForMathlib/Isometry.lean:469:30: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm
+warning: QuantumInfo/ForMathlib/Isometry.lean:470:5: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm
+warning: QuantumInfo/ForMathlib/Isometry.lean:489:5: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm
+warning: QuantumInfo/ForMathlib/Isometry.lean:490:5: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm
+warning: QuantumInfo/ForMathlib/Isometry.lean:495:5: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm
+warning: QuantumInfo/ForMathlib/Isometry.lean:496:5: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm
+warning: QuantumInfo/ForMathlib/Isometry.lean:503:6: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm
+warning: QuantumInfo/ForMathlib/Isometry.lean:503:6: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm
+warning: QuantumInfo/ForMathlib/Isometry.lean:513:6: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm
+warning: QuantumInfo/ForMathlib/Isometry.lean:513:6: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm
+warning: QuantumInfo/ForMathlib/Isometry.lean:532:189: This simp argument is unused:
+  mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  simp_all +decide [̵ ̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵,̵[̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲V̲e̲c̲,̲
+  ̲  ̲ ̲ ̲dotProduct, Finset.mul_sum _ _ _, mul_assoc, m̵u̵l̵_̵c̵o̵m̵m̵,̵ ̵m̵u̵l̵_̵l̵e̵f̵t̵_̵c̵o̵m̵m̵ ̵]̵m̲u̲l̲_̲c̲o̲m̲m̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:534:58: This simp argument is unused:
+  mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  simp +decide [ ̵Matrix.mul_apply, mul_assoc, mul_comm, m̵u̵l̵_̵l̵e̵f̵t̵_̵c̵o̵m̵m̵,̵ ̵Finset.mul_sum _ _ _, Finset.sum_mul ̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:534:73: This simp argument is unused:
+  Finset.mul_sum _ _ _
+
+Hint: Omit it from the simp argument list.
+  simp +decide [̵ ̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵[̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲_̲a̲p̲p̲l̲y̲,̲ mul_assoc, mul_comm, mul_left_comm, F̵i̵n̵s̵e̵t̵.̵m̵u̵l̵_̵s̵u̵m̵ ̵_̵ ̵_̵ ̵_̵,̵ ̵F̵i̵n̵s̵e̵t̵.̵s̵u̵m̵_̵m̵u̵l̵ ̵]̵F̲i̲n̲s̲e̲t̲.̲s̲u̲m̲_̲m̲u̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:538:30: This simp argument is unused:
+  Finset.mul_sum _ _ _
+
+Hint: Omit it from the simp argument list.
+  simp_all +decide [̵ ̵i̵n̵n̵e̵r̵,̵ ̵F̵i̵n̵s̵e̵t̵.̵m̵u̵l̵_̵s̵u̵m̵ ̵_̵ ̵_̵ ̵_̵,̵[̲i̲n̲n̲e̲r̲,̲ mul_assoc, mul_comm, m̵u̵l̵_̵l̵e̵f̵t̵_̵c̵o̵m̵m̵ ̵]̵m̲u̲l̲_̲l̲e̲f̲t̲_̲c̲o̲m̲m̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:538:52: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  simp_all +decide [ ̵inner, Finset.mul_sum _ _ _, mul_a̵s̵s̵o̵c,̵ ̵m̵u̵l̵_̵c̵omm, mul_left_comm ̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:538:63: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  simp_all +decide [ ̵inner, Finset.mul_sum _ _ _, mul_assoc, mul_c̵o̵m̵m̵,̵ ̵m̵u̵l_̵l̵eft_comm ̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:538:73: This simp argument is unused:
+  mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  simp_all +decide [̵ ̵i̵n̵n̵e̵r̵,̵[̲i̲n̲n̲e̲r̲,̲ Finset.mul_sum _ _ _, mul_assoc, m̵u̵l̵_̵c̵o̵m̵m̵,̵ ̵m̵u̵l̵_̵l̵e̵f̵t̵_̵c̵o̵m̵m̵ ̵]̵m̲u̲l̲_̲c̲o̲m̲m̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:549:13: `Matrix.toEuclideanLin_apply` has been deprecated: Use `Matrix.toLpLin_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {m : Type u_1} {n : Type u_2} {R : Type u_4} [inst : Fintype n] [inst_1 : DecidableEq n] [inst_2 : CommRing R]
+    (p q : ENNReal) (M : Matrix m n R) (v : WithLp p (n → R)), ((toLpLin p q) M) v = WithLp.toLp q (M *ᵥ v.ofLp)
+instead of
+  ∀ {𝕜 : Type u_3} [inst : RCLike 𝕜] {m : Type u_7} {n : Type u_8} [inst_1 : Fintype n] [inst_2 : DecidableEq n]
+    (M : Matrix m n 𝕜) (v : EuclideanSpace 𝕜 n), (toEuclideanLin M) v = WithLp.toLp 2 (M *ᵥ v.ofLp)
+warning: QuantumInfo/ForMathlib/Isometry.lean:550:4: `EuclideanSpace.ofLp_single` has been deprecated: Use `PiLp.ofLp_single` instead
+
+Note: The updated constant has a different type:
+  ∀ (p : ENNReal) {ι : Type u_2} {β : ι → Type u_4} [inst : DecidableEq ι] [inst_1 : (i : ι) → Zero (β i)] (i : ι)
+    (a : β i), (PiLp.single p i a).ofLp = Pi.single i a
+instead of
+  ∀ {ι : Type u_1} {𝕜 : Type u_3} [inst : RCLike 𝕜] [inst_1 : DecidableEq ι] (i : ι) (a : 𝕜),
+    (EuclideanSpace.single i a).ofLp = Pi.single i a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.ofLp_single` to `PiLp.ofLp_single x`).
+warning: QuantumInfo/ForMathlib/Isometry.lean:571:47: This simp argument is unused:
+  h_simp2
+
+Hint: Omit it from the simp argument list.
+  simp +decide [̵ ̵h̵i̵j̵,̵ ̵h̵_̵s̵i̵m̵p̵2̵ ̵]̵[̲h̲i̲j̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:574:44: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  simp +decide [̵ ̵m̵u̵l̵_̵a̵s̵s̵o̵c̵,̵ ̵m̵u̵l̵_̵c̵o̵m̵m̵,̵[̲m̲u̲l̲_̲c̲o̲m̲m̲,̲ mul_left_comm, Finset.mul_sum _ _ _̵ ̵]̵_̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:577:55: This simp argument is unused:
+  Finset.sum_mul
+
+Hint: Omit it from the simp argument list.
+  simp_all +decide [̵ ̵m̵u̵l̵_̵c̵o̵m̵m̵,̵[̲m̲u̲l̲_̲c̲o̲m̲m̲,̲ Finset.mul_sum _ _ _̵,̵ ̵F̵i̵n̵s̵e̵t̵.̵s̵u̵m̵_̵m̵u̵l̵ ̵]̵_̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:578:59: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  simp_all +decide [ ̵mul_assoc, mul_c̵o̵m̵m̵,̵ ̵m̵u̵l_̵l̵eft_comm, Finset.mul_sum _ _ _ ̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Isometry.lean:578:84: This simp argument is unused:
+  Finset.mul_sum _ _ _
+
+Hint: Omit it from the simp argument list.
+  simp_all +decide [̵ ̵m̵u̵l̵_̵a̵s̵s̵o̵c̵,̵[̲m̲u̲l̲_̲a̲s̲s̲o̲c̲,̲ mul_comm, m̵u̵l̵_̵l̵e̵f̵t̵_̵c̵o̵m̵m̵,̵ ̵F̵i̵n̵s̵e̵t̵.̵m̵u̵l̵_̵s̵u̵m̵ ̵_̵ ̵_̵ ̵_̵ ̵]̵m̲u̲l̲_̲l̲e̲f̲t̲_̲c̲o̲m̲m̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8278/8317] Replayed QuantumInfo.ForMathlib.HermitianMat.NonSingular
+warning: QuantumInfo/ForMathlib/HermitianMat/NonSingular.lean:103:10: This simp argument is unused:
+  WithLp.toLp
+
+Hint: Omit it from the simp argument list.
+  simp [̵W̵i̵t̵h̵L̵p̵.̵t̵o̵L̵p̵]̵ ̵at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8280/8317] Replayed QuantumInfo.ForMathlib.Unitary
+warning: QuantumInfo/ForMathlib/Unitary.lean:25:20: `unitary.mem_iff` has been deprecated: Use `Unitary.mem_iff` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mem_iff` to `Unitary.mem_iff x`).
+warning: QuantumInfo/ForMathlib/Unitary.lean:30:20: `unitary.mem_iff` has been deprecated: Use `Unitary.mem_iff` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mem_iff` to `Unitary.mem_iff x`).
+warning: QuantumInfo/ForMathlib/Unitary.lean:71:4: declaration uses `sorry`
+⚠ [8282/8317] Replayed QuantumInfo.ForMathlib.HermitianMat.Proj
+warning: QuantumInfo/ForMathlib/HermitianMat/Proj.lean:99:35: This simp argument is unused:
+  LinearMap.toMatrix_apply
+
+Hint: Omit it from the simp argument list.
+  simp +decide [̵ ̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵M̵u̵l̵V̵e̵c̵,̵ ̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵t̵o̵M̵a̵t̵r̵i̵x̵_̵a̵p̵p̵l̵y̵ ̵]̵[̲M̲a̲t̲r̲i̲x̲.̲v̲e̲c̲M̲u̲l̲V̲e̲c̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/HermitianMat/Proj.lean:106:51: This simp argument is unused:
+  EuclideanSpace.inner_single_right
+
+Hint: Omit it from the simp argument list.
+  s̵i̵m̵p̵ ̵+̵d̵e̵c̵i̵d̵e̵ ̵[̵ ̵i̵n̵n̵e̵r̵,̵ ̵E̵u̵c̵l̵i̵d̵e̵a̵n̵S̵p̵a̵c̵e̵.̵i̵n̵n̵e̵r̵_̵s̵i̵n̵g̵l̵e̵_̵r̵i̵g̵h̵t̵ ̵]̵s̲i̲m̲p̲ ̲+̲d̲e̲c̲i̲d̲e̲ ̲[̲i̲n̲n̲e̲r̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/HermitianMat/Proj.lean:107:102: This simp argument is unused:
+  LinearMap.toMatrix_apply
+
+Hint: Omit it from the simp argument list.
+  simp +decide [̵ ̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵t̵o̵M̵a̵t̵r̵i̵x̵_̵a̵p̵p̵l̵y̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵,̵ ̵d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵ ̵]̵[̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲V̲e̲c̲,̲
+  ̲ ̲ ̲ ̲ ̲d̲o̲t̲P̲r̲o̲d̲u̲c̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/HermitianMat/Proj.lean:107:128: This simp argument is unused:
+  Matrix.mulVec
+
+Hint: Omit it from the simp argument list.
+  simp +decide [̵ ̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵t̵o̵M̵a̵t̵r̵i̵x̵_̵a̵p̵p̵l̵y̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵,̵ ̵d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵ ̵]̵[̲L̲i̲n̲e̲a̲r̲M̲a̲p̲.̲t̲o̲M̲a̲t̲r̲i̲x̲_̲a̲p̲p̲l̲y̲,̲
+  ̲ ̲ ̲ ̲ ̲d̲o̲t̲P̲r̲o̲d̲u̲c̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/HermitianMat/Proj.lean:107:143: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  simp +decide [̵ ̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵t̵o̵M̵a̵t̵r̵i̵x̵_̵a̵p̵p̵l̵y̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵,̵ ̵d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵ ̵]̵[̲L̲i̲n̲e̲a̲r̲M̲a̲p̲.̲t̲o̲M̲a̲t̲r̲i̲x̲_̲a̲p̲p̲l̲y̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲m̲u̲l̲V̲e̲c̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/HermitianMat/Proj.lean:107:83: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: QuantumInfo/ForMathlib/HermitianMat/Proj.lean:122:8: Try this:
+  [apply] exact ker_orthogonal_eq_support A
+info: QuantumInfo/ForMathlib/HermitianMat/Proj.lean:129:8: Try this:
+  [apply] exact (mem_ker_iff_mulVec_zero A ((H A).eigenvectorBasis i)).mpr h_eigenvector_zero
+info: QuantumInfo/ForMathlib/HermitianMat/Proj.lean:132:8: Try this:
+  [apply] exact Eq.symm (OrthonormalBasis.sum_repr' (H A).eigenvectorBasis x)
+info: QuantumInfo/ForMathlib/HermitianMat/Proj.lean:141:6: Try this:
+  [apply] exact PiLp.ext_iff
+warning: QuantumInfo/ForMathlib/HermitianMat/Proj.lean:134:96: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  simp +decide [̵ ̵h̵i̵,̵ ̵h̵_̵o̵r̵t̵h̵o̵g̵o̵n̵a̵l̵_̵z̵e̵r̵o̵_̵e̵i̵g̵e̵n̵v̵a̵l̵u̵e̵s̵[̲h̲_̲o̲r̲t̲h̲o̲g̲o̲n̲a̲l̲_̲z̲e̲r̲o̲_̲e̲i̲g̲e̲n̲v̲a̲l̲u̲e̲s̲
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲i h̵i̵ ̵]̵h̲i̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/HermitianMat/Proj.lean:139:130: This simp argument is unused:
+  Matrix.mulVec_smul
+
+Hint: Omit it from the simp argument list.
+  simp +decide [̵ ̵h̵i̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵_̵s̵m̵u̵l̵ ̵]̵[̲h̲i̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/HermitianMat/Proj.lean:146:42: This simp argument is unused:
+  Subtype.ext_iff
+
+Hint: Omit it from the simp argument list.
+  simp +decide [̵ ̵O̵r̵t̵h̵o̵n̵o̵r̵m̵a̵l̵,̵ ̵S̵u̵b̵t̵y̵p̵e̵.̵e̵x̵t̵_̵i̵f̵f̵ ̵]̵[̲O̲r̲t̲h̲o̲n̲o̲r̲m̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8285/8317] Replayed QuantumInfo.ForMathlib.HermitianMat.Rpow
+warning: QuantumInfo/ForMathlib/HermitianMat/Rpow.lean:668:6: declaration uses `sorry`
+warning: QuantumInfo/ForMathlib/HermitianMat/Rpow.lean:686:6: declaration uses `sorry`
+⚠ [8286/8317] Replayed QuantumInfo.ForMathlib.MatrixNorm.TraceNorm
+warning: QuantumInfo/ForMathlib/MatrixNorm/TraceNorm.lean:166:8: declaration uses `sorry`
+⚠ [8287/8317] Replayed QuantumInfo.ForMathlib.SionMinimax
+warning: QuantumInfo/ForMathlib/SionMinimax.lean:11:7: 'Mathlib.Topology.Semicontinuous' has been deprecated: please replace this import by
+
+import Mathlib.Algebra.Order.Module.Field
+import Mathlib.Data.EReal.Operations
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.MetricSpace.Bounded
+
+
+Note: This linter can be disabled with `set_option linter.deprecated.module false`
+⚠ [8288/8317] Replayed QuantumInfo.ForMathlib.Minimax
+warning: QuantumInfo/ForMathlib/Minimax.lean:12:7: 'Mathlib.Topology.Algebra.Module.StrongTopology' has been deprecated: please replace this import by
+
+import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+import Mathlib.Topology.Algebra.Module.Spaces.CompactConvergenceCLM
+
+
+Note: This linter can be disabled with `set_option linter.deprecated.module false`
+⚠ [8292/8317] Replayed PhysProof.Physics.Quantum.IdentityChannelCapacity
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:39:0: `trace_product_nonneg` does not use the following hypothesis in its type:
+  • [DecidableEq ι] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:52:0: `trace_product_mono` does not use the following hypothesis in its type:
+  • [DecidableEq ι] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:53:13: missing space in the source
+
+This part of the code
+  '(B-A).PosSemidef)'
+should be written as
+  '(B - A).PosSemidef)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:84:0: `state_measurement_prob_le_trace` does not use the following hypothesis in its type:
+  • [DecidableEq ι] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:124:28: missing space in the source
+
+This part of the code
+  '1/2) :'
+should be written as
+  '1 / 2)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:134:28: missing space in the source
+
+This part of the code
+  '1/2) :'
+should be written as
+  '1 / 2)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:146:39: missing space in the source
+
+This part of the code
+  '(2^n)) :'
+should be written as
+  '(2 ^ n))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:149:49: missing space in the source
+
+This part of the code
+  '(2^n)) :'
+should be written as
+  '(2 ^ n))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+info: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:217:0: PhysProof.Quantum.IdentityChannel.code_success_dim_bound {n : ℕ} (C : Code n) :
+  ∑ a, (C.decoding a * C.encoding a).trace.re ≤ 2 ^ n
+info: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:218:0: PhysProof.Quantum.IdentityChannel.code_rate_bound {n : ℕ} (hn : 0 < n) (C : Code n) (he : averageError C ≤ 1 / 2) :
+  Real.log ↑C.messages / Real.log 2 / ↑n ≤ 1 + 1 / ↑n
+⚠ [8293/8317] Replayed PhysProof.Physics.Quantum.BuzekHillery
+warning: PhysProof/Physics/Quantum/BuzekHillery.lean:178:44: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [cloneA, inputProjector, bhOutput, M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵Fin.sum_univ_two, Complex.conj_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/BuzekHillery.lean:178:4: 'simp [cloneA, inputProjector, bhOutput, Matrix.one_apply,
+      Fin.sum_univ_two, Complex.conj_ofNat]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:178:4: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue, one_div, add_apply, smul_apply, smul_eq_mul, one_apply_eq, mul_one]
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:180:4: 'first
+| ring1
+| linear_combination (1 / 6 : ℂ) * hS' uses '⊢'!
+warning: PhysProof/Physics/Quantum/BuzekHillery.lean:178:4: 'simp [cloneA, inputProjector, bhOutput, Matrix.one_apply,
+      Fin.sum_univ_two, Complex.conj_ofNat]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:178:4: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, one_div, add_apply, smul_apply, smul_eq_mul, Nat.reduceAdd,
+    ne_eq, zero_ne_one, not_false_eq_true, one_apply_ne, mul_zero, add_zero]
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:180:4: 'first
+| ring1
+| linear_combination (1 / 6 : ℂ) * hS' uses '⊢'!
+warning: PhysProof/Physics/Quantum/BuzekHillery.lean:178:4: 'simp [cloneA, inputProjector, bhOutput, Matrix.one_apply,
+      Fin.sum_univ_two, Complex.conj_ofNat]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:178:4: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta, one_div, add_apply, smul_apply, smul_eq_mul, Nat.reduceAdd,
+    ne_eq, one_ne_zero, not_false_eq_true, one_apply_ne, mul_zero, add_zero]
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:180:4: 'first
+| ring1
+| linear_combination (1 / 6 : ℂ) * hS' uses '⊢'!
+warning: PhysProof/Physics/Quantum/BuzekHillery.lean:178:4: 'simp [cloneA, inputProjector, bhOutput, Matrix.one_apply,
+      Fin.sum_univ_two, Complex.conj_ofNat]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:178:4: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, one_div, add_apply, smul_apply, smul_eq_mul, one_apply_eq, mul_one]
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:180:4: 'first
+| ring1
+| linear_combination (1 / 6 : ℂ) * hS' uses '⊢'!
+warning: PhysProof/Physics/Quantum/BuzekHillery.lean:191:44: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [cloneB, inputProjector, bhOutput, M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵Fin.sum_univ_two, Complex.conj_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/BuzekHillery.lean:191:4: 'simp [cloneB, inputProjector, bhOutput, Matrix.one_apply,
+      Fin.sum_univ_two, Complex.conj_ofNat]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:191:4: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue, one_div, add_apply, smul_apply, smul_eq_mul, one_apply_eq, mul_one]
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:193:4: 'first
+| ring1
+| linear_combination (1 / 6 : ℂ) * hS' uses '⊢'!
+warning: PhysProof/Physics/Quantum/BuzekHillery.lean:191:4: 'simp [cloneB, inputProjector, bhOutput, Matrix.one_apply,
+      Fin.sum_univ_two, Complex.conj_ofNat]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:191:4: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, one_div, add_apply, smul_apply, smul_eq_mul, Nat.reduceAdd,
+    ne_eq, zero_ne_one, not_false_eq_true, one_apply_ne, mul_zero, add_zero]
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:193:4: 'first
+| ring1
+| linear_combination (1 / 6 : ℂ) * hS' uses '⊢'!
+warning: PhysProof/Physics/Quantum/BuzekHillery.lean:191:4: 'simp [cloneB, inputProjector, bhOutput, Matrix.one_apply,
+      Fin.sum_univ_two, Complex.conj_ofNat]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:191:4: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta, one_div, add_apply, smul_apply, smul_eq_mul, Nat.reduceAdd,
+    ne_eq, one_ne_zero, not_false_eq_true, one_apply_ne, mul_zero, add_zero]
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:193:4: 'first
+| ring1
+| linear_combination (1 / 6 : ℂ) * hS' uses '⊢'!
+warning: PhysProof/Physics/Quantum/BuzekHillery.lean:191:4: 'simp [cloneB, inputProjector, bhOutput, Matrix.one_apply,
+      Fin.sum_univ_two, Complex.conj_ofNat]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:191:4: Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue, one_div, add_apply, smul_apply, smul_eq_mul, one_apply_eq, mul_one]
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:193:4: 'first
+| ring1
+| linear_combination (1 / 6 : ℂ) * hS' uses '⊢'!
+warning: PhysProof/Physics/Quantum/BuzekHillery.lean:203:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Physics/Quantum/BuzekHillery.lean:203:4: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Physics/Quantum/BuzekHillery.lean:287:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Physics/Quantum/BuzekHillery.lean:287:4: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:291:0: bhOutput : ℂ → ℂ → Fin 2 → Fin 2 → Fin 2 → ℂ
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:292:0: cloneA : ℂ → ℂ → Matrix (Fin 2) (Fin 2) ℂ
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:293:0: cloneB : ℂ → ℂ → Matrix (Fin 2) (Fin 2) ℂ
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:294:0: @unit_input_bridge : ∀ {α β : ℂ},
+  Complex.normSq α + Complex.normSq β = 1 → α * (starRingEnd ℂ) α + β * (starRingEnd ℂ) β = 1
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:295:0: @cloneA_eq : ∀ {α β : ℂ},
+  Complex.normSq α + Complex.normSq β = 1 → cloneA α β = (2 / 3) • inputProjector α β + (1 / 6) • 1
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:296:0: @cloneB_eq : ∀ {α β : ℂ},
+  Complex.normSq α + Complex.normSq β = 1 → cloneB α β = (2 / 3) • inputProjector α β + (1 / 6) • 1
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:297:0: cloneA_eq_cloneB : ∀ (α β : ℂ), cloneA α β = cloneB α β
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:298:0: fidelityA_polynomial : ∀ (α β : ℂ),
+  ∑ i, ∑ j, (starRingEnd ℂ) (![α, β] i) * cloneA α β i j * ![α, β] j =
+    5 / 6 * (α * (starRingEnd ℂ) α + β * (starRingEnd ℂ) β) ^ 2
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:299:0: @cloneA_fidelity : ∀ {α β : ℂ},
+  Complex.normSq α + Complex.normSq β = 1 → ∑ i, ∑ j, (starRingEnd ℂ) (![α, β] i) * cloneA α β i j * ![α, β] j = 5 / 6
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:300:0: @cloneB_fidelity : ∀ {α β : ℂ},
+  Complex.normSq α + Complex.normSq β = 1 → ∑ i, ∑ j, (starRingEnd ℂ) (![α, β] i) * cloneB α β i j * ![α, β] j = 5 / 6
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:301:0: bhOutput_inner_map : ∀ (α β α' β' : ℂ),
+  ∑ a, ∑ b, ∑ m, (starRingEnd ℂ) (bhOutput α β a b m) * bhOutput α' β' a b m =
+    6 * ((starRingEnd ℂ) α * α' + (starRingEnd ℂ) β * β')
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:302:0: @bhOutput_norm : ∀ {α β : ℂ},
+  Complex.normSq α + Complex.normSq β = 1 → ∑ a, ∑ b, ∑ m, (starRingEnd ℂ) (bhOutput α β a b m) * bhOutput α β a b m = 6
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:303:0: @cloneA_trace : ∀ {α β : ℂ}, Complex.normSq α + Complex.normSq β = 1 → (cloneA α β).trace = 1
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:304:0: cloneA_isHermitian : ∀ (α β : ℂ), (cloneA α β).IsHermitian
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:308:0: 'PhysProof.Quantum.BuzekHillery.cloneA_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:309:0: 'PhysProof.Quantum.BuzekHillery.cloneA_fidelity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/Quantum/BuzekHillery.lean:310:0: 'PhysProof.Quantum.BuzekHillery.bhOutput_inner_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8294/8317] Replayed PhysProof.Physics.Quantum.CloningOptimality
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:308:0: swapOp : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:309:0: symProj : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:310:0: antiProj : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:311:0: swapOp_mul_self : swapOp * swapOp = 1
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:312:0: swapOp_isHermitian : swapOp.IsHermitian
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:313:0: swapOp_trace : swapOp.trace = 2
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:314:0: symProj_add_antiProj : symProj + antiProj = 1
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:315:0: symProj_idempotent : symProj * symProj = symProj
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:316:0: antiProj_idempotent : antiProj * antiProj = antiProj
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:317:0: symProj_mul_antiProj : symProj * antiProj = 0
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:318:0: symProj_isHermitian : symProj.IsHermitian
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:319:0: symProj_trace : symProj.trace = 3
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:320:0: antiProj_trace : antiProj.trace = 1
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:321:0: cloneAB : ℂ → ℂ → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:322:0: bhOutput_clone_symm : ∀ (α β : ℂ) (i j m : Fin 2), bhOutput α β i j m = bhOutput α β j i m
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:323:0: swapOp_mul_cloneAB : ∀ (α β : ℂ), swapOp * cloneAB α β = cloneAB α β
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:324:0: cloneAB_mul_swapOp : ∀ (α β : ℂ), cloneAB α β * swapOp = cloneAB α β
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:325:0: symProj_mul_cloneAB : ∀ (α β : ℂ), symProj * cloneAB α β = cloneAB α β
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:326:0: cloneAB_mul_symProj : ∀ (α β : ℂ), cloneAB α β * symProj = cloneAB α β
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:327:0: antiProj_mul_cloneAB : ∀ (α β : ℂ), antiProj * cloneAB α β = 0
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:328:0: cloneAB_marginal_fst : ∀ (α β : ℂ) (i k : Fin 2), ∑ b, cloneAB α β (i, b) (k, b) = cloneA α β i k
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:329:0: cloneAB_marginal_snd : ∀ (α β : ℂ) (j l : Fin 2), ∑ a, cloneAB α β (a, j) (a, l) = cloneB α β j l
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:330:0: @cloneAB_trace : ∀ {α β : ℂ}, Complex.normSq α + Complex.normSq β = 1 → (cloneAB α β).trace = 1
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:331:0: cloneAB_isHermitian : ∀ (α β : ℂ), (cloneAB α β).IsHermitian
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:334:0: 'PhysProof.Quantum.CloningOptimality.symProj_mul_cloneAB' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:335:0: 'PhysProof.Quantum.CloningOptimality.cloneAB_marginal_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/Quantum/CloningOptimality.lean:336:0: 'PhysProof.Quantum.CloningOptimality.cloneAB_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8296/8317] Replayed PhysProof.Physics.Quantum.Pauli
+info: PhysProof/Physics/Quantum/Pauli.lean:262:0: σX_mul_σX : σX * σX = 1
+info: PhysProof/Physics/Quantum/Pauli.lean:263:0: σX_mul_σY : σX * σY = Complex.I • σZ
+info: PhysProof/Physics/Quantum/Pauli.lean:264:0: σX_σY_commutator : σX * σY - σY * σX = (2 * Complex.I) • σZ
+info: PhysProof/Physics/Quantum/Pauli.lean:265:0: σX_isHermitian : σX.IsHermitian
+info: PhysProof/Physics/Quantum/Pauli.lean:266:0: trace_σZ : σZ.trace = 0
+info: PhysProof/Physics/Quantum/Pauli.lean:270:0: 'PhysProof.Quantum.Pauli.σX_mul_σY' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/Quantum/Pauli.lean:271:0: 'PhysProof.Quantum.Pauli.σX_σY_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/Quantum/Pauli.lean:272:0: 'PhysProof.Quantum.Pauli.σY_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8297/8317] Replayed PhysProof.Physics.Quantum.TsirelsonBound
+info: PhysProof/Physics/Quantum/TsirelsonBound.lean:267:0: @norm_le_two_sqrt_two_of_normSq_le_eight : ∀ {E : Type u_2} [inst : NormedRing E] [inst_1 : StarRing E] [CStarRing E]
+  (C : E), IsSelfAdjoint C → ‖C * C‖ ≤ 8 → ‖C‖ ≤ 2 * √2
+info: PhysProof/Physics/Quantum/TsirelsonBound.lean:268:0: @chsh_operator_sq : ∀ {R : Type u_2} [inst : Ring R] (a₀ a₁ b₀ b₁ : R),
+  a₀ * a₀ = 1 →
+    a₁ * a₁ = 1 →
+      b₀ * b₀ = 1 →
+        b₁ * b₁ = 1 →
+          Commute a₀ b₀ →
+            Commute a₀ b₁ →
+              Commute a₁ b₀ →
+                Commute a₁ b₁ →
+                  (a₀ * b₀ + a₀ * b₁ + a₁ * b₀ - a₁ * b₁) * (a₀ * b₀ + a₀ * b₁ + a₁ * b₀ - a₁ * b₁) =
+                    4 - (a₀ * a₁ - a₁ * a₀) * (b₀ * b₁ - b₁ * b₀)
+info: PhysProof/Physics/Quantum/TsirelsonBound.lean:269:0: @norm_commutator_le_two : ∀ {E : Type u_2} [inst : NormedRing E] [inst_1 : StarRing E] [CStarRing E] (x y : E),
+  ‖x‖ ≤ 1 → ‖y‖ ≤ 1 → ‖x * y - y * x‖ ≤ 2
+info: PhysProof/Physics/Quantum/TsirelsonBound.lean:270:0: @norm_selfAdjoint_involution_le_one : ∀ {E : Type u_2} [inst : NormedRing E] [inst_1 : StarRing E] [CStarRing E]
+  [Nontrivial E] (a : E), IsSelfAdjoint a → a * a = 1 → ‖a‖ ≤ 1
+info: PhysProof/Physics/Quantum/TsirelsonBound.lean:271:0: @chsh_tsirelson_ceiling : ∀ {E : Type u_2} [inst : NormedRing E] [inst_1 : StarRing E] [CStarRing E] [Nontrivial E]
+  (a₀ a₁ b₀ b₁ : E),
+  IsSelfAdjoint a₀ →
+    IsSelfAdjoint a₁ →
+      IsSelfAdjoint b₀ →
+        IsSelfAdjoint b₁ →
+          a₀ * a₀ = 1 →
+            a₁ * a₁ = 1 →
+              b₀ * b₀ = 1 →
+                b₁ * b₁ = 1 →
+                  Commute a₀ b₀ →
+                    Commute a₀ b₁ → Commute a₁ b₀ → Commute a₁ b₁ → ‖a₀ * b₀ + a₀ * b₁ + a₁ * b₀ - a₁ * b₁‖ ≤ 2 * √2
+info: PhysProof/Physics/Quantum/TsirelsonBound.lean:272:0: PhysProof.Tsirelson.sqrt_eight_eq : √8 = 2 * √2
+info: PhysProof/Physics/Quantum/TsirelsonBound.lean:276:0: 'PhysProof.Tsirelson.chsh_operator_sq' depends on axioms: [propext]
+info: PhysProof/Physics/Quantum/TsirelsonBound.lean:277:0: 'PhysProof.Tsirelson.chsh_tsirelson_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8298/8317] Replayed PhysProof.Physics.Quantum.MerminGHZ
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:134:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:142:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:150:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:159:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:168:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:178:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:262:42: This simp argument is unused:
+  e1
+
+Hint: Omit it from the simp argument list.
+  simp [σZ, e0, e̵1̵,̵ ̵Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:264:38: This simp argument is unused:
+  e0
+
+Hint: Omit it from the simp argument list.
+  simp [σZ, e0̵,̵ ̵e̵1, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:395:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:498:67: This simp argument is unused:
+  smul_smul
+
+Hint: Omit it from the simp argument list.
+  simp only [singletState, Matrix.mulVec_sub, kron_mulVec_vKron, σZ_mulVec_e0, σZ_mulVec_e1,
+  ̲  ̲ ̲ ̲smul_vKron_left, s̵m̵u̵l̵_̵v̵K̵r̵o̵n̵_̵r̵i̵g̵h̵t̵,̵ ̵s̵m̵u̵l̵_̵s̵m̵u̵l̵]̵s̲m̲u̲l̲_̲v̲K̲r̲o̲n̲_̲r̲i̲g̲h̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:36:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:38:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:39:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8301/8317] Replayed QuantumInfo.ForMathlib.Majorization
+warning: QuantumInfo/ForMathlib/Majorization.lean:463:6: declaration uses `sorry`
+warning: QuantumInfo/ForMathlib/Majorization.lean:540:6: declaration uses `sorry`
+⚠ [8302/8317] Replayed QuantumInfo.ForMathlib.HermitianMat.Schatten
+info: QuantumInfo/ForMathlib/HermitianMat/Schatten.lean:51:4: Try this:
+  [apply] (expose_names; exact Matrix.eigenvalues_conjTranspose_mul_self_nonneg A x)
+info: QuantumInfo/ForMathlib/HermitianMat/Schatten.lean:52:4: Try this:
+  [apply] (expose_names; exact Matrix.eigenvalues_conjTranspose_mul_self_nonneg A x)
+warning: QuantumInfo/ForMathlib/HermitianMat/Schatten.lean:47:37: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  simp_all +decide [̵ ̵m̵u̵l̵_̵c̵o̵m̵m̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵t̵r̵a̵c̵e̵ ̵]̵[̲M̲a̲t̲r̲i̲x̲.̲t̲r̲a̲c̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: QuantumInfo/ForMathlib/HermitianMat/Schatten.lean:104:49: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: QuantumInfo/ForMathlib/HermitianMat/Schatten.lean:102:53: unused variable `hp`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: QuantumInfo/ForMathlib/HermitianMat/Schatten.lean:134:77: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [8305/8317] Replayed QuantumInfo.Finite.Braket
+warning: QuantumInfo/Finite/Braket.lean:327:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [8306/8317] Replayed QuantumInfo.Finite.MState
+warning: QuantumInfo/Finite/MState.lean:563:40: This simp argument is unused:
+  Fintype.card_unique
+
+Hint: Omit it from the simp argument list.
+  simp [ProbDistribution.uniform_def,̵ ̵F̵i̵n̵t̵y̵p̵e̵.̵c̵a̵r̵d̵_̵u̵n̵i̵q̵u̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/Finite/MState.lean:647:10: `IsSelfAdjoint.spectrum_nonempty` has been deprecated: Use `ContinuousFunctionalCalculus.spectrum_nonempty a ha` instead.
+warning: QuantumInfo/Finite/MState.lean:651:10: `IsSelfAdjoint.spectrum_nonempty` has been deprecated: Use `ContinuousFunctionalCalculus.spectrum_nonempty a ha` instead.
+⚠ [8307/8317] Replayed QuantumInfo.Finite.CPTPMap.MatrixMap
+warning: QuantumInfo/Finite/CPTPMap/MatrixMap.lean:124:4: declaration uses `sorry`
+warning: QuantumInfo/Finite/CPTPMap/MatrixMap.lean:362:21: declaration uses `sorry`
+⚠ [8308/8317] Replayed QuantumInfo.Finite.CPTPMap.Unbundled
+warning: QuantumInfo/Finite/CPTPMap/Unbundled.lean:771:8: declaration uses `sorry`
+⚠ [8311/8317] Replayed QuantumInfo.Finite.CPTPMap.CPTP
+info: QuantumInfo/Finite/CPTPMap/CPTP.lean:237:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached
+backtrace:
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a36c5) [0x7f45a43a36c5]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x859a493) [0x7f45a439a493]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f45a439a61b]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(panic spec at Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType+0x6d2) [0x7f45a40962c2]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType [private]+0x521) [0x7f45a4096bd1]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing.visitLet [private]+0x78) [0x7f45a4099498]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing [private]+0x9c) [0x7f45a409c39c]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.foldlMUnsafe.fold [private] spec at Lean.Compiler.LCNF.run+0x33a) [0x7f45a40a008a]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.run [private]+0x45) [0x7f45a40a07a5]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.run [boxed, private]+0x1d) [0x7f45a40a084d]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/6>+0x1a6) [0x7f45a43ae586]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [λ, private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x88) [0x7f45a3d807d8]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x2e8) [0x7f45a3d82c78]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [λ, private]+0x2e) [0x7f45a3d8442e]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [boxed, λ, private]+0x77) [0x7f45a3d84817]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xf02) [0x7f45a43a7342]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [λ, arity↓]+0xb) [0x7f45a372d5cb]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f45a43a6f93]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f45a43a6f93]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f45a4377ac3]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity↓]+0x82) [0x7f45a372d782]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run+0x18b) [0x7f45a3d87eeb]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run+0x16a3) [0x7f45a3d8c4e3]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run [boxed]+0x1d) [0x7f45a3d8cbed]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/5>+0xa0c) [0x7f45a43ad73c]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.CompilerM.run [arity↓]+0xb5) [0x7f45a3eefc95]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.main [boxed]+0xf) [0x7f45a3d8f9df]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x160) [0x7f45a43ab670]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [λ, private]+0xfd) [0x7f45a39c8a7d]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [boxed, λ, private]+0x15) [0x7f45a39c8db5]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x8ff) [0x7f45a43aa47f]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.withExporting [arity↓] spec at Lean.withoutExporting spec at Lean.compileDecls.doCompile+0x2d8) [0x7f45a39c9418]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls [λ]+0x41) [0x7f45a39cb771]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls [boxed, λ]+0x24) [0x7f45a39cba44]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x114e) [0x7f45a43ac65e]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x44e) [0x7f45a39c174e]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStderr [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2552]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStderr [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f45a39c28ab]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdout [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2e82]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdout [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f45a39c31db]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdin [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2a32]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.FS.withIsolatedStreams [arity↓] spec at Lean.Core.wrapAsyncAsSnapshot+0x106) [0x7f45a39c3346]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x7d) [0x7f45a39c37ed]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x1184) [0x7f45a43ac694]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x34) [0x7f45a39b6cb4]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.withCurrHeartbeats [arity↓] spec at Lean.Core.wrapAsync+0x6) [0x7f45a39b6a56]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [λ, arity↓]+0x462) [0x7f45a39b7152]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x6a) [0x7f45a39b741a]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/2>+0x2e5) [0x7f45a43a8135]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x1b) [0x7f45a39c386b]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x9) [0x7f45a39c3ad9]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/2>+0x1273) [0x7f45a43a90c3]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85c02db) [0x7f45a43c02db]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0x1204) [0x7f45a43a7644]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0x119f) [0x7f45a43a75df]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a4cc8) [0x7f45a43a4cc8]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a5fb1) [0x7f45a43a5fb1]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85983d5) [0x7f45a43983d5]
+/usr/lib/libc.so.6(+0xaba58) [0x7f459baaba58]
+/usr/lib/libc.so.6(+0x149fdc) [0x7f459bb49fdc]
+PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached
+backtrace:
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a36c5) [0x7f45a43a36c5]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x859a493) [0x7f45a439a493]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f45a439a61b]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(panic spec at Lean.Compiler.LCNF.Code.explicitBoxing.visitLet+0x6de) [0x7f45a4097aee]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing.visitLet [private]+0x4b2) [0x7f45a40998d2]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing [private]+0x9c) [0x7f45a409c39c]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.foldlMUnsafe.fold [private] spec at Lean.Compiler.LCNF.run+0x33a) [0x7f45a40a008a]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.run [private]+0x45) [0x7f45a40a07a5]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.run [boxed, private]+0x1d) [0x7f45a40a084d]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/6>+0x1a6) [0x7f45a43ae586]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [λ, private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x88) [0x7f45a3d807d8]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x2e8) [0x7f45a3d82c78]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [λ, private]+0x2e) [0x7f45a3d8442e]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [boxed, λ, private]+0x77) [0x7f45a3d84817]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xf02) [0x7f45a43a7342]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [λ, arity↓]+0xb) [0x7f45a372d5cb]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f45a43a6f93]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f45a43a6f93]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f45a4377ac3]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity↓]+0x82) [0x7f45a372d782]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run+0x18b) [0x7f45a3d87eeb]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run+0x16a3) [0x7f45a3d8c4e3]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run [boxed]+0x1d) [0x7f45a3d8cbed]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/5>+0xa0c) [0x7f45a43ad73c]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.CompilerM.run [arity↓]+0xb5) [0x7f45a3eefc95]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.main [boxed]+0xf) [0x7f45a3d8f9df]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x160) [0x7f45a43ab670]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [λ, private]+0xfd) [0x7f45a39c8a7d]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [boxed, λ, private]+0x15) [0x7f45a39c8db5]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x8ff) [0x7f45a43aa47f]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.withExporting [arity↓] spec at Lean.withoutExporting spec at Lean.compileDecls.doCompile+0x2d8) [0x7f45a39c9418]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls [λ]+0x41) [0x7f45a39cb771]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls [boxed, λ]+0x24) [0x7f45a39cba44]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x114e) [0x7f45a43ac65e]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x44e) [0x7f45a39c174e]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStderr [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2552]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStderr [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f45a39c28ab]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdout [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2e82]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdout [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f45a39c31db]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdin [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2a32]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.FS.withIsolatedStreams [arity↓] spec at Lean.Core.wrapAsyncAsSnapshot+0x106) [0x7f45a39c3346]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x7d) [0x7f45a39c37ed]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x1184) [0x7f45a43ac694]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x34) [0x7f45a39b6cb4]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.withCurrHeartbeats [arity↓] spec at Lean.Core.wrapAsync+0x6) [0x7f45a39b6a56]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [λ, arity↓]+0x462) [0x7f45a39b7152]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x6a) [0x7f45a39b741a]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/2>+0x2e5) [0x7f45a43a8135]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x1b) [0x7f45a39c386b]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x9) [0x7f45a39c3ad9]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/2>+0x1273) [0x7f45a43a90c3]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85c02db) [0x7f45a43c02db]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0x1204) [0x7f45a43a7644]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0x119f) [0x7f45a43a75df]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a4cc8) [0x7f45a43a4cc8]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a5fb1) [0x7f45a43a5fb1]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85983d5) [0x7f45a43983d5]
+/usr/lib/libc.so.6(+0xaba58) [0x7f459baaba58]
+/usr/lib/libc.so.6(+0x149fdc) [0x7f459bb49fdc]
+PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map
+backtrace:
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a36c5) [0x7f45a43a36c5]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x859a493) [0x7f45a439a493]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f45a439a61b]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitRc [private]+0x617) [0x7f45a4087a07]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc.go [private]+0xc9) [0x7f45a408aad9]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [λ, private]+0x1da) [0x7f45a408b4ca]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [boxed, λ, private]+0x28) [0x7f45a408b758]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/6>+0x66a) [0x7f45a43aea4a]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.DeclValue.mapCodeM [arity↓] spec at Lean.Compiler.LCNF.Decl.explicitRc+0x110) [0x7f45a408af30]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [private]+0xb8) [0x7f45a408b918]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [boxed, private]+0x19) [0x7f45a408bb59]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/6>+0x1a6) [0x7f45a43ae586]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.mapMUnsafe.map [private] spec at Lean.Compiler.LCNF.Pass.mkPerDeclaration+0xef) [0x7f45a3e44d0f]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Pass.mkPerDeclaration [boxed, λ]+0x2c) [0x7f45a3e4516c]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/6>+0x8e3) [0x7f45a43aecc3]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [λ, private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x88) [0x7f45a3d807d8]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x2e8) [0x7f45a3d82c78]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [λ, private]+0x2e) [0x7f45a3d8442e]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [boxed, λ, private]+0x77) [0x7f45a3d84817]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xf02) [0x7f45a43a7342]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [λ, arity↓]+0xb) [0x7f45a372d5cb]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f45a43a6f93]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f45a43a6f93]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f45a4377ac3]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity↓]+0x82) [0x7f45a372d782]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run+0x18b) [0x7f45a3d87eeb]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run+0x16a3) [0x7f45a3d8c4e3]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run [boxed]+0x1d) [0x7f45a3d8cbed]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/5>+0xa0c) [0x7f45a43ad73c]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.CompilerM.run [arity↓]+0xb5) [0x7f45a3eefc95]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.main [boxed]+0xf) [0x7f45a3d8f9df]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x160) [0x7f45a43ab670]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [λ, private]+0xfd) [0x7f45a39c8a7d]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [boxed, λ, private]+0x15) [0x7f45a39c8db5]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x8ff) [0x7f45a43aa47f]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.withExporting [arity↓] spec at Lean.withoutExporting spec at Lean.compileDecls.doCompile+0x2d8) [0x7f45a39c9418]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls [λ]+0x41) [0x7f45a39cb771]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls [boxed, λ]+0x24) [0x7f45a39cba44]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x114e) [0x7f45a43ac65e]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x44e) [0x7f45a39c174e]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStderr [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2552]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStderr [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f45a39c28ab]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdout [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2e82]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdout [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f45a39c31db]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdin [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2a32]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.FS.withIsolatedStreams [arity↓] spec at Lean.Core.wrapAsyncAsSnapshot+0x106) [0x7f45a39c3346]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x7d) [0x7f45a39c37ed]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x1184) [0x7f45a43ac694]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x34) [0x7f45a39b6cb4]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.withCurrHeartbeats [arity↓] spec at Lean.Core.wrapAsync+0x6) [0x7f45a39b6a56]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [λ, arity↓]+0x462) [0x7f45a39b7152]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x6a) [0x7f45a39b741a]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/2>+0x2e5) [0x7f45a43a8135]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x1b) [0x7f45a39c386b]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x9) [0x7f45a39c3ad9]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/2>+0x1273) [0x7f45a43a90c3]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85c02db) [0x7f45a43c02db]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0x1204) [0x7f45a43a7644]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0x119f) [0x7f45a43a75df]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a4cc8) [0x7f45a43a4cc8]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a5fb1) [0x7f45a43a5fb1]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85983d5) [0x7f45a43983d5]
+/usr/lib/libc.so.6(+0xaba58) [0x7f459baaba58]
+/usr/lib/libc.so.6(+0x149fdc) [0x7f459bb49fdc]
+PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none
+backtrace:
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a36c5) [0x7f45a43a36c5]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x859a493) [0x7f45a439a493]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f45a439a61b]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitRc [private]+0xf17) [0x7f45a4088307]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc.go [private]+0xc9) [0x7f45a408aad9]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [λ, private]+0x1da) [0x7f45a408b4ca]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [boxed, λ, private]+0x28) [0x7f45a408b758]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/6>+0x66a) [0x7f45a43aea4a]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.DeclValue.mapCodeM [arity↓] spec at Lean.Compiler.LCNF.Decl.explicitRc+0x110) [0x7f45a408af30]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [private]+0xb8) [0x7f45a408b918]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [boxed, private]+0x19) [0x7f45a408bb59]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/6>+0x1a6) [0x7f45a43ae586]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.mapMUnsafe.map [private] spec at Lean.Compiler.LCNF.Pass.mkPerDeclaration+0xef) [0x7f45a3e44d0f]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Pass.mkPerDeclaration [boxed, λ]+0x2c) [0x7f45a3e4516c]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/6>+0x8e3) [0x7f45a43aecc3]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [λ, private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x88) [0x7f45a3d807d8]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x2e8) [0x7f45a3d82c78]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [λ, private]+0x2e) [0x7f45a3d8442e]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [boxed, λ, private]+0x77) [0x7f45a3d84817]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xf02) [0x7f45a43a7342]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [λ, arity↓]+0xb) [0x7f45a372d5cb]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f45a43a6f93]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f45a43a6f93]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f45a4377ac3]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity↓]+0x82) [0x7f45a372d782]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run+0x18b) [0x7f45a3d87eeb]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run+0x16a3) [0x7f45a3d8c4e3]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run [boxed]+0x1d) [0x7f45a3d8cbed]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/5>+0xa0c) [0x7f45a43ad73c]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.CompilerM.run [arity↓]+0xb5) [0x7f45a3eefc95]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.main [boxed]+0xf) [0x7f45a3d8f9df]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x160) [0x7f45a43ab670]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [λ, private]+0xfd) [0x7f45a39c8a7d]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [boxed, λ, private]+0x15) [0x7f45a39c8db5]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x8ff) [0x7f45a43aa47f]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.withExporting [arity↓] spec at Lean.withoutExporting spec at Lean.compileDecls.doCompile+0x2d8) [0x7f45a39c9418]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls [λ]+0x41) [0x7f45a39cb771]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls [boxed, λ]+0x24) [0x7f45a39cba44]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x114e) [0x7f45a43ac65e]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x44e) [0x7f45a39c174e]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStderr [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2552]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStderr [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f45a39c28ab]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdout [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2e82]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdout [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f45a39c31db]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdin [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2a32]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.FS.withIsolatedStreams [arity↓] spec at Lean.Core.wrapAsyncAsSnapshot+0x106) [0x7f45a39c3346]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x7d) [0x7f45a39c37ed]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x1184) [0x7f45a43ac694]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x34) [0x7f45a39b6cb4]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.withCurrHeartbeats [arity↓] spec at Lean.Core.wrapAsync+0x6) [0x7f45a39b6a56]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [λ, arity↓]+0x462) [0x7f45a39b7152]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x6a) [0x7f45a39b741a]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/2>+0x2e5) [0x7f45a43a8135]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x1b) [0x7f45a39c386b]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x9) [0x7f45a39c3ad9]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/2>+0x1273) [0x7f45a43a90c3]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85c02db) [0x7f45a43c02db]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0x1204) [0x7f45a43a7644]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0x119f) [0x7f45a43a75df]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a4cc8) [0x7f45a43a4cc8]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a5fb1) [0x7f45a43a5fb1]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85983d5) [0x7f45a43983d5]
+/usr/lib/libc.so.6(+0xaba58) [0x7f459baaba58]
+/usr/lib/libc.so.6(+0x149fdc) [0x7f459bb49fdc]
+PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table
+backtrace:
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a36c5) [0x7f45a43a36c5]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x859a493) [0x7f45a439a493]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f45a439a61b]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.IR.ToIR.getJoinPointValue [arity↓]+0x37) [0x7f45a3be5927]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.IR.ToIR.lowerCode+0xab2) [0x7f45a3bea772]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.IR.ToIR.lowerDecl+0x43c) [0x7f45a3bf0c8c]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.IR.ToIR.lowerDecl [boxed]+0x13) [0x7f45a3bf10d3]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0xbb7) [0x7f45a43ac0c7]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.IR.ToIR.M.run [arity↓]+0x7f) [0x7f45a3be4c9f]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.IR.toIR+0xb2) [0x7f45a3bf1202]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [λ, private] spec at Lean.Compiler.LCNF.PassManager.run+0x1c) [0x7f45a3d8783c]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [boxed, λ, private] spec at Lean.Compiler.LCNF.PassManager.run+0x1d) [0x7f45a3d87a7d]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xe27) [0x7f45a43a7267]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [λ, arity↓]+0xb) [0x7f45a372d5cb]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f45a43a6f93]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f45a43a6f93]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f45a4377ac3]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity↓]+0x82) [0x7f45a372d782]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run+0x3a5) [0x7f45a3d88105]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run+0x16a3) [0x7f45a3d8c4e3]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run [boxed]+0x1d) [0x7f45a3d8cbed]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/5>+0xa0c) [0x7f45a43ad73c]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.CompilerM.run [arity↓]+0xb5) [0x7f45a3eefc95]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.main [boxed]+0xf) [0x7f45a3d8f9df]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x160) [0x7f45a43ab670]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [λ, private]+0xfd) [0x7f45a39c8a7d]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [boxed, λ, private]+0x15) [0x7f45a39c8db5]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x8ff) [0x7f45a43aa47f]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.withExporting [arity↓] spec at Lean.withoutExporting spec at Lean.compileDecls.doCompile+0x2d8) [0x7f45a39c9418]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls [λ]+0x41) [0x7f45a39cb771]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls [boxed, λ]+0x24) [0x7f45a39cba44]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x114e) [0x7f45a43ac65e]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x44e) [0x7f45a39c174e]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStderr [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2552]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStderr [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f45a39c28ab]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdout [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2e82]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdout [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f45a39c31db]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdin [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2a32]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.FS.withIsolatedStreams [arity↓] spec at Lean.Core.wrapAsyncAsSnapshot+0x106) [0x7f45a39c3346]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x7d) [0x7f45a39c37ed]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x1184) [0x7f45a43ac694]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x34) [0x7f45a39b6cb4]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.withCurrHeartbeats [arity↓] spec at Lean.Core.wrapAsync+0x6) [0x7f45a39b6a56]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [λ, arity↓]+0x462) [0x7f45a39b7152]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x6a) [0x7f45a39b741a]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/2>+0x2e5) [0x7f45a43a8135]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x1b) [0x7f45a39c386b]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x9) [0x7f45a39c3ad9]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/2>+0x1273) [0x7f45a43a90c3]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85c02db) [0x7f45a43c02db]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0x1204) [0x7f45a43a7644]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0x119f) [0x7f45a43a75df]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a4cc8) [0x7f45a43a4cc8]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a5fb1) [0x7f45a43a5fb1]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85983d5) [0x7f45a43983d5]
+/usr/lib/libc.so.6(+0xaba58) [0x7f459baaba58]
+/usr/lib/libc.so.6(+0x149fdc) [0x7f459bb49fdc]
+warning: QuantumInfo/Finite/CPTPMap/CPTP.lean:359:4: declaration uses `sorry`
+warning: QuantumInfo/Finite/CPTPMap/CPTP.lean:364:8: declaration uses `sorry`
+warning: QuantumInfo/Finite/CPTPMap/CPTP.lean:564:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: QuantumInfo/Finite/CPTPMap/CPTP.lean:559:4: This simp argument is unused:
+  Braket.instFunLikeKet
+
+Hint: Omit it from the simp argument list.
+  simp only [MState.pure, Matrix.vecMulVec_apply, Ket.basis, Ket.to_bra, B̵r̵a̵k̵e̵t̵.̵i̵n̵s̵t̵F̵u̵n̵L̵i̵k̵e̵K̵e̵t̵,̵ ̵Braket.instFunLikeBra]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/Finite/CPTPMap/CPTP.lean:559:27: This simp argument is unused:
+  Braket.instFunLikeBra
+
+Hint: Omit it from the simp argument list.
+  simp only [MState.pure, Matrix.vecMulVec_apply, Ket.basis, Ket.to_bra, B̵r̵a̵k̵e̵t̵.̵i̵n̵s̵t̵F̵u̵n̵L̵i̵k̵e̵K̵e̵t̵,̵ ̵B̵r̵a̵k̵e̵t̵.̵i̵n̵s̵t̵F̵u̵n̵L̵i̵k̵e̵B̵r̵a̵]̵B̲r̲a̲k̲e̲t̲.̲i̲n̲s̲t̲F̲u̲n̲L̲i̲k̲e̲K̲e̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8312/8317] Replayed PhysProof.Foundations.Units
+warning: PhysProof/Foundations/Units.lean:183:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:184:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:186:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:201:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:204:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:205:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:206:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:207:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:208:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:211:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:212:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:213:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:214:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:218:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:219:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:221:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Foundations/Units.lean:519:0: Quantity.ofReal Dimension.energy 1 : Quantity Dimension.energy
+info: PhysProof/Foundations/Units.lean:520:0: @Quantity.mul : {d e : Dimension} → Quantity d → Quantity e → Quantity (d + e)
+info: PhysProof/Foundations/Units.lean:521:0: @Quantity.cast : {d e : Dimension} → d = e → Quantity d → Quantity e
+warning: PhysProof/Foundations/Units.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:59:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:61:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:62:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:84:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:90:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:94:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:95:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+ℹ [8313/8317] Replayed PhysProof.Validation.Measurement
+info: PhysProof/Validation/Measurement.lean:312:0: PhysProof.Measurement : Type
+info: PhysProof/Validation/Measurement.lean:313:0: PhysProof.Measurement.interval (m : Measurement) : Set ℝ
+info: PhysProof/Validation/Measurement.lean:314:0: PhysProof.Measurement.interval_nonempty (m : Measurement) : ↑m.value - ↑m.uncertainty ≤ ↑m.value + ↑m.uncertainty
+info: PhysProof/Validation/Measurement.lean:315:0: PhysProof.Measurement.value_mem_interval (m : Measurement) : ↑m.value ∈ m.interval
+info: PhysProof/Validation/Measurement.lean:316:0: PhysProof.Measurement.addValues (m1 m2 : Measurement) : Measurement
+info: PhysProof/Validation/Measurement.lean:317:0: PhysProof.Measurement.addValues_interval_contains (m1 m2 : Measurement) (x y : ℝ) (hx : x ∈ m1.interval)
+  (hy : y ∈ m2.interval) : x + y ∈ (m1.addValues m2).interval
+info: PhysProof/Validation/Measurement.lean:318:0: PhysProof.Measurement.scaleValue (q : ℚ) (m : Measurement) : Measurement
+info: PhysProof/Validation/Measurement.lean:319:0: PhysProof.Measurement.scaleValue_interval_contains (q : ℚ) (m : Measurement) (x : ℝ) (hx : x ∈ m.interval) :
+  ↑q * x ∈ (Measurement.scaleValue q m).interval
+info: PhysProof/Validation/Measurement.lean:320:0: PhysProof.Measurement.subValues (m1 m2 : Measurement) : Measurement
+info: PhysProof/Validation/Measurement.lean:321:0: PhysProof.Measurement.subValues_interval_contains (m1 m2 : Measurement) (x y : ℝ) (hx : x ∈ m1.interval)
+  (hy : y ∈ m2.interval) : x - y ∈ (m1.subValues m2).interval
+ℹ [8314/8317] Replayed PhysProof.Validation.Consistency
+info: PhysProof/Validation/Consistency.lean:207:0: PhysProof.Measurement.consistentWith (m : Measurement) (bound : Set ℝ) : Prop
+info: PhysProof/Validation/Consistency.lean:208:0: PhysProof.Measurement.consistentWith_Icc_iff (m : Measurement) (lo hi : ℝ) :
+  m.consistentWith (Set.Icc lo hi) ↔ lo ≤ ↑m.value - ↑m.uncertainty ∧ ↑m.value + ↑m.uncertainty ≤ hi
+info: PhysProof/Validation/Consistency.lean:209:0: PhysProof.Measurement.consistentWith_Icc (m : Measurement) (lo hi : ℝ) (hlo : lo ≤ ↑m.value - ↑m.uncertainty)
+  (hhi : ↑m.value + ↑m.uncertainty ≤ hi) : m.consistentWith (Set.Icc lo hi)
+info: PhysProof/Validation/Consistency.lean:210:0: PhysProof.Measurement.consistentWith_mono {m : Measurement} {B1 B2 : Set ℝ} (h : m.consistentWith B1) (hsub : B1 ⊆ B2) :
+  m.consistentWith B2
+info: PhysProof/Validation/Consistency.lean:211:0: PhysProof.Measurement.disjointFrom (m₁ m₂ : Measurement) : Prop
+info: PhysProof/Validation/Consistency.lean:212:0: PhysProof.Measurement.disjointFrom_of_upper_lt_lower (m₁ m₂ : Measurement)
+  (h : ↑m₁.value + ↑m₁.uncertainty < ↑m₂.value - ↑m₂.uncertainty) : m₁.disjointFrom m₂
+info: PhysProof/Validation/Consistency.lean:213:0: PhysProof.Measurement.disjointFrom_of_upper_lt_lower' (m₁ m₂ : Measurement)
+  (h : ↑m₂.value + ↑m₂.uncertainty < ↑m₁.value - ↑m₁.uncertainty) : m₁.disjointFrom m₂
+info: PhysProof/Validation/Consistency.lean:214:0: PhysProof.Measurement.no_common_value_of_disjoint (m₁ m₂ : Measurement) (hd : m₁.disjointFrom m₂) :
+  ¬∃ x ∈ m₁.interval, x ∈ m₂.interval
+ℹ [8315/8317] Replayed PhysProof.Validation.TestablePrediction
+info: PhysProof/Validation/TestablePrediction.lean:173:0: TestablePrediction : Type u_1 → Type
+info: PhysProof/Validation/TestablePrediction.lean:174:0: @TestablePrediction.isConsistent : {alpha : Type u_1} → [inst : TestablePrediction alpha] → Prop
+info: PhysProof/Validation/TestablePrediction.lean:175:0: @TestablePrediction.falsify : ∀ {alpha : Type u_1} [inst : TestablePrediction alpha] {T : Prop},
+  (T → TestablePrediction.isConsistent) → ¬TestablePrediction.isConsistent → ¬T
+⚠ [8316/8317] Built PhysProof.Physics.Quantum.UniversalCloningBound (53s)
+warning: PhysProof/Physics/Quantum/UniversalCloningBound.lean:132:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 1600000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: PhysProof/Physics/Quantum/UniversalCloningBound.lean:189:4: This simp argument is unused:
+  ← Finset.sum_add_distrib
+
+Hint: Omit it from the simp argument list.
+  simp [sixStateFidelity, fidelityA, fidelityB, Complex.mul_re, Complex.re_sum, ←̵ ̵F̵i̵n̵s̵e̵t̵.̵s̵u̵m̵_̵a̵d̵d̵_̵d̵i̵s̵t̵r̵i̵b̵,̵ ̵div_eq_mul_inv,
+  ̲  ̲ ̲ ̲mul_comm]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/UniversalCloningBound.lean:196:35: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: PhysProof/Physics/Quantum/UniversalCloningBound.lean:197:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: PhysProof/Physics/Quantum/UniversalCloningBound.lean:293:0: PhysProof.Quantum.UniversalCloning.universal_cloning_fidelity_le (C : Channel) (F : ℝ)
+  (hF : ∀ (P : QMatrix), IsPureInput P → F ≤ fidelityA C P ∧ F ≤ fidelityB C P) : F ≤ 5 / 6
+info: PhysProof/Physics/Quantum/UniversalCloningBound.lean:294:0: PhysProof.Quantum.UniversalCloning.universal_cloning_optimal :
+  (∀ (C : Channel) (F : ℝ), (∀ (P : QMatrix), IsPureInput P → F ≤ fidelityA C P ∧ F ≤ fidelityB C P) → F ≤ 5 / 6) ∧
+    ∃ C, ∀ (P : QMatrix), IsPureInput P → fidelityA C P = 5 / 6 ∧ fidelityB C P = 5 / 6
+info: PhysProof/Physics/Quantum/UniversalCloningBound.lean:295:0: 'PhysProof.Quantum.UniversalCloning.universal_cloning_optimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+warning: PhysProof/Physics/Quantum/UniversalCloningBound.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/Quantum/UniversalCloningBound.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/Quantum/UniversalCloningBound.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/Quantum/UniversalCloningBound.lean:19:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/Quantum/UniversalCloningBound.lean:21:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/Quantum/UniversalCloningBound.lean:22:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8317/8317] Built PhysProof.Validation.QuantumCloningTest (2.9s)
+info: PhysProof/Validation/QuantumCloningTest.lean:587:0: PhysProof.buzek_hillery_universal_1to2_ceiling : Measurement
+info: PhysProof/Validation/QuantumCloningTest.lean:588:0: PhysProof.lamas_linares_photon_cloning_fidelity : Measurement
+info: PhysProof/Validation/QuantumCloningTest.lean:589:0: PhysProof.cummins_nmr_cloning_fidelity : Measurement
+info: PhysProof/Validation/QuantumCloningTest.lean:590:0: PhysProof.sciarrino_1to3_phase_covariant_cloning : Measurement
+info: PhysProof/Validation/QuantumCloningTest.lean:591:0: PhysProof.buzek_hillery_universal_1to2_ceiling_value : ↑buzek_hillery_universal_1to2_ceiling.value = 8333 / 10000
+info: PhysProof/Validation/QuantumCloningTest.lean:592:0: PhysProof.lamas_linares_photon_cloning_fidelity_value : ↑lamas_linares_photon_cloning_fidelity.value = 81 / 100
+info: PhysProof/Validation/QuantumCloningTest.lean:593:0: PhysProof.cummins_nmr_cloning_fidelity_value : ↑cummins_nmr_cloning_fidelity.value = 8333 / 10000
+info: PhysProof/Validation/QuantumCloningTest.lean:594:0: PhysProof.sciarrino_1to3_phase_covariant_cloning_value : ↑sciarrino_1to3_phase_covariant_cloning.value = 833 / 1000
+info: PhysProof/Validation/QuantumCloningTest.lean:595:0: PhysProof.cloning_fidelities_positive :
+  0 < ↑buzek_hillery_universal_1to2_ceiling.value ∧
+    0 < ↑lamas_linares_photon_cloning_fidelity.value ∧
+      0 < ↑cummins_nmr_cloning_fidelity.value ∧ 0 < ↑sciarrino_1to3_phase_covariant_cloning.value
+info: PhysProof/Validation/QuantumCloningTest.lean:596:0: PhysProof.cloning_fidelities_below_unity :
+  ↑buzek_hillery_universal_1to2_ceiling.value < 1 ∧
+    ↑lamas_linares_photon_cloning_fidelity.value < 1 ∧
+      ↑cummins_nmr_cloning_fidelity.value < 1 ∧ ↑sciarrino_1to3_phase_covariant_cloning.value < 1
+info: PhysProof/Validation/QuantumCloningTest.lean:597:0: PhysProof.BuzekHilleryCeilingTest : Type
+info: PhysProof/Validation/QuantumCloningTest.lean:598:0: PhysProof.LamasLinaresCloningTest : Type
+info: PhysProof/Validation/QuantumCloningTest.lean:599:0: PhysProof.CumminsNMRCloningTest : Type
+info: PhysProof/Validation/QuantumCloningTest.lean:600:0: PhysProof.SciarrinoPhaseCovariantTest : Type
+info: PhysProof/Validation/QuantumCloningTest.lean:601:0: PhysProof.buzekHilleryCeilingTest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/QuantumCloningTest.lean:602:0: PhysProof.lamasLinaresCloningTest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/QuantumCloningTest.lean:603:0: PhysProof.cumminsNMRCloningTest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/QuantumCloningTest.lean:604:0: PhysProof.sciarrinoPhaseCovariantTest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/QuantumCloningTest.lean:605:0: PhysProof.sciarrino_yaml_085_bound_unprovable :
+  ¬sciarrino_1to3_phase_covariant_cloning.consistentWith (Set.Icc (7 / 9) (85 / 100))
+info: PhysProof/Validation/QuantumCloningTest.lean:606:0: PhysProof.universal_cloning_fidelity_ordering : 7 / 9 < ↑buzek_hillery_universal_1to2_ceiling.value
+info: PhysProof/Validation/QuantumCloningTest.lean:607:0: PhysProof.lamas_linares_under_bh_ceiling :
+  ↑lamas_linares_photon_cloning_fidelity.value + ↑lamas_linares_photon_cloning_fidelity.uncertainty <
+    ↑buzek_hillery_universal_1to2_ceiling.value
+info: PhysProof/Validation/QuantumCloningTest.lean:608:0: PhysProof.perfect_cloning_falsified : ¬lamas_linares_photon_cloning_fidelity.consistentWith (Set.Ici (95 / 100))
+info: PhysProof/Validation/QuantumCloningTest.lean:609:0: PhysProof.supra_buzek_hillery_falsified : ¬lamas_linares_photon_cloning_fidelity.consistentWith (Set.Ici (96 / 100))
+info: PhysProof/Validation/QuantumCloningTest.lean:673:0: PhysProof.cloning_long_chain_no_cloning_at_1sigma :
+  ↑lamas_linares_photon_cloning_fidelity.value + ↑lamas_linares_photon_cloning_fidelity.uncertainty ≤
+      ↑buzek_hillery_universal_1to2_ceiling.value ∧
+    ↑buzek_hillery_universal_1to2_ceiling.value + ↑buzek_hillery_universal_1to2_ceiling.uncertainty < 1 ∧
+      ↑cummins_nmr_cloning_fidelity.value + ↑cummins_nmr_cloning_fidelity.uncertainty < 1 ∧
+        ↑sciarrino_1to3_phase_covariant_cloning.value + ↑sciarrino_1to3_phase_covariant_cloning.uncertainty < 1
+info: PhysProof/Validation/QuantumCloningTest.lean:721:0: no_perfect_cloning_inner_preserving : ¬∃ f,
+    (∀ (x : ℂ), f x = (x, x)) ∧ ∀ (x y : ℂ), inner ℂ x y = inner ℂ (f x).1 (f y).1 + inner ℂ (f x).2 (f y).2
+info: PhysProof/Validation/QuantumCloningTest.lean:722:0: perfect_cloning_impossible_structural_and_empirical : (¬∃ f,
+      (∀ (x : ℂ), f x = (x, x)) ∧ ∀ (x y : ℂ), inner ℂ x y = inner ℂ (f x).1 (f y).1 + inner ℂ (f x).2 (f y).2) ∧
+  ¬lamas_linares_photon_cloning_fidelity.consistentWith (Set.Ici (95 / 100))
+info: PhysProof/Validation/QuantumCloningTest.lean:827:0: PhysProof.wernerUniversalFidelity (N : ℕ) : ℚ
+info: PhysProof/Validation/QuantumCloningTest.lean:828:0: PhysProof.wernerUniversalFidelity_two : wernerUniversalFidelity 2 = 5 / 6
+info: PhysProof/Validation/QuantumCloningTest.lean:829:0: PhysProof.wernerUniversalFidelity_three : wernerUniversalFidelity 3 = 7 / 9
+info: PhysProof/Validation/QuantumCloningTest.lean:830:0: PhysProof.wernerUniversalFidelity_strictAnti {M N : ℕ} (hM : 0 < M) (h : M < N) :
+  wernerUniversalFidelity N < wernerUniversalFidelity M
+info: PhysProof/Validation/QuantumCloningTest.lean:831:0: PhysProof.universal_cloning_matches_derived :
+  ↑(wernerUniversalFidelity 3) = 7 / 9 ∧
+    |↑buzek_hillery_universal_1to2_ceiling.value - ↑(wernerUniversalFidelity 2)| ≤ 1 / 10000 ∧
+      ↑(wernerUniversalFidelity 3) < ↑(wernerUniversalFidelity 2)
+info: PhysProof/Validation/QuantumCloningTest.lean:832:0: PhysProof.no_perfect_cloning_tensor : ¬∃ L, ∀ (ψ : Fin 2 → ℂ), L ψ = Quantum.MerminGHZ.vKron ψ ψ
+info: PhysProof/Validation/QuantumCloningTest.lean:879:0: PhysProof.buzek_hillery_achievability_matches_derived :
+  (∀ (α β : ℂ),
+      Complex.normSq α + Complex.normSq β = 1 →
+        ∑ i, ∑ j, (starRingEnd ℂ) (![α, β] i) * Quantum.BuzekHillery.cloneA α β i j * ![α, β] j = 5 / 6 ∧
+          ∑ i, ∑ j, (starRingEnd ℂ) (![α, β] i) * Quantum.BuzekHillery.cloneB α β i j * ![α, β] j = 5 / 6) ∧
+    ↑(wernerUniversalFidelity 2) = 5 / 6 ∧ |↑buzek_hillery_universal_1to2_ceiling.value - 5 / 6| ≤ 1 / 10000
+info: PhysProof/Validation/QuantumCloningTest.lean:934:0: PhysProof.phaseCovariantFidelityOdd (M : ℕ) : ℚ
+info: PhysProof/Validation/QuantumCloningTest.lean:935:0: PhysProof.phaseCovariantFidelityOdd_three : phaseCovariantFidelityOdd 3 = 5 / 6
+info: PhysProof/Validation/QuantumCloningTest.lean:936:0: PhysProof.phase_covariant_1to3_eq_universal_1to2 : phaseCovariantFidelityOdd 3 = wernerUniversalFidelity 2
+info: PhysProof/Validation/QuantumCloningTest.lean:937:0: PhysProof.phase_covariant_beats_universal_1to3 : wernerUniversalFidelity 3 < phaseCovariantFidelityOdd 3
+info: PhysProof/Validation/QuantumCloningTest.lean:938:0: PhysProof.sciarrino_literal_matches_phase_covariant_law :
+  |↑sciarrino_1to3_phase_covariant_cloning.value - ↑(phaseCovariantFidelityOdd 3)| ≤ 1 / 1000
+warning: PhysProof/Validation/QuantumCloningTest.lean:985:58: missing space in the source
+
+This part of the code
+  '5/6 < F)'
+should be written as
+  '5 / 6'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+info: PhysProof/Validation/QuantumCloningTest.lean:993:0: PhysProof.universal_cloning_ceiling_from_channels (C : Quantum.UniversalCloning.Channel) (F : ℝ)
+  (hF :
+    ∀ (P : Quantum.UniversalCloning.QMatrix),
+      Quantum.UniversalCloning.IsPureInput P →
+        F ≤ Quantum.UniversalCloning.fidelityA C P ∧ F ≤ Quantum.UniversalCloning.fidelityB C P) :
+  F ≤ ↑(wernerUniversalFidelity 2)
+info: PhysProof/Validation/QuantumCloningTest.lean:994:0: PhysProof.buzek_hillery_optimality_matches_derived :
+  (∀ (P : Quantum.UniversalCloning.QMatrix),
+      Quantum.UniversalCloning.IsPureInput P →
+        Quantum.UniversalCloning.fidelityA Quantum.UniversalCloning.bhChannel P = ↑(wernerUniversalFidelity 2) ∧
+          Quantum.UniversalCloning.fidelityB Quantum.UniversalCloning.bhChannel P = ↑(wernerUniversalFidelity 2)) ∧
+    |↑buzek_hillery_universal_1to2_ceiling.value - 5 / 6| ≤ 1 / 10000
+Build completed successfully (8317 jobs).

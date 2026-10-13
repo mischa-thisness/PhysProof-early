@@ -29,7 +29,7 @@ assert.equal(ctx.evInterval('(2,2.8284271]').leftOpen,true);
 assert.equal(ctx.evInterval('[-1e-3,+2E-3]').lo,-.001);
 const initial={query:'',domain:'',verdict:''};
 assert.equal(ctx.evFiltered(ctx.evRows,initial).length,ctx.evRows.length);
-assert.equal(ctx.evFiltered(ctx.evRows,{...initial,verdict:'flagged'}).length,5);
+assert.deepEqual(ctx.evFiltered(ctx.evRows,{...initial,verdict:'flagged'}).map(i=>i.row.name).sort(), ['alpha_inverse_mutant_rejected','bbn_lithium7_observed','co_vibrational_spacing_ratio','hogan_holographic_noise_prediction','hydrogen_2s_6p_2026','z_mass_mutant_rejected'].sort());
 assert.equal(ctx.evFiltered(ctx.evRows,{...initial,query:'NATURE15759'}).length,2);
 assert.equal(ctx.evFiltered(ctx.evRows,{...initial,query:'nothing matches 927'}).length,0);
 assert.equal(ctx.evVerdict({}),'unscored');
@@ -101,3 +101,99 @@ ctx.openLeanFile('PhysProof/Validation/MutationTest.lean',15);
 assert.deepEqual(reopened,['line:15']);
 assert.equal(ctx.leanHistory.length,1);
 console.log('PASS same-file jumps in an already open viewer preserve the existing focus trap');
+
+// The empirical inspector uses the same authored review authority as /validation.
+const catalogue = JSON.parse(fs.readFileSync('dashboard/src/data/unified-validation.json','utf8'));
+assert.equal(ctx.evValidCatalogue(catalogue), true);
+ctx.evEvidence = {status:'ready', rows:catalogue.rows};
+for (const name of ['margolus_levitin_saturation_coefficient','bcs_gap_ratio','buzek_hillery_universal_1to2_ceiling','lamas_linares_photon_cloning_fidelity']) {
+  const record=ctx.evRows.find(r=>r.name===name);
+  const reviewed=catalogue.rows.find(r=>r.name===name);
+  assert.ok(record && reviewed);
+  assert.match(ctx.evInspector(record,0), /Reviewed derivation trail/);
+  assert.ok(ctx.evInspector(record,0).includes('/validation?experiment='+encodeURIComponent(reviewed.id)));
+  assert.ok(ctx.evInspector(record,0).includes(ctx.evEscape(reviewed.review.limits)));
+  for(const field of ['value','uncertainty','unit','theory_bound','reference','lean_def','doi']) {
+    const changed={...record,[field]:field==='value'||field==='uncertainty'?123:'mismatched'};
+    assert.doesNotMatch(ctx.evInspector(changed,0), /Reviewed derivation trail/);
+    if(!['lean_def','reference'].includes(field)) { delete changed[field]; assert.doesNotMatch(ctx.evInspector(changed,0), /Reviewed derivation trail/); }
+  }
+}
+// Captured from the actual API: the publisher omits reference and lean_def.
+// Numeric comparison and any recorded DOI must still identify the same row.
+const production=JSON.parse(fs.readFileSync('tests/fixtures/validation-production-records.json','utf8'));
+assert.equal(production.experiments.length,4);
+for(const record of production.experiments) {
+  assert.equal(Object.hasOwn(record,'reference'),false);
+  assert.equal(Object.hasOwn(record,'lean_def'),false);
+  const reviewed=catalogue.rows.find(r=>r.source_path===record.source_path&&r.name===record.name);
+  assert.ok(reviewed?.review);
+  const html=ctx.evInspector(record,0);
+  assert.match(html,/Reviewed derivation trail/);
+  assert.ok(html.includes('/validation?experiment='+encodeURIComponent(reviewed.id)));
+  assert.ok(html.includes(ctx.evEscape(reviewed.review.limits)));
+  for(const field of ['source_path','name','value','uncertainty','unit','theory_bound','doi']) {
+    const changed={...record,[field]:['value','uncertainty'].includes(field)?123:'mismatched'};
+    assert.doesNotMatch(ctx.evInspector(changed,0),/Reviewed derivation trail/);
+    delete changed[field];assert.doesNotMatch(ctx.evInspector(changed,0),/Reviewed derivation trail/);
+  }
+  for(const field of ['reference','lean_def']) {
+    for(const value of ['mismatched','',null,undefined]) assert.doesNotMatch(ctx.evInspector({...record,[field]:value},0),/Reviewed derivation trail/);
+    assert.match(ctx.evInspector({...record,[field]:reviewed[field]},0),/Reviewed derivation trail/);
+  }
+}
+const emptyDoi=catalogue.rows.find(r=>r.doi==='');assert.ok(emptyDoi);
+const compactEmptyDoi={...emptyDoi};delete compactEmptyDoi.doi;delete compactEmptyDoi.reference;delete compactEmptyDoi.lean_def;
+assert.equal(ctx.evReviewedRow(compactEmptyDoi)?.id,emptyDoi.id);
+console.log('PASS actual production rows omit optional citation/declaration; exact identity, numeric fields and recorded DOI remain required');
+assert.match(ctx.evReviewedAdvances(), /20 reviewed bound rows/);
+assert.equal((ctx.evReviewedAdvances().match(/Reviewed derivation trail/g)||[]).length,4);
+assert.doesNotMatch(ctx.evInspector({...ctx.evRows.find(r=>r.name==='bcs_gap_ratio'),source_path:'Other.lean'},0), /Reviewed derivation trail/);
+const reviewed=catalogue.rows.find(r=>r.name==='bcs_gap_ratio');
+const stale={...reviewed,review_status:'stale_review'};
+ctx.evEvidence={status:'ready',rows:[stale]};
+assert.match(ctx.evInspector(stale,0), /Review needs refresh/);
+assert.match(ctx.evReviewSummary(), /0 reviewed bound rows/);
+const hostile={...reviewed,id:'x"<img>',review:{...reviewed.review,claim:'<img src=x onerror=alert(1)>'}};
+ctx.evEvidence={status:'ready',rows:[hostile]};
+assert.match(ctx.evInspector(hostile,0), /&lt;img/);
+assert.doesNotMatch(ctx.evInspector(hostile,0), /<img/);
+assert.ok(ctx.evInspector(hostile,0).includes(encodeURIComponent(hostile.id)));
+for(const rows of [[null],[{}],[{...reviewed,review:null}],[reviewed,reviewed],[{...reviewed,review_status:'invented'}],[{...reviewed,review:{...reviewed.review,limits:''}}]]) assert.equal(ctx.evValidCatalogue({schema_version:1,rows}),false);
+console.log('PASS exact reviewed trails, stale status, snapshot mismatch, malformed rows, duplicate identities and escaped prose');
+
+ctx.document={getElementById:()=>null};
+ctx.AbortController=AbortController;ctx.setTimeout=setTimeout;ctx.clearTimeout=clearTimeout;
+for(const fetcher of [async()=>{throw Error('offline');}, async()=>({ok:false}), async()=>({ok:true,json:async()=>{throw Error('bad JSON');}}), async()=>({ok:true,json:async()=>({schema_version:1,rows:[null]})})]) {
+  ctx.fetch=fetcher;await ctx.evLoadReviews();
+  assert.equal(ctx.evEvidence.status,'unavailable');
+  assert.match(ctx.evReviewSummary(),/unavailable/);
+  assert.doesNotMatch(ctx.evReviewSummary(),/reviewed bound rows/);
+}
+let resolveFetch,calls=0;
+ctx.fetch=()=>{calls++;return new Promise(resolve=>{resolveFetch=resolve;});};
+const first=ctx.evLoadReviews(),second=ctx.evLoadReviews();
+assert.equal(first,second);await Promise.resolve();
+resolveFetch({ok:true,json:async()=>catalogue});await first;
+assert.equal(calls,1);assert.equal(ctx.evEvidence.status,'ready');
+ctx.fetch=async(_url,{signal})=>new Promise((_,reject)=>signal.addEventListener('abort',()=>reject(Error('timeout'))));
+ctx.setTimeout=fn=>setTimeout(fn,1);
+await ctx.evLoadReviews();assert.equal(ctx.evEvidence.status,'unavailable');
+console.log('PASS fetch failure, malformed JSON, request deduplication, recovery and abort timeout');
+
+let writes=0,focused='source';
+const focusedSource={};
+const reviewRegion={_html:'loading',get innerHTML(){return this._html;},set innerHTML(v){this._html=v;writes++;},contains:()=>false,querySelectorAll:()=>[]};
+ctx.document={activeElement:focusedSource,getElementById:id=>id==='ev-record-review'?reviewRegion:null};
+ctx.evEvidence={status:'ready',rows:catalogue.rows};
+ctx.evState.selected=ctx.evRows.findIndex(r=>r.name==='bcs_gap_ratio');
+ctx.evRefreshReviews();ctx.evRefreshReviews();
+assert.equal(writes,1,'unchanged review does not replace DOM again');
+assert.equal(ctx.document.activeElement,focusedSource,'asynchronous review refresh leaves the source control intact');
+const disclosure={open:false};
+const link={closest:()=>disclosure,getAttribute:()=>'/validation?experiment=bcs',focus:()=>{focused='replacement';}};
+const region={innerHTML:'old',contains:()=>true,querySelectorAll:selector=>selector==='a[href]'?[link]:[disclosure],setAttribute(){},focus(){focused='region';}};
+ctx.document.activeElement={getAttribute:()=>'/validation?experiment=bcs'};
+ctx.evUpdateReviewRegion(region,'new');assert.equal(focused,'replacement');assert.equal(disclosure.open,true);
+region.querySelectorAll=()=>[];ctx.evUpdateReviewRegion(region,'unavailable');assert.equal(focused,'region');
+console.log('PASS asynchronous focus preservation and stable review DOM');

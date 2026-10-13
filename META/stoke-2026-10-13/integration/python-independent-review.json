@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex repo_mapping independent reviewer",
+  "recorded_by": "Codex root as explicit file-write adapter for review delivered in agent message",
+  "review_type": "read-only adversarial review and narrow repair verification",
+  "script": "scripts/stoke-superopt.py",
+  "script_sha256": "2e646f7a029338fe106ca366792d97c66d0095acbc9cc7e8a8fed9ce548f74ea",
+  "verdict": "pass",
+  "remaining_blocking_findings": [],
+  "resolved_findings": [
+    {
+      "priority": "P2",
+      "finding": "Successful candidates were exhaustively checked twice while validator_calls counted only the first check.",
+      "resolution": "Search now reuses its exact validation result for the incumbent update.",
+      "verification": {"benchmark": "increment_twice", "seed": 0, "steps_per_phase": 500, "observed_counterexample_calls": 278, "reported_validator_calls": 59, "diagnostic_calls": 218, "final_invariant_calls": 1, "accounting_identity_holds": true}
+    },
+    {
+      "priority": "P2",
+      "finding": "The correctness-only comparison is structurally trapped and differs in initialization, preventing a general or isolated ablation claim.",
+      "resolution": "The receipt states that targets deliberately expose disconnected correct regions, records exact components, and disclaims a representative optimizer benchmark."
+    },
+    {
+      "priority": "P3",
+      "finding": "Finite extreme costs with beta zero caused subtraction overflow and returned NaN.",
+      "resolution": "An early return handles beta zero and non-worsening proposals.",
+      "verification": {"expression": "acceptance_probability(-1e308, 1e308, 0)", "actual": 1.0}
+    }
+  ],
+  "verification": {
+    "unit_tests": {"command": "PYTHONDONTWRITEBYTECODE=1 python3 tests/test-stoke-superopt.py", "passed": 8, "failed": 0},
+    "receipt_script_hash_matches": true,
+    "saved_runs_replayed_exactly": 48,
+    "independent_semantics_check": "A separate evaluator checked all 6561 four-slot programs on all 16 inputs per target and agreed with implementation semantics and finite optima.",
+    "independent_component_results": {
+      "increment_twice": {"equivalent_program_count": 75, "global_minimum_cost": 1, "target_correct_component_size": 1, "target_component_minimum_cost": 2},
+      "cancel_xors": {"equivalent_program_count": 88, "global_minimum_cost": 1, "target_correct_component_size": 1, "target_component_minimum_cost": 3},
+      "shift_after_increment": {"equivalent_program_count": 59, "global_minimum_cost": 2, "target_correct_component_size": 1, "target_component_minimum_cost": 2}
+    },
+    "component_results_match_regenerated_receipt": true,
+    "already_optimal_control_explicitly_identified": true
+  },
+  "scope_limits": [
+    "Covers the Python experiment and receipt, not the Lean module.",
+    "Python finite verification is not a Lean certificate.",
+    "No measured CPU latency, energy, general optimizer advantage, MCMC convergence or physics result.",
+    "Reviewer edited no repository files."
+  ]
+}

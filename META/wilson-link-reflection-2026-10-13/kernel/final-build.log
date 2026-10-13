@@ -1,0 +1,47 @@
+ℹ [3380/3380] Built PhysProof.Physics.QFT.Constructive.WilsonPositiveKernel (2.5s)
+info: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean:351:0: @integral_exp_dotKernel_nonneg : ∀ {X : Type u_3} {I : Type u_4} [inst : MeasurableSpace X] [inst_1 : Fintype I]
+  (μ : Measure X) [IsFiniteMeasure μ] {f : X → ℝ},
+  Measurable f →
+    (∃ M, ∀ (x : X), |f x| ≤ M) →
+      ∀ {φ : I → X → ℝ},
+        (∀ (i : I), Measurable (φ i)) →
+          (∃ R, ∀ (i : I) (x : X), |φ i x| ≤ R) →
+            ∀ {t : ℝ}, 0 ≤ t → 0 ≤ ∫ (p : X × X), f p.1 * f p.2 * Real.exp (t * dotKernel φ p.1 p.2) ∂μ.prod μ
+info: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean:352:0: @integrable_exp_dotKernel : ∀ {X : Type u_3} {I : Type u_4} [inst : MeasurableSpace X] [inst_1 : Fintype I]
+  (μ : Measure X) [IsFiniteMeasure μ] {f : X → ℝ},
+  Measurable f →
+    (∃ M, ∀ (x : X), |f x| ≤ M) →
+      ∀ {φ : I → X → ℝ},
+        (∀ (i : I), Measurable (φ i)) →
+          (∃ R, ∀ (i : I) (x : X), |φ i x| ≤ R) →
+            ∀ (t : ℝ), Integrable (fun p ↦ f p.1 * f p.2 * Real.exp (t * dotKernel φ p.1 p.2)) (μ.prod μ)
+info: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean:353:0: @integral_exp_sum_normalizedTrace_nonneg : ∀ {X : Type u_3} [inst : MeasurableSpace X] {N : ℕ} {J : Type u_4}
+  [inst_1 : Fintype J] (μ : Measure X) [IsFiniteMeasure μ] {f : X → ℝ},
+  Measurable f →
+    (∃ M, ∀ (x : X), |f x| ≤ M) →
+      ∀ (A : J → X → ↥(GaugeGroup N)),
+        (∀ (j : J), Measurable (A j)) →
+          ∀ {t : ℝ},
+            0 ≤ t →
+              0 ≤ ∫ (p : X × X), f p.1 * f p.2 * Real.exp (t * ∑ j, normalizedTrace (A j p.1 * (A j p.2)⁻¹)) ∂μ.prod μ
+info: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean:354:0: @integrable_exp_sum_normalizedTrace : ∀ {X : Type u_3} [inst : MeasurableSpace X] {N : ℕ} {J : Type u_4}
+  [inst_1 : Fintype J] (μ : Measure X) [IsFiniteMeasure μ] {f : X → ℝ},
+  Measurable f →
+    (∃ M, ∀ (x : X), |f x| ≤ M) →
+      ∀ (A : J → X → ↥(GaugeGroup N)),
+        (∀ (j : J), Measurable (A j)) →
+          ∀ (t : ℝ),
+            Integrable (fun p ↦ f p.1 * f p.2 * Real.exp (t * ∑ j, normalizedTrace (A j p.1 * (A j p.2)⁻¹))) (μ.prod μ)
+info: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean:380:0: 'PhysProof.WilsonPositiveKernel.integrable_exp_dotKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean:381:0: 'PhysProof.WilsonPositiveKernel.integral_exp_dotKernel_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean:382:0: 'PhysProof.WilsonPositiveKernel.integral_exp_sum_normalizedTrace_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean:383:0: 'PhysProof.WilsonPositiveKernel.integrable_exp_sum_normalizedTrace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean:384:0: 'PhysProof.WilsonPositiveKernel.signFeature_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean:385:0: 'PhysProof.WilsonPositiveKernel.signFeature_integral_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3380 jobs).

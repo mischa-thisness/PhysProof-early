@@ -67,6 +67,7 @@ export function installGlossaryTooltips(entries, makeMatcher) {
   let pinned = false;
   let closeTimer;
   let pointerType = 'mouse';
+  let touchFocusTrigger = null;
   let restoreFocus = false;
   const priorDescriptions = new WeakMap();
   const style = document.createElement('style');
@@ -335,7 +336,11 @@ export function installGlossaryTooltips(entries, makeMatcher) {
     const trigger = target instanceof Element ? target.closest(triggerSelector) : null;
     return trigger?.dataset.gloss ? enhanceCurated(trigger) : trigger;
   }
-  document.addEventListener('pointerdown', event => { pointerType = event.pointerType || 'mouse'; }, true);
+  document.addEventListener('pointerdown', event => {
+    pointerType = event.pointerType || 'mouse';
+    touchFocusTrigger = pointerType === 'touch' ? triggerAt(event.target) : null;
+  }, true);
+  document.addEventListener('pointercancel', () => { touchFocusTrigger = null; }, true);
   document.addEventListener('pointerover', event => {
     if (event.pointerType === 'touch') return;
     const trigger = triggerAt(event.target);
@@ -347,11 +352,17 @@ export function installGlossaryTooltips(entries, makeMatcher) {
   });
   document.addEventListener('focusin', event => {
     const trigger = triggerAt(event.target);
-    if (trigger && !restoreFocus) open(trigger);
+    // Touch focuses before its synthetic click. Opening a tall top-layer
+    // popup here can cover the contact point, retarget that click to body,
+    // and immediately dismiss the definition. Let the click pin it instead.
+    if (trigger && !restoreFocus) {
+      if (trigger !== touchFocusTrigger) open(trigger);
+    }
     else if (active && !popup.contains(event.target)) close();
   });
   document.addEventListener('focusout', scheduleClose);
   document.addEventListener('click', event => {
+    touchFocusTrigger = null;
     const trigger = triggerAt(event.target);
     if (!trigger) { if (!popup.contains(event.target)) close(); return; }
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -365,6 +376,7 @@ export function installGlossaryTooltips(entries, makeMatcher) {
     else open(trigger, true);
   }, true);
   document.addEventListener('keydown', event => {
+    touchFocusTrigger = null;
     if (!active) return;
     if (event.target === active && !active.matches('button,a,.lean-ref,[data-lean-file]')
         && (event.key === 'Enter' || event.key === ' ')) {

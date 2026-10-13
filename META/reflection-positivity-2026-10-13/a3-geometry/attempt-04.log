@@ -1,0 +1,13 @@
+✖ [3379/3379] Building PhysProof.Physics.QFT.Constructive.WilsonReflectedRectangle (1.8s)
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:296:45: Application type mismatch: The argument
+  heb
+has type
+  eb ∈ (List.map (fun eb ↦ (eb.1, !eb.2)) l).reverse
+but is expected to have type
+  ?m.24 ∈ List.map ?m.25 ?m.26
+in the application
+  List.mem_map.mp heb
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.Constructive.WilsonReflectedRectangle
+error: build failed

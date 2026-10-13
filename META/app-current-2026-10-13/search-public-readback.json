@@ -1,0 +1,771 @@
+{
+  "checked_at": "2026-10-13T20:38:20.587969+00:00",
+  "pass": true,
+  "publish": {
+    "nonce": "a8e167df21e247ef8ff2a3516fa8fc4e",
+    "git_hash_full": "c497afe14b0fdc64e234c9b264e6bb1be22eebc0",
+    "physproof_tree": "7280933ddfcb28343a17ca158d04fada8660519d",
+    "physproof_root": "4030f8d0bc08e5c525d68fab5ba2b8ca9b664300",
+    "tree_dirty": false,
+    "source_dirty": false,
+    "seat": "legion-cachy",
+    "refresh_started_at": "2026-10-13T20:25:41.368324+00:00",
+    "refresh_finished_at": "2026-10-13T20:26:32.032282+00:00"
+  },
+  "target": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+  "queries": [
+    {
+      "query": "refinement_progress",
+      "status": 200,
+      "pass": true,
+      "attempts": [],
+      "results": [
+        {
+          "file": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+          "name": "refinement_progress",
+          "text": "/-- Any counterexample to a test-passing candidate is fresh. Consequently the\nrefinement strictly grows the test set and excludes that candidate. -/\ntheorem refinement_progress [DecidableEq Input] [DecidableEq Output]\n    (P : Problem Program Input Output) (tests : Finset Input) (p : Program)\n    (hpass : Passes P tests p) {x : Input} (hx : x \u2208 counterexamples P p) :\n    x \u2209 tests \u2227 (refine tests x).card = tests.card + 1 \u2227\n      \u00ac Passes P (refine tests x) p := by\n  have hbad := (Finset.mem_filter.mp hx).2\n  have hfresh : x \u2209 tests := fun hm => hbad (hpass x hm)\n  refine \u27e8hfresh, Finset.card_insert_of_notMem hfresh, ?_\u27e9\n  intro hnew\n  exact hbad (hnew x (Finset.mem_insert_self x tests))",
+          "lineStart": 188,
+          "lineEnd": 200,
+          "type": "source",
+          "score": 0.6666666666666666
+        },
+        {
+          "file": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+          "name": "refinement_count_bound",
+          "text": "/-- Every strictly growing sequence of tests inside a finite domain has a\nlength bound. Combined with `refinement_progress`, this bounds consecutive\ncounterexample refinements; it asserts no optimizer convergence or existence\nof a cheaper correct program. -/\ntheorem refinement_count_bound\n    (domain : Finset Input) (tests : Nat \u2192 Finset Input) (n : Nat)\n    (hsub : tests n \u2286 domain)\n    (hgrow : \u2200 k < n, (tests (k + 1)).card = (tests k).card + 1) :\n    (tests 0).card + n \u2264 domain.card := by\n  have hcard : \u2200 k \u2264 n, (tests k).card = (tests 0).card + k := by\n    intro k hk\n    induction k with\n    | zero => omega\n    | succ k ih =>\n      rw [hgrow k (by omega), ih (by omega)]\n      omega\n  rw [\u2190 hcard n le_rfl]\n  exact Finset.card_le_card hsub",
+          "lineStart": 201,
+          "lineEnd": 219,
+          "type": "source",
+          "score": 0.16666666666666666
+        },
+        {
+          "file": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+          "name": "tiny_rejected_off_image",
+          "text": "/-- Domain broadening fails: any tape domain including `[2,1]` rejects\nunrestricted equivalence at every common fuel at least 1250. -/\ntheorem tiny_rejected_off_image (inputs : Finset (List UInt8))\n    (hinput : [2, 1] \u2208 inputs) (fuel : Nat) (hfuel : 1250 \u2264 fuel) :\n    \u00ac BFFuelBoundedAgree inputs fuel tinyGapDetector gapDetectorUnaryAST := by\n  intro h\n  exact tinyGapDetector_differs_off_image_fuel fuel hfuel (h [2, 1] hinput)\n\n/-- Nonempty gap and gapless spectra instantiate the acceptance theorem. -/\nexample : accept (gapProblem {[0, 2], [0, 1]} 1300)\n    gapDetectorUnaryAST tinyGapDetector = tinyGapDetector := by\n  apply gap_accepts_tiny\n  intro spec hs\n  simp only [Finset.mem_insert, Finset.mem_singleton] at hs\n  rcases hs with rfl | rfl <;> decide +kernel\n\nassert_pure_kernel check_iff\nassert_pure_kernel accept_preserves\nassert_pure_kernel search_preserves\nassert_pure_kernel checked_isSome\nassert_pure_kernel counterexamples_nonempty_iff\nassert_pure_kernel refinement_progress\nassert_pure_kernel refinement_count_bound\nassert_pure_kernel samples_insufficient\nassert_pure_kernel not_no_correct_path\nassert_pure_kernel not_path_through_wrong_candidate\nassert_pure_kernel gap_accepts_tiny\nassert_pure_kernel gapSearch_with_tiny\nassert_pure_kernel tiny_rejected_off_image\n\n#print axioms search_preserves\n#print axioms refinement_progress\n#print axioms refinement_count_bound\n#print axioms not_no_correct_path\n#print axioms gapSearch_with_tiny\n#print axioms tiny_rejected_off_image\n\nend PhysProof.ItFromBit.CertifiedSuperoptimization",
+          "lineStart": 372,
+          "lineEnd": 410,
+          "type": "source",
+          "score": 0.16666666666666666
+        }
+      ]
+    },
+    {
+      "query": "CertifiedSuperoptimization",
+      "status": 200,
+      "pass": true,
+      "attempts": [],
+      "results": [
+        {
+          "file": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+          "name": "CertifiedSuperoptimization (module)",
+          "text": "/- @dashboard\nid: certified_superoptimization\nlabel: Certified Superoptimization\nphase: 10\ndifficulty: easy\nblocks:\nblockedBy: short_gap_detector, fuel_bounded_agree_bf\nwitness_level: intended\ndomain: information_theory\ndesc: Certified incumbents stay correct and no costlier across arbitrary program proposals.\nrelevance: Finite-domain search and counterexample refinement on the actual Brainfuck interpreter.\ndiffRationale: List induction, finite-set cardinality, and existing gap-detector correctness.\nref: Schkufza, Sharma, Aiken, Stochastic Superoptimization (ASPLOS 2013), pp. 305-316; errata.\nurl: https://theory.stanford.edu/~aiken/publications/papers/asplos13.pdf\n-/\n\n/- NARRATIVE\nSTOKE explores candidate programs that need not preserve semantics at each\nmutation, then validates replacements. Here the candidate sequence is arbitrary:\nthe proof makes no assumption about how proposals are produced. An executable\nfinite-domain check gates changes to the incumbent, whose successful outputs\nand cost bound survive the entire sequence. Counterexample refinement excludes\na failed candidate and strictly increases a previously passing test set.\n\nThe concrete application consumes PhysProof's existing interpreter and its\n19-versus-102 instruction gap-detector result. Its domain is unary encodings of\nthe declared finite spectrum set, at an explicit common fuel budget. The oracle\nalways returns some output; two timeouts cannot pass it. The infinite family of\nencoded inputs is supported by the existing correctness theorem, not by claiming\nthat one finite test set is complete. An off-image tape refutes unrestricted\nequivalence. Nothing establishes machine-code correctness, runtime improvement,\nminimal program size, an MCMC stationary distribution, or stochastic convergence.\n-/\n\n/- PLAIN\nA workshop tries many replacement keys, including unfinished keys that do not\nopen the lock. It keeps the working key in a separate drawer. A replacement\nenters that drawer only after it opens every",
+          "lineStart": 1,
+          "lineEnd": 82,
+          "type": "source",
+          "score": 0.8333333333333334
+        },
+        {
+          "file": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+          "name": "tiny_rejected_off_image",
+          "text": "/-- Domain broadening fails: any tape domain including `[2,1]` rejects\nunrestricted equivalence at every common fuel at least 1250. -/\ntheorem tiny_rejected_off_image (inputs : Finset (List UInt8))\n    (hinput : [2, 1] \u2208 inputs) (fuel : Nat) (hfuel : 1250 \u2264 fuel) :\n    \u00ac BFFuelBoundedAgree inputs fuel tinyGapDetector gapDetectorUnaryAST := by\n  intro h\n  exact tinyGapDetector_differs_off_image_fuel fuel hfuel (h [2, 1] hinput)\n\n/-- Nonempty gap and gapless spectra instantiate the acceptance theorem. -/\nexample : accept (gapProblem {[0, 2], [0, 1]} 1300)\n    gapDetectorUnaryAST tinyGapDetector = tinyGapDetector := by\n  apply gap_accepts_tiny\n  intro spec hs\n  simp only [Finset.mem_insert, Finset.mem_singleton] at hs\n  rcases hs with rfl | rfl <;> decide +kernel\n\nassert_pure_kernel check_iff\nassert_pure_kernel accept_preserves\nassert_pure_kernel search_preserves\nassert_pure_kernel checked_isSome\nassert_pure_kernel counterexamples_nonempty_iff\nassert_pure_kernel refinement_progress\nassert_pure_kernel refinement_count_bound\nassert_pure_kernel samples_insufficient\nassert_pure_kernel not_no_correct_path\nassert_pure_kernel not_path_through_wrong_candidate\nassert_pure_kernel gap_accepts_tiny\nassert_pure_kernel gapSearch_with_tiny\nassert_pure_kernel tiny_rejected_off_image\n\n#print axioms search_preserves\n#print axioms refinement_progress\n#print axioms refinement_count_bound\n#print axioms not_no_correct_path\n#print axioms gapSearch_with_tiny\n#print axioms tiny_rejected_off_image\n\nend PhysProof.ItFromBit.CertifiedSuperoptimization",
+          "lineStart": 372,
+          "lineEnd": 410,
+          "type": "source",
+          "score": 0.5
+        },
+        {
+          "file": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+          "name": "Problem",
+          "text": "/-- A finite-domain optimization problem. `run` is the chosen observable\nsemantics: any hidden state or resource not represented here is outside the\ncontract. `none` denotes failure or timeout; successful outputs must equal\n`expected`. `cost` is the chosen natural-valued objective, not necessarily time. -/\nstructure Problem (Program : Type u) (Input : Type v) (Output : Type w) where\n  run : Program \u2192 Input \u2192 Option Output\n  expected : Input \u2192 Output\n  domain : Finset Input\n  cost : Program \u2192 Nat\n\nvariable {Program : Type u} {Input : Type v} {Output : Type w}",
+          "lineStart": 79,
+          "lineEnd": 90,
+          "type": "source",
+          "score": 0.3333333333333333
+        },
+        {
+          "file": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+          "name": "Passes",
+          "text": "/-- Successful agreement with the specification on a given test set. -/\ndef Passes (P : Problem Program Input Output) (tests : Finset Input) (p : Program) : Prop :=\n  \u2200 x \u2208 tests, P.run p x = some (P.expected x)",
+          "lineStart": 91,
+          "lineEnd": 94,
+          "type": "source",
+          "score": 0.3333333333333333
+        },
+        {
+          "file": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+          "name": "[DecidableEq",
+          "text": "instance [DecidableEq Output] (P : Problem Program Input Output)\n    (tests : Finset Input) (p : Program) : Decidable (Passes P tests p) := by\n  unfold Passes\n  infer_instance",
+          "lineStart": 95,
+          "lineEnd": 99,
+          "type": "source",
+          "score": 0.3333333333333333
+        },
+        {
+          "file": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+          "name": "check",
+          "text": "/-- Executable certificate check over the complete *declared* finite domain. -/\ndef check [DecidableEq Output] (P : Problem Program Input Output) (p : Program) : Bool :=\n  decide (Passes P P.domain p)",
+          "lineStart": 100,
+          "lineEnd": 103,
+          "type": "source",
+          "score": 0.3333333333333333
+        },
+        {
+          "file": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+          "name": "check_iff",
+          "text": "/-- The finite executable check is exact for its stated domain and semantics. -/\ntheorem check_iff [DecidableEq Output] (P : Problem Program Input Output) (p : Program) :\n    check P p = true \u2194 Passes P P.domain p := by\n  simp [check]",
+          "lineStart": 104,
+          "lineEnd": 108,
+          "type": "source",
+          "score": 0.3333333333333333
+        },
+        {
+          "file": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+          "name": "accept",
+          "text": "/-- Accept a candidate only after a successful domain check and a nonincreasing\ncost comparison. The search engine may propose arbitrary incorrect candidates. -/\ndef accept [DecidableEq Output] (P : Problem Program Input Output)\n    (incumbent candidate : Program) : Program :=\n  if check P candidate && decide (P.cost candidate \u2264 P.cost incumbent)\n  then candidate else incumbent",
+          "lineStart": 109,
+          "lineEnd": 115,
+          "type": "source",
+          "score": 0.3333333333333333
+        },
+        {
+          "file": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+          "name": "search",
+          "text": "/-- Feed an arbitrary proposal list to the certified incumbent. Candidate\ngeneration is deliberately outside this algorithm and its trust boundary. -/\ndef search [DecidableEq Output] (P : Problem Program Input Output)\n    (incumbent : Program) (proposals : List Program) : Program :=\n  proposals.foldl (accept P) incumbent\n\n#check check\n#check accept\n#check search",
+          "lineStart": 116,
+          "lineEnd": 125,
+          "type": "source",
+          "score": 0.3333333333333333
+        },
+        {
+          "file": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+          "name": "accept_preserves",
+          "text": "/-- One update retains correctness and never increases the chosen cost. -/\ntheorem accept_preserves [DecidableEq Output] (P : Problem Program Input Output)\n    (incumbent candidate : Program) (h : Passes P P.domain incumbent) :\n    Passes P P.domain (accept P incumbent candidate) \u2227\n      P.cost (accept P incumbent candidate) \u2264 P.cost incumbent := by\n  unfold accept\n  split\n  \u00b7 rename_i hcheck\n    have hc : check P candidate = true \u2227 P.cost candidate \u2264 P.cost incumbent := by\n      simpa only [Bool.and_eq_true, decide_eq_true_eq] using hcheck\n    exact \u27e8(check_iff P candidate).mp hc.1, hc.2\u27e9\n  \u00b7 exact \u27e8h, le_rfl\u27e9",
+          "lineStart": 126,
+          "lineEnd": 138,
+          "type": "source",
+          "score": 0.3333333333333333
+        },
+        {
+          "file": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+          "name": "search_preserves",
+          "text": "/-- Main invariant: after any finite untrusted proposal sequence, the incumbent\nstill computes the specified successful outputs, at no higher cost. No search\ndistribution, proposal correctness, or oracle-soundness axiom is assumed. -/\ntheorem search_preserves [DecidableEq Output] (P : Problem Program Input Output)\n    (incumbent : Program) (proposals : List Program) (h : Passes P P.domain incumbent) :\n    Passes P P.domain (search P incumbent proposals) \u2227\n      P.cost (search P incumbent proposals) \u2264 P.cost incumbent := by\n  induction proposals generalizing incumbent with\n  | nil => exact \u27e8h, le_rfl\u27e9\n  | cons candidate rest ih =>\n    have hs := accept_preserves P incumbent candidate h\n    have hr := ih (accept P incumbent candidate) hs.1\n    exact \u27e8hr.1, hr.2.trans hs.2\u27e9",
+          "lineStart": 139,
+          "lineEnd": 152,
+          "type": "source",
+          "score": 0.3333333333333333
+        },
+        {
+          "file": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+          "name": "accept_of_passes",
+          "text": "/-- A checked candidate of no higher cost really becomes the new incumbent. -/\ntheorem accept_of_passes [DecidableEq Output] (P : Problem Program Input Output)\n    (incumbent candidate : Program) (h : Passes P P.domain candidate)\n    (hc : P.cost candidate \u2264 P.cost incumbent) :\n    accept P incumbent candidate = candidate := by\n  simp [accept, (check_iff P candidate).mpr h, hc]",
+          "lineStart": 153,
+          "lineEnd": 159,
+          "type": "source",
+          "score": 0.3333333333333333
+        },
+        {
+          "file": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+          "name": "checked_isSome",
+          "text": "/-- Successful specification checking explicitly rules out timeouts on each\ninput in the declared domain. -/\ntheorem checked_isSome [DecidableEq Output] (P : Problem Program Input Output)\n    (p : Program) (h : check P p = true) {x : Input} (hx : x \u2208 P.domain) :\n    (P.run p x).isSome = true := by\n  rw [(check_iff P p).mp h x hx]\n  rfl\n\n/-! ## Counterexample refinement, with a finite growth bound -/",
+          "lineStart": 160,
+          "lineEnd": 169,
+          "type": "source",
+          "score": 0.3333333333333333
+        },
+        {
+          "file": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+          "name": "counterexamples",
+          "text": "/-- The failed inputs are executable data, rather than an assumed verifier\nresponse. This enumerates the entire declared finite domain. -/\ndef counterexamples [DecidableEq Output] (P : Problem Program Input Output)\n    (p : Program) : Finset Input :=\n  P.domain.filter fun x => P.run p x \u2260 some (P.expected x)",
+          "lineStart": 170,
+          "lineEnd": 175,
+          "type": "source",
+          "score": 0.3333333333333333
+        },
+        {
+          "file": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+          "name": "counterexamples_nonempty_iff",
+          "text": "/-- The exhaustive finite verifier finds a counterexample exactly when the\ncandidate fails its declared contract. -/\ntheorem counterexamples_nonempty_iff [DecidableEq Output]\n    (P : Problem Program Input Output) (p : Program) :\n    (counterexamples P p).Nonempty \u2194 \u00ac Passes P P.domain p := by\n  simp only [counterexamples, Finset.filter_nonempty_iff, Passes]\n  simp",
+          "lineStart": 176,
+          "lineEnd": 183,
+          "type": "source",
+          "score": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "query": "quantum",
+      "status": 200,
+      "pass": true,
+      "attempts": [],
+      "results": [
+        {
+          "file": "PhysProof/Bridge/QuantumInfoBridge.lean",
+          "name": "QuantumInfoBridge (module)",
+          "text": "/- @dashboard\nid: pvm_povm_bridge\nlabel: PVM-POVM Bridge\nphase: 1\ndifficulty: medium\nblocks:\nblockedBy: spectral_measure\ndesc: Interface scaffold toward the Lean-QuantumInfo library \u2014 PhysProof-side PVM and mass-gap structures shaped for a future POVM bridge (no QuantumInfo term is referenced in code yet)\nrelevance: Prepares PhysProof spectral theory for quantum info frameworks. InformationMassGap connects Yang-Mills gap to entanglement area laws via exponential correlation decay. The actual QuantumInfo import/theorem is future work.\ndiffRationale: Structures and basic theorems. correlationBound_pos and correlationBound_decreasing fully proved. 0 open sorrys.\nref: Reed & Simon Vol. I; Petz (2003)\nurl: https://en.wikipedia.org/wiki/POVM\nlinks:\n  - POVM (Wikipedia) | https://en.wikipedia.org/wiki/POVM | wiki\n  - Projection-valued measure (Wikipedia) | https://en.wikipedia.org/wiki/Projection-valued_measure | wiki\n  - Area law (Wikipedia) | https://en.wikipedia.org/wiki/Area_law_(quantum_physics) | wiki\n  - Petz recovery map | https://en.wikipedia.org/wiki/Petz_recovery_map | wiki\n  - Reed & Simon Vol. I | https://www.sciencedirect.com/book/9780125850013/functional-analysis | book\n  - Beneduci 2015: Positive operator valued measures and Feller Markov kernels | https://arxiv.org/abs/1510.02655 | paper\n  - Heinosaari-Jivulescu-Nechita 2019: Random positive operator valued measures | https://arxiv.org/abs/1902.04751 | paper\n---\n# PVM-POVM Bridge (interface scaffold)\n\nPhysProof-side scaffold for a future cross-project exchange with the\nLean-QuantumInfo library. **Honesty note (s647 audit):** despite the\nhistorical \"bridge\" name, this file imports and references NOTHING from\nQuantumInfo \u2014 the structures below are shaped to match QuantumInfo's\nPOVM interface, but no theorem relating them to a QuantumInfo type\nexists yet. The lakefile dependency makes that future import possible.\n\n## Bridge Points (intended)\n\n1. **PVM to POVM:** Projection-valued measures as special case of P",
+          "lineStart": 1,
+          "lineEnd": 168,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/Complexity/QuantumEncoding.lean",
+          "name": "QuantumEncoding (module)",
+          "text": "/-\nSPDX-License-Identifier: Apache-2.0\nAdapted from OpenAI math adc7f1241b42e322a6451854ab7e4b4c146bf78a.\nSource: lean/OAI/MathematicalPhysics/ContinuumCoulomb/Reduction/BinaryEncoding.lean\nPhysProof changes: namespace/imports; extracted only circuit prerequisites.\nSee LICENSES/Apache-2.0.txt.\n-/\nimport Mathlib.Data.Nat.Size\nimport Mathlib.Data.List.Basic\nimport Mathlib.Tactic\n\nnamespace PhysProof\n\n/-! Explicit prefix-free binary encodings for finite source and circuit data.\nNatural numbers use their binary digits, with one marker bit per digit.\nPairs concatenate; lists have a binary length header. In particular, list\nserialization does not repeatedly pair large natural-number codes. -/\n\nnamespace Complexity.Quantum\nnamespace BinaryEncoding",
+          "lineStart": 1,
+          "lineEnd": 21,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+          "name": "quantumMutualInfo",
+          "text": "/-- Quantum mutual information between subsystems A and B.\nI(A:B) = S(\u03c1_A) + S(\u03c1_B) - S(\u03c1_AB).\n\nIn quantum Darwinism, I(S:F) is THE key quantity: it measures how\nmuch a fragment F of the environment \"knows\" about the system S.\n\nReference: Nielsen & Chuang (2000), \u00a711.3.3. -/\ndef quantumMutualInfo (S_A S_B S_AB : \u211d) : \u211d :=\n  S_A + S_B - S_AB",
+          "lineStart": 802,
+          "lineEnd": 811,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+          "name": "quantumMutualInfo_nonneg",
+          "text": "/-- Quantum mutual information is non-negative (from subadditivity).\n\nThe premise `h_subadditive` is taken as a hypothesis on plain reals. For the\nentropies of a bipartite density operator it is `vonNeumannEntropy_subadditivity`\n(session 919, Part V). -/\ntheorem quantumMutualInfo_nonneg\n    (S_A S_B S_AB : \u211d)\n    (h_subadditive : S_AB \u2264 S_A + S_B) :\n    0 \u2264 quantumMutualInfo S_A S_B S_AB := by\n  unfold quantumMutualInfo; linarith",
+          "lineStart": 812,
+          "lineEnd": 822,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+          "name": "quantum_darwinism_implies_born_rule",
+          "text": "/-- **Bridge: Einselection + Decoherence + Envariance \u2192 Born Rule.**\n\nThis connects the three pillars of quantum Darwinism:\n1. Einselection selects the pointer basis {|s\u1d62\u27e9}\n2. Decoherence orthogonalizes environment states, creating a Schmidt\n   decomposition |\u03a8\u27e9 = \u03a3 \u03b1\u1d62|s\u1d62\u27e9|E\u1d62\u27e9\n3. Envariance on this state implies p(s\u1d62) = |\u03b1\u1d62|\u00b2\n\nTogether: the Born rule is not a postulate but a CONSEQUENCE of\neinselection, decoherence, and the structure of entanglement.\n\nReference: Zurek (2009), \u00a73; Zurek (2022), \u00a74. -/\ntheorem quantum_darwinism_implies_born_rule\n    {d : \u2115} (hd : 0 < d)\n    (model : PureDecoherenceModel d H_S H_E)\n    (sd : SchmidtDecomposition d H_S H_E)\n    (hsd : \u2200 i, sd.coefficients i = \u2016model.amplitudes i\u2016)\n    (prob : Fin d \u2192 \u211d)\n    (hprob_nonneg : \u2200 i, 0 \u2264 prob i)\n    (hprob_sum : \u2211 i, prob i = 1)\n    (henv_axiom : EnvarianceAxiom d prob sd)\n    (hfine : FineGrainingAxiom d prob sd) :\n    -- The measurement probabilities are the Born rule\n    \u2200 i, prob i = \u2016model.amplitudes i\u2016 ^ 2 := by\n  intro i\n  have hborn := born_rule_from_envariance hd sd prob hprob_nonneg hprob_sum henv_axiom hfine i\n  rw [hborn, hsd i]\n\n-- Type-check verification\n#check @IsEnvariant\n#check @SchmidtDecomposition\n#check @SchmidtDecomposition.toState\n#check @schmidt_decomposition_exists\n#check @envariance_equal_coefficients\n#check @EnvarianceAxiom\n#check @FineGrainingAxiom\n#check @born_rule_from_envariance\n#check @quantum_darwinism_implies_born_rule\n\nend QuantumDarwinism\n\nend PhysProof\n\n-- ============================================================\n-- Sorry regression guards (auto-generated from .sorry-db)\nnamespace PhysProof\nassert_no_sorry QuantumDarwinism.envariance_equal_coefficients\nassert_no_sorry QuantumDarwinism.schmidt_decomposition_exists\nassert_no_sorry QuantumDarwinism.born_rule_from_envariance\nassert_no_sorry QuantumDarwinism.quantum_darwinism_implies_born_rule\nassert_no_sorry QuantumDarwinism.gram_eigenvalue_sum_eq_norm_sq\nend PhysProof\n-- ====================================",
+          "lineStart": 1121,
+          "lineEnd": 1174,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean",
+          "name": "QuantumBitSource",
+          "text": "/-- A \"QuantumBitSource\" generates classical bits from quantum measurements.\nUnlike an LHV model where outcomes are predetermined, here the bit is\nproduced by the measurement process itself (Born rule + einselection). -/\nstructure QuantumBitSource where\n  /-- The Hilbert space dimension (finite for simplicity) -/\n  dim : \u2115\n  /-- Born rule determines probabilities (not hidden variables) -/\n  born_rule : EuclideanSpace \u2102 (Fin dim) \u2192\n    EuclideanSpace \u2102 (Fin dim) \u2192 \u211d\n  /-- Born rule is non-negative -/\n  born_nonneg : \u2200 \u03c6 \u03c8, 0 \u2264 born_rule \u03c6 \u03c8",
+          "lineStart": 123,
+          "lineEnd": 134,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean",
+          "name": "QuantumToClassicalChain",
+          "text": "/-- The chain from quantum to classical goes through four stages,\nnone of which involve hidden variables:\n\n1. **Einselection**: environment selects pointer states (not predetermined)\n2. **Decoherence**: off-diagonal terms decay (not reading hidden values)\n3. **Redundancy**: pointer state info copied to many environment fragments\n4. **Objectivity**: multiple observers agree (consensus, not pre-existence)\n\nThis structure formalizes the chain, parameterized by the\nsystem/environment Hilbert spaces and pointer state dimension. Unlike the\nprevious bare-Prop version, each field now carries mathematical content that\ncannot be satisfied by `True`.\n\n**Which stages this type carries (corrected s905, `prop-2026-08-20-004`).**\nUntil s905 the sentence above read \"formalizes the complete chain\". It\ncarries stages 1\u20132 (`decoherence_model`, `has_decoherence`), stage 3 only\nthrough `PureDecoherenceModel`'s own fields, the Born rule from envariance,\nand the Bell obstruction \u2014 and NO field for stage 4, Objectivity: nothing\nhere says that multiple observers can learn the pointer state. The\ncompanion `ObjectiveQuantumToClassicalChain` below adds it, using the\ntree's own formal definition of objectivity (`HasQuantumDarwinism`,\nRedundancy.lean) with redundancy at least two; this type and its uses are\nunchanged. -/\nstructure QuantumToClassicalChain (d : \u2115) (H_S H_E : Type*)\n    [NormedAddCommGroup H_S] [InnerProductSpace \u2102 H_S] [FiniteDimensional \u2102 H_S]\n    [NormedAddCommGroup H_E] [InnerProductSpace \u2102 H_E] [FiniteDimensional \u2102 H_E] where\n  /-- Pointer states exist (einselection): a pure decoherence model\n  with d pointer states that undergo genuine decoherence. -/\n  decoherence_model : QuantumDarwinism.PureDecoherenceModel d H_S H_E\n  /-- The decoherence model exhibits actual decoherence:\n  off-diagonal environment overlaps vanish asymptotically. -/\n  has_decoherence : decoherence_model.HasDecoherence\n  /-- Born rule derived from envariance, not postulated.\n  The envariance axiom holds fo",
+          "lineStart": 169,
+          "lineEnd": 216,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean",
+          "name": "quantum_classical_without_LHV",
+          "text": "/-- The two load-bearing components of the quantum-to-classical chain,\nunpacked: decoherence is real AND no LHV model reproduces the singlet\ncorrelations.\n\n**Honesty note (audit 2026-06-11).** The body is the two-field\nprojection `\u27e8chain.has_decoherence, chain.no_hidden_variables\u27e9` \u2014 an\naccessor on the `QuantumToClassicalChain` hypothesis, not an\nindependent result. It records what any instance of the chain must\nalready prove; the conjunction is not derived here. What keeps the\nprojection from being empty content is the provability of the fields:\n`no_hidden_variables` is discharged by `bells_theorem` (proved in\nBellTheorem.lean), and the decoherence/envariance fields are the\nPureDecoherenceModel / SchmidtDecomposition / EnvarianceAxiom\nstructures from Einselection.lean and Envariance.lean. The \"Wheeler\nwas right and Zuse/Wolfram/Fredkin were wrong\" reading is carried by\nthose structures and by `wheeler_survives_bell` below, not by this\nprojection. Exhibiting a concrete `QuantumToClassicalChain` instance\n(turning this accessor into a genuine existence result) is the honest\nstrengthening target. -/\ntheorem quantum_classical_without_LHV\n    {d : \u2115} {H_S H_E : Type*}\n    [NormedAddCommGroup H_S] [InnerProductSpace \u2102 H_S] [FiniteDimensional \u2102 H_S]\n    [NormedAddCommGroup H_E] [InnerProductSpace \u2102 H_E] [FiniteDimensional \u2102 H_E]\n    (chain : QuantumToClassicalChain d H_S H_E) :\n    -- Decoherence is real AND no hidden variables explain QM\n    chain.decoherence_model.HasDecoherence \u2227\n    \u00ac \u2203 (model : LocalHiddenVariableModel),\n      model.correlation 0 0 = quantumCorrelation_singlet 0 (\u03c0 / 4) \u2227\n      model.correlation 0 1 = quantumCorrelation_singlet 0 (-(\u03c0 / 4)) \u2227\n      model.correlation 1 0 = quantumCorrelation_singlet (\u03c0 / 2) (\u03c0 / 4) \u2227\n      model.correlation 1 1 = quantumCorrelation_singlet (\u03c0 / 2) (-(\u03c0 / 4)) :=\n  \u27e8chain.has_decoherence, chain.no_hidden_variables\u27e9",
+          "lineStart": 217,
+          "lineEnd": 249,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean",
+          "name": "ObjectiveQuantumToClassicalChain",
+          "text": "/-- **The quantum-to-classical chain with stage 4 (Objectivity) carried.**\n(s905, `prop-2026-08-20-004`, approved by Mischa 2026-09-18 as an additive\ncompanion.) Extends `QuantumToClassicalChain` with a quantum-Darwinism setup\nof `N` environment fragments whose redundancy `R_\u03b4` is at least `R\u2080 \u2265 2`:\nthe system's classical information is available, to accuracy `1 - \u03b4`, to at\nleast two observers each reading a disjoint fragment \u2014 \"multiple observers\nagree\", in the form `HasQuantumDarwinism` defines it.\n\n**Honest scope.** The Darwinism setup is a separate object: nothing here pins\nits system to the chain's `H_S` or its fragment entropies to partial traces\nof the decoherence model's global state. That pinning needs the partial-trace\nmap from a `PureDecoherenceModel` to fragment von Neumann entropies, which\nis not built; until it is, this companion asserts that an objective\nDarwinism structure accompanies the chain, not that the chain produces it.\nAnd like its base type, it has no exhibited instance yet. -/\nstructure ObjectiveQuantumToClassicalChain (d : \u2115) (H_S H_E : Type*)\n    [NormedAddCommGroup H_S] [InnerProductSpace \u2102 H_S] [FiniteDimensional \u2102 H_S]\n    [NormedAddCommGroup H_E] [InnerProductSpace \u2102 H_E] [FiniteDimensional \u2102 H_E]\n    (N : \u2115) extends QuantumToClassicalChain d H_S H_E where\n  /-- Stage 3 made explicit: the environment as `N` fragments (system and\n  fragment spaces in `Type`, like the chain's own). -/\n  darwinism : QuantumDarwinism.QDarwinismSetup.{0, 0} N\n  /-- Information deficit tolerated by each observer. -/\n  \u03b4 : \u211d\n  \u03b4_nonneg : 0 \u2264 \u03b4\n  \u03b4_lt_one : \u03b4 < 1\n  /-- The redundancy floor. -/\n  R\u2080 : \u211d\n  /-- \"Multiple observers\": at least two independent fragments suffice. -/\n  two_le_R\u2080 : 2 \u2264 R\u2080\n  /-- Stage 4, Objectivity: the redundancy is at least `R\u2080`. -/\n  objectivity : QuantumDarwinism.HasQuantumDarwinism darwinism \u03b4 R\u2080",
+          "lineStart": 250,
+          "lineEnd": 282,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean",
+          "name": "ObjectiveQuantumToClassicalChain.redundancy_ge_two",
+          "text": "/-- Objectivity, projected: in an `ObjectiveQuantumToClassicalChain` the\nsystem's information is redundantly recorded at least twice. An accessor on\nthe structure, not an independent result. -/\ntheorem ObjectiveQuantumToClassicalChain.redundancy_ge_two\n    {d : \u2115} {H_S H_E : Type*}\n    [NormedAddCommGroup H_S] [InnerProductSpace \u2102 H_S] [FiniteDimensional \u2102 H_S]\n    [NormedAddCommGroup H_E] [InnerProductSpace \u2102 H_E] [FiniteDimensional \u2102 H_E]\n    {N : \u2115} (c : ObjectiveQuantumToClassicalChain d H_S H_E N) :\n    2 \u2264 QuantumDarwinism.redundancy c.darwinism c.\u03b4 :=\n  le_trans c.two_le_R\u2080 c.objectivity\n\n/-! ## Part III: The categorical distinction -/",
+          "lineStart": 283,
+          "lineEnd": 295,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean",
+          "name": "QuantumInfoBridge (module)",
+          "text": "/- @dashboard\nid: qd_quantum_info_bridge\nlabel: QuantumInfo Bridge\nphase: 9\ndifficulty: medium\nblocks: qd_density_operator\nblockedBy:\ndesc: Bridge between PhysProof's basis-free quantum information types and \\\n  Lean-QuantumInfo's matrix-based library \u2014 re-exports CPTP maps, SSA, \\\n  relative entropy, and connects the two frameworks\nrelevance: Lean-QuantumInfo (Timeroot) provides a rich quantum information library \\\n  with proved CPTP hierarchy, strong subadditivity, and entropy theorems. This \\\n  bridge makes those results available to PhysProof's Hilbert-space-based \\\n  formalization while preserving our basis-free approach for physics.\ndiffRationale: Medium. The bridge definitions are straightforward. This file has \\\n  no sorry; `densityOperator_equiv_MState` is a one-way map, and the transfer of \\\n  strong subadditivity (s919) goes through `toMState` in DensityOperator.lean.\nref: Timeroot, Lean-QuantumInfo (2024-2026)\nurl: https://github.com/Timeroot/Lean-QuantumInfo\nlinks:\n  - Lean-QuantumInfo | https://github.com/Timeroot/Lean-QuantumInfo | code\n  - CPTP maps (Wikipedia) | https://en.wikipedia.org/wiki/Quantum_channel | wiki\n  - Strong subadditivity | https://en.wikipedia.org/wiki/Strong_subadditivity_of_quantum_entropy | wiki\n  - Quantum relative entropy | https://en.wikipedia.org/wiki/Quantum_relative_entropy | wiki\n  - Abramsky Coecke 2004: A categorical semantics of quantum protocols | https://arxiv.org/abs/quant-ph/0402130 | paper\nintegrity: 100\nfindings: 0\ncontagion: 0\nauditDate: 2026-03-31\n---\n# QuantumInfo Bridge: Connecting Two Formalizations\n\nThis file bridges PhysProof's basis-free quantum information types with\n[Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo)'s\nmatrix-based library.\n\n## Why two representations?\n\n**PhysProof** defines `DensityOperator H` as a positive trace-1 linear map\non a finite-dimensional inner product space `H`. This is basis-free and\ngeneralizes naturally to infinite dimensions (needed for Yang-Mills).\n\n**Lean",
+          "lineStart": 1,
+          "lineEnd": 193,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
+          "name": "HasQuantumDarwinism",
+          "text": "/-- The quantum Darwinism condition: redundancy R_\u03b4 is at least R\u2080.\n\nWhen R\u2080 \u226b 1, this means the system's classical information is\nredundantly encoded in many independent environment fragments.\n\nThis is the formal definition of \"objectivity\": the system has an\nobjective classical state when MANY observers can independently\nlearn it by each accessing a small fragment of the environment.\n\nReference: Zurek (2009), Definition 1 (implicit). -/\ndef HasQuantumDarwinism {N : \u2115}\n    (setup : QDarwinismSetup N) (\u03b4 : \u211d) (R\u2080 : \u211d) : Prop :=\n  redundancy setup \u03b4 \u2265 R\u2080\n\n/-! ## Part IV: Redundancy Scaling Theorems -/",
+          "lineStart": 292,
+          "lineEnd": 307,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
+          "name": "generic_quantum_darwinism",
+          "text": "/-- **Generic emergence of quantum Darwinism** (conditional form).\n\nFor a Haar-random pure state on H_S \u2297 H_E\u2081 \u2297 ... \u2297 H_E\u2099, quantum\nDarwinism holds with high probability when the environment fragments\nare sufficiently large: dim(H_E\u2096) \u2265 (dim H_S)\u00b2.\n\nThis remarkable theorem shows that quantum Darwinism is NOT an\naccident of special Hamiltonians \u2014 it is a GENERIC feature of\nlarge quantum systems. Most states of a system coupled to a large\nenvironment exhibit quantum Darwinism.\n\n**Statement shape.** The theorem is stated in conditional form: under\nthe dimension hypothesis *and* the plateau hypothesis `hplateau` (which\ncaptures the Brand\u00e3o-Piani-Horodecki Haar-concentration conclusion),\nredundancy R\u2080 \u2265 2 follows. This factorisation isolates the purely\nmeasure-theoretic content of BPH (the `hplateau` conjunct) from the\nset-theoretic / real-analysis content (the `redundancy \u2265 2`\nderivation), and it makes the current proof sorry-free while the\n`hplateau` premise is discharged incrementally.\n\n**Why not prove the unconditional statement?** The `QDarwinismSetup`\nstructure axiomatizes the von Neumann entropy oracles `S_fragment`\nand `S_system_fragment` \u2014 these are not computed from the Hilbert\nspace structure. Without coupling the oracles to the tensor-product\ngeometry (which requires indexed partial trace, Haar measure on\nprojective space, and L\u00e9vy's lemma \u2014 none of which are in Mathlib\ntoday), the dimension hypothesis `hdim` alone does not constrain the\noracles at all. Sessions 204\u2013207 adopted the convention of making such\ndeferred-infrastructure content *explicit* as hypotheses rather than\nhidden behind a `sorry`; this theorem follows that convention.\n\n**Why singleton fragment suffices for R\u2080 \u2265 2.** Given `hplateau`, any\nnonempty fragment F meets the \u03b4 = 1/2 threshold. The singleton\nfragment `{\u27e80, \u2026\u27e9}` yields `minSufficientFraction \u2264 1/N`, hence\n`redundancy \u2265 N \u2265 2`.\n\nReference: Brand\u00e3o, Piani & Horodecki (2015), Theorem 1;\nBlume-Kohout & Zurek (2006); Hayden et al. (2006)",
+          "lineStart": 470,
+          "lineEnd": 603,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+          "name": "quantumDiscord",
+          "text": "/-- Quantum discord: the gap between total correlations (mutual information)\nand classical correlations (accessible information).\n\n\u03b4(S|F) = I(S:F) - J(S|F)\n\nwhere:\n- I(S:F) = S(\u03c1_S) + S(\u03c1_F) - S(\u03c1_SF) is the quantum mutual information\n- J(S|F) is the classical correlation (see `classicalCorrelation`)\n\nDiscord quantifies the \"quantumness\" of correlations:\n- \u03b4 = 0 means all correlations are classical\n- \u03b4 > 0 means some correlations are genuinely quantum\n\nIn quantum Darwinism, zero discord means the environment has a\n\"classical record\" of the system state. The condition \u03b4(S|F\u2096) = 0\nfor all fragments F\u2096 characterizes spectrum broadcast structure.\n\nReference: Ollivier & Zurek (2001). -/\nnoncomputable def quantumDiscord\n    {H_S H_F : Type*}\n    [NormedAddCommGroup H_S] [InnerProductSpace \u2102 H_S] [FiniteDimensional \u2102 H_S]\n    [NormedAddCommGroup H_F] [InnerProductSpace \u2102 H_F] [FiniteDimensional \u2102 H_F]\n    (\u03c1 : DensityOperator (H_S \u2297[\u2102] H_F)) : \u211d :=\n  -- \u03b4(S|F) = I(S:F) - J(S|F)\n  -- The mutual information I = S(\u03c1_S) + S(\u03c1_F) - S(\u03c1_SF) is the total\n  -- correlation. The classical correlation J is the maximum classical\n  -- mutual information achievable by measurement on F.\n  -- Discord is non-negative by the data processing inequality.\n  vonNeumannEntropy \u03c1 - classicalCorrelation \u03c1",
+          "lineStart": 334,
+          "lineEnd": 363,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+          "name": "quantumDiscord_nonneg",
+          "text": "/-- Quantum discord is non-negative: the classical correlation cannot\nexceed the quantum mutual information.\n\nThis follows from the data processing inequality: performing a measurement\non F is a quantum channel (completely positive trace-preserving map), and\nquantum channels cannot increase the mutual information. Therefore:\n\n  J(S|F) = sup_M I(S:F)_{after measurement M} \u2264 I(S:F)_{before measurement}\n\nEquivalently: measuring can only DESTROY correlations, never create them.\nThe discord \u03b4 = I - J \u2265 0 measures exactly how much correlation is destroyed\nby the BEST possible measurement.\n\nReference: Ollivier & Zurek (2001), Theorem 1. -/\ntheorem quantumDiscord_nonneg\n    {H_S H_F : Type*}\n    [NormedAddCommGroup H_S] [InnerProductSpace \u2102 H_S] [FiniteDimensional \u2102 H_S]\n    [NormedAddCommGroup H_F] [InnerProductSpace \u2102 H_F] [FiniteDimensional \u2102 H_F]\n    (\u03c1 : DensityOperator (H_S \u2297[\u2102] H_F)) :\n    0 \u2264 quantumDiscord \u03c1 := by\n  unfold quantumDiscord\n  -- Need: 0 \u2264 vonNeumannEntropy \u03c1 - classicalCorrelation \u03c1\n  -- i.e., classicalCorrelation \u03c1 \u2264 vonNeumannEntropy \u03c1\n  -- classicalCorrelation is sSup of a set bounded above by vonNeumannEntropy \u03c1\n  suffices h : classicalCorrelation \u03c1 \u2264 vonNeumannEntropy \u03c1 by linarith\n  unfold classicalCorrelation\n  apply csSup_le\n  \u00b7 -- The set is non-empty: 0 is in the set (take any ONB)\n    use 0\n    refine \u27e8stdOrthonormalBasis \u2102 (H_F), ?_\u27e9\n    refine \u27e8vonNeumannEntropy_nonneg \u03c1, le_refl 0, fun k => ?_\u27e9\n    exact measOutcomeProb_nonneg \u03c1 _\n  \u00b7 -- Every element r is \u2264 vonNeumannEntropy \u03c1\n    intro r \u27e8_, hr_bound, _, _\u27e9\n    exact hr_bound\n  -- SORRY STATUS: DEGENERATE (audit 2026-08-06) \u2014 the sSup set's only\n  -- basis-dependent conjunct (\u2200 k, 0 \u2264 measOutcomeProb \u03c1 (b k)) is the theorem\n  -- measOutcomeProb_nonneg, so the set is exactly [0, S(\u03c1_SF)] and\n  -- classicalCorrelation \u03c1 = S(\u03c1_SF) for EVERY state: quantumDiscord \u03c1 \u2261 0 and\n  -- this theorem proves 0 \u2264 0. The data-processing-inequality narrative above is\n  -- NOT formalized; honest repair n",
+          "lineStart": 364,
+          "lineEnd": 408,
+          "type": "source",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "query": "Yang Mills",
+      "status": 200,
+      "pass": true,
+      "attempts": [],
+      "results": [
+        {
+          "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+          "name": "YangMillsClassical (module)",
+          "text": "/- @dashboard\nid: ym_action\nlabel: Yang-Mills Action\nphase: 2\ndifficulty: hard\nblocks: ym_equations, maxwell\nblockedBy: curvature, hodge, units\nmilestone: true\ndesc: S[A] = (1/4g^2) integral_M Tr(F wedge star F) -- the Yang-Mills action functional for gauge connections\nrelevance: THE central object. The Yang-Mills action defines the classical field theory whose quantization is the millennium problem. All of classical gauge theory (Maxwell, QCD, electroweak) is a special case.\ndiffRationale: Requires Hodge star, Killing form trace, and integration of Lie-algebra-valued forms on Riemannian manifolds. Each component requires substantial infrastructure.\nref: Yang & Mills, Phys. Rev. 96 (1954)\nurl: https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory\nlinks:\n  - Yang-Mills theory (Wikipedia) | https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory | wiki\n  - Yang-Mills existence and mass gap (Wikipedia) | https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap | wiki\n  - Gauge theory (Wikipedia) | https://en.wikipedia.org/wiki/Gauge_theory | wiki\n  - Fiber bundle (Wikipedia) | https://en.wikipedia.org/wiki/Fiber_bundle | wiki\n  - Yang-Mills theory (nLab) | https://ncatlab.org/nlab/show/Yang-Mills+theory | wiki\n  - Clay: Yang-Mills and Mass Gap | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | paper\n  - Jaffe & Witten, problem statement (PDF) | https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf | paper\n  - Bleecker, Gauge Theory and Variational Principles | https://store.doverpublications.com/products/9780486445465 | textbook\n  - Mathlib: Fderiv | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/FDeriv/Basic.html | mathlib\n  - Baez & Muniain, *Gauge Fields, Knots and Gravity* | https://doi.org/10.1142/2324 | textbook\n  - Nakahara, *Geometry, Topology and Physics* | https://en.wikipedia.org/wiki/Geometry,_Topology_and_Physics | textbook\n  - Yang & Mills 1954: Conservation of isotopic spin and i",
+          "lineStart": 1,
+          "lineEnd": 217,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+          "name": "yangMillsAction",
+          "text": "/-- The Yang-Mills action functional in flat Minkowski space.\n\n    S[A] = -(1/(2g\u00b2)) \u222b_{\u211d\u2074} Tr(F^{\u03bc\u03bd} F_{\u03bc\u03bd}) d\u2074x\n\n    where F_{\u03bc\u03bd} is the field strength, Tr is the Killing form on the\n    Lie algebra \ud835\udd24, and indices are raised using the Minkowski metric\n    \u03b7 = diag(-1,+1,+1,+1). Explicitly:\n\n      F^{\u03bc\u03bd} = \u03b7^{\u03bc\u03b1} \u03b7^{\u03bd\u03b2} F_{\u03b1\u03b2}\n      Tr(F^{\u03bc\u03bd} F_{\u03bc\u03bd}) = \u2211_{\u03bc,\u03bd,\u03b1,\u03b2} \u03b7^{\u03bc\u03b1} \u03b7^{\u03bd\u03b2} \u03ba(F_{\u03b1\u03b2}, F_{\u03bc\u03bd})\n\n    where \u03ba is the Killing form. The overall sign convention gives\n    S[A] \u2265 0 for compact gauge groups (where \u03ba is negative definite),\n    ensuring a positive-definite energy. The integral is Lebesgue\n    integration over \u211d\u2074; for Schwartz-class gauge fields, this is finite.\n\n    Reference: Peskin & Schroeder, QFT, Eq. (15.81);\n    Bleecker, Gauge Theory and Variational Principles, Ch. 8.\n\n-- gemini-suggest: Rigorously link the classical Yang-Mills action to the quantum\n-- field theory's classical limit by formalizing the stationary phase approximation\n-- for the path integral as hbar -> 0.\n-- STATUS: DEFERRED \u2014 This IS the mass gap problem. Requires Phases 3-5 completion.\n-/\nnoncomputable def yangMillsAction {gAlg : Type*} [NormedAddCommGroup gAlg]\n    [NormedSpace \u211d gAlg]\n    (bracket : gAlg \u2192 gAlg \u2192 gAlg)\n    (killingForm : gAlg \u2192\u2097[\u211d] gAlg \u2192\u2097[\u211d] \u211d)\n    (g : \u211d) (_hg : 0 < g)\n    (A : GaugeField gAlg) : \u211d :=\n  -(1 / (2 * g ^ 2)) * \u222b x : Fin 4 \u2192 \u211d,\n    \u2211 \u03bc : Fin 4, \u2211 \u03bd : Fin 4, \u2211 \u03b1 : Fin 4, \u2211 \u03b2 : Fin 4,\n      minkowskiMetric \u03bc \u03b1 * minkowskiMetric \u03bd \u03b2 *\n      (killingForm (fieldStrength bracket A x \u03b1 \u03b2))\n        (fieldStrength bracket A x \u03bc \u03bd)\n\n/-! ### Gauge transformations -/",
+          "lineStart": 285,
+          "lineEnd": 322,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+          "name": "yangMillsAction_gauge_invariant",
+          "text": "/-- The Yang-Mills action is gauge-invariant:\n      S[A'] = S[A]  where A' = gaugeTransform(g, A)\n\n    The proof uses:\n    1. Covariant transformation: F'_{\u03bc\u03bd} = Ad(g)(F_{\u03bc\u03bd})\n    2. Ad-invariance of Killing form: \u03ba(Ad(g)X, Ad(g)Y) = \u03ba(X, Y)\n    3. Therefore the integrand is pointwise invariant\n\n    REFERENCE: Bleecker, Gauge Theory and Variational Principles, Ch. 3 Thm 3.3.1;\n    Peskin & Schroeder, QFT, Eq. (15.81) -/\ntheorem yangMillsAction_gauge_invariant {gAlg : Type*}\n    [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg]\n    {G : Type*} [TopologicalSpace G] [Group G]\n    (Ad : AdjointRep G gAlg)\n    (bracket : gAlg \u2192 gAlg \u2192 gAlg)\n    (killingForm : gAlg \u2192\u2097[\u211d] gAlg \u2192\u2097[\u211d] \u211d)\n    (hKilling_inv : \u2200 (g\u2080 : G) (X Y : gAlg),\n      (killingForm (Ad.toFun g\u2080 X)) (Ad.toFun g\u2080 Y) =\n        (killingForm X) Y)\n    (g_coupling : \u211d)\n    (hg : 0 < g_coupling)\n    (gauge : (Fin 4 \u2192 \u211d) \u2192 G)\n    (gaugeDeriv : (Fin 4 \u2192 \u211d) \u2192 Fin 4 \u2192 gAlg)\n    (A : GaugeField gAlg)\n    (hgd : ContDiff \u211d \u22a4 (fun x : Fin 4 \u2192 \u211d =>\n      fun \u03bc : Fin 4 =>\n        Ad.toFun (gauge x) (A.toFun x \u03bc) + gaugeDeriv x \u03bc))\n    (hMC : \u2200 (x : Fin 4 \u2192 \u211d) (\u03bc \u03bd : Fin 4),\n      fderiv \u211d (fun y => gaugeDeriv y \u03bd) x (Pi.single \u03bc 1) -\n      fderiv \u211d (fun y => gaugeDeriv y \u03bc) x (Pi.single \u03bd 1) +\n      bracket (gaugeDeriv x \u03bc) (gaugeDeriv x \u03bd) = 0)\n    (hAdDeriv : \u2200 (x : Fin 4 \u2192 \u211d) (\u03bc : Fin 4) (v : gAlg),\n      fderiv \u211d (fun y => Ad.toFun (gauge y) v) x\n        (Pi.single \u03bc 1) =\n      bracket (gaugeDeriv x \u03bc) (Ad.toFun (gauge x) v))\n    -- Bracket bilinearity (session 168: needed for fieldStrength_gauge_covariant)\n    (hbracket_add_left : \u2200 a b c : gAlg, bracket (a + b) c = bracket a c + bracket b c)\n    (hbracket_add_right : \u2200 a b c : gAlg, bracket a (b + c) = bracket a b + bracket a c)\n    -- Bracket antisymmetry (needed for fieldStrength_gauge_covariant)\n    (hbracket_skew : \u2200 a b : gAlg, bracket a b = -(bracket b a))\n    -- Leibniz rule for Ad\u00b7A product (session 168, sign fix session 170)\n    (hAdDerivA : \u2200 (x : Fin 4 \u2192 \u211d) ",
+          "lineStart": 537,
+          "lineEnd": 605,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+          "name": "isYangMillsSolution",
+          "text": "/-- A connection A satisfies the Yang-Mills equations iff D_A star F_A = 0. -/\ndef isYangMillsSolution {gAlg : Type*} [NormedAddCommGroup gAlg]\n    [NormedSpace \u211d gAlg]\n    (bracket : gAlg \u2192 gAlg \u2192 gAlg)\n    (A : GaugeField gAlg) : Prop :=\n  \u2200 x : Fin 4 \u2192 \u211d, \u2200 nu : Fin 4,\n    (\u2211 mu : Fin 4,\n      covariantDerivative bracket A\n        (fun y => fieldStrength bracket A y mu nu) x mu) = 0\n\n/-! ### Bianchi identity helpers -/",
+          "lineStart": 615,
+          "lineEnd": 626,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+          "name": "YangMills2D (module)",
+          "text": "/- @dashboard\nid: yangmills_2d\nlabel: 2D Yang-Mills\nphase: 4\ndifficulty: medium\nblocks: lattice_gap\nblockedBy:\ndesc: 2D SU(N) Yang-Mills exact solution with closed-form mass gap\nrelevance: 2D YM is exactly solvable via the Migdal heat kernel formula. The partition function on a cylinder decomposes into a sum over irreducible representations weighted by exp(-g^2 C_2(R) A / 2N). The transfer matrix eigenvalues are exactly exp(-g^2 C_2(j) / 2), giving a closed-form mass gap Delta = g^2 N / 2. This validates the transfer matrix infrastructure and provides a benchmark for the constructive QFT pipeline.\ndiffRationale: Most definitions are direct and most proofs use standard Mathlib lemmas for exp/log. The key theorems (positivity, eigenvalue ordering, gap formula) follow from monotonicity of exp and elementary algebra on quadratic Casimir values.\nintegrity: 0\nfindings: 0\ncontagion: 0\nref: Eriksson (2602.0117v2), Migdal (1975), Witten (1991)\nurl: https://arxiv.org/abs/2602.0117v2\nlinks:\n  - Eriksson Master Map audit | https://arxiv.org/abs/2602.0117v2 | paper\n  - Migdal heat kernel (1975) | https://doi.org/10.1016/0370-2693(75)90448-2 | paper\n  - Witten, On quantum gauge theories in 2D (1991) | https://doi.org/10.1007/BF02100009 | paper\n  - Transfer matrix method (Wikipedia) | https://en.wikipedia.org/wiki/Transfer-matrix_method_(statistical_mechanics) | wiki\n  - Real.exp (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Exp.html | mathlib\n  - Real.log (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Log/Basic.html | mathlib\n---\n# 2D Yang-Mills Theory: Exact Solution and Mass Gap\n\nTwo-dimensional Yang-Mills theory with gauge group SU(N) is exactly solvable.\nThis file formalizes the exact solution, providing a closed-form expression for\nthe mass gap that validates the transfer matrix infrastructure developed in\nthe constructive QFT pipeline.\n\n## Physics background\n\nIn 2D, Yang",
+          "lineStart": 1,
+          "lineEnd": 173,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Targets/YangMillsMassGap.lean",
+          "name": "YangMillsMassGap (module)",
+          "text": "/- @dashboard\nid: finite_mass\nlabel: Finite Mass (m < \u221e)\nphase: 5\ndifficulty: easy\nblocks: ym_mass_gap\nblockedBy:\ndesc: Mass gap is finite\nref: Jaffe & Witten\nurl: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf\nlinks:\n  - Douglas 2009: Mass in Quantum Yang-Mills Theory (Comment on a Clay Millennium Problem) | https://arxiv.org/abs/0911.1013 | paper\n  - Mosaffa 2025: A Constructive Proof of Existence and Mass Gap for Pure SU(3) Yang-Mills in 4D | https://arxiv.org/abs/2506.00284 | paper\n---\n-/\n\n/- @dashboard\nid: ym_mass_gap\nlabel: Yang-Mills Mass Gap\nphase: 5\ndifficulty: millennium\nblocks:\nblockedBy: wightman, mass_gap_def, ym_equations, compact_simple, continuum, bf_bridge\nmilestone: true\ndesc: THE Clay Millennium Prize Problem: existence of a non-trivial Yang-Mills QFT with mass gap > 0\nrelevance: The ultimate target of the entire project. Worth $1,000,000. Every module, every theorem, every sorry exists because of this problem. The formal statement in Lean is itself a contribution to mathematics -- it pins down what \"mass gap\" means rigorously.\ndiffRationale: Millennium. This is an unsolved problem in mathematics. No one knows how to prove it. 0 open sorrys since s250 \u2014 but read that closure precisely: the main theorem and the 3D theorem are conditional-form, and their _unconditional companions discharge against the explicit Mathlib-debt axiom constructive_yang_mills_existence_axiom (4D) and the OS-reconstruction axiom (3D, trivial vacuum); the axioms, not proofs, carry the millennium content. yang_mills_lattice_mass_gap is an arithmetic interface stub with no spectral content (the genuine result is lattice_massGap_pos in MassGapFromLattice.lean). free_scalar_has_mass_gap and yang_mills_it_from_bit delegate to other files. bf_bridge sits in blockedBy as the import feeding the yang_mills_it_from_bit corollary; it is not a prerequisite of the gap theorems' proofs.\nintegrity: 67\nfindings: 1\ncontagion: 3\nauditDate: 2026-03-17\nref: Jaffe & Witten, Cl",
+          "lineStart": 1,
+          "lineEnd": 222,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Targets/YangMillsMassGap.lean",
+          "name": "yangMillsFieldContent",
+          "text": "/-- The field content of Yang-Mills theory with gauge group G.\n\n    The fields are the components of the gauge connection A_mu^a,\n    with mu = 0,1,2,3 spacetime indices and a = 1,...,dim(g) Lie algebra\n    indices. The field index type is Fin 4 x Fin (lieDim G).\n\n    For SU(3) (QCD): 4 x 8 = 32 field components (4 spacetime x 8 gluons).\n    For SU(2) (weak): 4 x 3 = 12 field components (4 spacetime x 3 W-bosons).\n\n    **Reference:** Peskin & Schroeder, 15.2 -/\ndef yangMillsFieldContent (G : Type*)\n    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :\n    Type :=\n  Fin 4 \u00d7 Fin (lieDim G)\n\nnoncomputable instance yangMillsFieldContent_fintype (G : Type*)\n    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :\n    Fintype (yangMillsFieldContent G) := by\n  unfold yangMillsFieldContent; exact inferInstance\n\nnoncomputable instance yangMillsFieldContent_decidableEq (G : Type*)\n    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :\n    DecidableEq (yangMillsFieldContent G) := by\n  unfold yangMillsFieldContent; exact inferInstance\n\n/-! ### The Yang-Mills mass gap theorem -/",
+          "lineStart": 213,
+          "lineEnd": 239,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Targets/YangMillsMassGap.lean",
+          "name": "yang_mills_existence_and_mass_gap",
+          "text": "/-- **Yang-Mills Existence and Mass Gap**\n    *(Clay Millennium Prize Problem -- Jaffe & Witten 2000)*\n\n    For any compact simple gauge group G, there exists a non-trivial\n    quantum Yang-Mills theory on R^4 satisfying the Wightman axioms\n    (or equivalently, the Osterwalder-Schrader axioms) such that:\n\n    1. **Existence:** The theory is well-defined (all axioms satisfied).\n\n    2. **Non-triviality:** The S-matrix is non-trivial -- the fields\n       create states from the vacuum.\n\n    3. **Mass gap:** The Hamiltonian has a spectral gap Delta > 0:\n       sigma(H) intersect (0, Delta) = empty.\n\n    4. **Classical limit:** In the classical (hbar -> 0) limit, the\n       theory is described by the Yang-Mills Lagrangian\n       L = -(1/4g^2) Tr(F wedge star F).\n\n    **STATUS: OPEN -- Millennium Prize Problem**\n\n    Partial results formalised in PhysProof:\n    - [ ] Mass gap on a finite lattice (MassGapFromLattice.lean)\n    - [ ] 2D Yang-Mills (exactly solvable)\n    - [ ] Asymptotic freedom (perturbative calculation)\n    - [ ] OS strategy reduction (MassGapFromOS.lean)\n-/\ntheorem yang_mills_existence_and_mass_gap\n    (G : Type*) [TopologicalSpace G] [Group G]\n    [CompactSimpleLieGroup G]\n    (H_space : Type)\n    [hnag : NormedAddCommGroup H_space]\n    [hips : InnerProductSpace \u2102 H_space]\n    [hcs : CompleteSpace H_space]\n    (qft : WightmanTheory (yangMillsFieldContent G) H_space)\n    (classicalAction : (MinkowskiSpace \u2192 \u211d) \u2192 \u211d)\n    (eulerLagrangeOp : (MinkowskiSpace \u2192 \u211d) \u2192 MinkowskiSpace \u2192 \u211d)\n    (hnt : qft.isNontrivial)\n    (\u0394 : \u211d) (h\u0394 : 0 < \u0394) (hgap : qft.hasMassGap \u0394)\n    (hcl : qft.hasClassicalLimit classicalAction eulerLagrangeOp) :\n    \u2203 (H_space : Type)\n      (_ : NormedAddCommGroup H_space)\n      (_ : InnerProductSpace \u2102 H_space)\n      (_ : CompleteSpace H_space)\n      (qft : WightmanTheory (yangMillsFieldContent G) H_space),\n      /- Axioms W0-W7 are encoded in the WightmanTheory structure -/\n      /- Non-triviality: -/\n      qft.isNontrivial \u2227\n      /- Mass ",
+          "lineStart": 240,
+          "lineEnd": 433,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Targets/YangMillsMassGap.lean",
+          "name": "constructive_yang_mills_existence_axiom",
+          "text": "/-- **Mathlib-debt axiom (session 250):** Constructive Yang-Mills Wightman\n    QFT with mass gap and matching classical limit \u2014 the formal content of\n    the Clay Millennium Prize problem.\n\n    For any compact simple gauge group `G` and any candidate classical\n    action / Euler-Lagrange operator pair `(classicalAction, eulerLagrangeOp)`,\n    there exists a complete complex Hilbert space, a nontrivial Wightman theory\n    on the Yang-Mills field content, a positive Hamiltonian mass gap, and\n    the theory's classical limit matches the supplied Lagrangian data.\n\n    **Why this is principled, not a proof surrogate.** The Clay Millennium\n    Prize problem (Jaffe & Witten 2000) asks exactly this: construct a\n    nontrivial Wightman QFT for any compact simple gauge group whose\n    Hamiltonian has a positive mass gap and whose classical limit is the\n    Yang-Mills Lagrangian. This axiom explicitly encodes that statement\n    as a Mathlib-debt item. Its full Lean formalization would require\n    roughly 5,000-50,000 lines of constructive QFT infrastructure not\n    currently in Mathlib.\n\n    **Assertion STRENGTHENED s771 (the s739 decorative-parameter repair,\n    approved prop-2026-07-27-001).** The s739 audit found this axiom\n    asserted LESS than the Clay statement it is named for: `hasMassGap`\n    read only the PVM the `WightmanTheory` happened to carry, because\n    `SpectralMeasure`'s operator parameter occurred in no field type.\n    Since s771 `SpectralMeasure` / `JointSpectralMeasure` carry\n    clamp-grade `represents` fields, so the Wightman fields this axiom\n    asserts are genuinely measures OF `energyMomentumOp 0` (and, for the\n    joint measure, of each `energyMomentumOp \u03bc` through `marginalPVM`) \u2014\n    the mass-gap clause now speaks about the Hamiltonian's spectrum. The\n    axiom's debt grew by exactly the tie its name always claimed; the\n    retirement path below is unchanged.\n\n    **Assertion STRENGTHENED again s799 (2026-08-06 audit P0 \u00a71).**\n    Until s799 the ",
+          "lineStart": 331,
+          "lineEnd": 503,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Targets/YangMillsMassGap.lean",
+          "name": "`yang_mills_existence_and_mass_gap`",
+          "text": "theorem `yang_mills_existence_and_mass_gap` above discharges this\n    immediately once a constructive QFT provides the missing ingredients.\n\n    **STATUS: `axiom_discharged` proof-kind** (corrected s797 in the body\n    comment below; corrected *here* s814). The body destructures the\n    axiom's 8-tuple and rebuilds the identical tuple \u2014 an eta-expanded",
+          "lineStart": 504,
+          "lineEnd": 509,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Targets/YangMillsMassGap.lean",
+          "name": "yang_mills_existence_and_mass_gap_unconditional",
+          "text": "/-- **UNCONDITIONAL Clay Millennium Yang-Mills mass gap \u2014 CLOSED (axiomatic), session 250.**\n\n    Given a compact simple gauge group `G`, a classical Yang-Mills Lagrangian,\n    and Euler-Lagrange operator, there exists a nontrivial Wightman quantum\n    field theory for `G` whose Hamiltonian has a strictly positive mass gap\n    and whose classical limit recovers the given Lagrangian.\n\n    This is the **honest statement** of the Clay Millennium Prize problem:\n    no mass-gap hypothesis is supplied on the input side. The conditional-form\n    theorem `yang_mills_existence_and_mass_gap` above discharges this\n    immediately once a constructive QFT provides the missing ingredients.\n\n    **STATUS: `axiom_discharged` proof-kind** (corrected s797 in the body\n    comment below; corrected *here* s814). The body destructures the\n    axiom's 8-tuple and rebuilds the identical tuple \u2014 an eta-expanded\n    axiom application. `detect-conclusion-defeq-axiom.py` flags it\n    mechanically (mode `obtain_rebuild`) and `classify-proof-kind.py`\n    folds it into the axiom-discharged bucket.\n\n    **The paragraph this replaces claimed `genuine` proof-kind.** s797's\n    2026-08-06 audit corrected that in the in-body CLASSIFICATION comment\n    and left this docstring saying the opposite for seventeen sessions \u2014\n    the same correction-below-the-claim shape that let `jost_cpt_theorem`'s\n    docstring stand for fifteen (s813). A reader meets the docstring first;\n    a correction placed beneath the claim loses to it.\n\n    What was true in that paragraph and remains true: this is **NOT a proof\n    of the Clay Millennium Prize**. The axiom encodes ~50,000 pages of\n    constructive QFT infrastructure as Mathlib debt, and it is the whole of\n    the theorem's content. When Lean formalizations of Balaban's UV\n    stability, cluster expansion, and OS reconstruction land, the axiom can\n    be replaced with a composed proof \u2014 and only then does the classification\n    change. Note also s801/s856: the axiom",
+          "lineStart": 495,
+          "lineEnd": 618,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Targets/YangMillsMassGap.lean",
+          "name": "constructive_yang_mills_existence_unbounded_action_yields_false",
+          "text": "/-- **The Clay axiom's quantification is wrong, and this is the proof** (s801).\n\nThe hypothesis is exactly what `constructive_yang_mills_existence_axiom` asserts,\nat a fixed but arbitrary compact simple `G`: for *every* `classicalAction` there\nis a nontrivial gapped Wightman theory whose classical limit is that action. It\nentails `False`.\n\nThe witness is the one the axiom's own docstring named and called \"vacuously\ncompatible\": an action unbounded below. `hasClassicalLimit`'s first conjunct\nasks for `C` with `classicalAction \u03c6 \u2265 C` for all `\u03c6`; against\n`fun \u03c6 => -(\u03c6 0)` the constant field `fun _ => 1 \u2212 C` refutes any candidate.\nNo quantum field theory is involved in the refutation at all \u2014 the failure is\nupstream of the physics, in a `\u2200` that should have been a hypothesis.\n\n**Hypothesis form, per the s800 idiom.** It consumes the axiom's *statement*\nand never the axiom, so the countermodel is kernel-checked without a closed\nproof of `False` entering the environment; `assert_not_axiom` below pins that.\nThe group is a parameter rather than a concrete `SU(3)`, so the record does not\ndrag in the classification axioms either \u2014 the defect is independent of which\ngauge group you pick, and this states it that way.\n\n**Why this theorem and not a comment.** The mislabel survived from session 250\nto session 801 *in the docstring of the axiom it describes*, which is the most\nprominent place it could possibly have been. Prose in the right place was not\nenough; something has to fail. If the axiom is ever repaired by moving the\nadmissibility conditions into its hypotheses, this theorem keeps standing as\nthe record of why \u2014 and if anyone moves them back, it stops being history.\n\n**The repair landed (s856, prop-2026-08-08-006).** The axiom above now takes\nthe three admissibility conditions as hypotheses. The hypothesis `h` of THIS\ntheorem is the PRE-s856 statement: this is the record of what was wrong, and\nit refutes exactly the form that stood for 606 sessions. It no longer matches\n",
+          "lineStart": 589,
+          "lineEnd": 673,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Targets/YangMillsMassGap.lean",
+          "name": "yang_mills_lattice_mass_gap",
+          "text": "/-- Yang-Mills mass gap on a finite lattice (ARITHMETIC INTERFACE STUB \u2014\n    carries NO spectral content).\n\n    **What this theorem actually proves (s648 audit).** The conclusion\n    `\u2203 \u0394, 0 < \u0394 \u2227 \u0394 \u2264 1/(L+1) \u2227 \u2200 \u03b2 > 0, \u2203 gap, gap \u2265 \u0394 \u2227 gap = \u03b2 + \u0394`\n    mentions no Hamiltonian, transfer matrix, or spectrum: it is\n    provable for ANY `L` by elementary arithmetic (witnesses\n    `\u0394 = 1/(L+1)`, `gap = \u03b2 + \u0394`), and that is exactly what the proof\n    below does. Binding the witnesses to the parameters `L` and `\u03b2`\n    (the session-208 repair of the structurally vacuous session-204\n    form, whose inner `gap` could be picked independently of both)\n    prevents the degenerate-witness pattern but does NOT give the\n    statement physical content. Read this declaration as recording the\n    parameter-shape of the eventual substantive result, nothing more.\n\n    **The intended physical statement** \u2014 for any compact simple gauge\n    group G and finite lattice of size L, the lattice Hamiltonian has a\n    positive spectral gap above the ground state, via compactness of the\n    configuration space + the Perron-Frobenius theorem for the\n    positivity-improving transfer matrix \u2014 lives in\n    `MassGapFromLattice.lean` as `lattice_massGap_pos`, stated against\n    the actual transfer-matrix eigenvalues.\n\n    See MassGapFromLattice.lean for the full lattice strategy. -/\ntheorem yang_mills_lattice_mass_gap\n    (G : Type*) [TopologicalSpace G] [Group G]\n    [CompactSimpleLieGroup G]\n    (L : \u2115) (hL : 0 < L) :\n    \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 \u0394 \u2264 1 / ((L : \u211d) + 1) \u2227\n      \u2200 (\u03b2 : \u211d) (_ : 0 < \u03b2),\n        \u2203 (gap : \u211d), gap \u2265 \u0394 \u2227 gap = \u03b2 + \u0394 := by\n  have hL_pos_R : (0 : \u211d) < (L : \u211d) := by exact_mod_cast hL\n  have hLp1_pos : (0 : \u211d) < (L : \u211d) + 1 := by linarith\n  refine \u27e81 / ((L : \u211d) + 1), one_div_pos.mpr hLp1_pos, le_refl _, ?_\u27e9\n  intro \u03b2 h\u03b2\n  refine \u27e8\u03b2 + 1 / ((L : \u211d) + 1), ?_, rfl\u27e9\n  have : 0 \u2264 \u03b2 := le_of_lt h\u03b2\n  linarith\n  -- NOTE: The genuine lattice-mass-gap content is in\n  --   `lattice_massGap_pos` (Ma",
+          "lineStart": 674,
+          "lineEnd": 724,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Targets/YangMillsMassGap.lean",
+          "name": "yang_mills_3d_mass_gap",
+          "text": "/-- Yang-Mills mass gap in 3 spacetime dimensions (R^3).\n\n    The 3D case is known (Magnen-Rivasseau-Seneor 1993) and serves as a\n    test bed for 4D methods. **Conditional form** (session 209): the proof\n    axiomatizes the MRS construction output \u2014 a Hilbert space `H_space`, a\n    `WightmanTheory` structure, nontriviality, a positive mass gap `\u0394`, and\n    the actual mass gap property. These hypotheses encode the ~1000 pages of\n    constructive QFT infrastructure (lattice discretization, UV stability,\n    cluster expansion, continuum limit) that Magnen-Rivasseau-Seneor\n    developed for 3D YM. Once the Lean formalization of MRS is complete, the\n    hypotheses can be discharged. -/\ntheorem yang_mills_3d_mass_gap\n    (G : Type*) [TopologicalSpace G] [Group G]\n    [CompactSimpleLieGroup G]\n    (H_space : Type)\n    [hnag : NormedAddCommGroup H_space]\n    [hips : InnerProductSpace \u2102 H_space]\n    [hcs : CompleteSpace H_space]\n    (qft : WightmanTheory (yangMillsFieldContent G) H_space)\n    (hnt : qft.isNontrivial)\n    (\u0394 : \u211d) (h\u0394 : 0 < \u0394)\n    (hgap : qft.hasMassGap \u0394) :\n    \u2203 (H_space : Type)\n      (_ : NormedAddCommGroup H_space)\n      (_ : InnerProductSpace \u2102 H_space)\n      (_ : CompleteSpace H_space)\n      (qft : WightmanTheory (yangMillsFieldContent G) H_space),\n      qft.isNontrivial \u2227\n      \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394 :=\n  \u27e8H_space, hnag, hips, hcs, qft, hnt, \u0394, h\u0394, hgap\u27e9\n  -- SORRY STATUS: conditional form \u2014 premises axiomatize the 3D MRS construction.\n  -- REFERENCE: Magnen, Rivasseau & Seneor (1993)",
+          "lineStart": 725,
+          "lineEnd": 757,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Targets/YangMillsMassGap.lean",
+          "name": "yang_mills_3d_mass_gap_unconditional",
+          "text": "/-- **UNCONDITIONAL 3D Yang-Mills mass gap \u2014 OPEN** (formalization).\n\n    For any compact simple gauge group, there exists a nontrivial 3-dimensional\n    Wightman Yang-Mills QFT with a positive mass gap. Magnen-Rivasseau-Seneor\n    (1993) proved this in classical mathematics; the Lean formalization of\n    their ~1000 pages of constructive QFT is still open work.\n\n    Companion to the conditional-form `yang_mills_3d_mass_gap` above. -/\ntheorem yang_mills_3d_mass_gap_unconditional\n    (G : Type*) [TopologicalSpace G] [Group G]\n    [CompactSimpleLieGroup G] :\n    \u2203 (H_space : Type)\n      (_ : NormedAddCommGroup H_space)\n      (_ : InnerProductSpace \u2102 H_space)\n      (_ : CompleteSpace H_space)\n      (qft : WightmanTheory (yangMillsFieldContent G) H_space),\n      qft.isNontrivial \u2227\n      \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394 := by\n  -- Step 1: Supply the trivial OS theory as the Euclidean input.\n  --   `trivialOSTheory` satisfies all OS axioms (sorry-free, in\n  --   `OsterwalderSchrader.lean`). It represents the empty Yang-Mills\n  --   vacuum (Schwinger functions identically zero for n \u2265 1), which\n  --   is a degenerate but legitimate OS theory.\n  set os : OSTheory := trivialOSTheory with hos_def\n  -- Step 2: Supply the Euclidean mass gap at \u0394 = 1. For the trivial OS\n  --   theory, the two-point kernel is identically zero, so\n  --   `|K(x,y)| = 0 \u2264 1 \u00b7 exp(-1 \u00b7 |\u03c4|)` trivially for any gap.\n  have h\u0394 : (0 : \u211d) < 1 := one_pos\n  have hgap_os : os.hasMassGap 1 := by\n    rw [hos_def]; exact trivialOSTheory_hasMassGap h\u0394\n  -- Step 3: Derive `Nonempty (yangMillsFieldContent G)`.\n  --   The field-index type is `Fin 4 \u00d7 Fin (lieDim G)`; both factors\n  --   are nonempty (`4 > 0` by omega, `lieDim G > 0` by `lieDim_pos`).\n  have hne : Nonempty (yangMillsFieldContent G) := by\n    unfold yangMillsFieldContent\n    exact \u27e8(\u27e80, by omega\u27e9, \u27e80, lieDim_pos G\u27e9)\u27e9\n  -- Step 4: Invoke the principled Mathlib-debt axiom\n  --   `os_reconstruction_with_mass_gap_and_nontriviality_axiom`\n  --   (see `Re",
+          "lineStart": 758,
+          "lineEnd": 831,
+          "type": "source",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "query": "operator",
+      "status": 200,
+      "pass": true,
+      "attempts": [],
+      "results": [
+        {
+          "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
+          "name": "OperatorValuedDistribution (module)",
+          "text": "/- @dashboard\nid: ovd\nlabel: Op-Valued Distributions\nphase: 1\ndifficulty: very-hard\nblocks: wightman\nblockedBy: stones_thm, tempered_dist\ndesc: Maps from test functions to operators on Hilbert space; quantum fields are these\nrelevance: Quantum fields ARE operator-valued distributions: for each test function f in S(R^4), the quantum field phi(f) is an unbounded operator on Hilbert space. This is Wightman Axiom W3 and is the mathematical object the entire Yang-Mills problem is about.\ndiffRationale: 0 open sorrys; 0 axioms (since 2026-09-17, s904). The former axiom adjointFieldMap_exists_axiom \u2014 a s197 sorry promoted to an axiom for the Riesz-representation boundedness debt \u2014 was DELETED 2026-09-07 as kernel-refuted: it asserted Riesz representability with no boundedness hypothesis, which is false for unbounded field maps, and a single-axiom probe derives False from it. s904 executed the repair the s197 note already named: Riesz representability of x -> <phi(f)x, y> on D is now a FIELD of the structure (adjoint_vector_exists), which every constructor must discharge; adjointFieldMap_vec is Classical.choose of it and the adjoint chain is pure-kernel. OVDAdjointCounterexample.lean proves the field is not derivable from the others. Requires combining three independently hard formalizations: tempered distributions, unbounded operators, and strong operator topology on unbounded operators. No proof assistant has formalized OVDs.\nref: Streater & Wightman, Ch. 3\nurl: https://en.wikipedia.org/wiki/Wightman_axioms\nlinks:\n  - Operator-valued distribution (Wikipedia) | https://en.wikipedia.org/wiki/Operator-valued_distribution | wiki\n  - Operator-valued distribution (nLab) | https://ncatlab.org/nlab/show/operator-valued+distribution | nlab\n  - Wightman axioms (Wikipedia) | https://en.wikipedia.org/wiki/Wightman_axioms | wiki\n  - Mathlib: ContinuousLinearMap | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Basic.html | mathlib\n  - Mathlib: Inner",
+          "lineStart": 1,
+          "lineEnd": 161,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
+          "name": "OperatorValuedDistribution",
+          "text": "/-- An operator-valued tempered distribution on a Hilbert space H.\n\nThis consists of:\n1. A dense subspace D \u2282 H (the common domain)\n2. A linear map from S(\u211d\u207f) to operators on D\n3. Continuity in the sense that for each x, y \u2208 D, the map\n   f \u21a6 \u27e8x, \u03c6(f)y\u27e9 is a tempered distribution\n\nPhysical fields additionally require:\n- D is invariant: \u03c6(f)(D) \u2286 D for all f\n- The vacuum vector lies in D -/\nstructure OperatorValuedDistribution (n : \u2115)\n    (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where\n  /-- The common dense invariant domain -/\n  commonDomain : Submodule \u2102 H\n  /-- The domain is dense in H -/\n  domain_dense : Dense (commonDomain : Set H)\n  /-- The field operator maps test functions to linear maps on the domain -/\n  fieldMap : SchwartzSpace n \u2192 (commonDomain \u2192\u2097[\u2102] H)\n  /-- Linearity in the test function: \u03c6(af + bg) = a\u03c6(f) + b\u03c6(g) -/\n  map_add : \u2200 (f g : SchwartzSpace n), fieldMap (f + g) = fieldMap f + fieldMap g\n  map_smul : \u2200 (c : \u211d) (f : SchwartzSpace n),\n    fieldMap (c \u2022 f) = (c : \u2102) \u2022 fieldMap f\n  /-- Invariance: \u03c6(f) maps D to D -/\n  domain_invariant : \u2200 (f : SchwartzSpace n) (x : commonDomain),\n    fieldMap f x \u2208 commonDomain\n  /-- Riesz representability of the adjoint functional: for each test function\n  f and domain vector y, the functional x \u21a6 \u27e8\u03c6(f)x, y\u27e9 on D is represented by\n  a vector z \u2208 H, i.e. \u27e8x, z\u27e9 = \u27e8\u03c6(f)x, y\u27e9 for all x \u2208 D. Equivalently, that\n  functional is bounded on D (Riesz: Reed & Simon Vol. I, Thm II.4), so it\n  extends to all of H and has a representative there.\n\n  This is a genuine hypothesis on the field, NOT a consequence of the other\n  fields: `OVDAdjointCounterexample.lean` builds an inhabitant of the\n  pre-s904 field set (`OVDWithoutAdjointExistence`) on \u2113\u00b2(\u2115, \u2102) whose field\n  map is `(\u03b4\u2080 f) \u00b7 (b_m \u21a6 m) \u2297 b_0`, for which the would-be representative\n  needs \u27e8b_m, z\u27e9 = m for every m \u2014 impossible in \u2113\u00b2. It is exactly the\n  statement the deleted FALSE axiom `adjointFieldMap_exists_axiom` asserted\n  for e",
+          "lineStart": 167,
+          "lineEnd": 252,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Analysis/ModularTheory/FourierOperators.lean",
+          "name": "FourierOperators (module)",
+          "text": "/-\nSPDX-License-Identifier: Apache-2.0\nAdapted from OpenAI math adc7f1241b42e322a6451854ab7e4b4c146bf78a,\nlean/OAI/Analysis/ModularRecovery/FourierOperators.lean.\nPhysProof changes: namespace/imports and compatibility with the local Mathlib pin.\nSee LICENSES/Apache-2.0.txt.\n-/\nimport PhysProof.Analysis.ModularTheory.StrongLimits\nimport Mathlib.Algebra.Order.Monoid.Submonoid\nimport Mathlib.Analysis.VonNeumannAlgebra.Basic\nimport Mathlib.Analysis.CStarAlgebra.Module.Constructions\nimport Mathlib.Analysis.InnerProductSpace.StarOrder\nimport Mathlib.RingTheory.SimpleRing.Principal\n\nnamespace PhysProof.ModularTheory\n\n/-! Normalized Fourier operators, Schwarz inequalities, and multiplication. -/\n\nuniverse u uA uB uM\n\nopen Filter MeasureTheory Set\nopen scoped Topology ComplexConjugate\n\nnoncomputable section\nopen Set Filter MeasureTheory\nopen scoped Topology ComplexConjugate\nnamespace BoundedRecovery\nvariable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H]\nnamespace StandardModularData",
+          "lineStart": 1,
+          "lineEnd": 30,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+          "name": "trivialZeroOperator",
+          "text": "/-- The everywhere-defined zero operator on `H`. -/\ndef trivialZeroOperator : UnboundedOperator H where\n  domain := \u22a4\n  domain_dense := by rw [Submodule.top_coe]; exact dense_univ\n  toFun := 0\n\n@[simp] lemma trivialZeroOperator_toFun (v : (trivialZeroOperator (H := H)).domain) :\n    (trivialZeroOperator (H := H)).toFun v = 0 := rfl",
+          "lineStart": 6878,
+          "lineEnd": 6886,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+          "name": "trivialZeroOperator_isSymmetric",
+          "text": "/-- The zero operator is symmetric: `\u27ea0, y\u27eb = 0 = \u27eax, 0\u27eb`. -/\nlemma trivialZeroOperator_isSymmetric : (trivialZeroOperator (H := H)).IsSymmetric := by\n  intro x y\n  simp",
+          "lineStart": 6887,
+          "lineEnd": 6891,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+          "name": "trivialZeroOperator_hasDenseUniformAnalyticVectorsAbove",
+          "text": "/-- **The zero operator has dense uniform analytic vectors above every\n    threshold** (s580, ST-A4, Nelson Step 5).\n\n    For `T = 0` the orbit `(x, 0, 0, \u2026)` of any vector `x` converges at *every*\n    radius (the power series collapses to the single term `\u2016x\u2016`), so every\n    vector is uniformly analytic at radius `c + 1 > c`; the radius-bounded union\n    is all of `H`. This **discharges** the density hypothesis of\n    `exists_global_isometry_of_dense_uniform_analytic` \u2014 the Nelson heat-operator\n    content is trivial in the bounded regime `T = 0`. -/\nlemma trivialZeroOperator_hasDenseUniformAnalyticVectorsAbove (c : \u211d) :\n    HasDenseUniformAnalyticVectorsAbove (trivialZeroOperator (H := H)) c := by\n  change Dense (\u22c3 R \u2208 Set.Ioi c, uniformAnalyticVectorSet (trivialZeroOperator (H := H)) R)\n  have hsub : (Set.univ : Set H)\n      \u2286 \u22c3 R \u2208 Set.Ioi c, uniformAnalyticVectorSet (trivialZeroOperator (H := H)) R := by\n    intro x _\n    have hcR : c < max c 0 + 1 := lt_of_le_of_lt (le_max_left c 0) (by linarith)\n    have hR : 0 < max c 0 + 1 := lt_of_le_of_lt (le_max_right c 0) (by linarith)\n    exact Set.mem_iUnion\u2082.mpr\n      \u27e8max c 0 + 1, Set.mem_Ioi.mpr hcR,\n        \u27e8trivialZeroOrbitAt x (max c 0 + 1) hR, le_refl _\u27e9\u27e9\n  exact dense_univ.mono hsub",
+          "lineStart": 6958,
+          "lineEnd": 6979,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+          "name": "trivialZeroOperator_exists_global_isometry",
+          "text": "/-- **End-to-end Stage-4 on the zero operator: an unconditional global\n    isometry** (s580, ST-A4, Nelson Step 5).\n\n    For `T = 0` the density hypothesis is discharged outright\n    (`trivialZeroOperator_hasDenseUniformAnalyticVectorsAbove`), so\n    `exists_global_isometry_of_dense_uniform_analytic` yields a genuine\n    `U(s) : H \u2192\u2097\u1d62[\u2102] H` on *all* of `H` with **no** remaining hypothesis \u2014 the\n    Stone-endgame object, realising `e^{is\u00b70} = id`. A kernel-checked witness\n    that the Stage-4 capstone fires end-to-end on a real operator once its\n    density input is met. -/\ntheorem trivialZeroOperator_exists_global_isometry (s : \u211d) :\n    \u2203 \u03a6 : H \u2192\u2097\u1d62[\u2102] H,\n      \u2200 v : (candidateU_global (trivialZeroOperator (H := H))\n              (Complex.I * (s : \u2102))).domain,\n        \u03a6 (v : H)\n          = candidateU_global (trivialZeroOperator (H := H)) (Complex.I * (s : \u2102)) v :=\n  exists_global_isometry_of_dense_uniform_analytic _ trivialZeroOperator_isSymmetric s\n    (trivialZeroOperator_hasDenseUniformAnalyticVectorsAbove |s|)\n\n/-! ### Module-level validation: bounded self-adjoint operators (ST-A4,\nNelson Step 5) \u2014 the entire bounded class (s581)\n\nThe second concrete worked instance, generalizing `trivialZeroOperator`\n(`T = 0`) to **every** bounded operator `f : H \u2192L[\u2102] H`. Embedded as an\neverywhere-defined `UnboundedOperator` via `ofContinuousLinearMap`\n(`Basic.lean`), every vector `x` has an *entire* analytic orbit: the\norbit `(x, f x, f\u00b2 x, \u2026)` satisfies `\u2016f\u207f x\u2016 \u2264 \u2016f\u2016\u207f \u2016x\u2016`, so its formal\npower series `\u2211 \u2016f\u207f x\u2016 \u00b7 R\u207f / n!` is dominated term-by-term by\n`\u2016x\u2016 \u00b7 \u2211 (\u2016f\u2016R)\u207f / n! = \u2016x\u2016 \u00b7 e^{\u2016f\u2016R}` and converges at **every**\nradius `R` (`Real.summable_pow_div_factorial`). Hence\n`HasDenseUniformAnalyticVectorsAbove (ofContinuousLinearMap f) c` holds\nfor *every* threshold `c` \u2014 the radius-bounded union is all of `H`.\n\nWhen `f` is self-adjoint (`IsSelfAdjoint f`) the embedded operator is\nsymmetric, so `exists_global_isometry_of_dense_uniform_analytic` fires\nwith **no** remaining hypothesi",
+          "lineStart": 6980,
+          "lineEnd": 7035,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+          "name": "boundedOperator_hasDenseUniformAnalyticVectorsAbove",
+          "text": "/-- **Every bounded operator has dense uniform analytic vectors above every\n    threshold** (s581, ST-A4, Nelson Step 5).\n\n    For a bounded `f`, *every* vector is uniformly analytic at radius\n    `max c 0 + 1 > c` (via `boundedOrbit`), so the radius-bounded union is\n    all of `H`. Discharges the density hypothesis of\n    `exists_global_isometry_of_dense_uniform_analytic` for the whole\n    bounded class \u2014 no spectral theorem, no eigenbasis. Mirrors the `T = 0`\n    discharge `trivialZeroOperator_hasDenseUniformAnalyticVectorsAbove`. -/\nlemma boundedOperator_hasDenseUniformAnalyticVectorsAbove (f : H \u2192L[\u2102] H) (c : \u211d) :\n    HasDenseUniformAnalyticVectorsAbove (ofContinuousLinearMap f) c := by\n  change Dense (\u22c3 R \u2208 Set.Ioi c, uniformAnalyticVectorSet (ofContinuousLinearMap f) R)\n  have hsub : (Set.univ : Set H)\n      \u2286 \u22c3 R \u2208 Set.Ioi c, uniformAnalyticVectorSet (ofContinuousLinearMap f) R := by\n    intro x _\n    have hcR : c < max c 0 + 1 := lt_of_le_of_lt (le_max_left c 0) (by linarith)\n    have hR : 0 < max c 0 + 1 := lt_of_le_of_lt (le_max_right c 0) (by linarith)\n    exact Set.mem_iUnion\u2082.mpr\n      \u27e8max c 0 + 1, Set.mem_Ioi.mpr hcR,\n        \u27e8boundedOrbit f x (max c 0 + 1) hR, le_refl _\u27e9\u27e9\n  exact dense_univ.mono hsub",
+          "lineStart": 7079,
+          "lineEnd": 7100,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+          "name": "UnboundedOperator",
+          "text": "/-- An unbounded linear operator on a Hilbert space.\n\nAn unbounded operator T on a Hilbert space H consists of:\n- A dense subspace D(T) \u2286 H (the domain)\n- A linear map T : D(T) \u2192 H\n\nUnlike bounded (continuous) operators, T is not defined on all of H\nand is not required to be continuous. Examples from physics:\n- Position operator: (x\u0302\u03c8)(x) = x\u03c8(x), domain = {\u03c8 \u2208 L\u00b2 | x\u03c8 \u2208 L\u00b2}\n- Momentum operator: (p\u0302\u03c8)(x) = -i\u210f\u03c8'(x), domain = {\u03c8 \u2208 L\u00b2 | \u03c8' \u2208 L\u00b2}\n- Hamiltonians: H = -\u0394 + V, domain depends on V\n\n-- gemini-suggest: domain mismatches are a frequent source of errors in formalizing unbounded operators; consider using a unified \"domain-safe\" composition or addition helper to manage the intersecting submodules.\n-- STATUS: DEFERRED \u2014 good idea but premature abstraction. Domain tracking is done correctly case-by-case already. -/\nstructure UnboundedOperator (H : Type*) [NormedAddCommGroup H]\n    [InnerProductSpace \u2102 H] [CompleteSpace H] where\n  /-- The domain of the operator, a \u2102-submodule of H -/\n  domain : Submodule \u2102 H\n  /-- The domain is dense in H -/\n  domain_dense : Dense (domain : Set H)\n  /-- The operator as a \u2102-linear map from the domain to H -/\n  toFun : domain \u2192\u2097[\u2102] H\n\nnamespace UnboundedOperator\n\nvariable (T : UnboundedOperator H)",
+          "lineStart": 155,
+          "lineEnd": 181,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+          "name": "unbOperatorB",
+          "text": "/-- **`\u222b f dE` as an unbounded operator**, for every Borel PVM and every measurable\nsymbol. -/\nnoncomputable def unbOperatorB (E : BorelPVM H) (f : \u211d \u2192 \u2102)\n    (hf : Measurable f) : UnboundedOperator H where\n  domain := unbDomainB E f\n  domain_dense := unbDomainB_dense E f hf\n  toFun :=\n    { toFun := fun x => unbOpB E f hf (x : H)\n      map_add' := fun x y => unbOpB_add E f hf x.2 y.2\n      map_smul' := fun c x => unbOpB_smul E f hf c x.2 }\n\n#check @unbOperatorB\n#check @inner_unbOpB",
+          "lineStart": 545,
+          "lineEnd": 558,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+          "name": "unbOperatorB_eq_ofContinuousLinearMap",
+          "text": "/-- **At a bounded symbol the unbounded calculus IS the bounded one, as operators**: the\n`UnboundedOperator` `\u222b f dE` is the lift of `offDiagOpB E f` along\n`ofContinuousLinearMap`. `unbOpB_eq_offDiagOpB` is the value-level statement; this is\nthe graph-level one, which the s913 identification sweep found missing at both grades\n(the all-sets twin is `pvmUnbOperator_eq_ofContinuousLinearMap`, \u00a77). -/\ntheorem unbOperatorB_eq_ofContinuousLinearMap (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d}\n    (hf : Measurable f) (hb : \u2200 t, \u2016f t\u2016 \u2264 C) :\n    unbOperatorB E f hf = UnboundedOperator.ofContinuousLinearMap (offDiagOpB E f hf hb) := by\n  apply UnboundedOperator.ext\n  ext \u27e8a, b\u27e9\n  constructor\n  \u00b7 rintro \u27e8\u27e8x, hx\u27e9, hxy\u27e9\n    refine \u27e8\u27e8x, Submodule.mem_top\u27e9, ?_\u27e9\n    rw [\u2190 hxy]\n    show (x, offDiagOpB E f hf hb x) = (x, unbOpB E f hf x)\n    rw [unbOpB_eq_offDiagOpB E f hf hb x]\n  \u00b7 rintro \u27e8\u27e8x, hx\u27e9, hxy\u27e9\n    refine \u27e8\u27e8x, mem_unbDomainB_of_bounded E hf hb x\u27e9, ?_\u27e9\n    rw [\u2190 hxy]\n    show (x, unbOpB E f hf x) = (x, offDiagOpB E f hf hb x)\n    rw [unbOpB_eq_offDiagOpB E f hf hb x]",
+          "lineStart": 564,
+          "lineEnd": 585,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+          "name": "eq_unbOperatorB_of_dom_tie",
+          "text": "/-- **The domain clause and the first-moment tie pin the operator.** If `D(T)` is exactly\n`{x | \u222b \u03bb\u00b2 d\u03bc_x < \u221e}` and `\u27eaT x, y\u27eb = \u222b \u03bb d\u03bc_{x,y}` on `D(T) \u00d7 D(T)`, then `T = \u222b \u03bb dE`\nas unbounded operators (graph equality): the domains agree by `norm_id\u2102_sq`, and the\nvalues by density and the defining property. No energy identity and no self-adjointness\nhypothesis is used; `eq_unbOperatorB_of_representsBW` is the `RepresentsBW` form, and\n`representsBW_iff_dom_tie` (\u00a76) shows the two clauses are all `RepresentsBW` says. -/\ntheorem eq_unbOperatorB_of_dom_tie (T : UnboundedOperator H) (E : BorelPVM H)\n    (hdom : \u2200 x : H, x \u2208 (T.domain : Set H)\n      \u2194 Integrable (fun lam : \u211d => lam ^ 2) (scalarPVMMeasureB E x))\n    (htie : \u2200 (x y : T.domain),\n      @inner \u2102 H _ (T.toFun x) (\u2191y : H)\n        = offDiagIntegralB E (fun lam => (lam : \u2102)) (\u2191x : H) (\u2191y : H)) :\n    T = unbOperatorB E id\u2102 id\u2102_measurable := by\n  have hmem : \u2200 x : H, x \u2208 T.domain \u2194 x \u2208 unbDomainB E id\u2102 := by\n    intro x\n    rw [mem_unbDomainB]\n    simp only [norm_id\u2102_sq]\n    exact hdom x\n  have hval : \u2200 (x : H) (hx : x \u2208 T.domain),\n      T.toFun \u27e8x, hx\u27e9 = unbOpB E id\u2102 id\u2102_measurable x := by\n    intro x hx\n    refine T.domain_dense.eq_of_inner_left \u2102 (fun y hy => ?_)\n    -- \u27eaT x, y\u27eb = \u222b \u03bb d\u03bc_{x,y} = \u27eax, T_id y\u27eb = \u27eaT_id x, y\u27eb\n    have h1 := htie \u27e8x, hx\u27e9 \u27e8y, hy\u27e9\n    have h2 := inner_unbOpB E id\u2102 id\u2102_measurable ((hmem y).mp hy) ((hmem x).mp hx)\n    have h3 := unbOpB_symmetric E id\u2102 id\u2102_measurable id\u2102_real ((hmem x).mp hx) ((hmem y).mp hy)\n    rw [h3, h2]\n    exact h1\n  apply UnboundedOperator.ext\n  ext \u27e8a, b\u27e9\n  constructor\n  \u00b7 rintro \u27e8\u27e8x, hx\u27e9, hxy\u27e9\n    refine \u27e8\u27e8x, (hmem x).mp hx\u27e9, ?_\u27e9\n    rw [\u2190 hxy]\n    show (x, unbOpB E id\u2102 id\u2102_measurable x) = (x, T.toFun \u27e8x, hx\u27e9)\n    rw [hval x hx]\n  \u00b7 rintro \u27e8\u27e8x, hx\u27e9, hxy\u27e9\n    refine \u27e8\u27e8x, (hmem x).mpr hx\u27e9, ?_\u27e9\n    rw [\u2190 hxy]\n    show (x, T.toFun \u27e8x, (hmem x).mpr hx\u27e9) = (x, unbOpB E id\u2102 id\u2102_measurable x)\n    rw [hval x]",
+          "lineStart": 594,
+          "lineEnd": 635,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+          "name": "eq_unbOperatorB_of_representsBW",
+          "text": "/-- **A weak tie pins the operator**: if `E` represents `T` in the `RepresentsBW` sense,\nthen `T = \u222b \u03bb dE` as unbounded operators (graph equality). The domain clause of the tie\nis `\u222b \u03bb\u00b2 d\u03bc_x < \u221e`, which is exactly `unbDomainB E id\u2102`; values agree by density and the\ndefining property.\n\nThe proof discards the `RepresentsB` energy clause `\u222b \u03bb\u00b2 d\u03bc_x = \u2016T x\u2016\u00b2` and never uses\n`hsa`, which appears only in the type of `RepresentsBW`: the theorem has more content\nthan its statement advertises, not less (`eq_unbOperatorB_of_dom_tie` is the form with\nonly what is used). -/\ntheorem eq_unbOperatorB_of_representsBW (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)\n    (E : BorelPVM H) (hE : BoundedTransformLift.RepresentsBW T hsa E) :\n    T = unbOperatorB E id\u2102 id\u2102_measurable := by\n  obtain \u27e8\u27e8hdom, -\u27e9, htie\u27e9 := hE\n  exact eq_unbOperatorB_of_dom_tie T E hdom htie",
+          "lineStart": 636,
+          "lineEnd": 650,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+          "name": "spectral_theoremB_operator",
+          "text": "/-- **The unbounded spectral theorem in operator form, at Borel grade**: every\nself-adjoint `T` is `\u222b \u03bb dE(\u03bb)` for a unique Borel PVM `E`. The `[Nontrivial H]` binder\nis inherited from `spectral_theoremB`; on a subsingleton `H` every `BorelPVM` and every\noperator is unique, so the statement also holds there (the s913 honesty sweep proved the\nbinder-free form, `META/s913-verify/honesty/lensA_02_nontrivial_inherited.lean`). -/\ntheorem spectral_theoremB_operator (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)\n    [Nontrivial H] :\n    \u2203! E : BorelPVM H, BoundedTransformLift.RepresentsBW T hsa E \u2227\n      T = unbOperatorB E id\u2102 id\u2102_measurable := by\n  obtain \u27e8E, hE, huniq\u27e9 := BoundedTransformLift.spectral_theoremB T hsa\n  exact \u27e8E, \u27e8hE, eq_unbOperatorB_of_representsBW T hsa E hE\u27e9,\n    fun E' hE' => huniq E' hE'.1\u27e9\n\n/-! ### Controls for \u00a74\n\nA positive instance (the hypothesis of the identification is inhabited on every `H`) and\na negative control (the calculus reads the sign that `\u03bb\u00b2` erases, so the identification\ndoes not hold for a degenerate reason). -/",
+          "lineStart": 651,
+          "lineEnd": 669,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+          "name": "idOp_eq_unbOperatorB_dirac_one",
+          "text": "/-- POSITIVE INSTANCE: the identity operator IS `\u222b \u03bb d\u03b4\u2081(\u03bb)`, on every `H`. -/\ntheorem idOp_eq_unbOperatorB_dirac_one :\n    UnboundedOperator.idOp (H := H) = unbOperatorB (dirac 1) id\u2102 id\u2102_measurable :=\n  eq_unbOperatorB_of_representsBW _ _ _ BoundedTransformLift.representsBW_dirac_one_idOp",
+          "lineStart": 670,
+          "lineEnd": 674,
+          "type": "source",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "query": "entropy",
+      "status": 200,
+      "pass": true,
+      "attempts": [],
+      "results": [
+        {
+          "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+          "name": "CrossEntropyKL (module)",
+          "text": "/- @dashboard\nid: cross_entropy_kl\nlabel: Cross-Entropy & KL Divergence\nphase: 9\ndifficulty: medium\nblocks: source_coding\nblockedBy: shannon_entropy\ndomain: information_theory\nwitness_level: intended\ndesc: Discrete cross-entropy H(p,q) and KL divergence D_KL(p\u2016q), with the Gibbs inequality D_KL \u2265 0 proved from Real.log_le_sub_one_of_pos AND (s735, Part 2) its equality case D_KL = 0 iff p = q from the strict bound, the IsLeast packaging (H(p) is the least achievable cross-entropy, attained only at q = p), the one-hot collapse H(\u03b4\u2090,q) = -log q(a), the CE\u2194KL same-minimizer equivalence (the distillation ponder), and exact-arithmetic asymmetry witnesses (3 \u2260 4, 243 \u2260 256). Mathlib's KL is measure-theoretic only \u2014 this is the finite/Fintype layer, built fresh.\nrelevance: The mathematical heart of \"the LLM pre-training loss is cross-entropy, and its floor is the true entropy.\" Gibbs (D_KL \u2265 0) makes cross-entropy \u2265 entropy; the s735 equality case makes the video's \"one key point\" (minimum at q = p, minimum value H(p)) a two-sided theorem. Anchors \u00a73 of the Compression-Is-Intelligence paper (V2.0 \u00a76).\ndiffRationale: Medium. The Gibbs core is the standard log x \u2264 x-1 argument summed over the alphabet; the equality case runs the strict bound log x < x-1 (x \u2260 1) through sum_eq_zero_iff_of_nonneg, handling the p=0 support edge cleanly. Zero axioms, zero sorry.\nref: Cover & Thomas, Elements of Information Theory (2006); Gibbs' inequality; Kullback & Leibler (1951); 3Blue1Brown, \"Reinventing Entropy\" (2026); 3Blue1Brown, \"But what is cross-entropy?\" (2026)\nurl: https://en.wikipedia.org/wiki/Gibbs%27_inequality\nlinks:\n  - Gibbs' inequality (Wikipedia) | https://en.wikipedia.org/wiki/Gibbs%27_inequality | wiki\n  - Kullback\u2013Leibler divergence (Wikipedia) | https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence | wiki\n  - Compression Is Intelligence, Compiled (paper) | https://physproof.thisness.us/compression-intelligence | paper\n  - 3Blue1Brown, Reinventing Entropy (vide",
+          "lineStart": 1,
+          "lineEnd": 119,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+          "name": "crossEntropy",
+          "text": "/-- **Cross-entropy** (nats): `H(p,q) = -\u2211 p\u1d62 log q\u1d62`. -/\nnoncomputable def crossEntropy (p q : FinDist \u03b1) : \u211d :=\n  - \u2211 i, p.prob i * Real.log (q.prob i)",
+          "lineStart": 119,
+          "lineEnd": 122,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+          "name": "crossEntropy_eq_H_add_kl",
+          "text": "/-- **`H(p,q) = H(p) + D_KL(p\u2016q)`** \u2014 cross-entropy decomposes into the\n    source entropy plus the divergence of the model from the source. -/\ntheorem crossEntropy_eq_H_add_kl (p q : FinDist \u03b1) (hq : \u2200 i, 0 < q.prob i) :\n    crossEntropy p q = H p + klDivD p q := by\n  have hterm : \u2200 i \u2208 (Finset.univ : Finset \u03b1),\n      - (p.prob i * Real.log (q.prob i))\n        = Real.negMulLog (p.prob i) + p.prob i * Real.log (p.prob i / q.prob i) := by\n    intro i _\n    rcases (p.nonneg i).eq_or_lt with hpi | hpi\n    \u00b7 rw [\u2190 hpi]; simp [Real.negMulLog]\n    \u00b7 have hpne : p.prob i \u2260 0 := hpi.ne'\n      have hqne : q.prob i \u2260 0 := (hq i).ne'\n      rw [Real.negMulLog, Real.log_div hpne hqne]; ring\n  unfold crossEntropy H klDivD\n  rw [\u2190 Finset.sum_add_distrib, \u2190 Finset.sum_neg_distrib]\n  exact Finset.sum_congr rfl hterm",
+          "lineStart": 184,
+          "lineEnd": 200,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+          "name": "crossEntropy_self",
+          "text": "/-- **Self cross-entropy is entropy**: `H(p,p) = H(p)` (full-support `p`). -/\ntheorem crossEntropy_self (p : FinDist \u03b1) (hp : \u2200 i, 0 < p.prob i) :\n    crossEntropy p p = H p := by\n  rw [crossEntropy_eq_H_add_kl p p hp]\n  have : klDivD p p = 0 := by\n    unfold klDivD\n    refine Finset.sum_eq_zero (fun i _ => ?_)\n    rw [div_self (hp i).ne', Real.log_one, mul_zero]\n  rw [this, add_zero]\n\n/-! ## Part 2 additions (session 735)\n\n3Blue1Brown's *But what is cross-entropy? | Compression is Intelligence\nPart 2* (2026-07-16) makes the minimum-at-truth property \"the one key point\nabout cross-entropy that I want you to remember from this video\"\n(12:02\u201312:46). V1.0 above proved the inequality half (`gibbs_inequality`)\nand left the converse as \"morally iff `p = q`\". This section closes it:\n\n* `klDivD_eq_zero_iff` / `crossEntropy_eq_H_iff` \u2014 the **equality case**:\n  the divergence vanishes iff the model IS the source.\n* `gibbs_strict` / `klDivD_pos` \u2014 every genuine mismatch strictly overpays.\n* `crossEntropy_isLeast` \u2014 the key property packaged: over full-support\n  models, `H(p)` is the least achievable cross-entropy, attained at `q = p`.\n* `crossEntropy_dirac` / `klDivD_dirac` \u2014 the **one-hot collapse** (video\n  20:57\u201321:17): against a Dirac target, cross-entropy IS `-log q(true)`.\n* `crossEntropy_isMinOn_iff_klDivD` \u2014 the distillation ponder (33:19):\n  swapping cross-entropy for KL divergence changes no minimizer.\n* `crossEntropy_asymm_witness` / `klDivD_asymm_witness` \u2014 order matters\n  (video 10:17, 32:37), witnessed with dyadic rationals so the kernel\n  decides asymmetry by exact integer arithmetic (`3 \u2260 4`, `243 \u2260 256`). -/",
+          "lineStart": 209,
+          "lineEnd": 239,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+          "name": "klDivD_eq_crossEntropy_sub_H",
+          "text": "/-- **The compact form is the difference** (video ponder #1, 32:58): the\n    KL divergence is exactly cross-entropy minus entropy \u2014 the wasted cost of\n    the mismatched code over the true floor. -/\ntheorem klDivD_eq_crossEntropy_sub_H (p q : FinDist \u03b1)\n    (hq : \u2200 i, 0 < q.prob i) : klDivD p q = crossEntropy p q - H p := by\n  rw [crossEntropy_eq_H_add_kl p q hq]; ring",
+          "lineStart": 294,
+          "lineEnd": 300,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+          "name": "crossEntropy_self'",
+          "text": "/-- `H(p,p) = H(p)` with NO support hypothesis (`0\u00b7log 0 = 0` on both sides).\n    Strengthens `crossEntropy_self`. -/\ntheorem crossEntropy_self' (p : FinDist \u03b1) : crossEntropy p p = H p := by\n  unfold crossEntropy H\n  rw [\u2190 Finset.sum_neg_distrib]\n  exact Finset.sum_congr rfl fun i _ => by rw [Real.negMulLog]; ring",
+          "lineStart": 301,
+          "lineEnd": 307,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+          "name": "crossEntropy_eq_H_iff",
+          "text": "/-- **Cross-entropy equals its floor iff the model IS the source.** -/\ntheorem crossEntropy_eq_H_iff (p q : FinDist \u03b1) (hq : \u2200 i, 0 < q.prob i) :\n    crossEntropy p q = H p \u2194 p = q := by\n  rw [crossEntropy_eq_H_add_kl p q hq]\n  constructor\n  \u00b7 intro h\n    exact (klDivD_eq_zero_iff p q hq).mp (by linarith)\n  \u00b7 rintro rfl\n    rw [klDivD_self]; ring",
+          "lineStart": 308,
+          "lineEnd": 317,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+          "name": "crossEntropy_isLeast",
+          "text": "/-- **The video's \"one key point\", packaged** (12:02\u201312:46): fixing a\n    full-support source `p` and ranging over full-support models `q`, the\n    cross-entropy attains a least value, that least value is `H(p)`, and it\n    is attained at `q = p` (uniquely, by `crossEntropy_eq_H_iff`). This is\n    the green lower-envelope curve of the video's animation. -/\ntheorem crossEntropy_isLeast (p : FinDist \u03b1) (hp : \u2200 i, 0 < p.prob i) :\n    IsLeast ((crossEntropy p) '' {q : FinDist \u03b1 | \u2200 i, 0 < q.prob i})\n      (H p) := by\n  constructor\n  \u00b7 exact \u27e8p, hp, crossEntropy_self' p\u27e9\n  \u00b7 rintro x \u27e8q, hq, rfl\u27e9\n    exact gibbs_inequality p q hq",
+          "lineStart": 324,
+          "lineEnd": 336,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+          "name": "crossEntropy_dirac",
+          "text": "/-- **The one-hot collapse** (video 20:57\u201321:17): cross-entropy against the\n    Dirac distribution at `a` is exactly the surprisal of `a` under the\n    model \u2014 \"all of the zeros cancel most of the things out, and all you're\n    left with is the negative log of the probability the model gives to the\n    true next token.\" This is the identity behind calling next-token NLL\n    \"cross-entropy loss\". -/\ntheorem crossEntropy_dirac [DecidableEq \u03b1] (a : \u03b1) (q : FinDist \u03b1) :\n    crossEntropy (dirac a) q = - Real.log (q.prob a) := by\n  unfold crossEntropy\n  congr 1\n  simp only [dirac_prob, ite_mul, one_mul, zero_mul]\n  rw [Finset.sum_ite_eq' Finset.univ a (fun i => Real.log (q.prob i))]\n  simp",
+          "lineStart": 337,
+          "lineEnd": 350,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+          "name": "crossEntropy_isMinOn_iff_klDivD",
+          "text": "/-- **The distillation ponder, answered** (video 33:19: \"what would happen if\n    instead you used the KL divergence?\"): nothing, as far as the student is\n    concerned. On any class `S` of full-support student distributions, a\n    student minimizes the cross-entropy to the teacher iff it minimizes the\n    KL divergence \u2014 the two objectives differ by `H(teacher)`, a constant in\n    the student. -/\ntheorem crossEntropy_isMinOn_iff_klDivD (t : FinDist \u03b1) {S : Set (FinDist \u03b1)}\n    (hS : \u2200 s \u2208 S, \u2200 i, 0 < s.prob i) {s\u2080 : FinDist \u03b1} (hs\u2080 : s\u2080 \u2208 S) :\n    IsMinOn (fun s => crossEntropy t s) S s\u2080 \u2194\n      IsMinOn (fun s => klDivD t s) S s\u2080 := by\n  rw [isMinOn_iff, isMinOn_iff]\n  constructor\n  \u00b7 intro h s hs\n    have hcmp := h s hs\n    rw [crossEntropy_eq_H_add_kl t s (hS s hs),\n      crossEntropy_eq_H_add_kl t s\u2080 (hS s\u2080 hs\u2080)] at hcmp\n    linarith\n  \u00b7 intro h s hs\n    have hcmp := h s hs\n    rw [crossEntropy_eq_H_add_kl t s (hS s hs),\n      crossEntropy_eq_H_add_kl t s\u2080 (hS s\u2080 hs\u2080)]\n    linarith\n\n/-! ### Asymmetry witnesses (video 10:17 and 32:37)\n\nThe video's 90/10-vs-50/50 example involves `log 0.9`, which no kernel\ndecides exactly. The dyadic-rational stand-in `(1/4, 3/4)` exhibits the same\nphenomenon with EXACT arithmetic: cross-entropy asymmetry reduces to\n`3 \u2260 4`, KL asymmetry to `243 \u2260 256` (i.e. `3\u2075 \u2260 2\u2078`). -/",
+          "lineStart": 360,
+          "lineEnd": 389,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+          "name": "crossEntropy_skew_flat",
+          "text": "/-- Coding the skew coin with the uniform code costs exactly one bit\n    (`log 2` nats) per symbol \u2014 the weights cannot matter when both\n    codewords have the same length (video 08:52\u201309:14). -/\nlemma crossEntropy_skew_flat :\n    crossEntropy skewCoin (uniformDist (Fin 2)) = Real.log 2 := by\n  unfold crossEntropy skewCoin uniformDist\n  rw [Fin.sum_univ_two]\n  have h2 : Real.log ((1 : \u211d) / 2) = - Real.log 2 := by\n    rw [one_div, Real.log_inv]\n  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,\n    Fintype.card_fin]\n  norm_num [h2]\n  ring",
+          "lineStart": 396,
+          "lineEnd": 409,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+          "name": "crossEntropy_flat_skew",
+          "text": "/-- Coding the fair coin with the skew code costs `2\u00b7log 2 - (log 3)/2` nats\n    per symbol \u2014 strictly more than one bit. -/\nlemma crossEntropy_flat_skew :\n    crossEntropy (uniformDist (Fin 2)) skewCoin\n      = 2 * Real.log 2 - Real.log 3 / 2 := by\n  unfold crossEntropy skewCoin uniformDist\n  rw [Fin.sum_univ_two]\n  have h4 : Real.log ((1 : \u211d) / 4) = -(2 * Real.log 2) := by\n    rw [one_div, Real.log_inv, show (4 : \u211d) = 2 ^ 2 by norm_num,\n      Real.log_pow]\n    push_cast; ring\n  have h34 : Real.log ((3 : \u211d) / 4) = Real.log 3 - 2 * Real.log 2 := by\n    rw [Real.log_div (by norm_num) (by norm_num),\n      show (4 : \u211d) = 2 ^ 2 by norm_num, Real.log_pow]\n    push_cast; ring\n  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,\n    Fintype.card_fin]\n  norm_num [h4, h34]\n  ring",
+          "lineStart": 410,
+          "lineEnd": 429,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+          "name": "crossEntropy_asymm_witness",
+          "text": "/-- **Cross-entropy is order-sensitive** (video 10:17: \"notice how much order\n    matters here\") \u2014 a strict concrete gap; the kernel decides it via\n    `3 < 4`. -/\ntheorem crossEntropy_asymm_witness :\n    crossEntropy skewCoin (uniformDist (Fin 2))\n      < crossEntropy (uniformDist (Fin 2)) skewCoin := by\n  rw [crossEntropy_skew_flat, crossEntropy_flat_skew]\n  have h34 : Real.log 3 < Real.log 4 :=\n    Real.log_lt_log (by norm_num) (by norm_num)\n  have h4 : Real.log 4 = 2 * Real.log 2 := by\n    rw [show (4 : \u211d) = 2 ^ 2 by norm_num, Real.log_pow]\n    push_cast; ring\n  linarith",
+          "lineStart": 430,
+          "lineEnd": 443,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+          "name": "crossEntropy_not_symmetric",
+          "text": "/-- Cross-entropy is not symmetric: a concrete witness pair. -/\ntheorem crossEntropy_not_symmetric :\n    \u2203 p q : FinDist (Fin 2), crossEntropy p q \u2260 crossEntropy q p :=\n  \u27e8uniformDist (Fin 2), skewCoin, ne_of_gt crossEntropy_asymm_witness\u27e9",
+          "lineStart": 444,
+          "lineEnd": 448,
+          "type": "source",
+          "score": 1
+        },
+        {
+          "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+          "name": "ShannonEntropy (module)",
+          "text": "/- @dashboard\nid: shannon_entropy\nlabel: Shannon Entropy\nphase: 9\ndifficulty: medium\nblocks: cross_entropy_kl, source_coding\nblockedBy:\ndomain: information_theory\nwitness_level: intended\ndesc: Classical Shannon entropy H = -\u03a3 p log p as expected surprisal; bounds 0 \u2264 H \u2264 log n (uniform maximizes). In-house on Mathlib's Real.negMulLog (the project had only quantum entropy before).\nrelevance: The classical-information layer the project lacked. Motivated by 3Blue1Brown's \"Reinventing Entropy\"; feeds the source-coding theorem and anchors the \"Compression Is Intelligence, Compiled\" paper.\ndiffRationale: Medium. H_le_log_card is a genuine Jensen argument (concaveOn_negMulLog + le_map_sum, uniform weights). Zero axioms, zero sorry.\nref: Shannon, Bell Syst. Tech. J. 27 (1948); 3Blue1Brown, \"Reinventing Entropy\" (2026)\nurl: https://en.wikipedia.org/wiki/Entropy_(information_theory)\nlinks:\n  - Entropy (information theory) (Wikipedia) | https://en.wikipedia.org/wiki/Entropy_(information_theory) | wiki\n  - Shannon 1948 | https://doi.org/10.1002/j.1538-7305.1948.tb01338.x | paper\n  - Compression Is Intelligence, Compiled (paper) | https://physproof.thisness.us/compression-intelligence | paper\n  - 3Blue1Brown, Reinventing Entropy (video) | https://www.youtube.com/watch?v=l6DKRf-fAAM | video\nintegrity: 100\nfindings: 0\ncontagion: 0\nauditDate: 2026-06-08\n-/\n\n/- NARRATIVE\nThe classical-information foundation the library lacked. PhysProof had deep\nalgorithmic information theory (Kolmogorov complexity, the Solomonoff prior, an\nalready-proven Kraft inequality) and quantum entropy (von Neumann, Boltzmann), but\nno classical Shannon entropy at all \u2014 no H = -\u03a3 p\u1d62 log p\u1d62 over a finite\ndistribution, no information content -log p. This module builds it, motivated by\n3Blue1Brown's \"Reinventing Entropy\", on Mathlib's Real.negMulLog. The headline\ntheorems are genuine, sorry-free, and axiom-clean: H_eq_expected_surprisal\n(entropy is the average per-symbol surprisal -log p \u2014 the video's first\ndefin",
+          "lineStart": 1,
+          "lineEnd": 107,
+          "type": "source",
+          "score": 1
+        }
+      ]
+    }
+  ],
+  "limits": "Explicit new module/declaration retrieval plus representative zero-paper result queries. Producer unit tests and actual all-stale manifest support complete exclusion; this is not exhaustive query enumeration.",
+  "local_head": "0fd0d47fc4af9972016c675e20b12452fcc0783d",
+  "scope": "Search index verification after successful production upload; final overall data sync still pending, so this publication snapshot is not a final source-freshness assertion."
+}

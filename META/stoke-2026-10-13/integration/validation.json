@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "kind": "combined-worker-local-validation",
+  "recorded_at": "2026-10-13T16:02:01.154312+00:00",
+  "author": "Codex STOKE integration worker",
+  "source_commit": "6c27479a2321b4cbf4009dc2128aa17db70fee6d",
+  "base": "f965fdf8438e21d9178a0a6d2ea298c49b904fdf",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "commands": [
+    {
+      "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization",
+      "exit_code": 0,
+      "jobs": 870,
+      "full_log_sha256": "2c699b8618d212b9686466f75caa02d4e5fd6e447ce4421e5d4424ffcf3282d5",
+      "full_log_local": "/home/mischa/.codex/worktrees/stoke-integration/PhysProof/.lake/stoke-target-build.log",
+      "excerpt": "META/stoke-2026-10-13/integration/target-build-excerpt.log"
+    },
+    {
+      "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "jobs": 9036,
+      "full_log_sha256": "8a4cb40b99e08e2bbfa37ccf6a29e8c9905654c6e52c805268146e6b224f55d6",
+      "full_log_local": "/home/mischa/.codex/worktrees/stoke-integration/PhysProof/.lake/stoke-full-build.log",
+      "excerpt": "META/stoke-2026-10-13/integration/full-build-excerpt.log"
+    }
+  ],
+  "source_sha256": {
+    "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean": "bddc9b3e3f298e64f3b6a71fa631b8642f2d1a102433bf600ebf3799b618d6f3",
+    "scripts/stoke-superopt.py": "2e646f7a029338fe106ca366792d97c66d0095acbc9cc7e8a8fed9ce548f74ea",
+    "tests/test-stoke-superopt.py": "13845db253a35cb0ffd96367fd1234006e2dd305860cd642ed5385ac4351afae",
+    "docs/STOCHASTIC-SUPEROPTIMIZATION.md": "b65fefe7b42913853173e7b25bd1e06fe42b1221028aec8dc267003236db674a",
+    "reports/Stochastic superoptimization for PhysProof.md": "2586b16d6f6f7391fcc408fee99e28231deb0450706508299edc1286ee8fa15a"
+  },
+  "metadata_followup_review": {
+    "reviewed_initial_sha256": "e821dbbb43e32568fc4bacce2f939d58dd5fd5a62b3d32208aeb2ffb0e80f4ad",
+    "final_sha256": "bddc9b3e3f298e64f3b6a71fa631b8642f2d1a102433bf600ebf3799b618d6f3",
+    "all_content_after_dashboard_comment_byte_identical": true,
+    "parser_evidence": "META/stoke-2026-10-13/proof/validation-final.json"
+  },
+  "other_checks": {
+    "python_tests": 8,
+    "independent_exact_run_replays": 48,
+    "combined_guide_report_local_links": 32,
+    "canonical_patch_apply_check": true,
+    "git_diff_check": true
+  },
+  "canonical_root_import_applied": false,
+  "limits": [
+    "Private-cache local compilation, not clean public bootstrap or independent kernel replay",
+    "Existing root and new module compiled separately; proposed canonical root-import patch awaits integrator build",
+    "No hosted CI, canonical report refresh, main landing, deployment or public readback claimed"
+  ]
+}

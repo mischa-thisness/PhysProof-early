@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "source_fingerprint": "6049d8b56b19a9a92f46d21f0427c4f2b0c6d959fbc9d65203dc41e8a83f119d",
+  "source_fingerprint": "4b8e2c655d5f06f6adf93836203d7b488fa10dfeb93068a247869e1ae8d627b5",
   "hub": {
     "name": "PhysProof.unified_validation_with_finite_mass",
     "file": "PhysProof/Validation/Unified.lean",
     "line": 123
   },
-  "scope": "Registered comparisons and refutations, with derived CHSH, Mermin and classical-intensity bounds and logarithmic coding references, plus hydrogen correction budgets, a radial-equation derivation of the one-body Dirac correction, and a signed displayed finite-mass correction that still fails the recorded intervals. Measurements remain external inputs. Universal physical derivation remains open.",
+  "scope": "Registered comparisons and refutations, with reviewed finite-model bounds and specified-formula enclosures. These include CHSH, Mermin and classical-intensity bounds, logarithmic coding references, the finite-state Margolus-Levitin bound with an attaining state, the universal CPTP one-to-two-qubit cloning optimum, and a precise enclosure of the specified BCS formula. Hydrogen correction budgets, the radial-equation one-body Dirac correction, and the signed displayed finite-mass correction remain available; the latter still fails the recorded intervals. Measurements remain external inputs. Reviewed mathematical results do not add observations, authenticate sources or establish that an apparatus realizes a model. Universal physical derivation remains open.",
   "chsh_certificate": {
     "title": "From operators to experimental scores",
     "rows": [
@@ -38,7 +38,7 @@
   "counts": {
     "rows": 359,
     "registered": 261,
-    "reviewed": 16,
+    "reviewed": 20,
     "source_audited": 10,
     "predictions": 249,
     "bands": 60,
@@ -54,10 +54,10 @@
     }
   },
   "verification": {
-    "local_build": false,
-    "receipt": "META/chsh-prediction-925/build.json",
-    "checked_at": null,
-    "scope": "Source snapshot. No matching local full-build receipt."
+    "local_build": true,
+    "receipt": "META/app-current-2026-10-13/validation-build.json",
+    "checked_at": "2026-10-13T20:20:02.388081+00:00",
+    "scope": "Local full Lean build; no independent replay attested."
   },
   "rows": [
     {
@@ -2964,20 +2964,20 @@
       "measurement": {
         "name": "PhysProof.bcs_gap_ratio",
         "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-        "line": 197
+        "line": 196
       },
       "claims": [
         {
           "name": "PhysProof.bcsGapRatioTest_consistent",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 394,
+          "line": 425,
           "kind": "prediction",
           "bound": "Set.Icc (350/100 : ℝ) (356/100)"
         },
         {
           "name": "PhysProof.bcs_gap_ratio_consistent",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 263,
+          "line": 262,
           "kind": "band",
           "bound": "(Set.Icc (350/100 : ℝ) (356/100))"
         }
@@ -2988,22 +2988,64 @@
         {
           "name": "PhysProof.bcs_gap_ratio_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 286
+          "line": 278
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.bcs_eulerMascheroni_mem_interval",
+          "file": "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean",
+          "line": 179,
+          "role": "law",
+          "label": "Certified Euler-Mascheroni enclosure"
+        },
+        {
+          "name": "PhysProof.bcs_exp_eulerMascheroni_mem_interval",
+          "file": "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean",
+          "line": 196,
+          "role": "law",
+          "label": "Certified exponential enclosure"
+        },
+        {
+          "name": "PhysProof.bcsGapRatio_mem_precise_band",
+          "file": "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean",
+          "line": 210,
+          "role": "prediction",
+          "label": "Specified formula lies in [3.52, 3.54]"
+        },
+        {
+          "name": "PhysProof.bcs_gap_ratio_prediction_mem_measurement",
+          "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+          "line": 294,
+          "role": "bridge",
+          "label": "Formula lies in the recorded measurement interval"
+        },
+        {
+          "name": "PhysProof.bcs_gap_ratio_prediction_error",
+          "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+          "line": 303,
+          "role": "robustness",
+          "label": "Central-value error is at most 0.01"
+        },
+        {
+          "name": "PhysProof.bcs_gap_ratio_shifted_prediction_rejected",
+          "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+          "line": 312,
+          "role": "robustness",
+          "label": "A +0.10 shift is rejected"
+        },
         {
           "name": "PhysProof.bcs_gap_ratio",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 197,
+          "line": 196,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.bcsGapRatioTest_consistent",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 394,
+          "line": 425,
           "kind": "prediction",
           "bound": "Set.Icc (350/100 : ℝ) (356/100)",
           "role": "comparison",
@@ -3016,7 +3058,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Codex validation dashboard worker",
+        "date": "2026-10-13",
+        "claim": "The specified closed form 2*pi*exp(-gamma) lies in [3.52, 3.54], inside the stored measurement interval [3.51, 3.55]. Its difference from the recorded central value 3.53 is at most 0.01; adding 0.10 to the formula places it outside that interval.",
+        "inputs_note": "The stored central value and uncertainty are external inputs. The formula is specified mathematically; harmonic-sum and exponential estimates certify its numerical enclosure.",
+        "limits": "This proves a formula enclosure and deterministic interval comparison. It does not derive the microscopic BCS gap equation, its weak-coupling limit or material applicability, authenticate the stored source value, or establish a statistical confidence level."
+      }
     },
     {
       "name": "london_penetration_al",
@@ -3041,20 +3090,20 @@
       "measurement": {
         "name": "PhysProof.london_penetration_al",
         "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-        "line": 214
+        "line": 213
       },
       "claims": [
         {
           "name": "PhysProof.londonPenetrationAlTest_consistent",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 434,
+          "line": 465,
           "kind": "prediction",
           "bound": "Set.Icc (30 : ℝ) 70"
         },
         {
           "name": "PhysProof.london_penetration_al_consistent",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 308,
+          "line": 340,
           "kind": "band",
           "bound": "(Set.Icc (30 : ℝ) 70)"
         }
@@ -3065,7 +3114,7 @@
         {
           "name": "PhysProof.bcs_gap_ratio_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 286
+          "line": 278
         }
       ],
       "review_status": "unreviewed",
@@ -3073,14 +3122,14 @@
         {
           "name": "PhysProof.london_penetration_al",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 214,
+          "line": 213,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.londonPenetrationAlTest_consistent",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 434,
+          "line": 465,
           "kind": "prediction",
           "bound": "Set.Icc (30 : ℝ) 70",
           "role": "comparison",
@@ -3118,20 +3167,20 @@
       "measurement": {
         "name": "PhysProof.nb_critical_temp",
         "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-        "line": 233
+        "line": 232
       },
       "claims": [
         {
           "name": "PhysProof.nbCriticalTempTest_consistent",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 417,
+          "line": 448,
           "kind": "prediction",
           "bound": "Set.Icc (9 : ℝ) 10"
         },
         {
           "name": "PhysProof.nb_is_conventional",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 319,
+          "line": 351,
           "kind": "band",
           "bound": "(Set.Icc (9 : ℝ) 10)"
         }
@@ -3142,7 +3191,7 @@
         {
           "name": "PhysProof.bcs_gap_ratio_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 286
+          "line": 278
         }
       ],
       "review_status": "unreviewed",
@@ -3150,14 +3199,14 @@
         {
           "name": "PhysProof.nb_critical_temp",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 233,
+          "line": 232,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.nbCriticalTempTest_consistent",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 417,
+          "line": 448,
           "kind": "prediction",
           "bound": "Set.Icc (9 : ℝ) 10",
           "role": "comparison",
@@ -3195,27 +3244,27 @@
       "measurement": {
         "name": "PhysProof.ybco_critical_temp",
         "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-        "line": 247
+        "line": 246
       },
       "claims": [
         {
           "name": "PhysProof.ybcoCriticalTempTest_consistent",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 452,
+          "line": 483,
           "kind": "prediction",
           "bound": "Set.Icc (85 : ℝ) 100"
         },
         {
           "name": "PhysProof.ybco_critical_temp_consistent",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 343,
+          "line": 375,
           "kind": "band",
           "bound": "(Set.Icc (85 : ℝ) 100)"
         },
         {
           "name": "PhysProof.ybco_exceeds_bcs_limit_violates",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 358,
+          "line": 389,
           "kind": "refutation",
           "bound": "(Set.Icc (0 : ℝ) 40)"
         }
@@ -3226,7 +3275,7 @@
         {
           "name": "PhysProof.bcs_gap_ratio_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 286
+          "line": 278
         }
       ],
       "review_status": "unreviewed",
@@ -3234,14 +3283,14 @@
         {
           "name": "PhysProof.ybco_critical_temp",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 247,
+          "line": 246,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.ybcoCriticalTempTest_consistent",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 452,
+          "line": 483,
           "kind": "prediction",
           "bound": "Set.Icc (85 : ℝ) 100",
           "role": "comparison",
@@ -16412,13 +16461,13 @@
       "measurement": {
         "name": "PhysProof.buzek_hillery_universal_1to2_ceiling",
         "file": "PhysProof/Validation/QuantumCloningTest.lean",
-        "line": 311
+        "line": 312
       },
       "claims": [
         {
           "name": "PhysProof.buzekHilleryCeilingTest_consistent",
           "file": "PhysProof/Validation/QuantumCloningTest.lean",
-          "line": 464,
+          "line": 465,
           "kind": "prediction",
           "bound": "Set.Icc (83 / 100) (84 / 100)"
         }
@@ -16429,27 +16478,67 @@
         {
           "name": "PhysProof.universal_cloning_matches_derived",
           "file": "PhysProof/Validation/QuantumCloningTest.lean",
-          "line": 777
+          "line": 778
         },
         {
           "name": "PhysProof.buzek_hillery_achievability_matches_derived",
           "file": "PhysProof/Validation/QuantumCloningTest.lean",
-          "line": 863
+          "line": 862
+        },
+        {
+          "name": "PhysProof.buzek_hillery_optimality_matches_derived",
+          "file": "PhysProof/Validation/QuantumCloningTest.lean",
+          "line": 958
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Quantum.UniversalCloning.score_le",
+          "file": "PhysProof/Physics/Quantum/UniversalCloningBound.lean",
+          "line": 151,
+          "role": "law",
+          "label": "Positive Choi score certificate"
+        },
+        {
+          "name": "PhysProof.Quantum.UniversalCloning.universal_cloning_fidelity_le",
+          "file": "PhysProof/Physics/Quantum/UniversalCloningBound.lean",
+          "line": 203,
+          "role": "prediction",
+          "label": "Every universal common guarantee is at most 5/6"
+        },
+        {
+          "name": "PhysProof.Quantum.UniversalCloning.bhChannel_fidelity",
+          "file": "PhysProof/Physics/Quantum/UniversalCloningBound.lean",
+          "line": 274,
+          "role": "witness",
+          "label": "Explicit CPTP channel attains 5/6"
+        },
+        {
+          "name": "PhysProof.Quantum.UniversalCloning.universal_cloning_optimal",
+          "file": "PhysProof/Physics/Quantum/UniversalCloningBound.lean",
+          "line": 281,
+          "role": "law",
+          "label": "Universal upper bound and attaining channel"
+        },
+        {
+          "name": "PhysProof.buzek_hillery_optimality_matches_derived",
+          "file": "PhysProof/Validation/QuantumCloningTest.lean",
+          "line": 958,
+          "role": "bridge",
+          "label": "Attainment and the recorded reference rounding"
+        },
         {
           "name": "PhysProof.buzek_hillery_universal_1to2_ceiling",
           "file": "PhysProof/Validation/QuantumCloningTest.lean",
-          "line": 311,
+          "line": 312,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.buzekHilleryCeilingTest_consistent",
           "file": "PhysProof/Validation/QuantumCloningTest.lean",
-          "line": 464,
+          "line": 465,
           "kind": "prediction",
           "bound": "Set.Icc (83 / 100) (84 / 100)",
           "role": "comparison",
@@ -16462,7 +16551,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Codex validation dashboard worker",
+        "date": "2026-10-13",
+        "claim": "For every CPTP channel from one qubit to two qubits, any common fidelity guaranteed for both clones on every pure input is at most 5/6. An explicit CPTP Bužek-Hillery channel attains 5/6 on both clones for every pure input, and the stored theoretical reference differs from 5/6 by at most 0.0001.",
+        "inputs_note": "Complete positivity, trace preservation and normalized pure qubit inputs specify the channel model. The rounded reference coefficient is among the external inputs to the comparison; it is not an apparatus observation. The universal upper bound assumes neither covariance nor exchange symmetry.",
+        "limits": "The finite six-Pauli-state Choi certificate proves the worst-case common guarantee bound and the explicit channel proves sharpness. It does not establish a Haar-integral identity, general 1-to-N or phase-covariant optimality, or that a postselected apparatus is a deterministic CPTP channel."
+      }
     },
     {
       "name": "lamas_linares_photon_cloning_fidelity",
@@ -16487,27 +16583,27 @@
       "measurement": {
         "name": "PhysProof.lamas_linares_photon_cloning_fidelity",
         "file": "PhysProof/Validation/QuantumCloningTest.lean",
-        "line": 331
+        "line": 332
       },
       "claims": [
         {
           "name": "PhysProof.lamasLinaresCloningTest_consistent",
           "file": "PhysProof/Validation/QuantumCloningTest.lean",
-          "line": 471,
+          "line": 472,
           "kind": "prediction",
           "bound": "Set.Icc 0 (8333 / 10000)"
         },
         {
           "name": "PhysProof.perfect_cloning_falsified",
           "file": "PhysProof/Validation/QuantumCloningTest.lean",
-          "line": 556,
+          "line": 557,
           "kind": "refutation",
           "bound": "(Set.Ici (95 / 100 : ℝ))"
         },
         {
           "name": "PhysProof.supra_buzek_hillery_falsified",
           "file": "PhysProof/Validation/QuantumCloningTest.lean",
-          "line": 572,
+          "line": 573,
           "kind": "refutation",
           "bound": "(Set.Ici (96 / 100 : ℝ))"
         }
@@ -16518,27 +16614,60 @@
         {
           "name": "PhysProof.universal_cloning_matches_derived",
           "file": "PhysProof/Validation/QuantumCloningTest.lean",
-          "line": 777
+          "line": 778
         },
         {
           "name": "PhysProof.buzek_hillery_achievability_matches_derived",
           "file": "PhysProof/Validation/QuantumCloningTest.lean",
-          "line": 863
+          "line": 862
+        },
+        {
+          "name": "PhysProof.buzek_hillery_optimality_matches_derived",
+          "file": "PhysProof/Validation/QuantumCloningTest.lean",
+          "line": 958
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Quantum.UniversalCloning.score_le",
+          "file": "PhysProof/Physics/Quantum/UniversalCloningBound.lean",
+          "line": 151,
+          "role": "law",
+          "label": "Positive Choi score certificate"
+        },
+        {
+          "name": "PhysProof.Quantum.UniversalCloning.universal_cloning_fidelity_le",
+          "file": "PhysProof/Physics/Quantum/UniversalCloningBound.lean",
+          "line": 203,
+          "role": "prediction",
+          "label": "Universal common guarantee ceiling: 5/6"
+        },
+        {
+          "name": "PhysProof.universal_cloning_ceiling_from_channels",
+          "file": "PhysProof/Validation/QuantumCloningTest.lean",
+          "line": 945,
+          "role": "bridge",
+          "label": "Channel bound equals the benchmark ceiling"
+        },
+        {
+          "name": "PhysProof.lamas_linares_below_derived_cloning_ceiling",
+          "file": "PhysProof/Validation/QuantumCloningTest.lean",
+          "line": 975,
+          "role": "comparison",
+          "label": "Encoded interval lies below the derived ceiling"
+        },
         {
           "name": "PhysProof.lamas_linares_photon_cloning_fidelity",
           "file": "PhysProof/Validation/QuantumCloningTest.lean",
-          "line": 331,
+          "line": 332,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.lamasLinaresCloningTest_consistent",
           "file": "PhysProof/Validation/QuantumCloningTest.lean",
-          "line": 471,
+          "line": 472,
           "kind": "prediction",
           "bound": "Set.Icc 0 (8333 / 10000)",
           "role": "comparison",
@@ -16551,7 +16680,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Codex validation dashboard worker",
+        "date": "2026-10-13",
+        "claim": "The entire encoded Lamas-Linares value-plus-or-minus-uncertainty interval lies below 5/6, the proved upper bound on a common fidelity guaranteed for both outputs of every universal CPTP one-to-two-qubit cloner.",
+        "inputs_note": "The measured fidelity and encoded uncertainty are external inputs. The channel theorem quantifies over all completely positive trace-preserving qubit-to-two-qubit maps and pure inputs; it does not infer this model from the recorded experiment.",
+        "limits": "Interval containment is a deterministic comparison, not authentication of the measurement or its uncertainty and not a statistical significance result. In particular, this review does not identify the postselected apparatus with a deterministic CPTP channel or prove that the reported fidelity is a universal worst-case common guarantee. It does not review the neighboring NMR or phase-covariant records."
+      }
     },
     {
       "name": "cummins_nmr_cloning_fidelity",
@@ -16576,13 +16712,13 @@
       "measurement": {
         "name": "PhysProof.cummins_nmr_cloning_fidelity",
         "file": "PhysProof/Validation/QuantumCloningTest.lean",
-        "line": 350
+        "line": 351
       },
       "claims": [
         {
           "name": "PhysProof.cumminsNMRCloningTest_consistent",
           "file": "PhysProof/Validation/QuantumCloningTest.lean",
-          "line": 478,
+          "line": 479,
           "kind": "prediction",
           "bound": "Set.Icc (82 / 100) (85 / 100)"
         }
@@ -16593,12 +16729,17 @@
         {
           "name": "PhysProof.universal_cloning_matches_derived",
           "file": "PhysProof/Validation/QuantumCloningTest.lean",
-          "line": 777
+          "line": 778
         },
         {
           "name": "PhysProof.buzek_hillery_achievability_matches_derived",
           "file": "PhysProof/Validation/QuantumCloningTest.lean",
-          "line": 863
+          "line": 862
+        },
+        {
+          "name": "PhysProof.buzek_hillery_optimality_matches_derived",
+          "file": "PhysProof/Validation/QuantumCloningTest.lean",
+          "line": 958
         }
       ],
       "review_status": "unreviewed",
@@ -16606,14 +16747,14 @@
         {
           "name": "PhysProof.cummins_nmr_cloning_fidelity",
           "file": "PhysProof/Validation/QuantumCloningTest.lean",
-          "line": 350,
+          "line": 351,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.cumminsNMRCloningTest_consistent",
           "file": "PhysProof/Validation/QuantumCloningTest.lean",
-          "line": 478,
+          "line": 479,
           "kind": "prediction",
           "bound": "Set.Icc (82 / 100) (85 / 100)",
           "role": "comparison",
@@ -16651,20 +16792,20 @@
       "measurement": {
         "name": "PhysProof.sciarrino_1to3_phase_covariant_cloning",
         "file": "PhysProof/Validation/QuantumCloningTest.lean",
-        "line": 372
+        "line": 373
       },
       "claims": [
         {
           "name": "PhysProof.sciarrinoPhaseCovariantTest_consistent",
           "file": "PhysProof/Validation/QuantumCloningTest.lean",
-          "line": 485,
+          "line": 486,
           "kind": "prediction",
           "bound": "Set.Icc (7 / 9) (86 / 100)"
         },
         {
           "name": "PhysProof.sciarrino_yaml_085_bound_unprovable",
           "file": "PhysProof/Validation/QuantumCloningTest.lean",
-          "line": 507,
+          "line": 508,
           "kind": "refutation",
           "bound": "(Set.Icc (7 / 9 : ℝ) (85 / 100))"
         }
@@ -16675,12 +16816,17 @@
         {
           "name": "PhysProof.universal_cloning_matches_derived",
           "file": "PhysProof/Validation/QuantumCloningTest.lean",
-          "line": 777
+          "line": 778
         },
         {
           "name": "PhysProof.buzek_hillery_achievability_matches_derived",
           "file": "PhysProof/Validation/QuantumCloningTest.lean",
-          "line": 863
+          "line": 862
+        },
+        {
+          "name": "PhysProof.buzek_hillery_optimality_matches_derived",
+          "file": "PhysProof/Validation/QuantumCloningTest.lean",
+          "line": 958
         }
       ],
       "review_status": "unreviewed",
@@ -16688,14 +16834,14 @@
         {
           "name": "PhysProof.sciarrino_1to3_phase_covariant_cloning",
           "file": "PhysProof/Validation/QuantumCloningTest.lean",
-          "line": 372,
+          "line": 373,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.sciarrinoPhaseCovariantTest_consistent",
           "file": "PhysProof/Validation/QuantumCloningTest.lean",
-          "line": 485,
+          "line": 486,
           "kind": "prediction",
           "bound": "Set.Icc (7 / 9) (86 / 100)",
           "role": "comparison",
@@ -22204,34 +22350,34 @@
       "measurement": {
         "name": "PhysProof.mandelstam_tamm_saturation_coefficient",
         "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-        "line": 203
+        "line": 202
       },
       "claims": [
         {
           "name": "PhysProof.mandelstamTammCoefficientTest_consistent",
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-          "line": 359,
+          "line": 358,
           "kind": "prediction",
           "bound": "Set.Icc (15/10) (16/10)"
         },
         {
           "name": "PhysProof.sub_mandelstam_tamm_evolution_falsified",
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-          "line": 393,
+          "line": 392,
           "kind": "refutation",
           "bound": "(Set.Iic (1 : ℝ))"
         },
         {
           "name": "PhysProof.sub_mandelstam_tamm_evolution_falsified_tight",
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-          "line": 412,
+          "line": 411,
           "kind": "refutation",
           "bound": "(Set.Iio mtSaturationCoefficient)"
         },
         {
           "name": "PhysProof.sub_mandelstam_tamm_evolution_falsified_rational",
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-          "line": 438,
+          "line": 437,
           "kind": "refutation",
           "bound": "(Set.Iio ((15707 : ℝ) / 10000))"
         }
@@ -22242,17 +22388,17 @@
         {
           "name": "PhysProof.mandelstam_tamm_matches_derived",
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-          "line": 302
+          "line": 301
         },
         {
           "name": "PhysProof.margolus_levitin_matches_derived",
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-          "line": 312
+          "line": 311
         },
         {
           "name": "PhysProof.lloyd_matches_derived",
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-          "line": 322
+          "line": 321
         }
       ],
       "review_status": "unreviewed",
@@ -22260,14 +22406,14 @@
         {
           "name": "PhysProof.mandelstam_tamm_saturation_coefficient",
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-          "line": 203,
+          "line": 202,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.mandelstamTammCoefficientTest_consistent",
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-          "line": 359,
+          "line": 358,
           "kind": "prediction",
           "bound": "Set.Icc (15/10) (16/10)",
           "role": "comparison",
@@ -22305,13 +22451,13 @@
       "measurement": {
         "name": "PhysProof.margolus_levitin_saturation_coefficient",
         "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-        "line": 217
+        "line": 216
       },
       "claims": [
         {
           "name": "PhysProof.margolusLevitinCoefficientTest_consistent",
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-          "line": 366,
+          "line": 365,
           "kind": "prediction",
           "bound": "Set.Icc (15/10) (16/10)"
         }
@@ -22322,32 +22468,67 @@
         {
           "name": "PhysProof.mandelstam_tamm_matches_derived",
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-          "line": 302
+          "line": 301
         },
         {
           "name": "PhysProof.margolus_levitin_matches_derived",
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-          "line": 312
+          "line": 311
         },
         {
           "name": "PhysProof.lloyd_matches_derived",
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-          "line": 322
+          "line": 321
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.Quantum.MargolusLevitinFinite.evolve_hasDerivAt",
+          "file": "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean",
+          "line": 185,
+          "role": "law",
+          "label": "Coordinate Schrodinger evolution"
+        },
+        {
+          "name": "PhysProof.Quantum.MargolusLevitinFinite.norm_evolve",
+          "file": "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean",
+          "line": 212,
+          "role": "law",
+          "label": "Evolution preserves the state norm"
+        },
+        {
+          "name": "PhysProof.Quantum.MargolusLevitinFinite.state_action_bound",
+          "file": "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean",
+          "line": 223,
+          "role": "prediction",
+          "label": "Finite-state mean-energy action bound"
+        },
+        {
+          "name": "PhysProof.Quantum.MargolusLevitinFinite.balancedState_saturates",
+          "file": "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean",
+          "line": 260,
+          "role": "witness",
+          "label": "Two-level state attains the bound"
+        },
+        {
+          "name": "PhysProof.margolus_levitin_attained_coefficient_mem_interval",
+          "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+          "line": 619,
+          "role": "bridge",
+          "label": "Attained coefficient in the recorded interval"
+        },
         {
           "name": "PhysProof.margolus_levitin_saturation_coefficient",
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-          "line": 217,
+          "line": 216,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.margolusLevitinCoefficientTest_consistent",
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-          "line": 366,
+          "line": 365,
           "kind": "prediction",
           "bound": "Set.Icc (15/10) (16/10)",
           "role": "comparison",
@@ -22360,7 +22541,14 @@
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Codex validation dashboard worker",
+        "date": "2026-10-13",
+        "claim": "Every normalized finite complex state with nonnegative fixed spectral energies, positive hbar, nonnegative time and an evolved state orthogonal to its initial state obeys pi*hbar/2 <= mean(E)*t. A balanced two-level state attains equality, and its exact pi/2 coefficient lies in the stored rounding interval.",
+        "inputs_note": "The finite spectral evolution, normalization and energy assumptions specify the mathematical model. The recorded coefficient and rounding interval are external inputs to the comparison: this row is a theoretical reference, not an apparatus observation.",
+        "limits": "This finite-state result does not retire the opaque general-carrier Margolus-Levitin axiom or cover general driven, open or infinite-spectrum dynamics. Exact membership in the stored interval is an arithmetic comparison, not a new observation or independent experimental validation."
+      }
     },
     {
       "name": "lloyd_computation_ceiling_coefficient",
@@ -22385,13 +22573,13 @@
       "measurement": {
         "name": "PhysProof.lloyd_computation_ceiling_coefficient",
         "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-        "line": 231
+        "line": 230
       },
       "claims": [
         {
           "name": "PhysProof.lloydComputationCoefficientTest_consistent",
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-          "line": 373,
+          "line": 372,
           "kind": "prediction",
           "bound": "Set.Icc (6/10) (7/10)"
         }
@@ -22402,17 +22590,17 @@
         {
           "name": "PhysProof.mandelstam_tamm_matches_derived",
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-          "line": 302
+          "line": 301
         },
         {
           "name": "PhysProof.margolus_levitin_matches_derived",
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-          "line": 312
+          "line": 311
         },
         {
           "name": "PhysProof.lloyd_matches_derived",
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-          "line": 322
+          "line": 321
         }
       ],
       "review_status": "unreviewed",
@@ -22420,14 +22608,14 @@
         {
           "name": "PhysProof.lloyd_computation_ceiling_coefficient",
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-          "line": 231,
+          "line": 230,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.lloydComputationCoefficientTest_consistent",
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
-          "line": 373,
+          "line": 372,
           "kind": "prediction",
           "bound": "Set.Icc (6/10) (7/10)",
           "role": "comparison",

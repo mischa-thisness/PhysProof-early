@@ -1,0 +1,54 @@
+{
+  "id": "graph-color-modes",
+  "author": "Codex session 954 integrator, with independent source reviews a1_reflection_map and u0_rectangle_audit",
+  "recorded_at": "2026-10-13T17:00:43.919598+00:00",
+  "supersedes_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/graph-color-modes.json",
+    "sha256": "8ccf2455a20f5a508f985a8057c29ea141d0555b6d491d0f54f63a4f240427c9"
+  },
+  "entry": {
+    "id": "graph-color-modes",
+    "title": "heat / recency (graph color modes)",
+    "category": {
+      "id": "sec-graph",
+      "title": "Graph and information theory"
+    },
+    "aliases": [],
+    "html": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><circle cx=\"30\" cy=\"30\" fill=\"var(--bad)\" opacity=\"0.5\" r=\"24\" stroke=\"none\"></circle><circle cx=\"30\" cy=\"30\" r=\"24\" stroke=\"var(--bad)\"></circle><circle cx=\"52\" cy=\"50\" fill=\"var(--ok)\" opacity=\"0.4\" r=\"24\" stroke=\"none\"></circle><circle cx=\"52\" cy=\"50\" r=\"24\" stroke=\"var(--ok)\"></circle><circle cx=\"30\" cy=\"30\" fill=\"currentColor\" r=\"4\" stroke=\"none\"></circle><circle cx=\"52\" cy=\"50\" fill=\"currentColor\" r=\"4\" stroke=\"none\"></circle></svg>\n<p class=\"entry-definition\">The module graph’s heat mode colors nodes by the recorded <code>blocks_count</code>. Recency colors them by the age of <code>last_proved_session</code>, falling back to <code>session_last</code> when needed.</p>\n<p>These are display overlays. A high dependent count does not prove that resolving the node will complete its dependents, and a recent session value is not always a newly completed proof.</p>\n<p>Intuition: the same map can be shaded by connectivity or recorded activity. Neither shading changes its roads or certifies their condition.</p>",
+    "review": {
+      "source": "dashboard/src/html/client-app.js",
+      "sources": [
+        "dashboard/src/html/client-app.js"
+      ],
+      "date": "2026-10-13",
+      "source_revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+      "scope": "Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification."
+    },
+    "match_terms": [
+      "graph heat",
+      "recency lens",
+      "graph color modes"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Replaced guaranteed cascade interpretation with the actual color inputs and recency fallback."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "dashboard/src/html/client-app.js",
+        "revision_or_access_date": "Git revision 0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+        "sha256_if_local": "ffc26b04a509bc5f50bb1b3f2dbbc4092c4a676bbdd9e89f3b6199f4a2d162be",
+        "lines_or_sections": "7867-7888",
+        "supports": "Heat uses blocks_count and recency uses last_proved_session or session_last; neither guarantees a cascade or proof."
+      }
+    ],
+    "findings": [
+      "Heat uses blocks_count and recency uses last_proved_session or session_last; neither guarantees a cascade or proof.",
+      "Reader-facing prose, matching forms and pictographs retained byte for byte."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Local source comparison. Prior external-source reviews are inherited with their existing dates, not re-fetched. No new physical validation or independent kernel replay."
+  }
+}

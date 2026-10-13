@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "session_id": "954",
+  "author": "Codex session 954 designated integrator",
+  "recorded_at": "2026-10-13T18:20:32.533322+00:00",
+  "status": "Corrected code and data publication independently verified; this record is being authored after those checks.",
+  "proof_candidate": {
+    "commit": "9c6b0b0c6fc9bfd0437e34a0807e040e06f88a1a",
+    "passed": true,
+    "checks": 17,
+    "receipt": "META/session-954-integration/final-exact-receipt.json.gz",
+    "bootstrap": false,
+    "preexisting_lake": true,
+    "kernel_check": "Pinned fresh-kernel replay accepted 738 modules; exact integrity log preserved in META/session-954-integration/final-exact-integrity.log.gz.",
+    "limits": "Exact verification used the existing dependency cache. No fresh anonymous bootstrap or hosted CI result is asserted."
+  },
+  "wilson_result": {
+    "accepted_tip": "37a7b243e166f91e400e59c8946d5083099179b6",
+    "statement": "W_beta(I,J) >= W_beta(1,1)^(I*J) > 0",
+    "assumptions": "Original normalized SU(2) Wilson law; dimension4 and side length4; beta>0; any base site and distinct directions; natural extents I,J <=4, including zero and3x3.",
+    "strict_kernel_guards": 433,
+    "guards_are": "Assertion count across16newmodules, not a theorem count.",
+    "limits": "No arbitrary lattice size or extent, infinite-volume, continuum, mass gap or axiom-retirement claim."
+  },
+  "experimental_result": {
+    "margolus_levitin": "Finite normalized complex-state evolution with nonnegative fixed energies, orthogonality and positive hbar; mean-energy action bound plus balanced-state attainment. The older general carrier axiom remains.",
+    "bcs": "2*pi*exp(-EulerGamma) lies in [3.52,3.54], hence stored [3.51,3.55]; shifted negative control rejected. No microscopic gap-equation derivation or apparatus-source authentication claim.",
+    "cloning": "Universal deterministic CPTP qubit-to-two-qubit common fidelity <=5/6, with an attaining construction for all pure inputs; no symmetry or covariance premise and no apparatus claim.",
+    "catalogue": {
+      "rows": 359,
+      "reviewed_bounds": 20,
+      "current_source_audits": 10,
+      "named_derivation_markers": 94
+    },
+    "measurements": "Existing 352 passing,6 failing,1unscored empirical records retained."
+  },
+  "initial_publication": {
+    "commit": "bef7984792809a6d1908740e854585b7dfd4f9ff",
+    "provider_bytes": "PASS",
+    "api_projection": "PASS all359rows",
+    "full_freshness": "PASS",
+    "empirical_inspector": "FAIL: compact published records omitted fields required by the old join.",
+    "evidence": "initial-readback/popup-failure.json"
+  },
+  "repair": {
+    "commit": "15e749010bc3c4f576abc1d6db7570e9d2355a8e",
+    "corrected_commit": "f75714184acd08d3d1ba7785872128b304842e3a",
+    "scope": "Accept omitted optional reference/lean_def; reject supplied conflicts and maintain exact identity and scientific fields. Preserve all631 glossary definitions; renew only two local source bindings.",
+    "regression": "Actual publisher projection/captured fixtures, protected-field mutations and browser desktop/390px focus/failure checks passed independently."
+  },
+  "corrected_publication": {
+    "commit": "f75714184acd08d3d1ba7785872128b304842e3a",
+    "deployment_exit": 0,
+    "layers_passed": 5,
+    "browser_smoke": "16/16",
+    "full_freshness_exit": 0,
+    "data_nonce": "7242b52400194811b3326b4654e93b44",
+    "worker_sha256": "fa6f835ac0ff85dff9fb655eef5f56fac1bd6219ceeebbdafb24a56da0611c01",
+    "worker_bytes": 15571646,
+    "provider_byte_equality": true,
+    "public_api_rows_compared": 359,
+    "independent_browser": {
+      "checked_at": "2026-10-13T18:18:03.445Z",
+      "same_data_nonce": true,
+      "checks": [
+        "live API counts and four current authored reviews",
+        "fresh module metadata, source plain-language scope, and effective displayed narratives",
+        "actual live header and both popups; four exact links and limits; focus;390px layout",
+        "fresh phone navigation and actual header more, derived and empirical controls; four reviews and no report overflow",
+        "all four public catalogue deep links show exact limits",
+        "actual three module details at desktop and390px: complete metadata, source plain language, and displayed narrative"
+      ],
+      "page_errors": []
+    },
+    "heartbeat": "Authored heartbeat740 readback is preserved in META/session-954-integration/heartbeat-readback.json.",
+    "sources": "Forgejo main and SourceHut main verified at corrected commit."
+  },
+  "remaining_record_publication": "This receipt and its followup are metadata-only additions after corrected deployment. Their new commit will be pushed and data-synced, then checked by full freshness and exact public continuity readback. Those final readbacks remain outside the self-referential commit.",
+  "limitations": [
+    "Worker provider-byte equality identifies deployed code; the commit is local build provenance, not a public Worker commit stamp.",
+    "Existing project-wide advisory rigor findings are preserved; this receipt does not claim every legacy warning is closed."
+  ],
+  "evidence_sha256": {
+    "checks/continuity-readback.py": "c879fffe7b539e98334dc1e925313433ce5468f3ec1cf9bfe4200549a36c77cd",
+    "checks/public-readback.py": "0e9b4d63f377708cb21b868118da3d9d39ec203b18d663db6e83e1929bfff811",
+    "checks/worker-readback.py": "7e0b094d7e764fe82b1d855b9129a2ca3492c5a53fb9f3fb9a6bebb1e55428ce",
+    "corrected-deployment.log.gz": "37e8c5d46c2db96408ca0d60b8ff8a80dccc57256746673b0930e33929a9382d",
+    "corrected-full-build.log.gz": "05ca6f9290048d1270d8942c9b5f65e9e3e02b9bcafc4f31209ebfb6794e4015",
+    "corrected-readback/browser.json": "7ffb78ff387783484427dee404e4bd134d15417505d5422251e36f8a77e2161f",
+    "corrected-readback/data-sync.json": "a79a130fd28e4affcfbbe3b9c6dfa29d5efb31efdb0feb01cff22bc4b214949d",
+    "corrected-readback/derived-live-phone.png": "ee65c67aaadf27f72023c6a226f23a5010767ad274456394f8a079ef585ad555",
+    "corrected-readback/derived-live.png": "f78db007fd83d2fa22aa5bddfa3a2d382788706911735b130094b3d130758d89",
+    "corrected-readback/empirical-live-phone.png": "fea6c0a40a3050c43fe4cbda960f737b71efab5f978dcbc133a96c576a13bfac",
+    "corrected-readback/empirical-live.png": "da11663e7405e2816a2d288ba68ab5aea69de3806036597eef4a8ab9be0722ea",
+    "corrected-readback/full-freshness.json": "62f8391e7763fc2c79803f8d61caac346df0b130e38bb42e36fd3f3435172431",
+    "corrected-readback/public-content.json": "bcc7d2ba0bdef88a09ef6847571e8fad136cec1cad8a79c7e78a5989aa717565",
+    "corrected-readback/worker.json": "d64091369112376e29e1cf077cc7062682bbdca7249f07662eb36a343fc76142",
+    "corrected-unit.log.gz": "4c59a6082fe5c9b7f0e507a40bf4481decdd450ec05955d375fa33f4175af8cd",
+    "final-event-archive.json": "3c9cb51ba59cd8a6d41b8a4366bd13c95f0ee205eb1172150083cbbe54196df7",
+    "glossary/empirical-pill.json": "9bd89f1cb24bea13a18ced4aacfc253d4db31193696486770502ab37549893d5",
+    "glossary/precision-ladder.json": "31de549f4eac444efcb98d83dcb6f9c903fd3b27964dbf6bcd33ae3993bb6b86",
+    "glossary-gate.json": "ff0d608052451075489f7a4c6cff779dca0f7f085f165a2e1bdf4ffb833d07f2",
+    "glossary-review.json": "4839f85bd6ec9d4d9d54304dce83f96251cc640207d0b2a3aefeb97c91ecd572",
+    "independent-local/browser.log": "26c12b33d8790f0e07d43fd3c91344d97612cfb47e3f1cd3f40b709de43e0506",
+    "independent-local/review.json": "d881a029cc05f14c156636dece5c024abd7261d68bbaa79c48df17b45c720555",
+    "independent-local/unit.log": "b35df186434e32c333defc07962039f7e4d0f0afaf9a96094a1449a1a3cc4851",
+    "initial-readback/client-code-readback.json": "aca3daf2b6f5b7bd2f419696960109459f68c7ae0aecd7f65f374d227388e872",
+    "initial-readback/empirical-failure.png": "33ba8f031c5944eb76c2e7eea8b742e962db5d1dd4d8cbee4f2df65b0045a6d5",
+    "initial-readback/full-freshness.json": "b879d156310300faa7159e8052c39ba3d2a318d1271238b06dc05f5287ad7b60",
+    "initial-readback/module-readback.json": "09c77f34a235893737aff0ba405eecef18c998a9512da6d37f5924fb79765c71",
+    "initial-readback/popup-failure.json": "05b45335326f5ec86afe6dc434b972d148f8f7b8e99bd0fceb9e34bed648bddc",
+    "initial-readback/public-content.json": "752fc6ae4f1a25f6b2d0318cfe795b20147f433331d4ad7d059f516d90e2890e",
+    "initial-readback/source-readback.json": "f411d512ecf5a1c9669bfef41af60d06cd551d1abd735f54ca0c0f08bd883885",
+    "initial-readback/worker.json": "5d53e7d6cdb745651a7cea26662856eed8a1f28981e0c21ef0254f7e08cc8d08",
+    "integrated-claims.json": "6b579cb46e6c1b42b3f4feb904b3972847965111cf249e4ae1f5ae9179ec844a",
+    "renew-popup-reviews.py": "1e118d83305c0dab9aea90a9d3dc817cf59c815105a23a8be4ec5eb68f3717b2",
+    "source-equivalence.json": "7565bf934a79a460a1c6ea9f543bf4c6703bf50818755ad178f495965f08dbf3"
+  }
+}

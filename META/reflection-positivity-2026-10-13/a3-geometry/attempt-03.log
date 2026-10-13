@@ -1,0 +1,17 @@
+✖ [3379/3379] Building PhysProof.Physics.QFT.Constructive.WilsonReflectedRectangle (1.7s)
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:295:45: Application type mismatch: The argument
+  heb
+has type
+  eb ∈ reverseWalk l
+but is expected to have type
+  ?m.23 ∈ List.map ?m.24 ?m.25
+in the application
+  List.mem_map.mp heb
+error: PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean:338:2: failed to synthesize instance of type class
+  OpensMeasurableSpace (ConfigSpace N (Edge d L))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.Constructive.WilsonReflectedRectangle
+error: build failed

@@ -179,3 +179,14 @@ research records, not new validation results or discharged Lean obligations.
 In particular, the 2026 BFF reassessment separates the discovery of replicators
 from their population takeover; implementation work must pin the actual mutable
 code/data semantics before using the existing Brainfuck library as evidence.
+
+## Certified search and stochastic superoptimization
+
+The [stochastic superoptimization guide](STOCHASTIC-SUPEROPTIMIZATION.md)
+connects the 2013 STOKE paper and its official errata to PhysProof's existing
+19-versus-102 instruction Brainfuck detector. A finite-domain Lean acceptance
+procedure preserves successful outputs and nonincreasing cost for arbitrary
+proposal streams. Counterexample refinement and a kernel-checked local-search
+barrier complement a reproducible four-bit Python experiment. These are
+computational results with explicit domain, fuel and cost boundaries; they
+establish no new physics, general search speedup or MCMC convergence claim.

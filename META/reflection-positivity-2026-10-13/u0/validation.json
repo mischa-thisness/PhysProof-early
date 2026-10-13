@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "task": "rp-u0-rectangle-audit-2026-10-13",
+  "author": "Codex U0 rectangle-audit worker",
+  "session_id": "954",
+  "investigation_id": "reflection-positivity-2026-10-13",
+  "recorded_at": "2026-10-13T14:32:05.922997+00:00",
+  "base_commit": "f965fdf8438e21d9178a0a6d2ea298c49b904fdf",
+  "branch": "codex/wilson-rectangle-audit",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean",
+  "source_sha256": "2ad28edbfc6400f2076ec2d9af3bf79dd8a3b2797ae0cb3b6d3a244ebb33e792",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "command": "PHYSPROOF_SESSION_ID=954 PHYSPROOF_AGENT=\"Codex U0 rectangle-audit worker\" PHYSPROOF_INVESTIGATION_ID=reflection-positivity-2026-10-13 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonRectangleAudit",
+  "exit_code": 0,
+  "jobs": 3369,
+  "pure_kernel_guards": 9,
+  "no_sorry_guards": 4,
+  "printed_headline_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "example_controls": [
+    "one anonymous degenerate WilsonLoopExpectation constructor",
+    "positive coupling at mu=0 nu=1",
+    "positive coupling at mu=1 nu=0",
+    "I=4 J=0",
+    "I=0 J=4",
+    "mu=nu I=J=5",
+    "unit square at beta=0 is not strictly positive"
+  ],
+  "checks": {
+    "git_diff_check": 0,
+    "sorry_tokens": 0,
+    "native_decide_tokens": 0,
+    "new_axioms": 0,
+    "named_degenerate_constructors": 0
+  },
+  "logs": {
+    "targeted-build-initial-failure.log": "7a7cafc90a4eb1da3a4c3d04823fac81e1023b6ff01524e5ab24d635e211fa96",
+    "targeted-build.log": "c2ac329f54aa33f971b38b6d29d9e281b782c3c9083a0864d2a2b67939ff051c",
+    "targeted-build.log.gz": "7c4824016b6304098acf16a0a0b8e33d4f264dc943c65d383d760bdd252ddad5",
+    "targeted-build-initial-failure.log.gz": "aaf881520fabe2b63127fee25f2f472f8612fcf325e749527d7247d086e66a80"
+  },
+  "cache": {
+    "private_lake_directory": true,
+    "seed": "scripts/setup-worktree.sh copy-on-write seed from canonical checkout; Lake rebuilt target/dependencies as required"
+  },
+  "initial_failure": "Added Haar-zero control originally named the theorem under WilsonTorusSymmetry instead of WilsonFullPlaquetteSign; fixed namespace and reran wrapper successfully.",
+  "limits": [
+    "Targeted worker build only; full integration build and root import belong to integrator.",
+    "No environment replay or clean-checkout CI run claimed.",
+    "No reflection positivity, larger-rectangle positivity, mass gap or nondegenerate WilsonLoopExpectation instance claimed.",
+    "Worker source push, integration and publication are distinct statuses; exact submitted commit is pinned by coordination.py registry."
+  ]
+}

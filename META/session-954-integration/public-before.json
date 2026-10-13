@@ -1,0 +1,48 @@
+{
+  "recorded_at": "2026-10-13T17:37:36.345505+00:00",
+  "stage": "before make end and code deployment",
+  "responses": {
+    "/api/state?include=": {
+      "sha256": "fea759b43b785fbf1bdbf78191de1448449afca62f34025c1264d69c12b47a56",
+      "bytes": 3550562,
+      "git_hash": "f965fdf84",
+      "publish": {
+        "nonce": "d875295f6f574d3691e2df4ff0a18e26",
+        "git_hash_full": "f965fdf8438e21d9178a0a6d2ea298c49b904fdf",
+        "physproof_tree": "82e91ddab1b1b738edf2903b161ca7ca23bc7ea7",
+        "physproof_root": "714c39aec0ceeb74091228ce3523299c1a09cb9b",
+        "tree_dirty": false,
+        "source_dirty": false,
+        "seat": "book",
+        "refresh_started_at": "2026-10-13T15:56:03.000275+00:00",
+        "refresh_finished_at": "2026-10-13T15:58:44.546698+00:00"
+      }
+    },
+    "/api/unified-validation": {
+      "sha256": "f432eedd7acba5f1a623a72abd8fb007a74f6af384dc5f51b4cbec888dcc4a1f",
+      "bytes": 689994,
+      "counts": {
+        "rows": 359,
+        "registered": 261,
+        "reviewed": 16,
+        "source_audited": 10,
+        "predictions": 249,
+        "bands": 60,
+        "refutations": 88,
+        "domains": {
+          "information_theory": 47,
+          "other": 77,
+          "condensed_matter": 28,
+          "cosmology_gravity": 42,
+          "particle_physics": 88,
+          "quantum_info": 43,
+          "quantum_gravity": 34
+        }
+      }
+    },
+    "/": {
+      "sha256": "f01c434babc529f89a1b804bc63dd33cbfd892838857e0a22e28eae3a7b644c8",
+      "bytes": 3004474
+    }
+  }
+}

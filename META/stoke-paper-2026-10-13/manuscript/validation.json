@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "task": "stoke-paper-manuscript-2026-10-13",
+  "base_commit": "0495096bf3ea7479c3612d27207a8dfaedb86f98",
+  "base_reason": "Reviewed and locally verified STOKE integration dependency.",
+  "first_manuscript_commit": "aaaf4e953c21f05a04bcb3f0aac6edceec8cd276",
+  "owned_paths": [
+    "Papers/stochastic-superoptimization/",
+    "META/stoke-paper-2026-10-13/manuscript/"
+  ],
+  "created_at_utc": "2026-10-13T16:41:51.055230+00:00",
+  "artifact_sha256": {
+    "Papers/stochastic-superoptimization/README.md": "784ece9c36ff03f467f3e39873bccba5f3831aaad442466b306843b6f7a844f1",
+    "Papers/stochastic-superoptimization/build.py": "791e05c4e5ebbcfb7af08b37fbe0210a239f6b719708990215b37e9b46b6fa4e",
+    "Papers/stochastic-superoptimization/claim-audit.json": "7aa5e15c549e1d230b129a83918cb64fb67735177b84d05e8e2b205fcb938988",
+    "Papers/stochastic-superoptimization/figure.html": "f47611499975d1250af681ed487d0d8e005fba8d8218c385ecc8883a42c0ebb9",
+    "Papers/stochastic-superoptimization/index.html": "298ed2be51eb161a15d7313eaaea98b0ba7175e55cf686b0c703074c38b10f8f",
+    "Papers/stochastic-superoptimization/paper.css": "0f709956a9538b99a7f803bfdf2273845e1f2f0f93b3b6a4b07cc7dc37a70711",
+    "Papers/stochastic-superoptimization/paper.js": "78aecd4189fc5262f5b2a557285787d63d90d7a5f09cf5a9720c106f466e448c",
+    "Papers/stochastic-superoptimization/paper.md": "fcbc340563f6c64a0c3e2d85e478817c4ade483aef4f07386b13408d1a15f8fb",
+    "Papers/stochastic-superoptimization/paper.pdf": "1be828d9ad9da8ddec2f45dc2d5fb91020e942b0d60bcdaeb8dc4524d0b59397",
+    "Papers/stochastic-superoptimization/pdf-receipt.json": "4f20068260a587c898660a088050591cd0ee1a1267d2a11b5e2a83480b86a7fc",
+    "Papers/stochastic-superoptimization/plain-language.json": "9c6560f383c569b2f9bc027a491ab29b15c0c60ba0f4f0f81c822786c3d3f6b7",
+    "Papers/stochastic-superoptimization/plain-language.md": "b17440bc4582304027a5a7f88aea31d278cf6dd23ae5fc0a16cfcadd5f8e54ec",
+    "Papers/stochastic-superoptimization/refs.bib": "83bb9670352993b1971496a134701b0e2c334c2f7d7a0d94cb12cd77389bfab2",
+    "Papers/stochastic-superoptimization/render-pdf.mjs": "1102317d6058f274e625893b7127bbe3626d3e349e1025651e00d0e25cd0dcbb"
+  },
+  "checks": [
+    {
+      "command": "python3 Papers/stochastic-superoptimization/build.py --check",
+      "exit_code": 0,
+      "output": "Reading edition, plain-language coverage and print receipt are current."
+    },
+    {
+      "command": "node --check Papers/stochastic-superoptimization/paper.js",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "node --check Papers/stochastic-superoptimization/render-pdf.mjs",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "browser_receipt": "META/stoke-paper-2026-10-13/manuscript/browser-check.json",
+  "pdf": {
+    "pages": 10,
+    "format": "A4",
+    "tagged": true,
+    "all_pages_rendered_and_visually_inspected": true,
+    "viewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "findings": "All equations, diagram, table, bibliography and source hashes readable with no clipped content. Increased table and diagram label print sizes to8pt; static walkthrough replaces interactive controls. Last page contains final references.",
+    "text_controls": [
+      "[2,1]",
+      "[2,2,1,2,1,2,2,2]",
+      "5,819",
+      "refinement_progress",
+      "10 / 10"
+    ],
+    "source_receipt": "Papers/stochastic-superoptimization/pdf-receipt.json"
+  },
+  "independent_mathematical_review": {
+    "reviewer": "formal_core",
+    "status": "pass",
+    "claims_reviewed": 17,
+    "declaration_anchors_verified": 15,
+    "source_hashes_verified": 6,
+    "source_snapshots_verified": 5,
+    "public_receipt_projections_verified": 3,
+    "paper_sha256": "fcbc340563f6c64a0c3e2d85e478817c4ade483aef4f07386b13408d1a15f8fb",
+    "audit_sha256": "7aa5e15c549e1d230b129a83918cb64fb67735177b84d05e8e2b205fcb938988",
+    "corrections_resolved": [
+      "Exact BF fuel condition stated in manuscript",
+      "Refinement theorem triple attribution corrected"
+    ]
+  },
+  "boundaries": [
+    "No new Lean implementation or theorem build performed for manuscript changes. Prior source-bound proof receipts are reproduced with explicit scope.",
+    "Python experiment is independently tested/replayed, not a verified Lean implementation.",
+    "Dashboard routes, bundled Worker/browser tests and papers listing belong to parent task.",
+    "This worker does not claim canonical main integration, hostedCI, deploy or public readback.",
+    "PNG previews are local inspection aids, not committed; script and JSON receipt are durable."
+  ]
+}

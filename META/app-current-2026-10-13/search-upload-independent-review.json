@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "reviewer": "Codex independent search-upload reviewer",
+  "checked_at": "2026-10-13T20:33:30.855729+00:00",
+  "source_sha256": {
+    "scripts/build-search-index.py": "bd9aabe81132fc3c86ace74962be870115c0b79b316fa9453828b18bc2d2980c",
+    "dashboard/src/api/routes.js": "d262789a89c98265fa1a33999da5eb737b5a86c9e2c7fb1d066d41cd156f8856",
+    "tests/search-index-upload.py": "79b5c2cb7047ad0be2fede2409edb3b4770969e80aad83592e9a8c3177e73b1f",
+    "tests/search-index-upload.mjs": "a2688c145b4d3dfea33b054d48f695acb567babcb7cb189a16c28b54059c0ee6"
+  },
+  "payload": {
+    "chunks": 17268,
+    "paper_chunks": 0,
+    "request_bytes": 16477091,
+    "stored_bytes": 16477080,
+    "request_sha256": "d1f09c021b7bfdc73b2c66b233717719fd6106a73747c1c4003573b14d4852d3",
+    "independently_recomputed_exact_match": true,
+    "limit_bytes": 25165824
+  },
+  "findings": [
+    "Authenticated request validation checks actual UTF-8 request bytes, JSON/chunk shapes and serialized KV bytes before either storage write. Malformed and oversized requests preserve both previous index and metadata.",
+    "The real current source payload was independently recomputed and matches the fixture exactly: no added truncation or lost chunks. The 24 MiB application budget is below the official 25 MiB KV value limit.",
+    "Valid root/source and hash-bound paper chunk shapes pass. Unsafe line integers and malformed paths/types fail. Producer and runtime stale-paper protections are unchanged and their regression suites pass.",
+    "The upload key is absent from subprocess arguments. Temporary header/payload files use mode 0600 in a mode 0700 directory and are removed on normal return and exceptions; newline header injection is rejected before launching curl."
+  ],
+  "independent_tests": [
+    "PYTHONDONTWRITEBYTECODE=1 python3 tests/search-index-upload.py: 2 PASS",
+    "PHYSPROOF_SEARCH_PAYLOAD_FIXTURE=.../actual-payload.json node tests/search-index-upload.mjs: real 17268-chunk request, invalid/auth/Unicode oversize cases PASS",
+    "PYTHONDONTWRITEBYTECODE=1 python3 tests/paper-currentness.py: 5 PASS",
+    "node tests/paper-currentness.mjs: API, stale search, archive and renderer controls PASS",
+    "Independent exact source chunk recomputation and extra root/paper/unsafe-integer/no-provenance controls PASS"
+  ],
+  "official_reference": {
+    "url": "https://developers.cloudflare.com/kv/platform/limits/",
+    "independently_read": true,
+    "value_limit": "25 MiB",
+    "access_date": "2026-10-13"
+  },
+  "limits": [
+    "No public upload, full build or publication performed by reviewer. Root must verify actual production upload and query results after deployment.",
+    "The two valid KV writes are sequential; this review makes no transactionality claim for infrastructure failures between them."
+  ]
+}

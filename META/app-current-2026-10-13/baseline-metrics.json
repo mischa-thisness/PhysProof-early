@@ -1,0 +1,216 @@
+{
+  "status": "PASS_WITH_SCOPE_LIMITS",
+  "recorded_at": "2026-10-13T19:48:55.830070+00:00",
+  "baseline_head": "add8b652ac539b04de6490baabed89bc7f7070ca",
+  "published_data_commit": "add8b652ac539b04de6490baabed89bc7f7070ca",
+  "nonce": "4b4aaa66e1634dfda6c9a5e9b6323338",
+  "full_tier": {
+    "exit_code": 0,
+    "counts": {
+      "OK": 28
+    },
+    "checks": [
+      "coverage",
+      "fidelity",
+      "fresh",
+      "isolation",
+      "order"
+    ],
+    "elapsed_s": 126.84,
+    "producer_contract_entries": 32,
+    "isolation": {
+      "paths": 32,
+      "changed": [],
+      "sandbox_writes": 30,
+      "undeclared_sandbox_writes": [],
+      "real_counterparts_modified": []
+    }
+  },
+  "public_metric_counts": {
+    "headline_done": 651,
+    "honest_genuine": 560,
+    "trust_weighted_done": 600.8,
+    "open_sorry_tokens": 8,
+    "orphaned_sorry_tokens": 1,
+    "benchmark_rows": 359,
+    "recorded_pass": 352,
+    "flagged": 6,
+    "unscored": 1,
+    "reviewed_bounds": 20,
+    "source_audited": 10,
+    "derivation_markers": 94,
+    "axioms": 133,
+    "rigor_actionable": 50
+  },
+  "extra_endpoints": {
+    "state": {
+      "status": 200,
+      "sha256": "6b8bedd2098dd592f5900485639cd6aba8addf1126afdc70363bc9af28c725cd",
+      "content_type": "application/json"
+    },
+    "intelligence": {
+      "status": 200,
+      "sha256": "b7ee8d1366dd4ab1bb42b430b0bc76e9c9bf28a136e7ff5f9c32ae8b96bc13a0",
+      "content_type": "application/json"
+    },
+    "validation": {
+      "status": 200,
+      "sha256": "df6f702eaef23ddcabaff54976832be0b13b5d4e200cbca069c39369dbc38f78",
+      "content_type": "application/json; charset=utf-8"
+    },
+    "openai_math": {
+      "status": 200,
+      "sha256": "0f4a8d1cda0e5c9ef25a4e8aa7eb569fc4c2fd3ae51b2188b3b64c00c1c8f71d",
+      "content_type": "application/json; charset=utf-8"
+    },
+    "references": {
+      "status": 200,
+      "sha256": "c40503ec374993bf157c5739492f2aa0a3eb50a3d707a430a987ab1b83e252e8",
+      "content_type": "application/json"
+    },
+    "narratives": {
+      "status": 200,
+      "sha256": "98c69821421abd14303d9235fc2606a11494885b6c58b042be5d9612d0f28c95",
+      "content_type": "application/json"
+    },
+    "lessons": {
+      "status": 200,
+      "sha256": "772cf8b68ed751a911bcf8faf87d72667ada2739892dbc65ac277d1dcdd14a28",
+      "content_type": "application/json"
+    },
+    "decl_index": {
+      "status": 200,
+      "sha256": "5cb612dffa753d949c9cbdde4ebc2c965fcf24067f787b0732835c9b4b0a23f3",
+      "content_type": "application/json; charset=utf-8"
+    },
+    "atlas": {
+      "status": 200,
+      "sha256": "79ba1720596cc3c250ea8c797b9c2c6278128755e14d607dd629ff7d78a7b748",
+      "content_type": "application/json"
+    },
+    "statement_audit": {
+      "status": 200,
+      "sha256": "ee8e6f5e52dd1934fa36b43110284c11ea06c9fb012a4ef2307252cc86322383",
+      "content_type": "text/plain; charset=utf-8"
+    },
+    "telescope": {
+      "status": 200,
+      "sha256": "8255cde635c42b50d9c28fe1902844a7cc82cff7daaf3caf3ae9e2aeda33cbd9",
+      "content_type": "text/plain; charset=utf-8"
+    },
+    "session954": {
+      "status": 200,
+      "sha256": "98d5989d89cd2656ddd0d62ec85547e5c183ce79b6c7df8077d1bc6b55f1f0e8",
+      "content_type": "application/json"
+    }
+  },
+  "source_backed_comparisons": {
+    "validation": {
+      "local_path": "dashboard/src/data/unified-validation.json",
+      "live_equals_local": true,
+      "local_sha256": "df32cf33c2867d9c09aeb13f4a23a0dd243ca98ffc2f1885093e3de1af108dce",
+      "differing_top_keys": [],
+      "computed_source_fingerprint": "aa488367ff255da7c607c99958f0b24a081fc91c6707bf7ca70d41b1c2f8fcc1",
+      "fingerprint_current": true
+    },
+    "openai_math": {
+      "local_path": "dashboard/src/data/openai-math.json",
+      "live_equals_local": true,
+      "local_sha256": "0606a3bf8c9f79411a19257c4663105c5569a52ffe5cea9b2f1f0c46e4f81f53",
+      "differing_top_keys": []
+    },
+    "references": {
+      "local_path": ".references-db",
+      "live_equals_local": true,
+      "local_sha256": "cf64a5ae7f4aec47fdc59f651f80c2581eb5e7db1b7884e4e4925b212644a812",
+      "live_equals_ship": true,
+      "differing_top_keys": []
+    },
+    "narratives": {
+      "local_path": ".narratives-db",
+      "live_equals_local": true,
+      "local_sha256": "ce90e56f2dc5c1cc4741a404f6c5c15b42f8db13b110b579ed2f3b2f1518ccbd",
+      "live_equals_ship": true,
+      "differing_top_keys": []
+    },
+    "decl_index": {
+      "local_path": ".decl-index.json",
+      "live_equals_local": false,
+      "local_sha256": "313b3c1932b8fc25069ddd285f76002cb11aeac7952dcd54dc68f8eec737ed5c",
+      "differing_top_keys": [
+        "generated"
+      ],
+      "generated": "2026-10-13T18:12:52.116102+00:00",
+      "files": 738,
+      "outlines": 738
+    },
+    "atlas": {
+      "local_path": ".proof-atlas/manifest.json",
+      "live_equals_local": true,
+      "local_sha256": "79ba1720596cc3c250ea8c797b9c2c6278128755e14d607dd629ff7d78a7b748",
+      "differing_top_keys": [],
+      "generated": "2026-10-13T18:12:10.956037+00:00",
+      "hash": "ea007ef4a87f",
+      "schema": "proof-atlas-v1",
+      "counts": {
+        "clusters": 87,
+        "decls": 18358,
+        "edges": 62431,
+        "maxDepth": 55,
+        "moduleEdges": 2519,
+        "modules": 737,
+        "nodes": 18574,
+        "plates": 24,
+        "regions": 13,
+        "starEdges": 105586,
+        "stars": 192
+      }
+    },
+    "statement_audit": {
+      "local_path": "JOURNAL/statement-audit-147.md",
+      "live_equals_local": true,
+      "local_sha256": "ee8e6f5e52dd1934fa36b43110284c11ea06c9fb012a4ef2307252cc86322383",
+      "live_equals_ship": true
+    },
+    "telescope": {
+      "local_path": "JOURNAL/formalization-telescope.md",
+      "live_equals_local": true,
+      "local_sha256": "8255cde635c42b50d9c28fe1902844a7cc82cff7daaf3caf3ae9e2aeda33cbd9",
+      "live_equals_ship": true
+    },
+    "lessons": {
+      "live_equals_ship": true,
+      "count": 5517,
+      "entries": 5517
+    },
+    "identity": {
+      "live_state_equals_live_intelligence": true,
+      "live_equals_ship": true,
+      "head": "add8b652ac539b04de6490baabed89bc7f7070ca",
+      "publish": {
+        "nonce": "4b4aaa66e1634dfda6c9a5e9b6323338",
+        "git_hash_full": "add8b652ac539b04de6490baabed89bc7f7070ca",
+        "physproof_tree": "bdb78309e49e69bfa65e183191247f5b9f0bc9e2",
+        "physproof_root": "5856fedd66d9b79adfd9ff609d9055eabebc3074",
+        "tree_dirty": false,
+        "source_dirty": false,
+        "seat": "legion-cachy",
+        "refresh_started_at": "2026-10-13T18:22:39.825299+00:00",
+        "refresh_finished_at": "2026-10-13T18:23:26.736113+00:00"
+      }
+    }
+  },
+  "finding": "No stale producer or live/shipped mismatch detected within checked coverage. Declaration-index content is identical; only its generation timestamp differs.",
+  "limits": [
+    "Full-tier checks manifest-covered values and existing build/census evidence; no new Lean build or independent kernel replay was run.",
+    "Extra API equality is not an exhaustive semantic review of all historical prose or rendered routes.",
+    "Data commit and nonce do not independently identify the Worker revision.",
+    "This receipt is the add8b652a baseline; a later source merge requires final integrated regeneration and readback."
+  ],
+  "evidence_sha256": {
+    "freshness-full.json": "bf1b9afc4bfeeae85d1be76b075fae2ab6a2510bcd767476d156328bce362986",
+    "freshness-full.log": "cd0c0015a655fdd9189be3245cc9e440d62d48d523c581d51dd30a1d85834526",
+    "current-api-snapshot.json": "2c00fe4032d5b74801c89996ca9572d68084eaf25932a23c9f707a234d5369a2",
+    "source-backed-comparison.json": "4b538fedd5895af289e039d76a1e6223f8b431d0c59af783f727343cd8739e79"
+  }
+}

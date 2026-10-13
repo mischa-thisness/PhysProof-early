@@ -1603,6 +1603,12 @@ payload = {
     'briefing': briefing,
     'briefing_session_id': briefing_session_id,
 }
+# Observe exactly the status/reference/narrative objects in this sync. This is
+# a serving gate, not regeneration or retroactive review of retained drafts.
+import runpy as _runpy
+_paper_currentness = _runpy.run_path('scripts/paper-currentness.py')
+payload['paper_currentness'] = _paper_currentness['build_manifest'](
+    '.', publish['nonce'], sorry_db=sorry_db, references=references, narratives=narratives)
 if roadmap is not None:
     payload['roadmap'] = roadmap
 with open(os.environ['PAYLOAD_FILE'], 'w') as f:

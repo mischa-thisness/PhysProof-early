@@ -1,0 +1,49 @@
+{
+  "revision": "0b5b78d0f9cc39b7b94c6eabd105a641e9ca3b36",
+  "reviewers": [
+    "Codex session954 integrator",
+    "a1_reflection_map",
+    "u0_rectangle_audit"
+  ],
+  "new_modules": [
+    "PhysProof/Physics/QFT/Constructive/WilsonLinkAction.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonLinkHaar.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonLinkInteraction.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonLinkRectangle.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonLinkReflection.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonLinkReflectionBounds.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonLinkReflectionPositivity.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonReflectionPositivity.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean",
+    "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean",
+    "PhysProof/Physics/Quantum/UniversalCloningBound.lean"
+  ],
+  "finding": "Existing reviewed vocabulary covers the scoped constructions. No new paper/domain invented. All prior authored requirements retained; eighteen inventory paths and scoped explanations appended.",
+  "constructive_scope": "Actual finite-volume lattice configurations, normalized Wilson and activation laws, graph-based covariance decay, gauge transport, Gibbs response, block heat-bath kernels and conditional-expectation/L2/tower identities. The mapped vocabulary is reviewed against 21 added modules in META/wilson-glossary-maintenance-2026-10-12/module-review.json; infinite-volume, continuum, mixing and mass-gap obligations remain distinct. The subsequent aggregate-sign module is separately reviewed in META/glossary-stable-living-proof-2026-10-12/module-review.json: finite-action expectation/variance response, and fixed SU(2), four-dimensional, side-four Haar anchor and aggregate/existential signs. The aggregate result alone does not give individual signs. The further spatial review in META/glossary-stable-living-proof-2026-10-12/spatial-extension/module-review.json covers actual translation and coordinate-permutation preservation of the full Wilson law and equality of genuine plaquette expectations. Combined with the aggregate result, it yields individual unit-plaquette signs for SU(2), dimension four, side four; arbitrary rectangle positivity remains separate. Session 954 review (META/session-954-glossary-review/module-review.json) adds actual site/link reflection, exact Haar pushforward, integrable matrix pairings and finite rectangle bounds. Site positivity holds at every real coupling, link positivity at nonnegative coupling, and strict SU(2), dimension-four, side-four bounds at positive coupling for extents at most four. General sizes, arbitrary rectangle bounds, continuum reconstruction and mass gap remain separate.",
+  "quantum_scope": "Quantum mechanics, finite circuits, Bell bounds, Coulomb spectral work and explicitly scoped finite-mass spectral models. Session 954 adds finite-spectrum Margolus-Levitin bounds with normalized-state and orthogonality hypotheses and an attaining witness, and optimal universal common fidelity for deterministic CPTP qubit-to-two-qubit maps. The constructor-form no-cloning entry is not the formalization anchor for this CPTP result.",
+  "reader_content_changed": false,
+  "reviewed_entries": [
+    "pillar",
+    "graph-lenses",
+    "frontier-lens",
+    "graph-color-modes",
+    "empirical-pill",
+    "precision-ladder",
+    "supersession",
+    "integrity",
+    "obligations",
+    "mandelstam-tamm",
+    "quantum-speed-limit",
+    "lattice-gauge",
+    "transfer-matrix",
+    "validation-omnibus",
+    "superconductivity"
+  ]
+}

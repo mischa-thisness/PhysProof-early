@@ -1,0 +1,81 @@
+{
+  "id": "empirical-pill",
+  "author": "Codex app publication integrator with independent source review",
+  "recorded_at": "2026-10-13T19:54:20.560234+00:00",
+  "supersedes_receipt": {
+    "path": "META/session-954-publication/glossary/empirical-pill.json",
+    "sha256": "9bd89f1cb24bea13a18ced4aacfc253d4db31193696486770502ab37549893d5"
+  },
+  "entry": {
+    "id": "empirical-pill",
+    "title": "Empirical pill (the validation scoreboard)",
+    "category": {
+      "id": "sec-data",
+      "title": "Data sources"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The empirical pill summarizes the dashboard’s registered benchmark data and formal validation relations, with detail available in the validation view.</p>\n<p class=\"entry-scope\">Its totals describe the current registry. Passing interval containment is not automatically one-sigma statistical validation, independent experiment replication or a measure of how much of known physics is proved.</p>\n\n<p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>\n",
+    "review": {
+      "source": "dashboard/src/html/client-app.js",
+      "sources": [
+        "docs/VALIDATION-AS-PROOF.md",
+        "docs/DASHBOARD-GUIDE.md",
+        "dashboard/src/html/validation-report.js"
+      ],
+      "date": "2026-10-13",
+      "source_revision": "949e2f55b49f4f5a8580d9828b2c9156bd8a4300",
+      "scope": "Local semantic review of the STOKE integration by Codex integrator and independent reviewer a1_reflection_map. Reader-facing definitions retained; external source dates inherited, not re-fetched."
+    },
+    "match_terms": [
+      "empirical pill",
+      "validation scoreboard"
+    ],
+    "source_references": [
+      "dashboard/src/html/client-app.js",
+      "docs/VALIDATION-AS-PROOF.md",
+      "docs/DASHBOARD-GUIDE.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Verified the UI summary against its construction and retained the registered-corpus limitation, without promoting rows to independent experiments."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "dashboard/src/html/client-app.js",
+        "lines_or_sections": "STOKE integration diff and unchanged glossary-relevant source sections",
+        "supports": "The client diff adds one companion paper card. Empirical header fields, reviewed-bound counts, and the previously repaired compact-record provenance matching are unchanged. Registry agreement is still distinct from independent experimental replication.",
+        "revision_or_access_date": "Git revision 949e2f55b49f4f5a8580d9828b2c9156bd8a4300",
+        "sha256_if_local": "79623f26cfece5747e853f027a20fdae36cf1c11828a98db7931242868949e76"
+      },
+      {
+        "path_or_url": "docs/VALIDATION-AS-PROOF.md",
+        "lines_or_sections": "39-53, 109-114, 163-179",
+        "supports": "Registry totals include heterogeneous evidence and do not count independent experimental replications or uniform confidence tests.",
+        "revision_or_access_date": "Git revision 949e2f55b49f4f5a8580d9828b2c9156bd8a4300",
+        "sha256_if_local": "5c6de0f99a47eb3794297f3563d5f3c5b78d6c8cc956d8d354ef9253852a00d8"
+      },
+      {
+        "path_or_url": "docs/DASHBOARD-GUIDE.md",
+        "lines_or_sections": "125-138",
+        "supports": "Current empirical report presents benchmark records, uncertainty atlas and individually interpreted verdicts.",
+        "revision_or_access_date": "Git revision 949e2f55b49f4f5a8580d9828b2c9156bd8a4300",
+        "sha256_if_local": "b188cf56dd9c45814c24743f78041e0c96e0127bed7f248803d42add836fb6e9"
+      },
+      {
+        "path_or_url": "dashboard/src/html/validation-report.js",
+        "lines_or_sections": "evReviewedRow and evReviewDetails; evPrecision and evAtlas",
+        "supports": "The inspector now recognizes the actual compact public records, whose projection omits reference and lean_def. Source path, name, value, uncertainty, unit and bound remain exact; supplied optional provenance and recorded DOI must agree. Review status still comes from the validated source-hash-bound catalogue. The distinction between recorded pass, reviewed derivation and source authentication is unchanged.",
+        "sha256_if_local": "2a4bb27fbf2388605bacbf178f425adad3dde0fafba824b9ec0bc014ff964c76",
+        "revision_or_access_date": "Git revision 949e2f55b49f4f5a8580d9828b2c9156bd8a4300"
+      }
+    ],
+    "findings": [
+      "The client diff adds one companion paper card. Empirical header fields, reviewed-bound counts, and the previously repaired compact-record provenance matching are unchanged. Registry agreement is still distinct from independent experimental replication.",
+      "All 631 reader-facing entry fingerprints and pictograph source bytes are retained."
+    ],
+    "disposition": "source-reviewed-retained",
+    "limits": "Local semantic and production-shape review only; no new physical claim or external-source authentication."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "author": "Codex experimental derivations coordinator",
+  "investigation": "experimental-derivations-2026-10-13",
+  "task": "experimental-ml-derivation-2026-10-13",
+  "session_id": null,
+  "recorded_at": "2026-10-13T16:05:25.720177+00:00",
+  "base": "f965fdf8438e21d9178a0a6d2ea298c49b904fdf",
+  "source_commit": "429710016e6ecb25a7711128386193bcd9ec40dc",
+  "branch": "codex/experimental-derivations",
+  "worktree": "/home/mischa/.codex/worktrees/experimental-derivations/PhysProof",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean": "71775df2f327b42451fbfc65fd3147934255756a00054e68216cabb1a5f0eda5",
+    "PhysProof/Validation/QuantumSpeedLimitTest.lean": "87fa7394c85fc181b9d1024128451bcfbe7717ef7aa73474b177afdd022b9134"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "lake_manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "build": {
+    "command": "PHYSPROOF_AGENT=\"Codex experimental derivations coordinator\" PHYSPROOF_INVESTIGATION_ID=experimental-derivations-2026-10-13 LAKE_NO_EMIT=1 LAKE_QUIET=1 LAKE_BUILD_LOG=META/experimental-derivations-2026-10-13/review/ml-full-build.log bash scripts/lake-build.sh",
+    "exit_code": 0,
+    "result": "Build completed successfully (9037 jobs).",
+    "log_sha256": "4d0ba69c521805f11288e7b127150c68d8b146578b878796f573d9d6e8ffa3f2",
+    "compressed_log": "ml-full-build.log.gz",
+    "compressed_log_sha256": "ed580bcb00bf593991f1fadb36de13bff50234ee79f49deda57626e594d4b543",
+    "scope": "Entire root project at the ML worker source revision. This does not include the separate BCS or cloning submissions.",
+    "cache": "Private writable reflink copy of existing .lake. Local rebuild with dependency-cache reuse; not independent exact-commit kernel replay or public bootstrap.",
+    "wrapper_source_fingerprint": "2fe990caaf2f61378a7f464a0ba8c652fd9f1d90becfc208f29a0d31d54024b1",
+    "inputs_unchanged": true,
+    "sources_clean": true
+  },
+  "pure_kernel_guards": 11,
+  "honesty_checks": {
+    "conditional_form": 0,
+    "axiom_discharge": 0,
+    "exfalso_vacuous": 0,
+    "unused_hypothesis": 0,
+    "scope": "Copies of exactly the two changed source files under .work/experimental-derivation-audit; production stores not rewritten."
+  },
+  "preservation": "All old executable QSL source identical after comment stripping and removing the added import/theorem block; original experiment YAML identical. All old records, bounds, signatures and bodies retained.",
+  "negative_control": {
+    "receipt": "ml-negative-control.json",
+    "result": "Strengthening pi*hbar/2 to pi*hbar rejected by Lean, exit 1; restored before final full build.",
+    "timing": "Control preceded final metadata/comment additions. Mathematical declarations are unchanged apart from the tested-and-restored mutation."
+  },
+  "review": "Validation inventory agent independently accepted mathematical meaning and final visible prose at source commit 429710016; no independent compiler replay claimed.",
+  "limitations": [
+    "Finite time-independent spectral dynamics with normalized complex state, nonnegative energies, positive hbar and nonnegative time.",
+    "The old uninterpreted evolution-carrier axiom remains unresolved.",
+    "Stored coefficient interval is rounding of a theoretical reference, not apparatus uncertainty.",
+    "No experiment count increase, independent physical verification or new observation.",
+    "Combined main integration, canonical regeneration, CI, publication and live readback remain designated-integrator work."
+  ],
+  "omnibus_check": {
+    "exit_code": 1,
+    "cause": "Only generated source-location comments differ; verified by normalized comparison in omnibus-drift-analysis.json. Canonical regeneration remains integrator-owned.",
+    "counts_unchanged": true
+  }
+}

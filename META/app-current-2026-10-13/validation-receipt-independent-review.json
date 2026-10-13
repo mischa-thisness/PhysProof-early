@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "reviewer": "Codex independent receipt and metrics reviewer",
+  "checked_at": "2026-10-13T20:23:05.630037+00:00",
+  "commit": "c497afe14b0fdc64e234c9b264e6bb1be22eebc0",
+  "source_fingerprint": "4b8e2c655d5f06f6adf93836203d7b488fa10dfeb93068a247869e1ae8d627b5",
+  "inputs": 742,
+  "retained_old_receipts_and_logs": 12,
+  "index_append_only": true,
+  "catalogue_rows_unchanged": 359,
+  "catalogue_counts_unchanged": {
+    "rows": 359,
+    "registered": 261,
+    "reviewed": 20,
+    "source_audited": 10,
+    "predictions": 249,
+    "bands": 60,
+    "refutations": 88,
+    "domains": {
+      "information_theory": 47,
+      "other": 77,
+      "condensed_matter": 28,
+      "cosmology_gravity": 42,
+      "particle_physics": 88,
+      "quantum_info": 43,
+      "quantum_gravity": 34
+    }
+  },
+  "new_receipt": "META/app-current-2026-10-13/validation-build.json",
+  "artifact_sha256": {
+    "META/app-current-2026-10-13/validation-build.json": "a30eee4a14baca90b77a62d1c36b4ec6ba73c84a253fc03b9199211da88354c4",
+    "META/app-current-2026-10-13/validation-build-checkpoint.json": "abe226b6a0275182e929c0d3269a54156dc039d29cff61d613231d1e24ead33a",
+    "META/app-current-2026-10-13/validation-build.log": "ee0f464969bd5f6cf0f97507e718259b0088194797015cb789d0115368cc8893",
+    "data/validation-build-receipts.json": "1de1d66219bd87fc0efd2f0eedabb9e1d3e0ca233bc1d80d4857d87a0fafb894",
+    "dashboard/src/data/unified-validation.json": "f4be7c83334d0ecf4df165e51ed8952282dbe5833cded1fa6dd70277dbb9ef37"
+  },
+  "writer_controls": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 tests/test-unified-build-receipts.py",
+    "exit_code": 0,
+    "tests_passed": 30
+  },
+  "scope": "Successful local full wrapper build of the current742inputsource snapshot. No independent replay, new scientific review, added experiment or public deployment claim.",
+  "public_audit_prepared": "/home/mischa/.codex/tmp/app-current-2026-10-13/metrics-live-readback.py",
+  "network_requests_so_far": 0
+}

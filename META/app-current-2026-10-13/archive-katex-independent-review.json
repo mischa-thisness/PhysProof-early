@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "reviewer": "Codex independent reviewer /root/a1_reflection_map",
+  "reviewed_at": "2026-10-13T20:45:11.275653+00:00",
+  "worktree": "/home/mischa/.codex/worktrees/app-current-stoke/PhysProof",
+  "source_sha256": {
+    "dashboard/src/api/routes.js": "540b9c21d152f28f13d4988b69db814e7daa513b43a7c500d5afad171a1c9e75",
+    "tests/paper-currentness.mjs": "d7d9357401be88012b2077b67433d7305316c482d6c25b6230a5f6a5e96d247c"
+  },
+  "scope": "Read-only source, pinned API-contract, emitted-JavaScript execution and retained-content audit. Browser candidate and publication readback are separate.",
+  "findings": [
+    "KaTeX 0.16.21 auto-render invokes preProcess on math text immediately before katex.render; the callback contract matches the supplied string-to-string transformation.",
+    "Each psmallmatrix begin/end is converted to a parenthesized smallmatrix. All three actual CompactSimple matrices retain identical entries and escaped row separators. Multiple occurrences and ordinary math are covered.",
+    "String.raw correctly preserves JavaScript backslashes across the outer template and emitted script; tests execute the actual emitted inline script rather than a reimplemented callback.",
+    "No trust, strict or macro permission is widened. KaTeX trust remains unset and defaults to false in the pinned Settings implementation. Existing delimiter ordering and throwOnError=false are preserved.",
+    "Only the archive wrapper changes; stored HTML is interpolated exactly inside article. The actual retained CompactSimple HTML and complete papers database remained byte-for-byte unchanged.",
+    "Final CSS adds article code{overflow-wrap:anywhere}, which allows long inline identifiers to wrap without modifying textual content. Existing pre and display-math overflow containment is retained.",
+    "Archive provenance/hash gates, stale/current behavior and search filtering are untouched; existing regression suite still passes."
+  ],
+  "validation": [
+    {
+      "command": "node tests/paper-currentness.mjs",
+      "result": "PASS",
+      "note": "Existing MODULE_TYPELESS_PACKAGE_JSON warning only."
+    },
+    {
+      "command": "node --check dashboard/src/api/routes.js",
+      "result": "PASS"
+    },
+    {
+      "command": "git diff --check -- dashboard/src/api/routes.js tests/paper-currentness.mjs",
+      "result": "PASS"
+    },
+    {
+      "check": "Independent VM route test using actual retained CompactSimple HTML",
+      "result": "PASS",
+      "matrices": 3,
+      "retained_html_sha256": "274d1b67f2da6b62b93d3acd5978f7cc4719e56b5715aad71b8b7aee74a5f0c3",
+      "papers_db_sha256": "0c33c7f4c40acdafcd27d727c05744c2c0dc29e736d39dee6e392d1ed93516a6",
+      "note": "Performed before final CSS-only addition; math normalization source unchanged. Exact article HTML, matrix bodies, ordinary math, trust/strict unset, in-memory retained content and disk database verified."
+    }
+  ],
+  "pinned_primary_sources": [
+    "https://raw.githubusercontent.com/KaTeX/KaTeX/v0.16.21/contrib/auto-render/auto-render.js",
+    "https://raw.githubusercontent.com/KaTeX/KaTeX/v0.16.21/src/environments/array.js",
+    "https://raw.githubusercontent.com/KaTeX/KaTeX/v0.16.21/src/Settings.js"
+  ],
+  "blocking_findings": [],
+  "repository_mutations": false
+}

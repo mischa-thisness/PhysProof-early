@@ -2,6 +2,13 @@
   "title": "From Proof to Prototype",
   "reviewed": "2026-10-10",
   "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+  "source_reviews": {
+    "PhysProof/Validation/QuantumSpeedLimitTest.lean": {
+      "revision": "429710016e6ecb25a7711128386193bcd9ec40dc",
+      "reviewed": "2026-10-13",
+      "scope": "The added finite-state Margolus-Levitin result preserves the recorded coefficients and the guide's Mandelstam-Tamm claim. The support file still provides theoretical reference values, not independent laboratory confirmation. No application-card claim is expanded."
+    }
+  },
   "scope": "Source inspection and explicit mathematical scope. No new Lean results, independent experimental confirmation, or world-first novelty claim. Publication and browser receipts are separate.",
   "cases": [
     {
@@ -23,21 +30,24 @@
           "declaration": "entropy_edge_circuit_product_le",
           "line": 87,
           "sha256": "cca39a45b4d0ea62a4d0f86940ac2116274e30c37e96da04772112f51e402731",
-          "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FGridEdgeCircuit.lean#L87"
+          "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FGridEdgeCircuit.lean#L87",
+          "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
         },
         {
           "file": "PhysProof/Physics/Quantum/GridBellGate.lean",
           "declaration": "bellEdgeGate_entropy_change",
           "line": 86,
           "sha256": "5b7f1fcfbde27d8e1e782516fef4256bfdbb6b622c29176b3611be47966f44bd",
-          "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FGridBellGate.lean#L86"
+          "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FGridBellGate.lean#L86",
+          "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
         },
         {
           "file": "PhysProof/Targets/GridAreaLaw.lean",
           "declaration": "uniform_area_law_unconditional",
           "line": 60,
           "sha256": "7ae37e1ee60dc381d93b2663ed5a703b9e016f222e0f7566a6b7bfc644242592",
-          "href": "/?file=PhysProof%2FTargets%2FGridAreaLaw.lean#L60"
+          "href": "/?file=PhysProof%2FTargets%2FGridAreaLaw.lean#L60",
+          "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
         }
       ],
       "reference": "https://arxiv.org/abs/0808.3773",
@@ -47,7 +57,8 @@
         "declaration": "entropy_edge_circuit_le_boundary",
         "line": 139,
         "sha256": "c8222dc43bda7ba948273ef0d456ac56a55fabeed51ecbfc26117b93b60d12e6",
-        "href": "/?file=PhysProof%2FTargets%2FGridCircuitBoundary.lean#L139"
+        "href": "/?file=PhysProof%2FTargets%2FGridCircuitBoundary.lean#L139",
+        "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
       },
       "application_status": "Proposed application of the inspected model; not a demonstrated engineering outcome"
     },
@@ -70,14 +81,16 @@
           "declaration": "chshPredictionCorpus_sharp_radius",
           "line": 75,
           "sha256": "42df54f1e8f798c126b9215c106e542dc78ab7a503e09cee38301f088db0753a",
-          "href": "/?file=PhysProof%2FValidation%2FQuantumInfo%2FCHSHPrediction.lean#L75"
+          "href": "/?file=PhysProof%2FValidation%2FQuantumInfo%2FCHSHPrediction.lean#L75",
+          "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
         },
         {
           "file": "PhysProof/Physics/Quantum/CHSHExpectation.lean",
           "declaration": "score_mem_quantum",
           "line": 79,
           "sha256": "8c5dcc961f23003071f8308c3514df37fe1aa13db0a54185b1bb6a2e5fcd82a3",
-          "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FCHSHExpectation.lean#L79"
+          "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FCHSHExpectation.lean#L79",
+          "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
         }
       ],
       "reference": "https://www.nature.com/articles/s41586-023-05885-0",
@@ -87,7 +100,8 @@
         "declaration": "chsh_prediction_certificate",
         "line": 136,
         "sha256": "42df54f1e8f798c126b9215c106e542dc78ab7a503e09cee38301f088db0753a",
-        "href": "/?file=PhysProof%2FValidation%2FQuantumInfo%2FCHSHPrediction.lean#L136"
+        "href": "/?file=PhysProof%2FValidation%2FQuantumInfo%2FCHSHPrediction.lean#L136",
+        "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
       },
       "application_status": "Proposed application of the inspected model; not a demonstrated engineering outcome"
     },
@@ -110,7 +124,8 @@
           "declaration": "landauer_hong2016_encoding_matches_derived",
           "line": 353,
           "sha256": "514cb0a1c23f7058e3fece59656993b98daa309357db6713e3e92247c9958068",
-          "href": "/?file=PhysProof%2FValidation%2FLandauerLadderTest.lean#L353"
+          "href": "/?file=PhysProof%2FValidation%2FLandauerLadderTest.lean#L353",
+          "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
         }
       ],
       "reference": "https://www.nature.com/articles/nature10872",
@@ -120,7 +135,8 @@
         "declaration": "landauer_ladder_floor_matches_derived",
         "line": 320,
         "sha256": "514cb0a1c23f7058e3fece59656993b98daa309357db6713e3e92247c9958068",
-        "href": "/?file=PhysProof%2FValidation%2FLandauerLadderTest.lean#L320"
+        "href": "/?file=PhysProof%2FValidation%2FLandauerLadderTest.lean#L320",
+        "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
       },
       "application_status": "Proposed application of the inspected model; not a demonstrated engineering outcome"
     },
@@ -143,14 +159,16 @@
           "declaration": "shapiroStepMicroVolt_mem_band",
           "line": 216,
           "sha256": "4c4412479ed0c603d94f6978d66baff3f56139dbf5acb40dbc4cd4585b977947",
-          "href": "/?file=PhysProof%2FPhysics%2FCondensedMatter%2FJosephsonRelation.lean#L216"
+          "href": "/?file=PhysProof%2FPhysics%2FCondensedMatter%2FJosephsonRelation.lean#L216",
+          "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
         },
         {
           "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
           "declaration": "josephson_ac_voltage",
           "line": 178,
           "sha256": "4c4412479ed0c603d94f6978d66baff3f56139dbf5acb40dbc4cd4585b977947",
-          "href": "/?file=PhysProof%2FPhysics%2FCondensedMatter%2FJosephsonRelation.lean#L178"
+          "href": "/?file=PhysProof%2FPhysics%2FCondensedMatter%2FJosephsonRelation.lean#L178",
+          "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
         }
       ],
       "reference": "https://www.nist.gov/publications/application-josephson-effect-electrical-metrology",
@@ -160,7 +178,8 @@
         "declaration": "flux_quantized",
         "line": 133,
         "sha256": "4c4412479ed0c603d94f6978d66baff3f56139dbf5acb40dbc4cd4585b977947",
-        "href": "/?file=PhysProof%2FPhysics%2FCondensedMatter%2FJosephsonRelation.lean#L133"
+        "href": "/?file=PhysProof%2FPhysics%2FCondensedMatter%2FJosephsonRelation.lean#L133",
+        "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
       },
       "application_status": "Proposed application of the inspected model; not a demonstrated engineering outcome"
     },
@@ -183,7 +202,8 @@
           "declaration": "dirichlet_mode_wavenumber_ge",
           "line": 223,
           "sha256": "08e17f286a2a3356472c49c1c45ec4392808c41de95f0bd2265ce3e01f4f4512",
-          "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FDirichletBox.lean#L223"
+          "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FDirichletBox.lean#L223",
+          "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
         }
       ],
       "reference": null,
@@ -193,7 +213,8 @@
         "declaration": "dirichlet_mode_quantized",
         "line": 112,
         "sha256": "08e17f286a2a3356472c49c1c45ec4392808c41de95f0bd2265ce3e01f4f4512",
-        "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FDirichletBox.lean#L112"
+        "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FDirichletBox.lean#L112",
+        "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
       },
       "application_status": "Proposed application of the inspected model; not a demonstrated engineering outcome"
     },
@@ -216,14 +237,16 @@
           "declaration": "survivalProbability_ge_cosSq",
           "line": 1271,
           "sha256": "d2dee72c735f28fa250188d7cafc27cad120c6d34c4451d5338afd55a40b2822",
-          "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FHilbertSpaceQM.lean#L1271"
+          "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FHilbertSpaceQM.lean#L1271",
+          "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
         },
         {
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
           "declaration": "",
           "line": 1,
-          "sha256": "13ce458e31486d3348acb0fab548b1f6229b605863d45eb5379caa71e2eb3590",
-          "href": "/?file=PhysProof%2FValidation%2FQuantumSpeedLimitTest.lean#L1"
+          "sha256": "87fa7394c85fc181b9d1024128451bcfbe7717ef7aa73474b177afdd022b9134",
+          "href": "/?file=PhysProof%2FValidation%2FQuantumSpeedLimitTest.lean#L1",
+          "source_revision": "429710016e6ecb25a7711128386193bcd9ec40dc"
         }
       ],
       "reference": null,
@@ -233,7 +256,8 @@
         "declaration": "orthogonalization_time_bound",
         "line": 1294,
         "sha256": "d2dee72c735f28fa250188d7cafc27cad120c6d34c4451d5338afd55a40b2822",
-        "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FHilbertSpaceQM.lean#L1294"
+        "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FHilbertSpaceQM.lean#L1294",
+        "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
       },
       "application_status": "Proposed application of the inspected model; not a demonstrated engineering outcome"
     }

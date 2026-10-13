@@ -1,0 +1,21 @@
+{
+  "session": 954,
+  "investigation": "wilson-link-reflection-2026-10-13",
+  "source_sha256": "6167a532f4f9c98fbabbe1ccf69a0809b96874529f769bd5cfa2713ca230997d",
+  "command": "bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonLinkAction PhysProof.Physics.QFT.Constructive.WilsonPositivePairing",
+  "result": "PASS",
+  "jobs": 3389,
+  "guards": 22,
+  "module_warnings": 0,
+  "scope": "Exact action partition on side-four torus, both midpoint cuts, ordered trace identity, support and crossing feature indices. Actual scalar positivity and rectangle assembly remain separate.",
+  "independent_review": {
+    "reviewer": "Codex crossing-kernel worker",
+    "semantic_result": "PASS",
+    "source_changes_after_review": "proof elaboration fixes and narrowed header only"
+  },
+  "dependencies": {
+    "stageA": "210389f1f0bc0172fd1fda71b7f40d2ab404e0ad",
+    "reflection": "d1ec5e609849e607269d26f60ef15bdcdf3dc1f0",
+    "pairing": "f8bac647a2f7b1874e75b145e6c7a45ffae84d90"
+  }
+}

@@ -2,6 +2,116 @@
 export const VALIDATION_REPORT_JS = String.raw`
 var evState = { query: '', domain: '', verdict: '', selected: -1, limit: 12, mode: 'atlas' };
 var evRows = [];
+var evEvidence = { status: 'idle', rows: [] };
+var evEvidencePromise = null;
+
+// The catalogue is the same source-hash-bound review authority used by /validation.
+// A recorded pass and a source naming convention cannot confer a reviewed trail.
+function evReviewedRow(row, identityOnly) {
+  if (evEvidence.status !== 'ready') return null;
+  return evEvidence.rows.find(function(r) {
+    return r.source_path === row.source_path && r.name === row.name
+      // The public benchmark projection omits citation text and declaration names.
+      // Supplied provenance must match; scientific fields and recorded DOI stay exact.
+      && (identityOnly || (['lean_def', 'reference'].every(function(k) { return !Object.hasOwn(row, k) || r[k] === row[k]; })
+        && ['value', 'uncertainty', 'unit', 'theory_bound'].every(function(k) { return r[k] === row[k]; })
+        && (r.doi || '') === (row.doi || '')));
+  }) || null;
+}
+
+function evReviewDetails(row) {
+  var r = evReviewedRow(row);
+  if (!r) return '<p class="ev-note">' + (evEvidence.status === 'loading' ? 'Loading derivation reviews…' : evEvidence.status === 'ready' ? 'No derivation review is available for this record.' : 'Derivation review data unavailable. Open the full catalogue to inspect its evidence.') + '</p>';
+  var link = '<a href="/validation?experiment=' + encodeURIComponent(r.id) + '" target="_blank" rel="noopener">Open this validation trail ↗</a>';
+  if (r.review_status !== 'reviewed_bound' || !r.review) return '<div class="ev-provenance"><span class="ev-kicker">' + (r.review_status === 'stale_review' ? 'Review needs refresh' : 'Derivation trail unreviewed') + '</span><p class="ev-note">' + (r.review_status === 'stale_review' ? 'The reviewed source hashes no longer match. This trail is not counted as current.' : 'A recorded pass does not establish a reviewed derivation.') + '</p>' + link + '</div>';
+  return '<div class="ev-provenance"><span class="ev-kicker">Reviewed derivation trail</span><p>' + evEscape(r.review.claim) + '</p><p class="ev-note"><strong>Inputs.</strong> ' + evEscape(r.review.inputs_note) + '</p><p class="ev-note"><strong>Limits.</strong> ' + evEscape(r.review.limits) + '</p><p class="ev-note">Review by ' + evEscape(r.review.author) + ' · ' + evEscape(r.review.date) + '. A source review is separate from a build receipt and from experimental source authentication.</p>' + link + '</div>';
+}
+
+function evReviewSummary() {
+  if (evEvidence.status !== 'ready') return '<p class="ev-note" role="status">' + (evEvidence.status === 'loading' ? 'Loading reviewed validation trails…' : 'Derivation review data unavailable. The benchmark ledger remains available.') + '</p>';
+  var reviewed = evEvidence.rows.filter(function(r) { return r.review_status === 'reviewed_bound'; }).length;
+  return '<p class="ev-note"><strong>' + reviewed + ' reviewed bound rows</strong> in the validation catalogue. This is a separate count from benchmark records and source-marked derivation bridges. <a href="/validation" target="_blank" rel="noopener">Inspect the review catalogue ↗</a></p>';
+}
+
+function evReviewedAdvances() {
+  var targets = [
+    ['PhysProof/Validation/QuantumSpeedLimitTest.lean', 'margolus_levitin_saturation_coefficient'],
+    ['PhysProof/Validation/CondensedMatter/SuperconductorTest.lean', 'bcs_gap_ratio'],
+    ['PhysProof/Validation/QuantumCloningTest.lean', 'buzek_hillery_universal_1to2_ceiling'],
+    ['PhysProof/Validation/QuantumCloningTest.lean', 'lamas_linares_photon_cloning_fidelity']
+  ];
+  return evReviewSummary() + targets.map(function(t) {
+    var r = evReviewedRow({source_path:t[0], name:t[1]}, true);
+    return r ? '<article style="border:1px solid var(--border);border-radius:6px;margin:12px 0;padding:14px 16px;font-size:13px;line-height:1.65"><details><summary style="cursor:pointer;color:var(--text);font-weight:600;min-height:28px">' + evEscape(r.display_name || r.name) + '</summary><div style="padding-top:12px;overflow-wrap:anywhere">' + evReviewDetails(r) + '</div></details></article>' : '';
+  }).join('');
+}
+
+function evUpdateReviewRegion(region, html) {
+  if (!region || region._evReviewHtml === html) return;
+  if (region.innerHTML === html) { region._evReviewHtml = html; return; }
+  var openDetails = Array.from(region.querySelectorAll('details')).map(function(d) { return d.open; });
+  var active = document.activeElement;
+  var heldFocus = active && region.contains(active);
+  var href = heldFocus && active.getAttribute('href');
+  region.innerHTML = html; region._evReviewHtml = html;
+  Array.from(region.querySelectorAll('details')).forEach(function(d, i) { if (openDetails[i]) d.open = true; });
+  if (heldFocus) {
+    var replacement = href && Array.from(region.querySelectorAll('a[href]')).find(function(a) { return a.getAttribute('href') === href; });
+    if (replacement) {
+      var disclosure = replacement.closest('details');
+      if (disclosure) disclosure.open = true;
+      replacement.focus({preventScroll:true});
+    }
+    else { region.setAttribute('tabindex', '-1'); region.focus({preventScroll:true}); }
+  }
+}
+
+function evRefreshReviews() {
+  var summary = document.getElementById('ev-review-summary');
+  evUpdateReviewRegion(summary, evReviewSummary());
+  var review = document.getElementById('ev-record-review');
+  if (evRows[evState.selected]) evUpdateReviewRegion(review, evReviewDetails(evRows[evState.selected]));
+  var advances = document.getElementById('dv-review-summary');
+  evUpdateReviewRegion(advances, evReviewedAdvances());
+}
+
+function evValidCatalogue(data) {
+  if (!data || data.schema_version !== 1 || !Array.isArray(data.rows) || !data.rows.length) return false;
+  var identities = new Set(), ids = new Set();
+  return data.rows.every(function(r) {
+    if (!r || !['id','name','source_path'].every(function(k) { return typeof r[k] === 'string' && r[k].length; })) return false;
+    if (!['reviewed_bound','stale_review','unreviewed'].includes(r.review_status)) return false;
+    var key = r.source_path + '\n' + r.name;
+    if (identities.has(key) || ids.has(r.id)) return false;
+    identities.add(key); ids.add(r.id);
+    return r.review_status !== 'reviewed_bound' || (r.review && ['claim','inputs_note','limits','author','date'].every(function(k) { return typeof r.review[k] === 'string' && r.review[k].trim().length; }));
+  });
+}
+
+function evLoadReviews() {
+  if (evEvidencePromise) return evEvidencePromise;
+  if (evEvidence.status !== 'ready') {
+    evEvidence = { status:'loading', rows:[] };
+    evRefreshReviews();
+  }
+  var controller = new AbortController();
+  var timer = setTimeout(function() { controller.abort(); }, 12000);
+  evEvidencePromise = Promise.resolve().then(function() {
+    return fetch('/api/unified-validation', {cache:'no-store', signal:controller.signal});
+  }).then(function(response) {
+    if (!response.ok) throw new Error('Review catalogue unavailable');
+    return response.json();
+  }).then(function(data) {
+    if (!evValidCatalogue(data)) throw new Error('Review catalogue malformed');
+    evEvidence = {status:'ready', rows:data.rows};
+  }).catch(function() {
+    evEvidence = {status:'unavailable', rows:[]};
+  }).finally(function() {
+    clearTimeout(timer); evEvidencePromise = null; evRefreshReviews();
+  });
+  return evEvidencePromise;
+}
+
 
 function evEscape(value) {
   return esc(value == null ? '' : String(value));
@@ -74,7 +184,7 @@ function evInspector(row, index) {
   var note = flag ? flag.story : row.name === 'hensen2015' ? 'The encoded interval [2.22, 2.62] sits below the quantum ceiling 2√2. Its lower edge also exceeds the local-hidden-variable ceiling 2. The experimental significance calculation is a separate argument.' : 'This is the verdict recorded in the benchmark metadata. Inspect the source for the exact statement, premises, and proof.';
   return '<div class="ev-inspector-head"><span class="ev-kicker">Record ' + (index + 1) + ' / ' + evRows.length + '</span><span class="ev-badge ev-' + verdict + '">' + (flag ? evEscape(flag.kind) : verdict === 'pass' ? '✓ recorded pass' : '? unscored') + '</span></div>'
     + '<h3 tabindex="-1" id="ev-selected-title">' + evEscape(row.display_name || row.name || 'Unnamed record') + '</h3><p class="ev-interpretation">' + evEscape(note) + '</p>'
-    + evIntervalFigure(row)
+    + evIntervalFigure(row) + '<div id="ev-record-review">' + evReviewDetails(row) + '</div>'
     + '<dl class="ev-facts"><div><dt>Stored value</dt><dd>' + evEscape(evNumber(row.value)) + ' <span>± ' + evEscape(evNumber(row.uncertainty)) + '</span></dd></div><div><dt>Unit</dt><dd>' + evEscape(row.unit || 'not recorded') + '</dd></div><div><dt>Stated band</dt><dd>' + evEscape(row.theory_bound || 'not recorded') + '</dd></div></dl>'
     + '<p class="ev-note">' + evEscape(row.theory_bound_name || '') + '</p><div class="ev-provenance"><span class="ev-kicker">Provenance supplied with this record</span><p>' + evEscape(row.reference || 'See the Lean source for reference details.') + '</p><p class="ev-note">' + evEscape(row.lab || 'Source not recorded') + (row.year ? ' · ' + evEscape(row.year) : '') + '</p>'
     + '<div class="ev-actions">' + (row.source_path ? '<button type="button" data-ev-source="' + index + '">Open Lean source ↗</button>' : '') + (doi ? '<a href="' + evEscape(doi) + '" target="_blank" rel="noopener">Read reference ↗</a>' : '<span class="ev-note">No DOI recorded</span>') + '</div></div>';
@@ -138,6 +248,7 @@ function evShell(bundle) {
     if (index >= 0) storyHtml += '<button class="ev-story" type="button" data-ev-story="' + index + '"><span class="ev-kicker">' + s.tag + '</span><span class="ev-story-title">' + s.title + '<span aria-hidden="true">' + s.icon + '</span></span><span>' + s.copy + '</span><span class="ev-story-link">Explore this record ↗</span></button>';
   });
   var out = '<div class="ev-report"><header class="ev-hero"><div><span class="ev-kicker">PhysProof / Empirical evidence</span><h2 id="ev-title">Where the proof <br>meets the world<span>.</span></h2><p>Every comparison has a story.<br>A number. A chosen band.<br>And a claim whose reach we can inspect.</p><a href="/validation-as-proof" target="_blank" rel="noopener">How validation becomes a proof ↗</a></div><div class="ev-census"><span class="ev-kicker">The recorded ledger</span><div class="ev-big-number">' + (bundle ? verdicts.total : '—') + '</div><div class="ev-count-label">benchmark records</div><div class="ev-census-bar" aria-hidden="true"><span style="flex:' + verdicts.pass + '"></span><i style="flex:' + verdicts.fail + '"></i><em style="flex:' + verdicts.unscored + '"></em></div><div class="ev-counts"><span><b>' + verdicts.pass + '</b> recorded pass</span><span><b>' + verdicts.fail + '</b> flagged</span>' + (verdicts.unscored ? '<span><b>' + verdicts.unscored + '</b> unscored</span>' : '') + '</div><p class="ev-note">Measurements, theoretical identities, self-measurements, and controls. These are records, not a count of independent experiments.</p>' + (bundle && bundle.generated ? '<p class="ev-stamp">Index generated <time>' + evEscape(String(bundle.generated).slice(0,16).replace('T',' ')) + ' UTC</time></p>' : '') + '</div></header>';
+  out += '<div id="ev-review-summary" aria-live="polite">' + evReviewSummary() + '</div>';
   out += '<div class="ev-stories">' + storyHtml + '</div><nav class="ev-nav" aria-label="Evidence views"><button type="button" data-ev-mode="atlas" aria-pressed="true">Evidence atlas</button><button type="button" data-ev-mode="exceptions" aria-pressed="false">Read the exceptions <span>' + verdicts.fail + '</span></button><button type="button" data-ev-mode="checks" aria-pressed="false">Bundled checks</button></nav>';
   out += '<section id="ev-explore"><div class="ev-section-heading"><div><span class="ev-kicker" id="ev-view-kicker">Follow the evidence</span><h3 id="ev-view-title">From a constellation to one claim.</h3></div><span class="ev-map-key"><i></i> pass <i class="ev-key-flag"></i> flagged <i class="ev-key-unknown"></i> unscored</span></div><p class="ev-intro" id="ev-view-copy">Select a dot, follow a story, or search the ledger. The atlas places records by their reported relative uncertainty; the inspector shows the band each record actually uses.</p><div class="ev-controls"><label>Search the records<input id="ev-query" type="search" placeholder="Bell, lithium, a lab, a DOI…" autocomplete="off"></label><label>Domain<select id="ev-domain"><option value="">All domains</option>' + domains.map(function(d) { return '<option value="' + evEscape(d) + '">' + evEscape(evDomain(d)) + '</option>'; }).join('') + '</select></label><label>Recorded verdict<select id="ev-verdict"><option value="">All verdicts</option><option value="pass">Pass</option><option value="flagged">Flagged</option><option value="unscored">Unscored</option></select></label><button type="button" data-ev-reset>Reset</button></div><p id="ev-result-count" class="ev-note" role="status" aria-live="polite"></p><div class="ev-workbench"><div class="ev-main-column"><div id="ev-plot"></div><div id="ev-list"></div></div><aside class="ev-inspector" id="ev-inspector" aria-labelledby="ev-selected-title"></aside></div></section><section id="ev-checks" hidden>' + evChecksHtml() + '</section>';
   out += '<footer class="ev-footer"><div><span class="ev-kicker">Reading the evidence</span><h3>A green result has a boundary.</h3><p>A consistency proof establishes its encoded comparison under its premises. The source, uncertainty model, physical interpretation, and sensitivity to a wrong value each deserve their own inspection.</p></div><div><p>The atlas uses the extracted benchmark metadata. Diagrams use approximate browser arithmetic; the stored numbers and source links are available in each record. A failing comparison can be a control, a mismatch, or a physical tension.</p><a href="/validation" target="_blank" rel="noopener">Open the full validation catalogue ↗</a></div></footer></div>';
@@ -228,6 +339,7 @@ function evRenderLoaded() {
     body.querySelector('.ev-census').innerHTML = '<span class="ev-kicker">The recorded ledger</span><h3>Record data unavailable.</h3><p>No benchmark index was supplied. The separate bundled checks remain accessible.</p>';
   }
   evBind(body); evRefresh();
+  evLoadReviews();
   if (body.parentElement) body.parentElement.scrollTop = 0;
 }
 `;

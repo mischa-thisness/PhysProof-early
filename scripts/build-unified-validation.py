@@ -311,7 +311,7 @@ def build(root=ROOT):
     source_hash = fingerprint(root)
     receipt_path, receipt, matching = build_receipt(root, source_hash)
     return dict(schema_version=1, source_fingerprint=source_hash, hub=hub,
-        scope='Registered comparisons and refutations, with derived CHSH, Mermin and classical-intensity bounds and logarithmic coding references, plus hydrogen correction budgets, a radial-equation derivation of the one-body Dirac correction, and a signed displayed finite-mass correction that still fails the recorded intervals. Measurements remain external inputs. Universal physical derivation remains open.',
+        scope='Registered comparisons and refutations, with reviewed finite-model bounds and specified-formula enclosures. These include CHSH, Mermin and classical-intensity bounds, logarithmic coding references, the finite-state Margolus-Levitin bound with an attaining state, the universal CPTP one-to-two-qubit cloning optimum, and a precise enclosure of the specified BCS formula. Hydrogen correction budgets, the radial-equation one-body Dirac correction, and the signed displayed finite-mass correction remain available; the latter still fails the recorded intervals. Measurements remain external inputs. Reviewed mathematical results do not add observations, authenticate sources or establish that an apparatus realizes a model. Universal physical derivation remains open.',
         chsh_certificate=certificate,
         counts=dict(rows=len(rows), registered=sum(r['registered'] for r in rows),
             reviewed=sum(r['review_status'] == 'reviewed_bound' for r in rows),
