@@ -62,3 +62,10 @@ complete measurement and prediction definitions are unchanged. The metadata
 checker initially used string sorting; the followup corrects it to the same
 path-component sorting used by the wrapper, and supplies the successful result.
 No Lean source changed and no replacement build was run for this correction.
+
+Final receipt clarification: `git diff --check` over the complete base-to-tip
+diff reports whitespace in preserved raw compiler logs and a blank final line
+in the new proof module. Earlier tracked-working-diff checks did not include
+new files. These cosmetic findings are retained so the accepted source and
+original build log remain byte-identical to their signed evidence. The binding
+and preservation scripts both reproduce their committed PASS results exactly.
