@@ -1,0 +1,128 @@
+{
+  "observed_utc": "2026-10-13T22:31:21.461909+00:00",
+  "baseline_commit": "5f0ffba901c0f819bd2577d087e9664c01455af8",
+  "candidate_verifier_sha256": "547e798b4ca41a65ddc1c4d16f37b14ede8bb88e2d9c4d200edc75ae266d2b49",
+  "scope": "Named actual harness files read in place; metadata and classifier results only. Counts can change while sessions append. No raw payload copied, no replacement transcript or reading receipt created.",
+  "observations": [
+    {
+      "rollout_basename": "rollout-2026-10-13T10-15-28-01a1360c-27e8-7620-9afc-4ace70dc9ced.jsonl",
+      "top_level_type_counts": {
+        "session_meta": 1,
+        "event_msg": 1040,
+        "response_item": 1020,
+        "world_state": 9,
+        "turn_context": 8,
+        "token_usage_record": 290,
+        "inter_agent_communication_metadata": 113,
+        "compacted": 3
+      },
+      "response_payload_type_counts": {
+        "message": 58,
+        "custom_tool_call": 203,
+        "custom_tool_call_output": 203,
+        "reasoning": 275,
+        "function_call": 80,
+        "function_call_output": 88,
+        "agent_message": 113
+      },
+      "malformed_records_during_metadata_scan": 0,
+      "results": {
+        "baseline": {
+          "exit": 1,
+          "status": "incomplete",
+          "mandated": 4,
+          "read": 0,
+          "partial_count": 0,
+          "unread_count": 4
+        },
+        "candidate": {
+          "exit": 2,
+          "status": "undetermined",
+          "transcript_format": "codex",
+          "reason": "Codex transcript has no supported typed file-read evidence",
+          "mandated": 4
+        }
+      }
+    },
+    {
+      "rollout_basename": "rollout-2026-10-13T08-20-53-01a135a3-3ee5-72c3-8288-2f558995790d.jsonl",
+      "top_level_type_counts": {
+        "session_meta": 1,
+        "event_msg": 4586,
+        "response_item": 4279,
+        "world_state": 25,
+        "turn_context": 20,
+        "token_usage_record": 1287,
+        "inter_agent_communication_metadata": 310,
+        "compacted": 13
+      },
+      "response_payload_type_counts": {
+        "message": 191,
+        "custom_tool_call": 1023,
+        "custom_tool_call_output": 1023,
+        "reasoning": 1175,
+        "function_call": 244,
+        "function_call_output": 313,
+        "agent_message": 310
+      },
+      "malformed_records_during_metadata_scan": 0,
+      "results": {
+        "baseline": {
+          "exit": 1,
+          "status": "incomplete",
+          "mandated": 4,
+          "read": 0,
+          "partial_count": 0,
+          "unread_count": 4
+        },
+        "candidate": {
+          "exit": 2,
+          "status": "undetermined",
+          "transcript_format": "codex",
+          "reason": "Codex transcript has no supported typed file-read evidence",
+          "mandated": 4
+        }
+      }
+    },
+    {
+      "rollout_basename": "rollout-2026-10-13T08-21-33-01a135a3-daca-7721-8f16-e1acd44c1251.jsonl",
+      "top_level_type_counts": {
+        "session_meta": 2,
+        "event_msg": 1606,
+        "response_item": 1478,
+        "world_state": 14,
+        "turn_context": 37,
+        "inter_agent_communication_metadata": 88,
+        "token_usage_record": 483,
+        "compacted": 7
+      },
+      "response_payload_type_counts": {
+        "message": 98,
+        "agent_message": 88,
+        "custom_tool_call": 352,
+        "custom_tool_call_output": 352,
+        "reasoning": 396,
+        "function_call": 96,
+        "function_call_output": 96
+      },
+      "malformed_records_during_metadata_scan": 0,
+      "results": {
+        "baseline": {
+          "exit": 1,
+          "status": "incomplete",
+          "mandated": 4,
+          "read": 0,
+          "partial_count": 0,
+          "unread_count": 4
+        },
+        "candidate": {
+          "exit": 2,
+          "status": "undetermined",
+          "transcript_format": "codex",
+          "reason": "Codex transcript has no supported typed file-read evidence",
+          "mandated": 4
+        }
+      }
+    }
+  ]
+}
