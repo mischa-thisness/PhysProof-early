@@ -1,0 +1,62 @@
+[
+  {
+    "command": [
+      "python3",
+      "scripts/export-validation-as-proof.py",
+      "--check"
+    ],
+    "exit_code": 0,
+    "stdout": "Validation as Proof: HTML and Markdown prose are synchronized\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "tests/validation-as-proof-test.js"
+    ],
+    "exit_code": 0,
+    "stdout": "PASS: unique ids, accessible references, fragments, script syntax, 8 interval boundary cases, 4 presets, all 4 mutation combinations, and static fallback\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "dashboard/src/assets/validation-as-proof-paper.js"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "META/validation-unification-paper-2026-10-13/checked-protocol-followup/browser-check.cjs"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "META/validation-unification-paper-2026-10-13/checked-protocol-followup/browser-check.cjs"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "stage": "final browser runner"
+  }
+]
