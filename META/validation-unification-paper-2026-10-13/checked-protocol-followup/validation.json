@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "previous_paper_tip": "66a5bacfc1d0d0434d62352ffa8f82c1fd018d69",
+  "proof_dependency": "d566c13bd54f04048653b586ba924ddee22563ca",
+  "dependency_parent": "0b06d4d6c20497fb3bc193990bf631cd1494c3a3",
+  "source_sha256": {
+    "Papers/validation-as-proof/index.html": "17b03838f831fcf717a2419a3ea973e815736df2c63d6c52e529c908109392bb",
+    "Papers/validation-as-proof/validation-as-proof.md": "2f2fe3fd266d223801e5ed3e836c46135231c7839580e808f46415b34586c952",
+    "dashboard/src/assets/validation-as-proof-paper.js": "e172b8f88e4977c213d911dc091f3dbf055db36b45defb9e8381dd5a6e29151b"
+  },
+  "proof_sha256": {
+    "PhysProof/Physics/Quantum/HOMMeasurementBridge.lean": "efc14130d2638d163dfb384ef0ca18b58d104c4e66891b815beacaef225baece",
+    "PhysProof/Validation/Unified.lean": "85c7f52c79ae275ba384a33bc65d06ce610af573beac20a85f77077af3ea20a9"
+  },
+  "evidence_sha256": {
+    "HANDOFF.md": "60d940acf2881dfcb611b1aab353ef1a545b05e09d8703722a3f419b18d6e47d",
+    "browser-check.cjs": "23fb42fd5da548eb9909933af4aa8168acdc93bed5b67da69b233bf550d31db9",
+    "browser-check.json": "e73034f1ed7265d56e836311d3376dca44ed8436f71d9219faa141ec698eb463",
+    "browser-check.log": "9a543b22a57466bce36b2b3cd3b087eb6b012e3c6834cceeacd635bd5a750898",
+    "checks.json": "7619d111322469bb5225c5d15802ed7df38ce18a7060a577e2701131b10f969b",
+    "paper-1440-dark.png": "d21d4cfe8e3f581c748d70454f4c8b677ed42a2ca5f28128e2a0e5bff7e4e732",
+    "paper-1440-light.png": "4850ddacbdbe74ca36a2a60eeb3c8e8adbdfcead1bed8910931836288624f0b6",
+    "paper-390-dark.png": "893ab9e510599e12c300398b6c78ce99fc586a2d3afcb2aff231abf2b124bfba",
+    "paper-390-light.png": "f43ca0eb832339e598ef28fc15cf3f1120b0ec6ccc8a4fce2fbfb68fd9046e6a",
+    "paper-ledger-1440.png": "a23eaf7287d4ea59fc053cec572ad084b142a1c265cfc303256337c89f87b820",
+    "paper-ledger-390.png": "7f96e6dcc402a27c49ad7f37ac8e82ce515019e643d3c6575cad0d4ac2d7c301",
+    "paper-quantum-1440.png": "be4fb76cac52352ce40b1dc010d0ae795ecf9851328f10ddfe9dec7e8196fcfb",
+    "paper-quantum-390.png": "914685b3e5eb9082f0b0d6f6584028aaad7c812dd5301df4d491a31ba4ffba60",
+    "preservation.json": "862904480e1e417ae736a5efbc4e59e9a24e47cf7011e273f7697a86c44b496e"
+  },
+  "validation": {
+    "specialized_export_check": "PASS",
+    "existing_paper_regression": "PASS",
+    "generated_bundle_syntax": "PASS",
+    "source_anchors_and_preservation": "PASS",
+    "browser": "PASS 23 assertions; 1440/390 light/dark; no runtime errors; no horizontal overflow",
+    "visual_review": "PASS desktop connection card and phone ledger; desktop/phone section screenshots",
+    "lean_build": "Not performed; uses accepted proof dependency",
+    "public_readback": "Not performed; root responsibility"
+  },
+  "limits": [
+    "Finite mathematical model equivalence and conjunction only",
+    "Physical model/calibration/executable predictor goals remain open",
+    "Recorded HOM observations and all experiment rows unchanged",
+    "Earlier audit/archive/evidence and all other HTML sections unchanged",
+    "Local standalone paper browser checks do not establish deployed behavior"
+  ]
+}

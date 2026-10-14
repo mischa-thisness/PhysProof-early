@@ -274,9 +274,9 @@ These labels classify the connection described in each card. “Proved in the st
 
 Teleportation, universal cloning and dense coding use positive quantum states and completely positive, trace-preserving maps. Teleportation’s measure-and-prepare channel preserves its stated Born probabilities; no one-to-two-qubit channel guarantees fidelity above 5/6 for both clones on every pure input, and an explicit channel attains that guarantee; local dense-coding encoders preserve the receiver’s marginal state and allow at most four perfect messages.
 
-**Next connection:** translate HOM amplitudes into the same density-state, channel and measurement semantics, and prove equality of the probabilities. Experimental postselection and detector behavior still require their own model.
+**Established connection:** normalized spatial and polarized HOM amplitudes now give exactly the same coincidence probabilities when represented as density states, evolved through the unitary channel and measured by the binary POVM. The polarized model traces out unobserved internal modes. Experimental postselection and detector behavior still require their own model, and predictive visibility tests require independent overlap calibration.
 
-[Teleportation channel action](/api/file?path=PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean) · [Cloning bound](/api/file?path=PhysProof/Physics/Quantum/UniversalCloningBound.lean) · [Dense-coding converse](/api/file?path=PhysProof/Physics/Quantum/SuperdenseCoding.lean)
+[Teleportation channel action](/api/file?path=PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean) · [Cloning bound](/api/file?path=PhysProof/Physics/Quantum/UniversalCloningBound.lean) · [Dense-coding converse](/api/file?path=PhysProof/Physics/Quantum/SuperdenseCoding.lean) · [HOM channel and measurement](/api/file?path=PhysProof/Physics/Quantum/HOMMeasurementBridge.lean) · [Polarization and partial trace](/api/file?path=PhysProof/Physics/Quantum/HOMMeasurementBridge.lean)
 
 **Energy → evolution timeProved for finite diagonal evolution**
 
@@ -322,12 +322,12 @@ The present holographic entropy headline depends on an opaque physical axiom. It
 
 1. **Established: retain the existing aggregate.** The single theorem retains registered comparisons and exclusions, CHSH predictions, selected quantum protocols and hydrogen correction requirements. The mathematical content remains in the constituent results.
 2. **Established: derive protocol bounds and interference laws.** The new teleportation, dense-coding and HOM results have explicit model assumptions, witnesses and limiting cases. A recorded pass and a reviewed source remain separate evidence.
-3. **In progress: connect representations and extend the certificate.** Add the three protocol derivations explicitly to the unified certificate, and prove the HOM state/channel/measurement equivalence. This entry is a work target until its exact declarations have been checked.
+3. **Established in the finite models: connect representations and extend the certificate.** The expanded theorem retains the earlier comparisons and exclusions and explicitly includes teleportation, dense-coding and HOM interference certificates together with the HOM density-state, channel and measurement equivalence. These checked connections add neither observations nor physical laws beyond the constituent models.
 4. **Open: share the physical inputs.** Fix model structure and parameter roles across a named collection of experiments. Independently measure apparatus inputs, record correlations and distinguish calibration data from evaluation data.
 5. **Open: certify executable predictions.** Implement terminating numerical routines with proved error bounds and a correctness theorem connecting their outputs to the model. A Lean theorem over noncomputable real or complex objects does not itself provide such a routine.
 6. **Open: test the common account.** Apply a declared uncertainty and decision rule to independent measurements; retain failures and test plausible corruptions. Proving the correctness of a checker does not prove that a physical model passes it.
 
-Current aggregate: [Unified.lean](/api/file?path=PhysProof/Validation/Unified.lean). Follow changing counts and review status in the [validation catalogue](/validation) and the dashboard’s Empirical Evidence modal. This ledger records a research direction and specific mathematical progress; it is not a percentage of physics explained.
+Expanded aggregate: [unified_validation_with_quantum_protocols](/api/file?path=PhysProof/Validation/Unified.lean). Operational visibility: [the overlap law in the shared measurement model](/api/file?path=PhysProof/Physics/Quantum/HOMMeasurementBridge.lean). Follow changing counts and review status in the [validation catalogue](/validation) and the dashboard’s Empirical Evidence modal. This ledger records a research direction and specific mathematical progress; it is not a percentage of physics explained.
 
 <a id="protocol"></a>
 
