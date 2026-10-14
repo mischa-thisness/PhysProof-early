@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "ui_predecessor": "ebe8fbbc4a351c8b3d2279c6cfe397eca3bcc26a",
+  "combined_dependency_parent": "4dbc5cada5752d7256f571fa5733af6af82e59c6",
+  "proof_dependency": "d566c13bd54f04048653b586ba924ddee22563ca",
+  "source_sha256": {
+    "dashboard/src/html/validation-report.js": "9644bd4ba36456aeafd1c7484946633472a7df4ad461cbc259301a5bac2be1a9",
+    "tests/validation-report-test.mjs": "bf4b357a3cff62945bb6080037411c6fc093840886c5eb51476065137f9dfa3f",
+    "dashboard/src/styles/validation-report.js": "1b76fd2abfe4eb26be43b1acd1ba81110f609a6b3773f9d00e085e158e684a4f"
+  },
+  "proof_sha256": {
+    "PhysProof/Validation/Unified.lean": "85c7f52c79ae275ba384a33bc65d06ce610af573beac20a85f77077af3ea20a9",
+    "PhysProof/Physics/Quantum/HOMMeasurementBridge.lean": "efc14130d2638d163dfb384ef0ca18b58d104c4e66891b815beacaef225baece"
+  },
+  "evidence_sha256": {
+    "HANDOFF.md": "90bf423fafa478df85a7733c9453ed49e73fa5adf648955302a93eb4abd87b82",
+    "browser-check.log": "e491f0c6ee77fca3caf44396379182864dacea8709ebe9a785e237ab9ea86412",
+    "browser-check.mjs": "6f3ad896600e020aaf4b4326ce5200638400a1686a82f0ce23c05b73999f7264",
+    "dashboard-build.log": "08a119c88cf501adca3b5c8c3e16d2b23222e60fdf1d2b207302ee97d040000e",
+    "dashboard-smoke.log": "bd3343998449e78bf6bfe49a3b996154fa8e1fd15c4eb0312018d9b017650fcb",
+    "modal-1440-dark.png": "df8325714f4fce1ff3a007920ea52032fa2d20d8aad32574de0944442c6dd735",
+    "modal-1440-light.png": "857a6a0f02001be2e0733aff5d3ac1510d3a22c65ca72d580cb77e58490ca051",
+    "modal-1440-lower.png": "99c6c0f83cf8d8ddf9ac0dd11a5b7c733997df4eb767fa9ec50802a0690ebd3b",
+    "modal-390-dark.png": "1a2b573d562627378583bb9d4013ca602c76c5541f9587e26a854bbadbc0aa04",
+    "modal-390-light.png": "68c4a5fe0e6496c129210aec0ae2a920f6a55e6df46b4f33a47a2f4d4307aec6",
+    "modal-390-lower.png": "f5ef133928d9ef98b93b6235ca105dc60d1ebd6431705980114c95559d5b4373",
+    "proof-dependency.json": "b7218b7bad2493fdd44dccdb93e1cf5cef0e2a0e88166e631091362ed96b5e5b",
+    "report-tests.log": "e63b45f26ac447bb7efe983fb0edc09d77149fdb40bfbc956fca93b882585541",
+    "syntax.log": "e6a3f963c134629bfd215d092dc1330b61a61214ca735277e75e108cc6619f9a",
+    "worker.log": "aac0ec2ada2337861e4bd85e6779b13083c7162a0d3e553b516f937509049c5b"
+  },
+  "checks": {
+    "report_regressions": "PASS",
+    "generated_spa_syntax": "PASS 4 inline scripts",
+    "dashboard_build": "PASS",
+    "dashboard_smoke": "PASS all hard assertions; 1 blocked-D3 fixture warning",
+    "browser": "PASS 1440/390 light/dark, real source popups, disclosure/focus/count/overflow; zero final page errors"
+  },
+  "counts": {
+    "catalogue_records": 359,
+    "reviewed_bound_rows": 22,
+    "source_audited_rows": 10
+  },
+  "limitations": [
+    "Proof worker targeted build8512 used exact accepted proof hashes; no Lean build by UI worker",
+    "Local browser fixtures, not public KV/CDN readback",
+    "No numerical/source-audit promotion; shared-model physical/calibration/executable goal open",
+    "Self-generated canonical glossary, surface receipt and catalogue changes excluded; integrator regenerates after full combined build"
+  ]
+}
