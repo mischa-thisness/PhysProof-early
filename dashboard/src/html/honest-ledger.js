@@ -73,7 +73,15 @@ function renderFalsifiersView() {
   var domains = Array.from(new Set(all.map(function(r) {return r.domain || 'other';}))).sort();
   var intro = '<div class="ledger-cards"><article><h2>A theorem has hypotheses</h2><p>A Lean proof establishes its stated conclusion under its assumptions. An observation tests whether a physical model and its inputs apply to the world. These are different checks.</p></article><article><h2>A flag needs investigation</h2><p>A recorded pass flag is benchmark metadata. A failed flag may describe a comparison, a deliberately refuted alternative, or an annotation error. Open the source and the registered claim before drawing a physical conclusion.</p></article><article><h2>A useful test can fail</h2><p>Identify the predicted set, the observation and uncertainty, and the assumptions connecting them. A broad interval or an encoded value compared with itself can pass without discriminating between models.</p></article></div>';
   var controls = '<div class="ledger-controls"><label>Search records<input id="fals-search" type="search" value="' + esc(state.q) + '" placeholder="Name, source, laboratory, bound"></label><label>Recorded annotation<select id="fals-status">' + [['all','All records'],['flagged','Flagged false'],['pass','Annotated true'],['unknown','No annotation']].map(function(o){return '<option value="'+o[0]+'"'+(state.status===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('') + '</select></label><label>Domain<select id="fals-domain"><option value="all">Every domain</option>' + domains.map(function(d){return '<option'+(state.domain===d?' selected':'')+' value="'+esc(d)+'">'+esc(d.replace(/_/g,' '))+'</option>';}).join('') + '</select></label><button id="fals-reset" type="button">Reset</button></div>';
-  var list = '<p role="status" aria-live="polite">Showing ' + rows.length + ' of ' + all.length + ' rows · ' + flagged + ' flagged false · ' + annotated + ' annotated true · ' + (all.length-flagged-annotated) + ' without annotation.</p><div class="ledger-records">';
+  var domainCounts = {};
+  all.forEach(function(r) { var d = r.domain || 'other'; domainCounts[d] = (domainCounts[d] || 0) + 1; });
+  var domainPills = '<div class="ledger-domain-pills" style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px">'
+    + '<button type="button" data-domain-pill="all" style="padding:4px 10px;border-radius:14px;font-size:12px;border:1px solid ' + (state.domain==='all'?'var(--accent)':'var(--border)') + ';background:' + (state.domain==='all'?'var(--accent-soft)':'var(--bg1)') + ';color:' + (state.domain==='all'?'var(--accent)':'var(--text2)') + ';cursor:pointer">All domains (' + all.length + ')</button>'
+    + domains.map(function(d) {
+      var active = state.domain === d;
+      return '<button type="button" data-domain-pill="' + esc(d) + '" style="padding:4px 10px;border-radius:14px;font-size:12px;border:1px solid ' + (active?'var(--accent)':'var(--border)') + ';background:' + (active?'var(--accent-soft)':'var(--bg1)') + ';color:' + (active?'var(--accent)':'var(--text2)') + ';cursor:pointer">' + esc(d.replace(/_/g,' ')) + ' (' + (domainCounts[d]||0) + ')</button>';
+    }).join('') + '</div>';
+  var list = '<p role="status" aria-live="polite">Showing ' + rows.length + ' of ' + all.length + ' rows · ' + flagged + ' flagged false · ' + annotated + ' annotated true · ' + (all.length-flagged-annotated) + ' without annotation.</p>' + domainPills + '<div class="ledger-records">';
   rows.forEach(function(r) {
     list += '<details class="fals-record"><summary><span>' + esc(r.display_name || r.name) + '</span><small>' + (r.pass === false ? 'Flagged false' : r.pass === true ? 'Annotated true' : 'Not annotated') + '</small></summary><div class="ledger-record-body"><dl><dt>Recorded value</dt><dd>' + esc(r.value == null ? 'not recorded' : String(r.value)) + (r.uncertainty == null ? ' · uncertainty not recorded' : ' ± ' + esc(String(r.uncertainty))) + ' ' + esc(r.unit || '') + '</dd><dt>Declared comparison set</dt><dd>' + esc(r.theory_bound || 'not recorded') + '<br>' + esc(r.theory_bound_name || '') + '</dd><dt>Provenance</dt><dd>' + esc([r.lab,r.year,r.reference].filter(Boolean).join(' · ') || 'not recorded') + '</dd></dl><p>' + ledgerSource(r.source_path, r.line, 'Read the Lean source') + (/^10\.\d{4,9}\//.test(String(r.doi || '').replace(/^https?:\/\/(?:dx\.)?doi\.org\//,'')) ? ' · <a href="https://doi.org/' + encodeURI(String(r.doi).replace(/^https?:\/\/(dx\.)?doi.org\//,'')) + '" target="_blank" rel="noopener noreferrer">Recorded publication</a>' : '') + ' · <a href="/validation?q=' + encodeURIComponent(r.name || '') + '">Find the registered comparison</a></p><p class="ledger-receipt">The set above is recorded metadata. Check in source whether the theorem tests a central value, an uncertainty interval, or a negated claim. This annotation does not establish a physical falsification.</p>' + ledgerAudit(r) + '</div></details>';
   });
@@ -94,6 +102,9 @@ function renderFalsifiersView() {
     state.q=e.target.value; var pos=e.target.selectionStart; refresh(); var input=document.getElementById('fals-search'); input.focus(); input.setSelectionRange(pos,pos);
   };
   ['status','domain'].forEach(function(k){document.getElementById('fals-'+k).onchange=function(e){state[k]=e.target.value;refresh();document.getElementById('fals-'+k).focus();};});
+  document.querySelectorAll('[data-domain-pill]').forEach(function(btn) {
+    btn.onclick = function() { state.domain = btn.getAttribute('data-domain-pill') || 'all'; refresh(); };
+  });
   document.getElementById('fals-reset').onclick=function(){window._ledgerFalsifiers=null;refresh();document.getElementById('fals-search').focus();};
 }
 function renderHonestHistoryView() {
@@ -109,18 +120,50 @@ function renderHonestHistoryView() {
   if(lo===hi){lo=Math.max(0,lo-1);hi+=1;}
   var w=1000,h=320,pad=54,x=function(i){return pad+(records.length===1?.5:i/(records.length-1))*(w-2*pad);},y=function(v){return h-pad-(v-lo)/(hi-lo)*(h-2*pad);};
   function path(key){var open=false;return records.map(function(r,i){if(!finite(r[key])){open=false;return '';}var command=open?'L':'M';open=true;return command+x(i).toFixed(2)+','+y(r[key]).toFixed(2);}).join(' ');}
-  var svg='<svg class="honest-chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-labelledby="history-title history-desc"><title id="history-title">Raw and trust-weighted counts by recorded snapshot</title><desc id="history-desc">Solid line: raw. Dashed line: trust-weighted. Missing values break the line. Complete values are in the table below. Vertical scale '+lo+' to '+hi+'.</desc>';
+  var dropEvents=[];
+  records.forEach(function(r,i){
+    if(i&&finite(r.raw)&&finite(records[i-1].raw)&&r.raw<records[i-1].raw){
+      dropEvents.push({idx:i, session:r.session, prevSession:records[i-1].session, date:r.date, raw:r.raw, prevRaw:records[i-1].raw, delta:r.raw-records[i-1].raw, weighted:r.trust_weighted});
+    }
+  });
+  var svg='<svg class="honest-chart" id="honest-history-svg" viewBox="0 0 '+w+' '+h+'" role="img" aria-labelledby="history-title history-desc"><title id="history-title">Raw and trust-weighted counts by recorded snapshot</title><desc id="history-desc">Solid line: raw. Dashed line: trust-weighted. Missing values break the line. Complete values are in the table below. Vertical scale '+lo+' to '+hi+'.</desc>';
   for(var i=0;i<=4;i++){var v=lo+(hi-lo)*i/4;svg+='<line x1="'+pad+'" x2="'+(w-pad)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--border)"/><text x="'+(pad-8)+'" y="'+(y(v)+4)+'" text-anchor="end" fill="var(--text2)" font-size="12">'+ledgerNumber(v)+'</text>';}
   svg+='<path data-series="raw" d="'+path('raw')+'" fill="none" stroke="var(--green)" stroke-width="2"/><path data-series="trust" d="'+path('trust_weighted')+'" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 4"/>';
-  [0,Math.floor((records.length-1)/2),records.length-1].filter(function(v,i,a){return a.indexOf(v)===i;}).forEach(function(i){svg+='<text x="'+x(i)+'" y="'+(h-20)+'" text-anchor="middle" fill="var(--text2)" font-size="12">record '+(i+1)+(records[i].session!=null?' · s'+esc(String(records[i].session)):'')+'</text>';});
+  dropEvents.forEach(function(d){
+    svg+='<circle cx="'+x(d.idx).toFixed(2)+'" cy="'+y(d.raw).toFixed(2)+'" r="4.5" fill="var(--amber)" stroke="var(--bg1)" stroke-width="1.5"><title>Session '+(d.session!=null?d.session:'?')+': '+d.delta+' ('+d.prevRaw+' → '+d.raw+')</title></circle>';
+  });
+  [0,Math.floor((records.length-1)/2),records.length-1].filter(function(v,i,a){return a.indexOf(v)===i;}).forEach(function(i){svg+='<text x="'+x(i)+'" y="'+(h-20)+'" text-anchor="middle" fill="var(--text2)" font-size="12">'+(records[i].session!=null?'s'+esc(String(records[i].session))+' · ':'')+'record '+(i+1)+'</text>';});
   svg+='</svg>';
-  var drops=0;records.forEach(function(r,i){if(i&&finite(r.raw)&&finite(records[i-1].raw)&&r.raw<records[i-1].raw)drops++;});
+  var drops=dropEvents.length;
   var latest=records[records.length-1], summary='<div class="ledger-cards"><article><h2>'+ledgerNumber(latest.raw)+'</h2><p>Raw count in the latest recorded snapshot</p></article><article><h2>'+ledgerNumber(latest.trust_weighted)+'</h2><p>Trust-weighted count in that snapshot</p></article><article><h2>'+drops+'</h2><p>Recorded decreases in consecutive raw counts</p></article></div>';
+  var dropHighlights = '';
+  if (dropEvents.length) {
+    dropHighlights = '<section style="margin:18px 0"><h2 style="font-size:20px;margin-bottom:6px">Moments of epistemic correction (' + dropEvents.length + ' recorded decreases)</h2><p style="font-size:14px;color:var(--text2);margin-bottom:10px">Amber markers on the curve mark snapshots where the raw count decreased—for example when a vacuous statement, specification-form theorem, or inconsistent axiom pair was audited and reverted to an open sorry.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">'
+      + dropEvents.slice(-6).reverse().map(function(d) {
+        var sid = d.session != null ? String(d.session) : '';
+        return '<div style="padding:10px 12px;border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:6px;background:var(--bg1)"><div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:12px"><strong>' + (sid ? 'Session s' + esc(sid) : 'Record #' + (d.idx + 1)) + '</strong><span style="color:var(--amber);font-weight:600">' + ledgerNumber(d.delta) + ' (' + ledgerNumber(d.prevRaw) + ' → ' + ledgerNumber(d.raw) + ')</span></div><div style="font-size:12px;color:var(--text3);margin-top:4px">' + esc(d.date || 'date not recorded') + (sid ? ' · <a href="/live?session=' + encodeURIComponent(sid) + '">Inspect session record →</a>' : '') + '</div></div>';
+      }).join('') + '</div></section>';
+  }
   var table='<details class="ledger-method"><summary>Inspect all '+records.length+' snapshots and their changes</summary><div class="ledger-table-wrap"><table><caption>Producer order, newest record first. Changes compare adjacent records; missing counts remain missing.</caption><thead><tr><th>Session</th><th>Recorded date</th><th>Raw</th><th>Weighted</th><th>Raw change</th></tr></thead><tbody>';
-  records.map(function(r,i){var delta=i&&finite(r.raw)&&finite(records[i-1].raw)?r.raw-records[i-1].raw:null;return '<tr><td>'+esc(String(r.session ?? 'not recorded'))+'</td><td>'+esc(r.date || 'not recorded')+'</td><td>'+ledgerNumber(r.raw)+'</td><td>'+ledgerNumber(r.trust_weighted)+'</td><td>'+(finite(delta)&&delta>0?'+':'')+ledgerNumber(delta)+'</td></tr>';}).reverse().forEach(function(r){table+=r;});table+='</tbody></table></div></details>';
+  records.map(function(r,i){var delta=i&&finite(r.raw)&&finite(records[i-1].raw)?r.raw-records[i-1].raw:null;var sid=r.session!=null?String(r.session):'';return '<tr><td>'+(sid?'<a href="/live?session='+encodeURIComponent(sid)+'">s'+esc(sid)+'</a>':'not recorded')+'</td><td>'+esc(r.date || 'not recorded')+'</td><td>'+ledgerNumber(r.raw)+'</td><td>'+ledgerNumber(r.trust_weighted)+'</td><td>'+(finite(delta)&&delta>0?'+':'')+ledgerNumber(delta)+'</td></tr>';}).reverse().forEach(function(r){table+=r;});table+='</tbody></table></div></details>';
   var buckets='<h2>Current classifier categories</h2><p>This separate snapshot classifies tracked entries. The headline includes genuine, specified and axiom-discharged entries; it is not the total of every category below. Historical definitions and populations can change.</p><div class="ledger-table-wrap"><table><thead><tr><th>Category</th><th>Recorded count</th><th>Classifier meaning</th></tr></thead><tbody>';
   Object.keys(pk.counts || {}).forEach(function(k){buckets+='<tr><td>'+esc(k.replace(/_/g,' '))+'</td><td>'+ledgerNumber(pk.counts[k])+'</td><td>'+esc((pk.methodology||{})[k] || 'See the classifier source and the glossary for this category.')+'</td></tr>';});buckets+='</tbody></table></div>';
-  _surfaceShell('The count can go down', 'A count is a record of a classification, not a measure of how much physics is true. Decreases deserve an explanation; a chart alone does not establish why they happened.', ledgerReceipt('Latest history record',latest.date)+summary+'<p>Solid green: raw. Dashed blue: trust-weighted. Weights are project accounting rules, not probabilities. <a href="/glossary#honest-count">Read the definitions</a>.</p><label class="ledger-scale"><input id="history-zero" type="checkbox"'+(zero?' checked':'')+'> Start the vertical axis at zero</label>'+svg+'<p class="ledger-receipt">Horizontal spacing is one recorded snapshot per step, not elapsed time. '+(zero?'Zero-based':'Zoomed')+' vertical scale: '+ledgerNumber(lo)+'–'+ledgerNumber(hi)+'. Gaps stay gaps; no causal annotations are inferred.</p>'+table+buckets+'<p><a href="/api/intelligence" download="physproof-intelligence.json">Download the source data</a> · <a href="/live">Read the session records</a> · <a href="/progress">Inspect current proof progress</a></p>');
+  _surfaceShell('The count can go down', 'A count is a record of a classification, not a measure of how much physics is true. Decreases deserve an explanation; a chart alone does not establish why they happened.', ledgerReceipt('Latest history record',latest.date)+summary+'<p>Solid green: raw. Dashed blue: trust-weighted. Weights are project accounting rules, not probabilities. <a href="/glossary#honest-count">Read the definitions</a>.</p><label class="ledger-scale"><input id="history-zero" type="checkbox"'+(zero?' checked':'')+'> Start the vertical axis at zero</label><div id="history-hover-readout" style="min-height:22px;font:12px var(--font-mono);color:var(--text2);margin:4px 0">Hover or tap the chart to inspect individual snapshots.</div>'+svg+'<p class="ledger-receipt">Horizontal spacing is one recorded snapshot per step, not elapsed time. '+(zero?'Zero-based':'Zoomed')+' vertical scale: '+ledgerNumber(lo)+'–'+ledgerNumber(hi)+'. Gaps stay gaps; no causal annotations are inferred.</p>'+dropHighlights+table+buckets+'<p><a href="/api/intelligence" download="physproof-intelligence.json">Download the source data</a> · <a href="/live">Read the session records</a> · <a href="/progress">Inspect current proof progress</a></p>');
   document.getElementById('history-zero').onchange=function(e){window._ledgerHistoryZero=e.target.checked;renderHonestHistoryView();document.getElementById('history-zero').focus();};
+  var chartEl = document.getElementById('honest-history-svg'), readoutEl = document.getElementById('history-hover-readout');
+  if (chartEl && readoutEl && records.length > 0) {
+    chartEl.addEventListener('mousemove', function(ev) {
+      var rect = chartEl.getBoundingClientRect();
+      if (!rect.width) return;
+      var relX = (ev.clientX - rect.left) / rect.width * w;
+      var frac = Math.max(0, Math.min(1, (relX - pad) / Math.max(1, w - 2 * pad)));
+      var idx = Math.round(frac * (records.length - 1));
+      var rec = records[idx];
+      if (!rec) return;
+      var prev = idx > 0 ? records[idx - 1] : null;
+      var dRaw = prev && finite(rec.raw) && finite(prev.raw) ? rec.raw - prev.raw : null;
+      readoutEl.textContent = 'Record #' + (idx + 1) + (rec.session != null ? ' (s' + rec.session + ')' : '') + ' · ' + (rec.date || 'date unrecorded') + ' · Raw: ' + ledgerNumber(rec.raw) + (dRaw !== null ? ' (' + (dRaw > 0 ? '+' : '') + ledgerNumber(dRaw) + ')' : '') + ' · Trust-weighted: ' + ledgerNumber(rec.trust_weighted);
+    });
+  }
 }
 `;

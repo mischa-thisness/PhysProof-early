@@ -259,7 +259,10 @@ function scRenderEventGroups(list,renderOne,threadKey) {
     var key=threadKey&&threadKey(e),run=[{e:e,i:i}];
     if(key)while(i+1<list.length&&!scInvestigationFor(list[i+1])&&threadKey(list[i+1])===key){i++;run.push({e:list[i],i:i});}
     if(run.length<2)out.push(renderOne(e,run[0].i));
-    else out.push('<details class="sc-investigation-events" data-sc-detail="target-'+scEsc(key)+'"><summary>'+scEsc(e.target)+' · '+run.length+' consecutive steps in session '+scEsc(e._scSession)+'</summary>'+run.map(function(r){return renderOne(r.e,r.i);}).join('')+'</details>');
+    else {
+      var arc=run.map(function(r){return scText(r.e&&r.e.type);}).filter(Boolean).slice(0,5).join(' → ');
+      out.push('<details class="sc-investigation-events" data-sc-detail="target-'+scEsc(key)+'"><summary>'+scEsc(e.target)+' · '+run.length+' consecutive steps in session '+scEsc(e._scSession)+(arc?' ('+scEsc(arc)+')':'')+'</summary>'+run.map(function(r){return renderOne(r.e,r.i);}).join('')+'</details>');
+    }
   }
   return out.join('');
 }
@@ -286,7 +289,7 @@ function scRenderJournal(session) {
   if(c&&c.conflict) capsule='<p class="sc-warning">Conflicting capsule records. Accounts sharing a subject need review; no single outcome is selected.</p>'+capsule;
   else if(scCapsuleRows(c).length>1) capsule='<p class="sc-notice">Multiple authored accounts share this session. Each is shown below.</p>'+capsule;
   var svg=typeof ppSvgSlotsHtml==='function'?ppSvgSlotsHtml(session):'';
-  return '<article class="sc-journal-reader" data-sc-session="'+scEsc(sid)+'"><h2>'+scEsc(title)+'</h2><div class="sc-session-capsule">'+capsule+'</div><details class="sc-journal-technical" data-sc-detail="journal-'+scEsc(sid)+'"'+(!c?' open data-sc-auto-open="true"':'')+'><summary>Full technical record</summary>'+(svg?'<div class="journal-svg">'+svg+'</div>':'')+'<div class="sc-technical-body">'+(parts.body?renderMd(parts.body):'<p>'+scEsc(session.summary||'Journal content is not available.')+'</p>')+'</div></details></article>';
+  return '<article class="sc-journal-reader" data-sc-session="'+scEsc(sid)+'"><h2>'+scEsc(title)+'</h2><div class="sc-session-capsule">'+capsule+'</div>'+(svg?'<div class="journal-svg sc-journal-artwork-stage" title="Click to open in Session Art &amp; Haiku Lightbox" data-sess-id="'+scEsc(sid)+'" onclick="if(window.openSessionArtFromBtn)openSessionArtFromBtn(this)">'+svg+'</div>':'')+'<details class="sc-journal-technical" data-sc-detail="journal-'+scEsc(sid)+'"'+(!c?' open data-sc-auto-open="true"':'')+'><summary>Full technical record</summary><div class="sc-technical-body">'+(parts.body?renderMd(parts.body):'<p>'+scEsc(session.summary||'Journal content is not available.')+'</p>')+'</div></details></article>';
 }
 function scJournalTitle(session) { var c=scCapsuleFor(scSid(session)),parts=scJournalParts(session.markdown);return c&&scCapsuleRows(c).length===1&&c.title||parts.title||session.title||session.goal||session.summary||'Session '+scSid(session); }
 function scFreshness(value) {

@@ -436,6 +436,107 @@ export const APP_DESIGN_CSS = String.raw`
   .pp-stats:has(.pp-stats-extra.expanded) .pp-metric-heading { display:block; max-width:none; }
   #stats-inline { border:0; padding-top:0; }
 }
+
+/* Summoned stickbug mode */
+body.stickbug-active .pp-header-nav #stickbug-canvas { display:block!important; }
+body.stickbug-active .pp-header-nav .stickbug-speech { display:inline-flex!important; }
+
+/* Journal & PLG legibility */
+.journal-body,.journal-content { font:16px/1.65 var(--font-ui); }
+.plg-breaks { display:block; margin-top:4px; font-size:12.5px; line-height:1.45; color:var(--text3); border-left:2px solid var(--amber); padding-left:8px; }
+.sc-journal-artwork-stage { margin:12px 0 14px; border:1px solid var(--border); border-radius:var(--radius-md); background:var(--bg2); padding:10px; overflow:hidden; }
+.sc-journal-artwork-stage svg { display:block; width:100%; height:auto; max-height:280px; border-radius:var(--radius-sm); cursor:zoom-in; }
+.sc-artwork-chip-btn { display:inline-flex; align-items:center; gap:6px; padding:3px 9px; border:1px solid color-mix(in srgb,var(--accent) 40%,var(--border)); border-radius:var(--radius-sm); background:var(--accent-soft); color:var(--accent); font:600 12px/1.3 var(--font-mono); cursor:pointer; }
+.sc-artwork-chip-btn:hover { border-color:var(--accent); background:color-mix(in srgb,var(--accent) 18%,var(--bg1)); }
+
+/* Causal Geodesic & Proof Path Tracer */
+#graph-geodesic-strip { margin:0 0 10px; padding:10px 14px; border:1px solid color-mix(in srgb,var(--cyan) 42%,var(--border)); border-radius:var(--radius-md); background:linear-gradient(135deg,color-mix(in srgb,var(--cyan) 7%,var(--bg1)),var(--bg1)); box-shadow:var(--shadow-sm); }
+.geodesic-header { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
+.geodesic-title { font:600 12px/1.3 var(--font-mono); text-transform:uppercase; letter-spacing:.08em; color:var(--cyan); display:inline-flex; align-items:center; gap:6px; }
+.geodesic-controls { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.geodesic-select { height:30px; padding:2px 8px; border:1px solid var(--border2); border-radius:var(--radius-sm); background:var(--bg2); color:var(--text); font:12px var(--font-ui); max-width:190px; }
+.geodesic-preset-btn { padding:3px 8px; border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--bg1); color:var(--text2); font:600 11px/1.3 var(--font-ui); cursor:pointer; }
+.geodesic-preset-btn:hover,.geodesic-preset-btn.active { border-color:var(--cyan); color:var(--cyan); background:color-mix(in srgb,var(--cyan) 12%,var(--bg1)); }
+.geodesic-chain { display:flex; align-items:stretch; gap:6px; overflow-x:auto; padding:4px 2px 6px; }
+.geodesic-hop { flex:0 0 auto; min-width:135px; max-width:195px; padding:7px 10px; border:1px solid var(--border2); border-radius:var(--radius-sm); background:var(--bg1); cursor:pointer; transition:border-color .15s,transform .15s; text-align:left; }
+.geodesic-hop:hover { border-color:var(--cyan); transform:translateY(-1px); }
+.geodesic-hop.is-selected { border-color:var(--cyan); background:color-mix(in srgb,var(--cyan) 10%,var(--bg1)); }
+.geodesic-hop-top { display:flex; align-items:center; justify-content:space-between; gap:4px; font:600 10px/1.2 var(--font-mono); color:var(--text3); margin-bottom:3px; }
+.geodesic-hop-name { font:600 12.5px/1.25 var(--font-ui); color:var(--heading-color); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.geodesic-hop-role { font:11px/1.3 var(--font-ui); color:var(--text2); margin-top:2px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.geodesic-arrow { display:flex; align-items:center; color:var(--cyan); font:700 13px var(--font-mono); padding:0 2px; }
+@keyframes geodesicEdgePulse { 0% { stroke-dashoffset:24; } 100% { stroke-dashoffset:0; } }
+.edge-geodesic-active { stroke:var(--cyan)!important; stroke-width:2.8px!important; stroke-dasharray:8 4!important; opacity:1!important; animation:geodesicEdgePulse .9s linear infinite; }
+
+/* Oracle Dice Discovery Toast & Empty Mascot */
+#oracle-discovery-toast { margin:0 0 10px; padding:10px 14px; border:1px solid color-mix(in srgb,var(--amber) 45%,var(--border)); border-radius:var(--radius-md); background:linear-gradient(135deg,color-mix(in srgb,var(--amber) 9%,var(--bg1)),var(--bg1)); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.detail-empty-mascot { display:flex; flex-direction:column; align-items:center; text-align:center; padding:18px 14px; gap:10px; }
+.detail-empty-mascot img,.detail-empty-mascot object { width:100%; max-width:220px; height:auto; border-radius:var(--radius-md); }
+.oracle-dice-btn { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border:1px solid color-mix(in srgb,var(--amber) 50%,var(--border2)); border-radius:var(--radius-sm); background:color-mix(in srgb,var(--amber) 12%,var(--bg1)); color:var(--heading-color); font:600 12.5px/1.2 var(--font-ui); cursor:pointer; transition:transform .12s,border-color .15s; }
+.oracle-dice-btn:hover { border-color:var(--amber); background:color-mix(in srgb,var(--amber) 20%,var(--bg1)); transform:translateY(-1px); }
+
+/* 4-Tab Node Inspect Navigation & Cognitive Autopsy */
+.detail-tabs-bar { display:flex; gap:4px; padding:6px 0 8px; margin:6px 0 10px; border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--bg1); z-index:4; flex-wrap:wrap; }
+.detail-tab-btn { flex:1 1 auto; min-height:28px; padding:4px 8px; border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--bg2); color:var(--text2); font:600 11.5px/1.2 var(--font-ui); cursor:pointer; text-align:center; }
+.detail-tab-btn:hover { color:var(--heading-color); border-color:var(--accent); }
+.detail-tab-btn.active { background:var(--accent-soft); color:var(--accent); border-color:var(--accent); }
+.detail-tab-pane[data-tab-hidden="true"] { display:none; }
+.cog-autopsy-ribbon { display:flex; flex-direction:column; gap:8px; margin:8px 0; }
+.cog-autopsy-card { padding:9px 11px; border:1px solid var(--border); border-left:3px solid var(--purple); border-radius:var(--radius-sm); background:var(--bg2); }
+.cog-step-track { display:flex; align-items:center; gap:4px; flex-wrap:wrap; margin-top:6px; }
+.cog-step-pill { display:inline-flex; align-items:center; gap:4px; padding:2px 7px; border-radius:12px; font:600 10.5px/1.3 var(--font-mono); border:1px solid var(--border); background:var(--bg1); }
+.cog-step-pill.failed { color:var(--red); border-color:color-mix(in srgb,var(--red) 40%,var(--border)); }
+.cog-step-pill.blocked { color:var(--amber); border-color:color-mix(in srgb,var(--amber) 40%,var(--border)); }
+.cog-step-pill.proved { color:var(--green); border-color:color-mix(in srgb,var(--green) 40%,var(--border)); }
+
+/* Self-Referential Mirror (/awareness/live) */
+.aware-mirror-panel { margin:18px 0 24px; padding:18px 20px; border:1px solid color-mix(in srgb,var(--purple) 38%,var(--border2)); border-radius:var(--radius-md); background:linear-gradient(145deg,color-mix(in srgb,var(--purple) 6%,var(--bg1)),var(--bg1)); }
+.aware-switch-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; margin:14px 0; }
+.aware-switch-card { padding:12px 14px; border:1px solid var(--border2); border-radius:var(--radius-sm); background:var(--bg1); cursor:pointer; text-align:left; transition:border-color .15s,background .15s; }
+.aware-switch-card[aria-pressed="true"] { border-color:var(--green); background:color-mix(in srgb,var(--green) 8%,var(--bg1)); }
+.aware-switch-card[aria-pressed="false"] { border-color:var(--red); opacity:.78; background:color-mix(in srgb,var(--red) 5%,var(--bg2)); }
+.aware-archetype-banner { padding:14px 16px; border:1px solid var(--border2); border-left:4px solid var(--accent); border-radius:var(--radius-sm); background:var(--bg2); margin:12px 0; }
+
+/* Session Art & Haiku Lightbox */
+#session-art-lightbox { position:fixed; inset:0; z-index:9999; background:rgba(8,12,18,.88); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:20px; }
+#session-art-lightbox.open { display:flex; }
+.art-lightbox-dialog { width:min(1120px,96vw); max-height:92vh; overflow-y:auto; background:var(--bg1); border:1px solid var(--border2); border-radius:var(--radius-lg); padding:22px 24px; box-shadow:var(--modal-shadow); }
+.art-gallery-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px; margin-top:14px; }
+.art-gallery-tile { border:1px solid var(--border); border-radius:var(--radius-md); background:var(--bg2); padding:10px; cursor:pointer; transition:border-color .15s,transform .15s; }
+.art-gallery-tile:hover { border-color:var(--accent); transform:translateY(-2px); }
+.art-gallery-tile svg { width:100%; height:auto; max-height:140px; display:block; border-radius:var(--radius-sm); }
+.art-lightbox-backdrop { position:fixed; inset:0; z-index:9999; background:rgba(8,12,18,.86); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:20px; }
+.art-lightbox-card { width:min(1040px,95vw); max-height:90vh; display:flex; flex-direction:column; background:var(--bg1); border:1px solid var(--border2); border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--modal-shadow); }
+.art-lightbox-header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; background:var(--bg2); border-bottom:1px solid var(--border); }
+.art-lightbox-stage { flex:1 1 auto; min-height:220px; max-height:60vh; display:flex; align-items:center; justify-content:center; padding:16px; background:var(--bg); overflow:auto; }
+.art-lightbox-stage svg { max-width:100%; max-height:54vh; width:auto; height:auto; display:block; }
+.art-lightbox-meta { padding:12px 16px; font-size:12px; line-height:1.55; color:var(--text2); border-top:1px solid var(--border); background:var(--bg1); }
+
+/* Living Proof Lighthouse Banner & Cascade Ripple */
+:root[data-theme="light"] {
+  --green-dim: rgba(26, 127, 55, 0.12);
+  --amber-dim: rgba(154, 103, 0, 0.12);
+  --cyan-dim: rgba(9, 105, 218, 0.12);
+  --red-dim: rgba(207, 34, 46, 0.12);
+  --purple-dim: rgba(130, 80, 223, 0.12);
+}
+.living-lighthouse { display:flex; align-items:center; gap:10px; margin:0 0 8px; padding:8px 12px; border:1px solid color-mix(in srgb,var(--amber) 38%,var(--border)); border-radius:var(--radius-md); background:linear-gradient(135deg,color-mix(in srgb,var(--amber) 8%,var(--bg1)),var(--bg1)); box-shadow:var(--shadow-sm); }
+.living-lighthouse.is-collapsed .lh-actions { display:none; }
+.lh-beacon { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green); flex-shrink:0; }
+.lh-body { flex:1 1 auto; min-width:0; display:flex; align-items:center; justify-content:space-between; gap:8px 12px; flex-wrap:wrap; }
+.lh-kicker { font:700 9px/1 var(--font-mono); text-transform:uppercase; letter-spacing:.08em; color:var(--amber); padding:2px 6px; border:1px solid color-mix(in srgb,var(--amber) 40%,var(--border)); border-radius:10px; }
+.lh-headline { font:12px/1.4 var(--font-ui); color:var(--text); flex:1 1 260px; min-width:0; }
+.lh-actions { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.lh-btn { padding:3px 8px; border:1px solid var(--border2); border-radius:var(--radius-sm); background:var(--bg2); color:var(--text); font:600 10.5px/1.3 var(--font-mono); cursor:pointer; transition:border-color .15s,background .15s; }
+.lh-btn:hover { border-color:var(--cyan); color:var(--cyan); }
+.lh-btn-amber { border-color:color-mix(in srgb,var(--amber) 45%,var(--border)); color:var(--amber); }
+.lh-btn-green { border-color:color-mix(in srgb,var(--green) 45%,var(--border)); color:var(--green); }
+.lh-collapse-btn { background:transparent; border:0; color:var(--text3); cursor:pointer; font-size:12px; padding:2px 6px; }
+@keyframes cascadeRippleExpand {
+  0% { r:8px; stroke-width:3px; opacity:0.95; }
+  100% { r:54px; stroke-width:0.5px; opacity:0; }
+}
+.cascade-ripple-ring { fill:none; pointer-events:none; animation:cascadeRippleExpand 1.35s cubic-bezier(0.16,1,0.3,1) forwards; }
 `;
 
 export const ATLAS_DESIGN_CSS = String.raw`
@@ -450,9 +551,9 @@ body { font-family:var(--font-ui); }
 .a-panel-head { padding:14px 16px; }
 .a-ins-title { font-family:var(--font-ui); font-size:17px; }
 .a-sec pre,.a-ins-decl,.a-mg-value { font-family:var(--font-mono); }
-.a-book { font-family:var(--font-reading); }
-.a-book h2 { font:500 30px/1.2 var(--font-reading); }
-.a-bk-link,.a-schedule { font-family:var(--font-ui); }
+#atlas-book,.a-book { font-family:var(--font-reading); }
+.a-bk-head h2,.a-book h2 { font:500 30px/1.2 var(--font-reading); }
+.a-bk-link,.a-bk-sched,.a-schedule { font-family:var(--font-ui); }
 @media(max-width:599px) {
   #atlas-bar { padding:6px 10px; gap:6px; }
   .a-btn,#atlas-search { min-height:44px; }
