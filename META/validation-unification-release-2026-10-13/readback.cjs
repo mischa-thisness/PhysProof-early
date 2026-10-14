@@ -78,7 +78,7 @@ async function pageCase(label, route, width, fn) {
         check(r.paper.sameMilestone,'Standalone milestone prose equals canonical HTML '+width);
         check(/checked|established|proved/i.test(r.paper.progress) && !/in progress|work target until/i.test(r.paper.progress),'Standalone bridge milestone is checked '+width,r.paper.progress);
         check(sources.every(s=>r.paper.links.includes(s)) && r.paper.connections===6,'Standalone six connections and checked source links '+width);
-        check(/calibrat/i.test(r.paper.text) && /remain.{0,30}open|open.{0,30}connection/i.test(r.paper.text) && /recorded HOM observations remain unreviewed/i.test(r.paper.text),'Standalone preserves calibration, breadth and observation limits '+width);
+        check(/calibrat/i.test(r.paper.text) && ['Open: share the physical inputs.', 'Open: certify executable predictions.', 'Open: test the common account.'].every(label=>r.paper.text.includes(label)) && /recorded HOM observations remain unreviewed/i.test(r.paper.text),'Standalone preserves calibration, breadth and observation limits '+width);
         check(r.paper.width<=r.paper.viewport+1,'Standalone paper has no horizontal overflow '+width);
         await page.$eval('#vp-bridge-progress',e=>e.scrollIntoView({block:'center'}));
       });

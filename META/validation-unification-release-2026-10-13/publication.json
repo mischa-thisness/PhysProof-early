@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "published_and_verified",
+  "source_revision": "2f5eb4f21e342d0fc2c36de4fee3f70dc04c9b88",
+  "url": "https://physproof.thisness.us/",
+  "publish_nonce": "9d9dd890565344f2a3ed02cedfad396f",
+  "recorded_at": "2026-10-14T01:16:12.056714+00:00",
+  "milestone": "Checked finite quantum-protocol aggregate and HOM operational measurement bridge; six-domain goal/progress map in paper and Empirical Evidence modal.",
+  "checks": {
+    "candidate_full_build_jobs": 9060,
+    "canonical_full_build_jobs": 9060,
+    "fresh_kernel_replay": {
+      "modules": 743,
+      "verdict": "CLEAN",
+      "checkout": "validation-unification-release",
+      "scope": "Fresh kernel replay of local candidate environment, not a clean public bootstrap or hosted CI."
+    },
+    "canonical_project_oleans_identical_to_candidate": 743,
+    "header_freshness": {
+      "OK": 28
+    },
+    "live_readback": {
+      "passed": 67,
+      "total": 67,
+      "browser": "Chrome/155.0.8059.39",
+      "viewports": [
+        1440,
+        390
+      ],
+      "page_errors": 0
+    },
+    "deployed_worker_exact_bundle_match": true,
+    "deployment_exit_code": 0
+  },
+  "catalogue": {
+    "rows": 359,
+    "registered": 261,
+    "reviewed": 22,
+    "source_audited": 10,
+    "predictions": 249,
+    "bands": 60,
+    "refutations": 88,
+    "domains": {
+      "information_theory": 47,
+      "other": 77,
+      "condensed_matter": 28,
+      "cosmology_gravity": 42,
+      "particle_physics": 88,
+      "quantum_info": 43,
+      "quantum_gravity": 34
+    }
+  },
+  "hub": {
+    "name": "PhysProof.unified_validation_with_quantum_protocols",
+    "file": "PhysProof/Validation/Unified.lean",
+    "line": 237
+  },
+  "preservation": {
+    "canonical_preexisting_paths_preserved_during_landing": 52,
+    "session_number_unchanged": 955,
+    "worktrees_preserved": true,
+    "other_seats_submissions_not_integrated": true
+  },
+  "limits": [
+    "Shared calibrated physical model across the full corpus remains open.",
+    "Certified executable prediction and domain-specific applicability/remainder bounds remain open.",
+    "HOM observation rows remain unreviewed; the bridge proves model representation, not experimental calibration.",
+    "Hosted CI did not run: SourceHut accepted the source push but reported a paid-account entitlement requirement.",
+    "Legacy cached Chrome131 catalogue readback did not complete; current installed Chrome155 passed. Both failed readback attempts and the narrow harness correction are retained.",
+    "Canonical unrelated generated reports and foreign untracked files remain preserved outside the final metadata commit."
+  ],
+  "continuation": "CONTINUATION.md",
+  "receipts": {
+    "publication/deploy-command.json": "2a9c981b5efbab58ea48e42d0bfe2a9e72949692412ecd8d4a5301bdae37c388",
+    "publication/publish-nonce.json": "9f96e71ca66428e6c8d41faab7caf56bdc03f69bb7be30f3107da7b76c54c4de",
+    "publication/worker-readback.json": "6974c5b102c11a470b21536e1d3722e436e259d78295af5b4aa4b373339e8687",
+    "publication/header-freshness.json": "1ccf64ea26872b81fd7107f64caed1da6e42a79b5ce5ef318f838004fcf4537f",
+    "publication/live-readback-final.log": "021602c360b166b2ee3fab49b0550f2584f56b98779fbc2b4e22f1f8ba9b4c42",
+    "publication/live-readback-stable.log": "604b2cd3ff04128bc48aae9e7dfdcf28e64ed806fff9ede9203d6072c5aecf06",
+    "publication/live-readback-verified.log": "0d9f3a2f4859652426a320ed348d0547f164e9b4421cc833ba62d943c3c2d80a",
+    "publication/failed-legacy-browser/receipt.json": "a58d3cd4604400bb2becab802683167b1331f9af8c96965c52889da76e4d6618",
+    "publication/failed-scope-assertion/catalogue-1440.png": "71b5013f9feb8f8d5e9c5589ae0cecb9b67fb896d3234f57b5610a5cfa21c83a",
+    "publication/failed-scope-assertion/receipt.json": "55e4d4e59c3195ae3f95b756fe43136b85bcd1e414c68e602ff66f98d532c806",
+    "publication/live/catalogue-1440.png": "71b5013f9feb8f8d5e9c5589ae0cecb9b67fb896d3234f57b5610a5cfa21c83a",
+    "publication/live/paper-1440.png": "b46ad9becd9a8672ace186c025145858c66612e14797d266ffa5232944b94881",
+    "publication/live/modal-1440.png": "47e15b20bc04b836216bd14ce6637f18a5dec151c3ff7f794ff63ce98983745c",
+    "publication/live/catalogue-390.png": "b903fdeca29d47c39fe67dca2a77a43429f400ff66e4ccab5d64167b3e6132bd",
+    "publication/live/paper-390.png": "ccffa719ecef23c11540053d9c8ad173b5386f3fcfbd6f2004e2de4cf7d0af99",
+    "publication/live/modal-390.png": "8834f22e4fbf56d1c867b0b1473ab029ccc7371e074843419893565d2564cb07",
+    "publication/live/receipt.json": "848fb01603787594a5a40c6bfe98f2febc30d3b4737d2c111844007bf582700c"
+  }
+}

@@ -1,0 +1,68 @@
+PASS HTTP 200 /api/unified-validation
+PASS Live catalogue equals local release JSON
+PASS Catalogue hub is the checked quantum-protocol aggregate
+PASS Catalogue counts match rows
+PASS Catalogue records a local build
+PASS HTTP 200 /api/state?include=
+PASS HTTP 200 /api/intelligence
+PASS Public publish identity equals exact saved shipped payload
+PASS Public commit and nonce match local ship record
+PASS Published Lean tree and root are exact and clean
+PASS Live full-build status matches shipped clean status
+PASS Local wrapper receipt is a successful unchanged full build
+PASS HTTP 200 /api/file?path=PhysProof%2FPhysics%2FQuantum%2FHOMMeasurementBridge.lean
+PASS Exact live Lean source PhysProof/Physics/Quantum/HOMMeasurementBridge.lean
+PASS HTTP 200 /api/file?path=PhysProof%2FValidation%2FUnified.lean
+PASS Exact live Lean source PhysProof/Validation/Unified.lean
+PASS Expected bridge and aggregate declarations present
+PASS catalogue-1440 page loads
+PASS Rendered catalogue counts 1440
+PASS Catalogue has no horizontal page overflow 1440
+PASS catalogue-1440 has no uncaught page errors
+PASS paper-1440 page loads
+PASS Standalone milestone prose equals canonical HTML 1440
+PASS Standalone bridge milestone is checked 1440
+PASS Standalone six connections and checked source links 1440
+PASS Standalone preserves calibration, breadth and observation limits 1440
+PASS Standalone paper has no horizontal overflow 1440
+PASS paper-1440 has no uncaught page errors
+PASS modal-1440 page loads
+PASS Actual header empirical count 1440
+PASS Modal counts equal catalogue 1440
+PASS Modal shows six connections and checked milestone 1440
+PASS Modal preserves physical breadth and observed-window limits 1440
+PASS Header and modal fit viewport 1440
+PASS Quantum connection opens with keyboard
+PASS Actual modal source viewer equals release bytes 1440 PhysProof/Physics/Quantum/HOMMeasurementBridge.lean
+PASS Actual modal source viewer equals release bytes 1440 PhysProof/Validation/Unified.lean
+PASS modal-1440 has no uncaught page errors
+PASS catalogue-390 page loads
+PASS Rendered catalogue counts 390
+PASS Catalogue has no horizontal page overflow 390
+PASS catalogue-390 has no uncaught page errors
+PASS paper-390 page loads
+PASS Standalone milestone prose equals canonical HTML 390
+PASS Standalone bridge milestone is checked 390
+PASS Standalone six connections and checked source links 390
+PASS Standalone preserves calibration, breadth and observation limits 390
+PASS Standalone paper has no horizontal overflow 390
+PASS paper-390 has no uncaught page errors
+PASS modal-390 page loads
+PASS Actual header empirical count 390
+PASS Modal counts equal catalogue 390
+PASS Modal shows six connections and checked milestone 390
+PASS Modal preserves physical breadth and observed-window limits 390
+PASS Header and modal fit viewport 390
+PASS Quantum connection opens with touch
+PASS Actual modal source viewer equals release bytes 390 PhysProof/Physics/Quantum/HOMMeasurementBridge.lean
+PASS Actual modal source viewer equals release bytes 390 PhysProof/Validation/Unified.lean
+PASS modal-390 has no uncaught page errors
+PASS Release HEAD stayed unchanged during readback
+PASS Local reference stable dashboard/src/data/unified-validation.json
+PASS Local reference stable .dashboard-last-sync.json
+PASS Local reference stable .dashboard-last-payload.json.gz
+PASS Local reference stable .build-status.json
+PASS Local reference stable PhysProof/Physics/Quantum/HOMMeasurementBridge.lean
+PASS Local reference stable PhysProof/Validation/Unified.lean
+PASS Local reference stable Papers/validation-as-proof/index.html
+PASS: /home/mischa/.codex/tmp/validation-unification-release-2026-10-13/live-readback-verified/receipt.json
