@@ -252,7 +252,7 @@ def build(root=ROOT):
     if set(review_by_key) - actual_keys:
         raise ValueError('Authored review points to a missing benchmark row')
 
-    hub = anchor('PhysProof/Validation/Unified.lean', 'PhysProof.unified_validation_with_finite_mass')
+    hub = anchor('PhysProof/Validation/Unified.lean', 'PhysProof.unified_validation_with_quantum_protocols')
     for row in rows:
         audit = audits.get((row['source_path'], row['name'], row['lean_def']))
         if audit:

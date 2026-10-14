@@ -1,0 +1,38 @@
+{
+  "full_lean": {
+    "exit_code": 0,
+    "jobs": 9060,
+    "inputs_unchanged": true
+  },
+  "catalogue_tests": {
+    "exit_code": 0,
+    "receipt": "catalogue-tests.json"
+  },
+  "paper_export": {
+    "exit_code": 0
+  },
+  "paper_test": {
+    "exit_code": 0
+  },
+  "modal_test": {
+    "exit_code": 0
+  },
+  "dashboard_build": {
+    "exit_code": 0
+  },
+  "dashboard_syntax": {
+    "exit_code": 0
+  },
+  "dashboard_smoke": {
+    "exit_code": 0,
+    "soft_warnings": 1
+  },
+  "kernel_replay": {
+    "status": "running; append final evidence before publication"
+  },
+  "candidate_metrics": {
+    "exit_code": 1,
+    "receipt": "candidate-metrics-stale.json",
+    "required_resolution": "Fresh canonical build and metrics before publication"
+  }
+}
