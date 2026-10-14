@@ -1,0 +1,68 @@
+{
+  "task": "wilson-even-reflection-2026-10-14",
+  "owner": "gemini-worker-wilson-even-reflection",
+  "branch": "gemini/wilson-even-reflection",
+  "base_sha": "dfdcdf4141ae4d94573de65b72c0f802dff430f4",
+  "timestamp_utc": "2026-10-14T23:09:30Z",
+  "files": [
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusReflection.lean",
+      "lines": 872,
+      "sha256": "220789f03d4ce31d68d74a6838dcda1d2a885286fbd25d8c22327f0d7b07b0c3",
+      "sorrys": 0,
+      "admits": 0,
+      "axioms": 0
+    },
+    {
+      "path": ".roads.json",
+      "lines": 623,
+      "sha256": "b7e4b83c24ac43dbe445ed66eabf7ba8f837ff0f835b3522d425f228e8468f01"
+    }
+  ],
+  "validation_commands": [
+    {
+      "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonEvenTorusReflection",
+      "exit_code": 0,
+      "jobs": 3384,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "python3 scripts/road.py validate && python3 scripts/road.py --self-test",
+      "exit_code": 0
+    }
+  ],
+  "kernel_guards": {
+    "assert_no_sorry": [
+      "reflectSite_fixed_even_iff",
+      "splitEdgeEquiv_even",
+      "wilsonAction_split_even",
+      "measurePreserving_splitConfig_even",
+      "scalar_reflection_positive_even",
+      "linkTraceEven_reflected_nonneg",
+      "reflectEdge_antipodalNormalEdgeOdd",
+      "no_disjoint_normal_link_partition_odd"
+    ],
+    "assert_pure_kernel": [
+      "val_neg_even",
+      "val_neg_sub_one_even",
+      "val_add_one_of_lt_half",
+      "reflectSite_fixed_even_iff",
+      "positiveEven_reflect_iff",
+      "link_partition_even",
+      "splitEdgeEquiv_even",
+      "positivePlaqEven_reflect_iff",
+      "boundaryPlaqEven_support",
+      "positivePlaqEven_support",
+      "wilsonAction_split_even",
+      "splitConfigEquiv_even",
+      "measurePreserving_splitConfig_even",
+      "scalar_reflection_positive_even",
+      "linkTraceEven_reflected_nonneg",
+      "closedPositiveEven_two_eq",
+      "reflectEdge_antipodalNormalEdgeOdd",
+      "reflectConfig_antipodalNormalEdgeOdd",
+      "no_disjoint_normal_link_partition_odd"
+    ]
+  }
+}

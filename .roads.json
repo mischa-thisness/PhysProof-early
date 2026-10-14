@@ -533,7 +533,8 @@
       "status": "active",
       "created_session": null,
       "created_at": "2026-10-13",
-      "reverified_session": null,
+      "reverified_session": 955,
+      "reverified_at": "2026-10-14T23:07:00Z",
       "non_degeneracy": [
         "Use the constructed wilsonGibbs (torusPlaquettes 4 4) β, not a surrogate measure or an assumed positivity premise.",
         "reflectConfig is not the identity on a concrete configuration; θ fixes the two reflection planes pointwise (decide).",
@@ -545,39 +546,71 @@
       "ingredients": [
         {
           "id": "U0-rectangle-audit",
-          "status": "open",
+          "status": "landed",
+          "landed_session": 954,
           "what": "Port the scratch probe META/claude-project/m1-route-options-2026-10-12-evidence/agents/degen/degen_rect.lean (134 lines, standard axioms) as an additive module: forwardLeg_add, loopHolonomy_reverseWalk, wilsonW_self (μ = ν gives W ≡ 1), wilsonW_I_zero, wilsonW_zero_J, wilsonW_one_one_pos (0 < W(1,1) for every μ ≠ ν at β > 0 on the full side-4 SU(2) action). Drop the scratch file's named degenerate instances; the μ = ν instance appears only as one anonymous `example`. (The LatticeGaugeTheory.lean docstring amendment that cites the U4b-iii finding landed with this road's record on 2026-10-13.)",
-          "verify": "bash scripts/lake-build.sh <module>; assert_pure_kernel on each theorem; the degenerate instance only as `example`; no sorry."
+          "verify": "bash scripts/lake-build.sh <module>; assert_pure_kernel on each theorem; the degenerate instance only as `example`; no sorry.",
+          "notes": "Session 954: Landed in PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean (d8b023ae2) with forwardLeg_add, loopHolonomy_reverseWalk, wilsonW_self, wilsonW_I_zero, wilsonW_zero_J, and wilsonW_one_one_pos, pure kernel, zero sorrys."
         },
         {
           "id": "A1-reflection-map",
-          "status": "open",
+          "status": "landed",
+          "landed_session": 954,
           "what": "WilsonTorusReflection.lean: suHaar inversion invariance; the site reflection θ on Site 4 4 and on oriented Edge 4 4 (reflected ν-links inverted); reflectConfig; MeasurePreserving on configMeasure and on wilsonGibbs (torusPlaquettes 4 4) β for every real β (template WilsonTorusSymmetry.lean); loopHolonomy of a reflected path. No positivity claimed. About 350-500 lines.",
-          "verify": "bash scripts/lake-build.sh <module>; assert_pure_kernel; the non-degeneracy controls above."
+          "verify": "bash scripts/lake-build.sh <module>; assert_pure_kernel; the non-degeneracy controls above.",
+          "notes": "Session 954: Landed in PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean (c199b5146) polymorphic over {N d L : ℕ}: suHaar_inv_invariant, reflectSite, reflectEdge, reflectConfig, measurePreserving_reflectConfig_haar, measurePreserving_reflectConfig_wilsonGibbs, and loopHolonomy_reflectWalk, pure kernel."
         },
         {
           "id": "A2-site-RP",
-          "status": "open",
+          "status": "landed",
+          "landed_session": 954,
           "what": "Classify links into the fixed planes, Λ+ and Λ−; no plaquette mixes Λ+ and Λ−; S = S0 + S+ + S+∘θ; a Fubini split over the product measure; 0 ≤ ∫ F·(F∘θ) dwilsonGibbs for every real β; real Cauchy–Schwarz. About 300-500 lines.",
-          "verify": "bash scripts/lake-build.sh <module>; assert_pure_kernel; an instance with a non-constant F."
+          "verify": "bash scripts/lake-build.sh <module>; assert_pure_kernel; an instance with a non-constant F.",
+          "notes": "Session 954: Landed in PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean (2dceab01e, 88beb3179) and PhysProof/Physics/QFT/Constructive/WilsonReflectionPositivity.lean (e09e352ad): wilsonAction_split, measurePreserving_splitConfig, scalar_reflection_positive, and linkTrace_reflected_nonneg on Edge 4 4, pure kernel."
         },
         {
           "id": "A3-pairing-identities",
-          "status": "open",
+          "status": "landed",
+          "landed_session": 954,
           "what": "Half-rectangle paths and the pairing ∫ f(A_a)·f(A_b)∘θ = W(I, a+b) at a shifted base: trace cyclicity, orientation reversal (normalizedTrace_inv, squareHolonomy_swap), translation invariance (WilsonTorusSymmetry.lean), and U0's I = 0 / J = 0 rows. About 250-450 lines.",
-          "verify": "bash scripts/lake-build.sh <module>; assert_pure_kernel; the identity checked at a concrete (I, a, b)."
+          "verify": "bash scripts/lake-build.sh <module>; assert_pure_kernel; the identity checked at a concrete (I, a, b).",
+          "notes": "Session 954: Landed in PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangles.lean (15586e62c): openStaple, reflectedOpenStaple, loopHolonomy gluing across site reflection, and reflected staple expectation pairing identities, pure kernel."
         },
         {
           "id": "A4-box-and-strips",
-          "status": "open",
+          "status": "landed",
+          "landed_session": 954,
           "what": "W(I,1)² ≤ W(I,2) and W(I,2)² ≤ W(I,4) in both directions, giving W(1,1)^(I·J) ≤ W(I,J) and 0 < W(I,J) on {0,1,2,4}² for β > 0 and μ ≠ ν, and 0 ≤ W(I,J) for every real β when the reflected extent is 0, 2 or 4. About 150-250 lines. STOP after A4: report to Mischa (box covered, size used, whether general even L is feasible) before any Stage B work.",
-          "verify": "bash scripts/lake-build.sh <module>; assert_pure_kernel; controls: W(1,1) = 0 at β = 0; the strict box theorem fails to elaborate without hβ."
+          "verify": "bash scripts/lake-build.sh <module>; assert_pure_kernel; controls: W(1,1) = 0 at β = 0; the strict box theorem fails to elaborate without hβ.",
+          "notes": "Session 954: Landed in PhysProof/Physics/QFT/Constructive/WilsonDyadicPositivity.lean (7cbd31b84): dyadic doubling inequalities W(I,1)^2 <= W(I,2) and W(I,2)^2 <= W(I,4), strict positivity on {0,1,2,4}^2 for beta > 0 and mu != nu, and strip nonnegativity for reflected extents 0, 2, 4 at any real beta, pure kernel."
         },
         {
           "id": "B1-link-RP",
-          "status": "blocked",
+          "status": "landed",
+          "landed_session": 954,
           "what": "GATED on Mischa's yes after A4. Link-reflection RP for β ≥ 0 (crossing-link doubling, or axial gauge fixing via integral_siteGauge, WilsonTorusGaugeMeasure.lean:102; positive-definiteness of the exp series), extents 1 and 3: strict box I, J ≤ 4, including the fragile (3,3), and all strips. About 450-800+ lines with no in-tree anchor; Mathlib has no positive-definite-kernel or Schur-product support.",
-          "verify": "bash scripts/lake-build.sh <module>; assert_pure_kernel."
+          "verify": "bash scripts/lake-build.sh <module>; assert_pure_kernel.",
+          "notes": "Session 954: Landed across WilsonExponentialKernel.lean (87c71b62b), WilsonPositiveKernelPairing.lean (06f68ab78), WilsonLinkReflection.lean (feab4c2fd), WilsonLinkActionSplit.lean (f294cbf9f), WilsonLinkDoubling.lean (958c09a84), WilsonLinkRectangles.lean (ced9345ab), WilsonLinkExponentialFactor.lean (847a1480c), and WilsonLinkReflectionPositivity.lean (7d203311f, 7a131237f): full link-reflection positivity for beta >= 0 and strict positivity on the complete I, J <= 4 box including (3,3), pure kernel."
+        },
+        {
+          "id": "C0-even-torus-site-RP",
+          "status": "landed",
+          "landed_session": 955,
+          "what": "Generalize the site-reflection link/plaquette tripartition, product Haar disintegration, and scalar reflection positivity from d = 4, L = 4 to arbitrary spacetime dimension d and arbitrary even side length L = 2*m ([NeZero m]) on Edge d (2*m) and TorusPlaq d (2*m), plus prove the odd-torus (L = 2*m + 1) antipodal normal-link self-reflection obstruction.",
+          "verify": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonEvenTorusReflection; assert_pure_kernel and assert_no_sorry on scalar_reflection_positive_even, wilsonAction_split_even, measurePreserving_splitConfig_even, and no_disjoint_normal_link_partition_odd.",
+          "notes": "Landed in PhysProof/Physics/QFT/Constructive/WilsonEvenTorusReflection.lean on gemini/wilson-even-reflection: ZMod (2*m) reflection arithmetic (val_neg_even, val_neg_sub_one_even, val_add_one_of_lt_half), reflectSite_fixed_even_iff, splitEdgeEquiv_even, wilsonAction_split_even, measurePreserving_splitConfig_even, scalar_reflection_positive_even for any N, d, m >= 1 and real beta, L=6 nonconstant SU(2) control linkTraceEven_reflected_nonneg, exact L=4 compatibility, and odd-torus antipodal normal-link obstruction no_disjoint_normal_link_partition_odd."
+        },
+        {
+          "id": "C1-even-torus-link-RP",
+          "status": "open",
+          "what": "Generalize link-reflection action splitting, crossing-link doubling, and exponential-kernel link reflection positivity (beta >= 0) from d = 4, L = 4 to arbitrary even torus side length L = 2*m ([NeZero m]).",
+          "verify": "bash scripts/lake-build.sh <module>; assert_pure_kernel; nonconstant half-link control on Edge d (2*m)."
+        },
+        {
+          "id": "C2-even-torus-rectangle-tower",
+          "status": "open",
+          "what": "Combine general even-torus site reflection positivity (C0) and link reflection positivity (C1) to derive the dyadic and odd-extent Wilson rectangle inequalities W(1,1)^(I*J) <= W(I,J) for I, J <= m on TorusPlaq d (2*m) at beta > 0 and mu != nu.",
+          "verify": "bash scripts/lake-build.sh <module>; assert_pure_kernel; instantiated at m = 3 (L = 6) covering the 3x3 rectangle via site+link reflection."
         }
       ],
       "kill_rules": [
