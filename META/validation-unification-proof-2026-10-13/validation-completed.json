@@ -1,0 +1,81 @@
+{
+  "task": "validation-unification-proof-2026-10-13",
+  "status": "TARGETED_AGGREGATE_PASS",
+  "source_commit": "22aeeafb37a7048bb7d6ef357562f71b98df8ae1",
+  "source_signature": "G",
+  "continued_from": "c85334a4f8a15585dce32bdd4d720a63b5ab1ef8",
+  "base": "6e6a59ec36c05874dc43829382b87d164657e56e",
+  "branch": "codex/validation-unification-proof",
+  "identity": {
+    "agent": "codex-unification-proof",
+    "investigation": "validation-unification-proof-2026-10-13",
+    "session": null,
+    "LAKE_NO_EMIT": "1"
+  },
+  "command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Validation.Unified",
+  "target": "PhysProof.Validation.Unified",
+  "jobs": 8512,
+  "exit_code": 0,
+  "build_status": {
+    "state": "passed",
+    "pid": 2506719,
+    "process_started_at": 1791938555.38,
+    "log": "/home/mischa/.codex/worktrees/validation-unification-proof/PhysProof/.last-build-output",
+    "target": "PhysProof.Validation.Unified",
+    "started_at": "2026-10-14T00:42:35.475139+00:00",
+    "revision": "c85334a4f8a15585dce32bdd4d720a63b5ab1ef8",
+    "source_fingerprint": "d67789e9f6fda288a95fdadd0a1e7e7de27d0e3aaae65e97470002546a05f8ba",
+    "sources_clean": false,
+    "exit_code": 0,
+    "finished_at": "2026-10-14T00:42:41.548326+00:00",
+    "inputs_unchanged": true
+  },
+  "binding": {
+    "archive_source_bytes_equal_to_build_inputs": true,
+    "source_fingerprint": "d67789e9f6fda288a95fdadd0a1e7e7de27d0e3aaae65e97470002546a05f8ba",
+    "input_count": 745,
+    "explanation": "Build-time dirty base c85334a4... plus applied saved patch equals every source/configuration byte at signed source commit22aeeafb...; this was verified with git show for each fingerprint input."
+  },
+  "source_sha256": {
+    "PhysProof/Validation/Unified.lean": "85c7f52c79ae275ba384a33bc65d06ce610af573beac20a85f77077af3ea20a9",
+    "PhysProof/Physics/Quantum/HOMMeasurementBridge.lean": "efc14130d2638d163dfb384ef0ca18b58d104c4e66891b815beacaef225baece"
+  },
+  "guards": {
+    "bridge_pure_kernel": 18,
+    "unified_pure_kernel_total": 10,
+    "unified_pure_kernel_new": 5,
+    "aggregate_no_sorry": "passed"
+  },
+  "preservation": {
+    "previous_unified_namespace_body_byte_identical": true,
+    "experimental_records_changed": false
+  },
+  "independent_review": "Previously accepted exact candidate source hashes by /root/validation_inventory; source unchanged since review. Reviewer did not independently build.",
+  "limitations": [
+    "No full repository build by worker; integrator runs combined gate",
+    "Private COW seed reused; no fresh dependency bootstrap",
+    "No new physical prediction of stored HOM intervals, experiment source authentication, or apparatus calibration"
+  ],
+  "artifacts": {
+    "build-status-unified-passed.json": {
+      "sha256": "d611c97abcee3e2ff171fa9e14769a997154a14e358cfc8a44edb19c5b158793",
+      "bytes": 525
+    },
+    "build-unified-2.log": {
+      "sha256": "79ebc5899f114a609c186965674823829c0e8c91c419152320dcd51434402938",
+      "bytes": 1217392
+    },
+    "wrapper-output-unified-passed.log": {
+      "sha256": "79ebc5899f114a609c186965674823829c0e8c91c419152320dcd51434402938",
+      "bytes": 1217392
+    },
+    "successful-build-inputs.json": {
+      "sha256": "58ec393e03696eef69aa4bc9334a388d98793688c807e7701184a25f86876925",
+      "bytes": 141749
+    },
+    "HANDOFF-COMPLETED.md": {
+      "sha256": "95ed40908ff60fb2433c3f71693f095074588986e5588ea450150a8b024aa992",
+      "bytes": 2624
+    }
+  }
+}
