@@ -1,0 +1,28 @@
+PASS HTTP 200 /api/unified-validation
+PASS Live catalogue equals local release JSON
+PASS Catalogue hub is the checked quantum-protocol aggregate
+PASS Catalogue counts match rows
+PASS Catalogue records a local build
+PASS HTTP 200 /api/state?include=
+PASS HTTP 200 /api/intelligence
+PASS Public publish identity equals exact saved shipped payload
+PASS Public commit and nonce match local ship record
+PASS Published Lean tree and root are exact and clean
+PASS Live full-build status matches shipped clean status
+PASS Local wrapper receipt is a successful unchanged full build
+PASS HTTP 200 /api/file?path=PhysProof%2FPhysics%2FQuantum%2FHOMMeasurementBridge.lean
+PASS Exact live Lean source PhysProof/Physics/Quantum/HOMMeasurementBridge.lean
+PASS HTTP 200 /api/file?path=PhysProof%2FValidation%2FUnified.lean
+PASS Exact live Lean source PhysProof/Validation/Unified.lean
+PASS Expected bridge and aggregate declarations present
+PASS catalogue-1440 page loads
+PASS Rendered catalogue counts 1440
+PASS Catalogue has no horizontal page overflow 1440
+PASS catalogue-1440 has no uncaught page errors
+PASS paper-1440 page loads
+PASS Standalone milestone prose equals canonical HTML 1440
+PASS Standalone bridge milestone is checked 1440
+PASS Standalone six connections and checked source links 1440
+FAIL Standalone preserves calibration, breadth and observation limits 1440
+Standalone preserves calibration, breadth and observation limits 1440
+FAIL: /home/mischa/.codex/tmp/validation-unification-release-2026-10-13/live-readback-stable/receipt.json

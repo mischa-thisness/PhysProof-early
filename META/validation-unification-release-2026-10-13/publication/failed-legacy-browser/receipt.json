@@ -1,0 +1,213 @@
+{
+  "started_at": "2026-10-14T01:08:25.281Z",
+  "root": "/home/mischa/projects/PhysProof",
+  "origin": "https://physproof.thisness.us",
+  "head": "2f5eb4f21e342d0fc2c36de4fee3f70dc04c9b88",
+  "checks": [
+    {
+      "ok": true,
+      "label": "HTTP 200 /api/unified-validation"
+    },
+    {
+      "ok": true,
+      "label": "Live catalogue equals local release JSON"
+    },
+    {
+      "ok": true,
+      "label": "Catalogue hub is the checked quantum-protocol aggregate"
+    },
+    {
+      "ok": true,
+      "label": "Catalogue counts match rows",
+      "details": {
+        "rows": 359,
+        "registered": 261,
+        "reviewed": 22,
+        "source_audited": 10,
+        "predictions": 249,
+        "bands": 60,
+        "refutations": 88,
+        "domains": {
+          "information_theory": 47,
+          "other": 77,
+          "condensed_matter": 28,
+          "cosmology_gravity": 42,
+          "particle_physics": 88,
+          "quantum_info": 43,
+          "quantum_gravity": 34
+        }
+      }
+    },
+    {
+      "ok": true,
+      "label": "Catalogue records a local build"
+    },
+    {
+      "ok": true,
+      "label": "HTTP 200 /api/state?include="
+    },
+    {
+      "ok": true,
+      "label": "HTTP 200 /api/intelligence"
+    },
+    {
+      "ok": true,
+      "label": "Public publish identity equals exact saved shipped payload"
+    },
+    {
+      "ok": true,
+      "label": "Public commit and nonce match local ship record"
+    },
+    {
+      "ok": true,
+      "label": "Published Lean tree and root are exact and clean"
+    },
+    {
+      "ok": true,
+      "label": "Live full-build status matches shipped clean status"
+    },
+    {
+      "ok": true,
+      "label": "Local wrapper receipt is a successful unchanged full build"
+    },
+    {
+      "ok": true,
+      "label": "HTTP 200 /api/file?path=PhysProof%2FPhysics%2FQuantum%2FHOMMeasurementBridge.lean"
+    },
+    {
+      "ok": true,
+      "label": "Exact live Lean source PhysProof/Physics/Quantum/HOMMeasurementBridge.lean",
+      "details": {
+        "sha256": "efc14130d2638d163dfb384ef0ca18b58d104c4e66891b815beacaef225baece"
+      }
+    },
+    {
+      "ok": true,
+      "label": "HTTP 200 /api/file?path=PhysProof%2FValidation%2FUnified.lean"
+    },
+    {
+      "ok": true,
+      "label": "Exact live Lean source PhysProof/Validation/Unified.lean",
+      "details": {
+        "sha256": "85c7f52c79ae275ba384a33bc65d06ce610af573beac20a85f77077af3ea20a9"
+      }
+    },
+    {
+      "ok": true,
+      "label": "Expected bridge and aggregate declarations present"
+    },
+    {
+      "ok": true,
+      "label": "catalogue-1440 page loads"
+    }
+  ],
+  "pages": [
+    {
+      "label": "catalogue-1440",
+      "route": "/validation",
+      "width": 1440,
+      "page_errors": []
+    }
+  ],
+  "responses": [
+    {
+      "route": "/api/unified-validation",
+      "status": 200,
+      "sha256": "6914bb20a1393a91404507967ddd7ed051e9179cb8a89a5045c9e5633faa122f",
+      "bytes": 708612
+    },
+    {
+      "route": "/api/state?include=",
+      "status": 200,
+      "sha256": "1263f62d398834792f475f9672c8c78a2efbc3cad00b149d197bd73fc56969ca",
+      "bytes": 3571739
+    },
+    {
+      "route": "/api/intelligence",
+      "status": 200,
+      "sha256": "2b0c6302d2e196678ce800a2cfe69c8bb5b035618cded809f353c3e8af31c64c",
+      "bytes": 1571429
+    },
+    {
+      "route": "/api/file?path=PhysProof%2FPhysics%2FQuantum%2FHOMMeasurementBridge.lean",
+      "status": 200,
+      "sha256": "efc14130d2638d163dfb384ef0ca18b58d104c4e66891b815beacaef225baece",
+      "bytes": 19356
+    },
+    {
+      "route": "/api/file?path=PhysProof%2FValidation%2FUnified.lean",
+      "status": 200,
+      "sha256": "85c7f52c79ae275ba384a33bc65d06ce610af573beac20a85f77077af3ea20a9",
+      "bytes": 14602
+    }
+  ],
+  "screenshots": [],
+  "limits": [
+    "Public content and synchronized data identity are checked; this is not an independent provider Worker-version attestation.",
+    "No Lean replay is performed by readback. The full build remains separate evidence."
+  ],
+  "catalogue": {
+    "sha256": "c1830ab1f0f098f345d19b406c84ab1ce07e641898366f28792a8fe5438d0558",
+    "hub": {
+      "name": "PhysProof.unified_validation_with_quantum_protocols",
+      "file": "PhysProof/Validation/Unified.lean",
+      "line": 237
+    },
+    "counts": {
+      "rows": 359,
+      "registered": 261,
+      "reviewed": 22,
+      "source_audited": 10,
+      "predictions": 249,
+      "bands": 60,
+      "refutations": 88,
+      "domains": {
+        "information_theory": 47,
+        "other": 77,
+        "condensed_matter": 28,
+        "cosmology_gravity": 42,
+        "particle_physics": 88,
+        "quantum_info": 43,
+        "quantum_gravity": 34
+      }
+    },
+    "verification": {
+      "local_build": true,
+      "receipt": "META/validation-unification-release-2026-10-13/build.json",
+      "checked_at": "2026-10-14T00:47:30.908822+00:00",
+      "scope": "Local full Lean build; no independent replay attested."
+    }
+  },
+  "build": {
+    "state": "clean",
+    "local": {
+      "state": "passed",
+      "pid": 2529851,
+      "process_started_at": 1791939251.88,
+      "log": "/home/mischa/projects/PhysProof/.last-build-output",
+      "target": "",
+      "started_at": "2026-10-14T00:54:12.014165+00:00",
+      "revision": "2f5eb4f21e342d0fc2c36de4fee3f70dc04c9b88",
+      "source_fingerprint": "d67789e9f6fda288a95fdadd0a1e7e7de27d0e3aaae65e97470002546a05f8ba",
+      "sources_clean": true,
+      "exit_code": 0,
+      "finished_at": "2026-10-14T00:55:07.679155+00:00",
+      "inputs_unchanged": true
+    },
+    "publish": {
+      "nonce": "9d9dd890565344f2a3ed02cedfad396f",
+      "git_hash_full": "2f5eb4f21e342d0fc2c36de4fee3f70dc04c9b88",
+      "physproof_tree": "f000b53e13c8c788aa2801143b7f99b0140bbeb5",
+      "physproof_root": "4030f8d0bc08e5c525d68fab5ba2b8ca9b664300",
+      "tree_dirty": false,
+      "source_dirty": false,
+      "seat": "legion-cachy",
+      "refresh_started_at": "2026-10-14T01:05:25.857202+00:00",
+      "refresh_finished_at": "2026-10-14T01:06:11.561290+00:00"
+    }
+  },
+  "browser": "Chrome/131.0.6778.204",
+  "status": "FAIL",
+  "error": "TimeoutError: Waiting failed: 45000ms exceeded\n    at new WaitTask (/home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/common/WaitTask.js:48:34)\n    at IsolatedWorld.waitForFunction (/home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/api/Realm.js:25:26)\n    at CdpFrame.waitForFunction (/home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/api/Frame.js:571:43)\n    at CdpFrame.<anonymous> (/home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/util/decorators.js:109:27)\n    at CdpPage.waitForFunction (/home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/api/Page.js:1434:37)\n    at /home/mischa/projects/PhysProof/META/validation-unification-release-2026-10-13/readback.cjs:66:20\n    at pageCase (/home/mischa/projects/PhysProof/META/validation-unification-release-2026-10-13/readback.cjs:32:63)\n    at async /home/mischa/projects/PhysProof/META/validation-unification-release-2026-10-13/readback.cjs:65:7",
+  "finished_at": "2026-10-14T01:09:13.978Z"
+}

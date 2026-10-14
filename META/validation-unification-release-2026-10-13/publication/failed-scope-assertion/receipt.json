@@ -1,0 +1,305 @@
+{
+  "started_at": "2026-10-14T01:13:33.801Z",
+  "root": "/home/mischa/projects/PhysProof",
+  "origin": "https://physproof.thisness.us",
+  "head": "2f5eb4f21e342d0fc2c36de4fee3f70dc04c9b88",
+  "checks": [
+    {
+      "ok": true,
+      "label": "HTTP 200 /api/unified-validation"
+    },
+    {
+      "ok": true,
+      "label": "Live catalogue equals local release JSON"
+    },
+    {
+      "ok": true,
+      "label": "Catalogue hub is the checked quantum-protocol aggregate"
+    },
+    {
+      "ok": true,
+      "label": "Catalogue counts match rows",
+      "details": {
+        "rows": 359,
+        "registered": 261,
+        "reviewed": 22,
+        "source_audited": 10,
+        "predictions": 249,
+        "bands": 60,
+        "refutations": 88,
+        "domains": {
+          "information_theory": 47,
+          "other": 77,
+          "condensed_matter": 28,
+          "cosmology_gravity": 42,
+          "particle_physics": 88,
+          "quantum_info": 43,
+          "quantum_gravity": 34
+        }
+      }
+    },
+    {
+      "ok": true,
+      "label": "Catalogue records a local build"
+    },
+    {
+      "ok": true,
+      "label": "HTTP 200 /api/state?include="
+    },
+    {
+      "ok": true,
+      "label": "HTTP 200 /api/intelligence"
+    },
+    {
+      "ok": true,
+      "label": "Public publish identity equals exact saved shipped payload"
+    },
+    {
+      "ok": true,
+      "label": "Public commit and nonce match local ship record"
+    },
+    {
+      "ok": true,
+      "label": "Published Lean tree and root are exact and clean"
+    },
+    {
+      "ok": true,
+      "label": "Live full-build status matches shipped clean status"
+    },
+    {
+      "ok": true,
+      "label": "Local wrapper receipt is a successful unchanged full build"
+    },
+    {
+      "ok": true,
+      "label": "HTTP 200 /api/file?path=PhysProof%2FPhysics%2FQuantum%2FHOMMeasurementBridge.lean"
+    },
+    {
+      "ok": true,
+      "label": "Exact live Lean source PhysProof/Physics/Quantum/HOMMeasurementBridge.lean",
+      "details": {
+        "sha256": "efc14130d2638d163dfb384ef0ca18b58d104c4e66891b815beacaef225baece"
+      }
+    },
+    {
+      "ok": true,
+      "label": "HTTP 200 /api/file?path=PhysProof%2FValidation%2FUnified.lean"
+    },
+    {
+      "ok": true,
+      "label": "Exact live Lean source PhysProof/Validation/Unified.lean",
+      "details": {
+        "sha256": "85c7f52c79ae275ba384a33bc65d06ce610af573beac20a85f77077af3ea20a9"
+      }
+    },
+    {
+      "ok": true,
+      "label": "Expected bridge and aggregate declarations present"
+    },
+    {
+      "ok": true,
+      "label": "catalogue-1440 page loads"
+    },
+    {
+      "ok": true,
+      "label": "Rendered catalogue counts 1440",
+      "details": {
+        "total": "359",
+        "reviewed": "22",
+        "registered": "261",
+        "href": "https://physproof.thisness.us/?file=PhysProof%2FValidation%2FUnified.lean#L237",
+        "scope": "249 prediction claims, 60 bespoke band claims and 88 refutations. Registered comparisons and refutations, with reviewed finite-model bounds and specified-formula enclosures. These include CHSH, Mermin and classical-intensity bounds, logarithmic coding references, the sharp six-Pauli-input classical teleportation ceiling, the sharp single-use zero-error four-message superdense-coding bound, the finite-state Margolus-Levitin bound with an attaining state, the universal CPTP one-to-two-qubit cloning optimum, and a precise enclosure of the specified BCS formula. The separate finite HOM state derivation establishes interference and polarization-overlap dependence; it does not promote the externally supplied HOM observation windows to derived bounds. Hydrogen correction budgets, the radial-equation one-body Dirac correction, and the signed displayed finite-mass correction remain available; the latter still fails the recorded intervals. Measurements remain external inputs. Reviewed mathematical results do not add observations, authenticate sources or establish that an apparatus realizes a model. Universal physical derivation remains open. Counts are claims; a measurement may have several.",
+        "width": 1440,
+        "viewport": 1440
+      }
+    },
+    {
+      "ok": true,
+      "label": "Catalogue has no horizontal page overflow 1440"
+    },
+    {
+      "ok": true,
+      "label": "catalogue-1440 has no uncaught page errors",
+      "details": []
+    },
+    {
+      "ok": true,
+      "label": "paper-1440 page loads"
+    },
+    {
+      "ok": true,
+      "label": "Standalone milestone prose equals canonical HTML 1440"
+    },
+    {
+      "ok": true,
+      "label": "Standalone bridge milestone is checked 1440",
+      "details": "Established in the finite models: connect representations and extend the certificate. The expanded theorem retains the earlier comparisons and exclusions and explicitly includes teleportation, dense-coding and HOM interference certificates together with the HOM density-state, channel and measurement equivalence. These checked connections add neither observations nor physical laws beyond the constituent models."
+    },
+    {
+      "ok": true,
+      "label": "Standalone six connections and checked source links 1440"
+    },
+    {
+      "ok": false,
+      "label": "Standalone preserves calibration, breadth and observation limits 1440"
+    }
+  ],
+  "pages": [
+    {
+      "label": "catalogue-1440",
+      "route": "/validation",
+      "width": 1440,
+      "page_errors": [],
+      "rendered": {
+        "total": "359",
+        "reviewed": "22",
+        "registered": "261",
+        "href": "https://physproof.thisness.us/?file=PhysProof%2FValidation%2FUnified.lean#L237",
+        "scope": "249 prediction claims, 60 bespoke band claims and 88 refutations. Registered comparisons and refutations, with reviewed finite-model bounds and specified-formula enclosures. These include CHSH, Mermin and classical-intensity bounds, logarithmic coding references, the sharp six-Pauli-input classical teleportation ceiling, the sharp single-use zero-error four-message superdense-coding bound, the finite-state Margolus-Levitin bound with an attaining state, the universal CPTP one-to-two-qubit cloning optimum, and a precise enclosure of the specified BCS formula. The separate finite HOM state derivation establishes interference and polarization-overlap dependence; it does not promote the externally supplied HOM observation windows to derived bounds. Hydrogen correction budgets, the radial-equation one-body Dirac correction, and the signed displayed finite-mass correction remain available; the latter still fails the recorded intervals. Measurements remain external inputs. Reviewed mathematical results do not add observations, authenticate sources or establish that an apparatus realizes a model. Universal physical derivation remains open. Counts are claims; a measurement may have several.",
+        "width": 1440,
+        "viewport": 1440
+      }
+    },
+    {
+      "label": "paper-1440",
+      "route": "/validation-as-proof",
+      "width": 1440,
+      "page_errors": [],
+      "paper": {
+        "sameMilestone": true,
+        "progress": "Established in the finite models: connect representations and extend the certificate. The expanded theorem retains the earlier comparisons and exclusions and explicitly includes teleportation, dense-coding and HOM interference certificates together with the HOM density-state, channel and measurement equivalence. These checked connections add neither observations nor physical laws beyond the constituent models.",
+        "connections": 6,
+        "links": [
+          "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+          "PhysProof/Physics/Quantum/SuperdenseCoding.lean",
+          "PhysProof/Physics/Quantum/HongOuMandel.lean",
+          "PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean",
+          "PhysProof/Physics/Quantum/UniversalCloningBound.lean",
+          "PhysProof/Physics/Quantum/SuperdenseCoding.lean",
+          "PhysProof/Physics/Quantum/HOMMeasurementBridge.lean",
+          "PhysProof/Physics/Quantum/HOMMeasurementBridge.lean",
+          "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean",
+          "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
+          "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+          "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+          "PhysProof/Physics/Quantum/GridEntropy.lean",
+          "PhysProof/Targets/GridCircuitBoundary.lean",
+          "PhysProof/Targets/GridIsoperimetry.lean",
+          "PhysProof/Foundations/Awareness/Thermo.lean",
+          "PhysProof/Validation/InformationEngineTest.lean",
+          "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
+          "PhysProof/Targets/HolographicEntropy.lean",
+          "PhysProof/Physics/Quantum/BekensteinBound.lean",
+          "PhysProof/Validation/Unified.lean",
+          "PhysProof/Physics/Quantum/HOMMeasurementBridge.lean"
+        ],
+        "text": "\n06 / Research milestone · 13 October 2026\nOne model must carrymore than one experiment.\nThe goal is a single computational account whose shared laws constrain many experiments, with every connection open to inspection.The present aggregate theorem collects registered comparisons, rival-model exclusions, and selected derivations. Each new derivation strengthens a particular connection between a model and a quantity. Unification requires the connections themselves to become mathematical results.Two experiments belong to the same account when we can identify their common state space, laws, quantities and assumptions, and prove how each measurement follows. An import edge, a shared symbol, or the same numerical constant is insufficient.The useful next question is concrete: can an interference calculation, a communication limit and a copying limit use the same states, channels and measurement rules without changing their predictions?\n\nM, θA specified model and shared parameters, constrained by independent inputs.\nSₑThe preparation, dynamics and measurement setup for experiment e.\nJₑA verified calculation enclosing the model’s predicted observable.\nDₑThe recorded data, compared under an explicit uncertainty and decision rule.\n\nThis is the target architecture. The current two-field TestablePrediction interface supplies a bound and a measurement; it does not implement this entire chain.\nThe same parameters must face every test.For a proposed joint account of a named corpus E, the target has the order ∃ θ ∈ Θcal, ∀ e ∈ E, agrees(M, θ, Sₑ, Dₑ). Here Θcal is the parameter set constrained by independent calibration. The agreement relation needs a declared statistical or deterministic meaning. Choosing a different θ for each result would make a weaker claim.Some inputs legitimately vary with the apparatus. Their measurement, uncertainty and fitting role must be recorded. A joint account can fail: model exclusions and failed comparisons remain evidence. A general correctness theorem could cover every admissible setup within M; empirical evaluation still concerns the specified recorded corpus. No theorem here establishes agreement with every possible experiment.\nWhat the new derivations contribute\nThe finite teleportation model proves a sharp classical ceiling of 2/3 for the uniform average over six Pauli input states. The dense-coding model proves a sharp limit of four perfectly distinguishable messages for one transmitted qubit with preshared entanglement. The HOM model derives interference and a polarization visibility law V = |a|². These are mechanisms and quantified bounds, beyond containment of a recorded number.Their reach remains specific: deterministic finite measure-and-prepare teleportation, single-use zero-error dense coding, and the stated ideal optical model. In the HOM model every visibility from zero to one is attainable by a suitable overlap. An independently calibrated overlap is therefore essential to a predictive test; the recorded HOM observations remain unreviewed as derivation trails.\nInspect the model statements: teleportation, dense coding, and HOM interference and attainable visibility. The live catalogue separately reports benchmark records, reviewed derivation trails, source audits and build evidence.\nConnections across domains\nThese labels classify the connection described in each card. “Proved in the stated model” establishes a mathematical result; physical applicability still needs evidence. Open each card for the source and the next missing connection.\n\nQuantum operations → communication and copyingProved in finite channel modelsTeleportation, universal cloning and dense coding use positive quantum states and completely positive, trace-preserving maps. Teleportation’s measure-and-prepare channel preserves its stated Born probabilities; no one-to-two-qubit channel guarantees fidelity above 5/6 for both clones on every pure input, and an explicit channel attains that guarantee; local dense-coding encoders preserve the receiver’s marginal state and allow at most four perfect messages.Established connection: normalized spatial and polarized HOM amplitudes now give exactly the same coincidence probabilities when represented as density states, evolved through the unitary channel and measured by the binary POVM. The polarized model traces out unobserved internal modes. Experimental postselection and detector behavior still require their own model, and predictive visibility tests require independent overlap calibration.Teleportation channel action · Cloning bound · Dense-coding converse · HOM channel and measurement · Polarization and partial trace\nEnergy → evolution timeProved for finite diagonal evolutionAn explicit Schrödinger evolution preserves a normalized state’s norm. If that state becomes orthogonal to its initial state after time t, with nonnegative energy levels, its mean energy satisfies Et ≥ πℏ/2. A concrete example saturates the bound.Next connection: justify a particular device’s evolution and show which operations meet the orthogonalization hypothesis. This finite result does not establish a universal operation rate for arbitrary computing hardware; the older unrestricted interface remains axiom-backed.Finite state action bound · Unrestricted interface and scope\nAtomic equations → constraints from spectral linesProved exclusion of specified approximationsConstructed nonzero radial solutions feed energy-ratio enclosures. A shared scale fitting the recorded 1S–2S interval fails the 2S–6P interval in the specified Dirac and recoil approximations. The modeled inputs are inhabited, and the mismatch imposes a lower requirement on omitted corrections.Next connection: derive and bound the remaining corrections within a common spectral and measurement model. Operator domains, completeness, QED contributions and apparatus response are not supplied by the interval exclusion.Radial-model exclusion · Required recoil remainder\nCircuit geometry → entanglement entropyProved for a bounded-use preparationActual reduced density matrices are connected to the library’s partial trace. A grid state prepared from a product state by a circuit using each edge at most D times has entropy across a region bounded by 2D log(q) times its boundary size. Preparation geometry thus limits entanglement in the state it constructs.Next connection: derive an appropriate preparation bound from a physical Hamiltonian or a spectral gap. The separate boundary-squared bound for arbitrary normalized grid states is weaker. Neither result supplies a gravitational entropy law.Partial-trace connection · Circuit boundary theorem · General weaker bound\nInformation → heat and workConditional accounting and numerical comparisonsThe code proves logarithm enclosures, unit conversions and comparisons with recorded intervals. A rational Landauer accounting condition implies the corresponding real inequality. The accounting condition already includes an erasure-energy budget; that implication does not derive the physical cost of erasure.Next connection: construct a common memory, bath and work protocol that establishes the premises. The Szilard/Sagawa–Ueda inequality remains a cited physical premise, and the measurement “triangle” compares records without deriving them from one thermodynamic dynamics.Accounting condition and consequence · Information-engine premise · Measurement triangle\nSpacetime geometry → entropy boundsPhysical connection openThe present holographic entropy headline depends on an opaque physical axiom. Its companion assumes the entropy formula needed for the conclusion. The Landauer–Bekenstein “duality” result establishes positivity of formulas; it does not connect their physical realizations.Next connection: construct the spacetime, state and entropy assignment, then derive the bound under explicit geometric and matter assumptions. Finite circuit area bounds offer mathematical tools and examples, not this missing derivation.Holographic assumption and companion · Scope of formula positivity\n\nMilestone ledger\n\nEstablished: retain the existing aggregate. The single theorem retains registered comparisons and exclusions, CHSH predictions, selected quantum protocols and hydrogen correction requirements. The mathematical content remains in the constituent results.\nEstablished: derive protocol bounds and interference laws. The new teleportation, dense-coding and HOM results have explicit model assumptions, witnesses and limiting cases. A recorded pass and a reviewed source remain separate evidence.\nEstablished in the finite models: connect representations and extend the certificate. The expanded theorem retains the earlier comparisons and exclusions and explicitly includes teleportation, dense-coding and HOM interference certificates together with the HOM density-state, channel and measurement equivalence. These checked connections add neither observations nor physical laws beyond the constituent models.\nOpen: share the physical inputs. Fix model structure and parameter roles across a named collection of experiments. Independently measure apparatus inputs, record correlations and distinguish calibration data from evaluation data.\nOpen: certify executable predictions. Implement terminating numerical routines with proved error bounds and a correctness theorem connecting their outputs to the model. A Lean theorem over noncomputable real or complex objects does not itself provide such a routine.\nOpen: test the common account. Apply a declared uncertainty and decision rule to independent measurements; retain failures and test plausible corruptions. Proving the correctness of a checker does not prove that a physical model passes it.\n\nExpanded aggregate: unified_validation_with_quantum_protocols. Operational visibility: the overlap law in the shared measurement model. Follow changing counts and review status in the validation catalogue and the dashboard’s Empirical Evidence modal. This ledger records a research direction and specific mathematical progress; it is not a percentage of physics explained.\n",
+        "width": 1440,
+        "viewport": 1440
+      }
+    }
+  ],
+  "responses": [
+    {
+      "route": "/api/unified-validation",
+      "status": 200,
+      "sha256": "6914bb20a1393a91404507967ddd7ed051e9179cb8a89a5045c9e5633faa122f",
+      "bytes": 708612
+    },
+    {
+      "route": "/api/state?include=",
+      "status": 200,
+      "sha256": "de4e467f2a2d43698e49e36085a13c9d57957972d81624478887890d6359bee7",
+      "bytes": 3571740
+    },
+    {
+      "route": "/api/intelligence",
+      "status": 200,
+      "sha256": "2b0c6302d2e196678ce800a2cfe69c8bb5b035618cded809f353c3e8af31c64c",
+      "bytes": 1571429
+    },
+    {
+      "route": "/api/file?path=PhysProof%2FPhysics%2FQuantum%2FHOMMeasurementBridge.lean",
+      "status": 200,
+      "sha256": "efc14130d2638d163dfb384ef0ca18b58d104c4e66891b815beacaef225baece",
+      "bytes": 19356
+    },
+    {
+      "route": "/api/file?path=PhysProof%2FValidation%2FUnified.lean",
+      "status": 200,
+      "sha256": "85c7f52c79ae275ba384a33bc65d06ce610af573beac20a85f77077af3ea20a9",
+      "bytes": 14602
+    }
+  ],
+  "screenshots": [
+    "catalogue-1440.png"
+  ],
+  "limits": [
+    "Public content and synchronized data identity are checked; this is not an independent provider Worker-version attestation.",
+    "No Lean replay is performed by readback. The full build remains separate evidence."
+  ],
+  "catalogue": {
+    "sha256": "c1830ab1f0f098f345d19b406c84ab1ce07e641898366f28792a8fe5438d0558",
+    "hub": {
+      "name": "PhysProof.unified_validation_with_quantum_protocols",
+      "file": "PhysProof/Validation/Unified.lean",
+      "line": 237
+    },
+    "counts": {
+      "rows": 359,
+      "registered": 261,
+      "reviewed": 22,
+      "source_audited": 10,
+      "predictions": 249,
+      "bands": 60,
+      "refutations": 88,
+      "domains": {
+        "information_theory": 47,
+        "other": 77,
+        "condensed_matter": 28,
+        "cosmology_gravity": 42,
+        "particle_physics": 88,
+        "quantum_info": 43,
+        "quantum_gravity": 34
+      }
+    },
+    "verification": {
+      "local_build": true,
+      "receipt": "META/validation-unification-release-2026-10-13/build.json",
+      "checked_at": "2026-10-14T00:47:30.908822+00:00",
+      "scope": "Local full Lean build; no independent replay attested."
+    }
+  },
+  "build": {
+    "state": "clean",
+    "local": {
+      "state": "passed",
+      "pid": 2529851,
+      "process_started_at": 1791939251.88,
+      "log": "/home/mischa/projects/PhysProof/.last-build-output",
+      "target": "",
+      "started_at": "2026-10-14T00:54:12.014165+00:00",
+      "revision": "2f5eb4f21e342d0fc2c36de4fee3f70dc04c9b88",
+      "source_fingerprint": "d67789e9f6fda288a95fdadd0a1e7e7de27d0e3aaae65e97470002546a05f8ba",
+      "sources_clean": true,
+      "exit_code": 0,
+      "finished_at": "2026-10-14T00:55:07.679155+00:00",
+      "inputs_unchanged": true
+    },
+    "publish": {
+      "nonce": "9d9dd890565344f2a3ed02cedfad396f",
+      "git_hash_full": "2f5eb4f21e342d0fc2c36de4fee3f70dc04c9b88",
+      "physproof_tree": "f000b53e13c8c788aa2801143b7f99b0140bbeb5",
+      "physproof_root": "4030f8d0bc08e5c525d68fab5ba2b8ca9b664300",
+      "tree_dirty": false,
+      "source_dirty": false,
+      "seat": "legion-cachy",
+      "refresh_started_at": "2026-10-14T01:05:25.857202+00:00",
+      "refresh_finished_at": "2026-10-14T01:06:11.561290+00:00"
+    }
+  },
+  "browser": "Chrome/155.0.8059.39",
+  "status": "FAIL",
+  "error": "Error: Standalone preserves calibration, breadth and observation limits 1440\n    at check (/home/mischa/projects/PhysProof/META/validation-unification-release-2026-10-13/readback.cjs:18:170)\n    at /home/mischa/projects/PhysProof/META/validation-unification-release-2026-10-13/readback.cjs:81:9\n    at async pageCase (/home/mischa/projects/PhysProof/META/validation-unification-release-2026-10-13/readback.cjs:32:57)\n    at async /home/mischa/projects/PhysProof/META/validation-unification-release-2026-10-13/readback.cjs:71:7",
+  "finished_at": "2026-10-14T01:13:38.295Z"
+}
