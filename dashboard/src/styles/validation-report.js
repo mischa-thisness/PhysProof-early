@@ -107,6 +107,35 @@ export const VALIDATION_REPORT_CSS = String.raw`
 #validation-modal .ev-footer { display:grid; grid-template-columns:1fr 1fr; gap:50px; margin-top:40px; padding-top:25px; border-top:1px solid var(--ev-line); }
 #validation-modal .ev-footer p { font-size:13px; margin:12px 0; }
 #validation-modal .ev-footer a { font-size:13px; }
+#validation-modal .ev-unification { margin:28px 0 34px; padding:26px; border:1px solid var(--border3); border-radius:10px; background:var(--bg2); }
+#validation-modal .ev-unification-goal { max-width:90ch; font-size:14px; margin:0 0 14px; }
+#validation-modal .ev-unification-formula { padding:14px 16px; border-left:3px solid var(--cyan); background:var(--bg1); overflow-wrap:anywhere; }
+#validation-modal .ev-unification-formula code { font:13px/1.65 var(--mono); color:var(--text); }
+#validation-modal .ev-unification-formula span { display:block; margin-top:7px; font-size:12px; }
+#validation-modal .ev-unification-metrics { display:flex; flex-wrap:wrap; gap:20px 34px; margin:22px 0 8px; }
+#validation-modal .ev-unification-metrics > div { display:flex; flex-direction:column-reverse; min-width:0; }
+#validation-modal .ev-unification-metrics dt { font-size:12px; color:var(--text3); }
+#validation-modal .ev-unification-metrics dd { margin:0; font:500 30px/1.25 var(--font-reading); color:var(--text); }
+#validation-modal .ev-unification-heading { margin:23px 0 13px; }
+#validation-modal .ev-unification h4 { font-size:15px; color:var(--text); margin:0 0 7px; }
+#validation-modal .ev-unification-connections { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; align-items:start; }
+#validation-modal .ev-unification-connection { min-width:0; border:1px solid var(--ev-line); border-radius:7px; background:var(--bg1); overflow-wrap:anywhere; }
+#validation-modal .ev-unification-connection summary { cursor:pointer; padding:15px; min-height:44px; }
+#validation-modal .ev-unification-connection summary strong { display:block; font-size:14px; font-weight:500; color:var(--text); margin-top:7px; }
+#validation-modal .ev-unification-status { font-size:11px; color:var(--cyan); }
+#validation-modal .ev-unification-conditional { color:var(--amber); }
+#validation-modal .ev-unification-open { display:block; margin-top:6px; color:var(--text3); font-size:11px; }
+#validation-modal .ev-unification-status.ev-unification-open { display:inline; margin:0; color:var(--purple); }
+#validation-modal .ev-unification-connection > div { border-top:1px solid var(--ev-line); padding:0 15px 15px; font-size:13px; }
+#validation-modal .ev-unification-connection nav { display:flex; flex-wrap:wrap; gap:8px 14px; margin-top:13px; font-size:12px; }
+#validation-modal .ev-unification-next { margin-top:22px; border-top:1px solid var(--ev-line); padding-top:20px; font-size:13px; }
+#validation-modal .ev-unification-next ol { padding-left:20px; margin:10px 0; }
+#validation-modal .ev-unification-next li { margin:8px 0; }
+@media (max-width:760px) {
+ #validation-modal .ev-unification { padding:18px 13px; }
+ #validation-modal .ev-unification-connections { grid-template-columns:1fr; }
+ #validation-modal .ev-unification-metrics { gap:14px 25px; }
+}
 @media (max-width:1000px) {
  #validation-modal .ev-report { padding:32px 25px 25px; }
  #validation-modal .ev-hero { gap:30px; }
