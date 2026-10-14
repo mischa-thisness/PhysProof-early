@@ -429,6 +429,10 @@ function boot() {
       const show = force === undefined ? p.hidden : !!force;
       p.hidden = !show;
       if (panelBtn[name] && name !== 'keys') panelBtn[name].setAttribute('aria-pressed', show ? 'true' : 'false');
+      if (name === 'time') {
+        const bQuick = $('atlas-btn-time-quick');
+        if (bQuick) bQuick.setAttribute('aria-pressed', show ? 'true' : 'false');
+      }
       if (name === 'guide') { if (show) guide.show(); else guide.hide(); }
       updateSafeArea(); labelsDirty = true; renderer.overlayChanged();
       els.settings.open = false;
@@ -443,6 +447,20 @@ function boot() {
     els.fabGuide.addEventListener('click', () => togglePanel('guide'));
     els.fabLegend.addEventListener('click', () => togglePanel('legend'));
     els.fabTime.addEventListener('click', () => togglePanel('time'));
+    const btnTimeQuick = $('atlas-btn-time-quick');
+    if (btnTimeQuick) btnTimeQuick.addEventListener('click', () => togglePanel('time'));
+    const btnTourQuick = $('atlas-btn-tour-quick');
+    if (btnTourQuick) {
+      btnTourQuick.addEventListener('click', () => {
+        if (tour.isActive()) {
+          tour.exit();
+          btnTourQuick.setAttribute('aria-pressed', 'false');
+        } else {
+          tour.start(0, 0);
+          btnTourQuick.setAttribute('aria-pressed', 'true');
+        }
+      });
+    }
     // Guide card: the GENERAL NOTES rail and the always-on legend now carry the
     // conventions permanently, so the card auto-opens only on a first visit
     // (it still teaches the analogy once); afterwards it lives behind its

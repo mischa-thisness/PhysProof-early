@@ -261,7 +261,11 @@ function scRenderEventGroups(list,renderOne,threadKey) {
     if(run.length<2)out.push(renderOne(e,run[0].i));
     else {
       var arc=run.map(function(r){return scText(r.e&&r.e.type);}).filter(Boolean).slice(0,5).join(' → ');
-      out.push('<details class="sc-investigation-events" data-sc-detail="target-'+scEsc(key)+'"><summary>'+scEsc(e.target)+' · '+run.length+' consecutive steps in session '+scEsc(e._scSession)+(arc?' ('+scEsc(arc)+')':'')+'</summary>'+run.map(function(r){return renderOne(r.e,r.i);}).join('')+'</details>');
+      var inflections=[];
+      var INF_MAP={surprise:'⚡ surprise',proved:'✓ proved',deadend:'✗ deadend',counterexample:'✗ counterexample',insight:'💡 insight',discovery:'💡 discovery',pivot:'↻ pivot'};
+      var seenInf={};
+      run.forEach(function(r){var t=r.e&&r.e.type;if(t&&INF_MAP[t]&&!seenInf[t]){seenInf[t]=1;inflections.push('<span class="sc-inflection-badge sc-inf-'+scEsc(t)+'" style="margin-left:6px;font-size:10px;padding:1px 6px;border-radius:8px;border:1px solid var(--border);background:var(--bg2)">'+INF_MAP[t]+'</span>');}});
+      out.push('<details class="sc-investigation-events" data-sc-detail="target-'+scEsc(key)+'"><summary>'+scEsc(e.target)+' · '+run.length+' consecutive steps in session '+scEsc(e._scSession)+(arc?' ('+scEsc(arc)+')':'')+inflections.join('')+'</summary>'+run.map(function(r){return renderOne(r.e,r.i);}).join('')+'</details>');
     }
   }
   return out.join('');
