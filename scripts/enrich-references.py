@@ -278,14 +278,47 @@ def load_scholarly():
     return mod
 
 
+FOLKLORE_NOTE_RE = re.compile(
+    r'^(?:\[?\s*Standard\b|Direct\s+from\b|Mathlib\b|Linear\s+algebra\b|'
+    r'Curry-Howard\b|Church-Turing\b|Follows\s+\w+|Integration\s+by\s+parts\b|'
+    r'[\w/]+\.lean\b)',
+    re.I
+)
+
+
+def is_folklore_or_internal_note(citation_text):
+    """Return True if citation_text is a folklore label, Mathlib module note,
+    or internal Lean file reference that should never be queried against
+    external scholarly search APIs."""
+    if not citation_text:
+        return True
+    s = citation_text.strip()
+    if FOLKLORE_NOTE_RE.match(s):
+        return True
+    if '.lean' in s and not ('doi.org/' in s.lower() or 'arxiv' in s.lower()):
+        return True
+    return False
+
+
 def extract_url_doi(url):
-    """Extract a DOI embedded in a doi.org or publisher URL, if present."""
+    """Extract a DOI embedded in a doi.org or publisher URL, if present.
+    Preserves balanced parentheses inside Elsevier SICI / JHEP DOIs such as
+    10.1016/0370-2693(82)90313-6 and 10.1007/JHEP11(2020)172.
+    """
     if not url:
         return None
-    m = re.search(r'doi\.org/(10\.\d{4,9}/[^\s,;)>\]"\']+)', url, re.I)
-    if m:
-        return m.group(1).rstrip('.,;')
-    return None
+    m = re.search(
+        r'(?:doi\.org/|link\.springer\.com/(?:book|article|chapter)/)'
+        r'(10\.\d{4,9}/[^\s,;\[\]"\'<>]+)',
+        url, re.I
+    )
+    if not m:
+        return None
+    doi = m.group(1).rstrip('.,;')
+    # Strip unmatched trailing ')' from markdown link syntax while preserving balanced SICI parentheses
+    while doi.endswith(')') and doi.count(')') > doi.count('('):
+        doi = doi[:-1].rstrip('.,;')
+    return doi
 
 
 def research_citation(citation_text, scholarly, dry_run=False, entry=None):
@@ -294,6 +327,16 @@ def research_citation(citation_text, scholarly, dry_run=False, entry=None):
     Returns dict with: title, authors, year, doi, arxiv_id, pmid, pmcid,
     abstract, citation_count, open_access_url, url
     """
+    if is_folklore_or_internal_note(citation_text):
+        TITLE_GUARD_REJECTIONS.append(
+            (citation_text, None, 'folklore-or-internal-note', 0.0, 0))
+        return {
+            'title': None, 'authors': [], 'year': None,
+            'doi': None, 'arxiv_id': None, 'pmid': None, 'pmcid': None,
+            'abstract': None, 'citation_count': None,
+            'open_access_url': None, 'url': entry.get('url') if entry else None,
+        }
+
     parsed = parse_citation(citation_text)
     if entry:
         url_doi = extract_url_doi(entry.get('url'))
@@ -319,6 +362,29 @@ def research_citation(citation_text, scholarly, dry_run=False, entry=None):
 
     s2_lookup_fn = getattr(scholarly, 's2_lookup', None) or getattr(scholarly, 's2_paper', None)
 
+    def _enrich_by_doi(doi_str):
+        if s2_lookup_fn:
+            try:
+                paper = s2_lookup_fn(f"DOI:{doi_str}")
+                if paper and 'error' not in paper:
+                    _merge_s2(result, paper)
+            except Exception:
+                pass
+        if (not result['abstract'] or not result['open_access_url']) and hasattr(scholarly, 'europepmc_lookup'):
+            try:
+                epmc = scholarly.europepmc_lookup(doi_str)
+                if epmc and 'error' not in epmc:
+                    _merge_common(result, epmc)
+            except Exception:
+                pass
+        if (not result['abstract'] or not result['open_access_url']) and hasattr(scholarly, 'openalex_lookup'):
+            try:
+                oa = scholarly.openalex_lookup(doi_str)
+                if oa and 'error' not in oa:
+                    _merge_common(result, oa)
+            except Exception:
+                pass
+
     # Strategy 1: Direct lookup by DOI (Crossref + bioRxiv + S2 + EuropePMC/OpenAlex)
     if parsed['doi']:
         if parsed['doi'].startswith('10.1101/') and hasattr(scholarly, 'biorxiv_lookup_doi'):
@@ -334,27 +400,7 @@ def research_citation(citation_text, scholarly, dry_run=False, entry=None):
                 _merge_crossref(result, paper)
         except Exception:
             pass
-        if s2_lookup_fn:
-            try:
-                paper = s2_lookup_fn(f"DOI:{parsed['doi']}")
-                if paper and 'error' not in paper:
-                    _merge_s2(result, paper)
-            except Exception:
-                pass
-        if (not result['abstract'] or not result['open_access_url']) and hasattr(scholarly, 'europepmc_lookup'):
-            try:
-                epmc = scholarly.europepmc_lookup(parsed['doi'])
-                if epmc and 'error' not in epmc:
-                    _merge_common(result, epmc)
-            except Exception:
-                pass
-        if (not result['abstract'] or not result['open_access_url']) and hasattr(scholarly, 'openalex_lookup'):
-            try:
-                oa = scholarly.openalex_lookup(parsed['doi'])
-                if oa and 'error' not in oa:
-                    _merge_common(result, oa)
-            except Exception:
-                pass
+        _enrich_by_doi(parsed['doi'])
         if result['doi']:
             return result
 
@@ -392,8 +438,11 @@ def research_citation(citation_text, scholarly, dry_run=False, entry=None):
             return result
 
     # Strategy 3: Search by text — gated by session-738 _best_match (symmetric Dice >= 0.60, >= 2 tokens)
+    # IMPORTANT: Once a search resolves a primary identifier (e.g. result['doi'] via Crossref),
+    # enrich THAT identifier via _enrich_by_doi(result['doi']) rather than running independent
+    # text searches across S2/arXiv that could graft a different paper's arxiv_id/abstract/OA URL.
     if parsed['search_query']:
-        # Crossref (most reliable for textbooks/books)
+        # Crossref (most reliable for textbooks/books and journal articles)
         try:
             results = scholarly.crossref_search(parsed['search_query'], limit=5)
             if results and not any('error' in r for r in results[:1]):
@@ -403,19 +452,26 @@ def research_citation(citation_text, scholarly, dry_run=False, entry=None):
         except Exception:
             pass
 
-        # S2 (best for abstracts and citation counts)
-        if not result['abstract']:
-            try:
-                results = scholarly.s2_search(parsed['search_query'], limit=3)
-                if results and not any('error' in r for r in results[:1]):
-                    best = _best_match(results, citation_text)
-                    if best:
-                        _merge_s2(result, best)
-            except Exception:
-                pass
+        if result['doi']:
+            _enrich_by_doi(result['doi'])
+            return result
 
-        # arXiv (best for preprints and open access)
-        if not result.get('open_access_url'):
+        # S2 fallback when Crossref did not resolve a DOI
+        try:
+            results = scholarly.s2_search(parsed['search_query'], limit=3)
+            if results and not any('error' in r for r in results[:1]):
+                best = _best_match(results, citation_text)
+                if best:
+                    _merge_s2(result, best)
+        except Exception:
+            pass
+
+        if result['doi']:
+            _enrich_by_doi(result['doi'])
+            return result
+
+        # arXiv fallback when still unresolved
+        if not result.get('arxiv_id'):
             try:
                 results = scholarly.arxiv_search(parsed['search_query'], limit=3)
                 if results and not any('error' in r for r in results[:1]):
@@ -425,9 +481,12 @@ def research_citation(citation_text, scholarly, dry_run=False, entry=None):
             except Exception:
                 pass
 
-        # Europe PMC & PubMed & OpenAlex (for life/cognitive/physical-bio works)
+        if result.get('arxiv_id') or result.get('doi'):
+            return result
+
+        # Europe PMC & PubMed & OpenAlex fallback
         for search_fn_name in ('europepmc_search', 'pubmed_search', 'openalex_search'):
-            if result['doi'] and result['abstract'] and result.get('open_access_url'):
+            if result['doi'] or result.get('pmid') or result.get('pmcid'):
                 break
             search_fn = getattr(scholarly, search_fn_name, None)
             if search_fn:
@@ -673,13 +732,25 @@ def title_match_score(claimed_title, candidate, drop_surnames=True):
     return ok, dice, len(shared)
 
 
+BOOK_REVIEW_TITLE_RE = re.compile(
+    r'(?:\ba\s+review\s+of\b|\bbook\s+review\b|,\s*by\s+[A-Z]|\bedited\s+by\b)',
+    re.I
+)
+
+
 def _best_match(results, citation_text):
-    """Pick the best matching result, gated on genuine title overlap.
+    """Pick the best matching result, gated on genuine title overlap and
+    author-surname consistency (blocking third-party book reviews).
 
     Returns None (and records a rejection) when the citation asserts no title,
-    or when no candidate's title overlaps the claimed one enough. See the
-    TITLE-CHECK GUARD note above for the two live false matches this prevents.
+    is a folklore/internal note, or when no candidate's title/authors pass.
     """
+    if is_folklore_or_internal_note(citation_text):
+        TITLE_GUARD_REJECTIONS.append(
+            (citation_text, results[0].get('title') if results else None,
+             'folklore-or-internal-note', 0.0, 0))
+        return None
+
     claimed = extract_claimed_title(citation_text)
     if not claimed:
         TITLE_GUARD_REJECTIONS.append(
@@ -687,18 +758,28 @@ def _best_match(results, citation_text):
              'no-title-claim', 0.0, 0))
         return None
 
+    # Check if the citation starts with an explicit author prefix before a comma or (year)
+    cite_clean = MARKDOWN_LINK_RE.sub(r'\1', citation_text).strip(' []')
+    has_author_prefix = bool(re.match(r'^[A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ\-]+(?:\s*(?:,|&|and\b|\(\d{4}\)))', cite_clean))
+    citation_lower = citation_text.lower()
+
     best, best_score, near_miss = None, 0.0, (None, 0.0, 0)
     for r in results:
+        cand_title = r.get('title') or ''
+        if BOOK_REVIEW_TITLE_RE.search(cand_title):
+            continue
         ok, frac, n = title_match_score(claimed, r)
         if frac > near_miss[1]:
-            near_miss = (r.get('title'), frac, n)
+            near_miss = (cand_title, frac, n)
         if not ok:
             continue
-        # Author agreement REORDERS passing candidates. It cannot admit one.
-        score = frac
-        citation_lower = citation_text.lower()
-        if any(s in citation_lower for s in _author_surnames(r)):
-            score += 0.15
+        cand_surnames = _author_surnames(r)
+        author_hit = any(s in citation_lower for s in cand_surnames)
+        # If both the citation and candidate specify authors, require at least one shared surname
+        # so a third-party book review (e.g. Whittaker reviewing Conway) cannot pass on book title alone.
+        if has_author_prefix and cand_surnames and not author_hit:
+            continue
+        score = frac + (0.15 if author_hit else 0.0)
         if score > best_score:
             best_score, best = score, r
 
@@ -1372,6 +1453,17 @@ def _self_test():
 
     check('extract_url_doi extracts DOI from doi.org URL',
           extract_url_doi('https://doi.org/10.1103/PhysRevD.10.2445') == '10.1103/PhysRevD.10.2445')
+    check('extract_url_doi preserves balanced SICI parentheses',
+          extract_url_doi('https://doi.org/10.1016/0370-2693(82)90313-6') == '10.1016/0370-2693(82)90313-6')
+    check('extract_url_doi extracts DOI from Springer book URL',
+          extract_url_doi('https://link.springer.com/book/10.1007/978-1-4757-2063-1') == '10.1007/978-1-4757-2063-1')
+    check('folklore/internal note rejected by guard',
+          m([knapp], 'Standard Lie algebra computation') is None
+          and is_folklore_or_internal_note('GapDetector.lean lines 484-504 (scan loop body)'))
+    check('third-party book review rejected by author-surname gate',
+          m([{'title': 'A course in functional analysis (2nd edition), by John B. Conway.',
+              'authors': [{'name': 'Douglas Whittaker'}]}],
+            'Conway, A Course in Functional Analysis (2nd ed.), Springer 1990') is None)
 
     r_hint = research_citation(
         'Wilson 1974', None, dry_run=True,
@@ -1380,14 +1472,14 @@ def _self_test():
     check('research_citation honors entry url DOI on untitled label',
           r_hint.get('doi') == '10.1103/PhysRevD.10.2445')
 
-    total = 16
+    total = 20
     if failures:
         print(f"enrich-references self-test: FAILED ({total - len(failures)}/{total})")
         for f in failures:
             print(f"  \u2717 {f}")
         return 2
     print(f"enrich-references self-test: {total}/{total} OK "
-          "(rejects the s738 mis-grafts, keeps legitimate book enrichment, verifies Tier 1 resolvers)")
+          "(rejects the s738 mis-grafts, book reviews & folklore notes, keeps legitimate book enrichment, verifies Tier 1 resolvers)")
     return 0
 
 
