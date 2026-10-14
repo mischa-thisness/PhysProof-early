@@ -14,7 +14,7 @@
   ],
   "file_sha256": {
     "scripts/scholarly-search.py": "603118fb8a9cc81e55321515512763fce2a01ce6ec91dc95eea8d652c4799124",
-    "scripts/enrich-references.py": "1b74c68993c555e1466716c630bc2006e9593d4c5603873461be8d275f0b8839",
+    "scripts/enrich-references.py": "0a54f5d0b1bb7daa5c306438b59b5105735ab00a6d4f4cd3516248c451dd5f4f",
     ".agents/skills/science-audit/SKILL.md": "8e836a2d62a9ac775bd09f402440afb0f25d2097cf16bfc5d12637640e9543f4",
     "PhysProof/Validation/CollectiveComputationTest.lean": "d9e8cebeaa0dcc88c710f77ba57f4745bfa427da8c7daf04ebe75bced355144b"
   },
@@ -81,6 +81,88 @@
       "pmid": "29328915",
       "fulltext_source": "pmc_bioc",
       "fulltext_chars": 72604
+    },
+    "arxiv:2402.08713/TOP-22-001_temp.tex": {
+      "sha256": "6ae1f2b62fa4b772e0acff023577f4c0109d25d1dc92b96049f7b31eb8c64fe9",
+      "doi": "10.1103/PhysRevLett.132.261902",
+      "verified_values": {
+        "lhc_combined_GeV": "172.52 +/- 0.14 (stat) +/- 0.30 (syst) = 172.52 +/- 0.33 (L267, Table 1 col 1)",
+        "cms_combined_GeV": "172.52 +/- 0.14 (stat) +/- 0.39 (syst) = 172.52 +/- 0.42 (L243, Table 1 col 3)",
+        "atlas_combined_GeV": "172.71 +/- 0.25 (stat) +/- 0.41 (syst) = 172.71 +/- 0.48 (L243, Table 1 col 2)"
+      }
+    },
+    "arxiv:2007.06422/paper.tex": {
+      "sha256": "de8e8d4b95d8c29beecc75602d546a81419cf3f2c2913d13b7a0868ad1a2e3ff",
+      "doi": "10.1007/JHEP11(2020)172",
+      "verified_values": {
+        "m_0pp_over_sqrt_sigma_variational": "3.405(21) (Table 17, L2593)",
+        "m_0pp_over_sqrt_sigma_correlator": "3.391(23) (Table 17, L2593)",
+        "m_2pp_over_sqrt_sigma": "4.894(22) (Table 17, L2597)",
+        "m_0mp_over_sqrt_sigma": "5.276(45) (Table 17, L2599)",
+        "r0_sqrt_sigma": "1.160(6) (L885)",
+        "sqrt_sigma_MeV_at_r0_0472fm": "485(6) MeV (L885, L980)"
+      }
+    },
+    "arxiv:hep-lat/0510074/paper.tex": {
+      "sha256": "ead4f79794af1211416b39b646d543a038fb0d8268116f6073dc4a16cc7290aa",
+      "doi": "10.1103/PhysRevD.73.014516",
+      "verified_values": {
+        "r0_inv_MeV": "410(20) MeV (L2302)",
+        "r0_m_0pp": "4.16(11)(4) => 1710(50)(80) MeV (Table IV, L2304)",
+        "r0_m_2pp": "5.83(5)(6) => 2390(30)(120) MeV (Table IV, L2306)",
+        "r0_m_0mp": "6.25(6)(6) => 2560(35)(120) MeV (Table IV, L2308)"
+      }
+    },
+    "arxiv:hep-lat/9901004/spectrum.tex": {
+      "sha256": "0623e16236aa71debaaa80949b9d21fbce4c35a91803c42896958f1effe225b8",
+      "doi": "10.1103/PhysRevD.60.034509",
+      "verified_values": {
+        "r0_m_0pp": "4.21(11)(4) => 1730(50)(80) MeV (Table VII, L1163)",
+        "r0_m_2pp": "5.85(2)(6) => 2400(25)(120) MeV (Table VII, L1164)",
+        "r0_m_0mp": "6.33(7)(6) => 2590(40)(130) MeV (Table VII, L1166)"
+      }
+    },
+    "arxiv:2309.12986/ANA-STDM-2023-01-PAPER.tex": {
+      "sha256": "c838fb460d979463e91354b3075635f5cec11c3bbaed6f5cfffa5ba568ce041c",
+      "verified_values": {
+        "alpha_s_mZ": "0.1183 +/- 0.0009 (L42, L677)"
+      }
+    },
+    "arxiv:2410.05380/paper-11.tex": {
+      "sha256": "0e7cf5aedd2f84a1fafdf0757bd13585c8e06c466b552fa7c60ffc46cbb5bae8",
+      "doi": "10.1007/JHEP12(2024)216",
+      "verified_values": {
+        "sin2_theta12_NO": "0.308 +0.012/-0.011 (Table 1, L352)",
+        "dm2_21_1e5_eV2": "7.49 +0.19/-0.19 (Table 1, L375)",
+        "sin2_theta13_IC24_NO": "0.02215 +0.00056/-0.00058 (Table 1, L371)",
+        "dm2_3l_IC24_1e3_eV2": "+2.513 +0.021/-0.019 (Table 1, L382)"
+      }
+    },
+    "arxiv:1808.07388/Quantum_Darwinism_main.tex": {
+      "sha256": "07ee8979ca9b006ad058c547d3dd32ec49a2920fa8957102e0d55b45a629a608",
+      "doi": "10.1016/j.scib.2019.03.032",
+      "verified_values": {
+        "fidelity_theta_A": "0.859 +/- 0.002 (L143)",
+        "purity_theta_A": "0.777 +/- 0.004 (L143)",
+        "fidelity_theta_B": "0.703 +/- 0.004 (L144)",
+        "purity_theta_B": "0.692 +/- 0.006 (L144)",
+        "pointer_coherence_C_rhoS_theta_A": "0.001 +/- 0.004 bits (L145)",
+        "pointer_coherence_C_rhoS_theta_B": "0.020 +/- 0.006 bits (L145)"
+      }
+    },
+    "arxiv:2504.00781/main.tex": {
+      "doi": "10.1126/sciadv.adx6857",
+      "pmid": "40749052",
+      "pmcid": "PMC12315987",
+      "verified_values": {
+        "full_env_mutual_info_bits": "about 1.83 (graphical over 5 runs in Fig. 3C, L303)"
+      }
+    },
+    "pubchem:CID281": {
+      "formula": "CO",
+      "inchikey": "UGFAIRIUMAVXCW-UHFFFAOYSA-N",
+      "molecular_weight_g_mol": 28.01,
+      "exact_mass_Da": 27.994914619
     }
   },
   "tier2_proteomics_verification": {
@@ -139,9 +221,15 @@
     "PhysProof.gapGene_single_exceeds_on_off_bound",
     "PhysProof.gapGene_quadruplet_subadditive_redundancy"
   ],
+  "url_doi_mismatch_audit": {
+    "command": "python3 scripts/enrich-references.py --audit-mismatches",
+    "mismatches_detected": 134,
+    "root_cause": "research_citation previously ignored entry['url'] (https://doi.org/...) and executed surname-only text search on short labels (Wilson 1974, Bloch 1929, Politzer 1973, Zurek 2003, Landauer 1961, etc.)",
+    "fix_applied": "extract_url_doi(entry) added as Strategy 1 in research_citation; --audit-mismatches added for automated detection"
+  },
   "validation": {
     "scholarly_search_selftest": "ALL 6 TEST SUITES PASSED",
-    "enrich_references_selftest": "self-test: 14/14 OK",
+    "enrich_references_selftest": "self-test: 16/16 OK",
     "lake_build_target": "PhysProof.Validation.CollectiveComputationTest",
     "lake_build_status": "Build completed successfully (8348 jobs)",
     "sorrys_added": 0
