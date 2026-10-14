@@ -1,0 +1,7 @@
+{
+  "command": "bash scripts/refresh-dashboard-metrics.sh candidate-universe.json",
+  "exit_code": 1,
+  "reason": "Copied private compilation cache has 741 ilean timestamps older than fresh checkout source mtimes. Full wrapper reused byte-current outputs successfully, but timestamp-based census/universe gate correctly refuses freshness. No artifacts timestamps changed. Regenerate and require current evidence after canonical full wrapper build before deployment.",
+  "full_build_jobs": 9060,
+  "scope": "Candidate full Lean compilation passed. Candidate metrics refresh did not pass."
+}
