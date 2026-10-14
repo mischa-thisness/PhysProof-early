@@ -1,0 +1,107 @@
+{
+  "task": "validation-unification-proof-2026-10-13",
+  "owner": "codex-unification-proof",
+  "author": "Codex (GPT-6 agent)",
+  "session_id": null,
+  "branch": "codex/validation-unification-proof",
+  "base": "6e6a59ec36c05874dc43829382b87d164657e56e",
+  "source_commit": "87d95f18f370c52e7b199420782eae51cc4418fa",
+  "source_commit_signature": "G",
+  "status": "COMPILED_BRIDGE_CHECKPOINT; UNIFIED_EXTENSION_PENDING; NO_FULL_BUILD",
+  "source": {
+    "path": "PhysProof/Physics/Quantum/HOMMeasurementBridge.lean",
+    "sha256": "efc14130d2638d163dfb384ef0ca18b58d104c4e66891b815beacaef225baece",
+    "git_blob": "307df30776c93166bfb66e1f7fced7701e0f2d86",
+    "pure_kernel_guards": 18
+  },
+  "build": {
+    "status": "MODULE_SUCCESS_IN_FAILED_AGGREGATE_BUILD",
+    "source_revision_at_build": "6e6a59ec36c05874dc43829382b87d164657e56e",
+    "source_fingerprint_at_build": "5fc99eaec002e2fb564436779f97a51ac1a7968dfe2c9064fd375fd8c5ad7555",
+    "fingerprint_input_count": 745,
+    "inputs_unchanged_during_build": true,
+    "requested_target": "PhysProof.Validation.Unified",
+    "requested_target_exit_code": 1,
+    "compiled_module": "PhysProof.Physics.Quantum.HOMMeasurementBridge",
+    "compiled_module_sha256": "efc14130d2638d163dfb384ef0ca18b58d104c4e66891b815beacaef225baece",
+    "compiled_module_pure_kernel_guards": 18,
+    "failure": "Unified explicit PosSemidef certificate omitted ComplexOrder scope. No bridge errors; bridge built successfully. Fixed aggregate preserved as pending patch; active Unified restored to base.",
+    "build_time_unified_source": "unified-build-input.lean.txt",
+    "continuation_patch": "unified-pending.patch",
+    "fingerprint_algorithm": "scripts/build-status.py; pathlib path-component sort; replace active Unified with preserved original build-time source",
+    "logs": {
+      "build-unified-1.log": "2f25c9a17132100fec196e49eb1f80ffea2164215d8a3de0fbca10903cd25c12",
+      "wrapper-output.log": "2f25c9a17132100fec196e49eb1f80ffea2164215d8a3de0fbca10903cd25c12"
+    },
+    "limits": "No successful final aggregate or full build; module was compiled in the failed aggregate run. No fresh dependency bootstrap or independent kernel replay."
+  },
+  "independent_review": {
+    "reviewer": "/root/validation_inventory",
+    "mode": "read-only semantic source review; no independent build",
+    "status": "ACCEPTED",
+    "source_sha256": "efc14130d2638d163dfb384ef0ca18b58d104c4e66891b815beacaef225baece",
+    "pending_unified_sha256": "85c7f52c79ae275ba384a33bc65d06ce610af573beac20a85f77077af3ea20a9",
+    "coverage": "Internal \u00d7 spatial product ordering, traceLeft, channel/amplitude action, normalized POVM, nonzero visibility baseline, complex 3/8 witness, false controls; aggregate repaired candidate remains uncompiled."
+  },
+  "preservation": "Active Unified and all existing experiment records are unchanged; pending patch preserves prior namespace body byte-for-byte.",
+  "integration": "Queued for named integrator Choose a work topic; no main change, deployment, full build, or session reservation by this worker.",
+  "normal_hooks": "Passed, signing G. Bounds hook examined zero validation files, so it is inconclusive; exact unchanged Unified and absence of measurement edits establish preservation. sorry-db drift warning is deferred to integrator canonical regeneration; no bypass was used.",
+  "artifacts": {
+    "HANDOFF.md": {
+      "sha256": "f58ff52ed1390a03fed4ae24dd367b6854f16b375d522e0a3b5cb335a45ac7d0",
+      "bytes": 5380
+    },
+    "build-binding.json": {
+      "sha256": "dca229c638ea66fa45fa8ad9f7a3f718c5f90b8c1b21b37fe1cbbce079aab3c3",
+      "bytes": 1450
+    },
+    "build-bridge-1.log": {
+      "sha256": "8250bd8757d646b4bed67fa5e9ac43d5c99531aa04e3d44fbccb1a5a78ea3ce5",
+      "bytes": 87117
+    },
+    "build-bridge-2.log": {
+      "sha256": "7fc601b410aa9e6a2f7e7eaee2765ed4191891ca69e9db8c1ca449def7ad849c",
+      "bytes": 86106
+    },
+    "build-bridge-3.log": {
+      "sha256": "32ae94b98ddaf6245e2827b94a76e195dcaccc8e1f31afe83073691d9eae0db7",
+      "bytes": 89431
+    },
+    "build-bridge-4.log": {
+      "sha256": "0948776dfda2383f39fc884c4e4b477be165dafa9c1b6892c0f5021bd94813dc",
+      "bytes": 84062
+    },
+    "build-bridge-5.log": {
+      "sha256": "81d7c75da5c1f5df8dc053d8f7da4a7d5829d2953da04f10c9bd9e81ed92e05b",
+      "bytes": 88423
+    },
+    "build-status-original.json": {
+      "sha256": "772dc19326d0da7d151a9574b036985be55a57a3cf04ac9cddc214b5fb33cb91",
+      "bytes": 525
+    },
+    "build-unified-1.log": {
+      "sha256": "2f25c9a17132100fec196e49eb1f80ffea2164215d8a3de0fbca10903cd25c12",
+      "bytes": 1220348
+    },
+    "cache-provenance.json": {
+      "sha256": "2c9f6a5fe5ce01abc2f2bc12d19389535c6e9f27966b25168ce36d0ddd3fd1b6",
+      "bytes": 324
+    },
+    "preservation.json": {
+      "sha256": "6f758ed2b46b0c1a85ec2d4d457aea97a89810e5266447183b0258cec2387a27",
+      "bytes": 1150
+    },
+    "unified-build-input.lean.txt": {
+      "sha256": "6353bcd42d71ca0aa5f56a718b38071acf11d4f428939d0fb438a48f82c73b0b",
+      "bytes": 14589
+    },
+    "unified-pending.patch": {
+      "sha256": "41941f5f46c564c3e4d02ac22514fea286de49687719a28ac8419dd27d874be4",
+      "bytes": 10333
+    },
+    "wrapper-output.log": {
+      "sha256": "2f25c9a17132100fec196e49eb1f80ffea2164215d8a3de0fbca10903cd25c12",
+      "bytes": 1220348
+    }
+  }
+}
