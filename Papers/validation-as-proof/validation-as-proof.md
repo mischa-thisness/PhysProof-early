@@ -1,6 +1,6 @@
 <!-- Generated from index.html by scripts/export-validation-as-proof.py. Do not edit directly. -->
 
-PhysProof / Field notes 01An interactive methodology essay Rewritten 8 October 2026
+PhysProof / Field notes 01An interactive methodology essay Rewritten 8 October 2026 Milestone update · 13 October 2026
 
 # Validation as Proof.
 
@@ -9,6 +9,10 @@ What can a proof say about the world?
 [FOLLOW THE EVIDENCE ↓](#boundary)
 
 A proof can certify that recorded numbers satisfy a precise claim. The experiment, the interpretation, and the choice of claim still matter. This is a guide to making that boundary visible.
+
+Research milestone / 13 October 2026
+
+[Toward one computational account of many experiments →](#unification) Derived limits, shared mathematical mechanisms, and the connections still to prove.
 
 <a id="boundary"></a>
 
@@ -224,9 +228,110 @@ The [living validation catalogue](/validation) groups the benchmark statements a
 
 Aggregation: `PhysProof/Validation/Omnibus.lean`. Reports: `scripts/axiom-dependency-matrix.py` and `scripts/build-proof-atlas.py`. Explore the [Proof Atlas](/atlas) for source dependencies; inspect the selected theorem’s assumptions before interpreting the picture.
 
+<a id="unification"></a>
+
+06 / Research milestone · 13 October 2026
+
+## One model must carry more than one experiment.
+
+The goal is a single computational account whose shared laws constrain many experiments, with every connection open to inspection.
+
+The present aggregate theorem collects registered comparisons, rival-model exclusions, and selected derivations. Each new derivation strengthens a particular connection between a model and a quantity. Unification requires the connections themselves to become mathematical results.
+
+Two experiments belong to the same account when we can identify their common state space, laws, quantities and assumptions, and prove how each measurement follows. An import edge, a shared symbol, or the same numerical constant is insufficient.
+
+The useful next question is concrete: can an interference calculation, a communication limit and a copying limit use the same states, channels and measurement rules without changing their predictions?
+
+**M, θ**A specified model and shared parameters, constrained by independent inputs.
+
+**Sₑ**The preparation, dynamics and measurement setup for experiment e.
+
+**Jₑ**A verified calculation enclosing the model’s predicted observable.
+
+**Dₑ**The recorded data, compared under an explicit uncertainty and decision rule.
+
+This is the target architecture. The current two-field `TestablePrediction` interface supplies a bound and a measurement; it does not implement this entire chain.
+
+### The same parameters must face every test.
+
+For a proposed joint account of a named corpus E, the target has the order `∃ θ ∈ Θcal, ∀ e ∈ E, agrees(M, θ, Sₑ, Dₑ)`. Here Θcal is the parameter set constrained by independent calibration. The agreement relation needs a declared statistical or deterministic meaning. Choosing a different θ for each result would make a weaker claim.
+
+Some inputs legitimately vary with the apparatus. Their measurement, uncertainty and fitting role must be recorded. A joint account can fail: model exclusions and failed comparisons remain evidence. A general correctness theorem could cover every admissible setup within M; empirical evaluation still concerns the specified recorded corpus. No theorem here establishes agreement with every possible experiment.
+
+### What the new derivations contribute
+
+The finite teleportation model proves a sharp classical ceiling of **2/3** for the uniform average over six Pauli input states. The dense-coding model proves a sharp limit of **four perfectly distinguishable messages** for one transmitted qubit with preshared entanglement. The HOM model derives interference and a polarization visibility law **V = |a|²**. These are mechanisms and quantified bounds, beyond containment of a recorded number.
+
+Their reach remains specific: deterministic finite measure-and-prepare teleportation, single-use zero-error dense coding, and the stated ideal optical model. In the HOM model every visibility from zero to one is attainable by a suitable overlap. An independently calibrated overlap is therefore essential to a predictive test; the recorded HOM observations remain unreviewed as derivation trails.
+
+Inspect the model statements: [teleportation](/api/file?path=PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean), [dense coding](/api/file?path=PhysProof/Physics/Quantum/SuperdenseCoding.lean), and [HOM interference and attainable visibility](/api/file?path=PhysProof/Physics/Quantum/HongOuMandel.lean). The [live catalogue](/validation) separately reports benchmark records, reviewed derivation trails, source audits and build evidence.
+
+### Connections across domains
+
+These labels classify the connection described in each card. “Proved in the stated model” establishes a mathematical result; physical applicability still needs evidence. Open each card for the source and the next missing connection.
+
+**Quantum operations → communication and copyingProved in finite channel models**
+
+Teleportation, universal cloning and dense coding use positive quantum states and completely positive, trace-preserving maps. Teleportation’s measure-and-prepare channel preserves its stated Born probabilities; no one-to-two-qubit channel guarantees fidelity above 5/6 for both clones on every pure input, and an explicit channel attains that guarantee; local dense-coding encoders preserve the receiver’s marginal state and allow at most four perfect messages.
+
+**Established connection:** normalized spatial and polarized HOM amplitudes now give exactly the same coincidence probabilities when represented as density states, evolved through the unitary channel and measured by the binary POVM. The polarized model traces out unobserved internal modes. Experimental postselection and detector behavior still require their own model, and predictive visibility tests require independent overlap calibration.
+
+[Teleportation channel action](/api/file?path=PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean) · [Cloning bound](/api/file?path=PhysProof/Physics/Quantum/UniversalCloningBound.lean) · [Dense-coding converse](/api/file?path=PhysProof/Physics/Quantum/SuperdenseCoding.lean) · [HOM channel and measurement](/api/file?path=PhysProof/Physics/Quantum/HOMMeasurementBridge.lean) · [Polarization and partial trace](/api/file?path=PhysProof/Physics/Quantum/HOMMeasurementBridge.lean)
+
+**Energy → evolution timeProved for finite diagonal evolution**
+
+An explicit Schrödinger evolution preserves a normalized state’s norm. If that state becomes orthogonal to its initial state after time t, with nonnegative energy levels, its mean energy satisfies Et ≥ πℏ/2. A concrete example saturates the bound.
+
+**Next connection:** justify a particular device’s evolution and show which operations meet the orthogonalization hypothesis. This finite result does not establish a universal operation rate for arbitrary computing hardware; the older unrestricted interface remains axiom-backed.
+
+[Finite state action bound](/api/file?path=PhysProof/Physics/Quantum/MargolusLevitinFinite.lean) · [Unrestricted interface and scope](/api/file?path=PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean)
+
+**Atomic equations → constraints from spectral linesProved exclusion of specified approximations**
+
+Constructed nonzero radial solutions feed energy-ratio enclosures. A shared scale fitting the recorded 1S–2S interval fails the 2S–6P interval in the specified Dirac and recoil approximations. The modeled inputs are inhabited, and the mismatch imposes a lower requirement on omitted corrections.
+
+**Next connection:** derive and bound the remaining corrections within a common spectral and measurement model. Operator domains, completeness, QED contributions and apparatus response are not supplied by the interval exclusion.
+
+[Radial-model exclusion](/api/file?path=PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean) · [Required recoil remainder](/api/file?path=PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean)
+
+**Circuit geometry → entanglement entropyProved for a bounded-use preparation**
+
+Actual reduced density matrices are connected to the library’s partial trace. A grid state prepared from a product state by a circuit using each edge at most D times has entropy across a region bounded by 2D log(q) times its boundary size. Preparation geometry thus limits entanglement in the state it constructs.
+
+**Next connection:** derive an appropriate preparation bound from a physical Hamiltonian or a spectral gap. The separate boundary-squared bound for arbitrary normalized grid states is weaker. Neither result supplies a gravitational entropy law.
+
+[Partial-trace connection](/api/file?path=PhysProof/Physics/Quantum/GridEntropy.lean) · [Circuit boundary theorem](/api/file?path=PhysProof/Targets/GridCircuitBoundary.lean) · [General weaker bound](/api/file?path=PhysProof/Targets/GridIsoperimetry.lean)
+
+**Information → heat and workConditional accounting and numerical comparisons**
+
+The code proves logarithm enclosures, unit conversions and comparisons with recorded intervals. A rational Landauer accounting condition implies the corresponding real inequality. The accounting condition already includes an erasure-energy budget; that implication does not derive the physical cost of erasure.
+
+**Next connection:** construct a common memory, bath and work protocol that establishes the premises. The Szilard/Sagawa–Ueda inequality remains a cited physical premise, and the measurement “triangle” compares records without deriving them from one thermodynamic dynamics.
+
+[Accounting condition and consequence](/api/file?path=PhysProof/Foundations/Awareness/Thermo.lean) · [Information-engine premise](/api/file?path=PhysProof/Validation/InformationEngineTest.lean) · [Measurement triangle](/api/file?path=PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean)
+
+**Spacetime geometry → entropy boundsPhysical connection open**
+
+The present holographic entropy headline depends on an opaque physical axiom. Its companion assumes the entropy formula needed for the conclusion. The Landauer–Bekenstein “duality” result establishes positivity of formulas; it does not connect their physical realizations.
+
+**Next connection:** construct the spacetime, state and entropy assignment, then derive the bound under explicit geometric and matter assumptions. Finite circuit area bounds offer mathematical tools and examples, not this missing derivation.
+
+[Holographic assumption and companion](/api/file?path=PhysProof/Targets/HolographicEntropy.lean) · [Scope of formula positivity](/api/file?path=PhysProof/Physics/Quantum/BekensteinBound.lean)
+
+### Milestone ledger
+
+1. **Established: retain the existing aggregate.** The single theorem retains registered comparisons and exclusions, CHSH predictions, selected quantum protocols and hydrogen correction requirements. The mathematical content remains in the constituent results.
+2. **Established: derive protocol bounds and interference laws.** The new teleportation, dense-coding and HOM results have explicit model assumptions, witnesses and limiting cases. A recorded pass and a reviewed source remain separate evidence.
+3. **Established in the finite models: connect representations and extend the certificate.** The expanded theorem retains the earlier comparisons and exclusions and explicitly includes teleportation, dense-coding and HOM interference certificates together with the HOM density-state, channel and measurement equivalence. These checked connections add neither observations nor physical laws beyond the constituent models.
+4. **Open: share the physical inputs.** Fix model structure and parameter roles across a named collection of experiments. Independently measure apparatus inputs, record correlations and distinguish calibration data from evaluation data.
+5. **Open: certify executable predictions.** Implement terminating numerical routines with proved error bounds and a correctness theorem connecting their outputs to the model. A Lean theorem over noncomputable real or complex objects does not itself provide such a routine.
+6. **Open: test the common account.** Apply a declared uncertainty and decision rule to independent measurements; retain failures and test plausible corruptions. Proving the correctness of a checker does not prove that a physical model passes it.
+
+Expanded aggregate: [unified_validation_with_quantum_protocols](/api/file?path=PhysProof/Validation/Unified.lean). Operational visibility: [the overlap law in the shared measurement model](/api/file?path=PhysProof/Physics/Quantum/HOMMeasurementBridge.lean). Follow changing counts and review status in the [validation catalogue](/validation) and the dashboard’s Empirical Evidence modal. This ledger records a research direction and specific mathematical progress; it is not a percentage of physics explained.
+
 <a id="protocol"></a>
 
-06 / Beyond a passing comparison
+07 / Beyond a passing comparison
 
 ## Ask more of the evidence.
 
@@ -266,6 +371,10 @@ The distinction between verification and validation remains useful: one concerns
 5. CompCert. [Overview and semantic-preservation guarantee](https://compcert.org/man/manual001.html). Scope of verified compilation.
 6. Bobbin et al. (2024). [Formalizing chemical physics using the Lean theorem prover](https://doi.org/10.1039/D3DD00077J). *Digital Discovery* 3, 264–280.
 
+**Milestone update · 13 October 2026**
+
+Added a scoped goal for a shared computational model, a ledger of established and open work, and six source-linked connections across domains. The new section distinguishes finite quantum results, approximation exclusions, conditional thermodynamic accounting and the open gravitational connection. The original interval and mutation laboratories and the October 8 corrections remain intact. Changing counts stay in the live catalogue.
+
 **What this rewrite corrects · 8 October 2026**
 
 The earlier essay blurred a proved numerical comparison with scientific validation. This revision changes the thesis as well as the presentation.
@@ -279,4 +388,4 @@ The earlier essay blurred a proved numerical comparison with scientific validati
 
 The pre-rewrite HTML and Markdown, including the 26 July 2026 correction record, are preserved verbatim under `Papers/validation-as-proof/archive/`. The repository audit is `Papers/validation-as-proof/AUDIT-2026-10-08.md`. The current Markdown companion is generated from this page so that the published explanation and its text edition stay together.
 
-PhysProof · Validation as Proof · Methodology essay, rewritten 8 October 2026. Interactive calculations illustrate the stated predicates. The linked Lean declarations are the formal artifacts; this page does not run the Lean kernel.
+PhysProof · Validation as Proof · Rewritten 8 October 2026; milestone update 13 October 2026. Interactive calculations illustrate the stated predicates. The linked Lean declarations are the formal artifacts; this page does not run the Lean kernel.
