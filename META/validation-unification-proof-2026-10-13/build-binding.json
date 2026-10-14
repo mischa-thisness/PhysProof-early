@@ -1,0 +1,21 @@
+{
+  "status": "MODULE_SUCCESS_IN_FAILED_AGGREGATE_BUILD",
+  "source_revision_at_build": "6e6a59ec36c05874dc43829382b87d164657e56e",
+  "source_fingerprint_at_build": "5fc99eaec002e2fb564436779f97a51ac1a7968dfe2c9064fd375fd8c5ad7555",
+  "fingerprint_input_count": 745,
+  "inputs_unchanged_during_build": true,
+  "requested_target": "PhysProof.Validation.Unified",
+  "requested_target_exit_code": 1,
+  "compiled_module": "PhysProof.Physics.Quantum.HOMMeasurementBridge",
+  "compiled_module_sha256": "efc14130d2638d163dfb384ef0ca18b58d104c4e66891b815beacaef225baece",
+  "compiled_module_pure_kernel_guards": 18,
+  "failure": "Unified explicit PosSemidef certificate omitted ComplexOrder scope. No bridge errors; bridge built successfully. Fixed aggregate preserved as pending patch; active Unified restored to base.",
+  "build_time_unified_source": "unified-build-input.lean.txt",
+  "continuation_patch": "unified-pending.patch",
+  "fingerprint_algorithm": "scripts/build-status.py; pathlib path-component sort; replace active Unified with preserved original build-time source",
+  "logs": {
+    "build-unified-1.log": "2f25c9a17132100fec196e49eb1f80ffea2164215d8a3de0fbca10903cd25c12",
+    "wrapper-output.log": "2f25c9a17132100fec196e49eb1f80ffea2164215d8a3de0fbca10903cd25c12"
+  },
+  "limits": "No successful final aggregate or full build; module was compiled in the failed aggregate run. No fresh dependency bootstrap or independent kernel replay."
+}
