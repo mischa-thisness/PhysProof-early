@@ -10,12 +10,17 @@
   "modified_files": [
     "dashboard/src/assets/mascot.js",
     "dashboard/src/atlas/main.js",
+    "dashboard/src/atlas/shell.js",
     "dashboard/src/atlas/workspace-style.js",
     "dashboard/src/html/analytics-view.js",
     "dashboard/src/html/client-app.js",
     "dashboard/src/html/honest-ledger.js",
+    "dashboard/src/html/openai-math.html",
+    "dashboard/src/html/progress.js",
+    "dashboard/src/html/roadmap.js",
     "dashboard/src/html/session-continuity.js",
     "dashboard/src/html/shell.js",
+    "dashboard/src/html/unified-validation.html",
     "dashboard/src/index.js",
     "dashboard/src/lib/site-registry.js",
     "dashboard/src/styles/design-system.js"
@@ -35,7 +40,7 @@
       "command": "node tests/header-stats-regression.mjs",
       "exit_code": 0,
       "status": "PASS",
-      "assertions_passed": 26
+      "assertions_passed": 28
     },
     "dashboard_smoke": {
       "command": "node tests/dashboard-smoke.js",
@@ -47,8 +52,14 @@
       "command": "node tests/node-inspect-regression.js",
       "exit_code": 0,
       "status": "PASS",
-      "nodes_rendered": 506,
+      "nodes_rendered": 507,
       "uncaught_page_errors": 0
+    },
+    "atlas_render_workspace": {
+      "command": "node tests/atlas-render.mjs --workspace-only",
+      "exit_code": 0,
+      "status": "PASS",
+      "assertions_passed": 26
     },
     "interactive_features_e2e": {
       "status": "PASS",
@@ -60,8 +71,20 @@
         "5-Tab Node Inspect Navigation (All, Overview, Proofs & Mind, Lineage & Refs, Diagnostics) & Cognitive Autopsy Strategy Ribbon",
         "Enriched Graph Hover Minicard (setupHoverMinicard wired in renderGraph with phase, file path, gloss, stars, and blast radius)",
         "Session & Heartbeat SVG Artwork Lightbox Gallery (window.openSessionArtGallery, keyboard navigation, haiku & thumbnail strip)",
-        "Interactive /toys Physics Sandboxes (CHSH Bell Game, Quantum Darwinism Simulator, Proof Growth Curve)",
-        "Light Mode semantic dim CSS tokens (--green-dim, --amber-dim, --cyan-dim, --red-dim, --purple-dim)"
+        "Interactive /toys Physics Sandboxes (CHSH Bell Game, Quantum Darwinism Simulator, Proof Growth Curve) + direct links under Explore ▾ → Interactive Physics (/chsh, /darwinism, /explain/spectral-gap, /growth)",
+        "Light Mode semantic dim CSS tokens (--green-dim, --amber-dim, --cyan-dim, --red-dim, --purple-dim)",
+        "Graph URL State Persistence for selected node (?node=<id>) and timeline scrubber (?timeline=1)",
+        "Grounding Color Mode ('Grounding' button in graph controls + legend swatches for Directly Empirical, Derived, Structural, Open)",
+        "12-Stage Bootstrap Spine Bar ('✦ Spine' toggle above graph with interactive stage breakdown and 'Inspect module on graph →' action)",
+        "Upgraded Mobile/Tablet List View filtering by GRAPH_FILTERS/GRAPH_SEARCH and grouping by active GRAPH_LENS",
+        "Live View Pulse Banner (generateNarrative() wired into renderLiveView), Journal '⊙ focus' session filter pill, and j/k keyboard navigation skipping closed details",
+        "Cognitive Inflection Badges (⚡ surprise, ✓ proved, ✗ deadend, 💡 insight, ↻ pivot) on collapsed Session Continuity event groups",
+        "Awareness Live Self-Referential Mirror (A1–A4 Counterfactual Switchboard across all 16 combinations + Landauer Thermodynamic Scrubber)",
+        "Axiom Simulator 1-Click Counterfactual Presets (Mathlib Debt L2, Standard Physics L3, Extended Physics L4, Top 5 Bottlenecks, All Tracked) + Axiom Graveyard open by default",
+        "Falsifiers Interactive Sort Bar (Flagged first, By domain, Newest year, Alphabetical) & visual precision/status meter",
+        "Lessons clickable session badges linking directly to /live?session=N",
+        "Roadmap interactive decision-status filter pills & Progress Observatory companion cross-links",
+        "Atlas desktop-visible Tours & Time-lapse workbar triggers and Satellite sub-navigation strip (.ledger-nav)"
       ],
       "uncaught_page_errors": 0
     }

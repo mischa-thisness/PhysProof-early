@@ -546,6 +546,9 @@ kbd { font: inherit; padding: 0 5px; border: 1px solid var(--border2); border-ra
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+@media (max-width: 1023px), (max-height: 500px) {
+  .a-desktop-only { display: none !important; }
+}
 `;
 
 const BODY = String.raw`
@@ -562,6 +565,8 @@ const BODY = String.raw`
       <button class="a-btn a-primary" id="atlas-btn-explore" aria-pressed="false" aria-controls="atlas-explorer">Explore</button>
       <div class="a-menu-wrap"><button class="a-btn" id="atlas-btn-lens" aria-haspopup="menu" aria-expanded="false" title="Choose what the colours show">Honesty ⌄</button></div>
       <button class="a-btn" id="atlas-btn-book" aria-pressed="false" title="Read the companion chapters beside the map">Read</button>
+      <button class="a-btn a-desktop-only" id="atlas-btn-tour-quick" aria-pressed="false" title="Start a guided pathway tour across the proof">Tours</button>
+      <button class="a-btn a-desktop-only" id="atlas-btn-time-quick" aria-pressed="false" title="Scrub session history time-lapse (T)">Time-lapse</button>
       <button class="a-btn" id="atlas-btn-validation" aria-pressed="false" aria-controls="atlas-validation" title="Trace the experimental benchmark into one theorem">Validation</button>
       <details class="a-settings" id="atlas-settings">
         <summary class="a-btn">View</summary>

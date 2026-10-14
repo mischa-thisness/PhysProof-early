@@ -43,6 +43,10 @@ export const APP_DESIGN_CSS = String.raw`
 .pp-logo-col .logo-wrap { position:relative; width:100%; height:38px; min-height:38px; }
 .pp-logo-col .logo-wrap > svg { position:absolute; top:0; bottom:0; left:50%; width:auto!important; height:100%!important; max-width:none; transform:translateX(-50%); }
 .pp-logo-col .pp-meta-link { display:none!important; }
+@media (min-width: 1024px) {
+  .pp-logo-col #claude-nature-link { display:inline-flex!important; align-items:center; justify-content:center; font-size:9px; color:var(--purple); text-decoration:none; margin-top:2px; opacity:0.85; }
+  .pp-logo-col #claude-nature-link:hover { opacity:1; text-decoration:underline; }
+}
 /* The same document destinations remain in Explore > Docs at every width. */
 .pp-header-nav { display:flex; align-items:center; gap:6px!important; flex:0 1 auto!important; margin-left:auto!important; }
 .nav-link { min-height:38px; padding:6px 12px; border:1px solid var(--border2); border-radius:var(--radius-sm); background:var(--bg1); color:var(--text2); font:600 14px/1.2 var(--font-ui); }
@@ -179,7 +183,7 @@ export const APP_DESIGN_CSS = String.raw`
 .journal-entry-header { padding:14px 16px; }
 .journal-session { font:500 13px var(--font-mono); }
 .journal-entry-title { font:600 16px/1.4 var(--font-ui); }
-.journal-entry-body { font:16px/1.65 var(--font-ui); padding:0 18px 18px; }
+.journal-entry-body,.journal-entry .journal-body,.journal-entry .journal-content { font:16px/1.65 var(--font-ui); padding:0 18px 18px; }
 .sc-live .sc-outcome { font-size:16px; line-height:1.65; }
 .sc-live .sc-title { font-family:var(--font-reading); font-size:23px; letter-spacing:-.01em; }
 .event { padding:16px; border-bottom:1px solid var(--border); }
