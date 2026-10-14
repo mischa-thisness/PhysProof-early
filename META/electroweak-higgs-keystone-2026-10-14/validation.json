@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-14T22:55:20+00:00",
+  "task": "electroweak-higgs-keystone-2026-10-14",
+  "owner": "Gemini lead proof architect",
+  "branch": "gemini/electroweak-higgs",
+  "source_base": "dfdcdf4141ae4d94573de65b72c0f802dff430f4",
+  "source_path": "PhysProof/Physics/GUT/ElectroweakHiggs.lean",
+  "source_sha256": "676049d9918e98abcf42ffeba5df5355b244016ad95efa2c4a90cb2e7915ef35",
+  "command": "PHYSPROOF_AGENT=\"Gemini lead\" PHYSPROOF_INVESTIGATION_ID=\"electroweak-higgs-keystone-2026-10-14\" LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.GUT.ElectroweakHiggs",
+  "final_build": {
+    "exit": 0,
+    "jobs": 8288,
+    "actual_module_seconds": 4.6,
+    "no_sorry_guards": 8,
+    "pure_kernel_guards": 8,
+    "printed_standard_axiom_closures": 3,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "own_warnings": 0,
+    "own_errors": 0
+  },
+  "existing_statements_modified": false,
+  "root_import_modified": false,
+  "requested_root_import": "import PhysProof.Physics.GUT.ElectroweakHiggs"
+}
