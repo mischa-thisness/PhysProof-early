@@ -500,7 +500,20 @@ function boot() {
       const key = $('atlas-map-key');
       key.firstElementChild.textContent = lensNames[st.lens] || 'Honesty';
       key.title = lensHints[st.lens] || '';
-      for (const span of Array.from(key.children).slice(1)) span.hidden = st.lens !== 'purity';
+      for (const span of Array.from(key.children).slice(1)) {
+        if (span.classList.contains('a-key-dynamic')) continue;
+        span.hidden = st.lens !== 'purity';
+      }
+      let dynKey = key.querySelector('.a-key-dynamic');
+      if (!dynKey) {
+        dynKey = document.createElement('span');
+        dynKey.className = 'a-key-dynamic';
+        dynKey.style.cssText = 'pointer-events:auto;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px';
+        dynKey.onclick = () => togglePanel('legend');
+        key.appendChild(dynKey);
+      }
+      dynKey.hidden = st.lens === 'purity';
+      dynKey.textContent = (lensHints[st.lens] || 'Coloured by ' + (lensNames[st.lens] || st.lens)) + ' · Key ↗';
       updateSafeArea(); labelsDirty = true; renderer.overlayChanged();
     }
     els.btnExplore.addEventListener('click', () => toggleExplorer());
