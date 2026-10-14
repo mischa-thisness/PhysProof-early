@@ -278,19 +278,38 @@ def load_scholarly():
     return mod
 
 
-def research_citation(citation_text, scholarly, dry_run=False):
+def extract_url_doi(url):
+    """Extract a DOI embedded in a doi.org or publisher URL, if present."""
+    if not url:
+        return None
+    m = re.search(r'doi\.org/(10\.\d{4,9}/[^\s,;)>\]"\']+)', url, re.I)
+    if m:
+        return m.group(1).rstrip('.,;')
+    return None
+
+
+def research_citation(citation_text, scholarly, dry_run=False, entry=None):
     """Research a single citation using scholarly APIs.
 
     Returns dict with: title, authors, year, doi, arxiv_id, pmid, pmcid,
     abstract, citation_count, open_access_url, url
     """
     parsed = parse_citation(citation_text)
+    if entry:
+        url_doi = extract_url_doi(entry.get('url'))
+        if url_doi and not parsed['doi']:
+            parsed['doi'] = url_doi
+        elif entry.get('doi') and not parsed['doi']:
+            parsed['doi'] = entry['doi']
+        if not parsed['arxiv_id']:
+            url_parsed = parse_citation(entry.get('url') or '')
+            parsed['arxiv_id'] = entry.get('arxiv') or url_parsed.get('arxiv_id')
     result = {
         'title': None, 'authors': [], 'year': None,
         'doi': parsed['doi'], 'arxiv_id': parsed['arxiv_id'],
         'pmid': parsed.get('pmid'), 'pmcid': parsed.get('pmcid'),
         'abstract': None, 'citation_count': None,
-        'open_access_url': None, 'url': None,
+        'open_access_url': None, 'url': entry.get('url') if entry else None,
     }
 
     if dry_run:
@@ -869,6 +888,9 @@ def main():
     parser.add_argument('--strip-bad', action='store_true',
                         help='With --audit-untitled --verify-suspects: delete identifier lines\n'
                              'judged CONFIRMED-BAD or LIKELY-BAD (citation text preserved)')
+    parser.add_argument('--audit-mismatches', action='store_true',
+                        help='OFFLINE: list entries where url embeds a doi.org/<DOI1> that '
+                             'contradicts the entry doi: <DOI2> field')
     parser.add_argument('--self-test', action='store_true',
                         help='Run the title-check guard self-test (exit 0/2)')
     args = parser.parse_args()
@@ -884,6 +906,10 @@ def main():
     total_entries = sum(len(v) for v in all_citations.values())
     enriched_count = sum(1 for entries in all_citations.values() for e in entries if is_enriched(e))
     unenriched_count = total_entries - enriched_count
+
+    if args.audit_mismatches:
+        audit_url_doi_mismatches(all_citations)
+        return
 
     if args.audit_untitled:
         suspects = audit_untitled_enrichments(all_citations)
@@ -956,7 +982,7 @@ def main():
             if args.verbose or args.dry_run:
                 print(f"\n  Researching: {citation[:80]}...")
 
-            research = research_citation(citation, scholarly, dry_run=args.dry_run)
+            research = research_citation(citation, scholarly, dry_run=args.dry_run, entry=entry)
             researched += 1
 
             if args.dry_run:
@@ -1344,7 +1370,17 @@ def _self_test():
           res_dummy['url'] == 'https://doi.org/10.1073/pnas.1315642110'
           and 'PMC3799354' in (res_dummy['open_access_url'] or ''))
 
-    total = 14
+    check('extract_url_doi extracts DOI from doi.org URL',
+          extract_url_doi('https://doi.org/10.1103/PhysRevD.10.2445') == '10.1103/PhysRevD.10.2445')
+
+    r_hint = research_citation(
+        'Wilson 1974', None, dry_run=True,
+        entry={'citation': 'Wilson 1974', 'url': 'https://doi.org/10.1103/PhysRevD.10.2445'}
+    )
+    check('research_citation honors entry url DOI on untitled label',
+          r_hint.get('doi') == '10.1103/PhysRevD.10.2445')
+
+    total = 16
     if failures:
         print(f"enrich-references self-test: FAILED ({total - len(failures)}/{total})")
         for f in failures:
@@ -1353,6 +1389,35 @@ def _self_test():
     print(f"enrich-references self-test: {total}/{total} OK "
           "(rejects the s738 mis-grafts, keeps legitimate book enrichment, verifies Tier 1 resolvers)")
     return 0
+
+
+def audit_url_doi_mismatches(all_citations):
+    """OFFLINE audit for entries whose url: embeds a doi.org/<DOI1> that
+    contradicts the entry's doi: <DOI2> field (pre-s738 surname-only grafts
+    overwriting entries that already carried an authoritative url: DOI)."""
+    mismatches = []
+    for filepath in sorted(all_citations):
+        for e in all_citations[filepath]:
+            url_doi = extract_url_doi(e.get('url'))
+            doi_val = (e.get('doi') or '').strip()
+            if url_doi and doi_val and url_doi.lower() != doi_val.lower():
+                mismatches.append({
+                    'file': filepath,
+                    'citation': e.get('citation', ''),
+                    'url_doi': url_doi,
+                    'grafted_doi': doi_val,
+                    'grafted_arxiv': e.get('arxiv'),
+                    'grafted_oa': e.get('open_access'),
+                })
+    print("\nURL-DOI vs DOI-field mismatch audit (offline, no API calls)")
+    print(f"  entries where url: https://doi.org/<DOI1> != doi: <DOI2>: {len(mismatches)}")
+    for row in mismatches:
+        print(f"\n  {row['file']}: {row['citation']}")
+        print(f"    authoritative url_doi : {row['url_doi']}")
+        print(f"    grafted doi           : {row['grafted_doi']}")
+        if row.get('grafted_arxiv') or row.get('grafted_oa'):
+            print(f"    grafted arxiv / oa    : arxiv={row.get('grafted_arxiv')} oa={row.get('grafted_oa')}")
+    return mismatches
 
 
 if __name__ == '__main__':

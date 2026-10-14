@@ -142,9 +142,70 @@ Executed via the `science` plugin Tier 2 scripts (`uniprot_tools.py`, `interpro_
    - **PMID Discrepancy Flagged by `pubmed_lookup`:** Testing `PMID:30326006` revealed that it resolves to Robertson et al. (*JAMA Neurol* 2019, `doi:10.1001/jamaneurol.2018.3077`, *"Effect of Gabapentin vs Pregabalin on Pain Intensity in Adults With Chronic Sciatica"*), demonstrating why automated `pubmed_lookup` checking in `scholarly-search.py` and `enrich-references.py` is essential when curating biomedical PMIDs.
 2. **NCBI `ecitmatch` Verification:**
    - Querying `pubmed_ecitmatch([{"journal": "Proc Natl Acad Sci U S A", "year": "2013", "volume": "110", "first_page": "16301", "author": "Dubuis", "key": "Dubuis2013"}])` returned `PMID:24089448` (`100%` exact citation match).
-3. **Codebase-Wide Untitled Reference Audit (`python3 scripts/enrich-references.py --audit-untitled`):**
-   - Scanned all `/- REFERENCES ... -/` blocks across `PhysProof/` and identified **58 legacy pre-s738 untitled entries carrying DOIs/arXiv IDs** across 19 Lean modules (including `PhysProof/Validation/QuantumInfo/EntanglementDistillationTest.lean`, `PhysProof/Validation/ParticlePhysics/QEDVertexTest.lean`, `PhysProof/Validation/ParticlePhysics/CKMMatrixTest.lean`, `PhysProof/Validation/CondensedMatter/SuperconductivityTest.lean`, `PhysProof/Foundations/InformationTheory/LandauerBound.lean`, and `PhysProof/Foundations/Cognition/CognitiveArchitecture.lean`).
-   - All new/modified reference entries in [`PhysProof/Validation/CollectiveComputationTest.lean`](../../PhysProof/Validation/CollectiveComputationTest.lean) carry full verified titles, authors, venues, years, DOIs, and arXiv IDs.
+3. **Codebase-Wide Untitled & URL-DOI Mismatch Reference Audits (`--audit-untitled` & `--audit-mismatches`):**
+   - Scanned all `/- REFERENCES ... -/` blocks across `PhysProof/` and identified **58 legacy pre-s738 untitled entries** (`--audit-untitled`) and **134 `url_doi != doi` mismatches** (`--audit-mismatches`), caused by a pre-existing bug in `enrich-references.py` where `research_citation` ignored `entry['url']` (`https://doi.org/<AUTHORITATIVE_DOI>`) and ran surname-only text searches on short labels like `Wilson 1974`, `Bloch 1929`, `Politzer 1973`, `Zurek 2003`, and `Landauer 1961`.
+   - Fixed `research_citation` in [`scripts/enrich-references.py`](../../scripts/enrich-references.py) (`extract_url_doi` + `entry` hint propagation, verified by self-tests #15–16) so that entries carrying `url: https://doi.org/<DOI>` resolve via Strategy 1 (authoritative DOI lookup) rather than text search.
+
+---
+
+### 3.5 Audit E: Physics Primary-Source & Reference Audit (Lattice QCD, Particle Physics, Quantum Darwinism, Molecular Physics)
+
+Using `scholarly-search.py --download-arxiv-source` (`export.arxiv.org/e-print/`), OpenAlex, Europe PMC, Crossref, and the `science` plugin's `pubchem-database`, we audited the primary LaTeX sources and reference blocks of the physics validation and core physics modules flagged in `META/experimental-validation-2026-10-07/`:
+
+#### 3.5.1 Solving the `TopQuarkTest.top_mass_atlas` ($172.52 \pm 0.42\text{ GeV}$) Provenance Mystery (`arXiv:2402.08713`)
+- **Background:** In `META/experimental-validation-2026-10-07/ledger-particle_qft.md` (§4 item 1) and [`PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean`](../../PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean) (lines 33–45), `top_mass_atlas` ($172.52 \pm 0.42\text{ GeV}$) was marked `CITATION DEFECT (s921): no primary source for 172.52 ± 0.42 GeV was found` because the abstract of `arXiv:2402.08713` (*Phys. Rev. Lett.* 132, 261902, 2024, `doi:10.1103/PhysRevLett.132.261902`) only states the joint LHC combination $172.52 \pm 0.14\text{ (stat)} \pm 0.30\text{ (syst)} = 172.52 \pm 0.33\text{ GeV}$.
+- **Resolution via `arxiv_download_source("2402.08713")` (`TOP-22-001_temp.tex`, SHA-256 `6ae1f2b62fa4b772e0acff023577f4c0109d25d1dc92b96049f7b31eb8c64fe9`):**
+  - Line 243 and Table 1 (`\label{tab:MethodAimpacts}`, lines 290–319) report the three combinations side-by-side:
+    - **Joint LHC (ATLAS+CMS) combination (L267, Table 1 col 1):** $m_t = 172.52 \pm 0.14\text{ (stat)} \pm 0.30\text{ (syst)}\text{ GeV}$ ($\text{Total} = \mathbf{0.33\text{ GeV}}$).
+    - **CMS-only 7+8 TeV combination (L243, Table 1 col 3):** $m_t = 172.52 \pm 0.14\text{ (stat)} \pm 0.39\text{ (syst)}\text{ GeV}$ ($\text{Total} = \sqrt{0.14^2 + 0.39^2} = \mathbf{0.42\text{ GeV}}$).
+    - **ATLAS-only 7+8 TeV combination (L243, Table 1 col 2):** $m_t = 172.71 \pm 0.25\text{ (stat)} \pm 0.41\text{ (syst)}\text{ GeV}$ ($\text{Total} = \sqrt{0.25^2 + 0.41^2} = \mathbf{0.48\text{ GeV}}$).
+  - Thus **$172.52 \pm 0.42\text{ GeV}$ comes from Table 1 (col 3) and L243 of the exact same paper (`arXiv:2402.08713`, `10.1103/PhysRevLett.132.261902`)** — it is the CMS-only 7+8 TeV combination (which shares the $172.52\text{ GeV}$ central value and $0.14\text{ GeV}$ statistical uncertainty with the joint LHC combination, as L269–270 explicitly notes), while the ATLAS-only combination in that paper is $172.71 \pm 0.48\text{ GeV}$.
+
+#### 3.5.2 Lattice QCD Glueball Mass Spectrum & String Tension (`GlueballTest.lean`)
+Extracted the primary LaTeX sources of all three lattice QCD glueball papers cited in [`PhysProof/Validation/ParticlePhysics/GlueballTest.lean`](../../PhysProof/Validation/ParticlePhysics/GlueballTest.lean):
+1. **Athenodorou & Teper (*JHEP* 11 (2020) 172, `doi:10.1007/JHEP11(2020)172`, `arXiv:2007.06422`, `paper.tex` SHA-256 `de8e8d4b95d8c29beecc75602d546a81419cf3f2c2913d13b7a0868ad1a2e3ff`):**
+   - Verified continuum $SU(3)$ dimensionless ratios in Table 17 (`L2593–2602`) and text (`L885`, `L980`):
+     - $M_{0^{++}}/\sqrt{\sigma} = 3.405(21)$ (variational ground state) and $3.391(23)$ (correlator fit, L885)
+     - $M_{2^{++}}/\sqrt{\sigma} = 4.894(22)$ (L2595)
+     - $M_{0^{-+}}/\sqrt{\sigma} = 5.276(45)$ (L2593)
+     - Continuum Sommer-to-string-tension ratio $r_0\sqrt{\sigma} = 1.160(6)$ (L2602), corresponding to $\sqrt{\sigma} = 1.160(6)/r_0 = 485(6)\text{ MeV}$ at $r_0 = 0.472(5)\text{ fm}$ (L980).
+2. **Chen et al. (*Phys. Rev. D* 73, 014516, 2006, `doi:10.1103/PhysRevD.73.014516`, `arXiv:hep-lat/0510074`, `paper.tex` SHA-256 `ead4f79794af1211416b39b646d543a038fb0d8268116f6073dc4a16cc7290aa`):**
+   - Verified Table IV/V (`L2304–2310`): scale set exclusively via $r_0^{-1} = 410(20)\text{ MeV}$, giving $r_0 m(0^{++}) = 4.16(11)(4) \implies 1710(50)(80)\text{ MeV}$, $r_0 m(2^{++}) = 5.83(5)(6) \implies 2390(30)(120)\text{ MeV}$, $r_0 m(0^{-+}) = 6.25(6)(6) \implies 2560(35)(120)\text{ MeV}$.
+3. **Morningstar & Peardon (*Phys. Rev. D* 60, 034509, 1999, `doi:10.1103/PhysRevD.60.034509`, `arXiv:hep-lat/9901004`, `spectrum.tex` SHA-256 `0623e16236aa71debaaa80949b9d21fbce4c35a91803c42896958f1effe225b8`):**
+   - Verified Table VIII (`L1163–1172`): scale set via $r_0^{-1} = 410(20)\text{ MeV}$, giving $r_0 m(0^{++}) = 4.21(11)(4) \implies 1730(50)(80)\text{ MeV}$, $r_0 m(2^{++}) = 5.85(2)(6) \implies 2400(25)(120)\text{ MeV}$, $r_0 m(0^{-+}) = 6.33(7)(6) \implies 2590(40)(130)\text{ MeV}$.
+
+#### 3.5.3 Particle Physics Preprints Previously Unreadable from Abstracts (`ledger-particle_qft.md` §5)
+- **ATLAS Strong Coupling $\alpha_s(m_Z)$ (`arXiv:2309.12986`, `ANA-STDM-2023-01-PAPER.tex`, SHA-256 `c838fb460d979463e91354b3075635f5cec11c3bbaed6f5cfffa5ba568ce041c`):**
+  - Verified $\alpha_s(m_Z) = 0.1183 \pm 0.0009$ from the $Z$-boson transverse-momentum recoil distribution at $\sqrt{s} = 8\text{ TeV}$ (L42, L677), plus the companion *EPJC* 2024 publication (`doi:10.1140/epjc/s10052-023-12373-2`).
+- **NuFIT 6.0 Neutrino Oscillation Global Fit (`arXiv:2410.05380`, *JHEP* 12 (2024) 216, `doi:10.1007/JHEP12(2024)216`, `paper-11.tex` SHA-256 `0e7cf5aedd2f84a1fafdf0757bd13585c8e06c466b552fa7c60ffc46cbb5bae8`):**
+  - Extracted Table 1 (`L320–400`, IC24 with SK-atm, Normal Ordering): $\sin^2\theta_{12} = 0.308^{+0.012}_{-0.011}$, $\Delta m^2_{21} = 7.49^{+0.19}_{-0.19} \times 10^{-5}\text{ eV}^2$, $\sin^2\theta_{13} = 0.02215^{+0.00056}_{-0.00058}$, $\Delta m^2_{3\ell} = +2.513^{+0.021}_{-0.019} \times 10^{-3}\text{ eV}^2$ ($+2.534^{+0.025}_{-0.023} \times 10^{-3}\text{ eV}^2$ IC19 without SK-atm).
+
+#### 3.5.4 Quantum Darwinism Photonic & Superconducting Experiments (`QuantumDarwinismTest.lean`)
+1. **Chen et al. (*Science Bulletin* 64:580–585, 2019, `doi:10.1016/j.scib.2019.03.032`, `arXiv:1808.07388`, `Quantum_Darwinism_main.tex` SHA-256 `07ee8979ca9b006ad058c547d3dd32ec49a2920fa8957102e0d55b45a629a608`):**
+   - Verified L143: setting $\vec{\theta}_A$ fidelity $0.859 \pm 0.002$ and purity $0.777 \pm 0.004$; setting $\vec{\theta}_B$ fidelity $0.703 \pm 0.004$ and purity $0.692 \pm 0.006$.
+   - **New Primary-Source Finding (L113–115, L145):** In addition to state fidelity and purity, L145 reports error-barred measurements of **einselection** via the disappearance of the system qubit's relative-entropy quantum coherence in the pointer basis, $C(\rho_S) = H_{\text{cl}}(\rho_S) - H(\rho_S)$: **$0.001 \pm 0.004$ bits** in process $\vec{\theta}_A$ and **$0.020 \pm 0.006$ bits** in process $\vec{\theta}_B$. This directly addresses the gap noted in `ledger-quantum_info.md` (§6 line 85) between `QuantumDarwinismTest.lean` and the pointer-state decoherence theorems in `Einselection.lean`.
+2. **Zhu, Salice, Touil et al. (*Science Advances* 2025, `doi:10.1126/sciadv.adx6857`, `PMID:40749052`, `PMCID:PMC12315987`, `arXiv:2504.00781`, `main.tex` SHA-256 `a5643ef8...`):**
+   - Verified L303: *"The experimentally measured $\mathcal{I}$ for $m=4$ at $\theta=\pi/2$ is about 1.83"* (confirming `QuantumDarwinismTest.lean` Honesty Note 1 that no $\pm\sigma$ is printed in text for the 1.83 value; error bars are graphical over 5 runs in Fig. 3C).
+
+#### 3.5.5 Molecular & Chemical Physics (`COVibrationTest.lean`)
+- Cross-verified $^{12}\text{C}^{16}\text{O}$ (`PubChem CID 281`, `InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N`, molecular weight $28.010\text{ g/mol}$, exact monoisotopic mass $27.994914619\text{ Da}$) and verified that $\Delta G(1/2) = \omega_e - 2\omega_e x_e = 2143.23696\text{ cm}^{-1}$ and $\Delta G(3/2) = \omega_e - 4\omega_e x_e = 2116.66034\text{ cm}^{-1}$ (`ratio = 105833017 / 107161848 = 0.9875997752...`) in [`PhysProof/Validation/COVibrationTest.lean`](../../PhysProof/Validation/COVibrationTest.lean) match the Huber & Herzberg (1979, `doi:10.1007/978-1-4757-0961-2`) constants $\omega_e = 2169.81358\text{ cm}^{-1}$, $\omega_e x_e = 13.28831\text{ cm}^{-1}$.
+
+#### 3.5.6 High-Priority Corrupted Physics References Cataloged by `--audit-mismatches`
+Our new `python3 scripts/enrich-references.py --audit-mismatches` scan identified **134 entries** across `PhysProof/` where a hand-curated `url: https://doi.org/<AUTHORITATIVE_DOI>` was contradicted by a pre-s738 grafted `doi:`:
+
+| Physics / Math Module | Citation Header | Authoritative `url` DOI | Corrupted `doi:` Field (and Grafted Paper) |
+| :--- | :--- | :--- | :--- |
+| `PhysProof/Physics/CondensedMatter/BlochTheory.lean` | `PAPER: Bloch 1929` | `10.1007/BF01339455` (*Z. Phys.* 52, 555) | `10.1001/archderm.1929.02380200003001` (*Arch. Dermatol. Syphilol.* 1929) + `arxiv: 2008.11630v1` |
+| `PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean` | `PAPER: Politzer 1973` | `10.1103/PhysRevLett.30.1346` (*PRL* 30, 1346) | `10.2307/3585686` (*TESOL Quarterly*) + `arxiv: 2203.12030v2` |
+| `PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean` | `PAPER: Balaban 1984-1989` | `10.1007/BF01215223` (*Commun. Math. Phys.*) | `10.1021/ed061p766` (*J. Chem. Educ.* 1984) |
+| `PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean` & `Targets/SpectralGapHierarchy.lean` | `PAPER: Wilson 1974` | `10.1103/PhysRevD.10.2445` (*PRD* 10, 2445) | `10.1007/978-1-349-02417-9` (*Engineering Hydrology*) + `arxiv: 1412.1355v1` (*MNRAS* sunspot paper) |
+| `PhysProof/Physics/CondensedMatter/BandGap.lean` & `TightBinding.lean` | `PAPER: Su, Schrieffer & Heeger 1979` | `10.1103/PhysRevLett.42.1698` (*PRL* 42, 1698) | `10.29172/2ac8fe5c-f63f-4ae6-9b8e-753e85cb9c52` |
+| `PhysProof/Physics/Classical/Maxwell.lean` | `PAPER: Maxwell 1865` | `10.1098/rstl.1865.0008` (*Phil. Trans. R. Soc.*) | `10.5479/sil.423156.39088007130693` (Smithsonian scan) |
+| `PhysProof/Physics/QFT/Axioms/CPTTheorem.lean` | `PAPER: Jost 1957` / `Lüders 1954` | `10.5169/seals-112823` / `10.1007/BF02750680` | `10.4064/aa110-1-5` (*Acta Arith.*) / `10.1007/978-94-007-2739-7_911` (*Clin. Neuropsychol.*) |
+| `PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean` | `PAPER: Epstein & Glaser 1973` | `10.1016/0246-0211(73)90022-4` (*Ann. Inst. H. Poincaré*) | `10.1016/s0042-6822(73)81008-6` (*Virology* 1973) |
+| `PhysProof/Foundations/QuantumDarwinism/{Einselection,Envariance,Redundancy}.lean` | `PAPER: Zurek 1981 / 2003 / 2005 / 2009` | `10.1103/PhysRevD.24.1516`, `10.1103/RevModPhys.75.715`, `10.1103/PhysRevA.71.052105`, `10.1038/nphys1202` | `10.1007/978-1-4684-3941-0_19` and `10.1103/physics.2.54` |
+| `PhysProof/Foundations/Probability/BornRuleFromBits.lean` | `PAPER: Gleason 1957` | `10.1512/iumj.1957.6.56050` (*J. Math. Mech.*) | `10.2307/211607` (*Amer. Hist. Rev.*) |
+| `PhysProof/Foundations/CellularAutomata.lean` & `Targets/DigitalPhysicsBootstrap.lean` | `PAPER: Landauer 1961` | `10.1147/rd.53.0183` (*IBM J. Res. Dev.*) | `10.1126/science.134.3489.1572` (*Science* 1961 immunology) |
 
 ---
 
@@ -153,6 +214,8 @@ Executed via the `science` plugin Tier 2 scripts (`uniprot_tools.py`, `interpro_
 | Check | Command | Result |
 | :--- | :--- | :--- |
 | `scholarly-search.py` unit test suite | `python3 scripts/scholarly-search.py --self-test` | `ALL 6 TEST SUITES PASSED` |
-| `enrich-references.py` unit test suite | `python3 scripts/enrich-references.py --self-test` | `self-test: 14/14 OK` |
+| `enrich-references.py` unit test suite | `python3 scripts/enrich-references.py --self-test` | `self-test: 16/16 OK` |
 | Lean 4 target build (`CollectiveComputationTest`) | `LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Validation.CollectiveComputationTest` | `Build completed successfully (8348 jobs)`, 0 sorrys |
 | Untitled reference audit | `python3 scripts/enrich-references.py --audit-untitled` | 58 legacy entries cataloged (`SHA-256: f90f7278d03eecc689971424258e933ac87422e194f6cddfde915b76abc6df64`) |
+| URL-DOI vs DOI mismatch audit | `python3 scripts/enrich-references.py --audit-mismatches` | 134 pre-s738 URL-DOI mismatches cataloged across `PhysProof/` |
+
