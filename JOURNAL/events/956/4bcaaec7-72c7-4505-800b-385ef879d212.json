@@ -1,0 +1,18 @@
+{
+  "type": "discovery",
+  "target": "reference_corruption_audit_367_entries",
+  "message": "Repository-wide audit of 999 reference entries across 298 Lean files uncovered 367 corrupted entries across 117 files: 117 url_doi!=doi mismatches, 134 false title-search DOI grafts (book reviews, conference summaries, wrong papers), 41 unresolvable DOIs, and 38 folklore/Mathlib notes with hallucinated citations.",
+  "timestamp": "2026-10-15T01:25:44.608590+00:00",
+  "git_hash": "2533ecbf9",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like auditing a museum's display cases and discovering that a third of the plaques had been swapped by an automated label-maker that matched only a single word in the title—attaching book-review labels and unrelated conference tags to original artifacts.",
+  "analogy_conf": 91,
+  "analogy_breaks": "The Lean theorems themselves remained kernel-verified; the corruption was confined to the structured /- REFERENCES -/ provenance blocks.",
+  "event_id": "4bcaaec7-72c7-4505-800b-385ef879d212",
+  "session_id": "956",
+  "investigation_id": "science-reference-repair-2026-10-14",
+  "agent": "Claude Fable",
+  "attribution": "explicit"
+}

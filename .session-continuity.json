@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-13T22:46:27.678052Z",
-  "source_revision": "501f82d79826ff9e0852037e1668b2ec44fe2721",
+  "generated_at": "2026-10-15T02:33:31.706778Z",
+  "source_revision": "b81160d6c11ca9d94d5503913ad27b4219e3e272",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -4399,6 +4399,166 @@
           "recorded_at": "2026-10-13T16:42:03.642933Z",
           "evidence_valid": true,
           "record_path": "JOURNAL/continuity/s954-codex-link-outcome.json",
+          "conflict": false
+        }
+      ]
+    },
+    "955": {
+      "id": "s955-lifecycle-capsule",
+      "kind": "session",
+      "title": "A real session exposes stale telemetry provenance",
+      "outcome": "Reviewed lifecycle changes landed; the complete real startup passed and reused healthy daemons. The run exposed older-session elapsed telemetry, which remains pending repair at this checkpoint.",
+      "changes": [
+        "Explicit unknown transcript evidence and dated liveness semantics landed.",
+        "Daemon identity and advancing heartbeats confirmed startup reuse.",
+        "Opening briefing preserved before closeout."
+      ],
+      "uncertainty": "Normal closeout, restarted producer health, background replay and final publication are not yet verified; actual Codex documentation coverage is undetermined.",
+      "next_decision": "Complete normal closeout and repair session-bound vitals before final public verification.",
+      "schema_version": 1,
+      "author": "Codex designated lifecycle integrator",
+      "session_id": "955",
+      "investigation_id": "session-process-runtime-2026-10-13",
+      "evidence": [
+        {
+          "label": "Actual session record",
+          "path": "JOURNAL/session-955.md"
+        },
+        {
+          "label": "Startup receipt",
+          "path": "META/session-process-landing-2026-10-13/runtime/startup-command.json"
+        }
+      ],
+      "recorded_at": "2026-10-13T22:51:20.941220Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s955-lifecycle-capsule.json",
+      "conflict": false,
+      "records": [
+        {
+          "id": "s955-lifecycle-capsule",
+          "kind": "session",
+          "title": "A real session exposes stale telemetry provenance",
+          "outcome": "Reviewed lifecycle changes landed; the complete real startup passed and reused healthy daemons. The run exposed older-session elapsed telemetry, which remains pending repair at this checkpoint.",
+          "changes": [
+            "Explicit unknown transcript evidence and dated liveness semantics landed.",
+            "Daemon identity and advancing heartbeats confirmed startup reuse.",
+            "Opening briefing preserved before closeout."
+          ],
+          "uncertainty": "Normal closeout, restarted producer health, background replay and final publication are not yet verified; actual Codex documentation coverage is undetermined.",
+          "next_decision": "Complete normal closeout and repair session-bound vitals before final public verification.",
+          "schema_version": 1,
+          "author": "Codex designated lifecycle integrator",
+          "session_id": "955",
+          "investigation_id": "session-process-runtime-2026-10-13",
+          "evidence": [
+            {
+              "label": "Actual session record",
+              "path": "JOURNAL/session-955.md"
+            },
+            {
+              "label": "Startup receipt",
+              "path": "META/session-process-landing-2026-10-13/runtime/startup-command.json"
+            }
+          ],
+          "recorded_at": "2026-10-13T22:51:20.941220Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s955-lifecycle-capsule.json",
+          "conflict": false
+        }
+      ]
+    },
+    "956": {
+      "schema_version": 1,
+      "id": "s956-science-plugin-audit-and-repair",
+      "kind": "session",
+      "author": "Claude Fable, designated session 956 integrator",
+      "session_id": "956",
+      "investigation_ids": [
+        "science-plugin-tier1-audit-2026-10-13",
+        "science-reference-repair-2026-10-14"
+      ],
+      "title": "Science plugin integration, 367-entry reference repair, and primary-source collider/quantum/biological validation",
+      "outcome": "Integrated Tier 1 (EuropePMC, PubMed, bioRxiv, OpenAlex, ChEMBL, UniProt, NCBI, arXiv TeX source) and Tier 5 (uv, credentials, science-audit skill) into PhysProof, audited 999 references across 298 Lean files, deterministically repaired 367 corrupted reference entries across 117 Lean files (0 url_doi!=doi mismatches remaining), resolved the s921 CITATION DEFECT in TopQuarkTest.lean via arXiv:2402.08713 Table 1, and proved 6 new primary-source empirical validation theorems across TopQuarkTest, QuantumDarwinismTest, and CollectiveComputationTest.",
+      "changes": [
+        "Extended scripts/scholarly-search.py with 8 database subcommands (europepmc, pubmed, biorxiv, openalex-work, chembl, uniprot, ncbi, arxiv-source) and 6/6 self-tests.",
+        "Hardened scripts/enrich-references.py with SICI balanced-parenthesis DOI extraction, folklore/Mathlib exemption, author-surname verification, Strategy 3 exact-DOI lookup, and --audit-mismatches (20/20 self-tests).",
+        "Repaired 367 corrupted reference entries across 117 Lean files (117 url_doi!=doi mismatches reduced to 0; 134 false title-search DOI grafts replaced with Crossref-verified primary-source DOIs; 41 bogus DOIs and 54 false abstracts stripped).",
+        "Resolved s921 CITATION DEFECT in TopQuarkTest.lean (172.52 ± 0.42 GeV = CMS 7+8 TeV Col 3; added ATLAS 7+8 TeV Col 2 = 172.71 ± 0.48 GeV and proved top_mass_atlas_7_8_tev_consistent and top_mass_all_four_overlap) and added primary-source error-barred bounds to QuantumDarwinismTest.lean, CollectiveComputationTest.lean, and GlueballTest.lean."
+      ],
+      "uncertainty": "Classical pre-DOI monographs whose bogus title-matched DOIs were stripped now rely on author/title/year metadata until historical ISBN/handle identifiers are cataloged.",
+      "next_decision": "Wire enrich-references.py --audit-mismatches into the citation-lint pre-merge gate (decision s956-reference-provenance-gate) and audit remaining particle-physics and condensed-matter validation tables via scholarly-search.py arxiv-source.",
+      "evidence": [
+        {
+          "label": "Session 956 journal",
+          "path": "JOURNAL/session-956.md"
+        },
+        {
+          "label": "Tier 1 & Tier 5 integration report",
+          "path": "META/science-plugin-tier1-audit-2026-10-13/report.md"
+        },
+        {
+          "label": "Tier 1 & Tier 5 verification receipt",
+          "path": "META/science-plugin-tier1-audit-2026-10-13/receipt.json"
+        },
+        {
+          "label": "367-entry reference repair report",
+          "path": "META/science-reference-repair-2026-10-14/report.md"
+        },
+        {
+          "label": "367-entry reference repair receipt",
+          "path": "META/science-reference-repair-2026-10-14/receipt.json"
+        }
+      ],
+      "recorded_at": "2026-10-15T01:31:07.654620Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s956-science-plugin-audit-and-repair.json",
+      "conflict": false,
+      "records": [
+        {
+          "schema_version": 1,
+          "id": "s956-science-plugin-audit-and-repair",
+          "kind": "session",
+          "author": "Claude Fable, designated session 956 integrator",
+          "session_id": "956",
+          "investigation_ids": [
+            "science-plugin-tier1-audit-2026-10-13",
+            "science-reference-repair-2026-10-14"
+          ],
+          "title": "Science plugin integration, 367-entry reference repair, and primary-source collider/quantum/biological validation",
+          "outcome": "Integrated Tier 1 (EuropePMC, PubMed, bioRxiv, OpenAlex, ChEMBL, UniProt, NCBI, arXiv TeX source) and Tier 5 (uv, credentials, science-audit skill) into PhysProof, audited 999 references across 298 Lean files, deterministically repaired 367 corrupted reference entries across 117 Lean files (0 url_doi!=doi mismatches remaining), resolved the s921 CITATION DEFECT in TopQuarkTest.lean via arXiv:2402.08713 Table 1, and proved 6 new primary-source empirical validation theorems across TopQuarkTest, QuantumDarwinismTest, and CollectiveComputationTest.",
+          "changes": [
+            "Extended scripts/scholarly-search.py with 8 database subcommands (europepmc, pubmed, biorxiv, openalex-work, chembl, uniprot, ncbi, arxiv-source) and 6/6 self-tests.",
+            "Hardened scripts/enrich-references.py with SICI balanced-parenthesis DOI extraction, folklore/Mathlib exemption, author-surname verification, Strategy 3 exact-DOI lookup, and --audit-mismatches (20/20 self-tests).",
+            "Repaired 367 corrupted reference entries across 117 Lean files (117 url_doi!=doi mismatches reduced to 0; 134 false title-search DOI grafts replaced with Crossref-verified primary-source DOIs; 41 bogus DOIs and 54 false abstracts stripped).",
+            "Resolved s921 CITATION DEFECT in TopQuarkTest.lean (172.52 ± 0.42 GeV = CMS 7+8 TeV Col 3; added ATLAS 7+8 TeV Col 2 = 172.71 ± 0.48 GeV and proved top_mass_atlas_7_8_tev_consistent and top_mass_all_four_overlap) and added primary-source error-barred bounds to QuantumDarwinismTest.lean, CollectiveComputationTest.lean, and GlueballTest.lean."
+          ],
+          "uncertainty": "Classical pre-DOI monographs whose bogus title-matched DOIs were stripped now rely on author/title/year metadata until historical ISBN/handle identifiers are cataloged.",
+          "next_decision": "Wire enrich-references.py --audit-mismatches into the citation-lint pre-merge gate (decision s956-reference-provenance-gate) and audit remaining particle-physics and condensed-matter validation tables via scholarly-search.py arxiv-source.",
+          "evidence": [
+            {
+              "label": "Session 956 journal",
+              "path": "JOURNAL/session-956.md"
+            },
+            {
+              "label": "Tier 1 & Tier 5 integration report",
+              "path": "META/science-plugin-tier1-audit-2026-10-13/report.md"
+            },
+            {
+              "label": "Tier 1 & Tier 5 verification receipt",
+              "path": "META/science-plugin-tier1-audit-2026-10-13/receipt.json"
+            },
+            {
+              "label": "367-entry reference repair report",
+              "path": "META/science-reference-repair-2026-10-14/report.md"
+            },
+            {
+              "label": "367-entry reference repair receipt",
+              "path": "META/science-reference-repair-2026-10-14/receipt.json"
+            }
+          ],
+          "recorded_at": "2026-10-15T01:31:07.654620Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s956-science-plugin-audit-and-repair.json",
           "conflict": false
         }
       ]
@@ -9296,6 +9456,48 @@
       ],
       "matched_record_ids": [],
       "conflict": false
+    },
+    {
+      "id": "s955-runtime-complete",
+      "kind": "followup",
+      "subject": {
+        "kind": "decision",
+        "id": "s955-runtime-acceptance"
+      },
+      "status": "revised",
+      "summary": "Session 955 ordinary startup and closeout succeeded with one archived completion. The first manual metrics restart failed and is retained; after the reviewed setsid repair, the same identified producer processes survived managed-command return for 161.78 seconds with advancing heartbeats, and the restored watchdog reused both. Combined make test, full 9058-job Lean build, strict dashboard smoke and 631 current glossary reviews passed. This runtime checkpoint precedes final deployment/readback; consult the additive publication receipt for that result. Actual Codex reading coverage and unattributed harness metrics remain unverified, hosted CI remains unavailable, and legacy diagram currentness remains unverified. No new numbered session was opened.",
+      "author": "Codex designated lifecycle integrator",
+      "session_id": "955",
+      "investigation_id": "session-process-runtime-2026-10-13",
+      "evidence": [
+        {
+          "label": "Real closeout and event assessment",
+          "path": "META/session-process-landing-2026-10-13/runtime/post-end-assessment.json"
+        },
+        {
+          "label": "Repaired restart acceptance",
+          "path": "META/session-process-landing-2026-10-13/runtime/metrics-repair-acceptance.json"
+        },
+        {
+          "label": "Combined tests",
+          "path": "META/session-process-landing-2026-10-13/runtime/followup-combined-tests-with-history.json"
+        },
+        {
+          "label": "Continuation handoff",
+          "path": "META/session-process-landing-2026-10-13/WRAP-UP.md"
+        }
+      ],
+      "schema_version": 1,
+      "recorded_at": "2026-10-13T23:30:18.967087Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s955-runtime-complete.json",
+      "subject_key": "{\"id\":\"s955-runtime-acceptance\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "s955-runtime-acceptance"
+      ],
+      "conflict": false
     }
   ],
   "decisions": [
@@ -11392,6 +11594,60 @@
         "s954-codex-integrator-authorization",
         "s954-codex-combined-publication"
       ]
+    },
+    {
+      "id": "s955-runtime-acceptance",
+      "kind": "decision",
+      "decision_id": "s955-runtime-acceptance",
+      "text": "Do ordinary closeout, one archived completion event, fresh producer heartbeats, repaired session-bound telemetry and final public readback establish a current app without erasing unsupported-evidence limits?",
+      "status": "open",
+      "falsifier": "A duplicate completion, nonzero closeout, wrong process identity, stale telemetry provenance or unexplained public data mismatch.",
+      "schema_version": 1,
+      "author": "Codex designated lifecycle integrator",
+      "session_id": "955",
+      "investigation_id": "session-process-runtime-2026-10-13",
+      "evidence": [
+        {
+          "label": "Actual session record",
+          "path": "JOURNAL/session-955.md"
+        },
+        {
+          "label": "Startup receipt",
+          "path": "META/session-process-landing-2026-10-13/runtime/startup-command.json"
+        }
+      ],
+      "recorded_at": "2026-10-13T22:51:20.987478Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s955-runtime-acceptance.json",
+      "effective_status": "revised",
+      "conflict": false,
+      "followup_ids": [
+        "s955-runtime-complete"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "id": "s956-reference-provenance-gate-record",
+      "kind": "decision",
+      "author": "Claude Fable, designated session 956 integrator",
+      "session_id": "956",
+      "investigation_id": "science-reference-repair-2026-10-14",
+      "decision_id": "s956-reference-provenance-gate",
+      "text": "Should enrich-references.py --audit-mismatches and author-surname verification be enforced as a blocking check in make citation-lint?",
+      "status": "open",
+      "falsifier": "Any false-positive rejection of a legitimate multi-DOI erratum or translated edition in the 299-file reference corpus.",
+      "evidence": [
+        {
+          "label": "367-entry reference repair report",
+          "path": "META/science-reference-repair-2026-10-14/report.md"
+        }
+      ],
+      "recorded_at": "2026-10-15T01:31:07.917922Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s956-reference-provenance-gate-record.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
     }
   ],
   "events": [
@@ -39167,6 +39423,266 @@
       "session_id": "955",
       "investigation_id": "session-process-runtime-2026-10-13",
       "agent": "Codex designated lifecycle integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "build",
+      "target": "955",
+      "message": "session start: build clean (38267 lines, 0 sorry)",
+      "timestamp": "2026-10-13T22:47:02.944284+00:00",
+      "git_hash": "501f82d79",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "17c874f5-3571-4cd0-aef8-11ad8bd4370e",
+      "session_id": "955",
+      "investigation_id": "session-process-runtime-2026-10-13",
+      "agent": "Codex designated lifecycle integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "session_955",
+      "message": "session 955: briefing ingested; specific strategy events to follow as work begins",
+      "timestamp": "2026-10-13T22:50:06.956396+00:00",
+      "git_hash": "501f82d79",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "7734e122-a900-47a1-9f6c-6d3e1aeaabff",
+      "session_id": "955",
+      "investigation_id": "session-process-runtime-2026-10-13",
+      "agent": "Codex designated lifecycle integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_start",
+      "target": "session_955",
+      "message": "briefing ingested — session 955 active",
+      "timestamp": "2026-10-13T22:50:08.134472+00:00",
+      "git_hash": "501f82d79",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "c3ad5c4b-b981-4334-baa9-4b311fd1ac5f",
+      "session_id": "955",
+      "investigation_id": "session-process-runtime-2026-10-13",
+      "agent": "Codex designated lifecycle integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "calibration",
+      "target": "driverless_session",
+      "message": "RETRACTED for session 955: the briefing was ingested after the alert fired, so the alert measured handshake latency, not a missing session. Episode 955:1791906316 closed.",
+      "timestamp": "2026-10-13T22:50:08.975322+00:00",
+      "git_hash": "501f82d79",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "96170303-490a-4146-87f9-091a59b48dda",
+      "session_id": "955",
+      "investigation_id": "session-process-runtime-2026-10-13",
+      "agent": "Codex designated lifecycle integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "figure",
+      "target": "session_955_briefing",
+      "message": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 122\" font-family=\"ui-monospace,Menlo,monospace\" role=\"img\" aria-label=\"NEXT GAP: horizontalLift_exists_unconditional. carrying a frame around a loop rotates it — that twist is the field\"><defs><linearGradient id=\"pn8b93fa\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#16203f\"/><stop offset=\"1\" stop-color=\"#0a0f1f\"/></linearGradient><linearGradient id=\"br8b93fa\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#8b93fa\"/><stop offset=\"1\" stop-color=\"#fabc8b\"/></linearGradient><radialGradient id=\"gl8b93fa\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#fabc8b\" stop-opacity=\"0.32\"/><stop offset=\"1\" stop-color=\"#fabc8b\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"900\" height=\"122\" rx=\"4\" fill=\"url(#pn8b93fa)\"/><ellipse cx=\"745\" cy=\"58\" rx=\"154\" ry=\"54\" fill=\"url(#gl8b93fa)\"/><rect width=\"900\" height=\"4\" rx=\"2\" fill=\"url(#br8b93fa)\"/><g opacity=\"0.95\"><circle cx=\"743\" cy=\"64\" r=\"32.2\" fill=\"#ffffff\" opacity=\"0.16\"/><circle cx=\"743\" cy=\"64\" r=\"36\" fill=\"none\" stroke=\"#8b93fa\" stroke-width=\"2\" opacity=\"0.7\"/><polyline points=\"749,25 754,29 749,32\" fill=\"none\" stroke=\"#8b93fa\" stroke-width=\"1.1\" opacity=\"0.7\"/><circle cx=\"779\" cy=\"64\" r=\"2.4\" fill=\"#8b93fa\" opacity=\"0.9\"/><line x1=\"779\" y1=\"64\" x2=\"805\" y2=\"64\" stroke=\"#8b93fa\" stroke-width=\"1.5\" opacity=\"0.85\"/><polyline points=\"801,67 805,64 801,61\" fill=\"none\" stroke=\"#8b93fa\" stroke-width=\"1.5\" opacity=\"0.85\"/><line x1=\"779\" y1=\"64\" x2=\"799\" y2=\"47\" stroke=\"#fabc8b\" stroke-width=\"1.7\" opacity=\"0.95\"/><polyline points=\"798,51 799,47 794,47\" fill=\"none\" stroke=\"#fabc8b\" stroke-width=\"1.7\" opacity=\"0.95\"/><path d=\"M805 64 A26 26 0 0 0 799 47\" fill=\"none\" stroke=\"#fabc8b\" stroke-width=\"1\" opacity=\"0.6\"/><text x=\"711\" y=\"69\" fill=\"#8b93fa\" font-size=\"8\" opacity=\"0.7\">C</text><text x=\"807\" y=\"54\" fill=\"#fabc8b\" font-size=\"9\" opacity=\"0.95\">θ</text></g><g><rect x=\"14\" y=\"9\" width=\"58\" height=\"17\" rx=\"8\" fill=\"#7f93c8\" opacity=\"0.16\"/><text x=\"21\" y=\"19\" fill=\"#7f93c8\" font-size=\"9\" font-weight=\"700\" letter-spacing=\"0.04em\">NEXT GAP</text></g><text x=\"80\" y=\"19\" fill=\"#5b6aa0\" font-size=\"8.5\">session 955 · build UNKNOWN · 99% proved</text><text x=\"14\" y=\"40\" fill=\"#e8edff\" font-size=\"14\" font-weight=\"600\">horizontalLift_exists_unconditional</text><text x=\"14\" y=\"79\" fill=\"#ffffff\" font-size=\"10\" font-style=\"italic\" opacity=\"0.95\">carrying a frame around a loop rotates it — that twist is the field</text><text x=\"14\" y=\"101\" font-size=\"9\" data-lean-file=\"PhysProof/Geometry/FiberBundle/Connection.lean\" data-lean-line=\"1599\" style=\"cursor:pointer\" text-decoration=\"underline\" fill=\"#8fb4ff\">Connection.lean:1599 ↗</text></svg>",
+      "timestamp": "2026-10-13T22:50:10.475699+00:00",
+      "git_hash": "501f82d79",
+      "branch": "main",
+      "channel": "figure",
+      "depth": 2,
+      "event_id": "533fb6d3-225f-4a30-8db7-db3c8f017a47",
+      "session_id": "955",
+      "investigation_id": "session-process-runtime-2026-10-13",
+      "agent": "Codex designated lifecycle integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "lifecycle-runtime",
+      "message": "Full startup exit 0. Verify ordinary closeout, one archived completion event, and fresh metric producers; then repair the observed prior-session elapsed telemetry before final publication. Codex document coverage remains unverified.",
+      "timestamp": "2026-10-13T22:50:11.428300+00:00",
+      "git_hash": "501f82d79",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "A clock must belong to the shift it measures.",
+      "analogy_conf": 90,
+      "event_id": "50389d01-0c29-47b5-8614-3d9ae0fa91e5",
+      "session_id": "955",
+      "investigation_id": "session-process-runtime-2026-10-13",
+      "agent": "Codex designated lifecycle integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "kernel-replay",
+      "message": "Fresh local environment replay completed CLEAN:742 modules accepted. This is new kernel evidence after the opening journal checkpoint; hosted CI and final public release remain separate.",
+      "timestamp": "2026-10-13T22:55:58.810266+00:00",
+      "git_hash": "501f82d79",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "The new inspection has now returned; the old inspection was not used as its result.",
+      "analogy_conf": 94,
+      "event_id": "638d9754-4d60-4f3e-862c-f6df111b640a",
+      "session_id": "955",
+      "investigation_id": "session-process-runtime-2026-10-13",
+      "agent": "Codex designated lifecycle integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 560g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-13T22:59:58.175467+00:00",
+      "git_hash": "aa1d92071",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "08e57036-3dd0-42f8-9553-7a514f8ff835",
+      "session_id": "955",
+      "investigation_id": "session-process-runtime-2026-10-13",
+      "agent": "Codex designated lifecycle integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_a",
+      "message": "end: scan complete — 9 open, 651 done honest (+0), 665 raw, 8 ready",
+      "timestamp": "2026-10-13T23:00:03.766352+00:00",
+      "git_hash": "aa1d92071",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "8579b7f0-73ef-44ca-80a5-8e8c7f0f4f50",
+      "session_id": "955",
+      "investigation_id": "session-process-runtime-2026-10-13",
+      "agent": "Codex designated lifecycle integrator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_start",
+      "target": "956",
+      "message": "Session 956: Science plugin Tier 1 & Tier 5 integration, 367-entry Lean reference corruption repair across 117 modules, and primary-source validation theorems (TopQuarkTest, QuantumDarwinismTest, CollectiveComputationTest, GlueballTest).",
+      "timestamp": "2026-10-15T01:25:42.655139+00:00",
+      "git_hash": "2533ecbf9",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "fe0c03a7-0db0-49f3-8957-8c80bb289ce1",
+      "session_id": "956",
+      "investigation_id": "science-reference-repair-2026-10-14",
+      "agent": "Claude Fable",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "scholarly_search_and_enrich_references",
+      "message": "Integrated Tier 1 (EuropePMC, PubMed, bioRxiv, OpenAlex, ChEMBL, UniProt, NCBI, arXiv-source) and Tier 5 (uv, credentials, science-audit skill) into scripts/scholarly-search.py (6/6 self-tests) and scripts/enrich-references.py (20/20 self-tests).",
+      "timestamp": "2026-10-15T01:25:43.636487+00:00",
+      "git_hash": "2533ecbf9",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Like equipping a library archivist with direct catalog lines to eight national archives and a barcode scanner that verifies every book's ISBN against its cover before shelving it.",
+      "analogy_conf": 88,
+      "analogy_breaks": "API queries resolve structured metadata and full-text XML/TeX, whereas physical shelf checks inspect print bindings.",
+      "event_id": "875a55cc-5198-4131-b4fc-cdddd2238616",
+      "session_id": "956",
+      "investigation_id": "science-reference-repair-2026-10-14",
+      "agent": "Claude Fable",
+      "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "reference_corruption_audit_367_entries",
+      "message": "Repository-wide audit of 999 reference entries across 298 Lean files uncovered 367 corrupted entries across 117 files: 117 url_doi!=doi mismatches, 134 false title-search DOI grafts (book reviews, conference summaries, wrong papers), 41 unresolvable DOIs, and 38 folklore/Mathlib notes with hallucinated citations.",
+      "timestamp": "2026-10-15T01:25:44.608590+00:00",
+      "git_hash": "2533ecbf9",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Like auditing a museum's display cases and discovering that a third of the plaques had been swapped by an automated label-maker that matched only a single word in the title—attaching book-review labels and unrelated conference tags to original artifacts.",
+      "analogy_conf": 91,
+      "analogy_breaks": "The Lean theorems themselves remained kernel-verified; the corruption was confined to the structured /- REFERENCES -/ provenance blocks.",
+      "event_id": "4bcaaec7-72c7-4505-800b-385ef879d212",
+      "session_id": "956",
+      "investigation_id": "science-reference-repair-2026-10-14",
+      "agent": "Claude Fable",
+      "attribution": "explicit"
+    },
+    {
+      "type": "proved",
+      "target": "top_mass_all_four_overlap",
+      "message": "Resolved s921 CITATION DEFECT in TopQuarkTest.lean via arXiv:2402.08713 TeX source Table 1: 172.52 ± 0.42 GeV is the CMS-only 7+8 TeV combination (Col 3, ±0.14 stat ±0.39 syst), while Col 2 gives the ATLAS-only 7+8 TeV combination 172.71 ± 0.48 GeV (±0.25 stat ±0.41 syst). Proved top_mass_atlas_7_8_tev_consistent and top_mass_all_four_overlap.",
+      "timestamp": "2026-10-15T01:25:45.455473+00:00",
+      "git_hash": "2533ecbf9",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Like checking the original laboratory ledger in Geneva and finding that two adjacent columns—one for the CMS detector and one for the ATLAS detector—had been transposed on a summary card, while all four measurements still overlap within their error bars.",
+      "analogy_conf": 93,
+      "analogy_breaks": "Collider combinations weight correlated systematic uncertainties across decay channels rather than simple ruler readings.",
+      "event_id": "b0eec6e9-3c3f-4885-b864-db1b7cebab32",
+      "session_id": "956",
+      "investigation_id": "science-reference-repair-2026-10-14",
+      "agent": "Claude Fable",
+      "attribution": "explicit"
+    },
+    {
+      "type": "connection",
+      "target": "empirical_validation_primary_sources",
+      "message": "Grounded QuantumDarwinismTest.lean in Chen et al. (2019, arXiv:1808.07388) L145 pointer-basis relative-entropy coherence measurements (C_rel = 0.001 ± 0.004 bits and 0.020 ± 0.006 bits) and CollectiveComputationTest.lean in Dubuis et al. (2013, PMC3690866) gap-gene mutual information (4.2 ± 0.1 bits, σ_x/L = 0.010 ± 0.001) and Bialek et al. (2012, PMC3323983) flock polarization (0.96 ± 0.03).",
+      "timestamp": "2026-10-15T01:25:46.471733+00:00",
+      "git_hash": "2533ecbf9",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Like replacing rounded textbook estimates with the actual micrometer readings and error bars recorded from the fly embryo, starling flock, and six-photon interferometer.",
+      "analogy_conf": 89,
+      "analogy_breaks": "Information-theoretic quantities like mutual information and relative entropy of coherence are inferred from probability distributions over ensembles, not single mechanical dial readings.",
+      "event_id": "4e23ae53-e0cc-466a-88e0-59db7b34e5fc",
+      "session_id": "956",
+      "investigation_id": "science-reference-repair-2026-10-14",
+      "agent": "Claude Fable",
+      "attribution": "explicit"
+    },
+    {
+      "type": "figure",
+      "target": "celebration_top_mass_all_four_overlap",
+      "message": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 122\" font-family=\"ui-monospace,Menlo,monospace\" role=\"img\" aria-label=\"RECORDED: top_mass_all_four_overlap. this pushes the boundary of what has been rigorously proved\"><defs><linearGradient id=\"pn93c2fd\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#16203f\"/><stop offset=\"1\" stop-color=\"#0a0f1f\"/></linearGradient><linearGradient id=\"br93c2fd\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#93c2fd\"/><stop offset=\"1\" stop-color=\"#fd9394\"/></linearGradient><radialGradient id=\"gl93c2fd\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#fd9394\" stop-opacity=\"0.32\"/><stop offset=\"1\" stop-color=\"#fd9394\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"900\" height=\"122\" rx=\"4\" fill=\"url(#pn93c2fd)\"/><ellipse cx=\"745\" cy=\"58\" rx=\"154\" ry=\"54\" fill=\"url(#gl93c2fd)\"/><rect width=\"900\" height=\"4\" rx=\"2\" fill=\"url(#br93c2fd)\"/><g opacity=\"0.95\"><circle cx=\"634\" cy=\"61\" r=\"5.0\" fill=\"#ffffff\" opacity=\"0.3\"/><circle cx=\"634\" cy=\"61\" r=\"2.6\" fill=\"#93c2fd\" opacity=\"0.9\"/><path d=\"M634 38 A23 23 0 0 1 634 84\" fill=\"none\" stroke=\"#93c2fd\" stroke-width=\"1\" opacity=\"0.55\"/><path d=\"M634 23 A38 38 0 0 1 634 99\" fill=\"none\" stroke=\"#93c2fd\" stroke-width=\"1\" opacity=\"0.43\"/><path d=\"M634 8 A53 53 0 0 1 634 114\" fill=\"none\" stroke=\"#93c2fd\" stroke-width=\"1\" opacity=\"0.31\"/><path d=\"M634 -4 A65 65 0 0 1 634 126\" fill=\"none\" stroke=\"#fd9394\" stroke-width=\"2\" opacity=\"0.85\"><animate attributeName=\"opacity\" values=\"0.4;0.9;0.4\" dur=\"3.8s\" repeatCount=\"indefinite\"/></path><line x1=\"634\" y1=\"61\" x2=\"864\" y2=\"61\" stroke=\"#93c2fd\" stroke-width=\"0.8\" opacity=\"0.35\" stroke-dasharray=\"2 3\"/><text x=\"622\" y=\"55\" fill=\"#93c2fd\" font-size=\"8\" opacity=\"0.7\">S</text><text x=\"868\" y=\"64\" fill=\"#93c2fd\" font-size=\"8\" opacity=\"0.6\">r</text></g><g><rect x=\"14\" y=\"9\" width=\"58\" height=\"17\" rx=\"8\" fill=\"#7f93c8\" opacity=\"0.16\"/><text x=\"21\" y=\"19\" fill=\"#7f93c8\" font-size=\"9\" font-weight=\"700\" letter-spacing=\"0.04em\">RECORDED</text></g><text x=\"80\" y=\"19\" fill=\"#5b6aa0\" font-size=\"8.5\">result</text><text x=\"14\" y=\"40\" fill=\"#e8edff\" font-size=\"14\" font-weight=\"600\">top_mass_all_four_overlap</text><text x=\"14\" y=\"79\" fill=\"#ffffff\" font-size=\"10\" font-style=\"italic\" opacity=\"0.95\">this pushes the boundary of what has been rigorously proved</text><text x=\"14\" y=\"101\" font-size=\"9\" fill=\"#8b9bd4\">Lean source</text></svg>\n[EXPLAIN]top_mass_all_four_overlap — Lean source||top_mass_all_four_overlap  (Lean declaration)[/EXPLAIN]",
+      "timestamp": "2026-10-15T01:25:46.472284+00:00",
+      "git_hash": "2533ecbf9",
+      "branch": "main",
+      "channel": "figure",
+      "depth": 2,
+      "analogy": "top_mass_all_four_overlap  (Lean declaration)[/EXPLAIN]",
+      "event_id": "65288fbb-baa7-482e-aac8-62b9852e51c3",
+      "session_id": "956",
+      "investigation_id": "science-reference-repair-2026-10-14",
+      "agent": "Claude Fable",
+      "attribution": "explicit"
+    },
+    {
+      "type": "calibration",
+      "target": "references_db_zero_mismatches",
+      "message": "Repaired all 367 corrupted reference entries across 117 Lean files: 0 url_doi!=doi mismatches remain (down from 117), 134 false grafts replaced with Crossref-verified DOIs, 41 bogus DOIs and 54 wrong abstracts stripped, and 1009 entries across 299 files scanned cleanly into .references-db.",
+      "timestamp": "2026-10-15T01:25:47.276630+00:00",
+      "git_hash": "2533ecbf9",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Like re-cataloging every mislabeled plaque in the archive against the original publisher registries until zero mismatched or phantom catalog numbers remain.",
+      "analogy_conf": 90,
+      "analogy_breaks": "Removing unverified DOIs leaves classical pre-DOI monographs identified by author/title/year rather than a digital object identifier.",
+      "event_id": "b4e07c23-c114-43d9-85b6-83a8c5ebe7fd",
+      "session_id": "956",
+      "investigation_id": "science-reference-repair-2026-10-14",
+      "agent": "Claude Fable",
       "attribution": "explicit"
     }
   ],

@@ -39,9 +39,9 @@ Four additional analysis tools run during session lifecycle (steps 5g-5j in `mak
 | Check | Script | What it provides | Standalone |
 |-------|--------|-----------------|------------|
 | **Axiom dependency matrix** | `axiom-dependency-matrix.py` | Maps registered validation witnesses to measured Lean axiom closures, with checked receipt reuse. Proof dependence, not experimental confirmation; unregistered rows are unmeasured. Registered-witness dependency coverage: <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct -->. | `make axiom-matrix` |
-| **Axiom stratification** | `axiom-stratification.py` | Classifies <!-- AUTO-STATE:axioms -->133 axioms<!-- /AUTO-STATE:axioms --> into epistemic levels (kernel/mathlib-debt/physics-standard/physics-extended/placeholder), currently <!-- AUTO-STATE:axioms:levels -->L2 45 · L3 19 · L4 68 · L5 1<!-- /AUTO-STATE:axioms:levels -->. Computes per-node trust scores across <!-- AUTO-STATE:dashboard-nodes -->503<!-- /AUTO-STATE:dashboard-nodes --> nodes. | `make stratification` |
+| **Axiom stratification** | `axiom-stratification.py` | Classifies <!-- AUTO-STATE:axioms -->133 axioms<!-- /AUTO-STATE:axioms --> into epistemic levels (kernel/mathlib-debt/physics-standard/physics-extended/placeholder), currently <!-- AUTO-STATE:axioms:levels -->L2 45 · L3 19 · L4 68 · L5 1<!-- /AUTO-STATE:axioms:levels -->. Computes per-node trust scores across <!-- AUTO-STATE:dashboard-nodes -->505<!-- /AUTO-STATE:dashboard-nodes --> nodes. | `make stratification` |
 | **Conditional-form detection** | `detect-conditional-form.py` | Finds tautological theorems (P->P with existential wrapping) that pass `assert_no_sorry` while proving nothing. The s247 run found 22, all of which had been counted as "done" — the finding that split *genuine* from *specified*. Live split: <!-- AUTO-STATE:counts:headline -->651 = 560 genuine + 21 specified + 70 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->. | `make conditional-form` |
-| **Experiment benchmark** | `extract-experiment-benchmark.py` | Extracts <!-- AUTO-STATE:experiments -->359<!-- /AUTO-STATE:experiments --> benchmark rows to `data/experiment-benchmark.json` across <!-- AUTO-STATE:validation-files -->88<!-- /AUTO-STATE:validation-files --> files in 7 domains. Rows include measurements, fitted inputs, computational results and exact references. | `make benchmark` |
+| **Experiment benchmark** | `extract-experiment-benchmark.py` | Extracts <!-- AUTO-STATE:experiments -->362<!-- /AUTO-STATE:experiments --> benchmark rows to `data/experiment-benchmark.json` across <!-- AUTO-STATE:validation-files -->88<!-- /AUTO-STATE:validation-files --> files in 7 domains. Rows include measurements, fitted inputs, computational results and exact references. | `make benchmark` |
 
 ## Environment replay: reading the verdict (session 803)
 
@@ -380,8 +380,8 @@ ground-truth validation rather than from theory:
 
 Audit-relevant metadata lives directly in Lean source files:
 
-- **`/- REFERENCES -/` blocks** — Academic citations enriched with DOIs, abstracts, citation counts (<!-- AUTO-STATE:reference-files -->305<!-- /AUTO-STATE:reference-files --> files). Enriched by `scripts/enrich-references.py` via scholarly APIs.
-- **`/- NARRATIVE -/` blocks** — AI-generated module descriptions (<!-- AUTO-STATE:narrative-files -->393<!-- /AUTO-STATE:narrative-files --> files).
+- **`/- REFERENCES -/` blocks** — Academic citations enriched with DOIs, abstracts, citation counts (<!-- AUTO-STATE:reference-files -->307<!-- /AUTO-STATE:reference-files --> files). Enriched by `scripts/enrich-references.py` via scholarly APIs.
+- **`/- NARRATIVE -/` blocks** — AI-generated module descriptions (<!-- AUTO-STATE:narrative-files -->394<!-- /AUTO-STATE:narrative-files --> files).
 - **`/- @dashboard -/` blocks** — Node metadata (id, label, phase, difficulty, ref, url).
 
 ## Known Audit Findings

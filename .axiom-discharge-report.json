@@ -1,22 +1,22 @@
 {
-  "generated": "2026-10-13T22:59:43.895654+00:00",
+  "generated": "2026-10-15T02:31:51.504297+00:00",
   "total_axioms": 136,
   "total_findings": 62,
   "findings": [
     {
       "theorem": "killingForm_negative_definite",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 343,
+      "line": 335,
       "axiom": "KillingFormNegativeDefinite.placeholder",
-      "axiom_location": "PhysProof/Algebra/LieGroup/CompactSimple.lean:328",
+      "axiom_location": "PhysProof/Algebra/LieGroup/CompactSimple.lean:320",
       "proof_preview": "KillingFormNegativeDefinite.placeholder G"
     },
     {
       "theorem": "simply_connected",
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1239,
+      "line": 1230,
       "axiom": "su_n_simply_connected_axiom",
-      "axiom_location": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:1236",
+      "axiom_location": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:1227",
       "proof_preview": "su_n_simply_connected_axiom n _hn"
     },
     {
@@ -46,17 +46,17 @@
     {
       "theorem": "cameron_martin_withDensity",
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 875,
+      "line": 864,
       "axiom": "cameron_martin_withDensity_axiom",
-      "axiom_location": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:849",
+      "axiom_location": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:838",
       "proof_preview": "cameron_martin_withDensity_axiom \u03bc k"
     },
     {
       "theorem": "spectralPVM_exists",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 580,
+      "line": 576,
       "axiom": "spectralPVM_exists_axiom",
-      "axiom_location": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean:565",
+      "axiom_location": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean:561",
       "proof_preview": "spectralPVM_exists_axiom T"
     },
     {
@@ -150,17 +150,17 @@
     {
       "theorem": "cheeger_muller_schrader",
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 422,
+      "line": 414,
       "axiom": "CheegerMullerSchraderHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean:411",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean:403",
       "proof_preview": "CheegerMullerSchraderHolds.placeholder                                                                           opaque ReggeParallelsWilson"
     },
     {
       "theorem": "regge_parallels_wilson",
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 447,
+      "line": 439,
       "axiom": "ReggeParallelsWilsonHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean:430",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean:422",
       "proof_preview": "ReggeParallelsWilsonHolds.placeholder"
     },
     {
@@ -286,9 +286,9 @@
     {
       "theorem": "gribov_no_global_gauge",
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 769,
+      "line": 768,
       "axiom": "gribov_no_global_gauge_axiom",
-      "axiom_location": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:696",
+      "axiom_location": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:695",
       "proof_preview": "gribov_no_global_gauge_axiom \u03c4 h\u03c4 hG"
     },
     {
@@ -302,73 +302,73 @@
     {
       "theorem": "patiSalam_spin_isomorphism",
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
-      "line": 643,
+      "line": 644,
       "axiom": "PatiSalamSpinIsomorphismHolds.placeholder",
-      "axiom_location": "PhysProof/Physics/GUT/PatiSalam.lean:641",
+      "axiom_location": "PhysProof/Physics/GUT/PatiSalam.lean:642",
       "proof_preview": "PatiSalamSpinIsomorphismHolds.placeholder"
     },
     {
       "theorem": "baez_huerta_commutative",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 327,
+      "line": 328,
       "axiom": "baez_huerta_commutative_axiom",
-      "axiom_location": "PhysProof/Physics/GUT/Spin10Model.lean:306",
+      "axiom_location": "PhysProof/Physics/GUT/Spin10Model.lean:307",
       "proof_preview": "baez_huerta_commutative_axiom"
     },
     {
       "theorem": "elitzur_theorem_statement",
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 690,
+      "line": 689,
       "axiom": "ElitzurTheoremHolds.placeholder",
-      "axiom_location": "PhysProof/Physics/GUT/SymmetryBreaking.lean:688",
+      "axiom_location": "PhysProof/Physics/GUT/SymmetryBreaking.lean:687",
       "proof_preview": "ElitzurTheoremHolds.placeholder                                                                                                             "
     },
     {
       "theorem": "fms_mechanism_statement",
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 715,
+      "line": 714,
       "axiom": "FmsMechanismHolds.placeholder",
-      "axiom_location": "PhysProof/Physics/GUT/SymmetryBreaking.lean:713",
+      "axiom_location": "PhysProof/Physics/GUT/SymmetryBreaking.lean:712",
       "proof_preview": "FmsMechanismHolds.placeholder                                                                                                               "
     },
     {
       "theorem": "BargmannHallWightmanProperty.feeds_wightman_reconstruction",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1434,
+      "line": 1427,
       "axiom": "wightman_reconstruction_antiunitary_axiom",
-      "axiom_location": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean:1291",
+      "axiom_location": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean:1284",
       "proof_preview": "wightman_reconstruction_antiunitary_axiom qft     (BargmannHallWightmanProperty.feeds_jost_point qft hForwardTube)"
     },
     {
       "theorem": "wilsonAction_classical_limit",
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 282,
+      "line": 277,
       "axiom": "WilsonActionClassicalLimitHolds.placeholder",
-      "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:280",
+      "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:275",
       "proof_preview": "WilsonActionClassicalLimitHolds.placeholder                                                                                                 "
     },
     {
       "theorem": "continuum_limit_implies_poincare",
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 311,
+      "line": 306,
       "axiom": "ContinuumLimitImpliesPoincareHolds.placeholder",
-      "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:308",
+      "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:303",
       "proof_preview": "ContinuumLimitImpliesPoincareHolds.placeholder"
     },
     {
       "theorem": "it_from_bit_handles_continuous_symmetries",
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 536,
+      "line": 531,
       "axiom": "ItFromBitHandlesContinuousSymmetriesHolds.placeholder",
-      "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:533",
+      "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:528",
       "proof_preview": "ItFromBitHandlesContinuousSymmetriesHolds.placeholder                                                            example : hypercubicGroupOr"
     },
     {
       "theorem": "verlinde_entropic_gravity",
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 743,
+      "line": 742,
       "axiom": "VerlindeEntropicGravityHolds.placeholder",
-      "axiom_location": "PhysProof/Physics/Quantum/JacobsonDerivation.lean:733",
+      "axiom_location": "PhysProof/Physics/Quantum/JacobsonDerivation.lean:732",
       "proof_preview": "VerlindeEntropicGravityHolds.placeholder"
     },
     {
@@ -494,9 +494,9 @@
     {
       "theorem": "finite_lattice_gap_decidable",
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 1212,
+      "line": 1185,
       "axiom": "finite_lattice_gap_decidable_axiom",
-      "axiom_location": "PhysProof/Targets/SpectralGapUndecidability.lean:1208",
+      "axiom_location": "PhysProof/Targets/SpectralGapUndecidability.lean:1181",
       "proof_preview": "finite_lattice_gap_decidable_axiom L _hL"
     }
   ]

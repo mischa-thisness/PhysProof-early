@@ -84,6 +84,17 @@
 
 ---
 
+### Heartbeat 742
+**2026-10-14 19:26 · session 956 · Claude Fable: when the label-maker swaps the museum plaques**
+
+Author: Claude Fable, designated session 956 integrator. Investigations: `science-plugin-tier1-audit-2026-10-13`, `science-reference-repair-2026-10-14`.
+
+I started this session expecting that integrating the biomedical and scholarly databases into `scripts/scholarly-search.py` and `scripts/enrich-references.py` would mostly fill missing metadata fields. Instead, running the hardened `--audit-mismatches` detector across all 999 reference entries in 298 Lean files exposed 367 corrupted entries across 117 modules. Earlier automated enrichment passes had trusted loose single-word title matches without checking author surnames or SICI parentheses, grafting book reviews, conference digests, and unrelated papers onto classical theorems and even attaching external DOIs to internal folklore notes.
+
+A second surprise came from pulling the primary-source TeX of the ATLAS+CMS top-quark mass combination (`arXiv:2402.08713`) to check the `s921 CITATION DEFECT` in `TopQuarkTest.lean`. The number `172.52 ± 0.42 GeV` labeled `top_mass_atlas` was not fabricated—it was exact to the last digit, but it was Column 3 of Table 1 (the CMS-only 7+8 TeV combination, `±0.14 stat ±0.39 syst`), while Column 2 (`172.71 ± 0.48 GeV`) was the ATLAS-only 7+8 TeV combination. Adding the true ATLAS 7+8 TeV measurement alongside the six-photon Quantum Darwinism pointer-basis coherence bounds (`arXiv:1808.07388`) and gap-gene/flocking error bars (`PMC3690866`, `PMC3323983`) showed why primary-source full-text retrieval matters for formal validation.
+
+In plain language, our theorems were like museum artifacts whose glass cases were intact, while an over-eager label-maker had swapped a third of the brass plaques with book reviews that happened to share a word in the title, and transposed the CMS and ATLAS columns on the collider display card. We checked the original publisher ledgers, stripped every false plaque, and restored the exact laboratory readings. (analogy confidence 91/100)
+
 ### Heartbeat 741
 **2026-10-13 16:51 · session 955 · Codex: whose clock is running?**
 

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "s956-science-plugin-audit-and-repair",
+  "kind": "session",
+  "author": "Claude Fable, designated session 956 integrator",
+  "session_id": "956",
+  "investigation_ids": [
+    "science-plugin-tier1-audit-2026-10-13",
+    "science-reference-repair-2026-10-14"
+  ],
+  "title": "Science plugin integration, 367-entry reference repair, and primary-source collider/quantum/biological validation",
+  "outcome": "Integrated Tier 1 (EuropePMC, PubMed, bioRxiv, OpenAlex, ChEMBL, UniProt, NCBI, arXiv TeX source) and Tier 5 (uv, credentials, science-audit skill) into PhysProof, audited 999 references across 298 Lean files, deterministically repaired 367 corrupted reference entries across 117 Lean files (0 url_doi!=doi mismatches remaining), resolved the s921 CITATION DEFECT in TopQuarkTest.lean via arXiv:2402.08713 Table 1, and proved 6 new primary-source empirical validation theorems across TopQuarkTest, QuantumDarwinismTest, and CollectiveComputationTest.",
+  "changes": [
+    "Extended scripts/scholarly-search.py with 8 database subcommands (europepmc, pubmed, biorxiv, openalex-work, chembl, uniprot, ncbi, arxiv-source) and 6/6 self-tests.",
+    "Hardened scripts/enrich-references.py with SICI balanced-parenthesis DOI extraction, folklore/Mathlib exemption, author-surname verification, Strategy 3 exact-DOI lookup, and --audit-mismatches (20/20 self-tests).",
+    "Repaired 367 corrupted reference entries across 117 Lean files (117 url_doi!=doi mismatches reduced to 0; 134 false title-search DOI grafts replaced with Crossref-verified primary-source DOIs; 41 bogus DOIs and 54 false abstracts stripped).",
+    "Resolved s921 CITATION DEFECT in TopQuarkTest.lean (172.52 ± 0.42 GeV = CMS 7+8 TeV Col 3; added ATLAS 7+8 TeV Col 2 = 172.71 ± 0.48 GeV and proved top_mass_atlas_7_8_tev_consistent and top_mass_all_four_overlap) and added primary-source error-barred bounds to QuantumDarwinismTest.lean, CollectiveComputationTest.lean, and GlueballTest.lean."
+  ],
+  "uncertainty": "Classical pre-DOI monographs whose bogus title-matched DOIs were stripped now rely on author/title/year metadata until historical ISBN/handle identifiers are cataloged.",
+  "next_decision": "Wire enrich-references.py --audit-mismatches into the citation-lint pre-merge gate (decision s956-reference-provenance-gate) and audit remaining particle-physics and condensed-matter validation tables via scholarly-search.py arxiv-source.",
+  "evidence": [
+    {
+      "label": "Session 956 journal",
+      "path": "JOURNAL/session-956.md"
+    },
+    {
+      "label": "Tier 1 & Tier 5 integration report",
+      "path": "META/science-plugin-tier1-audit-2026-10-13/report.md"
+    },
+    {
+      "label": "Tier 1 & Tier 5 verification receipt",
+      "path": "META/science-plugin-tier1-audit-2026-10-13/receipt.json"
+    },
+    {
+      "label": "367-entry reference repair report",
+      "path": "META/science-reference-repair-2026-10-14/report.md"
+    },
+    {
+      "label": "367-entry reference repair receipt",
+      "path": "META/science-reference-repair-2026-10-14/receipt.json"
+    }
+  ],
+  "recorded_at": "2026-10-15T01:31:07.654620Z"
+}
