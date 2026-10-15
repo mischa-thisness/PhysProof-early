@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "investigation_id": "postselected-teleportation-2026-10-15",
+  "author": "Codex teleportation proof worker",
+  "recorded_at": "2026-10-15T19:31:15.742176+00:00",
+  "worktree": "/home/mischa/.codex/worktrees/postselected-teleportation/PhysProof",
+  "branch": "codex/postselected-teleportation",
+  "base_commit": "e62df7eaaffd816b297dc585eecbc47f0194dd07",
+  "source_binding": {
+    "path": "PhysProof/Physics/Quantum/PostselectedTeleportation.lean",
+    "sha256": "9de37430603f126bbc249293c1e2e20bb8677a391b2980c7998bb0c72ed38d54",
+    "git_blob": "2689e2c8a6786317e3ec915ce69f00f5923d4a51",
+    "note": "Precommit source binding. The submitted commit is recorded by the coordination registry; verify that its source blob equals this value."
+  },
+  "inputs": {
+    "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "lake_manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "dependency_revisions": [
+      {
+        "name": "quantumInfo",
+        "pinned_revision": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+        "actual_revision": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773"
+      },
+      {
+        "name": "mathlib",
+        "pinned_revision": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "actual_revision": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7"
+      }
+    ]
+  },
+  "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=\"Codex teleportation proof worker\" PHYSPROOF_INVESTIGATION_ID=\"postselected-teleportation-2026-10-15\" LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Physics.Quantum.PostselectedTeleportation",
+  "logs": [
+    {
+      "path": "META/postselected-teleportation-2026-10-15/build-02.log.gz",
+      "sha256": "445b1029cc16ca2a7106d085fd472afe36ceecf4a61e5838871742c08ca5cd69",
+      "exit_code": 1,
+      "grade": "Intermediate proof failed before arithmetic repairs; retained failure evidence, not current source validation.",
+      "raw_sha256": "53bb7b8b16899b534d2c21f6c5cbe7a4ed8f9e1020517dee51c7ffcdfa58fc3f",
+      "encoding": "gzip, raw bytes preserved; decompress with gzip -dc"
+    },
+    {
+      "path": "META/postselected-teleportation-2026-10-15/build-03.log.gz",
+      "sha256": "ca4fc9c4242f9e39178f3eb39951d3618ea9883659212c52ee4fd68416120eb1",
+      "exit_code": 0,
+      "grade": "Worker targeted build; module compiled and inline proof/axiom controls checked; imported caches reused.",
+      "raw_sha256": "0b1df71870974123eec8dae09739a44e53d7624fed5bdea314f961c45e84b7e0",
+      "encoding": "gzip, raw bytes preserved; decompress with gzip -dc"
+    },
+    {
+      "path": "META/postselected-teleportation-2026-10-15/root-review-build.log.gz",
+      "sha256": "67c48061efe02758048f349cd2f1cfd4fd5f3080d15b126a02d9490ddc96d75f",
+      "exit_code": 0,
+      "grade": "Root reviewer incremental wrapper recheck of the same source hash; not independent clean kernel replay.",
+      "raw_sha256": "30db03200d6c07e50f68017f64d18fbcc6c2a4888b980694f7e10906af2345b1",
+      "encoding": "gzip, raw bytes preserved; decompress with gzip -dc"
+    }
+  ],
+  "result": "pass",
+  "build_summary": "Build completed successfully (8308 jobs). New module compiled in 12 seconds; no warnings in the new module. Existing dependency warnings remain.",
+  "printed_axioms": {
+    "names": [
+      "pooledScore_le",
+      "Instrument.of_choi_map",
+      "halfPauli_sharp",
+      "scores_can_differ"
+    ],
+    "closure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "inline_controls": [
+    "Choi positivity and reconstruction of the successful map",
+    "Trace nonincrease for arbitrary PSD inputs",
+    "Positive success and sharp pooled score 2/3 for a half-retained Pauli strategy",
+    "No-success instrument fails the positive-success premise",
+    "Nonuniform everywhere-positive herald has pooled score 7/12 and mean conditional score 1/2",
+    "Lossy sharp witness refutes a proposed ceiling 66/100"
+  ],
+  "scope_limits": [
+    "Finite qubit measure-and-prepare instruments and a uniform six-Pauli input ensemble only",
+    "No identification of empirical heralding, sampling, apparatus or statistical coverage",
+    "No unconditional bound asserted for meanConditionalScore with nonuniform success",
+    "No existing theorem or empirical record changed",
+    "Not a full-project integration build, fresh public checkout verification, independent clean kernel replay, hosted CI result or deployment"
+  ],
+  "requested_integrator_change": "Add import PhysProof.Physics.Quantum.PostselectedTeleportation to PhysProof.lean; run normal integration checks and record exact integrated commit.",
+  "reviews": [
+    {
+      "reviewer": "Codex root reviewer",
+      "result": "no remaining semantic finding",
+      "source_sha256": "9de37430603f126bbc249293c1e2e20bb8677a391b2980c7998bb0c72ed38d54",
+      "checks": [
+        "Full module and controls read",
+        "Requested Choi reconstruction and arbitrary PSD trace nonincrease are present",
+        "Incremental wrapper build exit 0",
+        "git diff --check exit 0"
+      ]
+    },
+    {
+      "reviewer": "Codex engineering_map reviewer",
+      "result": "no actionable findings",
+      "source_sha256": "9de37430603f126bbc249293c1e2e20bb8677a391b2980c7998bb0c72ed38d54",
+      "checks": [
+        "Independently recomputed biasedHerald success 2/3 and joint score 7/18",
+        "Verified pooled score 7/12 versus mean conditional score 1/2",
+        "Checked CP mapping and positive-denominator assumptions"
+      ]
+    }
+  ]
+}
