@@ -1,0 +1,53 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+9:15AM INF 0 commits scanned.
+9:15AM INF scanned ~314346 bytes (314.35 KB) in 1.27s
+9:15AM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  sorry-db-guard: WARN                                  ║
+  ╚══════════════════════════════════════════════════════════╝
+
+  Staged 2 .lean file(s), but `.sorry-db` is NOT staged, and a
+  fresh scan would change the catalogue (normalized sha256
+  ff11d33e → c4534378).
+  Your working-tree .sorry-db was NOT modified by this check.
+
+  To refresh honestly (scan + classifier — NEVER the scan alone, which
+  strips the 26 permanent-by-design proof_kind tags):
+      bash scripts/sorry-scan.sh && python3 scripts/classify-proof-kind.py
+      git add .sorry-db && git commit --amend --no-edit
+
+  Or, if the drift is intended noise, proceed as-is — `make end` runs
+  the full scan+classify pipeline at close-out.
+
+  Bypass switches:
+      SKIP_SORRY_DB_GUARD=1 git commit ...   # skip this check
+      git commit --no-verify                  # skip all hooks
+      STRICT=1                                # escalates this WARN
+                                              # to a BLOCK in shell env
+
+✅ Pre-commit checks passed - proceeding with commit
+[codex/wilson-finite-torus-sign 4f1b7496a] Checkpoint uncompiled finite-torus sign draft for later validation
+ 9 files changed, 2752 insertions(+)
+ create mode 100644 META/wilson-finite-torus-sign-2026-10-12/accepted-road.md
+ create mode 100644 META/wilson-finite-torus-sign-2026-10-12/cache-provenance.json
+ create mode 100644 META/wilson-finite-torus-sign-2026-10-12/cache-setup.log
+ create mode 100644 META/wilson-finite-torus-sign-2026-10-12/cache-source-manifest.json
+ create mode 100644 META/wilson-finite-torus-sign-2026-10-12/checkpoint.json
+ create mode 100644 META/wilson-finite-torus-sign-2026-10-12/draft-00.lean
+ create mode 100644 META/wilson-finite-torus-sign-2026-10-12/handoff.md
+ create mode 100644 META/wilson-finite-torus-sign-2026-10-12/scope.md
+ create mode 100644 PhysProof/Physics/QFT/Constructive/WilsonFiniteTorusSign.lean
