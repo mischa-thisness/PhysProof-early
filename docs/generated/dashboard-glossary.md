@@ -88,7 +88,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Confirmed behavioral mean
 <p>Source: <code>PhysProof/Validation/VericodingTest.lean</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source review needs renewal · source changed: PhysProof/Validation/VericodingTest.lean
 
 ## vericoding {#vericoding}
 
@@ -98,7 +98,7 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated sco
 <p>Source: <code>PhysProof/Validation/VericodingTest.lean</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source review needs renewal · source changed: PhysProof/Validation/VericodingTest.lean
 
 ## proof kind {#proof-kind}
 
@@ -233,7 +233,7 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated sco
 
 <p class="entry-definition">Wheeler’s philosophical phrase connects physical reality with information. PhysProof’s <code>it_from_bit</code> theorem has a precise, narrower meaning: a finite natural-number spectrum satisfies its stated gap condition exactly when a Brainfuck detector returns <code>[1]</code> on its unary encoding with enough execution fuel.</p><!--P:it-from-bit--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="56" cy="40" r="15" fill="currentColor" stroke="none"/><circle cx="56" cy="40" r="15"/><path d="M16 26 h12 M16 40 h12 M16 54 h12" stroke="var(--accent2)"/><circle cx="12" cy="26" r="2.4" fill="var(--accent2)" stroke="none"/><circle cx="12" cy="40" r="2.4" fill="none" stroke="var(--accent2)"/><circle cx="12" cy="54" r="2.4" fill="var(--accent2)" stroke="none"/><path d="M30 40 h8" stroke="var(--heading)"/><path d="M35 36 l4 4 -4 4" stroke="var(--heading)"/></svg></div><p class="plain-text">A small signal lamp recognizes a particular encoded pattern. The proof checks the lamp and the encoding together; it does not turn the lamp into a model of the whole universe. Fidelity: 95/100.</p></div></details><!--/P--><p><strong>Example.</strong> <code>[0, 2]</code> has gap witness Δ = 2; <code>[0, 1]</code> fails the formal condition. The main detector needs fuel at least 25 times the encoding length plus 1200. A separate 19-instruction detector has its own theorem for valid encodings.</p><p>The scoped build on 2026-10-08 passed the pure-kernel guards. The header’s It from Bit dialog carries the matching source-hash receipt. The Yang–Mills mass gap remains open.</p><p><a href="/api/file?path=PhysProof/Foundations/ItFromBit/ItFromBit.lean" target="_blank" rel="noopener">Theorem, encoding hypotheses and guards</a> · <a href="#mass-gap">Mass gap</a> · <a href="#kernel-pure">Kernel purity</a></p>
 
-Source reviewed 2026-10-08 at revision 23f552764734
+Source review needs renewal · source changed: PhysProof/Foundations/ItFromBit/ItFromBit.lean
 
 ## Kolmogorov complexity $K$ {#kolmogorov}
 
@@ -262,7 +262,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Replaced theorem-count an
 <p>Source: <code>docs/PROJECT-CONTEXT.md</code></p>
 
 
-Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. Configured pillar grouping and research-anchor interpretation are unchanged; the new session clock does not prove a strategic objective or a graph component. Unchanged supporting evidence and external access dates retained. Runtime and publication are separate checks.
+Source review needs renewal · source changed: dashboard/src/html/client-app.js
 
 ## layer / track / phase (graph lenses) {#graph-lenses}
 
@@ -271,7 +271,7 @@ Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. Configured pillar
 <p>A lens can change band placement, colors and which nodes are shown. It does not change the underlying proof dependencies. Layer and track labels are project organization choices, not mathematical proofs that the displayed graph has that structure.</p>
 <p>Intuition: the same city can be grouped by district or transport network, or cropped around current roadworks. Changing the view helps inspection without changing the roads.</p>
 
-Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. Layer, track, pillar, cluster, phase and frontier presentation are unchanged. Vitals UI updates alter neither dependency data nor lens grouping and filtering. Unchanged supporting evidence and external access dates retained. Runtime and publication are separate checks.
+Source review needs renewal · source changed: dashboard/src/html/client-app.js
 
 ## the Living Proof {#living-proof}
 
@@ -291,7 +291,7 @@ Source reviewed 2026-10-12 at revision 5aeacede90d4 · Read the stable Living Pr
 <p>Source: <code>PhysProof/Targets/ConstructiveProofChain.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Confirmed intended-step bookkeeping and checked the actual theorem statement instead of its historical name; retained limits on certification.
+Source review needs renewal · source changed: PhysProof/Targets/ConstructiveProofChain.lean
 
 ## Digital physics bootstrap {#digital-physics-bootstrap}
 
@@ -299,7 +299,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Confirmed intended-step b
 <p>The theorem does not derive all physics from computation or identify a physical Lean-kernel execution with such a spectrum. In the reviewed <code>verified_digital_physics_bootstrap</code>, the typechecker-soundness premise is unused, and the BF-run existence conjunct does not require agreement with the typechecker verdict.</p>
 <p>A formal program witness can establish exactly its encoded claim while leaving the intended physical or self-verification bridge open. Inspect the proposition and axiom closure, not the strength suggested by a capstone’s name.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Replaced a generic caution with the exact conditional statement and documented the verified variant’s absent typechecker link.
+Source review needs renewal · source changed: PhysProof/Targets/DigitalPhysicsBootstrap.lean
 
 ## Stub witness vs intended witness {#stub-vs-intended-witness}
 
@@ -622,7 +622,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Analysis/UnboundedOperator/Adjoint.lean</code>, <a href="https://www.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe2.pdf" target="_blank" rel="noopener">schroe2.pdf</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/Adjoint.lean
 
 ## self-adjoint / Hermitian operator {#self-adjoint-operator}
 
@@ -632,7 +632,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Analysis/UnboundedOperator/Adjoint.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/Spectrum.lean</code>, <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Spectrum.lean" target="_blank" rel="noopener">Spectrum.lean</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/Adjoint.lean; source changed: PhysProof/Analysis/UnboundedOperator/Spectrum.lean
 
 ## symmetric operator {#symmetric-operator}
 
@@ -642,7 +642,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Analysis/UnboundedOperator/Adjoint.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/Adjoint.lean
 
 ## bounded vs unbounded operator {#bounded-unbounded-operator}
 
@@ -652,7 +652,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Analysis/UnboundedOperator/Basic.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/Adjoint.lean</code>, <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Normed/Operator/BoundedLinearMaps.lean" target="_blank" rel="noopener">BoundedLinearMaps.lean</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/Basic.lean; source changed: PhysProof/Analysis/UnboundedOperator/Adjoint.lean
 
 ## domain / dense domain {#operator-domain}
 
@@ -662,7 +662,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Analysis/UnboundedOperator/Basic.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/Basic.lean
 
 ## dense subset {#dense-domain-set}
 
@@ -672,7 +672,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Defs/Basic.lean" target="_blank" rel="noopener">Basic.lean</a>, <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Topology/Separation/Hausdorff.lean" target="_blank" rel="noopener">Hausdorff.lean</a>, <code>PhysProof/Analysis/UnboundedOperator/Basic.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/Basic.lean
 
 ## operator closure / closable {#closable-operator}
 
@@ -682,7 +682,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Analysis/UnboundedOperator/Basic.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/Closure.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/Basic.lean
 
 ## spectrum / resolvent set {#operator-spectrum}
 
@@ -692,7 +692,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Analysis/UnboundedOperator/Spectrum.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/Spectrum.lean
 
 ## unitary operator {#unitary-operator}
 
@@ -702,7 +702,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code>.</p>
 
 
-Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
 
 ## orthogonal projection {#orthogonal-projection}
 
@@ -712,7 +712,7 @@ Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source r
 <p class="entry-references">Source review: <code>PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean
 
 ## spectral theorem {#spectral-theorem}
 
@@ -722,7 +722,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean</code>.</p>
 
 
-Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean
 
 ## positive semidefinite {#positive-semidefinite}
 
@@ -742,7 +742,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Normed/Operator/Compact.lean" target="_blank" rel="noopener">Compact.lean</a>, <code>PhysProof/Analysis/HilbertSchmidt.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/HilbertSchmidt.lean
 
 ## Hilbert-Schmidt operator {#hilbert-schmidt-operator}
 
@@ -752,7 +752,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Analysis/HilbertSchmidt.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/HilbertSchmidt.lean
 
 ## $\ell^2$ space {#lp-space}
 
@@ -772,7 +772,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/l2Space.lean" target="_blank" rel="noopener">l2Space.lean</a>, <code>PhysProof/Physics/QFT/FreeField/FockSpace.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/QFT/FreeField/FockSpace.lean
 
 ## Tensor product (of Hilbert spaces) {#hilbert-tensor-product}
 
@@ -782,7 +782,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/TensorProduct.lean" target="_blank" rel="noopener">TensorProduct.lean</a>, <code>PhysProof/Mathlib/HilbertTensorProduct.lean</code>, <code>PhysProof/Physics/QFT/FreeField/FockSpace.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/QFT/FreeField/FockSpace.lean
 
 ## Symmetric vs antisymmetric (bosons/fermions) {#symmetric-antisymmetric}
 
@@ -792,7 +792,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/TensorPower/Symmetric.lean" target="_blank" rel="noopener">Symmetric.lean</a>, <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/ExteriorPower/Basic.lean" target="_blank" rel="noopener">Basic.lean</a>, <code>PhysProof/Physics/QFT/FreeField/FockSpace.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/QFT/FreeField/FockSpace.lean
 
 ## Completion (of a normed space) {#metric-completion}
 
@@ -812,7 +812,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Normed/Algebra/Exponential.lean" target="_blank" rel="noopener">Exponential.lean</a>, <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean</code>.</p>
 
 
-Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
 
 ## Power series / radius of convergence {#power-series}
 
@@ -872,7 +872,7 @@ Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Existing covariance defin
 <p class="entry-references">Source review: <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean" target="_blank" rel="noopener">Basic.lean</a>, <code>PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean</code>.</p>
 
 
-Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean
 
 ## Measure / integration {#measure-theory}
 
@@ -892,7 +892,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.lean" target="_blank" rel="noopener">Basic.lean</a>, <code>PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean</code>.</p>
 
 
-Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
+Source review needs renewal · source changed: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean
 
 ## Polarization identity {#polarization-identity}
 
@@ -902,7 +902,7 @@ Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source r
 <p class="entry-references">Source review: <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Basic.lean" target="_blank" rel="noopener">Basic.lean</a>, <code>PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean
 
 ## Sesquilinear form {#sesquilinear-form}
 
@@ -912,7 +912,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/InnerProductSpace/Defs.lean" target="_blank" rel="noopener">Defs.lean</a>, <code>PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean
 
 ## Riesz representation theorem {#riesz-representation}
 
@@ -932,7 +932,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Distribution/Distribution.lean" target="_blank" rel="noopener">Distribution.lean</a>, <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Distribution/TestFunction.lean" target="_blank" rel="noopener">TestFunction.lean</a>, <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Analysis/Distribution/TemperedDistribution.lean" target="_blank" rel="noopener">TemperedDistribution.lean</a>, <code>PhysProof/Analysis/Distribution/TemperedDistribution.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/Distribution/TemperedDistribution.lean
 
 ## Group {#group}
 
@@ -972,7 +972,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec17.pdf" target="_blank" rel="noopener">mit18_755_s24_lec17.pdf</a>, <code>PhysProof/Algebra/LieGroup/CompactSimple.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Algebra/LieGroup/CompactSimple.lean
 
 ## Killing form {#killing-form}
 
@@ -1002,7 +1002,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Geometry/FiberBundle/PrincipalBundle.lean</code>, <code>PhysProof/Geometry/FiberBundle/LocalTriviality.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Geometry/FiberBundle/PrincipalBundle.lean; source changed: PhysProof/Geometry/FiberBundle/LocalTriviality.lean
 
 ## Hodge star operator {#hodge-star}
 
@@ -1012,7 +1012,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://math.stanford.edu/~conrad/diffgeomPage/handouts/star.pdf" target="_blank" rel="noopener">star.pdf</a>, <code>PhysProof/Geometry/Riemannian/HodgeStar.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Geometry/Riemannian/HodgeStar.lean
 
 ## Simplicial complex / triangulation {#simplicial-complex}
 
@@ -1022,7 +1022,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://web.stanford.edu/~cm5/Gokova.pdf" target="_blank" rel="noopener">Gokova.pdf</a>, <code>PhysProof/Foundations/Pregeometry/ReggeCalculus.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Foundations/Pregeometry/ReggeCalculus.lean
 
 ## Order interval (causal interval) {#causal-interval}
 
@@ -1212,7 +1212,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Physics/Quantum/HilbertSpaceQM.lean</code>, <code>PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean</code>, <a href="https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf" target="_blank" rel="noopener">TQI.2.pdf</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/Quantum/HilbertSpaceQM.lean; source changed: PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean
 
 ## Observable / measurement postulate {#observable-measurement}
 
@@ -1222,7 +1222,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Physics/Quantum/HilbertSpaceQM.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean</code>, <a href="https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf" target="_blank" rel="noopener">TQI.2.pdf</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/Quantum/HilbertSpaceQM.lean; source changed: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean
 
 ## Hamiltonian {#hamiltonian}
 
@@ -1232,7 +1232,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Physics/Quantum/HilbertSpaceQM.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/Adjoint.lean</code>.</p>
 
 
-Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/Adjoint.lean; source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean; source changed: PhysProof/Physics/Quantum/HilbertSpaceQM.lean
 
 ## Energy eigenstate / ground state / vacuum {#ground-state-vacuum}
 
@@ -1242,7 +1242,7 @@ Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source r
 <p class="entry-references">Source review: <code>PhysProof/Physics/Quantum/HilbertSpaceQM.lean</code>, <code>PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/Quantum/HilbertSpaceQM.lean; source changed: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean
 
 ## Entanglement {#entanglement}
 
@@ -1252,7 +1252,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://cs.uwaterloo.ca/~watrous/TQI/TQI.6.pdf" target="_blank" rel="noopener">TQI.6.pdf</a>, <code>PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean
 
 ## Quantum field / field theory {#quantum-field}
 
@@ -1262,7 +1262,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean
 
 ## Gauge theory / gauge symmetry {#gauge-theory}
 
@@ -1272,7 +1272,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Physics/Classical/YangMillsClassical.lean</code>, <a href="https://math.stanford.edu/~ralph/fiber.pdf" target="_blank" rel="noopener">fiber.pdf</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/Classical/YangMillsClassical.lean
 
 ## Path integral / action {#path-integral-action}
 
@@ -1282,7 +1282,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://ocw.mit.edu/courses/8-321-quantum-theory-i-fall-2017/e7c103b8e7ee71a613da948682f9a123_MIT8_321F17_lec10.pdf" target="_blank" rel="noopener">e7c103b8e7ee71a613da948682f9a123_MIT8_321F17_lec10.pdf</a>, <code>PhysProof/Physics/QFT/Constructive/WickRotation.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/QFT/Constructive/WickRotation.lean
 
 ## Lagrangian / action functional {#lagrangian}
 
@@ -1292,7 +1292,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Physics/Classical/Lagrangian.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/Classical/Lagrangian.lean
 
 ## Euler-Lagrange equation {#euler-lagrange}
 
@@ -1302,7 +1302,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Physics/Classical/Lagrangian.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/Classical/Lagrangian.lean
 
 ## Hamiltonian (classical) / Legendre transform {#hamiltonian-classical}
 
@@ -1312,7 +1312,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Physics/Classical/Hamiltonian.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/Classical/Hamiltonian.lean
 
 ## Noether's theorem {#noether-theorem}
 
@@ -1322,7 +1322,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Physics/Classical/Noether.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/Classical/Noether.lean
 
 ## Field strength / curvature {#field-strength}
 
@@ -1332,7 +1332,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Physics/Classical/YangMillsClassical.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/Classical/YangMillsClassical.lean
 
 ## Bianchi identity {#bianchi-identity}
 
@@ -1342,7 +1342,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Physics/Classical/YangMillsClassical.lean</code>, <code>PhysProof/Geometry/FiberBundle/Curvature.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/Classical/YangMillsClassical.lean; source changed: PhysProof/Geometry/FiberBundle/Curvature.lean
 
 ## Connection / gauge potential {#gauge-connection}
 
@@ -1352,7 +1352,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://math.stanford.edu/~ralph/fiber.pdf" target="_blank" rel="noopener">fiber.pdf</a>, <code>PhysProof/Geometry/FiberBundle/Connection.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Geometry/FiberBundle/Connection.lean
 
 ## Curvature 2-form {#curvature-2form}
 
@@ -1362,7 +1362,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://math.stanford.edu/~ralph/fiber.pdf" target="_blank" rel="noopener">fiber.pdf</a>, <code>PhysProof/Geometry/FiberBundle/Curvature.lean</code>, <code>PhysProof/Physics/Classical/YangMillsClassical.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Geometry/FiberBundle/Curvature.lean; source changed: PhysProof/Physics/Classical/YangMillsClassical.lean
 
 ## SU(N) — special unitary group {#su-n}
 
@@ -1372,7 +1372,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/LinearAlgebra/UnitaryGroup.lean" target="_blank" rel="noopener">UnitaryGroup.lean</a>, <code>PhysProof/Algebra/LieGroup/MatrixLieGroup.lean</code>, <code>PhysProof/Physics/GUT/GeorgiGlashow.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean; source changed: PhysProof/Physics/GUT/GeorgiGlashow.lean
 
 ## Spin(n) group and spinor representation {#spin-group-spinor}
 
@@ -1382,7 +1382,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://web.ma.utexas.edu/users/dafr/DiracNotes.pdf" target="_blank" rel="noopener">DiracNotes.pdf</a>, <code>PhysProof/Physics/GUT/Spin10Model.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/GUT/Spin10Model.lean
 
 ## Representation (of a group) {#group-representation}
 
@@ -1392,7 +1392,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Algebra/LieGroup/Representations.lean</code>, <code>PhysProof/Physics/GUT/GeorgiGlashow.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Algebra/LieGroup/Representations.lean; source changed: PhysProof/Physics/GUT/GeorgiGlashow.lean
 
 ## Fundamental / antifundamental / adjoint representation {#fundamental-adjoint-rep}
 
@@ -1402,7 +1402,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Physics/GUT/GeorgiGlashow.lean</code>, <code>PhysProof/Algebra/LieGroup/MatrixLieGroup.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/GUT/GeorgiGlashow.lean; source changed: PhysProof/Algebra/LieGroup/MatrixLieGroup.lean
 
 ## Standard Model gauge group / hypercharge / Z₆ quotient {#standard-model-group}
 
@@ -1412,7 +1412,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Physics/GUT/StandardModelGroup.lean</code>, <code>PhysProof/Physics/GUT/GeorgiGlashow.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/GUT/StandardModelGroup.lean; source changed: PhysProof/Physics/GUT/GeorgiGlashow.lean
 
 ## Standard Model / fermion generation {#standard-model}
 
@@ -1422,7 +1422,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Physics/GUT/StandardModelGroup.lean</code>, <a href="https://math.ucr.edu/home/baez/guts.pdf" target="_blank" rel="noopener">guts.pdf</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/GUT/StandardModelGroup.lean
 
 ## SU(2) spin-j irreducible representation {#su2-irrep}
 
@@ -1452,7 +1452,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <a href="https://arxiv.org/html/gr-qc/9712019" target="_blank" rel="noopener">9712019</a>, <code>PhysProof/Physics/Quantum/JacobsonDerivation.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/Quantum/JacobsonDerivation.lean
 
 ## Metric / curvature {#metric-curvature}
 
@@ -1482,7 +1482,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean</code>, <code>PhysProof/Physics/QFT/Constructive/WickRotation.lean</code>, <a href="https://ocw.mit.edu/courses/8-321-quantum-theory-i-fall-2017/e7c103b8e7ee71a613da948682f9a123_MIT8_321F17_lec10.pdf" target="_blank" rel="noopener">e7c103b8e7ee71a613da948682f9a123_MIT8_321F17_lec10.pdf</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/QFT/Constructive/WickRotation.lean
 
 ## Causal structure / light cone {#causal-structure}
 
@@ -1532,7 +1532,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean</code>, <code>PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean</code>, <a href="https://pdg.lbl.gov/2025/reviews/rpp2025-rev-qcd.pdf" target="_blank" rel="noopener">rpp2025-rev-qcd.pdf</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean
 
 ## Continuum limit / scaling limit {#continuum-limit}
 
@@ -1542,7 +1542,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean
 
 ## Planck units / natural units {#planck-units}
 
@@ -1552,7 +1552,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Foundations/PhysicalConstants.lean</code>, <a href="https://physics.nist.gov/cuu/Constants/Table/allascii.txt" target="_blank" rel="noopener">allascii.txt</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Foundations/PhysicalConstants.lean
 
 ## Fundamental constants ($c$, $\hbar$, $G$, $k_B$) {#fundamental-constants}
 
@@ -1562,7 +1562,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Foundations/PhysicalConstants.lean</code>, <a href="https://www.bipm.org/en/measurement-units/si-defining-constants" target="_blank" rel="noopener">si-defining-constants</a>, <a href="https://physics.nist.gov/cuu/Constants/Table/allascii.txt" target="_blank" rel="noopener">allascii.txt</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Foundations/PhysicalConstants.lean
 
 ## Local hidden-variable theory {#hidden-variable-theory}
 
@@ -1582,7 +1582,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Validation/Measurement.lean</code>, <code>PhysProof/Validation/TestablePrediction.lean</code>, <a href="https://physics.nist.gov/cuu/Uncertainty/combination.html" target="_blank" rel="noopener">combination.html</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Validation/Measurement.lean; source changed: PhysProof/Validation/TestablePrediction.lean
 
 ## Variational / minimal-surface principle {#variational-principle}
 
@@ -1592,7 +1592,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Physics/Classical/Lagrangian.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/Classical/Lagrangian.lean
 
 ## Falsifiability / Popper {#falsifiability}
 
@@ -1602,7 +1602,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Validation/TestablePrediction.lean</code>, <code>docs/VALIDATION-AS-PROOF.md</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.
+Source review needs renewal · source changed: PhysProof/Validation/TestablePrediction.lean
 
 ## IsAware predicate (A1–A4 conjunction) {#isaware-predicate}
 
@@ -1723,7 +1723,7 @@ Source reviewed 2026-10-11 at revision 72557a81c957 · Corrected the encoded Lan
 <p class="entry-references"><a href="https://arxiv.org/abs/1705.08023" target="_blank" rel="noopener">Primary reference 1</a></p>
 
 
-Source reviewed 2026-10-13 at revision 7a131237fff2 · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
+Source review needs renewal · source changed: PhysProof/Physics/Quantum/HilbertSpaceQM.lean
 
 ## Landauer's principle {#landauer}
 
@@ -1761,7 +1761,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean" rel="noopener" target="_blank">Source: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean</a></p>
 <p><a href="https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" rel="noopener" target="_blank">Source: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean
 
 ## PVM (projection-valued measure) {#pvm}
 
@@ -1771,7 +1771,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean
 
 ## mass gap {#mass-gap}
 
@@ -1782,7 +1782,7 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated sco
 <p class="entry-references"><a href="https://www.claymath.org/millennium/yang-mills-the-maths-gap/" target="_blank" rel="noopener">Primary reference 1</a></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed.
+Source review needs renewal · source changed: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean
 
 ## spectral gap {#spectral-gap}
 
@@ -1792,7 +1792,7 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope comp
 <p>Source: <code>scripts/compute-universe-metrics.py</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/Spectrum.lean
 
 ## OS reconstruction {#os-reconstruction}
 
@@ -1838,7 +1838,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>docs/PROJECT-CONTEXT.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/Spectrum.lean
 
 ## essential self-adjointness {#essential-self-adjointness}
 
@@ -1848,7 +1848,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Analysis/UnboundedOperator/Adjoint.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/Adjoint.lean
 
 ## creation & annihilation (ladder) operators {#ladder-operators}
 
@@ -1858,7 +1858,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Physics/QFT/FreeField/FockSpace.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/QFT/FreeField/FockSpace.lean
 
 ## Fock space {#fock-space}
 
@@ -1866,7 +1866,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <details><summary>Intuition and limits</summary><p class="plain-text">Each floor of a building represents a particle-number sector. A state can have components on several floors; the picture describes a decomposition of a state space, not particles occupying literal floors.</p></details>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/QFT/FreeField/FockSpace.lean" rel="noopener" target="_blank">Source: PhysProof/Physics/QFT/FreeField/FockSpace.lean</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/QFT/FreeField/FockSpace.lean
 
 ## 2D Yang-Mills exact solution {#yang-mills-2d}
 
@@ -1881,7 +1881,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/Quantum/JacobsonDerivation.lean" rel="noopener" target="_blank">Source: PhysProof/Physics/Quantum/JacobsonDerivation.lean</a></p>
 <p><a href="https://arxiv.org/html/gr-qc/9504004v2" rel="noopener" target="_blank">Source: https://arxiv.org/html/gr-qc/9504004v2</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/Quantum/JacobsonDerivation.lean
 
 ## Berry-Keating / Riemann spectral bridge {#berry-keating}
 
@@ -1947,7 +1947,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/Quantum/HilbertSpaceQM.lean" rel="noopener" target="_blank">Source: PhysProof/Physics/Quantum/HilbertSpaceQM.lean</a></p>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Analysis/UnboundedOperator/Spectrum.lean" rel="noopener" target="_blank">Source: PhysProof/Analysis/UnboundedOperator/Spectrum.lean</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/Quantum/HilbertSpaceQM.lean; source changed: PhysProof/Analysis/UnboundedOperator/Spectrum.lean
 
 ## Vacuum state {#vacuum-state}
 
@@ -1957,7 +1957,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean
 
 ## Heisenberg uncertainty principle {#uncertainty-principle}
 
@@ -1967,7 +1967,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Physics/Quantum/HilbertSpaceQM.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/Quantum/HilbertSpaceQM.lean
 
 ## Schrodinger equation {#schrodinger-equation}
 
@@ -1977,7 +1977,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Physics/Quantum/SchrodingerEquation.lean</code></p>
 
 
-Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean; source changed: PhysProof/Physics/Quantum/SchrodingerEquation.lean
 
 ## Second quantization {#second-quantization}
 
@@ -1987,7 +1987,7 @@ Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source r
 <p>Source: <code>PhysProof/Physics/QFT/FreeField/FockSpace.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/QFT/FreeField/FockSpace.lean
 
 ## Creation / annihilation operators (Fock space) {#creation-annihilation-operators}
 
@@ -1995,7 +1995,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p><strong>Example.</strong> Annihilation sends the vacuum to the zero vector, whereas creation of a nonzero mode produces a one-particle state.</p>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/QFT/FreeField/FockSpace.lean" rel="noopener" target="_blank">Source: PhysProof/Physics/QFT/FreeField/FockSpace.lean</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/QFT/FreeField/FockSpace.lean
 
 ## Symmetric / exterior power (boson vs fermion statistics) {#symmetric-exterior-power}
 
@@ -2003,7 +2003,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p><strong>Example.</strong> Two identical one-particle vectors have zero exterior product, expressing exclusion of two fermions from the same one-particle state.</p>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/QFT/FreeField/FockSpace.lean" rel="noopener" target="_blank">Source: PhysProof/Physics/QFT/FreeField/FockSpace.lean</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/QFT/FreeField/FockSpace.lean
 
 ## Free field {#free-field}
 
@@ -2013,7 +2013,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Physics/QFT/FreeField/ScalarField.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/QFT/FreeField/ScalarField.lean
 
 ## Wightman functions (vacuum expectation values) {#wightman-functions}
 
@@ -2021,7 +2021,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <details><summary>Intuition and limits</summary><p class="plain-text">They record correlations between several field probes. The probes are smeared over spacetime; the analogy is about correlation, not classical ripples or a claim that every point value must be infinite.</p></details>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean" rel="noopener" target="_blank">Source: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean
 
 ## Schwinger functions {#schwinger-functions}
 
@@ -2038,7 +2038,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean" rel="noopener" target="_blank">Source: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean</a></p>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean" rel="noopener" target="_blank">Source: PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean
 
 ## Borel functional calculus (unbounded) {#functional-calculus}
 
@@ -2058,7 +2058,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code></p>
 
 
-Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
 
 ## Essential self-adjointness core {#essential-self-adjointness-core}
 
@@ -2067,7 +2067,7 @@ Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source r
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Analysis/UnboundedOperator/Adjoint.lean" rel="noopener" target="_blank">Source: PhysProof/Analysis/UnboundedOperator/Adjoint.lean</a></p>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Analysis/UnboundedOperator/Closure.lean" rel="noopener" target="_blank">Source: PhysProof/Analysis/UnboundedOperator/Closure.lean</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/Adjoint.lean
 
 ## Quantum harmonic oscillator / Hermite functions {#harmonic-oscillator}
 
@@ -2077,14 +2077,14 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Physics/Quantum/HarmonicOscillator.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/Quantum/HarmonicOscillator.lean
 
 ## Density operator / partial trace {#density-operator}
 
 <p class="entry-definition">A density operator is a positive trace-class operator with trace one. Pure states correspond to rank-one orthogonal projectors, and partial trace gives a subsystem’s state. PhysProof’s DensityOperator implementation is finite-dimensional. A pure state can have uncertain measurement outcomes; mixedness is not simply uncertainty about every observable.</p>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean" rel="noopener" target="_blank">Source: PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean
 
 ## Strong subadditivity {#strong-subadditivity}
 
@@ -2093,7 +2093,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean" rel="noopener" target="_blank">Source: PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean</a></p>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean" rel="noopener" target="_blank">Source: PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean; source changed: PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean
 
 ## CPTP map (quantum channel) {#cptp-map}
 
@@ -2111,7 +2111,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <details><summary>Intuition and limits</summary><p class="plain-text">One partner can undo the other’s transformation of an entangled pair. The restored joint state expresses a symmetry; a probability conclusion needs additional premises.</p></details>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/QuantumDarwinism/Envariance.lean" rel="noopener" target="_blank">Source: PhysProof/Foundations/QuantumDarwinism/Envariance.lean</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarwinism/Envariance.lean
 
 ## Schmidt decomposition {#schmidt-decomposition}
 
@@ -2119,7 +2119,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <details><summary>Intuition and limits</summary><p class="plain-text">The singular value decomposition chooses matching orthonormal directions on the two sides so that only paired terms remain.</p></details>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/QuantumDarwinism/Envariance.lean" rel="noopener" target="_blank">Source: PhysProof/Foundations/QuantumDarwinism/Envariance.lean</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarwinism/Envariance.lean
 
 ## Einselection (pointer states) {#einselection-pointer-states}
 
@@ -2129,7 +2129,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Foundations/QuantumDarwinism/Einselection.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarwinism/Einselection.lean
 
 ## Spectrum broadcast structure (SBS) {#spectrum-broadcast-structure}
 
@@ -2139,7 +2139,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean
 
 ## Quantum discord {#quantum-discord}
 
@@ -2147,7 +2147,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean" rel="noopener" target="_blank">Source: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean</a></p>
 <p><a href="https://arxiv.org/html/quant-ph/0105072v3" rel="noopener" target="_blank">Source: https://arxiv.org/html/quant-ph/0105072v3</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean
 
 ## Nonlocal realism / scope of Bell’s theorem {#nonlocal-realism}
 
@@ -2167,7 +2167,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Foundations/Probability/BornRuleFromBits.lean</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source review needs renewal · source changed: PhysProof/Foundations/Probability/BornRuleFromBits.lean
 
 ## No-cloning theorem (constructor form) {#no-cloning}
 
@@ -2175,7 +2175,7 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated sco
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/ConstructorTheory/InformationMedium.lean" rel="noopener" target="_blank">Source: PhysProof/Foundations/ConstructorTheory/InformationMedium.lean</a></p>
 <p><a href="https://www.preskill.caltech.edu/ph229/notes/chap4_01.pdf" rel="noopener" target="_blank">Source: https://www.preskill.caltech.edu/ph229/notes/chap4_01.pdf</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Foundations/ConstructorTheory/InformationMedium.lean
 
 ## Task / possible vs impossible (constructor theory) {#constructor-task}
 
@@ -2183,7 +2183,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <details><summary>Intuition and limits</summary><p class="plain-text">A task states what a machine should do. Establishing that a physical machine can do it repeatedly requires more than writing the input and output specification.</p></details>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/ConstructorTheory/Task.lean" rel="noopener" target="_blank">Source: PhysProof/Foundations/ConstructorTheory/Task.lean</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Foundations/ConstructorTheory/Task.lean
 
 ## Mass gap as impossibility {#mass-gap-impossibility}
 
@@ -2234,7 +2234,7 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope comp
 <p>Source: <code>PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean</code></p>
 
 
-Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
+Source review needs renewal · source changed: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean
 
 ## Bravais / reciprocal lattice / Brillouin zone {#bravais-lattice}
 
@@ -2242,14 +2242,14 @@ Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source r
 <details><summary>Intuition and limits</summary><p class="plain-text">A repeating grid describes positions; its reciprocal grid describes compatible wavevectors. A Brillouin zone is a particular fundamental cell, not just any smallest repeating tile.</p></details>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/CondensedMatter/CrystalLattice.lean" rel="noopener" target="_blank">Source: PhysProof/Physics/CondensedMatter/CrystalLattice.lean</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/CondensedMatter/CrystalLattice.lean
 
 ## Bloch's theorem / band structure {#bloch-theorem}
 
 <p class="entry-definition">Bloch’s theorem decomposes suitable periodic Hamiltonians into quasimomentum sectors, with wavefunctions of the form e^{ik·x}uₖ(x) and lattice-periodic uₖ. Sector energies form bands. PhysProof’s BlochTheory module currently records periodic factors and ordered band functions; those records alone are not a spectral decomposition theorem for an arbitrary periodic Hamiltonian. Ordering does not exclude degeneracies or crossings, and pointwise band separation differs from a global gap.</p>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/CondensedMatter/BlochTheory.lean" rel="noopener" target="_blank">Source: PhysProof/Physics/CondensedMatter/BlochTheory.lean</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/CondensedMatter/BlochTheory.lean
 
 ## Band gap {#band-gap}
 
@@ -2259,7 +2259,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Physics/CondensedMatter/BandGap.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/CondensedMatter/BandGap.lean
 
 ## Tight-binding / SSH model {#tight-binding}
 
@@ -2268,7 +2268,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/CondensedMatter/TightBinding.lean" rel="noopener" target="_blank">Source: PhysProof/Physics/CondensedMatter/TightBinding.lean</a></p>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/CondensedMatter/BandGap.lean" rel="noopener" target="_blank">Source: PhysProof/Physics/CondensedMatter/BandGap.lean</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/CondensedMatter/TightBinding.lean; source changed: PhysProof/Physics/CondensedMatter/BandGap.lean
 
 ## Georgi-Glashow SU(5) model {#georgi-glashow-su5}
 
@@ -2278,7 +2278,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Physics/GUT/GeorgiGlashow.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/GUT/GeorgiGlashow.lean
 
 ## Spin(10) GUT / Baez-Huerta diagram {#spin10-gut}
 
@@ -2286,7 +2286,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/GUT/Spin10Model.lean" rel="noopener" target="_blank">Source: PhysProof/Physics/GUT/Spin10Model.lean</a></p>
 <p><a href="https://arxiv.org/html/0904.1556v2" rel="noopener" target="_blank">Source: https://arxiv.org/html/0904.1556v2</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/GUT/Spin10Model.lean
 
 ## Pati-Salam model {#pati-salam}
 
@@ -2296,7 +2296,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Physics/GUT/PatiSalam.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/GUT/PatiSalam.lean
 
 ## Fermion generation {#fermion-generation}
 
@@ -2304,7 +2304,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/GUT/Spin10Model.lean" rel="noopener" target="_blank">Source: PhysProof/Physics/GUT/Spin10Model.lean</a></p>
 <p><a href="https://arxiv.org/html/0904.1556v2" rel="noopener" target="_blank">Source: https://arxiv.org/html/0904.1556v2</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/GUT/Spin10Model.lean
 
 ## Anomaly coefficient / Dynkin index {#anomaly-coefficient}
 
@@ -2324,7 +2324,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Physics/GUT/SymmetryBreaking.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/GUT/SymmetryBreaking.lean
 
 ## Coupling running / gauge coupling unification {#coupling-unification}
 
@@ -2348,7 +2348,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p class="entry-definition">Proton decay is a hypothetical baryon-number-violating process predicted by some theories beyond the Standard Model. In SU(5)-type models, heavy gauge-boson exchange can generate dimension-six interactions, with an approximate lifetime scaling as Mₓ⁴ when other factors are fixed. The scale and dominant channel depend on the model. PhysProof records a scaling formula; its operator-dimension example checks only the numerical inequality 6>4. It does not construct the effective operator or prove that physical protons decay.</p>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/GUT/GeorgiGlashow.lean" rel="noopener" target="_blank">Source: PhysProof/Physics/GUT/GeorgiGlashow.lean</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/GUT/GeorgiGlashow.lean
 
 ## Asymptotic freedom {#asymptotic-freedom}
 
@@ -2368,7 +2368,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Validation/ParticlePhysics/GlueballTest.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Validation/ParticlePhysics/GlueballTest.lean
 
 ## QCD / strong-force binding (proton mass) {#qcd-binding}
 
@@ -2461,7 +2461,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/Quantum/JacobsonDerivation.lean" rel="noopener" target="_blank">Source: PhysProof/Physics/Quantum/JacobsonDerivation.lean</a></p>
 <p><a href="https://arxiv.org/html/gr-qc/9504004v2" rel="noopener" target="_blank">Source: https://arxiv.org/html/gr-qc/9504004v2</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Physics/Quantum/JacobsonDerivation.lean
 
 ## GW150914 {#gw150914}
 
@@ -2577,7 +2577,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/ItFromBit/RegisterMachine.lean" rel="noopener" target="_blank">Source: PhysProof/Foundations/ItFromBit/RegisterMachine.lean</a></p>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/ItFromBit/TuringComplete.lean" rel="noopener" target="_blank">Source: PhysProof/Foundations/ItFromBit/TuringComplete.lean</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Foundations/ItFromBit/RegisterMachine.lean; source changed: PhysProof/Foundations/ItFromBit/TuringComplete.lean
 
 ## Register machine (Minsky machine) {#register-machine-model}
 
@@ -2586,7 +2586,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/ItFromBit/RegisterMachine.lean" rel="noopener" target="_blank">Source: PhysProof/Foundations/ItFromBit/RegisterMachine.lean</a></p>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/ItFromBit/TuringComplete.lean" rel="noopener" target="_blank">Source: PhysProof/Foundations/ItFromBit/TuringComplete.lean</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Foundations/ItFromBit/RegisterMachine.lean; source changed: PhysProof/Foundations/ItFromBit/TuringComplete.lean
 
 ## Computational complexity (vs Kolmogorov) {#computational-complexity}
 
@@ -2786,7 +2786,7 @@ Source reviewed 2026-10-11 at revision 87d6d9e4a339 · Direct inspection of the 
 <p>Source: <code>PhysProof/Foundations/ItFromBit/GapDetector.lean</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source review needs renewal · source changed: PhysProof/Foundations/ItFromBit/GapDetector.lean
 
 ## fuel-bounded execution {#fuel-bounded-execution}
 
@@ -2796,7 +2796,7 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated sco
 <p>Source: <code>PhysProof/Foundations/ItFromBit/Interpreter.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Foundations/ItFromBit/Interpreter.lean
 
 ## halting problem / spectral-gap undecidability {#spectral-gap-undecidability}
 
@@ -2806,7 +2806,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Targets/SpectralGapUndecidability.lean</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source review needs renewal · source changed: PhysProof/Targets/SpectralGapUndecidability.lean
 
 ## native_decide / proof by reflection {#native-decide}
 
@@ -2880,7 +2880,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean
 
 ## Certified approximation {#certified-approximation}
 
@@ -2915,7 +2915,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <details><summary>Intuition and limits</summary><p class="plain-text">A specification saying “a tool exists” is weaker than one saying what the tool must accomplish. The stronger operational requirements matter when interpreting the structure as an information medium.</p></details>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/ConstructorTheory/InformationMedium.lean" rel="noopener" target="_blank">Source: PhysProof/Foundations/ConstructorTheory/InformationMedium.lean</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Foundations/ConstructorTheory/InformationMedium.lean
 
 ## Mutual information {#mutual-information}
 
@@ -2925,7 +2925,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Foundations/QuantumDarwinism/Redundancy.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean
 
 ## Soundness vs completeness (of detectors) {#soundness-completeness}
 
@@ -2972,7 +2972,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Foundations/ReversibleComputation.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Foundations/ReversibleComputation.lean
 
 ## graph: vertices, edges, degree, adjacency {#graph-basics}
 
@@ -3022,7 +3022,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Undirected simple union i
 <p>Source: <code>scripts/compute-universe-metrics.py</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Checked positivity/unit trace and graph normalization; matrix interpretation is mathematical, not evidence of a physical quantum graph.
+Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean
 
 ## von Neumann entropy {#vn-entropy}
 
@@ -3032,7 +3032,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Checked positivity/unit t
 <p>Source: <code>scripts/compute-universe-metrics.py</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Confirmed the entropy formula and distinct logarithm conventions; robustness and proof-quality claims are explicitly excluded.
+Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean
 
 ## quantum Darwinism {#quantum-darwinism}
 
@@ -3042,7 +3042,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Confirmed the entropy for
 <p>Source: <code>PhysProof/Foundations/QuantumDarwinism/Redundancy.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Checked the physical research concept and separate graph reuse statistic without conflating either with independent formal verification.
+Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean
 
 ## objectivity bound {#objectivity-bound}
 
@@ -3058,7 +3058,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Made the bound about the 
 <p>A large reciprocal fraction suggests many small potential information-bearing fragments under suitable assumptions; the definition alone does not construct that many disjoint independent records. Empty qualifying sets and zero fractions require explicit nondegeneracy hypotheses in meaningful bounds.</p>
 <p>The dashboard separately uses a historical “redundancy” field for distinct recorded direct dependents of a graph node. That count measures graph reuse, not quantum information or independent confirmations.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected a disjoint-record-count description that the implemented reciprocal-minimum definition does not establish.
+Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean
 
 ## Cheeger inequality {#cheeger}
 
@@ -3141,7 +3141,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Removed guaranteed one-po
 <p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>
 
 
-Source reviewed 2026-10-13 at revision bc6ed218fb8b · RETAIN. Evidence grades remain presentation of proved, conditional, assumed and open results. The genuine bucket is a default classifier label, not independent semantic review. Retired paradigm route and current proof-kind/axiom surfaces remain accurately described. Telemetry lifecycle changes do not alter this claim. Concept-specific guide sections remain unchanged; telemetry instructions corrected separately. Local review; inherited external access dates retained.
+Source review needs renewal · source changed: docs/DASHBOARD-GUIDE.md
 
 ## frontier / context (graph lenses) {#frontier-lens}
 
@@ -3150,7 +3150,7 @@ Source reviewed 2026-10-13 at revision bc6ed218fb8b · RETAIN. Evidence grades r
 <p>The context group is the one-hop neighborhood of these frontier nodes; it is not a proof that every prerequisite is already established or that a cascade will close.</p>
 <p>Intuition: the lens crops a map around unfinished work. It changes the presentation, not the dependencies or proof obligations.</p>
 
-Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. Open, stuck, ready and explicitly marked frontier nodes retain their one-hop context; other nodes remain excluded. No prerequisite or proof-completion guarantee is introduced. Unchanged supporting evidence and external access dates retained. Runtime and publication are separate checks.
+Source review needs renewal · source changed: dashboard/src/html/client-app.js
 
 ## heat / recency (graph color modes) {#graph-color-modes}
 
@@ -3159,7 +3159,7 @@ Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. Open, stuck, read
 <p>These are display overlays. A high dependent count does not prove that resolving the node will complete its dependents, and a recent session value is not always a newly completed proof.</p>
 <p>Intuition: the same map can be shaded by connectivity or recorded activity. Neither shading changes its roads or certifies their condition.</p>
 
-Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. Heat uses recorded blocks_count; recency uses last_proved_session with session_last fallback. Session-vitals display changes do not alter these overlays or confer proof/cascade guarantees. Unchanged supporting evidence and external access dates retained. Runtime and publication are separate checks.
+Source review needs renewal · source changed: dashboard/src/html/client-app.js
 
 ## Proof Atlas (the /atlas view) {#proof-atlas}
 
@@ -3168,7 +3168,7 @@ Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. Heat uses recorde
 <p>Its reference edges show recorded mentions, which can omit dependencies introduced by automation. Missing or stale inputs are a coverage limitation; the map is not the full proof-term axiom closure.</p>
 <p>Intuition: the map lets readers explore statements and their recorded connections. Distance, size and color summarize chosen data fields, not mathematical difficulty or independent scientific verification.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Removed universal every-declaration promise and distance-as-logical-inference wording.
+Source review needs renewal · source changed: dashboard/src/atlas/main.js
 
 ## bedrock (Mathlib and Lean core) {#bedrock}
 
@@ -3241,7 +3241,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Qualified runtime counts 
 <p>The Atlas computes these sets by graph traversal and highlights them. They describe the published reference graph, not all kernel dependencies; facts supplied silently by automation can be absent.</p>
 <p>Intuition: this is a visible family tree of references. A descendant is a candidate to inspect after a change, not proof that every possible change must alter that descendant.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Removed prediction that every descendant is necessarily affected by every change; a path indicates recorded reference ancestry.
+Source review needs renewal · source changed: dashboard/src/atlas/main.js
 
 ## bedrock star (a named Mathlib constant) {#bedrock-star}
 
@@ -3268,7 +3268,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Added interpolation/unkno
 <p>Reading a chapter can move the camera toward its region; selecting an item on the map can reveal it in the Book. The text and tables describe the loaded dataset, whose source revision and freshness still matter.</p>
 <p>Intuition: a guidebook and a map help locate the same material from two directions. Neither presentation certifies that every statement in the collection is complete.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Reduced fragile exhaustive UI promises to the actual bidirectional map/document relation.
+Source review needs renewal · source changed: dashboard/src/atlas/main.js
 
 ## guided tours (atlas) {#atlas-tours}
 
@@ -3321,7 +3321,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected the claim that 
 <p>A reached statement has a path through the published reference data. This does not prove that the measurement validates the statement, that it is central to the statement’s subject, or that each edge is a logical inference.</p>
 <p>Intuition: ripples reveal connections to inspect. The animation proves nothing; source review and theorem hypotheses determine what evidence actually supports a claim.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Kept the graph-reach interpretation and removed step-of-reasoning claim.
+Source review needs renewal · source changed: dashboard/src/atlas/main.js
 
 ## Bekenstein ratio (B) — node metric {#bekenstein-ratio}
 
@@ -3409,7 +3409,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected the implication
 <p>Source: <code>PhysProof/Validation/Measurement.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Rational fields, nonnegative uncertainty, physical dimension and the closed encoded interval are exact; true-value coverage is explicitly not proved.
+Source review needs renewal · source changed: PhysProof/Validation/Measurement.lean
 
 ## consistentWith (interval containment) {#consistent-with}
 
@@ -3419,7 +3419,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Rational fields, nonnegat
 <p>Source: <code>PhysProof/Validation/Consistency.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · The predicate is subset containment and the interval theorem is exactly two endpoint inequalities.
+Source review needs renewal · source changed: PhysProof/Validation/Consistency.lean
 
 ## Falsifier / falsifies {#falsifier}
 
@@ -3439,7 +3439,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The proof is modus tollen
 <p>Source: <code>PhysProof/Validation/TestablePrediction.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · The two data fields and derived consistency predicate match the glossary, without deriving the bound or empirical provenance.
+Source review needs renewal · source changed: PhysProof/Validation/TestablePrediction.lean
 
 ## Validation as proof {#validation-as-proof}
 
@@ -3449,7 +3449,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The two data fields and d
 <p>Source: <code>docs/VALIDATION-AS-PROOF.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.
+Source review needs renewal · source changed: PhysProof/Validation/TestablePrediction.lean
 
 ## Cross-experiment validation {#cross-validation}
 
@@ -3459,7 +3459,7 @@ Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, s
 <p>Source: <code>PhysProof/Validation/CrossValidation.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Overlap is formally characterized; the source explicitly explains why apparatus-dependent CHSH values need not overlap across setups.
+Source review needs renewal · source changed: PhysProof/Validation/CrossValidation.lean
 
 ## Experimental tension (disjoint intervals) {#experimental-tension}
 
@@ -3469,7 +3469,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Overlap is formally chara
 <p>Source: <code>PhysProof/Validation/Consistency.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Disjointness proves no common encoded value, not experimental error or new physics.
+Source review needs renewal · source changed: PhysProof/Validation/Consistency.lean
 
 ## Empirical pill (the validation scoreboard) {#empirical-pill}
 
@@ -3479,7 +3479,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Disjointness proves no co
 <p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>
 
 
-Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. Benchmark verdict totals and separate derivation/evidence limits are unchanged. New recorded-proof-event wording belongs to session telemetry, not the empirical registry or experimental replication. Unchanged supporting evidence and external access dates retained. Runtime and publication are separate checks.
+Source review needs renewal · source changed: dashboard/src/html/client-app.js; source changed: docs/DASHBOARD-GUIDE.md; source changed: dashboard/src/html/validation-report.js
 
 ## Precision ladder {#precision-ladder}
 
@@ -3488,7 +3488,7 @@ Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. Benchmark verdict
 <p>Sources: <code>dashboard/src/html/client-app.js</code> (older precision-ladder function), <code>dashboard/src/html/validation-report.js</code> (current uncertainty atlas), <code>docs/DASHBOARD-GUIDE.md</code> and <a href="https://physics.nist.gov/cuu/Uncertainty/coverage.html" target="_blank" rel="noopener">NIST uncertainty conventions</a>.</p>
 
 
-Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. The legacy precision-ladder renderer and current validation-report uncertainty atlas are unchanged. The current atlas still requires finite nonzero values and finite positive uncertainty, uses uncertainty/absolute-value on log10, and retains nonplottable records in the list. No confidence or proof-strength inference is added. Unchanged supporting evidence and external access dates retained. Runtime and publication are separate checks.
+Source review needs renewal · source changed: dashboard/src/html/client-app.js; source changed: dashboard/src/html/validation-report.js; source changed: docs/DASHBOARD-GUIDE.md
 
 ## build-queue {#build-queue}
 
@@ -3552,7 +3552,7 @@ Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. The changed Makef
 
 
 
-Source reviewed 2026-10-11 at revision 72557a81c957 · Renewed the definition, scope and analogy against the integrated sources. Wording remains supported; individual findings below identify the relevant behavior and limits.
+Source review needs renewal · source changed: PhysProof/Validation/TestablePrediction.lean
 
 ## Tetrahedron {#tetrahedron}
 
@@ -3602,7 +3602,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The reporting-convention 
 <p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>
 
 
-Source reviewed 2026-10-13 at revision bc6ed218fb8b · RETAIN. Source gzip measurements, graph entropy/effective modes and dependent counts remain separated from assumed energy. compute_energy_estimate explicitly uses assumed45W/3h, measurement_status unmetered, and null Landauer-per-proof fields. Input/producer hashes establish snapshot provenance, not physical quantum coherence, Kolmogorov complexity or metered electricity. Actual daemon telemetry is a separate stream. Concept-specific guide sections remain unchanged; telemetry instructions corrected separately. Local review; inherited external access dates retained.
+Source review needs renewal · source changed: docs/DASHBOARD-GUIDE.md
 
 ## live feed / emission events {#live-feed}
 
@@ -3914,7 +3914,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Matched the build/artifac
 <p class="entry-references">Source review: <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean</code>.</p>
 
 
-Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source renewal after comparing exact historical and current bytes, cited declarations, definition and visible scope. External evidence retains its original revision/access provenance; no external refresh, Lean compilation, axiom census or physical validation was performed.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
 
 ## lattice gauge theory {#lattice-gauge}
 
@@ -3924,7 +3924,7 @@ Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source r
 <p class="entry-references">Source review: <code>PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean</code>.</p>
 
 
-Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
+Source review needs renewal · source changed: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean
 
 ## transfer matrix {#transfer-matrix}
 
@@ -3934,7 +3934,7 @@ Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source rev
 <p class="entry-references">Source review: <code>PhysProof/Physics/QFT/Constructive/TransferMatrix.lean</code>, <code>PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean</code>.</p>
 
 
-Source reviewed 2026-10-13 at revision 0b5b78d0f9cc · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
+Source review needs renewal · source changed: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean
 
 ## reflection positivity {#reflection-positivity}
 
@@ -3965,7 +3965,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean</code>, <code>PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean</code>, <a href="https://pdg.lbl.gov/2025/reviews/rpp2025-rev-qcd.pdf" target="_blank" rel="noopener">rpp2025-rev-qcd.pdf</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean
 
 ## constructor theory {#constructor-theory}
 
@@ -3975,7 +3975,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Foundations/ConstructorTheory/Task.lean</code>, <code>PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean</code>, <code>PhysProof/Foundations/ConstructorTheory/InformationMedium.lean</code>, <a href="https://arxiv.org/pdf/1210.7439" target="_blank" rel="noopener">1210.7439</a>, <a href="https://arxiv.org/pdf/1405.5563" target="_blank" rel="noopener">1405.5563</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Foundations/ConstructorTheory/Task.lean; source changed: PhysProof/Foundations/ConstructorTheory/InformationMedium.lean
 
 ## Brainfuck / BF {#brainfuck}
 
@@ -3985,7 +3985,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p>Source: <code>PhysProof/Foundations/ItFromBit/GapDetector.lean</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source review needs renewal · source changed: PhysProof/Foundations/ItFromBit/GapDetector.lean
 
 ## Solomonoff prior {#solomonoff}
 
@@ -4015,7 +4015,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Foundations/Probability/BornRuleFromBits.lean</code>, <code>PhysProof/Foundations/QuantumDarwinism/Envariance.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Foundations/Probability/BornRuleFromBits.lean; source changed: PhysProof/Foundations/QuantumDarwinism/Envariance.lean
 
 ## Bell's theorem / Tsirelson bound {#bell-theorem}
 
@@ -4035,7 +4035,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Targets/PregeometryTarget.lean</code>, <code>PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean
 
 ## causal set {#causal-set}
 
@@ -4045,7 +4045,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Foundations/Pregeometry/CausalSet.lean</code>, <code>PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean</code>, <a href="https://arxiv.org/html/1903.11544" target="_blank" rel="noopener">1903.11544</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean
 
 ## Regge calculus {#regge}
 
@@ -4055,7 +4055,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Foundations/Pregeometry/ReggeCalculus.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Foundations/Pregeometry/ReggeCalculus.lean
 
 ## LCQFT {#lcqft}
 
@@ -4085,7 +4085,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Targets/HolographicEntropy.lean</code>, <a href="https://arxiv.org/html/hep-th/0603001" target="_blank" rel="noopener">0603001</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Targets/HolographicEntropy.lean
 
 ## Bousso bound {#bousso}
 
@@ -4095,7 +4095,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Targets/HolographicEntropy.lean</code>, <a href="https://arxiv.org/html/hep-th/0203101" target="_blank" rel="noopener">0203101</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Targets/HolographicEntropy.lean
 
 ## Barbero-Immirzi parameter {#barbero-immirzi}
 
@@ -4115,7 +4115,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Targets/GrandUnification.lean</code>, <code>PhysProof/Physics/GUT/GeorgiGlashow.lean</code>, <code>PhysProof/Physics/GUT/Spin10Model.lean</code>, <a href="https://math.ucr.edu/home/baez/guts.pdf" target="_blank" rel="noopener">guts.pdf</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Targets/GrandUnification.lean; source changed: PhysProof/Physics/GUT/GeorgiGlashow.lean; source changed: PhysProof/Physics/GUT/Spin10Model.lean
 
 ## anomaly cancellation {#anomaly}
 
@@ -4146,7 +4146,7 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope comp
 <p class="entry-references">Source review: <code>PhysProof/Targets/DigitalPhysicsBootstrap.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Targets/DigitalPhysicsBootstrap.lean
 
 ## diagonal / multiplication operator on $\ell^2$ {#diagonal-operator}
 
@@ -4166,7 +4166,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Analysis/UnboundedOperator/Spectrum.lean</code>, <a href="https://www-fourier.univ-grenoble-alpes.fr/~joye/spectral.pdf" target="_blank" rel="noopener">spectral.pdf</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/Spectrum.lean
 
 ## Nelson's analytic-vector theorem {#nelson-analytic-vector}
 
@@ -4176,7 +4176,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Analysis/UnboundedOperator/Basic.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean</code>, <a href="https://www-fourier.univ-grenoble-alpes.fr/~joye/spectral.pdf" target="_blank" rel="noopener">spectral.pdf</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/Basic.lean
 
 ## operator closure {#operator-closure}
 
@@ -4186,7 +4186,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Analysis/UnboundedOperator/Basic.lean</code>, <code>PhysProof/Analysis/UnboundedOperator/Closure.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/Basic.lean
 
 ## holographic principle {#holographic-principle}
 
@@ -4306,7 +4306,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Foundations/Pregeometry/ReggeCalculus.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Foundations/Pregeometry/ReggeCalculus.lean
 
 ## causal set sprinkling {#sprinkling}
 
@@ -4336,7 +4336,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean</code>, <a href="https://arxiv.org/html/1903.11544" target="_blank" rel="noopener">1903.11544</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean
 
 ## Benincasa–Dowker action {#benincasa-dowker-action}
 
@@ -4386,7 +4386,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Targets/SpectralGapUndecidability.lean</code>, <a href="https://arxiv.org/abs/1502.04573" target="_blank" rel="noopener">1502.04573</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Targets/SpectralGapUndecidability.lean
 
 ## Montgomery pair correlation {#pair-correlation}
 
@@ -4406,7 +4406,7 @@ Source reviewed 2026-10-12 at revision 78bee2df6ca5 · Individual local-source r
 <p class="entry-references">Source review: <code>PhysProof/Physics/QFT/Axioms/HaagKastler.lean</code>, <a href="https://arxiv.org/html/1803.04993" target="_blank" rel="noopener">1803.04993</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/QFT/Axioms/HaagKastler.lean
 
 ## grand unification embeddings {#gut-embeddings}
 
@@ -4416,7 +4416,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Targets/GrandUnification.lean</code>, <code>PhysProof/Physics/GUT/Spin10Model.lean</code>, <a href="https://math.ucr.edu/home/baez/guts.pdf" target="_blank" rel="noopener">guts.pdf</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Targets/GrandUnification.lean; source changed: PhysProof/Physics/GUT/Spin10Model.lean
 
 ## anomaly cancellation {#anomaly-cancellation}
 
@@ -4436,7 +4436,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Physics/GUT/SymmetryBreaking.lean</code>, <a href="https://arxiv.org/html/1102.0468" target="_blank" rel="noopener">1102.0468</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/GUT/SymmetryBreaking.lean
 
 ## Gribov ambiguity {#gribov-ambiguity}
 
@@ -4446,7 +4446,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Geometry/FiberBundle/GaugeTransformation.lean</code>, <a href="https://arxiv.org/html/1202.1491" target="_blank" rel="noopener">1202.1491</a>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Geometry/FiberBundle/GaugeTransformation.lean
 
 ## instanton {#instanton}
 
@@ -4466,7 +4466,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the 
 <p class="entry-references">Source review: <code>PhysProof/Physics/QFT/FreeField/FockSpace.lean</code>.</p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Direct comparison of the definition, prerequisites, example or analogy and visible scope with the sources enumerated in the per-entry evidence. Local source inspection and primary documentation review only; no new kernel replay or physical validation is claimed. Exact dependency revisions and inspected sections are recorded in the evidence.
+Source review needs renewal · source changed: PhysProof/Physics/QFT/FreeField/FockSpace.lean
 
 ## def (Lean definition) {#lean-def}
 
@@ -4513,7 +4513,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Definition, List/Nat anal
 <p>Instance-implicit arguments such as [C α] ask the elaborator to find the required value. Competing instances or different inheritance paths can cause trouble, but multiple candidates alone are not the definition of an instance diamond.</p>
 <p>An interface and a catalogue of available implementations are a useful analogy; the selected implementation and its actual assumptions still matter.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected class and instance-diamond overgeneralizations.
+Source review needs renewal · source changed: PhysProof/Validation/TestablePrediction.lean
 
 ## abbrev (reducible abbreviation) {#lean-abbrev}
 
@@ -5027,7 +5027,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Definition unfolding and 
 <p>Source: <code>PhysProof/Analysis/UnboundedOperator/Adjoint.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Checked the general topological-module definition and the qualified normed/Hilbert-space assertions.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/Adjoint.lean
 
 ## LinearMap / LinearPMap {#linear-pmap}
 
@@ -5075,7 +5075,7 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated sco
 <p>Source: <code>PhysProof/Analysis/UnboundedOperator/Basic.lean</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/Basic.lean
 
 ## EuclideanSpace / PiLp {#euclidean-space}
 
@@ -5112,7 +5112,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The block-matrix definiti
 <p>Source: <code>PhysProof/Analysis/UnboundedOperator/Basic.lean</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/Basic.lean
 
 ## Equiv ($\simeq$) / $\simeq_l$ / $\simeq_i$ {#equiv-iso}
 
@@ -5141,7 +5141,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Distinguished the bare op
 <p>Source: <code>PhysProof/Physics/Classical/Lagrangian.lean</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source review needs renewal · source changed: PhysProof/Physics/Classical/Lagrangian.lean
 
 ## $\int$ / MeasureTheory.integral {#bochner-integral}
 
@@ -5166,7 +5166,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Clarified unconditional f
 <p>For example, clock labels differing by twelve hours can represent the same position. A function on clock positions must be independent of which equivalent label is chosen.</p>
 <p>Quotient constructions occur in mathematical completions and algebraic tensor constructions. The project’s algebraic boson sectors use symmetric powers; their analytic Hilbert/Fock-space properties require further structure and proofs.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Preserved the general quotient explanation but removed the claim that all Fock-space analytic construction is exactly a quotient of Cauchy sequences or tensor symmetries.
+Source review needs renewal · source changed: PhysProof/Physics/QFT/FreeField/FockSpace.lean
 
 ## Prod ($\times$) / Sum ($\oplus$) / Option {#prod-sum-option}
 
@@ -5489,7 +5489,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Validation/CondensedMatter/SuperconductorTest.lean</code></p>
 
 
-Source reviewed 2026-10-13 at revision 7a131237fff2 · Local semantic source review by Codex independent reviewers a1_reflection_map and u0_rectangle_audit. Reader-facing wording retained. External citations retain inherited access dates; no new external verification.
+Source review needs renewal · source changed: PhysProof/Validation/CondensedMatter/SuperconductorTest.lean
 
 ## Quantum Hall effect {#quantum-hall-effect}
 
@@ -5921,7 +5921,7 @@ Source reviewed 2026-10-10 at revision b549aedc1b7b · Definition, assumptions a
 <p>Source: <code>PhysProof/Physics/Quantum/HilbertSpaceQM.lean</code>.</p>
 
 
-Source reviewed 2026-10-10 at revision b549aedc1b7b · Definition, assumptions and project scope compared directly with the cited local definitions and theorem statements, which match revision b549aedc1b7b. Source inspection only; no fresh kernel replay or independent experimental validation is claimed.
+Source review needs renewal · source changed: PhysProof/Physics/Quantum/HilbertSpaceQM.lean
 
 ## Reduced mass {#reduced-mass}
 

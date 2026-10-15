@@ -38,7 +38,7 @@ would have written.
 > theorems in sessions 314 and 340. Nothing is hidden.
 >
 > The author is one human (Mischa) plus one Claude (Anthropic),
-> across <!-- AUTO-STATE:session -->955<!-- /AUTO-STATE:session --> sessions. The Claude does the typing; the structural
+> across <!-- AUTO-STATE:session -->956<!-- /AUTO-STATE:session --> sessions. The Claude does the typing; the structural
 > decisions are joint. Every commit is co-authored.
 
 **The ask.** Read `physproof.thisness.us` or any single Lean file.
@@ -74,7 +74,7 @@ it claims about itself.
 > names the in-house file + LOC. Charter document at
 > `docs/YANG-MILLS-CONSTRUCTION.md`.
 >
-> Second, a validation benchmark. <!-- AUTO-STATE:experiments -->359<!-- /AUTO-STATE:experiments --> rows across 7
+> Second, a validation benchmark. <!-- AUTO-STATE:experiments -->362<!-- /AUTO-STATE:experiments --> rows across 7
 > domains record apparatus measurements, fitted inputs, computations
 > and exact references. Registered theorems prove interval containment
 > or exclusion under explicit model bounds; some rows have no registered
@@ -90,7 +90,7 @@ it claims about itself.
 
 **The ask.** If a physical claim downstream of your work depends
 on a Lean module we have formalised, cite it. If you can
-challenge one of the <!-- AUTO-STATE:experiments -->359<!-- /AUTO-STATE:experiments --> benchmark rows, bring the
+challenge one of the <!-- AUTO-STATE:experiments -->362<!-- /AUTO-STATE:experiments --> benchmark rows, bring the
 source, uncertainty convention and model assumption that changes the
 comparison. A recorded exclusion can expose a useful approximation limit;
 it does not automatically mean the physical theory is false.
@@ -110,7 +110,7 @@ about it" framings.
 > PhysProof is a long-running formalisation project on the
 > boundary of physics and computer science. The collaboration is
 > one human, one AI; the AI is Anthropic's Claude. The pace is
-> <!-- AUTO-STATE:session -->955<!-- /AUTO-STATE:session --> sessions since March 2026. The output is a Lean 4
+> <!-- AUTO-STATE:session -->956<!-- /AUTO-STATE:session --> sessions since March 2026. The output is a Lean 4
 > library, a public dashboard, and seven published papers:
 > *The Participatory Proof* (AWARENESS), *The In-Verse
 > Elephant* (in reply to Curt Jaimungal), *Validation as Proof*

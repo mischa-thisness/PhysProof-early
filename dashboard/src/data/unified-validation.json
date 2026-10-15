@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_fingerprint": "5e259d0b5851c40ba040083c53acfc6aa1b76367ac0aed8f7b7fdccb85e07d70",
+  "source_fingerprint": "7bdceb997f6c7b79d8a872584eb0ce42785ad28487beb9c92aa4023ea64cbb5c",
   "hub": {
     "name": "PhysProof.unified_validation_with_quantum_protocols",
     "file": "PhysProof/Validation/Unified.lean",
@@ -36,10 +36,10 @@
     "denominator": 18
   },
   "counts": {
-    "rows": 359,
+    "rows": 362,
     "registered": 261,
-    "reviewed": 22,
-    "source_audited": 10,
+    "reviewed": 14,
+    "source_audited": 0,
     "predictions": 249,
     "bands": 60,
     "refutations": 88,
@@ -48,15 +48,15 @@
       "other": 77,
       "condensed_matter": 28,
       "cosmology_gravity": 42,
-      "particle_physics": 88,
-      "quantum_info": 43,
+      "particle_physics": 89,
+      "quantum_info": 45,
       "quantum_gravity": 34
     }
   },
   "verification": {
     "local_build": true,
-    "receipt": "META/validation-unification-release-2026-10-13/build.json",
-    "checked_at": "2026-10-14T00:47:30.908822+00:00",
+    "receipt": "META/science-reference-repair-2026-10-14/validation-build.json",
+    "checked_at": "2026-10-15T02:28:07.604292+00:00",
     "scope": "Local full Lean build; no independent replay attested."
   },
   "rows": [
@@ -103,19 +103,19 @@
           "reference": "Mischa & Claude, Participatory Proof §4.1 (2026)",
           "doi": ""
         },
-        "current": true,
+        "current": false,
         "primary_sources": [],
         "steps": [
           {
             "name": "PhysProof.awareness_A1_witness_length_lock",
             "file": "PhysProof/Validation/AwarenessTest.lean",
-            "line": 376,
+            "line": 375,
             "label": "Stub-classifier length equivalence"
           },
           {
             "name": "PhysProof.awarenessA1Test_consistent",
             "file": "PhysProof/Validation/AwarenessTest.lean",
-            "line": 460,
+            "line": 459,
             "label": "Design-cap check"
           }
         ]
@@ -123,13 +123,13 @@
       "measurement": {
         "name": "PhysProof.awareness_A1_witness_length",
         "file": "PhysProof/Validation/AwarenessTest.lean",
-        "line": 193
+        "line": 192
       },
       "claims": [
         {
           "name": "PhysProof.awarenessA1Test_consistent",
           "file": "PhysProof/Validation/AwarenessTest.lean",
-          "line": 460,
+          "line": 459,
           "kind": "prediction",
           "bound": "Set.Icc 0 1000"
         }
@@ -140,7 +140,7 @@
         {
           "name": "PhysProof.awareness_A3_matches_derived",
           "file": "PhysProof/Validation/AwarenessTest.lean",
-          "line": 342
+          "line": 341
         }
       ],
       "review_status": "unreviewed",
@@ -148,14 +148,14 @@
         {
           "name": "PhysProof.awareness_A1_witness_length",
           "file": "PhysProof/Validation/AwarenessTest.lean",
-          "line": 193,
+          "line": 192,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.awarenessA1Test_consistent",
           "file": "PhysProof/Validation/AwarenessTest.lean",
-          "line": 460,
+          "line": 459,
           "kind": "prediction",
           "bound": "Set.Icc 0 1000",
           "role": "comparison",
@@ -193,20 +193,20 @@
       "measurement": {
         "name": "PhysProof.awareness_A2_temperature",
         "file": "PhysProof/Validation/AwarenessTest.lean",
-        "line": 213
+        "line": 212
       },
       "claims": [
         {
           "name": "PhysProof.awarenessA2Test_consistent",
           "file": "PhysProof/Validation/AwarenessTest.lean",
-          "line": 466,
+          "line": 465,
           "kind": "prediction",
           "bound": "Set.Icc 1 500"
         },
         {
           "name": "PhysProof.awarenessA2Test_consistent_paper_bound",
           "file": "PhysProof/Validation/AwarenessTest.lean",
-          "line": 492,
+          "line": 491,
           "kind": "band",
           "bound": "(Set.Ioc 0 500)"
         }
@@ -217,7 +217,7 @@
         {
           "name": "PhysProof.awareness_A3_matches_derived",
           "file": "PhysProof/Validation/AwarenessTest.lean",
-          "line": 342
+          "line": 341
         }
       ],
       "review_status": "unreviewed",
@@ -225,14 +225,14 @@
         {
           "name": "PhysProof.awareness_A2_temperature",
           "file": "PhysProof/Validation/AwarenessTest.lean",
-          "line": 213,
+          "line": 212,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.awarenessA2Test_consistent",
           "file": "PhysProof/Validation/AwarenessTest.lean",
-          "line": 466,
+          "line": 465,
           "kind": "prediction",
           "bound": "Set.Icc 1 500",
           "role": "comparison",
@@ -270,13 +270,13 @@
       "measurement": {
         "name": "PhysProof.awareness_A3_classifier_buckets",
         "file": "PhysProof/Validation/AwarenessTest.lean",
-        "line": 233
+        "line": 232
       },
       "claims": [
         {
           "name": "PhysProof.awarenessA3Test_consistent",
           "file": "PhysProof/Validation/AwarenessTest.lean",
-          "line": 499,
+          "line": 498,
           "kind": "prediction",
           "bound": "Set.Icc 1 5"
         }
@@ -287,7 +287,7 @@
         {
           "name": "PhysProof.awareness_A3_matches_derived",
           "file": "PhysProof/Validation/AwarenessTest.lean",
-          "line": 342
+          "line": 341
         }
       ],
       "review_status": "unreviewed",
@@ -295,14 +295,14 @@
         {
           "name": "PhysProof.awareness_A3_classifier_buckets",
           "file": "PhysProof/Validation/AwarenessTest.lean",
-          "line": 233,
+          "line": 232,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.awarenessA3Test_consistent",
           "file": "PhysProof/Validation/AwarenessTest.lean",
-          "line": 499,
+          "line": 498,
           "kind": "prediction",
           "bound": "Set.Icc 1 5",
           "role": "comparison",
@@ -340,13 +340,13 @@
       "measurement": {
         "name": "PhysProof.awareness_A4_error_budget",
         "file": "PhysProof/Validation/AwarenessTest.lean",
-        "line": 261
+        "line": 260
       },
       "claims": [
         {
           "name": "PhysProof.awarenessA4Test_consistent",
           "file": "PhysProof/Validation/AwarenessTest.lean",
-          "line": 505,
+          "line": 504,
           "kind": "prediction",
           "bound": "Set.Icc 0 10"
         }
@@ -357,7 +357,7 @@
         {
           "name": "PhysProof.awareness_A3_matches_derived",
           "file": "PhysProof/Validation/AwarenessTest.lean",
-          "line": 342
+          "line": 341
         }
       ],
       "review_status": "unreviewed",
@@ -365,14 +365,14 @@
         {
           "name": "PhysProof.awareness_A4_error_budget",
           "file": "PhysProof/Validation/AwarenessTest.lean",
-          "line": 261,
+          "line": 260,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.awarenessA4Test_consistent",
           "file": "PhysProof/Validation/AwarenessTest.lean",
-          "line": 505,
+          "line": 504,
           "kind": "prediction",
           "bound": "Set.Icc 0 10",
           "role": "comparison",
@@ -430,7 +430,7 @@
           "reference": "K.P. Huber & G. Herzberg, Molecular Spectra and Molecular Structure IV (1979), via NIST Chemistry WebBook",
           "doi": "10.1007/978-1-4757-0961-2"
         },
-        "current": true,
+        "current": false,
         "primary_sources": [
           {
             "label": "NIST Chemistry WebBook: carbon monoxide",
@@ -1083,13 +1083,13 @@
       "measurement": {
         "name": "PhysProof.dkfSparseCodeAccuracy",
         "file": "PhysProof/Validation/CollectiveComputationTest.lean",
-        "line": 169
+        "line": 206
       },
       "claims": [
         {
           "name": "PhysProof.collectiveSparseCodeTest_consistent",
           "file": "PhysProof/Validation/CollectiveComputationTest.lean",
-          "line": 227,
+          "line": 264,
           "kind": "prediction",
           "bound": "Set.Icc (43/100) 1"
         }
@@ -1102,14 +1102,14 @@
         {
           "name": "PhysProof.dkfSparseCodeAccuracy",
           "file": "PhysProof/Validation/CollectiveComputationTest.lean",
-          "line": 169,
+          "line": 206,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.collectiveSparseCodeTest_consistent",
           "file": "PhysProof/Validation/CollectiveComputationTest.lean",
-          "line": 227,
+          "line": 264,
           "kind": "prediction",
           "bound": "Set.Icc (43/100) 1",
           "role": "comparison",
@@ -1147,7 +1147,7 @@
       "measurement": {
         "name": "PhysProof.dkfDenseNullAccuracy",
         "file": "PhysProof/Validation/CollectiveComputationTest.lean",
-        "line": 181
+        "line": 218
       },
       "claims": [],
       "registered": false,
@@ -1158,7 +1158,7 @@
         {
           "name": "PhysProof.dkfDenseNullAccuracy",
           "file": "PhysProof/Validation/CollectiveComputationTest.lean",
-          "line": 181,
+          "line": 218,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -1770,13 +1770,13 @@
       "measurement": {
         "name": "PhysProof.helium4_lambda_temperature",
         "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-        "line": 327
+        "line": 325
       },
       "claims": [
         {
           "name": "PhysProof.helium4_lambda_consistent",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 521,
+          "line": 519,
           "kind": "prediction",
           "bound": "Set.Icc (217 / 100 : ℝ) (218 / 100)"
         }
@@ -1789,14 +1789,14 @@
         {
           "name": "PhysProof.helium4_lambda_temperature",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 327,
+          "line": 325,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.helium4_lambda_consistent",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 521,
+          "line": 519,
           "kind": "prediction",
           "bound": "Set.Icc (217 / 100 : ℝ) (218 / 100)",
           "role": "comparison",
@@ -1834,13 +1834,13 @@
       "measurement": {
         "name": "PhysProof.von_klitzing_1980_original",
         "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-        "line": 345
+        "line": 343
       },
       "claims": [
         {
           "name": "PhysProof.von_klitzing_1980_consistent",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 528,
+          "line": 526,
           "kind": "prediction",
           "bound": "Set.Icc (258120 / 10 : ℝ) (258136 / 10)"
         }
@@ -1853,14 +1853,14 @@
         {
           "name": "PhysProof.von_klitzing_1980_original",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 345,
+          "line": 343,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.von_klitzing_1980_consistent",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 528,
+          "line": 526,
           "kind": "prediction",
           "bound": "Set.Icc (258120 / 10 : ℝ) (258136 / 10)",
           "role": "comparison",
@@ -1898,13 +1898,13 @@
       "measurement": {
         "name": "PhysProof.debye_temperature_copper",
         "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-        "line": 361
+        "line": 359
       },
       "claims": [
         {
           "name": "PhysProof.debye_copper_consistent",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 535,
+          "line": 533,
           "kind": "prediction",
           "bound": "Set.Icc (330 : ℝ) 360"
         }
@@ -1917,14 +1917,14 @@
         {
           "name": "PhysProof.debye_temperature_copper",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 361,
+          "line": 359,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.debye_copper_consistent",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 535,
+          "line": 533,
           "kind": "prediction",
           "bound": "Set.Icc (330 : ℝ) 360",
           "role": "comparison",
@@ -1962,13 +1962,13 @@
       "measurement": {
         "name": "PhysProof.bkt_universal_jump_temperature",
         "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-        "line": 378
+        "line": 376
       },
       "claims": [
         {
           "name": "PhysProof.bkt_universal_jump_consistent",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 541,
+          "line": 539,
           "kind": "prediction",
           "bound": "Set.Icc (1 : ℝ) (15 / 10)"
         }
@@ -1981,14 +1981,14 @@
         {
           "name": "PhysProof.bkt_universal_jump_temperature",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 378,
+          "line": 376,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.bkt_universal_jump_consistent",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 541,
+          "line": 539,
           "kind": "prediction",
           "bound": "Set.Icc (1 : ℝ) (15 / 10)",
           "role": "comparison",
@@ -2026,13 +2026,13 @@
       "measurement": {
         "name": "PhysProof.aluminum_coherence_length",
         "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-        "line": 408
+        "line": 406
       },
       "claims": [
         {
           "name": "PhysProof.aluminum_coherence_consistent",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 548,
+          "line": 546,
           "kind": "prediction",
           "bound": "Set.Icc (1400 : ℝ) 1800"
         }
@@ -2045,14 +2045,14 @@
         {
           "name": "PhysProof.aluminum_coherence_length",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 408,
+          "line": 406,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.aluminum_coherence_consistent",
           "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-          "line": 548,
+          "line": 546,
           "kind": "prediction",
           "bound": "Set.Icc (1400 : ℝ) 1800",
           "role": "comparison",
@@ -2964,20 +2964,20 @@
       "measurement": {
         "name": "PhysProof.bcs_gap_ratio",
         "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-        "line": 196
+        "line": 194
       },
       "claims": [
         {
           "name": "PhysProof.bcsGapRatioTest_consistent",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 425,
+          "line": 423,
           "kind": "prediction",
           "bound": "Set.Icc (350/100 : ℝ) (356/100)"
         },
         {
           "name": "PhysProof.bcs_gap_ratio_consistent",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 262,
+          "line": 260,
           "kind": "band",
           "bound": "(Set.Icc (350/100 : ℝ) (356/100))"
         }
@@ -2988,10 +2988,10 @@
         {
           "name": "PhysProof.bcs_gap_ratio_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 278
+          "line": 276
         }
       ],
-      "review_status": "reviewed_bound",
+      "review_status": "stale_review",
       "trail": [
         {
           "name": "PhysProof.bcs_eulerMascheroni_mem_interval",
@@ -3017,35 +3017,35 @@
         {
           "name": "PhysProof.bcs_gap_ratio_prediction_mem_measurement",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 294,
+          "line": 292,
           "role": "bridge",
           "label": "Formula lies in the recorded measurement interval"
         },
         {
           "name": "PhysProof.bcs_gap_ratio_prediction_error",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 303,
+          "line": 301,
           "role": "robustness",
           "label": "Central-value error is at most 0.01"
         },
         {
           "name": "PhysProof.bcs_gap_ratio_shifted_prediction_rejected",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 312,
+          "line": 310,
           "role": "robustness",
           "label": "A +0.10 shift is rejected"
         },
         {
           "name": "PhysProof.bcs_gap_ratio",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 196,
+          "line": 194,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.bcsGapRatioTest_consistent",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 425,
+          "line": 423,
           "kind": "prediction",
           "bound": "Set.Icc (350/100 : ℝ) (356/100)",
           "role": "comparison",
@@ -3090,20 +3090,20 @@
       "measurement": {
         "name": "PhysProof.london_penetration_al",
         "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-        "line": 213
+        "line": 211
       },
       "claims": [
         {
           "name": "PhysProof.londonPenetrationAlTest_consistent",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 465,
+          "line": 463,
           "kind": "prediction",
           "bound": "Set.Icc (30 : ℝ) 70"
         },
         {
           "name": "PhysProof.london_penetration_al_consistent",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 340,
+          "line": 338,
           "kind": "band",
           "bound": "(Set.Icc (30 : ℝ) 70)"
         }
@@ -3114,7 +3114,7 @@
         {
           "name": "PhysProof.bcs_gap_ratio_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 278
+          "line": 276
         }
       ],
       "review_status": "unreviewed",
@@ -3122,14 +3122,14 @@
         {
           "name": "PhysProof.london_penetration_al",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 213,
+          "line": 211,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.londonPenetrationAlTest_consistent",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 465,
+          "line": 463,
           "kind": "prediction",
           "bound": "Set.Icc (30 : ℝ) 70",
           "role": "comparison",
@@ -3167,20 +3167,20 @@
       "measurement": {
         "name": "PhysProof.nb_critical_temp",
         "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-        "line": 232
+        "line": 230
       },
       "claims": [
         {
           "name": "PhysProof.nbCriticalTempTest_consistent",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 448,
+          "line": 446,
           "kind": "prediction",
           "bound": "Set.Icc (9 : ℝ) 10"
         },
         {
           "name": "PhysProof.nb_is_conventional",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 351,
+          "line": 349,
           "kind": "band",
           "bound": "(Set.Icc (9 : ℝ) 10)"
         }
@@ -3191,7 +3191,7 @@
         {
           "name": "PhysProof.bcs_gap_ratio_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 278
+          "line": 276
         }
       ],
       "review_status": "unreviewed",
@@ -3199,14 +3199,14 @@
         {
           "name": "PhysProof.nb_critical_temp",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 232,
+          "line": 230,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.nbCriticalTempTest_consistent",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 448,
+          "line": 446,
           "kind": "prediction",
           "bound": "Set.Icc (9 : ℝ) 10",
           "role": "comparison",
@@ -3244,27 +3244,27 @@
       "measurement": {
         "name": "PhysProof.ybco_critical_temp",
         "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-        "line": 246
+        "line": 244
       },
       "claims": [
         {
           "name": "PhysProof.ybcoCriticalTempTest_consistent",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 483,
+          "line": 481,
           "kind": "prediction",
           "bound": "Set.Icc (85 : ℝ) 100"
         },
         {
           "name": "PhysProof.ybco_critical_temp_consistent",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 375,
+          "line": 373,
           "kind": "band",
           "bound": "(Set.Icc (85 : ℝ) 100)"
         },
         {
           "name": "PhysProof.ybco_exceeds_bcs_limit_violates",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 389,
+          "line": 387,
           "kind": "refutation",
           "bound": "(Set.Icc (0 : ℝ) 40)"
         }
@@ -3275,7 +3275,7 @@
         {
           "name": "PhysProof.bcs_gap_ratio_matches_derived",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 278
+          "line": 276
         }
       ],
       "review_status": "unreviewed",
@@ -3283,14 +3283,14 @@
         {
           "name": "PhysProof.ybco_critical_temp",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 246,
+          "line": 244,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.ybcoCriticalTempTest_consistent",
           "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-          "line": 483,
+          "line": 481,
           "kind": "prediction",
           "bound": "Set.Icc (85 : ℝ) 100",
           "role": "comparison",
@@ -3348,7 +3348,7 @@
           "reference": "Cooke, Pettini & Steidel, ApJ 855, 102 (2018)",
           "doi": "10.3847/1538-4357/aaab53"
         },
-        "current": true,
+        "current": false,
         "primary_sources": [
           {
             "label": "Cooke, Pettini and Steidel (2018)",
@@ -3597,7 +3597,7 @@
           "reference": "Sbordone et al., A&A 522, A26 (2010); Pitrou et al. (2018) prediction",
           "doi": "10.1051/0004-6361/200913282"
         },
-        "current": true,
+        "current": false,
         "primary_sources": [
           {
             "label": "Sbordone et al. (2010), section 7.3",
@@ -6383,7 +6383,7 @@
           "reference": "Chou et al., Phys. Rev. Lett. 117, 111102 (2016)",
           "doi": "10.1103/PhysRevLett.117.111102"
         },
-        "current": true,
+        "current": false,
         "primary_sources": [
           {
             "label": "Holometer published PRL abstract (2016)",
@@ -6504,7 +6504,7 @@
           "reference": "Chou et al., Phys. Rev. Lett. 117, 111102 (2016)",
           "doi": "10.1103/PhysRevLett.117.111102"
         },
-        "current": true,
+        "current": false,
         "primary_sources": [
           {
             "label": "Holometer 2015 preprint, version 1",
@@ -6876,7 +6876,7 @@
           "reference": "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)",
           "doi": "10.1103/RevModPhys.97.025002"
         },
-        "current": true,
+        "current": false,
         "primary_sources": [
           {
             "label": "NIST CODATA 2022 table",
@@ -7973,13 +7973,13 @@
       "measurement": {
         "name": "PhysProof.shannon_hartley_v92",
         "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-        "line": 244
+        "line": 241
       },
       "claims": [
         {
           "name": "PhysProof.shannonHartleyV92Test_consistent",
           "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-          "line": 355,
+          "line": 352,
           "kind": "prediction",
           "bound": "Set.Icc 0 (13 / 10)"
         }
@@ -7990,7 +7990,7 @@
         {
           "name": "PhysProof.shannon_ratio_matches_derived",
           "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-          "line": 577
+          "line": 574
         }
       ],
       "review_status": "unreviewed",
@@ -7998,14 +7998,14 @@
         {
           "name": "PhysProof.shannon_hartley_v92",
           "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-          "line": 244,
+          "line": 241,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.shannonHartleyV92Test_consistent",
           "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-          "line": 355,
+          "line": 352,
           "kind": "prediction",
           "bound": "Set.Icc 0 (13 / 10)",
           "role": "comparison",
@@ -8043,20 +8043,20 @@
       "measurement": {
         "name": "PhysProof.holevo_qubit_bound",
         "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-        "line": 270
+        "line": 267
       },
       "claims": [
         {
           "name": "PhysProof.holevoQubitTest_consistent",
           "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-          "line": 361,
+          "line": 358,
           "kind": "prediction",
           "bound": "Set.Icc 0 (102 / 100)"
         },
         {
           "name": "PhysProof.holevo_sub_capacity_falsified",
           "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-          "line": 387,
+          "line": 384,
           "kind": "refutation",
           "bound": "(Set.Icc (0 : ℝ) (1 / 2))"
         }
@@ -8067,7 +8067,7 @@
         {
           "name": "PhysProof.shannon_ratio_matches_derived",
           "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-          "line": 577
+          "line": 574
         }
       ],
       "review_status": "unreviewed",
@@ -8075,14 +8075,14 @@
         {
           "name": "PhysProof.holevo_qubit_bound",
           "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-          "line": 270,
+          "line": 267,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.holevoQubitTest_consistent",
           "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-          "line": 361,
+          "line": 358,
           "kind": "prediction",
           "bound": "Set.Icc 0 (102 / 100)",
           "role": "comparison",
@@ -8120,13 +8120,13 @@
       "measurement": {
         "name": "PhysProof.micius_qkd_rate_ratio",
         "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-        "line": 296
+        "line": 293
       },
       "claims": [
         {
           "name": "PhysProof.miciusQKDTest_consistent",
           "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-          "line": 367,
+          "line": 364,
           "kind": "prediction",
           "bound": "Set.Icc 0 1"
         }
@@ -8137,7 +8137,7 @@
         {
           "name": "PhysProof.shannon_ratio_matches_derived",
           "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-          "line": 577
+          "line": 574
         }
       ],
       "review_status": "unreviewed",
@@ -8145,14 +8145,14 @@
         {
           "name": "PhysProof.micius_qkd_rate_ratio",
           "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-          "line": 296,
+          "line": 293,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.miciusQKDTest_consistent",
           "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-          "line": 367,
+          "line": 364,
           "kind": "prediction",
           "bound": "Set.Icc 0 1",
           "role": "comparison",
@@ -8647,7 +8647,7 @@
       "measurement": {
         "name": "PhysProof.langNetSentencesEffect",
         "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
-        "line": 219
+        "line": 218
       },
       "claims": [],
       "registered": false,
@@ -8658,7 +8658,7 @@
         {
           "name": "PhysProof.langNetSentencesEffect",
           "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
-          "line": 219,
+          "line": 218,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -8687,7 +8687,7 @@
       "measurement": {
         "name": "PhysProof.langNetSyllogisticEffect",
         "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
-        "line": 235
+        "line": 234
       },
       "claims": [],
       "registered": false,
@@ -8698,7 +8698,7 @@
         {
           "name": "PhysProof.langNetSyllogisticEffect",
           "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
-          "line": 235,
+          "line": 234,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -8727,7 +8727,7 @@
       "measurement": {
         "name": "PhysProof.langNetMatrixEffect",
         "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
-        "line": 242
+        "line": 241
       },
       "claims": [],
       "registered": false,
@@ -8738,7 +8738,7 @@
         {
           "name": "PhysProof.langNetMatrixEffect",
           "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
-          "line": 242,
+          "line": 241,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -8767,13 +8767,13 @@
       "measurement": {
         "name": "PhysProof.lot_aphasia_GS_induction_problems",
         "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
-        "line": 319
+        "line": 318
       },
       "claims": [
         {
           "name": "PhysProof.aphasic_induction_consistent",
           "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
-          "line": 450,
+          "line": 449,
           "kind": "prediction",
           "bound": "Set.Icc 28 40"
         }
@@ -8786,14 +8786,14 @@
         {
           "name": "PhysProof.lot_aphasia_GS_induction_problems",
           "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
-          "line": 319,
+          "line": 318,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.aphasic_induction_consistent",
           "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
-          "line": 450,
+          "line": 449,
           "kind": "prediction",
           "bound": "Set.Icc 28 40",
           "role": "comparison",
@@ -8971,7 +8971,7 @@
           "reference": "Mutation test (wrong Z mass)",
           "doi": "N/A"
         },
-        "current": true,
+        "current": false,
         "primary_sources": [],
         "steps": [
           {
@@ -9075,7 +9075,7 @@
           "reference": "Mutation test (transposed digits)",
           "doi": "N/A"
         },
-        "current": true,
+        "current": false,
         "primary_sources": [
           {
             "label": "NIST CODATA 2022 table",
@@ -11358,7 +11358,7 @@
         {
           "name": "beta_su2_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
-          "line": 240
+          "line": 238
         }
       ],
       "review_status": "unreviewed",
@@ -11406,7 +11406,7 @@
         {
           "name": "beta_su2_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
-          "line": 240
+          "line": 238
         }
       ],
       "review_status": "unreviewed",
@@ -11454,7 +11454,7 @@
         {
           "name": "beta_su2_matches_derived",
           "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
-          "line": 240
+          "line": 238
         }
       ],
       "review_status": "unreviewed",
@@ -11827,13 +11827,13 @@
       "measurement": {
         "name": "PhysProof.glueball_0pp",
         "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-        "line": 223
+        "line": 227
       },
       "claims": [
         {
           "name": "PhysProof.glueballMassGapTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-          "line": 388,
+          "line": 392,
           "kind": "prediction",
           "bound": "Set.Ioi 0"
         }
@@ -11846,14 +11846,14 @@
         {
           "name": "PhysProof.glueball_0pp",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-          "line": 223,
+          "line": 227,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.glueballMassGapTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-          "line": 388,
+          "line": 392,
           "kind": "prediction",
           "bound": "Set.Ioi 0",
           "role": "comparison",
@@ -11891,7 +11891,7 @@
       "measurement": {
         "name": "PhysProof.glueball_2pp",
         "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-        "line": 238
+        "line": 242
       },
       "claims": [],
       "registered": false,
@@ -11902,7 +11902,7 @@
         {
           "name": "PhysProof.glueball_2pp",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-          "line": 238,
+          "line": 242,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -11931,7 +11931,7 @@
       "measurement": {
         "name": "PhysProof.glueball_0mp",
         "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-        "line": 250
+        "line": 254
       },
       "claims": [],
       "registered": false,
@@ -11942,7 +11942,7 @@
         {
           "name": "PhysProof.glueball_0mp",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-          "line": 250,
+          "line": 254,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -11971,13 +11971,13 @@
       "measurement": {
         "name": "PhysProof.string_tension",
         "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-        "line": 271
+        "line": 275
       },
       "claims": [
         {
           "name": "PhysProof.stringTensionTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-          "line": 426,
+          "line": 430,
           "kind": "prediction",
           "bound": "Set.Ioo 0 1"
         }
@@ -11990,14 +11990,14 @@
         {
           "name": "PhysProof.string_tension",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-          "line": 271,
+          "line": 275,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.stringTensionTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-          "line": 426,
+          "line": 430,
           "kind": "prediction",
           "bound": "Set.Ioo 0 1",
           "role": "comparison",
@@ -12035,13 +12035,13 @@
       "measurement": {
         "name": "PhysProof.pion_mass_pdg",
         "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-        "line": 291
+        "line": 295
       },
       "claims": [
         {
           "name": "PhysProof.pionMassTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-          "line": 405,
+          "line": 409,
           "kind": "prediction",
           "bound": "Set.Icc 100 200"
         }
@@ -12054,14 +12054,14 @@
         {
           "name": "PhysProof.pion_mass_pdg",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-          "line": 291,
+          "line": 295,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.pionMassTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-          "line": 405,
+          "line": 409,
           "kind": "prediction",
           "bound": "Set.Icc 100 200",
           "role": "comparison",
@@ -12259,7 +12259,7 @@
           "reference": "Maisenbacher et al., Nature (2026), Table 1; arXiv:2602.14980v1",
           "doi": "10.1038/s41586-026-10124-3"
         },
-        "current": true,
+        "current": false,
         "primary_sources": [
           {
             "url": "https://arxiv.org/abs/2602.14980v1",
@@ -14829,7 +14829,7 @@
       "unit": "GeV",
       "theory_bound": "[150, 200]",
       "theory_bound_name": "SM naturalness window",
-      "reference": "ATLAS and CMS Collaborations, Phys. Rev. Lett. 132, 261902 (2024); arXiv:2402.08713 (172.52 ± 0.14 (stat) ± 0.30 (syst) GeV). Citation repaired s921: the earlier 'CMS, PRL 132, 252001' DOI does not resolve",
+      "reference": "ATLAS and CMS Collaborations, Phys. Rev. Lett. 132, 261902 (2024); arXiv:2402.08713 Table 1 col 1 (172.52 ± 0.14 (stat) ± 0.30 (syst) = 172.52 ± 0.33 GeV)",
       "doi": "10.1103/PhysRevLett.132.261902",
       "year": 2024,
       "lab": "CERN ATLAS+CMS",
@@ -14843,7 +14843,7 @@
       "measurement": {
         "name": "PhysProof.top_mass_cms",
         "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
-        "line": 159
+        "line": 177
       },
       "claims": [],
       "registered": false,
@@ -14852,7 +14852,7 @@
         {
           "name": "PhysProof.top_yukawa_matches_derived_via_fermi",
           "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
-          "line": 319
+          "line": 381
         }
       ],
       "review_status": "unreviewed",
@@ -14860,7 +14860,7 @@
         {
           "name": "PhysProof.top_mass_cms",
           "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
-          "line": 159,
+          "line": 177,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -14868,17 +14868,17 @@
     },
     {
       "name": "top_mass_atlas",
-      "display_name": "Top quark mass (attributed to ATLAS 2024; source unverified)",
+      "display_name": "Top quark mass (CMS-only 7+8 TeV combination, PRL 132, 261902 Table 1)",
       "lean_def": "top_mass_atlas",
       "value": 172.52,
       "uncertainty": 0.42,
       "unit": "GeV",
       "theory_bound": "[150, 200]",
       "theory_bound_name": "SM naturalness window",
-      "reference": "CITATION DEFECT (s921): the previously cited arXiv:2404.06586 resolves to an unrelated paper (math.DG); no primary source for 172.52 ± 0.42 GeV was found — see META/experimental-validation-2026-10-07/ledger-particle_qft.md",
-      "doi": "",
+      "reference": "ATLAS and CMS Collaborations, Phys. Rev. Lett. 132, 261902 (2024); arXiv:2402.08713 Table 1 col 3 & L243: CMS-only 7+8 TeV combination 172.52 ± 0.14 (stat) ± 0.39 (syst) = 172.52 ± 0.42 GeV (resolves s921 CITATION DEFECT; identifier top_mass_atlas retained for compatibility)",
+      "doi": "10.1103/PhysRevLett.132.261902",
       "year": 2024,
-      "lab": "CERN ATLAS (attribution unverified)",
+      "lab": "CERN CMS (via ATLAS+CMS 2024 Table 1)",
       "source_file": "TopQuarkTest.lean",
       "domain": "particle_physics",
       "dashboard_id": "top_quark_test",
@@ -14889,7 +14889,7 @@
       "measurement": {
         "name": "PhysProof.top_mass_atlas",
         "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
-        "line": 172
+        "line": 197
       },
       "claims": [],
       "registered": false,
@@ -14898,7 +14898,7 @@
         {
           "name": "PhysProof.top_yukawa_matches_derived_via_fermi",
           "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
-          "line": 319
+          "line": 381
         }
       ],
       "review_status": "unreviewed",
@@ -14906,7 +14906,53 @@
         {
           "name": "PhysProof.top_mass_atlas",
           "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
-          "line": 172,
+          "line": 197,
+          "role": "observation",
+          "label": "Recorded input"
+        }
+      ]
+    },
+    {
+      "name": "top_mass_atlas_7_8_tev",
+      "display_name": "Top quark mass (ATLAS-only 7+8 TeV combination, PRL 132, 261902 Table 1)",
+      "lean_def": "top_mass_atlas_7_8_tev",
+      "value": 172.71,
+      "uncertainty": 0.48,
+      "unit": "GeV",
+      "theory_bound": "[150, 200]",
+      "theory_bound_name": "SM naturalness window",
+      "reference": "ATLAS and CMS Collaborations, Phys. Rev. Lett. 132, 261902 (2024); arXiv:2402.08713 Table 1 col 2 & L243: ATLAS-only 7+8 TeV combination 172.71 ± 0.25 (stat) ± 0.41 (syst) = 172.71 ± 0.48 GeV",
+      "doi": "10.1103/PhysRevLett.132.261902",
+      "year": 2024,
+      "lab": "CERN ATLAS",
+      "source_file": "TopQuarkTest.lean",
+      "domain": "particle_physics",
+      "dashboard_id": "top_quark_test",
+      "phase": 4,
+      "witness_level": "stub",
+      "source_path": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+      "id": "top_mass_atlas_7_8_tev-10c482d1",
+      "measurement": {
+        "name": "PhysProof.top_mass_atlas_7_8_tev",
+        "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+        "line": 210
+      },
+      "claims": [],
+      "registered": false,
+      "metadata_pass": true,
+      "source_leads": [
+        {
+          "name": "PhysProof.top_yukawa_matches_derived_via_fermi",
+          "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+          "line": 381
+        }
+      ],
+      "review_status": "unreviewed",
+      "trail": [
+        {
+          "name": "PhysProof.top_mass_atlas_7_8_tev",
+          "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+          "line": 210,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -14935,20 +14981,20 @@
       "measurement": {
         "name": "PhysProof.top_mass_world",
         "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
-        "line": 198
+        "line": 236
       },
       "claims": [
         {
           "name": "PhysProof.topQuarkMassTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
-          "line": 357,
+          "line": 419,
           "kind": "prediction",
           "bound": "Set.Icc 150 200"
         },
         {
           "name": "PhysProof.technicolor_light_top_violates",
           "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
-          "line": 331,
+          "line": 393,
           "kind": "refutation",
           "bound": "(Set.Icc (0 : ℝ) 100)"
         }
@@ -14959,7 +15005,7 @@
         {
           "name": "PhysProof.top_yukawa_matches_derived_via_fermi",
           "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
-          "line": 319
+          "line": 381
         }
       ],
       "review_status": "unreviewed",
@@ -14967,14 +15013,14 @@
         {
           "name": "PhysProof.top_mass_world",
           "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
-          "line": 198,
+          "line": 236,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.topQuarkMassTest_consistent",
           "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
-          "line": 357,
+          "line": 419,
           "kind": "prediction",
           "bound": "Set.Icc 150 200",
           "role": "comparison",
@@ -16491,7 +16537,7 @@
           "line": 958
         }
       ],
-      "review_status": "reviewed_bound",
+      "review_status": "stale_review",
       "trail": [
         {
           "name": "PhysProof.Quantum.UniversalCloning.score_le",
@@ -16627,7 +16673,7 @@
           "line": 958
         }
       ],
-      "review_status": "reviewed_bound",
+      "review_status": "stale_review",
       "trail": [
         {
           "name": "PhysProof.Quantum.UniversalCloning.score_le",
@@ -20585,27 +20631,27 @@
       "measurement": {
         "name": "PhysProof.hom_dip_hom_1987",
         "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-        "line": 176
+        "line": 174
       },
       "claims": [
         {
           "name": "PhysProof.homDipTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 316,
+          "line": 314,
           "kind": "prediction",
           "bound": "Set.Icc (78 / 100 : ℝ) (88 / 100)"
         },
         {
           "name": "PhysProof.hom_1987_within_observation_window",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 237,
+          "line": 235,
           "kind": "band",
           "bound": "(Set.Icc (78 / 100 : ℝ) (88 / 100))"
         },
         {
           "name": "PhysProof.classical_hom_interval_falsified",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 269,
+          "line": 267,
           "kind": "refutation",
           "bound": "(Set.Icc (0 : ℝ) (1 / 2))"
         }
@@ -20616,17 +20662,17 @@
         {
           "name": "PhysProof.hom_classical_ceiling_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 482
+          "line": 480
         },
         {
           "name": "PhysProof.hom_bosonic_ideal_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 547
+          "line": 545
         },
         {
           "name": "PhysProof.hom_polarization_visibility_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 561
+          "line": 559
         }
       ],
       "review_status": "unreviewed",
@@ -20634,14 +20680,14 @@
         {
           "name": "PhysProof.hom_dip_hom_1987",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 176,
+          "line": 174,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.homDipTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 316,
+          "line": 314,
           "kind": "prediction",
           "bound": "Set.Icc (78 / 100 : ℝ) (88 / 100)",
           "role": "comparison",
@@ -20679,27 +20725,27 @@
       "measurement": {
         "name": "PhysProof.hom_dip_on_chip_modern",
         "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-        "line": 198
+        "line": 196
       },
       "claims": [
         {
           "name": "PhysProof.homDipModernTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 341,
+          "line": 339,
           "kind": "prediction",
           "bound": "Set.Icc (98 / 100 : ℝ) (100 / 100)"
         },
         {
           "name": "PhysProof.hom_modern_near_unity",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 256,
+          "line": 254,
           "kind": "band",
           "bound": "(Set.Icc (98 / 100 : ℝ) (100 / 100))"
         },
         {
           "name": "PhysProof.classical_strongly_falsified",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 287,
+          "line": 285,
           "kind": "refutation",
           "bound": "(Set.Icc (0 : ℝ) (1 / 2))"
         }
@@ -20710,17 +20756,17 @@
         {
           "name": "PhysProof.hom_classical_ceiling_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 482
+          "line": 480
         },
         {
           "name": "PhysProof.hom_bosonic_ideal_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 547
+          "line": 545
         },
         {
           "name": "PhysProof.hom_polarization_visibility_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 561
+          "line": 559
         }
       ],
       "review_status": "unreviewed",
@@ -20728,14 +20774,14 @@
         {
           "name": "PhysProof.hom_dip_on_chip_modern",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 198,
+          "line": 196,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.homDipModernTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 341,
+          "line": 339,
           "kind": "prediction",
           "bound": "Set.Icc (98 / 100 : ℝ) (100 / 100)",
           "role": "comparison",
@@ -20773,13 +20819,13 @@
       "measurement": {
         "name": "PhysProof.hom_classical_ceiling",
         "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-        "line": 214
+        "line": 212
       },
       "claims": [
         {
           "name": "PhysProof.homClassicalCeilingTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 364,
+          "line": 362,
           "kind": "prediction",
           "bound": "Set.Icc (0 : ℝ) (1 / 2)"
         }
@@ -20790,17 +20836,17 @@
         {
           "name": "PhysProof.hom_classical_ceiling_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 482
+          "line": 480
         },
         {
           "name": "PhysProof.hom_bosonic_ideal_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 547
+          "line": 545
         },
         {
           "name": "PhysProof.hom_polarization_visibility_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 561
+          "line": 559
         }
       ],
       "review_status": "unreviewed",
@@ -20808,14 +20854,14 @@
         {
           "name": "PhysProof.hom_classical_ceiling",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 214,
+          "line": 212,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.homClassicalCeilingTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-          "line": 364,
+          "line": 362,
           "kind": "prediction",
           "bound": "Set.Icc (0 : ℝ) (1 / 2)",
           "role": "comparison",
@@ -21548,13 +21594,13 @@
       "measurement": {
         "name": "PhysProof.qdPhotonicBranchingFidelityA",
         "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
-        "line": 130
+        "line": 190
       },
       "claims": [
         {
           "name": "PhysProof.qdPhotonicObjectivityTestA_consistent",
           "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
-          "line": 171,
+          "line": 274,
           "kind": "prediction",
           "bound": "Set.Icc (1/2) 1"
         }
@@ -21567,14 +21613,14 @@
         {
           "name": "PhysProof.qdPhotonicBranchingFidelityA",
           "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
-          "line": 130,
+          "line": 190,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.qdPhotonicObjectivityTestA_consistent",
           "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
-          "line": 171,
+          "line": 274,
           "kind": "prediction",
           "bound": "Set.Icc (1/2) 1",
           "role": "comparison",
@@ -21612,13 +21658,13 @@
       "measurement": {
         "name": "PhysProof.qdPhotonicBranchingFidelityB",
         "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
-        "line": 142
+        "line": 202
       },
       "claims": [
         {
           "name": "PhysProof.qdPhotonicObjectivityTestB_consistent",
           "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
-          "line": 188,
+          "line": 291,
           "kind": "prediction",
           "bound": "Set.Icc (1/2) 1"
         }
@@ -21631,14 +21677,14 @@
         {
           "name": "PhysProof.qdPhotonicBranchingFidelityB",
           "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
-          "line": 142,
+          "line": 202,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.qdPhotonicObjectivityTestB_consistent",
           "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
-          "line": 188,
+          "line": 291,
           "kind": "prediction",
           "bound": "Set.Icc (1/2) 1",
           "role": "comparison",
@@ -21650,6 +21696,86 @@
           "line": 237,
           "role": "assembly",
           "label": "Single theorem"
+        }
+      ]
+    },
+    {
+      "name": "qd_photonic_pointer_coherence_A",
+      "display_name": "QD pointer-basis relative-entropy coherence C(ρ_S) (setting θ→A)",
+      "lean_def": "qdPhotonicPointerCoherenceA",
+      "value": 0.001,
+      "uncertainty": 0.004,
+      "unit": "bits",
+      "theory_bound": "[-0.01, 0.05]",
+      "theory_bound_name": "Einselection pointer-basis decoherence suppression",
+      "reference": "Chen et al., Science Bulletin 64, 580-585 (2019); arXiv:1808.07388 L145",
+      "doi": "10.1016/j.scib.2019.03.032",
+      "year": 2019,
+      "lab": "USTC Hefei",
+      "source_file": "QuantumDarwinismTest.lean",
+      "domain": "quantum_info",
+      "dashboard_id": "qd_darwinism_test",
+      "phase": 10,
+      "witness_level": "stub",
+      "source_path": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "id": "qdPhotonicPointerCoherenceA-656da6fe",
+      "measurement": {
+        "name": "PhysProof.qdPhotonicPointerCoherenceA",
+        "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+        "line": 215
+      },
+      "claims": [],
+      "registered": false,
+      "metadata_pass": true,
+      "source_leads": [],
+      "review_status": "unreviewed",
+      "trail": [
+        {
+          "name": "PhysProof.qdPhotonicPointerCoherenceA",
+          "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+          "line": 215,
+          "role": "observation",
+          "label": "Recorded input"
+        }
+      ]
+    },
+    {
+      "name": "qd_photonic_pointer_coherence_B",
+      "display_name": "QD pointer-basis relative-entropy coherence C(ρ_S) (setting θ→B)",
+      "lean_def": "qdPhotonicPointerCoherenceB",
+      "value": 0.02,
+      "uncertainty": 0.006,
+      "unit": "bits",
+      "theory_bound": "[-0.01, 0.05]",
+      "theory_bound_name": "Einselection pointer-basis decoherence suppression",
+      "reference": "Chen et al., Science Bulletin 64, 580-585 (2019); arXiv:1808.07388 L145",
+      "doi": "10.1016/j.scib.2019.03.032",
+      "year": 2019,
+      "lab": "USTC Hefei",
+      "source_file": "QuantumDarwinismTest.lean",
+      "domain": "quantum_info",
+      "dashboard_id": "qd_darwinism_test",
+      "phase": 10,
+      "witness_level": "stub",
+      "source_path": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "id": "qdPhotonicPointerCoherenceB-7208ef4c",
+      "measurement": {
+        "name": "PhysProof.qdPhotonicPointerCoherenceB",
+        "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+        "line": 228
+      },
+      "claims": [],
+      "registered": false,
+      "metadata_pass": true,
+      "source_leads": [],
+      "review_status": "unreviewed",
+      "trail": [
+        {
+          "name": "PhysProof.qdPhotonicPointerCoherenceB",
+          "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+          "line": 228,
+          "role": "observation",
+          "label": "Recorded input"
         }
       ]
     },
@@ -21865,7 +21991,7 @@
           "line": 593
         }
       ],
-      "review_status": "reviewed_bound",
+      "review_status": "stale_review",
       "trail": [
         {
           "name": "PhysProof.sdc_log2_three_bracket",
@@ -22070,7 +22196,7 @@
           "line": 593
         }
       ],
-      "review_status": "reviewed_bound",
+      "review_status": "stale_review",
       "trail": [
         {
           "name": "PhysProof.Quantum.SuperdenseCoding.local_channel_marginal",
@@ -22197,7 +22323,7 @@
       "registered": true,
       "metadata_pass": true,
       "source_leads": [],
-      "review_status": "reviewed_bound",
+      "review_status": "stale_review",
       "trail": [
         {
           "name": "PhysProof.sdc_log2_three_bracket",
@@ -22302,7 +22428,7 @@
           "line": 286
         }
       ],
-      "review_status": "reviewed_bound",
+      "review_status": "stale_review",
       "trail": [
         {
           "name": "PhysProof.Quantum.ClassicalTeleportation.Channel.toCPTP_map",
@@ -22655,7 +22781,7 @@
           "line": 321
         }
       ],
-      "review_status": "reviewed_bound",
+      "review_status": "stale_review",
       "trail": [
         {
           "name": "PhysProof.Quantum.MargolusLevitinFinite.evolve_hasDerivAt",
@@ -22827,13 +22953,13 @@
       "measurement": {
         "name": "PhysProof.sat3_sat_fraction_n60_a55",
         "file": "PhysProof/Validation/SATHardnessTest.lean",
-        "line": 451
+        "line": 448
       },
       "claims": [
         {
           "name": "PhysProof.sat3FirstMomentN60Test_consistent",
           "file": "PhysProof/Validation/SATHardnessTest.lean",
-          "line": 637,
+          "line": 634,
           "kind": "prediction",
           "bound": "Set.Icc (0 : ℝ) (85 / 1000)"
         }
@@ -22846,14 +22972,14 @@
         {
           "name": "PhysProof.sat3_sat_fraction_n60_a55",
           "file": "PhysProof/Validation/SATHardnessTest.lean",
-          "line": 451,
+          "line": 448,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.sat3FirstMomentN60Test_consistent",
           "file": "PhysProof/Validation/SATHardnessTest.lean",
-          "line": 637,
+          "line": 634,
           "kind": "prediction",
           "bound": "Set.Icc (0 : ℝ) (85 / 1000)",
           "role": "comparison",
@@ -22891,7 +23017,7 @@
       "measurement": {
         "name": "PhysProof.sat3_sat_count_n60_a55",
         "file": "PhysProof/Validation/SATHardnessTest.lean",
-        "line": 397
+        "line": 394
       },
       "claims": [],
       "registered": false,
@@ -22902,7 +23028,7 @@
         {
           "name": "PhysProof.sat3_sat_count_n60_a55",
           "file": "PhysProof/Validation/SATHardnessTest.lean",
-          "line": 397,
+          "line": 394,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -22931,7 +23057,7 @@
       "measurement": {
         "name": "PhysProof.sat3_sat_count_n60_a70",
         "file": "PhysProof/Validation/SATHardnessTest.lean",
-        "line": 422
+        "line": 419
       },
       "claims": [],
       "registered": false,
@@ -22942,7 +23068,7 @@
         {
           "name": "PhysProof.sat3_sat_count_n60_a70",
           "file": "PhysProof/Validation/SATHardnessTest.lean",
-          "line": 422,
+          "line": 419,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -22971,7 +23097,7 @@
       "measurement": {
         "name": "PhysProof.sat3_median_decisions_n60_a30",
         "file": "PhysProof/Validation/SATHardnessTest.lean",
-        "line": 464
+        "line": 461
       },
       "claims": [],
       "registered": false,
@@ -22982,7 +23108,7 @@
         {
           "name": "PhysProof.sat3_median_decisions_n60_a30",
           "file": "PhysProof/Validation/SATHardnessTest.lean",
-          "line": 464,
+          "line": 461,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -23011,7 +23137,7 @@
       "measurement": {
         "name": "PhysProof.sat3_median_decisions_n60_a426",
         "file": "PhysProof/Validation/SATHardnessTest.lean",
-        "line": 475
+        "line": 472
       },
       "claims": [],
       "registered": false,
@@ -23022,7 +23148,7 @@
         {
           "name": "PhysProof.sat3_median_decisions_n60_a426",
           "file": "PhysProof/Validation/SATHardnessTest.lean",
-          "line": 475,
+          "line": 472,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -23051,7 +23177,7 @@
       "measurement": {
         "name": "PhysProof.sat3_median_decisions_n60_a60",
         "file": "PhysProof/Validation/SATHardnessTest.lean",
-        "line": 497
+        "line": 494
       },
       "claims": [],
       "registered": false,
@@ -23062,7 +23188,7 @@
         {
           "name": "PhysProof.sat3_median_decisions_n60_a60",
           "file": "PhysProof/Validation/SATHardnessTest.lean",
-          "line": 497,
+          "line": 494,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -23091,7 +23217,7 @@
       "measurement": {
         "name": "PhysProof.sat3_median_visits_n60_a426",
         "file": "PhysProof/Validation/SATHardnessTest.lean",
-        "line": 534
+        "line": 531
       },
       "claims": [],
       "registered": false,
@@ -23102,7 +23228,7 @@
         {
           "name": "PhysProof.sat3_median_visits_n60_a426",
           "file": "PhysProof/Validation/SATHardnessTest.lean",
-          "line": 534,
+          "line": 531,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -23131,7 +23257,7 @@
       "measurement": {
         "name": "PhysProof.sat3_scaling_slope_w",
         "file": "PhysProof/Validation/SATHardnessTest.lean",
-        "line": 610
+        "line": 607
       },
       "claims": [],
       "registered": false,
@@ -23142,7 +23268,7 @@
         {
           "name": "PhysProof.sat3_scaling_slope_w",
           "file": "PhysProof/Validation/SATHardnessTest.lean",
-          "line": 610,
+          "line": 607,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -23594,7 +23720,7 @@
       "measurement": {
         "name": "PhysProof.dafnybench_program_count",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 764
+        "line": 762
       },
       "claims": [],
       "registered": false,
@@ -23605,7 +23731,7 @@
         {
           "name": "PhysProof.dafnybench_program_count",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 764,
+          "line": 762,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -23634,7 +23760,7 @@
       "measurement": {
         "name": "PhysProof.vericoding_spec_count_total",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 781
+        "line": 779
       },
       "claims": [],
       "registered": false,
@@ -23645,7 +23771,7 @@
         {
           "name": "PhysProof.vericoding_spec_count_total",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 781,
+          "line": 779,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -23674,7 +23800,7 @@
       "measurement": {
         "name": "PhysProof.vericoding_spec_count_dafny",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 793
+        "line": 791
       },
       "claims": [],
       "registered": false,
@@ -23685,7 +23811,7 @@
         {
           "name": "PhysProof.vericoding_spec_count_dafny",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 793,
+          "line": 791,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -23714,7 +23840,7 @@
       "measurement": {
         "name": "PhysProof.vericoding_spec_count_verus",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 805
+        "line": 803
       },
       "claims": [],
       "registered": false,
@@ -23725,7 +23851,7 @@
         {
           "name": "PhysProof.vericoding_spec_count_verus",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 805,
+          "line": 803,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -23754,7 +23880,7 @@
       "measurement": {
         "name": "PhysProof.vericoding_spec_count_lean",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 818
+        "line": 816
       },
       "claims": [],
       "registered": false,
@@ -23765,7 +23891,7 @@
         {
           "name": "PhysProof.vericoding_spec_count_lean",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 818,
+          "line": 816,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -23794,7 +23920,7 @@
       "measurement": {
         "name": "PhysProof.yao_lean_subset_count",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 869
+        "line": 867
       },
       "claims": [],
       "registered": false,
@@ -23805,7 +23931,7 @@
         {
           "name": "PhysProof.yao_lean_subset_count",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 869,
+          "line": 867,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -23834,7 +23960,7 @@
       "measurement": {
         "name": "PhysProof.yao_subset_bignum",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 881
+        "line": 879
       },
       "claims": [],
       "registered": false,
@@ -23845,7 +23971,7 @@
         {
           "name": "PhysProof.yao_subset_bignum",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 881,
+          "line": 879,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -23874,7 +24000,7 @@
       "measurement": {
         "name": "PhysProof.yao_subset_verified_cogen",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 893
+        "line": 891
       },
       "claims": [],
       "registered": false,
@@ -23885,7 +24011,7 @@
         {
           "name": "PhysProof.yao_subset_verified_cogen",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 893,
+          "line": 891,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -23914,7 +24040,7 @@
       "measurement": {
         "name": "PhysProof.yao_subset_verina",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 905
+        "line": 903
       },
       "claims": [],
       "registered": false,
@@ -23925,7 +24051,7 @@
         {
           "name": "PhysProof.yao_subset_verina",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 905,
+          "line": 903,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -23954,7 +24080,7 @@
       "measurement": {
         "name": "PhysProof.mips_task_count",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 948
+        "line": 946
       },
       "claims": [],
       "registered": false,
@@ -23965,7 +24091,7 @@
         {
           "name": "PhysProof.mips_task_count",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 948,
+          "line": 946,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -23994,7 +24120,7 @@
       "measurement": {
         "name": "PhysProof.mips_tasks_solved",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 960
+        "line": 958
       },
       "claims": [],
       "registered": false,
@@ -24005,7 +24131,7 @@
         {
           "name": "PhysProof.mips_tasks_solved",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 960,
+          "line": 958,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24034,7 +24160,7 @@
       "measurement": {
         "name": "PhysProof.gpt4_tasks_solved",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 972
+        "line": 970
       },
       "claims": [],
       "registered": false,
@@ -24045,7 +24171,7 @@
         {
           "name": "PhysProof.gpt4_tasks_solved",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 972,
+          "line": 970,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24074,7 +24200,7 @@
       "measurement": {
         "name": "PhysProof.mips_only_tasks",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 984
+        "line": 982
       },
       "claims": [],
       "registered": false,
@@ -24085,7 +24211,7 @@
         {
           "name": "PhysProof.mips_only_tasks",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 984,
+          "line": 982,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24114,7 +24240,7 @@
       "measurement": {
         "name": "PhysProof.feynman_equation_count",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1027
+        "line": 1025
       },
       "claims": [],
       "registered": false,
@@ -24125,7 +24251,7 @@
         {
           "name": "PhysProof.feynman_equation_count",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1027,
+          "line": 1025,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24154,7 +24280,7 @@
       "measurement": {
         "name": "PhysProof.aifeynman_solved",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1040
+        "line": 1038
       },
       "claims": [],
       "registered": false,
@@ -24165,7 +24291,7 @@
         {
           "name": "PhysProof.aifeynman_solved",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1040,
+          "line": 1038,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24194,7 +24320,7 @@
       "measurement": {
         "name": "PhysProof.eureqa_solved",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1052
+        "line": 1050
       },
       "claims": [],
       "registered": false,
@@ -24205,7 +24331,7 @@
         {
           "name": "PhysProof.eureqa_solved",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1052,
+          "line": 1050,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24234,7 +24360,7 @@
       "measurement": {
         "name": "PhysProof.bonus_count",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1064
+        "line": 1062
       },
       "claims": [],
       "registered": false,
@@ -24245,7 +24371,7 @@
         {
           "name": "PhysProof.bonus_count",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1064,
+          "line": 1062,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24274,7 +24400,7 @@
       "measurement": {
         "name": "PhysProof.aifeynman_bonus_solved",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1076
+        "line": 1074
       },
       "claims": [],
       "registered": false,
@@ -24285,7 +24411,7 @@
         {
           "name": "PhysProof.aifeynman_bonus_solved",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1076,
+          "line": 1074,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24314,7 +24440,7 @@
       "measurement": {
         "name": "PhysProof.eureqa_bonus_solved",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1088
+        "line": 1086
       },
       "claims": [],
       "registered": false,
@@ -24325,7 +24451,7 @@
         {
           "name": "PhysProof.eureqa_bonus_solved",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1088,
+          "line": 1086,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24354,7 +24480,7 @@
       "measurement": {
         "name": "PhysProof.engels_month_tasks",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1129
+        "line": 1127
       },
       "claims": [],
       "registered": false,
@@ -24365,7 +24491,7 @@
         {
           "name": "PhysProof.engels_month_tasks",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1129,
+          "line": 1127,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24394,7 +24520,7 @@
       "measurement": {
         "name": "PhysProof.engels_weekday_tasks",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1141
+        "line": 1139
       },
       "claims": [],
       "registered": false,
@@ -24405,7 +24531,7 @@
         {
           "name": "PhysProof.engels_weekday_tasks",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1141,
+          "line": 1139,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24434,7 +24560,7 @@
       "measurement": {
         "name": "PhysProof.llama3_month_correct",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1153
+        "line": 1151
       },
       "claims": [],
       "registered": false,
@@ -24445,7 +24571,7 @@
         {
           "name": "PhysProof.llama3_month_correct",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1153,
+          "line": 1151,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24474,7 +24600,7 @@
       "measurement": {
         "name": "PhysProof.llama3_weekday_correct",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1165
+        "line": 1163
       },
       "claims": [],
       "registered": false,
@@ -24485,7 +24611,7 @@
         {
           "name": "PhysProof.llama3_weekday_correct",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1165,
+          "line": 1163,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24514,7 +24640,7 @@
       "measurement": {
         "name": "PhysProof.mistral_month_correct",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1177
+        "line": 1175
       },
       "claims": [],
       "registered": false,
@@ -24525,7 +24651,7 @@
         {
           "name": "PhysProof.mistral_month_correct",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1177,
+          "line": 1175,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24554,7 +24680,7 @@
       "measurement": {
         "name": "PhysProof.mistral_weekday_correct",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1189
+        "line": 1187
       },
       "claims": [],
       "registered": false,
@@ -24565,7 +24691,7 @@
         {
           "name": "PhysProof.mistral_weekday_correct",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1189,
+          "line": 1187,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24594,7 +24720,7 @@
       "measurement": {
         "name": "PhysProof.gpt2_month_correct",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1201
+        "line": 1199
       },
       "claims": [],
       "registered": false,
@@ -24605,7 +24731,7 @@
         {
           "name": "PhysProof.gpt2_month_correct",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1201,
+          "line": 1199,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24634,7 +24760,7 @@
       "measurement": {
         "name": "PhysProof.gpt2_weekday_correct",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1213
+        "line": 1211
       },
       "claims": [],
       "registered": false,
@@ -24645,7 +24771,7 @@
         {
           "name": "PhysProof.gpt2_weekday_correct",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1213,
+          "line": 1211,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24674,7 +24800,7 @@
       "measurement": {
         "name": "PhysProof.faults_findings_total",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1298
+        "line": 1296
       },
       "claims": [],
       "registered": false,
@@ -24685,7 +24811,7 @@
         {
           "name": "PhysProof.faults_findings_total",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1298,
+          "line": 1296,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24714,7 +24840,7 @@
       "measurement": {
         "name": "PhysProof.faults_findings_certified",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1310
+        "line": 1308
       },
       "claims": [],
       "registered": false,
@@ -24725,7 +24851,7 @@
         {
           "name": "PhysProof.faults_findings_certified",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1310,
+          "line": 1308,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24754,7 +24880,7 @@
       "measurement": {
         "name": "PhysProof.physproof_done_headline",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1340
+        "line": 1338
       },
       "claims": [],
       "registered": false,
@@ -24765,7 +24891,7 @@
         {
           "name": "PhysProof.physproof_done_headline",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1340,
+          "line": 1338,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24794,7 +24920,7 @@
       "measurement": {
         "name": "PhysProof.physproof_genuine",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1354
+        "line": 1352
       },
       "claims": [],
       "registered": false,
@@ -24805,7 +24931,7 @@
         {
           "name": "PhysProof.physproof_genuine",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1354,
+          "line": 1352,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24834,7 +24960,7 @@
       "measurement": {
         "name": "PhysProof.physproof_specified",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1368
+        "line": 1366
       },
       "claims": [],
       "registered": false,
@@ -24845,7 +24971,7 @@
         {
           "name": "PhysProof.physproof_specified",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1368,
+          "line": 1366,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24874,7 +25000,7 @@
       "measurement": {
         "name": "PhysProof.physproof_axiom_discharged",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1381
+        "line": 1379
       },
       "claims": [],
       "registered": false,
@@ -24885,7 +25011,7 @@
         {
           "name": "PhysProof.physproof_axiom_discharged",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1381,
+          "line": 1379,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24914,7 +25040,7 @@
       "measurement": {
         "name": "PhysProof.physproof_vacuous",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1396
+        "line": 1394
       },
       "claims": [],
       "registered": false,
@@ -24925,7 +25051,7 @@
         {
           "name": "PhysProof.physproof_vacuous",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1396,
+          "line": 1394,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24954,7 +25080,7 @@
       "measurement": {
         "name": "PhysProof.physproof_warrant_empty",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1411
+        "line": 1409
       },
       "claims": [],
       "registered": false,
@@ -24965,7 +25091,7 @@
         {
           "name": "PhysProof.physproof_warrant_empty",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1411,
+          "line": 1409,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -24994,7 +25120,7 @@
       "measurement": {
         "name": "PhysProof.physproof_inhabitation_only",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1428
+        "line": 1426
       },
       "claims": [],
       "registered": false,
@@ -25005,7 +25131,7 @@
         {
           "name": "PhysProof.physproof_inhabitation_only",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1428,
+          "line": 1426,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -25034,7 +25160,7 @@
       "measurement": {
         "name": "PhysProof.physproof_permanent_sorrys",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1443
+        "line": 1441
       },
       "claims": [],
       "registered": false,
@@ -25045,7 +25171,7 @@
         {
           "name": "PhysProof.physproof_permanent_sorrys",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1443,
+          "line": 1441,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -25074,7 +25200,7 @@
       "measurement": {
         "name": "PhysProof.physproof_open_sorrys",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1456
+        "line": 1454
       },
       "claims": [],
       "registered": false,
@@ -25085,7 +25211,7 @@
         {
           "name": "PhysProof.physproof_open_sorrys",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1456,
+          "line": 1454,
           "role": "observation",
           "label": "Recorded input"
         }
@@ -25114,13 +25240,13 @@
       "measurement": {
         "name": "PhysProof.physproof_spec_failures_count",
         "file": "PhysProof/Validation/VericodingTest.lean",
-        "line": 1696
+        "line": 1694
       },
       "claims": [
         {
           "name": "PhysProof.spec_failure_consistent",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1733,
+          "line": 1731,
           "kind": "prediction",
           "bound": "Set.Icc 34 340"
         }
@@ -25133,14 +25259,14 @@
         {
           "name": "PhysProof.physproof_spec_failures_count",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1696,
+          "line": 1694,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.spec_failure_consistent",
           "file": "PhysProof/Validation/VericodingTest.lean",
-          "line": 1733,
+          "line": 1731,
           "kind": "prediction",
           "bound": "Set.Icc 34 340",
           "role": "comparison",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-13T21:40:30.311604+00:00",
+  "generated": "2026-10-15T02:32:15.693915+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -39,7 +39,7 @@
     {
       "decl": "von_klitzing_1980_original",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-      "line": 345,
+      "line": 343,
       "check": "mistagged-dimensionless",
       "severity": "high",
       "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: resistance L\u00b2MT\u207b\u00b3I\u207b\u00b2 has no named Dimension in Units.lean; an energy \u2014 no named Dimension covers it; either add one to Units.lean or record the convention with a `dimensionless-by-design` comment",
@@ -127,7 +127,7 @@
     {
       "decl": "nb_critical_temp",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 232,
+      "line": 230,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; prose carries a dimensionful cue (thermodynamic temperature \u0398; T_c / T_CMB symbol) AND a dimensionless cue (stated dimensionless) \u2014 the tag may be right, but nothing in-source says which",
@@ -138,7 +138,7 @@
     {
       "decl": "ybco_critical_temp",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 246,
+      "line": 244,
       "check": "mistagged-dimensionless",
       "severity": "high",
       "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: thermodynamic temperature \u0398; T_c / T_CMB symbol \u2014 use `Dimension.temperature_`",
@@ -336,7 +336,7 @@
     {
       "decl": "shannon_hartley_v92",
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 244,
+      "line": 241,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; prose carries a dimensionful cue (a frequency T\u207b\u00b9 (a rate); the word 'rate' (the project's own V4 rate-tag standard treats ops/s and Hz as frequency, SolarComputeTest / SpectralTest)) AND a dimensionless cue (a ratio of like quantities; a count or information measure) \u2014 the tag may be right, but nothing in-source says which",
@@ -666,7 +666,7 @@
     {
       "decl": "awareness_A2_temperature",
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 448,
+      "line": 447,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -676,7 +676,7 @@
     {
       "decl": "helium4_lambda_temperature",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-      "line": 496,
+      "line": 494,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -686,7 +686,7 @@
     {
       "decl": "helium4_lambda_temperature",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-      "line": 501,
+      "line": 499,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -696,7 +696,7 @@
     {
       "decl": "debye_temperature_copper",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-      "line": 511,
+      "line": 509,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -706,7 +706,7 @@
     {
       "decl": "bkt_universal_jump_temperature",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-      "line": 516,
+      "line": 514,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -716,7 +716,7 @@
     {
       "decl": "london_penetration_al",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 460,
+      "line": 458,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -916,7 +916,7 @@
     {
       "decl": "glueball_0pp",
       "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-      "line": 384,
+      "line": 388,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -926,7 +926,7 @@
     {
       "decl": "pion_mass_pdg",
       "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-      "line": 401,
+      "line": 405,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -936,7 +936,7 @@
     {
       "decl": "string_tension",
       "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-      "line": 422,
+      "line": 426,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1136,7 +1136,7 @@
     {
       "decl": "top_mass_world",
       "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
-      "line": 353,
+      "line": 415,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1415,10 +1415,10 @@
     }
   ],
   "coverage": {
-    "measurements_parsed": 389,
+    "measurements_parsed": 397,
     "by_dimension": {
-      "dimensionless": 288,
-      "energy": 55,
+      "dimensionless": 295,
+      "energy": 56,
       "frequency": 11,
       "mass_": 9,
       "time_": 9,
@@ -1428,10 +1428,10 @@
       "area": 2,
       "charge": 2
     },
-    "dimensionless_count": 288,
-    "dimensionless_fraction": 0.7404,
+    "dimensionless_count": 295,
+    "dimensionless_fraction": 0.7431,
     "dimensionless_breakdown": {
-      "allowlisted": 165,
+      "allowlisted": 172,
       "flagged": 49,
       "unclassified": 45,
       "suppressed": 29
@@ -1439,11 +1439,11 @@
     "suppressed": 29
   },
   "stats": {
-    "files_scanned": 741,
+    "files_scanned": 746,
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
-    "measurements_parsed": 389,
-    "statements_scanned": 14116,
+    "measurements_parsed": 397,
+    "statements_scanned": 14308,
     "testable_prediction_instances": 251,
     "ambiguous_measurement_names": [],
     "findings_total": 133,
