@@ -1,0 +1,22 @@
+{
+  "task_id": "wilson-even-link-tower-2026-10-15",
+  "road_id": "road-2026-10-13-001",
+  "units_completed": [
+    "C1-even-torus-link-RP",
+    "C2-even-torus-rectangle-tower"
+  ],
+  "modules": [
+    "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusLinkReflection.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean"
+  ],
+  "validation_commands": [
+    "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonEvenTorusLinkReflection PhysProof.Physics.QFT.Constructive.WilsonEvenTorusRectangleTower"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sorry_count": 0,
+  "status": "passed"
+}
