@@ -6546,7 +6546,6 @@ function renderHeader() {
     // does a real navigation. It carries the one icon in the row because it is
     // the one destination that leaves the app shell.
     { href: '/atlas', label: 'Atlas', icon: ATLAS_NAV_ICON, tip: 'Proof Atlas — every module and every declaration of the Lean source on one GPU map' },
-    { href: '/progress', label: 'Progress', id: 'progress', tip: 'What stopped being assumed, how results grew, and what they enable' },
   ];
   var syncHtml = '';
   var isRecent = false;

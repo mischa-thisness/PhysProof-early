@@ -60,10 +60,11 @@ theorem first_isolated (hL : 2 ≤ L) (p : TorusPlaq d L) :
 theorem plaqObservable_centerFlip (hL : 2 ≤ L) (p : TorusPlaq d L) :
     plaqObservable (N := 2) (plaqTuple p)
       (centerFlip (plaqTuple p 0).1) = -1 := by
+  haveI : NeZero L := ⟨by omega⟩
   obtain ⟨h1, h2, h3⟩ := first_isolated hL p
   have h := plaqObservable_centerFlip_mul (plaqTuple p 0).1 (plaqTuple p)
     rfl h1 h2 h3 (1 : ConfigSpace 2 (Edge d L))
-  simpa only [mul_one, plaqObservable_one (by decide) (plaqTuple p)] using h
+  simpa only [mul_one, plaqObservable_one (N := 2) (by decide) (plaqTuple p)] using h
 
 section FiniteTorus
 
@@ -152,19 +153,23 @@ theorem plaqExpectation_strictMono (hd : 2 ≤ d) (hL : 2 ≤ L) (p : TorusPlaq 
   have hc : 0 < ((torusPlaquettes d L).card : ℝ) := by
     exact_mod_cast (Finset.Nonempty.card_pos
       ⟨plaqTuple p, (mem_torusPlaquettes _).mpr ⟨p, rfl⟩⟩)
-  exact (mul_lt_mul_left hc).mp h
+  exact lt_of_mul_lt_mul_left h (le_of_lt hc)
 
 /-- Positive coupling gives positive mean for every unit plaquette of the full action. -/
 theorem plaqExpectation_pos (hd : 2 ≤ d) (hL : 2 ≤ L) {β : ℝ}
     (hβ : 0 < β) (p : TorusPlaq d L) :
     0 < plaqExpectation (N := 2) (torusPlaquettes d L) β (plaqTuple p) := by
-  have h := plaqExpectation_strictMono hd hL p hβ
+  have h : plaqExpectation (N := 2) (torusPlaquettes d L) 0 (plaqTuple p) <
+      plaqExpectation (N := 2) (torusPlaquettes d L) β (plaqTuple p) :=
+    plaqExpectation_strictMono hd hL p hβ
   rwa [plaqExpectation_zero hL _ p] at h
 
 theorem plaqExpectation_neg (hd : 2 ≤ d) (hL : 2 ≤ L) {β : ℝ}
     (hβ : β < 0) (p : TorusPlaq d L) :
     plaqExpectation (N := 2) (torusPlaquettes d L) β (plaqTuple p) < 0 := by
-  have h := plaqExpectation_strictMono hd hL p hβ
+  have h : plaqExpectation (N := 2) (torusPlaquettes d L) β (plaqTuple p) <
+      plaqExpectation (N := 2) (torusPlaquettes d L) 0 (plaqTuple p) :=
+    plaqExpectation_strictMono hd hL p hβ
   rwa [plaqExpectation_zero hL _ p] at h
 
 theorem plaqExpectation_eq_zero_iff (hd : 2 ≤ d) (hL : 2 ≤ L)
@@ -179,7 +184,7 @@ theorem plaqExpectation_eq_zero_iff (hd : 2 ≤ d) (hL : 2 ≤ L)
 
 /-- Below dimension two there is no coordinate plane, hence no plaquette family. -/
 theorem torusPlaquettes_empty_of_lt_two (hd : d < 2) : torusPlaquettes d L = ∅ := by
-  apply Finset.eq_empty_iff_forall_not_mem.mpr
+  rw [Finset.eq_empty_iff_forall_notMem]
   intro q hq
   obtain ⟨⟨x, ⟨⟨μ, ν⟩, hμν⟩⟩, _⟩ := (mem_torusPlaquettes q).mp hq
   have hmn : μ.val < ν.val := hμν
@@ -214,7 +219,8 @@ theorem su1_eq_one (g : GaugeGroup 1) : g = 1 := by
   subst i
   subst j
   change (g : Matrix (Fin 1) (Fin 1) ℂ) 0 0 = 1
-  simpa only [Matrix.det_fin_one] using g.property.2
+  have hdet : (g : Matrix (Fin 1) (Fin 1) ℂ).det = 1 := g.property.2
+  simpa only [Matrix.det_fin_one] using hdet
 
 /-- Rank one is constant, so no SU(2) zero-anchor or strictness is silently generalized. -/
 theorem rank_one_plaqObservable {E : Type*} (p : Fin 4 → E × Bool)

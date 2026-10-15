@@ -25,7 +25,7 @@ Live at **https://physproof.thisness.us/**
 | `/lessons` | (Explore menu / phone More) | **Lessons Learned (F10).** Insights extracted from the cognitive event stream — `discovery` / `pivot` / `calibration` / `counterexample` / `pattern` / `insight` events. Filterable, deduplicated. |
 | `/honest-history` | (Explore menu / phone More) | **Honest-Count Trajectory (F6).** SVG line chart of cumulative proved over sessions, annotated at known framework inflection points (s247 / s273 / s308 / s392), plus today's bucket composition as a stacked bar. |
 | `/axiom-simulator` | (Explore menu / phone More) | **Axiom-Discharge Simulator (F7).** Pick any axiom from a sortable list; right pane shows trust level (L0–L5), retirement plan, justification, and projected unlocks. Strategic-triage tool. |
-| `/progress` | **Progress** (primary navigation + Live status row) | Mathematical progress observatory — see **Mathematical progress observatory** below. |
+| `/progress` | **Progress** (Live status row / Explore / phone More) | Mathematical progress observatory — see **Mathematical progress observatory** below. |
 | `/roadmap` | **Roadmap** (Live status row / Cmd-K) | `ROADMAP.md` as published, rendered with the journals' markdown renderer (`renderMd`). Beside every decision id written in a list item as ``(`decision-id` …)`` it shows that decision's current status (open / answered / resolved / revised / verified, conflicting records, or no record) from `/api/session-continuity`; unavailable records show as "status unknown", never as "no record". Data: `push-dashboard.sh` sends `ROADMAP.md` (with the last commit that touched it and an uncommitted flag) as `roadmap`; the Worker stores KV `roadmap` and serves `/api/roadmap`. Before the first sync after a code deploy, `/api/roadmap` serves the copy `esbuild.config.mjs` bundled at build time, labelled "Not yet synced". Client code: `dashboard/src/html/roadmap.js`; tests: `tests/roadmap-api.mjs`, `tests/roadmap-rendering.js`. |
 | `/feed.xml`, `/atom.xml`, `/heartbeats.xml` | (Live journal / heartbeat RSS links, Cmd-K for `/feed.xml`, or URL) | RSS / Atom / heartbeats feeds of recent events. |
 
@@ -45,7 +45,7 @@ First-visit-to-graph orientation card (cookie-gated). Three lines of value prop 
 
 ### Header IA & navigation
 
-`renderHeader()` defines the primary links **Graph / Live / Papers / Atlas / Progress** in `navLinks`, alongside Search and **Explore**. The phone bottom-tab bar has **Graph / Live / Journals / Heartbeats / More**; Journals and Heartbeats are subviews of `/live`.
+`renderHeader()` defines the primary links **Graph / Live / Papers / Atlas** in `navLinks`, alongside Search and **Explore**. The phone bottom-tab bar has **Graph / Live / Journals / Heartbeats / More**; Journals and Heartbeats are subviews of `/live`.
 
 The desktop/tablet Explore popover (`#nav-more-btn`) and phone More sheet (`#tab-more-toggle`) use `renderMoreMenuHtml()` in `client-app.js`. Its Pages section supplies Papers, Atlas and Progress, while grouped entries from `PP_MORE_ROUTES` and `PP_DOCS` supply additional tools and documents. `PP_READING_TOOL_HREFS` excludes tools already available in the Papers gallery; Roadmap and RSS retain their Live links. Papers and proof stories are catalogued by `PP_PAPERS`, `PP_PILLARS`, `PP_FIRST_PERSON` and `PP_ESSAYS`, rather than copied into the menu. Check the relevant renderer when adding a destination: an array entry can deliberately be filtered out of Explore. Menu clicks are delegated through `bindMoreMenu()`; entries carrying `view:` navigate in-SPA via `navigateTo`.
 
@@ -230,7 +230,7 @@ The retained `generateNarrative()` helper is in `client-app.js`, but the current
 `/progress` complements the proof totals with six evidence-backed views: axiom
 retirement dividends, landmark assumption stacks, reviewed mathematical scope
 gains, compiler-observed reuse, recorded frontier movement, and verified dead
-ends. **Progress** is in primary navigation, Explore and phone More. The Live
+ends. **Progress** is in Explore and phone More. The Live
 status row carries the latest-session summary and a Progress link. The spectral-gap
 **Explainer** is available through the Papers gallery and Cmd-K.
 
