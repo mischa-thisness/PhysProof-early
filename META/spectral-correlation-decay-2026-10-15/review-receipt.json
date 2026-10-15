@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "task": "spectral-correlation-decay-2026-10-15",
+  "source": "PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean",
+  "source_sha256": "d4709ef0c9ad5e74e769b1f2a4aad3278bf9d50602635366c9fb9902296862ff",
+  "reviewer": "Parent/root Codex reviewer; not the designated main integrator",
+  "source_review": "Entire final source read. No actionable semantic finding after explicit normalized-vacuum premise/model witness and named Schwinger API equality were added.",
+  "additional_review": "Engineering agent read core/examples before the small Schwinger alias addition and reported no actionable findings.",
+  "validation_grade": "Targeted incremental wrapper recheck in the worker private cache; not clean independent imported-proof kernel replay.",
+  "command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.SpectralCorrelationDecay",
+  "exit_code": 0,
+  "result": "Build completed successfully (8320 jobs).",
+  "raw_log": {
+    "file": "parent-review-build.log.gz",
+    "encoding": "gzip",
+    "sha256": "8446a263047fdc5eb0b7d74f6ce165ab53d7806c64125b7641e5ce5b535f0384",
+    "uncompressed_sha256": "6b1aff263302d2e51602c3e817420aeb44b197c00f44c5c26ac1acea42985adb"
+  },
+  "authorization": "Parent/root reviewer approved normal hooked/signed commit, own origin branch push, and registry submission with committed evidence."
+}

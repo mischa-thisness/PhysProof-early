@@ -1,0 +1,44 @@
+info: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:449:0: PhysProof.SpectralCorrelationDecay.correlation_diag.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] (E : BorelPVM H) (v : H) (τ : ℝ) (hτ : 0 ≤ τ) : correlation E v v τ hτ = E.spectralLaplaceB v τ
+info: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:450:0: PhysProof.SpectralCorrelationDecay.correlation_diag_eq_schwingerTwoPointB.{u_1, u_2} {H : Type u_1}
+  [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {FieldIndex : Type u_2} [DecidableEq FieldIndex]
+  [Fintype FieldIndex] (qft : WightmanTheory FieldIndex H) (v : H) (τ : ℝ) (hτ : 0 ≤ τ) :
+  correlation qft.spectralMeasureH.pvm v v τ hτ = schwingerTwoPointB qft v τ
+info: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:451:0: PhysProof.SpectralCorrelationDecay.norm_correlation_le_of_gapped.{u_1} {H : Type u_1} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (E : BorelPVM H) {τ Δ : ℝ} (hτ : 0 ≤ τ) (u : H) {v : H}
+  (hv : (E.proj (Ici Δ) ⋯).toClm v = v) : ‖correlation E u v τ hτ‖ ≤ Real.exp (-Δ * τ) * ‖u‖ * ‖v‖
+info: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:452:0: PhysProof.SpectralCorrelationDecay.centered_supported.{u_1} {H : Type u_1} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (E : BorelPVM H) {Δ : ℝ} (hΔ : 0 < Δ)
+  (hneg : E.proj (Iio 0) ⋯ = OrthogonalProjection.zero) (hgap : E.proj (Ioo 0 Δ) ⋯ = OrthogonalProjection.zero)
+  (v : H) : (E.proj (Ici Δ) ⋯).toClm (centered E v) = centered E v
+info: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:453:0: PhysProof.SpectralCorrelationDecay.norm_sub_zeroEnergy_le.{u_1} {H : Type u_1} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (E : BorelPVM H) {Δ τ : ℝ} (hΔ : 0 < Δ) (hτ : 0 ≤ τ)
+  (hneg : E.proj (Iio 0) ⋯ = OrthogonalProjection.zero) (hgap : E.proj (Ioo 0 Δ) ⋯ = OrthogonalProjection.zero)
+  (u v : H) :
+  ‖correlation E u v τ hτ - inner ℂ u ((zeroProjection E) v)‖ ≤ Real.exp (-Δ * τ) * ‖centered E u‖ * ‖centered E v‖
+info: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:454:0: PhysProof.SpectralCorrelationDecay.norm_sub_vacuum_le.{u_1} {H : Type u_1} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (E : BorelPVM H) (Ω : H) (_hΩnorm : ‖Ω‖ = 1)
+  (hΩ : ∀ (v : H), (zeroProjection E) v = inner ℂ Ω v • Ω) {Δ τ : ℝ} (hΔ : 0 < Δ) (hτ : 0 ≤ τ)
+  (hneg : E.proj (Iio 0) ⋯ = OrthogonalProjection.zero) (hgap : E.proj (Ioo 0 Δ) ⋯ = OrthogonalProjection.zero)
+  (u v : H) :
+  ‖correlation E u v τ hτ - inner ℂ u Ω * inner ℂ Ω v‖ ≤
+    Real.exp (-Δ * τ) * ‖u - inner ℂ Ω u • Ω‖ * ‖v - inner ℂ Ω v • Ω‖
+info: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:455:0: PhysProof.SpectralCorrelationDecay.TwoLevel.connected_mixed (τ : ℝ) (hτ : 0 ≤ τ) :
+  correlation TwoLevel.pvm (TwoLevel.vacuum + TwoLevel.excited) (TwoLevel.vacuum + 2 • TwoLevel.excited) τ hτ -
+      inner ℂ (TwoLevel.vacuum + TwoLevel.excited)
+        ((zeroProjection TwoLevel.pvm) (TwoLevel.vacuum + 2 • TwoLevel.excited)) =
+    2 * ↑(Real.exp (-τ))
+info: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:456:0: PhysProof.SpectralCorrelationDecay.TwoLevel.unsubtracted_decay_false {τ : ℝ} (hτ : 0 < τ) :
+  ¬‖correlation TwoLevel.pvm TwoLevel.vacuum TwoLevel.vacuum τ ⋯‖ ≤
+      Real.exp (-1 * τ) * ‖TwoLevel.vacuum‖ * ‖TwoLevel.vacuum‖
+info: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:479:0: 'PhysProof.SpectralCorrelationDecay.norm_correlation_le_of_gapped' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:480:0: 'PhysProof.SpectralCorrelationDecay.norm_sub_zeroEnergy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:481:0: 'PhysProof.SpectralCorrelationDecay.norm_sub_vacuum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:482:0: 'PhysProof.SpectralCorrelationDecay.TwoLevel.hasGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:483:0: 'PhysProof.SpectralCorrelationDecay.TwoLevel.connected_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:484:0: 'PhysProof.SpectralCorrelationDecay.TwoLevel.unsubtracted_decay_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8320 jobs).
