@@ -94,17 +94,19 @@ breaks: The two green blocks show the SU(3) and SU(2) machines but the U(1) hype
 
 /- REFERENCES
 PAPER: Baez & Huerta, §3.1
-  url: https://doi.org/10.2307/j.cttq955w.10
-  doi: 10.2307/j.cttq955w.10
-  abstract: México es reconocido como el centro de origen y domesticación de diversas especies de Zea mays L, el maíz negro constituye un recurso valioso debido a sus propiedades nutrimentales, así como por su relevancia económica y cultural. El estudio de es...
+  url: https://doi.org/10.1090/S0273-0979-10-01294-2
+  doi: 10.1090/S0273-0979-10-01294-2
+  arxiv: 0904.1556
 
 PAPER: Baez & Huerta, Theorem 1
-  url: https://doi.org/10.2307/j.cttq955w.10
-  doi: 10.2307/j.cttq955w.10
+  url: https://doi.org/10.1090/S0273-0979-10-01294-2
+  doi: 10.1090/S0273-0979-10-01294-2
+  arxiv: 0904.1556
 
 PAPER: Baez & Huerta, Corollary 1
-  url: https://doi.org/10.2307/j.cttq955w.10
-  doi: 10.2307/j.cttq955w.10
+  url: https://doi.org/10.1090/S0273-0979-10-01294-2
+  doi: 10.1090/S0273-0979-10-01294-2
+  arxiv: 0904.1556
 -/
 
 import Mathlib

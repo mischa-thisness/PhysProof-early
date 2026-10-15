@@ -93,8 +93,6 @@ breaks: The flour-scale image captures interval overlap and the shared-point wit
 /- REFERENCES
 TEXTBOOK: Taylor, "An Introduction to Error Analysis", University Science Books, 2nd ed. (1997)
   url: https://www.uscibooks.com/taylornb.htm
-  doi: 10.1063/1.882103
-  cited_by: 6200
   "Interval overlap and consistency testing for independent measurements"
 
 PAPER: Popper, "The Logic of Scientific Discovery", Routledge (1959)

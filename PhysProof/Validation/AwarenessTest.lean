@@ -151,7 +151,6 @@ under-representation gap flagged in session 260's briefing.
 /- REFERENCES
 PAPER: Mischa & Claude Opus 4.7, "The Participatory Proof", Papers/awareness/ (2026)
   url: https://physproof.thisness.us/awareness
-  doi:
   cited_by: 0
   "Four-condition operational definition of AWARENESS plus the conditional and unconditional capstones."
 

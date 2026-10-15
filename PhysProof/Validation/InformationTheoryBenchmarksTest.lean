@@ -190,7 +190,6 @@ PAPER: Shannon, "A Mathematical Theory of Communication", Bell Syst. Tech. J. 27
 
 PAPER: Holevo, "Bounds for the quantity of information transmitted by a quantum communication channel", Probl. Inf. Transm. 9, 177 (1973)
   url: http://mi.mathnet.ru/eng/ppi903
-  doi: ""
   cited_by: 4000
   "Proves the chi-bound: classical information retrievable from a d-dimensional quantum signal is at most log2 d."
 
@@ -207,8 +206,6 @@ PAPER: Liao et al., "Satellite-to-ground quantum key distribution", Nature 549, 
   "Micius satellite-to-ground QKD at QBER ~1.1%; first demonstration of intercontinental free-space quantum key distribution over ~1200 km."
 
 PAPER: Roccia et al., "Multiparameter Approach to Quantum Phase Estimation with Limited Visibility" (as previously cited: Phys. Rev. Lett. 121, 020503 (2018)) — CITATION DEFECT (s921)
-  url: ""
-  doi: ""
   "The DOI previously given here (10.1103/PhysRevLett.121.020503) does not resolve (Crossref and doi.org 404); the entry was not verified as a source for the 1 ± 0.02 datum, which no experimental table backs — see META/experimental-validation-2026-10-07/ledger-quantum_info.md"
 -/
 

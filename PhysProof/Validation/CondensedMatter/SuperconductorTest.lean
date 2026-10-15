@@ -164,8 +164,6 @@ PAPER: Wu et al., "Superconductivity at 93 K in a New Mixed-Phase Y-Ba-Cu-O Comp
   "Discovery of YBCO: T_c = 92 K, first superconductor above liquid nitrogen"
 
 TEXTBOOK: Tinkham, "Introduction to Superconductivity", Dover, 2nd ed. (2004), ISBN 978-0486435039
-  url: ""
-  doi: ""
   "London penetration depth, Meissner effect, BCS gap equation. No DOI: the 10.1007/b97452 previously given here resolves to an unrelated Fourier-analysis book (repaired s921)"
 -/
 

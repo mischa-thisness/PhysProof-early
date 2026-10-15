@@ -98,8 +98,7 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 TEXTBOOK: Nakahara, Geometry, Topology and Physics (2nd ed., 2003)
   url: https://doi.org/10.1201/9781315275826
-  doi: 10.1201/9781420056945
-  cited_by: 338
+  doi: 10.1201/9781315275826
   "Section 7.9: Hodge star operator. Equation (7.171): the involution property *^2 = (-1)^{k(n-k)} on k-forms in n dimensions."
 
 TEXTBOOK: Warner, Foundations of Differentiable Manifolds and Lie Groups (1983)
@@ -116,7 +115,7 @@ TEXTBOOK: Jost, Riemannian Geometry and Geometric Analysis (7th ed., 2017)
 
 PAPER: [Warner, Ch. 4, Thm 4.2](https://scholar.google.com/scholar?q=Warner%2C%20Ch.%204%2C%20Thm%204.2)
   url: https://scholar.google.com/scholar?q=Warner%2C%20Ch.%204%2C%20Thm%204.2
-  doi: 10.5962/bhl.title.28477
+  doi: 10.1007/978-1-4757-1799-0
 
 PAPER: [Nakahara, Eq. (7.171)](https://doi.org/10.1201/9781315275826)
   url: https://doi.org/10.1201/9781315275826

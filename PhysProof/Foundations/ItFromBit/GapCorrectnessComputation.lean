@@ -55,8 +55,6 @@ breaks: the 3x3 button pad stands in for all 256 inputs, and the metaphor hides 
 
 /- REFERENCES
 PAPER: GapDetector.lean lines 484-504 (scan loop body)
-  url: https://doi.org/10.5040/9781350875371
-  doi: 10.5040/9781350875371
 
 PAPER: GapDetector.lean lines 484-504
 -/

@@ -52,8 +52,6 @@ breaks: The two amber dots stand in for the indirect 0-and-255 argument: distant
 
 /- REFERENCES
 PAPER: GapDetector.lean lines 484-504 (scan loop body)
-  url: https://doi.org/10.5040/9781350875371
-  doi: 10.5040/9781350875371
 -/
 
 import PhysProof.Foundations.ItFromBit.GapCorrectnessComputation

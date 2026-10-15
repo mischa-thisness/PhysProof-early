@@ -99,18 +99,17 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Academic Press 1972
   url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
   "Ch. VIII: adjoint of unbounded operators; Thm VIII.1 (D(T*) dense iff T closable); symmetric vs self-adjoint distinction"
 
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. II, Academic Press 1975
   url: https://doi.org/10.1016/B978-0-12-585002-5.X5001-8
-  doi: 10.1080/00411457608230829
+  doi: 10.1016/B978-0-12-585002-5.X5001-8
   "Ch. X: self-adjoint extensions; essentially self-adjoint operators; deficiency indices"
 
 TEXTBOOK: Schmudgen, Unbounded Self-adjoint Operators on Hilbert Space, Springer 2012
   url: https://doi.org/10.1007/978-94-007-4753-1
-  doi: 10.1007/978-94-007-4753-1_8
+  doi: 10.1007/978-94-007-4753-1
   "Ch. 1-3: comprehensive treatment of adjoint operators, closability, and self-adjointness criteria"
 
 PAPER: Hellinger & Toeplitz, Grundlagen fur eine Theorie der unendlichen Matrizen, Math. Ann. 69 (1910) 289-330
@@ -121,24 +120,20 @@ PAPER: Hellinger & Toeplitz, Grundlagen fur eine Theorie der unendlichen Matrize
 
 TEXTBOOK: Kato, Perturbation Theory for Linear Operators (2nd ed.), Springer 1976
   url: https://doi.org/10.1007/978-3-642-66282-9
-  doi: 10.1007/978-3-662-12678-3_9
-  cited_by: 11
+  doi: 10.1007/978-3-642-66282-9
   "Ch. V: self-adjoint extensions and perturbation of self-adjoint operators"
 
 PAPER: [Reed & Simon Vol I, Section VIII.2](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
-  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: [Reed & Simon Vol I, Theorem III.12](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
-  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: [Reed & Simon Vol I, Theorem VIII.1](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
-  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 -/
 
 /- NARRATIVE

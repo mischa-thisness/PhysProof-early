@@ -104,13 +104,12 @@ PAPER: Deutsch 2013
 
 PAPER: Deutsch & Marletto 2015
   url: https://arxiv.org/abs/1405.5563
-  doi: 10.14738/aivp.101.11792
+  doi: 10.1098/rspa.2014.0540
   "Constructor Theory of Information. Proc. R. Soc. A 471(2174): 20140540. Extends constructor theory to information; builds on Task primitives defined here."
 
 PAPER: Deutsch & Marletto 2025
   url: https://arxiv.org/abs/2505.08692
-  doi: 10.14738/aivp.101.11792
-  abstract: W Niemieckim Muzeum Historycznym z okazji 80. rocznicy zakończenia II wojny światowej otwarto interesującą ekspozycję prezentującą sześć wystaw zorganizowanych w latach 1945–1948 w Europie Wschodniej i Zachodniej. To „muzealny głos” dokumentujący ...
+  doi: 10.1098/rspa.2014.0540
   "Constructor Theory of Time. Extends constructor theory to temporal structure."
 -/
 

@@ -78,15 +78,11 @@ import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES
 PAPER: Boehm 1964
-  url: https://doi.org/10.1007/BF02166679
-  doi: 10.1111/j.1475-4932.1964.tb02129.x
-  cited_by: 1
   "On a Family of Turing Machines and the Related Programming \"
 
 TEXTBOOK: Jones, Computability and Complexity from a Programming \
   url: https://doi.org/10.7551/mitpress/2003.001.0001
-  doi: 10.1007/978-94-010-0413-8_4
-  cited_by: 3
+  doi: 10.7551/mitpress/2003.001.0001
   "Chapter 3: Universal programs and simulation. The standard \"
 
 PAPER: Turing 1936

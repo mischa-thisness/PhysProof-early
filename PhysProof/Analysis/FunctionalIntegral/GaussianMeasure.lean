@@ -100,8 +100,7 @@ TEXTBOOK: Bogachev, Gaussian Measures, AMS Mathematical Surveys and Monographs V
 
 TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View (2nd ed.), Springer 1987
   url: https://doi.org/10.1007/978-1-4612-4728-9
-  doi: 10.1063/1.2914804
-  cited_by: 1
+  doi: 10.1007/978-1-4612-4728-9
   "Ch. 3: Gaussian measures as the mathematical foundation for Euclidean path integrals"
 
 PAPER: Cameron & Martin, Transformations of Wiener Integrals under Translations, 1944
@@ -118,35 +117,25 @@ PAPER: Feldman, Equivalence and Perpendicularity of Gaussian Processes, 1958
 
 TEXTBOOK: Simon, Functional Integration and Quantum Physics (2nd ed.), AMS Chelsea 2005
   url: https://doi.org/10.1090/chel/351
-  doi: 10.1002/0471667196.ess2132.pub2
-  cited_by: 13
+  doi: 10.1090/chel/351
   "Gaussian measures on path spaces; connection to Euclidean QFT and Feynman-Kac formula"
 
 PAPER: [Bogachev, Gaussian Measures, Ch. 2](https://bookstore.ams.org/surv-62)
   url: https://bookstore.ams.org/surv-62
   doi: 10.1090/surv/062/03
-  arxiv: 1305.5990v1
-  abstract: We study distributions of random vectors whose components are second order polynomials in Gaussian random variables. Assuming that the law of such a vector is not absolutely continuous with respect to Lebesgue measure, we derive some interesting c...
   cited_by: 6
-  open_access: https://arxiv.org/pdf/1305.5990v1
 
 PAPER: Standard measurability argument (measure-theory folklore; no external citation — grafted fields removed s797)
 
 PAPER: Bogachev, Gaussian Measures, Thm 2.4.1
   url: https://doi.org/10.1090/surv/062/03
   doi: 10.1090/surv/062/03
-  arxiv: 1305.5990v1
-  abstract: We study distributions of random vectors whose components are second order polynomials in Gaussian random variables. Assuming that the law of such a vector is not absolutely continuous with respect to Lebesgue measure, we derive some interesting c...
   cited_by: 6
-  open_access: https://arxiv.org/pdf/1305.5990v1
 
 PAPER: [Bogachev, Gaussian Measures, Thm 2.6.1](https://bookstore.ams.org/surv-62)
   url: https://bookstore.ams.org/surv-62
   doi: 10.1090/surv/062/03
-  arxiv: 1305.5990v1
-  abstract: We study distributions of random vectors whose components are second order polynomials in Gaussian random variables. Assuming that the law of such a vector is not absolutely continuous with respect to Lebesgue measure, we derive some interesting c...
   cited_by: 6
-  open_access: https://arxiv.org/pdf/1305.5990v1
 -/
 
 /- NARRATIVE

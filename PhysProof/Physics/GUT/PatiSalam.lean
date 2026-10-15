@@ -96,8 +96,9 @@ breaks: The dial-and-color image captures the fourth-color quartet and the exact
 
 /- REFERENCES
 PAPER: Baez & Huerta, Theorem 2
-  url: https://doi.org/10.2307/j.cttq955w.10
-  doi: 10.2307/j.cttq955w.10
+  url: https://doi.org/10.1090/S0273-0979-10-01294-2
+  doi: 10.1090/S0273-0979-10-01294-2
+  arxiv: 0904.1556
 -/
 
 import Mathlib

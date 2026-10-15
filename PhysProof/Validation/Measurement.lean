@@ -95,8 +95,6 @@ breaks: the ruler image hides that values are exact rationals (not decimals) and
 /- REFERENCES
 TEXTBOOK: Taylor, "An Introduction to Error Analysis", University Science Books, 2nd ed. (1997)
   url: https://www.uscibooks.com/taylornb.htm
-  doi: 10.1063/1.882103
-  cited_by: 6200
   "Standard treatment of measurement uncertainty and error propagation"
 
 PAPER: BIPM, "Evaluation of measurement data -- Guide to the expression of uncertainty in measurement (GUM)", JCGM 100:2008 (2008)

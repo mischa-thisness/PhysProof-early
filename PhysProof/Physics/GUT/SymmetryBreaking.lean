@@ -107,13 +107,12 @@ breaks: Slots suggest discrete permutations, but the real symmetries are continu
 
 /- REFERENCES
 PAPER: Georgi & Glashow (1974)
-  url: https://doi.org/10.22215/etd/2024-16314
-  doi: 10.22215/etd/2024-16314
+  url: https://doi.org/10.1103/PhysRevLett.32.438
+  doi: 10.1103/PhysRevLett.32.438
 
 PAPER: Georgi & Glashow (1974); Langacker §4.2
-  url: https://doi.org/10.22215/etd/2024-16314
-  doi: 10.22215/etd/2024-16314
-  cited_by: 767
+  url: https://doi.org/10.1103/PhysRevLett.32.438
+  doi: 10.1103/PhysRevLett.32.438
 -/
 
 import Mathlib

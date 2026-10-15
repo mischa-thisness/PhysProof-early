@@ -84,9 +84,6 @@ PAPER: Mueller, "Brainfuck -- An Eight-Instruction Turing-Complete Programming L
   "Original Brainfuck specification. The 8-instruction language compiled to in this file."
 
 PAPER: Minsky, "Computation: Finite and Infinite Machines" (1967)
-  url: https://doi.org/10.1016/S0019-9958(62)90244-1
-  doi: 10.1016/S0019-9958(62)90244-1
-  cited_by: 1823
   "Register machines (Minsky machines) as the source language for compilation."
 -/
 

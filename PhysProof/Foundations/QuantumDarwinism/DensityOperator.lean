@@ -104,11 +104,7 @@ import QuantumInfo.Finite.Entropy.SSA
 /- REFERENCES
 TEXTBOOK: von Neumann 1932
   url: https://doi.org/10.1007/978-3-642-61409-5
-  doi: 10.1515/crll.1932.167.390
-  arxiv: 1805.10311v2
-  abstract: We review the famous no-hidden-variables theorem in John von Neumann's 1932 book on the mathematical foundations of quantum mechanics. We describe the notorious gap in von Neumann's argument, pointed out by Grete Hermann in 1935 and, more famously...
-  cited_by: 9
-  open_access: https://doi.org/10.1007/s10701-018-0197-5
+  doi: 10.1007/978-3-642-61409-5
   "Mathematische Grundlagen der Quantenmechanik. Ch IV: density matrix."
 
 TEXTBOOK: Nielsen & Chuang 2000
@@ -124,20 +120,18 @@ PAPER: Lieb & Ruskai 1973
   "Proof of Strong Subadditivity. JMP 14(12): 1938-1941."
 
 PAPER: Araki & Lieb 1970
-  url: https://doi.org/10.1007/BF01645779
-  doi: 10.1007/bf01646092
+  url: https://doi.org/10.1007/BF01646092
+  doi: 10.1007/BF01646092
   cited_by: 541
   "Entropy Inequalities. CMP 18: 160-170."
 
 PAPER: Nielsen & Chuang (2000), §2.4
-  url: https://doi.org/10.26421/qic1.2-5
-  doi: 10.26421/qic1.2-5
-  cited_by: 3
+  url: https://doi.org/10.1017/CBO9780511976667
+  doi: 10.1017/CBO9780511976667
 
 PAPER: Nielsen & Chuang (2000), §2.4.1
-  url: https://doi.org/10.26421/qic1.2-5
-  doi: 10.26421/qic1.2-5
-  cited_by: 3
+  url: https://doi.org/10.1017/CBO9780511976667
+  doi: 10.1017/CBO9780511976667
 
 PAPER: Nielsen & Chuang (2000), §11.3
   url: https://doi.org/10.1017/cbo9780511976667
@@ -145,14 +139,12 @@ PAPER: Nielsen & Chuang (2000), §11.3
   cited_by: 5440
 
 PAPER: Nielsen & Chuang (2000), Theorem 11.1
-  url: https://doi.org/10.26421/qic1.2-5
-  doi: 10.26421/qic1.2-5
-  cited_by: 3
+  url: https://doi.org/10.1017/CBO9780511976667
+  doi: 10.1017/CBO9780511976667
 
 PAPER: Nielsen & Chuang (2000), §2.4.3
-  url: https://doi.org/10.26421/qic1.2-5
-  doi: 10.26421/qic1.2-5
-  cited_by: 3
+  url: https://doi.org/10.1017/CBO9780511976667
+  doi: 10.1017/CBO9780511976667
 
 PAPER: Lieb & Ruskai (1973), JMP 14: 1938-1941
   url: https://doi.org/10.1063/1.1666274

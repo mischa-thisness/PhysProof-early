@@ -94,20 +94,17 @@ breaks: The dashed photo-print hop reads as a routine mechanical step, but it is
 /- REFERENCES
 PAPER: Osterwalder & Schrader 1973
   url: https://doi.org/10.1007/BF01645738
-  doi: 10.1016/0042-207x(73)92312-9
-  cited_by: 817
+  doi: 10.1007/BF01645738
   "Axioms for Euclidean Green's functions I — OS axioms and the reconstruction theorem (Commun. Math. Phys. 31)"
 
 PAPER: Osterwalder & Schrader 1975
   url: https://doi.org/10.1007/BF01608978
-  doi: 10.1007/3-540-07160-1_3
-  cited_by: 9
+  doi: 10.1007/BF01608978
   "Axioms for Euclidean Green's functions II — Thm 4.3: full reconstruction from OS axioms to Wightman theory (Commun. Math. Phys. 42)"
 
 TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View
   url: https://doi.org/10.1007/978-1-4612-4728-9
-  doi: 10.1063/1.2914804
-  cited_by: 1
+  doi: 10.1007/978-1-4612-4728-9
   "Ch. 6: OS reconstruction, reflection positivity, and the connection between Euclidean and Minkowski QFT"
 
 TEXTBOOK: Streater & Wightman, PCT, Spin and Statistics, and All That
@@ -145,8 +142,7 @@ PAPER: [Glimm & Jaffe, Ch. 6 Thm 6.2.1](https://link.springer.com/book/10.1007/9
 
 PAPER: [Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)
   url: https://link.springer.com/book/10.1007/978-1-4757-2063-1
-  doi: 10.1007/978-1-4757-1693-1
-  cited_by: 2728
+  doi: 10.1007/978-1-4757-2063-1
 
 PAPER: [Osterwalder-Schrader (1975) Thm 4.3](https://scholar.google.com/scholar?q=Osterwalder-Schrader%20%281975%29%20Thm%204.3)
   url: https://scholar.google.com/scholar?q=Osterwalder-Schrader%20%281975%29%20Thm%204.3

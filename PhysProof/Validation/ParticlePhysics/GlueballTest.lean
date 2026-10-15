@@ -170,24 +170,28 @@ experimental node in PhysProof's Yang-Mills mass gap programme.
 PAPER: Morningstar & Peardon, "The Glueball Spectrum from an Anisotropic Lattice Study", Phys. Rev. D 60, 034509 (1999)
   url: https://doi.org/10.1103/PhysRevD.60.034509
   doi: 10.1103/PhysRevD.60.034509
+  arxiv: hep-lat/9901004
   cited_by: 1200
-  "Definitive lattice QCD glueball spectrum: 0++ = 1.710(50) GeV, 2++ = 2.390(30) GeV"
+  "Definitive lattice QCD glueball spectrum: 0++ = 1730(50)(80) MeV, 2++ = 2400(25)(120) MeV (Table VII, using Sommer scale r_0^{-1} = 410(20) MeV)"
 
 PAPER: Chen et al., "Glueball spectrum and matrix elements on anisotropic lattices", Phys. Rev. D 73, 014516 (2006)
   url: https://doi.org/10.1103/PhysRevD.73.014516
   doi: 10.1103/PhysRevD.73.014516
+  arxiv: hep-lat/0510074
   cited_by: 520
-  "Pseudoscalar glueball 0-+ = 2.560(35) GeV on improved lattices"
+  "Table IV: 0++ = 1710(50)(80) MeV, 2++ = 2390(30)(120) MeV, 0-+ = 2560(35)(120) MeV (using Sommer scale r_0^{-1} = 410(20) MeV)"
 
 PAPER: Bali et al. (SESAM/TchiL), "Static potentials and glueball masses from QCD simulations with Wilson sea quarks", Phys. Rev. D 62, 054503 (2000)
   url: https://doi.org/10.1103/PhysRevD.62.054503
   doi: 10.1103/PhysRevD.62.054503
+  arxiv: hep-lat/0003012
   "States sqrt(sigma) r0 = 1.133(+11-8) for n_f = 2 (~445 MeV with r0 ~ 0.5 fm; ~460 MeV quenched; no error quoted) and quotes a Regge estimate sqrt(sigma) = (429 +- 2) MeV. It does NOT state 440(10) MeV — s921 CITATION DEFECT on `string_tension`; title corrected to the Crossref-resolved one"
 
 PAPER: Athenodorou & Teper, "The glueball spectrum of SU(3) gauge theory in 3 + 1 dimensions", JHEP 11 (2020) 172
   url: https://doi.org/10.1007/JHEP11(2020)172
   doi: 10.1007/JHEP11(2020)172
-  "Continuum SU(3) ratio m(0++)/sqrt(sigma) = 3.405(21) (Table 17) — outside the [3.5, 4.3] band of `glueball_string_ratio_consistent`; recorded for the owner, not changed (s921)"
+  arxiv: 2007.06422
+  "Continuum SU(3) ratio m(0++)/sqrt(sigma) = 3.405(21) (Table 17) and Sommer scale r_0*sqrt(sigma) = 1.160(6) (sqrt(sigma) = 485(6) MeV at r_0 = 0.472(5) fm, paper.tex L885) — outside the [3.5, 4.3] band of `glueball_string_ratio_consistent`; recorded for the owner, not changed (s921)"
 
 PAPER: PDG 2022, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
   url: https://pdg.lbl.gov/

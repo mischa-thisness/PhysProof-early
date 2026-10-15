@@ -97,18 +97,17 @@ import PhysProof.Linter
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Academic Press 1972
   url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
   "Ch. VII: spectral theorem for bounded self-adjoint operators via PVMs; Thm VII.2"
 
 TEXTBOOK: Schmudgen, Unbounded Self-adjoint Operators on Hilbert Space, Springer 2012
   url: https://doi.org/10.1007/978-94-007-4753-1
-  doi: 10.1007/978-94-007-4753-1_8
+  doi: 10.1007/978-94-007-4753-1
   "Ch. 5: bounded transform B = T(I + T^2)^{-1/2} reducing unbounded to bounded spectral theory"
 
 TEXTBOOK: Conway, A Course in Functional Analysis (2nd ed.), Springer 1990
   url: https://doi.org/10.1007/978-1-4757-4383-8
-  doi: 10.2307/3618662
+  doi: 10.1007/978-1-4757-4383-8
   "Ch. IX: spectral theorem via continuous functional calculus; PVM construction"
 
 PAPER: von Neumann, Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren, Math. Ann. 102 (1930) 49-131
@@ -124,27 +123,24 @@ TEXTBOOK: Kadison & Ringrose, Fundamentals of the Theory of Operator Algebras Vo
   "Ch. 5: C*-algebras and continuous functional calculus; foundation for the CFC approach"
 
 PAPER: [Reed & Simon Vol. I, Thm VII.3](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
-  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: [Reed & Simon, Methods of Modern Mathematical Physics Vol. I: Functional Analysis](https://scholar.google.com/scholar?q=Reed%20%26%20Simon%2C%20Methods%20of%20Modern%20Mathematical%20Physics%20Vol.%20I%3A%20Functional%20Analysis)
-  url: https://scholar.google.com/scholar?q=Reed%20%26%20Simon%2C%20Methods%20of%20Modern%20Mathematical%20Physics%20Vol.%20I%3A%20Functional%20Analysis
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 349
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: [Reed & Simon Vol. I, Thm VII.2](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
-  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: Schmüdgen, Unbounded Self-adjoint Operators, Prop. 10.2
   url: https://doi.org/10.1007/978-94-007-4753-1_10
   doi: 10.1007/978-94-007-4753-1_10
 
 PAPER: Schmüdgen, Prop. 10.2
-  url: https://doi.org/10.4324/9781003244240-1
-  doi: 10.4324/9781003244240-1
+  url: https://doi.org/10.1007/978-94-007-4753-1
+  doi: 10.1007/978-94-007-4753-1
 
 PAPER: [Schmüdgen, Unbounded Self-adjoint Operators, Prop. 10.3](https://scholar.google.com/scholar?q=Schm%C3%BCdgen%2C%20Unbounded%20Self-adjoint%20Operators%2C%20Prop.%2010.3)
   url: https://scholar.google.com/scholar?q=Schm%C3%BCdgen%2C%20Unbounded%20Self-adjoint%20Operators%2C%20Prop.%2010.3

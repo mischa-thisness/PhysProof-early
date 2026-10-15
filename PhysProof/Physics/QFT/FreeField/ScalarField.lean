@@ -167,9 +167,8 @@ breaks: The discrete level-ticks read as a quantized ladder, but the real spectr
 
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585002-5.X5001-8
+  doi: 10.1016/B978-0-12-585002-5.X5001-8
   "Ch. X.7: free scalar field construction, mass shell, Segal quantization, and verification of Wightman axioms"
 
 TEXTBOOK: Streater & Wightman, PCT, Spin and Statistics, and All That
@@ -180,8 +179,7 @@ TEXTBOOK: Streater & Wightman, PCT, Spin and Statistics, and All That
 
 TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View
   url: https://doi.org/10.1007/978-1-4612-4728-9
-  doi: 10.1063/1.2914804
-  cited_by: 1
+  doi: 10.1007/978-1-4612-4728-9
   "Ch. 1-2: free field construction, Fock space, and the mass gap m of the free scalar field"
 
 TEXTBOOK: Folland, Quantum Field Theory: A Tourist Guide for Mathematicians
@@ -200,15 +198,13 @@ PAPER: [Asbóth et al., A Short Course on Topological Insulators; Ashcroft & Mer
   cited_by: 863
 
 PAPER: Standard analysis of smooth functions with polynomial growth
-  url: https://doi.org/10.1017/cbo9781139105798.035
-  doi: 10.1017/cbo9781139105798.035
 
 PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)
   url: https://bookstore.ams.org/surv-149
 
 PAPER: Reed & Simon Vol. II, Ch. X.7
-  url: https://doi.org/10.21236/ada280091
-  doi: 10.21236/ada280091
+  url: https://doi.org/10.1016/B978-0-12-585002-5.X5001-8
+  doi: 10.1016/B978-0-12-585002-5.X5001-8
 
 PAPER: [Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)
   url: https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that
@@ -216,9 +212,8 @@ PAPER: [Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local
   cited_by: 89
 
 PAPER: Reed & Simon Vol. II, §X.7; Folland QFT §4.3
-  url: https://doi.org/10.1256/wea.01.04
-  doi: 10.1256/wea.01.04
-  cited_by: 1
+  url: https://doi.org/10.1016/B978-0-12-585002-5.X5001-8
+  doi: 10.1016/B978-0-12-585002-5.X5001-8
 
 PAPER: Reed & Simon Vol. II, §X.7; Glimm & Jaffe Ch. 3
   url: https://doi.org/10.1007/bfb0113085
@@ -227,11 +222,10 @@ PAPER: Reed & Simon Vol. II, §X.7; Glimm & Jaffe Ch. 3
 
 PAPER: [Reed & Simon Vol. II, Prop X.45](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
   url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
-  doi: 10.1007/978-3-319-30091-7_4
+  doi: 10.1016/B978-0-12-585002-5.X5001-8
 
 PAPER: [Folland, QFT, §4.3](https://bookstore.ams.org/surv-149)
   url: https://bookstore.ams.org/surv-149
-  doi: 10.1680/fsrfyo.01206.0007
 -/
 
 /- NARRATIVE

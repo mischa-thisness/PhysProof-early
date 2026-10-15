@@ -204,14 +204,12 @@ TEXTBOOK: Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I (1963
 
 TEXTBOOK: Nakahara, Geometry, Topology and Physics (2nd ed., 2003)
   url: https://doi.org/10.1201/9781315275826
-  doi: 10.1201/9781420056945
-  cited_by: 338
+  doi: 10.1201/9781315275826
   "Section 9.3: local trivializations of a principal bundle, the transition functions g_ij and the cocycle condition on triple overlaps."
 
 TEXTBOOK: Husemoller, Fibre Bundles (3rd ed., 1994)
   url: https://doi.org/10.1007/978-1-4757-2261-1
-  doi: 10.1007/978-1-4757-2261-1_4
-  cited_by: 2
+  doi: 10.1007/978-1-4757-2261-1
   "Chapter 4: principal bundles; local cross-sections and the equivalence between charts and sections."
 
 PAPER: [Mathlib, Bundle.Trivialization](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/FiberBundle/Trivialization.html)

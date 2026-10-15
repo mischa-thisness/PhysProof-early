@@ -94,8 +94,6 @@ TEXTBOOK: Popper, "The Logic of Scientific Discovery", Routledge (1959)
 
 TEXTBOOK: Taylor, "An Introduction to Error Analysis", University Science Books, 2nd ed. (1997)
   url: https://www.uscibooks.com/taylornb.htm
-  doi: 10.1063/1.882103
-  cited_by: 6200
   "Interval containment as formal consistency between theory and experiment"
 -/
 

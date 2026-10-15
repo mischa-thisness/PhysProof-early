@@ -106,17 +106,12 @@ breaks: The discrete-ladder picture hides the continuous Gaussian-times-polynomi
 /- REFERENCES
 TEXTBOOK: Sakurai, Modern Quantum Mechanics
   url: https://doi.org/10.1017/9781108587280
-  doi: 10.1017/9781108499996
-  arxiv: quant-ph/0605180v6
-  abstract: These lecture notes cover undergraduate textbook topics (e.g. as in Sakurai), and also additional advanced topics at the same level of presentation. In particular: EPR and Bell; Basic postulates; The probability matrix; Measurement theory; Entangl...
-  cited_by: 318
-  open_access: https://arxiv.org/pdf/quant-ph/0605180v6
+  doi: 10.1017/9781108587280
   "Ch. 2.3: harmonic oscillator via algebraic method (creation/annihilation operators), energy eigenvalues E_n = hbar*omega*(n+1/2)"
 
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics, Vol. I
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
   "Ch. V.3: spectral theory of the harmonic oscillator, Hermite functions as eigenbasis of L^2(R)"
 
 TEXTBOOK: Folland, Quantum Field Theory: A Tourist Guide for Mathematicians
@@ -131,8 +126,7 @@ TEXTBOOK: Griffiths, Introduction to Quantum Mechanics
 
 TEXTBOOK: Teschl, Mathematical Methods in Quantum Mechanics
   url: https://doi.org/10.1090/gsm/157
-  doi: 10.1090/gsm/099
-  cited_by: 82
+  doi: 10.1090/gsm/157
   "Ch. 8: oscillator algebra, coherent states, and the connection to Fock space"
 
 PAPER: [Reed & Simon Vol. I, §VIII.5](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
@@ -144,8 +138,7 @@ PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https
 
 PAPER: [Reed & Simon Vol. I, Ex. II.17](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
   url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
-  doi: 10.1016/j.ymeth.2009.02.017
-  cited_by: 7
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: Thangavelu, Lectures on Hermite and Laguerre expansions, Prop. 1.5.1
   url: https://doi.org/10.2307/j.ctv10crg8w
@@ -158,21 +151,12 @@ PAPER: Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1
   cited_by: 1
 
 PAPER: Integration by parts, Mathlib.MeasureTheory.Integral.IntegralEqImproper
-  url: https://doi.org/10.21136/mb.2008.133945
-  doi: 10.21136/mb.2008.133945
-  cited_by: 5
 
 PAPER: [Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
   url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
-  doi: 10.1080/00411457608230829
+  doi: 10.1016/B978-0-12-585002-5.X5001-8
 
 PAPER: Standard Gaussian integral identity
-  url: https://doi.org/10.1017/cbo9780511607561.017
-  doi: 10.1017/cbo9780511607561.017
-  arxiv: 1701.06588v2
-  abstract: An integral scheme for the efficient evaluation of two-center integrals over contracted solid harmonic Gaussian functions is presented. Integral expressions are derived for local operators that depend on the position vector of one of the two Gauss...
-  cited_by: 2
-  open_access: https://doi.org/10.1063/1.4973510
 
 PAPER: Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1, Thm 1.5.2
   url: https://doi.org/10.2307/j.ctv10crg8w

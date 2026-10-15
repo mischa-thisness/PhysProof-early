@@ -109,55 +109,39 @@ import PhysProof.Util.AssertPureKernel
 /- REFERENCES
 PAPER: Zurek 1981
   url: https://doi.org/10.1103/PhysRevD.24.1516
-  doi: 10.1007/978-1-4684-3941-0_19
-  arxiv: quant-ph/0204121v1
-  abstract: In a close form without referring the time-dependent Hamiltonian to the total system, a consistent approach for quantum measurement is proposed based on Zurek's triple model of quantum decoherence [W.Zurek, Phys. Rev. D 24, 1516 (1981)]. An exactl...
-  cited_by: 4
-  open_access: https://doi.org/10.1103/PhysRevA.66.042104
+  doi: 10.1103/PhysRevD.24.1516
   "Pointer basis of quantum apparatus: Into what mixture does the wave packet collapse? Phys. Rev. D 24: 1516-1525. First introduction of environment-induced superselection (einselection) and the pointer basis."
 
 PAPER: Zurek 2003
   url: https://doi.org/10.1103/RevModPhys.75.715
-  doi: 10.1103/physics.2.54
-  arxiv: quant-ph/0312058v3
-  abstract: Recently, W. H. Zurek presented a novel derivation of the Born rule based on a mechanism termed environment-assisted invariance, or "envariance" [W. H. Zurek, Phys. Rev. Lett. 90(2), 120404 (2003)]. We review this approach and identify fundamental...
-  open_access: https://doi.org/10.1007/s10701-004-1941-6
+  doi: 10.1103/RevModPhys.75.715
   "Decoherence, einselection, and the quantum origins of the classical. Rev. Mod. Phys. 75: 715-775. Comprehensive review: predictability sieve (§II.C), pointer states (§II.B), decoherence timescales (§III.D)."
 
 PAPER: Zurek 2009
   url: https://doi.org/10.1038/nphys1202
-  doi: 10.1103/physics.2.54
-  arxiv: 1001.2563v1
-  abstract: Quantum Darwinism describes the proliferation, in the environment, of multiple records of selected states of a quantum system. It explains how the fragility of a state of a single quantum system can lead to the classical robustness of states of th...
-  cited_by: 589
-  open_access: https://arxiv.org/pdf/1001.2563v1
+  doi: 10.1038/nphys1202
   "Quantum Darwinism. Nature Physics 5: 181-188. Extends einselection to explain objectivity via redundant environmental encoding."
 
 PAPER: Wootters & Zurek 1982
   url: https://doi.org/10.1038/299802a0
-  doi: 10.1016/s0375-9601(02)00733-8
-  cited_by: 2
+  doi: 10.1038/299802a0
   "A Single Quantum Cannot Be Cloned. Nature 299: 802-803. The no-cloning theorem: superpositions cannot be broadcast, only pointer states can."
 
 PAPER: Zurek (2003), §III.A, Eq. (3.5)
-  url: https://doi.org/10.1002/chin.198819046
-  doi: 10.1002/chin.198819046
+  url: https://doi.org/10.1103/RevModPhys.75.715
+  doi: 10.1103/RevModPhys.75.715
 
 PAPER: Wootters & Zurek (1982); Zurek (2009), §2
-  url: https://doi.org/10.1016/s0375-9601(02)00733-8
-  doi: 10.1016/s0375-9601(02)00733-8
-  cited_by: 2
+  url: https://doi.org/10.1038/299802a0
+  doi: 10.1038/299802a0
 
 PAPER: Zurek (2003), §II.C, Eq. (2.26)
-  url: https://doi.org/10.1103/physrevd.26.1862
-  doi: 10.1103/physrevd.26.1862
-  cited_by: 1068
+  url: https://doi.org/10.1103/RevModPhys.75.715
+  doi: 10.1103/RevModPhys.75.715
 
 PAPER: Zurek (2003), §II.C
-  url: https://doi.org/10.1103/physics.2.54
-  doi: 10.1103/physics.2.54
-  abstract: The Kibble-Zurek mechanism (KZM) predicts that the average number of topological defects generated upon crossing a continuous or quantum phase transition obeys a universal scaling law with the quench time. Fluctuations in the defect number near eq...
-  cited_by: 14
+  url: https://doi.org/10.1103/RevModPhys.75.715
+  doi: 10.1103/RevModPhys.75.715
 -/
 
 set_option autoImplicit false

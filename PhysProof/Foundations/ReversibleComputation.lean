@@ -85,8 +85,7 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 PAPER: Fredkin & Toffoli 1982
   url: https://doi.org/10.1007/BF01857727
-  doi: 10.1063/1.2937200
-  cited_by: 8
+  doi: 10.1007/BF01857727
   "Conservative Logic. Int. J. Theor. Phys. 21(3-4): 219-253. Introduces the Fredkin gate (controlled-SWAP) and proves universality for reversible Boolean logic. Theorem 3.1: bijectivity."
 
 PAPER: Bennett 1973
@@ -95,10 +94,7 @@ PAPER: Bennett 1973
 
 PAPER: Landauer 1961
   url: https://doi.org/10.1147/rd.53.0183
-  doi: 10.1126/science.134.3489.1572
-  arxiv: 1607.04802v2
-  abstract: The erasure of a classical bit of information is a dissipative process. The minimum heat produced during this operation has been theorized by Rolf Landauer in 1961 to be equal to $k_B T \ln 2$ and takes the name of Landauer limit, Landauer reset o...
-  open_access: https://doi.org/10.1038/srep34039
+  doi: 10.1147/rd.53.0183
   "Irreversibility and Heat Generation in the Computing Process. IBM J. Res. Dev. 5(3): 183-191. Establishes kT ln 2 energy cost per irreversible bit erasure; Bennett's theorem shows this cost is avoidable for reversible computation."
 
 PAPER: Toffoli 1980

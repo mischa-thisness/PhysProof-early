@@ -149,9 +149,6 @@ PAPER: [Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local
   cited_by: 89
 
 PAPER: Jaffe & Witten, Clay Problem Statement (non-triviality requirement)
-  url: https://doi.org/10.2514/6.1979-1985
-  doi: 10.2514/6.1979-1985
-  cited_by: 1
 -/
 
 import Mathlib

@@ -94,12 +94,12 @@ breaks: A real plucked string has finitely many modes that converge trivially; t
 
 /- REFERENCES
 PAPER: Reed & Simon, Vol IV, Thm XIII.43
-  url: https://doi.org/10.6028/nbs.ir.81-1645
-  doi: 10.6028/nbs.ir.81-1645
+  url: https://doi.org/10.1016/B978-0-12-585004-9.X5001-1
+  doi: 10.1016/B978-0-12-585004-9.X5001-1
 
 PAPER: Reed & Simon, Vol IV, Thm XIII.44
-  url: https://doi.org/10.6028/nbs.ir.81-1645
-  doi: 10.6028/nbs.ir.81-1645
+  url: https://doi.org/10.1016/B978-0-12-585004-9.X5001-1
+  doi: 10.1016/B978-0-12-585004-9.X5001-1
 -/
 
 import PhysProof.Analysis.HilbertSchmidt

@@ -115,9 +115,8 @@ breaks: Rulers omit the projection-valued spectral measure actually being read, 
 
 /- REFERENCES
 PAPER: Reed & Simon Vol I, Thm VII.2 (spectrum = support of spectral measure)
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: [Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST formalization](https://doi.org/10.1017/CBO9780511804076)
   url: https://doi.org/10.1017/CBO9780511804076

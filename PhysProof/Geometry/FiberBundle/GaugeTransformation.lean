@@ -90,13 +90,12 @@ PAPER: Singer 1978
 
 PAPER: Atiyah & Bott 1983
   url: https://doi.org/10.1098/rsta.1983.0017
-  doi: 10.1007/978-3-319-51781-0_3
+  doi: 10.1098/rsta.1983.0017
   "The Yang-Mills Equations over Riemann Surfaces. Phil. Trans. R. Soc. A 308: 523-615. Gauge orbits, moduli spaces, and the topology of the space of connections."
 
 TEXTBOOK: Nakahara, Geometry, Topology and Physics (2nd ed., 2003)
   url: https://doi.org/10.1201/9781315275826
-  doi: 10.1201/9781420056945
-  cited_by: 338
+  doi: 10.1201/9781315275826
   "Section 10.5: Gauge transformations. The transformation law A -> g^{-1}Ag + g^{-1}dg and gauge invariance of the Yang-Mills action."
 
 PAPER: [Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)
