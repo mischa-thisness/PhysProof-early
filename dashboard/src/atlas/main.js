@@ -429,6 +429,10 @@ function boot() {
       const show = force === undefined ? p.hidden : !!force;
       p.hidden = !show;
       if (panelBtn[name] && name !== 'keys') panelBtn[name].setAttribute('aria-pressed', show ? 'true' : 'false');
+      if (name === 'time') {
+        const bQuick = $('atlas-btn-time-quick');
+        if (bQuick) bQuick.setAttribute('aria-pressed', show ? 'true' : 'false');
+      }
       if (name === 'guide') { if (show) guide.show(); else guide.hide(); }
       updateSafeArea(); labelsDirty = true; renderer.overlayChanged();
       els.settings.open = false;
@@ -443,6 +447,20 @@ function boot() {
     els.fabGuide.addEventListener('click', () => togglePanel('guide'));
     els.fabLegend.addEventListener('click', () => togglePanel('legend'));
     els.fabTime.addEventListener('click', () => togglePanel('time'));
+    const btnTimeQuick = $('atlas-btn-time-quick');
+    if (btnTimeQuick) btnTimeQuick.addEventListener('click', () => togglePanel('time'));
+    const btnTourQuick = $('atlas-btn-tour-quick');
+    if (btnTourQuick) {
+      btnTourQuick.addEventListener('click', () => {
+        if (tour.isActive()) {
+          tour.exit();
+          btnTourQuick.setAttribute('aria-pressed', 'false');
+        } else {
+          tour.start(0, 0);
+          btnTourQuick.setAttribute('aria-pressed', 'true');
+        }
+      });
+    }
     // Guide card: the GENERAL NOTES rail and the always-on legend now carry the
     // conventions permanently, so the card auto-opens only on a first visit
     // (it still teaches the analogy once); afterwards it lives behind its
@@ -500,7 +518,20 @@ function boot() {
       const key = $('atlas-map-key');
       key.firstElementChild.textContent = lensNames[st.lens] || 'Honesty';
       key.title = lensHints[st.lens] || '';
-      for (const span of Array.from(key.children).slice(1)) span.hidden = st.lens !== 'purity';
+      for (const span of Array.from(key.children).slice(1)) {
+        if (span.classList.contains('a-key-dynamic')) continue;
+        span.hidden = st.lens !== 'purity';
+      }
+      let dynKey = key.querySelector('.a-key-dynamic');
+      if (!dynKey) {
+        dynKey = document.createElement('span');
+        dynKey.className = 'a-key-dynamic';
+        dynKey.style.cssText = 'pointer-events:auto;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px';
+        dynKey.onclick = () => togglePanel('legend');
+        key.appendChild(dynKey);
+      }
+      dynKey.hidden = st.lens === 'purity';
+      dynKey.textContent = (lensHints[st.lens] || 'Coloured by ' + (lensNames[st.lens] || st.lens)) + ' · Key ↗';
       updateSafeArea(); labelsDirty = true; renderer.overlayChanged();
     }
     els.btnExplore.addEventListener('click', () => toggleExplorer());

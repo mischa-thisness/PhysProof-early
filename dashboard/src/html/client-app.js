@@ -1608,12 +1608,14 @@ function _readGraphStateFromURL() {
   try {
     var p = new URLSearchParams(location.search || location.hash.replace(/^#/, '?'));
     var l = p.get('lens'); if (l && ['phase','track','layer','pillar','cluster','frontier'].indexOf(l) >= 0) GRAPH_LENS = l;
-    var c = p.get('color'); if (c && ['status','kind','trust','heat','recency'].indexOf(c) >= 0) GRAPH_COLOR_MODE = c;
+    var c = p.get('color'); if (c && ['status','kind','trust','heat','recency','grounding'].indexOf(c) >= 0) GRAPH_COLOR_MODE = c;
     var pw = p.get('pathway'); if (pw) GRAPH_OVERLAYS.pathway = pw;
     if (p.get('deps') === '1') GRAPH_OVERLAYS.sorryDeps = true;
     if (p.get('cpath') === '1') GRAPH_OVERLAYS.criticalPath = true;
     if (p.get('contagion') === '1') GRAPH_OVERLAYS.contagion = true;
     if (p.get('imp') === '1') GRAPH_OVERLAYS.imports = true;
+    if (p.get('timeline') === '1') showTimeline = true;
+    var nid = p.get('node'); if (nid) window._urlSelectedNodeId = nid;
   } catch(_e) {}
 }
 function _writeGraphStateToURL() {
@@ -1627,6 +1629,8 @@ function _writeGraphStateToURL() {
     if (GRAPH_OVERLAYS.criticalPath) url.searchParams.set('cpath', '1'); else url.searchParams.delete('cpath');
     if (GRAPH_OVERLAYS.contagion) url.searchParams.set('contagion', '1'); else url.searchParams.delete('contagion');
     if (GRAPH_OVERLAYS.imports) url.searchParams.set('imp', '1'); else url.searchParams.delete('imp');
+    if (showTimeline) url.searchParams.set('timeline', '1'); else url.searchParams.delete('timeline');
+    if (selectedNode && selectedNode.id) url.searchParams.set('node', selectedNode.id); else url.searchParams.delete('node');
     history.replaceState(null, '', url.toString());
   } catch(_e) {}
 }
@@ -5739,7 +5743,7 @@ function renderMoreMenuHtml(includeActions) {
   // key (a future add) falls through to the last group rather than vanishing.
   PP_MORE_GROUPS.forEach(function(g, gi) {
     var items = PP_MORE_ROUTES.filter(function(it) {
-      if (PP_READING_TOOL_HREFS.indexOf(it.href) !== -1 || ['/progress', '/roadmap', '/feed.xml'].indexOf(it.href) !== -1) return false;
+      if (['/paper-manifests', '/glossary', '/atlas', '/progress', '/roadmap', '/feed.xml'].indexOf(it.href) !== -1) return false;
       var key = it.group && PP_MORE_GROUPS.some(function(x) { return x.key === it.group; }) ? it.group : PP_MORE_GROUPS[PP_MORE_GROUPS.length - 1].key;
       return key === g.key;
     });
@@ -5997,6 +6001,10 @@ function buildNodes(apiNodes, sorrys) {
   Object.keys(nodeMap).forEach(function(id) { NODES.push(nodeMap[id]); });
   NODE_MAP = {};
   NODES.forEach(function(n) { NODE_MAP[n.id] = n; });
+  if (window._urlSelectedNodeId && !selectedNode && NODE_MAP[window._urlSelectedNodeId]) {
+    selectedNode = NODE_MAP[window._urlSelectedNodeId];
+    delete window._urlSelectedNodeId;
+  }
   // Invalidate cluster-key cache (session 308 cluster lens).
   _CLUSTER_KEYS = null; _CLUSTER_NAMES = null;
   inlineMd._fileMap = null;
@@ -7110,8 +7118,17 @@ function initStickbug() {
     cx.clearRect(0,0,420,120);
     var sp0=spine(_t,0),sp=spine(_t,_lean);
     body(sp,_t,sp0);var h=head(sp,_t);hat(h,_t);
-    window._sbAnim=requestAnimationFrame(anim);
+    if (document.body && document.body.classList && document.body.classList.contains('stickbug-active')) {
+      window._sbAnim=requestAnimationFrame(anim);
+    } else {
+      window._sbAnim=0;
+    }
   }
+  window.toggleStickbug = function() {
+    var on = document.body.classList.toggle('stickbug-active');
+    if (on && !window._sbAnim) anim();
+    return on;
+  };
   anim();
 }
 
@@ -7824,7 +7841,7 @@ function getNodeStyle(node, isSelected) {
   var isGUT = node.phase === 8;
   var provenFill = 'var(--node-fill-proven)';
   var gutFill = isProven ? provenFill : 'var(--node-fill-gut)';
-  if (isValidation) {
+  if (isValidation && ((typeof GRAPH_COLOR_MODE !== 'string') || GRAPH_COLOR_MODE === 'status')) {
     return {
       sc: 'var(--amber)', isPlanned: false, isCritical: false, isAudit: false, isProven: false, isAxiom: false, isSimulation: false, isGUT: false, isValidation: true,
       stroke: isSelected ? 'var(--amber)' : 'color-mix(in srgb, var(--amber) 70%, transparent)',
@@ -7834,10 +7851,10 @@ function getNodeStyle(node, isSelected) {
     };
   }
   var baseStyle = {
-    sc: isSimulation ? 'var(--phase-9)' : sc, isPlanned: isPlanned, isCritical: isCritical, isAudit: isAudit, isProven: isProven, isAxiom: isAxiom, isSimulation: isSimulation, isGUT: isGUT, isValidation: false,
-    stroke: isSimulation ? 'var(--node-stroke-simulation)' : isSelected ? sc : (isProven && isGUT) ? 'var(--phase-8)' : isProven ? 'var(--node-stroke-proven)' : isAxiom ? 'var(--node-stroke-axiom)' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--node-stroke-planned)' : isCritical ? 'var(--node-stroke-critical)' : 'var(--node-stroke-default)',
+    sc: isValidation ? 'var(--amber)' : (isSimulation ? 'var(--phase-9)' : sc), isPlanned: isPlanned, isCritical: isCritical, isAudit: isAudit, isProven: isProven, isAxiom: isAxiom, isSimulation: isSimulation, isGUT: isGUT, isValidation: isValidation,
+    stroke: isValidation ? (isSelected ? 'var(--amber)' : 'color-mix(in srgb, var(--amber) 70%, transparent)') : isSimulation ? 'var(--node-stroke-simulation)' : isSelected ? sc : (isProven && isGUT) ? 'var(--phase-8)' : isProven ? 'var(--node-stroke-proven)' : isAxiom ? 'var(--node-stroke-axiom)' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--node-stroke-planned)' : isCritical ? 'var(--node-stroke-critical)' : 'var(--node-stroke-default)',
     strokeW: isSimulation ? 2 : isSelected ? 1.5 : isProven ? 1.5 : isAxiom ? 1.2 : isAudit ? 1.2 : isCritical ? 1.5 : 1,
-    fill: isSimulation ? 'var(--node-fill-simulation)' : isGUT ? gutFill : isProven ? provenFill : isAxiom ? 'var(--node-fill-axiom)' : isSelected ? 'var(--node-fill-selected)' : isAudit ? 'var(--node-fill-audit)' : isPlanned ? 'var(--node-fill-planned)' : 'var(--node-fill)',
+    fill: isValidation ? 'color-mix(in srgb, var(--amber) 12%, var(--bg1))' : isSimulation ? 'var(--node-fill-simulation)' : isGUT ? gutFill : isProven ? provenFill : isAxiom ? 'var(--node-fill-axiom)' : isSelected ? 'var(--node-fill-selected)' : isAudit ? 'var(--node-fill-audit)' : isPlanned ? 'var(--node-fill-planned)' : 'var(--node-fill)',
     dash: isAudit ? ' stroke-dasharray="5 2"' : isAxiom ? ' stroke-dasharray="3 1.5"' : isPlanned ? ' stroke-dasharray="4 2"' : '',
   };
   // Session 253 redesign: apply COLOR lens override.
@@ -7884,15 +7901,21 @@ function getNodeStyle(node, isSelected) {
       else if (age < 30) { overrideStroke = 'var(--amber)'; overrideFill = 'color-mix(in srgb, var(--amber) 12%, var(--bg3))'; }
       else { overrideStroke = 'var(--text3)'; overrideFill = 'var(--bg2)'; }
     }
+  } else if (mode === 'grounding') {
+    var gEntries = (typeof getNodeGrounding === 'function') ? getNodeGrounding(node) : [];
+    var nodeExps = (typeof getNodeExperiments === 'function') ? getNodeExperiments(node) : [];
+    var gTotal = gEntries.length + nodeExps.length;
+    var hasValid = gEntries.some(function(g) { return g.entry && (g.entry.status === 'validated' || g.entry.status === 'proved'); })
+      || nodeExps.some(function(e) { return e.pass === true; });
+    overrideStroke = gTotal === 0 ? 'var(--text3)' : (hasValid ? 'var(--green)' : 'var(--cyan)');
+    overrideFill = gTotal === 0 ? 'var(--bg2)' : ('color-mix(in srgb, ' + overrideStroke + ' 18%, var(--bg3))');
   }
   if (overrideStroke) {
-    // Preserve structural signals (selected, simulation, audit, planned, axiom) — only
-    // override stroke + fill for "regular" nodes. Special-marker nodes keep their style.
-    if (!isSimulation && !isAudit && !isPlanned && !isGUT) {
+    // Preserve structural signals (selected, simulation, audit, planned) — apply
+    // color lens across regular, GUT, and Validation nodes so lenses don't leave dead zones.
+    if (!isSimulation && !isAudit && !isPlanned) {
       baseStyle.stroke = isSelected ? sc : overrideStroke;
       baseStyle.fill = isSelected ? 'var(--node-fill-selected)' : overrideFill;
-      // Mode-color signals for the renderer: drop-shadow glow, corner chip,
-      // and a slightly heavier stroke so the COLOR mode actually reads.
       baseStyle.modeColor = overrideStroke;
       baseStyle.strokeW = Math.max(baseStyle.strokeW, 1.8);
     }
@@ -7904,17 +7927,43 @@ function renderListView() {
   if (!NODES || NODES.length === 0) {
     return '<div class="graph-list-view"><div class="graph-list-empty">No nodes loaded</div></div>';
   }
-  var phases = {};
-  NODES.forEach(function(n) {
-    var p = n.phase || 0;
-    if (!phases[p]) phases[p] = [];
-    phases[p].push(n);
+  var q = (GRAPH_SEARCH || '').trim().toLowerCase();
+  var filtered = NODES.filter(function(n) {
+    if (GRAPH_FILTERS && GRAPH_FILTERS.hideProved && n.status === 'done' && !(n.sorry > 0)) return false;
+    if (GRAPH_FILTERS && GRAPH_FILTERS.onlyFrontier && !n.is_frontier && n.status !== 'open' && n.status !== 'ready' && n.status !== 'stuck' && !(n.sorry > 0)) return false;
+    if (GRAPH_FILTERS && GRAPH_FILTERS.axiomOnly && !(n.axiom_count > 0)) return false;
+    if (q) {
+      var hay = ((n.label || '') + ' ' + (n.id || '') + ' ' + (n.file || '') + ' ' + (n.cluster || '')).toLowerCase();
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
   });
-  var html = '<div class="graph-list-view" role="listbox" tabindex="0" aria-label="Node list, ' + NODES.length + ' items. Use arrow keys to navigate.">';
-  Object.keys(phases).sort(function(a,b){return a-b;}).forEach(function(p) {
+  var groups = {};
+  var lens = GRAPH_LENS || 'phase';
+  filtered.forEach(function(n) {
+    var k = lens === 'layer' ? (n.layer || 1)
+          : lens === 'track' ? (n.track || 'UNASSIGNED')
+          : lens === 'pillar' ? (n.pillar || 'UNASSIGNED')
+          : lens === 'cluster' ? (n.cluster || 'Misc')
+          : lens === 'frontier' ? ((n.is_frontier || n.status === 'open' || n.status === 'ready' || n.status === 'stuck' || n.sorry > 0) ? 'Active Frontier' : 'Context / Proved')
+          : (n.phase || 0);
+    if (!groups[k]) groups[k] = [];
+    groups[k].push(n);
+  });
+  var html = '<div class="graph-list-view" role="listbox" tabindex="0" aria-label="Node list, ' + filtered.length + ' items. Use arrow keys to navigate.">';
+  Object.keys(groups).sort(function(a,b){
+    var na = Number(a), nb = Number(b);
+    if (!isNaN(na) && !isNaN(nb)) return na - nb;
+    return String(a).localeCompare(String(b));
+  }).forEach(function(p) {
+    var grpLabel = lens === 'phase' ? ('Phase ' + p + ': ' + esc(PHASE_NAMES[p] || ''))
+                 : lens === 'layer' ? ('Layer ' + p)
+                 : lens === 'track' ? ('Track ' + esc(p))
+                 : lens === 'pillar' ? ('Pillar: ' + esc(p))
+                 : esc(String(p));
     html += '<div class="graph-list-phase">'
-      + 'Phase ' + p + ': ' + esc(PHASE_NAMES[p] || '') + '</div>';
-    phases[p].forEach(function(n) {
+      + grpLabel + ' <span style="opacity:0.65;font-weight:400">(' + groups[p].length + ')</span></div>';
+    groups[p].forEach(function(n) {
       var style = getNodeStyle(n);
       var statusText = n.status === 'done' ? 'done'
         : n.sorry > 0 ? n.sorry + ' sorry' : (n.status || 'planned');
@@ -8115,6 +8164,26 @@ function initDrawer() {
   }, { passive: true });
 }
 
+function renderDetailEmptyState() {
+  return '<div class="detail-empty">'
+    + '<img src="/mascot.svg" alt="The Fox and the Hedgehog" class="detail-empty-mascot" width="96" height="60" loading="lazy">'
+    + '<div style="font-size:12px;font-weight:600;color:var(--text-bright)">Click a node to inspect</div>'
+    + '<div style="font-size:10px;color:var(--text3);max-width:250px;line-height:1.45">Explore Lean 4 declarations, cognitive strategy journals, and dependency chains — or launch an interactive expedition:</div>'
+    + '<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:4px">'
+    + '<button type="button" class="oracle-dice-btn" onclick="if(window.rollProofOracle)rollProofOracle()" title="Jump to a high-drama proof node with rich cognitive history">🎲 Surprise Me</button>'
+    + '<button type="button" class="oracle-dice-btn" onclick="if(window.toggleStickbug)toggleStickbug()" title="Toggle the dancing stickbug companion" style="border-color:color-mix(in srgb,var(--cyan) 40%,var(--border));color:var(--cyan);background:color-mix(in srgb,var(--cyan) 10%,var(--bg2))">🕹️ Stickbug</button>'
+    + '</div>'
+    + '<div style="width:100%;max-width:260px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);text-align:left">'
+    + '<div style="font-size:8px;text-transform:uppercase;letter-spacing:0.6px;color:var(--text3);margin-bottom:5px;text-align:center">⟡ Trace a Causal Geodesic</div>'
+    + '<div style="display:flex;flex-direction:column;gap:4px">'
+    + '<button type="button" class="geodesic-hop" data-from="bf_syntax" data-to="ym_mass_gap" onclick="traceGeodesicFromBtn(this)" style="justify-content:space-between;width:100%"><span>1. Bit &rarr; Yang–Mills Mass Gap</span><span style="color:var(--amber)">trace &rarr;</span></button>'
+    + '<button type="button" class="geodesic-hop" data-from="bf_interpreter" data-to="awareness_capstone" onclick="traceGeodesicFromBtn(this)" style="justify-content:space-between;width:100%"><span>2. Self-Ref &rarr; AWARENESS Capstone</span><span style="color:var(--cyan)">trace &rarr;</span></button>'
+    + '<button type="button" class="geodesic-hop" data-from="cellular_automata" data-to="born_rule_from_bits" onclick="traceGeodesicFromBtn(this)" style="justify-content:space-between;width:100%"><span>3. Automata &rarr; Born Rule from Bits</span><span style="color:var(--green)">trace &rarr;</span></button>'
+    + '</div>'
+    + '</div>'
+    + '</div>';
+}
+
 function renderGraphView() {
   var content = document.getElementById('content');
 
@@ -8122,12 +8191,15 @@ function renderGraphView() {
     + '<div class="main-3col">'
     + '<div class="graph-wrap">'
     + '<div id="graph-controls" class="graph-controls"></div>'
+    + '<div id="living-lighthouse-slot"></div>'
+    + '<div id="graph-bootstrap-slot"></div>'
+    + '<div id="graph-geodesic-strip"></div>'
     + '<div id="graph-svg"></div>'
     + '<div id="legend"></div>'
     + '</div>'
     + '<div class="right-sidebar">'
     + '<div class="detail-panel" id="detail-panel">'
-    + '<div class="detail-empty">Click a node to inspect</div>'
+    + renderDetailEmptyState()
     + '</div>'
     + '</div>'
     + '</div>';
@@ -8151,6 +8223,8 @@ function renderGraphView() {
   initTouchPanZoom();
   renderDetail();
   renderLegend();
+  if (typeof renderLighthouse === 'function') renderLighthouse();
+  if (typeof renderBootstrapSpineSlot === 'function') renderBootstrapSpineSlot();
   initDrawer();
   bindListViewHandlers();
 
@@ -8194,9 +8268,12 @@ function renderGraph() {
   _recencyNowCache = null; // recompute the Recency "now" reference once per render
   try {
     _renderGraphInner(graphEl);
+    try { if (typeof setupHoverMinicard === 'function') setupHoverMinicard(graphEl); } catch (_) {}
+    try { if (typeof renderLighthouse === 'function') renderLighthouse(); } catch (_) {}
     // Session 308: re-apply filter + search dimming after re-render (renderGraph
     // overwrites the SVG, which drops inline style.opacity set by _applyGraphFilterOpacity).
     try { _applyGraphFilterOpacity(); } catch (_) {}
+    try { if (typeof _applyGeodesicHighlight === 'function') _applyGeodesicHighlight(); } catch (_) {}
     // Record the data signature this SVG reflects, so a subsequent data push with
     // identical node data can skip the rebuild (see the in-place branch in fetchData).
     try { window._lastGraphSig = _graphDataSignature(); } catch (_) {}
@@ -9347,7 +9424,10 @@ function _renderGraphInner(graphEl) {
     // Session 308: shapes match the legend's Kind mode (circle=def, diamond=instance,
     // triangle=axiom, hexagon=structure/class, theorem/lemma = no badge). Colors are
     // now kind-specific (not the neutral text3) so the shape is reinforced by hue.
-    var kindBadgeCx = px + nw/2 - 10;
+    var _hasTopRightInt = (typeof n.proof_integrity === 'number' && n.proof_integrity < 100)
+      || (typeof n.axiom_health === 'number' && n.axiom_health < 100)
+      || (typeof n.integrity === 'number' && n.integrity < 100);
+    var kindBadgeCx = px + nw/2 - (_hasTopRightInt ? 38 : 10);
     var kindBadgeCy = py - nh/2 + 10;
     var nk = (n.kind || '').toLowerCase();
     var kindColorMap = { def: 'var(--cyan)', opaque: 'var(--cyan)', abbrev: 'var(--cyan)', instance: 'var(--purple)', axiom: 'var(--coral)', structure: 'var(--amber)', class: 'var(--amber)' };
@@ -9749,8 +9829,8 @@ function _renderGraphInner(graphEl) {
 
     // Tainted badge rendered above as status icon (replaces normal status dot)
 
-    // Grounding mode: override node appearance when graphColorMode === 'grounding'
-    if (graphColorMode === 'grounding') {
+    // Grounding mode: override node appearance when GRAPH_COLOR_MODE === 'grounding'
+    if ((typeof GRAPH_COLOR_MODE === 'string' && GRAPH_COLOR_MODE === 'grounding') || (typeof graphColorMode === 'string' && graphColorMode === 'grounding')) {
       var gEntries2 = getNodeGrounding(n);
       var nodeExps2 = getNodeExperiments(n);
       var gCount = gEntries2.length + nodeExps2.length;
@@ -9806,10 +9886,10 @@ function _renderGraphInner(graphEl) {
         + ' font-family="&apos;JetBrains Mono&apos;, monospace">\u2713</text>';
     }
 
-    // 4. Pipeline step number (top-left)
+    // 4. Pipeline step number (top-left, offset past the status dot at px-nw/2+10)
     var pipeData = _pipelineNodeMap[n.id];
     if (pipeData) {
-      var stepX = px - nw/2 + 4;
+      var stepX = px - nw/2 + 20;
       var stepY = py - nh/2 + 4;
       svg += '<circle cx="'+(stepX+5)+'" cy="'+(stepY+5)+'" r="6" style="fill:var(--purple);opacity:0.85"/>';
       svg += '<text x="'+(stepX+5)+'" y="'+(stepY+8)+'" font-size="7" font-weight="700" style="fill:var(--bg)" text-anchor="middle"'
@@ -10077,19 +10157,29 @@ function setupHoverMinicard(graphEl) {
         if (!n) return;
 
         var diffStars = DIFF_STARS[n.difficulty] || '\u2605';
-        var desc = (n.desc || '').length > 80 ? n.desc.substring(0, 77) + '...' : (n.desc || '');
+        var rawDesc = n.desc || n.thm || '';
+        if (!rawDesc && typeof narrativeData !== 'undefined' && narrativeData && narrativeData.files && n.file && narrativeData.files[n.file]) {
+          rawDesc = narrativeData.files[n.file].plain_summary || narrativeData.files[n.file].summary || '';
+        }
+        var desc = rawDesc.length > 110 ? rawDesc.substring(0, 107) + '...' : rawDesc;
         var blocksCount = (n.blocks || []).length;
         var statusLine = n.status === 'done' && n.sorry === 0 ? '<span style="color:var(--status-done);font-weight:600">\u2713 proven</span>'
           : n.sorry > 0 ? '<span style="color:var(--status-ready)">' + n.sorry + ' sorry</span>'
           : '<span style="color:var(--text3)">' + (n.status || 'planned') + '</span>';
         var phColor = PHASE_COLORS[n.phase] || 'var(--text2)';
+        var titleText = String(n.label || n.title || n.id).replace(/\\n/g, ' ');
 
-        card.innerHTML = '<div style="font-weight:700;color:var(--heading-color);margin-bottom:4px">' + esc(n.label) + '</div>'
-          + (desc ? '<div style="color:var(--text2);margin-bottom:4px">' + esc(desc) + '</div>' : '')
-          + '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'
-          + '<span style="color:var(--amber)">' + diffStars + '</span>'
+        card.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px">'
+          + '<span style="font-size:9px;font-weight:700;text-transform:uppercase;color:' + phColor + '">Phase ' + esc(String(n.phase)) + '</span>'
           + statusLine
-          + (blocksCount > 0 ? '<span style="color:var(--text3)">blocks ' + blocksCount + '</span>' : '')
+          + '</div>'
+          + '<div style="font-weight:700;color:var(--heading-color);margin-bottom:2px">' + esc(titleText) + '</div>'
+          + (n.file ? '<div style="font-size:9px;color:var(--cyan);margin-bottom:4px;opacity:0.85">PhysProof/' + esc(n.file) + '</div>' : '')
+          + (desc ? '<div style="color:var(--text2);margin-bottom:5px;font-size:10px;line-height:1.4">' + esc(desc) + '</div>' : '')
+          + '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:10px;border-top:1px solid var(--border);padding-top:4px">'
+          + '<span style="color:var(--amber)">' + diffStars + '</span>'
+          + (blocksCount > 0 ? '<span style="color:var(--text3)">unlocks ' + blocksCount + '</span>' : '')
+          + (n.last_proved_session ? '<span style="color:var(--green)">proved s' + n.last_proved_session + '</span>' : '')
           + '</div>';
         card.style.borderColor = phColor;
 
@@ -10376,6 +10466,10 @@ function sec_header(ctx) {
       html += '<span style="font-size:8px;padding:1px 5px;border-radius:3px;background:color-mix(in srgb,' + (_tlColors[_tl] || 'var(--text3)') + ' 12%,transparent);color:' + (_tlColors[_tl] || 'var(--text3)') + '" title="Trust level ' + _tl + ': ' + esc(_tlNames[_tl] || 'Unknown') + (_tlAxioms ? ' | Axioms: ' + esc(_tlAxioms) : '') + '">⛨ ' + esc(_tlNames[_tl] || 'L' + _tl) + '</span>';
     }
   }
+  html += '<span style="margin-left:auto;display:inline-flex;gap:4px;align-items:center">';
+  html += '<button type="button" data-node-id="' + esc(n.id) + '" onclick="triggerCascadeFromBtn(this)" title="Replay downstream proof cascade ripple on the graph" style="font-family:var(--font-mono);font-size:8px;padding:2px 6px;border-radius:4px;border:1px solid color-mix(in srgb,var(--green) 35%,var(--border));background:color-mix(in srgb,var(--green) 8%,var(--bg2));color:var(--green);cursor:pointer">✦ Cascade</button>';
+  html += '<button type="button" data-node-id="' + esc(n.id) + '" onclick="openGeodesicFromBtn(this)" title="Trace causal geodesic path through this node" style="font-family:var(--font-mono);font-size:8px;padding:2px 6px;border-radius:4px;border:1px solid color-mix(in srgb,var(--amber) 35%,var(--border));background:color-mix(in srgb,var(--amber) 8%,var(--bg2));color:var(--amber);cursor:pointer">⟡ Path</button>';
+  html += '</span>';
   html += '</div>';
   return html;
 }
@@ -10825,8 +10919,12 @@ function sec_contagion_trace(ctx) {
       }
 
       if (nodeContagionSources.length > 0) {
-        html += '<div style="margin:4px 0;padding:4px 6px;background:color-mix(in srgb,var(--red) 6%,var(--bg2));border-radius:4px;border:1px solid color-mix(in srgb,var(--red) 15%,transparent)">';
-        html += '<div style="font-size:9px;font-weight:600;color:var(--red);margin-bottom:3px">☠ Upstream contagion (' + nodeContagionSources.length + ')</div>';
+        var _ctHdr = n.tainted
+          ? '☠ Upstream contagion (' + nodeContagionSources.length + ')'
+          : 'Upstream open blockers in phase graph (' + nodeContagionSources.length + ')';
+        var _ctClr = n.tainted ? 'var(--red)' : 'var(--amber)';
+        html += '<div style="margin:4px 0;padding:4px 6px;background:color-mix(in srgb,' + _ctClr + ' 6%,var(--bg2));border-radius:4px;border:1px solid color-mix(in srgb,' + _ctClr + ' 15%,transparent)">';
+        html += '<div style="font-size:9px;font-weight:600;color:' + _ctClr + ';margin-bottom:3px">' + _ctHdr + '</div>';
         nodeContagionSources.forEach(function(cn) {
           html += '<div style="display:flex;align-items:center;gap:4px;padding:1px 0;font-size:9px">';
           html += '<span style="color:var(--red)">●</span>';
@@ -11203,6 +11301,23 @@ function sec_strategy_journal(ctx) {
       var isDone = s.status === 'done';
       html += '<div style="margin:4px 0;padding:4px 6px;background:color-mix(in srgb,' + (isDone ? 'var(--green)' : failures.length > 0 ? 'var(--red)' : 'var(--cyan)') + ' 5%,var(--bg2));border-radius:3px;border-left:2px solid ' + (isDone ? 'var(--green)' : failures.length > 0 ? 'var(--red)' : 'var(--cyan)') + '">';
       html += '<div style="font-size:9px;font-weight:600;color:var(--text)">' + esc(s.name) + ' <span style="font-weight:400;color:var(--text3)">(' + attempts.length + ' attempt' + (attempts.length !== 1 ? 's' : '') + ')</span></div>';
+      // Cognitive Autopsy & Strategy Evolution Ribbon
+      if (attempts.length >= 2) {
+        html += '<div class="cog-autopsy-ribbon">';
+        html += '<div style="font-size:7.5px;text-transform:uppercase;letter-spacing:0.5px;color:var(--purple);font-weight:600">Cognitive Trajectory</div>';
+        html += '<div class="cog-autopsy-track">';
+        attempts.slice(-8).forEach(function(a, ai, arr) {
+          var r = (a.result || '').toLowerCase();
+          var isOk = r === 'success' || r === 'proved';
+          var isFail = r === 'fail' || r === 'failure';
+          var cls = isOk ? 'ok' : isFail ? 'fail' : 'pivot';
+          var sym = isOk ? '✓' : isFail ? '✗' : '◐';
+          var tip = 'S' + (a.session || '?') + ': ' + (a.strategy || a.reason || r);
+          html += '<span class="cog-autopsy-step ' + cls + '" title="' + esc(tip) + '">S' + esc(String(a.session || '?')) + ' ' + sym + '</span>';
+          if (ai < arr.length - 1) html += '<span class="cog-autopsy-arrow">&rarr;</span>';
+        });
+        html += '</div></div>';
+      }
       // Show timeline: each attempt as a compact entry
       attempts.slice(-6).forEach(function(a) {
         var r = (a.result || '').toLowerCase();
@@ -11784,14 +11899,15 @@ function sec_references(ctx) {
 function sec_attempt_history(ctx) {
   var nodeSorrysPI = ctx.nodeSorrysPI;
   var html = '';
-  // Attempt History (cards with full strategy text)
+  // Attempt History: only render strategy_evolution entries or older attempts beyond the 6 already shown in sec_strategy_journal
   var piAttempts = nodeSorrysPI.filter(function(s) {
-    return (s.attempt_history && s.attempt_history.length > 0) || (s.strategy_evolution && s.strategy_evolution.length > 0);
+    return (s.strategy_evolution && s.strategy_evolution.length > 0) || (s.attempt_history && s.attempt_history.length > 6);
   });
   if (piAttempts.length > 0) {
-    html += '<div class="detail-section"><div class="detail-section-title" title="Record of all proof attempts across sessions — what strategies were tried and why they succeeded or failed">Attempt history</div>';
+    html += '<div class="detail-section"><div class="detail-section-title" title="Strategy evolution and extended attempt archive beyond the recent Strategy Journal">Strategy evolution &amp; extended archive</div>';
     piAttempts.forEach(function(s) {
-      var entries = (s.attempt_history || []).concat(s.strategy_evolution || []);
+      var older = (s.attempt_history && s.attempt_history.length > 6) ? s.attempt_history.slice(0, -6) : [];
+      var entries = older.concat(s.strategy_evolution || []);
       if (entries.length === 0) return;
       var seenK = {};
       entries = entries.filter(function(a) {
@@ -11802,7 +11918,7 @@ function sec_attempt_history(ctx) {
       });
       entries.sort(function(a, b) { return (a.session || 0) - (b.session || 0); });
       html += '<div style="margin-bottom:6px"><span style="font-size:10px;font-weight:600;color:var(--text)">' + esc(s.name) + '</span>';
-      html += '<span style="font-size:8px;color:var(--text3);margin-left:6px">' + entries.length + ' attempt' + (entries.length !== 1 ? 's' : '') + '</span>';
+      html += '<span style="font-size:8px;color:var(--text3);margin-left:6px">' + entries.length + ' evolution/archive entr' + (entries.length !== 1 ? 'ies' : 'y') + '</span>';
       if (s.checkpoint) html += '<span style="font-size:8px;color:var(--amber);margin-left:4px">💾</span>';
       html += '</div>';
       entries.forEach(function(a) {
@@ -12078,11 +12194,34 @@ var DETAIL_SECTIONS = [
   { id: 'stones-rock-beads',             group: 'bottom',   order: 50, render: sec_stones_rock_beads, onMount: mount_stones_rock_beads }
 ];
 
+window.setDetailTab = function(tab) {
+  window._detailTab = tab || 'all';
+  ['detail-panel', 'detail-drawer-content'].forEach(function(pid) {
+    var root = document.getElementById(pid);
+    if (!root) return;
+    root.querySelectorAll('.detail-tab-btn').forEach(function(b) {
+      b.classList.toggle('active', b.getAttribute('data-tab') === window._detailTab);
+    });
+    root.querySelectorAll('.detail-tab-pane').forEach(function(p) {
+      var pt = p.getAttribute('data-detail-tab');
+      if (window._detailTab === 'all' || pt === window._detailTab) {
+        p.removeAttribute('data-tab-hidden');
+      } else {
+        p.setAttribute('data-tab-hidden', 'true');
+      }
+    });
+    if (window._detailTab === 'diagnostics') {
+      var diag = root.querySelector('details.detail-diagnostics');
+      if (diag) diag.open = true;
+    }
+  });
+};
+
 function renderDetail() {
   var panel = document.getElementById("detail-panel");
   if (!panel) return;
   if (!selectedNode) {
-    panel.innerHTML = '<div class="detail-empty">Click a node to inspect</div>';
+    panel.innerHTML = renderDetailEmptyState();
     return;
   }
   // On demand: a node is open, so the literature list and the plain-language
@@ -12101,7 +12240,22 @@ function renderDetail() {
     if (frag) g[sec.group] += frag;
     if (sec.onMount) mounts.push(sec);
   });
-  var html = '<div class="detail-content">' + g.identity + g.state + g.context + wrapDiagnostics(g.deep + g.mathlib) + g.bottom + '</div>';
+  var curTab = window._detailTab || 'all';
+  var tabsBar = '<div class="detail-tabs-bar" role="tablist" aria-label="Inspect panel sections">'
+    + '<button type="button" class="detail-tab-btn' + (curTab === 'all' ? ' active' : '') + '" data-tab="all" onclick="setDetailTabFromBtn(this)">All</button>'
+    + '<button type="button" class="detail-tab-btn' + (curTab === 'overview' ? ' active' : '') + '" data-tab="overview" onclick="setDetailTabFromBtn(this)">Overview</button>'
+    + '<button type="button" class="detail-tab-btn' + (curTab === 'proofs' ? ' active' : '') + '" data-tab="proofs" onclick="setDetailTabFromBtn(this)">Proofs &amp; Mind</button>'
+    + '<button type="button" class="detail-tab-btn' + (curTab === 'lineage' ? ' active' : '') + '" data-tab="lineage" onclick="setDetailTabFromBtn(this)">Lineage &amp; Refs</button>'
+    + '<button type="button" class="detail-tab-btn' + (curTab === 'diagnostics' ? ' active' : '') + '" data-tab="diagnostics" onclick="setDetailTabFromBtn(this)">Diagnostics</button>'
+    + '</div>';
+  var html = '<div class="detail-content">'
+    + g.identity
+    + tabsBar
+    + '<div class="detail-tab-pane" data-detail-tab="overview"' + (curTab !== 'all' && curTab !== 'overview' ? ' data-tab-hidden="true"' : '') + '>' + g.context + '</div>'
+    + '<div class="detail-tab-pane" data-detail-tab="proofs"' + (curTab !== 'all' && curTab !== 'proofs' ? ' data-tab-hidden="true"' : '') + '>' + g.state + '</div>'
+    + '<div class="detail-tab-pane" data-detail-tab="diagnostics"' + (curTab !== 'all' && curTab !== 'diagnostics' ? ' data-tab-hidden="true"' : '') + '>' + wrapDiagnostics(g.deep + g.mathlib) + '</div>'
+    + '<div class="detail-tab-pane" data-detail-tab="lineage"' + (curTab !== 'all' && curTab !== 'lineage' ? ' data-tab-hidden="true"' : '') + '>' + g.bottom + '</div>'
+    + '</div>';
   panel.innerHTML = html;
   panel.scrollTop = 0;
   mounts.forEach(function(sec) { sec.onMount(ctx); });
@@ -13005,7 +13159,7 @@ function annotateLeanHtml(shikiHtml, rawCode, filePath) {
     if (lineMarks && lineMarks.length) {
       lineClass += ' mark-line';
       if (!annotation) annotation = '<span class="lean-line-annotation">';
-      else annotation = annotation.replace('</span>', '');
+      else if (annotation.endsWith('</span>')) annotation = annotation.slice(0, -7);
       lineMarks.forEach(function(mk) {
         annotation += '<span class="lean-anno-mark" title="' + esc(MARK_LABEL[mk.code] || mk.code)
           + (mk.name ? ' \\u2014 ' + esc(mk.name) : '')
@@ -13019,7 +13173,7 @@ function annotateLeanHtml(shikiHtml, rawCode, filePath) {
     var ax = axiomMap[lineNum];
     if (ax) {
       if (!annotation) annotation = '<span class="lean-line-annotation">';
-      else annotation = annotation.replace('</span>', '');
+      else if (annotation.endsWith('</span>')) annotation = annotation.slice(0, -7);
       annotation += '<span class="lean-anno-axiom ' + axiomLevelClass(ax.level)
         + '" title="Axiom trust level ' + esc(String(ax.level)) + ' \\u2014 ' + esc(ax.levelName || '') + '">L'
         + esc(String(ax.level)) + '</span></span>';
@@ -13727,6 +13881,10 @@ function renderLegend() {
     html += _legSw('var(--cyan)',  '3-10 sessions',  'Recently proved.');
     html += _legSw('var(--amber)', '10-30 sessions', 'Older work.');
     html += _legSw('var(--text3)', 'older / unknown','Long ago or never recorded.');
+  } else if (_mode === 'grounding') {
+    html += _legSw('var(--green)', 'validated exp',  'Direct experimental validation (PDG / CODATA / Bell / Lattice benchmark).');
+    html += _legSw('var(--cyan)',  'benchmarked',    'Coupled to empirical benchmark or testable prediction.');
+    html += _legSw('var(--text3)', 'pure formalism', 'Mathematical infrastructure without direct experiment.');
   }
   // Structural indicators, always shown.
   html += '<span style="display:inline-block;width:1px;height:14px;background:var(--border);margin:0 6px;vertical-align:middle"></span>';
@@ -13784,11 +13942,12 @@ function renderGraphControls() {
   html += '</div>';
   // --- Color scheme ---
   var colorChoices = [
-    {k:'status', label:'Status',  title:'Proof status: open, stuck, done, planned (default)'},
-    {k:'kind',    label:'Kind',    title:'Declaration kind: theorem/lemma (green), def/opaque (cyan), instance (purple), axiom (coral), structure/class (amber)'},
-    {k:'trust',   label:'Trust',   title:'Axiomatic trust level: pristine proof (green), mathlib-debt (cyan), physics-axiom (amber), has open sorry (coral)'},
-    {k:'heat',    label:'Heat',    title:'Hub importance by blocks-count: leaves gray, 1-3 cyan, 4-7 amber, 8+ coral (red). Identifies bottleneck nodes.'},
-    {k:'recency', label:'Recency', title:'How recently proved: <3 sessions green, <10 cyan, <30 amber, older gray. Shows the moving edge of active work.'}
+    {k:'status',    label:'Status',    title:'Proof status: open, stuck, done, planned (default)'},
+    {k:'kind',      label:'Kind',      title:'Declaration kind: theorem/lemma (green), def/opaque (cyan), instance (purple), axiom (coral), structure/class (amber)'},
+    {k:'trust',     label:'Trust',     title:'Axiomatic trust level: pristine proof (green), mathlib-debt (cyan), physics-axiom (amber), has open sorry (coral)'},
+    {k:'heat',      label:'Heat',      title:'Hub importance by blocks-count: leaves gray, 1-3 cyan, 4-7 amber, 8+ coral (red). Identifies bottleneck nodes.'},
+    {k:'recency',   label:'Recency',   title:'How recently proved: <3 sessions green, <10 cyan, <30 amber, older gray. Shows the moving edge of active work.'},
+    {k:'grounding', label:'Grounding', title:'Experimental grounding: green = validated experiment, cyan = benchmarked, gray = pure formalism.'}
   ];
   html += '<div style="' + groupStyle + '"><span style="' + labelStyle + '">Color</span>';
   colorChoices.forEach(function(c) {
@@ -13823,6 +13982,10 @@ function renderGraphControls() {
     var handler = 'toggle' + c.k.charAt(0).toUpperCase() + c.k.slice(1) + '()';
     html += '<button aria-pressed="' + act + '" title="'+c.title+'" onclick="'+handler+'" style="' + btnStyle + 'border:1px solid ' + (act ? c.color : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, ' + c.color + ' 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? c.color : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + (act ? ' ✓' : '') + '</button>';
   });
+  var spineOn = !!window._bootstrapSpineOpen;
+  html += '<button aria-pressed="' + spineOn + '" title="Toggle the 12-stage It-from-Bit to Yang-Mills Bootstrap Chain bar" onclick="toggleBootstrapSpine()" style="' + btnStyle + 'border:1px solid ' + (spineOn ? 'var(--amber)' : 'var(--border)') + ';background:' + (spineOn ? 'color-mix(in srgb, var(--amber) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (spineOn ? 'var(--amber)' : 'var(--text2)') + ';font-weight:' + (spineOn ? '700' : '500') + '">' + (spineOn ? '✦ Spine ✓' : '✦ Spine') + '</button>';
+  var geoOn = !!window._activeGeodesic;
+  html += '<button aria-pressed="' + geoOn + '" title="Toggle Causal Geodesic Pathfinder between any two formal modules" onclick="toggleGeodesicBar()" style="' + btnStyle + 'border:1px solid ' + (geoOn ? 'var(--cyan)' : 'var(--border)') + ';background:' + (geoOn ? 'color-mix(in srgb, var(--cyan) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (geoOn ? 'var(--cyan)' : 'var(--text2)') + ';font-weight:' + (geoOn ? '700' : '500') + '">' + (geoOn ? '⟡ Geodesic ✓' : '⟡ Geodesic') + '</button>';
   html += '<button aria-pressed="' + showTimeline + '" title="Show proof timeline panel below the graph" onclick="toggleTimeline()" style="' + btnStyle + 'border:1px solid ' + (showTimeline ? 'var(--green)' : 'var(--border)') + ';background:' + (showTimeline ? 'color-mix(in srgb, var(--green) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showTimeline ? 'var(--green)' : 'var(--text2)') + ';font-weight:' + (showTimeline ? '700' : '500') + '">' + (showTimeline ? 'Timeline ✓' : 'Timeline') + '</button>';
   html += '<button aria-pressed="' + GRAPH_MOTION + '" title="Animate the dependency edges (flowing lines) and node pulses. Off by default — continuous SVG animation is CPU-heavy and causes flicker on this many nodes. Your choice is remembered." onclick="toggleGraphMotion()" style="' + btnStyle + 'border:1px solid ' + (GRAPH_MOTION ? 'var(--coral)' : 'var(--border)') + ';background:' + (GRAPH_MOTION ? 'color-mix(in srgb, var(--coral) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (GRAPH_MOTION ? 'var(--coral)' : 'var(--text2)') + ';font-weight:' + (GRAPH_MOTION ? '700' : '500') + '">' + (GRAPH_MOTION ? 'Motion ✓' : 'Motion') + '</button>';
   // Proof Atlas (s851): the declaration-level GPU map lives on its own page —
@@ -13841,6 +14004,7 @@ function renderGraphControls() {
   html += pwSelect;
   // Search input — sits next to the Story dropdown so it shares the controls row
   html += '<input id="graph-search" type="search" placeholder="Search nodes — name, file, cluster…" '
+    + 'value="' + esc(GRAPH_SEARCH || '') + '" '
     + 'oninput="onGraphSearchInput(this.value)" '
     + 'aria-label="Filter graph nodes by search" '
     + 'style="flex:1;min-width:140px;font-family:inherit;font-size:11px;padding:3px 8px;border:1px solid var(--border);border-radius:4px;background:var(--bg2);color:var(--text);line-height:1.4"/>';
@@ -13857,15 +14021,19 @@ function setGraphLens(lens) {
   _writeGraphStateToURL();
   renderGraph();
   renderLegend();
+  var lv = document.querySelector('.graph-list-view');
+  if (lv && typeof renderListView === 'function') { lv.outerHTML = renderListView(); bindListViewHandlers(); }
 }
 function setGraphColorMode(mode) {
-  if (['status','kind','trust','heat','recency'].indexOf(mode) < 0) return;
+  if (['status','kind','trust','heat','recency','grounding'].indexOf(mode) < 0) return;
   if (GRAPH_COLOR_MODE === mode) return;
   GRAPH_COLOR_MODE = mode;
   _groundingCache = null;
   _writeGraphStateToURL();
   renderGraph();
   renderLegend();
+  var lv = document.querySelector('.graph-list-view');
+  if (lv && typeof renderListView === 'function') { lv.outerHTML = renderListView(); bindListViewHandlers(); }
 }
 function setGraphPathway(pid) {
   GRAPH_OVERLAYS.pathway = pid || null;
@@ -14201,7 +14369,7 @@ function showInGraph(physproofRef) {
       renderGraph();
       renderDetail();
       // Scroll graph node into view
-      var graphEl = document.getElementById('graph');
+      var graphEl = document.getElementById('graph-svg') || document.querySelector('.graph-wrap');
       var nodeEl = graphEl && graphEl.querySelector('[data-id="' + target.id + '"]');
       if (nodeEl) {
         nodeEl.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
@@ -14437,6 +14605,9 @@ function ppPlainCard(e) {
   var html = '<div class="plg-card">';
   html += '<span class="plg-analogy">' + linkifyLeanProse(esc(e.analogy)) + '</span>';
   html += confidencePlgBadge(e.analogy_conf, e.analogy_breaks);
+  if (e.analogy_breaks) {
+    html += '<span class="plg-breaks">Breaks down where: ' + esc(e.analogy_breaks) + '</span>';
+  }
   html += '</div>';
   return html;
 }
@@ -14665,10 +14836,10 @@ function formatEventMessage(e) {
                        && /^session_[0-9]+$/.test(target);
     if (isSessionSvg) {
       var sessId = target.replace(/^session_0*/, '') || target.replace(/^session_/, '');
-      return '<div style="display:inline-flex;align-items:center;gap:6px;padding:4px 8px;background:var(--bg2);border-radius:4px;font-size:10px;color:var(--text3);font-style:italic">'
+      return '<button type="button" data-sess-id="' + esc(sessId) + '" onclick="openSessionArtFromBtn(this)" style="display:inline-flex;align-items:center;gap:6px;padding:4px 8px;background:var(--bg2);border:1px solid var(--border);border-radius:4px;font-size:10px;color:var(--text2);font-style:italic;cursor:pointer;font-family:inherit" title="View Session ' + esc(sessId) + ' artwork in full screen">'
         + '<span style="color:var(--ev-insight,#a28de8);letter-spacing:0.06em">▢</span>'
-        + '<span>session ' + esc(sessId) + ' artwork — see journal panel</span>'
-        + '</div>';
+        + '<span>session ' + esc(sessId) + ' artwork — click to inspect ↗</span>'
+        + '</button>';
     }
     // Sanitize via DOMPurify (svg profile) for consistency with the heartbeat
     // and journal render paths; falls back to handler-stripping if absent.
@@ -15066,13 +15237,62 @@ function renderBootstrapBar() {
   return html;
 }
 
+window._bootstrapSpineOpen = false;
+window.toggleBootstrapSpine = function() {
+  window._bootstrapSpineOpen = !window._bootstrapSpineOpen;
+  if (typeof window.renderBootstrapSpineSlot === 'function') window.renderBootstrapSpineSlot();
+  if (typeof renderGraphControls === 'function') renderGraphControls();
+};
+window.renderBootstrapSpineSlot = function() {
+  var slot = document.getElementById('graph-bootstrap-slot');
+  if (!slot) return;
+  if (!window._bootstrapSpineOpen) { slot.innerHTML = ''; return; }
+  var barHtml = renderBootstrapBar();
+  if (!barHtml) {
+    var fallbackStages = [
+      { short: 'BF', name: 'BF Interpreter', node: 'bf_interpreter' },
+      { short: 'TC', name: 'Turing Completeness', node: 'bf_turing_complete' },
+      { short: 'GAP', name: 'Gap Detection', node: 'bf_gap_detector' },
+      { short: 'K(x)', name: 'Kolmogorov Complexity', node: 'kolmogorov_complexity' },
+      { short: 'SOL', name: 'Solomonoff Prior', node: 'algorithmic_probability' },
+      { short: 'BORN', name: 'Born Rule from Bits', node: 'born_rule_from_bits' },
+      { short: 'SPEC', name: 'Spectral Theory', node: 'spectral_thm' },
+      { short: 'STONE', name: 'Stone Theorem', node: 'stones_thm' },
+      { short: 'W-AX', name: 'Wightman Axioms', node: 'wightman' },
+      { short: 'FREE', name: 'Free Scalar Field', node: 'free_field' },
+      { short: 'YM', name: 'Yang-Mills Mass Gap', node: 'ym_mass_gap' },
+      { short: 'IfB', name: 'It from Bit Closure', node: 'bf_it_from_bit' }
+    ];
+    barHtml = '<div class="bootstrap-bar"><div class="bs-segs">'
+      + fallbackStages.map(function(s, idx) {
+          var n = (typeof NODE_MAP !== 'undefined' && NODE_MAP[s.node]) || null;
+          var done = n ? (n.status === 'done') : (idx !== 10);
+          return '<div class="bs-seg ' + (done ? 'bs-complete' : 'bs-partial') + '" data-node-id="' + s.node + '" onclick="selectGeodesicHop(this)" title="' + esc(s.name) + ' — click to inspect">'
+            + '<div class="bs-fill" style="width:' + (done ? 100 : 65) + '%"></div>'
+            + '<span class="bs-pct">' + (done ? '\\u2713' : 'open') + '</span></div>';
+        }).join('')
+      + '</div><div class="bs-labels">'
+      + fallbackStages.map(function(s) { return '<span>' + esc(s.short) + '</span>'; }).join('')
+      + '</div></div>';
+  }
+  slot.innerHTML = '<div class="geodesic-strip" style="flex-direction:column;align-items:stretch;gap:4px">'
+    + '<div style="display:flex;justify-content:space-between;align-items:center">'
+    + '<span class="geodesic-title">✦ 12-Stage Bootstrap Spine (Bit &rarr; Computation &rarr; Spectral Theory &rarr; Yang&ndash;Mills &rarr; It from Bit)</span>'
+    + '<button type="button" class="geodesic-close" onclick="toggleBootstrapSpine()">&times; Hide</button>'
+    + '</div>'
+    + barHtml
+    + '</div>';
+};
+
 function showBootstrapTip(idx, el) {
   var um = appData && appData.universeMetrics;
   if (!um || !um.bootstrap) return;
   var link = um.bootstrap.links[idx];
   if (!link) return;
   var descs = ['BF Interpreter: Brainfuck syntax, semantics, and fuel-bounded interpreter. The base computation layer.','Turing Completeness: BF simulates register machines. Proves BF can compute anything computable.','Gap Detection: BF programs that detect spectral gaps. Computation reaches into physics.','Kolmogorov K(x): shortest program producing x. The BF gap detector has K<=95 bytes.','Solomonoff Prior: M(x) = sum 2^-|p|. Dominance theorem: M dominates all computable measures.','Born Rule from Bits: P = |<psi|outcome>|^2 derived from algorithmic probability.','Spectral Theory: T = integral lambda dE(lambda). Self-adjoint operators decomposed by PVMs.','Stone&apos;s Theorem: U(t) = e^{-iHt}. Unitary evolution and Hamiltonians are equivalent.','Wightman Axioms: 7 axioms defining relativistic QFT rigorously.','Free Scalar Field: first complete QFT satisfying all Wightman axioms with mass gap = m.','Yang-Mills Mass Gap: the Millennium Prize Problem. Exists QFT with gauge group SU(n), gap > 0.','It from Bit: Wheeler&apos;s thesis. The Lean kernel checking YM IS a BF-equivalent computation.'];
+  var nodeTargets = ['bf_interpreter','bf_turing_complete','bf_gap_detector','kolmogorov_complexity','algorithmic_probability','born_rule_from_bits','spectral_thm','stones_thm','wightman','free_field','ym_mass_gap','bf_it_from_bit'];
   var desc = descs[idx] || link.name;
+  var targetNodeId = nodeTargets[idx] || 'bf_interpreter';
   // Remove existing
   var old = document.getElementById('bs-tip-popup');
   if (old) { old.remove(); return; }
@@ -15084,7 +15304,8 @@ function showBootstrapTip(idx, el) {
   popup.innerHTML = '<button class="alffa-video-close" onclick="document.getElementById(&apos;bs-tip-popup&apos;).remove()">&times;</button>'
     + '<div class="bs-tip-title">' + link.name + '</div>'
     + '<div class="bs-tip-stats">' + link.done + '/' + link.total + ' proved \\u2014 ' + Math.round(link.ratio * 100) + '%</div>'
-    + '<div class="bs-tip-desc">' + desc + '</div>';
+    + '<div class="bs-tip-desc">' + desc + '</div>'
+    + '<div style="margin-top:8px"><button type="button" class="lh-btn lh-btn-amber" data-node-id="' + targetNodeId + '" onclick="selectGeodesicHop(this);var p=document.getElementById(&apos;bs-tip-popup&apos;);if(p)p.remove();">Inspect module on graph &rarr;</button></div>';
   popup.style.left = Math.max(8, Math.min(rect.left, window.innerWidth - 300)) + 'px';
   popup.style.top = (rect.bottom + 8) + 'px';
   document.body.appendChild(popup);
@@ -15214,7 +15435,7 @@ function renderHeartbeatCardHTML(e, isFirst) {
     + (when ? '<span class="hb-card-date">' + when + '</span>' : '')
     + (e.session ? '<span class="hb-card-session">session ' + esc(e.session) + '</span>' : '') + '</div>';
   var title = e.title ? '<div class="hb-card-title">' + esc(e.title) + '</div>' : '';
-  var haiku = (isFirst && e.haiku) ? '<div class="hb-card-haiku">' + esc(e.haiku) + '</div>' : '';
+  var haiku = e.haiku ? '<div class="hb-card-haiku">' + esc(e.haiku) + '</div>' : '';
   var svg = hbSvgHtml(e);
   var body = e.body_md ? '<div class="hb-card-body">' + renderMd(e.body_md) + '</div>' : '';
   return '<article class="hb-card' + (isFirst ? ' hb-card-latest' : '') + '" data-sc-heartbeat-session="' + scEsc(e.session_id || e.session) + '">' + head + title + haiku + svg + body + scHeartbeatFollowups(e) + '</article>';
@@ -15317,6 +15538,7 @@ function renderHeartbeatsPanel() {
     + '<div class="hb-header">'
     + '<span class="hb-title">Heartbeats</span>'
     + '<span class="hb-lastgen" id="hb-lastgen"></span>'
+    + '<button type="button" onclick="if(window.openSessionArtGallery)openSessionArtGallery()" title="Open Session &amp; Heartbeat Artwork Gallery" style="background:color-mix(in srgb,var(--amber) 12%,var(--bg2));border:1px solid color-mix(in srgb,var(--amber) 35%,var(--border));color:var(--amber);font-family:var(--font-mono);font-size:9px;padding:2px 7px;border-radius:4px;cursor:pointer;margin-left:auto">✦ Art Gallery</button>'
     + '<div class="feed-header-sep">|</div>'
     + '<a href="/heartbeats.xml" target="_blank" rel="noopener noreferrer" title="RSS Feed" class="hb-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a>'
     + '</div>'
@@ -15930,12 +16152,20 @@ function renderLiveView() {
   try { if (typeof intelData === 'undefined' || !intelData) loadIntelData(); } catch (_) {}
 
   var content = document.getElementById('content');
+  var liveNarrative = '';
+  try { if (typeof generateNarrative === 'function') liveNarrative = generateNarrative(db, sessions, events) || ''; } catch (_) {}
   var html = '<div class="live-container sc-live' + (SC.reader ? ' sc-reader-focus' : '') + '">';
   html += '<div class="live-status-bar">'
     + '<div id="host-status-slot">' + renderTelemetryHeader() + '</div>'
     + '<div class="pp-summary-links"><div id="progress-summary">' + renderProgressSummary() + '</div>'
     + '<div id="roadmap-summary">' + renderRoadmapSummary() + '</div></div>'
     + '</div><span id="host-state-announcement" class="surface-sr-only" role="status"></span>';
+  if (liveNarrative) {
+    html += '<div class="live-narrative-banner" style="padding:5px 14px;font-size:11px;color:var(--text2);background:color-mix(in srgb,var(--cyan) 5%,var(--bg1));border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px">'
+      + '<span style="color:var(--cyan);font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:0.6px;font-weight:700;flex-shrink:0">Pulse</span>'
+      + '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + liveNarrative + '</span>'
+      + '</div>';
+  }
   html += scControls(sessions, events);
   // (s851) Tablet segmented control for the three Live panels. The phone drives
   // the same body.mobile-view-* state from the bottom tab bar; the tablet tier
@@ -15954,7 +16184,10 @@ function renderLiveView() {
 
   html += '<div class="journal-panel">'
     + '<div class="journal-header"><span>Session journal</span>'
-    + '<a href="/feed.xml" target="_blank" rel="noopener noreferrer" title="RSS Feed" class="journal-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a></div>'
+    + '<span style="margin-left:auto;display:inline-flex;align-items:center;gap:8px">'
+    + '<button type="button" onclick="if(window.openSessionArtGallery)openSessionArtGallery()" title="Open Session &amp; Heartbeat Artwork Gallery" style="background:color-mix(in srgb,var(--amber) 12%,var(--bg2));border:1px solid color-mix(in srgb,var(--amber) 35%,var(--border));color:var(--amber);font-family:var(--font-mono);font-size:9px;padding:2px 7px;border-radius:4px;cursor:pointer">✦ Art Gallery</button>'
+    + '<a href="/feed.xml" target="_blank" rel="noopener noreferrer" title="RSS Feed" class="journal-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a>'
+    + '</span></div>'
 ;
   if (!SC.session && !SC.investigation && !SC.reader) {
     html += renderSvgGallery(sessions);
@@ -16010,6 +16243,7 @@ function renderLiveView() {
         + '<span class="journal-id">#' + sid + '</span>'
         + '<span class="journal-goal-short">' + esc(scJournalTitle(s)) + '</span>'
         + '<span class="journal-meta">'
+        + '<span role="button" tabindex="0" title="Lock all Live frames to session #' + sid + '" data-focus-sess="' + sid + '" onclick="event.stopPropagation();scSelectSession(this.getAttribute(&#39;data-focus-sess&#39;))" style="color:var(--cyan);font-size:8.5px;margin-right:6px;padding:1px 5px;border-radius:3px;border:1px solid color-mix(in srgb,var(--cyan) 35%,transparent)">&#8857; focus</span>'
         + '<span>' + relTime(s.timestamp) + '</span>'
         + '</span>'
         + '</div>'
@@ -16055,14 +16289,19 @@ function renderLiveView() {
   scEnsureContinuity();
 
 
-  // Keyboard shortcuts for live feed: j/k navigate events
+  // Keyboard shortcuts for live feed: j/k navigate events and session groups
   if (!window._liveKeyHandler) {
     window._liveKeyHandler = function(e) {
       if (currentView !== 'live') return;
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT' || e.target.tagName === 'BUTTON' || e.target.isContentEditable) return;
       var evList = document.getElementById('event-list');
       if (!evList) return;
-      var visible = Array.from(evList.querySelectorAll('.event')).filter(function(el) { return el.style.display !== 'none'; });
+      var visible = Array.from(evList.querySelectorAll('.event, .sc-event-group, .sc-investigation-events')).filter(function(el) {
+        if (el.style.display === 'none') return false;
+        var closedParent = el.parentElement && el.parentElement.closest('details:not([open])');
+        if (closedParent) return false;
+        return true;
+      });
       if (e.key === 'j' || e.key === 'k') {
         e.preventDefault();
         var cur = evList.querySelector('.event-focused');
@@ -16072,6 +16311,12 @@ function renderLiveView() {
         if (visible[next]) {
           visible[next].classList.add('event-focused');
           visible[next].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        var focused = evList.querySelector('details.sc-event-group.event-focused, details.sc-investigation-events.event-focused');
+        if (focused && e.target === document.body) {
+          e.preventDefault();
+          focused.open = !focused.open;
         }
       }
     };
@@ -16617,10 +16862,31 @@ function renderAwarenessLiveView() {
     + '</div>'
     + '<div style="margin-top:8px;font-size:10px;color:var(--text3);line-height:1.5">The negatives survive the rich upgrade (<code>isAwareRich_underdetermines</code>), and all 16 joint marking profiles are realizable (<code>any_marking_profile_realizable</code>) \\u2014 the predicate is jointly silent, not selectively silent.</div>';
   var plgHtml = '<div style="background:color-mix(in srgb,var(--blue) 6%,var(--bg1));border:1px solid color-mix(in srgb,var(--blue) 25%,transparent);border-radius:6px;padding:10px 14px;margin-top:22px;font-size:11px;color:var(--text2);line-height:1.55"><strong style="color:var(--blue);font-size:10px;text-transform:uppercase;letter-spacing:0.5px">In plain words</strong> \\u2014 the four conditions are a building inspection, not a mind-detector: A1 checks the inspector works inside the building it inspects, A2 checks the electricity bill is physically payable, A3 checks the logbook admits its own gaps, A4 checks the blueprints match surveys taken outside. A thermostat passes the coarse checklist; only the itemized one separates it from this project \\u2014 and passing either says nothing about whether anyone is home, which is exactly what the four negatives refuse to say in both directions. <span style="color:var(--text3)">(Analogy confidence 78/100 \\u2014 it breaks where \\u201cinspection\\u201d suggests judgment calls: every row above is a kernel-checked theorem, and the metaphor under-sells that even the ordering between the two checklists is itself proved.)</span></div>';
+  var mirrorHtml = '<div class="aware-mirror-panel" style="background:color-mix(in srgb,var(--cyan) 6%,var(--bg1));border:1px solid color-mix(in srgb,var(--cyan) 28%,transparent);border-radius:8px;padding:12px 16px;margin-bottom:16px">'
+    + '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:8px">'
+    + '<div style="font-size:12px;font-weight:700;color:var(--cyan);letter-spacing:0.3px">\\u27e1 Self-Referential Mirror \\u2014 Counterfactual A1\\u2013A4 Switchboard &amp; Landauer Scrubber</div>'
+    + '<span style="font-size:10px;color:var(--text3)">Toggle any condition or scrub temperature T to see what archetype the system collapses to</span>'
+    + '</div>'
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px" id="aware-mirror-toggles">'
+    + ['A1:Closure','A2:Thermo','A3:Honesty','A4:Empirical'].map(function(item) {
+      var parts = item.split(':');
+      var k = parts[0], lbl = parts[1];
+      return '<button type="button" class="aware-mirror-btn" data-cond="' + k + '" aria-pressed="true" style="font-family:var(--font-mono);font-size:11px;padding:4px 10px;border-radius:14px;cursor:pointer;border:1px solid var(--green);background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green)">\\u2713 ' + k + ' \\u00b7 ' + lbl + '</button>';
+    }).join('')
+    + '</div>'
+    + '<div class="aware-archetype-banner" id="aware-archetype-banner" style="background:var(--bg2);border-left:3px solid var(--green);padding:8px 12px;border-radius:0 6px 6px 0;font-size:11px;color:var(--text);margin-bottom:10px">'
+    + '<strong style="color:var(--green)">[1, 1, 1, 1] \\u2014 Structural Awareness (IsAwareRich / PhysProof):</strong> Self-describing syntax (A1), Landauer-payable erasure budget (A2), machine-audited open gaps (A3), and empirical coupling to external measurements (A4).'
+    + '</div>'
+    + '<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding-top:8px;border-top:1px solid var(--border);font-size:11px;color:var(--text2)">'
+    + '<label style="display:flex;align-items:center;gap:6px">Bath Temperature <code id="aware-temp-lbl" style="color:var(--amber)">300 K</code> <input type="range" id="aware-temp-slider" min="1" max="1000" value="300" style="width:110px"></label>'
+    + '<span id="aware-landauer-readout" style="font-family:var(--font-mono);font-size:10px;color:var(--text2)">k_B T ln 2 \\u2248 2.87 \\u00d7 10\\u207b\\u00b2\\u00b9 J/bit \\u00b7 Margin vs 1 W budget: 3.48 \\u00d7 10\\u00b2\\u2070 bits/s</span>'
+    + '</div>'
+    + '</div>';
   var html =
-    '<div style="background:color-mix(in srgb,var(--purple) 8%,transparent);border:1px solid color-mix(in srgb,var(--purple) 30%,transparent);border-radius:8px;padding:12px 16px;margin-bottom:18px;font-size:12px;color:var(--text2);line-height:1.55">'
+    '<div style="background:color-mix(in srgb,var(--purple) 8%,transparent);border:1px solid color-mix(in srgb,var(--purple) 30%,transparent);border-radius:8px;padding:12px 16px;margin-bottom:14px;font-size:12px;color:var(--text2);line-height:1.55">'
     + '<strong style="color:var(--purple)">Subtle claim.</strong> AWARENESS is a <em>structural</em> predicate that entails no phenomenal property and claims no rank on a consciousness scale (V4.0 of the paper retired the earlier \\u201cstrictly weaker\\u201d phrasing \\u2014 only non-entailment was ever proved). Four negative propositions in paper \\u00a74 deny any reduction to consciousness, sentience, moral patienthood, or intentional agency. Read <a href="/awareness" style="color:var(--blue)">the paper</a> before drawing inferences.'
     + '</div>'
+    + mirrorHtml
     + panel('A1', 'Alphabetization Closure', 'satisfied', a1Body, 'var(--green)')
     + panel('A2', 'Thermodynamic Grounding', a2Status, a2Body, 'var(--green)')
     + panel('A3', 'Honest Self-Accounting', 'satisfied', a3Body, 'var(--green)')
@@ -16630,6 +16896,54 @@ function renderAwarenessLiveView() {
     + plgHtml
     + '<div style="font-size:11px;color:var(--text3);margin-top:18px;padding-top:12px;border-top:1px dashed var(--border)">Lean anchors: <code>Foundations/Awareness/Core.lean</code> \\u00b7 <code>PhysProof.lean</code> \\u00b7 <code>Thermo.lean</code> \\u00b7 <code>Rich.lean</code> \\u00b7 <code>Markers.lean</code>.</div>';
   _surfaceShell('AWARENESS \\u2014 Live (A1 \\u00b7 A2 \\u00b7 A3 \\u00b7 A4)', 'A four-condition <em>structural</em> awareness predicate that PhysProof itself satisfies, at two machine-checked witness grades. Each condition is checked against live project data and sealed by the kernel theorem that retired its instance axiom.', html);
+  window._awareMirrorState = { A1: true, A2: true, A3: true, A4: true };
+  var ARCHETYPES = {
+    '1111': ['var(--green)', 'Structural Awareness (IsAwareRich / PhysProof)', 'Self-describing syntax (A1), Landauer-payable erasure budget (A2), machine-audited open gaps (A3), and empirical coupling to external measurements (A4).'],
+    '1110': ['var(--cyan)', 'Solipsistic Formalist (Pure Math Kernel)', 'Self-referential, physically grounded, and honest about unproved obligations, but decoupled from external empirical falsifiers (no A4).'],
+    '1101': ['var(--amber)', 'Confabulating Oracle (Unverified LLM)', 'Self-encoding, runs on real silicon, and ingests empirical data, but lacks a machine-checked boundary between proved theorems and open conjectures (no A3).'],
+    '1011': ['var(--purple)', 'Maxwell\\u2019s Platonic Ghost', 'Self-referential, honest, and empirically coupled, but violates Landauer erasure bounds (zero thermodynamic dissipation, no A2).'],
+    '0111': ['var(--blue)', 'Classical Thermostat / Unreflective Instrument', 'Physically grounded, calibrated, and empirically coupled, but cannot encode its own state space inside its syntax (no A1).'],
+    '1100': ['var(--amber)', 'Hallucinating Sandboxed Engine', 'Self-referential and physically realized, but neither audits its own proof gaps (no A3) nor couples to empirical reality (no A4).'],
+    '1010': ['var(--purple)', 'Platonic Proof Assistant (Idealized)', 'Self-encoding and honest about sorrys, idealized away from both Landauer heat dissipation (no A2) and physical observables (no A4).'],
+    '0101': ['var(--amber)', 'Black-Box Sensor Feed', 'Physically realized and empirically coupled, but neither self-representing (no A1) nor self-auditing (no A3).'],
+    '0000': ['var(--red)', 'Null Witness (Vacuous / Inert)', 'All four structural awareness conditions disabled.']
+  };
+  function updateMirror() {
+    var st = window._awareMirrorState;
+    var key = (st.A1 ? '1' : '0') + (st.A2 ? '1' : '0') + (st.A3 ? '1' : '0') + (st.A4 ? '1' : '0');
+    var arch = ARCHETYPES[key] || ['var(--amber)', 'Partial Witness (' + ['A1','A2','A3','A4'].filter(function(k){return st[k];}).join('+') + ')', 'Missing ' + ['A1','A2','A3','A4'].filter(function(k){return !st[k];}).join(', ') + ' \\u2014 fails the joint IsAware conjunction (<code>isAware_iff_all_four</code>).'];
+    var banner = document.getElementById('aware-archetype-banner');
+    if (banner) {
+      banner.style.borderLeftColor = arch[0];
+      banner.innerHTML = '<strong style="color:' + arch[0] + '">[' + key.split('').join(', ') + '] \\u2014 ' + arch[1] + ':</strong> ' + arch[2];
+    }
+  }
+  document.querySelectorAll('.aware-mirror-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var c = btn.getAttribute('data-cond');
+      window._awareMirrorState[c] = !window._awareMirrorState[c];
+      var on = window._awareMirrorState[c];
+      btn.setAttribute('aria-pressed', String(on));
+      var col = on ? 'var(--green)' : 'var(--red)';
+      btn.style.borderColor = col;
+      btn.style.color = col;
+      btn.style.background = 'color-mix(in srgb,' + col + ' 14%,transparent)';
+      btn.textContent = (on ? '\\u2713 ' : '\\u2717 ') + c + ' \\u00b7 ' + ({A1:'Closure',A2:'Thermo',A3:'Honesty',A4:'Empirical'}[c] || '');
+      updateMirror();
+    });
+  });
+  var tSlider = document.getElementById('aware-temp-slider');
+  if (tSlider) {
+    tSlider.addEventListener('input', function() {
+      var T = parseFloat(tSlider.value) || 300;
+      var kBTln2 = 1.380649e-23 * T * Math.LN2;
+      var maxBitsPerSec = 1.0 / kBTln2;
+      var lbl = document.getElementById('aware-temp-lbl');
+      var ro = document.getElementById('aware-landauer-readout');
+      if (lbl) lbl.textContent = T + ' K';
+      if (ro) ro.textContent = 'k_B T ln 2 \\u2248 ' + kBTln2.toExponential(2) + ' J/bit \\u00b7 Max erasure @ 1 W: ' + maxBitsPerSec.toExponential(2) + ' bits/s';
+    });
+  }
   // Seal + ladder + negatives anchors open in the Lean source viewer (same
   // lazy-load pattern as the axiom simulator's .ax-dep buttons).
   document.querySelectorAll('.aw-anchor').forEach(function(b) {
@@ -16699,7 +17013,7 @@ function renderLessonsView() {
       + '<div style="font-size:12px;color:var(--text);line-height:1.5;overflow-wrap:anywhere">' + esc(l.message) + '</div>'
       + '<div style="font-size:9px;color:var(--text3);margin-top:4px;overflow-wrap:anywhere">'
       + (l.target ? 'target: <code style="word-break:break-all">' + esc(l.target) + '</code> \\u00b7 ' : '')
-      + 'session ' + esc(String(l.session))
+      + '<a href="/live?session=' + encodeURIComponent(String(l.session)) + '" style="color:var(--accent);text-decoration:underline dotted">session ' + esc(String(l.session)) + '</a>'
       + '</div>'
       + '</div>'
       + '</div>';
@@ -16777,7 +17091,7 @@ function renderLessonsView() {
     rowsUsed += group.length;
     groupsHtml += '<div style="background:var(--bg1);border:1px solid var(--border);border-radius:6px;margin-bottom:10px;overflow:hidden">'
       + '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 14px;background:var(--bg2);border-bottom:1px solid var(--border)">'
-      + '<span style="font-family:var(--font-mono);font-size:12px;color:var(--text-bright)">s' + s + '</span>'
+      + '<a href="/live?session=' + s + '" style="font-family:var(--font-mono);font-size:12px;color:var(--accent);text-decoration:underline dotted" title="Inspect session s' + s + ' in Live view">s' + s + ' \\u2197</a>'
       + '<span style="font-size:9px;color:var(--text3)">' + bySession[s].length + ' insight' + (bySession[s].length === 1 ? '' : 's') + ' \\u00b7 JOURNAL/session-' + s + '.md</span>'
       + '</div>'
       + group.map(entryRow).join('')
@@ -16954,7 +17268,7 @@ function renderAxiomSimulatorView() {
     { name: 'weighted_stepFun_L2_convergence', span: 'Refuted s800–s801; retirement completed s906', epitaph: 'The false assumption was retired; the standing directive records completion in session 906. Historical carriers were warrant-empty. Removal of the assumption does not establish every replacement theorem.' },
     { name: 'physproof_A1\\u2013A4 instance axioms', span: 's257\\u2013s340', epitaph: 'The good death: all four retired to theorems, flipping the AWARENESS capstone from axiom-discharged to genuine.' }
   ];
-  var graveHtml = '<details style="margin-top:18px;border:1px dashed var(--border);border-radius:8px;background:var(--bg1)">'
+  var graveHtml = '<details open style="margin-top:18px;border:1px dashed var(--border);border-radius:8px;background:var(--bg1)">'
     + '<summary style="cursor:pointer;padding:11px 16px;font-size:12px;color:var(--text-bright);font-weight:600">The graveyard \\u2014 axioms this project has already buried'
     + '<span style="display:block;font-weight:400;color:var(--text2);font-size:11px;margin-top:3px">Retired, refuted, or repaired. A proof project that keeps its own obituaries is telling you how it treats the living ones.</span></summary>'
     + '<div style="padding:4px 16px 14px">'
@@ -16966,7 +17280,15 @@ function renderAxiomSimulatorView() {
         + '</div>';
     }).join('')
     + '</div></details>';
-  var html = ledgerReceipt('Dependency census generated', intelData.axiom_carriers_meta && intelData.axiom_carriers_meta.generated) + '<p class="ledger-receipt">' + (complete ? 'All loaded dependent lists match their declared sizes and cite collectAxioms.' : 'Some dependent lists lack completeness evidence; zero-remaining results are withheld.') + ' A new proof can introduce different dependencies. Any discharge requires rebuilding and checking a fresh kernel closure.</p><div class="ledger-controls"><label>Find an axiom<input id="ax-search" type="search" placeholder="Name or trust level" value="' + esc(window._axSimQuery || '') + '"></label><button id="ax-reset" type="button">Clear selections</button></div><p id="ax-filter-count" role="status"></p><div id="axsim-whatif" aria-live="polite"></div>'
+  var presetsHtml = '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0 12px">'
+    + '<span style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.6px;margin-right:4px">1-Click Presets:</span>'
+    + '<button type="button" class="ax-preset-btn" data-preset="l2" style="font-size:11px;padding:3px 10px;border-radius:12px;border:1px solid var(--cyan);background:color-mix(in srgb,var(--cyan) 10%,transparent);color:var(--cyan);cursor:pointer">\\u26a1 Mathlib Debt (L2)</button>'
+    + '<button type="button" class="ax-preset-btn" data-preset="l3" style="font-size:11px;padding:3px 10px;border-radius:12px;border:1px solid var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent);color:var(--blue);cursor:pointer">\\u26a1 Standard Physics (L3)</button>'
+    + '<button type="button" class="ax-preset-btn" data-preset="l4" style="font-size:11px;padding:3px 10px;border-radius:12px;border:1px solid var(--amber);background:color-mix(in srgb,var(--amber) 10%,transparent);color:var(--amber);cursor:pointer">\\u26a1 Extended Physics (L4)</button>'
+    + '<button type="button" class="ax-preset-btn" data-preset="top5" style="font-size:11px;padding:3px 10px;border-radius:12px;border:1px solid var(--purple);background:color-mix(in srgb,var(--purple) 10%,transparent);color:var(--purple);cursor:pointer">\\u26a1 Top 5 Bottlenecks</button>'
+    + '<button type="button" class="ax-preset-btn" data-preset="all" style="font-size:11px;padding:3px 10px;border-radius:12px;border:1px solid var(--green);background:color-mix(in srgb,var(--green) 10%,transparent);color:var(--green);cursor:pointer">\\u26a1 All Tracked</button>'
+    + '</div>';
+  var html = ledgerReceipt('Dependency census generated', intelData.axiom_carriers_meta && intelData.axiom_carriers_meta.generated) + '<p class="ledger-receipt">' + (complete ? 'All loaded dependent lists match their declared sizes and cite collectAxioms.' : 'Some dependent lists lack completeness evidence; zero-remaining results are withheld.') + ' A new proof can introduce different dependencies. Any discharge requires rebuilding and checking a fresh kernel closure.</p><div class="ledger-controls"><label>Find an axiom<input id="ax-search" type="search" placeholder="Name or trust level" value="' + esc(window._axSimQuery || '') + '"></label><button id="ax-reset" type="button">Clear selections</button></div>' + presetsHtml + '<p id="ax-filter-count" role="status"></p><div id="axsim-whatif" aria-live="polite"></div>'
     + '<div class="axsim-grid" style="display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:18px;align-items:start">'
     + '<div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;max-height:70vh;overflow-y:auto">'
     + '<div style="padding:8px 12px;border-bottom:1px solid var(--border);background:var(--bg1);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'
@@ -16987,6 +17309,28 @@ function renderAxiomSimulatorView() {
   }
   document.getElementById('ax-search').oninput = function(e){window._axSimQuery=e.target.value;filterAxioms();};
   document.getElementById('ax-reset').onclick = function(){Object.keys(picks).forEach(function(k){delete picks[k];});document.querySelectorAll('.ax-pick').forEach(function(c){c.checked=false;});_axSimRecompute();};
+  document.querySelectorAll('.ax-preset-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var preset = btn.getAttribute('data-preset');
+      Object.keys(picks).forEach(function(k) { delete picks[k]; });
+      var byDeps = axioms.slice().sort(function(a, b) { return _axDeps(b) - _axDeps(a); });
+      axioms.forEach(function(a) {
+        var n = _axName(a);
+        var lvl = _axLvl(a);
+        if (preset === 'l2' && lvl === 2) picks[n] = true;
+        else if (preset === 'l3' && lvl === 3) picks[n] = true;
+        else if (preset === 'l4' && lvl === 4) picks[n] = true;
+        else if (preset === 'all') picks[n] = true;
+      });
+      if (preset === 'top5') {
+        byDeps.slice(0, 5).forEach(function(a) { picks[_axName(a)] = true; });
+      }
+      document.querySelectorAll('.ax-pick').forEach(function(c) {
+        c.checked = !!picks[c.getAttribute('data-name')];
+      });
+      _axSimRecompute();
+    });
+  });
   filterAxioms();
   // ---- the what-if computation (s873 P5.3) --------------------------------
   // Completeness is checked above; unknown lists never earn a zero-remaining claim.
@@ -21115,7 +21459,7 @@ function drawAnalyticsChart(series) {
     ctx.textAlign = 'right';
     ctx.fillText(Math.round(maxVal * g / 3), pad.left + 22, gy - 2);
   }
-  function xOf(i) { return pad.left + (i / (vals.length - 1)) * cw; }
+  function xOf(i) { return pad.left + (vals.length > 1 ? (i / (vals.length - 1)) : 0.5) * cw; }
   function yOf(v) { return pad.top + ch - (v / maxVal) * ch; }
   // Area fill for views
   ctx.beginPath();
@@ -21425,4 +21769,618 @@ window.addEventListener('resize', function() {
     }
     if (currentView === 'graph') renderGraph();
   }, 200);
-});`;
+});
+
+// =====================================================
+// Interactive Observatory Features (Living Lighthouse, Causal Geodesic,
+// Hover Minicard, Proof Cascade Ripple, Proof Oracle, Artwork Lightbox)
+// =====================================================
+
+window._lighthouseCollapsed = false;
+try { window._lighthouseCollapsed = sessionStorage.getItem('pp_lighthouse_collapsed') === '1'; } catch (_) {}
+
+window.toggleLighthouseCollapse = function() {
+  window._lighthouseCollapsed = !window._lighthouseCollapsed;
+  try { sessionStorage.setItem('pp_lighthouse_collapsed', window._lighthouseCollapsed ? '1' : '0'); } catch (_) {}
+  window.renderLighthouse();
+};
+
+window.renderLighthouse = function() {
+  var slot = document.getElementById('living-lighthouse-slot');
+  if (!slot) return;
+  var db = (appData && appData.state && appData.state.sorry_db) || null;
+  var sorrys = (db && db.sorrys) || [];
+  var st = (db && db.stats) || {};
+  var sessNum = (db && db.session) || 0;
+  if (appData && Array.isArray(appData.sessions)) {
+    appData.sessions.forEach(function(s) {
+      var n = parseInt(s.session_id || s.id || '0', 10);
+      if (n > sessNum) sessNum = n;
+    });
+  }
+
+  // Find latest proved sorry with session metadata, or an active frontier node
+  var latestProved = null;
+  var bestSess = -1;
+  for (var i = 0; i < sorrys.length; i++) {
+    var sr = sorrys[i];
+    if (sr.status === 'done' && Array.isArray(sr.attempt_history)) {
+      for (var j = 0; j < sr.attempt_history.length; j++) {
+        var att = sr.attempt_history[j];
+        if (att.result === 'success' && typeof att.session === 'number' && att.session > bestSess) {
+          bestSess = att.session;
+          latestProved = { sorry: sr, attempt: att };
+        }
+      }
+    }
+  }
+
+  var featuredNode = null;
+  if (latestProved && latestProved.sorry && latestProved.sorry.file) {
+    var cleanF = latestProved.sorry.file.replace('PhysProof/', '');
+    for (var k = 0; k < NODES.length; k++) {
+      if (NODES[k].file === cleanF) { featuredNode = NODES[k]; break; }
+    }
+  }
+  if (!featuredNode && typeof NODE_MAP !== 'undefined') {
+    featuredNode = NODE_MAP['ym_mass_gap'] || NODE_MAP['awareness_thm'] || NODES[0];
+  }
+  var featId = featuredNode ? featuredNode.id : 'ym_mass_gap';
+  var featTitle = featuredNode ? String(featuredNode.label || featuredNode.title || featuredNode.id).replace(/\\n/g, ' ') : 'Yang-Mills Mass Gap';
+  var doneCount = st.done || 0;
+  var openCount = typeof st.open === 'number' ? st.open : (st.total || 0);
+
+  var headlineHtml = '';
+  if (latestProved) {
+    headlineHtml = '<strong>Session s' + bestSess + ' Breakthrough:</strong> Proved <code>' + esc(latestProved.sorry.name) + '</code> in <span style="color:var(--cyan)">' + esc(featTitle) + '</span>'
+      + (doneCount ? ' &middot; <span style="color:var(--green)">' + doneCount + ' proved</span> / ' + openCount + ' open' : '');
+  } else {
+    headlineHtml = '<strong>Autonomous Proof Observatory</strong>'
+      + (sessNum ? ' &middot; Session s' + sessNum : '')
+      + (doneCount ? ' &middot; <span style="color:var(--green)">' + doneCount + ' theorems proved</span>' : '')
+      + ' &middot; Explore causal chains from <em>It from Bit</em> to <em>Yang&ndash;Mills</em> &amp; <em>AWARENESS</em>';
+  }
+
+  var collapsedCls = window._lighthouseCollapsed ? ' is-collapsed' : '';
+  var html = '<div class="living-lighthouse' + collapsedCls + '" role="region" aria-label="Living Proof Lighthouse">'
+    + '<span class="lh-beacon" aria-hidden="true"></span>'
+    + '<div class="lh-body">'
+    + '<span class="lh-kicker">Living Proof</span>'
+    + '<div class="lh-headline" id="lh-headline-text">' + headlineHtml + '</div>'
+    + '<div class="lh-actions">'
+    + '<button type="button" class="lh-btn lh-btn-amber" data-from="bf_syntax" data-to="ym_mass_gap" onclick="traceGeodesicFromBtn(this)" title="Trace the shortest formal dependency path from Information Theory (Bit) to the Yang-Mills Mass Gap">⟡ Bit &rarr; Mass Gap</button>'
+    + '<button type="button" class="lh-btn" data-from="bf_interpreter" data-to="awareness_capstone" onclick="traceGeodesicFromBtn(this)" title="Trace the self-referential path from BF Interpreter to the AWARENESS theorem">⟡ Self-Ref &rarr; AWARENESS</button>'
+    + '<button type="button" class="lh-btn lh-btn-green" data-node-id="' + esc(featId) + '" onclick="triggerCascadeFromBtn(this)" title="Simulate how proving ' + esc(featTitle) + ' ripples downstream across the dependency graph">✦ Cascade Ripple</button>'
+    + '<button type="button" class="lh-btn" onclick="rollProofOracle()" title="Jump to a high-drama theorem node with rich cognitive strategy history">🎲 Surprise Me</button>'
+    + '<button type="button" class="lh-btn" onclick="openSessionArtGallery()" title="Open the full-screen gallery of AI-authored session &amp; heartbeat SVG artwork">✦ Art Gallery</button>'
+    + '</div>'
+    + '</div>'
+    + '<button type="button" class="lh-collapse-btn" onclick="toggleLighthouseCollapse()" title="' + (window._lighthouseCollapsed ? 'Expand banner' : 'Compact banner') + '" aria-label="Toggle banner size">' + (window._lighthouseCollapsed ? '&#9656;' : '&#9662;') + '</button>'
+    + '</div>';
+  slot.innerHTML = html;
+};
+try { window.renderLighthouse(); } catch (_) {}
+
+window.traceGeodesicFromBtn = function(btn) {
+  if (!btn) return;
+  var f = btn.getAttribute('data-from');
+  var t = btn.getAttribute('data-to');
+  if (f && t) window.traceGeodesicPath(f, t);
+};
+
+window.openGeodesicFromBtn = function(btn) {
+  if (!btn) return;
+  var nid = btn.getAttribute('data-node-id');
+  if (nid) window.openGeodesicFromNode(nid);
+};
+
+window.triggerCascadeFromBtn = function(btn) {
+  if (!btn) return;
+  var nid = btn.getAttribute('data-node-id');
+  if (nid) window.triggerCascadeRipple(nid);
+};
+
+window.setDetailTabFromBtn = function(btn) {
+  if (!btn) return;
+  var tab = btn.getAttribute('data-tab') || 'all';
+  if (typeof window.setDetailTab === 'function') window.setDetailTab(tab);
+};
+
+window.openSessionArtFromBtn = function(btn) {
+  if (!btn) return;
+  var sid = btn.getAttribute('data-sess-id') || '';
+  if (typeof window.openSessionArtLightbox === 'function') window.openSessionArtLightbox(sid);
+};
+
+// ── Causal Geodesic Pathfinder ──
+window._activeGeodesic = null;
+
+var _GEODESIC_ALIASES = {
+  distinguishability: 'bf_syntax',
+  self_ref: 'bf_interpreter',
+  awareness_thm: 'awareness_capstone',
+  bell_chsh: 'bell_test'
+};
+
+function _computeGeodesicBFS(fromId, toId) {
+  if (!fromId || !toId || typeof EDGES === 'undefined') return null;
+  if (fromId === toId) return [fromId];
+
+  // Try directed forward path first, then directed reverse, then undirected
+  function runBfs(mode) {
+    var adj = {};
+    for (var i = 0; i < EDGES.length; i++) {
+      var ed = EDGES[i];
+      if (!ed) continue;
+      if (ed.simulation && fromId !== 'digital_physics' && toId !== 'digital_physics') continue;
+      var u = ed.from || ed[0], v = ed.to || ed[1];
+      if (!u || !v) continue;
+      if (mode === 'forward' || mode === 'undirected') {
+        if (!adj[u]) adj[u] = [];
+        adj[u].push(v);
+      }
+      if (mode === 'reverse' || mode === 'undirected') {
+        if (!adj[v]) adj[v] = [];
+        adj[v].push(u);
+      }
+    }
+    var q = [fromId];
+    var prev = {};
+    prev[fromId] = null;
+    var head = 0;
+    while (head < q.length) {
+      var cur = q[head++];
+      if (cur === toId) {
+        var path = [];
+        var step = toId;
+        while (step !== null && step !== undefined) {
+          path.push(step);
+          step = prev[step];
+        }
+        path.reverse();
+        return path;
+      }
+      var neighbors = adj[cur] || [];
+      for (var j = 0; j < neighbors.length; j++) {
+        var nb = neighbors[j];
+        if (!(nb in prev)) {
+          prev[nb] = cur;
+          q.push(nb);
+        }
+      }
+    }
+    return null;
+  }
+
+  return runBfs('forward') || runBfs('reverse') || runBfs('undirected');
+}
+
+window.toggleGeodesicBar = function() {
+  var strip = document.getElementById('graph-geodesic-strip');
+  if (!strip) return;
+  if (window._activeGeodesic) {
+    window.clearGeodesicPath();
+    return;
+  }
+  var defaultFrom = (selectedNode && selectedNode.id) ? selectedNode.id : 'bf_syntax';
+  var defaultTo = (defaultFrom === 'ym_mass_gap') ? 'awareness_capstone' : 'ym_mass_gap';
+  window.traceGeodesicPath(defaultFrom, defaultTo);
+};
+
+window.openGeodesicFromNode = function(nodeId) {
+  var fromId = nodeId || (selectedNode && selectedNode.id) || 'bf_syntax';
+  var toId = (fromId === 'ym_mass_gap') ? 'awareness_capstone' : 'ym_mass_gap';
+  window.traceGeodesicPath(fromId, toId);
+};
+
+window.traceGeodesicPath = function(fromId, toId) {
+  if (currentView !== 'graph' && typeof navigateTo === 'function') {
+    navigateTo('graph');
+  }
+  if (_GEODESIC_ALIASES[fromId]) fromId = _GEODESIC_ALIASES[fromId];
+  if (_GEODESIC_ALIASES[toId]) toId = _GEODESIC_ALIASES[toId];
+  // Fallback if node IDs don't exist in NODE_MAP
+  if (typeof NODE_MAP !== 'undefined') {
+    if (!NODE_MAP[fromId] && NODES.length) fromId = NODES[0].id;
+    if (!NODE_MAP[toId] && NODES.length > 1) toId = NODES[NODES.length - 1].id;
+  }
+  var path = _computeGeodesicBFS(fromId, toId);
+  window._activeGeodesic = { fromId: fromId, toId: toId, path: path || [fromId, toId] };
+  _renderGeodesicStrip();
+  _applyGeodesicHighlight();
+};
+
+window.onGeodesicSelectChange = function() {
+  var selFrom = document.getElementById('geodesic-select-from');
+  var selTo = document.getElementById('geodesic-select-to');
+  if (selFrom && selTo) {
+    window.traceGeodesicPath(selFrom.value, selTo.value);
+  }
+};
+
+window.selectGeodesicHop = function(btn) {
+  if (!btn) return;
+  var nid = btn.getAttribute('data-node-id');
+  if (!nid || typeof NODE_MAP === 'undefined' || !NODE_MAP[nid]) return;
+  selectedNode = NODE_MAP[nid];
+  renderDetail();
+  if (typeof renderDetailInDrawer === 'function') renderDetailInDrawer();
+  renderGraph();
+};
+
+window.clearGeodesicPath = function() {
+  window._activeGeodesic = null;
+  var strip = document.getElementById('graph-geodesic-strip');
+  if (strip) strip.innerHTML = '';
+  try { _applyGraphFilterOpacity(); } catch (_) {}
+  var svg = document.querySelector('#graph-svg svg');
+  if (svg) {
+    svg.querySelectorAll('.geodesic-active-node').forEach(function(el) {
+      el.classList.remove('geodesic-active-node');
+      el.style.filter = '';
+    });
+  }
+};
+
+function _renderGeodesicStrip() {
+  var strip = document.getElementById('graph-geodesic-strip');
+  if (!strip || !window._activeGeodesic) return;
+  var g = window._activeGeodesic;
+  var path = g.path || [];
+
+  var optsFrom = '';
+  var optsTo = '';
+  var sortedNodes = (typeof NODES !== 'undefined' ? NODES.slice() : []).sort(function(a, b) {
+    return (a.phase - b.phase) || String(a.title || a.label || a.id).localeCompare(String(b.title || b.label || b.id));
+  });
+  for (var i = 0; i < sortedNodes.length; i++) {
+    var n = sortedNodes[i];
+    var cleanT = String(n.title || n.label || n.id).replace(/\\n/g, ' ');
+    var label = 'P' + n.phase + ' · ' + cleanT;
+    optsFrom += '<option value="' + esc(n.id) + '"' + (n.id === g.fromId ? ' selected' : '') + '>' + esc(label) + '</option>';
+    optsTo += '<option value="' + esc(n.id) + '"' + (n.id === g.toId ? ' selected' : '') + '>' + esc(label) + '</option>';
+  }
+
+  var hopsHtml = '';
+  for (var h = 0; h < path.length; h++) {
+    var hid = path[h];
+    var hn = (typeof NODE_MAP !== 'undefined' && NODE_MAP[hid]) || { id: hid, title: hid, status: 'ready', phase: '?' };
+    var hTitle = String(hn.title || hn.label || hid).replace(/\\n/g, ' ');
+    var stCol = hn.status === 'done' ? 'var(--green)' : (hn.status === 'stuck' ? 'var(--red)' : 'var(--amber)');
+    var isSel = selectedNode && selectedNode.id === hid;
+    if (h > 0) hopsHtml += '<span class="geodesic-arrow" aria-hidden="true">&rarr;</span>';
+    hopsHtml += '<button type="button" class="geodesic-hop' + (isSel ? ' is-endpoint' : '') + '" data-node-id="' + esc(hid) + '" onclick="selectGeodesicHop(this)" title="Inspect ' + esc(hTitle) + ' (Phase ' + esc(String(hn.phase)) + ', ' + esc(hn.status) + ')">'
+      + '<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:' + stCol + '"></span>'
+      + '<span>' + (h + 1) + '. ' + esc(hTitle) + '</span>'
+      + '</button>';
+  }
+
+  strip.innerHTML = '<div class="geodesic-strip" role="region" aria-label="Causal Geodesic Pathfinder">'
+    + '<span class="geodesic-title">⟡ Geodesic (' + Math.max(0, path.length - 1) + ' hops)</span>'
+    + '<select id="geodesic-select-from" onchange="onGeodesicSelectChange()" aria-label="Start node" style="background:var(--bg2);color:var(--text-bright);border:1px solid var(--border);border-radius:4px;font-size:10px;padding:2px 5px;max-width:165px;font-family:var(--mono)">' + optsFrom + '</select>'
+    + '<span class="geodesic-arrow">&rarr;</span>'
+    + '<select id="geodesic-select-to" onchange="onGeodesicSelectChange()" aria-label="Target node" style="background:var(--bg2);color:var(--text-bright);border:1px solid var(--border);border-radius:4px;font-size:10px;padding:2px 5px;max-width:165px;font-family:var(--mono)">' + optsTo + '</select>'
+    + '<div class="geodesic-hops">' + hopsHtml + '</div>'
+    + '<button type="button" class="geodesic-close" onclick="clearGeodesicPath()" title="Clear geodesic path">&times; Clear</button>'
+    + '</div>';
+}
+
+function _applyGeodesicHighlight() {
+  if (!window._activeGeodesic || !window._activeGeodesic.path) return;
+  var svg = document.querySelector('#graph-svg svg');
+  if (!svg) return;
+  var pathSet = {};
+  var path = window._activeGeodesic.path;
+  for (var i = 0; i < path.length; i++) pathSet[path[i]] = true;
+
+  var groups = svg.querySelectorAll('g.node-group, g[data-id]');
+  groups.forEach(function(g) {
+    var nid = g.getAttribute('data-id') || g.getAttribute('data-node-id');
+    if (pathSet[nid]) {
+      g.style.opacity = '1';
+      g.classList.add('geodesic-active-node');
+      g.style.filter = 'drop-shadow(0 0 8px rgba(240, 180, 41, 0.75))';
+    } else {
+      g.style.opacity = '0.2';
+      g.classList.remove('geodesic-active-node');
+      g.style.filter = '';
+    }
+  });
+}
+
+// ── Proof Cascade Ripple Simulator ──
+window.triggerCascadeRipple = function(startNodeId) {
+  var nid = startNodeId || (selectedNode && selectedNode.id) || 'bf_syntax';
+  if (_GEODESIC_ALIASES[nid]) nid = _GEODESIC_ALIASES[nid];
+  var svg = document.querySelector('#graph-svg svg');
+  if (!svg || typeof EDGES === 'undefined') return;
+
+  // Build downstream adjacency (both forward and reverse if leaf node so capstone nodes also ripple)
+  var fwd = {}, rev = {};
+  for (var i = 0; i < EDGES.length; i++) {
+    var ed = EDGES[i];
+    if (!ed) continue;
+    if (ed.simulation && nid !== 'digital_physics') continue;
+    var u = ed.from || ed[0], v = ed.to || ed[1];
+    if (!u || !v) continue;
+    if (!fwd[u]) fwd[u] = [];
+    fwd[u].push(v);
+    if (!rev[v]) rev[v] = [];
+    rev[v].push(u);
+  }
+  var useAdj = (fwd[nid] && fwd[nid].length > 0) ? fwd : rev;
+  var directionLabel = (useAdj === fwd) ? 'downstream' : 'upstream prerequisite';
+
+  var depthMap = {};
+  depthMap[nid] = 0;
+  var q = [nid];
+  var head = 0;
+  var maxD = 0;
+  while (head < q.length) {
+    var cur = q[head++];
+    var d = depthMap[cur];
+    if (d > maxD) maxD = d;
+    if (d >= 6) continue;
+    var nexts = useAdj[cur] || [];
+    for (var j = 0; j < nexts.length; j++) {
+      var nb = nexts[j];
+      if (!(nb in depthMap)) {
+        depthMap[nb] = d + 1;
+        q.push(nb);
+      }
+    }
+  }
+
+  var totalReached = Object.keys(depthMap).length;
+  var ns = 'http://www.w3.org/2000/svg';
+
+  Object.keys(depthMap).forEach(function(targetId) {
+    var hop = depthMap[targetId];
+    setTimeout(function() {
+      var g = svg.querySelector('g[data-id="' + targetId + '"], g.node-group[data-node-id="' + targetId + '"]');
+      if (!g) return;
+      var rect = g.querySelector('rect');
+      if (!rect) return;
+      var rx = parseFloat(rect.getAttribute('x') || '0');
+      var ry = parseFloat(rect.getAttribute('y') || '0');
+      var rw = parseFloat(rect.getAttribute('width') || '120');
+      var rh = parseFloat(rect.getAttribute('height') || '44');
+      var cx = rx + rw / 2;
+      var cy = ry + rh / 2;
+
+      var ring = document.createElementNS(ns, 'circle');
+      ring.setAttribute('cx', String(cx));
+      ring.setAttribute('cy', String(cy));
+      ring.setAttribute('r', '10');
+      ring.setAttribute('stroke', hop === 0 ? 'var(--amber)' : 'var(--cyan)');
+      ring.setAttribute('class', 'cascade-ripple-ring');
+      g.appendChild(ring);
+
+      var prevFilter = g.style.filter;
+      g.style.filter = 'drop-shadow(0 0 12px ' + (hop === 0 ? 'rgba(240,180,41,0.9)' : 'rgba(57,210,192,0.85)') + ')';
+      setTimeout(function() {
+        if (ring.parentNode) ring.parentNode.removeChild(ring);
+        g.style.filter = prevFilter || '';
+      }, 1450);
+    }, hop * 190);
+  });
+
+  var hl = document.getElementById('lh-headline-text');
+  if (hl && typeof NODE_MAP !== 'undefined' && NODE_MAP[nid]) {
+    var stTitle = String(NODE_MAP[nid].title || NODE_MAP[nid].label || nid).replace(/\\n/g, ' ');
+    hl.innerHTML = '✦ <strong>Cascade Ripple from ' + esc(stTitle) + ':</strong> illuminated <span style="color:var(--cyan);font-weight:700">' + totalReached + ' ' + directionLabel + ' modules</span> across ' + (maxD + 1) + ' causal wave hops.';
+  }
+};
+
+// ── Proof Oracle ("🎲 Surprise Me") ──
+window.rollProofOracle = function() {
+  if (typeof NODES === 'undefined' || !NODES.length) return;
+  if (currentView !== 'graph' && typeof navigateTo === 'function') {
+    navigateTo('graph');
+  }
+  var candidates = NODES.filter(function(n) {
+    if (selectedNode && n.id === selectedNode.id) return false;
+    return n.milestone || n.sorry > 0 || n.last_proved_session || n.phase === 6 || n.phase === 7 || n.phase === 8;
+  });
+  if (!candidates.length) candidates = NODES;
+  var pick = candidates[Math.floor(Math.random() * candidates.length)];
+  selectedNode = pick;
+  renderDetail();
+  if (typeof renderDetailInDrawer === 'function') renderDetailInDrawer();
+  if (_isCompact() && typeof openDrawer === 'function') openDrawer();
+  renderGraph();
+  setTimeout(function() {
+    window.triggerCascadeRipple(pick.id);
+  }, 120);
+};
+
+// ── Session & Heartbeat Artwork Lightbox Gallery ──
+window._artGalleryItems = [];
+window._artGalleryIdx = 0;
+
+function _collectArtworkItems() {
+  var items = [];
+  var seen = {};
+  if (typeof heartbeatsData !== 'undefined' && heartbeatsData && Array.isArray(heartbeatsData.entries)) {
+    heartbeatsData.entries.forEach(function(hb) {
+      if (hb && hb.svg_art) {
+        var key = 'hb-' + (hb.id || hb.label || items.length);
+        if (!seen[key]) {
+          seen[key] = true;
+          items.push({
+            key: key,
+            kind: 'Heartbeat #' + (hb.label || hb.id || ''),
+            sessionId: hb.session || '',
+            title: hb.title || ('Heartbeat #' + (hb.label || hb.id || '')),
+            haiku: hb.haiku || '',
+            summary: hb.summary || (hb.paragraphs && hb.paragraphs[0]) || '',
+            timestamp: hb.timestamp || '',
+            svg: hb.svg_art
+          });
+        }
+      }
+    });
+  }
+  if (typeof appData !== 'undefined' && appData) {
+    if (Array.isArray(appData.sessions)) {
+      appData.sessions.forEach(function(s) {
+        if (s && s.svg_art) {
+          var sid = String(s.session_id || s.id || '');
+          var key = 'sess-' + sid;
+          if (!seen[key]) {
+            seen[key] = true;
+            items.push({
+              key: key,
+              kind: 'Session s' + sid,
+              sessionId: sid,
+              title: s.title || s.goal || ('Session s' + sid),
+              haiku: s.haiku || '',
+              summary: s.summary || s.goal || '',
+              timestamp: s.ended_at || s.started_at || '',
+              svg: s.svg_art
+            });
+          }
+        }
+      });
+    }
+    if (Array.isArray(appData.events)) {
+      appData.events.forEach(function(e) {
+        if (e && e.svg_art) {
+          var sid = String(e.target || '').replace('session_', '');
+          var key = 'sess-' + sid;
+          if (!seen[key]) {
+            seen[key] = true;
+            items.push({
+              key: key,
+              kind: sid ? ('Session s' + sid) : 'Live Event Art',
+              sessionId: sid,
+              title: e.message ? e.message.slice(0, 90) : ('Session s' + sid),
+              haiku: e.haiku || '',
+              summary: e.message || '',
+              timestamp: e.timestamp || '',
+              svg: e.svg_art
+            });
+          }
+        }
+      });
+    }
+  }
+  return items;
+}
+
+window.openSessionArtLightbox = function(sessionId) {
+  var sid = String(sessionId || '').replace('session_', '');
+  window.openSessionArtGallery('sess-' + sid);
+};
+
+window.openSessionArtGallery = function(preferKey) {
+  if (typeof ensureHeartbeats === 'function' && (!heartbeatsData || !heartbeatsData.entries)) {
+    try { ensureHeartbeats(); } catch (_) {}
+  }
+  var items = _collectArtworkItems();
+  window._artGalleryItems = items;
+  var startIdx = 0;
+  if (preferKey) {
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].key === preferKey || String(items[i].sessionId) === String(preferKey).replace('sess-', '')) {
+        startIdx = i;
+        break;
+      }
+    }
+  }
+  window._artGalleryIdx = startIdx;
+  _renderArtGalleryModal();
+};
+
+window.stepSessionArtGallery = function(delta) {
+  var items = window._artGalleryItems || [];
+  if (!items.length) return;
+  window._artGalleryIdx = (window._artGalleryIdx + delta + items.length) % items.length;
+  _renderArtGalleryModal();
+};
+
+window.selectSessionArtIdx = function(btn) {
+  if (!btn) return;
+  var idx = parseInt(btn.getAttribute('data-idx') || '0', 10);
+  window._artGalleryIdx = idx;
+  _renderArtGalleryModal();
+};
+
+window.closeSessionArtGallery = function() {
+  var el = document.getElementById('art-lightbox-backdrop');
+  if (el) el.remove();
+  if (window._artGalleryKeyHandler) {
+    document.removeEventListener('keydown', window._artGalleryKeyHandler);
+    window._artGalleryKeyHandler = null;
+  }
+};
+
+function _renderArtGalleryModal() {
+  var existing = document.getElementById('art-lightbox-backdrop');
+  if (!existing) {
+    existing = document.createElement('div');
+    existing.id = 'art-lightbox-backdrop';
+    existing.className = 'art-lightbox-backdrop';
+    existing.setAttribute('role', 'dialog');
+    existing.setAttribute('aria-modal', 'true');
+    existing.setAttribute('aria-label', 'Session and Heartbeat SVG Artwork Gallery');
+    existing.addEventListener('click', function(e) {
+      if (e.target === existing) window.closeSessionArtGallery();
+    });
+    document.body.appendChild(existing);
+  }
+  if (!window._artGalleryKeyHandler) {
+    window._artGalleryKeyHandler = function(e) {
+      if (e.key === 'Escape') window.closeSessionArtGallery();
+      else if (e.key === 'ArrowLeft') window.stepSessionArtGallery(-1);
+      else if (e.key === 'ArrowRight') window.stepSessionArtGallery(1);
+    };
+    document.addEventListener('keydown', window._artGalleryKeyHandler);
+  }
+
+  var items = window._artGalleryItems || [];
+  if (!items.length) {
+    existing.innerHTML = '<div class="art-lightbox-card">'
+      + '<div class="art-lightbox-header"><span style="font-weight:700;color:var(--text-bright)">✦ Session &amp; Heartbeat Artwork Gallery</span>'
+      + '<button type="button" class="lh-btn" onclick="closeSessionArtGallery()">&times; Close</button></div>'
+      + '<div style="padding:32px;text-align:center;color:var(--text2)">Loading heartbeat &amp; session SVG artwork&hellip; <button type="button" class="lh-btn" onclick="openSessionArtGallery()" style="margin-left:8px">Retry</button></div>'
+      + '</div>';
+    return;
+  }
+
+  var idx = Math.max(0, Math.min(window._artGalleryIdx, items.length - 1));
+  var cur = items[idx];
+
+  var thumbsHtml = '<div style="display:flex;gap:6px;overflow-x:auto;padding:8px 16px;background:var(--bg2);border-top:1px solid var(--border)">';
+  for (var i = 0; i < Math.min(items.length, 40); i++) {
+    var it = items[i];
+    var activeStyle = (i === idx)
+      ? 'border:1.5px solid var(--amber);background:color-mix(in srgb,var(--amber) 14%,var(--bg1));color:var(--amber);font-weight:700'
+      : 'border:1px solid var(--border);background:var(--bg1);color:var(--text3)';
+    thumbsHtml += '<button type="button" data-idx="' + i + '" onclick="selectSessionArtIdx(this)" style="padding:3px 8px;border-radius:4px;font-size:9px;font-family:var(--mono);cursor:pointer;white-space:nowrap;' + activeStyle + '">' + esc(it.kind) + '</button>';
+  }
+  thumbsHtml += '</div>';
+
+  existing.innerHTML = '<div class="art-lightbox-card">'
+    + '<div class="art-lightbox-header">'
+    + '<div style="display:flex;align-items:center;gap:10px;min-width:0">'
+    + '<span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;padding:2px 8px;border-radius:10px;background:color-mix(in srgb,var(--amber) 15%,transparent);color:var(--amber);border:1px solid color-mix(in srgb,var(--amber) 40%,transparent)">' + esc(cur.kind) + '</span>'
+    + '<span style="font-size:13px;font-weight:700;color:var(--text-bright);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(cur.title) + '</span>'
+    + '<span style="font-size:10px;color:var(--text3);font-family:var(--mono)">(' + (idx + 1) + ' / ' + items.length + ')</span>'
+    + '</div>'
+    + '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0">'
+    + '<button type="button" class="lh-btn" onclick="stepSessionArtGallery(-1)" title="Previous artwork (Left arrow)">&larr; Prev</button>'
+    + '<button type="button" class="lh-btn" onclick="stepSessionArtGallery(1)" title="Next artwork (Right arrow)">Next &rarr;</button>'
+    + '<button type="button" class="lh-btn" onclick="closeSessionArtGallery()" title="Close gallery (Esc)">&times; Close</button>'
+    + '</div>'
+    + '</div>'
+    + '<div class="art-lightbox-stage">' + (typeof sanitizeSvg === 'function' ? sanitizeSvg(cur.svg) : cur.svg) + '</div>'
+    + '<div class="art-lightbox-meta">'
+    + (cur.haiku ? '<div style="font-style:italic;color:var(--purple);margin-bottom:6px;white-space:pre-line">' + esc(cur.haiku) + '</div>' : '')
+    + (cur.summary ? '<div>' + esc(cur.summary.slice(0, 360)) + (cur.summary.length > 360 ? '&hellip;' : '') + '</div>' : '')
+    + '</div>'
+    + thumbsHtml
+    + '</div>';
+}
+`;
+
