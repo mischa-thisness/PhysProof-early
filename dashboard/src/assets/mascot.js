@@ -64,6 +64,7 @@ export var MASCOT_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="200 25
         transform-origin: 363px 367px;
       }
       .eye-blink-r {
+        animation: eyeBlink 5s ease-in-out infinite;
         transform-origin: 387px 365px;
       }
       .whiskers-left {
