@@ -138,6 +138,7 @@ import PhysProof.Geometry.FiberBundle.QuaternionBaseManifold
 import PhysProof.Geometry.FiberBundle.NormedBaseFrame
 import PhysProof.Geometry.FiberBundle.NormedBaseGeometry
 import PhysProof.Geometry.FiberBundle.NormedBasePullback
+import PhysProof.Geometry.FiberBundle.NormedBaseAtlas
 import PhysProof.Geometry.FiberBundle.HolonomyIdentification
 import PhysProof.Geometry.FiberBundle.HolonomyRateSharp
 import PhysProof.Geometry.FiberBundle.CubicRateRefuted
@@ -374,6 +375,7 @@ import PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse
 import PhysProof.Physics.QFT.Constructive.WilsonFullPlaquetteSign
 import PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry
 import PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionBounds
+import PhysProof.Physics.QFT.Constructive.WilsonEvenTorusReflection
 import PhysProof.Physics.QFT.Constructive.WilsonBlockResampling
 import PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation
 import PhysProof.Physics.QFT.Constructive.WilsonBlockL2
@@ -577,6 +579,7 @@ import PhysProof.Physics.GUT.Spin10Model
 import PhysProof.Physics.GUT.AnomalyCancellation
 import PhysProof.Physics.GUT.SymmetryBreaking
 import PhysProof.Physics.GUT.CouplingUnification
+import PhysProof.Physics.GUT.ElectroweakHiggs
 
 -- Targets: Millennium Problem & Ultimate Theorems
 import PhysProof.Targets.YangMillsMassGap
