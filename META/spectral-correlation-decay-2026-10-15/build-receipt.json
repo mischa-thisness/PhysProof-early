@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "task": "spectral-correlation-decay-2026-10-15",
+  "agent": "Codex spectral correlation proof worker",
+  "session": null,
+  "base_commit": "e62df7eaaffd816b297dc585eecbc47f0194dd07",
+  "branch": "codex/spectral-correlation-decay",
+  "source": "PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean",
+  "source_sha256": "d4709ef0c9ad5e74e769b1f2a4aad3278bf9d50602635366c9fb9902296862ff",
+  "observed_at_utc": "2026-10-15T19:33:36.443731+00:00",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=\"Codex spectral correlation proof worker\" PHYSPROOF_INVESTIGATION_ID=spectral-correlation-decay-2026-10-15 LAKE_NO_EMIT=1 LAKE_QUIET=1 LAKE_BUILD_LOG=<private-log-path> bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.SpectralCorrelationDecay",
+  "exit_code": 0,
+  "result": "Build completed successfully (8320 jobs).",
+  "scope": "Targeted local compilation and embedded pure-kernel closure guards; not full-project build, independent imported-olean kernel replay, hosted CI, integration, or deployment.",
+  "source_warnings": [],
+  "embedded_pure_kernel_guard_count": 20,
+  "printed_axiom_closures": {
+    "norm_correlation_le_of_gapped": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "norm_sub_zeroEnergy_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "norm_sub_vacuum_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TwoLevel.hasGap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TwoLevel.connected_mixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TwoLevel.unsubtracted_decay_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "raw_log": {
+    "file": "targeted-build.log.gz",
+    "encoding": "gzip",
+    "sha256": "7eef4f5adac71417ac6117b71c68dfa28ffef34b41068eb46cf37ba09c8095d0",
+    "uncompressed_sha256": "003a94dca049cba2c250a7902d8597ff6905a389d961b908a0c322c9d960de65",
+    "uncompressed_bytes": 415815
+  },
+  "excerpt": {
+    "file": "targeted-build-excerpt.txt",
+    "sha256": "914c1ccd544bffef2157f1d452c241dd2fb295a5aaa313e8fdcd4614c0d617fe"
+  },
+  "preserved_statements": "No existing Lean source was modified. All existing statements and open targets are preserved.",
+  "root_import": "Not changed; integrator must add import PhysProof.Physics.QFT.Constructive.SpectralCorrelationDecay to PhysProof.lean and perform combined checks.",
+  "review": "Parent/root reviewer read entire final source and completed incremental wrapper recheck successfully at the same source hash; see review-receipt.json. Not the designated main integrator."
+}
