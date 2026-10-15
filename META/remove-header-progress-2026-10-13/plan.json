@@ -1,0 +1,15 @@
+{
+  "task": "remove-header-progress-2026-10-13",
+  "author": "Codex navigation worker",
+  "base": "6e6a59ec36c05874dc43829382b87d164657e56e",
+  "request": "Remove top-header Progress button while retaining Live Progress access",
+  "proposed_change": "Remove renderHeader navLinks /progress item; update existing navigation expectation and guide descriptions",
+  "reserved_source": "session-vitals-ui-2026-10-13",
+  "reserved_guide": "session-process-guide-2026-10-13",
+  "state": "User requested usage-conscious wrap-up; patch prepared, not applied. Integrator owns source and guide. Baseline checks are not candidate validation.",
+  "baseline": {
+    "dashboard_build": "passed",
+    "dashboard_smoke": "all hard assertions passed; one optional D3 fallback warning",
+    "syntax": "passed"
+  }
+}
