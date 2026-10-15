@@ -1,0 +1,31 @@
+{
+  "task": "yukawa-fermion-masses-2026-10-15",
+  "branch": "gemini/yukawa-fermion-masses",
+  "base_sha": "0b1024fe479e3d1707f6a1d9252a818779fb83c1",
+  "module": "PhysProof.Physics.GUT.YukawaFermionMasses",
+  "build_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.GUT.YukawaFermionMasses",
+  "jobs": 8291,
+  "sorrys": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "headline_theorems": [
+    "PhysProof.YukawaFermionMasses.doubletNormSq_chargeConjDoublet",
+    "PhysProof.YukawaFermionMasses.chargeConjDoublet_hyperchargePhase",
+    "PhysProof.YukawaFermionMasses.chargeConjDoublet_su2Action",
+    "PhysProof.YukawaFermionMasses.conjElectricChargeGen_annihilates_chargeConjVEV",
+    "PhysProof.YukawaFermionMasses.downYukawaTerm_su2_invariant",
+    "PhysProof.YukawaFermionMasses.upYukawaTerm_su2_invariant",
+    "PhysProof.YukawaFermionMasses.downYukawaTerm_hypercharge_invariant",
+    "PhysProof.YukawaFermionMasses.upYukawaTerm_hypercharge_invariant",
+    "PhysProof.YukawaFermionMasses.downYukawaTerm_radialExcitation",
+    "PhysProof.YukawaFermionMasses.upYukawaTerm_radialExcitation",
+    "PhysProof.YukawaFermionMasses.goldstone_decoupled_in_unitary_yukawa",
+    "PhysProof.YukawaFermionMasses.empirical_fermion_mass_recovery",
+    "PhysProof.YukawaFermionMasses.yTopWorld_near_unity",
+    "PhysProof.YukawaFermionMasses.global_charged_fermion_yukawa_ordering",
+    "PhysProof.YukawaFermionMasses.top_electron_yukawa_sq_ratio_gt_ten_pow_eleven"
+  ]
+}
