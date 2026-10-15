@@ -79,6 +79,26 @@ workers use them. A needed interface change requires an explicit scope update
 and dependent-owner coordination before editing. Separate files alone do not
 prevent semantic conflicts. Review whole-file results at integration.
 
+### Observing Gemini and Antigravity seats
+
+`scripts/seats.py` recognizes Gemini CLI and Antigravity executable ancestry
+alongside Codex and Claude Code. A process is associated with a checkout only
+when its observed working directory is inside that checkout. An app process
+running elsewhere does not identify a working session or assign a worktree.
+Process labels omit arguments; an empty observation does not establish inactivity
+or abandonment.
+
+The opt-in `python3 scripts/seats.py --antigravity` also reads selected columns
+from the local Antigravity conversation-summary database. Titles, stored status,
+idle/killed flags and modification times are **cached app metadata**. Workspace
+URIs match known checkout paths exactly after local-file normalization; a main
+workspace label is not copied to its linked worktrees. The reader uses only the
+checkpointed database, leaves its files unchanged, and reports unavailable if a
+nonempty WAL exists, the main file changes during the read, or the schema cannot
+be read. It does not read conversation messages, previews, raw summaries or
+credentials. Missing evidence is not an empty successful inventory. Neither app
+metadata nor process ancestry grants registry ownership or integrator authority.
+
 ## Shared registry
 
 `scripts/coordination.py` stores locked, atomically updated records in the Git

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "task": "antigravity-seat-visibility-2026-10-15",
+  "author": "Codex seat visibility worker",
+  "recorded_at": "2026-10-15T19:30:34.817434+00:00",
+  "base": "e62df7eaaffd816b297dc585eecbc47f0194dd07",
+  "branch": "codex/antigravity-seat-visibility",
+  "source_sha256": {
+    "scripts/seats.py": "fc6e387e514083274a0390d4f8c60b40b3fba6f444f18f376a958ca0c659cdb3",
+    "tests/test-seats.py": "2e3ba65a70c92b66980568f6ab7ae6f7c1dfc76e094ffe3d902e5075f9ca1565",
+    "docs/COORDINATION.md": "48503a021c4095f944347c85967d80a6ca540ac44a9ed9c2dfe29b16a6fd2184"
+  },
+  "checks": [
+    {
+      "command": "python3 tests/test-seats.py",
+      "exit_code": 0,
+      "tests": 12,
+      "output_excerpt": "............\n----------------------------------------------------------------------\nRan 12 tests in 6.225s\n\nOK",
+      "log": "META/antigravity-seat-visibility-2026-10-15/test-seats.log"
+    },
+    {
+      "command": "python3 -m py_compile scripts/seats.py tests/test-seats.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 scripts/seats.py --json --antigravity",
+      "exit_code": 0,
+      "smoke_summary": {
+        "availability": "available",
+        "snapshot_kind": "checkpointed_database",
+        "app_process_observed": true,
+        "matching_cached_summaries": 10,
+        "stored_status_counts": {
+          "CASCADE_RUN_STATUS_IDLE": 9,
+          "CASCADE_RUN_STATUS_RUNNING": 1
+        },
+        "database_and_sidecar_stats_unchanged": true,
+        "status_is_live": false,
+        "establishes_ownership": false
+      }
+    }
+  ],
+  "limitations": [
+    "Local cache status is not a live session state or exact worker binding.",
+    "Nonempty WAL or changing main database is explicitly unavailable.",
+    "Source commit and registry submission identify the final committed receipt; this file avoids a self-referential head field.",
+    "Synthetic Git fixture commits use disabled signing/hooks; production source commits retain normal configured signing/hooks.",
+    "No Lean build, lifecycle, integration, deployment, or public readback was performed."
+  ]
+}
