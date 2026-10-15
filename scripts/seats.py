@@ -12,7 +12,7 @@ For every checkout of this repository (git worktree list) this prints the
 branch, its distance from origin/main, how many entries are uncommitted, the
 last commit time, the session number it holds (and whether that is a local
 claim or just the committed value), the newest journal it sees, which agents
-(Claude Code, Codex) have processes working inside it, and which lifecycle,
+(Claude Code, Codex, Gemini CLI, Antigravity) have processes working inside it, and which lifecycle,
 build and deploy scripts are running there. With --live it also reads the
 live dashboard's revision. It changes nothing: every git call skips optional
 locks, so it never rewrites an index; --fetch updates only the
@@ -20,17 +20,22 @@ remote-tracking refs of origin/main and sourcehut/main.
 
 Usage:
   python3 scripts/seats.py [--fetch] [--live] [--json] [--all]
+  --antigravity adds cached local Antigravity session metadata for these
+  workspaces. Stored status is not live activity, a worktree binding or ownership.
   --all also lists checkouts with nothing uncommitted and nothing running
   that are more than 7 days behind (old merge and recovery trees).
 """
 import argparse
+from contextlib import closing
 import datetime as dt
 import json
 import os
 from pathlib import Path
 import re
+import sqlite3
 import subprocess
 import sys
+from urllib.parse import unquote, urlsplit
 import urllib.request
 
 # Read-only: never take index.lock or rewrite another seat's index.
@@ -114,13 +119,28 @@ def process_table():
 
 
 def agent_of(cmd):
-    """'Codex' or 'Claude Code' when CMD is one of those agents, else None."""
+    """Identify known executable positions, never arbitrary argument mentions."""
     heads = [os.path.basename(t) for t in cmd.split()[:2]]
+    if not heads:
+        return None
+    if heads[0].lower() == "antigravity":
+        return "Antigravity"
+    if heads[0] == "gemini" or (heads[0] == "node" and len(heads) > 1
+                                and heads[1] == "gemini.js"
+                                and "/@google/gemini-cli/" in cmd.split()[1]):
+        return "Gemini CLI"
     if "codex" in heads or "/chatgpt/" in cmd.split(" ", 1)[0]:
         return "Codex"
     if "claude" in heads:
         return "Claude Code"
     return None
+
+
+def process_label(cmd):
+    """Keep useful program names without publishing command arguments/secrets."""
+    runners = {"bash", "sh", "python", "python3", "node", "env", "timeout"}
+    names = [os.path.basename(t) for t in cmd.split()[:6]]
+    return " ".join(n for n in names if n in PROCESS_NAMES or n in runners)
 
 
 def processes(checkouts, table):
@@ -145,8 +165,93 @@ def processes(checkouts, table):
         # Match whole program and script names among the first tokens, not
         # arguments that merely mention a path (a grep, sed or du over .lake).
         if PROCESS_NAMES.intersection(os.path.basename(t) for t in cmd.split()[:6]):
-            found[root]["processes"].append({"pid": pid, "cmd": cmd[:120]})
+            found[root]["processes"].append({"pid": pid, "cmd": process_label(cmd)})
     return {r: {"agents": sorted(v["agents"]), "processes": v["processes"]} for r, v in found.items()}
+
+
+def display_text(value, limit=160):
+    """Render metadata as bounded plain text, including in terminal reports."""
+    return re.sub(r"[\x00-\x1f\x7f-\x9f]", " ", str(value or ""))[:limit]
+
+
+def antigravity_metadata(checkouts, database=None):
+    """Read selected summary columns only; never messages, previews or raw blobs.
+
+    Workspace URIs describe the app's workspace, not a conversation's actual
+    shell cwd. A root workspace therefore matches only that root, not all of
+    its linked/nested worktrees. Immutable read-only mode avoids creating WAL
+    sidecars; an active WAL or changed main file makes this snapshot unavailable.
+    """
+    path = Path(database) if database is not None else (
+        Path.home() / ".gemini/antigravity/conversation_summaries.db")
+    path = path.expanduser().resolve()
+    result = {"availability": "unavailable", "source": "local_summary_cache",
+              "status_is_live": False, "establishes_ownership": False,
+              "snapshot_kind": "checkpointed_database", "sessions": []}
+    known = {str(Path(p).resolve()) for p in checkouts}
+
+    def matches(raw):
+        try:
+            uris = json.loads(raw)
+            if not isinstance(uris, list):
+                return []
+            paths = set()
+            for uri in uris:
+                if not isinstance(uri, str):
+                    continue
+                parsed = urlsplit(uri)
+                if (parsed.scheme != "file" or parsed.netloc not in ("", "localhost")
+                        or parsed.query or parsed.fragment):
+                    continue
+                candidate = Path(unquote(parsed.path))
+                if candidate.is_absolute() and str(candidate.resolve()) in known:
+                    paths.add(str(candidate.resolve()))
+            return sorted(paths)
+        except (ValueError, TypeError, OSError):
+            return []
+
+    if not path.is_file():
+        result["reason"] = "summary_database_missing"
+        return result
+    wal = Path(str(path) + "-wal")
+
+    def active_wal():
+        return wal.exists() and wal.stat().st_size > 0
+
+    def fingerprint():
+        stat = path.stat()
+        return stat.st_ino, stat.st_size, stat.st_mtime_ns
+
+    try:
+        before = fingerprint()
+        if active_wal():
+            result["reason"] = "uncheckpointed_wal_present"
+            return result
+        with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro&immutable=1",
+                                     uri=True, timeout=0.25)) as conn:
+            conn.execute("PRAGMA query_only = ON")
+            conn.create_function("matches_checkout", 1, lambda raw: bool(matches(raw)))
+            rows = conn.execute("""SELECT conversation_id, title, last_modified_time,
+                workspace_uris, status, not_fully_idle, killed, parent_conversation_id
+                FROM conversation_summaries WHERE matches_checkout(workspace_uris)
+                ORDER BY last_modified_time DESC LIMIT 100""").fetchall()
+        if before != fingerprint() or active_wal():
+            result["reason"] = "summary_database_changed_during_read"
+            return result
+        result["availability"] = "available"
+        for cid, title, modified, uris, status, busy, killed, parent in rows:
+            result["sessions"].append({
+                "conversation_id": display_text(cid), "title": display_text(title),
+                "last_modified_time": display_text(modified),
+                "workspace_paths": matches(uris), "stored_status": display_text(status),
+                "stored_not_fully_idle": bool(busy) if busy in (0, 1) else None,
+                "stored_killed": bool(killed) if killed in (0, 1) else None,
+                "parent_conversation_id": display_text(parent),
+            })
+        result["limit_reached"] = len(rows) == 100
+    except (sqlite3.Error, OSError) as exc:
+        result["reason"] = type(exc).__name__
+    return result
 
 
 def live_revision(url):
@@ -206,6 +311,8 @@ def main():
     ap.add_argument("--live", action="store_true", help="read the live dashboard revision")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--all", action="store_true", help="include idle trees more than 7 days behind")
+    ap.add_argument("--antigravity", action="store_true",
+                    help="read cached local Antigravity session metadata for known workspaces")
     args = ap.parse_args()
 
     repo = git("rev-parse", "--show-toplevel")
@@ -241,6 +348,10 @@ def main():
               "process_view": bool(table)}
     if fetch_errors:
         report["fetch_errors"] = fetch_errors
+    if args.antigravity:
+        report["antigravity"] = antigravity_metadata([w["path"] for w in wts])
+        report["antigravity"]["app_process_observed"] = any(
+            agent_of(cmd) == "Antigravity" for _, cmd, _ in table.values())
     if args.live:
         url = os.environ.get("PHYSPROOF_DASH_URL") or "https://physproof.thisness.us"
         live = live_revision(url)
@@ -255,8 +366,9 @@ def main():
             warnings.append(f"the primary checkout has {row['uncommitted']} uncommitted entries; "
                             "make session / make end / the loop there will sweep them into one commit")
         if row.get("uncommitted") and row.get("last_commit_hours", 0) > 24 and not busy:
-            warnings.append(f"{row['path']}: {row['uncommitted']} uncommitted entries, no agent or "
-                            f"process, last commit {row['last_commit_hours']} h ago")
+            warnings.append(f"{row['path']}: {row['uncommitted']} uncommitted entries, no recognized "
+                            f"process observed, last commit {row['last_commit_hours']} h ago; "
+                            "this does not establish inactivity or abandonment")
     claims = {}
     for row in rows:
         if row.get("session_claimed") and row.get("session_number"):
@@ -308,9 +420,23 @@ def main():
               f"{row.get('uncommitted', '?')} uncommitted | last commit {row.get('last_commit_hours', '?')} h ago")
         print(f"    {sess}")
         if row.get("agents"):
-            print(f"    agents working here: {', '.join(row['agents'])}")
+            print(f"    agent process ancestry observed here: {', '.join(row['agents'])}")
         for p in row.get("processes", []):
             print(f"    running: [{p['pid']}] {p['cmd']}")
+    if args.antigravity:
+        ag = report["antigravity"]
+        print("\nAntigravity cached session metadata (checkpoint only; not live activity or ownership):")
+        print(f"  availability: {ag['availability']}; app process observed: {ag['app_process_observed']}")
+        if ag.get("reason"):
+            print(f"  reason: {ag['reason']}")
+        for session in ag["sessions"]:
+            print(f"  {session['title'] or '(untitled)'} [{session['conversation_id']}]")
+            print(f"    stored: {session['stored_status'] or '(unknown)'}, "
+                  f"not_fully_idle={session['stored_not_fully_idle']}, killed={session['stored_killed']}; "
+                  f"modified {session['last_modified_time'] or '(unknown)'}")
+            print(f"    app workspace: {', '.join(session['workspace_paths'])}")
+        if ag.get("limit_reached"):
+            print("  Showing at most 100 matching cached summaries.")
     if warnings:
         print("\nWarnings:")
         for w in warnings:
