@@ -377,6 +377,8 @@ import PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry
 import PhysProof.Physics.QFT.Constructive.WilsonFiniteTorusSign
 import PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionBounds
 import PhysProof.Physics.QFT.Constructive.WilsonEvenTorusReflection
+import PhysProof.Physics.QFT.Constructive.WilsonEvenTorusLinkReflection
+import PhysProof.Physics.QFT.Constructive.WilsonEvenTorusRectangleTower
 import PhysProof.Physics.QFT.Constructive.WilsonBlockResampling
 import PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation
 import PhysProof.Physics.QFT.Constructive.WilsonBlockL2
