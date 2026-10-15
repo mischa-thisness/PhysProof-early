@@ -374,6 +374,7 @@ import PhysProof.Physics.QFT.Constructive.WilsonOpenPathSelection
 import PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse
 import PhysProof.Physics.QFT.Constructive.WilsonFullPlaquetteSign
 import PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry
+import PhysProof.Physics.QFT.Constructive.WilsonFiniteTorusSign
 import PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionBounds
 import PhysProof.Physics.QFT.Constructive.WilsonEvenTorusReflection
 import PhysProof.Physics.QFT.Constructive.WilsonBlockResampling

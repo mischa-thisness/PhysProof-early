@@ -30,6 +30,11 @@ source_reviews={
         'reviewed':'2026-10-13',
         'scope':'The added finite-state Margolus-Levitin result preserves the recorded coefficients and the guide\'s Mandelstam-Tamm claim. The support file still provides theoretical reference values, not independent laboratory confirmation. No application-card claim is expanded.',
     },
+    'PhysProof/Physics/Quantum/HilbertSpaceQM.lean': {
+        'revision':'5218f5a8c61abfd987aa64125819a5d1102e9ed6',
+        'reviewed':'2026-10-14',
+        'scope':'Only REFERENCES comment metadata (DOI/URL fields) was repaired; all Lean declarations, Mandelstam-Tamm / Robertson statements, and proofs are byte-unchanged.',
+    },
 }
 cards=[]
 audit=[]

@@ -106,7 +106,7 @@ async function main() {
     // Explainer belongs only to overflow navigation.
     const headerLinks = await page.$$eval('.pp-header-nav > a', els => els.map(el => ({ text: el.textContent, href: el.getAttribute('href') })));
     assert.ok(!headerLinks.some(x => /explainer/i.test(x.text) || x.href?.includes('spectral-gap')));
-    assert.ok(headerLinks.some(x => x.href === '/progress'));
+    assert.ok(!headerLinks.some(x => x.href === '/progress'), 'Progress is reached from Live and overflow navigation');
     await page.click('#nav-more-btn');
     const explainer = await page.$('#nav-more-popover a[href="/explain/spectral-gap"]');
     assert.ok(explainer, 'Explainer remains in More');
