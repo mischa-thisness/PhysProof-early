@@ -1032,7 +1032,7 @@ export default {
       // port with image support.
       if (path === '/astra-nature' || path === '/astra-nature/') {
         const body = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GPT-6 Astra · Nature — PhysProof</title><style>' + STORY_CSS + '</style></head><body><main class="story-sheet">' + renderMd(ASTRA_NATURE_MD) + '</main></body></html>';
-        return new Response(withChrome(body, '/astra-nature'), { headers: withSecurityHeaders({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' }) });
+        return new Response(withChrome(withLeanRefs(body), '/astra-nature'), { headers: withSecurityHeaders({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' }) });
       }
       if (path.startsWith('/story/')) {
         const storyKey = path.slice('/story/'.length).replace(/\/$/, '');
