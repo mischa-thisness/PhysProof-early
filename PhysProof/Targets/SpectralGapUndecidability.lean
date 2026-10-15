@@ -146,41 +146,16 @@ OPEN: Jaffe & Witten 2000
   "Quantum Yang-Mills Theory. Undecidability does not imply the YM mass gap"
 
 PAPER: Standard computability theory
-  url: https://doi.org/10.1201/9781315275789-6
-  doi: 10.1201/9781315275789-6
-  arxiv: hep-th/0201092v1
-  abstract: We show the Standard Model and SuperString Theories can be naturally based on a Quantum Computer foundation. The Standard Model of elementary particles can be viewed as defining a Quantum Computer Grammar and language. A Quantum Computer in a cert...
-  open_access: https://arxiv.org/pdf/hep-th/0201092v1
 
 PAPER: Standard tensor product construction for lattice models
-  url: https://doi.org/10.1103/physreve.107.054116
-  doi: 10.1103/physreve.107.054116
-  cited_by: 3
 
 PAPER: Standard linear algebra (conjugate transpose of Kronecker product)
-  url: https://doi.org/10.1016/j.laa.2006.02.020
-  doi: 10.1016/j.laa.2006.02.020
-  cited_by: 4
 
 PAPER: Standard lattice quantum mechanics
-  url: https://doi.org/10.1002/9783527617432.ch11
-  doi: 10.1002/9783527617432.ch11
-  arxiv: 2406.07629v2
-  abstract: We describe a new exact lattice bosonization of matrix quantum mechanics (equivalently of non-relativistic fermions) that is valid for arbitrary rank N of the matrix, based on an exact operator bosonization introduced earlier in [1]. The trace ide...
-  open_access: https://arxiv.org/pdf/2406.07629v2
 
 PAPER: Standard linear algebra
-  url: https://doi.org/10.1016/0024-3795(85)90200-9
-  doi: 10.1016/0024-3795(85)90200-9
-  arxiv: 1101.1449v4
-  abstract: We introduce two-sorted theories in the style of [CN10] for the complexity classes \oplusL and DET, whose complete problems include determinants over Z2 and Z, respectively. We then describe interpretations of Soltys' linear algebra theory LAp ove...
-  cited_by: 14
-  open_access: https://doi.org/10.2168/LMCS-8(1:25)2012
 
 PAPER: Standard quantum mechanics, e.g., Sakurai Ch. 1
-  url: https://doi.org/10.1017/9781108499996
-  doi: 10.1017/9781108499996
-  cited_by: 318
 
 PAPER: [Hastings & Koma, Commun. Math. Phys. 265 (2006); Nachtergaele & Sims](https://arxiv.org/abs/math-ph/0507008)
   url: https://arxiv.org/abs/math-ph/0507008
@@ -196,8 +171,6 @@ PAPER: Cubitt, Perez-Garcia & Wolf, arXiv:1502.04573, Theorem 1
   cited_by: 9
 
 PAPER: Standard linear algebra; effectivity of algebraic number arithmetic
-  url: https://doi.org/10.1090/coll/007/02
-  doi: 10.1090/coll/007/02
 -/
 
 /- NARRATIVE

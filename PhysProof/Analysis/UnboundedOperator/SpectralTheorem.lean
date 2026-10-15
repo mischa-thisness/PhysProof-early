@@ -102,9 +102,8 @@ breaks: Discrete pigment bars suggest a finite list of outcomes; the real theore
 
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol I
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
   "Chapter VII-VIII, spectral theorem for unbounded self-adjoint operators via projection-valued measures"
 
 PAPER: von Neumann, Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren, Math. Ann. 102 (1930)
@@ -114,33 +113,28 @@ PAPER: von Neumann, Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatore
   "Original spectral theorem for unbounded operators in Hilbert space"
 
 PAPER: Reed & Simon Vol I, proof of Thm VIII.4
-  url: https://doi.org/10.1007/978-3-540-36392-7_8
-  doi: 10.1007/978-3-540-36392-7_8
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: Reed & Simon Vol I, Thm VIII.4; Schmüdgen, Thm 5.8
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: Reed & Simon Vol I, Thm VIII.6 uniqueness proof
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: Reed & Simon Vol I, Theorem VIII.6
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 349
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: [Reed & Simon Vol I, Theorem VIII.5](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
-  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: Reed & Simon Vol I, Theorem VIII.5(d)
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 -/
 
 /- NARRATIVE

@@ -70,55 +70,42 @@ breaks: the staircase-onto-curve image shows number-line refinement but hides th
 
 /- REFERENCES
 PAPER: Reed & Simon Vol. I, Thm VII.2 (Borel functional calculus)
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 349
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: Reed & Simon Vol. I, Thm VII.2
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: Reed & Simon Vol. I, Thm VII.2 (spectral integral convergence)
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 349
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: Standard Riemann sum refinement, one-step version
-  url: https://doi.org/10.1142/s0219691322500606
-  doi: 10.1142/s0219691322500606
-  cited_by: 3
 
 PAPER: Standard partition refinement for Riemann-Stieltjes integrals
-  url: https://doi.org/10.14711/thesis-b781816
-  doi: 10.14711/thesis-b781816
 
 PAPER: Reed & Simon Vol. I, Sec. VII.2
   url: https://doi.org/10.6028/nbs.ir.84-3000
   doi: 10.6028/nbs.ir.84-3000
 
 PAPER: Reed & Simon Vol. I, Thm VIII.5
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 349
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: Reed & Simon Vol. I, Thm VIII.4, proof of domain density
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: Standard Hilbert space Pythagoras
-  url: https://doi.org/10.1016/0016-0032(71)90075-5
-  doi: 10.1016/0016-0032(71)90075-5
 
 PAPER: Reed & Simon Vol. I, proof of Thm VIII.4
-  url: https://doi.org/10.1007/978-3-540-36392-7_8
-  doi: 10.1007/978-3-540-36392-7_8
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: [Reed & Simon, Methods of Modern Mathematical Physics Vol. I: Functional Analysis](https://scholar.google.com/scholar?q=Reed%20%26%20Simon%2C%20Methods%20of%20Modern%20Mathematical%20Physics%20Vol.%20I%3A%20Functional%20Analysis)
-  url: https://scholar.google.com/scholar?q=Reed%20%26%20Simon%2C%20Methods%20of%20Modern%20Mathematical%20Physics%20Vol.%20I%3A%20Functional%20Analysis
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 -/
 
 import PhysProof.Analysis.UnboundedOperator.Spectrum

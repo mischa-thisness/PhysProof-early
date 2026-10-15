@@ -75,41 +75,28 @@ breaks: Shrinking brackets capture the Cauchy rate and the limit, but the arithm
 /- REFERENCES
 TEXTBOOK: Weihrauch, Computable Analysis: An Introduction
   url: https://doi.org/10.1007/978-3-642-56999-9
-  doi: 10.1007/978-3-642-56999-9_9
-  cited_by: 383
+  doi: 10.1007/978-3-642-56999-9
   "Type Two Effectivity (TTE) framework for computable analysis"
 
 TEXTBOOK: Bishop & Bridges, Constructive Analysis
   url: https://doi.org/10.1007/978-3-642-61667-9
   doi: 10.1007/978-3-642-61667-9
-  abstract: This paper deals with certain fundamental results about affine hulls and simplices in a real normed linear space. The framework of the paper is Bishop's constructive mathematics, which, with its characteristic interpretation of existence as constr...
   cited_by: 1
   "Constructive approach to real analysis without Classical.choice"
 
 PAPER: Weihrauch, Computable Analysis, Theorem 4.3.1
   url: https://doi.org/10.1007/978-3-642-56999-9_9
   doi: 10.1007/978-3-642-56999-9_9
-  arxiv: 1707.03202v4
-  abstract: We provide a self-contained introduction into Weihrauch complexity and its applications to computable analysis. This includes a survey on some classification results and a discussion of the relation to other approaches.
   cited_by: 3
-  open_access: https://arxiv.org/pdf/1707.03202v4
 
 PAPER: Mathlib.Data.Real.Basic (Real.ofCauchy)
-  url: https://doi.org/10.1007/bfb0008325
-  doi: 10.1007/bfb0008325
 
 PAPER: Weihrauch, Computable Analysis, Proposition 4.1.4
   url: https://doi.org/10.1007/978-3-642-56999-9_9
   doi: 10.1007/978-3-642-56999-9_9
-  arxiv: 1707.03202v4
-  abstract: We provide a self-contained introduction into Weihrauch complexity and its applications to computable analysis. This includes a survey on some classification results and a discussion of the relation to other approaches.
   cited_by: 1482
-  open_access: https://arxiv.org/pdf/1707.03202v4
 
 PAPER: Standard real analysis (Rudin, PMA, Thm 3.3)
-  url: https://doi.org/10.2307/2348852
-  doi: 10.2307/2348852
-  cited_by: 154
 -/
 
 /- NARRATIVE

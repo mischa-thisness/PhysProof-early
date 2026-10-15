@@ -112,18 +112,11 @@ PAPER: Cubitt, Perez-Garcia & Wolf 2015
   "Undecidability of the Spectral Gap. Nature 528: 207-211. The general spectral gap problem is undecidable, yet specific instances (silicon band gap, QCD mass gap) are resolved."
 
 TEXTBOOK: Ashcroft & Mermin, Solid State Physics (1976)
-  url: https://doi.org/10.1126/science.197.4305.753-a
-  doi: 10.1126/science.197.4305.753-a
-  cited_by: 1
   "Chapter 28: Band theory of semiconductors. The silicon band gap (~1.1 eV) at the other end of the hierarchy that enables the transistors running this proof."
 
 PAPER: Wilson 1974
   url: https://doi.org/10.1103/PhysRevD.10.2445
-  doi: 10.1007/978-1-349-02417-9
-  arxiv: 1412.1355v1
-  abstract: The study of active region tilt angles and their variations in different time scales plays an important role in revealing the subsurface dynamics of magnetic flux ropes and in understanding the dynamo mechanism. In order to reveal the exact charac...
-  cited_by: 121
-  open_access: https://doi.org/10.1093/mnras/stu2572
+  doi: 10.1103/PhysRevD.10.2445
   "Confinement of Quarks. Phys. Rev. D 10: 2445. Color confinement in QCD: the mass gap implies quarks are permanently bound into hadrons, which form atoms, which form crystals."
 
 PAPER: [Hastings & Koma, Commun. Math. Phys. 265 (2006); Nachtergaele & Sims](https://arxiv.org/abs/math-ph/0507008)

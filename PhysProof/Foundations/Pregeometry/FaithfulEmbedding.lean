@@ -55,8 +55,8 @@ PAPER: Malament, "The class of continuous timelike curves determines the topolog
   "Causal isomorphism implies conformal isometry -- the key theorem for order-determines-geometry"
 
 PAPER: Bombelli, Meyer, "The origin of Lorentzian geometry", Phys. Lett. A 141 (1989) 226-228
-  url: https://arxiv.org/abs/gr-qc/0405044
-  arxiv: gr-qc/0405044
+  url: https://doi.org/10.1016/0375-9601(89)90474-X
+  doi: 10.1016/0375-9601(89)90474-X
   cited_by: 80
   "Addresses uniqueness of faithful embeddings for causal sets"
 

@@ -75,13 +75,10 @@ breaks: the band-in-window image conveys interval containment but hides that the
 /- REFERENCES
 TEXTBOOK: Taylor, "An Introduction to Error Analysis", University Science Books, 2nd ed. (1997)
   url: https://www.uscibooks.com/taylornb.htm
-  doi: 10.1063/1.882103
-  cited_by: 6200
   "Standard treatment of measurement uncertainty, error propagation, and interval containment"
 
 TEXTBOOK: Bevington & Robinson, "Data Reduction and Error Analysis for the Physical Sciences", McGraw-Hill, 3rd ed. (2003)
   url: https://www.mhprofessional.com/9780072472271-usa-data-reduction-and-error-analysis-for-the-physical-sciences
-  doi: 10.1063/1.4823194
   "Interval-based consistency testing and chi-squared goodness of fit"
 -/
 

@@ -298,8 +298,6 @@ PAPER: Bishop, Reppy, "Study of the Superfluid Transition in Two-Dimensional 4He
   "First experimental observation of the Kosterlitz-Thouless universal jump in superfluid density in 2D 4He films."
 
 TEXTBOOK: Tinkham, "Introduction to Superconductivity", Dover (2nd ed., 2004), ISBN 978-0486435039
-  url: ""
-  doi: ""
   "Standard reference for BCS/Pippard coherence lengths; Al has xi_0 ≈ 1600 nm. No DOI: the 10.1007/b97452 previously given here resolves to an unrelated Fourier-analysis book (repaired s921)"
 -/
 

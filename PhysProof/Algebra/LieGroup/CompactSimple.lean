@@ -111,14 +111,11 @@ TEXTBOOK: Brocker & tom Dieck, Representations of Compact Lie Groups, Springer 1
   "Ch. I, Def. 3.11: simple Lie group definition \"
 
 TEXTBOOK: Adams, Lectures on Lie Groups, University of Chicago Press 1969
-  url: https://doi.org/10.1112/s0024609398244742
-  doi: 10.1112/s0024609398244742
   "Classification of compact simple Lie groups: A_n, B_n, C_n, D_n, G2, F4, E6, E7, E8"
 
 TEXTBOOK: Hall, Lie Groups, Lie Algebras, and Representations (2nd ed.), Springer 2015
   url: https://doi.org/10.1007/978-3-319-13467-3
-  doi: 10.1007/978-3-319-13467-3_9
-  cited_by: 5
+  doi: 10.1007/978-3-319-13467-3
   "Ch. 7: root systems and Dynkin diagrams; Ch. 8: classification of simple Lie algebras"
 
 PAPER: Killing, Die Zusammensetzung der stetigen endlichen Transformationsgruppen, 1888-1890
@@ -149,8 +146,7 @@ PAPER: Knapp, Lie Groups Beyond an Introduction, Cor. IV.4.29
 
 PAPER: [Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)
   url: https://link.springer.com/book/10.1007/978-3-319-13467-3
-  doi: 10.1007/978-1-4757-2453-0_1
-  cited_by: 6
+  doi: 10.1007/978-3-319-13467-3
 
 PAPER: Knapp, Lie Groups Beyond an Introduction, Ch. VI
   url: https://doi.org/10.1007/978-1-4757-2453-0
@@ -160,9 +156,6 @@ PAPER: Knapp, Lie Groups Beyond an Introduction, Ch. VI
 PAPER: Knapp, Ch. IV
 
 PAPER: Golub & Van Loan, Matrix Computations, §5.1
-  url: https://doi.org/10.1137/1028073
-  doi: 10.1137/1028073
-  cited_by: 19
 
 PAPER: Artin, Algebra, Ch. 5; Hall, Lie Groups, Prop. 1.19
   url: https://doi.org/10.1007/978-3-0348-9124-0
@@ -172,19 +165,18 @@ PAPER: Artin, Algebra, Ch. 5; Hall, Lie Groups, Prop. 1.19
 PAPER: Artin, Algebra, Ch. 5
   url: https://doi.org/10.1007/978-3-0348-9124-0
   doi: 10.1007/978-3-0348-9124-0
-  open_access: https://arxiv.org/pdf/0911.5129v3
 
 PAPER: Hall, Lie Groups, Prop. 3.23
-  url: https://doi.org/10.1007/978-0-387-21554-9_1
-  doi: 10.1007/978-0-387-21554-9_1
+  url: https://doi.org/10.1007/978-3-319-13467-3
+  doi: 10.1007/978-3-319-13467-3
 
 PAPER: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1 (https://doi.org/10.1007/978-3-319-13467-3)
   url: https://doi.org/10.1007/978-3-319-13467-3
   doi: 10.1007/978-3-319-13467-3
 
 PAPER: Hall, Lie Groups, Cor. 3.47
-  url: https://doi.org/10.1007/978-0-387-21554-9_1
-  doi: 10.1007/978-0-387-21554-9_1
+  url: https://doi.org/10.1007/978-3-319-13467-3
+  doi: 10.1007/978-3-319-13467-3
 -/
 
 /- NARRATIVE

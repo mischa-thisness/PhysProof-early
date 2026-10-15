@@ -169,15 +169,11 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 PAPER: Wheeler 1990
   url: https://philpapers.org/rec/WHEIPQ
-  abstract: This report reviews what quantum physics and information theory have to tell us about the age-old question, How come existence? No escape is evident from four conclusions: (1) The world cannot be a giant machine, ruled by any preestablished continuum ph...
   "Information, Physics, Quantum: The Search for Links. Proc. 3rd Int. Symposium on Foundations of Quantum Mechanics, Tokyo 1989, pp. 354-368; reprinted in Zurek (ed.), Complexity, Entropy, and the Physics of Information, Addison-Wesley 1990. No DOI or arXiv identifier exists for this paper. The foundational 'It from Bit' thesis that this file makes self-referential: the universe as a participatory computation."
 
 PAPER: Landauer 1961
   url: https://doi.org/10.1147/rd.53.0183
-  doi: 10.1126/science.134.3489.1572
-  arxiv: 1607.04802v2
-  abstract: The erasure of a classical bit of information is a dissipative process. The minimum heat produced during this operation has been theorized by Rolf Landauer in 1961 to be equal to $k_B T \ln 2$ and takes the name of Landauer limit, Landauer reset o...
-  open_access: https://doi.org/10.1038/srep34039
+  doi: 10.1147/rd.53.0183
   "Irreversibility and Heat Generation in the Computing Process. IBM J. Res. Dev. 5(3): 183-191. The Landauer bridge: kT ln 2 minimum energy per irreversible bit erasure connects computation to physics."
 
 TEXTBOOK: Zuse, Rechnender Raum (1969)
@@ -187,29 +183,21 @@ TEXTBOOK: Zuse, Rechnender Raum (1969)
   "Calculating Space. The universe as a cellular automaton; the first formal proposal of digital physics."
 
 PAPER: Fredkin 2003
-  url: https://doi.org/10.1007/BF02551274
-  doi: 10.3233/icg-1984-7208
+  url: https://doi.org/10.1023/A:1024443232206
+  doi: 10.1023/A:1024443232206
   "An Introduction to Digital Philosophy. Int. J. Theor. Phys. 42(2): 189-247. Extends Zuse's thesis to reversible computation and conservative logic."
 
 PAPER: Carneiro 2024
   url: https://arxiv.org/abs/2403.14064
-  doi: 10.29327/5416256
   arxiv: 2407.07171v3
-  abstract: Esta edição apresenta uma reunião de artigos diversos que foram submetidos ao longo do ano e demandavam atenção. Após avaliação de pareceristas, a seleção publicada aqui resulta em um conjunto heterogêneo de temas e perspectivas interdisciplinares...
   open_access: https://arxiv.org/pdf/2407.07171v3
   "Lean4Lean: Formalizing the Metatheory of Lean 4 in Lean 4. Verified the Lean kernel's reduction rules (beta, delta, iota, zeta, eta) that this file identifies with physical operations."
 
 TEXTBOOK: Curry-Howard Correspondence
   url: https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence
-  doi: 10.70675/9fda62afzbeeez4dbez8c26zb1cf3b884efe
-  arxiv: 1912.10961v1
-  abstract: The Curry-Howard Correspondence has a long history, and still is a topic of active research. Though there are extensive investigations into the subject, there doesn't seem to be a definitive formulation of this result in the level of generality th...
-  open_access: https://arxiv.org/pdf/1912.10961v1
   "The propositions-as-types principle: proofs are programs, types are propositions. The theoretical foundation for 'the universe is a type checker.'"
 
 PAPER: Church-Turing thesis + TuringComplete.lean
-  url: https://doi.org/10.1007/978-0-387-49970-3_2
-  doi: 10.1007/978-0-387-49970-3_2
 -/
 
 /- NARRATIVE

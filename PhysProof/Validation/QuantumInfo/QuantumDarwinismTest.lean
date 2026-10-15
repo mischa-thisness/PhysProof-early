@@ -107,6 +107,58 @@ entanglement class, not the plateau shape directly.
   doi: "10.1016/j.scib.2019.03.032"
   year: 2019
   lab: "USTC Hefei"
+- name: qd_photonic_pointer_coherence_A
+  display_name: "QD pointer-basis relative-entropy coherence C(ρ_S) (setting θ→A)"
+  lean_def: qdPhotonicPointerCoherenceA
+  value: 0.001
+  uncertainty: 0.004
+  unit: "bits"
+  theory_bound: "[-0.01, 0.05]"
+  theory_bound_name: "Einselection pointer-basis decoherence suppression"
+  pass: true
+  reference: "Chen et al., Science Bulletin 64, 580-585 (2019); arXiv:1808.07388 L145"
+  doi: "10.1016/j.scib.2019.03.032"
+  year: 2019
+  lab: "USTC Hefei"
+- name: qd_photonic_pointer_coherence_B
+  display_name: "QD pointer-basis relative-entropy coherence C(ρ_S) (setting θ→B)"
+  lean_def: qdPhotonicPointerCoherenceB
+  value: 0.020
+  uncertainty: 0.006
+  unit: "bits"
+  theory_bound: "[-0.01, 0.05]"
+  theory_bound_name: "Einselection pointer-basis decoherence suppression"
+  pass: true
+  reference: "Chen et al., Science Bulletin 64, 580-585 (2019); arXiv:1808.07388 L145"
+  doi: "10.1016/j.scib.2019.03.032"
+  year: 2019
+  lab: "USTC Hefei"
+-/
+
+/- REFERENCES
+PAPER: Chen et al., "Emergence of classical objectivity of quantum Darwinism in a photonic quantum simulator", Science Bulletin 64, 580-585 (2019)
+  url: https://doi.org/10.1016/j.scib.2019.03.032
+  doi: 10.1016/j.scib.2019.03.032
+  arxiv: 1808.07388
+  "Six-photon quantum Darwinism simulator: branching-state fidelities F_A = 0.859 +- 0.002, F_B = 0.703 +- 0.004 (L131) and pointer-basis relative-entropy coherences C(rho_S) = 0.001 +- 0.004 bits (setting A) and 0.020 +- 0.006 bits (setting B) (L145)"
+
+PAPER: Touil et al., "Observation of quantum Darwinism with superconducting circuits", Science Advances 11, eadx6857 (2025)
+  url: https://doi.org/10.1126/sciadv.adx6857
+  doi: 10.1126/sciadv.adx6857
+  arxiv: 2504.00781
+  "Superconducting-circuit observation of the classical plateau and full-environment mutual-information rise (~1.83 H_S vs theoretical ceiling 2 H_S; PMID 40749052, PMC12315987)"
+
+PAPER: Gühne & Tóth, "Entanglement detection", Phys. Rep. 474, 1-75 (2009)
+  url: https://doi.org/10.1016/j.physrep.2009.02.004
+  doi: 10.1016/j.physrep.2009.02.004
+  arxiv: 0811.2803
+  "Section 6.3: GHZ-class biseparability ceiling F <= 1/2"
+
+PAPER: Zurek, "Quantum Darwinism", Nature Physics 5, 181-188 (2009)
+  url: https://doi.org/10.1038/nphys1202
+  doi: 10.1038/nphys1202
+  arxiv: 0903.5082
+  "Foundational review of quantum Darwinism, einselection, and the classical plateau I(S:F) = H_S"
 -/
 
 import PhysProof.Validation.TestablePrediction
@@ -123,7 +175,15 @@ Verbatim from Chen et al. (2019): "For setting θ→A, the quantum state
 fidelity is 0.859±0.002 and the purity is 0.777±0.004. For setting
 θ→B, the quantum state fidelity is 0.703±0.004." The two settings
 realize stronger/weaker decoherence regimes of the six-photon
-branching state (1 system + 5 environment photons). -/
+branching state (1 system + 5 environment photons).
+
+Furthermore, line 145 of the primary arXiv source (`arXiv:1808.07388`,
+`Quantum_Darwinism_main.tex`) reports the system pointer-basis
+decoherence via the relative-entropy coherence
+`C(ρ_S) = H_cl(ρ_S) - H(ρ_S)`:
+`0.001 ± 0.004` bits for setting `θ→A` and `0.020 ± 0.006` bits for
+setting `θ→B`, directly quantifying einselection (suppression of
+off-diagonal pointer-basis superpositions). -/
 
 /-- Six-photon branching-state fidelity, setting θ→A (strong
 decoherence). Chen et al. 2019. -/
@@ -148,6 +208,49 @@ def qdPhotonicBranchingFidelityB : Measurement where
   uncertainty := 4/1000
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless
+
+/-- System pointer-basis relative-entropy coherence `C(ρ_S) = H_cl(ρ_S) - H(ρ_S)`
+in bits for setting θ→A (strong decoherence): `0.001 ± 0.004` bits
+(Chen et al. 2019, `arXiv:1808.07388` L145). -/
+def qdPhotonicPointerCoherenceA : Measurement where
+  experimentName := "QD pointer-basis relative-entropy coherence C(ρ_S), setting θ→A"
+  source := "Chen et al., Science Bulletin 64, 580-585 (2019); arXiv:1808.07388 L145"
+  doi := "10.1016/j.scib.2019.03.032"
+  year := 2019
+  value := 1/1000
+  uncertainty := 4/1000
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- System pointer-basis relative-entropy coherence `C(ρ_S) = H_cl(ρ_S) - H(ρ_S)`
+in bits for setting θ→B (weaker decoherence): `0.020 ± 0.006` bits
+(Chen et al. 2019, `arXiv:1808.07388` L145). -/
+def qdPhotonicPointerCoherenceB : Measurement where
+  experimentName := "QD pointer-basis relative-entropy coherence C(ρ_S), setting θ→B"
+  source := "Chen et al., Science Bulletin 64, 580-585 (2019); arXiv:1808.07388 L145"
+  doi := "10.1016/j.scib.2019.03.032"
+  year := 2019
+  value := 20/1000
+  uncertainty := 6/1000
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **Einselection pointer-basis decoherence suppression:** both settings'
+measured relative-entropy coherences `C(ρ_S)` lie inside `[-0.01, 0.05]` bits
+(with setting A consistent with zero at `0.001 ± 0.004` bits and strictly
+more decohered than setting B's lower bound `0.020 - 0.006 = 0.014` bits). -/
+theorem qd_photonic_pointer_coherence_suppressed :
+    qdPhotonicPointerCoherenceA.consistentWith (Set.Icc (-1/100 : ℝ) (5/100)) ∧
+    qdPhotonicPointerCoherenceB.consistentWith (Set.Icc (-1/100 : ℝ) (5/100)) ∧
+    qdPhotonicPointerCoherenceA.disjointFrom qdPhotonicPointerCoherenceB := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [Measurement.consistentWith_Icc_iff]
+    constructor <;> norm_num [qdPhotonicPointerCoherenceA]
+  · rw [Measurement.consistentWith_Icc_iff]
+    constructor <;> norm_num [qdPhotonicPointerCoherenceB]
+  · apply Measurement.disjointFrom_of_upper_lt_lower
+    simp [qdPhotonicPointerCoherenceA, qdPhotonicPointerCoherenceB]
+    norm_num
 
 /-! ## Part II: Testable predictions
 
@@ -248,6 +351,9 @@ theorem ghz_model_ceiling_ratio_two :
 
 #check qdPhotonicBranchingFidelityA
 #check qdPhotonicBranchingFidelityB
+#check qdPhotonicPointerCoherenceA
+#check qdPhotonicPointerCoherenceB
+#check qd_photonic_pointer_coherence_suppressed
 #check qdPhotonicObjectivityTestA_consistent
 #check qdPhotonicObjectivityTestB_consistent
 #check qd_photonic_falsifies_biseparability
@@ -259,6 +365,7 @@ end PhysProof
 -- ============================================================
 -- Sorry regression guards
 namespace PhysProof
+assert_no_sorry qd_photonic_pointer_coherence_suppressed
 assert_no_sorry qdPhotonicObjectivityTestA_consistent
 assert_no_sorry qdPhotonicObjectivityTestB_consistent
 assert_no_sorry qd_photonic_falsifies_biseparability

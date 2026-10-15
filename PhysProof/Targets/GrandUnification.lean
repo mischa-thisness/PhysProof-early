@@ -86,13 +86,11 @@ breaks: The dashed slab conflates a merely-stated hypothesis with a named-axiom 
 
 /- REFERENCES
 PAPER: Jaffe & Witten (2000); Georgi & Glashow (1974); Baez & Huerta (2010)
-  url: https://doi.org/10.1103/physrevlett.37.398
-  doi: 10.1103/physrevlett.37.398
-  cited_by: 168
 
 PAPER: Georgi (1974); Baez & Huerta (2010)
-  url: https://doi.org/10.2307/j.cttq955w.10
-  doi: 10.2307/j.cttq955w.10
+  url: https://doi.org/10.1090/S0273-0979-10-01294-2
+  doi: 10.1090/S0273-0979-10-01294-2
+  arxiv: 0904.1556
 -/
 
 import Mathlib

@@ -160,25 +160,23 @@ not the proposition.
 
 /- REFERENCES
 TEXTBOOK: Streater & Wightman, PCT, Spin and Statistics, and All That (1964)
-  url: https://doi.org/10.1126/science.145.3631.475
-  doi: 10.1126/science.145.3631.475
+  url: https://doi.org/10.1515/9781400884230
+  doi: 10.1515/9781400884230
   "Definitive reference. Theorem 4-3 gives the CPT theorem."
 
 PAPER: Jost, A remark on the C.T.P. theorem, Helv. Phys. Acta 30 (1957) 409
   url: https://doi.org/10.5169/seals-112823
-  doi: 10.4064/aa110-1-5
+  doi: 10.5169/seals-112823
   "The definitive proof using analytic continuation to Jost points"
 
 PAPER: Lüders, On the equivalence of invariance under time reversal and under
-  url: https://doi.org/10.1007/BF02750680
-  doi: 10.1007/978-94-007-2739-7_911
   "First proof for spin-0 and spin-1/2 fields"
 
 EXPERIMENT: CPLEAR Collaboration (Angelopoulos et al.), K0-K0bar mass and
-  decay-width differences: CPLEAR evaluation, Phys. Lett. B 471, 332 (1999)
   url: https://doi.org/10.1016/S0370-2693(99)01333-7
   doi: 10.1016/S0370-2693(99)01333-7
   cited_by: 22
+  decay-width differences: CPLEAR evaluation, Phys. Lett. B 471, 332 (1999)
   "CPLEAR's unitarity-based two-sided evaluation (m_K0 - m_K0bar)/m_avg =
    (-3 +- 4)e-18; the tighter one-sided |dm|/m_avg < 6e-19 (90% CL) quoted in
    the PDG kaon listing is the PDG's own Bell-Steinberger evaluation (PDG 12 =
@@ -189,23 +187,18 @@ EXPERIMENT: CPLEAR Collaboration (Angelopoulos et al.), K0-K0bar mass and
 
 PAPER: Jost (1957), Lüders (1954), Streater & Wightman Ch.4
   url: https://en.wikipedia.org/wiki/CPT_symmetry
-  doi: 10.4249/scholarpedia.7123
 
 PAPER: Streater & Wightman Ch. 1
-  url: https://doi.org/10.1126/science.145.3631.475
-  doi: 10.1126/science.145.3631.475
+  url: https://doi.org/10.1515/9781400884230
+  doi: 10.1515/9781400884230
 
 PAPER: Jost (1957), Streater & Wightman Ch. 4, Thm 4-3
-  url: https://doi.org/10.4249/scholarpedia.7123
-  doi: 10.4249/scholarpedia.7123
 
 PAPER: Streater & Wightman, Thm 4-4
-  url: https://doi.org/10.1126/science.145.3631.475
-  doi: 10.1126/science.145.3631.475
+  url: https://doi.org/10.1515/9781400884230
+  doi: 10.1515/9781400884230
 
 PAPER: Streater & Wightman, Thm 4-3, property (2)
-  url: https://doi.org/10.4249/scholarpedia.7123
-  doi: 10.4249/scholarpedia.7123
 -/
 
 /- NARRATIVE

@@ -53,8 +53,6 @@ breaks: The vending-machine image undersells that this is an exhaustive machine-
 
 /- REFERENCES
 PAPER: GapDetector.lean lines 484-504 (scan loop body)
-  url: https://doi.org/10.5040/9781350875371
-  doi: 10.5040/9781350875371
 -/
 
 import PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative

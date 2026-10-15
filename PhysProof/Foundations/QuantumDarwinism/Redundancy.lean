@@ -90,10 +90,7 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 PAPER: Zurek 2009
   url: https://doi.org/10.1038/nphys1202
-  doi: 10.1103/physics.2.54
-  arxiv: 1001.2563v1
-  abstract: These TASI lectures consider low mass hidden sectors from Hidden Valleys, Quirks and Unparticles. We show how each corresponds to a different limit of the same class of models: hidden sectors with non-abelian gauge groups with mass gaps well below...
-  open_access: https://arxiv.org/pdf/1001.2563v1
+  doi: 10.1038/nphys1202
   "Quantum Darwinism. Nature Physics 5: 181-188."
 
 PAPER: Blume-Kohout & Zurek 2006
@@ -109,13 +106,12 @@ PAPER: Brandão, Piani & Horodecki 2015
   "Generic Emergence of Classical Features in Quantum"
 
 PAPER: Zurek (2009), Eq. (1)
-  url: https://doi.org/10.1103/physics.2.54
-  doi: 10.1103/physics.2.54
+  url: https://doi.org/10.1038/nphys1202
+  doi: 10.1038/nphys1202
 
 PAPER: Blume-Kohout & Zurek (2006), Theorem 1
-  url: https://doi.org/10.1103/physrevlett.101.240405
-  doi: 10.1103/physrevlett.101.240405
-  cited_by: 67
+  url: https://doi.org/10.1103/PhysRevA.73.062310
+  doi: 10.1103/PhysRevA.73.062310
 
 PAPER: Brandão, Piani & Horodecki (2015), §II; Hayden et al. (2006)
   url: https://doi.org/10.1038/ncomms8908
@@ -123,8 +119,8 @@ PAPER: Brandão, Piani & Horodecki (2015), §II; Hayden et al. (2006)
   cited_by: 97
 
 PAPER: Zurek (2009), §2, Eq. (3)
-  url: https://doi.org/10.1103/physics.2.54
-  doi: 10.1103/physics.2.54
+  url: https://doi.org/10.1038/nphys1202
+  doi: 10.1038/nphys1202
 -/
 
 /- NARRATIVE

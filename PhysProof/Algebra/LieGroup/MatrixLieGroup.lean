@@ -67,8 +67,7 @@ breaks: The picture shows nothing of why the generators must be skew-Hermitian a
 /- REFERENCES
 PAPER: [Bröcker-tom Dieck, Theorem III.1.1](https://link.springer.com/book/10.1007/978-3-662-12918-0)
   url: https://link.springer.com/book/10.1007/978-3-662-12918-0
-  doi: 10.1007/978-3-662-16378-8
-  cited_by: 8
+  doi: 10.1007/978-3-662-12918-0
 
 PAPER: Brocker & tom Dieck, Representations of Compact Lie Groups, Theorem I.1.1 (https://doi.org/10.1007/978-3-662-12918-0)
   url: https://doi.org/10.1007/978-3-662-12918-0
@@ -80,21 +79,13 @@ PAPER: Hall, Lie Groups, Lie Algebras, and Representations, Prop. 1.22
 
 PAPER: [Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)
   url: https://link.springer.com/book/10.1007/978-3-319-13467-3
-  doi: 10.1007/978-1-4757-2453-0_1
-  cited_by: 6
+  doi: 10.1007/978-3-319-13467-3
 
 PAPER: Horn & Johnson, Matrix Analysis, Thm 2.5.4
-  url: https://doi.org/10.1137/1030034
-  doi: 10.1137/1030034
-  cited_by: 2
+  url: https://doi.org/10.1017/CBO9781139020411
+  doi: 10.1017/CBO9781139020411
 
 PAPER: Standard complex analysis
-  url: https://doi.org/10.3389/neuro.06.021.2009
-  doi: 10.3389/neuro.06.021.2009
-  arxiv: 2504.16465v1
-  abstract: This article is a write-up of the talk given in one of the mini-symposia of the 2024 European Congress of Mathematicians. I will explain some basics of the representation theory underlying Spin(10) and SU(5) Grand Unified Theories. I will also exp...
-  cited_by: 44
-  open_access: https://arxiv.org/pdf/2504.16465v1
 
 PAPER: Hall, Lie Groups, Lie Algebras, and Representations, Prop. 2.9
   url: https://doi.org/10.1007/978-0-387-21554-9_7

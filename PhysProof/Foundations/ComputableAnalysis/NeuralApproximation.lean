@@ -77,14 +77,12 @@ breaks: The rulers capture ReLU piecewise-linear nets but the drawing hides the 
 
 /- REFERENCES
 PAPER: Cybenko, Math. Control Signals Systems 2 (1989) 303-314
-  url: https://doi.org/10.1007/s00498-008-0029-9
-  doi: 10.1007/s00498-008-0029-9
-  cited_by: 8
+  url: https://doi.org/10.1007/BF02551274
+  doi: 10.1007/BF02551274
 
 PAPER: Hornik, Neural Networks 4 (1991) 251-257
-  url: https://doi.org/10.1016/0893-6080(89)90014-2
-  doi: 10.1016/0893-6080(89)90014-2
-  cited_by: 934
+  url: https://doi.org/10.1016/0893-6080(91)90009-T
+  doi: 10.1016/0893-6080(91)90009-T
 -/
 
 import PhysProof.Foundations.ComputableAnalysis.CertifiedApproximation

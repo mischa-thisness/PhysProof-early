@@ -100,38 +100,30 @@ PAPER: Horodecki, Korbicz & Horodecki 2015
 
 PAPER: Le & Olaya-Castro 2019
   url: https://doi.org/10.1103/PhysRevLett.122.010403
-  doi: 10.1103/physrevlett.126.188902
-  cited_by: 1
+  doi: 10.1103/PhysRevLett.122.010403
   "Strong Quantum Darwinism and Strong Independence Are Equivalent to Spectrum Broadcast Structure. Phys. Rev. Lett. 122: 010403. The equivalence theorem with explicit error bounds."
 
 PAPER: Korbicz 2021
   url: https://doi.org/10.22331/q-2021-11-08-571
-  doi: 10.1007/978-3-642-18615-8_14
-  arxiv: 2105.09093v1
-  abstract: We analyze decoherence and objectivization processes in spin-spin models for arbitrary spins. We first derive the most general analytic form of the decoherence factor in the measurement limit, where the interaction Hamiltonian dominates the rest. ...
-  cited_by: 1
-  open_access: https://doi.org/10.1103/PhysRevA.104.042216
+  doi: 10.22331/q-2021-11-08-571
   "Roads to Objectivity: Quantum Darwinism, Spectrum Broadcast Structures, and Strong Quantum Darwinism — a Review. Quantum 5: 571. Comprehensive comparison of all three frameworks."
 
 PAPER: Ollivier & Zurek 2001
   url: https://doi.org/10.1103/PhysRevLett.88.017901
-  doi: 10.1007/s10516-013-9218-3
-  cited_by: 10
+  doi: 10.1103/PhysRevLett.88.017901
   "Quantum Discord: A Measure of the Quantumness of Correlations. Phys. Rev. Lett. 88: 017901. Defines quantum discord δ(A|B) = I(A:B) - J(A|B)."
 
 PAPER: Ollivier & Zurek (2001); Henderson & Vedral (2001)
-  url: https://doi.org/10.1088/0031-8949/2012/t151/014071
-  doi: 10.1088/0031-8949/2012/t151/014071
+  url: https://doi.org/10.1103/PhysRevLett.88.017901
+  doi: 10.1103/PhysRevLett.88.017901
 
 PAPER: Ollivier & Zurek (2001), Theorem 1
-  url: https://doi.org/10.1007/s10516-013-9218-3
-  doi: 10.1007/s10516-013-9218-3
-  cited_by: 10
+  url: https://doi.org/10.1103/PhysRevLett.88.017901
+  doi: 10.1103/PhysRevLett.88.017901
 
 PAPER: Le & Olaya-Castro (2019), Theorem 1
-  url: https://doi.org/10.1103/physrevlett.126.188902
-  doi: 10.1103/physrevlett.126.188902
-  cited_by: 1
+  url: https://doi.org/10.1103/PhysRevLett.122.010403
+  doi: 10.1103/PhysRevLett.122.010403
 -/
 
 /- NARRATIVE

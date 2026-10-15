@@ -79,17 +79,12 @@ TEXTBOOK: von Neumann, Mathematical Foundations of Quantum Mechanics
 
 TEXTBOOK: Sakurai, Modern Quantum Mechanics
   url: https://doi.org/10.1017/9781108587280
-  doi: 10.1017/9781108499996
-  arxiv: quant-ph/0605180v6
-  abstract: These lecture notes cover undergraduate textbook topics (e.g. as in Sakurai), and also additional advanced topics at the same level of presentation. In particular: EPR and Bell; Basic postulates; The probability matrix; Measurement theory; Entangl...
-  cited_by: 318
-  open_access: https://arxiv.org/pdf/quant-ph/0605180v6
+  doi: 10.1017/9781108587280
   "Ch. 1: states as kets in Hilbert space, observables as Hermitian operators, Born rule, and the uncertainty principle"
 
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics, Vol. I
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
   "Ch. VII-VIII: self-adjoint operators, spectral theorem, and functional calculus — the rigorous foundation"
 
 TEXTBOOK: Griffiths, Introduction to Quantum Mechanics
@@ -100,19 +95,16 @@ TEXTBOOK: Griffiths, Introduction to Quantum Mechanics
 
 TEXTBOOK: Teschl, Mathematical Methods in Quantum Mechanics
   url: https://doi.org/10.1090/gsm/157
-  doi: 10.1090/gsm/099
-  cited_by: 82
+  doi: 10.1090/gsm/157
   "Ch. 2-3: Hilbert space axioms, self-adjointness criteria, and the spectral theorem for unbounded operators"
 
 PAPER: [Reed & Simon Vol. I, Thm VIII.8](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
-  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 349
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: [Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)
   url: https://link.springer.com/book/10.1007/978-1-4757-2063-1
-  doi: 10.1007/978-1-4757-1693-1
-  cited_by: 2728
+  doi: 10.1007/978-1-4757-2063-1
 
 PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)
   url: https://bookstore.ams.org/surv-149

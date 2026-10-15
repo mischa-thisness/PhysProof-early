@@ -91,25 +91,18 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Academic Press 1972
   url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
   "Ch. V: tempered distributions S'(R^n) as continuous linear \"
 
 TEXTBOOK: Rudin, Functional Analysis (2nd ed.), McGraw-Hill 1991
-  url: https://doi.org/10.1017/s002555720005333x
-  doi: 10.1017/s002555720005333x
   "Ch. 7: tempered distributions; Dirac delta; distributional derivatives; Fourier transform"
 
 TEXTBOOK: Hormander, The Analysis of Linear Partial Differential \
   url: https://doi.org/10.1007/978-3-642-61497-2
-  doi: 10.2307/2323245
-  cited_by: 1
+  doi: 10.1007/978-3-642-61497-2
   "Ch. 7.1: tempered distributions and their Fourier transforms; nuclear topology on S"
 
 PAPER: Schwartz, Theorie des distributions, Hermann 1950-1951
-  url: https://doi.org/10.1515/9783110948325.59
-  doi: 10.1515/9783110948325.59
-  cited_by: 1
   "Original definition of distributions as continuous linear functionals on test function spaces"
 
 TEXTBOOK: Strichartz, A Guide to Distribution Theory and Fourier Transforms, World Scientific 2003
@@ -120,23 +113,17 @@ TEXTBOOK: Strichartz, A Guide to Distribution Theory and Fourier Transforms, Wor
 
 PAPER: [Rudin, Functional Analysis, Ch. 7](https://www.mheducation.com/highered/product/functional-analysis-rudin/M9780070542365.html)
   url: https://www.mheducation.com/highered/product/functional-analysis-rudin/M9780070542365.html
-  doi: 10.1006/jfan.1995.1121
-  cited_by: 6
 
 PAPER: [Reed & Simon Vol. I, Thm V.10](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
-  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: [Rudin, Functional Analysis, Thm 6.27](https://www.mheducation.com/highered/product/functional-analysis-rudin/M9780070542365.html)
   url: https://www.mheducation.com/highered/product/functional-analysis-rudin/M9780070542365.html
-  doi: 10.1006/jfan.1995.1121
-  cited_by: 6
 
 PAPER: [Reed & Simon Vol. I, Thm IX.2](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
-  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 -/
 
 /- NARRATIVE

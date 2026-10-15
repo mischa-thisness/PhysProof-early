@@ -93,7 +93,6 @@ import PhysProof.Util.AssertPureKernel
 /- REFERENCES
 PAPER: Wheeler 1990
   url: https://philpapers.org/rec/WHEIPQ
-  abstract: This report reviews what quantum physics and information theory have to tell us about the age-old question, How come existence? No escape is evident from four conclusions: (1) The world cannot be a giant machine, ruled by any preestablished continuum ph...
   "Information, Physics, Quantum: The Search for Links. Proc. 3rd Int. Symposium on Foundations of Quantum Mechanics, Tokyo 1989, pp. 354-368; reprinted in Zurek (ed.), Complexity, Entropy, and the Physics of Information, Addison-Wesley 1990. No DOI or arXiv identifier exists for this paper. The source of the 'It from Bit' thesis formalized in this capstone theorem."
 
 OPEN: Jaffe & Witten 2000

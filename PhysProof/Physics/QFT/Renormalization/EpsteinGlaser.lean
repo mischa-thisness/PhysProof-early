@@ -87,18 +87,16 @@ breaks: The map-smudge image conveys the idea, but the file's renormalization pr
 /- REFERENCES
 PAPER: Epstein & Glaser 1973
   url: https://doi.org/10.1016/0246-0211(73)90022-4
-  doi: 10.1016/s0042-6822(73)81008-6
-  cited_by: 42
+  doi: 10.1016/0246-0211(73)90022-4
   "The role of locality in perturbation theory — the original causal perturbation theory paper (Ann. Inst. Henri Poincare A 19)"
 
 TEXTBOOK: Scharf, Finite Quantum Electrodynamics: The Causal Approach
   url: https://doi.org/10.1007/978-3-642-63345-4
-  doi: 10.1007/978-3-642-57750-5
-  cited_by: 88
+  doi: 10.1007/978-3-642-63345-4
   "Complete treatment of QED via Epstein-Glaser: distribution extension, Steinmann scaling degree, and inductive Bogoliubov construction"
 
 PAPER: Brunetti & Fredenhagen 2000
-  url: https://doi.org/10.1007/s002200000213
+  url: https://doi.org/10.1007/s002200050004
   doi: 10.1007/s002200050004
   cited_by: 277
   "Microlocal analysis and interacting quantum field theories — modern formulation using wavefront sets"
@@ -115,16 +113,15 @@ PAPER: Hormander 1971
 
 PAPER: [Epstein & Glaser (1973), Def. 4](https://scholar.google.com/scholar?q=Epstein%20%26%20Glaser%20%281973%29%2C%20Def.%204)
   url: https://scholar.google.com/scholar?q=Epstein%20%26%20Glaser%20%281973%29%2C%20Def.%204
-  doi: 10.1007/978-1-4613-2625-0_29
+  doi: 10.1016/0246-0211(73)90022-4
 
 PAPER: [Epstein & Glaser (1973), Thm 5](https://scholar.google.com/scholar?q=Epstein%20%26%20Glaser%20%281973%29%2C%20Thm%205)
   url: https://scholar.google.com/scholar?q=Epstein%20%26%20Glaser%20%281973%29%2C%20Thm%205
-  doi: 10.1007/978-1-4613-2625-0_29
+  doi: 10.1016/0246-0211(73)90022-4
 
 PAPER: [Scharf, Finite QED, Ch. 3](https://scholar.google.com/scholar?q=Scharf%2C%20Finite%20QED%2C%20Ch.%203)
   url: https://scholar.google.com/scholar?q=Scharf%2C%20Finite%20QED%2C%20Ch.%203
-  doi: 10.1007/bf02775783
-  cited_by: 1
+  doi: 10.1007/978-3-642-63345-4
 -/
 
 /- NARRATIVE

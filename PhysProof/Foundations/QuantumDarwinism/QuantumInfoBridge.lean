@@ -113,9 +113,8 @@ breaks: The two-maps image drops the actual quantum content -- density operators
 
 /- REFERENCES
 PAPER: Reed & Simon Vol I, Section VI.5
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 -/
 
 import PhysProof.Linter

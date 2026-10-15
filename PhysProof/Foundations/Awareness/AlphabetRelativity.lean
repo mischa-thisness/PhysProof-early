@@ -107,7 +107,6 @@ PAPER: Rule, J. S., et al. — "Symbolic metaprogram search improves learning ef
 
 PAPER: Fodor, J. A. — "The Language of Thought" (1975)
   url: https://en.wikipedia.org/wiki/Language_of_thought_hypothesis
-  doi:
   cited_by: Closure
   "The original hypothesis Kean et al. test. A1's Alphabetizer — a universal interpreter plus an encoder, with the alphabetizer expressible as a program in its own alphabet — is a formal statement in the same family."
 -/

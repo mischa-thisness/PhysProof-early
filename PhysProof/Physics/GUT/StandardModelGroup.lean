@@ -86,12 +86,14 @@ breaks: The dial / six-position-lock image drops that these are continuous matri
 
 /- REFERENCES
 PAPER: Baez & Huerta (2010)
-  url: https://doi.org/10.2307/j.cttq955w.10
-  doi: 10.2307/j.cttq955w.10
+  url: https://doi.org/10.1090/S0273-0979-10-01294-2
+  doi: 10.1090/S0273-0979-10-01294-2
+  arxiv: 0904.1556
 
 PAPER: Baez & Huerta, Theorem 1
-  url: https://doi.org/10.2307/j.cttq955w.10
-  doi: 10.2307/j.cttq955w.10
+  url: https://doi.org/10.1090/S0273-0979-10-01294-2
+  doi: 10.1090/S0273-0979-10-01294-2
+  arxiv: 0904.1556
 -/
 
 import Mathlib

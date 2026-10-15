@@ -97,14 +97,11 @@ breaks: The classical marbles miss that the real object is a quantum amplitude o
 
 /- REFERENCES
 TEXTBOOK: Ashcroft & Mermin, Solid State Physics
-  url: https://doi.org/10.1126/science.197.4305.753-a
-  doi: 10.1126/science.197.4305.753-a
-  cited_by: 1
   "Ch. 10: the tight-binding (LCAO) method for computing band structure from atomic orbitals"
 
 PAPER: Su, Schrieffer & Heeger 1979
   url: https://doi.org/10.1103/PhysRevLett.42.1698
-  doi: 10.29172/2ac8fe5c-f63f-4ae6-9b8e-753e85cb9c52
+  doi: 10.1103/PhysRevLett.42.1698
   "Solitons in polyacetylene — the SSH model with alternating hopping amplitudes and topological band gap"
 
 TEXTBOOK: Altland & Simons, Condensed Matter Field Theory
@@ -115,7 +112,7 @@ TEXTBOOK: Altland & Simons, Condensed Matter Field Theory
 
 PAPER: Asboth, Oroszlany & Palyi 2016
   url: https://doi.org/10.1007/978-3-319-25607-8
-  doi: 10.7767/dnrm-2016-0212
+  doi: 10.1007/978-3-319-25607-8
   "A Short Course on Topological Insulators — SSH model as simplest topological insulator"
 
 PAPER: [Asbóth et al., A Short Course on Topological Insulators; Ashcroft & Mermin, Solid State Physics](https://link.springer.com/book/10.1007/978-3-319-25607-8)
@@ -129,9 +126,8 @@ PAPER: [Arnold, Mathematical Methods of Classical Mechanics](https://link.spring
   cited_by: 3202
 
 PAPER: [Reed & Simon Vol. I, Thm VIII.2 (Hellinger-Toeplitz)](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
-  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 -/
 
 /- NARRATIVE

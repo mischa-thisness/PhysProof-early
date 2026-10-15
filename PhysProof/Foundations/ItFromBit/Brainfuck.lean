@@ -117,7 +117,6 @@ PAPER: Mueller 1993
 
 PAPER: Wheeler 1990
   url: https://philpapers.org/rec/WHEIPQ
-  abstract: This report reviews what quantum physics and information theory have to tell us about the age-old question, How come existence? No escape is evident from four conclusions: (1) The world cannot be a giant machine, ruled by any preestablished continuum ph...
   "Information, Physics, Quantum: The Search for Links. Proc. 3rd Int. Symposium on Foundations of Quantum Mechanics, Tokyo 1989, pp. 354-368; reprinted in Zurek (ed.), Complexity, Entropy, and the Physics of Information, Addison-Wesley 1990. No DOI or arXiv identifier exists for this paper. Proposes 'It from Bit': every physical quantity derives from binary yes/no observations."
 
 TEXTBOOK: Winskel, The Formal Semantics of Programming Languages (1993)
@@ -127,8 +126,6 @@ TEXTBOOK: Winskel, The Formal Semantics of Programming Languages (1993)
   "Chapters 2-3: Operational semantics. The small-step semantics formalization (BFStep) follows the standard inductive relation approach."
 
 PAPER: [Standard compiler correctness technique; see](https://scholar.google.com/scholar?q=Standard%20compiler%20correctness%20technique%3B%20see)
-  url: https://scholar.google.com/scholar?q=Standard%20compiler%20correctness%20technique%3B%20see
-  doi: 10.3233/fi-1997-29303
 -/
 
 /- NARRATIVE

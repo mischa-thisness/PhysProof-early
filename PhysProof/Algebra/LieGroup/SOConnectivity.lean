@@ -65,8 +65,8 @@ breaks: Prime/factoring captures 'no proper normal subgroups' but drops the cont
 
 /- REFERENCES
 PAPER: Hall, Lie Groups, Cor. 3.47
-  url: https://doi.org/10.1007/978-0-387-21554-9_1
-  doi: 10.1007/978-0-387-21554-9_1
+  url: https://doi.org/10.1007/978-3-319-13467-3
+  doi: 10.1007/978-3-319-13467-3
 
 PAPER: Montgomery-Zippin, Topological Transformation Groups, Ch. 4
   url: https://doi.org/10.2307/1968858
