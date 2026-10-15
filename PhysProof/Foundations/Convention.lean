@@ -84,14 +84,12 @@ TEXTBOOK: Peskin & Schroeder, An Introduction to Quantum Field Theory (1995)
 
 TEXTBOOK: Weinberg, The Quantum Theory of Fields, Vol. I (1995)
   url: https://doi.org/10.1017/CBO9781139644167
-  doi: 10.1017/cbo9781139644174
-  cited_by: 1196
+  doi: 10.1017/CBO9781139644167
   "Chapter 2: Relativistic Quantum Mechanics. Uses the (-,+,+,+) ('mostly-plus') signature adopted here — Weinberg's eta = diag(-1,+1,+1,+1). (Attribution corrected s797.)"
 
 TEXTBOOK: Misner, Thorne & Wheeler, Gravitation (1973)
-  url: https://doi.org/10.1002/asna.19752960110
-  doi: 10.1002/asna.19752960110
-  cited_by: 8
+  url: https://doi.org/10.1515/9781400889099
+  doi: 10.1515/9781400889099
   "Section 2.4: Metric tensor and signature conventions. Discusses the two major conventions and their impact on signs throughout physics."
 -/
 

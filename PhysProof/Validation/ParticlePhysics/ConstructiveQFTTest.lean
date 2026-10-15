@@ -136,8 +136,6 @@ PAPER: Gross & Wilczek, "Ultraviolet Behavior of Non-Abelian Gauge Theories", Ph
   "One-loop beta function coefficient beta_0 = 11N/(48*pi^2)"
 
 PAPER: Migdal, "Recursion Equations in Gauge Field Theories" (1975) — CITATION DEFECT (s921)
-  url: ""
-  doi: ""
   "Exact solution of 2D Yang-Mills: mass gap Delta = g^2*N/2. The DOI previously given here, 10.1016/0370-2693(75)90587-6 ('Phys. Lett. B 69, 421'), does not resolve (Crossref 404; DOI handle not found). Unverified lead: Sov. Phys. JETP 42, 413 (1975) [Zh. Eksp. Teor. Fiz. 69, 810] — see META/experimental-validation-2026-10-07/ledger-particle_qft.md"
 
 PAPER: Kotecky & Preiss, "Cluster Expansion for Abstract Polymer Models", Commun. Math. Phys. 103, 491 (1986)

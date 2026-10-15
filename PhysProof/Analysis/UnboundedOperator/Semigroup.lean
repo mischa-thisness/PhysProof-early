@@ -109,8 +109,7 @@ import PhysProof.Util.AssertPureKernel
 /- REFERENCES
 TEXTBOOK: Engel & Nagel, One-Parameter Semigroups for Linear Evolution Equations, Springer 2000
   url: https://doi.org/10.1007/b97696
-  doi: 10.1007/s002330010042
-  cited_by: 165
+  doi: 10.1007/b97696
   "Ch. II: C_0-semigroups; infinitesimal generators; Hille-Yosida theorem (Thm II.3.8); Lumer-Phillips theorem (Thm II.3.15)"
 
 TEXTBOOK: Pazy, Semigroups of Linear Operators and Applications to PDEs, Springer 1983
@@ -121,7 +120,7 @@ TEXTBOOK: Pazy, Semigroups of Linear Operators and Applications to PDEs, Springe
 
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. II, Academic Press 1975
   url: https://doi.org/10.1016/B978-0-12-585002-5.X5001-8
-  doi: 10.1080/00411457608230829
+  doi: 10.1016/B978-0-12-585002-5.X5001-8
   "Ch. X.8: semigroups and their generators; connection to Stone's theorem via Wick rotation"
 
 PAPER: Hille, Functional Analysis and Semi-Groups, AMS Colloq. Publ. Vol. 31, 1948

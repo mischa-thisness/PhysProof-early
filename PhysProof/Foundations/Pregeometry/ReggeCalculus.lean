@@ -53,16 +53,8 @@ PAPER: Regge, Nuovo Cimento 19 (1961) 558-571
   cited_by: 946
 
 PAPER: Blumenthal, "Theory and Applications of Distance Geometry" (1953)
-  url: https://doi.org/10.2307/3609047
-  doi: 10.2307/3609047
-  cited_by: 3
 
 PAPER: Standard computational geometry
-  url: https://doi.org/10.1016/s0925-7721(19)30145-2
-  doi: 10.1016/s0925-7721(19)30145-2
-  arxiv: 2602.06006v1
-  abstract: Calculus and geometry are ubiquitous in the theoretical modelling of scientific phenomena, but have historically been very challenging to apply directly to real data as statistics. Diffusion geometry is a new theory that reformulates classical cal...
-  open_access: https://arxiv.org/pdf/2602.06006v1
 -/
 
 import PhysProof.Linter

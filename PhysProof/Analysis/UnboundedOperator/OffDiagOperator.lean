@@ -92,8 +92,7 @@ breaks: the "ceiling" is an operator-norm bound on a Hilbert space and the "sett
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Academic Press 1972
   url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
   "Thm VII.2 / VII.3: the bounded Borel functional calculus from the spectral measures via bounded sesquilinear forms and Riesz representation"
 
 TEXTBOOK: Rudin, Functional Analysis, 2nd ed., McGraw-Hill 1991
@@ -102,7 +101,7 @@ TEXTBOOK: Rudin, Functional Analysis, 2nd ed., McGraw-Hill 1991
 
 TEXTBOOK: Schmudgen, Unbounded Self-adjoint Operators on Hilbert Space, Springer 2012
   url: https://doi.org/10.1007/978-94-007-4753-1
-  doi: 10.1007/978-94-007-4753-1_4
+  doi: 10.1007/978-94-007-4753-1
   "Ch. 4: spectral integrals of bounded measurable functions, sesquilinear-form construction"
 -/
 

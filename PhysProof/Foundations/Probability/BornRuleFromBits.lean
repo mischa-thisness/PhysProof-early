@@ -141,10 +141,7 @@ PAPER: Born 1926
 
 PAPER: Zurek 2005
   url: https://doi.org/10.1103/PhysRevA.71.052105
-  doi: 10.1103/physics.2.54
-  arxiv: quant-ph/0312058v3
-  abstract: Recently, W. H. Zurek presented a novel derivation of the Born rule based on a mechanism termed environment-assisted invariance, or "envariance" [W. H. Zurek, Phys. Rev. Lett. 90(2), 120404 (2003)]. We review this approach and identify fundamental...
-  open_access: https://doi.org/10.1007/s10701-004-1941-6
+  doi: 10.1103/PhysRevA.71.052105
   "Probabilities from Entanglement, Born's Rule from Envariance. Phys. Rev. A 71: 052105. Derives Born rule from environment-assisted invariance (envariance) of entangled states."
 
 PAPER: Deutsch 1999
@@ -159,10 +156,7 @@ TEXTBOOK: Wallace, The Emergent Multiverse (2012)
 
 PAPER: Gleason 1957
   url: https://doi.org/10.1512/iumj.1957.6.56050
-  doi: 10.2307/211607
-  arxiv: 2205.00493v1
-  abstract: Gleason's theorem [A. Gleason, J. Math. Mech., \textbf{6}, 885 (1957)] is an important result in the foundations of quantum mechanics, where it justifies the Born rule as a mathematical consequence of the quantum formalism. Formally, it presents a...
-  open_access: https://arxiv.org/pdf/2205.00493v1
+  doi: 10.1512/iumj.1957.6.56050
   "Measures on the Closed Subspaces of a Hilbert Space. J. Math. Mech. 6(6): 885-893. Proves the Born rule is the UNIQUE probability measure consistent with the Hilbert space structure (dim >= 3)."
 
 PAPER: Solomonoff 1964

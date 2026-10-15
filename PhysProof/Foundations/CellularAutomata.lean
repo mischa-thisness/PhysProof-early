@@ -91,7 +91,6 @@ TEXTBOOK: Zuse, Rechnender Raum (1969)
 
 TEXTBOOK: Wolfram, A New Kind of Science (2002)
   url: https://www.wolframscience.com/nks/
-  doi: 10.31855/ac1e85c4-e49
   "Chapter 2: elementary cellular automata classification. Chapter 12: computational universality of CAs."
 
 PAPER: Toffoli 1977
@@ -100,8 +99,7 @@ PAPER: Toffoli 1977
 
 PAPER: Hedlund 1969
   url: https://doi.org/10.1007/BF01691062
-  doi: 10.2172/5637898
-  cited_by: 1
+  doi: 10.1007/BF01691062
   "Endomorphisms and Automorphisms of the Shift Dynamical System. Math. Syst. Theory 3: 320-375. Curtis-Hedlund-Lyndon theorem characterizing CA global maps."
 
 PAPER: Bennett 1973
@@ -110,10 +108,7 @@ PAPER: Bennett 1973
 
 PAPER: Landauer 1961
   url: https://doi.org/10.1147/rd.53.0183
-  doi: 10.1126/science.134.3489.1572
-  arxiv: 1607.04802v2
-  abstract: The erasure of a classical bit of information is a dissipative process. The minimum heat produced during this operation has been theorized by Rolf Landauer in 1961 to be equal to $k_B T \ln 2$ and takes the name of Landauer limit, Landauer reset o...
-  open_access: https://doi.org/10.1038/srep34039
+  doi: 10.1147/rd.53.0183
   "Irreversibility and Heat Generation in the Computing Process. IBM J. Res. Dev. 5(3): 183-191. Establishes kT ln 2 minimum energy cost for irreversible bit erasure."
 -/
 

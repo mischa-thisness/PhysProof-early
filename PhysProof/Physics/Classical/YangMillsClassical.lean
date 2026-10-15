@@ -115,9 +115,8 @@ PAPER: Yang & Mills 1954
   "Conservation of isotopic spin and isotopic gauge invariance — the original paper introducing non-abelian gauge theory"
 
 TEXTBOOK: Bleecker, Gauge Theory and Variational Principles
-  url: https://doi.org/10.1063/1.2915268
-  doi: 10.1063/1.2915268
-  cited_by: 5
+  url: https://doi.org/10.1007/978-1-4684-0148-9
+  doi: 10.1007/978-1-4684-0148-9
   "Ch. 3, 8: gauge transformations, field strength, Yang-Mills action, gauge invariance (Thm 3.3.1)"
 
 TEXTBOOK: Peskin & Schroeder, An Introduction to Quantum Field Theory
@@ -151,27 +150,16 @@ PAPER: [Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundation
   doi: 10.1201/9781315275826
 
 PAPER: Bleecker, Ch. 3 Thm 3.3.1; Nakahara, Eq. (11.21)
-  url: https://doi.org/10.1093/gmo/9781561592630.article.o002861
-  doi: 10.1093/gmo/9781561592630.article.o002861
-  arxiv: math/0304214v1
-  abstract: We review the concepts of the index of a Fredholm operator, the spectral flow of a curve of self-adjoint Fredholm operators, the Maslov index of a curve of Lagrangian subspaces in symplectic Hilbert space, and the eta invariant of operators of Dir...
-  open_access: https://arxiv.org/pdf/math/0304214v1
+  url: https://doi.org/10.1007/978-1-4684-0148-9
+  doi: 10.1007/978-1-4684-0148-9
 
 PAPER: [Bleecker, Ch. 3 Thm 3.3.1](https://store.doverpublications.com/products/9780486445464)
   url: https://store.doverpublications.com/products/9780486445464
-  doi: 10.31274/rtd-180817-2764
-  arxiv: math/0304214v1
-  abstract: We review the concepts of the index of a Fredholm operator, the spectral flow of a curve of self-adjoint Fredholm operators, the Maslov index of a curve of Lagrangian subspaces in symplectic Hilbert space, and the eta invariant of operators of Dir...
-  cited_by: 2
-  open_access: https://arxiv.org/pdf/math/0304214v1
+  doi: 10.1007/978-1-4684-0148-9
 
 PAPER: [Bleecker, Ch. 3 §3.3](https://store.doverpublications.com/products/9780486445464)
   url: https://store.doverpublications.com/products/9780486445464
-  doi: 10.31274/rtd-180817-2764
-  arxiv: math/0304214v1
-  abstract: We review the concepts of the index of a Fredholm operator, the spectral flow of a curve of self-adjoint Fredholm operators, the Maslov index of a curve of Lagrangian subspaces in symplectic Hilbert space, and the eta invariant of operators of Dir...
-  cited_by: 2
-  open_access: https://arxiv.org/pdf/math/0304214v1
+  doi: 10.1007/978-1-4684-0148-9
 -/
 
 /- NARRATIVE

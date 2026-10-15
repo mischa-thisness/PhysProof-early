@@ -74,13 +74,12 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 TEXTBOOK: Hall, Lie Groups, Lie Algebras, and Representations (2nd ed.), Springer 2015
   url: https://doi.org/10.1007/978-3-319-13467-3
-  doi: 10.1007/978-3-319-13467-3_9
-  cited_by: 5
+  doi: 10.1007/978-3-319-13467-3
   "Ch. 4: representations of Lie groups and Lie algebras; \"
 
 TEXTBOOK: Fulton & Harris, Representation Theory: A First Course, Springer 1991
   url: https://doi.org/10.1007/978-1-4612-0979-9
-  doi: 10.2307/3618117
+  doi: 10.1007/978-1-4612-0979-9
   "Fundamental and adjoint representations; Schur's lemma; character theory"
 
 TEXTBOOK: Knapp, Representation Theory of Semisimple Groups, Princeton 2001
@@ -106,8 +105,7 @@ PAPER: [Fulton-Harris, §1.1](https://link.springer.com/book/10.1007/978-1-4612-
 
 PAPER: [Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)
   url: https://link.springer.com/book/10.1007/978-3-319-13467-3
-  doi: 10.1007/978-1-4757-2453-0_1
-  cited_by: 6
+  doi: 10.1007/978-3-319-13467-3
 
 PAPER: Hall, Lie Groups, Lie Algebras, and Representations, Thm 9.4 (https://doi.org/10.1007/978-3-319-13467-3)
   url: https://doi.org/10.1007/978-3-319-13467-3

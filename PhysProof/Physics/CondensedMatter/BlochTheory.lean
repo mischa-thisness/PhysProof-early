@@ -93,30 +93,17 @@ breaks: Pictures only the bands-and-gap half; it omits the actual Bloch wave for
 
 /- REFERENCES
 TEXTBOOK: Ashcroft & Mermin, Solid State Physics
-  url: https://doi.org/10.1126/science.197.4305.753-a
-  doi: 10.1126/science.197.4305.753-a
-  cited_by: 1
   "Ch. 8: Bloch's theorem, crystal momentum, and the formation of energy bands in periodic potentials"
 
 PAPER: Bloch 1929
   url: https://doi.org/10.1007/BF01339455
-  doi: 10.1001/archderm.1929.02380200003001
-  arxiv: 2008.11630v1
-  abstract: In 1929 Felix Bloch suggested that the paramagnetic Fermi sea of electrons should make a spontaneous transition to a fully-magnetized state at very low densities, because the exchange energy gained by aligning the spins exceeds the enhancement in ...
-  cited_by: 73
-  open_access: https://doi.org/10.1038/s41567-020-1000-z
+  doi: 10.1007/BF01339455
   "Uber die Quantenmechanik der Elektronen in Kristallgittern — original paper proving that electron wavefunctions in periodic potentials have the Bloch form"
 
 TEXTBOOK: Ashcroft & Mermin, Solid State Physics
-  url: https://doi.org/10.1126/science.197.4305.753-a
-  doi: 10.1126/science.197.4305.753-a
-  cited_by: 42
   "Ch. 12: direct and indirect band gaps, classification of conductors, semiconductors, and insulators"
 
 TEXTBOOK: Kittel, Introduction to Solid State Physics
-  url: https://doi.org/10.1063/1.3060399
-  doi: 10.1063/1.3060399
-  cited_by: 69
   "Ch. 7: energy bands, nearly-free-electron model, Brillouin zone boundaries"
 
 PAPER: [Asbóth et al., A Short Course on Topological Insulators; Ashcroft & Mermin, Solid State Physics](https://link.springer.com/book/10.1007/978-3-319-25607-8)

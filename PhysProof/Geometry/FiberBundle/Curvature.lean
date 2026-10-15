@@ -107,14 +107,12 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 TEXTBOOK: Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I (1963)
   url: https://doi.org/10.1002/9781118165584
-  doi: 10.1126/science.143.3603.235.b
-  cited_by: 1
+  doi: 10.1002/9781118165584
   "Chapter II, Section 5: Curvature form and structure equation F = dw + [w,w]. Proposition II.5.1 (curvature is horizontal), Theorem II.5.4 (Bianchi identity D_w F = 0)."
 
 TEXTBOOK: Nakahara, Geometry, Topology and Physics (2nd ed., 2003)
   url: https://doi.org/10.1201/9781315275826
-  doi: 10.1201/9781420056945
-  cited_by: 338
+  doi: 10.1201/9781315275826
   "Section 10.3: Local field strength F = dA + A wedge A. Section 7.9: Hodge star and the Yang-Mills action S = int Tr(F wedge *F)."
 
 TEXTBOOK: Donaldson & Kronheimer, The Geometry of Four-Manifolds (1990)
@@ -125,7 +123,7 @@ TEXTBOOK: Donaldson & Kronheimer, The Geometry of Four-Manifolds (1990)
 
 PAPER: Atiyah, Hitchin & Singer 1978
   url: https://doi.org/10.1098/rspa.1978.0143
-  doi: 10.1007/978-3-642-01373-7_7
+  doi: 10.1098/rspa.1978.0143
   "Self-Duality in Four-Dimensional Riemannian Geometry. Proc. R. Soc. A 362: 425-461. The decomposition of 2-forms into self-dual and anti-self-dual parts, and the topological lower bound on the Yang-Mills action."
 
 TEXTBOOK: Milnor & Stasheff, Characteristic Classes (1974)

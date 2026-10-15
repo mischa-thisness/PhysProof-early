@@ -104,9 +104,6 @@ PAPER: Glimm & Jaffe, Quantum Physics, Thm 18.2.3
   cited_by: 486
 
 PAPER: Standard analysis, see e.g. Rudin, Principles, Ch. 3
-  url: https://doi.org/10.1142/9781860949302
-  doi: 10.1142/9781860949302
-  cited_by: 12
 
 PAPER: Standard real analysis (folklore; no external citation — grafted fields removed s797)
 -/

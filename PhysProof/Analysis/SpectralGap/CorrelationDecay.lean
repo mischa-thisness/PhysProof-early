@@ -121,9 +121,8 @@ PAPER: Lieb & Robinson, The Finite Group Velocity of Quantum Spin Systems, Comm.
   "Original Lieb-Robinson bound: finite propagation speed in quantum lattice systems"
 
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. IV, Academic Press 1978
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585004-9.X5001-1
+  doi: 10.1016/B978-0-12-585004-9.X5001-1
   "Ch. XIII: spectral analysis and scattering theory; ground states and spectral gaps"
 
 TEXTBOOK: Nachtergaele & Sims, Quantum Spin Systems, Lectures on Quantum Information (2006)

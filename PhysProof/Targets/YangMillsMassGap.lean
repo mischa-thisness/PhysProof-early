@@ -144,8 +144,7 @@ PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https
 
 PAPER: [Magnen, Rivasseau & Sénéor (1993)](https://scholar.google.com/scholar?q=Magnen%2C%20Rivasseau%20%26%20S%C3%A9n%C3%A9or%20%281993%29)
   url: https://scholar.google.com/scholar?q=Magnen%2C%20Rivasseau%20%26%20S%C3%A9n%C3%A9or%20%281993%29
-  doi: 10.1103/physrevlett.54.1479
-  cited_by: 24
+  doi: 10.1007/BF02097397
 -/
 
 /- NARRATIVE

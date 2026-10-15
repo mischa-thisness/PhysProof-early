@@ -125,14 +125,13 @@ PAPER: Osterwalder & Schrader, Axioms for Euclidean Green's functions II, Comm. 
   "Corrected and strengthened version of OS reconstruction"
 
 TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View
-  url: https://doi.org/10.1063/1.2914804
-  doi: 10.1063/1.2914804
-  cited_by: 1
+  url: https://doi.org/10.1007/978-1-4612-4728-9
+  doi: 10.1007/978-1-4612-4728-9
   "Standard reference for constructive QFT"
 
 PAPER: Osterwalder & Schrader (1975), Thm 3.1
-  url: https://doi.org/10.1063/1.3559122
-  doi: 10.1063/1.3559122
+  url: https://doi.org/10.1007/BF01608978
+  doi: 10.1007/BF01608978
 
 PAPER: Glimm & Jaffe, Quantum Physics, Prop. 6.1.4
   url: https://doi.org/10.1007/978-1-4612-4728-9

@@ -82,22 +82,17 @@ breaks: The plot shows gaps converging to a positive line, but hides that the he
 /- REFERENCES
 PAPER: Balaban 1984-1989 (series)
   url: https://doi.org/10.1007/BF01215223
-  doi: 10.1021/ed061p766
-  cited_by: 19
+  doi: 10.1007/BF01215223
   "Renormalization group approach to lattice gauge field theories — multi-scale RG establishing UV stability for 4D Yang-Mills"
 
 PAPER: Gross & Wilczek 1973
   url: https://doi.org/10.1103/PhysRevLett.30.1343
-  doi: 10.1103/physrevd.8.3633
-  cited_by: 990
+  doi: 10.1103/PhysRevLett.30.1343
   "Ultraviolet behavior of non-abelian gauge theories — discovery of asymptotic freedom"
 
 PAPER: Politzer 1973
   url: https://doi.org/10.1103/PhysRevLett.30.1346
-  doi: 10.2307/3585686
-  arxiv: 2203.12030v2
-  abstract: This article was published in 2001 in Festschrift "At the Frontier of Particle Physics; Handbook of QCD", Ed. M. Shifman, (World Scientific, Singapore, 2001), Vol. 1, page 126. Asymptotic freedom as the basic property of QCD was discovered by Gros...
-  open_access: https://arxiv.org/pdf/2203.12030v2
+  doi: 10.1103/PhysRevLett.30.1346
   "Reliable perturbative results for strong interactions — independent discovery of asymptotic freedom"
 
 PAPER: Jaffe & Witten 2000
@@ -107,8 +102,7 @@ PAPER: Jaffe & Witten 2000
 
 TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View
   url: https://doi.org/10.1007/978-1-4612-4728-9
-  doi: 10.1063/1.2914804
-  cited_by: 1
+  doi: 10.1007/978-1-4612-4728-9
   "Ch. 18-19: constructive field theory, cluster expansions, and the continuum limit"
 
 TEXTBOOK: Montvay & Munster, Quantum Fields on a Lattice

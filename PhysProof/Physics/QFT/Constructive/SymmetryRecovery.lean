@@ -103,11 +103,7 @@ breaks: The graph-paper image shows the proved rate-to-zero but omits the logari
 /- REFERENCES
 PAPER: Wilson 1974
   url: https://doi.org/10.1103/PhysRevD.10.2445
-  doi: 10.1007/978-1-349-02417-9
-  arxiv: 1412.1355v1
-  abstract: The study of active region tilt angles and their variations in different time scales plays an important role in revealing the subsurface dynamics of magnetic flux ropes and in understanding the dynamo mechanism. In order to reveal the exact charac...
-  cited_by: 121
-  open_access: https://doi.org/10.1093/mnras/stu2572
+  doi: 10.1103/PhysRevD.10.2445
   "Confinement of quarks — lattice gauge theory preserves gauge invariance exactly"
 
 PAPER: Symanzik 1983
@@ -116,13 +112,12 @@ PAPER: Symanzik 1983
 
 PAPER: Osterwalder & Schrader 1973
   url: https://doi.org/10.1007/BF01645738
-  doi: 10.1016/0042-207x(73)92312-9
+  doi: 10.1007/BF01645738
   "Axioms for Euclidean Green's functions — reconstruction theorem"
 
 PAPER: Osterwalder & Schrader 1975
   url: https://doi.org/10.1007/BF01608978
-  doi: 10.1007/3-540-07160-1_3
-  cited_by: 9
+  doi: 10.1007/BF01608978
   "Axioms for Euclidean Green's functions II — OS positivity"
 
 TEXTBOOK: Montvay & Munster, Quantum Fields on a Lattice

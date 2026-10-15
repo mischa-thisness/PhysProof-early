@@ -89,18 +89,17 @@ import PhysProof.Util.AssertPureKernel
 /- REFERENCES
 TEXTBOOK: Streater & Wightman, PCT, Spin and Statistics, and All That, Princeton 1964
   url: https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that
-  doi: 10.1126/science.145.3631.475
+  doi: 10.1515/9781400884230
   "Ch. 3: operator-valued distributions as the mathematical type of quantum fields; common dense invariant domain"
 
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. II, Academic Press 1975
   url: https://doi.org/10.1016/B978-0-12-585002-5.X5001-8
-  doi: 10.1080/00411457608230829
+  doi: 10.1016/B978-0-12-585002-5.X5001-8
   "Ch. IX-X: operator-valued distributions in the Wightman framework; domain requirements"
 
 TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View (2nd ed.), Springer 1987
   url: https://doi.org/10.1007/978-1-4612-4728-9
-  doi: 10.1063/1.2914804
-  cited_by: 1
+  doi: 10.1007/978-1-4612-4728-9
   "Ch. 6-8: rigorous construction of OVDs in constructive QFT models"
 
 PAPER: Wightman, Quantum Field Theory in Terms of Vacuum Expectation Values, 1956
@@ -121,9 +120,8 @@ PAPER: [Streater & Wightman, Ch. 3](https://press.princeton.edu/books/paperback/
   cited_by: 89
 
 PAPER: Reed & Simon Vol. I, Thm II.4
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 -/
 
 /- NARRATIVE

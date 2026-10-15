@@ -107,16 +107,13 @@ breaks: The cabinet image hides that the observables are noncommuting quantum op
 /- REFERENCES
 PAPER: Haag & Kastler 1964
   url: https://doi.org/10.1063/1.1704187
-  doi: 10.1142/9789814612081_0002
+  doi: 10.1063/1.1704187
   "An algebraic approach to quantum field theory — the original formulation of AQFT via nets of C*-algebras"
 
 TEXTBOOK: Haag, Local Quantum Physics
   url: https://doi.org/10.1007/978-3-642-61458-3
   doi: 10.1007/978-3-642-61458-3
-  arxiv: 1612.00003v1
-  abstract: After some personal recollectioms about Rudolf Haag and his thoughts which led him to "Local Quantum Physics", the present work recalls his ideas about scattering theory, the relation between local observables and localized fields and his contribu...
   cited_by: 700
-  open_access: https://arxiv.org/pdf/1612.00003v1
   "Ch. III: the Haag-Kastler axioms (isotony, locality, covariance, vacuum, spectrum condition), Ch. V: mass gap and correlation decay"
 
 TEXTBOOK: Bratteli & Robinson, Operator Algebras and Quantum Statistical Mechanics, Vol. I
@@ -127,8 +124,7 @@ TEXTBOOK: Bratteli & Robinson, Operator Algebras and Quantum Statistical Mechani
 
 PAPER: Doplicher, Haag & Roberts 1971
   url: https://doi.org/10.1007/BF01877742
-  doi: 10.1090/fic/030/20
-  cited_by: 5
+  doi: 10.1007/BF01877742
   "Local observables and particle statistics — superselection sectors from representations of the net"
 
 PAPER: Borchers 1962

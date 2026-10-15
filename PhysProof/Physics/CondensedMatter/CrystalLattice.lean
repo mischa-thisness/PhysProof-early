@@ -89,15 +89,9 @@ breaks: Real and reciprocal space share one set of axes here (true only for a sq
 
 /- REFERENCES
 TEXTBOOK: Ashcroft & Mermin, Solid State Physics
-  url: https://doi.org/10.1126/science.197.4305.753-a
-  doi: 10.1126/science.197.4305.753-a
-  cited_by: 1
   "Ch. 4-5: Bravais lattices, reciprocal lattices, Brillouin zones, and the 14 Bravais lattice types in 3D"
 
 TEXTBOOK: Kittel, Introduction to Solid State Physics
-  url: https://doi.org/10.1063/1.3060399
-  doi: 10.1063/1.3060399
-  cited_by: 69
   "Ch. 1-2: crystal structure, lattice types, reciprocal lattice, and diffraction conditions"
 
 TEXTBOOK: Grosso & Parravicini, Solid State Physics
