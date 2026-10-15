@@ -139,6 +139,7 @@ import PhysProof.Geometry.FiberBundle.NormedBaseFrame
 import PhysProof.Geometry.FiberBundle.NormedBaseGeometry
 import PhysProof.Geometry.FiberBundle.NormedBasePullback
 import PhysProof.Geometry.FiberBundle.NormedBaseAtlas
+import PhysProof.Geometry.FiberBundle.NormedBaseBundle
 import PhysProof.Geometry.FiberBundle.HolonomyIdentification
 import PhysProof.Geometry.FiberBundle.HolonomyRateSharp
 import PhysProof.Geometry.FiberBundle.CubicRateRefuted
@@ -308,6 +309,7 @@ import PhysProof.Physics.Quantum.BuzekHillery
 import PhysProof.Physics.Quantum.CloningOptimality
 import PhysProof.Physics.Quantum.MandelstamTammConstant
 import PhysProof.Physics.Quantum.DirichletBox
+import PhysProof.Physics.Quantum.PostselectedTeleportation
 
 -- Physics: Cosmology — Quantum Cyclic Universe (Carroll-Diachenko-Dulani 2026, arXiv:2605.30405)
 import PhysProof.Physics.Cosmology.CyclicUniverse.Spectrum
@@ -387,6 +389,7 @@ import PhysProof.Physics.QFT.Constructive.WilsonBlockTower
 import PhysProof.Physics.QFT.Constructive.TransferMatrix
 import PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit
 import PhysProof.Physics.QFT.Constructive.WilsonOSTransferKernel
+import PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot
 import PhysProof.Physics.QFT.Constructive.ContinuumLimit
 import PhysProof.Physics.QFT.Constructive.ClusterExpansion
 import PhysProof.Physics.QFT.Constructive.WickRotation
@@ -396,6 +399,7 @@ import PhysProof.Physics.QFT.Constructive.RenormalizationGroupStatementAudit
 import PhysProof.Physics.QFT.Constructive.SymmetryRecovery
 import PhysProof.Physics.QFT.Constructive.LatticeLimit
 import PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit
+import PhysProof.Physics.QFT.Constructive.SpectralCorrelationDecay
 -- Physics: QFT 2D Exact Solutions
 import PhysProof.Physics.QFT.TwoDimensional.YangMills2D
 -- Foundations: It from Bit / Computation
@@ -584,6 +588,7 @@ import PhysProof.Physics.GUT.AnomalyCancellation
 import PhysProof.Physics.GUT.SymmetryBreaking
 import PhysProof.Physics.GUT.CouplingUnification
 import PhysProof.Physics.GUT.ElectroweakHiggs
+import PhysProof.Physics.GUT.YukawaFermionMasses
 
 -- Targets: Millennium Problem & Ultimate Theorems
 import PhysProof.Targets.YangMillsMassGap

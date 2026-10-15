@@ -1,0 +1,448 @@
+{"ok": false, "legacy": false, "session_id": "920", "errors": ["Missing authored session capsule for 920"]}
+Read docs/SESSION-CONTINUITY.md; carry prior decisions and evidence forward. Author this session's capsule before closeout.
+  ⚠ Session-number gaps detected: 499,500,501,502,503,504,505,506
+    (run 'python3 scripts/annotate-corrupt-stubs.py' to create
+     placeholders; see META/journal-audit-2026-05-26.md § Bug E)
++==========================================+
+|   PhysProof Session 921                 |
++==========================================+
+-> [0c/10] Governance opening (temporal + state + proposals + heartbeats)...
+   Temporal + state captured; proposals open: 5
+   Blocker re-verify: 0 UNVERIFIED record(s) (>=20 sessions old)
+-> [0/10] Freshness check...
+     Freshness: HEALTHY (10G/0Y/0R)
+   AUTO-STATE healed: 7 marker(s) in README.md
+   AUTO-STATE healed: 1 marker(s) in ROADMAP.md
+   AUTO-STATE healed: 1 marker(s) in docs/DASHBOARD-GLOSSARY.md
+   AUTO-STATE healed: 2 marker(s) in docs/PITCHES.md
+   AUTO-STATE healed: 1 marker(s) in docs/QUICKSTART.md
+   AUTO-STATE healed: 1 marker(s) in docs/STRATEGY.md
+   Doc freshness: fresh
+-> [1/10] Building project...
+   Build cache hit — no .lean/lakefile/toolchain changes since last clean build
+   Build: clean
+-> [2/10] Scanning sorry's...
+Scanning PhysProof/ for sorry's...
+  Dependency propagation: 0 sorrys got blocked_by, 0 sorrys got blocks
+Sorry database updated: 8 open, 8 sorry tokens, 664 done (present proofs; 821 historical), 3 vacuous, 469 dashboard nodes
+  !! 1 entries orphaned — file deleted/renamed with open sorrys (0 newly this scan); NOT counted as done
+  !! WARNING: 23 'done' entries reference files that no longer exist — historical record kept as-is, audit manually
+  Provenance census (821 done): 667 present, 132 vanished, 23 missing-file, 2 axiomatized, 0 unverifiable -> published done=664
+  !! 157 'done' entries have NO live proof in the tree (excluded from the headline; status kept for audit)
+Database written to .sorry-db
+-> [3/10] Computing stats...
+-> [4-8] Running integrity checks (21) + data gathering in parallel...
+   Wave 1 complete (0 failures)
+   (8 already-ingested annotations skipped)
+   Data gathering complete
+   Wave 2: build-dependent checks (4 in parallel)...
+   Wave 2 complete (4 checks)
+   Waiting for #lint...
+   Integrity checks complete (0 failures)
+-> [9/10] Building Lean file index...
+   Index: 32209 chars (was ~4.4MB as full snapshot)
+-> [10/10] Writing briefing (compose-briefing.py)...
+   Briefing composed: 160753 bytes (156KB)
+-> Syncing dashboard state...
+   -> Another dashboard publish holds .dashboard-publish.lock; waiting up to 900s...
+     Ordering pre-check: live revision 6bbe58385 is HEAD.
+   -> Syncing to dashboard...
+   Scanning PhysProof/ for sorry's...
+     Dependency propagation: 0 sorrys got blocked_by, 0 sorrys got blocks
+   Sorry database updated: 8 open, 8 sorry tokens, 664 done (present proofs; 821 historical), 3 vacuous, 470 dashboard nodes
+     !! 1 entries orphaned — file deleted/renamed with open sorrys (0 newly this scan); NOT counted as done
+     !! WARNING: 23 'done' entries reference files that no longer exist — historical record kept as-is, audit manually
+     Provenance census (821 done): 667 present, 132 vanished, 23 missing-file, 2 axiomatized, 0 unverifiable -> published done=664
+     !! 157 'done' entries have NO live proof in the tree (excluded from the headline; status kept for audit)
+   Database written to .sorry-db
+   axiom-closure-census: REFUSED — 0 .lean file(s) newer than their .ilean and 1 without one, so the oleans do not describe this source tree (first: ['PhysProof/Validation/Omnibus.lean']); run scripts/lake-build.sh; the cache is left untouched (exit 4)
+   WARN: axiom census not re-measured (tree unbuilt, building, or query failed); sorry_transitive/warrant_empty use the last census and are published as census_current=false
+   SUMMARY: 24 conditional-form, 3 tautological / 8721 total theorems
+   WARNING: 21 theorems counted as 'done' are conditional-form (0 undisclosed, 1 allowlisted, 20 self-annotated)
+   Report: .conditional-form-report.json
+   Axiom-discharged theorems: 62 / axioms in project: 136
+   Exfalso-vacuous findings: 1 (high severity: 0)
+   Conclusion-defeq-to-axiom: 8 obtain-rebuild (high) + 0 axiom-branch (medium) over {scanned: 8716} theorems / 133 known axioms
+   WARNING: axiom census is not current for this tree (census generated 2026-10-07T23:35:36.563897+00:00): 0 .lean newer than its .ilean, 1 without one (first: ['PhysProof/Validation/Omnibus.lean']); no complete census pair for this .lean tree and its oleans — sorry_transitive / warrant_empty read the last measurable census; recorded as census_current=false
+   REPAIRED: .sorry-db stats.done 664 -> 650 (classifier is the single writer of the headline since s837; the scanner's census is blind to contradictory-axiom carriers). Scanner raw value preserved as stats.done_scanner_raw. Duplicates skipped this run: 0
+   done (headline) = 650; genuine = 559; specified = 21; axiom_discharged = 70; vacuous = 3; warrant_empty = 0; inhabitation_only = 7; stale = 157
+   Wrote .effort-summary.json (40 targets · 0 attackable [0R/0Y/0G], 0 fatigued, 32 permanent)
+     wrote /home/mischa/projects/PhysProof/.module-import-graph.json (201,395 bytes)
+   module-graph: 464 nodes, 1196 internal edges, 323 external deps, fan-in≤194 fan-out≤76
+   WARNING: @dashboard domain override 'cognitive-architecture' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: CognitiveArchitectureTest.lean). Falling back to filename-prefix classifier.
+   WARNING: @dashboard domain override 'complex_systems' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: CollectiveComputationTest.lean). Falling back to filename-prefix classifier.
+   WARNING: @dashboard domain override 'metamathematics' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: ExpositionChannelTest.lean). Falling back to filename-prefix classifier.
+   WARNING: @dashboard domain override 'neuroscience' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: LanguageOfThoughtTest.lean). Falling back to filename-prefix classifier.
+   WARNING: @dashboard domain override 'metamathematics' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: ProofEconomyTest.lean). Falling back to filename-prefix classifier.
+   WARNING: @dashboard domain override 'metamathematics' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: VericodingTest.lean). Falling back to filename-prefix classifier.
+   Benchmark: 329 experiments, 78 files, 324 pass / 5 fail, 78 sorry-free | condensed_matter: 28, cosmology_gravity: 40, information_theory: 44, other: 74, particle_physics: 78, quantum_gravity: 34, quantum_info: 31
+   Wrote /home/mischa/projects/PhysProof/data/experiment-benchmark.json (289,261 bytes)
+   
+   =================================================================
+     AXIOM STRATIFICATION REPORT
+   =================================================================
+   
+   Total axiom declarations found: 133
+   
+     Level 2 - Mathlib Debt (45):
+       ArisesFromOrthogonalizingEvolution            Axioms/MathLibDebt.lean
+       IsDefEq                                       Foundations/Metatheory/Soundness.lean
+       IsDefEq.closedN'                              Foundations/Metatheory/Soundness.lean
+       IsDefEq.isType                                Foundations/Metatheory/Soundness.lean
+       IsDefEq.uniq                                  Foundations/Metatheory/Soundness.lean
+       IsDefEq.weakN                                 Foundations/Metatheory/Soundness.lean
+       LieAlgValued1FormIsSmooth.placeholder         Geometry/FiberBundle/Connection.lean
+       LieAlgValued2FormIsSmooth.placeholder         Geometry/FiberBundle/Curvature.lean
+       LieGroupRepIsSmooth.placeholder               Algebra/LieGroup/Representations.lean
+       baez_huerta_commutative_axiom                 Physics/GUT/Spin10Model.lean
+       borchers_wightman_hk_gap_transfer             Physics/QFT/Axioms/HaagKastler.lean
+       borchers_wightman_hk_net                      Physics/QFT/Axioms/HaagKastler.lean
+       cameron_martin_withDensity_axiom              Analysis/FunctionalIntegral/GaussianMeasure.lean
+       clebschGordan_equivariant_iso_inhabited_axiom Algebra/LieGroup/SU2Irreps.lean
+       constructive_yang_mills_existence_axiom       Targets/YangMillsMassGap.lean
+       cubitt_perez_wolf_encoding                    Targets/SpectralGapUndecidability.lean
+       cubitt_perez_wolf_encoding_computable         Targets/SpectralGapUndecidability.lean
+       cubitt_perez_wolf_encoding_halting            Targets/SpectralGapUndecidability.lean
+       finite_lattice_gap_decidable_axiom            Targets/SpectralGapUndecidability.lean
+       freeScalarField_covariance_axiom              Physics/QFT/FreeField/ScalarField.lean
+       freeScalarField_energyMomentumOp_axiom        Physics/QFT/FreeField/ScalarField.lean
+       freeScalarField_jointSpectralMeasure_axiom    Physics/QFT/FreeField/ScalarField.lean
+       freeScalarField_locality_axiom                Physics/QFT/FreeField/ScalarField.lean
+       freeScalarField_momentum_selfAdjoint_axiom    Physics/QFT/FreeField/ScalarField.lean
+       freeScalarField_poincareRep_axiom             Physics/QFT/FreeField/ScalarField.lean
+       freeScalarField_poincareRep_domain_axiom      Physics/QFT/FreeField/ScalarField.lean
+       freeScalarField_poincareRep_mul_axiom         Physics/QFT/FreeField/ScalarField.lean
+       freeScalarField_poincareRep_one_axiom         Physics/QFT/FreeField/ScalarField.lean
+       freeScalarField_poincareRep_unitary_axiom     Physics/QFT/FreeField/ScalarField.lean
+       freeScalarField_separable_axiom               Physics/QFT/FreeField/ScalarField.lean
+       freeScalarField_spectralCondition_axiom       Physics/QFT/FreeField/ScalarField.lean
+       freeScalarField_translations_generated_axiom  Physics/QFT/FreeField/ScalarField.lean
+       freeScalarField_vacuum_invariant_axiom        Physics/QFT/FreeField/ScalarField.lean
+       freeScalarField_vacuum_unique_axiom           Physics/QFT/FreeField/ScalarField.lean
+       margolus_levitin_action_lower_bound_axiom     Axioms/MathLibDebt.lean
+       minlos_extension_axiom                        Analysis/Measure/Cylindrical.lean
+       os_reconstruction_with_mass_gap_and_nontriviality_axiom Physics/QFT/Axioms/Reconstruction.lean
+       psu_simple_axiom                              Algebra/LieGroup/SOConnectivity.lean
+       son_simple_axiom                              Algebra/LieGroup/SOConnectivity.lean
+       spectralPVM_exists_axiom                      Analysis/SpectralTheory/PVMBridge.lean
+       transferMatrix_spectral_square_root_exists    Physics/QFT/Constructive/TransferMatrix.lean
+       typeCheck_sound                               Foundations/Metatheory/Soundness.lean
+       uniq_through_adapter                          Foundations/Metatheory/Lean4LeanAdapter.lean
+       wightman_forward_tube_analyticity_axiom       Physics/QFT/Axioms/CPTTheorem.lean
+       wightman_reconstruction_antiunitary_axiom     Physics/QFT/Axioms/CPTTheorem.lean
+   
+     Level 3 - Physics Standard (19):
+       E₈                                            Algebra/LieGroup/SOConnectivity.lean
+       G₂                                            Algebra/LieGroup/SOConnectivity.lean
+       OSHamiltonian_axiom                           Analysis/FunctionalIntegral/ReflectionPositivity.lean
+       Spin10                                        Physics/GUT/Spin10Model.lean
+       Spin10.instCompactSimpleLieGroup              Physics/GUT/Spin10Model.lean
+       Spin10.instGroup                              Physics/GUT/Spin10Model.lean
+       Spin10.instTopologicalSpace                   Physics/GUT/Spin10Model.lean
+       compact_simple_classification                 Algebra/LieGroup/CompactSimple.lean
+       inclPS_Spin10                                 Physics/GUT/Spin10Model.lean
+       inclSU5_Spin10                                Physics/GUT/Spin10Model.lean
+       instCompactSimpleLieGroupE₈                   Algebra/LieGroup/SOConnectivity.lean
+       instCompactSimpleLieGroupG₂                   Algebra/LieGroup/SOConnectivity.lean
+       instGroupE₈                                   Algebra/LieGroup/SOConnectivity.lean
+       instGroupG₂                                   Algebra/LieGroup/SOConnectivity.lean
+       instTopologicalSpaceE₈                        Algebra/LieGroup/SOConnectivity.lean
+       instTopologicalSpaceG₂                        Algebra/LieGroup/SOConnectivity.lean
+       mathlib_debt_limit_cluster_decomposition      Physics/QFT/Constructive/ThermodynamicLimit.lean
+       mathlib_debt_limit_temperedness               Physics/QFT/Constructive/ThermodynamicLimit.lean
+       order_plus_number_eq_geometry                 Foundations/Pregeometry/CausalSet.lean
+   
+     Level 4 - Physics Extended (68):
+       BDActionContinuumLimitHolds.placeholder       Foundations/Pregeometry/BenincasaDowkerAction.lean
+       BarrettCraneAmplitudeHolds.placeholder        Foundations/Pregeometry/SpinfoamModel.lean
+       BekensteinVerificationBoundHolds.placeholder  Targets/GrandUnification.lean
+       BitCountDeterminesDimensionHolds.placeholder  Foundations/Pregeometry/DimensionalEmergence.lean
+       BitsToGeometryHolds.placeholder               Targets/PregeometryTarget.lean
+       BondIsBekenstein.placeholder                  Foundations/Pregeometry/TensorNetwork.lean
+       BootstrapHolds.placeholder                    Targets/PregeometryTarget.lean
+       BoussoBoundHolds.placeholder                  Targets/HolographicEntropy.lean
+       CasiniBoundHolds.placeholder                  Targets/HolographicEntropy.lean
+       CausallyConvexM.placeholder                   Physics/QFT/Axioms/LCQFT.lean
+       CdtPhaseStructureHolds.placeholder            Foundations/Pregeometry/CausalDynamicalTriangulations.lean
+       CdtSpectralDimensionReductionHolds.placeholder Foundations/Pregeometry/CausalDynamicalTriangulations.lean
+       CheegerMullerSchraderHolds.placeholder        Foundations/Pregeometry/ReggeCalculus.lean
+       ConnesTraceFormulaHolds.placeholder           Targets/RiemannHypothesis.lean
+       ConstructorRetainsAbility.placeholder         Foundations/ConstructorTheory/Task.lean
+       ContinuumLimitImpliesPoincareHolds.placeholder Physics/QFT/Constructive/SymmetryRecovery.lean
+       EPRLAmplitudeHolds.placeholder                Foundations/Pregeometry/SpinfoamModel.lean
+       ElitzurTheoremHolds.placeholder               Physics/GUT/SymmetryBreaking.lean
+       EntanglementIsGeometryHolds.placeholder       Targets/HolographicEntropy.lean
+       FmsMechanismHolds.placeholder                 Physics/GUT/SymmetryBreaking.lean
+       GeometryToGravityHolds.placeholder            Targets/PregeometryTarget.lean
+       GravityToMatterHolds.placeholder              Targets/PregeometryTarget.lean
+       HartleHawkingNoBoundaryHolds.placeholder      Physics/Quantum/WheelerDeWitt.lean
+       HasCauchySurfaceP.placeholder                 Physics/QFT/Axioms/LCQFT.lean
+       HauptvermutungHolds.placeholder               Foundations/Pregeometry/FaithfulEmbedding.lean
+       HolographicPrincipleHolds.placeholder         Targets/HolographicEntropy.lean
+       IsGloballyHyperbolicP.placeholder             Physics/QFT/Axioms/LCQFT.lean
+       IsPerfectHaPPY.placeholder                    Foundations/Pregeometry/TensorNetwork.lean
+       ItFromBitHandlesContinuousSymmetriesHolds.placeholder Physics/QFT/Constructive/SymmetryRecovery.lean
+       KleitmanRothschildHolds.placeholder           Foundations/Pregeometry/FaithfulEmbedding.lean
+       LawWithoutLawHolds.placeholder                Foundations/Pregeometry/DimensionalEmergence.lean
+       MalamentTheoremHolds.placeholder              Foundations/Pregeometry/FaithfulEmbedding.lean
+       MeraEntanglementAreaLawHolds.placeholder      Foundations/Pregeometry/TensorNetwork.lean
+       MontgomeryPairCorrelationHolds.placeholder    Targets/RiemannHypothesis.lean
+       MyrheimMeyer2dHolds.placeholder               Foundations/Pregeometry/Sprinkling.lean
+       MyrheimMeyerDimensionHolds.placeholder        Foundations/Pregeometry/Sprinkling.lean
+       PageWoottersMechanismHolds.placeholder        Physics/Quantum/WheelerDeWitt.lean
+       PatiSalamSpinIsomorphismHolds.placeholder     Physics/GUT/PatiSalam.lean
+       PregeometryThesisHolds.placeholder            Targets/PregeometryTarget.lean
+       PreservesOrientationM.placeholder             Physics/QFT/Axioms/LCQFT.lean
+       ReggeParallelsWilsonHolds.placeholder         Foundations/Pregeometry/ReggeCalculus.lean
+       RideoutSorkinClassificationHolds.placeholder  Foundations/Pregeometry/ClassicalSequentialGrowth.lean
+       Spin10SpinorAnomalyFreeHolds.placeholder      Physics/GUT/AnomalyCancellation.lean
+       SpinNetworkFromTriangulationHolds.placeholder Foundations/Pregeometry/SpinNetwork.lean
+       SpinNetworkHolonomyHolds.placeholder          Foundations/Pregeometry/SpinNetwork.lean
+       SpinfoamBoundaryHolds.placeholder             Foundations/Pregeometry/SpinfoamModel.lean
+       SpinfoamCompositionHolds.placeholder          Foundations/Pregeometry/SpinfoamModel.lean
+       SpinfoamCosmologicalConstantHolds.placeholder Foundations/Pregeometry/SpinfoamModel.lean
+       SpinfoamPartitionFunctionHolds.placeholder    Foundations/Pregeometry/SpinfoamModel.lean
+       SpinfoamReggeLimitHolds.placeholder           Foundations/Pregeometry/SpinfoamModel.lean
+       SpontaneousDimensionalReductionHolds.placeholder Foundations/Pregeometry/DimensionalEmergence.lean
+       SprinklingExpectedCountHolds.placeholder      Foundations/Pregeometry/Sprinkling.lean
+       UniverseBitCountBoundHolds.placeholder        Targets/PregeometryTarget.lean
+       VerlindeEntropicGravityHolds.placeholder      Physics/Quantum/JacobsonDerivation.lean
+       VolumeOperatorSelfAdjointHolds.placeholder    Foundations/Pregeometry/SpinNetwork.lean
+       WdwVsStoneHolds.placeholder                   Physics/Quantum/WheelerDeWitt.lean
+       WickTwoPointCompatible.placeholder            Physics/QFT/Constructive/WickRotation.lean
+       WilsonActionClassicalLimitHolds.placeholder   Physics/QFT/Constructive/SymmetryRecovery.lean
+       bekenstein_constrains_causet_size             Foundations/Pregeometry/CausalSet.lean
+       closedN'_through_adapter                      Foundations/Metatheory/Lean4LeanAdapter.lean
+       correspondence_falsifier_axiom_discharged_to_H2 Foundations/Metatheory/SheafOfSorries.lean
+       correspondence_falsifier_specified_to_H1      Foundations/Metatheory/SheafOfSorries.lean
+       gribov_no_global_gauge_axiom                  Geometry/FiberBundle/GaugeTransformation.lean
+       isType_through_adapter                        Foundations/Metatheory/Lean4LeanAdapter.lean
+       riemann_hypothesis_axiom                      Targets/RiemannHypothesis.lean
+       strong_qd_implies_approx_sbs                  Foundations/QuantumDarwinism/SpectrumBroadcast.lean
+       su_n_simply_connected_axiom                   Algebra/LieGroup/MatrixLieGroup.lean
+       weakN_through_adapter                         Foundations/Metatheory/Lean4LeanAdapter.lean
+   
+     Level 5 - Placeholder (1):
+       KillingFormNegativeDefinite.placeholder       Algebra/LieGroup/CompactSimple.lean
+   
+   -----------------------------------------------------------------
+     TRUST SCORE DISTRIBUTION (per .sorry-db node)
+   -----------------------------------------------------------------
+     Level 1 (Mathlib           ):  351  ##################################################
+     Level 2 (Mathlib Debt      ):   25  #########################
+     Level 3 (Physics Standard  ):    3  ###
+     Level 4 (Physics Extended  ):   34  ##################################
+     Level 5 (Placeholder       ):   11  ###########
+     Level 6 (Open Sorry        ):   46  ##############################################
+   
+     Average trust level: 1.87
+     Nodes at level 0-1 (fully trusted):  351
+     Nodes at level 3+  (physics axioms): 94
+   
+     ATTENTION: Placeholder/sorry axioms found:
+       [PLACEHOLDER] KillingFormNegativeDefinite.placeholder -- Name contains placeholder/stub
+   
+   =================================================================
+     Output: .axiom-stratification.json
+   =================================================================
+   
+   raw_done=650  trust_weighted=599.8  ratio=0.923
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean: [1] Reed, M., Simon, B., "Methods of Modern Mathematical Physics I: Functional
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean: Analysis", Academic Press (1972), Thm VIII.6 — uniqueness of the spectral
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean: resolution for an unbounded self-adjoint operator.
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean: doi:10.1016/B978-0-12-585001-8.X5001-6
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean: [2] Schmüdgen, K., "Unbounded Self-adjoint Operators on Hilbert Space",
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean: Springer GTM 265 (2012), Thm 5.8 — the spectral theorem, Borel-grade
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean: statement and uniqueness. doi:10.1007/978-94-007-4753-1
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean: [3] Rudin, W., "Real and Complex Analysis", 3rd ed., McGraw-Hill (1987),
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean: Thm 2.14 — Riesz–Markov–Kakutani, the construction underlying the
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean: existence witness. doi:10.1007/978-3-642-61715-9 (German ed.)
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean: [1] Reed, M., Simon, B., "Methods of Modern Mathematical Physics I: Functional
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean: Analysis", Academic Press (1972), §VIII.3 — the spectral theorem for unbounded
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean: self-adjoint operators in functional-calculus and projection-valued-measure form
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean: doi:10.1016/B978-0-12-585001-8.X5001-6
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean: [2] Schmüdgen, K., "Unbounded Self-adjoint Operators on Hilbert Space",
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean: Springer GTM 265 (2012), Ch. 4 (spectral integrals of unbounded measurable
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean: functions, the domain {x | ∫ |f|² d⟨E x, x⟩ < ∞}) and Ch. 5 (the spectral
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean: theorem). doi:10.1007/978-94-007-4753-1
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean: REPO: digama0/lean4lean, master, commit 9e068dc (2026-04-13)
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean: https://github.com/digama0/lean4lean/blob/master/Lean4Lean/Theory/Typing/Basic.l
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean: Inductive `VEnv.IsDefEq : List VExpr -> VExpr -> VExpr -> VExpr -> Prop`
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Physics/QFT/Axioms/CausalMixin.lean: REFERENCE: PhysProof/Physics/QFT/Axioms/CausalStructure.lean
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Physics/QFT/Axioms/CausalMixin.lean: "The HasCausalOrder interface (s792) this module attaches"
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Physics/QFT/Axioms/CausalMixin.lean: REFERENCE: PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Physics/QFT/Axioms/CausalMixin.lean: "The Minkowski instance (s793) and causal-order covariance (s794) wired through 
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Physics/QFT/Axioms/CausalStructure.lean: REFERENCE: PhysProof/Foundations/Pregeometry/CausalSet.lean
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Physics/QFT/Axioms/CausalStructure.lean: "The in-house abstract causal order (PartialOrder + LocallyFiniteOrder) this int
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean: REFERENCE: PhysProof/Physics/QFT/Axioms/CausalStructure.lean
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean: "The HasCausalOrder interface this module supplies the flat-spacetime instance o
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean: REFERENCE: PhysProof/Foundations/Convention.lean
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean: "lorentzInner and minkowskiMetric — the (-,+,+,+) signature fixed project-wide"
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AssertNotAxiom.lean: REFERENCE: Mathlib.Util.AssertNoSorry (David Renshaw, 2023)
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AssertNotAxiom.lean: "The `assert_no_sorry` command this one is modelled on; both use Lean.collectAxi
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AssertNotVacuous.lean: REFERENCE: scripts/detect-vacuous.py (PhysProof offline vacuity scanner)
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AssertNotVacuous.lean: "The offline twin: this command is its compile-time, sorry-proof counterpart"
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AxiomCarriers.lean: REFERENCE: PhysProof/Util/AxiomCooccurrence.lean (session 788)
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AxiomCarriers.lean: "The pairwise sibling, and the source of the two-sided-gate rule this module fol
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AxiomCarriers.lean: REFERENCE: PhysProof/Util/AssertNotAxiom.lean (session 573)
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AxiomCarriers.lean: "The per-declaration sibling; this module is its whole-environment inverse"
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AxiomCarriers.lean: REFERENCE: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean § weighted_s
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AxiomCarriers.lean: "The axiom whose hand-maintained 4-name blast radius measured 54, motivating thi
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AxiomCooccurrence.lean: REFERENCE: PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean § S5e (sessi
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AxiomCooccurrence.lean: "The joint-inconsistency finding this guard exists to contain, and the record
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AxiomCooccurrence.lean: that the [Nontrivial G] containment attempt FAILED under adversarial re-attack"
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AxiomCooccurrence.lean: REFERENCE: PhysProof/Util/AssertPureKernel.lean
+   WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AxiomCooccurrence.lean: "Per-declaration sibling; this module is its whole-environment, pairwise form"
+   Scanned 464 files, found 1360 references in 285 files, 373 narratives, 428 plain-language glosses
+   Signatures: 11802 tracked, no drift detected since 2026-10-07T17:43:13.145459
+     [dimensional-homogeneity] Dimensional homogeneity: 117 findings [0 critical / 16 high / 37 medium / 64 info] over 359 Measurements (75.2% tagged dimensionless)
+     [measurement-hygiene] Measurement hygiene: 69 findings [0 critical / 7 high / 0 medium / 38 low / 24 info] over 356/364 parsed records (97.8%)
+     [empirical-slack]   median approach margin: 0.67 decades   findings 42 (suppressed 1) containment violations 0
+     [unfalsifiable-prediction] Unfalsifiable-prediction: 19 findings [0 critical / 2 high / 16 medium / 1 low] + 32 informational over 218 TestablePrediction instances
+     [construction-tautology] Construction tautologies: 367 (88 undisclosed [1 high] / 279 disclosed; 76% disclosed) — 0 suppressed, 56 unfolding-lemma names excluded
+     [kernel-trust] Kernel-trust: 37 escape sites ({'native_decide': 37}) / 29 findings [0 critical] / headline: 0 direct, 4 transitive-possible, 2 refuted, 13 clear / modules: 84.9% kernel-pure, 1.3% direct, 13.8% transitive
+     [conjunct-independence] Conjunct independence: arity EARNED 1 / partial 0 / unaudited 84 (of 91 n>=3 predicates); suspicious pairs 5 pred + 14 thm; duplicate instance components 14
+     [orphan-premise] Orphan-premise: 69 findings [unreachable 12 (12 closed, 6 sorry-db done) / unsuppliable-premise 57 / no-instance 0 / placeholder-only 0] over 4779 theorems, 3344 in-repo definition sites (231 external symbols skipped)
+     [phantom-enforcement] Phantom-enforcement: 0 critical · 1 high · 18 medium · 17 info  (8 decorative type formers / 591 formers, 28 enforcement claims, 464 files, 87 unparsed bodies, of which 2 could be type formers)
+   rigor-summary: re-ran 9 of 9 detectors (dimensional-homogeneity, measurement-hygiene, empirical-slack, unfalsifiable-prediction, construction-tautology, kernel-trust, conjunct-independence, orphan-premise, phantom-enforcement)
+   Rigor suite: 40 actionable (0 critical / 40 high) over 9 detectors · 738 findings total
+   Computing universe metrics...
+     Spectral gap λ₂ = 0.017943
+     Von Neumann entropy = 7.957 bits
+     Graph energy = 607.97
+     Darwinian redundancy avg = 1.81
+     Bekenstein avg ratio = 54595.33
+     eigensolver = numpy eigvalsh · cache 0 hit / 2 miss
+   decl-index: 12376 declarations across 465 files (596 KB raw, 153 KB gzipped) -> /home/mischa/projects/PhysProof/.decl-index.json
+   Wrote /home/mischa/projects/PhysProof/.axiom-dependency-matrix.json
+   
+   ============================================================
+     AXIOM-EXPERIMENT DEPENDENCY MATRIX
+   ============================================================
+     Axioms:      133
+     Experiments:  139
+     Live cov:    50/133 axioms (37.6%) have experiment coverage
+     Reachable:   73/133 axioms (54.9%) referenced anywhere in Lean source
+     Reserved:    23 axioms used in source but not tied to a benchmark experiment
+     Dead:        60 axioms not referenced anywhere (candidates for deletion)
+   
+     By level:
+       0 (kernel      ):   0/  0 covered (0%)
+       1 (mathlib-debt):   0/  2 covered (0.0%)
+       2 (physics     ):  50/131 covered (38.2%)
+       3 (placeholder ):   0/  0 covered (0%)
+   
+     Top axioms by experiment impact:
+       PhysProof.compact_simple_classification                 -> 19 experiments
+       PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom -> 19 experiments
+       PhysProof.LieGroupRepIsSmooth.placeholder               -> 19 experiments
+       PhysProof.G₂                                            -> 19 experiments
+       PhysProof.E₈                                            -> 19 experiments
+       PhysProof.cameron_martin_withDensity_axiom              -> 19 experiments
+       PhysProof.ReflPos.OSHamiltonian_axiom                   -> 19 experiments
+       PhysProof.LieAlgValued1FormIsSmooth.placeholder         -> 19 experiments
+       PhysProof.LieAlgValued2FormIsSmooth.placeholder         -> 19 experiments
+       PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom -> 19 experiments
+   
+     Uncovered physics axioms (81):
+       - PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder (PhysProof/Algebra/LieGroup/CompactSimple.lean:328)
+       - PhysProof.psu_simple_axiom (PhysProof/Algebra/LieGroup/SOConnectivity.lean:2776)
+       - PhysProof.son_simple_axiom (PhysProof/Algebra/LieGroup/SOConnectivity.lean:3164)
+       - PhysProof.instTopologicalSpaceG₂ (PhysProof/Algebra/LieGroup/SOConnectivity.lean:3253)
+       - PhysProof.instGroupG₂ (PhysProof/Algebra/LieGroup/SOConnectivity.lean:3259)
+       - PhysProof.instCompactSimpleLieGroupG₂ (PhysProof/Algebra/LieGroup/SOConnectivity.lean:3267)
+       - PhysProof.instTopologicalSpaceE₈ (PhysProof/Algebra/LieGroup/SOConnectivity.lean:3287)
+       - PhysProof.instGroupE₈ (PhysProof/Algebra/LieGroup/SOConnectivity.lean:3292)
+       - PhysProof.instCompactSimpleLieGroupE₈ (PhysProof/Algebra/LieGroup/SOConnectivity.lean:3300)
+       - PhysProof.minlos_extension_axiom (PhysProof/Analysis/Measure/Cylindrical.lean:426)
+       - PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder (PhysProof/Foundations/ConstructorTheory/Task.lean:254)
+       - PhysProof.Metatheory.Lean4LeanAdapter.uniq_through_adapter (PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean:280)
+       - PhysProof.Metatheory.Lean4LeanAdapter.closedN'_through_adapter (PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean:297)
+       - PhysProof.Metatheory.Lean4LeanAdapter.weakN_through_adapter (PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean:313)
+       - PhysProof.Metatheory.Lean4LeanAdapter.isType_through_adapter (PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean:329)
+       ... and 66 more
+   
+     Top experiments by axiom dependency count:
+       planck_length_codata                [PASS] depends on 36 axioms
+       holometer_null_result               [PASS] depends on 36 axioms
+       hogan_holographic_noise_prediction  [FAIL] depends on 36 axioms
+       landauer_erasure_berut              [PASS] depends on 35 axioms
+       landauer_erasure_jun                [PASS] depends on 35 axioms
+       z_boson_mass                        [PASS] depends on 26 axioms
+       z_boson_width                       [PASS] depends on 26 axioms
+       tau_lepton_mass                     [PASS] depends on 26 axioms
+       electron_mass                       [PASS] depends on 26 axioms
+       muon_mass                           [PASS] depends on 26 axioms
+   
+   ============================================================
+   Progress observatory: dividends=1 (available), landmarks=7 (stale), scope_gains=5 (stale), reuse=5 (stale), frontier=1 (stale), dead_ends=6 (stale)
+   Session continuity: 7 capsules, 194 archived events, 0 explicit warnings
+   updated 3 marker(s) in ROADMAP.md
+   Updated 3 marker(s) total.
+     lessons index: 5514 journal insights
+     empirical slack: 397 claims shipped
+     axiom retirement plans joined: 82/99 registry entries
+     Ordering guard: live revision 6bbe58385 is HEAD.
+     ✅ Dashboard synced (https://physproof.thisness.us)
+   -> Verifying publication (freshness check, fidelity tier)...
+   Dashboard freshness (fidelity tier) against https://physproof.thisness.us
+   stat                      live                                shipped                             fresh                               verdict      
+   publish nonce                                                                                     —                                   OK           
+   closed (trust-weighted)   raw=650 weighted=599.8 ratio=0.92…  raw=650 weighted=599.8 ratio=0.92…  —                                   OK           
+         advisory (does not change this tier's exit code): STALE in the full tier: census: published census_current=False
+   closed (tracked)          done=650 open=7 total=8             done=650 open=7 total=8             —                                   OK           
+   the work                  attackable=0 open=7 red=0 yellow=0  attackable=0 open=7 red=0 yellow=0  —                                   OK           
+   blocked / in progress     blocked=0 in_progress=0             blocked=0 in_progress=0             —                                   OK           
+   pillars                   [6]#4e082ea4                        [6]#4e082ea4                        —                                   OK           
+   empirical                 total=329 pass=324 fail=5 domains…  total=329 pass=324 fail=5 domains…  —                                   OK           
+   derived                   count=66 files_with=38 files_tota…  count=66 files_with=38 files_tota…  —                                   OK           
+   axioms                    [2]#de783882                        [2]#de783882                        —                                   OK           
+   spectral gap              0.017943                            0.017943                            —                                   OK           
+   S_vN                      7.957                               7.957                               —                                   OK           
+   classical                 classical=38 decoherent=113 quant…  classical=38 decoherent=113 quant…  —                                   OK           
+   K/decl                    793                                 793                                 —                                   OK           
+   energy                    688625                              688625                              —                                   OK           
+   honesty                   passed=10 total=10 all_pass=True    passed=10 total=10 all_pass=True    —                                   OK           
+   rigor                     actionable=40 detectors=9 total_f…  actionable=40 detectors=9 total_f…  —                                   OK           
+   build                     broken                              broken                              —                                   OK           
+   revision                  git_hash=6bbe58385 history_tail=6…  git_hash=6bbe58385 history_tail=6…  —                                   OK           
+   ⧖ sync                    synced_at=2026-10-07T23… last_syn…                                      —                                   OK           
+   sources                   distinct=471 citations=716          distinct=471 citations=716          —                                   OK           
+   heartbeats                count=690 svg_count=161 latest_la…  count=690 svg_count=161 latest_la…  —                                   OK           
+   plain-lang                mean=79.136286 n=587                mean=79.136286 n=587                —                                   OK           
+   latest session            session=921 pill=— trend_tail_ses…  session=921 trend_tail_session=92…  —                                   OK           
+   emission tooltip          trend=declining max_session=920     trend=declining max_session=920     —                                   OK           
+   Progress line             rendered=Progress· Lat… source_re…  rendered=Progress· Lat… source_re…  —                                   OK           
+   Roadmap page              markdown_sha256=329568c505561… de…  markdown_sha256=329568c505561… de…  —                                   OK           
+   note: the shipped column was materialized with /home/mischa/projects/PhysProof/dashboard/src/api/routes.js which has uncommitted changes (the deployed Worker may differ); a FIDELITY row may be a code difference, not a data one
+   exit 0 — 0 STALE, 0 FIDELITY, 0 REGRESSED, 0 INCONCLUSIVE, 0 instrument failure(s), 1 advisory (fidelity window 4.99 s)
+     ✅ Fidelity: the live header inputs are the ones just shipped.
+   -> Skipping journal push (SKIP_JOURNALS set)
+-> Emitting stats to live dashboard...
+OK: dashboard reachable (https://physproof.thisness.us, HTTP 200)
+
+  +-----------------------------------------+
+  | Session 921 ready    (938s)          |
+  +-----------------------------------------+
+  Build:    clean (cached)
+  Sorry's:  8 open, 664 done, 7 ready
+  Weak:     0 bare-Prop structures (not sorrys, but vacuously satisfiable)
+  Briefing: .session-briefing.md (156KB)
+  Journal:  JOURNAL/session-921.md
+
+  Start Claude Code, then:
+  1. Ingest briefing (read .session-briefing.md)
+  2. bash scripts/mark-briefing-ingested.sh
+  3. ./scripts/emit.sh --stats  (auto-creates .emit-stats-done)
+  4. Pick targets and go
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  ⚠  BRIEFING SELF-AUDIT: 1 finding(s) — REVIEW BEFORE WORK ║
+  ╚══════════════════════════════════════════════════════════╝
+  See .session-briefing.self-audit.md for the full audit.
+    - **BUILD STAMP STALE:** `.build-clean-stamp` age 18h
+
+-> Starting metric daemons...
+   sysmetrics: already running (PID 521957, heartbeat fresh)
+   inverter: already running (PID 522015, heartbeat fresh)
+exit=0
