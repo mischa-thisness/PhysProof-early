@@ -53,6 +53,8 @@ SUSPECT_VERIFY_REPORT = ".enrich-suspect-verify.json"
 
 DOI_RE = re.compile(r'(?:https?://doi\.org/|doi:\s*)(10\.\S+?)(?:\s|$|[)\]>])', re.I)
 ARXIV_ID_RE = re.compile(r'(?:arXiv:|arxiv\.org/abs/)([a-zA-Z0-9\-\.\/]+?)(?:\s|$|[)\]>])', re.I)
+PMID_RE = re.compile(r'(?:PMID:\s*|pubmed\.ncbi\.nlm\.nih\.gov/)(\d{5,9})\b', re.I)
+PMCID_RE = re.compile(r'\b(PMC\d{5,9})\b', re.I)
 URL_RE = re.compile(r'https?://\S+')
 MARKDOWN_LINK_RE = re.compile(r'\[([^\]]+)\]\((https?://[^)]+)\)')
 DASHBOARD_BLOCK_RE = re.compile(r'/- @dashboard\n(.*?)---\s*\n-/', re.DOTALL)
@@ -66,6 +68,8 @@ def parse_citation(text):
         'original': text,
         'doi': None,
         'arxiv_id': None,
+        'pmid': None,
+        'pmcid': None,
         'urls': [],
         'search_query': None,
     }
@@ -79,6 +83,14 @@ def parse_citation(text):
     arxiv_match = ARXIV_ID_RE.search(text)
     if arxiv_match:
         result['arxiv_id'] = arxiv_match.group(1).rstrip('.,;')
+
+    # Extract PMID and PMCID
+    pmid_match = PMID_RE.search(text)
+    if pmid_match:
+        result['pmid'] = pmid_match.group(1).strip()
+    pmcid_match = PMCID_RE.search(text)
+    if pmcid_match:
+        result['pmcid'] = pmcid_match.group(1).upper().strip()
 
     # Extract URLs
     for url_match in URL_RE.finditer(text):
@@ -96,8 +108,10 @@ def parse_citation(text):
     query = text
     query = MARKDOWN_LINK_RE.sub(r'\1', query)  # keep link text
     query = URL_RE.sub('', query)
-    query = re.sub(r'arXiv:\S+', '', query)
+    query = re.sub(r'arXiv:\S+', '', query, flags=re.I)
     query = re.sub(r'doi:\s*\S+', '', query, flags=re.I)
+    query = re.sub(r'PMID:\s*\d+', '', query, flags=re.I)
+    query = re.sub(r'\bPMC\d+\b', '', query, flags=re.I)
     # Strip section references like "Ch. VII, Thm VII.11"
     query = re.sub(r'[,;]\s*(?:Ch\.|Thm|Theorem|Proposition|Lemma|Section|Cor\.|Corollary)\.?\s*[\w\d\.\-]+.*$', '', query)
     query = re.sub(r'\([\d]{4}\)', '', query)  # strip (year)
@@ -264,18 +278,81 @@ def load_scholarly():
     return mod
 
 
-def research_citation(citation_text, scholarly, dry_run=False):
+FOLKLORE_NOTE_RE = re.compile(
+    r'^(?:\[?\s*Standard\b|Direct\s+from\b|Mathlib\b|Linear\s+algebra\b|'
+    r'Curry-Howard\b|Church-Turing\b|Follows\s+\w+|Integration\s+by\s+parts\b|'
+    r'[\w/]+\.lean\b)',
+    re.I
+)
+
+
+def is_folklore_or_internal_note(citation_text):
+    """Return True if citation_text is a folklore label, Mathlib module note,
+    or internal Lean file reference that should never be queried against
+    external scholarly search APIs."""
+    if not citation_text:
+        return True
+    s = citation_text.strip()
+    if FOLKLORE_NOTE_RE.match(s):
+        return True
+    if '.lean' in s and not ('doi.org/' in s.lower() or 'arxiv' in s.lower()):
+        return True
+    return False
+
+
+def extract_url_doi(url):
+    """Extract a DOI embedded in a doi.org or publisher URL, if present.
+    Preserves balanced parentheses inside Elsevier SICI / JHEP DOIs such as
+    10.1016/0370-2693(82)90313-6 and 10.1007/JHEP11(2020)172.
+    """
+    if not url:
+        return None
+    m = re.search(
+        r'(?:doi\.org/|link\.springer\.com/(?:book|article|chapter)/)'
+        r'(10\.\d{4,9}/[^\s,;\[\]"\'<>]+)',
+        url, re.I
+    )
+    if not m:
+        return None
+    doi = m.group(1).rstrip('.,;')
+    # Strip unmatched trailing ')' from markdown link syntax while preserving balanced SICI parentheses
+    while doi.endswith(')') and doi.count(')') > doi.count('('):
+        doi = doi[:-1].rstrip('.,;')
+    return doi
+
+
+def research_citation(citation_text, scholarly, dry_run=False, entry=None):
     """Research a single citation using scholarly APIs.
 
-    Returns dict with: title, authors, year, doi, arxiv_id, abstract,
-    citation_count, open_access_url, url
+    Returns dict with: title, authors, year, doi, arxiv_id, pmid, pmcid,
+    abstract, citation_count, open_access_url, url
     """
+    if is_folklore_or_internal_note(citation_text):
+        TITLE_GUARD_REJECTIONS.append(
+            (citation_text, None, 'folklore-or-internal-note', 0.0, 0))
+        return {
+            'title': None, 'authors': [], 'year': None,
+            'doi': None, 'arxiv_id': None, 'pmid': None, 'pmcid': None,
+            'abstract': None, 'citation_count': None,
+            'open_access_url': None, 'url': entry.get('url') if entry else None,
+        }
+
     parsed = parse_citation(citation_text)
+    if entry:
+        url_doi = extract_url_doi(entry.get('url'))
+        if url_doi and not parsed['doi']:
+            parsed['doi'] = url_doi
+        elif entry.get('doi') and not parsed['doi']:
+            parsed['doi'] = entry['doi']
+        if not parsed['arxiv_id']:
+            url_parsed = parse_citation(entry.get('url') or '')
+            parsed['arxiv_id'] = entry.get('arxiv') or url_parsed.get('arxiv_id')
     result = {
         'title': None, 'authors': [], 'year': None,
         'doi': parsed['doi'], 'arxiv_id': parsed['arxiv_id'],
+        'pmid': parsed.get('pmid'), 'pmcid': parsed.get('pmcid'),
         'abstract': None, 'citation_count': None,
-        'open_access_url': None, 'url': None,
+        'open_access_url': None, 'url': entry.get('url') if entry else None,
     }
 
     if dry_run:
@@ -283,21 +360,47 @@ def research_citation(citation_text, scholarly, dry_run=False):
         result['_parsed'] = parsed
         return result
 
-    # Strategy 1: Direct lookup by DOI (Crossref is authoritative for DOIs)
+    s2_lookup_fn = getattr(scholarly, 's2_lookup', None) or getattr(scholarly, 's2_paper', None)
+
+    def _enrich_by_doi(doi_str):
+        if s2_lookup_fn:
+            try:
+                paper = s2_lookup_fn(f"DOI:{doi_str}")
+                if paper and 'error' not in paper:
+                    _merge_s2(result, paper)
+            except Exception:
+                pass
+        if (not result['abstract'] or not result['open_access_url']) and hasattr(scholarly, 'europepmc_lookup'):
+            try:
+                epmc = scholarly.europepmc_lookup(doi_str)
+                if epmc and 'error' not in epmc:
+                    _merge_common(result, epmc)
+            except Exception:
+                pass
+        if (not result['abstract'] or not result['open_access_url']) and hasattr(scholarly, 'openalex_lookup'):
+            try:
+                oa = scholarly.openalex_lookup(doi_str)
+                if oa and 'error' not in oa:
+                    _merge_common(result, oa)
+            except Exception:
+                pass
+
+    # Strategy 1: Direct lookup by DOI (Crossref + bioRxiv + S2 + EuropePMC/OpenAlex)
     if parsed['doi']:
+        if parsed['doi'].startswith('10.1101/') and hasattr(scholarly, 'biorxiv_lookup_doi'):
+            try:
+                bx = scholarly.biorxiv_lookup_doi(parsed['doi'])
+                if bx and 'error' not in bx:
+                    _merge_common(result, bx)
+            except Exception:
+                pass
         try:
             paper = scholarly.crossref_lookup(parsed['doi'])
             if paper and 'error' not in paper:
                 _merge_crossref(result, paper)
         except Exception:
             pass
-        # Enrich with S2 for abstract/citation count
-        try:
-            paper = scholarly.s2_paper(f"DOI:{parsed['doi']}")
-            if paper and 'error' not in paper:
-                _merge_s2(result, paper)
-        except Exception:
-            pass
+        _enrich_by_doi(parsed['doi'])
         if result['doi']:
             return result
 
@@ -309,21 +412,39 @@ def research_citation(citation_text, scholarly, dry_run=False):
                 _merge_arxiv(result, paper)
         except Exception:
             pass
-        # Enrich with S2 for citation count
-        try:
-            s2 = scholarly.s2_paper(f"ArXiv:{parsed['arxiv_id']}")
-            if s2 and 'error' not in s2:
-                _merge_s2(result, s2)
-        except Exception:
-            pass
+        if s2_lookup_fn:
+            try:
+                s2 = s2_lookup_fn(f"ARXIV:{parsed['arxiv_id']}")
+                if s2 and 'error' not in s2:
+                    _merge_s2(result, s2)
+            except Exception:
+                pass
         if result['arxiv_id']:
             return result
 
-    # Strategy 3: Search by text — Crossref first (best for textbooks), then S2, then arXiv
+    # Strategy 2b: Direct lookup by PMID or PMCID (PubMed + EuropePMC + OpenAlex)
+    if parsed.get('pmid') or parsed.get('pmcid'):
+        ident = parsed.get('pmcid') or f"PMID:{parsed['pmid']}"
+        for fn_name in ('pubmed_lookup', 'europepmc_lookup', 'openalex_lookup'):
+            fn = getattr(scholarly, fn_name, None)
+            if fn:
+                try:
+                    rec = fn(ident)
+                    if rec and 'error' not in rec:
+                        _merge_common(result, rec)
+                except Exception:
+                    pass
+        if result.get('doi') or result.get('pmid') or result.get('pmcid'):
+            return result
+
+    # Strategy 3: Search by text — gated by session-738 _best_match (symmetric Dice >= 0.60, >= 2 tokens)
+    # IMPORTANT: Once a search resolves a primary identifier (e.g. result['doi'] via Crossref),
+    # enrich THAT identifier via _enrich_by_doi(result['doi']) rather than running independent
+    # text searches across S2/arXiv that could graft a different paper's arxiv_id/abstract/OA URL.
     if parsed['search_query']:
-        # Crossref (most reliable for textbooks/books)
+        # Crossref (most reliable for textbooks/books and journal articles)
         try:
-            results = scholarly.crossref_search(parsed['search_query'], max_results=5)
+            results = scholarly.crossref_search(parsed['search_query'], limit=5)
             if results and not any('error' in r for r in results[:1]):
                 best = _best_match(results, citation_text)
                 if best:
@@ -331,27 +452,52 @@ def research_citation(citation_text, scholarly, dry_run=False):
         except Exception:
             pass
 
-        # S2 (best for abstracts and citation counts)
-        if not result['abstract']:
-            try:
-                results = scholarly.s2_search(parsed['search_query'], max_results=3)
-                if results and not any('error' in r for r in results[:1]):
-                    best = _best_match(results, citation_text)
-                    if best:
-                        _merge_s2(result, best)
-            except Exception:
-                pass
+        if result['doi']:
+            _enrich_by_doi(result['doi'])
+            return result
 
-        # arXiv (best for preprints and open access)
-        if not result.get('open_access_url'):
+        # S2 fallback when Crossref did not resolve a DOI
+        try:
+            results = scholarly.s2_search(parsed['search_query'], limit=3)
+            if results and not any('error' in r for r in results[:1]):
+                best = _best_match(results, citation_text)
+                if best:
+                    _merge_s2(result, best)
+        except Exception:
+            pass
+
+        if result['doi']:
+            _enrich_by_doi(result['doi'])
+            return result
+
+        # arXiv fallback when still unresolved
+        if not result.get('arxiv_id'):
             try:
-                results = scholarly.arxiv_search(parsed['search_query'], max_results=3)
+                results = scholarly.arxiv_search(parsed['search_query'], limit=3)
                 if results and not any('error' in r for r in results[:1]):
                     best = _best_match(results, citation_text)
                     if best:
                         _merge_arxiv(result, best)
             except Exception:
                 pass
+
+        if result.get('arxiv_id') or result.get('doi'):
+            return result
+
+        # Europe PMC & PubMed & OpenAlex fallback
+        for search_fn_name in ('europepmc_search', 'pubmed_search', 'openalex_search'):
+            if result['doi'] or result.get('pmid') or result.get('pmcid'):
+                break
+            search_fn = getattr(scholarly, search_fn_name, None)
+            if search_fn:
+                try:
+                    results = search_fn(parsed['search_query'], limit=3)
+                    if results and not any('error' in r for r in results[:1]):
+                        best = _best_match(results, citation_text)
+                        if best:
+                            _merge_common(result, best)
+                except Exception:
+                    pass
 
     return result
 
@@ -363,7 +509,9 @@ def _merge_crossref(result, paper):
         result['authors'] = [a if isinstance(a, str) else a.get('name', str(a)) for a in paper['authors']]
     result['year'] = result['year'] or paper.get('year')
     result['doi'] = result['doi'] or paper.get('doi')
+    result['abstract'] = result['abstract'] or paper.get('abstract')
     result['citation_count'] = result['citation_count'] or paper.get('citation_count')
+    result['open_access_url'] = result['open_access_url'] or paper.get('open_access_pdf')
     if not result['url'] and result['doi']:
         result['url'] = f"https://doi.org/{result['doi']}"
 
@@ -376,15 +524,21 @@ def _merge_s2(result, paper):
     result['year'] = result['year'] or paper.get('year')
     result['abstract'] = result['abstract'] or paper.get('abstract')
     result['citation_count'] = paper.get('citationCount') or paper.get('citation_count') or result['citation_count']
+    result['doi'] = result['doi'] or paper.get('doi')
+    result['arxiv_id'] = result['arxiv_id'] or paper.get('arxiv_id')
+    result['pmid'] = result.get('pmid') or paper.get('pmid')
+    result['pmcid'] = result.get('pmcid') or paper.get('pmcid')
     if not result['doi'] and paper.get('externalIds'):
         result['doi'] = paper['externalIds'].get('DOI')
     if not result['arxiv_id'] and paper.get('externalIds'):
         result['arxiv_id'] = paper['externalIds'].get('ArXiv')
     oap = paper.get('openAccessPdf') or paper.get('open_access_pdf')
     if oap and isinstance(oap, dict):
-        result['open_access_url'] = oap.get('url')
+        result['open_access_url'] = result['open_access_url'] or oap.get('url')
     elif isinstance(oap, str):
-        result['open_access_url'] = oap
+        result['open_access_url'] = result['open_access_url'] or oap
+    if not result['url'] and result['doi']:
+        result['url'] = f"https://doi.org/{result['doi']}"
 
 
 def _merge_arxiv(result, paper):
@@ -393,11 +547,42 @@ def _merge_arxiv(result, paper):
     result['authors'] = paper.get('authors', result['authors'])
     result['abstract'] = result['abstract'] or paper.get('abstract')
     result['arxiv_id'] = result['arxiv_id'] or paper.get('arxiv_id')
-    if paper.get('links', {}).get('pdf'):
-        result['open_access_url'] = paper['links']['pdf']
+    result['doi'] = result['doi'] or paper.get('doi')
+    result['year'] = result['year'] or paper.get('year')
+    if paper.get('open_access_pdf'):
+        result['open_access_url'] = result['open_access_url'] or paper['open_access_pdf']
+    elif paper.get('links', {}).get('pdf'):
+        result['open_access_url'] = result['open_access_url'] or paper['links']['pdf']
     pub = paper.get('published', '')
     if pub and not result['year']:
         result['year'] = int(pub[:4]) if len(pub) >= 4 else None
+    if not result['url']:
+        if result['doi']:
+            result['url'] = f"https://doi.org/{result['doi']}"
+        elif result['arxiv_id']:
+            result['url'] = f"https://arxiv.org/abs/{result['arxiv_id']}"
+
+
+def _merge_common(result, paper):
+    """Merge normalized common record (EuropePMC, PubMed, OpenAlex, bioRxiv) into result."""
+    result['title'] = result['title'] or paper.get('title')
+    if paper.get('authors') and not result['authors']:
+        result['authors'] = [a.get('name', a) if isinstance(a, dict) else a for a in paper['authors']]
+    result['year'] = result['year'] or paper.get('year')
+    result['doi'] = result['doi'] or paper.get('doi') or paper.get('published_doi')
+    result['arxiv_id'] = result['arxiv_id'] or paper.get('arxiv_id')
+    result['pmid'] = result.get('pmid') or paper.get('pmid')
+    result['pmcid'] = result.get('pmcid') or paper.get('pmcid')
+    result['abstract'] = result['abstract'] or paper.get('abstract')
+    result['citation_count'] = result['citation_count'] or paper.get('citation_count')
+    result['open_access_url'] = result['open_access_url'] or paper.get('open_access_pdf')
+    if not result['url']:
+        if result['doi']:
+            result['url'] = f"https://doi.org/{result['doi']}"
+        elif result.get('pmcid'):
+            result['url'] = f"https://europepmc.org/article/PMC/{result['pmcid']}"
+        elif result.get('pmid'):
+            result['url'] = f"https://pubmed.ncbi.nlm.nih.gov/{result['pmid']}/"
 
 
 # ── Title-check guard (session 738) ───────────────────────────
@@ -547,13 +732,25 @@ def title_match_score(claimed_title, candidate, drop_surnames=True):
     return ok, dice, len(shared)
 
 
+BOOK_REVIEW_TITLE_RE = re.compile(
+    r'(?:\ba\s+review\s+of\b|\bbook\s+review\b|,\s*by\s+[A-Z]|\bedited\s+by\b)',
+    re.I
+)
+
+
 def _best_match(results, citation_text):
-    """Pick the best matching result, gated on genuine title overlap.
+    """Pick the best matching result, gated on genuine title overlap and
+    author-surname consistency (blocking third-party book reviews).
 
     Returns None (and records a rejection) when the citation asserts no title,
-    or when no candidate's title overlaps the claimed one enough. See the
-    TITLE-CHECK GUARD note above for the two live false matches this prevents.
+    is a folklore/internal note, or when no candidate's title/authors pass.
     """
+    if is_folklore_or_internal_note(citation_text):
+        TITLE_GUARD_REJECTIONS.append(
+            (citation_text, results[0].get('title') if results else None,
+             'folklore-or-internal-note', 0.0, 0))
+        return None
+
     claimed = extract_claimed_title(citation_text)
     if not claimed:
         TITLE_GUARD_REJECTIONS.append(
@@ -561,18 +758,28 @@ def _best_match(results, citation_text):
              'no-title-claim', 0.0, 0))
         return None
 
+    # Check if the citation starts with an explicit author prefix before a comma or (year)
+    cite_clean = MARKDOWN_LINK_RE.sub(r'\1', citation_text).strip(' []')
+    has_author_prefix = bool(re.match(r'^[A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ\-]+(?:\s*(?:,|&|and\b|\(\d{4}\)))', cite_clean))
+    citation_lower = citation_text.lower()
+
     best, best_score, near_miss = None, 0.0, (None, 0.0, 0)
     for r in results:
+        cand_title = r.get('title') or ''
+        if BOOK_REVIEW_TITLE_RE.search(cand_title):
+            continue
         ok, frac, n = title_match_score(claimed, r)
         if frac > near_miss[1]:
-            near_miss = (r.get('title'), frac, n)
+            near_miss = (cand_title, frac, n)
         if not ok:
             continue
-        # Author agreement REORDERS passing candidates. It cannot admit one.
-        score = frac
-        citation_lower = citation_text.lower()
-        if any(s in citation_lower for s in _author_surnames(r)):
-            score += 0.15
+        cand_surnames = _author_surnames(r)
+        author_hit = any(s in citation_lower for s in cand_surnames)
+        # If both the citation and candidate specify authors, require at least one shared surname
+        # so a third-party book review (e.g. Whittaker reviewing Conway) cannot pass on book title alone.
+        if has_author_prefix and cand_surnames and not author_hit:
+            continue
+        score = frac + (0.15 if author_hit else 0.0)
         if score > best_score:
             best_score, best = score, r
 
@@ -762,6 +969,9 @@ def main():
     parser.add_argument('--strip-bad', action='store_true',
                         help='With --audit-untitled --verify-suspects: delete identifier lines\n'
                              'judged CONFIRMED-BAD or LIKELY-BAD (citation text preserved)')
+    parser.add_argument('--audit-mismatches', action='store_true',
+                        help='OFFLINE: list entries where url embeds a doi.org/<DOI1> that '
+                             'contradicts the entry doi: <DOI2> field')
     parser.add_argument('--self-test', action='store_true',
                         help='Run the title-check guard self-test (exit 0/2)')
     args = parser.parse_args()
@@ -777,6 +987,10 @@ def main():
     total_entries = sum(len(v) for v in all_citations.values())
     enriched_count = sum(1 for entries in all_citations.values() for e in entries if is_enriched(e))
     unenriched_count = total_entries - enriched_count
+
+    if args.audit_mismatches:
+        audit_url_doi_mismatches(all_citations)
+        return
 
     if args.audit_untitled:
         suspects = audit_untitled_enrichments(all_citations)
@@ -849,7 +1063,7 @@ def main():
             if args.verbose or args.dry_run:
                 print(f"\n  Researching: {citation[:80]}...")
 
-            research = research_citation(citation, scholarly, dry_run=args.dry_run)
+            research = research_citation(citation, scholarly, dry_run=args.dry_run, entry=entry)
             researched += 1
 
             if args.dry_run:
@@ -1214,15 +1428,88 @@ def _self_test():
             'Cybenko, "Approximation by superpositions of a sigmoidal function" (1989)')
           is cybenko)
 
-    total = 10
+    # ── Tier 1 identifier parsing & common merge ────────────────
+    p_bio = parse_citation('Dubuis et al., "Positional information, in bits", PNAS 2013, PMID: 24136800, PMC3799354, doi:10.1073/pnas.1315642110')
+    check('PMID extracted from citation', p_bio.get('pmid') == '24136800')
+    check('PMCID extracted from citation', p_bio.get('pmcid') == 'PMC3799354')
+    check('DOI extracted alongside PMID/PMCID', p_bio.get('doi') == '10.1073/pnas.1315642110')
+
+    res_dummy = {'title': None, 'authors': [], 'year': None, 'doi': None, 'arxiv_id': None,
+                 'pmid': None, 'pmcid': None, 'abstract': None, 'citation_count': None,
+                 'open_access_url': None, 'url': None}
+    _merge_common(res_dummy, {
+        'title': 'Positional information, in bits',
+        'authors': ['Julien O Dubuis'],
+        'year': 2013,
+        'doi': '10.1073/pnas.1315642110',
+        'pmid': '24136800',
+        'pmcid': 'PMC3799354',
+        'abstract': 'Gap genes encode 4.2 bits.',
+        'open_access_pdf': 'https://europepmc.org/backend/ptpmcrender.fcgi?accid=PMC3799354&blobtype=pdf',
+    })
+    check('_merge_common populates OA PDF and URL',
+          res_dummy['url'] == 'https://doi.org/10.1073/pnas.1315642110'
+          and 'PMC3799354' in (res_dummy['open_access_url'] or ''))
+
+    check('extract_url_doi extracts DOI from doi.org URL',
+          extract_url_doi('https://doi.org/10.1103/PhysRevD.10.2445') == '10.1103/PhysRevD.10.2445')
+    check('extract_url_doi preserves balanced SICI parentheses',
+          extract_url_doi('https://doi.org/10.1016/0370-2693(82)90313-6') == '10.1016/0370-2693(82)90313-6')
+    check('extract_url_doi extracts DOI from Springer book URL',
+          extract_url_doi('https://link.springer.com/book/10.1007/978-1-4757-2063-1') == '10.1007/978-1-4757-2063-1')
+    check('folklore/internal note rejected by guard',
+          m([knapp], 'Standard Lie algebra computation') is None
+          and is_folklore_or_internal_note('GapDetector.lean lines 484-504 (scan loop body)'))
+    check('third-party book review rejected by author-surname gate',
+          m([{'title': 'A course in functional analysis (2nd edition), by John B. Conway.',
+              'authors': [{'name': 'Douglas Whittaker'}]}],
+            'Conway, A Course in Functional Analysis (2nd ed.), Springer 1990') is None)
+
+    r_hint = research_citation(
+        'Wilson 1974', None, dry_run=True,
+        entry={'citation': 'Wilson 1974', 'url': 'https://doi.org/10.1103/PhysRevD.10.2445'}
+    )
+    check('research_citation honors entry url DOI on untitled label',
+          r_hint.get('doi') == '10.1103/PhysRevD.10.2445')
+
+    total = 20
     if failures:
         print(f"enrich-references self-test: FAILED ({total - len(failures)}/{total})")
         for f in failures:
             print(f"  \u2717 {f}")
         return 2
     print(f"enrich-references self-test: {total}/{total} OK "
-          "(rejects the s738 mis-grafts, keeps legitimate book enrichment)")
+          "(rejects the s738 mis-grafts, book reviews & folklore notes, keeps legitimate book enrichment, verifies Tier 1 resolvers)")
     return 0
+
+
+def audit_url_doi_mismatches(all_citations):
+    """OFFLINE audit for entries whose url: embeds a doi.org/<DOI1> that
+    contradicts the entry's doi: <DOI2> field (pre-s738 surname-only grafts
+    overwriting entries that already carried an authoritative url: DOI)."""
+    mismatches = []
+    for filepath in sorted(all_citations):
+        for e in all_citations[filepath]:
+            url_doi = extract_url_doi(e.get('url'))
+            doi_val = (e.get('doi') or '').strip()
+            if url_doi and doi_val and url_doi.lower() != doi_val.lower():
+                mismatches.append({
+                    'file': filepath,
+                    'citation': e.get('citation', ''),
+                    'url_doi': url_doi,
+                    'grafted_doi': doi_val,
+                    'grafted_arxiv': e.get('arxiv'),
+                    'grafted_oa': e.get('open_access'),
+                })
+    print("\nURL-DOI vs DOI-field mismatch audit (offline, no API calls)")
+    print(f"  entries where url: https://doi.org/<DOI1> != doi: <DOI2>: {len(mismatches)}")
+    for row in mismatches:
+        print(f"\n  {row['file']}: {row['citation']}")
+        print(f"    authoritative url_doi : {row['url_doi']}")
+        print(f"    grafted doi           : {row['grafted_doi']}")
+        if row.get('grafted_arxiv') or row.get('grafted_oa'):
+            print(f"    grafted arxiv / oa    : arxiv={row.get('grafted_arxiv')} oa={row.get('grafted_oa')}")
+    return mismatches
 
 
 if __name__ == '__main__':
