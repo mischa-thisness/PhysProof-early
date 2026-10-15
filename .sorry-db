@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-15T13:00:55.478943",
+  "generated": "2026-10-15T13:39:44.839785",
   "stats": {
     "total": 9,
     "open": 8,
@@ -56691,6 +56691,22 @@
           "type": "wiki"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/PostselectedTeleportation.lean",
+      "id": "postselected_teleportation",
+      "label": "Postselected Teleportation \u2014 Successful-Trial Benchmark",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blockedBy": [
+        "classical_teleportation_bound"
+      ],
+      "desc": "A finite measure-and-prepare instrument with an explicit failure effect obeys the sharp two-thirds bound on pooled successful six-state trials. Equal-weight conditional scores coincide with that score under uniform positive success; a nonuniform, everywhere-successful instrument separates the two scores.",
+      "relevance": "Makes the success-event and averaging conventions in a classical teleportation benchmark explicit. This is a finite quantum-model theorem, not identification of experimental selection rules or authentication of measurements.",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
