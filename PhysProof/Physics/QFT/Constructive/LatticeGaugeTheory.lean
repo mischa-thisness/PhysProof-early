@@ -138,7 +138,6 @@ links:
 PAPER: Wilson 1974, "Confinement of Quarks", Phys. Rev. D 10, 2445
   url: https://doi.org/10.1103/PhysRevD.10.2445
   doi: 10.1103/PhysRevD.10.2445
-  open_access: https://doi.org/10.1093/mnras/stu2572
   "Confinement of quarks — introduction of lattice gauge theory, Wilson action, and the area law criterion for confinement"
 
 TEXTBOOK: Montvay & Munster, Quantum Fields on a Lattice
@@ -155,8 +154,7 @@ TEXTBOOK: Creutz, Quarks, Gluons and Lattices
 
 TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View
   url: https://doi.org/10.1007/978-1-4612-4728-9
-  doi: 10.1063/1.2914804
-  cited_by: 1
+  doi: 10.1007/978-1-4612-4728-9
   "Ch. 18: lattice approximations to quantum field theories"
 
 PAPER: Jaffe & Witten 2000
@@ -176,10 +174,8 @@ PAPER: [Wilson (1974), Eq. (2)](https://scholar.google.com/scholar?q=Wilson%20%2
   url: https://scholar.google.com/scholar?q=Wilson%20%281974%29%2C%20Eq.%20%282%29
 
 PAPER: Wilson (1974), standard lattice gauge theory textbooks
-  url: https://doi.org/10.1007/978-1-4684-7571-5_20
-  doi: 10.1007/978-1-4684-7571-5_20
-  abstract: The main focus of this talk is an anecdotal account of the history underlying my 1974 article entitled 'Confinement of Quarks.' In preparing this talk, I will draw on a historical interview conducted by the project for History of Recent Science an...
-  cited_by: 87
+  url: https://doi.org/10.1103/PhysRevD.10.2445
+  doi: 10.1103/PhysRevD.10.2445
 
 PAPER: [Creutz, Quarks Gluons and Lattices, Ch. 6](https://doi.org/10.1017/CBO9780511564048)
   url: https://doi.org/10.1017/CBO9780511564048

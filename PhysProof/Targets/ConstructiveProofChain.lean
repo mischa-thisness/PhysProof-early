@@ -16,7 +16,7 @@ links:
   - Balaban, RG approach I (1984) | https://doi.org/10.1007/BF01215223 | paper
   - Osterwalder & Schrader (1973) | https://doi.org/10.1007/BF01645738 | paper
   - Wilson (1974) | https://doi.org/10.1103/PhysRevD.10.2445 | paper
-  - Kotecky & Preiss (1986) | https://doi.org/10.1007/BF01596529 | paper
+  - Kotecky & Preiss (1986) | https://doi.org/10.1007/BF01211762 | paper
 ---
 # Constructive Proof Chain: Lattice to Mass Gap
 
@@ -89,25 +89,21 @@ breaks: The build metaphor implies the open floors are routine scheduled work, w
 /- REFERENCES
 PAPER: Eriksson 2602.0117v2
   url: https://vixra.org/abs/2602.0117v2
-  doi: 10.3390/rs11222602
-  cited_by: 115
   "Master Map viXra paper — Section 7.6 cross-paper dependency table"
 
 PAPER: Wilson 1974, "Confinement of Quarks", Phys. Rev. D 10, 2445
   url: https://doi.org/10.1103/PhysRevD.10.2445
   doi: 10.1103/PhysRevD.10.2445
-  open_access: https://doi.org/10.1093/mnras/stu2572
   "Confinement of quarks — foundational lattice gauge theory paper"
 
 PAPER: Kotecky & Preiss 1986
-  url: https://doi.org/10.1007/BF01596529
-  doi: 10.1103/physrevb.34.2049
-  cited_by: 2
+  url: https://doi.org/10.1007/BF01211762
+  doi: 10.1007/BF01211762
   "Cluster expansion for abstract polymer models — KP convergence criterion"
 
 PAPER: Balaban 1984-1989
   url: https://doi.org/10.1007/BF01215223
-  doi: 10.1016/0011-9164(84)85009-2
+  doi: 10.1007/BF01215223
   "Renormalization group approach to lattice gauge field theories — UV stability"
 
 PAPER: Jaffe & Witten

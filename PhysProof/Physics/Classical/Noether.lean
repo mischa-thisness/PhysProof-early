@@ -93,9 +93,6 @@ breaks: the spinning top and flat line cannot show the real content -- the exact
 
 /- REFERENCES
 PAPER: Noether, Invariante Variationsprobleme, Nachr. d. Koenig. Gesellsch. d. Wiss. zu Goettingen (1918)
-  url: https://doi.org/10.1007/978-3-642-39990-9_13
-  doi: 10.1007/978-3-642-39990-9_13
-  cited_by: 15
   "Original paper proving that continuous symmetries of the action yield conservation laws"
 
 TEXTBOOK: Olver, Applications of Lie Groups to Differential Equations
@@ -111,7 +108,7 @@ PAPER: [Jackson, Classical Electrodynamics; Baez & Muniain, Gauge Fields, Knots 
 
 PAPER: [Arnold, MMoCM, §22 Theorem 1](https://link.springer.com/book/10.1007/978-1-4757-2063-1)
   url: https://link.springer.com/book/10.1007/978-1-4757-2063-1
-  doi: 10.1007/978-3-642-31031-7_10
+  doi: 10.1007/978-1-4757-2063-1
 
 PAPER: [Arnold, MMoCM, section 22](https://doi.org/10.1007/978-1-4757-2063-1)
   url: https://doi.org/10.1007/978-1-4757-2063-1
@@ -119,7 +116,7 @@ PAPER: [Arnold, MMoCM, section 22](https://doi.org/10.1007/978-1-4757-2063-1)
 
 PAPER: [Arnold, MMoCM, §22 Example 2](https://link.springer.com/book/10.1007/978-1-4757-2063-1)
   url: https://link.springer.com/book/10.1007/978-1-4757-2063-1
-  doi: 10.1016/b978-187870752-9/50007-8
+  doi: 10.1007/978-1-4757-2063-1
 -/
 
 /- NARRATIVE

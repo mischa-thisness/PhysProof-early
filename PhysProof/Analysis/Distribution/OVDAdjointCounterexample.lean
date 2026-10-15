@@ -84,8 +84,8 @@ import PhysProof.Util.AssertPureKernel
 
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Academic Press 1980
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
   "Thm II.4 (Riesz): a functional has a representative iff it is bounded"
 
 TEXTBOOK: Streater & Wightman, PCT, Spin and Statistics, and All That, Princeton 1964

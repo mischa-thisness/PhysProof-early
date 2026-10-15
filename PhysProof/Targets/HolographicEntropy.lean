@@ -48,29 +48,29 @@ breaks: The ruler nods at non-negativity but does not show subadditivity, and th
 /- REFERENCES
 PAPER: Ryu, Takayanagi, "Holographic Derivation of Entanglement Entropy from the anti-de Sitter Space/Conformal Field Theory Correspondence", Phys. Rev. Lett. 96 (2006) 181602
   url: https://arxiv.org/abs/hep-th/0603001
-  arxiv: hep-th/0603001
   doi: 10.1103/PhysRevLett.96.181602
+  arxiv: hep-th/0603001
   cited_by: 4500
   "The RT formula: entanglement entropy = minimal surface area / 4G in AdS/CFT"
 
 PAPER: Bousso, "A covariant entropy conjecture", JHEP 9907 (1999) 004
   url: https://arxiv.org/abs/hep-th/9905177
-  arxiv: hep-th/9905177
   doi: 10.1088/1126-6708/1999/07/004
+  arxiv: hep-th/9905177
   cited_by: 1000
   "Covariant entropy bound generalizing Bekenstein to arbitrary spacetimes via light-sheets"
 
 PAPER: Casini, "Relative entropy and the Bekenstein bound", Class. Quantum Grav. 25 (2008) 205021
-  url: https://arxiv.org/abs/0903.0319
-  arxiv: 0903.0319
+  url: https://arxiv.org/abs/0804.2182
   doi: 10.1088/0264-9381/25/20/205021
+  arxiv: 0804.2182
   cited_by: 350
   "Derives Bekenstein bound from positivity of relative entropy -- the most rigorous derivation"
 
 PAPER: Van Raamsdonk, "Building up spacetime with quantum entanglement", Gen. Relativ. Gravit. 42 (2010) 2323-2329
   url: https://arxiv.org/abs/1005.3035
-  arxiv: 1005.3035
   doi: 10.1007/s10714-010-1034-0
+  arxiv: 1005.3035
   cited_by: 800
   "Entanglement is the fabric of spacetime -- removing entanglement disconnects geometry"
 -/

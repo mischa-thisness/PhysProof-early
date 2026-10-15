@@ -71,24 +71,18 @@ breaks: The spinning-clock image fits the genuine abstract theorems but hides th
 
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585002-5.X5001-8
+  doi: 10.1016/B978-0-12-585002-5.X5001-8
   "Ch. X: the Schrodinger equation, self-adjoint extensions, Kato-Rellich theorem for Coulomb potentials"
 
 TEXTBOOK: Teschl, Mathematical Methods in Quantum Mechanics
   url: https://doi.org/10.1090/gsm/157
-  doi: 10.1090/gsm/099
-  cited_by: 82
+  doi: 10.1090/gsm/157
   "Ch. 5-6: Stone's theorem, one-parameter unitary groups, and the Schrodinger equation as their infinitesimal generator"
 
 TEXTBOOK: Sakurai, Modern Quantum Mechanics
   url: https://doi.org/10.1017/9781108587280
-  doi: 10.1017/9781108499996
-  arxiv: quant-ph/0605180v6
-  abstract: These lecture notes cover undergraduate textbook topics (e.g. as in Sakurai), and also additional advanced topics at the same level of presentation. In particular: EPR and Bell; Basic postulates; The probability matrix; Measurement theory; Entangl...
-  cited_by: 318
-  open_access: https://arxiv.org/pdf/quant-ph/0605180v6
+  doi: 10.1017/9781108587280
   "Ch. 2.1: time evolution operator, Schrodinger vs Heisenberg pictures, and stationary states"
 
 PAPER: Stone 1932
@@ -102,20 +96,19 @@ TEXTBOOK: Griffiths, Introduction to Quantum Mechanics
   "Ch. 2: time-independent Schrodinger equation, stationary states, and the hydrogen atom"
 
 PAPER: [Reed & Simon Vol. I, Thm VIII.8 Stone's theorem version](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
-  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)
   url: https://bookstore.ams.org/surv-149
 
 PAPER: [Reed & Simon Vol. II, Thm X.14](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
   url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
-  doi: 10.21236/ada280091
+  doi: 10.1016/B978-0-12-585002-5.X5001-8
 
 PAPER: [Reed & Simon Vol. II, Thm X.16](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
   url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
-  doi: 10.21236/ada280091
+  doi: 10.1016/B978-0-12-585002-5.X5001-8
 -/
 
 /- NARRATIVE

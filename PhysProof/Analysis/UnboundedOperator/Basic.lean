@@ -90,19 +90,17 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Academic Press 1972
   url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
   "Ch. VIII: unbounded operators on Hilbert spaces; dense domains; closed operators; graph topology; cores"
 
 TEXTBOOK: Schmudgen, Unbounded Self-adjoint Operators on Hilbert Space, Springer 2012
   url: https://doi.org/10.1007/978-94-007-4753-1
-  doi: 10.1007/978-94-007-4753-1_8
+  doi: 10.1007/978-94-007-4753-1
   "Ch. 1: basic definitions and properties of unbounded operators; closability; extensions"
 
 TEXTBOOK: Kato, Perturbation Theory for Linear Operators (2nd ed.), Springer 1976
   url: https://doi.org/10.1007/978-3-642-66282-9
-  doi: 10.1007/978-3-662-12678-3_9
-  cited_by: 11
+  doi: 10.1007/978-3-642-66282-9
   "Ch. III-IV: closedness, closability, graph norm; perturbation of closed operators"
 
 PAPER: von Neumann, Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren, Math. Ann. 102 (1930) 49-131

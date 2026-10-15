@@ -99,38 +99,23 @@ breaks: The ladder faithfully shows one machine's spectral gap, but the node's m
 
 /- REFERENCES
 TEXTBOOK: Ashcroft & Mermin, Solid State Physics
-  url: https://doi.org/10.1126/science.197.4305.753-a
-  doi: 10.1126/science.197.4305.753-a
-  cited_by: 1
   "Ch. 28: classification of solids by band gap — conductors, semiconductors, insulators"
 
 PAPER: Su, Schrieffer & Heeger 1979
   url: https://doi.org/10.1103/PhysRevLett.42.1698
-  doi: 10.29172/2ac8fe5c-f63f-4ae6-9b8e-753e85cb9c52
+  doi: 10.1103/PhysRevLett.42.1698
   "Solitons in polyacetylene — the SSH model, band gap 2|t1-t2|, and topological protection"
 
 OPEN: Yang-Mills existence and mass gap
   url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
-  doi: 10.2139/ssrn.4997374
   "The band gap in condensed matter and the mass gap in QFT are both instances of the same spectral gap predicate HasMassGap"
 
 TEXTBOOK: Kittel, Introduction to Solid State Physics
-  url: https://doi.org/10.1063/1.3060399
-  doi: 10.1063/1.3060399
-  cited_by: 69
   "Ch. 7-8: energy bands, semiconductors, and the role of band gaps in electronic properties"
 
 PAPER: Linear algebra, orthogonal projections
-  url: https://doi.org/10.1016/b978-0-12-348460-4.50006-1
-  doi: 10.1016/b978-0-12-348460-4.50006-1
-  arxiv: 2302.06824v1
-  abstract: In this paper, we construct an estimator of an errors-in-variables linear regression model. The regression model leads to a constrained total least squares problems with row and column constraints. Although this problem can be numerically solved, ...
-  open_access: https://doi.org/10.1016/j.laa.2023.12.015
 
 PAPER: Mathlib OrthonormalBasis, InnerProductSpace.rankOne
-  url: https://doi.org/10.46298/afm.13609
-  doi: 10.46298/afm.13609
-  cited_by: 1
 
 PAPER: [Su, Schrieffer & Heeger, PRL 42, 1698 (1979)](https://scholar.google.com/scholar?q=Su%2C%20Schrieffer%20%26%20Heeger%2C%20PRL%2042%2C%201698%20%281979%29)
   url: https://scholar.google.com/scholar?q=Su%2C%20Schrieffer%20%26%20Heeger%2C%20PRL%2042%2C%201698%20%281979%29
@@ -143,9 +128,8 @@ PAPER: [Harrison, *Electronic Structure* (1980)](https://scholar.google.com/scho
   cited_by: 362
 
 PAPER: Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Thm VII.2
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 -/
 
 /- NARRATIVE

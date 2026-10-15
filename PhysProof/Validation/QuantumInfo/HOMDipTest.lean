@@ -145,8 +145,6 @@ PAPER: Fearn & Loudon, "Theory of two-photon interference", JOSA B 6, 917 (1989)
   "Classical limit for beam-splitter coincidence visibility: V ≤ 1/2"
 
 PAPER: Lang et al., "High-visibility photon interference in integrated silicon photonics", Optics Express 30, 26 (2022) — CITATION DEFECT (s921)
-  url: ""
-  doi: ""
   "As previously cited for V = 0.99 ± 0.01. The DOI 10.1364/OE.462442 does not resolve (Crossref and doi.org 404) and a Crossref search found no matching 2022 Optics Express on-chip HOM paper by Lang; the citation is unverified — see META/experimental-validation-2026-10-07/ledger-quantum_info.md"
 -/
 

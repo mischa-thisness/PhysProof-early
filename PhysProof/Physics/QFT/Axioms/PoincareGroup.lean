@@ -82,24 +82,18 @@ PAPER: [Weinberg, The Quantum Theory of Fields, Vol 1](https://doi.org/10.1017/C
   doi: 10.1017/CBO9781139644167
 
 PAPER: Direct from associativity of matrix multiplication
-  url: https://doi.org/10.1080/07468342.2022.1990648
-  doi: 10.1080/07468342.2022.1990648
 
 PAPER: Weinberg, QFT Vol. I, Appendix C; Hall, Lie Groups, §4.1
-  url: https://doi.org/10.1007/978-0-387-21554-9_1
-  doi: 10.1007/978-0-387-21554-9_1
+  url: https://doi.org/10.1007/978-3-319-13467-3
+  doi: 10.1007/978-3-319-13467-3
 
 PAPER: Hall, Lie Groups, Thm 4.1
-  url: https://doi.org/10.1007/978-0-387-21554-9_1
-  doi: 10.1007/978-0-387-21554-9_1
-  arxiv: 1303.0936v1
-  abstract: Assume that a finite almost simple group with simple socle isomorphic to an exceptional group of Lie type possesses a solvable Hall subgroup. Then there exist four conjugates of the subgroup such that their intersection is trivial.
-  open_access: https://arxiv.org/pdf/1303.0936v1
+  url: https://doi.org/10.1007/978-3-319-13467-3
+  doi: 10.1007/978-3-319-13467-3
 
 PAPER: Weinberg, QFT Vol. I, Eq. (C.2)
-  url: https://doi.org/10.1023/a:1005025424031
-  doi: 10.1023/a:1005025424031
-  cited_by: 7
+  url: https://doi.org/10.1017/CBO9781139644167
+  doi: 10.1017/CBO9781139644167
 
 PAPER: [Weinberg Vol. I, Appendix C](https://doi.org/10.1017/CBO9781139644167)
   url: https://doi.org/10.1017/CBO9781139644167

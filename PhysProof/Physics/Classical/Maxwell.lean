@@ -89,14 +89,10 @@ breaks: The clock-dial picture captures the abelian gauge phase but hides the sp
 /- REFERENCES
 PAPER: Maxwell, A Dynamical Theory of the Electromagnetic Field, Phil. Trans. Roy. Soc. 155 (1865)
   url: https://doi.org/10.1098/rstl.1865.0008
-  doi: 10.5479/sil.423156.39088007130693
-  cited_by: 82
+  doi: 10.1098/rstl.1865.0008
   "Original unification of electricity and magnetism as a gauge theory (U(1) in modern language)"
 
 TEXTBOOK: Jackson, Classical Electrodynamics 3rd ed.
-  url: https://doi.org/10.1119/1.19136
-  doi: 10.1119/1.19136
-  cited_by: 1038
   "Standard reference for classical electrodynamics including gauge invariance and covariant formulation"
 
 PAPER: [Jackson, Classical Electrodynamics; Baez & Muniain, Gauge Fields, Knots and Gravity](https://www.wiley.com/en-us/Classical+Electrodynamics%2C+3rd+Edition-p-9780471309321)
@@ -105,9 +101,8 @@ PAPER: [Jackson, Classical Electrodynamics; Baez & Muniain, Gauge Fields, Knots 
   cited_by: 155
 
 PAPER: Bleecker, Gauge Theory and Variational Principles, Ch. 2
-  url: https://doi.org/10.1063/1.2915268
-  doi: 10.1063/1.2915268
-  cited_by: 499
+  url: https://doi.org/10.1007/978-1-4684-0148-9
+  doi: 10.1007/978-1-4684-0148-9
 
 PAPER: [Jackson §11.6](https://www.wiley.com/en-us/Classical+Electrodynamics%2C+3rd+Edition-p-9780471309321)
   url: https://www.wiley.com/en-us/Classical+Electrodynamics%2C+3rd+Edition-p-9780471309321

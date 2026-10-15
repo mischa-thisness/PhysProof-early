@@ -74,32 +74,24 @@ import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES
 TEXTBOOK: Rudin, Functional Analysis (2nd ed.), McGraw-Hill 1991
-  url: https://doi.org/10.1017/s002555720005333x
-  doi: 10.1017/s002555720005333x
   "Ch. 7: Schwartz space S(R^n), seminorm topology, density in L^p, Fourier transform as automorphism of S"
 
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Academic Press 1972
   url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
   "Ch. V.3: Schwartz space and tempered distributions; density of S in L^p"
 
 TEXTBOOK: Hormander, The Analysis of Linear Partial Differential Operators I (2nd ed.), Springer 1990
   url: https://doi.org/10.1007/978-3-642-61497-2
-  doi: 10.2307/2323245
-  cited_by: 1
+  doi: 10.1007/978-3-642-61497-2
   "Ch. 7: Schwartz space, seminorms, and the locally convex topology"
 
 PAPER: Schwartz, Theorie des distributions, Hermann 1950-1951
-  url: https://doi.org/10.1515/9783110948325.59
-  doi: 10.1515/9783110948325.59
-  cited_by: 1
   "Original systematic development of distribution theory and the Schwartz space"
 
 PAPER: [Reed & Simon Vol. I, Thm V.13](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
-  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 -/
 
 /- NARRATIVE

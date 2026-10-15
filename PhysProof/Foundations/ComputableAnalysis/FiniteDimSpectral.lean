@@ -81,15 +81,8 @@ breaks: The "upper or lower half" check is really a sign-change count of leading
 
 /- REFERENCES
 PAPER: Yap, Fundamental Problems of Algorithmic Algebra (2000), Ch. 6
-  url: https://doi.org/10.5860/choice.38-1000
-  doi: 10.5860/choice.38-1000
 
 PAPER: Standard rounding error analysis
-  url: https://doi.org/10.1016/b978-0-12-528560-5.50019-9
-  doi: 10.1016/b978-0-12-528560-5.50019-9
-  arxiv: 2501.14598v2
-  abstract: This dissertation explores the design and implementation of programming languages that represent rounding error analysis through typing. In the first part of this dissertation, we demonstrate that it is possible to design languages for forward err...
-  open_access: https://arxiv.org/pdf/2501.14598v2
 -/
 
 import PhysProof.Foundations.ComputableAnalysis.CertifiedApproximation

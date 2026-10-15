@@ -51,8 +51,6 @@ breaks: The snack hides what is actually checked — that the Brainfuck program'
 
 /- REFERENCES
 PAPER: GapDetector.lean lines 484-504 (scan loop body)
-  url: https://doi.org/10.5040/9781350875371
-  doi: 10.5040/9781350875371
 -/
 
 import PhysProof.Foundations.ItFromBit.GapCorrectnessComputation

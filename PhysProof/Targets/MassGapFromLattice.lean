@@ -121,7 +121,6 @@ PAPER: [Creutz, Quarks, Gluons and Lattices; Rothe, Lattice Gauge Theories](http
 PAPER: Wilson, Phys. Rev. D 10 (1974);
   url: https://doi.org/10.1103/physrevd.10.2445
   doi: 10.1103/physrevd.10.2445
-  open_access: https://doi.org/10.1103/PhysRevD.111.012001
 
 PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)
   url: https://bookstore.ams.org/surv-149
@@ -132,14 +131,12 @@ PAPER: [Arnold, Mathematical Methods of Classical Mechanics](https://link.spring
   cited_by: 3202
 
 PAPER: Reed & Simon, Vol. I, Thm VI.16
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: Reed & Simon, Vol. I, Thm VI.15 (Courant-Fischer)
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: Seiler (1982);
 
@@ -149,9 +146,8 @@ PAPER: Reed & Simon, Vol. I, Prop. VI.1
   cited_by: 1
 
 PAPER: Reed & Simon, Vol. I, Thm VI.15
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: Seiler (1982), "Gauge Theories as a Problem of Constructive QFT and Statistical Mechanics", Springer LNP 159, Theorem 2.1; Reed & Simon IV, Thm XIII.43
   url: https://doi.org/10.1007/3-540-11559-5
@@ -160,8 +156,7 @@ PAPER: Seiler (1982), "Gauge Theories as a Problem of Constructive QFT and Stati
 
 PAPER: [Balaban (1984-1989), 14 papers](https://scholar.google.com/scholar?q=Balaban%20%281984-1989%29%2C%2014%20papers)
   url: https://scholar.google.com/scholar?q=Balaban%20%281984-1989%29%2C%2014%20papers
-  doi: 10.1016/b978-0-08-037237-2.50033-7
-  cited_by: 2
+  doi: 10.1007/BF01215223
 
 PAPER: [Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)
   url: https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that

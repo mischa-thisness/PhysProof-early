@@ -99,25 +99,22 @@ PAPER: Osterwalder & Schrader, Axioms for Euclidean Green's Functions II, Comm. 
 
 PAPER: Neeb & Olafsson, Reflection Positivity: A Representation Theoretic Perspective, 2018
   url: https://arxiv.org/abs/1802.09037
-  doi: 10.4171/owr/2014/55
+  doi: 10.1007/978-3-319-94755-6
   "Modern treatment of reflection positivity from the representation theory viewpoint"
 
 TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View (2nd ed.), Springer 1987
   url: https://doi.org/10.1007/978-1-4612-4728-9
-  doi: 10.1063/1.2914804
-  cited_by: 1
+  doi: 10.1007/978-1-4612-4728-9
   "Ch. 6: OS reconstruction; reflection positivity and the physical Hilbert space; OS Hamiltonian (Thm 6.1.2)"
 
 TEXTBOOK: Simon, The P(phi)_2 Euclidean (Quantum) Field Theory, Princeton 1974
   url: https://press.princeton.edu/books/paperback/9780691081441/the-pphi2-euclidean-quantum-field-theory
   doi: 10.1515/9781400868759
-  open_access: https://doi.org/10.1038/nature14474
   "First rigorous construction using reflection positivity in 2D scalar field theory"
 
 PAPER: [Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View; Bogachev, Gaussian Measures](https://link.springer.com/book/10.1007/978-1-4612-4728-9)
   url: https://link.springer.com/book/10.1007/978-1-4612-4728-9
-  doi: 10.1063/1.2914804
-  cited_by: 1
+  doi: 10.1007/978-1-4612-4728-9
 
 PAPER: [Osterwalder & Schrader (1975), Thm 2.1](https://link.springer.com/article/10.1007/BF01645738)
   url: https://link.springer.com/article/10.1007/BF01645738

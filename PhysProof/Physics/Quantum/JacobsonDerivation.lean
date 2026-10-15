@@ -62,9 +62,8 @@ PAPER: Padmanabhan, Rep. Prog. Phys. 73 (2010) 046901, Section 3.2
   open_access: https://doi.org/10.1088/0034-4885/73/4/046901
 
 PAPER: Jacobson, Phys. Rev. Lett. 75 (1995) 1260
-  url: https://doi.org/10.1103/physrevlett.103.209903
-  doi: 10.1103/physrevlett.103.209903
-  cited_by: 48
+  url: https://doi.org/10.1103/PhysRevLett.75.1260
+  doi: 10.1103/PhysRevLett.75.1260
 -/
 
 import PhysProof.Linter

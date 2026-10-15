@@ -139,7 +139,6 @@ PAPER: Karp, R. M. — "Reducibility among combinatorial problems" (1972)
 
 PAPER: Levin, L. A. — "Universal sequential search problems" (1973)
   url: http://www.mathnet.ru/eng/ppi914
-  doi:
   "The independent discovery of NP-completeness; cited with Cook for claim 4."
 
 PAPER: Baker, T., Gill, J., Solovay, R. — "Relativizations of the P =? NP question" (1975)
@@ -194,12 +193,10 @@ PAPER: Mertens, S., Mézard, M., Zecchina, R. — "Threshold values of random K-
 
 PAPER: Cook, S. — "The P versus NP problem" (2000)
   url: https://www.claymath.org/millennium/p-vs-np/
-  doi:
   "The Clay Mathematics Institute problem statement; the specification this module's p_ne_np_open types."
 
 TEXTBOOK: Arora, S., Barak, B. — "Computational Complexity: A Modern Approach" (2009)
   url: https://theory.cs.princeton.edu/complexity/
-  doi:
   "Definition 2.1 (NP, verifier form, certificate length p(|x|)) and Chapter 1's model-robustness thesis (claim 6, cited)."
 -/
 

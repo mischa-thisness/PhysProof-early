@@ -96,13 +96,12 @@ import PhysProof.Linter
 /- REFERENCES
 PAPER: Deutsch & Marletto 2015
   url: https://doi.org/10.1098/rspa.2014.0540
-  doi: 10.14738/aivp.101.11792
+  doi: 10.1098/rspa.2014.0540
   "Constructor Theory of Information. Proc. R. Soc. A 471(2174): 20140540. Defines information media via distinguishability, permutability, and copyability (Definition 4.1). Classical vs quantum information is the copyability divide (Section 5, Theorem 5.2)."
 
 PAPER: Wootters & Zurek 1982
   url: https://doi.org/10.1038/299802a0
-  doi: 10.1016/s0375-9601(02)00733-8
-  cited_by: 2
+  doi: 10.1038/299802a0
   "A Single Quantum Cannot Be Cloned. Nature 299: 802-803. The no-cloning theorem: quantum information media are not fully copyable."
 
 PAPER: Deutsch 2013
@@ -110,9 +109,8 @@ PAPER: Deutsch 2013
   "Constructor Theory. Synthese 190(18): 4331-4359. The general framework in which information media are defined."
 
 PAPER: Wootters & Zurek (1982); Deutsch & Marletto (2015), Section 5
-  url: https://doi.org/10.1063/1.3086114
-  doi: 10.1063/1.3086114
-  cited_by: 101
+  url: https://doi.org/10.1038/299802a0
+  doi: 10.1038/299802a0
 -/
 
 /- NARRATIVE

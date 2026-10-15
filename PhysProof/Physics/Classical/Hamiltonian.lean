@@ -90,8 +90,8 @@ TEXTBOOK: Arnold, Mathematical Methods of Classical Mechanics
   "Hamiltonian formalism, Legendre transform, symplectic geometry"
 
 TEXTBOOK: Abraham & Marsden, Foundations of Mechanics
-  url: https://doi.org/10.1137/1023027
-  doi: 10.1137/1023027
+  url: https://doi.org/10.1090/chel/364
+  doi: 10.1090/chel/364
   "Rigorous mathematical treatment of Hamiltonian mechanics on manifolds"
 
 PAPER: Rockafellar, Convex Analysis, Section 7
@@ -111,12 +111,11 @@ PAPER: [Rockafellar, *Convex Analysis*, Theorem 12.2](https://press.princeton.ed
 
 PAPER: [Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)
   url: https://link.springer.com/book/10.1007/978-1-4757-2063-1
-  doi: 10.1007/978-1-4757-1693-1
-  cited_by: 2728
+  doi: 10.1007/978-1-4757-2063-1
 
 PAPER: Abraham & Marsden, Foundations of Mechanics, Theorem 3.5.2
-  url: https://doi.org/10.1137/1023027
-  doi: 10.1137/1023027
+  url: https://doi.org/10.1090/chel/364
+  doi: 10.1090/chel/364
 
 PAPER: Arnold, Mathematical Methods of Classical Mechanics, Appendix 3
   url: https://doi.org/10.1007/978-1-4757-1693-1

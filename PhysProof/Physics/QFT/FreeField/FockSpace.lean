@@ -170,20 +170,18 @@ breaks: Tenants in rooms are discrete occupants, but the real floors are symmetr
 
 /- REFERENCES
 PAPER: Reed & Simon Vol. II, Ch. X.7
-  url: https://doi.org/10.21236/ada280091
-  doi: 10.21236/ada280091
+  url: https://doi.org/10.1016/B978-0-12-585002-5.X5001-8
+  doi: 10.1016/B978-0-12-585002-5.X5001-8
 
 PAPER: [Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
   url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
-  doi: 10.1080/00411457608230829
+  doi: 10.1016/B978-0-12-585002-5.X5001-8
 
 PAPER: [Reed & Simon Vol. I, §VIII.5](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
   url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
   doi: 10.4324/9781315124551-45
 
 PAPER: Mathlib.LinearAlgebra.ExteriorAlgebra.Grading
-  url: https://doi.org/10.1007/978-1-4613-0023-6_18
-  doi: 10.1007/978-1-4613-0023-6_18
 
 PAPER: Bourbaki, Algebra IX
   url: https://doi.org/10.1007/978-3-031-19293-7

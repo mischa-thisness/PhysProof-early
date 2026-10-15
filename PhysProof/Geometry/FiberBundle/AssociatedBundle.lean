@@ -93,20 +93,17 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 TEXTBOOK: Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I (1963)
   url: https://doi.org/10.1002/9781118165584
-  doi: 10.1126/science.143.3603.235.b
-  cited_by: 1
+  doi: 10.1002/9781118165584
   "Section I.5: Associated fibre bundles. The quotient construction P x_G F, equivariant maps, and the section-equivariant map correspondence."
 
 TEXTBOOK: Nakahara, Geometry, Topology and Physics (2nd ed., 2003)
   url: https://doi.org/10.1201/9781315275826
-  doi: 10.1201/9781420056945
-  cited_by: 338
+  doi: 10.1201/9781315275826
   "Chapter 10: Connection on principal bundles. Section 10.5: covariant derivative on associated bundles, the formula nabla_A s = ds + rho(A)s."
 
 TEXTBOOK: Bleecker, Gauge Theory and Variational Principles (1981)
   url: https://doi.org/10.1007/978-1-4684-0148-9
-  doi: 10.1063/1.2915268
-  cited_by: 5
+  doi: 10.1007/978-1-4684-0148-9
   "Chapter 3: Associated bundles and the adjoint bundle Ad(P). Chapter 6: covariant derivatives and the Yang-Mills-Higgs Lagrangian."
 
 PAPER: [Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)

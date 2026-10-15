@@ -164,7 +164,6 @@ PAPER: Crawford, J. R., Howell, D. C. — "Comparing an Individual's Test Score 
 
 PAPER: Wechsler, D. — "WASI-II: Wechsler Abbreviated Scale of Intelligence, Second Edition" (2011)
   url: https://www.pearsonassessments.com/
-  doi:
   cited_by: aphasia_matrix_above_population_mean
   "Source of the matrix-reasoning norms. Raw scores of 25/30 and 26/30 map to T = 73 and T = 68 against a normative mean of 50 with SD 10."
 -/

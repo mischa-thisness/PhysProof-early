@@ -245,7 +245,6 @@ breaks: "Knife-edge" suggests a sharp line at a fixed density, but for 60 coins 
 /- REFERENCES
 PAPER: Mitchell, D., Selman, B., Levesque, H. — "Hard and easy distributions of SAT problems" (1992)
   url: https://cdn.aaai.org/AAAI/1992/AAAI92-071.pdf
-  doi:
   cited_by: sat3_easy_hard_easy_n60, sat3_falsifies_no_peak
   "The easy–hard–easy pattern in random 3-SAT, with the hardest instances near 4.3 clauses per variable; the pattern this file's α-sweep at n = 60 reproduces."
 
@@ -269,7 +268,6 @@ PAPER: Davis, M., Logemann, G., Loveland, D. — "A machine program for theorem-
 
 PAPER: Cheeseman, P., Kanefsky, B., Taylor, W. M. — "Where the really hard problems are" (1991)
   url: https://www.ijcai.org/Proceedings/91-1/Papers/052.pdf
-  doi:
   cited_by: sat3_easy_hard_easy_n60
   "The observation that the hardest instances of NP-complete problems cluster at a phase boundary of an order parameter; the frame in which easy–hard–easy is read."
 
@@ -287,7 +285,6 @@ TEXTBOOK: Popper, K. — "The Logic of Scientific Discovery" (1959)
 
 PAPER: PhysProof — "scripts/sat-hardness.py, seed 20260910, .sat-hardness.json (session 904)" (2026)
   url: https://physproof.thisness.us/p-vs-np
-  doi:
   cited_by: sat3_sat_fraction_n60_a55, sat3_sat_count_n60_a70, sat3_median_decisions_n60_a426, sat3_median_visits_n60_a426, sat3_alpha_half_n60, sat3_scaling_slope_w, satHardnessAnchoringScope
   "The instrument: a pure-Python DPLL with a self-test (--self-test: determinism, brute-force agreement on 300 instances, verifier cost = 3m), 241 cells, 625 s wall on an arm64 laptop; every Measurement here is read from its summary_pins block, and a rerun with the same seed reproduces the summary byte for byte."
 -/

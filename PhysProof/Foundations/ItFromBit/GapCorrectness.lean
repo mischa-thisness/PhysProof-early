@@ -135,13 +135,11 @@ set_option maxRecDepth 100000
 /- REFERENCES
 TEXTBOOK: Hoare 1969 / Floyd-Hoare Logic
   url: https://doi.org/10.1145/363235.363259
-  doi: 10.15546/aeei-2013-0052
-  cited_by: 3
+  doi: 10.1145/363235.363259
   "An Axiomatic Basis for Computer Programming. CACM 12(10): 576-580. The correctness proof follows the Hoare logic paradigm: preconditions on the input encoding, postconditions on the output, with loop invariants for the BF scan phase."
 
 PAPER: Wheeler 1990
   url: https://philpapers.org/rec/WHEIPQ
-  abstract: This report reviews what quantum physics and information theory have to tell us about the age-old question, How come existence? No escape is evident from four conclusions: (1) The world cannot be a giant machine, ruled by any preestablished continuum ph...
   "Information, Physics, Quantum: The Search for Links. Proc. 3rd Int. Symposium on Foundations of Quantum Mechanics, Tokyo 1989, pp. 354-368; reprinted in Zurek (ed.), Complexity, Entropy, and the Physics of Information, Addison-Wesley 1990. No DOI or arXiv identifier exists for this paper. The correctness theorem bridges 'the BF program outputs 1' to 'hasGap returns true', making It from Bit a formal theorem rather than an empirical observation."
 
 PAPER: [Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST formalization](https://doi.org/10.1017/CBO9780511804076)
@@ -149,7 +147,6 @@ PAPER: [Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST 
   doi: 10.1017/CBO9780511804076
 
 PAPER: [Standard equational reasoning; this is a corollary of the](https://scholar.google.com/scholar?q=Standard%20equational%20reasoning%3B%20this%20is%20a%20corollary%20of%20the)
-  url: https://scholar.google.com/scholar?q=Standard%20equational%20reasoning%3B%20this%20is%20a%20corollary%20of%20the
 -/
 
 /- NARRATIVE

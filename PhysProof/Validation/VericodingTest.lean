@@ -655,7 +655,6 @@ breaks: "Re-cut gauge" flattens five different mechanisms into one — a conditi
 /- REFERENCES
 PAPER: Tegmark, M. — "Neural network interpretability: symmetry, geometry and formal verification" (2026)
   url: https://www.youtube.com/watch?v=nRrt7AczYV4
-  doi:
   cited_by: dafnybench_union_rate_2025, yao_gpt54_k50_rate, vericodingAnchoringScope
   "The IPAM lecture (recorded 2026-09-01) that the paper compiles. Its '96 % now' and '95 %' figures are recorded here against the papers that carry the denominators; its uncorroborated figures ('one week', 'five months') are not recorded as data."
 
@@ -703,7 +702,6 @@ PAPER: Ammanamanchi, P. S., Bhat, S., Biderman, S. — "Faults in Our Formal Ben
 
 PAPER: PhysProof — ".proof-kind-summary.json at commit 2a36cb2d5" (2026)
   url: https://physproof.thisness.us/
-  doi:
   cited_by: physproof_extractable_fraction, physproof_spec_failure_rate, spec_failure_consistent, physproof_falsifies_free_spec
   "The honest-count instrument's output (classify-proof-kind.py, s837; six buckets since s888): counts.genuine 557, counts.specified 21, counts.axiom_discharged 79, counts.vacuous 3, counts.warrant_empty 13, counts.inhabitation_only 7, counts.open 7, headline_done 657; permanent 26 from CLAUDE.md § Current Project State and .sorry-db stats.permanent. Pinned to one commit because the next `make honesty` run is the falsifier."
 -/

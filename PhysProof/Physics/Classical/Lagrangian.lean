@@ -87,9 +87,6 @@ TEXTBOOK: Arnold, Mathematical Methods of Classical Mechanics
   "Variational principles, Euler-Lagrange equations, and symmetries"
 
 TEXTBOOK: Goldstein, Poole & Safko, Classical Mechanics 3rd ed.
-  url: https://doi.org/10.1119/1.1484149
-  doi: 10.1119/1.1484149
-  cited_by: 311
   "Standard graduate reference for Lagrangian and Hamiltonian mechanics"
 
 PAPER: [Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)
@@ -98,19 +95,10 @@ PAPER: [Arnold, Mathematical Methods of Classical Mechanics](https://link.spring
   cited_by: 3202
 
 PAPER: [Gelfand & Fomin, Calculus of Variations, Lemma 1, p. 8]
-  url: https://doi.org/10.2307/3611748
-  doi: 10.2307/3611748
-  cited_by: 2
 
 PAPER: [Gelfand & Fomin, Calculus of Variations, §1.3]
-  url: https://doi.org/10.2307/3611748
-  doi: 10.2307/3611748
-  cited_by: 2
 
 PAPER: Mathlib `integral_deriv_mul_eq_sub`, Arnold MMoCM §12
-  url: https://doi.org/10.46298/afm.13609
-  doi: 10.46298/afm.13609
-  cited_by: 1
 
 PAPER: [Arnold, MMoCM, Theorem 12.3](https://link.springer.com/book/10.1007/978-1-4757-2063-1)
   url: https://link.springer.com/book/10.1007/978-1-4757-2063-1

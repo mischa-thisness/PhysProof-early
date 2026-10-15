@@ -109,30 +109,17 @@ breaks: The drawing shows one slot and the neighbor-preservation condition; it d
 
 /- REFERENCES
 PAPER: Standard compiler correctness
-  url: https://doi.org/10.26226/morressier.604907f41a80aac83ca25d46
-  doi: 10.26226/morressier.604907f41a80aac83ca25d46
-  arxiv: 2210.15016v2
-  abstract: Multi-level intermediate representations (MLIR) show great promise for reducing the cost of building domain-specific compilers by providing a reusable and extensible compiler infrastructure. This work presents TPU-MLIR, an end-to-end compiler base...
-  open_access: https://arxiv.org/pdf/2210.15016v2
 
 PAPER: [Böhm (1964); Brainfuck Turing completeness proofs on esolangs.org](https://scholar.google.com/scholar?q=B%C3%B6hm%20%281964%29%3B%20Brainfuck%20Turing%20completeness%20proofs%20on%20esolangs.org)
   url: https://scholar.google.com/scholar?q=B%C3%B6hm%20%281964%29%3B%20Brainfuck%20Turing%20completeness%20proofs%20on%20esolangs.org
 
 PAPER: Standard BF tape preservation argument
-  url: https://doi.org/10.1520/e3233
-  doi: 10.1520/e3233
 
 PAPER: Follows dispatchBlock_matching_inc proof pattern
-  url: https://doi.org/10.1201/9781482269772-103
-  doi: 10.1201/9781482269772-103
 
 PAPER: Standard compiler correctness via simulation
-  url: https://doi.org/10.26226/morressier.604907f41a80aac83ca25d46
-  doi: 10.26226/morressier.604907f41a80aac83ca25d46
 
 PAPER: [Standard simulation argument; see Jones (1997),](https://scholar.google.com/scholar?q=Standard%20simulation%20argument%3B%20see%20Jones%20%281997%29%2C)
-  url: https://scholar.google.com/scholar?q=Standard%20simulation%20argument%3B%20see%20Jones%20%281997%29%2C
-  doi: 10.2307/1578007
 -/
 
 import PhysProof.Foundations.ItFromBit.Compiler

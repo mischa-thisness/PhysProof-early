@@ -92,44 +92,37 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Academic Press 1972
   url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
   "Ch. VII, Thm VII.11: spectrum of self-adjoint operators is real; resolvent identity; Neumann series"
 
 TEXTBOOK: Kato, Perturbation Theory for Linear Operators (2nd ed.), Springer 1976
   url: https://doi.org/10.1007/978-3-642-66282-9
-  doi: 10.1007/978-3-662-12678-3_9
-  cited_by: 11
+  doi: 10.1007/978-3-642-66282-9
   "Ch. V.3: resolvent set and spectrum for unbounded operators; resolvent estimates"
 
 TEXTBOOK: Schmudgen, Unbounded Self-adjoint Operators on Hilbert Space, Springer 2012
   url: https://doi.org/10.1007/978-94-007-4753-1
-  doi: 10.1007/978-94-007-4753-1_8
+  doi: 10.1007/978-94-007-4753-1
   "Ch. 2: spectrum, resolvent, and spectral decomposition into point, continuous, and residual spectrum"
 
 TEXTBOOK: Conway, A Course in Functional Analysis (2nd ed.), Springer 1990
   url: https://doi.org/10.1007/978-1-4757-4383-8
-  doi: 10.2307/3618662
+  doi: 10.1007/978-1-4757-4383-8
   "Ch. X: spectrum of unbounded operators; reality of spectrum for self-adjoint operators"
 
 TEXTBOOK: Dunford & Schwartz, Linear Operators Part II: Spectral Theory, Wiley 1963
-  url: https://doi.org/10.1007/978-1-4612-2070-1_13
-  doi: 10.1007/978-1-4612-2070-1_13
-  cited_by: 4
   "Ch. XII-XIII: spectral theory for unbounded operators; resolvent and spectral decomposition"
 
 PAPER: Reed & Simon Vol I, Theorem III.12
-  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 349
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 
 PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)
   url: https://bookstore.ams.org/surv-149
 
 PAPER: [Reed & Simon Vol I, Theorem VI.5](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
-  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
-  doi: 10.1016/b978-0-12-585001-8.50004-0
-  cited_by: 5
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
 -/
 
 /- NARRATIVE

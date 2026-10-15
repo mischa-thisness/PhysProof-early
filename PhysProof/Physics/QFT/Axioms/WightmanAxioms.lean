@@ -246,12 +246,12 @@ PAPER: Jaffe & Witten
   doi: 10.1142/9789814350198_0018
 
 PAPER: Streater & Wightman, PCT, Ch. 3
-  url: https://doi.org/10.1126/science.145.3631.475
-  doi: 10.1126/science.145.3631.475
+  url: https://doi.org/10.1515/9781400884230
+  doi: 10.1515/9781400884230
 
 PAPER: Streater & Wightman, PCT, Spin and Statistics, Ch. 3
-  url: https://doi.org/10.1126/science.145.3631.475
-  doi: 10.1126/science.145.3631.475
+  url: https://doi.org/10.1515/9781400884230
+  doi: 10.1515/9781400884230
 
 PAPER: [Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)
   url: https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that
@@ -259,8 +259,8 @@ PAPER: [Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local
   cited_by: 89
 
 PAPER: Streater & Wightman, PCT, Ch. 3; Glimm & Jaffe Ch. 6
-  url: https://doi.org/10.1126/science.145.3631.475
-  doi: 10.1126/science.145.3631.475
+  url: https://doi.org/10.1515/9781400884230
+  doi: 10.1515/9781400884230
 -/
 
 /- NARRATIVE
