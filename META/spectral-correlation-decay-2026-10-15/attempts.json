@@ -1,0 +1,98 @@
+{
+  "note": "Earlier iteration sources were not snapshotted. These are retained failure/success observations, not receipts for the final source. Full raw iteration logs remain at the listed local paths; final source-bound raw build log is preserved losslessly in targeted-build.log.gz.",
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "failure",
+      "raw_log_sha256": "053afc554d4f96fe0e37c27ba803b611d60ff92a712034aa2d461855126a85b1",
+      "raw_log_local_path": "/home/mischa/.codex/private/physproof-2026-10-15/spectral-build-01.log",
+      "source_hash_recorded": false,
+      "module_errors": [
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:82:41: Application type mismatch: The argument",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:67:54: unsolved goals",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:161:0: assert_pure_kernel failed: 'PhysProof.SpectralCorrelationDecay.norm_laplaceOp_le_of_gapped' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:162:0: assert_pure_kernel failed: 'PhysProof.SpectralCorrelationDecay.norm_correlation_le_of_gapped' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 2,
+      "result": "failure",
+      "raw_log_sha256": "0165c7b8fdc6f7fc5a9a5d5efa77fc36f846461f27fd047d3f4f9993aa5973ac",
+      "raw_log_local_path": "/home/mischa/.codex/private/physproof-2026-10-15/spectral-build-02.log",
+      "source_hash_recorded": false,
+      "module_errors": [
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:170:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:239:0: assert_pure_kernel failed: 'PhysProof.SpectralCorrelationDecay.laplaceOp_zeroProjection' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:240:0: assert_pure_kernel failed: 'PhysProof.SpectralCorrelationDecay.zeroProjection_laplaceOp' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:241:0: assert_pure_kernel failed: 'PhysProof.SpectralCorrelationDecay.sub_zeroEnergy_eq_centered' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:242:0: assert_pure_kernel failed: 'PhysProof.SpectralCorrelationDecay.norm_sub_zeroEnergy_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:243:0: assert_pure_kernel failed: 'PhysProof.SpectralCorrelationDecay.norm_sub_vacuum_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 3,
+      "result": "failure",
+      "raw_log_sha256": "f63153ba80300ee75f99ad203ca2b87cf31ad338e48f97fe07d37b3c782f8f27",
+      "raw_log_local_path": "/home/mischa/.codex/private/physproof-2026-10-15/spectral-build-03.log",
+      "source_hash_recorded": false,
+      "module_errors": [
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:271:2: Tactic `apply` failed: could not unify the conclusion of `LinearIsometryEquiv.injective basis.repr`",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:313:8: Unknown identifier `DiagonalOnBasis.diagOnBasis_eq_offDiagOpB`",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:311:76: unsolved goals",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:328:65: Invalid field `inner_self`: The environment does not contain `And.inner_self`, so it is not possible to project the field `inner_self` from an expression",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:325:66: unsolved goals",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:343:26: Invalid field `inner_self`: The environment does not contain `And.inner_self`, so it is not possible to project the field `inner_self` from an expression",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:378:0: assert_pure_kernel failed: 'PhysProof.SpectralCorrelationDecay.TwoLevel.nonnegative_support' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:379:0: assert_pure_kernel failed: 'PhysProof.SpectralCorrelationDecay.TwoLevel.open_gap' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:381:0: assert_pure_kernel failed: 'PhysProof.SpectralCorrelationDecay.TwoLevel.connected_excited_ne_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:382:0: assert_pure_kernel failed: 'PhysProof.SpectralCorrelationDecay.TwoLevel.unsubtracted_decay_false' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 4,
+      "result": "failure",
+      "raw_log_sha256": "208be151bfd52bd4182e0c85eb7b676ed38e9dcdc37061469ee03c885ede93a1",
+      "raw_log_local_path": "/home/mischa/.codex/private/physproof-2026-10-15/spectral-build-04.log",
+      "source_hash_recorded": false,
+      "module_errors": [
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:268:75: unsolved goals",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:381:0: assert_pure_kernel failed: 'PhysProof.SpectralCorrelationDecay.TwoLevel.nonnegative_support' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:382:0: assert_pure_kernel failed: 'PhysProof.SpectralCorrelationDecay.TwoLevel.open_gap' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 5,
+      "result": "failure",
+      "raw_log_sha256": "941544d7067d2ea104c7b55ed5b44af6e8b942e4d046399f88e5eae41ffb62ea",
+      "raw_log_local_path": "/home/mischa/.codex/private/physproof-2026-10-15/spectral-build-05.log",
+      "source_hash_recorded": false,
+      "module_errors": [
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:268:75: unsolved goals",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:414:0: assert_pure_kernel failed: 'PhysProof.SpectralCorrelationDecay.TwoLevel.nonnegative_support' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:415:0: assert_pure_kernel failed: 'PhysProof.SpectralCorrelationDecay.TwoLevel.open_gap' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:417:0: assert_pure_kernel failed: 'PhysProof.SpectralCorrelationDecay.TwoLevel.hasGap' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 6,
+      "result": "failure",
+      "raw_log_sha256": "fa0c14989be7043d29188a43d73cbdc787e7363f29848768264eef5f5e47311a",
+      "raw_log_local_path": "/home/mischa/.codex/private/physproof-2026-10-15/spectral-build-06.log",
+      "source_hash_recorded": false,
+      "module_errors": [
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:268:75: unsolved goals",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:442:0: assert_pure_kernel failed: 'PhysProof.SpectralCorrelationDecay.TwoLevel.nonnegative_support' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:443:0: assert_pure_kernel failed: 'PhysProof.SpectralCorrelationDecay.TwoLevel.open_gap' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean:445:0: assert_pure_kernel failed: 'PhysProof.SpectralCorrelationDecay.TwoLevel.hasGap' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 7,
+      "result": "success",
+      "raw_log_sha256": "b7188cac15a93dc6c93360fa020198d705bf0b9ef4f90335de6451c76fa9bc33",
+      "raw_log_local_path": "/home/mischa/.codex/private/physproof-2026-10-15/spectral-build-07.log",
+      "source_hash_recorded": false,
+      "module_errors": []
+    }
+  ]
+}
