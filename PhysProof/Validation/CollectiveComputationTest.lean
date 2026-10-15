@@ -16,6 +16,8 @@ links:
   - Puchalla et al., Redundancy in the population code of the retina | https://doi.org/10.1016/j.neuron.2005.03.026 | paper
   - Flack, Coarse-graining as a downward causation mechanism | https://doi.org/10.1098/rsta.2016.0338 | paper
   - Zurek, Quantum Darwinism (2009) | https://doi.org/10.1038/nphys1202 | paper
+  - Dubuis, Tkacik, Wieschaus, Gregor & Bialek, Positional information, in bits (2013) | https://doi.org/10.1073/pnas.1315642110 | paper
+  - Tkacik, Dubuis, Petkova & Bialek, Positional information, positional error, and read-out precision in morphogenesis (2015) | https://doi.org/10.1534/genetics.114.171850 | paper
   - QD-as-CAS research memo | /META/qd-cas-coarse-graining-2026-08-19.md | doc
 ---
 # Collective Computation: the sparse-code-of-conflict test
@@ -36,10 +38,25 @@ in-tree classical broadcast model.
    LanguageOfThoughtTest / GlobalWorkspace precedent for published
    point estimates. Same for Puchalla et al.'s "approximately 10-fold"
    retinal redundancy (no stated ±): it enters only as the N = 10
-   cross-reference scale. The Dubuis et al. 2013 gap-gene ≈4.2 bits is
-   deliberately OMITTED: its exact uncertainty could not be verified
-   against the primary full text at authoring time (fabricating an
-   error bar would violate Core Principle 5).
+   cross-reference scale.
+   **Resolved in s955 via primary LaTeX e-print audit (`arXiv:1201.0198`
+   `dubuis+al_11.tex` and `arXiv:1404.5599` `pilong-20140420.tex`,
+   published as Tkačik et al., *Genetics* 199:39, 2015):** the 5-way
+   secondary-literature spread for the *Drosophila* gap-gene mutual
+   information is completely accounted for by the primary TeX sources:
+   - Single gap genes in `arXiv:1201.0198` (L92–95, Dataset A, N = 24):
+     *hunchback* $I(g_{\text{Hb}}; x) = 2.26 \pm 0.04$ bits,
+     *Krüppel* $I(g_{\text{Kr}}; x) = 1.95 \pm 0.07$ bits,
+     *giant* $I(g_{\text{Gt}}; x) = 1.84 \pm 0.05$ bits,
+     *knirps* $I(g_{\text{Kni}}; x) = 1.75 \pm 0.05$ bits
+     (4-dataset means in `arXiv:1404.5599` Table 1: *hb* $2.24 \pm 0.05$,
+     *kr* $1.96 \pm 0.05$, *gt* $1.84 \pm 0.05$, *kn* $1.83 \pm 0.04$ bits).
+   - Joint 4-gene quadruplet $I(\{g_i\}; x)$ in `arXiv:1404.5599` (L592–602):
+     $4.2 \pm 0.03$ bits for Dataset A (`Y` alignment),
+     $4.3 \pm 0.07$ bits mean across Datasets A–D (`Y` alignment,
+     fractional redundancy $R = (\sum_i I_i - I_{\text{quad}})/I_{\text{quad}} = 0.84$),
+     and $4.8 \pm 0.06$ bits under `XYT` alignment (vs. $4.57 \pm 0.02$
+     Gaussian-decoding and $4.97 \pm 0.23$ unaligned MC in `arXiv:1201.0198` L179).
 2. The TestablePrediction bound for the sparse-code accuracy is derived
    from the dense-null MEASUREMENT (its upper uncertainty edge,
    0.30 + 0.13 = 0.43), not from first principles. The "theory" under
@@ -74,7 +91,13 @@ broadcast instance at the study's own population size: casBroadcastSetup 47
 has plateau ratio exactly 1 at a single agent, full-environment ratio still
 1 (the classical signature — the GHZ twin doubles to 2), and extensive
 redundancy exactly 47. The N = 10 redundancy theorem realizes the scale
-Puchalla et al. report for the retinal population code.
+Puchalla et al. report for the retinal population code. Part VI adds the
+primary-source verified Drosophila gap-gene mutual information measurements
+from Dubuis et al. (PNAS 2013, arXiv:1201.0198) and Tkačik et al. (Genetics
+2015, arXiv:1404.5599), proving that every single gap gene exceeds the 1-bit
+on/off threshold bound and that the 4-gene quadruplet (4.3±0.07 bits across
+Datasets A–D) is strictly subadditive against the sum of single-gene
+informations (fractional redundancy R = 0.84).
 -/
 
 /- PLAIN
@@ -113,6 +136,20 @@ PAPER: Flack, "Coarse-graining as a downward causation mechanism", Phil. Trans. 
   doi: 10.1098/rsta.2016.0338
   cited_by: 200
   "Collectively computed slow variables as the macroscopic world of a complex adaptive system"
+
+PAPER: Dubuis, Tkacik, Wieschaus, Gregor & Bialek, "Positional information, in bits", PNAS 110:16301 (2013)
+  url: https://doi.org/10.1073/pnas.1315642110
+  doi: 10.1073/pnas.1315642110
+  arxiv: 1201.0198
+  cited_by: 196
+  "Single Drosophila gap genes carry Hb 2.26±0.04, Kr 1.95±0.07, Gt 1.84±0.05, Kni 1.75±0.05 bits; 4 gap genes jointly specify AP position to ~1% egg length"
+
+PAPER: Tkacik, Dubuis, Petkova, Walczak, Gregor & Bialek, "Positional information, positional error, and read-out precision in morphogenesis: a mathematical framework", Genetics 199:39 (2015)
+  url: https://doi.org/10.1534/genetics.114.171850
+  doi: 10.1534/genetics.114.171850
+  arxiv: 1404.5599
+  cited_by: 135
+  "Table 1 single-gene MI across 4 datasets (kn 1.83±0.04, kr 1.96±0.05, gt 1.84±0.05, hb 2.24±0.05 bits) and 4-gene quadruplet MI (4.2±0.03 bits Dataset A Y-aligned, 4.3±0.07 bits 4-dataset mean, fractional redundancy R = 0.84)"
 -/
 
 /- @experiment
@@ -302,6 +339,110 @@ theorem cas_model_redundancy_puchalla_scale :
     (by norm_num) (by norm_num)]
   norm_num
 
+/-! ## Part VI: Drosophila gap-gene positional information (Dubuis et al. 2013; Tkačik et al. 2015)
+
+Primary-source verified in s955 from the TeX e-prints `arXiv:1201.0198`
+(`dubuis+al_11.tex`, lines 92–95) and `arXiv:1404.5599`
+(`pilong-20140420.tex`, Table 1 & lines 592–602, published in
+*Genetics* 199:39, 2015):
+- Single gap genes in Dataset A (`arXiv:1201.0198` L92–95):
+  *hunchback* $2.26 \pm 0.04$ bits, *Krüppel* $1.95 \pm 0.07$ bits,
+  *giant* $1.84 \pm 0.05$ bits, *knirps* $1.75 \pm 0.05$ bits.
+- Joint 4-gene quadruplet $I(\{g_i\}; x)$ across Datasets A–D under
+  `Y` alignment (`arXiv:1404.5599` L592): $4.3 \pm 0.07$ bits
+  (Dataset A `Y` alignment: $4.2 \pm 0.03$ bits, L600; fractional
+  redundancy $R = (\sum_i I(g_i; x) - I(\{g_i\}; x))/I(\{g_i\}; x) = 0.84$, L598). -/
+
+/-- Single-gene positional mutual information for *hunchback* (*hb*),
+in bits (central 10–90% egg length, N = 24 embryos, 30–40 min into
+nuclear cycle 14). Dubuis et al., PNAS 110:16301 (2013), arXiv:1201.0198 L92. -/
+def gapGeneHbMI : Measurement where
+  experimentName := "Drosophila gap gene hunchback (hb) positional mutual information (bits)"
+  source := "Dubuis, Tkacik, Wieschaus, Gregor & Bialek, PNAS 110:16301 (2013)"
+  doi := "10.1073/pnas.1315642110"
+  year := 2013
+  value := 226/100
+  uncertainty := 4/100
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- Single-gene positional mutual information for *Krüppel* (*Kr*),
+in bits. Dubuis et al., PNAS 110:16301 (2013), arXiv:1201.0198 L93. -/
+def gapGeneKrMI : Measurement where
+  experimentName := "Drosophila gap gene Kruppel (Kr) positional mutual information (bits)"
+  source := "Dubuis, Tkacik, Wieschaus, Gregor & Bialek, PNAS 110:16301 (2013)"
+  doi := "10.1073/pnas.1315642110"
+  year := 2013
+  value := 195/100
+  uncertainty := 7/100
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- Single-gene positional mutual information for *giant* (*gt*),
+in bits. Dubuis et al., PNAS 110:16301 (2013), arXiv:1201.0198 L94. -/
+def gapGeneGtMI : Measurement where
+  experimentName := "Drosophila gap gene giant (gt) positional mutual information (bits)"
+  source := "Dubuis, Tkacik, Wieschaus, Gregor & Bialek, PNAS 110:16301 (2013)"
+  doi := "10.1073/pnas.1315642110"
+  year := 2013
+  value := 184/100
+  uncertainty := 5/100
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- Single-gene positional mutual information for *knirps* (*kni*),
+in bits. Dubuis et al., PNAS 110:16301 (2013), arXiv:1201.0198 L95. -/
+def gapGeneKniMI : Measurement where
+  experimentName := "Drosophila gap gene knirps (kni) positional mutual information (bits)"
+  source := "Dubuis, Tkacik, Wieschaus, Gregor & Bialek, PNAS 110:16301 (2013)"
+  doi := "10.1073/pnas.1315642110"
+  year := 2013
+  value := 175/100
+  uncertainty := 5/100
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- Joint positional mutual information $I(\{g_i\}; x)$ for the 4-gene
+gap quadruplet (*kn, kr, gt, hb*), in bits, averaged across Datasets A–D
+under `Y` alignment. Tkačik, Dubuis, Petkova, Walczak, Gregor & Bialek,
+Genetics 199:39 (2015), arXiv:1404.5599 L592. -/
+def gapGeneQuadrupletMI : Measurement where
+  experimentName := "Drosophila 4-gap-gene quadruplet joint positional mutual information (bits)"
+  source := "Tkacik, Dubuis, Petkova, Walczak, Gregor & Bialek, Genetics 199:39 (2015)"
+  doi := "10.1534/genetics.114.171850"
+  year := 2015
+  value := 430/100
+  uncertainty := 7/100
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **Beyond the binary on/off domain bound.** Every single gap gene's
+lower uncertainty edge strictly exceeds 1 bit (the maximum positional
+information of a sharp binary on/off expression domain). Even the
+least-informative single gap gene (*knirps*, $1.75 - 0.05 = 1.70$ bits)
+clears the 1-bit bound by 0.70 bits. -/
+theorem gapGene_single_exceeds_on_off_bound :
+    (1 : ℚ) < gapGeneKniMI.value - gapGeneKniMI.uncertainty ∧
+    (1 : ℚ) < gapGeneGtMI.value - gapGeneGtMI.uncertainty ∧
+    (1 : ℚ) < gapGeneKrMI.value - gapGeneKrMI.uncertainty ∧
+    (1 : ℚ) < gapGeneHbMI.value - gapGeneHbMI.uncertainty := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+    norm_num [gapGeneKniMI, gapGeneGtMI, gapGeneKrMI, gapGeneHbMI]
+
+/-- **Subadditive redundancy of the 4-gene gap quadruplet.** The sum of
+the four single-gene lower uncertainty edges
+($2.22 + 1.88 + 1.79 + 1.70 = 7.59$ bits) strictly exceeds the
+quadruplet upper uncertainty edge ($4.30 + 0.07 = 4.37$ bits) by more
+than 3.2 bits, witnessing the positive redundancy ($R = 0.84$) of the
+collective gap-gene positional code. -/
+theorem gapGene_quadruplet_subadditive_redundancy :
+    gapGeneQuadrupletMI.value + gapGeneQuadrupletMI.uncertainty <
+      (gapGeneHbMI.value - gapGeneHbMI.uncertainty) +
+      (gapGeneKrMI.value - gapGeneKrMI.uncertainty) +
+      (gapGeneGtMI.value - gapGeneGtMI.uncertainty) +
+      (gapGeneKniMI.value - gapGeneKniMI.uncertainty) := by
+  norm_num [gapGeneQuadrupletMI, gapGeneHbMI, gapGeneKrMI, gapGeneGtMI, gapGeneKniMI]
+
 /-! ## Type checks -/
 
 #check dkfSparseCodeAccuracy
@@ -313,6 +454,13 @@ theorem cas_model_redundancy_puchalla_scale :
 #check cas_model_full_env_ratio_one
 #check cas_model_redundancy_47
 #check cas_model_redundancy_puchalla_scale
+#check gapGeneHbMI
+#check gapGeneKrMI
+#check gapGeneGtMI
+#check gapGeneKniMI
+#check gapGeneQuadrupletMI
+#check gapGene_single_exceeds_on_off_bound
+#check gapGene_quadruplet_subadditive_redundancy
 
 end PhysProof
 
@@ -326,4 +474,6 @@ assert_no_sorry cas_model_singleton_plateau_ratio_one
 assert_no_sorry cas_model_full_env_ratio_one
 assert_no_sorry cas_model_redundancy_47
 assert_no_sorry cas_model_redundancy_puchalla_scale
+assert_no_sorry gapGene_single_exceeds_on_off_bound
+assert_no_sorry gapGene_quadruplet_subadditive_redundancy
 end PhysProof
