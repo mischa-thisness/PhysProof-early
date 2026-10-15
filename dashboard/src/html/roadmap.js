@@ -198,7 +198,15 @@ function rmTally(ids,index,available) {
   var seen={}, counts={}, order=['open','revised','answered','resolved','verified','unverified','conflict','none','unknown'];
   ids.forEach(function(id){ if(seen[id]) return; seen[id]=true; var s=rmBadgeStatus(id,index,available); counts[s]=(counts[s]||0)+1; });
   var total=Object.keys(seen).length;
-  return '<p class="rm-muted">'+total+' decision'+(total===1?'':'s')+' named in this roadmap:</p><ul class="rm-tally">'+order.filter(function(s){return counts[s];}).map(function(s){return '<li><span class="rm-badge rm-badge-'+s+'">'+rmEsc(RM_LABELS[s])+'</span> '+counts[s]+'</li>';}).join('')+'</ul>';
+  var curFilter=PP_ROADMAP.filter||'all';
+  var filterBar='<div class="rm-filter-bar" role="group" aria-label="Filter roadmap items by decision status" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0 6px">'
+    +'<span class="rm-muted" style="font-size:12px;margin-right:4px">Filter items:</span>'
+    +[['all','All items'],['open','Open / revised decisions'],['resolved','Answered / verified']].map(function(pair){
+      var on=curFilter===pair[0];
+      return '<button type="button" data-roadmap-filter="'+pair[0]+'" aria-pressed="'+on+'" style="min-height:30px;padding:3px 10px;font-size:12px;border-radius:99px;border:1px solid '+(on?'var(--cyan)':'var(--border3)')+';background:'+(on?'color-mix(in srgb,var(--cyan) 14%,var(--bg2))':'var(--bg1)')+';color:'+(on?'var(--cyan)':'var(--text2)')+'">'+pair[1]+'</button>';
+    }).join('')
+    +'</div>';
+  return '<p class="rm-muted">'+total+' decision'+(total===1?'':'s')+' named in this roadmap:</p><ul class="rm-tally">'+order.filter(function(s){return counts[s];}).map(function(s){return '<li><span class="rm-badge rm-badge-'+s+'">'+rmEsc(RM_LABELS[s])+'</span> '+counts[s]+'</li>';}).join('')+'</ul>'+filterBar;
 }
 function rmUnnamed(ids,report) {
   if(!report) return '';
@@ -206,7 +214,7 @@ function rmUnnamed(ids,report) {
   var rows=rmArray(report.decisions).filter(function(d){ return d && typeof d.decision_id==='string' && !named[d.decision_id] && (d.conflict || RM_AFFIRMATIVE.indexOf(d.effective_status||d.status)<0); });
   if(!rows.length) return '';
   var index=rmDecisionIndex(report);
-  return '<details data-roadmap-detail="unnamed"><summary>Recorded decisions still open that this roadmap does not name · '+rows.length+'</summary><ul class="rm-unnamed">'+rows.map(function(d){return '<li><code>'+rmEsc(d.decision_id)+'</code> '+rmBadge(d.decision_id,index,true)+' <span class="rm-muted">session '+rmEsc(d.session_id)+'</span><br>'+rmEsc(d.text)+'</li>';}).join('')+'</ul></details>';
+  return '<details data-roadmap-detail="unnamed"><summary>Recorded decisions still open that this roadmap does not name · '+rows.length+'</summary><ul class="rm-unnamed">'+rows.map(function(d){return '<li><code>'+rmEsc(d.decision_id)+'</code> '+rmBadge(d.decision_id,index,true)+' <a href="/live?session='+encodeURIComponent(rmText(d.session_id))+'" class="rm-muted">session '+rmEsc(d.session_id)+' ↗</a><br>'+rmEsc(d.text)+'</li>';}).join('')+'</ul></details>';
 }
 function renderRoadmap(roadmap,continuity,continuityError) {
   if(arguments.length===0) { roadmap=PP_ROADMAP.roadmap; continuity=PP_ROADMAP.continuity; continuityError=PP_ROADMAP.continuityError; }
@@ -246,20 +254,46 @@ function rmInstallStyles() {
   if(typeof document==='undefined' || document.getElementById('roadmap-view-style')) return;
   var style=document.createElement('style'); style.id='roadmap-view-style'; style.textContent=PP_ROADMAP_CSS; var contract=document.getElementById('pp-design-system'); if(contract) document.head.insertBefore(style,contract); else document.head.appendChild(style);
 }
+function rmApplyDecisionFilter() {
+  var root=document.getElementById('roadmap-view');
+  if(!root) return;
+  var mode=PP_ROADMAP.filter||'all';
+  root.querySelectorAll('.rm-section li').forEach(function(li){
+    if(mode==='all') { li.hidden=false; return; }
+    var badges=li.querySelectorAll('[data-roadmap-status]');
+    if(!badges.length) { li.hidden=true; return; }
+    var match=Array.prototype.some.call(badges,function(b){
+      var st=b.getAttribute('data-roadmap-status');
+      if(mode==='open') return st==='open'||st==='revised'||st==='conflict'||st==='unverified';
+      if(mode==='resolved') return st==='answered'||st==='resolved'||st==='verified';
+      return true;
+    });
+    li.hidden=!match;
+  });
+}
 function rmUpdateMounted() {
   var root=document.getElementById('roadmap-view');
   if(!root) return;
   var opened=Array.prototype.map.call(root.querySelectorAll('details[open][data-roadmap-detail]'),function(el){return el.getAttribute('data-roadmap-detail');});
   root.outerHTML=renderRoadmap(); root=document.getElementById('roadmap-view');
-  if(root) root.querySelectorAll('details[data-roadmap-detail]').forEach(function(el){ if(opened.indexOf(el.getAttribute('data-roadmap-detail'))>=0) el.open=true; });
+  if(root) {
+    root.querySelectorAll('details[data-roadmap-detail]').forEach(function(el){ if(opened.indexOf(el.getAttribute('data-roadmap-detail'))>=0) el.open=true; });
+    rmApplyDecisionFilter();
+  }
 }
 function rmBindEvents() {
   if(PP_ROADMAP.events) return;
   PP_ROADMAP.events=true;
   document.addEventListener('click',function(event){
     if(event.defaultPrevented || event.button>0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    var target=event.target && event.target.closest ? event.target.closest('[data-roadmap-refresh],[data-roadmap-route],[data-roadmap-jump]') : null;
+    var target=event.target && event.target.closest ? event.target.closest('[data-roadmap-refresh],[data-roadmap-route],[data-roadmap-jump],[data-roadmap-filter]') : null;
     if(!target) return;
+    if(target.hasAttribute('data-roadmap-filter')) {
+      event.preventDefault();
+      PP_ROADMAP.filter=target.getAttribute('data-roadmap-filter')||'all';
+      rmUpdateMounted();
+      return;
+    }
     if(target.hasAttribute('data-roadmap-refresh')) { event.preventDefault(); rmLoad(true); return; }
     if(target.hasAttribute('data-roadmap-route') && typeof navigateTo==='function') { event.preventDefault(); navigateTo('roadmap'); return; }
     if(target.hasAttribute('data-roadmap-jump')) {

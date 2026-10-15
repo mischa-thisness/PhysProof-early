@@ -67,6 +67,14 @@ export const SITE_PAGES = [
     href: '/atlas', label: 'Proof Atlas', section: 'explore', darkOnly: true, ownChrome: true,
     thesis: 'Every module and declaration of the Lean source on one GPU-drawn polar map.',
   },
+  {
+    href: '/growth', label: 'Project Growth', section: 'explore',
+    thesis: 'Interactive timeline of how the formalization grew from Phase 0 computation to 4-D gauge theory and awareness.',
+  },
+  {
+    href: '/paper-manifests', label: 'Paper Manifests', section: 'explore',
+    thesis: 'Machine-checked Lean theorem anchors and permanent admissions for every companion paper.',
+  },
 
   // ---- companion papers (chronological) ----------------------------------
   {

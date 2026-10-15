@@ -113,7 +113,9 @@ export const WORKSPACE_CSS = String.raw`
   .a-workbar { gap:2px; padding:4px 0; }
   .a-workbar .a-btn { padding:6px 9px; }
   #atlas-btn-layout,#atlas-btn-stage { display:none; }
-  .a-settings-pop #atlas-btn-layout,.a-settings-pop #atlas-btn-stage,.a-settings-pop #atlas-btn-book { display:block; }
+  .a-settings-pop #atlas-btn-layout,.a-settings-pop #atlas-btn-stage,.a-settings-pop #atlas-btn-book,.a-settings-pop #atlas-btn-guide,.a-settings-pop #atlas-btn-legend,.a-settings-pop #atlas-btn-time,.a-settings-pop #atlas-btn-keys,.a-settings-pop #atlas-btn-drawing { display:block !important; }
+  #atlas-fabs { display:flex; left:12px; bottom:12px; gap:6px; z-index:11; }
+  #atlas-app.has-selection #atlas-fabs { display:none; }
   #atlas-context { top:16px; left:16px; right:16px; }
   #atlas-context strong { font-size:22px; }
   #atlas-context span { max-width:42ch; line-height:1.5; }
