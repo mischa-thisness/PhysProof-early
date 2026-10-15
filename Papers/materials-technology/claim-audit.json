@@ -7,6 +7,11 @@
       "revision": "429710016e6ecb25a7711128386193bcd9ec40dc",
       "reviewed": "2026-10-13",
       "scope": "The added finite-state Margolus-Levitin result preserves the recorded coefficients and the guide's Mandelstam-Tamm claim. The support file still provides theoretical reference values, not independent laboratory confirmation. No application-card claim is expanded."
+    },
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean": {
+      "revision": "2a64a122eecf1a121b12a7a5de947016b222229e",
+      "reviewed": "2026-10-14",
+      "scope": "Comment-only reference metadata repair in the REFERENCES block (Sakurai, Reed & Simon, Teschl, Arnold DOIs). All Lean declarations, including the Mandelstam-Tamm quantum speed limit theorem, are unchanged."
     }
   },
   "scope": "Source inspection and explicit mathematical scope. No new Lean results, independent experimental confirmation, or world-first novelty claim. Publication and browser receipts are separate.",
@@ -235,10 +240,10 @@
         {
           "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
           "declaration": "survivalProbability_ge_cosSq",
-          "line": 1271,
-          "sha256": "d2dee72c735f28fa250188d7cafc27cad120c6d34c4451d5338afd55a40b2822",
-          "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FHilbertSpaceQM.lean#L1271",
-          "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
+          "line": 1263,
+          "sha256": "5af927a4d939d3ec71cfc67bf249d520bf5a937c78fd0e9fd51773d170cb9edc",
+          "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FHilbertSpaceQM.lean#L1263",
+          "source_revision": "2a64a122eecf1a121b12a7a5de947016b222229e"
         },
         {
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
@@ -254,10 +259,10 @@
       "anchor": {
         "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
         "declaration": "orthogonalization_time_bound",
-        "line": 1294,
-        "sha256": "d2dee72c735f28fa250188d7cafc27cad120c6d34c4451d5338afd55a40b2822",
-        "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FHilbertSpaceQM.lean#L1294",
-        "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
+        "line": 1286,
+        "sha256": "5af927a4d939d3ec71cfc67bf249d520bf5a937c78fd0e9fd51773d170cb9edc",
+        "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FHilbertSpaceQM.lean#L1286",
+        "source_revision": "2a64a122eecf1a121b12a7a5de947016b222229e"
       },
       "application_status": "Proposed application of the inspected model; not a demonstrated engineering outcome"
     }

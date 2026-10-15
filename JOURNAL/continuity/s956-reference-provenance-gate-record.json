@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "s956-reference-provenance-gate-record",
+  "kind": "decision",
+  "author": "Claude Fable, designated session 956 integrator",
+  "session_id": "956",
+  "investigation_id": "science-reference-repair-2026-10-14",
+  "decision_id": "s956-reference-provenance-gate",
+  "text": "Should enrich-references.py --audit-mismatches and author-surname verification be enforced as a blocking check in make citation-lint?",
+  "status": "open",
+  "falsifier": "Any false-positive rejection of a legitimate multi-DOI erratum or translated edition in the 299-file reference corpus.",
+  "evidence": [
+    {
+      "label": "367-entry reference repair report",
+      "path": "META/science-reference-repair-2026-10-14/report.md"
+    }
+  ],
+  "recorded_at": "2026-10-15T01:31:07.917922Z"
+}

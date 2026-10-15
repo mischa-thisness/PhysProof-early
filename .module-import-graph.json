@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-13T22:59:36.326058+00:00",
+  "generated": "2026-10-15T01:48:57.252141+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -585,6 +585,7 @@
     "PhysProof.Physics.Quantum.GridState",
     "PhysProof.Physics.Quantum.GridUnitaryGround",
     "PhysProof.Physics.Quantum.GroverThreeQubit",
+    "PhysProof.Physics.Quantum.HOMMeasurementBridge",
     "PhysProof.Physics.Quantum.HarmonicOscillator",
     "PhysProof.Physics.Quantum.HilbertSpaceQM",
     "PhysProof.Physics.Quantum.HongOuMandel",
@@ -5254,6 +5255,10 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Physics.Quantum.HOMMeasurementBridge",
+      "to": "PhysProof.Physics.Quantum.HongOuMandel"
+    },
+    {
       "from": "PhysProof.Physics.Quantum.HarmonicOscillator",
       "to": "PhysProof.Physics.Quantum.HilbertSpaceQM"
     },
@@ -7278,6 +7283,22 @@
       "to": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest"
     },
     {
+      "from": "PhysProof.Validation.Unified",
+      "to": "PhysProof.Validation.QuantumInfo.TeleportationTest"
+    },
+    {
+      "from": "PhysProof.Validation.Unified",
+      "to": "PhysProof.Validation.QuantumInfo.SuperDenseCodingTest"
+    },
+    {
+      "from": "PhysProof.Validation.Unified",
+      "to": "PhysProof.Validation.QuantumInfo.HOMDipTest"
+    },
+    {
+      "from": "PhysProof.Validation.Unified",
+      "to": "PhysProof.Physics.Quantum.HOMMeasurementBridge"
+    },
+    {
       "from": "PhysProof.Validation.VericodingTest",
       "to": "PhysProof.Validation.TestablePrediction"
     },
@@ -7379,11 +7400,11 @@
     }
   ],
   "stats": {
-    "node_count": 741,
-    "edge_count": 1658,
-    "external_count": 440,
-    "total_bytes": 21626972,
-    "avg_bytes_per_module": 29186.2,
+    "node_count": 742,
+    "edge_count": 1663,
+    "external_count": 441,
+    "total_bytes": 21643902,
+    "avg_bytes_per_module": 29169.7,
     "root_count": 125,
     "leaf_count": 59,
     "max_fan_in": 250,
@@ -7401,7 +7422,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 7,
-      "Physics": 171,
+      "Physics": 172,
       "Targets": 19,
       "Topology": 2,
       "Util": 5,
@@ -7666,6 +7687,10 @@
         12
       ],
       [
+        "PhysProof.Validation.Unified",
+        11
+      ],
+      [
         "PhysProof.Interactive.Explore",
         10
       ],
@@ -7727,10 +7752,6 @@
       ],
       [
         "PhysProof.Foundations.Metatheory.CompressionIntelligence",
-        7
-      ],
-      [
-        "PhysProof.Foundations.Metatheory.PvsNPCompiled",
         7
       ]
     ]

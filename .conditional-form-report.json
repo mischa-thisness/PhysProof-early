@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-13T22:58:39.428725+00:00",
+  "generated": "2026-10-15T01:48:43.743249+00:00",
   "conditional_form": [
     {
       "name": "pvmRepresentsC_not_unique_of_dyadic_twin",
@@ -13,7 +13,7 @@
     {
       "name": "stones_theorem",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2825,
+      "line": 2819,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 3/3 elements from hypotheses: \u03a6, h_reverse_sa, h_forward_gen",
       "self_annotated": true,
@@ -22,7 +22,7 @@
     {
       "name": "universal_approximation_certified",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 189,
+      "line": 187,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: approx, h\u03b5_bound",
       "self_annotated": true,
@@ -58,7 +58,7 @@
     {
       "name": "cpt_theorem",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 387,
+      "line": 380,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 4/4 elements from hypotheses: \u0398, h_vac, h_dom, h_intertwine",
       "self_annotated": true,
@@ -67,7 +67,7 @@
     {
       "name": "cpt_implies_equal_masses",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1718,
+      "line": 1711,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: \u0398, h_intertwine",
       "self_annotated": true,
@@ -76,7 +76,7 @@
     {
       "name": "wightman_to_haagKastler",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 624,
+      "line": 620,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: hk, h_gap",
       "self_annotated": true,
@@ -85,7 +85,7 @@
     {
       "name": "OS_reconstruction",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1521,
+      "line": 1517,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 6/6 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt",
       "self_annotated": true,
@@ -94,7 +94,7 @@
     {
       "name": "OS_massGap_implies_Wightman_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1591,
+      "line": 1587,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 6/6 elements from hypotheses: H_space, hnag, hips, hcs, qft, hgap",
       "self_annotated": true,
@@ -103,7 +103,7 @@
     {
       "name": "OSReconstructionWithMassGapProperty.exists_pos_gap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1973,
+      "line": 1969,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/3 elements from hypotheses: \u0394, h\u0394, h.qft_hasMassGap",
       "self_annotated": true,
@@ -112,7 +112,7 @@
     {
       "name": "yang_mills_continuum_limit",
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "line": 319,
+      "line": 313,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 5/5 elements from hypotheses: \u0394, h\u0394, gap, hgap_pos, hgap_tendsto",
       "self_annotated": true,
@@ -130,7 +130,7 @@
     {
       "name": "hydrogen_hamiltonian_selfadjoint",
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-      "line": 409,
+      "line": 402,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 6/6 elements from hypotheses: H_hilb, hnag, hips, hcs, T, hT",
       "self_annotated": true,
@@ -139,7 +139,7 @@
     {
       "name": "lattice_to_wightman",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1618,
+      "line": 1613,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 9/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
       "self_annotated": true,
@@ -148,7 +148,7 @@
     {
       "name": "os_reconstruction_with_mass_gap",
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 559,
+      "line": 556,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 6/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
       "self_annotated": true,
@@ -175,7 +175,7 @@
     {
       "name": "atoms_form_crystals",
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
-      "line": 198,
+      "line": 191,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: \u0394_qcd, _hgap",
       "self_annotated": true,
@@ -184,7 +184,7 @@
     {
       "name": "spectral_gap_hierarchy",
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
-      "line": 251,
+      "line": 244,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: hgap_qcd, hgap_band",
       "self_annotated": true,
@@ -193,7 +193,7 @@
     {
       "name": "spectral_gap_halting_reduction",
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 633,
+      "line": 606,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 3/3 elements from hypotheses: encode, h_comp, h_halting",
       "self_annotated": true,
@@ -202,7 +202,7 @@
     {
       "name": "yang_mills_existence_and_mass_gap",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 267,
+      "line": 266,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 10/10 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
       "self_annotated": true,
@@ -211,7 +211,7 @@
     {
       "name": "yang_mills_3d_mass_gap",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 736,
+      "line": 735,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 9/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
       "self_annotated": true,
@@ -222,7 +222,7 @@
     {
       "name": "multivariate_continuous_to_shallow_relu_uat_axiom",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 971,
+      "line": 969,
       "classification": "TAUTOLOGICAL",
       "reason": "Forwards 6 hypotheses to `ShallowRelu.approx_of_continuous` with existential conclusion",
       "self_annotated": false,
@@ -231,7 +231,7 @@
     {
       "name": "polynomial_haystack_is_finite",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 463,
+      "line": 460,
       "classification": "TAUTOLOGICAL",
       "reason": "Forwards 3 hypotheses to `bounded_search_is_finite` with existential conclusion",
       "self_annotated": false,
@@ -240,7 +240,7 @@
     {
       "name": "gribov_no_global_gauge",
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 769,
+      "line": 768,
       "classification": "TAUTOLOGICAL",
       "reason": "Forwards 3 hypotheses to `gribov_no_global_gauge_axiom` with existential conclusion",
       "self_annotated": false,
@@ -249,7 +249,7 @@
     }
   ],
   "stats": {
-    "total_theorems": 12763,
+    "total_theorems": 12794,
     "conditional_count": 24,
     "tautological_count": 3,
     "done_counted": 21,
@@ -261,7 +261,7 @@
     {
       "name": "gribov_no_global_gauge",
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 769,
+      "line": 768,
       "classification": "TAUTOLOGICAL",
       "reason": "Forwards 3 hypotheses to `gribov_no_global_gauge_axiom` with existential conclusion",
       "self_annotated": false,

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-13T21:40:23.619133+00:00",
+  "generated": "2026-10-15T01:49:04.126825+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -84,9 +84,20 @@
       "uncertainty": "11/100"
     },
     {
+      "decl": "qdPhotonicPointerCoherenceA",
+      "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "line": 215,
+      "check": "uncertainty-exceeds-value",
+      "severity": "high",
+      "detail": "uncertainty 1/250 \u2265 |value| 1/1000 \u2014 the interval [-3/1000, 1/200] contains 0, so the record is statistically consistent with the quantity not existing, yet it is encoded as a positive anchor.",
+      "experimentName": "QD pointer-basis relative-entropy coherence C(\u03c1_S), setting \u03b8\u2192A",
+      "value": "1/1000",
+      "uncertainty": "1/250"
+    },
+    {
       "decl": "sat3_sat_fraction_n60_a55",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
-      "line": 451,
+      "line": 448,
       "check": "uncertainty-exceeds-value",
       "severity": "high",
       "detail": "uncertainty 3/400 \u2265 |value| 3/400 \u2014 the interval [0, 3/200] contains 0, so the record is statistically consistent with the quantity not existing, yet it is encoded as a positive anchor.",
@@ -97,7 +108,7 @@
     {
       "decl": "sat3_median_visits_n60_a426",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
-      "line": 534,
+      "line": 531,
       "check": "sigfig-over-quoted",
       "severity": "high",
       "detail": "value written to a resolution of 1 while the uncertainty is 41000 \u2014 the value claims more than two decimal digits the error bar cannot resolve (resolution < uncertainty/200). Typical cause: a full reference digit-string pasted next to a coarse or invented error bar, or an uncertainty that is off by a power of ten.",
@@ -109,7 +120,7 @@
     {
       "decl": "awareness_A1_witness_length",
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 193,
+      "line": 192,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -120,7 +131,7 @@
     {
       "decl": "awareness_A3_classifier_buckets",
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 233,
+      "line": 232,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -131,7 +142,7 @@
     {
       "decl": "awareness_A4_error_budget",
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 261,
+      "line": 260,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -195,7 +206,7 @@
     {
       "decl": "aluminum_coherence_length",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
-      "line": 408,
+      "line": 406,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -217,7 +228,7 @@
     {
       "decl": "london_penetration_al",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 213,
+      "line": 211,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -228,7 +239,7 @@
     {
       "decl": "nb_critical_temp",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 232,
+      "line": 230,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -347,7 +358,7 @@
     {
       "decl": "holevo_qubit_bound",
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 270,
+      "line": 267,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -358,24 +369,13 @@
     {
       "decl": "holevo_superluminal_claim",
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 401,
+      "line": 398,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
       "experimentName": "hypothetical super-Holevo claim (falsifier probe)",
       "value": "5/2",
       "uncertainty": "1/50"
-    },
-    {
-      "decl": "top_mass_atlas",
-      "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
-      "line": 172,
-      "check": "empty-doi-on-cited-record",
-      "severity": "low",
-      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
-      "experimentName": "Top quark mass (attributed to ATLAS 2024; source unverified)",
-      "value": "4313/25",
-      "uncertainty": "21/50"
     },
     {
       "decl": "grb221009a_photon_energy_high",
@@ -391,7 +391,7 @@
     {
       "decl": "hom_dip_on_chip_modern",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 198,
+      "line": 196,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -402,7 +402,7 @@
     {
       "decl": "sat3_sat_count_n60_a70",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
-      "line": 422,
+      "line": 419,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -413,7 +413,7 @@
     {
       "decl": "sat3_sat_fraction_n60_a426",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
-      "line": 436,
+      "line": 433,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -424,7 +424,7 @@
     {
       "decl": "sat3_sat_fraction_n60_a55",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
-      "line": 451,
+      "line": 448,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -435,7 +435,7 @@
     {
       "decl": "sat3_median_decisions_n60_a30",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
-      "line": 464,
+      "line": 461,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -446,7 +446,7 @@
     {
       "decl": "sat3_median_decisions_n60_a426",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
-      "line": 475,
+      "line": 472,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -457,7 +457,7 @@
     {
       "decl": "sat3_median_decisions_n60_a55",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
-      "line": 486,
+      "line": 483,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -468,7 +468,7 @@
     {
       "decl": "sat3_median_decisions_n60_a60",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
-      "line": 497,
+      "line": 494,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -479,7 +479,7 @@
     {
       "decl": "sat3_median_decisions_n60_a70",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
-      "line": 508,
+      "line": 505,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -490,7 +490,7 @@
     {
       "decl": "sat3_median_visits_n60_a30",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
-      "line": 521,
+      "line": 518,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -501,7 +501,7 @@
     {
       "decl": "sat3_median_visits_n60_a426",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
-      "line": 534,
+      "line": 531,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -512,7 +512,7 @@
     {
       "decl": "sat3_median_visits_n60_a60",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
-      "line": 545,
+      "line": 542,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -523,7 +523,7 @@
     {
       "decl": "sat3_median_propagations_n60_a426",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
-      "line": 557,
+      "line": 554,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -534,7 +534,7 @@
     {
       "decl": "sat3_alpha_half_n20",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
-      "line": 571,
+      "line": 568,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -545,7 +545,7 @@
     {
       "decl": "sat3_alpha_half_n60",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
-      "line": 584,
+      "line": 581,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -556,7 +556,7 @@
     {
       "decl": "sat3_alpha_half_n100",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
-      "line": 596,
+      "line": 593,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -567,7 +567,7 @@
     {
       "decl": "sat3_scaling_slope_w",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
-      "line": 610,
+      "line": 607,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -793,7 +793,7 @@
     {
       "decl": "pion_mass_pdg",
       "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-      "line": 291,
+      "line": 295,
       "check": "stale-pdg-edition",
       "severity": "informational",
       "detail": "cites PDG 2022; the Review of Particle Physics is updated annually (current 2026).",
@@ -918,7 +918,7 @@
     {
       "decl": "testMeasurement",
       "file": "PhysProof/Validation/Consistency.lean",
-      "line": 219,
+      "line": 216,
       "experimentName": "test",
       "source": "test",
       "reason": "placeholder/mutation-test record \u2014 excluded from findings, listed so the exclusion stays visible"
@@ -926,7 +926,7 @@
     {
       "decl": "precisionMeasurement",
       "file": "PhysProof/Validation/Consistency.lean",
-      "line": 244,
+      "line": 241,
       "experimentName": "precision test",
       "source": "test",
       "reason": "placeholder/mutation-test record \u2014 excluded from findings, listed so the exclusion stays visible"
@@ -998,7 +998,7 @@
     {
       "decl": "toyMeasurement",
       "file": "PhysProof/Validation/TestablePrediction.lean",
-      "line": 183,
+      "line": 181,
       "experimentName": "toy",
       "source": "test",
       "reason": "placeholder/mutation-test record \u2014 excluded from findings, listed so the exclusion stays visible"
@@ -1007,7 +1007,7 @@
   "skipped_records": [
     {
       "file": "PhysProof/Validation/Measurement.lean",
-      "line": 205,
+      "line": 203,
       "decl": "Measurement.addValues",
       "kind": "def",
       "experimentName": "m1.experimentName ++ \" + \" ++ m2.experimentName",
@@ -1021,7 +1021,7 @@
     },
     {
       "file": "PhysProof/Validation/Measurement.lean",
-      "line": 237,
+      "line": 235,
       "decl": "Measurement.scaleValue",
       "kind": "def",
       "experimentName": "toString q ++ \" * \" ++ m.experimentName",
@@ -1035,7 +1035,7 @@
     },
     {
       "file": "PhysProof/Validation/Measurement.lean",
-      "line": 289,
+      "line": 287,
       "decl": "Measurement.subValues",
       "kind": "def",
       "experimentName": "m1.experimentName ++ \" - \" ++ m2.experimentName",
@@ -1049,7 +1049,7 @@
     },
     {
       "file": "PhysProof/Validation/Measurement.lean",
-      "line": 327,
+      "line": 325,
       "decl": "<anonymous>",
       "kind": "example",
       "experimentName": "test measurement",
@@ -1105,14 +1105,14 @@
     }
   ],
   "stats": {
-    "literal_field_sites": 395,
-    "literals_seen": 393,
-    "literal_sites_upper_bound": 395,
-    "records_parsed": 386,
+    "literal_field_sites": 403,
+    "literals_seen": 401,
+    "literal_sites_upper_bound": 403,
+    "records_parsed": 394,
     "records_skipped": 7,
-    "physics_records": 373,
+    "physics_records": 381,
     "toy_records_excluded": 13,
-    "parse_success_rate": 97.7,
+    "parse_success_rate": 97.8,
     "head_vs_field_site_gap": 2,
     "skip_reasons": {
       "derived combinator (uncertainty-propagation def)": 6,
@@ -1131,14 +1131,14 @@
       "proposal-design": 5
     },
     "value_quote_forms": {
-      "decimal": 209,
+      "decimal": 217,
       "integer": 136,
       "exact-rational": 19,
       "compound": 11,
       "scientific": 11
     },
     "sigfig_status": {
-      "coherent": 247,
+      "coherent": 255,
       "skipped: single-significant-digit integer reference value carries no decimal-place claim": 8,
       "n/a (uncertainty is exactly 0)": 102,
       "skipped: value written as `compound` \u2014 no decimal resolution is defined for it": 11,
@@ -1149,9 +1149,9 @@
     "findings_total": 77,
     "findings_by_check": {
       "fake-exact-experimental": 2,
-      "uncertainty-exceeds-value": 6,
+      "uncertainty-exceeds-value": 7,
       "sigfig-over-quoted": 1,
-      "empty-doi-on-cited-record": 37,
+      "empty-doi-on-cited-record": 36,
       "year-source-mismatch": 7,
       "stale-codata-edition": 5,
       "cross-source-tension": 4,
@@ -1160,8 +1160,8 @@
     },
     "findings_by_severity": {
       "critical": 2,
-      "high": 7,
-      "low": 44,
+      "high": 8,
+      "low": 43,
       "informational": 24
     },
     "duplicate_cluster_count": 0
