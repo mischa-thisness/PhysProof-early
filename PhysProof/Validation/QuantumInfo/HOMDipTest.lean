@@ -5,9 +5,9 @@ domain: quantum_info
 phase: 10
 difficulty: easy
 blocks: digital_physics
-blockedBy: measurement, consistency, testable_prediction, falsifiability, hong_ou_mandel
+blockedBy: measurement, consistency, testable_prediction, falsifiability, hong_ou_mandel, classical_hom_phase_bound
 desc: Hong-Ou-Mandel dip visibility — the canonical two-photon bunching experiment that witnesses bosonic indistinguishability
-relevance: Connects unchanged HOM visibility records to a finite lossless two-mode bosonic derivation. A unitary beam splitter acting on normalized symmetric input gives zero balanced coincidence, while orthogonal internal labels give a nonzero one-half baseline. Partial polarization overlap yields visibility equal to its squared overlap. The experimental numbers remain external inputs; the modern record retains its citation defect and the universal classical-field ceiling remains cited.
+relevance: Connects unchanged HOM visibility records to bosonic state evolution and a derived classical comparison bound. A balanced unitary splitter gives zero identical-boson coincidence and a nonzero distinguishable baseline. Finite classical pulse mixtures obey the one-half visibility ceiling under explicit conditional phase moments; first-order incoherence alone does not suffice. Experimental provenance, phase calibration and detector identification remain external obligations.
 ref: Hong, Ou & Mandel (1987), Fearn & Loudon (1989), Lang et al. (2022, citation unverified)
 url: https://en.wikipedia.org/wiki/Hong%E2%80%93Ou%E2%80%93Mandel_effect
 links:
@@ -45,7 +45,7 @@ contagion: 0
   year: 2022
   lab: "NIST/NTU (as recorded; unverified)"
 - name: hom_classical_ceiling
-  display_name: "Classical (distinguishable-photon) ceiling on HOM visibility"
+  display_name: "Classical field HOM visibility ceiling (conditional phase model)"
   lean_def: hom_classical_ceiling
   value: 0.5
   uncertainty: 0
@@ -62,7 +62,7 @@ contagion: 0
 /- PLAIN
 Two routes can put one photon in each detector: both transmit, or both reflect. For identical photons these routes carry opposite amplitudes that cancel at a balanced splitter. A checked unitary matrix now derives that cancellation and its nonzero distinguishable-photon baseline. The retained number-line checks compare the recorded visibility intervals with the specified bands. A polarization model explains intermediate visibility as squared state overlap; it does not infer that overlap from apparatus data or repair the modern record's citation defect.
 confidence: 87
-breaks: The route analogy represents complex amplitudes, not hidden photon trajectories. The proof covers a finite lossless model and ideal detection; the universal classical-field ceiling and the records' apparatus provenance are separate claims.
+breaks: The route analogy represents complex amplitudes, not hidden photon trajectories. The proof covers a finite lossless model and ideal detection. The classical bound requires conditional effective-phase moments; it is not universal over classical fields. The records' apparatus provenance remains separate.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="16" y1="74" x2="16" y2="8" stroke="var(--text2)"/>
   <line x1="10" y1="9" x2="74" y2="9" stroke="var(--text2)" stroke-dasharray="2 3"/>
@@ -81,7 +81,7 @@ breaks: The route analogy represents complex amplitudes, not hidden photon traje
 
 When two indistinguishable photons enter opposite input ports of a
 50:50 beam splitter, they always exit the same output port — a pure
-quantum interference with no classical analogue. The coincidence
+bosonic interference in the ideal quantum model. The coincidence
 probability at the two output detectors drops to zero; plotted vs.
 temporal delay, this produces the characteristic HOM dip.
 
@@ -91,8 +91,9 @@ The visibility
 
 is the convention used by the formal definitions. The normalized bosonic input
 gives V = 1 at balanced splitting; orthogonal internal labels give V = 0.
-The separate phase-averaged classical-field ceiling V ≤ 1/2 remains a cited
-model-class claim; it is not the distinguishable-photon coincidence probability.
+The separate classical-field ceiling V ≤ 1/2 is derived below for finite pulse
+mixtures with conditional effective-phase moments. It is not universal over
+classical fields, and is not the distinguishable-photon coincidence probability.
 
 ## Main definitions
 
@@ -104,7 +105,7 @@ model-class claim; it is not the distinguishable-photon coincidence probability.
 
 - `hom_1987_within_observation_window` : 1987 measurement consistent with its own [0.78, 0.88] window (self-consistency; above-classical content is in `hom_1987_central_above_half` / `classical_hom_interval_falsified`)
 - `hom_modern_near_unity`          : modern measurement approaches V = 1
-- `classical_falsified_by_1987`    : classical hidden-variable theory refuted
+- `classical_falsified_by_1987`    : a theory implying the stated interval band is refuted by the encoded record
 - `classical_strongly_falsified`   : modern measurement rules out 0.5 with margin
 - `hom_eras_improvement_disjoint`  : 1987 and modern intervals track separate eras
 - `homDipTest_consistent`          : TestablePrediction witness
@@ -113,7 +114,7 @@ model-class claim; it is not the distinguishable-photon coincidence probability.
 
 - Hong, Ou & Mandel, PRL 59, 2044 (1987) — original two-photon dip observation
 - Fearn & Loudon, JOSA B 6, 917 (1989) — classical ceiling V ≤ 1/2
-- Lang et al., Optics Express 30, 26 (2022) — on-chip high-visibility silicon-photonic source
+- Lang et al., Optics Express 30, 26 (2022) — recorded attribution, citation unverified
 -/
 
 /- NARRATIVE
@@ -126,9 +127,11 @@ unitary beam splitter acting on normalized symmetric complex amplitudes. It
 also derives the distinguishable baseline and, with internal polarization,
 visibility equal to the squared overlap of the two polarizations. A balanced
 witness attains zero coincidence; unbalanced splitting and reversed exchange
-parity are falsifying controls. This closes the assumed-polynomial step, while
-loss, detector response, continuous spectra, source authentication and the
-universal classical-field ceiling remain separate obligations.
+parity are falsifying controls. The classical finite-mixture bound is now derived
+under conditional phase moments, with explicit controls exceeding one half when
+those conditions are relaxed. A universal classical-field ceiling of one half is
+false. Loss, detector response, continuous spectra, source authentication and
+identification of apparatus with the formal models remain separate obligations.
 -/
 
 /- REFERENCES
@@ -136,7 +139,7 @@ PAPER: Hong, Ou & Mandel, "Measurement of subpicosecond time intervals between t
   url: https://doi.org/10.1103/PhysRevLett.59.2044
   doi: 10.1103/PhysRevLett.59.2044
   cited_by: 5400
-  "Original HOM effect observation; V ≥ 0.83 witnesses bosonic indistinguishability"
+  "Original HOM effect observation; extraction of the encoded 0.83 ± 0.05 remains unresolved"
 
 PAPER: Fearn & Loudon, "Theory of two-photon interference", JOSA B 6, 917 (1989)
   url: https://doi.org/10.1364/JOSAB.6.000917
@@ -152,6 +155,7 @@ import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import PhysProof.Physics.Quantum.HongOuMandel
+import PhysProof.Physics.Quantum.ClassicalHOM
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -166,10 +170,11 @@ open Quantum.HongOuMandel
 
 /-! ## Experimental data -/
 
-/-- HOM dip visibility as first observed by Hong, Ou and Mandel in 1987.
-    V = 0.83 ± 0.05. The measurement interval [0.78, 0.88] lies strictly
-    above the classical bound 1/2, formally witnessing bosonic
-    indistinguishability.
+/-- Stored visibility attributed to Hong, Ou and Mandel in 1987.
+    V = 0.83 ± 0.05; extraction of this precise value and uncertainty remains
+    unresolved. Its encoded interval [0.78, 0.88] lies strictly above the
+    conditional classical bound 1/2. Physical exclusion additionally requires
+    source authentication and calibration of the comparison model's premises.
     Reference: Hong, Ou & Mandel, PRL 59, 2044 (1987). -/
 def hom_dip_hom_1987 : Measurement where
   experimentName := "HOM dip visibility (Hong-Ou-Mandel 1987)"
@@ -182,9 +187,8 @@ def hom_dip_hom_1987 : Measurement where
   dimension := Dimension.dimensionless
 
 /-- HOM dip visibility in a modern on-chip silicon-photonics source, as recorded:
-    V = 0.99 ± 0.01. The measurement interval [0.98, 1.00] is near-ideal
-    quantum indistinguishability — linear-optics quantum computing
-    sources have converged to within 1% of the single-photon ideal.
+    V = 0.99 ± 0.01. The encoded interval [0.98, 1.00] is near the ideal
+    value one; its arithmetic properties do not authenticate an experiment.
     **CITATION DEFECT (s921):** the DOI 10.1364/OE.462442 previously carried by this
     record does not resolve, and no matching 2022 Optics Express on-chip HOM paper by
     Lang was found; the citation text is kept only as the record's provenance claim.
@@ -203,11 +207,11 @@ def hom_dip_on_chip_modern : Measurement where
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless
 
-/-- The classical ceiling on HOM coincidence-dip visibility.
-    V = 1/2 exactly (derived by Fearn-Loudon 1989 for any classical
-    beam-splitter interferometry with distinguishable particles).
-    We encode this as a "measurement" with zero uncertainty, since the
-    bound is an exact theoretical consequence of classical wave optics.
+/-- The stored theoretical reference value for classical HOM visibility.
+    The finite classical-field model below obeys V ≤ 1/2 under explicit
+    conditional phase moments. This is not a bound over all classical fields
+    or a distinguishable-photon probability. The legacy Measurement encoding
+    has zero uncertainty; it is a theoretical reference, not an observation.
     Reference: Fearn & Loudon, JOSA B 6, 917 (1989). -/
 def hom_classical_ceiling : Measurement where
   experimentName := "Classical ceiling on HOM visibility"
@@ -238,19 +242,18 @@ theorem hom_1987_within_observation_window :
   · simp [hom_dip_hom_1987]; norm_num
   · simp [hom_dip_hom_1987]; norm_num
 
-/-- The 1987 HOM measurement central value 0.83 is greater than the
-    classical ceiling 0.5. Already the central measurement falsifies
-    any classical (distinguishable-photon) explanation. -/
+/-- The stored 1987 central value 0.83 is greater than 0.5. This arithmetic
+    fact alone neither authenticates the datum nor excludes classical models
+    outside the conditional phase class proved below. -/
 theorem hom_1987_central_above_half :
     (hom_dip_hom_1987.value : ℝ) > 1 / 2 := by
   simp [hom_dip_hom_1987]; norm_num
 
 /-! ## Modern measurement approaches V = 1 -/
 
-/-- The modern on-chip HOM measurement interval [0.98, 1.00] witnesses
-    near-ideal quantum indistinguishability. Linear-optics quantum
-    computing sources have converged to within 1% of the single-photon
-    bosonic ideal over 35 years. -/
+/-- The modern record's encoded interval [0.98, 1.00] is consistent with
+    that same band. The citation defect prevents reading this arithmetic
+    self-consistency check as authenticated experimental evidence. -/
 theorem hom_modern_near_unity :
     hom_dip_on_chip_modern.consistentWith
       (Set.Icc (98 / 100 : ℝ) (100 / 100)) := by
@@ -258,12 +261,12 @@ theorem hom_modern_near_unity :
   · simp [hom_dip_on_chip_modern]; norm_num
   · simp [hom_dip_on_chip_modern]; norm_num
 
-/-! ## Falsification: classical two-photon theory -/
+/-! ## Encoded interval exclusion for the conditional classical comparison band -/
 
-/-- The 1987 HOM measurement interval [0.78, 0.88] does not lie in the
-    classical-compatible window [0, 0.5]. Any theory predicting V ≤ 1/2
-    (every classical / distinguishable-photon model) is refuted by
-    the measurement at the lower-bound margin 0.78 > 0.5. -/
+/-- The stored 1987 interval [0.78, 0.88] does not lie in [0, 0.5].
+    This is exact arithmetic on an encoded record. The one-half comparison
+    applies to the phase-conditioned classical model below, not all classical
+    fields. The source extraction for 0.83 ± 0.05 remains unresolved. -/
 theorem classical_hom_interval_falsified :
     ¬ (hom_dip_hom_1987.consistentWith (Set.Icc (0 : ℝ) (1 / 2))) := by
   intro hc
@@ -271,17 +274,17 @@ theorem classical_hom_interval_falsified :
   simp [hom_dip_hom_1987] at this
   linarith
 
-/-- Any theory T predicting V ≤ 1/2 for two-photon coincidence
-    visibility (every classical / distinguishable-photon account) is
-    falsified by Hong, Ou and Mandel's 1987 measurement. -/
+/-- Logical exclusion of any proposition implying containment of the stored
+    interval in [0, 1/2]. The implication is an explicit hypothesis; this does
+    not establish its applicability to all classical fields or authenticate
+    the stored observation. -/
 theorem classical_falsified_by_1987 (T : Prop)
     (hT : T → hom_dip_hom_1987.consistentWith (Set.Icc (0 : ℝ) (1 / 2))) :
     ¬ T :=
   Measurement.falsifies hT classical_hom_interval_falsified
 
-/-- The modern measurement reinforces the 1987 falsification with a
-    much larger margin: [0.98, 1.00] is catastrophically disjoint from
-    [0, 0.5]. -/
+/-- The modern record's encoded band [0.98, 1.00] is disjoint from [0, 0.5].
+    This interval calculation does not repair its unresolved citation. -/
 theorem classical_strongly_falsified :
     ¬ (hom_dip_on_chip_modern.consistentWith (Set.Icc (0 : ℝ) (1 / 2))) := by
   intro hc
@@ -291,10 +294,9 @@ theorem classical_strongly_falsified :
 
 /-! ## Disjointness: 35 years of improvement -/
 
-/-- The 1987 interval [0.78, 0.88] and the modern interval [0.98, 1.00]
-    are disjoint (0.88 < 0.98). The two eras measure distinct
-    windows of source fidelity, reflecting 35 years of photon-source
-    improvement. -/
+/-- The encoded 1987 interval [0.78, 0.88] and modern interval [0.98, 1.00]
+    are disjoint (0.88 < 0.98). Establishing experimental progress additionally
+    requires authenticating both records and their comparison protocol. -/
 theorem hom_eras_improvement_disjoint :
     hom_dip_hom_1987.disjointFrom hom_dip_on_chip_modern :=
   Measurement.disjointFrom_of_upper_lt_lower hom_dip_hom_1987 hom_dip_on_chip_modern
@@ -354,11 +356,11 @@ noncomputable instance : TestablePrediction HOMClassicalCeilingTest where
 /-- The exact classical ceiling 0.5 ± 0 sits inside its own band [0, 0.5] with
     equality at the upper edge — a coherence check of the encoding (the exact
     theoretical value does not exceed its own bound). The lower half of the band
-    is slack by construction (any V in [0, 0.5) is classically allowed); the
-    load-bearing edge is the tight upper one. The value 1/2 is asserted from the
-    cited Fearn-Loudon 1989 derivation, not derived here; only the membership is
-    kernel-checked. Flip: any upward digit slip in the ceiling value (0.5 → 0.55)
-    breaks it. (pass 28, s724.) -/
+    is slack by construction; the upper edge is the numerical check. This theorem
+    checks only membership. The finite-mixture upper bound and an attaining
+    example are separately derived in ClassicalHOM under explicit premises.
+    Flip: any upward digit slip in the ceiling value (0.5 → 0.55) breaks this
+    membership. (Original membership check: pass 28, s724.) -/
 theorem homClassicalCeilingTest_consistent :
     TestablePrediction.isConsistent (alpha := HOMClassicalCeilingTest) := by
   change hom_classical_ceiling.consistentWith (Set.Icc (0 : ℝ) (1 / 2))
@@ -394,8 +396,8 @@ theorem homClassicalCeilingTest_consistent :
     ### The chain
 
     1. **Fearn-Loudon classical ceiling** (`hom_classical_ceiling`):
-       `V_classical ≤ 1/2` exactly for any distinguishable-photon
-       beam-splitter interferometry (Fearn-Loudon 1989).
+       the encoded value is 1/2. Its applicability to finite classical pulse
+       mixtures requires the conditional phase assumptions proved below.
 
     2. **HOM 1987 measurement** (`hom_dip_hom_1987`):
        `V_1987 = 0.83 ± 0.05`. 1σ lower edge `0.78 > 1/2`.
@@ -409,17 +411,16 @@ theorem homClassicalCeilingTest_consistent :
        - Modern 1σ band strictly *above* the 1987 1σ band.
        - Modern 1σ upper edge stays at-or-below the bosonic ideal `1`.
 
-       So the 35-year improvement is a *robust 1σ-level progression*:
-       past the classical ceiling AND past the prior measurement
-       band's upper edge AND below the bosonic ideal upper limit.
+       These are exact inequalities between the encoded bands. They do not
+       authenticate the quoted uncertainties, establish confidence coverage,
+       or calibrate either experimental apparatus.
 
     ### Why the long chain matters
 
     `classical_hom_interval_falsified` and `hom_eras_improvement_disjoint`
-    each capture one aspect of the 35-year progression. This theorem
-    threads all three measurements (classical ceiling, 1987, modern)
-    into one *progression witness*: the cumulative HOM story is
-    captured in a single Lean term.
+    each capture one inequality between records. This theorem combines the
+    theoretical reference and the two recorded observations into one term.
+    The 1987 extraction and modern citation defects remain unresolved.
 
     Chain depth: 4 named steps. -/
 theorem hom_long_chain_35_year_progression_via_classical_ceiling :
@@ -465,14 +466,15 @@ theorem hom_classical_phase_average :
   field_simp
 
 /-- **The encoded Fearn–Loudon ceiling matches the derived classical optimum.**
-    `hom_classical_ceiling.value = 1/2` is no longer a hand-typed literal: it equals
+    The stored literal `hom_classical_ceiling.value = 1/2` equals
     1 − ⟨sin² φ⟩, the dip visibility of the canonical extremal classical model
     (two equal-amplitude fields, uniform random relative phase, balanced beam
     splitter: I₃ ∝ 1+cos φ, I₄ ∝ 1−cos φ, ⟨I₃I₄⟩/(⟨I₃⟩⟨I₄⟩) = ⟨sin² φ⟩ = 1/2).
-    HONEST SCOPE: this derives the visibility of the ATTAINING model (a lower-bound
-    witness for the classical supremum). That NO classical model exceeds 1/2 —
-    the universal ceiling — remains cited, not derived: Fearn & Loudon,
-    "Theory of two-photon interference", JOSA B 6, 917 (1989). Flip test: any
+    HONEST SCOPE: this derives the visibility of an attaining model. The finite
+    mixture upper bound is now proved in `ClassicalHOM.Mixture.visibility_bounds`
+    under explicit conditional effective-phase moments. There is no universal
+    upper bound of 1/2 over all classical phase laws: the two-phase control in
+    that module reaches 1. Flip test: any
     drift of the value literal (e.g. 0.05 or 0.55 digit slip) fails this equality
     at compile time; the derived side is a mathematical constant with no
     external-data drift. Mirrors `mandelstam_tamm_matches_derived`
@@ -570,9 +572,59 @@ theorem hom_polarization_visibility_matches_derived (a b : ℂ)
 #check homDistinguishableProb_matches_state_derived
 #check hom_polarization_visibility_matches_derived
 
+/-! ## Derived classical model class and the unchanged observation intervals
+
+The following implications consume a derived ceiling, not the ceiling as a
+hypothesis. They exclude that model's predicted visibility from the stored
+intervals. They do not prove the intervals contain a true physical value, settle
+the unresolved 1987 extraction or modern citation, or calibrate phase/overlap
+and detector response. In particular the classical-ceiling record is a theory
+reference, not an independent experiment. All existing data and theorem types
+are preserved.
+-/
+
+/-- Every admissible finite randomized mixture predicts within the encoded
+    classical comparison band. Phase conditions and positive baseline are explicit. -/
+theorem hom_randomized_classical_visibility_band
+    {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (m : Quantum.ClassicalHOM.Mixture ι κ) (h : m.Randomized)
+    (hD : 0 < m.baseline) :
+    m.visibility ∈ Set.Icc (0 : ℝ) (hom_classical_ceiling.value : ℝ) := by
+  simpa [hom_classical_ceiling] using m.visibility_bounds h hD
+
+/-- The stored 1987 interval excludes this derived, explicitly restricted model. -/
+theorem hom_1987_excludes_randomized_classical_model
+    {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (m : Quantum.ClassicalHOM.Mixture ι κ) (h : m.Randomized)
+    (hD : 0 < m.baseline) : m.visibility ∉ hom_dip_hom_1987.interval := by
+  intro hm
+  have hb := (m.visibility_bounds h hD).2
+  have hl := hm.1
+  norm_num [hom_dip_hom_1987] at hl
+  linarith
+
+/-- The stored modern interval also excludes this restricted model; its
+    source citation remains unresolved and is not repaired by this proof. -/
+theorem hom_modern_excludes_randomized_classical_model
+    {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (m : Quantum.ClassicalHOM.Mixture ι κ) (h : m.Randomized)
+    (hD : 0 < m.baseline) : m.visibility ∉ hom_dip_on_chip_modern.interval := by
+  intro hm
+  have hb := (m.visibility_bounds h hD).2
+  have hl := hm.1
+  norm_num [hom_dip_on_chip_modern] at hl
+  linarith
+
+#check hom_randomized_classical_visibility_band
+#check hom_1987_excludes_randomized_classical_model
+#check hom_modern_excludes_randomized_classical_model
+
 end PhysProof
 
 assert_pure_kernel PhysProof.homCoincidenceProb_matches_state_derived
 assert_pure_kernel PhysProof.homDistinguishableProb_matches_state_derived
 assert_pure_kernel PhysProof.hom_bosonic_ideal_matches_derived
 assert_pure_kernel PhysProof.hom_polarization_visibility_matches_derived
+assert_pure_kernel PhysProof.hom_randomized_classical_visibility_band
+assert_pure_kernel PhysProof.hom_1987_excludes_randomized_classical_model
+assert_pure_kernel PhysProof.hom_modern_excludes_randomized_classical_model

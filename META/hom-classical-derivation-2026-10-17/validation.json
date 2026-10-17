@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "investigation": "hom-classical-derivation-2026-10-17",
+  "role": "worker",
+  "agent": "Codex classical HOM derivation worker",
+  "session_id": null,
+  "recorded_at": "2026-10-17T15:46:19.639148+00:00",
+  "base_commit": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+  "branch": "codex/hom-classical-derivation",
+  "cwd": "/home/mischa/.codex/worktrees/hom-classical-derivation/PhysProof",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/ClassicalHOM.lean": "2ebdaf7bf4ba6d086f59974fe0f4e0e33f18a9c284f36b1fd42962d363b12063",
+    "PhysProof/Validation/QuantumInfo/HOMDipTest.lean": "f0ea04cc6deeba98a7ecc57dc2762f4817b392ed9a098a95f98138e0991df13a"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "command_argv": [
+    "env",
+    "-u",
+    "PHYSPROOF_SESSION_ID",
+    "PHYSPROOF_AGENT=Codex classical HOM derivation worker",
+    "PHYSPROOF_INVESTIGATION_ID=hom-classical-derivation-2026-10-17",
+    "PHYSPROOF_COORDINATION_ROLE=worker",
+    "LAKE_NO_EMIT=1",
+    "LAKE_QUIET=1",
+    "LAKE_BUILD_LOG=META/hom-classical-derivation-2026-10-17/build-final-full.log",
+    "bash",
+    "scripts/lake-build.sh"
+  ],
+  "result": "PASS",
+  "exit_code": 0,
+  "full_build_jobs": 9080,
+  "linters": {
+    "count": 6,
+    "errors": 0,
+    "declarations": 21918,
+    "automatically_generated": 22322
+  },
+  "new_pure_kernel_guards": [
+    "PhysProof.Quantum.ClassicalHOM.Pulse.outputs_nonneg",
+    "PhysProof.Quantum.ClassicalHOM.Pulse.outputs_product",
+    "PhysProof.Quantum.ClassicalHOM.Mixture.visibility_bounds",
+    "PhysProof.Quantum.ClassicalHOM.Mixture.mean_outputs",
+    "PhysProof.Quantum.ClassicalHOM.Mixture.reference_coincidence",
+    "PhysProof.Quantum.ClassicalHOM.Mixture.reference_mean_outputs",
+    "PhysProof.Quantum.ClassicalHOM.Mixture.normalized_visibility",
+    "PhysProof.Quantum.ClassicalHOM.Mixture.mean_center_pos",
+    "PhysProof.Quantum.ClassicalHOM.Mixture.correlation_visibility_eq",
+    "PhysProof.Quantum.ClassicalHOM.fourPhases_attains_half",
+    "PhysProof.Quantum.ClassicalHOM.first_moment_alone_counterexample",
+    "PhysProof.Quantum.ClassicalHOM.marginal_randomization_counterexample",
+    "PhysProof.hom_randomized_classical_visibility_band",
+    "PhysProof.hom_1987_excludes_randomized_classical_model",
+    "PhysProof.hom_modern_excludes_randomized_classical_model"
+  ],
+  "code_preservation": "PASS",
+  "experiment_metadata_preservation": "PASS with one display label clarification",
+  "dependency_receipt": "dependencies.json",
+  "independent_review": "publication_verifier_review: mathematical scope, actual normalization, preservation; requested prose clarifications applied.",
+  "unestablished": [
+    "source authentication of recorded observations",
+    "experimental apparatus calibration",
+    "fresh whole-environment kernel replay",
+    "hosted CI",
+    "integration",
+    "publication or live webapp readback"
+  ],
+  "failed_attempts_retained": {
+    "build-01.log": "incorrect Mathlib import module names",
+    "build-02.log": "positivity automation needed explicit structure fields",
+    "build-04.log": "rational-to-real coercion in validation bridge",
+    "build-05.log": "same coercion while normalization bridge compiled"
+  },
+  "evidence_files": [
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-01.log",
+      "sha256": "a21cffa6798bb538f34770811c9106e79127f9c8965cf2f6a32e10729a03b71d"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-01.log.exit",
+      "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-01.log.target",
+      "sha256": "f0f058c0a4aa53542d40a493b2d8399b2b4e6488f89b08ebc52367aa8e4a1307"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-02.log",
+      "sha256": "212950282e9af497f2956a70e6ff92145dfa346f561f146a64676bbc573075fe"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-02.log.exit",
+      "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-02.log.target",
+      "sha256": "f0f058c0a4aa53542d40a493b2d8399b2b4e6488f89b08ebc52367aa8e4a1307"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-03.log",
+      "sha256": "957ff338e6ff5d9a522ba82c8df43b0969a550ddac8a2067b828429ccfd937ed"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-03.log.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-03.log.target",
+      "sha256": "f0f058c0a4aa53542d40a493b2d8399b2b4e6488f89b08ebc52367aa8e4a1307"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-04.log",
+      "sha256": "50770049bc017b3007cd29652167f49caeebbdc1ff0ab64a2dd72cd36dfe2978"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-04.log.exit",
+      "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-04.log.target",
+      "sha256": "0d767a5ef26ed33cbdb52ba42ec8f218c54f23ca313aed1a18ecf54ac737e3c6"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-05.log",
+      "sha256": "d51a45ab4a30a16ec4e85a94ce3c925c5180c6e540a73cfa91771547550df83d"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-05.log.exit",
+      "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-05.log.target",
+      "sha256": "0d767a5ef26ed33cbdb52ba42ec8f218c54f23ca313aed1a18ecf54ac737e3c6"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-06.log",
+      "sha256": "98aedd3c9b7209f045b49af60e2d459e9dc0db036198674143031d5e884c67f5"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-06.log.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-06.log.target",
+      "sha256": "0d767a5ef26ed33cbdb52ba42ec8f218c54f23ca313aed1a18ecf54ac737e3c6"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-final-full.log",
+      "sha256": "64e34a9a49246e5a9531249d2c4f92fb53bf42aab3475c4ad8154c013adfc61a"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-final-full.log.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-final-full.log.target",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-full.log",
+      "sha256": "fb1336ffe5064f0a9fc3c4f38bc073f0e4c237a9251e542dfb80b0f024928e35"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-full.log.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/build-full.log.target",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/check-preservation.py",
+      "sha256": "29190753de8f21105213e261f0c6444f605431d79d9a56bc04f9c49622291b69"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/dependencies.json",
+      "sha256": "e271bdbe07b66c7efa106bd430dc5ad9e477bc3b76f081ccde9577b62832ca10"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/diff-check-raw.log",
+      "sha256": "a973ebfc7ffde723e4c49fa56516e476b7f14815912b3d97388824403f0b3a2f"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/enrichment-selftest.log",
+      "sha256": "13d42cff42105ae0a20ef6c8c114ccae9957862836938ed7022c29c97758577e"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/evidence-handling.json",
+      "sha256": "e84f4ad7d215ecef83fcbbac710df6033f2ed68547bc185f2cd9d60f32241017"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/experiment-metadata-preservation.json",
+      "sha256": "05c2a6aad9b0314364d386b0f376c1b394fbc81959bf76d12c1c4ab1f80430b7"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/preservation.json",
+      "sha256": "7d2043baaf7beabf34de879aa421e0e303b39c7531ff3b9e52c1ea77df2224b0"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/reflection.md",
+      "sha256": "96a1995db5aa63d554f49d62602901addb2f56ac6d155efc2c9fe4892e9f9e83"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/report.md",
+      "sha256": "4ed824121ce939f15d5d72fe6d16eb6629ee3866533f375ce9dec42ea341f420"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/sadana-lookup.json",
+      "sha256": "29627563d686852cb5dd9ca675d17faeadff85a39e75679003d3e495f97afaa8"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/sadana-lookup.stderr.log",
+      "sha256": "89958d060ac24de53258d33087de89281fa33c69478e1c5e2863e654ec86bf2d"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/scholarly-selftest.log",
+      "sha256": "9970100022fcecfe821586f0062918339f00305b852ff4e2bcf56d1455b50c55"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/source-hashes-before-full.json",
+      "sha256": "6909bb30bfbc559a47d09a0bee890d76f1a4571f297274fd7c37bbdd29fa7e21"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/source-hashes-final-after-build.json",
+      "sha256": "65e4616a91532e5428a004f7febad1c1e3cf86929c1406aa2e3b5f38e2abe794"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/source-hashes-final-before-build.json",
+      "sha256": "65e4616a91532e5428a004f7febad1c1e3cf86929c1406aa2e3b5f38e2abe794"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/untitled-audit.json",
+      "sha256": "3871aab0e4f646c25c97c05fba694945435eaf5829364ee9ae8e61e8401c36b0"
+    },
+    {
+      "path": "META/hom-classical-derivation-2026-10-17/untitled-audit.log",
+      "sha256": "ba4041659dc0649a9edb2a17fde8e1ae299d6f50592d246c812fecee886d65bd"
+    }
+  ],
+  "whitespace_check": {
+    "source_and_authored_evidence": "PASS",
+    "all_files": "Raw transcript whitespace flagged; diagnostics retained in diff-check-raw.log; raw bytes preserved."
+  }
+}
