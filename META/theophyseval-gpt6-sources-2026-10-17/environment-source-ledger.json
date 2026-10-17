@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-17",
+  "model": "gpt-6-astra",
+  "reasoning_effort": "ultra",
+  "prior_audit_commit": "935179cc68e23f190add4489277a2fbf1d676b61",
+  "prior_overlay_sha256": "815067f93b37b08bda1cc2ffef1c0e58aa7b5db7c679be37fef8056910aca1a5",
+  "baseline_ledger_sha256": "8f9f704ae3b0030a428ba000f59a64617f2b2a8f3f8436094cfc4814884ef603",
+  "release": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+  "allowed_dataset_subdirectory": "tasks-isolated/all-electron-to-crystal-isolated/environment/papers",
+  "source_count": 70,
+  "updated_review_counts": {
+    "scoped_primary_text": 64,
+    "metadata_and_abstract": 1,
+    "primary_text_via_web": 2,
+    "partial_primary_preview": 1,
+    "dataset_reference_subset": 1,
+    "metadata_only": 1
+  },
+  "scoped_primary_text_count": 66,
+  "partial_book_previews": 1,
+  "remaining_body_gaps": [
+    "12",
+    "60"
+  ],
+  "dataset_subset_only": [
+    "38"
+  ],
+  "updates": [
+    {
+      "source_id": "E01",
+      "prior_review": "primary_text_via_web",
+      "review": "scoped_primary_text",
+      "scope": "Title-page match and comparison with previously reviewed official PDF; local body now retained.",
+      "assessment": "Same cited Kohn–Sham article; the prior functional/approximation distinction and implementation limits remain unchanged.",
+      "independent_result_replication": false,
+      "new_primary_evidence": {
+        "receipt": "evidence/environment-E01.json",
+        "url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/resolve/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/all-electron-to-crystal-isolated/environment/papers/Kohn_sham.pdf",
+        "raw_fulltext_sha256": "99685aebe6c51a23ffe4288394f8b8fa5dfe9fd33956348851d1a0354155c83b"
+      }
+    },
+    {
+      "source_id": "E02",
+      "prior_review": "scoped_primary_text",
+      "review": "scoped_primary_text",
+      "scope": "Raw hash comparison with previously reviewed University of Trieste copy.",
+      "assessment": "Byte-identical to the already scoped-reviewed primary article. This is additional provenance, not an independent scientific replication.",
+      "independent_result_replication": false,
+      "new_primary_evidence": {
+        "receipt": "evidence/environment-E02.json",
+        "url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/resolve/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/all-electron-to-crystal-isolated/environment/papers/monkhorst_pack.pdf",
+        "raw_fulltext_sha256": "e529ee24651d63eb58fea85b899effc00cc625b19ce4ee48bf4ec2967018001a"
+      },
+      "identical_to_prior_receipt": "evidence/gap-E02-trieste.json"
+    },
+    {
+      "source_id": "E03",
+      "prior_review": "scoped_primary_text",
+      "review": "scoped_primary_text",
+      "scope": "Title-page match and text comparison of stated ghost criterion and deferred proof with previously reviewed four-page scan.",
+      "assessment": "Same journal article in a text-extractable PDF; raw bytes differ from the NOMAD scan. The detailed-proof deferral and scattering caveats remain.",
+      "independent_result_replication": false,
+      "new_primary_evidence": {
+        "receipt": "evidence/environment-E03.json",
+        "url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/resolve/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/all-electron-to-crystal-isolated/environment/papers/Ghost_states_from_pp.pdf",
+        "raw_fulltext_sha256": "c5b82b3776973303a41f8132e6abf2db9139672c0c18d762ddf2918bb57e6600"
+      }
+    },
+    {
+      "source_id": "E04",
+      "prior_review": "scoped_primary_text",
+      "review": "scoped_primary_text",
+      "scope": "Raw hash comparison with previously reviewed Wake Forest copy.",
+      "assessment": "Byte-identical to the already scoped-reviewed primary article. This is additional provenance, not an independent scientific replication.",
+      "independent_result_replication": false,
+      "new_primary_evidence": {
+        "receipt": "evidence/environment-E04.json",
+        "url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/resolve/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/all-electron-to-crystal-isolated/environment/papers/pp_for_PW.pdf",
+        "raw_fulltext_sha256": "f15c70d4deca7eb820d9f9a941bfe287a0c59076e151b92eddb8799534ee2f21"
+      },
+      "identical_to_prior_receipt": "evidence/gap-E04-wfu.json"
+    },
+    {
+      "source_id": "E05",
+      "prior_review": "metadata_and_abstract",
+      "review": "scoped_primary_text",
+      "scope": "Correct article title through page 1428, excluding preceding-article tail; construction and equality (13)-(14), table/example, transferability discussion and spurious-state footnote.",
+      "assessment": "Kleinman and Bylander factor the nonlocal pseudopotential so its action agrees with the semilocal form on the generating reference state while reducing required integrals. They explicitly distinguish transfer to other atomic configurations and warn about possible spurious eigenfunctions. This supports the named method, not automatic transferability or a ghost-free benchmark implementation.",
+      "independent_result_replication": false,
+      "new_primary_evidence": {
+        "receipt": "evidence/environment-E05.json",
+        "url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/resolve/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/all-electron-to-crystal-isolated/environment/papers/kleinman_bylander.pdf",
+        "raw_fulltext_sha256": "e6e58a4452038a3cfd55ae9f0bda51f9f59711d95ebd71269b8cd33e0230b970"
+      }
+    },
+    {
+      "source_id": "E06",
+      "prior_review": "metadata_and_abstract",
+      "review": "scoped_primary_text",
+      "scope": "Title/contents; Section II.A approximation overview; Section V introduction and V.B constrained/preconditioned minimization; VI.A initialization; IX nonlocal pseudopotentials.",
+      "assessment": "Payne, Teter, Allan, Arias and Joannopoulos review total-energy pseudopotential algorithms, constrained minimization and physical approximations. The reviewed passages identify stability and initial-subspace limitations. Obtaining the full 53-page body does not mean every derivation was read or any implementation replicated; a method citation alone certifies neither converged global electronic ground states nor physical accuracy.",
+      "independent_result_replication": false,
+      "new_primary_evidence": {
+        "receipt": "evidence/environment-E06.json",
+        "url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/resolve/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/all-electron-to-crystal-isolated/environment/papers/Iterative_minimization.pdf",
+        "raw_fulltext_sha256": "0b6e239ef1b285f8679958a89e862fdd61f748d74ed2e4a87c39372493eb4fe9"
+      }
+    },
+    {
+      "source_id": "E07",
+      "prior_review": "primary_text_via_web",
+      "review": "scoped_primary_text",
+      "scope": "Title/year/pages match and comparison with previously inspected UC repository article.",
+      "assessment": "Same Vosko–Wilk–Nusair 1980 article. Dataset filename says 2011 but title-page publication says 1980; preserve this filename discrepancy without mislabeling the cited source. Prior distinctions between electron-gas parametrization and inhomogeneous-system LSDA error remain.",
+      "independent_result_replication": false,
+      "new_primary_evidence": {
+        "receipt": "evidence/environment-E07.json",
+        "url": "https://huggingface.co/datasets/RameshChandra1/TheoPhysEval/resolve/6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d/tasks-isolated/all-electron-to-crystal-isolated/environment/papers/vosko-et-al-2011-accurate-spin-dependent-electron-liquid-correlation-energies-for-local-spin-density-calculations-a.pdf",
+        "raw_fulltext_sha256": "344e1574627101956f280f365debce6940b98955674cfb8b6baaff87ec3a23ef"
+      }
+    },
+    {
+      "source_id": "38",
+      "prior_review": "public_landing_only",
+      "review": "dataset_reference_subset",
+      "scope": "Previously reviewed public catalogue plus authenticated intake provenance and the solver-environment scholarly-reference folder only.",
+      "assessment": "The seven permitted scholarly PDFs were inspected; their source reviews are recorded under E01–E07. This worker did not read hidden solutions/tests/graders or audit the full task collection. Dataset intake is not an official solve, score or independent validation of reference answers.",
+      "independent_result_replication": false
+    }
+  ]
+}
