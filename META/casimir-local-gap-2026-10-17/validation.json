@@ -1,0 +1,57 @@
+{
+  "task": "casimir-local-gap-2026-10-17",
+  "base": "02e452de949a9f699c33cef178cdc9be141f1f5b",
+  "dependency_task": "casimir-potential-error-2026-10-17",
+  "source_sha256": {
+    "PhysProof/Physics/CondensedMatter/TorsionalLocalPotential.lean": "10fa01b286bd51e7a58e9a905bbabbb1848aef8e197ad6245d776d8ceba10d0a",
+    "PhysProof/Validation/CondensedMatter/CasimirLocalGapBridge.lean": "e6eff1740eee219c424e744adea6f66ddbc1ec901798fea547de1f1eb9712e43"
+  },
+  "source_frozen": true,
+  "targeted_build": {
+    "attempt": "build-02",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Physics.CondensedMatter.TorsionalLocalPotential",
+      "PhysProof.Validation.CondensedMatter.CasimirLocalGapBridge"
+    ],
+    "exit": 0,
+    "jobs": 3345,
+    "owned_warnings": 0
+  },
+  "full_build": {
+    "attempt": "build-full-01",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof",
+      "PhysProof.Physics.CondensedMatter.TorsionalLocalPotential",
+      "PhysProof.Validation.CondensedMatter.CasimirLocalGapBridge"
+    ],
+    "exit": 0,
+    "jobs": 9085,
+    "root_linter_errors": 0
+  },
+  "preflight": {
+    "status": "not run",
+    "reason": "Coordinator granted normal full directly after successful final targeted build; no preflight result claimed"
+  },
+  "pure_kernel_guards": 15,
+  "preservation": "preservation.json and check-preservation.py: sixteen old source/data/root/toolchain/report files",
+  "review": "independent-review.json: exact-hash mathematical/source PASS",
+  "scholarly_selftest": "6 suites PASS",
+  "enrichment_selftest": "20/20 PASS",
+  "honesty_audits": "scoped-audits-final.json: no conditional-form, axiom-discharge, exfalso or sorry findings; valid PLAIN blocks",
+  "failed_attempts": [
+    "build-01"
+  ],
+  "evidence_grade": "Incremental private-cache wrapper validation and strict axiom-closure guards; not independent clean replay, hosted CI, integration or publication",
+  "remaining": [
+    "Integrator dependency ordering and combined landing validation; root imports unchanged",
+    "Local lifetime only; no continuation, return time, period or fitted resonance",
+    "Local C2 is required only on positive gaps; contact is excluded and no smooth extension is asserted",
+    "Material force, geometry/pressure sign conversion, drive/damping and apparatus uncertainty calibration remain separate",
+    "The point-curvature counterexample refutes that certificate, not confinement or physical dynamics",
+    "All old observations, signatures and admissions preserved"
+  ]
+}

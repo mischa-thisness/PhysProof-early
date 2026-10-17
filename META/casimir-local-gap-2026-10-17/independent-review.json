@@ -1,0 +1,73 @@
+{
+  "reviewer": "Codex independent source reviewer /root/dashboard_refresh_audit",
+  "reviewed_at_utc": "2026-10-17T23:08:38.789821+00:00",
+  "status": "PASS",
+  "kind": "read-only mathematical and source review; not independent compilation or final package audit",
+  "worktree": "/home/mischa/.codex/worktrees/casimir-local-gap/PhysProof",
+  "dependency_commit": "02e452de949a9f699c33cef178cdc9be141f1f5b",
+  "source_sha256": {
+    "PhysProof/Physics/CondensedMatter/TorsionalLocalPotential.lean": "10fa01b286bd51e7a58e9a905bbabbb1848aef8e197ad6245d776d8ceba10d0a",
+    "PhysProof/Validation/CondensedMatter/CasimirLocalGapBridge.lean": "e6eff1740eee219c424e744adea6f66ddbc1ec901798fea547de1f1eb9712e43"
+  },
+  "observed_target": {
+    "attempt": "build-02",
+    "exit_code": 0,
+    "jobs": 3345,
+    "source_frozen": true,
+    "source_snapshots_match": true,
+    "log_sha256": "9c55ef6355173949cb28a3d34501daf6437e3fd18447cb90fd1d82254ac9371f"
+  },
+  "guards": {
+    "PhysProof/Physics/CondensedMatter/TorsionalLocalPotential.lean": [
+      "force_remainder_bound",
+      "torque_remainder_bound",
+      "potential_error_identity",
+      "potential_error_bound",
+      "actual_barriers",
+      "criterion_confinement",
+      "exists_confined_trajectory",
+      "inverseCube_regular",
+      "inverseCube_second",
+      "inverseCube_uniform",
+      "inverseCube_potential_error"
+    ],
+    "PhysProof/Validation/CondensedMatter/CasimirLocalGapBridge.lean": [
+      "populated_local_criterion",
+      "certified_inverse_cube_solution",
+      "center_curvature_fails",
+      "contact_excluded"
+    ]
+  },
+  "preservation": {
+    "files_compared_bytewise_to_dependency": 16,
+    "tracked_source_diff": [],
+    "new_modules_additive": true
+  },
+  "findings": [],
+  "reviewed_arguments": [
+    "Positive endpoint gaps imply the entire Taylor segment lies in Ioi 0; ordinary center derivative is justified by a positive neighborhood.",
+    "Potential identity uses local torque continuity and interval integrability on the actual gap segment, not a global continuity assumption.",
+    "Oriented integral norm bound gives C*abs(b)^3*abs(q)^3/6 for either sign of q.",
+    "Actual endpoint barriers are derived from the energy estimates, and the constructed local solution satisfies Dynamics with nonzero initial velocity.",
+    "Inverse-cube first and second derivatives are local; neighborhood equality avoids differentiating a false through-contact formula.",
+    "The uniform inverse-cube curvature uses the complete worst-gap slab; the explicit potential budget follows.",
+    "Synthetic control has K=3, minimum gap9/5, curvature1, initial upper121/6000 and boundary lower22/375.",
+    "Center-only curvature control retains positive endpoints and explicitly falsifies the claimed bound; contact remains outside GapDomain."
+  ],
+  "source_scope": [
+    "Supplied ideal sphere-plane inverse-cube force and inherited linear lever conservative dynamics.",
+    "Primary Decca source audit and unchanged PDF digest reused from this batch; no new materials, pressure conversion or experimental calibration claim."
+  ],
+  "limitations": [
+    "Local existence and confinement on the constructed interval only; no global lifetime, continuation, period or resonance claim.",
+    "Center-certificate failure does not prove escape.",
+    "Synthetic constants are not apparatus parameters or newly authenticated historical uncertainties.",
+    "Full wrapper/package binding and signed submission are separate gates; this receipt validates source and observed target02 evidence only."
+  ],
+  "operations": {
+    "builds": false,
+    "source_writes": false,
+    "git_mutations": false,
+    "private_receipt_only": true
+  }
+}
