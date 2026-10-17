@@ -808,6 +808,124 @@ theorem mutualInformation_le_linear_boundary_of_boundary_le {q : ℕ} (Ω : Stat
     vonNeumannEntropy_le_linear_boundary_of_boundary_le Ω hΩ hA,
     vonNeumannEntropy_le_linear_boundary_of_boundary_le Ω hΩ hB]
 
+/-! ## (9) Quantum conditional entropy, chain rules, and two-sided boundary-squared bounds -/
+
+/-- **Quantum conditional von Neumann entropy on the `L × L` grid:**
+`S_Ω(A | B) := S_Ω(A ∪ B) - S_Ω(B)`. -/
+def conditionalEntropy {q : ℕ} (Ω : State L q) (A B : Finset (Vertex L)) : ℝ :=
+  vonNeumannEntropy Ω (A ∪ B) - vonNeumannEntropy Ω B
+
+@[simp] theorem conditionalEntropy_add_mutualInformation {q : ℕ} (Ω : State L q)
+    (A B : Finset (Vertex L)) :
+    conditionalEntropy Ω A B + mutualInformation Ω A B = vonNeumannEntropy Ω A := by
+  unfold conditionalEntropy mutualInformation
+  ring
+
+theorem mutualInformation_eq_vonNeumannEntropy_sub_conditionalEntropy {q : ℕ} (Ω : State L q)
+    (A B : Finset (Vertex L)) :
+    mutualInformation Ω A B = vonNeumannEntropy Ω A - conditionalEntropy Ω A B := by
+  unfold conditionalEntropy mutualInformation
+  ring
+
+@[simp] theorem conditionalEntropy_empty_left {q : ℕ} (Ω : State L q)
+    (B : Finset (Vertex L)) :
+    conditionalEntropy Ω ∅ B = 0 := by
+  unfold conditionalEntropy
+  simp
+
+@[simp] theorem conditionalEntropy_empty_right {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A : Finset (Vertex L)) :
+    conditionalEntropy Ω A ∅ = vonNeumannEntropy Ω A := by
+  unfold conditionalEntropy
+  simp [vonNeumannEntropy_empty Ω hΩ]
+
+@[simp] theorem conditionalEntropy_self {q : ℕ} (Ω : State L q)
+    (A : Finset (Vertex L)) :
+    conditionalEntropy Ω A A = 0 := by
+  unfold conditionalEntropy
+  rw [Finset.union_idempotent, sub_self]
+
+theorem conditionalEntropy_subset {q : ℕ} (Ω : State L q)
+    {A B : Finset (Vertex L)} (hAB : A ⊆ B) :
+    conditionalEntropy Ω A B = 0 := by
+  unfold conditionalEntropy
+  rw [Finset.union_eq_right.mpr hAB, sub_self]
+
+/-- **Pure-state conditional entropy across a complementary cut:**
+`S_Ω(A | Aᶜ) = -S_Ω(A)` for any normalized pure state `Ω` (negative whenever `A` is entangled
+with `Aᶜ`). -/
+@[simp] theorem conditionalEntropy_compl_right {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A : Finset (Vertex L)) :
+    conditionalEntropy Ω A Aᶜ = -vonNeumannEntropy Ω A := by
+  unfold conditionalEntropy
+  rw [Finset.union_compl, vonNeumannEntropy_univ Ω hΩ, vonNeumannEntropy_compl Ω hΩ A, zero_sub]
+
+@[simp] theorem conditionalEntropy_compl_left {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A : Finset (Vertex L)) :
+    conditionalEntropy Ω Aᶜ A = -vonNeumannEntropy Ω A := by
+  unfold conditionalEntropy
+  rw [Finset.union_comm, Finset.union_compl, vonNeumannEntropy_univ Ω hΩ, zero_sub]
+
+/-- **Tripartite conditional-entropy chain rule:**
+`S_Ω(A ∪ B | C) = S_Ω(A | B ∪ C) + S_Ω(B | C)`. -/
+theorem conditionalEntropy_chain_rule {q : ℕ} (Ω : State L q)
+    (A B C : Finset (Vertex L)) :
+    conditionalEntropy Ω (A ∪ B) C =
+      conditionalEntropy Ω A (B ∪ C) + conditionalEntropy Ω B C := by
+  unfold conditionalEntropy
+  rw [Finset.union_assoc]
+  ring
+
+/-- **Tripartite mutual-information / conditional-entropy chain rule:**
+`I_Ω(A : B ∪ C) - I_Ω(A : C) = S_Ω(A | C) - S_Ω(A | B ∪ C)`. -/
+theorem mutualInformation_chain_rule {q : ℕ} (Ω : State L q)
+    (A B C : Finset (Vertex L)) :
+    mutualInformation Ω A (B ∪ C) - mutualInformation Ω A C =
+      conditionalEntropy Ω A C - conditionalEntropy Ω A (B ∪ C) := by
+  rw [mutualInformation_eq_vonNeumannEntropy_sub_conditionalEntropy,
+    mutualInformation_eq_vonNeumannEntropy_sub_conditionalEntropy]
+  ring
+
+theorem conditionalEntropy_le_vonNeumannEntropy_union {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A B : Finset (Vertex L)) :
+    conditionalEntropy Ω A B ≤ vonNeumannEntropy Ω (A ∪ B) := by
+  unfold conditionalEntropy
+  linarith [vonNeumannEntropy_nonneg Ω hΩ B]
+
+theorem neg_conditionalEntropy_le_vonNeumannEntropy {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A B : Finset (Vertex L)) :
+    -conditionalEntropy Ω A B ≤ vonNeumannEntropy Ω B := by
+  unfold conditionalEntropy
+  linarith [vonNeumannEntropy_nonneg Ω hΩ (A ∪ B)]
+
+/-- **Upper boundary-squared bound on quantum conditional entropy:**
+`S_Ω(A | B) ≤ (log q / 2) * (boundary A + boundary B)²`. -/
+theorem conditionalEntropy_le_half_log_add_boundary_sq {q : ℕ} (Ω : State L q)
+    (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) :
+    conditionalEntropy Ω A B ≤
+      (Real.log q / 2) * (boundary A + boundary B) ^ 2 :=
+  (conditionalEntropy_le_vonNeumannEntropy_union Ω hΩ A B).trans
+    (vonNeumannEntropy_union_le_half_log_add_boundary_sq Ω hΩ A B)
+
+/-- **Two-sided boundary-squared bound on quantum conditional entropy:**
+`|S_Ω(A | B)| ≤ (log q / 2) * (boundary A + boundary B)²` for every normalized pure state `Ω`. -/
+theorem abs_conditionalEntropy_le_half_log_add_boundary_sq {q : ℕ} (Ω : State L q)
+    (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) :
+    |conditionalEntropy Ω A B| ≤
+      (Real.log q / 2) * (boundary A + boundary B) ^ 2 := by
+  rw [abs_le]
+  refine ⟨?_, conditionalEntropy_le_half_log_add_boundary_sq Ω hΩ A B⟩
+  have hlog : 0 ≤ Real.log q / 2 := div_nonneg (Real.log_natCast_nonneg q) (by norm_num)
+  have hbA : 0 ≤ boundary A := boundary_nonneg A
+  have hbB : 0 ≤ boundary B := boundary_nonneg B
+  have hsq : boundary B ^ 2 ≤ (boundary A + boundary B) ^ 2 := by nlinarith
+  have h1 := (neg_conditionalEntropy_le_vonNeumannEntropy Ω hΩ A B).trans
+    (vonNeumannEntropy_le_half_log_boundary_sq Ω hΩ B)
+  have h2 : (Real.log q / 2) * boundary B ^ 2 ≤
+      (Real.log q / 2) * (boundary A + boundary B) ^ 2 :=
+    mul_le_mul_of_nonneg_left hsq hlog
+  linarith
+
 /-! ## Tests and controls -/
 
 /-- Tightness at `L = 2`: the full row `{(0, 0), (0, 1)}` has boundary `2` and
@@ -875,6 +993,13 @@ example : mutualInformation bellGridState ({(0, 0)} : Finset (Vertex 2))
       (boundary ({(0, 0)} : Finset (Vertex 2)) ^ 2 +
         boundary ({(0, 1)} : Finset (Vertex 2)) ^ 2) :=
   mutualInformation_le_half_log_add_boundary_sq bellGridState bellGridState_norm _ _
+
+example : |conditionalEntropy bellGridState ({(0, 0)} : Finset (Vertex 2))
+    ({(0, 1)} : Finset (Vertex 2))| ≤
+    (Real.log (2 : ℕ) / 2) *
+      (boundary ({(0, 0)} : Finset (Vertex 2)) +
+        boundary ({(0, 1)} : Finset (Vertex 2))) ^ 2 :=
+  abs_conditionalEntropy_le_half_log_add_boundary_sq bellGridState bellGridState_norm _ _
 
 -- PROBE 1 (verbatim)
 set_option linter.style.longLine false in
@@ -947,6 +1072,11 @@ example (C : ℝ) (h : ∀ (hv : Vertex 2 → Operator 2 2) (he : Edge 2 → Ope
 #check mutualInformation_le_half_log_add_boundary_sq
 #check mutualInformation_eq_of_boundary_symmDiff_eq_zero
 #check mutualInformation_le_linear_boundary_of_boundary_le
+#check conditionalEntropy
+#check conditionalEntropy_add_mutualInformation
+#check conditionalEntropy_compl_right
+#check conditionalEntropy_chain_rule
+#check abs_conditionalEntropy_le_half_log_add_boundary_sq
 assert_pure_kernel exists_flip_aux
 assert_pure_kernel exists_flip
 assert_pure_kernel exists_rowEdge_crossing
@@ -1022,5 +1152,20 @@ assert_pure_kernel mutualInformation_le_add_vonNeumannEntropy
 assert_pure_kernel mutualInformation_le_half_log_add_boundary_sq
 assert_pure_kernel mutualInformation_eq_of_boundary_symmDiff_eq_zero
 assert_pure_kernel mutualInformation_le_linear_boundary_of_boundary_le
+assert_pure_kernel conditionalEntropy
+assert_pure_kernel conditionalEntropy_add_mutualInformation
+assert_pure_kernel mutualInformation_eq_vonNeumannEntropy_sub_conditionalEntropy
+assert_pure_kernel conditionalEntropy_empty_left
+assert_pure_kernel conditionalEntropy_empty_right
+assert_pure_kernel conditionalEntropy_self
+assert_pure_kernel conditionalEntropy_subset
+assert_pure_kernel conditionalEntropy_compl_right
+assert_pure_kernel conditionalEntropy_compl_left
+assert_pure_kernel conditionalEntropy_chain_rule
+assert_pure_kernel mutualInformation_chain_rule
+assert_pure_kernel conditionalEntropy_le_vonNeumannEntropy_union
+assert_pure_kernel neg_conditionalEntropy_le_vonNeumannEntropy
+assert_pure_kernel conditionalEntropy_le_half_log_add_boundary_sq
+assert_pure_kernel abs_conditionalEntropy_le_half_log_add_boundary_sq
 assert_pure_kernel isoperimetry_equality_two_by_two
 end PhysProof.GridAreaLaw
