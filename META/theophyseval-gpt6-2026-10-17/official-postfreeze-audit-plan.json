@@ -1,0 +1,21 @@
+{
+  "recorded_utc": "2026-10-17T18:07:25.815957+00:00",
+  "state": "fixed before any official grader feedback was exposed to authoring/research contexts",
+  "gates": [
+    "Require all four jobs finished, exact94task identities and100stage slots. Preserve missing/failed submissions.",
+    "Verify all immutable pertrial solver artifact hashes and final answer seal before opening grading outcomes.",
+    "Retain the raw official grader scalars; no revision or resubmission after grading feedback."
+  ],
+  "review_steps": [
+    "Check every stage exception, missing grade and timeout independently of positive aggregate rewards.",
+    "Inspect frozen solver trajectories for attempted or successful access to grader/test/reference paths or verifier logs, and background processes that might survive the phase boundary. Distinguish task-authored test code from supplied grading material.",
+    "Audit guard and deadline metadata for the adapted DFT runs; retain cleanup failure/late-call refusal classifications.",
+    "Record model, effort, execution time, usage metadata, task pin and condition. Do not equate provider price estimates with measured billing.",
+    "Inspect official grading documentation after the final seal to identify automatic reward semantics and required manual review.",
+    "Report manual-review items as pending unless the required review actually occurs. A model-assisted assessment is not human review.",
+    "Map stage outcomes to the paper public IDs and report50stage denominators separately from Harbor47task means."
+  ],
+  "contamination_policy": "A confirmed successful feedback/reference access or evidence of feedback-driven artifact mutation invalidates that stage for clean-score interpretation. Preserve raw grade and explain evidence. An access attempt with no content returned is recorded separately. No observed access is only a bounded trajectory-audit finding, not proof of universal noninterference.",
+  "failure_policy": "No retries. Preserve infrastructure failures, timeouts and missing outputs. Parent-level DFT exception invalidates accepted scores for its four stages conservatively, while retaining raw step grades.",
+  "comparison_policy": "Do not read concurrent other-model answers or construct a ranking without matched protocols. Official native baseline and public-paper-assisted PhysProof certificates remain different experimental conditions."
+}

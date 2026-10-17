@@ -1,5 +1,5 @@
 {
-  "observed_utc": "2026-10-17T18:01:50.999506+00:00",
+  "observed_utc": "2026-10-17T18:31:16.017570+00:00",
   "jobs": [
     {
       "job": "theophyseval-gpt6-astra-isolated-multistep-v1",
@@ -20,8 +20,8 @@
       "job": "theophyseval-gpt6-astra-isolated-single-v1",
       "planned_trials": 46,
       "job_finished": false,
-      "completed_trials": 6,
-      "created_trial_dirs": 7,
+      "completed_trials": 12,
+      "created_trial_dirs": 13,
       "exception_counts": {},
       "step_exception_counts": {},
       "trials": [
@@ -135,6 +135,114 @@
         },
         {
           "trial": "chern-simons-beta-function-isola__fUuiHze",
+          "finished": true,
+          "started_at": "2026-10-17T17:54:20.231952Z",
+          "finished_at": "2026-10-17T18:02:42.694373Z",
+          "agent_execution": {
+            "started_at": "2026-10-17T17:54:24.434492Z",
+            "finished_at": "2026-10-17T18:02:15.961976Z"
+          },
+          "exception_type": null,
+          "model": {
+            "name": "gpt-6-astra",
+            "provider": "openai"
+          },
+          "verifier_environment_mode": "separate",
+          "steps": [],
+          "frozen_files": 9
+        },
+        {
+          "trial": "chiral-susceptibilities-isolated__p5Hzdzu",
+          "finished": true,
+          "started_at": "2026-10-17T18:02:42.766904Z",
+          "finished_at": "2026-10-17T18:15:25.173557Z",
+          "agent_execution": {
+            "started_at": "2026-10-17T18:02:50.650108Z",
+            "finished_at": "2026-10-17T18:14:49.296992Z"
+          },
+          "exception_type": null,
+          "model": {
+            "name": "gpt-6-astra",
+            "provider": "openai"
+          },
+          "verifier_environment_mode": "separate",
+          "steps": [],
+          "frozen_files": 8
+        },
+        {
+          "trial": "cross-feeding-isolated__imeVjF8",
+          "finished": true,
+          "started_at": "2026-10-17T18:15:25.228808Z",
+          "finished_at": "2026-10-17T18:18:02.909283Z",
+          "agent_execution": {
+            "started_at": "2026-10-17T18:15:33.593853Z",
+            "finished_at": "2026-10-17T18:17:29.088449Z"
+          },
+          "exception_type": null,
+          "model": {
+            "name": "gpt-6-astra",
+            "provider": "openai"
+          },
+          "verifier_environment_mode": "separate",
+          "steps": [],
+          "frozen_files": 7
+        },
+        {
+          "trial": "cyclic-shear-steady-state-isolat__rkJNMgf",
+          "finished": true,
+          "started_at": "2026-10-17T18:18:02.922279Z",
+          "finished_at": "2026-10-17T18:20:11.894797Z",
+          "agent_execution": {
+            "started_at": "2026-10-17T18:18:11.448093Z",
+            "finished_at": "2026-10-17T18:19:39.968927Z"
+          },
+          "exception_type": null,
+          "model": {
+            "name": "gpt-6-astra",
+            "provider": "openai"
+          },
+          "verifier_environment_mode": "separate",
+          "steps": [],
+          "frozen_files": 7
+        },
+        {
+          "trial": "dispersion-pi-series-isolated__Tgr2zNj",
+          "finished": true,
+          "started_at": "2026-10-17T18:20:11.911216Z",
+          "finished_at": "2026-10-17T18:24:21.598599Z",
+          "agent_execution": {
+            "started_at": "2026-10-17T18:20:20.072903Z",
+            "finished_at": "2026-10-17T18:23:52.292979Z"
+          },
+          "exception_type": null,
+          "model": {
+            "name": "gpt-6-astra",
+            "provider": "openai"
+          },
+          "verifier_environment_mode": "separate",
+          "steps": [],
+          "frozen_files": 8
+        },
+        {
+          "trial": "double-trace-tropical-uv-isolate__TvCTgjf",
+          "finished": true,
+          "started_at": "2026-10-17T18:24:21.652438Z",
+          "finished_at": "2026-10-17T18:29:38.932614Z",
+          "agent_execution": {
+            "started_at": "2026-10-17T18:24:30.214957Z",
+            "finished_at": "2026-10-17T18:29:07.715959Z"
+          },
+          "exception_type": null,
+          "model": {
+            "name": "gpt-6-astra",
+            "provider": "openai"
+          },
+          "verifier_environment_mode": "separate",
+          "steps": [],
+          "frozen_files": 9
+        },
+        {
+          "trial": "dynamical-soft-vacuum-isolated__ZpmXUoA",
           "finished": false
         }
       ]
@@ -158,8 +266,8 @@
       "job": "theophyseval-gpt6-astra-realistic-single-v1",
       "planned_trials": 46,
       "job_finished": false,
-      "completed_trials": 6,
-      "created_trial_dirs": 7,
+      "completed_trials": 10,
+      "created_trial_dirs": 11,
       "exception_counts": {},
       "step_exception_counts": {},
       "trials": [
@@ -273,6 +381,78 @@
         },
         {
           "trial": "chern-simons-beta-function__tnJzGUJ",
+          "finished": true,
+          "started_at": "2026-10-17T17:56:39.102795Z",
+          "finished_at": "2026-10-17T18:06:04.005051Z",
+          "agent_execution": {
+            "started_at": "2026-10-17T17:56:41.956368Z",
+            "finished_at": "2026-10-17T18:05:34.435142Z"
+          },
+          "exception_type": null,
+          "model": {
+            "name": "gpt-6-astra",
+            "provider": "openai"
+          },
+          "verifier_environment_mode": "separate",
+          "steps": [],
+          "frozen_files": 9
+        },
+        {
+          "trial": "chiral-susceptibilities__SkZgHRf",
+          "finished": true,
+          "started_at": "2026-10-17T18:06:04.146433Z",
+          "finished_at": "2026-10-17T18:23:10.793944Z",
+          "agent_execution": {
+            "started_at": "2026-10-17T18:06:09.794292Z",
+            "finished_at": "2026-10-17T18:22:43.498633Z"
+          },
+          "exception_type": null,
+          "model": {
+            "name": "gpt-6-astra",
+            "provider": "openai"
+          },
+          "verifier_environment_mode": "separate",
+          "steps": [],
+          "frozen_files": 8
+        },
+        {
+          "trial": "cross-feeding__fMfZSqR",
+          "finished": true,
+          "started_at": "2026-10-17T18:23:10.842124Z",
+          "finished_at": "2026-10-17T18:25:47.838448Z",
+          "agent_execution": {
+            "started_at": "2026-10-17T18:23:16.749387Z",
+            "finished_at": "2026-10-17T18:25:16.741776Z"
+          },
+          "exception_type": null,
+          "model": {
+            "name": "gpt-6-astra",
+            "provider": "openai"
+          },
+          "verifier_environment_mode": "separate",
+          "steps": [],
+          "frozen_files": 7
+        },
+        {
+          "trial": "cyclic-shear-steady-state__SctJqzn",
+          "finished": true,
+          "started_at": "2026-10-17T18:25:47.854858Z",
+          "finished_at": "2026-10-17T18:27:42.527236Z",
+          "agent_execution": {
+            "started_at": "2026-10-17T18:25:54.681270Z",
+            "finished_at": "2026-10-17T18:27:10.888302Z"
+          },
+          "exception_type": null,
+          "model": {
+            "name": "gpt-6-astra",
+            "provider": "openai"
+          },
+          "verifier_environment_mode": "separate",
+          "steps": [],
+          "frozen_files": 7
+        },
+        {
+          "trial": "dispersion-pi-series__pGZxEUZ",
           "finished": false
         }
       ]

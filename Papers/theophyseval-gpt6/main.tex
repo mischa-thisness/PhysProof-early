@@ -28,10 +28,13 @@ a numerical Chern invariant and a conditional radius certificate. A Lean
 development derives the thermostat moment equations from the particle
 equations and proves uniqueness before concluding $\alpha(2)=7/19$.
 The source inventory covers 70 explicit references, with primary text accessed
-for 66; one book preview is partial and two article bodies remain unavailable.
+for 66; one book preview is partial, two article bodies remain unavailable,
+and one dataset entry has catalogue and permitted-reference evidence only.
 Access and review limits remain recorded per item. The public horizon
 prompt contains inconsistent curvature-domain declarations. We distinguish
 this defect from the algebra of a clearly stated extension.
+A separate audit checks thermal estimators for a 100-qutrit problem on small
+fixtures while leaving its requested numerical triple uncomputed.
 These are audit-assisted local results, not an official benchmark score or
 evidence of new physical phenomena. Official authenticated execution is in
 progress in this version; no score is reported. The paper supplies a protocol for comparing future
@@ -57,6 +60,15 @@ independent foundation-model replications. Two other models were working
 concurrently in separate project branches. Their answers were not used as
 evidence here, and this paper makes no comparative ranking of the concurrent
 runs.
+
+One review-worker process diagnostic incidentally displayed official task
+prompts and another seat's in-progress script text through command arguments.
+No returned numerical answers or proof text were observed, and the worker
+reports that none of the incidental material was used. Its new finite-game
+certificate had already passed before the diagnostic. A metadata-only incident
+record preserves the event and the subsequent restriction to process IDs and
+non-content metadata. This event belongs to the already audit-assisted
+authoring work; none of that context was supplied to the fresh official solvers.
 
 The public paper and selected solution narratives were visible to the audit
 context. Consequently, the local work is \emph{audit-assisted}, not blind.
@@ -91,7 +103,7 @@ ambiguous mathematical notation and the band matrices were checked against
 rendered pages or the public HTML/TeX. The warnings are not treated as proof
 that extracted equations are faithful.
 
-The official dataset target is
+The official dataset target~\cite{dataset} is
 \href{https://huggingface.co/datasets/RameshChandra1/TheoPhysEval}{RameshChandra1/TheoPhysEval},
 pinned to the following release:\\
 \code{6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d}. Harbor
@@ -144,7 +156,7 @@ and discusses possible leakage from AI-assisted problem preparation.
 After the final runs, the authors broadened accepted conventions for prompts
 A.9.1 and A.11.4. They separately flag A.1.2 as resistant to numerical
 grading; A.9.1 also calls for manual checking of otherwise valid choices of
-$N$. These facts limit claims
+$N$~\cite{theophys}. These facts limit claims
 about repeatability, comparative uncertainty and strict automated grading.
 Similar performance across two access conditions does not by itself identify
 whether prior exposure, tool use or fresh reasoning caused success.
@@ -156,15 +168,21 @@ the permitted reference folder in the authenticated dataset. Its public
 landing page does not substitute for the gated task files. The paper's
 readability-edited appendix also does not substitute for exact official
 instructions, output schemas or auxiliary files.
+A source-bound identity map connects all 50 appendix identifiers to the
+47 task directories and 50 stages in each official track. All 194 task-metadata
+and instruction inputs used for this map match the pinned release metadata.
+The 50 realistic/isolated instruction pairs are byte-identical; access and
+environment conditions, rather than prompt text, distinguish those tracks.
 
 \section{Local results and coverage}
 Table~\ref{tab:results} reports eight public-appendix problems. They were
 selected for tractable local verification across several mathematical forms;
 they are not a random sample. No estimate of full-suite accuracy follows
 from this selection. The problem ledger retains all 50 public problem
-identifiers, including the 42 without a local calculational result. Formal
-coverage is narrower still: it concerns the thermostat and the algebraic
-horizon/domain certificate.
+identifiers. One additional problem, A4b, has a structural audit and small-system
+checks but no requested numerical answer; 41 have no local attempt. Formal
+coverage is narrower still: it concerns the thermostat, the finite game matrix
+and the algebraic horizon/domain certificate.
 
 \begin{table}[ht]
 \centering\small
@@ -250,8 +268,8 @@ dX_t=X_t[1-(X_t/K_\theta)^\theta]dt+\sqrt{\sigma_\theta}X_t\,dW_t,
 \\ K_\theta>0,\quad \theta>0,\quad 0<\sigma_\theta<2.
 \end{gathered}
 \end{equation}
-we suppress the parameter subscript below. Setting the stationary current
-to zero gives the density
+we suppress the parameter subscript below. On the positive state space $x>0$,
+setting the stationary current to zero gives the density
 \begin{equation}
 p_\theta(x)=\frac{\theta b^a}{\Gamma(a)}x^{\theta a-1}e^{-b x^\theta},
 \quad a=\frac{2/\sigma-1}{\theta}>0,
@@ -285,9 +303,15 @@ A=\begin{pmatrix}1&1/2&1\\0&1&0\\0&0&1\end{pmatrix},\qquad
 p=(2/3,1/3,0),\qquad q=(1/3,2/3,0).
 \end{equation}
 Here $p^TA=(2/3,2/3,2/3)$ and $Aq=(2/3,2/3,0)$ certify the matrix value.
+Five Lean theorems formalize this finite certificate: the strategy vectors
+are valid simplex points, $p^TAq'=2/3$ for every simplex point $q'$, and
+$p'^TAq=(2/3)(1-p'_3)\leq2/3$ for every simplex point $p'$, using
+one-based matrix coordinates.
+The joint theorem \code{a2d_saddle_certificate} supplies the concrete
+witnesses and both universal bounds.
 The accompanying derivation explains how the original game's history-dependent
 strategies are bounded; matrix arithmetic alone would not establish that
-correspondence.
+correspondence. That narrative-to-matrix reduction remains outside Lean.
 
 The bacteriophage problem has a different evidentiary status. In the
 instantaneous-fate limit, with $N=B+L_1+L_2$, we integrate
@@ -407,14 +431,84 @@ This is an algebraic certificate for the displayed equations; it is not a
 formal derivation from an Einstein--matter action, nor a repair that silently
 changes the original prompt's domain.
 
+\subsection{A4b: checked estimators without a many-body answer}
+The three-state correlation problem asks for a thermal numerical triple on
+a periodic $10\times10$ lattice with $N=L^2=100$ sites at $\beta=10$.
+Its Hilbert space has dimension
+$3^{100}$, so a small-matrix calculation cannot supply the requested answer.
+For the specified $q=1/2$ and $\mu=6.41$, the model is
+\begin{equation}
+\begin{gathered}
+H=-\sum_{\langle ij\rangle}Q_iQ_j-\mu\sum_i P_i,\\
+Q=\begin{pmatrix}0&1/2&0\\1/2&0&1\\0&1&0\end{pmatrix},\quad
+R=\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix},\quad
+P=|2\rangle\langle2|.
+\end{gathered}
+\end{equation}
+Each of the 200 undirected spatial bonds is counted once; local states are
+labeled $0,1,2$. Let $p_a=e^{-\beta E_a}/Z$ and $\Delta_{ab}=E_b-E_a$.
+For a Hermitian observable $B$ and $\omega=2\pi n/\beta$, $n\in\mathbb Z$,
+the real Matsubara integral has the spectral
+form
+\begin{equation}
+K_\omega(B)=\sum_{a,b}|B_{ab}|^2
+\begin{cases}
+\beta p_a,&\omega=0,\ \Delta_{ab}=0,\\
+\displaystyle\frac{(p_a-p_b)\Delta_{ab}}{\Delta_{ab}^2+\omega^2},
+&\text{otherwise}.
+\end{cases}
+\end{equation}
+Writing $A=\sum_iR_i$, $B_c=\sum_i\cos(2\pi x_i/10)R_i$ and
+$B_s=\sum_i\sin(2\pi x_i/10)R_i$, the requested quantities are
+$\chi=K_0(A)/N$, $F_t=K_{2\pi/\beta}(A)/N$ and
+$F_x=[K_0(B_c)+K_0(B_s)]/N$. Retaining the degenerate zero-frequency term
+and both real spatial modes is essential for these normalizations.
+
+The parity operator $U=\bigotimes_i\operatorname{diag}(1,-1,1)$ commutes
+with $H$ and anticommutes with each $R_i$, so the one-point expectation
+vanishes. Both parity sectors must remain in the thermal trace.
+Entrywise nonnegativity of $-H$ and $R_i$ makes the imaginary-time pair
+correlations nonnegative. Together with spectral positivity and
+$\lVert R\rVert=\sqrt2$, this gives the structural bounds
+$0\leq F_x,F_t\leq\chi\leq2\beta N=2000$ for the production parameters.
+These bounds are far too broad to answer the numerical question.
+
+We checked the spectral estimator against direct imaginary-time quadrature
+on one-, two- and three-site graphs, including the uncoupled analytic limit; the
+largest discrepancy was $3.75\times10^{-14}$. Static source derivatives and
+a refined midpoint calculation of a time-dependent source independently
+check the frequency normalization. Additional fixtures exercise off-diagonal
+equal-energy terms and two nonzero real Fourier modes. Nine exact local
+rational-radical matrix identities check the basis algebra for a
+positive-weight transfer-matrix route for future sampling. None of these
+small graphs is the requested lattice. A credible one-percent production
+answer still requires sampling-error control, autocorrelation analysis,
+time-discretization extrapolation and independent estimator checks. We ran
+no production quantum Monte Carlo calculation and count no ninth solved
+problem. The derivation and reproducible checks are retained as partial
+evidence, outside the Lean certificate count.
+
 \section{Formal verification scope}
-The submitted Lean module has 38 theorems and 76 transitive
+The submitted Lean module has 43 theorems and 86 transitive
 \code{assert_no_sorry} and \code{assert_pure_kernel} guards. The targeted wrapper
 build completed 3290 jobs. Principal dependency closures contain only the
 standard axioms \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
 These checks reject admitted proofs and non-kernel shortcuts in the guarded
 closures. They do not establish that a physical interpretation is correct.
-No independent external kernel replay has yet been reported for this work.
+A separate \code{leanchecker --fresh} replay of the earlier 38-theorem
+source passed in 674.32 seconds. The five finite-game theorems were added
+after that replay; all 38 prior theorem statements and proofs are preserved.
+Fresh replay of the expanded source is deferred: two bounded five-minute
+readiness waits found ongoing Lean builds, and no new checker was launched.
+This is a scheduling deferral, not a checker failure or a replay pass.
+The successful earlier check replays the target's imported constant environment into an empty
+environment using Lean 4.30.0-rc1's own kernel. This is a separate checker
+process, not an independently implemented kernel. Unsafe and partial
+declarations are excluded by the checker, and imported axioms remain axioms.
+Before-and-after snapshots agree for all 2038 project source/build inputs,
+eight tool files and 32\,467 artifact parts on the Lean search path. That
+artifact inventory is broader than the target dependency closure; its size
+is not a count of verified declarations or modules.
 
 A full default-target wrapper build also completed successfully, with 9079
 jobs and no linting errors. Its 5300 warning diagnostics include 59 existing
@@ -424,16 +518,21 @@ source and configuration inputs were unchanged across the full and targeted
 checks, and their hashes match the assembled worker branch. The root target
 and new module were built separately. Adding the root import and checking
 the combined canonical integration remain the designated integrator's work.
-These builds use a private incremental cache and are not independent kernel
-replay.
+These compilation builds use a private incremental cache. The fresh replay
+is separate evidence for the earlier source and its imported constant
+closure; it is neither a clean dependency rebuild nor a whole-project replay.
+The expanded source's compilation receipt binds its own 2038-input manifest;
+unchanged imported compiled artifacts provide identity evidence, not a new
+replay of the expanded module.
 
 The strongest result earns its answer by deriving the moment equations and
 proving uniqueness. Merely defining a rational function and evaluating it
 at two would have established a weaker fact. The A11a result deliberately
 has a different scope: the chosen scalar equations themselves are a model
-input, and the domain inconsistency remains visible. The band, game,
-stochastic and optimization calculations have not been promoted to Lean
-proofs.
+input, and the domain inconsistency remains visible. The game certificate
+proves the stated finite matrix result, without formalizing the physical
+narrative or conditional prior. The band, stochastic and numerical
+optimization calculations have not been promoted to Lean proofs.
 
 \section{Official-evaluation status and contamination controls}
 \label{sec:official}
@@ -446,7 +545,9 @@ started for the 46 single-stage tasks in each track. Each receives one attempt,
 an explicit eight-hour solver limit and the release's two-CPU, 4-GiB memory
 configuration. The four-stage task has now also started in each track, using
 the controls described below. At most four trials run concurrently: one
-single-stage and one four-stage trial per track. Model inference
+single-stage and one four-stage trial per track. Container CPU quotas do not
+reserve dedicated cores: the 24-logical-CPU host also runs other project work,
+so measured time includes shared-host contention and provider latency. Model inference
 uses GPT-6-Astra at \code{ultra}; native web search is live in the realistic
 track and disabled in the isolated track. The isolated agent permits
 \code{chatgpt.com}, \code{*.chatgpt.com}, \code{openai.com} and
@@ -620,6 +721,8 @@ arXiv:2502.18864v1 (2025); version 2 is titled
 C. Lu et al., \emph{Towards end-to-end automation of AI research},
 Nature 651, 914 (2026).
 \url{https://doi.org/10.1038/s41586-026-10265-5}.
+The compared preprint version lists Y. Yamada first:
+\url{https://arxiv.org/abs/2606.15497v1}.
 \bibitem{percolation}
 J. Leder, \emph{$\theta(p_{\mathrm c})=0$ for Bernoulli bond percolation
 on $\mathbb Z^d$ in all dimensions $d\geq2$: A guide to the Lean formalization}

@@ -1,0 +1,41 @@
+{
+  "checked_utc": "2026-10-17T18:32:08.714663+00:00",
+  "source_sha256": "6c86bfb4f2cc50d888391f8a0f365f9d1cc12130aac7678dfbed98cfa7635a2a",
+  "builtin_compile": "Unavailable: uncached v33 bundle fetch failed in built-in compiler",
+  "host_check": "XDV typesetting only; no new PDF",
+  "command": [
+    "/usr/lib/chatgpt/resources/tectonic/tectonic",
+    "--untrusted",
+    "--only-cached",
+    "--outfmt",
+    "xdv",
+    "--keep-logs",
+    "--outdir",
+    "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/paper-source-check-20261017T183207",
+    "/home/mischa/.codex/worktrees/theophyseval-gpt6/PhysProof/Papers/theophyseval-gpt6/main.tex"
+  ],
+  "environment_overrides": {
+    "FONTCONFIG_FILE": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/paper-source-check-20261017T183207/fonts.conf",
+    "FONTCONFIG_PATH": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/paper-source-check-20261017T183207"
+  },
+  "exit_code": 1,
+  "private_output": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/paper-source-check-20261017T183207",
+  "pdf_files_generated": 0,
+  "xdv_files_generated": 0,
+  "overfull_or_error_lines": [
+    "error: main.tex:458: Font T1/lmr/m/n/8=ec-lmr8 at 8.0pt not loadable: Metric (TFM) file or installed font not found",
+    "error: something bad happened inside XeTeX; its output follows:",
+    "error: the XeTeX engine had an unrecoverable error"
+  ],
+  "output_sha256": {
+    "fonts.conf": "f8975eee8e4f708e17113c84806f3b3fef303d3e143394870ae18a9e17bcc517",
+    "compiler.log": "922692a0d8a0b864ad432289294288c2db9a77deb081d5a034e693f5ab29c603",
+    "main.log": "f12f4f9d6ba75fd4dd177c32a0523fc0f285980f1a70eca10db7d0948fb965fe"
+  },
+  "limitations": [
+    "Process-local font discovery uses cached bundle fonts; system Fontconfig compatibility warnings may remain",
+    "This does not repair built-in preview infrastructure",
+    "No source replacement or alternate PDF was generated"
+  ],
+  "retained_failed_attempt": "manuscript-typesetting-font-failure.json"
+}
