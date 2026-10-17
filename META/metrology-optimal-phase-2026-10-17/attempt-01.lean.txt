@@ -1,0 +1,165 @@
+import PhysProof.Physics.Quantum.MetrologySensitivity
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+
+/-!
+# Optimal bias of a specified binary interference fringe
+
+For the Bernoulli event law of `MetrologySensitivity`, this module optimizes
+the actual score information per spent photon. A square certificate proves
+the global bound and an arcsine phase attains it. The efficiency and visibility
+are model inputs; neither detector calibration nor an efficient estimator is
+derived. The normalization counts unsuccessful trials as photon expenditure.
+
+The algebra is the excess-noise rearrangement in Okamoto et al. (2008),
+arXiv:0804.0087v1, Eqs. (6)--(8). Our rationalized optimizer also covers eta=1.
+The perfect-visibility dark fringe needs a separate limiting statement: the
+totalized score formula at probability zero is not its regular limiting value.
+-/
+
+set_option autoImplicit false
+noncomputable section
+
+namespace PhysProof.MetrologyOptimalPhase
+
+open PhysProof.MetrologySensitivity
+open scoped BigOperators Topology
+open Filter
+
+def excessA (eta V : ℝ) : ℝ := 2 - eta * (1 + V^2)
+def excessB (eta V : ℝ) : ℝ := 2 * (1-eta) * V
+def rootScale (A B : ℝ) : ℝ := (A + Real.sqrt (A^2-B^2))/2
+def biasSine (A B : ℝ) : ℝ := -B / (A + Real.sqrt (A^2-B^2))
+def optimalSine (eta V : ℝ) : ℝ := biasSine (excessA eta V) (excessB eta V)
+def optimalPhase (N : ℕ) (eta V : ℝ) : ℝ := Real.arcsin (optimalSine eta V) / N
+def maximumInformation (N : ℕ) (eta V : ℝ) : ℝ :=
+  (N : ℝ) * eta * V^2 / (eta * V^2 + rootScale (excessA eta V) (excessB eta V))
+
+#check optimalPhase
+#check maximumInformation
+
+theorem excess_domain (eta V : ℝ) (he : 0 < eta) (he1 : eta ≤ 1)
+    (hv : 0 ≤ V) (hv1 : V < 1) :
+    0 ≤ excessB eta V ∧ excessB eta V < excessA eta V := by
+  have h1 : 0 < 1-V := by linarith
+  have h2 : 0 < 2-eta*(1-V) := by
+    have : eta*(1-V) ≤ 1 := by nlinarith
+    linarith
+  constructor
+  · unfold excessB; positivity
+  · unfold excessA excessB
+    nlinarith [mul_pos h1 h2]
+
+/-- The radical produces an interior bias and a global square certificate.
+These premises are domain constraints, not the optimization conclusion. -/
+theorem square_certificate (A B : ℝ) (hB : 0 ≤ B) (hAB : B < A) :
+    0 < rootScale A B ∧ -1 < biasSine A B ∧ biasSine A B < 1 ∧
+      ∀ s : ℝ, A+B*s-rootScale A B*(1-s^2) =
+        rootScale A B*(s-biasSine A B)^2 := by
+  have hA : 0 < A := by linarith
+  have hd : 0 < A^2-B^2 := by nlinarith
+  have hr : 0 < Real.sqrt (A^2-B^2) := Real.sqrt_pos.2 hd
+  have hrsq := Real.sq_sqrt hd.le
+  have hden : 0 < A+Real.sqrt (A^2-B^2) := by positivity
+  have hL : 0 < rootScale A B := by unfold rootScale; positivity
+  have hslo : -1 < biasSine A B := by
+    unfold biasSine
+    apply (lt_div_iff₀ hden).2
+    linarith
+  have hshi : biasSine A B < 1 := by
+    unfold biasSine
+    apply (div_lt_iff₀ hden).2
+    linarith
+  have hLs : rootScale A B * biasSine A B = -B/2 := by
+    unfold rootScale biasSine
+    field_simp
+  have hquad : (rootScale A B)^2-A*rootScale A B+B^2/4 = 0 := by
+    unfold rootScale
+    nlinarith
+  have hsquares : (rootScale A B * biasSine A B)^2 = (-B/2)^2 := by rw [hLs]
+  have hAs : A = rootScale A B * (1+(biasSine A B)^2) := by
+    have hp : rootScale A B * (A-rootScale A B*(1+(biasSine A B)^2)) = 0 := by
+      nlinarith [hquad, hsquares]
+    exact (sub_eq_zero.mp ((mul_eq_zero.mp hp).resolve_left (ne_of_gt hL)))
+  refine ⟨hL, hslo, hshi, fun s => ?_⟩
+  nlinarith [hAs, hLs]
+
+theorem optimal_sine_interior (eta V : ℝ) (he : 0 < eta) (he1 : eta ≤ 1)
+    (hv : 0 ≤ V) (hv1 : V < 1) :
+    -1 < optimalSine eta V ∧ optimalSine eta V < 1 := by
+  obtain ⟨hB,hAB⟩ := excess_domain eta V he he1 hv hv1
+  obtain ⟨_, hlo, hhi, _⟩ := square_certificate _ _ hB hAB
+  exact ⟨hlo,hhi⟩
+
+theorem optimal_phase_attains_sine (N : ℕ) (eta V : ℝ) (hN : 0 < N)
+    (he : 0 < eta) (he1 : eta ≤ 1) (hv : 0 ≤ V) (hv1 : V < 1) :
+    Real.sin (N * optimalPhase N eta V) = optimalSine eta V := by
+  have hNr : (N : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hN)
+  obtain ⟨hlo,hhi⟩ := optimal_sine_interior eta V he he1 hv hv1
+  unfold optimalPhase
+  rw [mul_div_cancel₀ _ hNr]
+  exact Real.sin_arcsin hlo.le hhi.le
+
+/-- Information is bounded at every physical phase, including zero-slope
+extrema, for strictly subunit visibility. -/
+theorem information_le_maximum (N : ℕ) (eta V phi : ℝ) (hN : 0 < N)
+    (he : 0 < eta) (he1 : eta ≤ 1) (hv : 0 ≤ V) (hv1 : V < 1) :
+    informationPerPhoton N eta V phi ≤ maximumInformation N eta V := by
+  obtain ⟨hp,hp1⟩ := event_probability_regular N eta V phi he he1 hv hv1
+  rw [information_fringe N eta V phi hN he hp hp1]
+  obtain ⟨hB,hAB⟩ := excess_domain eta V he he1 hv hv1
+  obtain ⟨hL, _, _, hcert⟩ := square_certificate _ _ hB hAB
+  have hden1 : 0 < 1+V*Real.sin (N*phi) := by
+    have := Real.neg_one_le_sin (N*phi)
+    nlinarith
+  have hden2 : 0 < 2-eta*(1+V*Real.sin (N*phi)) := by
+    unfold eventProbability at hp1
+    nlinarith
+  have hden := mul_pos hden1 hden2
+  have hmaxden : 0 < eta*V^2+rootScale (excessA eta V) (excessB eta V) := by positivity
+  have hsq := sq_nonneg (Real.sin (N*phi)-optimalSine eta V)
+  have hcert' := hcert (Real.sin (N*phi))
+  have htrig := Real.sin_sq_add_cos_sq (N*phi)
+  have hbound : (eta*V^2+rootScale (excessA eta V) (excessB eta V)) *
+      (Real.cos (N*phi))^2 ≤
+      (1+V*Real.sin (N*phi))*(2-eta*(1+V*Real.sin (N*phi))) := by
+    unfold excessA excessB at hcert'
+    unfold optimalSine at hsq
+    nlinarith [mul_nonneg hL.le hsq]
+  unfold maximumInformation
+  apply (div_le_div_iff₀ hden hmaxden).2
+  have hscale : 0 ≤ (N : ℝ)*eta*V^2 := by positivity
+  nlinarith [mul_nonneg hscale (sub_nonneg.mpr hbound)]
+
+theorem information_at_optimal_phase (N : ℕ) (eta V : ℝ) (hN : 0 < N)
+    (he : 0 < eta) (he1 : eta ≤ 1) (hv : 0 ≤ V) (hv1 : V < 1) :
+    informationPerPhoton N eta V (optimalPhase N eta V) = maximumInformation N eta V := by
+  let phi := optimalPhase N eta V
+  obtain ⟨hp,hp1⟩ := event_probability_regular N eta V phi he he1 hv hv1
+  rw [information_fringe N eta V phi hN he hp hp1]
+  have hs := optimal_phase_attains_sine N eta V hN he he1 hv hv1
+  obtain ⟨hB,hAB⟩ := excess_domain eta V he he1 hv hv1
+  obtain ⟨hL, _, _, hcert⟩ := square_certificate _ _ hB hAB
+  have hcert' := hcert (optimalSine eta V)
+  have htrig := Real.sin_sq_add_cos_sq (N*phi)
+  have hden1 : 0 < 1+V*Real.sin (N*phi) := by
+    have := Real.neg_one_le_sin (N*phi)
+    nlinarith
+  have hden2 : 0 < 2-eta*(1+V*Real.sin (N*phi)) := by
+    unfold eventProbability at hp1
+    nlinarith
+  have hden := mul_pos hden1 hden2
+  have hmaxden : 0 < eta*V^2+rootScale (excessA eta V) (excessB eta V) := by positivity
+  change Real.sin (N*phi) = optimalSine eta V at hs
+  unfold optimalSine at hcert'
+  simp only [sub_self, zero_pow (by decide : 2 ≠ 0), mul_zero] at hcert'
+  unfold excessA excessB at hcert'
+  have hidentity : (1+V*Real.sin (N*phi))*(2-eta*(1+V*Real.sin (N*phi))) =
+      (eta*V^2+rootScale (excessA eta V) (excessB eta V)) * (Real.cos (N*phi))^2 := by
+    rw [hs] at htrig ⊢
+    nlinarith
+  unfold maximumInformation
+  apply (div_eq_div_iff (ne_of_gt hden) (ne_of_gt hmaxden)).2
+  rw [hidentity]
+  ring
+
+end PhysProof.MetrologyOptimalPhase
