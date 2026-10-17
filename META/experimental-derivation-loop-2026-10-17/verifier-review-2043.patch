@@ -1,0 +1,60 @@
+--- verify-batch-07.before.py
++++ verify-batch-07.py
+@@ -13,6 +13,13 @@
+ import tarfile
+ 
+ LANES = {'page-wootters-two-time': '4146707f2b7e3c0435868c1a5ac41627a6825257', 'ab-phase-channel': 'c53b41d9e0a0df767486af8e42fd31fe3a31be07', 'metrology-confidence': '120fe955dbc9d5f239b7ddcaf9535d327f135714', 'qd-density-witness': 'a391c4ea24c8fb1200fdec6910a891fd1af4dc67'}
++
++DEPENDENCIES = {
++    'page-wootters-two-time': 'page-wootters-clock-povm-2026-10-17',
++    'ab-phase-channel': 'ab-visibility-2026-10-17',
++    'metrology-confidence': 'metrology-finite-sample-2026-10-17',
++    'qd-density-witness': 'branching-state-cuts-2026-10-17',
++}
+ 
+ 
+ def run(cwd, *args):
+@@ -41,6 +48,9 @@
+     assert "PhysProof" in command[2:], "full root target absent"
+     modules = {p[:-5].replace("/", "."): p for p in sources}
+     assert set(modules) <= set(command[2:]), "every new source needs an explicit full target"
++    expected_args = {"PhysProof"} | set(modules)
++    assert set(command[2:]) == expected_args and len(command[2:]) == len(expected_args), \
++        "normal full invocation only: no preflight flags, arbitrary flags or duplicate targets"
+     assert manifest["archive_sha256"] == archive_sha
+     assert set(manifest["members"]) == set(archived_logs)
+     for name, raw in archived_logs.items():
+@@ -161,6 +171,15 @@
+             rejected.append(kind)
+         else:
+             raise AssertionError("inconsistent evidence accepted: " + kind)
++    for kind, flag in [("no_build_preflight", "--no-build"), ("arbitrary_full_flag", "--unknown")]:
++        r, v, m, ls = map(copy.deepcopy, [receipt, validation, manifest, logs])
++        r["command"].insert(2, flag)
++        try:
++            check(r, v, m, ls)
++        except AssertionError:
++            rejected.append(kind)
++        else:
++            raise AssertionError("nonstandard full invocation accepted: " + kind)
+     r, v, m, ls = map(copy.deepcopy, [receipt, validation, manifest, logs])
+     r.update(attempt="full-final", log="full-final.log", log_sha256=sha(raw),
+              raw_log="full-final.log", raw_log_sha256=sha(raw), source_after_sha256=sources,
+@@ -186,7 +205,9 @@
+     row = tasks[task]
+     assert row["state"] == "submitted", (task, row["state"])
+     assert row["base"] == base, task
++    assert DEPENDENCIES[lane] in row["dependencies"], (task, "missing predecessor dependency")
+     cwd, head = Path(row["worktree"]), row["head"]
++    git(cwd, "merge-base", "--is-ancestor", base, head)
+     assert git(cwd, "rev-parse", "HEAD").decode().strip() == head
+     assert not git(cwd, "status", "--porcelain"), task + " has uncommitted changes"
+     remote = git(cwd, "ls-remote", "origin", "refs/heads/" + row["branch"]).decode().split()[0]
+@@ -237,6 +258,7 @@
+         "task": task, "state_at_observation": row["state"], "head": head,
+         "branch": row["branch"], "worktree": str(cwd), "base": base,
+         "registry_dependencies": row["dependencies"],
++        "expected_dependency_verified": DEPENDENCIES[lane], "base_ancestor_verified": True,
+         "remote_matches": True, "clean_worktree": True,
+         "verified_signed_commits": signatures, "owned_scope_only": True,
+         "changed_lean_paths": lean_paths, "source_sha256": source_hashes,
