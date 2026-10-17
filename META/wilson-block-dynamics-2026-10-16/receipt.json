@@ -1,0 +1,127 @@
+{
+  "task": "wilson-block-dynamics-2026-10-16",
+  "author": "Codex GPT-6 worker",
+  "role": "worker",
+  "session_id": null,
+  "investigation_id": "wilson-block-dynamics-2026-10-16",
+  "worktree": "/home/mischa/.codex/worktrees/wilson-block-dynamics/PhysProof",
+  "branch": "codex/wilson-block-dynamics-2026-10-16",
+  "base": "4f646059769e2f035f1bb4729152df32b18f257f",
+  "base_reason": "Explicit exact pushed predecessor accepted by coordinating reviewer for dependent work; fresh unrelated origin/main would lack this needed operator API.",
+  "dependency_task": "wilson-block-operator-2026-10-16",
+  "dependency_source": {
+    "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockOperator.lean",
+    "sha256": "9eaac3be5ffff458d31476d28405e82cd3131d805ff006462a71eb18d1a1116e",
+    "base_blob": "aa52a7552afa5aa074d072d56fd64a8e6476db03"
+  },
+  "source_commit": "96b260e44b3f029578bc8dda9bd5d7b3703f3bb5",
+  "source_signature": "G",
+  "source": {
+    "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockDynamics.lean",
+    "sha256": "d862b337947d3f9d202818a71b68a2679510f468d4169b8a7414acd3200762b1",
+    "blob": "a3f0fab0ab06e7f032a87a0e65f496feec3089ae"
+  },
+  "submission_note": "The final evidence-only commit is pinned by the coordination registry; source and imported predecessor remain byte-identical to build-06.",
+  "owned_paths": [
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockDynamics.lean",
+    "META/wilson-block-dynamics-2026-10-16"
+  ],
+  "pinned_toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "actual_toolchain": "Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+  "lake_manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "private_cache": {
+    "path": "/home/mischa/.codex/worktrees/wilson-block-dynamics/PhysProof/.lake",
+    "symlink": false,
+    "inode": 151985085,
+    "seed": "Independent CoW copy from idle accepted WilsonBlockOperator worktree; all writable build state private."
+  },
+  "validation_command": "PHYSPROOF_AGENT='Codex Wilson block dynamics worker' PHYSPROOF_INVESTIGATION_ID=wilson-block-dynamics-2026-10-16 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LAKE_QUIET=1 LAKE_BUILD_LOG=META/wilson-block-dynamics-2026-10-16/build-06.log bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonBlockDynamics",
+  "validation": [
+    {
+      "log": "build-01.log",
+      "source_sha256": "eb11ab960e78cf8505f8acce8fee14b0b848ecc9c63d7dc5b59e4a769f396e66",
+      "exit_code": 1,
+      "result": "Initial core elaboration failed on scalar-inner-product simplification and inner-commutation syntax."
+    },
+    {
+      "log": "build-02.log",
+      "source_sha256": "270b6bcfc7070ffe1c530f297b3e3826524ce7ecf37c160ff82ad2c48096b1e8",
+      "exit_code": 1,
+      "result": "Residual-energy core passed; scalar-inner-product simplification remained."
+    },
+    {
+      "log": "build-03.log",
+      "source_sha256": "4016ac784a21e1611209989e63a669a3fc6b7f996fabb7ab703df61f057157e9",
+      "exit_code": 0,
+      "result": "Core passes, including all 20 then-present theorem closures."
+    },
+    {
+      "log": "build-04.log",
+      "source_sha256": "cab0f7e42eff30e0423b9f6b67fb6376e0919ffa115e163c8e2e5d30b608869c",
+      "exit_code": 1,
+      "result": "Concrete controls added; non-idempotence proof needed a direct contradiction after norm_num simplified to zero state."
+    },
+    {
+      "log": "build-05.log",
+      "source_sha256": "1f223111d76211de855f88fac5b432e23f20c8445df13d5dac30c81a442778ba",
+      "exit_code": 0,
+      "result": "All 27 theorem closures pass; one unused simp argument warning."
+    },
+    {
+      "log": "build-06.log",
+      "source_sha256": "d862b337947d3f9d202818a71b68a2679510f468d4169b8a7414acd3200762b1",
+      "exit_code": 0,
+      "result": "Final source passes, 3479 jobs, no warnings from new module; inherited warnings retained."
+    }
+  ],
+  "axiom_evidence": {
+    "pure_kernel_assertions": 27,
+    "no_sorry_assertions": 3,
+    "printed_headline_closures": 7,
+    "concrete_examples": 2,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "scientific_scope": "Finite mixtures of actual real Wilson L2 block operators at every real beta. Nonnegative normalized weights give positive self-adjoint norm-one operators, fixed constants and preserved Wilson mean. Generator I-K has Dirichlet form equal to weighted squared block residuals; zero energy and mixture fixedness each mean every positive-weight block fixes the state.",
+  "controls": "On the four-dimensional side-four SU(2) torus, equal empty/whole-block weights give a genuine mixture that is not idempotent and whose energy differs from one-step squared-norm loss on the nonzero centered origin plaquette state. Both controls hold for every real beta.",
+  "norm_loss_relation": "norm(f)^2 - norm(K f)^2 = 2 * energy(f) - norm(f-K f)^2",
+  "limits": [
+    "No spectral gap, strict contraction or mixing theorem for general block mixtures.",
+    "No continuum or Yang-Mills mass-gap result.",
+    "No full aggregate build; integrator responsibility.",
+    "No independent kernel replay, hosted CI, integration or publication claimed.",
+    "No changes to root imports or canonical state stores.",
+    "Normal source hook warned about global sorry catalogue drift and restored its original file."
+  ],
+  "timestamp_utc": "2026-10-17T03:49:49.823226+00:00",
+  "files": {
+    "build-01-source.sha256": "7cd9eb398de5027a8199685f7e010ab9f3ae1c334f5f2fa3117edd3d3c0a303c",
+    "build-01.log": "1128c45c406104658799d6b6eaf0fb21647f20df3a662ecd3ff1ccac4087eab6",
+    "build-01.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "build-01.log.target": "d9e7bb20d6bd5e0b6c69afe300ac9d2544d5b06f3f77c622deef595768043e0a",
+    "build-02-source.sha256": "40dda5953b4d33b2ad160ccae34cd11701656b6b2f4df748297592c5e8023b3e",
+    "build-02.log": "9044d317f08af325cc17cd6b09d0e9f43d46c247af6c9a1e71a5905300723e4d",
+    "build-02.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "build-02.log.target": "d9e7bb20d6bd5e0b6c69afe300ac9d2544d5b06f3f77c622deef595768043e0a",
+    "build-03-source.sha256": "b5f8e7da19721da7963aef3c48c8f3f676797690a09a683516d6876d59d526f8",
+    "build-03.log": "615ac2a3ae4fc4f8f21442122adb207a79c5b1d1208a15edb013da30ba30f0f4",
+    "build-03.log.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "build-03.log.target": "d9e7bb20d6bd5e0b6c69afe300ac9d2544d5b06f3f77c622deef595768043e0a",
+    "build-04-source.sha256": "0fa3bf029cec9549cca70ccadf3f52ca94fbb494568216aac8756142491b39ea",
+    "build-04.log": "5bcbbfe768b5ed6bfed7d88271841391414093bb0df115492284bb108af4b7c6",
+    "build-04.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "build-04.log.target": "d9e7bb20d6bd5e0b6c69afe300ac9d2544d5b06f3f77c622deef595768043e0a",
+    "build-05-source.sha256": "a6b90a651b74b111b5368f0cbdf9b02a5197cec9d171df37d783ab26a602d055",
+    "build-05.log": "4a6555d113405fba7106998a5695e7399425681aa545f467ea24fb618991fc5a",
+    "build-05.log.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "build-05.log.target": "d9e7bb20d6bd5e0b6c69afe300ac9d2544d5b06f3f77c622deef595768043e0a",
+    "build-06-source.sha256": "6d26c8abf19aa676cf079ca9f06099b6b12d0464ef46bc2d352cd5a29c35933b",
+    "build-06.log": "5cce1377334a133d182c2c8bbfdb56e932039dba2dc547c6aaefb1deda5e6daf",
+    "build-06.log.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "build-06.log.target": "d9e7bb20d6bd5e0b6c69afe300ac9d2544d5b06f3f77c622deef595768043e0a",
+    "source-commit.log": "0e2c78fbdbeeaeabfad3a88e13115361546735367b3a4ca6294952fccf34107d"
+  }
+}
