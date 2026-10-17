@@ -1,0 +1,45 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+9:48PM INF 0 commits scanned.
+9:48PM INF scanned ~18029 bytes (18.03 KB) in 25.3ms
+9:48PM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  sorry-db-guard: WARN                                  ║
+  ╚══════════════════════════════════════════════════════════╝
+
+  Staged 1 .lean file(s), but `.sorry-db` is NOT staged, and a
+  fresh scan would change the catalogue (normalized sha256
+  558e4ee7 → fbe3ca78).
+  Your working-tree .sorry-db was NOT modified by this check.
+
+  To refresh honestly (scan + classifier — NEVER the scan alone, which
+  strips the 26 permanent-by-design proof_kind tags):
+      bash scripts/sorry-scan.sh && python3 scripts/classify-proof-kind.py
+      git add .sorry-db && git commit --amend --no-edit
+
+  Or, if the drift is intended noise, proceed as-is — `make end` runs
+  the full scan+classify pipeline at close-out.
+
+  Bypass switches:
+      SKIP_SORRY_DB_GUARD=1 git commit ...   # skip this check
+      git commit --no-verify                  # skip all hooks
+      STRICT=1                                # escalates this WARN
+                                              # to a BLOCK in shell env
+
+✅ Pre-commit checks passed - proceeding with commit
+[codex/wilson-block-dynamics-2026-10-16 96b260e44] Construct finite Wilson block dynamics and Dirichlet energy
+ 1 file changed, 368 insertions(+)
+ create mode 100644 PhysProof/Physics/QFT/Constructive/WilsonBlockDynamics.lean
