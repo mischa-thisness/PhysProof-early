@@ -1,0 +1,72 @@
+⚠ [3287/3287] Built PhysProof.Physics.CondensedMatter.TorsionalResonance (18s)
+warning: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:59:30: This simp argument is unused:
+  torque
+
+Hint: Omit it from the simp argument list.
+  simp [t̵o̵r̵q̵u̵e̵,̵ ̵stiffness]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:59:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:59:49: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:64:73: This simp argument is unused:
+  affineForce
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵a̵f̵f̵i̵n̵e̵F̵o̵r̵c̵e̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:64:63: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:80:30: This simp argument is unused:
+  mode
+
+Hint: Omit it from the simp argument list.
+  simp [mode,̵ ̵m̵o̵d̵e̵Velocity]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:80:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:80:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:85:36: This simp argument is unused:
+  modeVelocity
+
+Hint: Omit it from the simp argument list.
+  simp [mode,̵ ̵m̵o̵d̵e̵V̵e̵l̵o̵c̵i̵t̵y̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:85:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:85:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:127:8: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:134:8: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:127:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:134:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:170:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:196:0: PhysProof.TorsionalResonance.torque_derivative (k b z g : ℝ) (F : ℝ → ℝ) (hF : HasDerivAt F g z) :
+  HasDerivAt (torque k b z F) (-stiffness k b g) 0
+info: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:197:0: PhysProof.TorsionalResonance.harmonic_frequency_forced (I K A w : ℝ) (hA : A ≠ 0)
+  (h : OscillatorAt I K (mode A w) (modeVelocity A w) 0) : w ^ 2 = K / I
+info: PhysProof/Physics/CondensedMatter/TorsionalResonance.lean:198:0: PhysProof.TorsionalResonance.sqrt_remainder_bounds (x : ℝ) (hx : 0 ≤ x) (hx1 : x ≤ 1) :
+  x ^ 2 / 8 ≤ 1 - x / 2 - √(1 - x) ∧ 1 - x / 2 - √(1 - x) ≤ x ^ 2 / 2
+Build completed successfully (3287 jobs).

@@ -1,0 +1,48 @@
+[
+  {
+    "path": "PhysProof/Physics/CondensedMatter/TorsionalResonance.lean",
+    "unused_hypotheses": [
+      {
+        "name": "sqrt_remainder_identity",
+        "unused": [
+          "hx"
+        ],
+        "confidence": "low",
+        "review": "Low-confidence lexical finding: context tactics consume domain facts (linarith/field_simp/positivity). The signatures and inhabited controls are preserved. Nonnegative frequency-error tolerance is also implied by the absolute-error bound; no contradiction or output-as-premise is introduced."
+      },
+      {
+        "name": "sqrt_remainder_bounds",
+        "unused": [
+          "hx"
+        ],
+        "confidence": "low",
+        "review": "Low-confidence lexical finding: context tactics consume domain facts (linarith/field_simp/positivity). The signatures and inhabited controls are preserved. Nonnegative frequency-error tolerance is also implied by the absolute-error bound; no contradiction or output-as-premise is introduced."
+      },
+      {
+        "name": "gradient_recovered",
+        "unused": [
+          "hb"
+        ],
+        "confidence": "low",
+        "review": "Low-confidence lexical finding: context tactics consume domain facts (linarith/field_simp/positivity). The signatures and inhabited controls are preserved. Nonnegative frequency-error tolerance is also implied by the absolute-error bound; no contradiction or output-as-premise is introduced."
+      }
+    ],
+    "exfalso": [],
+    "local_axiom_declarations": []
+  },
+  {
+    "path": "PhysProof/Validation/CondensedMatter/CasimirResonanceBridge.lean",
+    "unused_hypotheses": [
+      {
+        "name": "frequency_error_to_gradient",
+        "unused": [
+          "h\u03b4"
+        ],
+        "confidence": "low",
+        "review": "Low-confidence lexical finding: context tactics consume domain facts (linarith/field_simp/positivity). The signatures and inhabited controls are preserved. Nonnegative frequency-error tolerance is also implied by the absolute-error bound; no contradiction or output-as-premise is introduced."
+      }
+    ],
+    "exfalso": [],
+    "local_axiom_declarations": []
+  }
+]
