@@ -1,0 +1,79 @@
+/- @dashboard
+id: metrology_detection_bridge
+label: Registration loss can erase the predicted metrology advantage
+domain: validation
+phase: 10
+difficulty: medium
+blocks:
+blockedBy: metrology_detection_channel
+desc: Bounds information at every phase after a specified 50 percent event registration channel.
+relevance: An ideal gain does not establish a gain after detection and charging all trials.
+ref: Okamoto et al. (2008); Navarrete et al. (2018); Combes et al. (2014)
+url: https://arxiv.org/abs/0804.0087
+-/
+
+/- PLAIN
+With the recorded central visibility, the ideal model predicts an advantage.
+If only half of ideal events register through the declared channel, no phase
+beats the information benchmark when every incident photon is counted.
+confidence: 92
+breaks: The registration value is a synthetic scenario, not a measured detector calibration.
+-/
+
+import PhysProof.Physics.Quantum.MetrologyDetectionChannel
+import PhysProof.Validation.MetrologyOptimalPhaseBridge
+
+/-!
+This additive bridge preserves all historical records, labels, uncertainties
+and theorem types. The old 2007 attribution and stored ±0.1 remain unresolved.
+Okamoto 2008's prospective model uses intrinsic eta=3/4 and V=0.82; those
+inputs are distinct from the additional event registration probability here.
+The synthetic one-half registration value is not asserted for that apparatus.
+The benchmark is information per incident photon =1 in the predecessor's
+specified local error-propagation comparison, not demonstrated estimator MSE.
+-/
+
+set_option autoImplicit false
+noncomputable section
+namespace PhysProof.MetrologyDetectionBridge
+open PhysProof.MetrologySensitivity PhysProof.MetrologyOptimalPhase
+open PhysProof.MetrologyDetectionChannel PhysProof.MetrologyOptimalPhaseBridge
+open PhysProof.MetrologySensitivityBridge
+
+/-- Uniform in phase and independent false-positive probability. -/
+theorem half_registration_information_bound (phi dark : ℝ)
+    (hd : 0 ≤ dark) (hd1 : dark ≤ 1) :
+    observedInformationPerPhoton 4 (3/4) (41/50) (1/2) dark phi ≤ 17161/20000 := by
+  have h := observed_information_le_registration_optimum 4 (3/4) (41/50) (1/2) dark phi
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) hd hd1
+  linarith [optimized_central_information_bounds.2]
+
+theorem recorded_visibility_half_registration_below_benchmark (phi dark : ℝ)
+    (hd : 0 ≤ dark) (hd1 : dark ≤ 1) :
+    observedInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ)
+      (1/2) dark phi < 1 := by
+  have hv : (nagata_four_photon_visibility.value : ℝ) = 41/50 := by
+    norm_num [nagata_four_photon_visibility]
+  rw [hv]
+  linarith [half_registration_information_bound phi dark hd hd1]
+
+/-- The two sides compare actual channel information with an attained ideal
+model, not two reported measurements. -/
+theorem ideal_advantage_and_loss_counterexample :
+    1 < informationPerPhoton 4 (3/4) (41/50) (optimalPhase 4 (3/4) (41/50)) ∧
+    ∀ phi : ℝ, observedInformationPerPhoton 4 (3/4) (41/50) (1/2) 0 phi < 1 := by
+  constructor
+  · rw [information_at_optimal_phase 4 (3/4) (41/50)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)]
+    linarith [optimized_central_information_bounds.1]
+  · intro phi
+    linarith [half_registration_information_bound phi 0 (by norm_num) (by norm_num)]
+
+#check recorded_visibility_half_registration_below_benchmark
+example : observedInformationPerPhoton 4 (3/4) (41/50) (1/2) 0 0 < 1 :=
+  ideal_advantage_and_loss_counterexample.2 0
+assert_pure_kernel half_registration_information_bound
+assert_pure_kernel recorded_visibility_half_registration_below_benchmark
+assert_pure_kernel ideal_advantage_and_loss_counterexample
+end PhysProof.MetrologyDetectionBridge
