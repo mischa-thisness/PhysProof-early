@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "s957-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "957",
+  "investigation_id": "even-torus-os-transfer-2026-10-16",
+  "investigation_ids": [
+    "even-torus-os-transfer-2026-10-16"
+  ],
+  "title": "General even-torus OS transfer kernel, 2m x 2m rectangle string-tension bounds, normed fiber bundles, and electroweak-Yukawa unification",
+  "outcome": "Proved general d-dimensional L = 2m Osterwalder-Seiler transfer-kernel decomposition and positive-semidefiniteness (WilsonOSTransferKernel.lean) and two-sided logarithmic string-tension bounds across the full 2m x 2m rectangle family (WilsonEvenTorusRectangleTower.lean), completed the 6/8 Soundness.lean blocker re-derivation, wired the reference provenance gate into citation-lint.sh, and synchronized all 6 Progress Observatory panels and the Proof Atlas.",
+  "changes": [
+    "Generalized Osterwalder-Seiler transfer kernel K_beta(U_-, U_+) and proved finite-family, real-Haar, and complex-Haar positive-semidefiniteness on TorusPlaq d (2*m) in PhysProof/Physics/QFT/Constructive/WilsonOSTransferKernel.lean.",
+    "Proved 0 <= -log W(I,J)/(I*J) <= -log W(1,1) for all 1 <= I,J <= 2*m at beta > 0 in PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean.",
+    "Completed blocker re-derivation 6/8 on self_verification_chain (PhysProof/Foundations/Metatheory/Soundness.lean) and calibrated uniform_area_law_unconditional (PhysProof/Targets/GridAreaLaw.lean) in .sorry-db.",
+    "Wired enrich-references.py --audit-mismatches into scripts/citation-lint.sh, updated module_inventory in dashboard/src/data/glossary-coverage.json, and updated data/progress-evidence.json."
+  ],
+  "uncertainty": "Finite-volume transfer-kernel positivity and 2m x 2m logarithmic lower bounds hold for every even torus L = 2m at beta > 0, but strict positivity of the infinite-volume string tension sigma(beta) > 0 as m -> infinity and continuum OS reconstruction remain open.",
+  "next_decision": "Connect wilsonEvenTransferKernel_haar_complex_nonneg with SpectralCorrelationDecay.lean and WilsonTransferSquareRoot.lean to bound transfer-operator spectral gaps on TorusPlaq d (2*m).",
+  "evidence": [
+    {
+      "label": "Session 957 validation receipt",
+      "path": "META/even-torus-os-transfer-2026-10-16/validation.json"
+    },
+    {
+      "label": "Even-torus OS transfer kernel",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonOSTransferKernel.lean"
+    },
+    {
+      "label": "Even-torus rectangle string-tension bounds",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean"
+    },
+    {
+      "label": "Session 957 journal",
+      "path": "JOURNAL/session-957.md"
+    }
+  ],
+  "recorded_at": "2026-10-17T03:37:46.440858Z"
+}

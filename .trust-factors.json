@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-13T22:59:54.530191+00:00",
+  "generated": "2026-10-17T03:41:37.455422+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
@@ -4119,7 +4119,7 @@
         {
           "name": "native_decide",
           "value": 0.6,
-          "evidence": "native_decide at Foundations/ItFromBit/GapCorrectnessComputation.lean:1267"
+          "evidence": "native_decide at Foundations/ItFromBit/GapCorrectnessComputation.lean:1265"
         }
       ],
       "bonus": [
@@ -4148,7 +4148,7 @@
         {
           "name": "native_decide",
           "value": 0.6,
-          "evidence": "native_decide at Foundations/ItFromBit/GapCorrectnessComputation.lean:1287"
+          "evidence": "native_decide at Foundations/ItFromBit/GapCorrectnessComputation.lean:1285"
         }
       ],
       "bonus": [
@@ -9623,25 +9623,6 @@
       "cross_reports": []
     },
     {
-      "name": "HKTheory",
-      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
-      "factors": [
-        {
-          "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: borchers_wightman_hk_net"
-        }
-      ],
-      "bonus": [],
-      "score": 85.0,
-      "dominant_factor": "axiom_closure_min_level",
-      "cross_reports": []
-    },
-    {
       "name": "causalComplement",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
       "status": "done",
@@ -9662,6 +9643,25 @@
         }
       ],
       "score": 90.0,
+      "dominant_factor": "axiom_closure_min_level",
+      "cross_reports": []
+    },
+    {
+      "name": "HKTheory",
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "status": "done",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 0.85,
+          "evidence": "closure_source=exact; weakest axiom in node closure: borchers_wightman_hk_net"
+        }
+      ],
+      "bonus": [],
+      "score": 85.0,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -15758,7 +15758,7 @@
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-10-13T22:43:01.722687+00:00",
+    "prev_generated": "2026-10-17T02:58:06.086283+00:00",
     "prev_mean": 59.42,
     "mean_delta": 0.0,
     "changed": 0,

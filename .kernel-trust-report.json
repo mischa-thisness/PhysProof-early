@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-15T02:32:20.603094+00:00",
+  "generated": "2026-10-17T03:33:19.200907+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -1948,6 +1948,7 @@
     "PhysProof.Geometry.FiberBundle.LocalTriviality": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.MatrixHorizontalLift": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.NormedBaseAtlas": "kernel-pure",
+    "PhysProof.Geometry.FiberBundle.NormedBaseBundle": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.NormedBaseFrame": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.NormedBaseGeometry": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.NormedBasePullback": "kernel-pure",
@@ -2012,6 +2013,7 @@
     "PhysProof.Physics.GUT.Spin10Model": "compiler-trusted-transitive",
     "PhysProof.Physics.GUT.StandardModelGroup": "kernel-pure",
     "PhysProof.Physics.GUT.SymmetryBreaking": "kernel-pure",
+    "PhysProof.Physics.GUT.YukawaFermionMasses": "kernel-pure",
     "PhysProof.Physics.QFT.Axioms.CPTTheorem": "kernel-pure",
     "PhysProof.Physics.QFT.Axioms.CausalMixin": "kernel-pure",
     "PhysProof.Physics.QFT.Axioms.CausalStructure": "kernel-pure",
@@ -2041,6 +2043,7 @@
     "PhysProof.Physics.QFT.Constructive.RectangleHaarPoint": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.RenormalizationGroup": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.RenormalizationGroupStatementAudit": "kernel-pure",
+    "PhysProof.Physics.QFT.Constructive.SpectralCorrelationDecay": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.SymmetryRecovery": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.TransferMatrix": "kernel-pure",
@@ -2059,6 +2062,8 @@
     "PhysProof.Physics.QFT.Constructive.WilsonBlockTower": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonConfiguration": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonCovarianceComparison": "kernel-pure",
+    "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusLinkReflection": "kernel-pure",
+    "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusRectangleTower": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusReflection": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonFiniteTorusSign": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonFullPlaquetteSign": "kernel-pure",
@@ -2072,6 +2077,7 @@
     "PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionBounds": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionPositivity": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonLoopSelection": "kernel-pure",
+    "PhysProof.Physics.QFT.Constructive.WilsonOSTransferKernel": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonOpenPathSelection": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph": "kernel-pure",
@@ -2091,6 +2097,7 @@
     "PhysProof.Physics.QFT.Constructive.WilsonTorusNondegenerate": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonTorusReflection": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry": "kernel-pure",
+    "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FockSpace": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.ScalarField": "kernel-pure",
@@ -2154,6 +2161,7 @@
     "PhysProof.Physics.Quantum.MerminGHZ": "kernel-pure",
     "PhysProof.Physics.Quantum.Pauli": "kernel-pure",
     "PhysProof.Physics.Quantum.PauliCHSH": "kernel-pure",
+    "PhysProof.Physics.Quantum.PostselectedTeleportation": "kernel-pure",
     "PhysProof.Physics.Quantum.SchrodingerEquation": "kernel-pure",
     "PhysProof.Physics.Quantum.SingletBorn": "kernel-pure",
     "PhysProof.Physics.Quantum.SuperdenseCoding": "kernel-pure",
@@ -2300,9 +2308,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 746,
-    "modules": 746,
-    "import_edges": 1676,
+    "files_scanned": 754,
+    "modules": 754,
+    "import_edges": 1704,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2321,12 +2329,12 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 671,
+      "kernel-pure": 679,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 69
     },
     "module_tier_pct": {
-      "kernel-pure": 89.9,
+      "kernel-pure": 90.1,
       "compiler-trusted-direct": 0.8,
       "compiler-trusted-transitive": 9.2
     },

@@ -84,6 +84,13 @@
 
 ---
 
+### Heartbeat 743
+**2026-10-16 21:38 · session 957 · when the four-panel model becomes every even span**
+
+For several sessions our Osterwalder–Seiler transfer kernel lived on a single $4^4$ torus: a four-panel scale model of a suspension bridge where you could count every cable by hand and verify that the midplane springs were positive-semidefinite. What changed in Session 957 is that the geometric reflection partition in `WilsonEvenTorusLinkReflection.lean` already knew how to fold *any* even torus $\mathbb{Z}_{2m}^d$ across its midplane $\{0, m\}$; the transfer kernel in `WilsonOSTransferKernel.lean` only needed to stop asking whether $2m = 4$ and trust the seven-way partition directly. Once the half-action damping $e^{-\beta S_{\text{half}}(U_\pm)}$ and the crossing-plaquette product $\prod_p \exp(\beta \operatorname{Re}\operatorname{Tr}(U_-(p)U_+(p)^\dagger))$ were phrased over `TorusPlaq d (2 * m)`, Schur's product theorem carried positive-semidefiniteness across every dimension $d$ and every even span $L = 2m$ at once, and the $2m \times 2m$ rectangle tower immediately yielded the two-sided effective string-tension sandwich $0 \le -\log W(I,J)/(I \cdot J) \le -\log W(1,1)$.
+
+*In plain language:* A scale model proves that a four-panel bridge holds together; parametrizing the hinge geometry proves that the same suspension law holds for any even number of panels without re-testing each span by hand. (Analogy confidence: 92/100 — breaks down where discrete mechanical cables obey linear Hooke's law, whereas lattice gauge links integrate non-abelian $U(N)$ and $SU(2)$ holonomies against Haar measure via character expansions.)
+
 ### Heartbeat 742
 **2026-10-14 19:26 · session 956 · Claude Fable: when the label-maker swaps the museum plaques**
 

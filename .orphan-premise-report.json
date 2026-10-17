@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-15T02:32:18.212779+00:00",
+  "generated": "2026-10-17T03:33:15.785690+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -351,6 +351,64 @@
       "signature_preview": "{\u03b9 : Type*} {p : S \u2192 \u211d} {G : \u03b9 \u2192 S \u2192 \u211d} {A : Set S} (hf : FaithfulProxy p G A) {x : S} (hx : x \u2208 A) (hmax : IsMaxOn p A x) : \u2203 z \u2208 A, \u2200 i, IsMaxOn (G i) A z := \u27e8x, hx, hf x hx hmax\u27e9"
     },
     {
+      "name": "PhysProof.YukawaFermionMasses.chargeConjDoublet_su2Action",
+      "file": "PhysProof/Physics/GUT/YukawaFermionMasses.lean",
+      "line": 156,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.YukawaFermionMasses.IsSU2Symplectic"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.YukawaFermionMasses.IsSU2Symplectic",
+          "base": "IsSU2Symplectic",
+          "bracket": "(",
+          "binder": "hU : IsSU2Symplectic U",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/GUT/YukawaFermionMasses.lean:150",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{U : Matrix (Fin 2) (Fin 2) \u2102} (hU : IsSU2Symplectic U) (\u03a6 : HiggsDoublet) : chargeConjDoublet (su2Action U \u03a6) = su2Action U (chargeConjDoublet \u03a6) := by rcases hU with \u27e8h00, h01\u27e9 have h11 : star (U 1 1) = U 0 0 := by rw "
+    },
+    {
+      "name": "PhysProof.YukawaFermionMasses.upYukawaTerm_su2_invariant",
+      "file": "PhysProof/Physics/GUT/YukawaFermionMasses.lean",
+      "line": 265,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.YukawaFermionMasses.IsSU2Symplectic"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.YukawaFermionMasses.IsSU2Symplectic",
+          "base": "IsSU2Symplectic",
+          "bracket": "(",
+          "binder": "hSymp : IsSU2Symplectic U",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/GUT/YukawaFermionMasses.lean:150",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{U : Matrix (Fin 2) (Fin 2) \u2102} (hU : U \u2208 Matrix.unitaryGroup (Fin 2) \u2102) (hSymp : IsSU2Symplectic U) (yu : \u211d) (QL : FermionDoublet) (\u03a6 : HiggsDoublet) (uR : FermionSinglet) : upYukawaTerm yu (su2Action U QL) (su2Action U "
+    },
+    {
       "name": "PhysProof.clustering_squared_bound",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
       "line": 1197,
@@ -407,6 +465,35 @@
         }
       ],
       "signature_preview": "(m C : \u211d) (\u03b7 : \u211d \u2192 \u211d) (hclust : ExponentialClustering m \u03b7) (hC : 0 < C) : \u2200 r, 0 < r \u2192 C * \u03b7 r ^ 2 \u2264 petzRecoveryBound m C r := by intro r hr unfold petzRecoveryBound exact mul_le_mul_of_nonneg_left (clustering_squared_b"
+    },
+    {
+      "name": "PhysProof.WilsonEvenTorusLinkReflection.crossingPlaqEven_not_positive",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusLinkReflection.lean",
+      "line": 691,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.WilsonEvenTorusLinkReflection.CrossingPlaqEven"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.WilsonEvenTorusLinkReflection.CrossingPlaqEven",
+          "base": "CrossingPlaqEven",
+          "bracket": "(",
+          "binder": "hp : CrossingPlaqEven m \u03bd p",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusLinkReflection.lean:665",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(\u03bd : Fin d) (p : TorusPlaq d (2 * m)) (hp : CrossingPlaqEven m \u03bd p) : \u00ac PositivePlaqEven m \u03bd p := by simpa only [PositivePlaqEven, if_pos hp.1] using even_crossing_not_normal (p.1 \u03bd) hp.2"
     },
     {
       "name": "PhysProof.WilsonEvenTorusReflection.boundaryPlaqEven_support",
@@ -3938,6 +4025,16 @@
       "is_opaque_prop": false
     },
     {
+      "symbol": "PhysProof.YukawaFermionMasses.IsSU2Symplectic",
+      "base": "IsSU2Symplectic",
+      "state": "unsuppliable",
+      "defined_kind": "def",
+      "defined_at": "PhysProof/Physics/GUT/YukawaFermionMasses.lean:150",
+      "consumer_count": 2,
+      "producer_count": 0,
+      "is_opaque_prop": false
+    },
+    {
       "symbol": "PhysProof.Analysis.IsHilbertSchmidt",
       "base": "IsHilbertSchmidt",
       "state": "unsuppliable",
@@ -4138,6 +4235,16 @@
       "is_opaque_prop": false
     },
     {
+      "symbol": "PhysProof.WilsonEvenTorusLinkReflection.CrossingPlaqEven",
+      "base": "CrossingPlaqEven",
+      "state": "unsuppliable",
+      "defined_kind": "def",
+      "defined_at": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusLinkReflection.lean:665",
+      "consumer_count": 1,
+      "producer_count": 0,
+      "is_opaque_prop": false
+    },
+    {
       "symbol": "PhysProof.WilsonEvenTorusReflection.BoundaryPlaqEven",
       "base": "BoundaryPlaqEven",
       "state": "unsuppliable",
@@ -4180,28 +4287,28 @@
   ],
   "skipped_external": {
     "distinct_symbols": 290,
-    "total_occurrences": 10232,
+    "total_occurrences": 10537,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
+      [
+        "Fin",
+        860
+      ],
       [
         "List",
         811
       ],
       [
-        "Fin",
-        712
-      ],
-      [
         "Finset",
-        601
+        619
       ],
       [
         "Set",
-        526
+        533
       ],
       [
         "Measurable",
-        460
+        494
       ],
       [
         "Nat",
@@ -4217,15 +4324,15 @@
       ],
       [
         "Fintype",
-        298
+        319
       ],
       [
         "Matrix",
-        267
+        271
       ],
       [
         "E",
-        250
+        258
       ],
       [
         "TopologicalSpace",
@@ -4241,19 +4348,19 @@
       ],
       [
         "MeasurableSet",
-        208
+        210
       ],
       [
         "DecidableEq",
-        175
+        176
+      ],
+      [
+        "NeZero",
+        150
       ],
       [
         "Continuous",
         143
-      ],
-      [
-        "NeZero",
-        135
       ],
       [
         "Group",
@@ -4268,6 +4375,10 @@
         110
       ],
       [
+        "Measure",
+        109
+      ],
+      [
         "P",
         109
       ],
@@ -4278,10 +4389,6 @@
       [
         "UInt8",
         105
-      ],
-      [
-        "Measure",
-        95
       ],
       [
         "HasDerivWithinAt",
@@ -4306,13 +4413,13 @@
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 136,
-    "total_occurrences": 3646,
+    "distinct_symbols": 145,
+    "total_occurrences": 3836,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
         "H",
-        1105
+        1120
       ],
       [
         "L",
@@ -4320,11 +4427,11 @@
       ],
       [
         "ConfigSpace",
-        205
+        212
       ],
       [
         "Site",
-        173
+        207
       ],
       [
         "K",
@@ -4336,7 +4443,15 @@
       ],
       [
         "TorusPlaq",
-        80
+        84
+      ],
+      [
+        "GaugeGroup",
+        78
+      ],
+      [
+        "Edge",
+        75
       ],
       [
         "F",
@@ -4347,12 +4462,12 @@
         66
       ],
       [
-        "GaugeGroup",
-        66
+        "QuaternionSphere",
+        58
       ],
       [
-        "Edge",
-        64
+        "unitary",
+        57
       ],
       [
         "Configuration",
@@ -4360,10 +4475,6 @@
       ],
       [
         "domain",
-        54
-      ],
-      [
-        "QuaternionSphere",
         54
       ],
       [
@@ -4375,16 +4486,16 @@
         50
       ],
       [
-        "unitary",
-        49
-      ],
-      [
         "FiniteSpectrum",
         41
       ],
       [
         "Activation",
         38
+      ],
+      [
+        "Space",
+        36
       ],
       [
         "Itinerary",
@@ -4401,10 +4512,6 @@
       [
         "QuantumState",
         35
-      ],
-      [
-        "Space",
-        33
       ],
       [
         "SourceSpinBasis",
@@ -4490,27 +4597,27 @@
     ]
   },
   "stats": {
-    "files_scanned": 746,
-    "declarations_parsed": 20130,
-    "prop_valued_defs": 124,
+    "files_scanned": 754,
+    "declarations_parsed": 20594,
+    "prop_valued_defs": 125,
     "prop_def_unfoldings": 143,
-    "definition_sites": 4752,
-    "producer_symbols": 1655,
-    "theorems_with_premises": 7969,
+    "definition_sites": 4876,
+    "producer_symbols": 1666,
+    "theorems_with_premises": 8219,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 3646,
+    "data_alias_premises_skipped": 3836,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
-    "findings_total": 84,
+    "findings_total": 87,
     "by_tier": {
-      "unreachable_theorem": 21,
+      "unreachable_theorem": 24,
       "premise_currently_unsuppliable": 63
     },
     "by_severity": {
-      "high": 21,
+      "high": 24,
       "medium": 63
     },
-    "closed_unreachable": 21,
+    "closed_unreachable": 24,
     "done_and_unreachable": 6
   }
 }

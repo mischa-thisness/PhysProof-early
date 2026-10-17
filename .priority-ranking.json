@@ -1,12 +1,32 @@
 {
-  "generated": "2026-10-13T16:58:04.316113",
+  "generated": "2026-10-16T21:39:20.724924",
   "total_scored": 8,
   "frontier_count": 0,
   "targets": [
     {
+      "name": "horizontalLift_unique",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1620,
+      "kind": "theorem",
+      "difficulty": "hard",
+      "score": 61,
+      "components": {
+        "base": 71,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
+    },
+    {
       "name": "horizontalLift_exists_unconditional",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1599,
+      "line": 1598,
       "kind": "theorem",
       "difficulty": "unknown",
       "score": 60,
@@ -26,7 +46,7 @@
     {
       "name": "Wightman_massGap_implies_OS_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 2072,
+      "line": 2068,
       "kind": "theorem",
       "difficulty": "very-hard",
       "score": 54,
@@ -52,46 +72,6 @@
       "score": 50,
       "components": {
         "base": 60,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
-    },
-    {
-      "name": "self_verification_chain",
-      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 574,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": 44,
-      "components": {
-        "base": 54,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
-    },
-    {
-      "name": "horizontalLift_unique",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1621,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 40,
-      "components": {
-        "base": 50,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -132,6 +112,26 @@
       "score": 40,
       "components": {
         "base": 50,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
+    },
+    {
+      "name": "self_verification_chain",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 574,
+      "kind": "theorem",
+      "difficulty": "very-hard",
+      "score": 8,
+      "components": {
+        "base": 18,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,

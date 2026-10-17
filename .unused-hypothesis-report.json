@@ -1,10 +1,10 @@
 {
-  "generated": "2026-10-13T22:59:41.803986+00:00",
+  "generated": "2026-10-17T03:41:23.028454+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 215,
+      "line": 212,
       "unused": [
         "hd",
         "family",
@@ -18,7 +18,7 @@
     {
       "name": "thermodynamic_limit_preserves_OS",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 243,
+      "line": 240,
       "unused": [
         "hd",
         "family",
@@ -32,7 +32,7 @@
     {
       "name": "thermodynamic_limit_preserves_gap",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 265,
+      "line": 262,
       "unused": [
         "hd",
         "h\u0394\u2080",
@@ -72,7 +72,7 @@
     {
       "name": "born_probability_consistent_with_QM",
       "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
-      "line": 385,
+      "line": 379,
       "unused": [
         "h\u03c6"
       ],
@@ -84,7 +84,7 @@
     {
       "name": "compactSelfAdjoint_spectralDecomp",
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 425,
+      "line": 420,
       "unused": [
         "hcompact"
       ],
@@ -96,7 +96,7 @@
     {
       "name": "cpt_translation_inner_product",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1793,
+      "line": 1786,
       "unused": [
         "hv"
       ],
@@ -108,7 +108,7 @@
     {
       "name": "envariance_equal_coefficients",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 974,
+      "line": 958,
       "unused": [
         "hd"
       ],
@@ -144,7 +144,7 @@
     {
       "name": "polyEvalBound_pointwise",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5480,
+      "line": 5478,
       "unused": [
         "hM"
       ],
@@ -156,7 +156,7 @@
     {
       "name": "spectralGenerator_extends_borel",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2165,
+      "line": 2159,
       "unused": [
         "hG"
       ],
@@ -263,7 +263,7 @@
     {
       "name": "bfMultiStep_bfSplitR",
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1105,
+      "line": 1092,
       "unused": [
         "hd1",
         "hd2",
@@ -308,7 +308,7 @@
     {
       "name": "born_rule_from_envariance",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 1090,
+      "line": 1074,
       "unused": [
         "hd",
         "hprob_nonneg",
@@ -336,7 +336,7 @@
     {
       "name": "phases14_phase6_gives_expected",
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
-      "line": 1068,
+      "line": 1066,
       "unused": [
         "hc8",
         "hc9",
@@ -392,7 +392,7 @@
     {
       "name": "Measurement.addValues_interval_contains",
       "file": "PhysProof/Validation/Measurement.lean",
-      "line": 221,
+      "line": 219,
       "unused": [
         "hx",
         "hy"
@@ -405,7 +405,7 @@
     {
       "name": "Measurement.subValues_interval_contains",
       "file": "PhysProof/Validation/Measurement.lean",
-      "line": 303,
+      "line": 301,
       "unused": [
         "hx",
         "hy"
@@ -522,7 +522,7 @@
     {
       "name": "cauchySeq_stepApprox_fixed",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1262,
+      "line": 1261,
       "unused": [
         "hC",
         "hf"
@@ -561,7 +561,7 @@
     {
       "name": "dynkinType_rank_dim_classifies",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 718,
+      "line": 710,
       "unused": [
         "hr",
         "hd"
@@ -570,6 +570,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   cases \u03c3 <;> cases \u03c4 <;>     simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision] <;>     first       | rfl       | omega       | nlinarith  "
+    },
+    {
+      "name": "effective_stringTension_even_box_bounds",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
+      "line": 609,
+      "unused": [
+        "hI1",
+        "hJ1"
+      ],
+      "total_hypotheses": 10,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "2) (torusPlaquettes d (2 * m)) \u03b2 x \u03bc \u03bd I J) /           ((I : \u211d) * (J : \u211d)) \u2227       -Real.log (wilsonW (N := 2) (torusPlaquettes d (2 * m)) \u03b2 x \u03bc \u03bd I J) /      "
     },
     {
       "name": "eigenvalues_in_top_range_ge_bottom",
@@ -743,7 +756,7 @@
     {
       "name": "neural_certified_gap_detection",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 6239,
+      "line": 6237,
       "unused": [
         "hn",
         "h\u03b5"
@@ -834,7 +847,7 @@
     {
       "name": "redundancy_scales_linearly",
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 341,
+      "line": 337,
       "unused": [
         "h\u03b4",
         "h\u03b41"
@@ -1029,7 +1042,7 @@
     {
       "name": "tooth_eq_right",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 1439,
+      "line": 1437,
       "unused": [
         "hx0",
         "hx1"
@@ -1051,6 +1064,32 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by      have hcpt : IsCompact (Set.Icc a b) := isCompact_Icc   have hunif : UniformContinuousOn f (Set.Icc a b) :=     hcpt.uniformContinuousOn_of_continuous hf"
+    },
+    {
+      "name": "wilsonW_half_box_lower",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
+      "line": 511,
+      "unused": [
+        "hI",
+        "hJ"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "2) (torusPlaquettes d (2 * m)) \u03b2 x \u03bc \u03bd 1 1 ^ (I * J) \u2264       wilsonW (N := 2) (torusPlaquettes d (2 * m)) \u03b2 x \u03bc \u03bd I J :=   wilsonW_even_box_lower h\u03b2 x \u03bc \u03bd h\u03bc\u03bd I"
+    },
+    {
+      "name": "wilsonW_half_box_pos",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
+      "line": 520,
+      "unused": [
+        "hI",
+        "hJ"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "2) (torusPlaquettes d (2 * m)) \u03b2 x \u03bc \u03bd I J :=   wilsonW_even_box_pos h\u03b2 x \u03bc \u03bd h\u03bc\u03bd I J (by omega) (by omega)"
     },
     {
       "name": "AnalyticOrbit.expOrbit_term_deriv_norm_le",
@@ -1235,7 +1274,7 @@
     {
       "name": "approx_of_continuous",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 932,
+      "line": 930,
       "unused": [
         "hf"
       ],
@@ -1271,7 +1310,7 @@
     {
       "name": "bakryEmeryCurvature_SUN_pos",
       "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
-      "line": 380,
+      "line": 378,
       "unused": [
         "hN"
       ],
@@ -1295,7 +1334,7 @@
     {
       "name": "bfMultiStep_bfMoveL",
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 658,
+      "line": 645,
       "unused": [
         "hd"
       ],
@@ -1307,7 +1346,7 @@
     {
       "name": "bfMultiStep_bfMoveR",
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 939,
+      "line": 926,
       "unused": [
         "hd"
       ],
@@ -1319,7 +1358,7 @@
     {
       "name": "bisectInterval_sub_interval",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 244,
+      "line": 237,
       "unused": [
         "hle"
       ],
@@ -1331,7 +1370,7 @@
     {
       "name": "bisectStepsNeeded_mono",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 382,
+      "line": 375,
       "unused": [
         "hw"
       ],
@@ -1367,7 +1406,7 @@
     {
       "name": "born_rule_equal_coefficients",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 1010,
+      "line": 994,
       "unused": [
         "hprob_nonneg"
       ],
@@ -1571,7 +1610,7 @@
     {
       "name": "coordPolynomialFunction_uniform_relu_approximable_affine",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 1321,
+      "line": 1319,
       "unused": [
         "h\u03b5"
       ],
@@ -1583,7 +1622,7 @@
     {
       "name": "coordPolynomialFunction_uniform_relu_approximable_zero",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 1120,
+      "line": 1118,
       "unused": [
         "h\u03b5"
       ],
@@ -1595,7 +1634,7 @@
     {
       "name": "cosSq_le_of_arccos_le",
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 807,
+      "line": 799,
       "unused": [
         "h\u03b80"
       ],
@@ -1715,7 +1754,7 @@
     {
       "name": "det_surjective_onto_U1",
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1390,
+      "line": 1381,
       "unused": [
         "hn"
       ],
@@ -1811,7 +1850,7 @@
     {
       "name": "dynkinType_dimCollision_sound",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 738,
+      "line": 730,
       "unused": [
         "h"
       ],
@@ -1855,6 +1894,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   field_simp"
+    },
+    {
+      "name": "even_crossing_not_normal",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusLinkReflection.lean",
+      "line": 125,
+      "unused": [
+        "h"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   omega"
     },
     {
       "name": "every_visibility_attainable",
@@ -1919,7 +1970,7 @@
     {
       "name": "exists_yarotsky_precision",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5422,
+      "line": 5420,
       "unused": [
         "hC"
       ],
@@ -1975,6 +2026,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hT : (T : H \u2192\u2097[\u2102] H).IsSymmetric := hsa.isSymmetric   have h_inj : Function.Injective       (fun j : Fin m =>         (\u27e8j, by omega\u27e9 : Fin (Module.fin"
+    },
+    {
+      "name": "first_isolated",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonFiniteTorusSign.lean",
+      "line": 41,
+      "unused": [
+        "hL"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rcases p with \u27e8x, \u27e8\u27e8\u03bc, \u03bd\u27e9, h\u03bc\u03bd\u27e9\u27e9   change (shift x \u03bc, \u03bd) \u2260 (x, \u03bc) \u2227 (shift x \u03bd, \u03bc) \u2260 (x, \u03bc) \u2227     (x, \u03bd) \u2260 (x, \u03bc)   refine \u27e8fun h => (ne_of_gt h\u03bc\u03bd) (congrA"
     },
     {
       "name": "flux_quantized",
@@ -2039,7 +2102,7 @@
     {
       "name": "gapDetectorBitmap_correct",
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 489,
+      "line": 486,
       "unused": [
         "hfuel"
       ],
@@ -2051,7 +2114,7 @@
     {
       "name": "generic_quantum_darwinism",
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 508,
+      "line": 504,
       "unused": [
         "hsys"
       ],
@@ -2063,7 +2126,7 @@
     {
       "name": "geometric_cauchy_bound",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 339,
+      "line": 336,
       "unused": [
         "hm"
       ],
@@ -2111,7 +2174,7 @@
     {
       "name": "gramResolvent_pow_maps_to_domain",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1045,
+      "line": 1041,
       "unused": [
         "hn"
       ],
@@ -2243,7 +2306,7 @@
     {
       "name": "hasMassGap_of_dirichletFormLink",
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 1402,
+      "line": 1401,
       "unused": [
         "h\u03b1"
       ],
@@ -2251,6 +2314,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "\u27e8by linarith, hlink.1, hlink.2\u27e9"
+    },
+    {
+      "name": "higgsMass_sq",
+      "file": "PhysProof/Physics/GUT/ElectroweakHiggs.lean",
+      "line": 256,
+      "unused": [
+        "hlam"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold higgsMass higgsMassSq   rw [mul_pow, Real.sq_sqrt (by linarith)]"
     },
     {
       "name": "hille_yosida_reverse",
@@ -2337,9 +2412,21 @@
       "proof_preview": "by   have heq (p : X \u00d7 X) :       f p.1 * f p.2 * ((t * dotKernel \u03c6 p.1 p.2) ^ n / n.factorial) =         (t ^ n / n.factorial) * (f p.1 * f p.2 * dotKernel \u03c6 p"
     },
     {
+      "name": "integral_exp_term_eq_sum_mul_expFeatureCoeff",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferSquareRoot.lean",
+      "line": 151,
+      "unused": [
+        "ht"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have heq (p : X \u00d7 X) :       f p.1 * g p.2 * ((t * dotKernel \u03c6 p.1 p.2) ^ n / n.factorial) =         (t ^ n / n.factorial) * (f p.1 * g p.2 * dotKernel \u03c6 p"
+    },
+    {
       "name": "interlace_step_core",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 2231,
+      "line": 2224,
       "unused": [
         "hb0"
       ],
@@ -2375,7 +2462,7 @@
     {
       "name": "killingForm_negative_definite",
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1321,
+      "line": 1312,
       "unused": [
         "hn"
       ],
@@ -2423,7 +2510,7 @@
     {
       "name": "landauerBound_pos",
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 470,
+      "line": 458,
       "unused": [
         "hn"
       ],
@@ -2459,7 +2546,7 @@
     {
       "name": "latticeMassGap_pos",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 558,
+      "line": 554,
       "unused": [
         "hev\u2081"
       ],
@@ -2471,7 +2558,7 @@
     {
       "name": "lattice_massGap_uniform_hbound_unsatisfiable",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1561,
+      "line": 1556,
       "unused": [
         "h\u0394\u2080"
       ],
@@ -2543,7 +2630,7 @@
     {
       "name": "mathlib_debt_spectralMeasure_Ici_nonzero_of_excited",
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 591,
+      "line": 590,
       "unused": [
         "h\u0394_pos"
       ],
@@ -2563,6 +2650,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hcoeff := concatCoeff_eqOn_left A\u2081 A\u2082 T\u2081 hseam      have hL : \u2200 t \u2208 Set.Icc (0 : \u211d) T\u2081,       HasDerivWithinAt g\u2081 (-(concatCoeff A\u2081 A\u2082 T\u2081 t * g\u2081 t))  "
+    },
+    {
+      "name": "meanConditionalScore_le_of_uniform",
+      "file": "PhysProof/Physics/Quantum/PostselectedTeleportation.lean",
+      "line": 260,
+      "unused": [
+        "hp"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [meanConditionalScore_eq_pooled_of_uniform C p huniform]   apply pooledScore_le   rwa [sixStateSuccess_eq_of_uniform C p huniform]"
     },
     {
       "name": "minSufficientFraction_ge_inv_card",
@@ -2663,7 +2762,7 @@
     {
       "name": "multivariate_UAT_relu_mlp_certified",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5950,
+      "line": 5948,
       "unused": [
         "hn"
       ],
@@ -2675,7 +2774,7 @@
     {
       "name": "no_broadcast_superposition",
       "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
-      "line": 346,
+      "line": 330,
       "unused": [
         "h\u03b1\u03b2"
       ],
@@ -2747,7 +2846,7 @@
     {
       "name": "norm_offDiagIntegral_le_of_norm_le_inv",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2236,
+      "line": 2223,
       "unused": [
         "hw"
       ],
@@ -2759,7 +2858,7 @@
     {
       "name": "norm_offDiagIntegral_left_le_of_norm_le_inv",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2390,
+      "line": 2377,
       "unused": [
         "hw"
       ],
@@ -2805,6 +2904,18 @@
       "proof_preview": "by   obtain \u27e8k, hk, rfl\u27e9 := List.mem_map.mp heb   have hk' : k < a := List.mem_range.mp hk   have hk0 : k = 0 := by omega   subst k   simp [shiftBy, hx]"
     },
     {
+      "name": "normal_leg_internalEven",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
+      "line": 175,
+      "unused": [
+        "ha"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8k, hk, rfl\u27e9 := List.mem_map.mp heb   have hk' : k < a := List.mem_range.mp hk   have hlt : 1 + k < 2 * m := by omega   have hcast : (1 : ZMod (2 * "
+    },
+    {
       "name": "normal_leg_mem_closedPositive",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonReflectedRectangle.lean",
       "line": 297,
@@ -2817,9 +2928,21 @@
       "proof_preview": "by   obtain \u27e8k, hk, rfl\u27e9 := List.mem_map.mp heb   have hk' : k < a := List.mem_range.mp hk   have hk01 : k = 0 \u2228 k = 1 := by omega   rcases hk01 with rfl | rfl "
     },
     {
+      "name": "normal_leg_mem_closedPositiveEven",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
+      "line": 61,
+      "unused": [
+        "ha"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8k, hk, rfl\u27e9 := List.mem_map.mp heb   have hk' : k < a := List.mem_range.mp hk   have hlt : k < 2 * m := by omega   rw [closedPositiveEven_iff]   si"
+    },
+    {
       "name": "normalized_T_images_orthonormal",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 478,
+      "line": 462,
       "unused": [
         "hk"
       ],
@@ -2831,7 +2954,7 @@
     {
       "name": "null_orthogonal_vanish",
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 270,
+      "line": 269,
       "unused": [
         "horth"
       ],
@@ -2839,6 +2962,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by      have huv_null : isNull (u + v) := by     unfold isNull SymBilinForm.eval at hu hv \u22a2     rw [minkowskiMetric.add_left u v (u + v), minkowskiMetric.add_ri"
+    },
+    {
+      "name": "odd_extent_step",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
+      "line": 367,
+      "unused": [
+        "hodd"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rcases eq_or_lt_of_le h\u2081 with hzero | hpos   \u00b7 have hpow : (0 : \u211d) ^ (a + a + 1) = 0 := zero_pow (by omega)     linarith [hpow \u25b8 (show w\u2081 ^ (a + a + 1) = 0"
     },
     {
       "name": "orthProj_ext",
@@ -2903,7 +3038,7 @@
     {
       "name": "petzRecoveryBound_antitone",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1185,
+      "line": 1181,
       "unused": [
         "hm"
       ],
@@ -2915,7 +3050,7 @@
     {
       "name": "plaquette_isEmpty_of_le_one",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 346,
+      "line": 342,
       "unused": [
         "hd"
       ],
@@ -2951,7 +3086,7 @@
     {
       "name": "positiveSelfAdjoint_sqrtExists",
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 462,
+      "line": 457,
       "unused": [
         "hcompact"
       ],
@@ -3023,7 +3158,7 @@
     {
       "name": "preimage_band_empty",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 895,
+      "line": 889,
       "unused": [
         "hk'"
       ],
@@ -3083,7 +3218,7 @@
     {
       "name": "quantumMutualInfo_nonneg",
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 817,
+      "line": 809,
       "unused": [
         "h_subadditive"
       ],
@@ -3179,7 +3314,7 @@
     {
       "name": "relu_multiplication_of_yarotsky",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5287,
+      "line": 5285,
       "unused": [
         "hM"
       ],
@@ -3191,7 +3326,7 @@
     {
       "name": "relu_pos_neg_offset",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3253,
+      "line": 3251,
       "unused": [
         "hc"
       ],
@@ -3203,7 +3338,7 @@
     {
       "name": "relu_squaring_of_yarotsky_k1",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 4715,
+      "line": 4713,
       "unused": [
         "hM"
       ],
@@ -3247,6 +3382,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hD : 0 < T - 2 * \u03b5 := by linarith   have key : \u2200 u : \u211d, (u < 0 \u2228 1 < u) \u2192 deriv Real.smoothTransition u = 0 := by     rintro u (hu | hu)     \u00b7 have : "
+    },
+    {
+      "name": "restricted_symbol_bound",
+      "file": "PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean",
+      "line": 72,
+      "unused": [
+        "h\u03c4"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   by_cases hx : x \u2208 Ici \u0394   \u00b7 rw [indicator_of_mem hx, one_mul]     simp only [laplaceKernelC, Complex.norm_real, Real.norm_eq_abs, Real.abs_exp]     apply R"
     },
     {
       "name": "restsAtEnds_covers_of_lt",
@@ -3299,7 +3446,7 @@
     {
       "name": "scanBodyPrefix_run",
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
-      "line": 608,
+      "line": 606,
       "unused": [
         "hctr"
       ],
@@ -3323,7 +3470,7 @@
     {
       "name": "schwinger_two_point_decay",
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 315,
+      "line": 314,
       "unused": [
         "h\u0394"
       ],
@@ -3443,7 +3590,7 @@
     {
       "name": "spectrum_avoids_gap",
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 222,
+      "line": 221,
       "unused": [
         "hr_lt"
       ],
@@ -3455,7 +3602,7 @@
     {
       "name": "spectrum_avoids_gapB",
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 354,
+      "line": 353,
       "unused": [
         "hr_lt"
       ],
@@ -3539,7 +3686,7 @@
     {
       "name": "subadditivity_from_strongSubadditivity",
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 1091,
+      "line": 1083,
       "unused": [
         "hSSA"
       ],
@@ -3561,6 +3708,18 @@
       "proof_preview": "by   let states := fun i => (s.put src (List.replicate (a-i) true)).put counter (List.replicate (b-i) true)   have h := scan_indexed counter (pop src) b states "
     },
     {
+      "name": "sum_exp_coefficient_nonneg",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonOSTransferKernel.lean",
+      "line": 114,
+      "unused": [
+        "ht"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hterm (x y : X) :       f x * f y * ((t * dotKernel \u03c6 x y) ^ n / n.factorial) =         (t ^ n / n.factorial) * (f x * f y * dotKernel \u03c6 x y ^ n) := b"
+    },
+    {
       "name": "surj_of_trace_pos",
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
       "line": 1265,
@@ -3575,7 +3734,7 @@
     {
       "name": "survivalAngle_hasDerivAt_lobe",
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 985,
+      "line": 977,
       "unused": [
         "hlt"
       ],
@@ -3595,6 +3754,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   obtain \u27e8k, _, rfl\u27e9 := List.mem_map.mp heb   have ha01 : a = 0 \u2228 a = 1 := by omega   rcases ha01 with rfl | rfl <;> norm_num [shiftBy, hx, h\u03bc, h\u03bc.symm]"
+    },
+    {
+      "name": "tangent_leg_internalEven",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
+      "line": 191,
+      "unused": [
+        "ha"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8k, _, rfl\u27e9 := List.mem_map.mp heb   have hlt : 1 + a < 2 * m := by omega   have hcast : (1 : ZMod (2 * m)) + (a : ZMod (2 * m)) = ((1 + a : \u2115) : ZM"
     },
     {
       "name": "tangent_leg_mem_closedPositive",
@@ -3659,7 +3830,7 @@
     {
       "name": "timeTranslateTestFn_preserves_positiveTime",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 551,
+      "line": 547,
       "unused": [
         "h\u03c4"
       ],
@@ -3683,7 +3854,7 @@
     {
       "name": "tooth_eq_left",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 1428,
+      "line": 1426,
       "unused": [
         "hx1"
       ],
@@ -3695,7 +3866,7 @@
     {
       "name": "tooth_on_right_dyadic_subinterval",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 1484,
+      "line": 1482,
       "unused": [
         "hj_hi"
       ],
@@ -3703,6 +3874,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have h_pow_pos : (0 : \u211d) < 2 ^ K := by positivity   have h_pow_pred_pos : (0 : \u211d) < (2 : \u211d) ^ (K - 1) := by positivity   have h_pow_succ : (2 : \u211d) ^ K = 2 "
+    },
+    {
+      "name": "torusPlaquettes_empty_of_lt_two",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonFiniteTorusSign.lean",
+      "line": 186,
+      "unused": [
+        "hd"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [Finset.eq_empty_iff_forall_notMem]   intro q hq   obtain \u27e8\u27e8x, \u27e8\u27e8\u03bc, \u03bd\u27e9, h\u03bc\u03bd\u27e9\u27e9, _\u27e9 := (mem_torusPlaquettes q).mp hq   have hmn : \u03bc.val < \u03bd.val := h\u03bc\u03bd   h"
     },
     {
       "name": "transport_const_eq_exp",
@@ -3731,7 +3914,7 @@
     {
       "name": "uniformPLApprox_eq_active_sum_on_subinterval",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3653,
+      "line": 3651,
       "unused": [
         "hj"
       ],
@@ -3743,7 +3926,7 @@
     {
       "name": "uniformPLApprox_one_error_bound",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2974,
+      "line": 2972,
       "unused": [
         "hxM"
       ],
@@ -3755,7 +3938,7 @@
     {
       "name": "uniformPLApprox_two_error_bound",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3044,
+      "line": 3042,
       "unused": [
         "hxM"
       ],
@@ -3767,7 +3950,7 @@
     {
       "name": "uniformPLApprox_zero_error_bound",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2925,
+      "line": 2923,
       "unused": [
         "hxM"
       ],
@@ -3813,6 +3996,18 @@
       "proof_preview": "by   have hr := o.radius_pos   have habs : \u2016Complex.I * (s : \u2102)\u2016 = |s| := by     rw [norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]   h"
     },
     {
+      "name": "val_add_one_of_lt_half",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusReflection.lean",
+      "line": 136,
+      "unused": [
+        "hz"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hlt : z.val + 1 < 2 * m := by omega   have hcast : ((z.val + 1 : \u2115) : ZMod (2 * m)) = z + 1 := by     push_cast     rw [ZMod.natCast_zmod_val]   rw [\u2190"
+    },
+    {
       "name": "value_add_one_le",
       "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
       "line": 585,
@@ -3839,7 +4034,7 @@
     {
       "name": "wilsonAction_trivialConfig",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 523,
+      "line": 519,
       "unused": [
         "hdim"
       ],
@@ -3863,7 +4058,7 @@
     {
       "name": "yarotskyMLP_apply_eq_finSum",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 4431,
+      "line": 4429,
       "unused": [
         "fun"
       ],
@@ -3874,10 +4069,10 @@
     }
   ],
   "stats": {
-    "total_findings": 314,
+    "total_findings": 330,
     "findings_with_3plus": 17,
     "high_confidence": 14,
-    "low_confidence": 300,
+    "low_confidence": 316,
     "high_confidence_3plus": 3
   }
 }

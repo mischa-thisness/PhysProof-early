@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+  "reviewed_revision": "b1b15403c776e0e309f3e50c28265933c1612d93",
   "description": "Reviewed mathematical annotations. Counts, trust closures, dependency edges, and availability are computed from machine evidence; prose does not override missing or stale measurements.",
   "comparisons": [
     {
@@ -62,7 +62,7 @@
       "declaration": {
         "name": "PhysProof.stones_theorem_unconditional",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-        "line": 4854
+        "line": 4848
       },
       "summary": "Self-adjoint operators correspond bijectively to strongly continuous unitary groups, with exact generator agreement.",
       "assumption_categories": {},
@@ -74,7 +74,7 @@
       "declaration": {
         "name": "PhysProof.it_from_bit",
         "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
-        "line": 323
+        "line": 322
       },
       "summary": "For a finite natural-number spectrum and sufficient fuel, the proved Brainfuck program returns one exactly when the stated finite-gap predicate holds.",
       "assumption_categories": {},
@@ -111,7 +111,7 @@
       "declaration": {
         "name": "PhysProof.yang_mills_existence_and_mass_gap_unconditional",
         "file": "PhysProof/Targets/YangMillsMassGap.lean",
-        "line": 536
+        "line": 535
       },
       "summary": "The formal target packages a nontrivial Wightman theory, positive mass gap, and classical-limit relation.",
       "assumption_categories": {
@@ -126,7 +126,7 @@
       "declaration": {
         "name": "PhysProof.freeScalarField_isWightman",
         "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-        "line": 1498
+        "line": 1492
       },
       "summary": "The constructed free-field package satisfies the formal Wightman interface under its explicit project axioms.",
       "assumption_categories": {
@@ -375,6 +375,36 @@
         }
       ],
       "limits": "The finite-mass formula is specified from CODATA Eq. (30); the new proofs derive its algebraic consequences using the existing one-body energy. They do not derive that physical law from project axioms. The mass-ratio envelope [1836.15267, 1836.15268] contains the existing adjusted input. Higher-order recoil, radiation, nuclear size, covariance and a controlled physical remainder remain open. An existing observation gains one further failed comparison, not an extra benchmark row or project-axiom discharge. Source review, local compilation and independent replay are separate evidence."
+    },
+    {
+      "id": "even-torus-os-transfer-tower",
+      "label": "From side-four reflection to general even-torus transfer kernels and string-tension bounds",
+      "session": 957,
+      "before": "Osterwalder-Seiler transfer-kernel positivity was specialized to d = 4, L = 4, and rectangle bounds on general even tori stopped at raw power inequalities.",
+      "after": "For every dimension d and even side length L = 2m, the Wilson transfer kernel factors into boundary-damped half-actions and a positive-semidefinite kinetic kernel, while all rectangles 1 ≤ I, J ≤ 2m satisfy 0 ≤ -log W(I,J)/(I·J) ≤ -log W(1,1) at β > 0.",
+      "source": {
+        "name": "PhysProof.WilsonEvenTorusRectangleTower.effective_stringTension_even_box_bounds",
+        "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
+        "line": 609
+      },
+      "supporting_sources": [
+        {
+          "name": "PhysProof.WilsonOSTransferKernel.wilsonEvenOSKernel_quadratic_nonneg",
+          "file": "PhysProof/Physics/QFT/Constructive/WilsonOSTransferKernel.lean",
+          "line": 760
+        },
+        {
+          "name": "PhysProof.WilsonOSTransferKernel.wilsonEvenTransferKernel_haar_complex_nonneg",
+          "file": "PhysProof/Physics/QFT/Constructive/WilsonOSTransferKernel.lean",
+          "line": 796
+        },
+        {
+          "name": "PhysProof.WilsonEvenTorusRectangleTower.wilsonW_even_box_pos",
+          "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
+          "line": 501
+        }
+      ],
+      "limits": "Proves finite-volume transfer-kernel positive-semidefiniteness for general U(N) at β ≥ 0 and SU(2) logarithmic string-tension bounds on TorusPlaq d (2*m) for 1 ≤ I, J ≤ 2m at β > 0. Infinite-volume limit, strict positivity of the infinite-volume string tension σ(β) > 0, and continuum reconstruction remain open."
     }
   ],
   "reuse_candidates": [
@@ -422,7 +452,7 @@
       "target": {
         "name": "PhysProof.Constructive.WilsonLoopExpectation",
         "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-        "line": 716
+        "line": 714
       },
       "prerequisites": [
         {
@@ -442,7 +472,7 @@
         "file": ".roads.json",
         "line": 361
       },
-      "limits": "The road unit that would have given this interface a constructed instance, U4b-iii, was superseded on 2026-10-13 (Mischa's decision \"reflect\"; road-2026-08-26-003 is recorded as landed at its proven scope). For SU(2) on the side-4, d = 4 torus with the full action, all-rectangle positivity fails: W(5,5) = −β⁷/65536 + O(β⁹), at evidence grade, not kernel-checked (META/claude-project/m1-route-options-2026-10-12.md). So no honest instance with μ ≠ ν exists there; the μ = ν case gives only a vacuous W ≡ 1, and the interface now reads as infinite-volume. Strict positivity is proved for the specified single-plaquette SU(2) construction at β>0 and refuted at β=0, and for every unit plaquette under the full side-4 action (WilsonTorusSymmetry.four_plaqExpectation_pos). Positivity of rectangles on a finite box is the open road road-2026-10-13-001 (reflection positivity, Stage A). Movement is compared from before session 914: both recorded prerequisites were already proved then, so this interval has no newly cleared prerequisite for this target."
+      "limits": "The road unit that would have given this interface a constructed instance, U4b-iii, was superseded on 2026-10-13 (Mischa's decision \"reflect\"; road-2026-08-26-003 is recorded as landed at its proven scope). For SU(2) on the side-4, d = 4 torus with the full action, all-rectangle positivity fails: W(5,5) = −β⁷/65536 + O(β⁹), at evidence grade, not kernel-checked (META/claude-project/m1-route-options-2026-10-12.md). Stage A of road-2026-10-13-001 (reflection positivity and positivity of rectangles on an even torus for 1 ≤ I, J ≤ 2m) is now proved in WilsonEvenTorusRectangleTower.lean (wilsonW_even_box_pos, effective_stringTension_even_box_bounds) together with the general even-torus Osterwalder-Seiler transfer-kernel decomposition (WilsonOSTransferKernel.lean); infinite-volume and continuum limits remain open."
     }
   ],
   "dead_ends": [
@@ -454,7 +484,7 @@
       "witness": {
         "name": "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence_refuted",
         "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-        "line": 2151
+        "line": 2150
       },
       "retired_target": "weighted_stepFun_L2_convergence",
       "lesson": "At a Dirac spectral mass at 1/3, a bounded measurable symbol can defeat left-endpoint sampling. The project rebuilt the Borel calculus instead of trying to prove the false convergence claim.",
@@ -462,7 +492,7 @@
         {
           "name": "PhysProof.ProjectionValuedMeasure.stepApproxLimit_not_indicatorCalculus",
           "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-          "line": 3336
+          "line": 3335
         }
       ],
       "limits": "A failure of this sampling rule for general bounded measurable symbols. It does not refute the continuous-symbol case, Borel integration, or convergence for an appropriate different construction."
@@ -475,7 +505,7 @@
       "witness": {
         "name": "PhysProof.bisectLimit_is_eigenvalue_hypothesis_yields_false",
         "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-        "line": 987
+        "line": 980
       },
       "retired_target": "bisectLimit_is_eigenvalue_axiom",
       "lesson": "A rational symmetric 3×3 countermodel makes the algorithm converge to −1, which is not an eigenvalue. The repaired theorem retains unreduced tridiagonality.",
@@ -483,12 +513,12 @@
         {
           "name": "PhysProof.bisectNth_converges_to_ith_hypothesis_yields_false",
           "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-          "line": 994
+          "line": 987
         },
         {
           "name": "PhysProof.sturmCounterexample_not_unreducedTridiagonal",
           "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-          "line": 1047
+          "line": 1040
         }
       ],
       "limits": "This refutes the original unguarded algorithm claim. It does not show that spectra of general rational Hermitian matrices cannot be computed by another method."
@@ -501,7 +531,7 @@
       "witness": {
         "name": "PhysProof.hminors_forall_threshold_unsatisfiable",
         "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-        "line": 1069
+        "line": 1062
       },
       "retired_target": "Require every leading minor to be nonzero at every rational threshold",
       "lesson": "For a positive-dimensional rational Hermitian matrix, the first leading minor vanishes at its own diagonal entry. This attempted repair would have made the theorem vacuous.",
