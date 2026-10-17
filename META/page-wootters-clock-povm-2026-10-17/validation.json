@@ -1,0 +1,54 @@
+{
+  "task": "page-wootters-clock-povm-2026-10-17",
+  "base": "859b96dfef81e16890ff3da48723b809daeca0a7",
+  "dependency_task": "page-wootters-conditioning-2026-10-17",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/PageWoottersClockPOVM.lean": "555bfa56264bc75ade86d3c7619cd4d61b1f80ad41b79d2a6c93545b2c1ba412",
+    "PhysProof/Validation/PageWoottersClockPOVMBridge.lean": "8d00a4ea8fa709e00276fb27215e2d038bac7b3100a0690f42e4cae5cfd48c91"
+  },
+  "source_frozen": true,
+  "targeted_build": {
+    "attempt": "build-11",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Physics.Quantum.PageWoottersClockPOVM",
+      "PhysProof.Validation.PageWoottersClockPOVMBridge"
+    ],
+    "exit": 0,
+    "jobs": 8320,
+    "owned_warnings": 0
+  },
+  "full_build": {
+    "attempt": "build-full-01",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof",
+      "PhysProof.Physics.Quantum.PageWoottersClockPOVM",
+      "PhysProof.Validation.PageWoottersClockPOVMBridge"
+    ],
+    "exit": 0,
+    "jobs": 9083,
+    "root_linter_errors": 0
+  },
+  "preflight": {
+    "attempt": "build-preflight-01",
+    "kind": "no-build plan check, not the normal full build",
+    "exit": 0
+  },
+  "pure_kernel_guards": 38,
+  "preservation": "preservation.json; check-preservation.py; nine exact predecessor/data/root/toolchain files and no existing tracked source edits",
+  "review": "independent-review.json; exact-hash independent mathematical/source PASS",
+  "scholarly_selftest": "6 suites PASS",
+  "enrichment_selftest": "20/20 PASS",
+  "honesty_audits": "scoped-audits-final.json: zero conditional-form, axiom-discharge or exfalso findings; both PLAIN blocks valid",
+  "failed_attempts": "01-07 and09 retained; 02-06 include owner-interrupted diagnostics; 08 and10 passed earlier source variants; 11 is final target",
+  "evidence_grade": "Local incremental private-cache wrapper builds and strict axiom-closure checks, not independent clean-environment replay, hosted CI, integration or publication",
+  "remaining": [
+    "Integrator dependency ordering and combined landing validation; root imports unchanged",
+    "Finite offset response and its input independence are specified assumptions, not apparatus calibration",
+    "No GPPT two-time reconstruction or mixed-state dynamical stationarity bridge",
+    "Original observations, uncertainty provenance, observer-label and tomography admissions remain unchanged"
+  ]
+}
