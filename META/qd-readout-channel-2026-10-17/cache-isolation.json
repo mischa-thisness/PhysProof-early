@@ -1,0 +1,28 @@
+{
+  "method": "cp -a --reflink=always under donor .lake-build.lock",
+  "donor": "/home/mischa/.codex/worktrees/qd-repeated-witness/PhysProof",
+  "sampled_checks": [
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Physics/Quantum/RepeatedMeasurementWitness.olean",
+      "donor_inode": 160886562,
+      "worker_inode": 161131654,
+      "worker_nlink": 1,
+      "same_sha256": true
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Validation/QuantumInfo/QDRepeatedWitnessBridge.olean",
+      "donor_inode": 160886676,
+      "worker_inode": 161134073,
+      "worker_nlink": 1,
+      "same_sha256": true
+    },
+    {
+      "path": ".lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic.olean",
+      "donor_inode": 160858107,
+      "worker_inode": 161083908,
+      "worker_nlink": 1,
+      "same_sha256": true
+    }
+  ],
+  "limits": "Sampled inode and byte checks; not a complete cache census."
+}

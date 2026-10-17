@@ -1,0 +1,141 @@
+{
+  "result": "PASS",
+  "reviewer": "Codex dashboard_refresh_audit worker",
+  "reviewed_at": "2026-10-17T22:11:05.653154+00:00",
+  "worktree": "/home/mischa/.codex/worktrees/qd-readout-channel/PhysProof",
+  "base": "6d0d674d53bcc5f07a83af736a1411d8d5c7c5f0",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/BinaryReadoutChannel.lean": "7f32e124a5aeb4cfc3d0355ef64a8e90e04f7a20d360789547879cd25a5ae99b",
+    "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean": "9a80cb7e9841b63d2ce7e2ff30a43908a9f4328f168b601d30e417eb72f1f4f5"
+  },
+  "verifier_sha256": "9b93783f5036fac5448285b87aabdad47b39e5eeb29db033524b6739d6a315da",
+  "verifier_execution": "AST-selected imports and function definitions only; called validate_full_binding; no module body, Git or subprocess calls",
+  "binding": {
+    "member": "full05.log",
+    "raw_sha256": "b4b6393283d5efef2f13d4404048846d2423f1600b6c63ddfb86e7b0b9a63b37",
+    "jobs": 9091,
+    "source_bound": true,
+    "frozen_source": true,
+    "explicit_targets_cover_sources": true
+  },
+  "archive_sha256": "e454fd96b0fd00bff8a4e1200551bdeddd13a834fbcf9606170769cf9bcb5851",
+  "archive_members": 26,
+  "archive_duplicate_names": false,
+  "full_exit_sidecar": "0",
+  "full_target_sidecar_matches": true,
+  "root_linter_errors": 0,
+  "root_linter_declarations": 21861,
+  "root_linter_automatic_declarations": 22245,
+  "root_linters": 6,
+  "strict_guards": {
+    "PhysProof/Physics/Quantum/BinaryReadoutChannel.lean": [
+      "reportGiven",
+      "confused",
+      "lossy",
+      "retained",
+      "confused_probability",
+      "confused_affine",
+      "classical_postprocessing",
+      "calibration_bound",
+      "calibrated_to_delta",
+      "monotone_ceiling",
+      "error_at_zero",
+      "error_at_one",
+      "loss_yes",
+      "loss_no",
+      "loss_discard",
+      "retention_eq",
+      "retained_yes",
+      "retained_bias",
+      "equal_retention",
+      "zero_retention"
+    ],
+    "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean": [
+      "one_percent_uniform",
+      "one_percent_false_positive",
+      "one_percent_null_sharp",
+      "endpoints_attained",
+      "noisy_ideal_power",
+      "ceiling_gt_nine_tenths",
+      "boundary_retention_positive",
+      "all_loss_outcomes_populated",
+      "selection_exceeds_99",
+      "selection_false_positive_control"
+    ]
+  },
+  "guards_total": 30,
+  "full_owned_warnings": 0,
+  "target04_owned_warnings": 2,
+  "target04_source_distinct": true,
+  "target04_to_final_changes_verified": "Only spacing plus removal of unnecessary <;> sequencing; exact transformed bytes compared",
+  "attempts": [
+    {
+      "attempt": "target01",
+      "exit": 1,
+      "source_frozen": true,
+      "log_hash_verified": true,
+      "snapshots_verified": true
+    },
+    {
+      "attempt": "target02",
+      "exit": 1,
+      "source_frozen": true,
+      "log_hash_verified": true,
+      "snapshots_verified": true
+    },
+    {
+      "attempt": "target03",
+      "exit": 1,
+      "source_frozen": true,
+      "log_hash_verified": true,
+      "snapshots_verified": true
+    },
+    {
+      "attempt": "target04",
+      "exit": 0,
+      "source_frozen": true,
+      "log_hash_verified": true,
+      "snapshots_verified": true
+    },
+    {
+      "attempt": "full05",
+      "exit": 0,
+      "source_frozen": true,
+      "log_hash_verified": true,
+      "snapshots_verified": true
+    }
+  ],
+  "preservation_named_files_verified": [
+    "PhysProof/Physics/Quantum/RepeatedMeasurementWitness.lean",
+    "PhysProof/Validation/QuantumInfo/QDRepeatedWitnessBridge.lean",
+    "PhysProof/Physics/Quantum/FiniteEnsembleWitness.lean",
+    "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean",
+    "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+    "PhysProof.lean",
+    "lake-manifest.json",
+    "lean-toolchain",
+    ".enrich-untitled-audit.json"
+  ],
+  "preservation_method": "Byte-for-byte comparison to reviewed predecessor worktree and hash receipts; no Git commands. Full tracked-file scope and staged-state validation remain integrator checks.",
+  "package_sha256": {
+    "validation.json": "2b2c77bd773e0ddfad38624bd7c6fb9e3dc3b13e29c55e28571640d53b22571b",
+    "full-build-receipt.json": "9dca7a475d1735851e1653ae374f471ef4e0024811de2be7f6f63a795dd5fc0d",
+    "logs-manifest.json": "66dc91b32eb6bf998eda71b68fdd57c526806280d9e3724f1bf8f29462479842",
+    "independent-review.json": "dca64f3d6bc96d595750710164d745e87b60f8921cf1f114cd84ce11bdf400f2",
+    "preservation.json": "788abe35497d71d6df11d7e3d2f79866ca4669249b2465af0bb65480e6327afa",
+    "report.md": "7996f701b48a0ada6cc2efc784489ca9c4e2af687b7b17978494f583d36d8890",
+    "reflection.md": "80e585857824ee6a7e3898b3fb84e8eddec5ece5f591621f929536f4fb9ebfb0",
+    "journal.md": "aebe95a27ad2d4793693a4f1fcaa8ad9d00a3bfdfc1ed8c9ce6a5a8c2fdc3f39",
+    "scoped-audits.json": "cbcc2dc45661bd57059860217749ba9873867accdcc96a50b54c8a82cf4804b3",
+    "authored-record-checks.json": "f5b8200753e53f5a07ade2c8e6d9861177d21c23dbabb991ea8f49714aaf92bf",
+    "protocol-report.md": "908ac5a856d22ef5770f19bb0ae36cea626dabc6eade2a967448e4262395d496",
+    "protocol-receipt.json": "a1de21b90ce76d2fba30be50479fb7257de99b65782fb4c3453bb61c7b8edd90"
+  },
+  "mathematical_review": "PASS: actual classical reporting law and POVMs, uniform discrepancy, positive denominator and normalized conditional law, populated null control; no scope regression",
+  "limitations": [
+    "Local incremental wrapper compilation, not clean replay.",
+    "No commit/signature/remote/registry/staging audit performed in this read-only no-Git review.",
+    "No laboratory detector calibration, local projector implementation, independent preparation or attempted-copy stopping equivalence established."
+  ],
+  "findings": []
+}
