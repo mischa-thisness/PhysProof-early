@@ -1,0 +1,133 @@
+{
+  "dependency_commit": "e76c7643cae0e37f63fb7825da4b9fc24dcbb730",
+  "primary_url": "https://arxiv.org/html/quant-ph/0306136v2",
+  "primary_locators": "Geometry before Eq.1; Eq.2 and high-Q/small-amplitude/calibration paragraph. Model correspondence only.",
+  "entries": [
+    {
+      "path": "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean",
+      "theorem": "force_remainder_bound",
+      "line": 55,
+      "source_sha256": "9ea36b22f4dde05559cf2b06c8b3b28509777302a528580037e5c9691f8186b1",
+      "derived_assertion": "Sharp C*h^2/2 Taylor remainder derived from an interior second derivative.",
+      "assumptions": "Global C2 force and nonnegative second-derivative bound throughout the closed excursion.",
+      "scope": "Scalar mathematics; no laboratory envelope is certified."
+    },
+    {
+      "path": "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean",
+      "theorem": "torque_remainder_identity",
+      "line": 81,
+      "source_sha256": "9ea36b22f4dde05559cf2b06c8b3b28509777302a528580037e5c9691f8186b1",
+      "derived_assertion": "Exact torque residual is -b times the actual force remainder.",
+      "assumptions": "Balanced torque definition with signed linear geometry z-b*x.",
+      "scope": "No motion equation, frequency or material law."
+    },
+    {
+      "path": "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean",
+      "theorem": "torque_remainder_bound",
+      "line": 88,
+      "source_sha256": "9ea36b22f4dde05559cf2b06c8b3b28509777302a528580037e5c9691f8186b1",
+      "derived_assertion": "Torque deviation from tangent spring is bounded by C*abs(b)^3*x^2/2.",
+      "assumptions": "Same C2 force and whole-excursion curvature bound.",
+      "scope": "Finite force composition within the supplied lever geometry."
+    },
+    {
+      "path": "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean",
+      "theorem": "secant_gradient_identity",
+      "line": 102,
+      "source_sha256": "9ea36b22f4dde05559cf2b06c8b3b28509777302a528580037e5c9691f8186b1",
+      "derived_assertion": "Torque-derived gradient equals the actual force secant.",
+      "assumptions": "Nonzero b and x.",
+      "scope": "Operational torque readout; distinct from fitted resonance."
+    },
+    {
+      "path": "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean",
+      "theorem": "secant_gradient_error_bound",
+      "line": 118,
+      "source_sha256": "9ea36b22f4dde05559cf2b06c8b3b28509777302a528580037e5c9691f8186b1",
+      "derived_assertion": "Secant differs from the tangent derivative by at most C*abs(b*x)/2.",
+      "assumptions": "C2, curvature envelope, nonzero lever and displacement; absolute denominator strictly positive.",
+      "scope": "Deterministic bound, not a confidence level."
+    },
+    {
+      "path": "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean",
+      "theorem": "quadratic_sharpness",
+      "line": 166,
+      "source_sha256": "9ea36b22f4dde05559cf2b06c8b3b28509777302a528580037e5c9691f8186b1",
+      "derived_assertion": "Quadratic forces attain the Taylor bound for every excursion.",
+      "assumptions": "Explicit polynomial, with derivative and curvature independently derived.",
+      "scope": "Synthetic mathematical witness."
+    },
+    {
+      "path": "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean",
+      "theorem": "quadratic_symmetric",
+      "line": 179,
+      "source_sha256": "9ea36b22f4dde05559cf2b06c8b3b28509777302a528580037e5c9691f8186b1",
+      "derived_assertion": "Symmetric secant cancels exactly the quadratic curvature term.",
+      "assumptions": "Explicit quadratic family and nonzero h.",
+      "scope": "No general higher-order symmetric-secant estimate."
+    },
+    {
+      "path": "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean",
+      "theorem": "point_derivative_insufficient",
+      "line": 187,
+      "source_sha256": "9ea36b22f4dde05559cf2b06c8b3b28509777302a528580037e5c9691f8186b1",
+      "derived_assertion": "Same center value and derivative coexist with arbitrarily large unit-excursion remainder.",
+      "assumptions": "M nonnegative; polynomial curvature 2*(M+1).",
+      "scope": "Falsifies a bound inferred from only a point derivative."
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean",
+      "theorem": "amplitude_gradient_bound",
+      "line": 42,
+      "source_sha256": "a86c07b931f1494482a293aab435ff0d2834b16f259f9d31f9ee075bc86607bd",
+      "derived_assertion": "Amplitude ceiling A gives secant-gradient radius C*b*A/2.",
+      "assumptions": "Positive lever, nonzero x, abs(x)<=A, same actual-excursion curvature envelope.",
+      "scope": "Force/secant inference, not nonlinear period inference."
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean",
+      "theorem": "tangent_gradient_interval",
+      "line": 53,
+      "source_sha256": "a86c07b931f1494482a293aab435ff0d2834b16f259f9d31f9ee075bc86607bd",
+      "derived_assertion": "Tangent derivative belongs to the interval centered on torque-derived gradient.",
+      "assumptions": "Same amplitude and curvature assumptions.",
+      "scope": "No measurement-row changes or empirical tolerance authentication."
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean",
+      "theorem": "finite_motion_populated",
+      "line": 70,
+      "source_sha256": "a86c07b931f1494482a293aab435ff0d2834b16f259f9d31f9ee075bc86607bd",
+      "derived_assertion": "Nonzero motion and curvature attain error 1/10 with positive tangent stiffness.",
+      "assumptions": "Explicit synthetic quadratic, k=4, b=1, x=1/10.",
+      "scope": "Not laboratory quantities."
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean",
+      "theorem": "opposite_excursion_control",
+      "line": 85,
+      "source_sha256": "a86c07b931f1494482a293aab435ff0d2834b16f259f9d31f9ee075bc86607bd",
+      "derived_assertion": "Opposite excursions have opposite bias; a symmetric secant cancels this quadratic bias.",
+      "assumptions": "Synthetic populated normalized algebraic inputs.",
+      "scope": "Illustrates why readout protocol matters."
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean",
+      "theorem": "zero_amplitude_control",
+      "line": 92,
+      "source_sha256": "a86c07b931f1494482a293aab435ff0d2834b16f259f9d31f9ee075bc86607bd",
+      "derived_assertion": "Zero amplitude total division returns zero although center slope is one.",
+      "assumptions": "Explicit polynomial at x=0.",
+      "scope": "Falsifies dropping nonzero displacement."
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean",
+      "theorem": "zero_lever_control",
+      "line": 100,
+      "source_sha256": "a86c07b931f1494482a293aab435ff0d2834b16f259f9d31f9ee075bc86607bd",
+      "derived_assertion": "Zero lever removes the force contribution while total division returns zero.",
+      "assumptions": "Explicit polynomial at b=0.",
+      "scope": "Falsifies interpreting zero-lever quotient as a slope measurement."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "reviewer": "Codex root agent",
+  "recorded_at": "2026-10-17T19:41:15.046686+00:00",
+  "kind": "Independent read-only conceptual review",
+  "status": "PASS",
+  "reviewed_attempt": "build-01 candidate; later repairs tactic/spacing only",
+  "findings": "Whole-excursion C2 curvature bound, signed Taylor torque scaling C|b|^3*x^2/2, secant C|bx|/2, sharp quadratic, same-tangent arbitrary-remainder controls and non-frequency scope are sound. No blocker.",
+  "reviewed_source_sha256": {
+    "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean": "6a673cd6e1ccaafed92db7d4419bedd78cafe0a1c46891eddaadf10de52e36c1",
+    "PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean": "87abf7ddb3c0bf16027de06feaa3552a622212405e01e4926cdcfc4d6a028620"
+  },
+  "final_source_sha256": {
+    "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean": "9ea36b22f4dde05559cf2b06c8b3b28509777302a528580037e5c9691f8186b1",
+    "PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean": "a86c07b931f1494482a293aab435ff0d2834b16f259f9d31f9ee075bc86607bd"
+  },
+  "final_targeted_attempt": "build-03",
+  "final_source_frozen": true,
+  "final_transfer_confirmed_at": "2026-10-17T19:57:19.723171+00:00",
+  "final_transfer": "Root explicitly reconfirmed conceptual review for exact final hashes; statements and definitions unchanged, tactic/format/metadata cleanup only.",
+  "independent_comparison": "Root directly compared preserved build-02 snapshots to final build-03 bytes and confirmed only whitespace, warning-only tactics and shortened PLAIN wording; exact final hashes matched."
+}

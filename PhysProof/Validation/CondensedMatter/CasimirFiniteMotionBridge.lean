@@ -1,0 +1,115 @@
+/- @dashboard
+id: casimir_finite_motion_bridge
+label: Finite-motion gradient enclosure
+domain: validation
+phase: 10
+difficulty: medium
+blocks:
+blockedBy: torsional_finite_motion
+desc: Bounds a torque-derived gradient using excursion amplitude and force curvature.
+relevance: The secant estimate differs from tangent resonance and nonlinear frequency inference.
+ref: Decca et al. (2003), geometry and equation 2
+url: https://arxiv.org/html/quant-ph/0306136v2
+-/
+
+/- PLAIN
+A larger excursion samples more of the force curve. The gradient inferred
+from torque can therefore differ from the slope at the balance point. A bound
+on curvature and motion gives an explicit interval for that slope.
+confidence: 95
+breaks: Needs curvature, calibrated torque and lever; not a resonance estimator or error bar.
+-/
+
+import PhysProof.Physics.CondensedMatter.TorsionalFiniteMotion
+
+/-!
+This bridge adds a deterministic finite-displacement observable. It does not
+replace the predecessor's tangent oscillator or attach a finite-amplitude
+correction to its frequency. Decca et al., quant-ph/0306136v2, Eq.2 and the
+following paragraph use a high-Q, small-amplitude frequency approximation;
+connecting a nonlinear periodic orbit or fitted resonance to the present
+secant would require another derivation. The linear separation geometry is
+also retained as a model assumption. There are no new experimental numbers,
+measurement rows, confidence levels, material laws or PFA assertions.
+-/
+
+set_option autoImplicit false
+noncomputable section
+namespace PhysProof.CasimirFiniteMotionBridge
+open TorsionalFiniteMotion TorsionalResonance
+
+/-- A supplied amplitude ceiling bounds the pointwise secant error. -/
+theorem amplitude_gradient_bound (F : ℝ → ℝ) (k b z x A C : ℝ)
+    (hF : ContDiff ℝ 2 F) (hC : CurvatureBound F z (-b * x) C)
+    (hb : 0 < b) (hx : x ≠ 0) (hA : |x| ≤ A) :
+    |secantGradient F k b z x-deriv F z| ≤ C * b * A / 2 := by
+  calc
+    _ ≤ C*|b*x|/2 := secant_gradient_error_bound F k b z x C hF hC (ne_of_gt hb) hx
+    _ = C*b*|x|/2 := by rw [abs_mul, abs_of_pos hb]; ring
+    _ ≤ _ := div_le_div_of_nonneg_right
+      (mul_le_mul_of_nonneg_left hA (mul_nonneg hC.1 hb.le)) (by norm_num)
+
+/-- The enclosure is centered on the actual torque-derived observable. -/
+theorem tangent_gradient_interval (F : ℝ → ℝ) (k b z x A C : ℝ)
+    (hF : ContDiff ℝ 2 F) (hC : CurvatureBound F z (-b * x) C)
+    (hb : 0 < b) (hx : x ≠ 0) (hA : |x| ≤ A) :
+    deriv F z ∈ Set.Icc (secantGradient F k b z x-C * b * A / 2)
+      (secantGradient F k b z x+C * b * A / 2) := by
+  have he := abs_le.mp (amplitude_gradient_bound F k b z x A C hF hC hb hx hA)
+  constructor <;> linarith
+
+/-- A positive lower endpoint certifies a positive tangent force gradient. -/
+theorem positive_gradient_of_margin (F : ℝ → ℝ) (k b z x A C : ℝ)
+    (hF : ContDiff ℝ 2 F) (hC : CurvatureBound F z (-b * x) C)
+    (hb : 0 < b) (hx : x ≠ 0) (hA : |x| ≤ A)
+    (hm : C * b * A / 2 < secantGradient F k b z x) : 0 < deriv F z := by
+  have he := (tangent_gradient_interval F k b z x A C hF hC hb hx hA).1
+  linarith
+
+/-- Nonzero curvature and motion inhabit the bound and attain its error. Synthetic units. -/
+theorem finite_motion_populated :
+    ContDiff ℝ 2 (quadraticForce 0 1 2 0) ∧
+    CurvatureBound (quadraticForce 0 1 2 0) 0 (-1/10) 2 ∧
+    stiffness 4 1 1 = 3 ∧
+    torque 4 1 0 (quadraticForce 0 1 2 0) (1/10) = -31/100 ∧
+    secantGradient (quadraticForce 0 1 2 0) 4 1 0 (1/10) = 9/10 ∧
+    |secantGradient (quadraticForce 0 1 2 0) 4 1 0 (1/10)-1| = 1/10 := by
+  refine ⟨quadratic_regularity _ _ _ _, ?_, ?_, ?_, ?_, ?_⟩
+  · simpa using quadratic_curvature_bound 0 1 2 0 (-1/10)
+  · norm_num [stiffness]
+  · norm_num [torque, quadraticForce]
+  · norm_num [secantGradient, torque, quadraticForce]
+  · norm_num [secantGradient, torque, quadraticForce]
+
+/-- Opposite excursions have opposite gradient bias for this nonlinear force. -/
+theorem opposite_excursion_control :
+    secantGradient (quadraticForce 0 1 2 0) 4 1 0 (1/10) = 9/10 ∧
+    secantGradient (quadraticForce 0 1 2 0) 4 1 0 (-1/10) = 11/10 ∧
+    symmetricGradient (quadraticForce 0 1 2 0) 0 (1/10) = 1 := by
+  norm_num [secantGradient, torque, symmetricGradient, quadraticForce]
+
+/-- Lean's total division returns zero at zero amplitude: it is not a slope measurement. -/
+theorem zero_amplitude_control :
+    torque 4 1 0 (quadraticForce 0 1 2 0) 0 = 0 ∧
+    secantGradient (quadraticForce 0 1 2 0) 4 1 0 0 = 0 ∧
+    deriv (quadraticForce 0 1 2 0) 0 = 1 := by
+  refine ⟨by norm_num [torque], by norm_num [secantGradient, torque], ?_⟩
+  simpa using (quadratic_force_derivative 0 1 2 0 0).deriv
+
+/-- A zero lever erases the force contribution even with nonzero displacement. -/
+theorem zero_lever_control :
+    torque 4 0 0 (quadraticForce 0 1 2 0) 1 = -4 ∧
+    secantGradient (quadraticForce 0 1 2 0) 4 0 0 1 = 0 := by
+  norm_num [torque, secantGradient]
+
+#check tangent_gradient_interval
+example : (0 : ℝ) < 1/10 := by norm_num
+assert_pure_kernel amplitude_gradient_bound
+assert_pure_kernel tangent_gradient_interval
+assert_pure_kernel positive_gradient_of_margin
+assert_pure_kernel finite_motion_populated
+assert_pure_kernel opposite_excursion_control
+assert_pure_kernel zero_amplitude_control
+assert_pure_kernel zero_lever_control
+
+end PhysProof.CasimirFiniteMotionBridge
