@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "s961-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "961",
+  "investigation_id": "planar-path-lift-equivariance-2026-10-17",
+  "investigation_ids": [
+    "planar-path-lift-equivariance-2026-10-17",
+    "schwartz-os-time-reflect-intertwining-2026-10-17",
+    "grid-isoperimetry-subadditivity-2026-10-17"
+  ],
+  "title": "Planar horizontal-lift equivariance, Osterwalder-Schrader reflection intertwining, and grid boundary submodularity",
+  "outcome": "Completed R4 re-derivations 2/4, 3/4, and 4/4 on horizontalLift_exists_unconditional, horizontalLift_unique, and haagKastler_is_lcqft_on_minkowski_unconditional (reaching 0 unverified blocker records), proved 11 pure-kernel horizontal-lift right-equivariance, fundamental-solution factorization, and constant-path/flat-connection constancy declarations in PlanarPathLift.lean (b489cc135), proved 19 pure-kernel OS time-reflection intertwining, permutation commutation, and negative-time Schwartz duality declarations in SchwartzTestFunctions.lean (0b5eac6e2), proved 8 pure-kernel grid boundary submodularity, finite-union subadditivity, and multi-region entropy bounds in GridIsoperimetry.lean (3eb4bb863), verified a full 9,079-job build, and rebuilt the Proof Atlas.",
+  "changes": [
+    "Proved ContinuousPlanarConnection.HorizontalAlong.mul_const, horizontalAlong_eqOn_mul_init, PlanarConnection.HorizontalAlong.mul_const, C1PathOn.const, along_const, horizontalAlong_const, eqOn_const_of_horizontalAlong_const, zero, along_zero, horizontalAlong_zero_const, and eqOn_const_of_horizontalAlong_zero in PhysProof/Geometry/FiberBundle/PlanarPathLift.lean.",
+    "Proved timeReflectSpacetime, timeReflectSpacetime_coord, timeReflectSpacetime_involutive, timeReflectSpacetime_zero, timeReflectSpacetime_neg, timeReflectConfig_sub, timeReflectConfig_blockDisp, timeReflect_blockTranslate, timeReflectConfig_blockPermConfig, timeReflect_permute, blockPermConfig_sub, blockPermConfig_blockDisp, permute_blockTranslate, SupportedInNegativeTime, negativeTimeSubmodule, mem_negativeTimeSubmodule, SupportedInPositiveTime.timeReflect, SupportedInNegativeTime.timeReflect, supportedInNegativeTime_timeReflect_iff, and SupportedInNegativeTime.blockTranslate_of_time_nonpos in PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean.",
+    "Proved boundary_empty, boundary_univ, boundary_submodular, boundary_union_le, boundary_inter_le, boundary_biUnion_le, vonNeumannEntropy_union_le_half_log_add_boundary_sq, and vonNeumannEntropy_biUnion_le_half_log_sum_boundary_sq in PhysProof/Targets/GridIsoperimetry.lean.",
+    "Completed R4 re-derivations on horizontalLift_exists_unconditional (attempt #61), horizontalLift_unique (attempt #17), and haagKastler_is_lcqft_on_minkowski_unconditional (attempt #36), reaching 0 unverified blocker records."
+  ],
+  "uncertainty": "Legacy Connection.lean HorizontalPath remains uninstantiable/refuted on bare TopologicalSpace P with chosen velocity (HorizontalLiftObstruction, HorizontalLiftChoice), while PlanarPathLift and NormedBaseBundle carry the pure-kernel C1 nonabelian unitary lift.",
+  "next_decision": "Extend SchwartzTestFunctions.lean with block O(4) rotations and reflection-positivity pairings, and review/integrate the six active Claude Fable Constructive QFT and Minlos worker branches once submitted.",
+  "evidence": [
+    {
+      "label": "Planar path lift equivariance validation receipt",
+      "path": "META/planar-path-lift-equivariance-2026-10-17/validation.json"
+    },
+    {
+      "label": "Schwartz OS time-reflection intertwining validation receipt",
+      "path": "META/schwartz-os-time-reflect-intertwining-2026-10-17/validation.json"
+    },
+    {
+      "label": "Grid isoperimetry subadditivity validation receipt",
+      "path": "META/grid-isoperimetry-subadditivity-2026-10-17/validation.json"
+    },
+    {
+      "label": "Session 961 journal",
+      "path": "JOURNAL/session-961.md"
+    }
+  ],
+  "recorded_at": "2026-10-17T07:49:00.000000Z"
+}

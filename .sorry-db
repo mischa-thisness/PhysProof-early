@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T01:03:37.113315",
+  "generated": "2026-10-17T01:53:44.432496",
   "stats": {
     "total": 9,
     "open": 8,
@@ -19957,9 +19957,9 @@
         "digital_physics",
         "gauge_transform"
       ],
-      "attempts": 60,
-      "last_attempt": "2026-10-06T19:11:50.470132",
-      "last_attempt_notes": "[fail] verification:s920-statement-reverify (kernel probes + 2 skeptics): STATEMENT: CHOICE_DEPENDENT as typed. TRUE at the zero velocity assignment (exists_true_at_zero: lifts need no continuity, any pointwise fibre choice works) and FALSE at Vstar (counterexample on the identity bundle over Z/2, exists_false_at_Vstar); jointly unsatisfiable with horizontalLift_unique (live_pair_unsat). Needs joint restatement (s920-horizontal-lift-restatement). Evidence: PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean, META/s920-wall-reverify/horizontalLift_exists_unconditional/.",
+      "attempts": 61,
+      "last_attempt": "2026-10-17T01:27:27.977841",
+      "last_attempt_notes": "[partial] verification:rederivation: s961 R4 re-derivation (unit 2/3): inspected Connection.lean:1598, HorizontalLiftChoice.lean, and PlanarPathLift.lean. Confirmed live statement is ExistsSchema liveV (HorizontalLiftChoice.live_exists_iff_schema), choice-dependent (true at V0, false at Vstar), and jointly unsatisfiable with horizontalLift_unique (live_pair_unsat); nonabelian genuine-derivative horizontal lift existence/uniqueness on compact intervals is proved pure-kernel in PlanarPathLift.ContinuousPlanarConnection.exists_horizontalAlong_from.",
       "tags": [
         "likely-bug"
       ],
@@ -20394,6 +20394,13 @@
           "result": "fail",
           "reason": "STATEMENT: CHOICE_DEPENDENT as typed. TRUE at the zero velocity assignment (exists_true_at_zero: lifts need no continuity, any pointwise fibre choice works) and FALSE at Vstar (counterexample on the identity bundle over Z/2, exists_false_at_Vstar); jointly unsatisfiable with horizontalLift_unique (live_pair_unsat). Needs joint restatement (s920-horizontal-lift-restatement). Evidence: PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean, META/s920-wall-reverify/horizontalLift_exists_unconditional/.",
           "timestamp": "2026-10-06T19:11:50.470132"
+        },
+        {
+          "session": 961,
+          "strategy": "verification:rederivation",
+          "result": "partial",
+          "reason": "s961 R4 re-derivation (unit 2/3): inspected Connection.lean:1598, HorizontalLiftChoice.lean, and PlanarPathLift.lean. Confirmed live statement is ExistsSchema liveV (HorizontalLiftChoice.live_exists_iff_schema), choice-dependent (true at V0, false at Vstar), and jointly unsatisfiable with horizontalLift_unique (live_pair_unsat); nonabelian genuine-derivative horizontal lift existence/uniqueness on compact intervals is proved pure-kernel in PlanarPathLift.ContinuousPlanarConnection.exists_horizontalAlong_from.",
+          "timestamp": "2026-10-17T01:27:27.977841"
         }
       ],
       "proof_kind": "open"
@@ -20419,9 +20426,9 @@
         "digital_physics",
         "gauge_transform"
       ],
-      "attempts": 16,
-      "last_attempt": "2026-10-09T14:56:48.695768",
-      "last_attempt_notes": "[partial] decomposition: normed-base manifold transport and pullback: Integrated additive prototype at e1ac025e099cf13e1b0022a0907bad8a69c56fc7: actual E x quaternion-sphere tangents, moving frame diffeomorphisms, right principal action and division, base-map derivative/pullback laws. Four-coordinate noncommuting example and mixed shear coefficient compile. Full 8949-job build, six linters, fresh five-module replay and source audit pass. Inputs use analytic ContDiff top, explicitly documented. This advances the replacement design; the choice-dependent legacy statement and joint migration review remain unchanged.",
+      "attempts": 17,
+      "last_attempt": "2026-10-17T01:27:28.098866",
+      "last_attempt_notes": "[partial] verification:rederivation: s961 R4 re-derivation (sibling of unit 2/3): inspected Connection.lean:1620, HorizontalLiftChoice.lean, and PlanarPathLift.lean. Confirmed live statement is UniqSchema liveV <-> ZUniq liveV (live_iff_zuniq), false at V0 (schema_false_at_zero), true at Vstar (schema_true_at_Vstar), and jointly unsatisfiable with horizontalLift_exists_unconditional (live_pair_unsat); genuine-derivative uniqueness on compact intervals is proved pure-kernel in PlanarPathLift.ContinuousPlanarConnection.horizontalAlong_unique.",
       "tags": [
         "likely-bug"
       ],
@@ -20550,6 +20557,13 @@
           "result": "partial",
           "reason": "Integrated additive prototype at e1ac025e099cf13e1b0022a0907bad8a69c56fc7: actual E x quaternion-sphere tangents, moving frame diffeomorphisms, right principal action and division, base-map derivative/pullback laws. Four-coordinate noncommuting example and mixed shear coefficient compile. Full 8949-job build, six linters, fresh five-module replay and source audit pass. Inputs use analytic ContDiff top, explicitly documented. This advances the replacement design; the choice-dependent legacy statement and joint migration review remain unchanged.",
           "timestamp": "2026-10-09T14:56:48.695768"
+        },
+        {
+          "session": 961,
+          "strategy": "verification:rederivation",
+          "result": "partial",
+          "reason": "s961 R4 re-derivation (sibling of unit 2/3): inspected Connection.lean:1620, HorizontalLiftChoice.lean, and PlanarPathLift.lean. Confirmed live statement is UniqSchema liveV <-> ZUniq liveV (live_iff_zuniq), false at V0 (schema_false_at_zero), true at Vstar (schema_true_at_Vstar), and jointly unsatisfiable with horizontalLift_exists_unconditional (live_pair_unsat); genuine-derivative uniqueness on compact intervals is proved pure-kernel in PlanarPathLift.ContinuousPlanarConnection.horizontalAlong_unique.",
+          "timestamp": "2026-10-17T01:27:28.098866"
         }
       ],
       "proof_kind": "open"
@@ -26230,9 +26244,9 @@
         "jacobson_derivation",
         "pregeometry_target"
       ],
-      "attempts": 35,
-      "last_attempt": "2026-10-06T19:12:07.657927",
-      "last_attempt_notes": "[fail] verification:s920-statement-reverify (kernel probes + 2 skeptics): STATEMENT: PROVABLE_AS_STATED_DEGENERATE. The Sigma-statement is equivalent to True for every A and M_Mink (empty witness; the shape holds for arbitrary types with no axioms), so it says nothing about Einstein causality or Minkowski space; subalg is pinned to Type 0 while LocCovQFT.algebra lives in Type u. Do not land the degenerate close. Referent: a multiplicative-algebra layer on LocCovQFT with causality keyed on causal (not range) disjointness; probe P3 shows HK locality is then a 3-line corollary with a mutant control. Evidence: META/s920-wall-reverify/haagKastler_is_lcqft_on_minkowski_unconditional/.",
+      "attempts": 36,
+      "last_attempt": "2026-10-17T01:27:28.224875",
+      "last_attempt_notes": "[partial] verification:rederivation: s961 R4 re-derivation (unit 3/3): inspected LCQFT.lean:587 and CausalMixin.lean. Confirmed the Nonempty-Sigma conclusion remains degenerately inhabitable by PEmpty (refused escape) while haagKastler_is_lcqft_on_minkowski_causal proves isotony, separation-grade locality, and causal covariance; remaining blocker is the multiplicative algebra layer on LocCovQFT.algebra (s920-haag-kastler-restatement).",
       "tags": [
         "likely-bug"
       ],
@@ -26490,6 +26504,13 @@
           "result": "fail",
           "reason": "STATEMENT: PROVABLE_AS_STATED_DEGENERATE. The Sigma-statement is equivalent to True for every A and M_Mink (empty witness; the shape holds for arbitrary types with no axioms), so it says nothing about Einstein causality or Minkowski space; subalg is pinned to Type 0 while LocCovQFT.algebra lives in Type u. Do not land the degenerate close. Referent: a multiplicative-algebra layer on LocCovQFT with causality keyed on causal (not range) disjointness; probe P3 shows HK locality is then a 3-line corollary with a mutant control. Evidence: META/s920-wall-reverify/haagKastler_is_lcqft_on_minkowski_unconditional/.",
           "timestamp": "2026-10-06T19:12:07.657927"
+        },
+        {
+          "session": 961,
+          "strategy": "verification:rederivation",
+          "result": "partial",
+          "reason": "s961 R4 re-derivation (unit 3/3): inspected LCQFT.lean:587 and CausalMixin.lean. Confirmed the Nonempty-Sigma conclusion remains degenerately inhabitable by PEmpty (refused escape) while haagKastler_is_lcqft_on_minkowski_causal proves isotony, separation-grade locality, and causal covariance; remaining blocker is the multiplicative algebra layer on LocCovQFT.algebra (s920-haag-kastler-restatement).",
+          "timestamp": "2026-10-17T01:27:28.224875"
         }
       ],
       "proof_kind": "open"
@@ -35311,9 +35332,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 14,
-      "last_attempt": "2026-10-17T00:57:18.108295",
-      "last_attempt_notes": "[partial] decomposition:open-grid cut-connectedness, zero-boundary entropy vanishing, and bounded-perimeter linear area law: Proved 7 pure-kernel theorems in PhysProof/Targets/GridIsoperimetry.lean (d3d281337): boundary_nonneg, boundary_compl, card_crossingEdge_eq_zero_iff, min_card_eq_zero_of_boundary_eq_zero, eq_empty_or_eq_univ_of_boundary_eq_zero (cut-connectedness of grid L), vonNeumannEntropy_eq_zero_of_boundary_eq_zero, and vonNeumannEntropy_le_linear_boundary_of_boundary_le (S(A) <= (log q / 2 * B) * boundary A uniformly in L for regions with boundary A <= B).",
+      "attempts": 15,
+      "last_attempt": "2026-10-17T01:44:43.825726",
+      "last_attempt_notes": "[partial] decomposition: grid boundary submodularity and finite-union entropy bounds (PhysProof/Targets/GridIsoperimetry.lean): Proved 8 pure-kernel declarations in PhysProof/Targets/GridIsoperimetry.lean (commit 3eb4bb863): boundary_empty, boundary_univ, boundary_submodular, boundary_union_le, boundary_inter_le, boundary_biUnion_le, vonNeumannEntropy_union_le_half_log_add_boundary_sq, and vonNeumannEntropy_biUnion_le_half_log_sum_boundary_sq, establishing submodularity and finite-union subadditivity of the open-grid cut boundary and multi-region entanglement entropy bounds.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -35425,6 +35446,14 @@
           "reason": "Proved 7 pure-kernel theorems in PhysProof/Targets/GridIsoperimetry.lean (d3d281337): boundary_nonneg, boundary_compl, card_crossingEdge_eq_zero_iff, min_card_eq_zero_of_boundary_eq_zero, eq_empty_or_eq_univ_of_boundary_eq_zero (cut-connectedness of grid L), vonNeumannEntropy_eq_zero_of_boundary_eq_zero, and vonNeumannEntropy_le_linear_boundary_of_boundary_le (S(A) <= (log q / 2 * B) * boundary A uniformly in L for regions with boundary A <= B).",
           "timestamp": "2026-10-17T00:57:18.108295",
           "lines_written": 79
+        },
+        {
+          "session": 961,
+          "strategy": "decomposition: grid boundary submodularity and finite-union entropy bounds (PhysProof/Targets/GridIsoperimetry.lean)",
+          "result": "partial",
+          "reason": "Proved 8 pure-kernel declarations in PhysProof/Targets/GridIsoperimetry.lean (commit 3eb4bb863): boundary_empty, boundary_univ, boundary_submodular, boundary_union_le, boundary_inter_le, boundary_biUnion_le, vonNeumannEntropy_union_le_half_log_add_boundary_sq, and vonNeumannEntropy_biUnion_le_half_log_sum_boundary_sq, establishing submodularity and finite-union subadditivity of the open-grid cut boundary and multi-region entanglement entropy bounds.",
+          "timestamp": "2026-10-17T01:44:43.825726",
+          "lines_written": 80
         }
       ],
       "proof_kind": "open"

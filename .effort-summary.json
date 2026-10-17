@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-17T07:04:06Z",
+  "generated_at": "2026-10-17T07:54:12Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -50,8 +50,8 @@
       "class": "attackable",
       "verdict": "GREEN",
       "raw_verdict": "GREEN",
-      "attempts": 10,
-      "real_attempts": 7,
+      "attempts": 11,
+      "real_attempts": 8,
       "distinct_families": 4,
       "probes": 3,
       "mathlib_searches": 1,
@@ -60,7 +60,7 @@
       "ladder_max_step": 8,
       "family_counts": {
         "mathlib-lookup": 1,
-        "decomposition": 5,
+        "decomposition": 6,
         "direct": 1,
         "verification": 2,
         "legacy": 1
@@ -71,7 +71,8 @@
         937,
         957,
         958,
-        960
+        960,
+        961
       ],
       "unmet": []
     },
@@ -984,7 +985,7 @@
       "class": "statement_finding",
       "verdict": "N/A",
       "raw_verdict": "N/A",
-      "attempts": 15,
+      "attempts": 16,
       "real_attempts": 9,
       "distinct_families": 3,
       "probes": 0,
@@ -994,7 +995,7 @@
       "ladder_max_step": 8,
       "family_counts": {
         "legacy": 2,
-        "verification": 4,
+        "verification": 5,
         "mathlib-lookup": 1,
         "decomposition": 8
       },
@@ -1013,7 +1014,8 @@
         929,
         930,
         931,
-        932
+        932,
+        961
       ],
       "unmet": []
     },
@@ -1223,7 +1225,7 @@
       "class": "statement_finding",
       "verdict": "N/A",
       "raw_verdict": "N/A",
-      "attempts": 34,
+      "attempts": 35,
       "real_attempts": 27,
       "distinct_families": 4,
       "probes": 0,
@@ -1233,7 +1235,7 @@
       "ladder_max_step": 8,
       "family_counts": {
         "legacy": 2,
-        "verification": 5,
+        "verification": 6,
         "brute": 21,
         "decomposition": 3,
         "direct": 3
@@ -1253,7 +1255,8 @@
         794,
         799,
         904,
-        920
+        920,
+        961
       ],
       "unmet": []
     },
@@ -1269,7 +1272,7 @@
       "class": "statement_finding",
       "verdict": "N/A",
       "raw_verdict": "N/A",
-      "attempts": 55,
+      "attempts": 56,
       "real_attempts": 51,
       "distinct_families": 4,
       "probes": 2,
@@ -1279,7 +1282,7 @@
       "ladder_max_step": 8,
       "family_counts": {
         "legacy": 1,
-        "verification": 3,
+        "verification": 4,
         "brute": 45,
         "decomposition": 4,
         "parallel": 2
@@ -1300,7 +1303,8 @@
         847,
         848,
         901,
-        920
+        920,
+        961
       ],
       "unmet": []
     }

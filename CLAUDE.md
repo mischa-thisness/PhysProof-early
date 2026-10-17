@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-17T01:05:35-06:00 -->
+<!-- Last updated: 2026-10-17T01:55:46-06:00 -->
 
 ## Current Project State
 
@@ -50,12 +50,12 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       960 sessions
+       961 sessions
 
 ### Next Priority
-From `JOURNAL/session-960.md` § What should happen next (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-961.md` § What should happen next (journal prose; the decision records below are the tracked queue):
 
-Complete the remaining Schwartz-space OS specification items (`docs/STATEMENT-REPAIR-PROTOTYPES.md` §Remaining OS specification: block orthogonal $O(4)$ rotations, positive-time tensor-product reflection positivity, and separated-support clustering), and review/integrate the six active Claude Fable Constructive QFT and Minlos worker branches once they transition to `submitted`.
+Extend `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean` with block orthogonal $O(4)$ rotations and positive-time reflection-positivity bilinear forms (`docs/STATEMENT-REPAIR-PROTOTYPES.md` §Remaining OS specification), and review/integrate the six active Claude Fable Constructive QFT and Minlos worker branches once they transition to `submitted`.
 
-No open decision is recorded for session 960 in `JOURNAL/continuity/`.
+No open decision is recorded for session 961 in `JOURNAL/continuity/`.
 49 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "reviewed_revision": "d3d2813379be743194dd94f8acc1d08dca56ba6f",
+  "reviewed_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
   "description": "Reviewed mathematical annotations. Counts, trust closures, dependency edges, and availability are computed from machine evidence; prose does not override missing or stale measurements.",
   "comparisons": [
     {
       "id": "stone-914",
-      "label": "Session 914 · Stone correspondence",
+      "label": "Session 914 \u00b7 Stone correspondence",
       "session": 914,
       "before_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
       "after_revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe",
@@ -66,7 +66,7 @@
       },
       "summary": "Self-adjoint operators correspond bijectively to strongly continuous unitary groups, with exact generator agreement.",
       "assumption_categories": {},
-      "limits": "An abstract Hilbert-space theorem. Real-time unitary evolution preserves norm; this does not prove a Yang–Mills mass gap or exponential decay."
+      "limits": "An abstract Hilbert-space theorem. Real-time unitary evolution preserves norm; this does not prove a Yang\u2013Mills mass gap or exponential decay."
     },
     {
       "id": "it-from-bit",
@@ -107,7 +107,7 @@
     },
     {
       "id": "yang-mills",
-      "label": "Yang–Mills mass-gap target",
+      "label": "Yang\u2013Mills mass-gap target",
       "declaration": {
         "name": "PhysProof.yang_mills_existence_and_mass_gap_unconditional",
         "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -151,7 +151,7 @@
     },
     {
       "id": "is-ought-admission",
-      "label": "Permanent is–ought admission",
+      "label": "Permanent is\u2013ought admission",
       "declaration": {
         "name": "PhysProof.Metatheory.HonestGaps.is_implies_ought_gap",
         "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -255,7 +255,7 @@
       "session": 895,
       "milestone_revision": "f5fc3247c7abfff1adeac96b93a50a53d9c151ff",
       "before": "The constructed Gibbs expectation handled a four-edge plaquette.",
-      "after": "A finite periodic lattice now carries rectangular I×J closed paths and their integral expectations, with the 1×1 rectangle proved equal to the original plaquette and the empty rectangle normalized to one.",
+      "after": "A finite periodic lattice now carries rectangular I\u00d7J closed paths and their integral expectations, with the 1\u00d71 rectangle proved equal to the original plaquette and the empty rectangle normalized to one.",
       "source": {
         "name": "PhysProof.LatticeRectangle.wilsonW_one_one",
         "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
@@ -273,7 +273,7 @@
           "line": 223
         }
       ],
-      "limits": "A geometric and definitional extension. Positivity, an area law, continuum control, and a Yang–Mills mass gap do not follow from the norm bound or loop construction."
+      "limits": "A geometric and definitional extension. Positivity, an area law, continuum control, and a Yang\u2013Mills mass gap do not follow from the norm bound or loop construction."
     },
     {
       "id": "calculus-identification",
@@ -306,7 +306,7 @@
       "label": "A failed hydrogen approximation gains a derived relativistic correction",
       "session": 936,
       "before": "The leading inverse-square spectrum fails to fit both encoded hydrogen transitions at any common scale. Its measured correction combination is about 5.385444266 GHz.",
-      "after": "The coupled Coulomb–Dirac radial equations force the energy formula; all four required polynomial states exist. Exact enclosures bound the relativistic contribution at 4.323419–4.323422 GHz and prove that another 1.062022–1.062026 GHz is still required.",
+      "after": "The coupled Coulomb\u2013Dirac radial equations force the energy formula; all four required polynomial states exist. Exact enclosures bound the relativistic contribution at 4.323419\u20134.323422 GHz and prove that another 1.062022\u20131.062026 GHz is still required.",
       "source": {
         "name": "PhysProof.hydrogen_correction_certificate",
         "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
@@ -329,14 +329,14 @@
           "line": 155
         }
       ],
-      "limits": "A non-vacuous, one-body point-nucleus radial polynomial model with external deterministic input intervals. A self-adjoint Coulomb–Dirac operator realization and identification of these radial levels with its spectrum, full two-body recoil, radiative and finite-size corrections, covariance and a complete QED remainder remain open. The remaining budget is not an isolated Lamb shift. No extra experimental row or project-axiom discharge is counted."
+      "limits": "A non-vacuous, one-body point-nucleus radial polynomial model with external deterministic input intervals. A self-adjoint Coulomb\u2013Dirac operator realization and identification of these radial levels with its spectrum, full two-body recoil, radiative and finite-size corrections, covariance and a complete QED remainder remain open. The remaining budget is not an isolated Lamb shift. No extra experimental row or project-axiom discharge is counted."
     },
     {
       "id": "hydrogen-finite-mass-correction",
       "label": "A finite-mass model sharpens the missing hydrogen correction",
       "session": 936,
-      "before": "The derived one-body Coulomb–Dirac model leaves 1.062022–1.062026 GHz unexplained after fitting the first transition. A common reduced-mass rescaling cannot change its ratio.",
-      "after": "The displayed CODATA finite-mass terms lower the ratio for every positive mass ratio on the coupling box. Their angular centroid term cancels; the remaining quadratic term shifts the calibrated prediction by −5.148 to −5.142 MHz on the input envelope. Both omitted transition corrections must then supply a combination of 1.067167–1.067171 GHz.",
+      "before": "The derived one-body Coulomb\u2013Dirac model leaves 1.062022\u20131.062026 GHz unexplained after fitting the first transition. A common reduced-mass rescaling cannot change its ratio.",
+      "after": "The displayed CODATA finite-mass terms lower the ratio for every positive mass ratio on the coupling box. Their angular centroid term cancels; the remaining quadratic term shifts the calibrated prediction by \u22125.148 to \u22125.142 MHz on the input envelope. Both omitted transition corrections must then supply a combination of 1.067167\u20131.067171 GHz.",
       "source": {
         "name": "PhysProof.hydrogen_finite_mass_certificate",
         "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
@@ -381,7 +381,7 @@
       "label": "From side-four reflection to general even-torus transfer square-roots and string-tension bounds",
       "session": 959,
       "before": "Osterwalder-Seiler transfer-kernel positivity was specialized to d = 4, L = 4, and rectangle bounds on general even tori stopped at raw power inequalities.",
-      "after": "For every dimension d and even side length L = 2m, the Wilson transfer kernel factors into a countable sum of squares of single-slice feature integrals and induces a self-adjoint positive L² contraction with a unique positive operator square root whose squared norm equals the transfer quadratic form, while all rectangles 1 ≤ I, J ≤ 2m satisfy 0 ≤ -log W(I,J)/(I·J) ≤ -log W(1,1) at β > 0 and strong-coupling covariance decay holds across d ≥ 2 and torus sup-distance.",
+      "after": "For every dimension d and even side length L = 2m, the Wilson transfer kernel factors into a countable sum of squares of single-slice feature integrals and induces a self-adjoint positive L\u00b2 contraction with a unique positive operator square root whose squared norm equals the transfer quadratic form, while all rectangles 1 \u2264 I, J \u2264 2m satisfy 0 \u2264 -log W(I,J)/(I\u00b7J) \u2264 -log W(1,1) at \u03b2 > 0 and strong-coupling covariance decay holds across d \u2265 2 and torus sup-distance.",
       "source": {
         "name": "PhysProof.WilsonEvenTorusRectangleTower.effective_stringTension_even_box_bounds",
         "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
@@ -414,7 +414,7 @@
           "line": 308
         }
       ],
-      "limits": "Proves finite-volume transfer-kernel square-root decomposition and L² positive operator square-root quadratic-form identity for general U(N) at β ≥ 0, strong-coupling covariance decay in d ≥ 2 and in torus sup-distance, and SU(2) logarithmic string-tension bounds on TorusPlaq d (2*m) for 1 ≤ I, J ≤ 2m at β > 0. Infinite-volume limit, strict positivity of the infinite-volume string tension σ(β) > 0, and continuum reconstruction remain open."
+      "limits": "Proves finite-volume transfer-kernel square-root decomposition and L\u00b2 positive operator square-root quadratic-form identity for general U(N) at \u03b2 \u2265 0, strong-coupling covariance decay in d \u2265 2 and in torus sup-distance, and SU(2) logarithmic string-tension bounds on TorusPlaq d (2*m) for 1 \u2264 I, J \u2264 2m at \u03b2 > 0. Infinite-volume limit, strict positivity of the infinite-volume string tension \u03c3(\u03b2) > 0, and continuum reconstruction remain open."
     }
   ],
   "reuse_candidates": [
@@ -457,7 +457,7 @@
   "frontier": [
     {
       "id": "wilson-positive-interface",
-      "label": "A Wilson expectation interface with β > 0",
+      "label": "A Wilson expectation interface with \u03b2 > 0",
       "comparison_id": "stone-914",
       "target": {
         "name": "PhysProof.Constructive.WilsonLoopExpectation",
@@ -482,7 +482,7 @@
         "file": ".roads.json",
         "line": 361
       },
-      "limits": "The road unit that would have given this interface a constructed instance, U4b-iii, was superseded on 2026-10-13 (Mischa's decision \"reflect\"; road-2026-08-26-003 is recorded as landed at its proven scope). For SU(2) on the side-4, d = 4 torus with the full action, all-rectangle positivity fails: W(5,5) = −β⁷/65536 + O(β⁹), at evidence grade, not kernel-checked (META/claude-project/m1-route-options-2026-10-12.md). Stage A of road-2026-10-13-001 (reflection positivity and positivity of rectangles on an even torus for 1 ≤ I, J ≤ 2m) is now proved in WilsonEvenTorusRectangleTower.lean, with countable square-root feature decomposition on TorusPlaq d (2*m) in WilsonTransferSquareRoot.lean, L² positive transfer contraction and square-root uniqueness in WilsonTransferL2SquareRoot.lean, and Borel-PVM Laplace transfer semigroup/square-root decay in SpectralCorrelationDecay.lean; infinite-volume and continuum limits remain open."
+      "limits": "The road unit that would have given this interface a constructed instance, U4b-iii, was superseded on 2026-10-13 (Mischa's decision \"reflect\"; road-2026-08-26-003 is recorded as landed at its proven scope). For SU(2) on the side-4, d = 4 torus with the full action, all-rectangle positivity fails: W(5,5) = \u2212\u03b2\u2077/65536 + O(\u03b2\u2079), at evidence grade, not kernel-checked (META/claude-project/m1-route-options-2026-10-12.md). Stage A of road-2026-10-13-001 (reflection positivity and positivity of rectangles on an even torus for 1 \u2264 I, J \u2264 2m) is now proved in WilsonEvenTorusRectangleTower.lean, with countable square-root feature decomposition on TorusPlaq d (2*m) in WilsonTransferSquareRoot.lean, L\u00b2 positive transfer contraction and square-root uniqueness in WilsonTransferL2SquareRoot.lean, and Borel-PVM Laplace transfer semigroup/square-root decay in SpectralCorrelationDecay.lean; infinite-volume and continuum limits remain open."
     }
   ],
   "dead_ends": [
@@ -518,7 +518,7 @@
         "line": 980
       },
       "retired_target": "bisectLimit_is_eigenvalue_axiom",
-      "lesson": "A rational symmetric 3×3 countermodel makes the algorithm converge to −1, which is not an eigenvalue. The repaired theorem retains unreduced tridiagonality.",
+      "lesson": "A rational symmetric 3\u00d73 countermodel makes the algorithm converge to \u22121, which is not an eigenvalue. The repaired theorem retains unreduced tridiagonality.",
       "supporting_sources": [
         {
           "name": "PhysProof.bisectNth_converges_to_ith_hypothesis_yields_false",
@@ -549,7 +549,7 @@
     },
     {
       "id": "haar-positivity",
-      "label": "Strict Wilson expectation positivity fails at β = 0",
+      "label": "Strict Wilson expectation positivity fails at \u03b2 = 0",
       "status": "kernel_refuted",
       "session": 888,
       "witness": {
@@ -557,8 +557,8 @@
         "file": "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean",
         "line": 163
       },
-      "retired_target": "Strict positivity for every inverse coupling β in the constructed anchor",
-      "lesson": "The SU(2) Haar-point plaquette expectation is exactly zero. The subsequent positive theorem makes β>0 explicit and proves it for the same anchor.",
+      "retired_target": "Strict positivity for every inverse coupling \u03b2 in the constructed anchor",
+      "lesson": "The SU(2) Haar-point plaquette expectation is exactly zero. The subsequent positive theorem makes \u03b2>0 explicit and proves it for the same anchor.",
       "supporting_sources": [
         {
           "name": "PhysProof.LatticeRectangle.su2_anchor_zero_at_haar_positive_beyond",
@@ -566,7 +566,7 @@
           "line": 159
         }
       ],
-      "limits": "The counterexample is the specified single-plaquette construction at β=0; it does not refute the proved β>0 result or claim an area law."
+      "limits": "The counterexample is the specified single-plaquette construction at \u03b2=0; it does not refute the proved \u03b2>0 result or claim an area law."
     },
     {
       "id": "unrestricted-fixed-point",

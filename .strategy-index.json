@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T01:03:38.541685",
+  "generated": "2026-10-17T01:53:45.489197",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -40324,6 +40324,31 @@
         "\u2115",
         "simp [hmod]"
       ]
+    },
+    {
+      "description": "**What worked:** Using `(hg t ht).mul (hasDerivWithinAt_const t (Icc (0 : \u211d) T) c)` directly in `ContinuousPlanarConnection.HorizontalAlong.mul_const` avoided `ContinuousLinearMap.mul` commutativity t",
+      "session": 961,
+      "heading": "What worked",
+      "sorry_refs": [
+        "(hg t ht).mul (hasDerivWithinAt_const t (Icc (0 : \u211d) T) c)",
+        "ContinuousPlanarConnection.HorizontalAlong.mul_const",
+        "ContinuousLinearMap.mul",
+        "NormedRing \ud835\udd38"
+      ]
+    },
+    {
+      "description": "**What didn't:** Calling `.mul_const` with dot notation inside `PlanarConnection.HorizontalAlong.mul_const` initially resolved recursively to `PlanarConnection.HorizontalAlong.mul_const` because `Plan",
+      "session": 961,
+      "heading": "What worked",
+      "sorry_refs": [
+        ".mul_const",
+        "PlanarConnection.HorizontalAlong.mul_const",
+        "PlanarConnection.HorizontalAlong.mul_const",
+        "PlanarConnection.HorizontalAlong",
+        "Prop",
+        "ContinuousPlanarConnection.HorizontalAlong.mul_const",
+        "(P.horizontalAlong_onInterval_iff \u03b3 T g).mpr"
+      ]
     }
   ],
   "successful_strategies": [
@@ -44627,6 +44652,21 @@
       "type": "discovery",
       "context": "Reconstruction.Wightman_massGap_implies_OS_massGap",
       "description": "Completed s960 R4 re-derivation (unit 1/4) of Wightman_massGap_implies_OS_massGap: OSTheoryCollapse.OSTheory_eq_trivial still forces S_n = 0 on all-functions Schwinger functionals, while SchwartzTestFunctions.lean supplies the pure-kernel non-collapsing domain Test n := SchwartzMap (Configuration n)"
+    },
+    {
+      "type": "strategy",
+      "context": "session_961",
+      "description": "session 961: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "horizontalLift_exists_unconditional",
+      "description": "Session 961 R4 re-derivation (units 2-3/3) of horizontalLift_exists_unconditional, horizontalLift_unique, and haagKastler_is_lcqft_on_minkowski_unconditional; advancing PlanarPathLift gauge-transformation and path-reversal/concatenation brick, SchwartzTestFunctions time-reflection intertwining and n"
+    },
+    {
+      "type": "discovery",
+      "context": "HorizontalLiftChoice.live_pair_unsat",
+      "description": "Completed s961 R4 re-derivations clearing all 3 unverified blocker records (horizontalLift_exists_unconditional, horizontalLift_unique, haagKastler_is_lcqft_on_minkowski_unconditional): verified choice-dependence and joint unsatisfiability in HorizontalLiftChoice.lean and pure-kernel genuine-derivat"
     }
   ],
   "effectiveness": [
@@ -50223,10 +50263,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5527,
+    "journal_insights": 5529,
     "successful_attempts": 332,
     "failed_attempts": 264,
-    "activity_events": 25,
+    "activity_events": 28,
     "effectiveness_scored": 364
   },
   "by_module": {

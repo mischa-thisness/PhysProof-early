@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T07:03:37Z",
+  "generated": "2026-10-17T07:53:44Z",
   "pairs": [
     {
       "sorry": "self_verification_chain",
@@ -151,7 +151,7 @@
       "tokens": [
         "horizontalLift",
         "horizontalLift_exists",
-        "horizontalLift_unique"
+        "horizontalLift_exists_unconditional"
       ],
       "proposal": "prop-2026-08-04-004",
       "title": "Layer-7 endgame: the two horizontalLift ODE axioms CANNOT be retired as stated, and they are NOT consumer-free \u2014 restate over a real derivative, or keep and re-document"
@@ -159,8 +159,7 @@
     {
       "sorry": "horizontalLift_unique",
       "tokens": [
-        "horizontalLift_exists",
-        "horizontalLift_unique"
+        "horizontalLift_exists"
       ],
       "proposal": "prop-2026-08-04-006",
       "title": "SOUNDNESS: horizontalLift_ode_existence and horizontalLift_ode_uniqueness are JOINTLY INCONSISTENT \u2014 False is derivable; at least one must change"
@@ -168,8 +167,7 @@
     {
       "sorry": "horizontalLift_unique",
       "tokens": [
-        "horizontalLift_exists",
-        "horizontalLift_unique"
+        "horizontalLift_exists"
       ],
       "proposal": "prop-2026-08-04-007",
       "title": "Option (1) FAILED: [Nontrivial G] does not contain the ODE inconsistency \u2014 horizontality is bundle-blind, so NO bundle-side hypothesis can. Revert-or-keep, and go to option (2)"
@@ -177,8 +175,7 @@
     {
       "sorry": "horizontalLift_unique",
       "tokens": [
-        "horizontalLift_exists",
-        "horizontalLift_unique"
+        "horizontalLift_exists"
       ],
       "proposal": "prop-2026-08-05-001",
       "title": "CORRECTION to prop-2026-08-04-007: the ODE-pair blast radius is NOT zero \u2014 parallelTransport_const_loop and holonomyGroup_one_mem are vacuous TODAY, and a whole-project guard now enforces the bound"
@@ -187,7 +184,8 @@
       "sorry": "horizontalLift_unique",
       "tokens": [
         "horizontalLift",
-        "horizontalLift_exists"
+        "horizontalLift_exists",
+        "horizontalLift_exists_unconditional"
       ],
       "proposal": "prop-2026-08-08-003",
       "title": "Retire the jointly-inconsistent horizontalLift ODE axiom pair \u2014 both replacement theorems are now PROVED; migration plan costed"
@@ -195,7 +193,7 @@
     {
       "sorry": "horizontalLift_unique",
       "tokens": [
-        "horizontalLift_unique"
+        "horizontalLift_exists_unconditional"
       ],
       "proposal": "prop-2026-09-11-001",
       "title": "Demote the R4 blocker re-derivation gate out of BRIEF tier \u2014 its own falsifier fired (pexp-887-01: 0 corrections in 15 sessions)"
@@ -216,8 +214,7 @@
         "SpacelikeSeparated",
         "SpacelikeSeparatedRegions",
         "haagKastler_is_lcqft_on_minkowski_unconditional",
-        "localityIsTypeable",
-        "lorentzInner"
+        "localityIsTypeable"
       ],
       "proposal": "prop-2026-08-05-005",
       "title": "Attach HasCausalOrder to GlobHypSpacetime \u2014 the s791 unstateability blocker is an INTERFACE gap, not a missing theory, and CausalStructure.lean now supplies the interface"
@@ -460,21 +457,5 @@
     }
   ],
   "age_threshold": 20,
-  "unverified": [
-    {
-      "sorry": "horizontalLift_exists_unconditional",
-      "newest_entry_session": 920,
-      "age_sessions": 40
-    },
-    {
-      "sorry": "horizontalLift_unique",
-      "newest_entry_session": 932,
-      "age_sessions": 28
-    },
-    {
-      "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
-      "newest_entry_session": 920,
-      "age_sessions": 40
-    }
-  ]
+  "unverified": []
 }
