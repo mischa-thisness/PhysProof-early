@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "audit_id": "hom-validation-audit-2026-10-17",
+  "audit_date": "2026-10-17",
+  "source_commit": "b081eccee6a7c244c355dc8c832e99184b5d12cb",
+  "scope": [
+    "META/hom-validation-audit-2026-10-17"
+  ],
+  "session_id": null,
+  "changes_to_lean_measurements_bands_papers_stores": false,
+  "new_lean_kernel_replay": false,
+  "sources": [
+    {
+      "id": "hong1987",
+      "doi": "10.1103/PhysRevLett.59.2044",
+      "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.59.2044",
+      "fulltext_url": "https://painterlab.caltech.edu/wp-content/uploads/2019/06/iqd_measurement_subpicosecond_time_two_photons.pdf",
+      "access": "all three PDF pages read and rendered",
+      "numeric_status": "0.83 +/- 0.05 not located; extraction trail unresolved",
+      "source_location": "pp. 2044-2046, especially Fig. 2 and discussion on p. 2046"
+    },
+    {
+      "id": "lang2022_claim",
+      "doi_claim": "10.1364/OE.462442",
+      "url": "https://doi.org/10.1364/OE.462442",
+      "access": "DOI and Crossref exact lookup HTTP 404; targeted searches no matching primary work",
+      "numeric_status": "0.99 +/- 0.01 and silicon platform attribution unresolved",
+      "receipt_ids": [
+        "doi_modern",
+        "crossref_modern"
+      ]
+    },
+    {
+      "id": "somaschi2016",
+      "doi": "10.1038/nphoton.2016.23",
+      "url": "https://arxiv.org/pdf/1510.06499",
+      "access": "primary full PDF retrieved; main-text numerical passage visually checked",
+      "source_location": "PDF page 4, final paragraph",
+      "numeric_status": "corrected mean wavepacket overlap 0.9956 +/- 0.0045; uncorrected 0.989 +/- 0.004; not substituted",
+      "uncertainty_convention": "not established by audited main-text passage; supplement reconstruction open"
+    },
+    {
+      "id": "fearn1989",
+      "doi": "10.1364/JOSAB.6.000917",
+      "url": "https://opg.optica.org/josab/abstract.cfm?uri=josab-6-5-917",
+      "access": "publisher metadata, abstract and Table 1; full text unavailable; Crossref 429",
+      "supports": "two-photon input coincidence expression; unrestricted classical ceiling not verified"
+    },
+    {
+      "id": "branczyk2017",
+      "url": "https://arxiv.org/html/1711.00080",
+      "access": "primary theory tutorial HTML",
+      "supports": "finite polarization and spectral distinctions, not a new experiment"
+    },
+    {
+      "id": "sadana2019",
+      "doi": "10.1103/PhysRevA.100.013839",
+      "url": "https://arxiv.org/html/1810.01297",
+      "access": "primary full article HTML, arXiv v3",
+      "source_location": "Eq. 3, Appendix A, Fig. 2",
+      "supports": "phase control permits classical visibility above one half; reported classical microwave demonstration is not a replacement quantum datum"
+    }
+  ],
+  "claims": [
+    {
+      "id": "Q-state",
+      "path": "PhysProof/Physics/Quantum/HongOuMandel.lean",
+      "lines": [
+        67,
+        211
+      ],
+      "declarations": [
+        "beamSplitter",
+        "twoPhotonUnitary",
+        "boson_coincidence",
+        "distinguishable_coincidence",
+        "balanced_coincidence"
+      ],
+      "statement": "normalized finite boson input has coincidence (r^2-t^2)^2; balanced quantum control 0 vs 1/2",
+      "premises": [
+        "finite two-mode amplitudes",
+        "2*s^2=1",
+        "balanced t^2=r^2=1/2 for ideal outputs"
+      ],
+      "evidence_grade": "existing formal source reviewed; no new replay",
+      "source_ids": [
+        "hong1987",
+        "fearn1989",
+        "branczyk2017"
+      ],
+      "not_established": "universal classical visibility ceiling or detector calibration"
+    },
+    {
+      "id": "Q-overlap",
+      "path": "PhysProof/Physics/Quantum/HongOuMandel.lean",
+      "lines": [
+        227,
+        381
+      ],
+      "declarations": [
+        "polarized_visibility",
+        "every_visibility_attainable"
+      ],
+      "statement": "pure polarization visibility equals normSq a and every v in [0,1] is attainable",
+      "premises": [
+        "balanced splitter",
+        "2*s^2=1",
+        "normSq a+normSq b=1"
+      ],
+      "evidence_grade": "existing formal source reviewed; no new replay",
+      "source_ids": [
+        "branczyk2017"
+      ],
+      "not_established": "independent prediction of stored .83 or .99; arbitrary spectral or detector model"
+    },
+    {
+      "id": "Q-measurement",
+      "path": "PhysProof/Physics/Quantum/HOMMeasurementBridge.lean",
+      "lines": [
+        47,
+        325
+      ],
+      "declarations": [
+        "density",
+        "eventMeasurement",
+        "splitterChannel",
+        "coincidence_measure_state",
+        "polarized_coincidence_after_channel",
+        "operational_visibility",
+        "balanced_detector_outputs"
+      ],
+      "statement": "unitary density channel and spatial coincidence POVM agree with amplitude probabilities after internal trace",
+      "premises": [
+        "normalized finite states",
+        "lossless splitter",
+        "specified event POVM",
+        "Born/quantum interpretation"
+      ],
+      "evidence_grade": "existing formal source reviewed; no new replay",
+      "source_ids": [],
+      "not_established": "apparatus-to-state or hardware-to-POVM calibration; executable certified predictor"
+    },
+    {
+      "id": "C-attainment",
+      "path": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+      "lines": [
+        450,
+        484
+      ],
+      "declarations": [
+        "hom_classical_intensity_product",
+        "hom_classical_phase_average",
+        "hom_classical_ceiling_matches_derived"
+      ],
+      "statement": "specified equal-intensity uniform phase model attains one half",
+      "premises": [
+        "given scalar intensity functions",
+        "uniform phase integral"
+      ],
+      "evidence_grade": "existing formal source reviewed; no new replay",
+      "source_ids": [
+        "fearn1989",
+        "sadana2019"
+      ],
+      "not_established": "universal classical optimum"
+    },
+    {
+      "id": "E-hong",
+      "path": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+      "lines": [
+        169,
+        182
+      ],
+      "declarations": [
+        "hom_dip_hom_1987"
+      ],
+      "statement": "stored visibility 83/100 +/- 5/100",
+      "premises": [
+        "external source attribution and uncertainty convention"
+      ],
+      "evidence_grade": "unverified primary numerical provenance",
+      "source_ids": [
+        "hong1987"
+      ],
+      "not_established": "source passage or reproducible extraction supporting both literals"
+    },
+    {
+      "id": "E-modern",
+      "path": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+      "lines": [
+        184,
+        204
+      ],
+      "declarations": [
+        "hom_dip_on_chip_modern"
+      ],
+      "statement": "stored visibility 99/100 +/- 1/100",
+      "premises": [
+        "unverified Lang 2022 attribution"
+      ],
+      "evidence_grade": "known citation defect reconfirmed",
+      "source_ids": [
+        "lang2022_claim"
+      ],
+      "not_established": "primary source, silicon platform, uncertainty convention"
+    },
+    {
+      "id": "C-reference",
+      "path": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+      "lines": [
+        206,
+        220
+      ],
+      "declarations": [
+        "hom_classical_ceiling"
+      ],
+      "statement": "exact theoretical reference 1/2 encoded as Measurement with zero uncertainty",
+      "premises": [
+        "classical model scope claimed in prose"
+      ],
+      "evidence_grade": "theoretical reference, not empirical datum",
+      "source_ids": [
+        "fearn1989"
+      ],
+      "not_established": "independent apparatus measurement or unrestricted bound"
+    },
+    {
+      "id": "A-intervals",
+      "path": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+      "lines": [
+        235,
+        366
+      ],
+      "declarations": [
+        "hom_1987_within_observation_window",
+        "classical_hom_interval_falsified",
+        "classical_falsified_by_1987",
+        "homDipModernTest_consistent"
+      ],
+      "statement": "exact containment/exclusion on stored rational boxes; conditional modus tollens",
+      "premises": [
+        "record literals",
+        "chosen bands",
+        "hT: T implies original measurement consistentWith [0,1/2]"
+      ],
+      "evidence_grade": "formal arithmetic over external literals",
+      "source_ids": [
+        "hong1987",
+        "lang2022_claim"
+      ],
+      "not_established": "derivation of hT, source truth, confidence coverage or rejection of all classical theories"
+    },
+    {
+      "id": "A-history",
+      "path": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+      "lines": [
+        389,
+        440
+      ],
+      "declarations": [
+        "hom_long_chain_35_year_progression_via_classical_ceiling"
+      ],
+      "statement": "stored intervals are ordered above one half",
+      "premises": [
+        "three stored references"
+      ],
+      "evidence_grade": "formal arithmetic; historical interpretation unresolved",
+      "source_ids": [
+        "hong1987",
+        "lang2022_claim",
+        "fearn1989"
+      ],
+      "not_established": "verified historical improvement across experimental platforms"
+    },
+    {
+      "id": "A-aggregate",
+      "path": "PhysProof/Validation/Unified.lean",
+      "lines": [
+        193,
+        246
+      ],
+      "declarations": [
+        "HOMInterferenceCertificate",
+        "HOMMeasurementCertificate",
+        "unified_validation_with_quantum_protocols"
+      ],
+      "statement": "conjunction of state and operational identities with prior validation",
+      "premises": [
+        "component definitions and theorem premises"
+      ],
+      "evidence_grade": "formal aggregation; no new empirical evidence",
+      "source_ids": [],
+      "not_established": "additional physical law or calibrated prediction"
+    }
+  ],
+  "findings": [
+    {
+      "id": "HOM-01",
+      "severity": "high",
+      "claim_ids": [
+        "C-attainment",
+        "C-reference",
+        "A-intervals"
+      ],
+      "description": "Unrestricted classical ceiling and universal exclusion prose admit a concrete classical phase-controlled counterexample.",
+      "recommendation": "Qualify model class and derive its bound; preserve existing arithmetic statements.",
+      "status": "reported; no source mutation"
+    },
+    {
+      "id": "HOM-02",
+      "severity": "high",
+      "claim_ids": [
+        "E-hong",
+        "A-history"
+      ],
+      "description": "1987 scalar visibility and uncertainty extraction not located in the cited three-page paper.",
+      "recommendation": "Request traceable fit/extraction; annotate unresolved provenance without silently changing data.",
+      "status": "reported; no source mutation"
+    },
+    {
+      "id": "HOM-03",
+      "severity": "high",
+      "claim_ids": [
+        "E-modern",
+        "A-history"
+      ],
+      "description": "Modern reference remains unresolved, with both exact DOI requests returning 404.",
+      "recommendation": "Resolve source or explicitly revise/retire record; no silent substitute.",
+      "status": "reported; no source mutation"
+    },
+    {
+      "id": "HOM-04",
+      "severity": "medium",
+      "claim_ids": [
+        "C-reference"
+      ],
+      "description": "Exact theoretical constant is represented by a Measurement.",
+      "recommendation": "Preserve classification as theoretical reference in presentation/counts.",
+      "status": "reported; no source mutation"
+    },
+    {
+      "id": "HOM-05",
+      "severity": "high",
+      "claim_ids": [
+        "Q-state",
+        "Q-overlap",
+        "Q-measurement"
+      ],
+      "description": "Calibration and apparatus identification remain external; an attainable overlap is not an independent prediction.",
+      "recommendation": "Acquire independent controls and derive a parameter-to-observation bridge with held-out validation.",
+      "status": "reported; no source mutation"
+    },
+    {
+      "id": "HOM-06",
+      "severity": "medium",
+      "claim_ids": [
+        "E-modern"
+      ],
+      "description": "Somaschi proposed replacement is corrected wavepacket overlap with a box extending to 1.0001; uncertainty convention not settled.",
+      "recommendation": "Decide observable, correction and statistical semantics explicitly before any new benchmark.",
+      "status": "reported; no source mutation"
+    }
+  ],
+  "candidate_ceiling": {
+    "status": "paper derivation plus exact rational probes; not Lean checked",
+    "proposed_name": "classical_hom_visibility_le_half_of_phase_averaged",
+    "inputs": [
+      "finite mixture p_i >= 0, sum p_i = 1",
+      "X_i,Y_i >= 0",
+      "0 <= q_i <= 1",
+      "conditional first and second complex phase moments zero",
+      "balanced lossless field splitter",
+      "product of integrated output energies detection, common gates and ensemble",
+      "fixed positive detection factor and common normalized-correlation denominator if used",
+      "A = sum p_i*(X_i+Y_i)^2 > 0"
+    ],
+    "definitions": {
+      "B": "sum p_i*X_i*Y_i*q_i",
+      "D": "A/4",
+      "C": "D-B/2",
+      "V": "1-C/D=2B/A"
+    },
+    "conclusion": "0 <= V <= 1/2",
+    "proof_identity": "(X+Y)^2-4*X*Y*q=(X-Y)^2+4*X*Y*(1-q)",
+    "equality_witness": "one pair X=Y>0, q=1, conditional uniform phase or four cardinal phases",
+    "counterexample_to_unrestricted_claim": "X=Y=1, phase equally 0 and pi: mean exp(i phi)=0, mean cos^2(phi)=1, V=1",
+    "no_independent_energy_assumption_needed": true
+  },
+  "attempt_history": [
+    {
+      "query": "python3 scripts/attempt-log.py hom_classical_ceiling_matches_derived --show",
+      "returncode": 1,
+      "result": "No sorry found matching"
+    },
+    {
+      "query": "python3 scripts/attempt-log.py hom_dip_test --show",
+      "returncode": 1,
+      "result": "No sorry found matching"
+    }
+  ],
+  "owner_decisions": [
+    "Authorize scoped interpretation/provenance annotations preserving theorem statements.",
+    "Obtain a primary extraction or fit trail for the 1987 numerical pair, or explicitly revise/retire that record.",
+    "Resolve or retire the claimed Lang citation with an immutable history entry.",
+    "Decide separately whether to add a Somaschi overlap benchmark, with correction and uncertainty conventions.",
+    "Approve a restricted classical ceiling and independently calibrated apparatus model before claiming physical exclusion."
+  ],
+  "limitations": [
+    "No new Lean build or kernel replay.",
+    "No credential-dependent scholarly connector use; bounded primary-source audit, not exhaustive literature search.",
+    "Fearn full text inaccessible; Somaschi uncertainty convention unresolved.",
+    "No source repair, canonical report regeneration, lifecycle activity, session borrowing, integration or publication performed."
+  ]
+}
