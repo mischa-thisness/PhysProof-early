@@ -1,0 +1,11 @@
+# Source audit and model correspondence
+
+Author: Codex metrology sensitivity worker, 2026-10-17. Input hashes and retrieval URLs are in primary-inputs.json; full articles remain private local inputs. Scholarly identifier resolution is retained in source-lookup.json (full resolver output kept privately).
+
+[Okamoto et al. 2008](https://arxiv.org/html/0804.0087v1), equations 1–5, supplies the effective sinusoidal binary-event model and the local count error-propagation comparison. Here the product sample law proves normalization, count mean and variance; ordinary differentiation supplies event slope and log score. Information is divided by all N photons per trial. The efficiency ceiling and quadrature condition are proved consequences. The fringe itself and independent sampling remain model choices; no optical Hamiltonian, Cramer–Rao attainment or finite-sample inverse-estimator MSE is derived. The optimal phase and equation-8 maximum are not formalized. The zero-probability endpoint is excluded from regular formulas rather than interpreted using Lean's totalized division.
+
+The 2008 abstract, Figure3 discussion and efficiency discussion report visibility 82±6 percent and intrinsic efficiency 3/4. The text following Figure3 calculates optimized prospective sensitivity 1.30 under lossless final detection. No ±0.1 sensitivity uncertainty was located. The present quadrature prediction sqrt(5043/3125), about 1.270, is distinct from that optimized value.
+
+[Nagata et al. 2007, arXiv v2](https://arxiv.org/pdf/0708.1385v2), page2 probability/efficiency discussion and page3 Figure3 discussion, instead give visibility 91±6 percent, intrinsic efficiency 3/8, and the cited four-photon threshold sqrt(2/3). Its 1/sqrt2 threshold is for the two-photon fringe. The 2008 follow-up revisits the statistical sensitivity analysis, so these reported thresholds should not be conflated across the two models.
+
+The stored HeisenbergMetrologyTest records attribute 0.82±0.06 and 1.3±0.1 to 2007 and label 1/sqrt2 a four-photon threshold. These are preserved, with attribution/uncertainty defects explicit. The new bridge's arithmetic interval membership does not repair provenance, provide a confidence statement, or validate the apparatus. A concrete low-efficiency model with the same central visibility fails to beat the SQL at every phase.

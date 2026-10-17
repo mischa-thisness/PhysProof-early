@@ -1,0 +1,89 @@
+/- @dashboard
+id: metrology_sensitivity_bridge
+label: Metrology sensitivity and recorded intervals
+domain: validation
+phase: 10
+difficulty: medium
+blocks:
+blockedBy: metrology_sensitivity
+desc: Applies the binary-event sensitivity derivation to fixed parameters and separates numerical interval membership from experimental provenance.
+relevance: A recorded visibility can clear a literal threshold yet fail to imply a sensitivity gain without an efficiency model.
+ref: Okamoto et al. (2008), equations 1-5
+url: https://arxiv.org/abs/0804.0087
+-/
+
+/- PLAIN
+The new count model derives a local phase sensitivity for four-photon events.
+Its numerical prediction can be compared with the unchanged stored interval,
+but that comparison does not establish the interval's attribution or uncertainty.
+confidence: 91
+breaks: The stored 2007 labels require source repair; the effective fringe and ideal final detection remain modeling assumptions.
+-/
+
+import PhysProof.Physics.Quantum.MetrologySensitivity
+import PhysProof.Validation.HeisenbergMetrologyTest
+
+/-!
+This bridge preserves the existing measurement records byte for byte. The source
+review finds the 0.82 visibility and intrinsic efficiency 3/4 in Okamoto et al.
+2008, an extension of Nagata et al. 2007. The former computes an optimized
+prospective sensitivity 1.30 assuming ideal final detection; the existing +/-0.1
+uncertainty has not been substantiated. Numerical interval membership below is
+therefore not an empirical validation certificate. The present prediction uses
+quadrature, not the optimized phase, and is not asserted to equal 1.30.
+-/
+
+set_option autoImplicit false
+noncomputable section
+namespace PhysProof.MetrologySensitivityBridge
+open PhysProof.MetrologySensitivity
+open PhysProof.Validation
+
+/-- Exact model result at quadrature: squared local SQL gain, not a measurement. -/
+theorem recorded_visibility_model_quadrature :
+    informationPerPhoton 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0 =
+      5043 / 3125 := by
+  simpa [nagata_four_photon_visibility] using okamoto_parameter_quadrature
+
+/-- Arithmetic membership only; it neither authenticates provenance nor uncertainty. -/
+theorem quadrature_gain_in_stored_interval :
+    Real.sqrt (informationPerPhoton 4 (3 / 4)
+      (nagata_four_photon_visibility.value : ℝ) 0) ∈
+      nagata_phase_sensitivity_multiple.interval := by
+  rw [recorded_visibility_model_quadrature]
+  change Real.sqrt (5043 / 3125 : ℝ) ∈ Set.Icc
+    ((nagata_phase_sensitivity_multiple.value : ℝ) - nagata_phase_sensitivity_multiple.uncertainty)
+    ((nagata_phase_sensitivity_multiple.value : ℝ) + nagata_phase_sensitivity_multiple.uncertainty)
+  constructor
+  · norm_num [nagata_phase_sensitivity_multiple]
+    exact Real.le_sqrt_of_sq_le (by norm_num)
+  · norm_num [nagata_phase_sensitivity_multiple]
+    exact (Real.sqrt_le_iff).mpr ⟨by norm_num, by norm_num⟩
+
+/-- The same stored central visibility does not guarantee gain at low efficiency,
+regardless of phase. All probabilities are proved regular, not assumed. -/
+theorem stored_visibility_low_efficiency_control (phi : ℝ) :
+    (1 / 2 : ℝ) < (nagata_four_photon_visibility.value : ℝ)^2 ∧
+      informationPerPhoton 4 (1 / 4) (nagata_four_photon_visibility.value : ℝ) phi ≤ 1 := by
+  have hp := event_probability_regular 4 (1 / 4)
+    (nagata_four_photon_visibility.value : ℝ) phi (by norm_num) (by norm_num)
+    (by norm_num [nagata_four_photon_visibility]) (by norm_num [nagata_four_photon_visibility])
+  constructor
+  · norm_num [nagata_four_photon_visibility]
+  · simpa using information_efficiency_ceiling 4 (1 / 4)
+      (nagata_four_photon_visibility.value : ℝ) phi (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num [nagata_four_photon_visibility]) (by norm_num [nagata_four_photon_visibility])
+      hp.1 hp.2
+
+example : 1 < informationPerPhoton 4 (3 / 4)
+    (nagata_four_photon_visibility.value : ℝ) 0 := by
+  rw [recorded_visibility_model_quadrature]
+  norm_num
+
+#check quadrature_gain_in_stored_interval
+#check stored_visibility_low_efficiency_control
+assert_pure_kernel recorded_visibility_model_quadrature
+assert_pure_kernel quadrature_gain_in_stored_interval
+assert_pure_kernel stored_visibility_low_efficiency_control
+
+end PhysProof.MetrologySensitivityBridge
