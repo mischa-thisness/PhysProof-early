@@ -35,7 +35,7 @@ def fetch(url, label):
             item['page_title']=s.title.get_text(' ',strip=True) if s.title else ''
             main=s.select_one('article.ltx_document') or s.select_one('main') or s
             for el in main.select('script,style,nav,footer'):el.decompose()
-            text=main.get_text('\n',strip=True)
+            text=main.get_text('\n',strip=True).replace('\r\n','\n').replace('\r','\n')
             dest=CACHE/(label+'.txt');dest.write_text(text)
             item.update(format='html',text_sha256=hashlib.sha256(text.encode()).hexdigest(),text_hash_representation='UTF-8 text after Python universal-newline normalization',text_path=str(dest),word_count=len(text.split()))
         return item
