@@ -1,0 +1,76 @@
+{
+ "schema_version": 1,
+ "task": "claude-transfer-renames-2026-10-17",
+ "investigation_id": "claude-transfer-renames-2026-10-17",
+ "author": "Claude (project-thread correction worker)",
+ "session_id": null,
+ "branch": "claude/transfer-renames-2026-10-17",
+ "base": "d1d7beb7a16a9aa600d00af2b56832863a43916d",
+ "recorded_at": "2026-10-17T19:24:13+00:00",
+ "authorization": "Mischa, project thread, 2026-10-17 16:48:49 UTC: \"2. later\" to \"Rename the public names that overclaim (wilsonTransferKernel_*, fluctuationProj, openHalvesBlock_heatBath_squareRoot)?\" with \"Later (recommended: after the loop integrates the docstring fixes...)\". The docstring branch was integrated at 2026-10-17 18:02 UTC (task claude-transfer-relabel-2026-10-17, main d1d7beb7a).",
+ "scope": "Renames of ten overclaiming declaration names in three files, each old name kept as an @[deprecated NEW (since := \"2026-10-17\")] alias in the same namespace; the one external caller (WilsonTransferL2.lean) updated; docstrings that said a rename was pending updated. No statement or proof changed.",
+ "renames": {
+  "wilsonTransferKernel_haar_real_nonneg": "wilsonLinkReflectionGram_haar_real_nonneg",
+  "wilsonTransferKernel_haar_complex_nonneg": "wilsonLinkReflectionGram_haar_complex_nonneg",
+  "wilsonEvenTransferKernel_haar_real_nonneg": "wilsonEvenLinkReflectionGram_haar_real_nonneg",
+  "wilsonEvenTransferKernel_haar_complex_nonneg": "wilsonEvenLinkReflectionGram_haar_complex_nonneg",
+  "wilsonOSKernel_kinetic_negative_beta_control": "wilsonOSKernel_kinetic_witness_values",
+  "openHalvesBlock_heatBath_squareRoot": "openHalvesBlock_heatBath_projection",
+  "evenTorusTransferFeatureCoeff": "evenTorusReflectionFeatureCoeff",
+  "evenTorusTransferFeatureCoeff_smul": "evenTorusReflectionFeatureCoeff_smul",
+  "hasSum_evenTorusTransferFeatureCoeff_sq": "hasSum_evenTorusReflectionFeatureCoeff_sq",
+  "effective_stringTension_even_box_bounds": "neg_log_wilsonW_even_box_div_IJ_bounds"
+ },
+ "owned_paths": [
+  "PhysProof/Physics/QFT/Constructive/WilsonOSTransferKernel.lean",
+  "PhysProof/Physics/QFT/Constructive/WilsonTransferSquareRoot.lean",
+  "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
+  "PhysProof/Physics/QFT/Constructive/WilsonTransferL2.lean",
+  "META/claude-transfer-renames-2026-10-17/"
+ ],
+ "preservation": {
+  "method": "META/claude-transfer-renames-2026-10-17/check_renames.py strips comments (nesting-aware), applies renames.json to the base blob, removes the deprecated alias declarations from the edited file, and requires the two token streams to be equal; it also checks each alias maps OLD to its NEW. Mutation-tested: changing one keyword is reported as OTHER CODE CHANGED.",
+  "results": {
+   "PhysProof/Physics/QFT/Constructive/WilsonOSTransferKernel.lean": "ONLY RENAMES AND ALIASES (5 aliases)",
+   "PhysProof/Physics/QFT/Constructive/WilsonTransferSquareRoot.lean": "ONLY RENAMES AND ALIASES (4 aliases)",
+   "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean": "ONLY RENAMES AND ALIASES (1 aliases)",
+   "PhysProof/Physics/QFT/Constructive/WilsonTransferL2.lean": "ONLY RENAMES AND ALIASES (0 aliases)"
+  }
+ },
+ "review_basis": "Two independent skeptics checked name accuracy and rename mechanics. Their blocking items were applied: a stale \"despite its name\" clause in the WilsonTransferSquareRoot module docstring, and the tower theorem name (first choice rectangle_logRatio_even_box_bounds suggested a Creutz-type log ratio; final name neg_log_wilsonW_even_box_div_IJ_bounds states what is bounded).",
+ "validation": [
+  {
+   "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonOSTransferKernel PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot PhysProof.Physics.QFT.Constructive.WilsonEvenTorusRectangleTower PhysProof.Physics.QFT.Constructive.WilsonTransferL2",
+   "started": "2026-10-17T18:25:46Z",
+   "exit_code": 0,
+   "log": "META/claude-transfer-renames-2026-10-17/module-build.log.gz",
+   "log_gz_sha256": "41ef96833626bfb78463c91db273ebf82fb3390d70421903534d40a9a4bf328b"
+  },
+  {
+   "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh",
+   "started": "2026-10-17T18:26:37Z",
+   "exit_code": 0,
+   "jobs": 9079,
+   "log": "META/claude-transfer-renames-2026-10-17/full-build.log.gz",
+   "log_gz_sha256": "810d756ad6c070dcf0d5625866118db4dd5d13bc2d91b6534ae460a1b0608154",
+   "log_sha256_uncompressed_trace_lines_removed": "42037f7e5ce874c2740124c3fa80183de340bcf01eb1eec0402d2171ccd55aea"
+  }
+ ],
+ "build_notes": [
+  "Warnings in the edited modules are the three pre-existing over-100-character lines; no deprecation warning fires, because no remaining Lean source uses an old name.",
+  "Local source-tree evidence in the worker worktree, not an exact-commit replay."
+ ],
+ "integrator_requests": [
+  "Integrate at the submitted SHA (full wrapper build and smoke), then coordination.py integrate.",
+  "No PhysProof.lean change: no module added or removed.",
+  "Regenerate stores that key on declaration names: .signature-registry (scripts/signature-registry.py --snapshot; expect ten renames, not new results), .unused-hypothesis-report.json, .decl-index.json, the proof atlas, and the census reports.",
+  "Note: scripts/_lean_decl_re.py and scripts/build-decl-index.py do not recognise `alias`, so the ten deprecated aliases are invisible to declaration inventories; they add constants to environment-level censuses but are not new results and must not raise any proved or declaration count.",
+  "data/progress-evidence.json (scope_gains id even-torus-os-transfer-tower) still cites PhysProof.WilsonEvenTorusRectangleTower.effective_stringTension_even_box_bounds and calls it string-tension bounds; point it at neg_log_wilsonW_even_box_div_IJ_bounds with the label \"bounds on -log W(I,J)/(I*J)\", then rebuild .progress-observatory.json.",
+  ".roads.json road-2026-10-13-001 consumer text names wilsonTransferKernel_haar_complex_nonneg as \"L² transfer-kernel positivity\"; use wilsonLinkReflectionGram_haar_complex_nonneg and \"quadratic positivity of the link-reflection Gram kernel\".",
+  "Journals, events and continuity records keep the old names as historical text; no edit."
+ ],
+ "deferred": [
+  "fluctuationProj (WilsonTransferL2SquareRoot.lean): that file was held by a Gemini task when this claim was made; a follow-up claim will rename it on the then-current main.",
+  "Module and namespace names (WilsonOSTransferKernel, WilsonTransferSquareRoot) and the section name EvenTorusTransferFeatureExpansion: not part of the approved list."
+ ]
+}

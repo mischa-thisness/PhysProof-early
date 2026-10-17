@@ -63,7 +63,7 @@ reflection-positivity kernel and is not identified with a transfer matrix. The f
    we prove that its complement is the reflection boundary `{e | BoundaryEven m ν e}` of
    `WilsonEvenTorusReflection` (`coe_openHalvesBlock_compl`) and that every boundary observable
    is fixed pointwise (`heatBath_openHalvesBlock_fixes_boundary`). The bundled statement
-   `openHalvesBlock_heatBath_squareRoot` uses nothing about the open-halves block.
+   `openHalvesBlock_heatBath_projection` uses nothing about the open-halves block.
 
 3. **$\mathbb{C}$-Homogeneous Square Root of a Separated (Rank $\le 1$) Transfer Matrix:**
    For a decoupled temporal action $S_{\mathrm{temp}}(U, V) = s(U) + s(V)$, which has no
@@ -90,11 +90,11 @@ reflection-positivity kernel and is not identified with a transfer matrix. The f
    on `TorusPlaq d (2 * m)`, whose kernel is the reflection-positivity Gram kernel
    $Z^{-1}\exp(-\beta S(\mathrm{glueEven}\,\nu\,X\,Y))$, as an unconditionally convergent
    `HasSum` / `tsum` of squares of explicit half-configuration feature coefficients
-   `evenTorusTransferFeatureCoeff` (`hasSum_evenTorusTransferFeatureCoeff_sq`,
+   `evenTorusReflectionFeatureCoeff` (`hasSum_evenTorusReflectionFeatureCoeff_sq`,
    `doubledWeightEven_scalarPairing_eq_tsum_sq`). This refines the nonnegativity
    `actual_scalar_positive_even` and follows its proof. It is a quadratic-form identity for a
-   reflection pairing, not a transfer-operator factorization; despite its name,
-   `evenTorusTransferFeatureCoeff` has no transfer-matrix content.
+   reflection pairing, not a transfer-operator factorization, and
+   `evenTorusReflectionFeatureCoeff` has no transfer-matrix content.
 -/
 
 set_option autoImplicit false
@@ -433,12 +433,11 @@ idempotent (`heatBath_idempotent`), satisfies the Gram identity
 $\langle F, K G \rangle = \langle K F, K G \rangle$, and has $\langle F, K F \rangle \ge 0$ on
 $L^2(\operatorname{wilsonGibbs} (\operatorname{torusPlaquettes} d (2 * m)) \beta)$ for bounded
 measurable $F, G$. The proof uses nothing about `openHalvesBlock`; the same holds for every
-block. Despite the name, this only says that the idempotent heat bath, which on bounded
+block. This only says that the idempotent heat bath, which on bounded
 measurable observables agrees a.e. with an L² conditional expectation
 (`WilsonBlockL2.heatBath_ae_eq_condExpL2`), is its own square root: the degenerate projection
-case. It uses no reflection and is not a square root of any transfer operator; a rename is
-pending. -/
-theorem openHalvesBlock_heatBath_squareRoot {d m : ℕ} [NeZero m] (ν : Fin d) (β : ℝ)
+case. It uses no reflection and is not a square root of any transfer operator. -/
+theorem openHalvesBlock_heatBath_projection {d m : ℕ} [NeZero m] (ν : Fin d) (β : ℝ)
     {F G : ConfigSpace N (Edge d (2 * m)) → ℝ} (hF : Measurable F) (hG : Measurable G)
     {MF MG : ℝ} (hMF : 0 ≤ MF) (hMG : 0 ≤ MG)
     (hFb : ∀ U, |F U| ≤ MF) (hGb : ∀ U, |G U| ≤ MG) :
@@ -681,24 +680,24 @@ theorem evenTorusScale_nonneg (N d m : ℕ) [NeZero m] (ν : Fin d) (β : ℝ) :
     (le_of_lt (Real.exp_pos _))
 
 /-- Normalized degree-`n` feature coefficient for the general even-torus link-reflection
-pairing on `HalfConfigEven N (d := d) m ν`. Despite the name, this is a Gram coefficient of the
+pairing on `HalfConfigEven N (d := d) m ν`. It is a Gram coefficient of the
 reflection-positivity (link-reflection) Gram kernel `doubledWeightEven`, not of a transfer
-matrix; a rename is pending. -/
-def evenTorusTransferFeatureCoeff (ν : Fin d) (β : ℝ)
+matrix. -/
+def evenTorusReflectionFeatureCoeff (ν : Fin d) (β : ℝ)
     (F : HalfConfigEven N (d := d) m ν → ℝ) {n : ℕ}
     (s : Fin n → CrossingPlaquetteEven (d := d) m ν × (Fin N × Fin N × Bool)) : ℝ :=
   Real.sqrt (evenTorusScale N d m ν β) *
     expFeatureCoeff (halfMeasureEven N m ν) (evenTorusRealFeature ν) (β / (N : ℝ))
       (evenTorusDampedObservable ν β F) s
 
-/-- Scalar homogeneity of `evenTorusTransferFeatureCoeff` in the half-configuration
+/-- Scalar homogeneity of `evenTorusReflectionFeatureCoeff` in the half-configuration
 observable `F`. -/
-theorem evenTorusTransferFeatureCoeff_smul (ν : Fin d) (β c : ℝ)
+theorem evenTorusReflectionFeatureCoeff_smul (ν : Fin d) (β c : ℝ)
     (F : HalfConfigEven N (d := d) m ν → ℝ) {n : ℕ}
     (s : Fin n → CrossingPlaquetteEven (d := d) m ν × (Fin N × Fin N × Bool)) :
-    evenTorusTransferFeatureCoeff ν β (fun X => c * F X) s =
-      c * evenTorusTransferFeatureCoeff ν β F s := by
-  unfold evenTorusTransferFeatureCoeff
+    evenTorusReflectionFeatureCoeff ν β (fun X => c * F X) s =
+      c * evenTorusReflectionFeatureCoeff ν β F s := by
+  unfold evenTorusReflectionFeatureCoeff
   have hdamp : evenTorusDampedObservable ν β (fun X => c * F X) =
       fun X => c * evenTorusDampedObservable ν β F X := by
     funext X
@@ -713,16 +712,16 @@ reflection direction `ν : Fin d`, nonnegative coupling `0 ≤ β`, and bounded 
 half-configuration observable `F : HalfConfigEven N (d := d) m ν → ℝ`, the doubled-coordinate
 Wilson link-reflection pairing
 `scalarPairing (halfMeasureEven N m ν) (doubledWeightEven ν β) F F`
-is the unconditionally convergent sum of squares of `evenTorusTransferFeatureCoeff ν β F s`.
+is the unconditionally convergent sum of squares of `evenTorusReflectionFeatureCoeff ν β F s`.
 This refines `actual_scalar_positive_even`; it is a reflection pairing, not a transfer
 operator. -/
-theorem hasSum_evenTorusTransferFeatureCoeff_sq (ν : Fin d) {β : ℝ} (hβ : 0 ≤ β)
+theorem hasSum_evenTorusReflectionFeatureCoeff_sq (ν : Fin d) {β : ℝ} (hβ : 0 ≤ β)
     {F : HalfConfigEven N (d := d) m ν → ℝ}
     (hF : WilsonPositivePairing.BoundedMeasurable F) :
     HasSum
       (fun n : ℕ =>
         ∑ s : Fin n → CrossingPlaquetteEven (d := d) m ν × (Fin N × Fin N × Bool),
-          (evenTorusTransferFeatureCoeff ν β F s) ^ 2)
+          (evenTorusReflectionFeatureCoeff ν β F s) ^ 2)
       (WilsonPositivePairing.scalarPairing (halfMeasureEven N m ν)
         (doubledWeightEven ν β) F F) := by
   let f : HalfConfigEven N (d := d) m ν → ℝ := evenTorusDampedObservable ν β F
@@ -752,11 +751,11 @@ theorem hasSum_evenTorusTransferFeatureCoeff_sq (ν : Fin d) {β : ℝ} (hβ : 0
           (expFeatureCoeff (halfMeasureEven N m ν) (realEntryFamily (crossingFeatureEven ν))
             (β / (N : ℝ)) f s) ^ 2) =
       ∑ s : Fin n → CrossingPlaquetteEven (d := d) m ν × (Fin N × Fin N × Bool),
-        (evenTorusTransferFeatureCoeff ν β F s) ^ 2 := by
+        (evenTorusReflectionFeatureCoeff ν β F s) ^ 2 := by
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro s _
-    unfold evenTorusTransferFeatureCoeff evenTorusRealFeature
+    unfold evenTorusReflectionFeatureCoeff evenTorusRealFeature
     rw [mul_pow, Real.sq_sqrt (evenTorusScale_nonneg N d m ν β)]
   have hid (p : HalfConfigEven N (d := d) m ν × HalfConfigEven N (d := d) m ν) :
       doubledWeightEven ν β p * F p.1 * F p.2 =
@@ -796,15 +795,15 @@ theorem hasSum_evenTorusTransferFeatureCoeff_sq (ν : Fin d) {β : ℝ} (hβ : 0
 /-- **Exact `tsum` Sum-of-Squares (Gram) Factorization on `TorusPlaq d (2 * m)`:**
 Expresses the link-reflection pairing
 `scalarPairing (halfMeasureEven N m ν) (doubledWeightEven ν β) F F` as an
-infinite series of squared feature coefficients `evenTorusTransferFeatureCoeff ν β F s`. -/
+infinite series of squared feature coefficients `evenTorusReflectionFeatureCoeff ν β F s`. -/
 theorem doubledWeightEven_scalarPairing_eq_tsum_sq (ν : Fin d) {β : ℝ} (hβ : 0 ≤ β)
     {F : HalfConfigEven N (d := d) m ν → ℝ}
     (hF : WilsonPositivePairing.BoundedMeasurable F) :
     WilsonPositivePairing.scalarPairing (halfMeasureEven N m ν)
       (doubledWeightEven ν β) F F =
       ∑' n : ℕ, ∑ s : Fin n → CrossingPlaquetteEven (d := d) m ν × (Fin N × Fin N × Bool),
-        (evenTorusTransferFeatureCoeff ν β F s) ^ 2 :=
-  (hasSum_evenTorusTransferFeatureCoeff_sq ν hβ hF).tsum_eq.symm
+        (evenTorusReflectionFeatureCoeff ν β F s) ^ 2 :=
+  (hasSum_evenTorusReflectionFeatureCoeff_sq ν hβ hF).tsum_eq.symm
 
 /-- Concrete `d = 4, m = 3` (`L = 6`) instantiation of `doubledWeightEven_scalarPairing_eq_tsum_sq`
 on the nonconstant $SU(2)$ half-link trace observable `halfLinkTraceEven`. -/
@@ -813,7 +812,7 @@ example (ν : Fin 4) {β : ℝ} (hβ : 0 ≤ β) :
       (doubledWeightEven (m := 3) ν β)
       (halfLinkTraceEven (m := 3) ν) (halfLinkTraceEven (m := 3) ν) =
       ∑' n : ℕ, ∑ s : Fin n → CrossingPlaquetteEven (d := 4) 3 ν × (Fin 2 × Fin 2 × Bool),
-        (evenTorusTransferFeatureCoeff ν β (halfLinkTraceEven (m := 3) ν) s) ^ 2 := by
+        (evenTorusReflectionFeatureCoeff ν β (halfLinkTraceEven (m := 3) ν) s) ^ 2 := by
   obtain ⟨M, _, hM⟩ := exists_abs_le _ (continuous_halfLinkTraceEven (d := 4) (m := 3) ν)
   exact doubledWeightEven_scalarPairing_eq_tsum_sq ν hβ
     ⟨(continuous_halfLinkTraceEven ν).measurable, ⟨M, hM⟩⟩
@@ -836,14 +835,14 @@ end EvenTorusTransferFeatureExpansion
 #check @openHalvesBlock
 #check @coe_openHalvesBlock_compl
 #check @heatBath_openHalvesBlock_fixes_boundary
-#check @openHalvesBlock_heatBath_squareRoot
+#check @openHalvesBlock_heatBath_projection
 #check @separatedTransferSqrt
 #check @separatedTransferSqrt_smul
 #check @separatedTransferSqrt_comp_self
 #check @separatedTransferMatrix_squareRootProperty
-#check @evenTorusTransferFeatureCoeff
-#check @evenTorusTransferFeatureCoeff_smul
-#check @hasSum_evenTorusTransferFeatureCoeff_sq
+#check @evenTorusReflectionFeatureCoeff
+#check @evenTorusReflectionFeatureCoeff_smul
+#check @hasSum_evenTorusReflectionFeatureCoeff_sq
 #check @doubledWeightEven_scalarPairing_eq_tsum_sq
 
 assert_no_sorry expFeature
@@ -867,7 +866,7 @@ assert_no_sorry openHalvesBlock
 assert_no_sorry mem_openHalvesBlock_iff
 assert_no_sorry coe_openHalvesBlock_compl
 assert_no_sorry heatBath_openHalvesBlock_fixes_boundary
-assert_no_sorry openHalvesBlock_heatBath_squareRoot
+assert_no_sorry openHalvesBlock_heatBath_projection
 assert_no_sorry separatedTemporalAction
 assert_no_sorry separatedTemporalAction_kernel_factor
 assert_no_sorry transferMatrix_separated_apply
@@ -881,9 +880,9 @@ assert_no_sorry evenTorusRealFeature
 assert_no_sorry evenTorusDampedObservable
 assert_no_sorry evenTorusScale
 assert_no_sorry evenTorusScale_nonneg
-assert_no_sorry evenTorusTransferFeatureCoeff
-assert_no_sorry evenTorusTransferFeatureCoeff_smul
-assert_no_sorry hasSum_evenTorusTransferFeatureCoeff_sq
+assert_no_sorry evenTorusReflectionFeatureCoeff
+assert_no_sorry evenTorusReflectionFeatureCoeff_smul
+assert_no_sorry hasSum_evenTorusReflectionFeatureCoeff_sq
 assert_no_sorry doubledWeightEven_scalarPairing_eq_tsum_sq
 
 -- This only shows that the separated-action theorem, which never needed the axiom, does not
@@ -912,7 +911,7 @@ assert_pure_kernel openHalvesBlock
 assert_pure_kernel mem_openHalvesBlock_iff
 assert_pure_kernel coe_openHalvesBlock_compl
 assert_pure_kernel heatBath_openHalvesBlock_fixes_boundary
-assert_pure_kernel openHalvesBlock_heatBath_squareRoot
+assert_pure_kernel openHalvesBlock_heatBath_projection
 assert_pure_kernel separatedTemporalAction
 assert_pure_kernel separatedTemporalAction_kernel_factor
 assert_pure_kernel transferMatrix_separated_apply
@@ -926,9 +925,28 @@ assert_pure_kernel evenTorusRealFeature
 assert_pure_kernel evenTorusDampedObservable
 assert_pure_kernel evenTorusScale
 assert_pure_kernel evenTorusScale_nonneg
-assert_pure_kernel evenTorusTransferFeatureCoeff
-assert_pure_kernel evenTorusTransferFeatureCoeff_smul
-assert_pure_kernel hasSum_evenTorusTransferFeatureCoeff_sq
+assert_pure_kernel evenTorusReflectionFeatureCoeff
+assert_pure_kernel evenTorusReflectionFeatureCoeff_smul
+assert_pure_kernel hasSum_evenTorusReflectionFeatureCoeff_sq
 assert_pure_kernel doubledWeightEven_scalarPairing_eq_tsum_sq
+
+/-! ### Deprecated names
+
+Renamed on 2026-10-17 because the old names suggested a transfer-operator square root for the
+idempotent heat bath and called the link-reflection Gram coefficients transfer-feature
+coefficients. The old names remain
+as deprecated aliases for existing callers. -/
+
+@[deprecated openHalvesBlock_heatBath_projection (since := "2026-10-17")]
+alias openHalvesBlock_heatBath_squareRoot := openHalvesBlock_heatBath_projection
+
+@[deprecated evenTorusReflectionFeatureCoeff (since := "2026-10-17")]
+alias evenTorusTransferFeatureCoeff := evenTorusReflectionFeatureCoeff
+
+@[deprecated evenTorusReflectionFeatureCoeff_smul (since := "2026-10-17")]
+alias evenTorusTransferFeatureCoeff_smul := evenTorusReflectionFeatureCoeff_smul
+
+@[deprecated hasSum_evenTorusReflectionFeatureCoeff_sq (since := "2026-10-17")]
+alias hasSum_evenTorusTransferFeatureCoeff_sq := hasSum_evenTorusReflectionFeatureCoeff_sq
 
 end PhysProof.WilsonTransferSquareRoot

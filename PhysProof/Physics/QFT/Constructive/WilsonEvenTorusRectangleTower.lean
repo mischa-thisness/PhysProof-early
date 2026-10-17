@@ -48,7 +48,7 @@ statement or string tension is proved (see Section 5).
    (`TorusPlaq 4 6`) for the $3 \times 3$ rectangle (`wilsonW_six_three_three_lower` /
    `wilsonW_six_three_three_pos`).
 5. `wilsonW_even_box_le_one` / `log_wilsonW_even_box_nonpos` /
-   `log_wilsonW_even_box_lower` / `effective_stringTension_even_box_bounds`:
+   `log_wilsonW_even_box_lower` / `neg_log_wilsonW_even_box_div_IJ_bounds`:
    the trivial upper bound $W(I,J) \le 1$, which follows from $|W| \le 1$, holds for
    every $\beta$, $N$, $\mu$, $\nu$, $I$, $J$ and uses no reflection positivity; and, for
    $\mathrm{SU}(2)$ at $\beta > 0$ and $\mu \ne \nu$, its combination with the item 4
@@ -638,17 +638,17 @@ theorem log_wilsonW_even_box_lower {β : ℝ} (hβ : 0 < β)
     (wilsonW_even_box_lower hβ x μ ν hμν I J hI hJ)
   rwa [Real.log_pow, Nat.cast_mul] at hlog
 
-/-- **Finite-volume bounds on the log ratio normalized by `I * J` (`1 ≤ I, J ≤ 2 * m`):**
+/-- **Finite-volume bounds on `-log W(I, J) / (I * J)` (`1 ≤ I, J ≤ 2 * m`):**
 For `SU(2)` on `TorusPlaq d (2 * m)` (`[NeZero m]`) at `β > 0` and `μ ≠ ν`, the
-log ratio `-log W(I, J) / (I * J)` is nonnegative and bounded above by the `1 × 1`
-value `-log W(1, 1)`. The first conjunct reduces to `W(I, J) ≤ 1`
+normalized negative logarithm `-log W(I, J) / (I * J)` is nonnegative and bounded above
+by the `1 × 1` value `-log W(1, 1)`. The first conjunct reduces to `W(I, J) ≤ 1`
 (`wilsonW_even_box_le_one`, true at every coupling); the second is
 `wilsonW_even_box_lower` in log form, a lower bound on `W(I, J)`. Neither is an area
 law. At `I = 2 * m` or `J = 2 * m` a pair of legs of `rectangleLoop` winds once around
-the torus, so `I * J` is only a normalization there. Despite the name, no string
+the torus, so `I * J` is only a normalization there. No string
 tension is bounded: nothing here concerns `PhysProof.Constructive.stringTension`, an
-`n → ∞` limit; a rename is pending. -/
-theorem effective_stringTension_even_box_bounds {β : ℝ} (hβ : 0 < β)
+`n → ∞` limit. -/
+theorem neg_log_wilsonW_even_box_div_IJ_bounds {β : ℝ} (hβ : 0 < β)
     (x : Site d (2 * m)) (μ ν : Fin d) (hμν : μ ≠ ν)
     (I J : ℕ) (hI1 : 1 ≤ I) (hI : I ≤ 2 * m) (hJ1 : 1 ≤ J) (hJ : J ≤ 2 * m) :
     0 ≤ -Real.log (wilsonW (N := 2) (torusPlaquettes d (2 * m)) β x μ ν I J) /
@@ -672,7 +672,7 @@ example :
       -Real.log (wilsonW (N := 2) (torusPlaquettes 4 (2 * 3)) (1 / 320) 0 0 1 3 3) /
           ((3 : ℝ) * (3 : ℝ)) ≤
         -Real.log (wilsonW (N := 2) (torusPlaquettes 4 (2 * 3)) (1 / 320) 0 0 1 1 1) :=
-  effective_stringTension_even_box_bounds (m := 3) (by norm_num) 0 0 1 (by decide)
+  neg_log_wilsonW_even_box_div_IJ_bounds (m := 3) (by norm_num) 0 0 1 (by decide)
     3 3 (by omega) (by omega) (by omega) (by omega)
 
 #check @wilsonW_site_reflection_sq_le_even
@@ -688,7 +688,7 @@ example :
 #check @wilsonW_even_box_le_one
 #check @log_wilsonW_even_box_nonpos
 #check @log_wilsonW_even_box_lower
-#check @effective_stringTension_even_box_bounds
+#check @neg_log_wilsonW_even_box_div_IJ_bounds
 
 assert_pure_kernel normal_leg_mem_closedPositiveEven
 assert_pure_kernel tangent_leg_mem_closedPositiveEven
@@ -728,7 +728,7 @@ assert_pure_kernel wilsonW_one_one_zero_even
 assert_pure_kernel wilsonW_even_box_le_one
 assert_pure_kernel log_wilsonW_even_box_nonpos
 assert_pure_kernel log_wilsonW_even_box_lower
-assert_pure_kernel effective_stringTension_even_box_bounds
+assert_pure_kernel neg_log_wilsonW_even_box_div_IJ_bounds
 
 assert_no_sorry wilsonW_site_reflection_sq_le_even
 assert_no_sorry wilsonW_link_reflection_sq_le_even
@@ -744,7 +744,7 @@ assert_no_sorry wilsonW_one_one_zero_even
 assert_no_sorry wilsonW_even_box_le_one
 assert_no_sorry log_wilsonW_even_box_nonpos
 assert_no_sorry log_wilsonW_even_box_lower
-assert_no_sorry effective_stringTension_even_box_bounds
+assert_no_sorry neg_log_wilsonW_even_box_div_IJ_bounds
 
 #print axioms wilsonW_site_reflection_sq_le_even
 #print axioms wilsonW_link_reflection_sq_le_even
@@ -755,6 +755,14 @@ assert_no_sorry effective_stringTension_even_box_bounds
 #print axioms wilsonW_six_three_three_lower
 #print axioms wilsonW_six_three_three_pos
 #print axioms log_wilsonW_even_box_lower
-#print axioms effective_stringTension_even_box_bounds
+#print axioms neg_log_wilsonW_even_box_div_IJ_bounds
+
+/-! ### Deprecated names
+
+Renamed on 2026-10-17 because the old name described bounds on `-log W(I, J) / (I * J)` as
+string-tension bounds. The old name remains as a deprecated alias for existing callers. -/
+
+@[deprecated neg_log_wilsonW_even_box_div_IJ_bounds (since := "2026-10-17")]
+alias effective_stringTension_even_box_bounds := neg_log_wilsonW_even_box_div_IJ_bounds
 
 end PhysProof.WilsonEvenTorusRectangleTower
