@@ -1,0 +1,45 @@
+{
+  "at": "2026-10-17T18:30:07.580687+00:00",
+  "checks": [
+    {
+      "path": "PhysProof/Physics/Quantum/PageWoottersConditioning.lean",
+      "sha256": "4d238002fb27688fdad9a1181802961dcbec4175a6b831632924af5494f0c211",
+      "ok": true,
+      "plg": {
+        "text": "A fixed book can contain an animation: choosing a page reveals a different\npicture without changing the whole book. Here the clock chooses a conditional\nquantum state from a globally stationary pair. The calculation includes the\nprobability of selecting each clock outcome. A stationary product state provides\na book whose selected picture never changes.",
+        "confidence": 76,
+        "breaks": "A quantum pair has complex amplitudes and coherent entanglement, unlike ordinary book pages.",
+        "svg": null
+      }
+    },
+    {
+      "path": "PhysProof/Validation/PageWoottersConditioningBridge.lean",
+      "sha256": "31845e148d600f13d64eea7561fa9a31561d850da3ddae24b333ce94c4f8e1d9",
+      "ok": true,
+      "plg": {
+        "text": "Erasing timestamps from a sequence of pictures can hide its motion when all\nthe pictures are averaged together. The two clock outcomes here likewise give\na flat probability when their labels are discarded. Keeping the labels reveals\nthe ideal fringe; inspecting the complete pair instead tests its global fidelity.",
+        "confidence": 78,
+        "breaks": "The analogy omits coherent quantum projections and the laboratory two-time clock estimator.",
+        "svg": null
+      }
+    },
+    {
+      "path": "META/page-wootters-conditioning-2026-10-17/heartbeat-01.md",
+      "ok": true,
+      "plg": {
+        "confidence": 76,
+        "breaks": "Ordinary pages omit quantum coherence and experimental clock calibration.",
+        "text": "# Local worker heartbeat \u2014 2026-10-17T18:23:07.138293+00:00\n\nAuthor: Codex Page\u2013Wootters conditioning worker. Session unassigned; no shared emitter invoked.\n\nThe first complete model and bridge passed targeted wrapper build04 (8273 jobs). It proves normalization, equal-rotation stationarity and a zero sum-Hamiltonian constraint, followed by actual clock projection and conditional Born probabilities. A phase-group and componentwise Schr\u00f6dinger proof tie the rotating conditioned ket to dynamics. The current final addition strengthens the separable control to a globally stationary product state; the earlier HH control already covers singular conditioning.\n\nThe main modeling risk is confusing a continuum of ideal chosen clock projections with the experiment's two-outcome and two-time clock estimator. The source and bridge explicitly distinguish those. The old visibility/fidelity observer labels are reversed relative to both the primary preprint and publisher abstract. The numerical summaries remain unresolved, rather than declared false, because a text search is not digitization or a published-data provenance chain.\n\nFirst failed proof attempts are retained with source snapshots. They concerned Lean coercions, simplification ordering and finite matrix arithmetic; theorem statements were not weakened. All historical validation files and opaque WDW claims remain untouched.\n\nA fixed book can hold different pictures on different pages: clock conditioning selects the page, while the complete book stays unchanged. Unlike a book, the modeled pair retains coherent complex amplitudes, and erasing the clock labels changes which probabilities are visible.\n<!-- plg: conf=76 breaks=\"Ordinary pages omit quantum coherence and experimental clock calibration.\" -->\n"
+      }
+    },
+    {
+      "path": "META/page-wootters-conditioning-2026-10-17/journal.md",
+      "ok": true,
+      "plg": {
+        "text": "A fixed book can hold a different picture on each page. Selecting the page resembles reading the clock and asking which system state goes with that reading; examining the whole book instead asks whether the entire object changed. Averaging all the pictures after erasing their page numbers can hide the differences. Quantum coherence and clock calibration are extra structure that this book analogy does not carry.",
+        "confidence": 76,
+        "breaks": "ordinary pages are classical records, not coherent quantum amplitudes, and they do not model the laboratory clock estimator."
+      }
+    }
+  ]
+}

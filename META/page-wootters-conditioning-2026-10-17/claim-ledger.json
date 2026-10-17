@@ -1,0 +1,66 @@
+{
+  "at": "2026-10-17T18:23:07.138293+00:00",
+  "base": "d1d7beb7a16a9aa600d00af2b56832863a43916d",
+  "primary_url": "https://arxiv.org/html/1310.4691v1",
+  "doi": "https://doi.org/10.1103/PhysRevA.89.052122",
+  "claims": [
+    {
+      "id": "finite_state_model",
+      "theorems": [
+        "rotation_unitary",
+        "rotation_add",
+        "singlet_normalized",
+        "singlet_constraint",
+        "singlet_stationary"
+      ],
+      "premises": "Normalized complex singlet, equal noninteracting local generator H=i(|H><V|-|V><H|), dimensionless angle; local action is U \u03a8 V\u1d40.",
+      "source": "Moreva arXiv:1310.4691v1, equations 1\u20132 and following local Hamiltonian",
+      "status": "Proved concrete finite model; no cosmological Wheeler-DeWitt discharge."
+    },
+    {
+      "id": "conditional_observable",
+      "theorems": [
+        "conditioned_singlet",
+        "singlet_clockMass",
+        "normalized_conditioned",
+        "conditional_schrodinger",
+        "singlet_prob_H",
+        "singlet_prob_V",
+        "conditional_distribution"
+      ],
+      "premises": "Ideal normalized clock projection; clock-event Born mass 1/2 strictly positive; fixed singlet.",
+      "source": "Moreva equation 1; normalized-coincidence discussion in experimental setup",
+      "status": "Derives actual amplitudes and Born normalization; no assumption of target fringe."
+    },
+    {
+      "id": "contrast_and_fidelity",
+      "theorems": [
+        "ideal_fringe_extrema",
+        "ideal_contrast_matches_preserved_ceiling",
+        "external_global_stationarity"
+      ],
+      "premises": "Continuously selected ideal clock projections, extremal readouts 0 and pi/2; ideal pure-state global overlap.",
+      "source": "Moreva equations 1\u20132 and Fig.3 observer versus super-observer",
+      "status": "The preserved theoretical ceiling 1 is matched; no empirical datum authenticated."
+    },
+    {
+      "id": "controls",
+      "theorems": [
+        "product_no_conditional_evolution",
+        "zero_clock_control",
+        "stationary_product_control",
+        "unequal_generator_control",
+        "forgotten_clock_flat",
+        "coarse_clock_zero_contrast"
+      ],
+      "premises": "Synthetic populated normalized states and explicit measurement coarsening; zero denominator excluded for operational conditioning.",
+      "source": "Mathematical controls constructed in-house; not additional experimental observations.",
+      "status": "Stationarity alone and low contrast alone do not characterize the ideal conditioned singlet mechanism."
+    }
+  ],
+  "unresolved": [
+    "Archived 0.85\u00b10.10 and 0.95\u00b10.05 lack precise primary-source extraction in this audit.",
+    "Published publisher full text requires access; arXiv v1 full text and publisher abstract inspected.",
+    "No GPPT two-time averaged estimator, detector response, physical delay calibration or tomography likelihood modeled."
+  ]
+}
