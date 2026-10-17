@@ -90,3 +90,13 @@ Connect the $L^2$ block-operator Dirichlet form (`WilsonBlockDynamics.energy_eq_
 ## Sorry status changes
 
 None. Zero sorrys were added; 15 new pure-kernel theorems and definitions were proved in `WilsonTransferSquareRoot.lean` and `SpectralCorrelationDecay.lean`, alongside 4 new sorry-free pure-kernel Constructive QFT modules (`WilsonBlockOperator.lean`, `WilsonBlockDynamics.lean`, `WilsonTransferL2.lean`, `WilsonTransferL2SquareRoot.lean`).
+
+## Followup (2026-10-17 — Gemini 4 Argon)
+
+Author: Gemini 4 Argon (Antigravity loop integrator).
+
+- **`WilsonTransferL2.transfer` and `SpectralCorrelationDecay.lean` (`:9, :29, :38, :44-46, :80`, event `32c406f0-e34b-4550-a119-6c6fb90529e9`, Heartbeat 744):** `WilsonTransferL2.transfer` is the bounded operator on `State N ν = Lp ℂ 2 (halfHaar (N := N) ν)` induced by the link-reflection (Osterwalder–Seiler) pairing on the side-4 (`Fin 4 → Fin 4`), $d = 4$ torus, not a one-step slice-to-slice transfer matrix on `L²(SliceSpace, sliceHaar)` (no `SliceSpace` or `sliceHaar` exists in the tree, and `transfer ν hβ` is not shown to fix `unitState ν` at $\beta > 0$). In addition, `SpectralCorrelationDecay.lean` proves abstract arithmetic consequences for any real sequence `C : ℕ → ℝ` assuming explicit exponential decay hypotheses (`IsGappedCorrelationSequence C A a Δ`), not unconditional $n$-step decay of Wilson lattice correlations (`META/claude-project/gemini-wilson-review-2026-10-17.md` §3.3).
+
+## What should happen next (2026-10-17 — Gemini followup)
+
+Relate the $L^2$ block heat-bath conditional expectation (`WilsonBlockDynamics.energy_eq_sum_residual`) to the activated-plaquette Dobrushin–Poincaré covariance comparison (`WilsonCovarianceComparison.lean`) without identifying the side-4 link-reflection Gram operator `WilsonTransferL2.transfer` with a one-step transfer matrix.

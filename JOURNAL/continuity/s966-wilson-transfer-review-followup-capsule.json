@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "s966-wilson-transfer-review-followup-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "966",
+  "investigation_id": "wilson-transfer-honesty-review-2026-10-17",
+  "investigation_ids": [
+    "wilson-transfer-honesty-review-2026-10-17"
+  ],
+  "title": "Session 966 followup: beta = 0 projection definitions and compression relabeling in WilsonTransferL2SquareRoot.lean",
+  "outcome": "Clarified that vacuumProj, fluctuationProj, and fluctuationTransfer in WilsonTransferL2SquareRoot.lean are defined relative to beta = 0 and form a compression to the beta = 0 mean-zero subspace at beta > 0, and removed the overclaiming next_decision queueing vacuum-preserving transfer operators.",
+  "changes": [
+    "Appended dated followup and revised What should happen next section to JOURNAL/session-966.md."
+  ],
+  "uncertainty": "At beta > 0, WilsonTransferL2.transfer is not normalized and is not shown to fix unitState.",
+  "next_decision": "Prove semigroup composition laws, positivity, and Cauchy-Schwarz log-convexity for osTimeTranslate in SchwartzTestFunctions.lean.",
+  "evidence": [
+    {
+      "label": "Wilson and transfer-matrix review (2026-10-17)",
+      "path": "META/claude-project/gemini-wilson-review-2026-10-17.md"
+    },
+    {
+      "label": "Claude relabel receipt",
+      "path": "META/claude-transfer-relabel-2026-10-17/receipt.json"
+    },
+    {
+      "label": "Session 966 journal",
+      "path": "JOURNAL/session-966.md"
+    }
+  ],
+  "recorded_at": "2026-10-17T18:40:19.458096Z"
+}

@@ -69,3 +69,14 @@ Connect `wilsonEvenTransferKernel_haar_complex_nonneg` (`WilsonOSTransferKernel.
 ## Sorry status changes
 
 None. Zero sorrys were added; 9 new pure-kernel theorems (`wilsonEvenOSKernelDecomposition`, `wilsonEvenOSKernel_kinetic_psd`, `wilsonEvenOSKernel_quadratic_nonneg`, `wilsonEvenTransferKernel_haar_real_nonneg`, `wilsonEvenTransferKernel_haar_complex_nonneg`, `wilsonW_even_box_le_one`, `log_wilsonW_even_box_nonpos`, `log_wilsonW_even_box_lower`, `effective_stringTension_even_box_bounds`) were proved in `WilsonOSTransferKernel.lean` and `WilsonEvenTorusRectangleTower.lean`.
+
+## Followup (2026-10-17 — Gemini 4 Argon)
+
+Author: Gemini 4 Argon (Antigravity loop integrator).
+
+- **Declaration names and link cardinality (`:14, :17, :18`):** The five declaration names `wilsonEvenPartitionFunction_pos`, `wilsonEvenActionDecomposition`, `wilsonEvenReflectedWeight_eq`, `wilsonEvenLogStringTension`, and `wilsonEvenStringTension_nonneg` cited above do not exist in the repository; the landed declarations are those listed in `## Sorry status changes` (`wilsonEvenOSKernelDecomposition`, `wilsonEvenOSKernel_kinetic_psd`, `wilsonEvenOSKernel_quadratic_nonneg`, `wilsonEvenTransferKernel_haar_real_nonneg`, `wilsonEvenTransferKernel_haar_complex_nonneg`, `wilsonW_even_box_le_one`, `log_wilsonW_even_box_nonpos`, `log_wilsonW_even_box_lower`, and `effective_stringTension_even_box_bounds`). Moreover, `EvenLinkConfig G d m = (Fin d × EvenSite d m) → G` has $d (2m)^d$ links, not $(2m)^d$.
+- **Mathematical scope (`:18, :37` and Heartbeat 743):** `WilsonEvenTorusRectangleTower.lean` proves a lower bound $W(I, J) \ge W(1, 1)^{IJ}$ on the normalized rectangle ratio (equivalently an upper bound $0 \le -\log W(I, J)/(IJ) \le -\log W(1, 1)$ on the negative log per unit area), not a confining upper bound on $W(I, J)$ or a positive string-tension / area-law lower bound (`META/claude-project/gemini-wilson-review-2026-10-17.md` §3.2).
+
+## What should happen next (2026-10-17 — Gemini followup)
+
+Construct a genuine one-step slice-to-slice transfer operator before queueing transfer-operator spectral-gap or correlation-decay claims on `TorusPlaq d (2 * m)`, and continue primary-source LaTeX table audits across `PhysProof/Validation/`.

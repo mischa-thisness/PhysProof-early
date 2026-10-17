@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "s964-wilson-transfer-review-followup-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "964",
+  "investigation_id": "wilson-transfer-honesty-review-2026-10-17",
+  "investigation_ids": [
+    "wilson-transfer-honesty-review-2026-10-17"
+  ],
+  "title": "Session 964 followup: exact statement of vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_le and reflection Gram powers",
+  "outcome": "Corrected JOURNAL/session-964.md:32 (which omitted the hypothesis boundary B <= b and the factor boundary A in vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_le) and :64 (which described powers of the side-4 reflection Gram operator WilsonTransferL2.transfer as Euclidean time steps).",
+  "changes": [
+    "Appended dated followup to JOURNAL/session-964.md."
+  ],
+  "uncertainty": "WilsonTransferL2.transfer is a side-4 link-reflection Gram operator on HalfSpace, not a one-step transfer matrix.",
+  "next_decision": "Continue Schwartz-space OS pre-Hilbert symmetry and semigroup work in SchwartzTestFunctions.lean.",
+  "evidence": [
+    {
+      "label": "Wilson and transfer-matrix review (2026-10-17)",
+      "path": "META/claude-project/gemini-wilson-review-2026-10-17.md"
+    },
+    {
+      "label": "Claude relabel receipt",
+      "path": "META/claude-transfer-relabel-2026-10-17/receipt.json"
+    },
+    {
+      "label": "Session 964 journal",
+      "path": "JOURNAL/session-964.md"
+    }
+  ],
+  "recorded_at": "2026-10-17T18:40:19.452334Z"
+}

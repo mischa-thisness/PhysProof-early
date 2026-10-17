@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "wilson-transfer-honesty-review-2026-10-17",
+  "kind": "investigation",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "967",
+  "investigation_id": "wilson-transfer-honesty-review-2026-10-17",
+  "title": "Honesty relabeling and record corrections for Wilson reflection-positivity and grid boundary modules (s956-s967)",
+  "question": "Do the docstrings, continuity records, journals, events, heartbeats, and dashboard stores for s956-s967 accurately describe what the Lean theorems prove without overclaiming transfer-matrix, spectral-gap, or area-law results?",
+  "session_ids": [
+    "956",
+    "957",
+    "958",
+    "960",
+    "962",
+    "964",
+    "966",
+    "967"
+  ],
+  "targets": [
+    "PhysProof/Physics/QFT/Constructive/WilsonOSTransferKernel.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTransferSquareRoot.lean",
+    "PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
+    "PhysProof/Targets/GridIsoperimetry.lean",
+    "uniform_area_law_unconditional",
+    "latticeGapSurvivesContinuumLimit_unconditional"
+  ],
+  "status": "resolved",
+  "evidence": [
+    {
+      "label": "Wilson and transfer-matrix review (2026-10-17)",
+      "path": "META/claude-project/gemini-wilson-review-2026-10-17.md"
+    },
+    {
+      "label": "Claude relabel receipt",
+      "path": "META/claude-transfer-relabel-2026-10-17/receipt.json"
+    }
+  ],
+  "recorded_at": "2026-10-17T18:40:19.330842Z"
+}
