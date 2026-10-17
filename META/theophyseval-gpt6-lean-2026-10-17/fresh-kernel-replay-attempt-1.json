@@ -1,0 +1,34 @@
+{
+  "command": [
+    "flock",
+    "-n",
+    ".lake-build.lock",
+    "flock",
+    "-n",
+    ".envcheck.lock",
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "META/theophyseval-gpt6-lean-2026-10-17/fresh-kernel-replay.time.log",
+    "timeout",
+    "-k",
+    "30",
+    "900",
+    "lake",
+    "env",
+    "leanchecker",
+    "--fresh",
+    "--verbose",
+    "PhysProof.Validation.TheoPhysEvalGPT6Test"
+  ],
+  "environment": {
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "started_utc": "2026-10-17T17:51:41.684163+00:00",
+  "source_commit": "e406a6acf90521d720c70c37b23d5b4999ed1713",
+  "other_Lean_processes_observed_at_start": [],
+  "finished_utc": "2026-10-17T17:51:41.687577+00:00",
+  "elapsed_seconds": 0.0017787589968065731,
+  "exit_code": 69
+}

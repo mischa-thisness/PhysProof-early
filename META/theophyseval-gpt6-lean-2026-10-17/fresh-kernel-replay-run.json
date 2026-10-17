@@ -1,0 +1,34 @@
+{
+  "command": [
+    "flock",
+    "-n",
+    ".lake-build.lock",
+    "flock",
+    "-n",
+    ".envcheck.lock",
+    "timeout",
+    "-k",
+    "30",
+    "900",
+    "lake",
+    "env",
+    "leanchecker",
+    "--fresh",
+    "--verbose",
+    "PhysProof.Validation.TheoPhysEvalGPT6Test"
+  ],
+  "environment": {
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "started_utc": "2026-10-17T17:51:58.651951+00:00",
+  "source_commit": "e406a6acf90521d720c70c37b23d5b4999ed1713",
+  "other_Lean_processes_observed_at_start": [],
+  "finished_utc": "2026-10-17T18:03:12.974151+00:00",
+  "elapsed_seconds": 674.3208851379968,
+  "exit_code": 0,
+  "children_max_rss_kib": 3793552,
+  "children_user_seconds": 642.759818,
+  "children_system_seconds": 4.816601,
+  "resource_measurement": "Python resource.getrusage(RUSAGE_CHILDREN); high-water max across exited child process tree, not sum of simultaneous resident sets."
+}
