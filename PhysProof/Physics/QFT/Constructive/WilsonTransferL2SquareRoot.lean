@@ -161,6 +161,53 @@ theorem sqrtTransfer_pow_two_mul {β : ℝ} (hβ : 0 ≤ β) (n : ℕ) :
     sqrtTransfer (N := N) ν hβ ^ (2 * n) = transfer (N := N) ν hβ ^ n := by
   rw [pow_mul, sq, sqrtTransfer_mul_self]
 
+/-- The polarized L² transfer bilinear form factors as the inner product of the
+positive square-root operator applied to both slice states. -/
+theorem inner_transfer_eq_inner_sqrtTransfer {β : ℝ} (hβ : 0 ≤ β)
+    (f g : State N ν) :
+    ⟪f, transfer ν hβ g⟫_ℂ = ⟪sqrtTransfer ν hβ f, sqrtTransfer ν hβ g⟫_ℂ := by
+  rw [transfer_eq_adjoint_mul_sqrtTransfer, ContinuousLinearMap.mul_apply,
+    ContinuousLinearMap.adjoint_inner_right]
+
+/-- The imaginary part of the L² transfer quadratic form vanishes on every slice state. -/
+theorem im_inner_transfer_self_eq_zero {β : ℝ} (hβ : 0 ≤ β)
+    (f : State N ν) :
+    (⟪f, transfer ν hβ f⟫_ℂ).im = 0 := by
+  rw [inner_transfer_self_eq_norm_sqrtTransfer_sq, sq, ← Complex.ofReal_mul,
+    Complex.ofReal_im]
+
+/-- Cauchy–Schwarz bound for the L² transfer bilinear form in terms of the
+half-step square-root norms. -/
+theorem norm_inner_transfer_le_mul_norm_sqrtTransfer {β : ℝ} (hβ : 0 ≤ β)
+    (f g : State N ν) :
+    ‖⟪f, transfer ν hβ g⟫_ℂ‖ ≤ ‖sqrtTransfer ν hβ f‖ * ‖sqrtTransfer ν hβ g‖ := by
+  rw [inner_transfer_eq_inner_sqrtTransfer]
+  exact norm_inner_le_norm _ _
+
+/-- Quadratic L² transfer Cauchy–Schwarz inequality:
+`‖⟪f, T_β g⟫‖² ≤ Re ⟪f, T_β f⟫ · Re ⟪g, T_β g⟫`. -/
+theorem norm_inner_transfer_sq_le_re_inner_mul_re_inner {β : ℝ} (hβ : 0 ≤ β)
+    (f g : State N ν) :
+    ‖⟪f, transfer ν hβ g⟫_ℂ‖ ^ 2 ≤
+      (⟪f, transfer ν hβ f⟫_ℂ).re * (⟪g, transfer ν hβ g⟫_ℂ).re := by
+  rw [re_inner_transfer_self_eq_norm_sqrtTransfer_sq,
+    re_inner_transfer_self_eq_norm_sqrtTransfer_sq, ← mul_pow]
+  exact pow_le_pow_left₀ (norm_nonneg _)
+    (norm_inner_transfer_le_mul_norm_sqrtTransfer ν hβ f g) 2
+
+/-- The positive square root commutes with the glued Wilson L² transfer operator. -/
+theorem sqrtTransfer_comm_transfer {β : ℝ} (hβ : 0 ≤ β) :
+    sqrtTransfer (N := N) ν hβ * transfer (N := N) ν hβ =
+      transfer (N := N) ν hβ * sqrtTransfer (N := N) ν hβ := by
+  rw [← sqrtTransfer_mul_self, mul_assoc]
+
+/-- Odd powers `2 * n + 1` of the positive square-root operator factor into `n`
+full transfer steps followed by one half-step square-root application. -/
+theorem sqrtTransfer_pow_two_mul_add_one {β : ℝ} (hβ : 0 ≤ β) (n : ℕ) :
+    sqrtTransfer (N := N) ν hβ ^ (2 * n + 1) =
+      transfer (N := N) ν hβ ^ n * sqrtTransfer (N := N) ν hβ := by
+  rw [pow_succ, sqrtTransfer_pow_two_mul]
+
 #check sqrtTransfer
 #check transfer_eq_adjoint_mul_sqrtTransfer
 #check sqrtTransfer_unique
@@ -169,6 +216,12 @@ theorem sqrtTransfer_pow_two_mul {β : ℝ} (hβ : 0 ≤ β) (n : ℕ) :
 #check transfer_apply_eq_zero_iff_sqrtTransfer_apply_eq_zero
 #check norm_transfer_apply_le_norm_sqrtTransfer_apply
 #check sqrtTransfer_pow_two_mul
+#check inner_transfer_eq_inner_sqrtTransfer
+#check im_inner_transfer_self_eq_zero
+#check norm_inner_transfer_le_mul_norm_sqrtTransfer
+#check norm_inner_transfer_sq_le_re_inner_mul_re_inner
+#check sqrtTransfer_comm_transfer
+#check sqrtTransfer_pow_two_mul_add_one
 
 -- Concrete SU(2) controls cover interacting coupling, normalization and uniqueness's premise.
 example : (sqrtTransfer (N := 2) (0 : Fin 4) (show 0 ≤ (1 : ℝ) by norm_num)).IsPositive :=
@@ -189,6 +242,12 @@ example : sqrtTransfer (N := 2) (0 : Fin 4) (show 0 ≤ (1 : ℝ) by norm_num) ^
     transfer (N := 2) (0 : Fin 4) (show 0 ≤ (1 : ℝ) by norm_num) ^ 3 :=
   sqrtTransfer_pow_two_mul (0 : Fin 4) (by norm_num) 3
 
+example (f g : State 2 (0 : Fin 4)) :
+    ‖⟪f, transfer (0 : Fin 4) (show 0 ≤ (1 : ℝ) by norm_num) g⟫_ℂ‖ ^ 2 ≤
+      (⟪f, transfer (0 : Fin 4) (show 0 ≤ (1 : ℝ) by norm_num) f⟫_ℂ).re *
+        (⟪g, transfer (0 : Fin 4) (show 0 ≤ (1 : ℝ) by norm_num) g⟫_ℂ).re :=
+  norm_inner_transfer_sq_le_re_inner_mul_re_inner (0 : Fin 4) (by norm_num) f g
+
 assert_pure_kernel transfer_nonneg
 assert_pure_kernel sqrtTransfer
 assert_pure_kernel sqrtTransfer_isPositive
@@ -207,6 +266,12 @@ assert_pure_kernel re_inner_transfer_self_eq_norm_sqrtTransfer_sq
 assert_pure_kernel transfer_apply_eq_zero_iff_sqrtTransfer_apply_eq_zero
 assert_pure_kernel norm_transfer_apply_le_norm_sqrtTransfer_apply
 assert_pure_kernel sqrtTransfer_pow_two_mul
+assert_pure_kernel inner_transfer_eq_inner_sqrtTransfer
+assert_pure_kernel im_inner_transfer_self_eq_zero
+assert_pure_kernel norm_inner_transfer_le_mul_norm_sqrtTransfer
+assert_pure_kernel norm_inner_transfer_sq_le_re_inner_mul_re_inner
+assert_pure_kernel sqrtTransfer_comm_transfer
+assert_pure_kernel sqrtTransfer_pow_two_mul_add_one
 assert_no_sorry sqrtTransfer
 assert_no_sorry transfer_eq_adjoint_mul_sqrtTransfer
 assert_no_sorry sqrtTransfer_unique
@@ -215,6 +280,12 @@ assert_no_sorry re_inner_transfer_self_eq_norm_sqrtTransfer_sq
 assert_no_sorry transfer_apply_eq_zero_iff_sqrtTransfer_apply_eq_zero
 assert_no_sorry norm_transfer_apply_le_norm_sqrtTransfer_apply
 assert_no_sorry sqrtTransfer_pow_two_mul
+assert_no_sorry inner_transfer_eq_inner_sqrtTransfer
+assert_no_sorry im_inner_transfer_self_eq_zero
+assert_no_sorry norm_inner_transfer_le_mul_norm_sqrtTransfer
+assert_no_sorry norm_inner_transfer_sq_le_re_inner_mul_re_inner
+assert_no_sorry sqrtTransfer_comm_transfer
+assert_no_sorry sqrtTransfer_pow_two_mul_add_one
 
 #print axioms sqrtTransfer
 #print axioms sqrtTransfer_mul_self
@@ -228,6 +299,12 @@ assert_no_sorry sqrtTransfer_pow_two_mul
 #print axioms transfer_apply_eq_zero_iff_sqrtTransfer_apply_eq_zero
 #print axioms norm_transfer_apply_le_norm_sqrtTransfer_apply
 #print axioms sqrtTransfer_pow_two_mul
+#print axioms inner_transfer_eq_inner_sqrtTransfer
+#print axioms im_inner_transfer_self_eq_zero
+#print axioms norm_inner_transfer_le_mul_norm_sqrtTransfer
+#print axioms norm_inner_transfer_sq_le_re_inner_mul_re_inner
+#print axioms sqrtTransfer_comm_transfer
+#print axioms sqrtTransfer_pow_two_mul_add_one
 
 end PhysProof.WilsonTransferL2
 
