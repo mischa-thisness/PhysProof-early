@@ -1,0 +1,107 @@
+{
+  "result": "PASS",
+  "method": "Read-only directory, symlink, inode and link-count checks; cache copies were independently made under donor build locks",
+  "scope_limit": "Sampled artifacts only; not exhaustive filesystem audit",
+  "lanes": [
+    {
+      "worker": "page-wootters-clock-povm",
+      "donor": "page-wootters-conditioning",
+      "private_cache_real_directory": true,
+      "sampled_artifacts": [
+        {
+          "relative": "build/lib/lean/PhysProof.olean",
+          "private_inode": 159630421,
+          "donor_inode": 158526055,
+          "private_links": 1
+        },
+        {
+          "relative": "packages/mathlib/.lake/build/lib/lean/Mathlib.olean",
+          "private_inode": 159604799,
+          "donor_inode": 158362667,
+          "private_links": 1
+        },
+        {
+          "relative": "packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Real/Basic.olean",
+          "private_inode": 159527076,
+          "donor_inode": 158285335,
+          "private_links": 1
+        }
+      ]
+    },
+    {
+      "worker": "ab-visibility",
+      "donor": "aharonov-bohm-interference",
+      "private_cache_real_directory": true,
+      "sampled_artifacts": [
+        {
+          "relative": "build/lib/lean/PhysProof.olean",
+          "private_inode": 159852333,
+          "donor_inode": 159172538,
+          "private_links": 1
+        },
+        {
+          "relative": "packages/mathlib/.lake/build/lib/lean/Mathlib.olean",
+          "private_inode": 159798320,
+          "donor_inode": 158744640,
+          "private_links": 1
+        },
+        {
+          "relative": "packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Real/Basic.olean",
+          "private_inode": 159661814,
+          "donor_inode": 158667334,
+          "private_links": 1
+        }
+      ]
+    },
+    {
+      "worker": "metrology-finite-sample",
+      "donor": "metrology-detection",
+      "private_cache_real_directory": true,
+      "sampled_artifacts": [
+        {
+          "relative": "build/lib/lean/PhysProof.olean",
+          "private_inode": 159495317,
+          "donor_inode": 159036236,
+          "private_links": 1
+        },
+        {
+          "relative": "packages/mathlib/.lake/build/lib/lean/Mathlib.olean",
+          "private_inode": 159469617,
+          "donor_inode": 158989171,
+          "private_links": 1
+        },
+        {
+          "relative": "packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Real/Basic.olean",
+          "private_inode": 159391736,
+          "donor_inode": 158832207,
+          "private_links": 1
+        }
+      ]
+    },
+    {
+      "worker": "casimir-finite-motion",
+      "donor": "casimir-calibration",
+      "private_cache_real_directory": true,
+      "sampled_artifacts": [
+        {
+          "relative": "build/lib/lean/PhysProof.olean",
+          "private_inode": 159898261,
+          "donor_inode": 159169285,
+          "private_links": 1
+        },
+        {
+          "relative": "packages/mathlib/.lake/build/lib/lean/Mathlib.olean",
+          "private_inode": 159872693,
+          "donor_inode": 159143764,
+          "private_links": 1
+        },
+        {
+          "relative": "packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Real/Basic.olean",
+          "private_inode": 159738058,
+          "donor_inode": 159066453,
+          "private_links": 1
+        }
+      ]
+    }
+  ]
+}
