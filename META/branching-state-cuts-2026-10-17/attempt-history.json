@@ -1,0 +1,380 @@
+{
+  "attempts": [
+    {
+      "attempt": "build-01",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.BranchingStateCuts"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "388b7c823f1f34768626cada9bfddc25022d1811ab69987ef3d88283a718dff0"
+      },
+      "started_at": "2026-10-17T18:47:20.644506+00:00",
+      "exit": 1,
+      "source_after_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "388b7c823f1f34768626cada9bfddc25022d1811ab69987ef3d88283a718dff0"
+      },
+      "source_frozen": true,
+      "finished_at": "2026-10-17T18:47:34.573297+00:00",
+      "receipt": "build-01.json",
+      "note": "Target iteration, preflight, or full check as identified by exact command."
+    },
+    {
+      "attempt": "build-02",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.BranchingStateCuts"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "fc765797930d1c545d94357bcb4d1d0c62eacc3fe3522218cabf6c9330d092dc"
+      },
+      "started_at": "2026-10-17T18:48:27.340359+00:00",
+      "exit": 1,
+      "source_after_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "fc765797930d1c545d94357bcb4d1d0c62eacc3fe3522218cabf6c9330d092dc"
+      },
+      "source_frozen": true,
+      "finished_at": "2026-10-17T18:48:37.770642+00:00",
+      "receipt": "build-02.json",
+      "note": "Target iteration, preflight, or full check as identified by exact command."
+    },
+    {
+      "attempt": "build-03",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.BranchingStateCuts"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "7f09d9e0de239eccdf019eae2f03e6769e4468ac7d2037a29272bc2924a976ab"
+      },
+      "started_at": "2026-10-17T18:49:56.019347+00:00",
+      "exit": 1,
+      "source_after_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "7f09d9e0de239eccdf019eae2f03e6769e4468ac7d2037a29272bc2924a976ab"
+      },
+      "source_frozen": true,
+      "finished_at": "2026-10-17T18:50:05.098290+00:00",
+      "receipt": "build-03.json",
+      "note": "Target iteration, preflight, or full check as identified by exact command."
+    },
+    {
+      "attempt": "build-04",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Validation.QuantumInfo.QDBiseparableBridge"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "3b6108ad1075e0e64bde0df7d3c5a1a09501d2ea5e0449da5795efccbce3406c",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "2c663cade0aff9cc61e2408d25a0dfcb73d9d1dc4a77c00c60de34835b3dcf7a"
+      },
+      "started_at": "2026-10-17T18:51:18.300026+00:00",
+      "exit": 1,
+      "source_after_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "3b6108ad1075e0e64bde0df7d3c5a1a09501d2ea5e0449da5795efccbce3406c",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "2c663cade0aff9cc61e2408d25a0dfcb73d9d1dc4a77c00c60de34835b3dcf7a"
+      },
+      "source_frozen": true,
+      "finished_at": "2026-10-17T18:51:26.975772+00:00",
+      "receipt": "build-04.json",
+      "note": "Target iteration, preflight, or full check as identified by exact command."
+    },
+    {
+      "attempt": "build-05",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Validation.QuantumInfo.QDBiseparableBridge"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "2c663cade0aff9cc61e2408d25a0dfcb73d9d1dc4a77c00c60de34835b3dcf7a"
+      },
+      "started_at": "2026-10-17T18:52:22.847143+00:00",
+      "exit": 1,
+      "source_after_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "2c663cade0aff9cc61e2408d25a0dfcb73d9d1dc4a77c00c60de34835b3dcf7a"
+      },
+      "source_frozen": true,
+      "finished_at": "2026-10-17T18:55:25.208837+00:00",
+      "receipt": "build-05.json",
+      "note": "Owner-terminated expensive finite-function enumeration; inner compiler exit143 retained."
+    },
+    {
+      "attempt": "build-06",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Validation.QuantumInfo.QDBiseparableBridge"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "62de2f3d80c848022bd26e83609146832d86e0b1af557b38d4d2710c5ccf3372"
+      },
+      "started_at": "2026-10-17T18:56:06.844206+00:00",
+      "exit": 1,
+      "source_after_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "62de2f3d80c848022bd26e83609146832d86e0b1af557b38d4d2710c5ccf3372"
+      },
+      "source_frozen": true,
+      "finished_at": "2026-10-17T18:58:05.580233+00:00",
+      "receipt": "build-06.json",
+      "note": "Owner-terminated overly broad coordinate candidate; inner compiler exit143 retained."
+    },
+    {
+      "attempt": "build-07",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Validation.QuantumInfo.QDBiseparableBridge"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "a71865a2b1aa56625dd6d5e24c0e0b01bcb32cab1da96f21fa7640c60be70015"
+      },
+      "started_at": "2026-10-17T18:58:14.929493+00:00",
+      "exit": 1,
+      "source_after_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "a71865a2b1aa56625dd6d5e24c0e0b01bcb32cab1da96f21fa7640c60be70015"
+      },
+      "source_frozen": true,
+      "finished_at": "2026-10-17T18:58:43.423084+00:00",
+      "receipt": "build-07.json",
+      "note": "Target iteration, preflight, or full check as identified by exact command."
+    },
+    {
+      "attempt": "build-08",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Validation.QuantumInfo.QDBiseparableBridge"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "d10b428bb303b44062d0330f5b84af285cfc2767790b5a5a46fcf56550025c41"
+      },
+      "started_at": "2026-10-17T18:59:15.288354+00:00",
+      "exit": 1,
+      "source_after_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "d10b428bb303b44062d0330f5b84af285cfc2767790b5a5a46fcf56550025c41"
+      },
+      "source_frozen": true,
+      "finished_at": "2026-10-17T18:59:24.801094+00:00",
+      "receipt": "build-08.json",
+      "note": "Target iteration, preflight, or full check as identified by exact command."
+    },
+    {
+      "attempt": "build-09",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Validation.QuantumInfo.QDBiseparableBridge"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "18d151864f53b2f4b08f6fc3bf1cd88d124ab0d1525a15cd11a06b61c1d05a68"
+      },
+      "started_at": "2026-10-17T18:59:50.191028+00:00",
+      "exit": 1,
+      "source_after_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "18d151864f53b2f4b08f6fc3bf1cd88d124ab0d1525a15cd11a06b61c1d05a68"
+      },
+      "source_frozen": true,
+      "finished_at": "2026-10-17T18:59:56.461063+00:00",
+      "receipt": "build-09.json",
+      "note": "Diagnostic target-coordinate goal exposed without an admission; failed result intentionally retained."
+    },
+    {
+      "attempt": "build-10",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Validation.QuantumInfo.QDBiseparableBridge"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "1832cd895f54f4152803a8666ca69e4cd209a870cfa63130063af5f004cd16c1"
+      },
+      "started_at": "2026-10-17T19:00:14.940919+00:00",
+      "exit": 1,
+      "source_after_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "1832cd895f54f4152803a8666ca69e4cd209a870cfa63130063af5f004cd16c1"
+      },
+      "source_frozen": true,
+      "finished_at": "2026-10-17T19:00:40.150117+00:00",
+      "receipt": "build-10.json",
+      "note": "Target iteration, preflight, or full check as identified by exact command."
+    },
+    {
+      "attempt": "build-11",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Validation.QuantumInfo.QDBiseparableBridge"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "5b543394972524fb198946817f31b5e99cd11cf09ff19f02ae53261848fe9102"
+      },
+      "started_at": "2026-10-17T19:01:39.736986+00:00",
+      "exit": 1,
+      "source_after_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "5b543394972524fb198946817f31b5e99cd11cf09ff19f02ae53261848fe9102"
+      },
+      "source_frozen": true,
+      "finished_at": "2026-10-17T19:05:01.365735+00:00",
+      "receipt": "build-11.json",
+      "note": "Target iteration, preflight, or full check as identified by exact command."
+    },
+    {
+      "attempt": "build-12",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Validation.QuantumInfo.QDBiseparableBridge"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "89e9a9cab513dc21d848f675306c2091838c4710916f865011584033eb36ba70"
+      },
+      "started_at": "2026-10-17T19:06:13.007025+00:00",
+      "exit": 1,
+      "source_after_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "89e9a9cab513dc21d848f675306c2091838c4710916f865011584033eb36ba70"
+      },
+      "source_frozen": true,
+      "finished_at": "2026-10-17T19:12:05.574835+00:00",
+      "receipt": "build-12.json",
+      "note": "Owner-terminated after about6 minutes; replaced 64 branches with immediate strong-bit elimination."
+    },
+    {
+      "attempt": "build-13",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Validation.QuantumInfo.QDBiseparableBridge"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "2d7c31d4c76a40ddd709d4b7f0402703efbf687e6b509e011d5d5ce48bc464f1"
+      },
+      "started_at": "2026-10-17T19:12:26.397922+00:00",
+      "exit": 1,
+      "source_after_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "2d7c31d4c76a40ddd709d4b7f0402703efbf687e6b509e011d5d5ce48bc464f1"
+      },
+      "source_frozen": true,
+      "finished_at": "2026-10-17T19:14:13.566009+00:00",
+      "receipt": "build-13.json",
+      "note": "Target iteration, preflight, or full check as identified by exact command."
+    },
+    {
+      "attempt": "build-14",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Validation.QuantumInfo.QDBiseparableBridge"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "5c595b3f78e0328f8a1be32040dc33093bacbb4a62743f9497ad006021bf65ae"
+      },
+      "started_at": "2026-10-17T19:14:27.650954+00:00",
+      "exit": 0,
+      "source_after_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "5c595b3f78e0328f8a1be32040dc33093bacbb4a62743f9497ad006021bf65ae"
+      },
+      "source_frozen": true,
+      "finished_at": "2026-10-17T19:14:53.019981+00:00",
+      "receipt": "build-14.json",
+      "note": "Target iteration, preflight, or full check as identified by exact command."
+    },
+    {
+      "attempt": "build-15",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.Quantum.BranchingStateCuts",
+        "PhysProof.Validation.QuantumInfo.QDBiseparableBridge"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "7c80622569fd9d3292e2777b626af959ab64c1485721349991277261531be69d"
+      },
+      "started_at": "2026-10-17T19:15:28.835085+00:00",
+      "exit": 0,
+      "source_after_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "7c80622569fd9d3292e2777b626af959ab64c1485721349991277261531be69d"
+      },
+      "source_frozen": true,
+      "finished_at": "2026-10-17T19:15:50.641240+00:00",
+      "receipt": "build-15.json",
+      "note": "Target iteration, preflight, or full check as identified by exact command."
+    },
+    {
+      "attempt": "build-17-full",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof",
+        "PhysProof.Physics.Quantum.BranchingStateCuts",
+        "PhysProof.Validation.QuantumInfo.QDBiseparableBridge"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "7c80622569fd9d3292e2777b626af959ab64c1485721349991277261531be69d"
+      },
+      "started_at": "2026-10-17T19:18:02.911858+00:00",
+      "exit": 0,
+      "source_after_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "7c80622569fd9d3292e2777b626af959ab64c1485721349991277261531be69d"
+      },
+      "source_frozen": true,
+      "finished_at": "2026-10-17T19:18:13.305936+00:00",
+      "receipt": "build-17-full.json",
+      "note": "Target iteration, preflight, or full check as identified by exact command."
+    },
+    {
+      "attempt": "preflight-16-no-build",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "--no-build",
+        "PhysProof",
+        "PhysProof.Physics.Quantum.BranchingStateCuts",
+        "PhysProof.Validation.QuantumInfo.QDBiseparableBridge"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "7c80622569fd9d3292e2777b626af959ab64c1485721349991277261531be69d"
+      },
+      "started_at": "2026-10-17T19:17:31.145776+00:00",
+      "exit": 0,
+      "source_after_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "7c80622569fd9d3292e2777b626af959ab64c1485721349991277261531be69d"
+      },
+      "source_frozen": true,
+      "finished_at": "2026-10-17T19:17:42.001024+00:00",
+      "receipt": "preflight-16-no-build.json",
+      "note": "Target iteration, preflight, or full check as identified by exact command."
+    }
+  ],
+  "failed_attempts": 13,
+  "all_source_frozen": true
+}
