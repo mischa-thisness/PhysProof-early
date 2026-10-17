@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T08:48:45.914389+00:00",
+  "generated": "2026-10-17T10:04:23.712031+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -4287,7 +4287,7 @@
   ],
   "skipped_external": {
     "distinct_symbols": 292,
-    "total_occurrences": 10785,
+    "total_occurrences": 10797,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
@@ -4300,7 +4300,7 @@
       ],
       [
         "Finset",
-        738
+        750
       ],
       [
         "Set",
@@ -4413,8 +4413,8 @@
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 146,
-    "total_occurrences": 4019,
+    "distinct_symbols": 148,
+    "total_occurrences": 4057,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -4435,7 +4435,7 @@
       ],
       [
         "State",
-        127
+        144
       ],
       [
         "K",
@@ -4486,12 +4486,12 @@
         50
       ],
       [
-        "FiniteSpectrum",
-        41
+        "Test",
+        43
       ],
       [
-        "Test",
-        40
+        "FiniteSpectrum",
+        41
       ],
       [
         "Activation",
@@ -4598,14 +4598,14 @@
   },
   "stats": {
     "files_scanned": 761,
-    "declarations_parsed": 21006,
+    "declarations_parsed": 21064,
     "prop_valued_defs": 125,
     "prop_def_unfoldings": 143,
-    "definition_sites": 4924,
-    "producer_symbols": 1675,
-    "theorems_with_premises": 8467,
+    "definition_sites": 4930,
+    "producer_symbols": 1676,
+    "theorems_with_premises": 8512,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 4019,
+    "data_alias_premises_skipped": 4057,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 87,

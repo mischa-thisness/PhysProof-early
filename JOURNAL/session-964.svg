@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+  <!-- LAYOUT
+    (20, 26, 540, 12, "SESSION 964 · OS QUOTIENT INNER PRODUCT, L2 POWER DECAY & GRID LIPSCHITZ")
+    (20, 42, 540, 10, "Pure-kernel OS quotient inner product + L2 transfer power decay + Grid symmDiff Lipschitz")
+    (32, 72, 235, 10, "1. SCHWARTZ OS QUOTIENT INNER PRODUCT")
+    (32, 90, 235, 9.5, "osInnerProduct : OSPreHilbert →ₗ OSPreHilbert →ₗ ℝ")
+    (32, 108, 240, 9, "• osInnerProduct_mk_mk (B (θ f) g on quotient)")
+    (32, 124, 240, 9, "• osInnerProduct_symm & _cauchy_schwarz")
+    (32, 140, 240, 9, "• osInnerProduct_self_eq_zero_iff (⟪x,x⟫=0 ↔ x=0)")
+    (32, 156, 240, 9, "• zeroPointUnitBump & osInnerProduct_self = 1")
+    (32, 172, 240, 9, "• osPreHilbert_reflectedProductForm_nontrivial")
+    (32, 190, 240, 9, "23 pure-kernel declarations in SchwartzTestFunctions")
+    (317, 72, 245, 10, "2. L2 POWER DECAY & GRID LIPSCHITZ")
+    (317, 90, 245, 9.5, "(T_β^(n+1)) f = 0 ↔ T_β f = 0 (kernel collapse)")
+    (317, 108, 245, 9, "• norm_transfer_pow_apply_le_norm_sqrtTransfer_pow")
+    (317, 124, 245, 9, "• re_inner_transfer_pow_self_sq_le_norm_sq_mul")
+    (317, 140, 245, 9, "• boundary_symmDiff_symmDiff_right (translation inv.)")
+    (317, 156, 245, 9, "• abs_boundary_symmDiff_sub_boundary_symmDiff_le")
+    (317, 172, 245, 9, "• vonNeumannEntropy_le_linear_boundary_of_symmDiff")
+    (317, 190, 245, 9, "29 new pure-kernel theorems (52 total in s964)")
+    (32, 235, 530, 10, "Build: 9079/9079 jobs (0 errors, 21649 decls) · R4 queue: 0 unverified · Axioms: 131 (2 debt)")
+  -->
+  <rect x="0" y="0" width="600" height="260" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+
+  <text x="20" y="26" fill="#e6edf3" font-size="12" font-weight="bold">SESSION 964 · OS QUOTIENT INNER PRODUCT, L2 POWER DECAY &amp; GRID LIPSCHITZ</text>
+  <text x="20" y="42" fill="#8b949e" font-size="10">Pure-kernel OS quotient inner product + L2 transfer power decay + Grid symmDiff Lipschitz</text>
+
+  <!-- Left panel: Schwartz OS Quotient Inner Product -->
+  <rect x="20" y="54" width="275" height="150" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="32" y="72" fill="#3fb950" font-size="10" font-weight="bold">1. SCHWARTZ OS QUOTIENT INNER PRODUCT</text>
+  <text x="32" y="90" fill="#e6edf3" font-size="9.5">osInnerProduct : OSPreHilbert →ₗ OSPreHilbert →ₗ ℝ</text>
+  <text x="32" y="108" fill="#8b949e" font-size="9">• osInnerProduct_mk_mk (B (θ f) g on quotient)</text>
+  <text x="32" y="124" fill="#8b949e" fill-opacity="1" font-size="9">• osInnerProduct_symm &amp; _cauchy_schwarz</text>
+  <text x="32" y="140" fill="#58a6ff" font-size="9">• osInnerProduct_self_eq_zero_iff (⟪x,x⟫=0 ↔ x=0)</text>
+  <text x="32" y="156" fill="#8b949e" font-size="9">• zeroPointUnitBump &amp; osInnerProduct_self = 1</text>
+  <text x="32" y="172" fill="#58a6ff" font-size="9">• osPreHilbert_reflectedProductForm_nontrivial</text>
+  <text x="32" y="190" fill="#3fb950" font-size="9" font-weight="bold">23 pure-kernel declarations in SchwartzTestFunctions</text>
+
+  <!-- Right panel: L2 Power Decay & Grid Lipschitz -->
+  <rect x="305" y="54" width="275" height="150" rx="6" fill="#161b22" stroke="#58a6ff" stroke-width="1.2"/>
+  <text x="317" y="72" fill="#58a6ff" font-size="10" font-weight="bold">2. L2 POWER DECAY &amp; GRID LIPSCHITZ</text>
+  <text x="317" y="90" fill="#e6edf3" font-size="9.5">(T_β^(n+1)) f = 0 ↔ T_β f = 0 (kernel collapse)</text>
+  <text x="317" y="108" fill="#8b949e" font-size="9">• norm_transfer_pow_apply_le_norm_sqrtTransfer_pow</text>
+  <text x="317" y="124" fill="#8b949e" font-size="9">• re_inner_transfer_pow_self_sq_le_norm_sq_mul</text>
+  <text x="317" y="140" fill="#d29922" font-size="9" font-weight="bold">• boundary_symmDiff_symmDiff_right (translation inv.)</text>
+  <text x="317" y="156" fill="#8b949e" font-size="9">• abs_boundary_symmDiff_sub_boundary_symmDiff_le</text>
+  <text x="317" y="172" fill="#8b949e" font-size="9">• vonNeumannEntropy_le_linear_boundary_of_symmDiff</text>
+  <text x="317" y="190" fill="#3fb950" font-size="9" font-weight="bold">29 new pure-kernel theorems (52 total in s964)</text>
+
+  <!-- Bottom summary bar -->
+  <rect x="20" y="214" width="560" height="34" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="32" y="235" fill="#e6edf3" font-size="10">Build: 9079/9079 jobs (0 errors, 21649 decls) · R4 queue: 0 unverified · Axioms: 131 (2 debt)</text>
+</svg>

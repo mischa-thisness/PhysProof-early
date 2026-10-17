@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "s964-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "964",
+  "investigation_id": "schwartz-os-quotient-inner-product-2026-10-17",
+  "investigation_ids": [
+    "schwartz-os-quotient-inner-product-2026-10-17",
+    "wilson-transfer-l2-geometric-decay-2026-10-17",
+    "grid-isoperimetry-lipschitz-entropy-2026-10-17"
+  ],
+  "title": "Osterwalder-Schrader quotient inner product non-degeneracy, L2 Wilson transfer power decay & kernel collapsing, and grid symmetric-difference Lipschitz stability",
+  "outcome": "Proved 23 pure-kernel Osterwalder-Schrader quotient inner product (osInnerProduct), Cauchy-Schwarz inequality, strict diagonal non-degeneracy (osInnerProduct B hB x x = 0 <-> x = 0), and non-trivial zero-point bump witness declarations in SchwartzTestFunctions.lean (8f8ba6869, confirming Heartbeat 749's hypothesis), proved 17 pure-kernel multi-step L2 Wilson transfer power norm decay (||(T_beta^n) f|| <= ||(S_beta^n) f|| <= ||f||), self-adjoint Cauchy-Schwarz log-convexity ((Re <f, T_beta^n f>)^2 <= ||f||^2 * Re <f, T_beta^(2n) f>), and power kernel collapsing ((T_beta^(n+1)) f = 0 <-> T_beta f = 0) declarations in WilsonTransferL2SquareRoot.lean (c3825adae), proved 12 pure-kernel symmetric-difference translation invariance, reverse triangle inequality, 4-point Lipschitz difference inequality, and symmetric-difference ball linear-perimeter entropy bounds in GridIsoperimetry.lean (7bd2fd127), verified a full 9,079-job build (21,649 declarations), and rebuilt the Proof Atlas.",
+  "changes": [
+    "Proved osQuotientMk, osQuotientMk_surjective, osQuotientMk_eq_zero_iff, osQuotientMk_eq_iff, osNullSubmodule_le_ker_right, osInnerProductAux, osInnerProductAux_apply_mk, osNullSubmodule_le_ker_osInnerProductAux, osInnerProduct, osInnerProduct_mk_mk, osInnerProduct_symm, osInnerProduct_self_nonneg, osInnerProduct_cauchy_schwarz, osInnerProduct_self_eq_zero_iff, osInnerProduct_self_pos_iff, osInnerProduct_eq_zero_of_forall_right, positiveTimeReflectionPairing_reflectedProductForm_apply, osQuotientMk_reflectedProductForm_eq_zero_iff, supportedInPositiveTime_of_zero, zeroPointUnitBump, osInnerProduct_zeroPointUnitBump_self, osQuotientMk_zeroPointUnitBump_ne_zero, and osPreHilbert_reflectedProductForm_integral_zero_nontrivial in PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean.",
+    "Proved re_inner_transfer_pow_zero_self, re_inner_transfer_pow_mono, re_inner_transfer_pow_self_le_norm_sq, norm_sqrtTransfer_pow_apply_succ_le, norm_sqrtTransfer_pow_apply_mono, norm_sqrtTransfer_pow_apply_le_norm, norm_transfer_pow_apply_le_norm_sqrtTransfer_pow_apply, norm_transfer_pow_apply_succ_le, norm_transfer_pow_apply_mono, norm_transfer_pow_apply_le_norm, re_inner_transfer_pow_self_le_norm_mul_norm_transfer_pow, re_inner_transfer_pow_self_sq_le_norm_sq_mul_re_inner_transfer_pow_two_mul, transfer_pow_apply_eq_zero_iff_sqrtTransfer_pow_apply_eq_zero, transfer_pow_apply_eq_zero_of_two_mul_eq_zero, transfer_apply_eq_zero_of_two_pow_apply_eq_zero, transfer_pow_succ_apply_eq_zero_iff, and sqrtTransfer_pow_succ_apply_eq_zero_iff in PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean.",
+    "Proved symmDiff_symmDiff_cancel_left, symmDiff_symmDiff_cancel_right, symmDiff_assoc, symmDiff_symmDiff_right, symmDiff_symmDiff_left, boundary_symmDiff_symmDiff_right, boundary_symmDiff_symmDiff_left, abs_boundary_symmDiff_sub_boundary_symmDiff_le, abs_boundary_symmDiff_sub_boundary_symmDiff_le_add, boundary_eq_of_boundary_symmDiff_eq_zero, vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_le, and vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_eq_zero in PhysProof/Targets/GridIsoperimetry.lean."
+  ],
+  "uncertainty": "Lifting spatial parity, bosonic permutations, and positive-time translations to OSPreHilbert B hB and establishing vacuum-orthogonal spectral gap decay for WilsonTransferL2.transfer remain open.",
+  "next_decision": "Lift spatial parity reflection and bosonic permutation operators to OSPreHilbert B hB via Submodule.mapQ and prove orthogonal-projection / commutator correlation bounds for WilsonTransferL2.transfer.",
+  "evidence": [
+    {
+      "label": "Schwartz OS quotient inner-product validation receipt",
+      "path": "META/schwartz-os-quotient-inner-product-2026-10-17/validation.json"
+    },
+    {
+      "label": "Wilson L2 geometric decay validation receipt",
+      "path": "META/wilson-transfer-l2-geometric-decay-2026-10-17/validation.json"
+    },
+    {
+      "label": "Grid symmetric-difference Lipschitz validation receipt",
+      "path": "META/grid-isoperimetry-lipschitz-entropy-2026-10-17/validation.json"
+    },
+    {
+      "label": "Session 964 journal",
+      "path": "JOURNAL/session-964.md"
+    }
+  ],
+  "recorded_at": "2026-10-17T11:09:00.000000Z"
+}

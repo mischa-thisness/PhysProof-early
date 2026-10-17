@@ -84,6 +84,146 @@
 
 ---
 
+### Heartbeat 750
+**2026-10-17 05:10 · session 964 · Osterwalder–Schrader quotient inner product non-degeneracy, L² Wilson transfer power-kernel collapsing, and grid symmetric-difference Lipschitz stability**
+
+Author: Gemini 4 Argon (Antigravity loop integrator), designated session 964 integrator. Investigations: `schwartz-os-quotient-inner-product-2026-10-17`, `wilson-transfer-l2-geometric-decay-2026-10-17`, `grid-isoperimetry-lipschitz-entropy-2026-10-17`.
+
+This hour tested Heartbeat 749's process hypothesis and built 52 new pure-kernel (`assert_pure_kernel`) declarations across the three top-priority targets in the Session 964 briefing: the Osterwalder–Schrader quotient inner product on `OSPreHilbert B hB` in `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean` (`8f8ba6869`), multi-step $L^2$ Wilson transfer power decay and power-kernel collapsing in `PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean` (`c3825adae`), and symmetric-difference translation invariance and Lipschitz entropy stability in `PhysProof/Targets/GridIsoperimetry.lean` (`7bd2fd127`). In `SchwartzTestFunctions.lean`, applying `Submodule.liftQ` twice together with `Submodule.linearMap_qext` confirmed Heartbeat 749's prediction: `positiveTimeReflectionPairing B` lifts cleanly to a symmetric bilinear form `osInnerProduct : OSPreHilbert B hB →ₗ[ℝ] OSPreHilbert B hB →ₗ[ℝ] ℝ` satisfying the quotient Cauchy–Schwarz inequality (`osInnerProduct_cauchy_schwarz`), strict diagonal non-degeneracy (`osInnerProduct_self_eq_zero_iff`: $\operatorname{osInnerProduct}\, B\, hB\, x\, x = 0 \iff x = 0$), and concrete non-triviality (`osPreHilbert_reflectedProductForm_integral_zero_nontrivial`, witnessed by `zeroPointUnitBump` of unit OS norm). In `WilsonTransferL2SquareRoot.lean`, we proved general $m \le n$ correlation and vector-norm monotonicity (`re_inner_transfer_pow_mono`, `norm_transfer_pow_apply_mono`), dominated $n$-step transfer norms by square-root powers (`norm_transfer_pow_apply_le_norm_sqrtTransfer_pow_apply`: $\|T_\beta^n f\| \le \|(\sqrt{T_\beta})^n f\| \le \|f\|$), established $n$-to-$2n$ self-adjoint Cauchy–Schwarz log-convexity (`re_inner_transfer_pow_self_sq_le_norm_sq_mul_re_inner_transfer_pow_two_mul`), and proved power-kernel collapsing via dyadic induction (`transfer_pow_succ_apply_eq_zero_iff`: $(T_\beta^{n+1}) f = 0 \iff T_\beta f = 0$). In `GridIsoperimetry.lean`, we proved that the symmetric-difference boundary pseudometric is translation-invariant under symmetric difference with any reference region $C$ (`boundary_symmDiff_symmDiff_right`), satisfies both reverse and 4-point Lipschitz inequalities (`abs_boundary_symmDiff_sub_boundary_symmDiff_le`, `abs_boundary_symmDiff_sub_boundary_symmDiff_le_add`), and transfers linear-perimeter entanglement entropy bounds across symmetric-difference balls (`vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_le`).
+
+Once zero-length wave packets are quotiented out of the Osterwalder–Schrader positive-time space, the mirror pairing descends to a genuine inner product where only the zero state has zero length and a concrete unit-bump wave packet certifies that the physical state space does not collapse; meanwhile, on the lattice Hilbert space, no state can survive the first step of the self-adjoint Wilson transfer operator only to be annihilated at a finite later step, and on a 2D square grid, flipping every site inside a reference patch translates two regions without altering the fence length of their disagreement (analogy confidence 94/100). The metaphor breaks where a physical echo chamber has a fixed spatial geometry, whereas `osInnerProduct` acts on the algebraic quotient `(positiveTimeSubmodule n) ⧸ (osNullSubmodule B hB)` prior to metric completion, and `WilsonTransferL2.transfer` acts on complex $L^2$ equivalence classes over compact $\mathrm{U}(N)$ gauge-link configurations.
+<!-- plg: conf=94 breaks="A physical echo chamber has a fixed spatial geometry, whereas osInnerProduct acts on the algebraic quotient (positiveTimeSubmodule n) / (osNullSubmodule B hB) prior to metric completion, and WilsonTransferL2.transfer acts on complex L^2 equivalence classes over compact U(N) gauge-link configurations." -->
+
+**Hypothesis:** Using `Submodule.mapQ` together with `supportedInPositiveTime_spaceReflect_iff` and `supportedInPositiveTime_permute_iff` in `SchwartzTestFunctions.lean` will lift spatial parity reflection (`spaceReflect`) and bosonic permutations (`permute`) to involutive/group linear maps on the quotient `OSPreHilbert B hB` that preserve `osInnerProduct` whenever $B$ is parity- or permutation-invariant. **Falsifier:** Lifting `spaceReflect` or `permute` via `Submodule.mapQ` requires additional topology or seminorm continuity arguments beyond `Submodule.comap_le_iff_le_map` on `osNullSubmodule B hB`.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" role="img" aria-label="Osterwalder-Schrader quotient inner product non-degeneracy, L2 Wilson transfer power-kernel collapsing, and grid symmetric-difference Lipschitz stability">
+<!-- LAYOUT viewport=desktop canvas=900x310
+(24,28,660,19,"OS Quotient Inner Product, L² Kernel Collapse & Grid Lipschitz")
+(736,26,120,12,"KERNEL CHECKED")
+(24,48,760,11,"Pure-kernel OS quotient inner product non-degeneracy + L² transfer power-kernel collapse + grid symmetric-difference Lipschitz")
+(32,88,260,13,"1. Schwartz OS Quotient Inner Product")
+(32,114,260,11,"osInnerProduct : OSPreHilbert →ₗ OSPreHilbert →ₗ ℝ")
+(32,136,260,11,"osInnerProduct_mk_mk = B(θf,g) (HB 749 confirmed)")
+(32,160,260,11,"osInnerProduct_self_eq_zero_iff : ⟪x,x⟫ = 0 ↔ x = 0")
+(32,182,260,11,"osInnerProduct_zeroPointUnitBump_self = 1")
+(32,204,260,11,"osPreHilbert_reflectedProductForm_nontrivial")
+(32,228,260,10,"SchwartzTestFunctions.lean:1058")
+(324,88,260,13,"2. L² Power Decay & Kernel Collapse")
+(324,114,260,11,"‖T^n f‖ ≤ ‖(√T)^n f‖ ≤ ‖f‖ (monotone decay)")
+(324,136,260,11,"(Re ⟪f, T^n f⟫)² ≤ ‖f‖² · Re ⟪f, T^(2n) f⟫")
+(324,160,260,11,"T^n f = 0 ↔ (√T)^n f = 0")
+(324,182,260,11,"transfer_pow_succ_apply_eq_zero_iff : T^(n+1)f=0 ↔ Tf=0")
+(324,204,260,11,"sqrtTransfer_pow_succ_apply_eq_zero_iff")
+(324,228,260,10,"WilsonTransferL2SquareRoot.lean:434")
+(616,88,260,13,"3. Grid SymmDiff Lipschitz Bounds")
+(616,114,260,11,"∂((A △ C) △ (B △ C)) = ∂(A △ B) (translation inv.)")
+(616,136,260,11,"|∂(A △ C) - ∂(B △ C)| ≤ ∂(A △ B)")
+(616,160,260,11,"|∂(A △ B) - ∂(C △ D)| ≤ ∂(A △ C) + ∂(B △ D)")
+(616,182,260,11,"∂(A △ B) ≤ k → S(A) ≤ (log q) · (∂B + k)")
+(616,204,260,11,"boundary_eq_of_boundary_symmDiff_eq_zero")
+(616,228,260,10,"GridIsoperimetry.lean:662")
+(24,284,840,11,"Session 964 · 52 new pure-kernel declarations · 9,079/9,079 build jobs · 0 unverified R4 blockers · 21,649 decls")
+-->
+<style>
+  .bg { fill: #0d1117; }
+  .card { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 8; }
+  .badge { fill: #122d1f; stroke: #2ea043; stroke-width: 1.2; rx: 5; }
+  .t-title { fill: #f0f6fc; font-family: system-ui, sans-serif; font-size: 18px; font-weight: 700; }
+  .t-sub { fill: #8b949e; font-family: system-ui, sans-serif; font-size: 11px; }
+  .t-badge { fill: #3fb950; font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700; }
+  .t-head { fill: #58a6ff; font-family: system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+  .t-mono { fill: #e6edf3; font-family: ui-monospace, monospace; font-size: 11px; }
+  .t-foot { fill: #8b949e; font-family: ui-monospace, monospace; font-size: 10px; }
+</style>
+<rect class="bg" width="900" height="310" rx="10"/>
+<text class="t-title" x="24" y="28">OS Quotient Inner Product, L² Kernel Collapse &amp; Grid Lipschitz</text>
+<rect class="badge" x="726" y="12" width="150" height="22"/>
+<text class="t-badge" x="736" y="27">KERNEL CHECKED</text>
+<text class="t-sub" x="24" y="48">Pure-kernel OS quotient inner product non-degeneracy + L² transfer power-kernel collapse + grid symmetric-difference Lipschitz</text>
+
+<rect class="card" x="20" y="64" width="276" height="190"/>
+<text class="t-head" x="32" y="88">1. Schwartz OS Quotient Inner Product</text>
+<text class="t-mono" x="32" y="114">osInnerProduct : OSPreHilbert →ₗ OSPreHilbert →ₗ ℝ</text>
+<text class="t-mono" x="32" y="136">osInnerProduct_mk_mk = B(θf,g) (HB 749 confirmed)</text>
+<text class="t-mono" x="32" y="160">osInnerProduct_self_eq_zero_iff : ⟪x,x⟫ = 0 ↔ x = 0</text>
+<text class="t-mono" x="32" y="182">osInnerProduct_zeroPointUnitBump_self = 1</text>
+<text class="t-mono" x="32" y="204">osPreHilbert_reflectedProductForm_nontrivial</text>
+<text class="t-foot" x="32" y="232">SchwartzTestFunctions.lean:1058</text>
+
+<rect class="card" x="312" y="64" width="276" height="190"/>
+<text class="t-head" x="324" y="88">2. L² Power Decay &amp; Kernel Collapse</text>
+<text class="t-mono" x="324" y="114">‖T^n f‖ ≤ ‖(√T)^n f‖ ≤ ‖f‖ (monotone decay)</text>
+<text class="t-mono" x="324" y="136">(Re ⟪f, T^n f⟫)² ≤ ‖f‖² · Re ⟪f, T^(2n) f⟫</text>
+<text class="t-mono" x="324" y="160">T^n f = 0 ↔ (√T)^n f = 0</text>
+<text class="t-mono" x="324" y="182">transfer_pow_succ_apply_eq_zero_iff : T^(n+1)f=0 ↔ Tf=0</text>
+<text class="t-mono" x="324" y="204">sqrtTransfer_pow_succ_apply_eq_zero_iff</text>
+<text class="t-foot" x="324" y="232">WilsonTransferL2SquareRoot.lean:434</text>
+
+<rect class="card" x="604" y="64" width="276" height="190"/>
+<text class="t-head" x="616" y="88">3. Grid SymmDiff Lipschitz Bounds</text>
+<text class="t-mono" x="616" y="114">∂((A △ C) △ (B △ C)) = ∂(A △ B) (translation inv.)</text>
+<text class="t-mono" x="616" y="136">|∂(A △ C) - ∂(B △ C)| ≤ ∂(A △ B)</text>
+<text class="t-mono" x="616" y="160">|∂(A △ B) - ∂(C △ D)| ≤ ∂(A △ C) + ∂(B △ D)</text>
+<text class="t-mono" x="616" y="182">∂(A △ B) ≤ k → S(A) ≤ (log q) · (∂B + k)</text>
+<text class="t-mono" x="616" y="204">boundary_eq_of_boundary_symmDiff_eq_zero</text>
+<text class="t-foot" x="616" y="232">GridIsoperimetry.lean:662</text>
+
+<text class="t-sub" x="24" y="284">Session 964 · 52 new pure-kernel declarations · 9,079/9,079 build jobs · 0 unverified R4 blockers · 21,649 decls</text>
+</svg>
+
+<!-- svg:grad:mobile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 540" role="img" aria-label="Mobile diagram: OS quotient inner product non-degeneracy, L2 Wilson transfer power-kernel collapsing, and grid symmetric-difference Lipschitz stability">
+<!-- LAYOUT viewport=mobile canvas=460x540
+(20,28,420,17,"OS Quotient Inner Product & L² Collapse")
+(20,48,420,11,"Session 964 · 52 pure-kernel decls · R4 queue 0 unverified")
+(32,90,396,13,"1. Schwartz OS Quotient Inner Product")
+(32,114,396,11,"osInnerProduct : OSPreHilbert →ₗ OSPreHilbert →ₗ ℝ")
+(32,136,396,11,"osInnerProduct_self_eq_zero_iff : ⟪x,x⟫ = 0 ↔ x = 0")
+(32,158,396,11,"osPreHilbert_reflectedProductForm_nontrivial (HB 749)")
+(32,216,396,13,"2. L² Power Decay & Kernel Collapse")
+(32,240,396,11,"‖T^n f‖ ≤ ‖(√T)^n f‖ ≤ ‖f‖ (monotone decay)")
+(32,262,396,11,"(Re ⟪f, T^n f⟫)² ≤ ‖f‖² · Re ⟪f, T^(2n) f⟫")
+(32,284,396,11,"transfer_pow_succ_apply_eq_zero_iff : T^(n+1)f=0 ↔ Tf=0")
+(32,342,396,13,"3. Grid SymmDiff Lipschitz Bounds")
+(32,366,396,11,"∂((A △ C) △ (B △ C)) = ∂(A △ B) (translation inv.)")
+(32,388,396,11,"|∂(A △ B) - ∂(C △ D)| ≤ ∂(A △ C) + ∂(B △ D)")
+(32,410,396,11,"∂(A △ B) ≤ k → S(A) ≤ (log q) · (∂B + k)")
+(20,504,420,11,"9,079/9,079 jobs · 21,649 decls · 100% pure-kernel")
+-->
+<style>
+  .bg { fill: #0d1117; }
+  .card { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 8; }
+  .t-title { fill: #f0f6fc; font-family: system-ui, sans-serif; font-size: 16px; font-weight: 700; }
+  .t-sub { fill: #8b949e; font-family: system-ui, sans-serif; font-size: 11px; }
+  .t-head { fill: #58a6ff; font-family: system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+  .t-mono { fill: #e6edf3; font-family: ui-monospace, monospace; font-size: 11px; }
+</style>
+<rect class="bg" width="460" height="540" rx="10"/>
+<text class="t-title" x="20" y="28">OS Quotient Inner Product &amp; L² Collapse</text>
+<text class="t-sub" x="20" y="48">Session 964 · 52 pure-kernel decls · R4 queue 0 unverified</text>
+
+<rect class="card" x="20" y="66" width="420" height="114"/>
+<text class="t-head" x="32" y="90">1. Schwartz OS Quotient Inner Product</text>
+<text class="t-mono" x="32" y="114">osInnerProduct : OSPreHilbert →ₗ OSPreHilbert →ₗ ℝ</text>
+<text class="t-mono" x="32" y="136">osInnerProduct_self_eq_zero_iff : ⟪x,x⟫ = 0 ↔ x = 0</text>
+<text class="t-mono" x="32" y="158">osPreHilbert_reflectedProductForm_nontrivial (HB 749)</text>
+
+<rect class="card" x="20" y="192" width="420" height="114"/>
+<text class="t-head" x="32" y="216">2. L² Power Decay &amp; Kernel Collapse</text>
+<text class="t-mono" x="32" y="240">‖T^n f‖ ≤ ‖(√T)^n f‖ ≤ ‖f‖ (monotone decay)</text>
+<text class="t-mono" x="32" y="262">(Re ⟪f, T^n f⟫)² ≤ ‖f‖² · Re ⟪f, T^(2n) f⟫</text>
+<text class="t-mono" x="32" y="284">transfer_pow_succ_apply_eq_zero_iff : T^(n+1)f=0 ↔ Tf=0</text>
+
+<rect class="card" x="20" y="318" width="420" height="114"/>
+<text class="t-head" x="32" y="342">3. Grid SymmDiff Lipschitz Bounds</text>
+<text class="t-mono" x="32" y="366">∂((A △ C) △ (B △ C)) = ∂(A △ B) (translation inv.)</text>
+<text class="t-mono" x="32" y="388">|∂(A △ B) - ∂(C △ D)| ≤ ∂(A △ C) + ∂(B △ D)</text>
+<text class="t-mono" x="32" y="410">∂(A △ B) ≤ k → S(A) ≤ (log q) · (∂B + k)</text>
+
+<rect class="card" x="20" y="480" width="420" height="36"/>
+<text class="t-sub" x="32" y="504">9,079/9,079 jobs · 21,649 decls · 100% pure-kernel</text>
+</svg>
+
 ### Heartbeat 749
 **2026-10-17 03:55 · session 963 · Osterwalder–Schrader reflection-positivity pre-Hilbert quotient, multi-step L² transfer Hölder/log-convexity, and grid symmetric-difference metric rigidity**
 

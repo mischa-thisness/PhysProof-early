@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+  <rect x="0" y="0" width="360" height="360" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+
+  <text x="16" y="26" fill="#e6edf3" font-size="11" font-weight="bold">S964 · OS QUOTIENT &amp; L2 POWER DECAY</text>
+  <text x="16" y="42" fill="#8b949e" font-size="9">Schwartz OS inner product + L2 decay + Grid Lipschitz</text>
+
+  <rect x="16" y="54" width="328" height="128" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="26" y="72" fill="#3fb950" font-size="9.5" font-weight="bold">1. SCHWARTZ OS QUOTIENT INNER PRODUCT</text>
+  <text x="26" y="88" fill="#e6edf3" font-size="9">osInnerProduct : OSPreHilbert →ₗ OSPreHilbert →ₗ ℝ</text>
+  <text x="26" y="104" fill="#8b949e" font-size="8.5">• osInnerProduct_mk_mk &amp; _cauchy_schwarz</text>
+  <text x="26" y="120" fill="#58a6ff" font-size="8.5">• osInnerProduct_self_eq_zero_iff (⟪x,x⟫=0 ↔ x=0)</text>
+  <text x="26" y="136" fill="#58a6ff" font-size="8.5">• osPreHilbert_reflectedProductForm_nontrivial</text>
+  <text x="26" y="152" fill="#3fb950" font-size="8.5" font-weight="bold">23 pure-kernel decls in SchwartzTestFunctions</text>
+
+  <rect x="16" y="192" width="328" height="118" rx="6" fill="#161b22" stroke="#58a6ff" stroke-width="1.2"/>
+  <text x="26" y="210" fill="#58a6ff" font-size="9.5" font-weight="bold">2. L2 POWER DECAY &amp; GRID LIPSCHITZ</text>
+  <text x="26" y="226" fill="#e6edf3" font-size="9">(T_β^(n+1)) f = 0 ↔ T_β f = 0 (kernel collapse)</text>
+  <text x="26" y="242" fill="#d29922" font-size="8.5" font-weight="bold">• re_inner_transfer_pow_self_sq_le_norm_sq_mul</text>
+  <text x="26" y="258" fill="#8b949e" font-size="8.5">• boundary_symmDiff_symmDiff_right (translation inv.)</text>
+  <text x="26" y="274" fill="#8b949e" font-size="8.5">• abs_boundary_symmDiff_sub_boundary_symmDiff_le</text>
+  <text x="26" y="292" fill="#3fb950" font-size="8.5" font-weight="bold">29 new pure-kernel theorems (52 total in s964)</text>
+
+  <rect x="16" y="318" width="328" height="28" rx="5" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="26" y="336" fill="#e6edf3" font-size="8.5">9079 jobs (0 err) · 21649 decls · R4 queue 0</text>
+</svg>
