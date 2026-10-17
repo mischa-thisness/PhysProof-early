@@ -1,0 +1,78 @@
+/- @dashboard
+id: sorkin_ensemble_bridge
+label: Three-path ensemble calibration bridge
+domain: quantum_info
+phase: 10
+difficulty: medium
+blocks: sorkin_three_slit_test
+blockedBy: sorkin_ensemble_estimator
+desc: Connects a ratio-of-averages null and deterministic calibration envelope to the unchanged stored Sorkin intervals. Does not authenticate apparatus errors or statistical coverage.
+ref: Kauten et al., New J. Phys. 19, 033017 (2017), equation 5 and table 2
+url: https://arxiv.org/abs/1508.03253
+-/
+
+/- PLAIN
+The mathematical model now combines complete shutter cycles in the same order
+as the paper's ratio of averages. A proved bound on each reading yields a bound
+on that combined ratio. The recorded experimental interval is left unchanged.
+confidence: 93
+breaks: The independent error budget and published detector correction still need apparatus evidence; interval membership does not certify a confidence level.
+-/
+
+import PhysProof.Physics.Quantum.SorkinEnsembleEstimator
+import PhysProof.Validation.QuantumInfo.SorkinThreeSlitTest
+
+set_option autoImplicit false
+
+namespace PhysProof
+
+open Quantum.SorkinDetectorResponse Quantum.SorkinEnsembleEstimator
+
+/-!
+These are numerical bridges for a declared finite estimator. The experimental
+entry is a detector-nonlinearity-corrected statistic. The bounds below do not
+derive the correction, data selection, phase tomography or confidence coverage.
+No experiment row is added and no pre-existing value or declaration is changed.
+-/
+
+/-- Pointwise Born cancellation gives the ensemble null in both stored intervals. -/
+theorem sorkin_ensemble_null_in_recorded_intervals {ι : Type*} [Fintype ι]
+    (e : Ensemble ι) (a b c : ι → ℂ) (g background : ι → ℝ)
+    (hmodel : ∀ i, e.cycle i = (ideal (a i) (b i) (c i)).affine (g i) (background i))
+    (hscale : 0 < e.scaleMean) :
+    e.ratioOfMeans ∈ sorkin_kappa_kauten2017.interval ∧
+      e.ratioOfMeans ∈ sorkin_kappa_sinha2010.interval := by
+  rw [(e.affine_ideal_null a b c g background hmodel hscale).2]
+  exact sorkin_measurements_both_contain_derived_zero
+
+/-- A sufficient independently justified aggregate error budget for the Kauten
+numerical interval. It does not recover calibration from the recorded error bar. -/
+theorem sorkin_ensemble_calibrated_in_kauten_interval {ι : Type*} [Fintype ι]
+    (e : Ensemble ι) (a b c : ι → ℂ) (g background eta : ι → ℝ)
+    (herror : ∀ i, ErrorBounds ((ideal (a i) (b i) (c i)).affine (g i) (background i))
+      (e.cycle i) (eta i)) (hscale : 0 < e.scaleMean)
+    (hbudget : 8 * e.average eta / e.scaleMean ≤ 31 / 10^6) :
+    e.ratioOfMeans ∈ sorkin_kappa_kauten2017.interval := by
+  have hb := e.calibrated_ratio_bound a b c g background eta herror hscale
+  have hi := abs_le.mp (le_trans hb hbudget)
+  simp only [Measurement.interval, Set.mem_Icc]
+  norm_num [sorkin_kappa_kauten2017]
+  norm_num at hi
+  exact hi
+
+/-- The explicit two-draw estimator bias is large enough to leave the stored
+numerical band. This is a mathematical control, not the paper's dataset. -/
+theorem sorkin_two_draw_control_outside_kauten_interval :
+    (∑ sample : Bool × Bool, (1/4 : ℝ) * (twoDrawBatch sample).ratioOfMeans) ∉
+      sorkin_kappa_kauten2017.interval := by
+  rw [finite_sample_ratio_bias.2]
+  norm_num [Measurement.interval, sorkin_kappa_kauten2017]
+
+#check sorkin_ensemble_null_in_recorded_intervals
+#check sorkin_ensemble_calibrated_in_kauten_interval
+
+assert_pure_kernel sorkin_ensemble_null_in_recorded_intervals
+assert_pure_kernel sorkin_ensemble_calibrated_in_kauten_interval
+assert_pure_kernel sorkin_two_draw_control_outside_kauten_interval
+
+end PhysProof
