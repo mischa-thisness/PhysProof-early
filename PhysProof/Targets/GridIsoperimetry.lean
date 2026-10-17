@@ -310,6 +310,71 @@ theorem vonNeumannEntropy_le_half_log_boundary_sq {q : ℕ} (Ω : State L q) (h�
     have hp := mul_le_mul_of_nonneg_right hiso hlog
     nlinarith
 
+/-! ## (7) Cut-connectedness of the open grid and bounded-perimeter linear law -/
+
+/-- The graph-cut boundary of any grid region is nonnegative. -/
+theorem boundary_nonneg (A : Finset (Vertex L)) : 0 ≤ boundary A := by
+  rw [← card_crossingEdge]
+  positivity
+
+/-- The graph-cut boundary is invariant under taking the complement region. -/
+theorem boundary_compl (A : Finset (Vertex L)) : boundary Aᶜ = boundary A := by
+  rw [← card_crossingEdge, ← card_crossingEdge, card_crossingEdge_compl]
+
+/-- Zero crossing-edge count is equivalent to zero graph-cut boundary. -/
+theorem card_crossingEdge_eq_zero_iff (A : Finset (Vertex L)) :
+    Fintype.card (CrossingEdge A) = 0 ↔ boundary A = 0 := by
+  rw [← card_crossingEdge, Nat.cast_eq_zero]
+
+/-- If `boundary A = 0`, uniform edge isoperimetry forces the smaller of `|A|` and
+`|Aᶜ|` to vanish. -/
+theorem min_card_eq_zero_of_boundary_eq_zero {A : Finset (Vertex L)}
+    (hb : boundary A = 0) : min A.card Aᶜ.card = 0 := by
+  have hc : Fintype.card (CrossingEdge A) = 0 :=
+    (card_crossingEdge_eq_zero_iff A).mpr hb
+  have hiso := two_mul_min_card_le_crossing_sq A
+  rw [hc] at hiso
+  omega
+
+/-- **Cut-connectedness of the open grid.** Any region `A` on the `L × L` grid
+with `boundary A = 0` is either empty or the entire grid `Finset.univ`. -/
+theorem eq_empty_or_eq_univ_of_boundary_eq_zero {A : Finset (Vertex L)}
+    (hb : boundary A = 0) : A = ∅ ∨ A = Finset.univ := by
+  have hmin := min_card_eq_zero_of_boundary_eq_zero hb
+  rcases min_cases A.card Aᶜ.card with ⟨h, -⟩ | ⟨h, -⟩
+  · rw [h] at hmin
+    exact Or.inl (Finset.card_eq_zero.mp hmin)
+  · rw [h] at hmin
+    have hc : Aᶜ = ∅ := Finset.card_eq_zero.mp hmin
+    refine Or.inr ?_
+    rw [← compl_compl A, hc, Finset.compl_empty]
+
+/-- Every region with zero boundary has zero von Neumann entanglement entropy
+for any normalized state `Ω`. -/
+theorem vonNeumannEntropy_eq_zero_of_boundary_eq_zero {q : ℕ} (Ω : State L q)
+    (hΩ : ‖Ω‖ = 1) {A : Finset (Vertex L)} (hb : boundary A = 0) :
+    vonNeumannEntropy Ω A = 0 := by
+  rcases eq_empty_or_eq_univ_of_boundary_eq_zero hb with rfl | rfl
+  · exact vonNeumannEntropy_empty Ω hΩ
+  · exact vonNeumannEntropy_univ Ω hΩ
+
+/-- **Bounded-perimeter linear area law.** On any regime of regions with perimeter
+`boundary A ≤ B`, every normalized state satisfies the linear boundary bound
+`vonNeumannEntropy Ω A ≤ ((log q / 2) * B) * boundary A` uniformly in `L`. -/
+theorem vonNeumannEntropy_le_linear_boundary_of_boundary_le {q : ℕ} (Ω : State L q)
+    (hΩ : ‖Ω‖ = 1) {A : Finset (Vertex L)} {B : ℝ} (hB : boundary A ≤ B) :
+    vonNeumannEntropy Ω A ≤ (Real.log q / 2 * B) * boundary A := by
+  have hb0 : 0 ≤ boundary A := boundary_nonneg A
+  have hsq : boundary A ^ 2 ≤ B * boundary A := by
+    rw [sq]
+    exact mul_le_mul_of_nonneg_right hB hb0
+  calc vonNeumannEntropy Ω A
+      ≤ (Real.log q / 2) * boundary A ^ 2 :=
+        vonNeumannEntropy_le_half_log_boundary_sq Ω hΩ A
+    _ ≤ (Real.log q / 2) * (B * boundary A) :=
+        mul_le_mul_of_nonneg_left hsq (by positivity)
+    _ = (Real.log q / 2 * B) * boundary A := by ring
+
 /-! ## Tests and controls -/
 
 /-- Tightness at `L = 2`: the full row `{(0, 0), (0, 1)}` has boundary `2` and
@@ -333,6 +398,10 @@ theorem isoperimetry_equality_two_by_two :
 example : vonNeumannEntropy bellGridState ({(0, 1)} : Finset (Vertex 2)) ≤
     (Real.log (2 : ℕ) / 2) * boundary ({(0, 1)} : Finset (Vertex 2)) ^ 2 :=
   vonNeumannEntropy_le_half_log_boundary_sq bellGridState bellGridState_norm _
+
+example : vonNeumannEntropy bellGridState (∅ : Finset (Vertex 2)) = 0 :=
+  vonNeumannEntropy_eq_zero_of_boundary_eq_zero bellGridState bellGridState_norm
+    (by simp [boundary, Targets.HolographicEntropyCone.cut_empty])
 
 -- PROBE 1 (verbatim)
 set_option linter.style.longLine false in
@@ -362,6 +431,8 @@ example (C : ℝ) (h : ∀ (hv : Vertex 2 → Operator 2 2) (he : Edge 2 → Ope
 
 #check @zeroHamiltonian_gap_control
 #check vonNeumannEntropy_le_half_log_boundary_sq
+#check eq_empty_or_eq_univ_of_boundary_eq_zero
+#check vonNeumannEntropy_le_linear_boundary_of_boundary_le
 assert_pure_kernel exists_flip_aux
 assert_pure_kernel exists_flip
 assert_pure_kernel exists_rowEdge_crossing
@@ -377,5 +448,12 @@ assert_pure_kernel le_card_crossingEdge_of_full_cols
 assert_pure_kernel two_mul_min_card_le_crossing_sq
 assert_pure_kernel two_mul_min_card_le_boundary_sq
 assert_pure_kernel vonNeumannEntropy_le_half_log_boundary_sq
+assert_pure_kernel boundary_nonneg
+assert_pure_kernel boundary_compl
+assert_pure_kernel card_crossingEdge_eq_zero_iff
+assert_pure_kernel min_card_eq_zero_of_boundary_eq_zero
+assert_pure_kernel eq_empty_or_eq_univ_of_boundary_eq_zero
+assert_pure_kernel vonNeumannEntropy_eq_zero_of_boundary_eq_zero
+assert_pure_kernel vonNeumannEntropy_le_linear_boundary_of_boundary_le
 assert_pure_kernel isoperimetry_equality_two_by_two
 end PhysProof.GridAreaLaw
