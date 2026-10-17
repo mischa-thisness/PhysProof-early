@@ -59,6 +59,7 @@ PAPER: Somaschi et al., "Near-optimal single-photon sources in the solid state",
 
 import PhysProof.Validation.QuantumInfo.HBTCoherenceTest
 import PhysProof.Util.AssertPureKernel
+import PhysProof.Physics.Quantum.SemiclassicalPhotonCounting
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -181,5 +182,79 @@ assert_no_sorry antibunching_source_certificate
 assert_pure_kernel antibunching_source_certificate
 assert_pure_kernel somaschi2016_window_matches_derived
 assert_pure_kernel somaschi2016_refutes_classical_band
+
+/-! ## Conditional Poisson count bridge
+
+The earlier intensity floor now has a proved count-distribution realization:
+sample the finite intensity mixture, then conditionally draw a Poisson count.
+The moment identity follows by summation of that law, not by assuming that
+measured count moments equal intensity moments. The conditional Poisson law,
+fixed counting window and any identification with the experiment's zero-delay
+HBT estimator remain physical applicability assumptions. Existing experimental
+values, uncertainties, metadata and certificate types are unchanged.
+-/
+
+open Quantum.SemiclassicalPhotonCounting
+
+/-- The existing intensity mixture with an explicit conditional Poisson count law. -/
+def FiniteIntensityModel.poissonCounts {n : ℕ} (m : FiniteIntensityModel n) :
+    PoissonMixture n where
+  weight := m.weight
+  weight_nonneg := m.weight_nonneg
+  weight_sum := m.weight_sum
+  rate := m.intensity
+  rate_nonneg := m.intensity_nonneg
+
+/-- The new theory uses exactly the existing factorial-moment functional. -/
+theorem g2ofDist_eq_factorialG2 (p : ℕ → ℝ) : g2ofDist p = factorialG2 p := rfl
+
+/-- The constructed counts are nonnegative and normalized. -/
+theorem FiniteIntensityModel.poissonCounts_probability {n : ℕ}
+    (m : FiniteIntensityModel n) :
+    (∀ k, 0 ≤ m.poissonCounts.countWeight k) ∧ HasSum m.poissonCounts.countWeight 1 :=
+  ⟨m.poissonCounts.countWeight_nonneg, m.poissonCounts.countWeight_hasSum⟩
+
+/-- Actual factorial count moments recover the existing intensity correlation. -/
+theorem FiniteIntensityModel.poissonCounts_g2 {n : ℕ} (m : FiniteIntensityModel n) :
+    g2ofDist m.poissonCounts.countWeight = m.g2 := by
+  rw [g2ofDist_eq_factorialG2, m.poissonCounts.factorialG2_eq]
+  rfl
+
+/-- A common positive gain cancels after deriving the count moments. -/
+theorem FiniteIntensityModel.poissonCounts_gain_g2 {n : ℕ}
+    (m : FiniteIntensityModel n) (gain : ℝ) (hg : 0 < gain) :
+    g2ofDist (m.poissonCounts.scale gain hg.le).countWeight = m.g2 := by
+  rw [g2ofDist_eq_factorialG2,
+    m.poissonCounts.factorialG2_scale gain hg m.mean_pos]
+  exact m.poissonCounts_g2
+
+/-- The unchanged recorded interval excludes each explicit conditional Poisson
+count law at every positive common gain, under the stated observable bridge. -/
+theorem somaschi2016_excludes_conditional_poisson_counts :
+    ∀ n (m : FiniteIntensityModel n) (gain : ℝ) (hg : 0 < gain),
+      g2ofDist (m.poissonCounts.scale gain hg.le).countWeight ∉ somaschi2016_g2.interval := by
+  intro n m gain hg
+  rw [m.poissonCounts_gain_g2 gain hg]
+  exact somaschi2016_excludes_classical_intensity n m
+
+example : g2ofDist (steadyIntensity.poissonCounts.scale (1/2) (by norm_num)).countWeight = 1 := by
+  rw [steadyIntensity.poissonCounts_gain_g2 (1/2) (by norm_num)]
+  norm_num [FiniteIntensityModel.g2, steadyIntensity]
+
+/-- A single saturated counter is not the photon-number observable in this
+exclusion theorem: its factorial ratio can be zero for an underlying Poisson law. -/
+example : g2ofDist (thresholdWeight 1) = 0 := thresholdWeight_factorialG2 1
+
+#check FiniteIntensityModel.poissonCounts_probability
+#check FiniteIntensityModel.poissonCounts_g2
+#check FiniteIntensityModel.poissonCounts_gain_g2
+#check somaschi2016_excludes_conditional_poisson_counts
+
+assert_pure_kernel FiniteIntensityModel.poissonCounts_probability
+assert_pure_kernel FiniteIntensityModel.poissonCounts_g2
+assert_pure_kernel FiniteIntensityModel.poissonCounts_gain_g2
+assert_pure_kernel somaschi2016_excludes_conditional_poisson_counts
+
+#print axioms somaschi2016_excludes_conditional_poisson_counts
 
 end PhysProof

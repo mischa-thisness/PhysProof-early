@@ -1,0 +1,175 @@
+/- @dashboard
+id: semiclassical_photon_counting
+label: Semiclassical photon counting
+domain: quantum_info
+phase: 10
+difficulty: medium
+blocks: antibunching_source_test
+blockedBy:
+desc: Derives factorial count moments of finite Poisson mixtures.
+relevance: Connects an explicit conditional counting law to intensity moments.
+-/
+
+import Mathlib.Analysis.SpecialFunctions.Exponential
+import Mathlib.Tactic
+import PhysProof.Util.AssertPureKernel
+
+/-!
+# Finite mixtures of conditional Poisson counts
+
+The model specifies a nonnegative integrated intensity selected from a finite
+probability mixture, then a Poisson count conditional on that intensity. The
+count law is an explicit physical modeling assumption; it is not derived from
+Maxwell equations, a detector Hamiltonian, or apparatus calibration here.
+
+Both count moments are summed from that normalized law. Their ratio uses the
+factorial second moment `E[N(N-1)]`, not the raw second moment `E[N²]`.
+Positive mean is required when interpreting the ratio as a correlation.
+
+The counting window is fixed. Identifying this integrated-count statistic with
+an experiment's zero-delay correlation additionally requires its timing and
+detector-response assumptions. No measured value is used in these derivations.
+-/
+
+namespace PhysProof.Quantum.SemiclassicalPhotonCounting
+
+noncomputable section
+open scoped BigOperators
+set_option autoImplicit false
+set_option linter.style.longLine false
+
+/-- Conditional Poisson count weights at a specified mean count `rate`. -/
+def poissonWeight (rate : ℝ) (n : ℕ) : ℝ :=
+  Real.exp (-rate) * rate ^ n / (n.factorial : ℝ)
+
+theorem poissonWeight_nonneg (rate : ℝ) (hr : 0 ≤ rate) (n : ℕ) :
+    0 ≤ poissonWeight rate n := by
+  unfold poissonWeight
+  positivity
+
+/-- The explicit conditional count law is normalized, including zero rate. -/
+theorem poissonWeight_hasSum (rate : ℝ) : HasSum (poissonWeight rate) 1 := by
+  have h := (NormedSpace.expSeries_div_hasSum_exp rate).mul_left (Real.exp (-rate))
+  rw [← Real.exp_eq_exp_ℝ] at h
+  convert h using 1
+  · funext n
+    simp [poissonWeight, mul_div_assoc]
+  · rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
+
+/-- The elementary recurrence supplies the first factorial moment. -/
+theorem poissonWeight_succ (rate : ℝ) (n : ℕ) :
+    ((n + 1 : ℕ) : ℝ) * poissonWeight rate (n + 1) = rate * poissonWeight rate n := by
+  unfold poissonWeight
+  rw [Nat.factorial_succ]
+  push_cast
+  have hn : (n : ℝ) + 1 ≠ 0 := by positivity
+  field_simp
+  ring
+
+theorem poissonWeight_first_hasSum (rate : ℝ) :
+    HasSum (fun n : ℕ => (n : ℝ) * poissonWeight rate n) rate := by
+  have h := (poissonWeight_hasSum rate).mul_left rate
+  simp only [mul_one] at h
+  have heq : (fun n : ℕ => rate * poissonWeight rate n) =
+      (fun n : ℕ => ((n + 1 : ℕ) : ℝ) * poissonWeight rate (n + 1)) := by
+    funext n
+    exact (poissonWeight_succ rate n).symm
+  rw [heq] at h
+  have hs := (hasSum_nat_add_iff
+    (f := fun n : ℕ => (n : ℝ) * poissonWeight rate n) 1).mp h
+  simpa using hs
+
+/-- Factorial, rather than raw, second moment of the conditional count law. -/
+theorem poissonWeight_second_hasSum (rate : ℝ) :
+    HasSum (fun n : ℕ => (n : ℝ) * ((n : ℝ) - 1) * poissonWeight rate n)
+      (rate ^ 2) := by
+  have h := (poissonWeight_hasSum rate).mul_left (rate ^ 2)
+  simp only [mul_one] at h
+  have heq : (fun n : ℕ => rate ^ 2 * poissonWeight rate n) =
+      (fun n : ℕ => ((n + 2 : ℕ) : ℝ) * (((n + 2 : ℕ) : ℝ) - 1) *
+        poissonWeight rate (n + 2)) := by
+    funext n
+    have h1 := poissonWeight_succ rate n
+    have h2 := poissonWeight_succ rate (n + 1)
+    push_cast at h1 h2 ⊢
+    nlinarith [congrArg (fun x : ℝ => x * ((n : ℝ) + 1)) h2,
+      congrArg (fun x : ℝ => x * rate) h1]
+  rw [heq] at h
+  have hs := (hasSum_nat_add_iff
+    (f := fun n : ℕ => (n : ℝ) * ((n : ℝ) - 1) * poissonWeight rate n) 2).mp h
+  simpa [Finset.sum_range_succ] using hs
+
+/-- The normalized factorial correlation functional on count weights.
+Its physical interpretation requires a normalized law and positive finite mean. -/
+def factorialG2 (p : ℕ → ℝ) : ℝ :=
+  (∑' n : ℕ, (n : ℝ) * ((n : ℝ) - 1) * p n) /
+    (∑' n : ℕ, (n : ℝ) * p n) ^ 2
+
+/-- Finite classical fluctuations with a conditional Poisson count law. -/
+structure PoissonMixture (n : ℕ) where
+  weight : Fin n → ℝ
+  weight_nonneg : ∀ i, 0 ≤ weight i
+  weight_sum : ∑ i, weight i = 1
+  rate : Fin n → ℝ
+  rate_nonneg : ∀ i, 0 ≤ rate i
+
+def PoissonMixture.countWeight {n : ℕ} (m : PoissonMixture n) (k : ℕ) : ℝ :=
+  ∑ i, m.weight i * poissonWeight (m.rate i) k
+
+def PoissonMixture.mean {n : ℕ} (m : PoissonMixture n) : ℝ :=
+  ∑ i, m.weight i * m.rate i
+
+def PoissonMixture.second {n : ℕ} (m : PoissonMixture n) : ℝ :=
+  ∑ i, m.weight i * m.rate i ^ 2
+
+theorem PoissonMixture.countWeight_nonneg {n : ℕ} (m : PoissonMixture n) (k : ℕ) :
+    0 ≤ m.countWeight k :=
+  Finset.sum_nonneg fun i _ => mul_nonneg (m.weight_nonneg i)
+    (poissonWeight_nonneg _ (m.rate_nonneg i) k)
+
+/-- Normalization is proved for the count distribution, not assumed as a moment identity. -/
+theorem PoissonMixture.countWeight_hasSum {n : ℕ} (m : PoissonMixture n) :
+    HasSum m.countWeight 1 := by
+  have h := hasSum_sum (s := Finset.univ)
+    (fun i _ => (poissonWeight_hasSum (m.rate i)).mul_left (m.weight i))
+  simpa [PoissonMixture.countWeight, m.weight_sum] using h
+
+theorem PoissonMixture.first_hasSum {n : ℕ} (m : PoissonMixture n) :
+    HasSum (fun k : ℕ => (k : ℝ) * m.countWeight k) m.mean := by
+  have h := hasSum_sum (s := Finset.univ)
+    (fun i _ => (poissonWeight_first_hasSum (m.rate i)).mul_left (m.weight i))
+  convert h using 1
+  funext k
+  simp only [PoissonMixture.countWeight, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  ring
+
+theorem PoissonMixture.second_hasSum {n : ℕ} (m : PoissonMixture n) :
+    HasSum (fun k : ℕ => (k : ℝ) * ((k : ℝ) - 1) * m.countWeight k) m.second := by
+  have h := hasSum_sum (s := Finset.univ)
+    (fun i _ => (poissonWeight_second_hasSum (m.rate i)).mul_left (m.weight i))
+  convert h using 1
+  funext k
+  simp only [PoissonMixture.countWeight, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  ring
+
+/-- The operational count ratio equals the intensity moment ratio by actual summation. -/
+theorem PoissonMixture.factorialG2_eq {n : ℕ} (m : PoissonMixture n) :
+    factorialG2 m.countWeight = m.second / m.mean ^ 2 := by
+  unfold factorialG2
+  rw [m.first_hasSum.tsum_eq, m.second_hasSum.tsum_eq]
+
+#check poissonWeight_hasSum
+#check poissonWeight_first_hasSum
+#check poissonWeight_second_hasSum
+#check PoissonMixture.countWeight_hasSum
+#check PoissonMixture.factorialG2_eq
+
+end
+end PhysProof.Quantum.SemiclassicalPhotonCounting
+
+assert_pure_kernel PhysProof.Quantum.SemiclassicalPhotonCounting.PoissonMixture.countWeight_hasSum
+assert_pure_kernel PhysProof.Quantum.SemiclassicalPhotonCounting.PoissonMixture.factorialG2_eq
