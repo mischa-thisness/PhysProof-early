@@ -1,0 +1,141 @@
+import PhysProof.Physics.QFT.Constructive.WilsonOSTransferKernel
+import PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
+import Mathlib.Analysis.InnerProductSpace.Adjoint
+
+/-!
+# The interacting glued Wilson kernel on complex L²
+
+This module constructs the integral operator of the raw Wilson weight on the
+four-dimensional side-four torus. Its measure is normalized product Haar on
+`HalfConfig`; its kernel is `exp (-β S(glue X Y))`, without partition-function
+normalization. It is a contraction at nonnegative coupling. This is a bounded
+operator on genuine almost-everywhere equivalence classes, not the legacy
+all-functions `SpatialLatticeHilbert`. No physical time-evolution or spectral-gap
+identification is asserted.
+-/
+
+noncomputable section
+set_option autoImplicit false
+
+namespace PhysProof.WilsonTransferL2
+
+open MeasureTheory WilsonConfiguration WilsonGibbs WilsonPlaquetteGraph
+open WilsonLinkReflection WilsonLinkHaar WilsonOSTransferKernel
+open scoped ENNReal ComplexConjugate InnerProductSpace
+
+variable {N : ℕ} (ν : Fin 4)
+
+/-- Complex L² of the half-link configurations with normalized product Haar measure. -/
+abbrev State (N : ℕ) (ν : Fin 4) := Lp ℂ 2 (halfMeasure N ν)
+
+/-- The unnormalized interacting Wilson kernel in doubled reflection coordinates. -/
+def kernel (β : ℝ) (X Y : HalfConfig N ν) : ℝ :=
+  Real.exp (-β * wilsonGibbsAction (torusPlaquettes 4 4) (glue ν X Y))
+
+/-- Continuity in both half configurations. -/
+theorem continuous_kernel (β : ℝ) :
+    Continuous (fun p : HalfConfig N ν × HalfConfig N ν => kernel ν β p.1 p.2) := by
+  exact Real.continuous_exp.comp
+    (continuous_const.mul ((continuous_wilsonGibbsAction _).comp (continuous_glue ν)))
+
+/-- Wilson's nonnegative plaquette action bounds the raw kernel by one. -/
+theorem kernel_le_one {β : ℝ} (hβ : 0 ≤ β) (X Y : HalfConfig N ν) :
+    kernel ν β X Y ≤ 1 := by
+  apply Real.exp_le_one_iff.mpr
+  exact mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hβ)
+    (WilsonPlaquetteBounds.wilsonGibbsAction_nonneg _ _)
+
+/-- The kernel is strictly positive at every finite configuration. -/
+theorem kernel_pos (β : ℝ) (X Y : HalfConfig N ν) : 0 < kernel ν β X Y :=
+  Real.exp_pos _
+
+/-- Complex norm bound used for domination and the operator estimate. -/
+theorem norm_kernel_le_one {β : ℝ} (hβ : 0 ≤ β) (X Y : HalfConfig N ν) :
+    ‖(kernel ν β X Y : ℂ)‖ ≤ 1 := by
+  simpa only [Complex.norm_real, Real.norm_eq_abs,
+    abs_of_pos (kernel_pos ν β X Y)] using kernel_le_one ν hβ X Y
+
+/-- Each row of the Wilson kernel belongs to complex L². -/
+theorem row_memLp {β : ℝ} (hβ : 0 ≤ β) (X : HalfConfig N ν) :
+    MemLp (fun Y => (kernel ν β X Y : ℂ)) 2 (halfMeasure N ν) :=
+  MemLp.of_bound
+    (Complex.continuous_ofReal.comp ((continuous_kernel ν β).comp
+      (continuous_const.prodMk continuous_id))).aestronglyMeasurable 1
+    (Filter.Eventually.of_forall (norm_kernel_le_one ν hβ X))
+
+/-- A kernel row as an almost-everywhere equivalence class. -/
+def row {β : ℝ} (hβ : 0 ≤ β) (X : HalfConfig N ν) : State N ν :=
+  (row_memLp ν hβ X).toLp (fun Y => (kernel ν β X Y : ℂ))
+
+/-- Kernel rows have L² norm at most one, since Haar is a probability measure. -/
+theorem norm_row_le_one {β : ℝ} (hβ : 0 ≤ β) (X : HalfConfig N ν) :
+    ‖row ν hβ X‖ ≤ 1 := by
+  have hb : ∀ᵐ Y ∂halfMeasure N ν, ‖row ν hβ X Y‖ ≤ (1 : ℝ) := by
+    filter_upwards [(row_memLp ν hβ X).coeFn_toLp] with Y hY
+    rw [hY]
+    exact norm_kernel_le_one ν hβ X Y
+  simpa using Lp.norm_le_of_ae_bound (by norm_num : (0 : ℝ) ≤ 1) hb
+
+/-- Canonical continuous representative of the integral operator applied to an L² state. -/
+def applyFn {β : ℝ} (hβ : 0 ≤ β) (f : State N ν) (X : HalfConfig N ν) : ℂ :=
+  ⟪row ν hβ X, f⟫_ℂ
+
+/-- The L² inner-product construction agrees with the actual Wilson integral. -/
+theorem applyFn_eq_integral {β : ℝ} (hβ : 0 ≤ β) (f : State N ν)
+    (X : HalfConfig N ν) :
+    applyFn ν hβ f X = ∫ Y, (kernel ν β X Y : ℂ) * f Y ∂halfMeasure N ν := by
+  unfold applyFn
+  rw [L2.inner_def]
+  apply integral_congr_ae
+  filter_upwards [(row_memLp ν hβ X).coeFn_toLp] with Y hY
+  simp only [row] at hY
+  rw [hY, RCLike.inner_apply']
+  simp
+
+/-- Pointwise Cauchy–Schwarz bound for the integral representative. -/
+theorem norm_applyFn_le {β : ℝ} (hβ : 0 ≤ β) (f : State N ν)
+    (X : HalfConfig N ν) : ‖applyFn ν hβ f X‖ ≤ ‖f‖ := by
+  exact (norm_inner_le_norm _ _).trans
+    ((mul_le_mul_of_nonneg_right (norm_row_le_one ν hβ X) (norm_nonneg f)).trans_eq
+      (one_mul _))
+
+/-- Every L² state is integrable for the normalized finite Haar measure. -/
+theorem state_integrable (f : State N ν) : Integrable f (halfMeasure N ν) :=
+  MemLp.integrable (by norm_num) (Lp.memLp f)
+
+/-- The integral representative is continuous, even for an arbitrary L² input. -/
+theorem continuous_applyFn {β : ℝ} (hβ : 0 ≤ β) (f : State N ν) :
+    Continuous (applyFn ν hβ f) := by
+  simp_rw [applyFn_eq_integral]
+  apply continuous_of_dominated (bound := fun Y => ‖f Y‖)
+  · intro X
+    exact (Complex.continuous_ofReal.comp ((continuous_kernel ν β).comp
+      (continuous_const.prodMk continuous_id))).aestronglyMeasurable.mul
+        (Lp.aestronglyMeasurable f)
+  · intro X
+    exact Filter.Eventually.of_forall fun Y => by
+      rw [norm_mul]
+      exact (mul_le_mul_of_nonneg_right (norm_kernel_le_one ν hβ X Y)
+        (norm_nonneg _)).trans_eq (one_mul _)
+  · exact (state_integrable ν f).norm
+  · exact Filter.Eventually.of_forall fun Y =>
+      (Complex.continuous_ofReal.comp ((continuous_kernel ν β).comp
+        (continuous_id.prodMk continuous_const))).mul continuous_const
+
+/-- The output representative has finite L² norm. -/
+theorem applyFn_memLp {β : ℝ} (hβ : 0 ≤ β) (f : State N ν) :
+    MemLp (applyFn ν hβ f) 2 (halfMeasure N ν) :=
+  MemLp.of_bound (continuous_applyFn ν hβ f).aestronglyMeasurable ‖f‖
+    (Filter.Eventually.of_forall (norm_applyFn_le ν hβ f))
+
+#check State
+#check row
+#check applyFn
+
+assert_pure_kernel applyFn_eq_integral
+assert_pure_kernel norm_applyFn_le
+assert_pure_kernel continuous_applyFn
+
+end PhysProof.WilsonTransferL2
