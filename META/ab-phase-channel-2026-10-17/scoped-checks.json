@@ -1,0 +1,67 @@
+{
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/AharonovBohmPhaseChannel.lean": "28c92b2b787515d9c331f3db26b012788083fada434bec10f647aa921a4ecdd6",
+    "PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean": "e4917cb11d1c8b36b9eee166ab53d3f93a792203967420ef2dfc19b08b1d300e"
+  },
+  "checks": [
+    {
+      "name": "dashboard-yaml",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/ab-phase-channel/PhysProof/scripts/dashboard-yaml-lint.sh",
+        "--summary"
+      ],
+      "cwd": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof49/ab-phase-channel-scope-check",
+      "exit": 0,
+      "summary": "dashboard-yaml-lint: 2/2 valid, 0 errors, 0 warnings"
+    },
+    {
+      "name": "conditional-form",
+      "command": [
+        "python3",
+        "/home/mischa/.codex/worktrees/ab-phase-channel/PhysProof/scripts/detect-conditional-form.py",
+        "--root",
+        "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof49/ab-phase-channel-scope-check/PhysProof",
+        "--json"
+      ],
+      "exit": 0,
+      "stats": {
+        "total_theorems": 36,
+        "conditional_count": 0,
+        "tautological_count": 0,
+        "done_counted": 0,
+        "done_counted_undisclosed": 0,
+        "done_counted_allowlisted": 0
+      }
+    },
+    {
+      "name": "axiom-discharge",
+      "command": [
+        "python3",
+        "/home/mischa/.codex/worktrees/ab-phase-channel/PhysProof/scripts/detect-axiom-discharge.py",
+        "--root",
+        "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof49/ab-phase-channel-scope-check/PhysProof",
+        "--json"
+      ],
+      "exit": 0,
+      "stats": {
+        "total_findings": 0
+      }
+    },
+    {
+      "name": "exfalso-vacuous",
+      "command": [
+        "python3",
+        "/home/mischa/.codex/worktrees/ab-phase-channel/PhysProof/scripts/detect-exfalso-vacuous.py",
+        "--root",
+        "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof49/ab-phase-channel-scope-check/PhysProof",
+        "--json"
+      ],
+      "exit": 0,
+      "stats": {
+        "total_findings": 0,
+        "high_severity": 0
+      }
+    }
+  ]
+}
