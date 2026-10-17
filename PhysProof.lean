@@ -386,10 +386,14 @@ import PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation
 import PhysProof.Physics.QFT.Constructive.WilsonBlockL2
 import PhysProof.Physics.QFT.Constructive.WilsonBlockKernel
 import PhysProof.Physics.QFT.Constructive.WilsonBlockTower
+import PhysProof.Physics.QFT.Constructive.WilsonBlockOperator
+import PhysProof.Physics.QFT.Constructive.WilsonBlockDynamics
 import PhysProof.Physics.QFT.Constructive.TransferMatrix
 import PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit
 import PhysProof.Physics.QFT.Constructive.WilsonOSTransferKernel
 import PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot
+import PhysProof.Physics.QFT.Constructive.WilsonTransferL2
+import PhysProof.Physics.QFT.Constructive.WilsonTransferL2SquareRoot
 import PhysProof.Physics.QFT.Constructive.ContinuumLimit
 import PhysProof.Physics.QFT.Constructive.ClusterExpansion
 import PhysProof.Physics.QFT.Constructive.WickRotation
