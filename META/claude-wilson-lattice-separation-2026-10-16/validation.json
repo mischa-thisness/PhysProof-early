@@ -55,8 +55,8 @@
   "build_exit": 0,
   "build_log": {
     "path": "META/claude-wilson-lattice-separation-2026-10-16/build-WilsonLatticeSeparation.log.gz",
-    "sha256": "7ca65573c4a3b5c3bef7acce44bd487345377bd3e48c780271bdbe9161378dae",
-    "note": "Final green build (3367 jobs). Four builds were run in total; the first failed on two tactic errors (a reversed Nat.mod_eq_sub_mod rewrite and a Nat.add_le_add_left shape mismatch), both fixed; the remaining three were green."
+    "sha256": "0de8a3f931bb963d22fd92bb614c356a2d9c1cc9115d4a4cbd89f6df2ff21d58",
+    "note": "Final green build (3367 jobs) after the docstring-only polish; the module was re-elaborated (job line 'Built ... (6.1s)'), 17 '#print axioms' lines unchanged, 0 sorryAx, the same two longLine warnings at lines 13-14 (the desc:/ref: header lines). Five builds were run in total across the task: the first failed on two tactic errors (a reversed Nat.mod_eq_sub_mod rewrite and a Nat.add_le_add_left shape mismatch), both fixed; builds two to four were green during proving; the fifth is this polish build."
   },
   "axioms": [
     "'PhysProof.WilsonLatticeSeparation.cyclicDist_le_half' depends on axioms: [propext, Quot.sound]",
@@ -103,7 +103,26 @@
     "Dashboard: the file carries a `@dashboard` header with id `wilson_lattice_separation`, blockedBy `wilson_plaquette_graph`; register it if the dashboard ledger needs a manual entry.",
     "Sorry/ledger: no sorry in the new file; no .sorry-db change required.",
     "Freeze on landing: cyclicDist : ZMod L → ZMod L → ℕ, siteDistSup : Site d L → Site d L → ℕ, separatedAt_of_siteDist (signature as printed by #check in the build log).",
-    "Lint: the two `@dashboard` header lines (label/desc) exceed the 100-character style linter, exactly as the sibling WilsonPlaquetteGraph.lean header does; no code line is over 100."
+    "Lint: the two `@dashboard` header lines `desc:` and `ref:` (file lines 13-14, 1055 and 134 chars) exceed the 100-character style linter; the `label:` line is 95 chars. The sibling WilsonPlaquetteGraph.lean header has the same shape (its desc: line is 820 chars), so the lines were left as they are. No code line is over 100."
   ],
-  "recorded_at": "2026-10-17T04:26:03Z"
+  "polish": {
+    "on_commit": "ffbfc31d54045f11dc80f25da797cb16008732b0",
+    "lean_change": "Docstrings and comments only. Verified by stripping every /- ... -/ block and -- comment from the committed and polished versions: the remaining 269 non-comment lines are identical. No statement, proof, pin, #check or example changed. File grew from 468 to 490 lines.",
+    "fixed": [
+      "Docstrings added to the seven public declarations the scope/contract lens listed without one: cyclicDist_comm, cyclicDist_self, cyclicDist_le_siteDistSup, siteDistSup_le, siteDistSup_comm, siteDistSup_self, fourLink8 (the docstring that named both links now sits on originLink8 alone, and fourLink8 has its own).",
+      "cyclicDist_succ_self_le docstring no longer asserts the unproved exact value ('exactly one for L >= 2, zero for L = 1'); it states that only the bound <= 1 is proved.",
+      "Module docstring: the finite-volume cap is explicit. For nonempty S and T, cyclicDist_le_half (2 * siteDistSup <= L) and the bridge hypothesis 2 n + 2 <= siteDistSup force 4 n + 4 <= L, so the exponent n of the two d = 4 corollaries is at most L / 4 - 1 at side L; stated, not proved as a lemma.",
+      "Receipt: the lint remark mislabelled the two over-long header lines as label/desc; they are desc:/ref: (label is 95 chars). Corrected here and in README.md.",
+      "README.md: line count 468 -> 490; the cyclicDist row no longer says all five properties need [NeZero L] (symmetry and the diagonal hold for every L; the half-circumference bound, triangle inequality and Lipschitz step need [NeZero L]).",
+      "Build log regenerated from the polish build (gzip -n), sha256 and recorded_at updated."
+    ],
+    "skipped": [
+      "@dashboard desc:/ref: lines over 100 chars: left unchanged, the sibling WilsonPlaquetteGraph.lean header has the same shape and the verifier marked it 'no change required'.",
+      "The 15 #check lines: kept, inline checks are house style.",
+      "session_id: left null; the authoring session number is not recoverable from this worktree and 13 other receipts under META/ use null.",
+      "The cap 4 n + 4 <= L is stated in the module docstring, not added as a lemma: a new declaration is outside a docstring-only polish.",
+      "PhysProof.lean import line: outside the allowed paths; remains an integrator request."
+    ]
+  },
+  "recorded_at": "2026-10-17T04:41:03Z"
 }
