@@ -1,0 +1,72 @@
+{
+  "member": "build-full-01.log",
+  "raw_sha256": "806afb14f9759bbaa4aed937facadfab6b90d99c2ec9ad9cd95f6a99cf7c8aee",
+  "jobs": 9085,
+  "source_bound": true,
+  "frozen_source": true,
+  "explicit_targets_cover_sources": true,
+  "status": "PASS",
+  "reviewer": "Codex independent package reviewer /root/dashboard_refresh_audit",
+  "reviewed_at_utc": "2026-10-17T23:11:03.602888+00:00",
+  "worktree": "/home/mischa/.codex/worktrees/casimir-local-gap/PhysProof",
+  "verifier": "/home/mischa/.codex/worktrees/experimental-derivation-loop/PhysProof/META/experimental-derivation-loop-2026-10-17/verify-batch-11.py",
+  "verifier_sha256": "2ae3a11b4a9bdef4eda537f184816885a436e173b1c2cfa5f6b3dbae219f96d9",
+  "verifier_loading": "AST imports and function definitions only; no top-level body, packer or build executed",
+  "source_sha256": {
+    "PhysProof/Physics/CondensedMatter/TorsionalLocalPotential.lean": "10fa01b286bd51e7a58e9a905bbabbb1848aef8e197ad6245d776d8ceba10d0a",
+    "PhysProof/Validation/CondensedMatter/CasimirLocalGapBridge.lean": "e6eff1740eee219c424e744adea6f66ddbc1ec901798fea547de1f1eb9712e43"
+  },
+  "archive_sha256": "778ad7bf3f8ef543c09fa61c0f6d4f6b6062173bfd0b52e6c4acae059bb6b9f8",
+  "archive_members": 23,
+  "archive_all_member_hashes_lengths_and_local_bytes": "PASS",
+  "actual_raw_log": "/home/mischa/.codex/worktrees/casimir-local-gap/PhysProof/META/casimir-local-gap-2026-10-17/build-full-01.log",
+  "actual_raw_exit_and_target_sidecars": "PASS",
+  "custom_log_binding": "run-build.py sets LAKE_BUILD_LOG=str(m/(a.attempt+log suffix)); no default .last-build-output required",
+  "all_attempts": [
+    {
+      "attempt": "build-01",
+      "exit": 1,
+      "source_frozen": true,
+      "log_sha256": "f9be72a34955a857c46792ead3448e23d8dec3f47a71f6a9cc54bda16517a279",
+      "snapshots_and_sidecars": "PASS"
+    },
+    {
+      "attempt": "build-02",
+      "exit": 0,
+      "source_frozen": true,
+      "log_sha256": "9c55ef6355173949cb28a3d34501daf6437e3fd18447cb90fd1d82254ac9371f",
+      "snapshots_and_sidecars": "PASS"
+    },
+    {
+      "attempt": "build-full-01",
+      "exit": 0,
+      "source_frozen": true,
+      "log_sha256": "806afb14f9759bbaa4aed937facadfab6b90d99c2ec9ad9cd95f6a99cf7c8aee",
+      "snapshots_and_sidecars": "PASS"
+    }
+  ],
+  "final_source_snapshots_match_live_bytes": true,
+  "source_review_sha256": "85b7ea63f1de621309430ad27ae5ea67191912b5538c8a8923972f911db0e1e5",
+  "source_review_byte_identical_to_private_receipt": true,
+  "inherited_lean_files_byte_preserved": 771,
+  "guard_count": 15,
+  "scoped_audits": "No reported conditional-form, axiom-discharge, exfalso, sorry or PLAIN findings",
+  "full_root_lint_errors": 0,
+  "findings": [],
+  "historical_diagnostics": [
+    "Attempt01 failed in proof normalization and is retained with frozen candidates and actual sidecars.",
+    "Packaging helper status/result schema mismatch is disclosed; source review bytes remained unchanged.",
+    "Initial reviewer assertion looked for literal str(log), but runner correctly sets LAKE_BUILD_LOG directly from m/attempt.log; corrected inspection-only assertion, not a build or evidence failure."
+  ],
+  "limits": [
+    "Local incremental private-cache build with strict axiom guards, not independent clean replay or hosted CI.",
+    "Precommit audit does not verify signature, remote branch or registry submission.",
+    "Scientific limits from final source review retained; no integration or publication claim."
+  ],
+  "operations": {
+    "builds": false,
+    "packer_execution": false,
+    "source_writes": false,
+    "git_mutations": false
+  }
+}
