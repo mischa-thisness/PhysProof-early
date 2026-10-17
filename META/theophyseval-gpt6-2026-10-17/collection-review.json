@@ -1,0 +1,19 @@
+{
+  "reviewed_utc": "2026-10-17T18:00:07.671366+00:00",
+  "reviewer": "GPT-6-Astra delegated sources_audit context",
+  "scope": "Read-only public Harbor implementation and synthetic tests; no official outputs, answers or graders.",
+  "synthetic_checks_independently_passed": 12,
+  "findings_closed": [
+    "Symlink target text hash added without following targets; historical official freezes contained no symlinks.",
+    "Exact pinned task identity set validated and its manifest digest sealed."
+  ],
+  "remaining_limitations": [
+    "Parent-level exceptions conservatively invalidate accepted scores of all DFT stages, including earlier completed stages.",
+    "No automatic headline score until reward semantics, manual review and contamination audit complete."
+  ],
+  "reviewed_source_sha256": {
+    "collect_official.py": "0550fd5688f08a448709a3715b370d7b6e91c81e379c0b537f38a619db35a06f",
+    "monitor_official.py": "fd076527df22f514e738ae3f9ffe56bb0324f87ab8196ba7e4df9cc3bd991502",
+    "official-task-identities.json": "369fe2ba2d00ea12e4e2e3a465853648c683ee55392696eabd7e6c9f85a47ffe"
+  }
+}

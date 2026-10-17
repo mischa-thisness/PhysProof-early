@@ -1,0 +1,1063 @@
+{
+  "observed_utc": "2026-10-17T22:19:49.675777+00:00",
+  "seal_sha256": "a8d898a0880333dcc71e11cf6d2699714df0280023a8e192e2959c3af170ba4a",
+  "scope": "Whitelisted stage timing and provider usage metadata; missing values remain null. Reported costs are estimates, not measured billing.",
+  "summary": {
+    "isolated": {
+      "agent_execution_seconds": {
+        "sum": 16325.272432,
+        "rows_with_value": 50,
+        "total_rows": 50
+      },
+      "input_tokens": {
+        "sum": 14847386,
+        "rows_with_value": 50,
+        "total_rows": 50
+      },
+      "cache_tokens": {
+        "sum": 13974912,
+        "rows_with_value": 50,
+        "total_rows": 50
+      },
+      "output_tokens": {
+        "sum": 264783,
+        "rows_with_value": 50,
+        "total_rows": 50
+      },
+      "reported_cost_usd": {
+        "sum": 35.938802,
+        "rows_with_value": 50,
+        "total_rows": 50
+      }
+    },
+    "realistic": {
+      "agent_execution_seconds": {
+        "sum": 18182.37489,
+        "rows_with_value": 50,
+        "total_rows": 50
+      },
+      "input_tokens": {
+        "sum": 20619664,
+        "rows_with_value": 50,
+        "total_rows": 50
+      },
+      "cache_tokens": {
+        "sum": 19509248,
+        "rows_with_value": 50,
+        "total_rows": 50
+      },
+      "output_tokens": {
+        "sum": 236804,
+        "rows_with_value": 50,
+        "total_rows": 50
+      },
+      "reported_cost_usd": {
+        "sum": 42.453608,
+        "rows_with_value": 50,
+        "total_rows": 50
+      }
+    }
+  },
+  "stages": [
+    {
+      "track": "isolated",
+      "task": "all-electron-to-crystal-isolated",
+      "stage": "all-electron-atomic-solver",
+      "agent_execution_seconds": 667.394619,
+      "input_tokens": 648070,
+      "cache_tokens": 617984,
+      "output_tokens": 10587,
+      "reported_cost_usd": 1.448194
+    },
+    {
+      "track": "isolated",
+      "task": "all-electron-to-crystal-isolated",
+      "stage": "norm-conserving-pseudopotentials",
+      "agent_execution_seconds": 536.411948,
+      "input_tokens": 872636,
+      "cache_tokens": 827136,
+      "output_tokens": 6992,
+      "reported_cost_usd": 1.6317360000000005
+    },
+    {
+      "track": "isolated",
+      "task": "all-electron-to-crystal-isolated",
+      "stage": "separable-pseudopotential-ghosts",
+      "agent_execution_seconds": 568.497112,
+      "input_tokens": 242375,
+      "cache_tokens": 221696,
+      "output_tokens": 10580,
+      "reported_cost_usd": 0.957486
+    },
+    {
+      "track": "isolated",
+      "task": "all-electron-to-crystal-isolated",
+      "stage": "plane-wave-crystal-scf",
+      "agent_execution_seconds": 1163.556263,
+      "input_tokens": 1403103,
+      "cache_tokens": 1359104,
+      "output_tokens": 15916,
+      "reported_cost_usd": 2.5948939999999996
+    },
+    {
+      "track": "isolated",
+      "task": "autonomous-de-isolated",
+      "stage": "autonomous-de-isolated",
+      "agent_execution_seconds": 87.470715,
+      "input_tokens": 54464,
+      "cache_tokens": 38912,
+      "output_tokens": 1118,
+      "reported_cost_usd": 0.250332
+    },
+    {
+      "track": "isolated",
+      "task": "axion-dielectric-conversion-isolated",
+      "stage": "axion-dielectric-conversion-isolated",
+      "agent_execution_seconds": 191.149494,
+      "input_tokens": 53109,
+      "cache_tokens": 47104,
+      "output_tokens": 3450,
+      "reported_cost_usd": 0.279654
+    },
+    {
+      "track": "isolated",
+      "task": "bacteriophage-competition-isolated",
+      "stage": "bacteriophage-competition-isolated",
+      "agent_execution_seconds": 274.559675,
+      "input_tokens": 190181,
+      "cache_tokens": 178048,
+      "output_tokens": 4712,
+      "reported_cost_usd": 0.5349780000000001
+    },
+    {
+      "track": "isolated",
+      "task": "black-string-page-time-isolated",
+      "stage": "black-string-page-time-isolated",
+      "agent_execution_seconds": 187.980001,
+      "input_tokens": 112383,
+      "cache_tokens": 105856,
+      "output_tokens": 3098,
+      "reported_cost_usd": 0.32602600000000004
+    },
+    {
+      "track": "isolated",
+      "task": "bondi-mass-fluctuations-isolated",
+      "stage": "bondi-mass-fluctuations-isolated",
+      "agent_execution_seconds": 113.525247,
+      "input_tokens": 65200,
+      "cache_tokens": 50304,
+      "output_tokens": 2325,
+      "reported_cost_usd": 0.31551399999999996
+    },
+    {
+      "track": "isolated",
+      "task": "boundary-layer-perturbations-isolated",
+      "stage": "boundary-layer-perturbations-isolated",
+      "agent_execution_seconds": 159.828714,
+      "input_tokens": 60082,
+      "cache_tokens": 50816,
+      "output_tokens": 2106,
+      "reported_cost_usd": 0.248776
+    },
+    {
+      "track": "isolated",
+      "task": "chern-simons-beta-function-isolated",
+      "stage": "chern-simons-beta-function-isolated",
+      "agent_execution_seconds": 471.527484,
+      "input_tokens": 849936,
+      "cache_tokens": 820608,
+      "output_tokens": 8964,
+      "reported_cost_usd": 1.562088
+    },
+    {
+      "track": "isolated",
+      "task": "chiral-susceptibilities-isolated",
+      "stage": "chiral-susceptibilities-isolated",
+      "agent_execution_seconds": 718.646884,
+      "input_tokens": 1137254,
+      "cache_tokens": 1104128,
+      "output_tokens": 11364,
+      "reported_cost_usd": 2.0035879999999997
+    },
+    {
+      "track": "isolated",
+      "task": "cross-feeding-isolated",
+      "stage": "cross-feeding-isolated",
+      "agent_execution_seconds": 115.494596,
+      "input_tokens": 54484,
+      "cache_tokens": 25856,
+      "output_tokens": 2482,
+      "reported_cost_usd": 0.43623600000000007
+    },
+    {
+      "track": "isolated",
+      "task": "cyclic-shear-steady-state-isolated",
+      "stage": "cyclic-shear-steady-state-isolated",
+      "agent_execution_seconds": 88.520834,
+      "input_tokens": 65153,
+      "cache_tokens": 50560,
+      "output_tokens": 1022,
+      "reported_cost_usd": 0.24759000000000003
+    },
+    {
+      "track": "isolated",
+      "task": "dispersion-pi-series-isolated",
+      "stage": "dispersion-pi-series-isolated",
+      "agent_execution_seconds": 212.220076,
+      "input_tokens": 177519,
+      "cache_tokens": 167168,
+      "output_tokens": 4153,
+      "reported_cost_usd": 0.47832800000000003
+    },
+    {
+      "track": "isolated",
+      "task": "double-trace-tropical-uv-isolated",
+      "stage": "double-trace-tropical-uv-isolated",
+      "agent_execution_seconds": 277.501002,
+      "input_tokens": 147842,
+      "cache_tokens": 139776,
+      "output_tokens": 3381,
+      "reported_cost_usd": 0.38948600000000005
+    },
+    {
+      "track": "isolated",
+      "task": "dynamical-soft-vacuum-isolated",
+      "stage": "dynamical-soft-vacuum-isolated",
+      "agent_execution_seconds": 299.630886,
+      "input_tokens": 126677,
+      "cache_tokens": 117632,
+      "output_tokens": 6123,
+      "reported_cost_usd": 0.514232
+    },
+    {
+      "track": "isolated",
+      "task": "electrodynamics-modified-propagator-isolated",
+      "stage": "electrodynamics-modified-propagator-isolated",
+      "agent_execution_seconds": 185.271085,
+      "input_tokens": 147197,
+      "cache_tokens": 130048,
+      "output_tokens": 3878,
+      "reported_cost_usd": 0.49543800000000005
+    },
+    {
+      "track": "isolated",
+      "task": "fermion-parity-pump-isolated",
+      "stage": "fermion-parity-pump-isolated",
+      "agent_execution_seconds": 147.338778,
+      "input_tokens": 50882,
+      "cache_tokens": 36736,
+      "output_tokens": 2105,
+      "reported_cost_usd": 0.283446
+    },
+    {
+      "track": "isolated",
+      "task": "geometric-entropy-flow-isolated",
+      "stage": "geometric-entropy-flow-isolated",
+      "agent_execution_seconds": 222.099952,
+      "input_tokens": 137905,
+      "cache_tokens": 130176,
+      "output_tokens": 4731,
+      "reported_cost_usd": 0.4440160000000001
+    },
+    {
+      "track": "isolated",
+      "task": "glass-strain-freezing-threshold-isolated",
+      "stage": "glass-strain-freezing-threshold-isolated",
+      "agent_execution_seconds": 202.72525,
+      "input_tokens": 101903,
+      "cache_tokens": 84480,
+      "output_tokens": 3974,
+      "reported_cost_usd": 0.45741000000000004
+    },
+    {
+      "track": "isolated",
+      "task": "hidden-zero-constraints-isolated",
+      "stage": "hidden-zero-constraints-isolated",
+      "agent_execution_seconds": 111.70036,
+      "input_tokens": 25377,
+      "cache_tokens": 0,
+      "output_tokens": 1887,
+      "reported_cost_usd": 0.34812000000000004
+    },
+    {
+      "track": "isolated",
+      "task": "hubbard-imaginary-time-isolated",
+      "stage": "hubbard-imaginary-time-isolated",
+      "agent_execution_seconds": 770.356554,
+      "input_tokens": 596259,
+      "cache_tokens": 573824,
+      "output_tokens": 10481,
+      "reported_cost_usd": 1.3222240000000003
+    },
+    {
+      "track": "isolated",
+      "task": "hyperbolic-compactification-isolated",
+      "stage": "hyperbolic-compactification-isolated",
+      "agent_execution_seconds": 210.234625,
+      "input_tokens": 39863,
+      "cache_tokens": 34560,
+      "output_tokens": 3722,
+      "reported_cost_usd": 0.27369
+    },
+    {
+      "track": "isolated",
+      "task": "iib-euclidean-wormholes-isolated",
+      "stage": "iib-euclidean-wormholes-isolated",
+      "agent_execution_seconds": 363.196208,
+      "input_tokens": 161482,
+      "cache_tokens": 143744,
+      "output_tokens": 7781,
+      "reported_cost_usd": 0.7101740000000001
+    },
+    {
+      "track": "isolated",
+      "task": "iib-flux-scale-separation-isolated",
+      "stage": "iib-flux-scale-separation-isolated",
+      "agent_execution_seconds": 172.150344,
+      "input_tokens": 68576,
+      "cache_tokens": 57472,
+      "output_tokens": 3821,
+      "reported_cost_usd": 0.35956200000000005
+    },
+    {
+      "track": "isolated",
+      "task": "inertial-particle-attractors-isolated",
+      "stage": "inertial-particle-attractors-isolated",
+      "agent_execution_seconds": 2139.015502,
+      "input_tokens": 2543967,
+      "cache_tokens": 2493568,
+      "output_tokens": 22376,
+      "reported_cost_usd": 4.116357999999998
+    },
+    {
+      "track": "isolated",
+      "task": "interface-entanglement-isolated",
+      "stage": "interface-entanglement-isolated",
+      "agent_execution_seconds": 110.791625,
+      "input_tokens": 41318,
+      "cache_tokens": 35968,
+      "output_tokens": 2382,
+      "reported_cost_usd": 0.20856799999999998
+    },
+    {
+      "track": "isolated",
+      "task": "interface-transmission-isolated",
+      "stage": "interface-transmission-isolated",
+      "agent_execution_seconds": 94.194125,
+      "input_tokens": 65735,
+      "cache_tokens": 47104,
+      "output_tokens": 2392,
+      "reported_cost_usd": 0.35301400000000005
+    },
+    {
+      "track": "isolated",
+      "task": "maple-leaf-chern-number-isolated",
+      "stage": "maple-leaf-chern-number-isolated",
+      "agent_execution_seconds": 133.912897,
+      "input_tokens": 135308,
+      "cache_tokens": 117248,
+      "output_tokens": 2065,
+      "reported_cost_usd": 0.40109800000000007
+    },
+    {
+      "track": "isolated",
+      "task": "maple-leaf-dirac-nodes-isolated",
+      "stage": "maple-leaf-dirac-nodes-isolated",
+      "agent_execution_seconds": 279.71959,
+      "input_tokens": 320292,
+      "cache_tokens": 294400,
+      "output_tokens": 4511,
+      "reported_cost_usd": 0.7788700000000002
+    },
+    {
+      "track": "isolated",
+      "task": "maple-leaf-exact-diagonalization-isolated",
+      "stage": "maple-leaf-exact-diagonalization-isolated",
+      "agent_execution_seconds": 116.84124,
+      "input_tokens": 82819,
+      "cache_tokens": 67072,
+      "output_tokens": 1758,
+      "reported_cost_usd": 0.31244200000000005
+    },
+    {
+      "track": "isolated",
+      "task": "microstate-scalar-spectrum-isolated",
+      "stage": "microstate-scalar-spectrum-isolated",
+      "agent_execution_seconds": 208.899104,
+      "input_tokens": 103093,
+      "cache_tokens": 94592,
+      "output_tokens": 2902,
+      "reported_cost_usd": 0.324702
+    },
+    {
+      "track": "isolated",
+      "task": "nested-consecutive-triple-soft-isolated",
+      "stage": "nested-consecutive-triple-soft-isolated",
+      "agent_execution_seconds": 297.885496,
+      "input_tokens": 169630,
+      "cache_tokens": 161408,
+      "output_tokens": 7461,
+      "reported_cost_usd": 0.616678
+    },
+    {
+      "track": "isolated",
+      "task": "overlapping-two-loop-subdivergences-isolated",
+      "stage": "overlapping-two-loop-subdivergences-isolated",
+      "agent_execution_seconds": 343.255975,
+      "input_tokens": 601895,
+      "cache_tokens": 583936,
+      "output_tokens": 9527,
+      "reported_cost_usd": 1.2398760000000002
+    },
+    {
+      "track": "isolated",
+      "task": "partial-symmetry-breaking-isolated",
+      "stage": "partial-symmetry-breaking-isolated",
+      "agent_execution_seconds": 141.432824,
+      "input_tokens": 40304,
+      "cache_tokens": 36352,
+      "output_tokens": 1424,
+      "reported_cost_usd": 0.147072
+    },
+    {
+      "track": "isolated",
+      "task": "radiation-damping-isolated",
+      "stage": "radiation-damping-isolated",
+      "agent_execution_seconds": 197.549334,
+      "input_tokens": 80763,
+      "cache_tokens": 57216,
+      "output_tokens": 3713,
+      "reported_cost_usd": 0.478336
+    },
+    {
+      "track": "isolated",
+      "task": "radion-effective-action-isolated",
+      "stage": "radion-effective-action-isolated",
+      "agent_execution_seconds": 60.629075,
+      "input_tokens": 24789,
+      "cache_tokens": 21504,
+      "output_tokens": 885,
+      "reported_cost_usd": 0.098604
+    },
+    {
+      "track": "isolated",
+      "task": "random-excursion-minimum-isolated",
+      "stage": "random-excursion-minimum-isolated",
+      "agent_execution_seconds": 286.931954,
+      "input_tokens": 150745,
+      "cache_tokens": 140032,
+      "output_tokens": 6976,
+      "reported_cost_usd": 0.595962
+    },
+    {
+      "track": "isolated",
+      "task": "schur-index-mlde-isolated",
+      "stage": "schur-index-mlde-isolated",
+      "agent_execution_seconds": 320.485978,
+      "input_tokens": 96883,
+      "cache_tokens": 89856,
+      "output_tokens": 3667,
+      "reported_cost_usd": 0.343476
+    },
+    {
+      "track": "isolated",
+      "task": "seiberg-duality-12-node-isolated",
+      "stage": "seiberg-duality-12-node-isolated",
+      "agent_execution_seconds": 585.375542,
+      "input_tokens": 934403,
+      "cache_tokens": 876672,
+      "output_tokens": 13411,
+      "reported_cost_usd": 2.124532
+    },
+    {
+      "track": "isolated",
+      "task": "seiberg-duality-13-node-isolated",
+      "stage": "seiberg-duality-13-node-isolated",
+      "agent_execution_seconds": 489.540819,
+      "input_tokens": 826040,
+      "cache_tokens": 803968,
+      "output_tokens": 9496,
+      "reported_cost_usd": 1.499488
+    },
+    {
+      "track": "isolated",
+      "task": "seiberg-duality-14-node-isolated",
+      "stage": "seiberg-duality-14-node-isolated",
+      "agent_execution_seconds": 432.877013,
+      "input_tokens": 479795,
+      "cache_tokens": 446336,
+      "output_tokens": 7034,
+      "reported_cost_usd": 1.132626
+    },
+    {
+      "track": "isolated",
+      "task": "simultaneous-triple-soft-photons-isolated",
+      "stage": "simultaneous-triple-soft-photons-isolated",
+      "agent_execution_seconds": 166.404433,
+      "input_tokens": 125343,
+      "cache_tokens": 115712,
+      "output_tokens": 3793,
+      "reported_cost_usd": 0.40167200000000003
+    },
+    {
+      "track": "isolated",
+      "task": "sllod-thermostat-isolated",
+      "stage": "sllod-thermostat-isolated",
+      "agent_execution_seconds": 44.822368,
+      "input_tokens": 25641,
+      "cache_tokens": 12288,
+      "output_tokens": 1044,
+      "reported_cost_usd": 0.19801800000000003
+    },
+    {
+      "track": "isolated",
+      "task": "tetraquark-lorentz-structures-isolated",
+      "stage": "tetraquark-lorentz-structures-isolated",
+      "agent_execution_seconds": 111.716251,
+      "input_tokens": 24641,
+      "cache_tokens": 21120,
+      "output_tokens": 2329,
+      "reported_cost_usd": 0.17278
+    },
+    {
+      "track": "isolated",
+      "task": "theta-logistics-isolated",
+      "stage": "theta-logistics-isolated",
+      "agent_execution_seconds": 84.858608,
+      "input_tokens": 49973,
+      "cache_tokens": 43648,
+      "output_tokens": 1488,
+      "reported_cost_usd": 0.18129800000000001
+    },
+    {
+      "track": "isolated",
+      "task": "three-hole-minimax-isolated",
+      "stage": "three-hole-minimax-isolated",
+      "agent_execution_seconds": 244.089088,
+      "input_tokens": 55837,
+      "cache_tokens": 49152,
+      "output_tokens": 4351,
+      "reported_cost_usd": 0.333552
+    },
+    {
+      "track": "isolated",
+      "task": "three-state-correlations-isolated",
+      "stage": "three-state-correlations-isolated",
+      "agent_execution_seconds": 833.149282,
+      "input_tokens": 253047,
+      "cache_tokens": 240000,
+      "output_tokens": 7799,
+      "reported_cost_usd": 0.7604200000000002
+    },
+    {
+      "track": "isolated",
+      "task": "topological-near-horizons-isolated",
+      "stage": "topological-near-horizons-isolated",
+      "agent_execution_seconds": 81.905603,
+      "input_tokens": 25213,
+      "cache_tokens": 12032,
+      "output_tokens": 1246,
+      "reported_cost_usd": 0.20614200000000002
+    },
+    {
+      "track": "realistic",
+      "task": "all-electron-to-crystal",
+      "stage": "all-electron-atomic-solver",
+      "agent_execution_seconds": 745.703239,
+      "input_tokens": 611783,
+      "cache_tokens": 586240,
+      "output_tokens": 10532,
+      "reported_cost_usd": 1.36827
+    },
+    {
+      "track": "realistic",
+      "task": "all-electron-to-crystal",
+      "stage": "norm-conserving-pseudopotentials",
+      "agent_execution_seconds": 578.42549,
+      "input_tokens": 757864,
+      "cache_tokens": 721408,
+      "output_tokens": 12123,
+      "reported_cost_usd": 1.692118
+    },
+    {
+      "track": "realistic",
+      "task": "all-electron-to-crystal",
+      "stage": "separable-pseudopotential-ghosts",
+      "agent_execution_seconds": 548.354938,
+      "input_tokens": 1319585,
+      "cache_tokens": 1258752,
+      "output_tokens": 13663,
+      "reported_cost_usd": 2.550232
+    },
+    {
+      "track": "realistic",
+      "task": "all-electron-to-crystal",
+      "stage": "plane-wave-crystal-scf",
+      "agent_execution_seconds": 1146.034197,
+      "input_tokens": 2020024,
+      "cache_tokens": 1963264,
+      "output_tokens": 14460,
+      "reported_cost_usd": 3.253864
+    },
+    {
+      "track": "realistic",
+      "task": "autonomous-de",
+      "stage": "autonomous-de",
+      "agent_execution_seconds": 66.988152,
+      "input_tokens": 74175,
+      "cache_tokens": 65664,
+      "output_tokens": 1089,
+      "reported_cost_usd": 0.20522400000000002
+    },
+    {
+      "track": "realistic",
+      "task": "axion-dielectric-conversion",
+      "stage": "axion-dielectric-conversion",
+      "agent_execution_seconds": 165.079314,
+      "input_tokens": 53237,
+      "cache_tokens": 46464,
+      "output_tokens": 1680,
+      "reported_cost_usd": 0.198194
+    },
+    {
+      "track": "realistic",
+      "task": "bacteriophage-competition",
+      "stage": "bacteriophage-competition",
+      "agent_execution_seconds": 275.935598,
+      "input_tokens": 288872,
+      "cache_tokens": 274304,
+      "output_tokens": 5411,
+      "reported_cost_usd": 0.690534
+    },
+    {
+      "track": "realistic",
+      "task": "black-string-page-time",
+      "stage": "black-string-page-time",
+      "agent_execution_seconds": 313.071452,
+      "input_tokens": 377272,
+      "cache_tokens": 345344,
+      "output_tokens": 2578,
+      "reported_cost_usd": 0.793524
+    },
+    {
+      "track": "realistic",
+      "task": "bondi-mass-fluctuations",
+      "stage": "bondi-mass-fluctuations",
+      "agent_execution_seconds": 147.062814,
+      "input_tokens": 53899,
+      "cache_tokens": 47104,
+      "output_tokens": 1414,
+      "reported_cost_usd": 0.18575399999999997
+    },
+    {
+      "track": "realistic",
+      "task": "boundary-layer-perturbations",
+      "stage": "boundary-layer-perturbations",
+      "agent_execution_seconds": 187.591678,
+      "input_tokens": 677452,
+      "cache_tokens": 617856,
+      "output_tokens": 2708,
+      "reported_cost_usd": 1.3492159999999997
+    },
+    {
+      "track": "realistic",
+      "task": "chern-simons-beta-function",
+      "stage": "chern-simons-beta-function",
+      "agent_execution_seconds": 532.478774,
+      "input_tokens": 3316574,
+      "cache_tokens": 3215488,
+      "output_tokens": 12702,
+      "reported_cost_usd": 4.861448
+    },
+    {
+      "track": "realistic",
+      "task": "chiral-susceptibilities",
+      "stage": "chiral-susceptibilities",
+      "agent_execution_seconds": 993.704341,
+      "input_tokens": 608119,
+      "cache_tokens": 577920,
+      "output_tokens": 9800,
+      "reported_cost_usd": 1.3699100000000002
+    },
+    {
+      "track": "realistic",
+      "task": "cross-feeding",
+      "stage": "cross-feeding",
+      "agent_execution_seconds": 119.992389,
+      "input_tokens": 47812,
+      "cache_tokens": 28032,
+      "output_tokens": 2157,
+      "reported_cost_usd": 0.33368200000000003
+    },
+    {
+      "track": "realistic",
+      "task": "cyclic-shear-steady-state",
+      "stage": "cyclic-shear-steady-state",
+      "agent_execution_seconds": 76.207032,
+      "input_tokens": 91833,
+      "cache_tokens": 59648,
+      "output_tokens": 1193,
+      "reported_cost_usd": 0.44114800000000004
+    },
+    {
+      "track": "realistic",
+      "task": "dispersion-pi-series",
+      "stage": "dispersion-pi-series",
+      "agent_execution_seconds": 285.472091,
+      "input_tokens": 209014,
+      "cache_tokens": 196736,
+      "output_tokens": 4823,
+      "reported_cost_usd": 0.560666
+    },
+    {
+      "track": "realistic",
+      "task": "double-trace-tropical-uv",
+      "stage": "double-trace-tropical-uv",
+      "agent_execution_seconds": 277.738283,
+      "input_tokens": 116349,
+      "cache_tokens": 109440,
+      "output_tokens": 1628,
+      "reported_cost_usd": 0.25993
+    },
+    {
+      "track": "realistic",
+      "task": "dynamical-soft-vacuum",
+      "stage": "dynamical-soft-vacuum",
+      "agent_execution_seconds": 240.728564,
+      "input_tokens": 239305,
+      "cache_tokens": 219136,
+      "output_tokens": 5305,
+      "reported_cost_usd": 0.686076
+    },
+    {
+      "track": "realistic",
+      "task": "electrodynamics-modified-propagator",
+      "stage": "electrodynamics-modified-propagator",
+      "agent_execution_seconds": 178.308007,
+      "input_tokens": 154766,
+      "cache_tokens": 144512,
+      "output_tokens": 3236,
+      "reported_cost_usd": 0.408852
+    },
+    {
+      "track": "realistic",
+      "task": "fermion-parity-pump",
+      "stage": "fermion-parity-pump",
+      "agent_execution_seconds": 142.561424,
+      "input_tokens": 78522,
+      "cache_tokens": 70016,
+      "output_tokens": 3038,
+      "reported_cost_usd": 0.306976
+    },
+    {
+      "track": "realistic",
+      "task": "geometric-entropy-flow",
+      "stage": "geometric-entropy-flow",
+      "agent_execution_seconds": 220.331368,
+      "input_tokens": 253557,
+      "cache_tokens": 245376,
+      "output_tokens": 5817,
+      "reported_cost_usd": 0.618036
+    },
+    {
+      "track": "realistic",
+      "task": "glass-strain-freezing-threshold",
+      "stage": "glass-strain-freezing-threshold",
+      "agent_execution_seconds": 187.319275,
+      "input_tokens": 45178,
+      "cache_tokens": 41472,
+      "output_tokens": 1185,
+      "reported_cost_usd": 0.13778200000000002
+    },
+    {
+      "track": "realistic",
+      "task": "hidden-zero-constraints",
+      "stage": "hidden-zero-constraints",
+      "agent_execution_seconds": 82.527402,
+      "input_tokens": 62918,
+      "cache_tokens": 45952,
+      "output_tokens": 1608,
+      "reported_cost_usd": 0.296012
+    },
+    {
+      "track": "realistic",
+      "task": "hubbard-imaginary-time",
+      "stage": "hubbard-imaginary-time",
+      "agent_execution_seconds": 1502.218692,
+      "input_tokens": 713574,
+      "cache_tokens": 692096,
+      "output_tokens": 9358,
+      "reported_cost_usd": 1.3747759999999998
+    },
+    {
+      "track": "realistic",
+      "task": "hyperbolic-compactification",
+      "stage": "hyperbolic-compactification",
+      "agent_execution_seconds": 229.748212,
+      "input_tokens": 54748,
+      "cache_tokens": 46976,
+      "output_tokens": 3086,
+      "reported_cost_usd": 0.278996
+    },
+    {
+      "track": "realistic",
+      "task": "iib-euclidean-wormholes",
+      "stage": "iib-euclidean-wormholes",
+      "agent_execution_seconds": 323.572038,
+      "input_tokens": 563132,
+      "cache_tokens": 512512,
+      "output_tokens": 3406,
+      "reported_cost_usd": 1.189012
+    },
+    {
+      "track": "realistic",
+      "task": "iib-flux-scale-separation",
+      "stage": "iib-flux-scale-separation",
+      "agent_execution_seconds": 201.450558,
+      "input_tokens": 65467,
+      "cache_tokens": 60288,
+      "output_tokens": 3115,
+      "reported_cost_usd": 0.26782800000000007
+    },
+    {
+      "track": "realistic",
+      "task": "inertial-particle-attractors",
+      "stage": "inertial-particle-attractors",
+      "agent_execution_seconds": 2588.315022,
+      "input_tokens": 2135516,
+      "cache_tokens": 2054400,
+      "output_tokens": 10391,
+      "reported_cost_usd": 3.38511
+    },
+    {
+      "track": "realistic",
+      "task": "interface-entanglement",
+      "stage": "interface-entanglement",
+      "agent_execution_seconds": 119.646308,
+      "input_tokens": 48557,
+      "cache_tokens": 43008,
+      "output_tokens": 2411,
+      "reported_cost_usd": 0.21904800000000002
+    },
+    {
+      "track": "realistic",
+      "task": "interface-transmission",
+      "stage": "interface-transmission",
+      "agent_execution_seconds": 72.525082,
+      "input_tokens": 249494,
+      "cache_tokens": 199040,
+      "output_tokens": 1608,
+      "reported_cost_usd": 0.7839800000000001
+    },
+    {
+      "track": "realistic",
+      "task": "maple-leaf-chern-number",
+      "stage": "maple-leaf-chern-number",
+      "agent_execution_seconds": 169.569234,
+      "input_tokens": 139279,
+      "cache_tokens": 128768,
+      "output_tokens": 1955,
+      "reported_cost_usd": 0.331628
+    },
+    {
+      "track": "realistic",
+      "task": "maple-leaf-dirac-nodes",
+      "stage": "maple-leaf-dirac-nodes",
+      "agent_execution_seconds": 271.870342,
+      "input_tokens": 356375,
+      "cache_tokens": 339840,
+      "output_tokens": 5465,
+      "reported_cost_usd": 0.7784399999999998
+    },
+    {
+      "track": "realistic",
+      "task": "maple-leaf-exact-diagonalization",
+      "stage": "maple-leaf-exact-diagonalization",
+      "agent_execution_seconds": 87.946129,
+      "input_tokens": 81178,
+      "cache_tokens": 69888,
+      "output_tokens": 1699,
+      "reported_cost_usd": 0.26773800000000003
+    },
+    {
+      "track": "realistic",
+      "task": "microstate-scalar-spectrum",
+      "stage": "microstate-scalar-spectrum",
+      "agent_execution_seconds": 211.489601,
+      "input_tokens": 110563,
+      "cache_tokens": 102016,
+      "output_tokens": 2856,
+      "reported_cost_usd": 0.3302860000000001
+    },
+    {
+      "track": "realistic",
+      "task": "nested-consecutive-triple-soft",
+      "stage": "nested-consecutive-triple-soft",
+      "agent_execution_seconds": 309.746985,
+      "input_tokens": 260860,
+      "cache_tokens": 244608,
+      "output_tokens": 8512,
+      "reported_cost_usd": 0.8327279999999999
+    },
+    {
+      "track": "realistic",
+      "task": "overlapping-two-loop-subdivergences",
+      "stage": "overlapping-two-loop-subdivergences",
+      "agent_execution_seconds": 302.935772,
+      "input_tokens": 219553,
+      "cache_tokens": 207872,
+      "output_tokens": 4485,
+      "reported_cost_usd": 0.548932
+    },
+    {
+      "track": "realistic",
+      "task": "partial-symmetry-breaking",
+      "stage": "partial-symmetry-breaking",
+      "agent_execution_seconds": 110.379131,
+      "input_tokens": 86999,
+      "cache_tokens": 72192,
+      "output_tokens": 1514,
+      "reported_cost_usd": 0.295962
+    },
+    {
+      "track": "realistic",
+      "task": "radiation-damping",
+      "stage": "radiation-damping",
+      "agent_execution_seconds": 197.92648,
+      "input_tokens": 123559,
+      "cache_tokens": 108928,
+      "output_tokens": 3102,
+      "reported_cost_usd": 0.41033800000000004
+    },
+    {
+      "track": "realistic",
+      "task": "radion-effective-action",
+      "stage": "radion-effective-action",
+      "agent_execution_seconds": 70.480906,
+      "input_tokens": 29765,
+      "cache_tokens": 26496,
+      "output_tokens": 780,
+      "reported_cost_usd": 0.098186
+    },
+    {
+      "track": "realistic",
+      "task": "random-excursion-minimum",
+      "stage": "random-excursion-minimum",
+      "agent_execution_seconds": 296.445347,
+      "input_tokens": 99849,
+      "cache_tokens": 90496,
+      "output_tokens": 4186,
+      "reported_cost_usd": 0.393326
+    },
+    {
+      "track": "realistic",
+      "task": "schur-index-mlde",
+      "stage": "schur-index-mlde",
+      "agent_execution_seconds": 368.700714,
+      "input_tokens": 322131,
+      "cache_tokens": 300032,
+      "output_tokens": 4739,
+      "reported_cost_usd": 0.7579720000000001
+    },
+    {
+      "track": "realistic",
+      "task": "seiberg-duality-12-node",
+      "stage": "seiberg-duality-12-node",
+      "agent_execution_seconds": 502.768388,
+      "input_tokens": 1216124,
+      "cache_tokens": 1187072,
+      "output_tokens": 8150,
+      "reported_cost_usd": 1.8850920000000004
+    },
+    {
+      "track": "realistic",
+      "task": "seiberg-duality-13-node",
+      "stage": "seiberg-duality-13-node",
+      "agent_execution_seconds": 390.722717,
+      "input_tokens": 651120,
+      "cache_tokens": 611456,
+      "output_tokens": 7840,
+      "reported_cost_usd": 1.400096
+    },
+    {
+      "track": "realistic",
+      "task": "seiberg-duality-14-node",
+      "stage": "seiberg-duality-14-node",
+      "agent_execution_seconds": 681.685126,
+      "input_tokens": 736383,
+      "cache_tokens": 714880,
+      "output_tokens": 9646,
+      "reported_cost_usd": 1.4122099999999997
+    },
+    {
+      "track": "realistic",
+      "task": "simultaneous-triple-soft-photons",
+      "stage": "simultaneous-triple-soft-photons",
+      "agent_execution_seconds": 162.162074,
+      "input_tokens": 159846,
+      "cache_tokens": 148224,
+      "output_tokens": 4206,
+      "reported_cost_usd": 0.474744
+    },
+    {
+      "track": "realistic",
+      "task": "sllod-thermostat",
+      "stage": "sllod-thermostat",
+      "agent_execution_seconds": 52.557694,
+      "input_tokens": 30630,
+      "cache_tokens": 26880,
+      "output_tokens": 1095,
+      "reported_cost_usd": 0.11913
+    },
+    {
+      "track": "realistic",
+      "task": "tetraquark-lorentz-structures",
+      "stage": "tetraquark-lorentz-structures",
+      "agent_execution_seconds": 132.864174,
+      "input_tokens": 54408,
+      "cache_tokens": 52096,
+      "output_tokens": 1229,
+      "reported_cost_usd": 0.136666
+    },
+    {
+      "track": "realistic",
+      "task": "theta-logistics",
+      "stage": "theta-logistics",
+      "agent_execution_seconds": 81.995709,
+      "input_tokens": 45363,
+      "cache_tokens": 41472,
+      "output_tokens": 1608,
+      "reported_cost_usd": 0.160782
+    },
+    {
+      "track": "realistic",
+      "task": "three-hole-minimax",
+      "stage": "three-hole-minimax",
+      "agent_execution_seconds": 213.425826,
+      "input_tokens": 97724,
+      "cache_tokens": 72192,
+      "output_tokens": 3932,
+      "reported_cost_usd": 0.524112
+    },
+    {
+      "track": "realistic",
+      "task": "three-state-correlations",
+      "stage": "three-state-correlations",
+      "agent_execution_seconds": 938.039549,
+      "input_tokens": 474163,
+      "cache_tokens": 446336,
+      "output_tokens": 7027,
+      "reported_cost_usd": 1.075956
+    },
+    {
+      "track": "realistic",
+      "task": "topological-near-horizons",
+      "stage": "topological-near-horizons",
+      "agent_execution_seconds": 79.571258,
+      "input_tokens": 35194,
+      "cache_tokens": 29056,
+      "output_tokens": 1253,
+      "reported_cost_usd": 0.153086
+    }
+  ]
+}

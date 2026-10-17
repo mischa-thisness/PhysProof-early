@@ -1,0 +1,46 @@
+{
+  "observed_utc": "2026-10-17T17:49:21.020263+00:00",
+  "containers": [
+    {
+      "container": "bondi-mass-fluctuations-isolated__vwsb2n6__env-main-1",
+      "cpu_nanocpus": 2000000000,
+      "memory_bytes": 4294967296,
+      "mounts": [
+        {
+          "destination": "/logs/agent",
+          "source_is_logs": true
+        },
+        {
+          "destination": "/logs/artifacts",
+          "source_is_logs": true
+        },
+        {
+          "destination": "/logs/verifier",
+          "source_is_logs": true
+        }
+      ],
+      "host_network_mode": "container:49784759e8b9ef258539de4abefdb216954e918e32a464e062e44f4f8ac1b37b"
+    },
+    {
+      "container": "black-string-page-time__m9zqwml__env-main-1",
+      "cpu_nanocpus": 2000000000,
+      "memory_bytes": 4294967296,
+      "mounts": [
+        {
+          "destination": "/logs/agent",
+          "source_is_logs": true
+        },
+        {
+          "destination": "/logs/artifacts",
+          "source_is_logs": true
+        },
+        {
+          "destination": "/logs/verifier",
+          "source_is_logs": true
+        }
+      ],
+      "host_network_mode": "black-string-page-time__m9zqwml__env_default"
+    }
+  ],
+  "scope": "Resource/mount metadata only; no environment values, solver output or grader feedback"
+}

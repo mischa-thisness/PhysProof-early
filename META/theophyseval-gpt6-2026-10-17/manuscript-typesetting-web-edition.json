@@ -1,0 +1,36 @@
+{
+  "checked_utc": "2026-10-17T22:11:34.734842+00:00",
+  "source_sha256": "d08dc882d3839e0b20322f898b7b70e2c2a7e31c0efa7ab7fa08edf2d13c43cf",
+  "builtin_compile": "Unavailable: uncached v33 bundle fetch failed in built-in compiler",
+  "host_check": "XDV typesetting only; no new PDF",
+  "command": [
+    "/usr/lib/chatgpt/resources/tectonic/tectonic",
+    "--untrusted",
+    "--outfmt",
+    "xdv",
+    "--keep-logs",
+    "--outdir",
+    "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/paper-source-check-20261017T221134",
+    "/home/mischa/.codex/worktrees/theophyseval-gpt6/PhysProof/Papers/theophyseval-gpt6/main.tex"
+  ],
+  "environment_overrides": {
+    "FONTCONFIG_FILE": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/paper-source-check-20261017T183207/fonts.conf",
+    "FONTCONFIG_PATH": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/paper-source-check-20261017T183207"
+  },
+  "exit_code": 0,
+  "private_output": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/paper-source-check-20261017T221134",
+  "pdf_files_generated": 0,
+  "xdv_files_generated": 1,
+  "overfull_or_error_lines": [],
+  "output_sha256": {
+    "main.xdv": "7b35d7b45fb8041b83ef5eed4e1535be79bfce9083e51c6a5c68a84c698babb5",
+    "main.log": "31b094adc47c55fd6593dcea1ca5ac25b55fc3f08723dd020e255c744d3b37e4",
+    "compiler.log": "280b08b6cad3c6af7809be7c32557f691a9f8afccd9acd6abf7a55b279cb773b"
+  },
+  "limitations": [
+    "Process-local font discovery uses cached bundle fonts; system Fontconfig compatibility warnings may remain",
+    "This does not repair built-in preview infrastructure",
+    "No source replacement or alternate PDF was generated"
+  ],
+  "predecessor_receipt": "manuscript-typesetting-check.json"
+}

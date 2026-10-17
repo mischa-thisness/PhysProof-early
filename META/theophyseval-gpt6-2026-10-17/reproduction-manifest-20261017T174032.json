@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "captured_utc": "2026-10-17T17:40:32.579340+00:00",
+  "scope": "fixed local-result assembly snapshot before official grades; live execution receipts separate",
+  "base_commit": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+  "assembly_head_before_root_artifact_commit": "bf9a1e846621a92a1092e7163845e258a9f5c123",
+  "components": {
+    "sources": {
+      "commit": "184287205b017f6edc254245d5031d755ac33456",
+      "path": "META/theophyseval-gpt6-sources-2026-10-17"
+    },
+    "formal": {
+      "commit": "e406a6acf90521d720c70c37b23d5b4999ed1713",
+      "Lean_last_edit_commit": "1c36d531d216d4552493e689cad840f7de4e08fc",
+      "path": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean"
+    },
+    "numerics": {
+      "commit": "f644b4fa1b42bf4852bdf33db85dab98702002ee",
+      "path": "META/theophyseval-gpt6-numerics-2026-10-17",
+      "scope": "numerical results plus synthetic harness assurance"
+    }
+  },
+  "source_files_sha256": {
+    "META/theophyseval-gpt6-2026-10-17/local_calculations.py": "77c9571ec635392766013d2c28012dcc6b03048a007e96e77d898a7a693b702f",
+    "META/theophyseval-gpt6-2026-10-17/local-results.json": "5ec65775415d73d567a62686180b74a34a6bc5c36da03ca47ec21a17f32f0ba2",
+    "META/theophyseval-gpt6-2026-10-17/band_symbolic.py": "fb4ab3fb88b8607cd861c79e001f8c13ad0192b408d3b95e7b99b5994f0e2e71",
+    "META/theophyseval-gpt6-2026-10-17/band-symbolic-results.json": "bca0426999f63bb72d4b78c5458032a2ffac48ffe2288639edbe11d718b2efaa",
+    "META/theophyseval-gpt6-2026-10-17/local-answer-freeze.json": "672871a93129f352585b2f2ccceb790bdb2eeb9d91454deca4123e9b0692c3ab",
+    "PhysProof/Validation/TheoPhysEvalGPT6Test.lean": "1608563417b0590f4e995f3034722b62c130819a6f37398c32211f2f7fdb8604"
+  },
+  "model": "gpt-6-astra",
+  "reasoning_effort": "ultra",
+  "official_dataset_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+  "formal_full_build_inputs": "META/theophyseval-gpt6-lean-2026-10-17/full-build-source-manifest.json",
+  "Python_environment": "Python3.13.12 for root and band-review calculations; worker requirements and receipts identify their separate versions",
+  "canonical_landing": "not yet established"
+}
