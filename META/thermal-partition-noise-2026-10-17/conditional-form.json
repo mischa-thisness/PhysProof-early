@@ -1,0 +1,261 @@
+{
+  "generated": "2026-10-17T17:51:22.872471+00:00",
+  "conditional_form": [
+    {
+      "name": "pvmRepresentsC_not_unique_of_dyadic_twin",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 822,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 2/3 elements from hypotheses: F, pvmRepresentsC_congr_pvm h hrep, hne",
+      "self_annotated": false,
+      "counted_as_done": false
+    },
+    {
+      "name": "stones_theorem",
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 2819,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 3/3 elements from hypotheses: \u03a6, h_reverse_sa, h_forward_gen",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "universal_approximation_certified",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 187,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 2/2 elements from hypotheses: approx, h\u03b5_bound",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "state_to_measurement_closure_via_A2_A3",
+      "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
+      "line": 230,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 2/2 elements from hypotheses: hA2, hA3",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "common_optimum_of_faithfulProxy",
+      "file": "PhysProof/Foundations/ProofEconomy/Goodhart.lean",
+      "line": 210,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 2/3 elements from hypotheses: x, hx, hf x hx hmax",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "isTransport_endpoint",
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 700,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 9/10 elements from hypotheses: T, C, A, g, hT, hC, ...",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "cpt_theorem",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 380,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 4/4 elements from hypotheses: \u0398, h_vac, h_dom, h_intertwine",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "cpt_implies_equal_masses",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1711,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 2/2 elements from hypotheses: \u0398, h_intertwine",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "wightman_to_haagKastler",
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 620,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 2/2 elements from hypotheses: hk, h_gap",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "OS_reconstruction",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1517,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 6/6 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "OS_massGap_implies_Wightman_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1587,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 6/6 elements from hypotheses: H_space, hnag, hips, hcs, qft, hgap",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "OSReconstructionWithMassGapProperty.exists_pos_gap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1969,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 2/3 elements from hypotheses: \u0394, h\u0394, h.qft_hasMassGap",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "yang_mills_continuum_limit",
+      "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "line": 313,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 5/5 elements from hypotheses: \u0394, h\u0394, gap, hgap_pos, hgap_tendsto",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "transferMatrix_positive",
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 354,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 2/2 elements from hypotheses: A, h_factor",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "hydrogen_hamiltonian_selfadjoint",
+      "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+      "line": 402,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 6/6 elements from hypotheses: H_hilb, hnag, hips, hcs, T, hT",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "lattice_to_wightman",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 1613,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 9/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "os_reconstruction_with_mass_gap",
+      "file": "PhysProof/Targets/MassGapFromOS.lean",
+      "line": 556,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 6/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "neural_extends_bf_gap_detection",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 1111,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 6/6 elements from hypotheses: m, W\u2081, b\u2081, W\u2082, b\u2082, h_approx",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "berryKeatingConjecture",
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 328,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 5/5 elements from hypotheses: H, hnag, hips, hcs, \u27e8bk\u27e9",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "atoms_form_crystals",
+      "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
+      "line": 191,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 2/2 elements from hypotheses: \u0394_qcd, _hgap",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "spectral_gap_hierarchy",
+      "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
+      "line": 244,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 2/2 elements from hypotheses: hgap_qcd, hgap_band",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "spectral_gap_halting_reduction",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 606,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 3/3 elements from hypotheses: encode, h_comp, h_halting",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "yang_mills_existence_and_mass_gap",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 266,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 10/10 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "yang_mills_3d_mass_gap",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 735,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 9/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
+      "self_annotated": true,
+      "counted_as_done": false
+    }
+  ],
+  "tautological": [
+    {
+      "name": "multivariate_continuous_to_shallow_relu_uat_axiom",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 969,
+      "classification": "TAUTOLOGICAL",
+      "reason": "Forwards 6 hypotheses to `ShallowRelu.approx_of_continuous` with existential conclusion",
+      "self_annotated": false,
+      "counted_as_done": false
+    },
+    {
+      "name": "polynomial_haystack_is_finite",
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 460,
+      "classification": "TAUTOLOGICAL",
+      "reason": "Forwards 3 hypotheses to `bounded_search_is_finite` with existential conclusion",
+      "self_annotated": false,
+      "counted_as_done": false
+    },
+    {
+      "name": "gribov_no_global_gauge",
+      "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "line": 768,
+      "classification": "TAUTOLOGICAL",
+      "reason": "Forwards 3 hypotheses to `gribov_no_global_gauge_axiom` with existential conclusion",
+      "self_annotated": false,
+      "counted_as_done": false
+    }
+  ],
+  "stats": {
+    "total_theorems": 13849,
+    "conditional_count": 24,
+    "tautological_count": 3,
+    "done_counted": 0,
+    "done_counted_undisclosed": 0,
+    "done_counted_allowlisted": 0
+  },
+  "undisclosed": [],
+  "allowlisted": [],
+  "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+}
