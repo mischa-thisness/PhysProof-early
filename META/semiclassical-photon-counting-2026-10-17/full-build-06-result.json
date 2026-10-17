@@ -1,0 +1,36 @@
+{
+  "started_at": "2026-10-17T16:56:20.004767+00:00",
+  "commit": "59b4301982d097bb930e75f41a34ff37f5f03e60",
+  "tree": "11803485a016ef145a8dceb84b64f0f964f1b0b6",
+  "cwd": "/home/mischa/.codex/worktrees/semiclassical-photon-counting/PhysProof",
+  "session_id": null,
+  "role": "worker",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/SemiclassicalPhotonCounting.lean": "7ba6b3a805ec048ce461cda82a585ae91bb292646572bcbf01e7e1cca65514bb",
+    "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean": "8e67f77311be177da4f2a50f17a1a2e3c6dbda33c4a30991bf095a8808bdbe84",
+    "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean": "52e366386c980c75e3863b326b17983c0808dbd83543f0891d5353f068a4c63b"
+  },
+  "command_argv": [
+    "bash",
+    "scripts/lake-build.sh"
+  ],
+  "environment": {
+    "PHYSPROOF_AGENT": "codex",
+    "PHYSPROOF_INVESTIGATION_ID": "semiclassical-photon-counting-2026-10-17",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LAKE_QUIET": "1",
+    "LAKE_BUILD_LOG": "META/semiclassical-photon-counting-2026-10-17/full-build-06.log"
+  },
+  "unset_environment": [
+    "PHYSPROOF_SESSION_ID"
+  ],
+  "finished_at": "2026-10-17T16:57:27.395414+00:00",
+  "exit_code": 0,
+  "source_sha256_after": {
+    "PhysProof/Physics/Quantum/SemiclassicalPhotonCounting.lean": "7ba6b3a805ec048ce461cda82a585ae91bb292646572bcbf01e7e1cca65514bb",
+    "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean": "8e67f77311be177da4f2a50f17a1a2e3c6dbda33c4a30991bf095a8808bdbe84",
+    "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean": "52e366386c980c75e3863b326b17983c0808dbd83543f0891d5353f068a4c63b"
+  },
+  "source_unchanged": true
+}

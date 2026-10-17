@@ -1,0 +1,48 @@
+{
+  "source_commit_base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "files": [
+    {
+      "path": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+      "sha256": "52e366386c980c75e3863b326b17983c0808dbd83543f0891d5353f068a4c63b"
+    },
+    {
+      "path": "PhysProof/Util/AssertPureKernel.lean",
+      "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+    },
+    {
+      "path": "PhysProof/Validation/Measurement.lean",
+      "sha256": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66"
+    },
+    {
+      "path": "PhysProof/Validation/TestablePrediction.lean",
+      "sha256": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Exponential.lean",
+      "sha256": "1b17427186e1b9f1e6ff3b162436561811e29856890f8e828c2bacae69a95f4b"
+    }
+  ],
+  "packages": {
+    "mathlib": {
+      "commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "tracked_changes": []
+    },
+    "quantumInfo": {
+      "commit": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "tracked_changes": []
+    }
+  }
+}
