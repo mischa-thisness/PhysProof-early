@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "scripts/detect-exfalso-vacuous.py",
+    "--root",
+    "<private exact two-file snapshot>",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"generated\": \"2026-10-17T17:27:22.828373+00:00\",\n  \"total_findings\": 0,\n  \"high_severity\": 0,\n  \"findings\": []\n}\n",
+  "stderr": "",
+  "source_files": [
+    "PhysProof/Physics/Quantum/GHZFidelityWitness.lean",
+    "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean"
+  ]
+}
