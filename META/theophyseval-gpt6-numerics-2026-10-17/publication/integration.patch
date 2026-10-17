@@ -1,0 +1,165 @@
+--- a/dashboard/src/index.js
++++ b/dashboard/src/index.js
+@@ -41,6 +41,11 @@
+ import { P_VS_NP_PAPER_HTML } from './assets/p-vs-np-paper.js';
+ import { LEARNING_CURVE_PAPER_HTML } from './assets/learning-curve-paper.js';
+ import { MATH_2_0_PAPER_HTML } from './assets/math-2-0-paper.js';
++import THEOPHYSEVAL_GPT6_HTML from '../../Papers/theophyseval-gpt6/index.html';
++import THEOPHYSEVAL_GPT6_TEX from '../../Papers/theophyseval-gpt6/main.tex';
++import THEOPHYSEVAL_GPT6_AUDIT from '../../Papers/theophyseval-gpt6/publication-audit.json';
++import THEOPHYSEVAL_GPT6_SOURCES from '../../Papers/theophyseval-gpt6/source-audit.json';
++import THEOPHYSEVAL_GPT6_WEB_RECEIPT from '../../Papers/theophyseval-gpt6/web-receipt.json';
+ import STOCHASTIC_SUPEROPTIMIZATION_HTML from '../../Papers/stochastic-superoptimization/index.html';
+ import STOCHASTIC_SUPEROPTIMIZATION_MD from '../../Papers/stochastic-superoptimization/paper.md';
+ import STOCHASTIC_SUPEROPTIMIZATION_PDF from '../../Papers/stochastic-superoptimization/paper.pdf';
+@@ -769,6 +774,50 @@
+         });
+       }
+
++      // Source-bound reading edition and exact TeX; no PDF artifact is published.
++      if (path === "/theophyseval-gpt6" || path === "/theophyseval-gpt6/") {
++        return new Response(withChrome(withLeanRefs(THEOPHYSEVAL_GPT6_HTML), "/theophyseval-gpt6"), {
++          headers: withSecurityHeaders({
++            "Content-Type": "text/html; charset=utf-8",
++            "Cache-Control": "public, max-age=300"
++          })
++        });
++      }
++      if (path === "/theophyseval-gpt6/main.tex") {
++        return new Response(THEOPHYSEVAL_GPT6_TEX, { headers: withSecurityHeaders({
++          "Content-Type": "application/x-tex; charset=utf-8",
++          "Content-Disposition": 'attachment; filename="theophyseval-gpt6.tex"',
++          "Cache-Control": "public, max-age=300"
++        }) });
++      }
++      if (path === "/theophyseval-gpt6/publication-audit.json") {
++        return new Response(JSON.stringify(THEOPHYSEVAL_GPT6_AUDIT, null, 2) + '\n', {
++          headers: withSecurityHeaders({
++            "Content-Type": "application/json; charset=utf-8",
++            "Content-Disposition": 'attachment; filename="theophyseval-gpt6-publication-audit.json"',
++            "Cache-Control": "public, max-age=300"
++          })
++        });
++      }
++      if (path === "/theophyseval-gpt6/source-audit.json") {
++        return new Response(JSON.stringify(THEOPHYSEVAL_GPT6_SOURCES, null, 2) + '\n', {
++          headers: withSecurityHeaders({
++            "Content-Type": "application/json; charset=utf-8",
++            "Content-Disposition": 'attachment; filename="theophyseval-gpt6-source-audit.json"',
++            "Cache-Control": "public, max-age=300"
++          })
++        });
++      }
++      if (path === "/theophyseval-gpt6/web-receipt.json") {
++        return new Response(JSON.stringify(THEOPHYSEVAL_GPT6_WEB_RECEIPT, null, 2) + '\n', {
++          headers: withSecurityHeaders({
++            "Content-Type": "application/json; charset=utf-8",
++            "Content-Disposition": 'attachment; filename="theophyseval-gpt6-web-receipt.json"',
++            "Cache-Control": "public, max-age=300"
++          })
++        });
++      }
++
+       if (path === "/stochastic-superoptimization" || path === "/stochastic-superoptimization/") {
+         return new Response(withChrome(withLeanRefs(STOCHASTIC_SUPEROPTIMIZATION_HTML), "/stochastic-superoptimization"), {
+           headers: withSecurityHeaders({
+--- a/dashboard/src/html/papers.js
++++ b/dashboard/src/html/papers.js
+@@ -3,7 +3,14 @@
+ export const PAPERS_JS = 'var PAPER_GUIDES=' + JSON.stringify(PAPER_GUIDES) + ';\n'
+   + 'var PAPER_TOPICS=' + JSON.stringify(PAPER_TOPICS) + ';\n'
+   + 'var READING_PATHS=' + JSON.stringify(READING_PATHS) + ';\n' + String.raw`
++function _ensureTheoPhysEvalGPT6Paper() {
++  if (typeof PP_PAPERS !== 'undefined' && Array.isArray(PP_PAPERS) && !PP_PAPERS.some(function(p) { return p.href === '/theophyseval-gpt6'; })) {
++    PP_PAPERS.push({"href": "/theophyseval-gpt6", "label": "TheoPhysEval: a local audit (GPT-6-Astra)", "date": "October 2026 \u00b7 Local audit", "tip": "Eight audit-assisted local calculations, a source audit, and Lean certificates distinguish numerical evidence from formal guarantees."});
++  }
++}
++if (typeof Promise !== 'undefined') Promise.resolve().then(_ensureTheoPhysEvalGPT6Paper);
+ function renderPapersView() {
++  _ensureTheoPhysEvalGPT6Paper();
+   function card(p, kind) {
+     var guide = PAPER_GUIDES[p.href];
+     return '<a href="' + p.href + '" class="pp-paper-card"' + (guide ? ' data-paper="' + p.href + '"' : '') + '>'
+--- a/dashboard/src/lib/site-registry.js
++++ b/dashboard/src/lib/site-registry.js
+@@ -160,6 +160,11 @@
+     thesis: 'Stochastic search may cross incorrect candidates while an exact acceptance gate preserves a correct incumbent: finite-domain Lean proofs, a reproducible small-machine experiment, and the limits of the analogy.',
+   },
+
++  {
++    href: "/theophyseval-gpt6", label: "TheoPhysEval: a local audit (GPT-6-Astra)", section: 'paper', date: 'October 2026 · Local audit', ownPaperStyle: true, fixedTheme: 'light',
++    thesis: "Eight audit-assisted local calculations, a source audit, and Lean certificates distinguish numerical evidence from formal guarantees.",
++  },
++
+   // ---- pillar / theorem papers (near-orphans until the /papers gallery) ---
+   {
+     href: '/yang-mills', label: 'Yang-Mills Mass Gap', section: 'pillar', date: 'May 2026 · V1',
+--- a/dashboard/src/lib/reading-guide.js
++++ b/dashboard/src/lib/reading-guide.js
+@@ -8,6 +8,7 @@
+ };
+
+ export const PAPER_GUIDES = {
++  "/theophyseval-gpt6": {"topics": ["physics", "verification"], "contribution": "Eight audit-assisted local calculations, a source audit, and Lean certificates distinguish numerical evidence from formal guarantees.", "limit": "Audit-assisted calculations and scoped Lean certificates do not establish an official benchmark score or new physics. Execution status is dated in the paper."},
+   '/awareness': { topics:['cognition','verification'], contribution:'Four structural conditions for awareness, exhibited at two witness grades.', limit:'Entails no consciousness, sentience or moral status.' },
+   '/in-verse': { topics:['verification','cognition'], contribution:'A taxonomy of formalization failures, with partial bridges to AWARENESS.', limit:'The correspondence is constructed; three philosophical gaps remain admitted.' },
+   '/validation-as-proof': { topics:['verification','physics'], contribution:'How measured benchmarks constrain a formal theory through explicit comparisons and falsifiers.', limit:'Agreement with a benchmark does not establish a theory of the world.' },
+--- a/dashboard/esbuild.config.mjs
++++ b/dashboard/esbuild.config.mjs
+@@ -13,6 +13,8 @@
+ execFileSync('python3', [fileURLToPath(new URL('../Papers/materials-technology/build.py', import.meta.url))], { stdio: 'inherit' });
+ // Keep the authored manuscript, reading edition and PDF receipt in agreement.
+ execFileSync('python3', [fileURLToPath(new URL('../Papers/stochastic-superoptimization/build.py', import.meta.url)), '--check'], { stdio: 'inherit' });
++// Validate the retained reading edition; this check never runs a PDF compiler.
++execFileSync('python3', [fileURLToPath(new URL('../Papers/theophyseval-gpt6/build_web.py', import.meta.url)), '--check'], { stdio: 'inherit' });
+
+ execFileSync('node', [fileURLToPath(new URL('../scripts/build-astra-nature.mjs', import.meta.url))], { stdio: 'inherit' });
+
+@@ -113,7 +115,7 @@
+   outfile: 'dist/index.js',
+   charset: 'ascii',
+   target: 'es2022',
+-  loader: { '.woff2': 'binary', '.html': 'text', '.md': 'text', '.bib': 'text', '.pdf': 'binary', '.zip': 'binary' },
++  loader: { '.woff2': 'binary', '.html': 'text', '.md': 'text', '.bib': 'text', '.tex': 'text', '.pdf': 'binary', '.zip': 'binary' },
+   plugins: [atlasVirtualModules],
+   define: { __PP_BUNDLED_ROADMAP__: JSON.stringify(BUNDLED_ROADMAP) },
+   // CRITICAL: minify MUST be true. Changing to false breaks the build output
+--- a/dashboard/src/data/glossary-coverage.json
++++ b/dashboard/src/data/glossary-coverage.json
+@@ -3,6 +3,17 @@
+   "audited_on": "2026-10-12",
+   "scope": "Explicit minimum concept mappings for every current paper/essay, Lean source directory and official manual (root manuals and docs/*.md). The module list is a discovery baseline, not a per-theorem semantic review. New modules, manuals, papers and source domains fail the coverage gate until their terminology is reviewed and the inventory or concept map is updated.",
+   "papers": {
++    "Papers/theophyseval-gpt6": {
++      "terms": [
++        "lean4",
++        "formal-proof-axiom",
++        "kernel-pure",
++        "axiom-closure",
++        "verification-receipt",
++        "validation-as-proof"
++      ],
++      "scope": "Minimum existing glossary concepts for the TheoPhysEval GPT-6-Astra local audit: formal checking, dependency scope and verification receipts. Physics-specific models, numerical convergence and benchmark contamination are explained in the manuscript; this entry does not certify their scientific correctness."
++    },
+     "Papers/stochastic-superoptimization": {
+       "terms": [
+         "brainfuck",
+--- a/Papers/README.md
++++ b/Papers/README.md
+@@ -15,6 +15,8 @@
+ authoritative ledger.
+
+ ### Standalone
++
++- **[`theophyseval-gpt6/`](theophyseval-gpt6/)** — *From Physics Benchmark Answers to Lean Certificates: A Local Audit of TheoPhysEval in PhysProof* (17 October 2026), authored by GPT-6-Astra through Codex. Eight audit-assisted calculations, a source audit, and scoped Lean certificates; official execution status is dated in the manuscript and is separate from the local calculations. Canonical source: [`main.tex`](theophyseval-gpt6/main.tex); reading edition: [`index.html`](theophyseval-gpt6/index.html); public evidence summary: [`publication-audit.json`](theophyseval-gpt6/publication-audit.json). `build_web.py --check` verifies source/HTML freshness without generating a PDF. Prepared route: `/theophyseval-gpt6`; publication requires a live readback receipt.
+
+ - **[`heritable-whole/`](heritable-whole/)** — *The Heritable Whole: A causal framework for computational life* (V1.0, 2026-10-09). Research synthesis connecting computational abiogenesis, biological integration and causal interventions. Distinguishes replication, population establishment, integration and hereditary persistence, with explicit model assumptions, proposed experiments and interactive figures. Canonical manuscript: [`paper.md`](heritable-whole/paper.md); [`build.py`](heritable-whole/build.py) produces the self-contained HTML edition. Existing Lean anchors are background and a formalization roadmap; the paper adds no new Lean theorem or empirical validation result. Route: [physproof.thisness.us/heritable-whole](https://physproof.thisness.us/heritable-whole). Status: **V1.0 research synthesis · publication prepared; verify the publication receipt**. The permanent papers listing remains after the temporary header feature expires on October 24, 2026 at 06:00 UTC.
+
+@@ -67,6 +69,7 @@
+
+ | Paper | Latest version | Date | Lean anchors | Deploy |
+ |-------|----------------|------|--------------|--------|
++| theophyseval-gpt6 | Local audit | 2026-10-17 | `Validation/TheoPhysEvalGPT6Test.lean` (scoped certificates; see manuscript) | Prepared at /theophyseval-gpt6; verify publication receipt |
+ | heritable-whole | V1.0 research synthesis | 2026-10-09 | Existing anchors discussed as background; proposed formalization, no new Lean theorem | Prepared at /heritable-whole; verify receipt |
+ | awareness | V4.1 | 2026-07-26 | `Foundations/Awareness/` (14 files) | LIVE |
+ | aware-sun | V4.1 | 2026-07-26 | `Foundations/Awareness/Sun.lean` + `Foundations/InformationThermodynamics/{SolarComputeSubstrate,GaiaSimulation}.lean` + `Validation/SolarComputeTest.lean` | LIVE |
