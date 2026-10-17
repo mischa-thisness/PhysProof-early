@@ -1,0 +1,11 @@
+ℹ [3286/3286] Built PhysProof.Physics.Quantum.SemiclassicalPhotonCounting (5.7s)
+info: PhysProof/Physics/Quantum/SemiclassicalPhotonCounting.lean:165:0: PhysProof.Quantum.SemiclassicalPhotonCounting.poissonWeight_hasSum (rate : ℝ) : HasSum (poissonWeight rate) 1
+info: PhysProof/Physics/Quantum/SemiclassicalPhotonCounting.lean:166:0: PhysProof.Quantum.SemiclassicalPhotonCounting.poissonWeight_first_hasSum (rate : ℝ) :
+  HasSum (fun n ↦ ↑n * poissonWeight rate n) rate
+info: PhysProof/Physics/Quantum/SemiclassicalPhotonCounting.lean:167:0: PhysProof.Quantum.SemiclassicalPhotonCounting.poissonWeight_second_hasSum (rate : ℝ) :
+  HasSum (fun n ↦ ↑n * (↑n - 1) * poissonWeight rate n) (rate ^ 2)
+info: PhysProof/Physics/Quantum/SemiclassicalPhotonCounting.lean:168:0: PhysProof.Quantum.SemiclassicalPhotonCounting.PoissonMixture.countWeight_hasSum {n : ℕ} (m : PoissonMixture n) :
+  HasSum m.countWeight 1
+info: PhysProof/Physics/Quantum/SemiclassicalPhotonCounting.lean:169:0: PhysProof.Quantum.SemiclassicalPhotonCounting.PoissonMixture.factorialG2_eq {n : ℕ} (m : PoissonMixture n) :
+  factorialG2 m.countWeight = m.second / m.mean ^ 2
+Build completed successfully (3286 jobs).

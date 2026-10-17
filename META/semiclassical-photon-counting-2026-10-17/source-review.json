@@ -1,0 +1,61 @@
+{
+  "scope": "model derivation, not experimental datum reauthentication",
+  "sources": [
+    {
+      "title": "Theory of photoelectric detection of light fluctuations",
+      "authors": [
+        "L. Mandel",
+        "E. C. G. Sudarshan",
+        "E. Wolf"
+      ],
+      "year": 1964,
+      "doi": "10.1088/0370-1328/84/3/313",
+      "url": "https://web2.ph.utexas.edu/~gsudama/pub/1964_011.pdf",
+      "inspected": "Equations (2.19)-(2.21), (3.3)-(3.5); surrounding conditional emission and ensemble assumptions",
+      "supports": "Conditional Poisson counting, ensemble average and count variance; finite mixture is our restricted construction",
+      "does_not_establish": "Microscopic apparatus validity or any Somaschi data"
+    },
+    {
+      "title": "True photo-counting statistics of multiple on-off detectors",
+      "authors": [
+        "J. Sperling",
+        "W. Vogel",
+        "G. S. Agarwal"
+      ],
+      "year": 2012,
+      "doi": "10.1103/PhysRevA.85.023820",
+      "arxiv_id": "1202.5106v1",
+      "url": "https://arxiv.org/html/1202.5106v1",
+      "inspected": "Equations (2)-(3) and section IV",
+      "supports": "Response-specific distinction between photon-number and threshold count statistics",
+      "does_not_establish": "Our control is not a two-arm HBT estimator or the full multiplexed POVM"
+    }
+  ],
+  "failed_source_routes": [
+    {
+      "url": "https://arxiv.org/html/1202.5106v2",
+      "result": "404; arXiv record exposes v1 only, successfully inspected v1"
+    },
+    {
+      "url": "https://doi.org/10.1364/OE.26.008998",
+      "result": "Web tool redirected to inaccessible Optica page; alternative source not used as primary evidence"
+    }
+  ],
+  "tooling": {
+    "system_python": "3.14",
+    "failed_command": [
+      "python3",
+      "scripts/scholarly-search.py",
+      "lookup",
+      "--help"
+    ],
+    "failure": "argparse rejects unescaped %PDF in help; exit 1",
+    "failure_log": "scholarly-python314-help-failure.log",
+    "fallback": "installed Python 3.11 ran the unchanged helper successfully",
+    "helper_source_modified": false,
+    "scholarly_self_test": "6 suites passed",
+    "references_self_test": "20/20 passed",
+    "offline_untitled_audit": "56 pre-existing candidates, not repaired",
+    "generated_audit_store": "scoped copy retained; worker root file restored to HEAD bytes"
+  }
+}
