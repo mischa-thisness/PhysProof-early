@@ -1,0 +1,167 @@
+/- @dashboard
+id: aharonov_bohm_local_detection_bridge
+label: Fixed local correlation test for specified extensions
+domain: quantum_info
+phase: 10
+difficulty: medium
+blocks:
+blockedBy: aharonov_bohm_local_measurement
+desc: Links sequential local readouts to joint correlations and a fixed five-copy test.
+relevance: Quantifies finite detection with fresh copies and coherent record-basis access.
+ref: Schwindt et al., Quantitative wave-particle duality and non-erasing quantum erasure (1999)
+url: https://arxiv.org/abs/quant-ph/9908072
+-/
+/- PLAIN
+Reading the path and record in suitable bases gives correlated paired answers.
+For two specified preparations, five independent pairs give a useful but fallible
+decision. Reading the record in the wrong basis loses that distinguishing signal.
+confidence: 95
+breaks: The test needs specified preparations, basis access and independent fresh copies.
+-/
+import PhysProof.Physics.Quantum.AharonovBohmLocalMeasurement
+import PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge
+
+/-! The five-copy test and its settings are fixed before data. All outcomes are
+retained and paired; no record conditioning or optional stopping is used.
+The alternative consists of two specified finite extensions, not all possible
+environments consistent with a reduced path channel. The optical source motivates
+basis access; it supplies neither these synthetic weights nor this decision rule.
+The predecessor's stored phase uncertainty and all experiment data stay unchanged.
+-/
+
+namespace PhysProof.AharonovBohmLocalDetectionBridge
+noncomputable section
+open Matrix ComplexConjugate
+open scoped BigOperators ComplexOrder RealInnerProductSpace Kronecker
+open AharonovBohmLocalMeasurement AharonovBohmPhaseChannelBridge
+set_option autoImplicit false
+
+/-- The local Kraus-square effect is exactly the predecessor's joint projector. -/
+theorem effect_identification (o : Pair) : localReadout.mats o = jointReadout.mats o := by
+  apply HermitianMat.ext
+  change (jointK o)ᴴ * jointK o = _
+  rw [joint_square]
+  ext ⟨i,j⟩ ⟨k,l⟩
+  rcases o with ⟨a,b⟩
+  fin_cases a <;> fin_cases b <;> fin_cases i <;> fin_cases j <;>
+    fin_cases k <;> fin_cases l <;>
+    norm_num [jointK, Matrix.kronecker_apply, zProjector, xProjector, signX,
+      Matrix.diagonal_apply, jointReadout, rankOne, analysisVector, Matrix.vecMulVec,
+      Complex.real_smul, -HermitianMat.mat_apply]
+
+/-- This operational identification holds for every density, not only the controls. -/
+theorem operational_readout (ρ : MState Pair) :
+    localReadout.measure ρ = jointReadout.measure ρ := by
+  apply ProbDistribution.ext
+  intro o
+  apply Subtype.ext
+  change ⟪localReadout.mats o, ρ.M⟫ = ⟪jointReadout.mats o, ρ.M⟫
+  rw [effect_identification]
+
+theorem both_orders_born (ρ : MState Pair) (o : Pair) :
+    (Matrix.trace (pathThenRecord o ρ.M.mat)).re = (jointReadout.measure ρ o : ℝ) ∧
+    (Matrix.trace (recordThenPath o ρ.M.mat)).re = (jointReadout.measure ρ o : ℝ) := by
+  have h := sequential_probability o ρ
+  rw [operational_readout] at h
+  constructor
+  · exact h
+  · rw [(sequential_branches o ρ.M.mat).2,
+      ← (sequential_branches o ρ.M.mat).1]
+    exact h
+
+def pairedLaw (ρ : MState Pair) : ProbDistribution Qubit := agreement (localReadout.measure ρ)
+
+theorem coherent_agreement : (pairedLaw coherentControl 0 : ℝ) = 49/50 := by
+  change (localReadout.measure coherentControl (0,0) : ℝ) +
+    (localReadout.measure coherentControl (1,1) : ℝ) = _
+  rw [operational_readout, coherent_joint_probability, coherent_joint_probability]
+  norm_num
+
+theorem classical_agreement : (pairedLaw classicalControl 0 : ℝ) = 1/2 := by
+  change (localReadout.measure classicalControl (0,0) : ℝ) +
+    (localReadout.measure classicalControl (1,1) : ℝ) = _
+  rw [operational_readout, classical_joint_probability, classical_joint_probability]
+  norm_num
+
+/-- An actual normalized finite law of fresh, paired local measurements. -/
+def decisionLaw (ρ : MState Pair) := fiveCopies (pairedLaw ρ)
+
+/-- Exact positive false-positive probability, below five percent. -/
+theorem classical_error :
+    (decisionLaw classicalControl (((0,0),(0,0)),0) : ℝ) = 1/32 ∧
+    0 < (decisionLaw classicalControl (((0,0),(0,0)),0) : ℝ) ∧
+    (decisionLaw classicalControl (((0,0),(0,0)),0) : ℝ) < 1/20 := by
+  simp only [decisionLaw, five_agreements, classical_agreement]
+  norm_num
+
+/-- High power still leaves a nonzero failure probability in the coherent model. -/
+theorem coherent_power :
+    (decisionLaw coherentControl (((0,0),(0,0)),0) : ℝ) = (49/50 : ℝ)^5 ∧
+    9/10 < (decisionLaw coherentControl (((0,0),(0,0)),0) : ℝ) ∧
+    0 < 1 - (decisionLaw coherentControl (((0,0),(0,0)),0) : ℝ) := by
+  simp only [decisionLaw, five_agreements, coherent_agreement]
+  norm_num
+
+/-- Replacing record X by record Z is an actual local product-basis POVM. -/
+def recordZReadout : POVM Pair Pair where
+  mats o := ⟨Matrix.diagonal (fun i => if i = o then 1 else 0),
+    (Matrix.posSemidef_diagonal_iff.mpr (by intro i; split_ifs <;> norm_num)).1⟩
+  nonneg o := HermitianMat.zero_le_iff.mpr
+    (Matrix.posSemidef_diagonal_iff.mpr (by intro i; split_ifs <;> norm_num))
+  normalized := by
+    apply HermitianMat.ext
+    simp only [HermitianMat.mat_finset_sum, HermitianMat.mat_one]
+    ext i j
+    simp [Matrix.sum_apply, Matrix.diagonal_apply, Matrix.one_apply]
+
+/-- The basis control also consists of local tensor-factor projectors. -/
+theorem recordZ_local_effect (o : Pair) :
+    (recordZReadout.mats o).mat = zProjector o.1 ⊗ₖ zProjector o.2 := by
+  ext ⟨i,j⟩ ⟨k,l⟩
+  rcases o with ⟨a,b⟩
+  fin_cases a <;> fin_cases b <;> fin_cases i <;> fin_cases j <;>
+    fin_cases k <;> fin_cases l <;>
+    norm_num [recordZReadout, zProjector, Matrix.kronecker_apply, Matrix.diagonal_apply,
+      -HermitianMat.mat_apply]
+
+theorem recordZ_probability (ρ : MState Pair) (o : Pair) :
+    (recordZReadout.measure ρ o : ℝ) = (ρ.M.mat o o).re := by
+  change ⟪recordZReadout.mats o, ρ.M⟫ = _
+  rw [HermitianMat.inner_eq_re_trace]
+  simp [recordZReadout, Matrix.trace, Matrix.mul_apply, Matrix.diagonal_apply,
+    -HermitianMat.mat_apply]
+
+/-- With record Z, the complete joint laws coincide, despite the states differing. -/
+theorem wrong_basis_control :
+    recordZReadout.measure coherentControl = recordZReadout.measure classicalControl := by
+  apply ProbDistribution.ext
+  intro o
+  apply Subtype.ext
+  change (recordZReadout.measure coherentControl o : ℝ) =
+    (recordZReadout.measure classicalControl o : ℝ)
+  rw [recordZ_probability, recordZ_probability, coherentControl_matrix, classicalControl_matrix]
+  simp
+
+/-- Record access and paired correlations are needed for this operational separation. -/
+theorem access_control {X : Type*} [Fintype X] (M : POVM X Qubit) :
+    M.measure coherentControl.traceRight = M.measure classicalControl.traceRight :=
+  control_all_path_readouts M
+
+example : (decisionLaw classicalControl (((0,0),(0,0)),0) : ℝ) < 1/20 :=
+  classical_error.2.2
+
+assert_pure_kernel effect_identification
+assert_pure_kernel operational_readout
+assert_pure_kernel both_orders_born
+assert_pure_kernel coherent_agreement
+assert_pure_kernel classical_agreement
+assert_pure_kernel decisionLaw
+assert_pure_kernel classical_error
+assert_pure_kernel coherent_power
+assert_pure_kernel recordZReadout
+assert_pure_kernel recordZ_local_effect
+assert_pure_kernel recordZ_probability
+assert_pure_kernel wrong_basis_control
+assert_pure_kernel access_control
+end
+end PhysProof.AharonovBohmLocalDetectionBridge
