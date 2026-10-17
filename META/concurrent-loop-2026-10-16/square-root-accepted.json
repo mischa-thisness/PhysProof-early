@@ -1,0 +1,44 @@
+{
+  "recorded_at": "2026-10-17T03:55:30.856839+00:00",
+  "reviewer": "Codex concurrent loop reviewer",
+  "task": "wilson-transfer-l2-square-root-2026-10-16",
+  "accepted_commit": "3157483244dd5b6dabb32144ffe486b3c9464bee",
+  "source_sha256": "a98ead7fa29c9ae0f391e505a81a838136e28fa63775ee5171bca0090ceba561",
+  "source_commit": "307aeb721b0297adec867eaac5dae03ca77e8ce1",
+  "base": "565bbe2c168bf7b79f5a7404e28a71965b5c5c44",
+  "signature_and_exact_remote_tip_verified": true,
+  "receipt_hash_checks": {
+    "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean": true,
+    "PhysProof/Physics/QFT/Constructive/WilsonTransferL2.lean": true,
+    "PhysProof/Physics/QFT/Constructive/WilsonOSTransferKernel.lean": true,
+    "lean-toolchain": true,
+    "lake-manifest.json": true,
+    "META/wilson-transfer-l2-square-root-2026-10-16/attempt-01-source.lean.txt": true,
+    "META/wilson-transfer-l2-square-root-2026-10-16/attempt-02-source.lean.txt": true,
+    "META/wilson-transfer-l2-square-root-2026-10-16/attempts.jsonl": true,
+    "META/wilson-transfer-l2-square-root-2026-10-16/build-01.log": true,
+    "META/wilson-transfer-l2-square-root-2026-10-16/build-01.log.exit": true,
+    "META/wilson-transfer-l2-square-root-2026-10-16/build-01.log.target": true,
+    "META/wilson-transfer-l2-square-root-2026-10-16/build-02.log": true,
+    "META/wilson-transfer-l2-square-root-2026-10-16/build-02.log.exit": true,
+    "META/wilson-transfer-l2-square-root-2026-10-16/build-02.log.target": true,
+    "META/wilson-transfer-l2-square-root-2026-10-16/final-axioms.log": true,
+    "META/wilson-transfer-l2-square-root-2026-10-16/report.md": true,
+    "META/wilson-transfer-l2-square-root-2026-10-16/scope.json": true
+  },
+  "targeted_build_exit_code": 0,
+  "targeted_build_jobs": 3515,
+  "pure_kernel_guard_count": 13,
+  "source_review": [
+    "Full source reviewed by root and independent wilson_l2 reviewer; no findings.",
+    "Uses actual Mathlib Loewner order and CFC positive square root of the accepted interacting L2 operator.",
+    "Square identity plus self-adjointness proves T=A.adjoint*A; norm square-root relation gives contraction.",
+    "Uniqueness explicitly requires positivity; beta-zero positive and negative square-root controls instantiate why."
+  ],
+  "acceptance_scope": "Recommended for named integrator review after transfer predecessor; not integrated or published.",
+  "validation_limits": [
+    "Targeted local build with private incremental cache, not independent kernel replay.",
+    "No physical time evolution, strict coercivity, spectral gap or continuum claim.",
+    "Full combined-tree integration build remains required."
+  ]
+}

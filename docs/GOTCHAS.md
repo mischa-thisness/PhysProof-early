@@ -57,7 +57,7 @@ The responsive/CSS gotchas live in the same file's **Responsive tiers** section:
 
 ## Physics-Specific
 
-1. **Inner product convention:** Physics: linear in 2nd argument (⟨φ|ψ⟩). Mathlib: linear in 1st. Use Mathlib's convention in code, document physics convention in comments.
+1. **Inner product convention:** Mathlib uses the usual bra-ket convention: conjugate-linear in the first argument and linear in the second. Thus `inner_smul_left` conjugates the scalar, while `inner_smul_right` does not. Check `Mathlib/Analysis/InnerProductSpace/Defs.lean` when translating a source that uses the opposite convention.
 
 2. **Natural units:** Work in general units and specialize via typeclass or parameter, rather than hardcoding ℏ = c = 1.
 
