@@ -1,0 +1,26 @@
+{
+  "attempt": "build-full-01",
+  "command": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof",
+    "PhysProof.Physics.CondensedMatter.TorsionalLocalPotential",
+    "PhysProof.Validation.CondensedMatter.CasimirLocalGapBridge"
+  ],
+  "exit_code": 0,
+  "log": "build-full-01.log",
+  "log_sha256": "806afb14f9759bbaa4aed937facadfab6b90d99c2ec9ad9cd95f6a99cf7c8aee",
+  "source_sha256": {
+    "PhysProof/Physics/CondensedMatter/TorsionalLocalPotential.lean": "10fa01b286bd51e7a58e9a905bbabbb1848aef8e197ad6245d776d8ceba10d0a",
+    "PhysProof/Validation/CondensedMatter/CasimirLocalGapBridge.lean": "e6eff1740eee219c424e744adea6f66ddbc1ec901798fea547de1f1eb9712e43"
+  },
+  "source_before_sha256": {
+    "PhysProof/Physics/CondensedMatter/TorsionalLocalPotential.lean": "10fa01b286bd51e7a58e9a905bbabbb1848aef8e197ad6245d776d8ceba10d0a",
+    "PhysProof/Validation/CondensedMatter/CasimirLocalGapBridge.lean": "e6eff1740eee219c424e744adea6f66ddbc1ec901798fea547de1f1eb9712e43"
+  },
+  "source_after_sha256": {
+    "PhysProof/Physics/CondensedMatter/TorsionalLocalPotential.lean": "10fa01b286bd51e7a58e9a905bbabbb1848aef8e197ad6245d776d8ceba10d0a",
+    "PhysProof/Validation/CondensedMatter/CasimirLocalGapBridge.lean": "e6eff1740eee219c424e744adea6f66ddbc1ec901798fea547de1f1eb9712e43"
+  },
+  "source_frozen": true
+}
