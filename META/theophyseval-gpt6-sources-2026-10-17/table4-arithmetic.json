@@ -1,0 +1,44 @@
+{
+  "n": 50,
+  "method": "Arithmetic check of public Table 4 only; no independent regrading",
+  "source_url": "https://arxiv.org/html/2610.16733v1#A3.T4",
+  "html_sha256": "5f0b30a00ddf79a264ab58f5d5e1bd5b354694dc7da2c9e4441f5b527b8f0722",
+  "pvalue_caveat": "Exploratory exact two-sided discordance/sign tests. Linked tasks violate a simple independent-pair interpretation; no equivalence conclusion or repeated-run inference.",
+  "models": {
+    "Astra": {
+      "realistic": 49,
+      "isolated": 46,
+      "realistic_only": 3,
+      "isolated_only": 0,
+      "exact_paired_discordance_pvalue": 0.25
+    },
+    "Opus": {
+      "realistic": 46,
+      "isolated": 46,
+      "realistic_only": 2,
+      "isolated_only": 2,
+      "exact_paired_discordance_pvalue": 1.0
+    },
+    "Gemini": {
+      "realistic": 34,
+      "isolated": 31,
+      "realistic_only": 5,
+      "isolated_only": 2,
+      "exact_paired_discordance_pvalue": 0.453125
+    },
+    "DeepSeek": {
+      "realistic": 27,
+      "isolated": 25,
+      "realistic_only": 6,
+      "isolated_only": 4,
+      "exact_paired_discordance_pvalue": 0.75390625
+    },
+    "GLM": {
+      "realistic": 21,
+      "isolated": 26,
+      "realistic_only": 6,
+      "isolated_only": 11,
+      "exact_paired_discordance_pvalue": 0.332305908203125
+    }
+  }
+}
