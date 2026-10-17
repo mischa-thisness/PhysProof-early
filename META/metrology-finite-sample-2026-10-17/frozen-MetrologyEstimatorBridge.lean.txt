@@ -1,0 +1,163 @@
+/- @dashboard
+id: metrology_estimator_bridge
+label: Exact finite-trial detector-loss estimator and phase aliasing
+domain: validation
+phase: 10
+difficulty: medium
+blocks:
+blockedBy: finite_metrology_estimator
+desc: Calculates actual estimator error under the declared loss channel and proves an all-estimator phase-aliasing risk floor.
+relevance: Local sensitivity and global inference have distinct limits even with normalized data laws.
+ref: Okamoto et al. (2008), equations 1-5
+url: https://arxiv.org/abs/0804.0087
+-/
+
+/- PLAIN
+The same synthetic detector-loss model now has an explicit estimate built from
+observed counts. Its exact error includes bias, and two distinct phases have
+identical data laws, so no estimate can have small error at both phases.
+confidence: 94
+breaks: This is a calibrated model calculation; detector calibration, independent repetition and historical measurement provenance are not established.
+-/
+
+import PhysProof.Physics.Quantum.FiniteMetrologyEstimator
+import PhysProof.Validation.MetrologyDetectionBridge
+
+/-!
+The intrinsic efficiency 3/4 and visibility 0.82 are the predecessor's source
+inputs. Registration 1/2 is a synthetic channel, with zero false positives here.
+This file changes no measurement, uncertainty, attribution or older theorem.
+The new exact MSE is an extension of the paper's local error propagation, not
+a reported measured precision. The benchmark 1/(4n) is its declared local
+variance comparison; this is not a global quantum estimation lower bound.
+
+Calibration is fixed at phase zero before sampling. Phase error here is squared
+error on a real, unwrapped parameter. The aliasing floor applies to the specified
+binary readout; extra readout settings or a restricted prior change that model.
+-/
+
+set_option autoImplicit false
+set_option linter.style.longLine false
+noncomputable section
+namespace PhysProof.MetrologyEstimatorBridge
+open PhysProof.MetrologySensitivity PhysProof.MetrologyDetectionChannel
+open PhysProof.FiniteMetrologyEstimator
+open scoped BigOperators
+
+def detectorProbability (phi : ℝ) : ℝ :=
+  observedProbability 4 (3/4) (41/50) (1/2) 0 phi
+
+def calibratedEstimator (n : ℕ) : Sample n → ℝ :=
+  linearEstimator n 0 (detectorProbability 0) (observedSlope 4 (3/4) (41/50) (1/2) 0 0)
+
+theorem central_calibration : detectorProbability 0 = 3/16 ∧
+    observedSlope 4 (3/4) (41/50) (1/2) 0 0 = 123/200 := by
+  norm_num [detectorProbability, observedProbability, observedSlope, clickProbability,
+    responseGain, eventProbability, eventSlope]
+
+theorem recorded_visibility_law (phi : ℝ) :
+    observedProbability 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/2) 0 phi =
+      detectorProbability phi := by
+  norm_num [detectorProbability, nagata_four_photon_visibility]
+
+theorem probability_regular (phi : ℝ) :
+    0 < detectorProbability phi ∧ detectorProbability phi < 1 := by
+  obtain ⟨hp,hp1⟩ := event_probability_regular 4 (3/4) (41/50) phi
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact click_probability_regular _ _ _ hp hp1 (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+
+theorem actual_data_law (n : ℕ) (phi : ℝ) :
+    (∀ s : Sample n, 0 ≤ weight (detectorProbability phi) n s) ∧
+      ∑ s : Sample n, weight (detectorProbability phi) n s = 1 := by
+  exact ⟨weight_nonneg _ (probability_regular phi).1.le (probability_regular phi).2.le n,
+    weight_sum _ n⟩
+
+theorem estimator_locally_calibrated (n : ℕ) (hn : 0 < n) :
+    average (detectorProbability 0) n (calibratedEstimator n) = 0 ∧
+    HasDerivAt (fun phi => average (detectorProbability phi) n (calibratedEstimator n)) 1 0 := by
+  exact locally_calibrated detectorProbability 0 _ n hn
+    (by rw [central_calibration.2]; norm_num) (observed_derivative _ _ _ _ _ _)
+
+/-- Exact error at every phase, including the nonlinear fringe bias. -/
+theorem exact_error (n : ℕ) (hn : 0 < n) (phi : ℝ) :
+    meanSquareError (detectorProbability phi) n (calibratedEstimator n) phi =
+      detectorProbability phi*(1-detectorProbability phi)/(n*(123/200 : ℝ)^2) +
+      ((detectorProbability phi-3/16)/(123/200)-phi)^2 := by
+  unfold calibratedEstimator
+  rw [mse_linear _ _ _ _ _ n hn (by rw [central_calibration.2]; norm_num)]
+  rw [central_calibration.1, central_calibration.2]
+  ring
+
+theorem central_error (n : ℕ) (hn : 0 < n) :
+    meanSquareError (detectorProbability 0) n (calibratedEstimator n) 0 =
+      8125/(20172*n) := by
+  rw [exact_error n hn 0, central_calibration.1]
+  have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn)
+  field_simp
+  ring
+
+theorem central_error_above_local_benchmark (n : ℕ) (hn : 0 < n) :
+    1/(4*(n : ℝ)) < meanSquareError (detectorProbability 0) n (calibratedEstimator n) 0 := by
+  rw [central_error n hn]
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  apply (div_lt_div_iff₀ (by positivity) (by positivity)).2
+  nlinarith
+
+theorem aliased_probability : detectorProbability (Real.pi/2) = detectorProbability 0 := by
+  have h : (4 : ℝ)*(Real.pi/2) = 2*Real.pi := by ring
+  norm_num [detectorProbability, observedProbability, clickProbability, responseGain,
+    eventProbability, h, Real.sin_two_pi]
+
+theorem identical_data_laws (n : ℕ) (s : Sample n) :
+    weight (detectorProbability (Real.pi/2)) n s = weight (detectorProbability 0) n s := by
+  rw [aliased_probability]
+
+/-- Any real-valued estimate has large risk at at least one of these two phases. -/
+theorem every_estimator_alias_floor (n : ℕ) (estimator : Sample n → ℝ) :
+    Real.pi^2/16 ≤ meanSquareError (detectorProbability 0) n estimator 0 ∨
+    Real.pi^2/16 ≤ meanSquareError (detectorProbability (Real.pi/2)) n estimator (Real.pi/2) := by
+  rw [aliased_probability]
+  have h := one_alias_risk_large (detectorProbability 0) 0 (Real.pi/2) n estimator
+    (probability_regular 0).1.le (probability_regular 0).2.le
+  have hd : (0-Real.pi/2)^2/4 = Real.pi^2/16 := by ring
+  simpa only [hd] using h
+
+theorem alias_error (n : ℕ) (hn : 0 < n) :
+    meanSquareError (detectorProbability (Real.pi/2)) n (calibratedEstimator n) (Real.pi/2) =
+      8125/(20172*n) + (Real.pi/2)^2 := by
+  rw [exact_error n hn _, aliased_probability, central_calibration.1]
+  have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn)
+  field_simp
+  ring
+
+/-- Fully correlated repetitions preserve the same one-trial marginal, with no 1/n gain. -/
+theorem correlated_error (n : ℕ) (hn : 0 < n) :
+    correlatedMSE (detectorProbability 0) n (calibratedEstimator n) 0 = 8125/20172 := by
+  unfold calibratedEstimator
+  rw [correlated_mse_reference _ _ _ n hn (by rw [central_calibration.2]; norm_num),
+    central_calibration.1, central_calibration.2]
+  norm_num
+
+example : meanSquareError (detectorProbability 0) 10 (calibratedEstimator 10) 0 =
+    1625/40344 := by rw [central_error 10 (by norm_num)]; norm_num
+
+example : correlatedMSE (detectorProbability 0) 10 (calibratedEstimator 10) 0 = 8125/20172 :=
+  correlated_error 10 (by norm_num)
+
+#check exact_error
+#check every_estimator_alias_floor
+assert_pure_kernel central_calibration
+assert_pure_kernel recorded_visibility_law
+assert_pure_kernel probability_regular
+assert_pure_kernel actual_data_law
+assert_pure_kernel estimator_locally_calibrated
+assert_pure_kernel exact_error
+assert_pure_kernel central_error
+assert_pure_kernel central_error_above_local_benchmark
+assert_pure_kernel aliased_probability
+assert_pure_kernel identical_data_laws
+assert_pure_kernel every_estimator_alias_floor
+assert_pure_kernel alias_error
+assert_pure_kernel correlated_error
+end PhysProof.MetrologyEstimatorBridge

@@ -1,0 +1,26 @@
+{
+  "attempt": "build-full-04",
+  "command": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof",
+    "PhysProof.Physics.Quantum.FiniteMetrologyEstimator",
+    "PhysProof.Validation.MetrologyEstimatorBridge"
+  ],
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/FiniteMetrologyEstimator.lean": "64f4b43e615657862a4b0246f37f13dd3b080c4b48b3ce7e34bc7848b3cd44c4",
+    "PhysProof/Validation/MetrologyEstimatorBridge.lean": "377b594426584ded4596043f046264c8007a7cfac606b0b574ddd3853a8c607e"
+  },
+  "started_at": "2026-10-17T19:46:38.673283+00:00",
+  "exit": 0,
+  "source_after_sha256": {
+    "PhysProof/Physics/Quantum/FiniteMetrologyEstimator.lean": "64f4b43e615657862a4b0246f37f13dd3b080c4b48b3ce7e34bc7848b3cd44c4",
+    "PhysProof/Validation/MetrologyEstimatorBridge.lean": "377b594426584ded4596043f046264c8007a7cfac606b0b574ddd3853a8c607e"
+  },
+  "source_frozen": true,
+  "finished_at": "2026-10-17T19:46:49.197397+00:00",
+  "log": "build-full-04.log",
+  "log_sha256": "88e6e261e78467d63700ab12c1b58f9cf0047d261e1dc89160a129e5801d74aa",
+  "jobs": 9087,
+  "root_linter_errors": 0
+}
