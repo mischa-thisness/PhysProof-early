@@ -1,0 +1,27 @@
+{
+  "investigation": "planar-path-lift-equivariance-2026-10-17",
+  "session": 961,
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "base_commit": "829d517a4847344ec3766190b184a8aad9e80a81",
+  "paths": [
+    "PhysProof/Geometry/FiberBundle/PlanarPathLift.lean",
+    "META/planar-path-lift-equivariance-2026-10-17"
+  ],
+  "build_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Geometry.FiberBundle.PlanarPathLift",
+  "build_status": "pass",
+  "declarations_added": [
+    "PhysProof.UnitaryBundleLift.ContinuousPlanarConnection.HorizontalAlong.mul_const",
+    "PhysProof.UnitaryBundleLift.ContinuousPlanarConnection.horizontalAlong_eqOn_mul_init",
+    "PhysProof.UnitaryBundleLift.PlanarConnection.HorizontalAlong.mul_const",
+    "PhysProof.UnitaryBundleLift.C1PathOn.const",
+    "PhysProof.UnitaryBundleLift.ContinuousPlanarConnection.along_const",
+    "PhysProof.UnitaryBundleLift.ContinuousPlanarConnection.horizontalAlong_const",
+    "PhysProof.UnitaryBundleLift.ContinuousPlanarConnection.eqOn_const_of_horizontalAlong_const",
+    "PhysProof.UnitaryBundleLift.ContinuousPlanarConnection.zero",
+    "PhysProof.UnitaryBundleLift.ContinuousPlanarConnection.along_zero",
+    "PhysProof.UnitaryBundleLift.ContinuousPlanarConnection.horizontalAlong_zero_const",
+    "PhysProof.UnitaryBundleLift.ContinuousPlanarConnection.eqOn_const_of_horizontalAlong_zero"
+  ],
+  "pure_kernel": true,
+  "sorrys_added": 0
+}

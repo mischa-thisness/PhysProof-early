@@ -452,9 +452,128 @@ assert_pure_kernel linearConnection_noncommuting
 assert_pure_kernel linearConnection_along_parabola
 assert_pure_kernel exists_parabola_lift
 
+/-! ## Right-multiplication equivariance, constant base paths, and flat connection
+
+In a principal bundle, horizontal lifts are right-equivariant under the structure
+group: if `g` is a horizontal lift along `γ`, then for any constant `c : 𝔸`,
+`t ↦ g t * c` is also a horizontal lift along `γ`. Consequently, every horizontal
+lift `h` on `[0, T]` factors uniquely through the unit-initial lift `g` (`g 0 = 1`)
+as `h t = g t * h 0`.
+
+Furthermore, over a constant base path `C1PathOn.const T x₀ y₀` (or under the flat
+zero connection `ContinuousPlanarConnection.zero`), every constant fibre curve is
+horizontal and every horizontal lift is constant on `[0, T]`, directly resolving the
+`HorizontalLiftChoice.live_pair_unsat` obstruction once the velocity is a genuine
+derivative.
+-/
+
+namespace ContinuousPlanarConnection
+
+omit [CompleteSpace 𝔸] [StarModule ℝ 𝔸] [ContinuousStar 𝔸] in
+/-- **Right-action equivariance of horizontal lifts.** Right multiplication by a
+constant `c : 𝔸` preserves `HorizontalAlong`. -/
+theorem HorizontalAlong.mul_const {P : ContinuousPlanarConnection 𝔸} {T : ℝ}
+    {γ : C1PathOn T} {g : ℝ → 𝔸} (hg : P.HorizontalAlong γ g) (c : 𝔸) :
+    P.HorizontalAlong γ (fun t => g t * c) := by
+  intro t ht
+  have h1 := (hg t ht).mul (hasDerivWithinAt_const t (Icc (0 : ℝ) T) c)
+  simpa only [mul_zero, add_zero, neg_mul, mul_assoc] using h1
+
+/-- **Fundamental-solution factorization.** Any horizontal lift `h` along `γ`
+agrees on `[0, T]` with the unit-initial horizontal lift `g` (`g 0 = 1`) right-multiplied
+by `h 0`. -/
+theorem horizontalAlong_eqOn_mul_init (P : ContinuousPlanarConnection 𝔸) {T : ℝ}
+    (γ : C1PathOn T) {g h : ℝ → 𝔸} (hg : P.HorizontalAlong γ g) (hg0 : g 0 = 1)
+    (hh : P.HorizontalAlong γ h) :
+    EqOn h (fun t => g t * h 0) (Icc (0 : ℝ) T) :=
+  P.horizontalAlong_unique γ hh
+    (ContinuousPlanarConnection.HorizontalAlong.mul_const hg (h 0)) (by simp [hg0])
+
+end ContinuousPlanarConnection
+
+omit [CompleteSpace 𝔸] [StarModule ℝ 𝔸] [ContinuousStar 𝔸] in
+/-- Right-multiplication equivariance for the globally bounded `PlanarConnection` interface. -/
+theorem PlanarConnection.HorizontalAlong.mul_const {P : PlanarConnection 𝔸}
+    {γ : BoundedC1Path} {T : ℝ} {g : ℝ → 𝔸} (hg : P.HorizontalAlong γ T g) (c : 𝔸) :
+    P.HorizontalAlong γ T (fun t => g t * c) :=
+  (P.horizontalAlong_onInterval_iff γ T (fun t => g t * c)).mp
+    (ContinuousPlanarConnection.HorizontalAlong.mul_const
+      ((P.horizontalAlong_onInterval_iff γ T g).mpr hg) c)
+
+/-- A constant planar path `(x₀, y₀)` on `[0, T]` with proved zero velocity. -/
+def C1PathOn.const (T x₀ y₀ : ℝ) : C1PathOn T where
+  x := fun _ => x₀
+  y := fun _ => y₀
+  vx := fun _ => 0
+  vy := fun _ => 0
+  dx := fun t _ => hasDerivWithinAt_const t (Icc (0 : ℝ) T) x₀
+  dy := fun t _ => hasDerivWithinAt_const t (Icc (0 : ℝ) T) y₀
+  cont_vx := continuousOn_const
+  cont_vy := continuousOn_const
+
+namespace ContinuousPlanarConnection
+
+omit [CompleteSpace 𝔸] [StarModule ℝ 𝔸] [ContinuousStar 𝔸] in
+/-- Pulling back any connection along a constant base path gives `0`. -/
+@[simp] theorem along_const (P : ContinuousPlanarConnection 𝔸) (T x₀ y₀ t : ℝ) :
+    P.along (C1PathOn.const T x₀ y₀) t = 0 := by
+  simp [along, C1PathOn.const]
+
+omit [CompleteSpace 𝔸] [StarModule ℝ 𝔸] [ContinuousStar 𝔸] in
+/-- Every constant fibre curve `fun _ => a` is a horizontal lift over a constant base path. -/
+theorem horizontalAlong_const (P : ContinuousPlanarConnection 𝔸) (T x₀ y₀ : ℝ) (a : 𝔸) :
+    P.HorizontalAlong (C1PathOn.const T x₀ y₀) (fun _ => a) := by
+  intro t _
+  simpa [along_const] using hasDerivWithinAt_const t (Icc (0 : ℝ) T) a
+
+/-- Every horizontal lift over a constant base path is constant on `[0, T]`. -/
+theorem eqOn_const_of_horizontalAlong_const (P : ContinuousPlanarConnection 𝔸) {T : ℝ}
+    (x₀ y₀ : ℝ) {g : ℝ → 𝔸} (hg : P.HorizontalAlong (C1PathOn.const T x₀ y₀) g) :
+    EqOn g (fun _ => g 0) (Icc (0 : ℝ) T) :=
+  P.horizontalAlong_unique (C1PathOn.const T x₀ y₀) hg
+    (P.horizontalAlong_const T x₀ y₀ (g 0)) rfl
+
+/-- The flat zero connection on the plane (`A₁ = 0`, `A₂ = 0`). -/
+def zero : ContinuousPlanarConnection 𝔸 where
+  A₁ := fun _ _ => 0
+  A₂ := fun _ _ => 0
+  cont₁ := continuous_const
+  cont₂ := continuous_const
+  anti₁ := fun _ _ => by simp
+  anti₂ := fun _ _ => by simp
+
+omit [CompleteSpace 𝔸] [StarModule ℝ 𝔸] [ContinuousStar 𝔸] in
+/-- Pulling back the flat zero connection along any $C^1$ path gives `0`. -/
+@[simp] theorem along_zero {T : ℝ} (γ : C1PathOn T) (t : ℝ) :
+    (zero : ContinuousPlanarConnection 𝔸).along γ t = 0 := by
+  simp [along, zero]
+
+omit [CompleteSpace 𝔸] [StarModule ℝ 𝔸] [ContinuousStar 𝔸] in
+/-- Over the flat zero connection, every constant fibre curve is horizontal along any $C^1$ path. -/
+theorem horizontalAlong_zero_const {T : ℝ} (γ : C1PathOn T) (a : 𝔸) :
+    (zero : ContinuousPlanarConnection 𝔸).HorizontalAlong γ (fun _ => a) := by
+  intro t _
+  simpa [along_zero] using hasDerivWithinAt_const t (Icc (0 : ℝ) T) a
+
+/-- Over the flat zero connection, every horizontal lift along any $C^1$ path is
+constant on `[0, T]`. -/
+theorem eqOn_const_of_horizontalAlong_zero {T : ℝ} (γ : C1PathOn T) {g : ℝ → 𝔸}
+    (hg : (zero : ContinuousPlanarConnection 𝔸).HorizontalAlong γ g) :
+    EqOn g (fun _ => g 0) (Icc (0 : ℝ) T) :=
+  (zero : ContinuousPlanarConnection 𝔸).horizontalAlong_unique γ hg
+    (horizontalAlong_zero_const γ (g 0)) rfl
+
+end ContinuousPlanarConnection
+
+example : EqOn (fun _ : ℝ => quatI) (fun _ : ℝ => quatI) (Icc (0 : ℝ) 1) :=
+  linearConnection.eqOn_const_of_horizontalAlong_const 0 0
+    (linearConnection.horizontalAlong_const 1 0 0 quatI)
+
 #check C1PathOn
 #check ContinuousPlanarConnection.exists_horizontalAlong_from
 #check ContinuousPlanarConnection.horizontalAlong_unique
+#check ContinuousPlanarConnection.horizontalAlong_eqOn_mul_init
+#check ContinuousPlanarConnection.eqOn_const_of_horizontalAlong_const
 assert_pure_kernel C1PathOn.hasDerivWithinAt
 assert_pure_kernel C1PathOn.continuousOn
 assert_pure_kernel BoundedC1Path.onInterval
@@ -465,5 +584,16 @@ assert_pure_kernel ContinuousPlanarConnection.exists_horizontalAlong_from
 assert_pure_kernel ContinuousPlanarConnection.horizontalAlong_unique
 assert_pure_kernel ContinuousPlanarConnection.not_horizontalAlong_of_ne
 assert_pure_kernel PlanarConnection.horizontalAlong_onInterval_iff
+assert_pure_kernel ContinuousPlanarConnection.HorizontalAlong.mul_const
+assert_pure_kernel ContinuousPlanarConnection.horizontalAlong_eqOn_mul_init
+assert_pure_kernel PlanarConnection.HorizontalAlong.mul_const
+assert_pure_kernel C1PathOn.const
+assert_pure_kernel ContinuousPlanarConnection.along_const
+assert_pure_kernel ContinuousPlanarConnection.horizontalAlong_const
+assert_pure_kernel ContinuousPlanarConnection.eqOn_const_of_horizontalAlong_const
+assert_pure_kernel ContinuousPlanarConnection.zero
+assert_pure_kernel ContinuousPlanarConnection.along_zero
+assert_pure_kernel ContinuousPlanarConnection.horizontalAlong_zero_const
+assert_pure_kernel ContinuousPlanarConnection.eqOn_const_of_horizontalAlong_zero
 
 end PhysProof.UnitaryBundleLift
