@@ -156,7 +156,10 @@ def main():
         'per_track_totals': totals, 'portable_replay': portable, 'portable_adversarial_findings': adversarial,
         'scope': 'Independent scalar, identity, aggregation and freeze-manifest review; no answer bodies, trajectories, grader inputs, or artifact bodies opened. Manual sentinel independently corroborated by sealed answer hash of disclosed zero-newline bytes; CTRF interpretation relies on signed source audit.',
         'interpretation': 'These are raw automatic reference comparisons, not independent scientific replications or valid closed-book scores. The separate trajectory audit is required; the parent reports actual isolated connected-search access. This review does not independently recount those calls.',
-        'findings': 'No current report row, denominator, aggregation, or manual-status mismatch found. Portable checker mutation gaps are retained and reported to its owner; source digest binding requires external input or a pinned report hash.'}
+        'findings': 'No current report row, denominator, aggregation, or manual-status mismatch found. ' +
+            ('All four independent mutation probes are now rejected; the earlier accepted probes remain in the original receipt.'
+             if all(x == 'rejected_by_portable_verifier' for x in adversarial.values()) else
+             'Portable checker mutation gaps are retained and reported to its owner; source digest binding requires external input or a pinned report hash.')}
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + '\n')
     print(json.dumps({'ok': True, 'rows': 100, 'freeze_manifests': 94, 'totals': totals, 'portable_adversarial_findings': adversarial, 'receipt_sha256': sha(args.output.read_bytes())}, indent=2))
 
