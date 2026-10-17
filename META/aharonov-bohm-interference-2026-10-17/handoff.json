@@ -1,0 +1,25 @@
+{
+  "task": "aharonov-bohm-interference-2026-10-17",
+  "author": "Codex Aharonov Bohm interference worker",
+  "branch": "codex/aharonov-bohm-interference",
+  "base": "ce1efb6933d2651007709c1c940730cbaee7a796",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/AharonovBohmInterference.lean": "5f9ab4e639db435c73bcbc4e9256abdec90787cf21388006c9aa2b687279a289",
+    "PhysProof/Validation/QuantumInfo/AharonovBohmInterferenceBridge.lean": "b7d5a8bd868924f035695ad751d8aaebc532b4ba6076cddfbb43ebe196b00746"
+  },
+  "validation": "Target8273/full9081;24strictaxiomguards; source-frozen exact log receipt",
+  "final_sha": "Pinned by shared registry after normal signed commit and branch push",
+  "integrator_actions": [
+    "Review fixed tip",
+    "Add root imports if accepted",
+    "Combined build and canonical reports",
+    "Publish landed main with distinct readback"
+  ],
+  "limits": [
+    "Unresolved old \u00b10.03 source",
+    "Finite directed edge transport; physical flux correspondence explicit",
+    "No continuum dynamics/shielding/apparatus calibration",
+    "No fresh whole-environment kernel replay",
+    "No integration or publication"
+  ]
+}

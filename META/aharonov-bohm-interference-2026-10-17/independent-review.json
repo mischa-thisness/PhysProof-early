@@ -1,0 +1,19 @@
+{
+  "reviewer": "Codex metrology detection worker (/root/publication_verifier_review)",
+  "result": "PASS; prose qualification corrected",
+  "reviewed_sha256": {
+    "PhysProof/Physics/Quantum/AharonovBohmInterference.lean": "5f9ab4e639db435c73bcbc4e9256abdec90787cf21388006c9aa2b687279a289",
+    "PhysProof/Validation/QuantumInfo/AharonovBohmInterferenceBridge.lean": "7938183ec5cb59953baaa0f74a14a197b370bf063e134fe4837dd7d2cdf79e74"
+  },
+  "finding": "Orientation indistinguishability theorem is at zero bias; original broad docstring overgeneralized. Corrected to At zero bias, this probability cannot distinguish opposite phase orientations.",
+  "corrected_bridge_sha256": "b7d5a8bd868924f035695ad751d8aaebc532b4ba6076cddfbb43ebe196b00746",
+  "proof_bodies_unchanged": true,
+  "checks": [
+    "Finite sequential transport and gauge endpoint cancellation",
+    "Actual complex-amplitude Born law and complementary normalization",
+    "Orthogonal record and populated diamond controls",
+    "Electron versus pair charge factor",
+    "Primary-source/calibration limits"
+  ],
+  "validation_followup": "Final exact-source full wrapper required after prose correction"
+}
