@@ -765,6 +765,71 @@ noncomputable instance (m : ℝ) (hm : 0 < m) :
   unfold OneParticleSpace
   exact inferInstance
 
+/-- The one-particle space `L²(ℝ³, dΩ_m)` is second countable.
+
+Chain (all Mathlib at this pin, no project axioms): `EuclideanSpace ℝ (Fin 3)`
+is a proper space, hence second countable, hence its Borel σ-algebra is
+countably generated (`BorelSpace.countablyGenerated`); the mass-shell measure
+is σ-finite (`massShellMeasure_sigmaFinite`), so it is a separable measure
+(`MeasureTheory.IsSeparable`); `ℂ` is separable; and
+`MeasureTheory.Lp.SecondCountableTopology` then gives second countability of
+`Lp ℂ 2 μ` for `1 ≤ 2 < ∞`. There is no global `Fact ((2 : ℝ≥0∞) ≠ ∞)`
+instance at this pin, so it is supplied locally (never globally).
+
+Free-field separability stage 1 (claude-lp-separable-2026-10-16): this is the
+one-particle brick; the Fock-space brick (stage 2) is NOT claimed here and
+`freeScalarField_separable_axiom` is NOT retired by this declaration. -/
+theorem OneParticleSpace.secondCountableTopology (m : ℝ) (hm : 0 < m) :
+    SecondCountableTopology (OneParticleSpace m hm) := by
+  unfold OneParticleSpace
+  haveI : Fact ((2 : ENNReal) ≠ ⊤) := ⟨ENNReal.ofNat_ne_top⟩
+  exact MeasureTheory.Lp.SecondCountableTopology
+
+/-- Instance form of `OneParticleSpace.secondCountableTopology`: instance search
+finds second countability of the one-particle space `L²(ℝ³, dΩ_m)` directly on
+the type synonym, so a downstream file (stage 2, the Fock space over it) needs
+no `unfold`. -/
+noncomputable instance (m : ℝ) (hm : 0 < m) :
+    SecondCountableTopology (OneParticleSpace m hm) :=
+  OneParticleSpace.secondCountableTopology m hm
+
+/-- The one-particle space `L²(ℝ³, dΩ_m)` is separable: it is second countable
+(`OneParticleSpace.secondCountableTopology`), and second countable spaces are
+separable. This is the "separable Hilbert space" clause of the Wightman axioms
+at the one-particle level; the Fock-space level is stage 2. -/
+theorem OneParticleSpace.separableSpace (m : ℝ) (hm : 0 < m) :
+    TopologicalSpace.SeparableSpace (OneParticleSpace m hm) :=
+  TopologicalSpace.SecondCountableTopology.to_separableSpace
+
+/-- Instance form of `OneParticleSpace.separableSpace`: the one-particle Hilbert
+space is separable by instance search. Stage 2 feeds this into
+`lp.separableSpace_of_countable` (`PhysProof.Mathlib.LpSeparable`) to reach the
+Fock space; `freeScalarField_separable_axiom` is not retired here. -/
+noncomputable instance (m : ℝ) (hm : 0 < m) :
+    TopologicalSpace.SeparableSpace (OneParticleSpace m hm) :=
+  OneParticleSpace.separableSpace m hm
+
+-- Controls (claude-lp-separable-2026-10-16): the instances are found by
+-- resolution, and they elaborate against the SAME NormedAddCommGroup
+-- topology the instances above declare (no diamond).
+example (m : ℝ) (hm : 0 < m) : TopologicalSpace.SeparableSpace (OneParticleSpace m hm) :=
+  inferInstance
+example (m : ℝ) (hm : 0 < m) : SecondCountableTopology (OneParticleSpace m hm) :=
+  inferInstance
+example (m : ℝ) (hm : 0 < m) :
+    @TopologicalSpace.SeparableSpace (OneParticleSpace m hm)
+      (@UniformSpace.toTopologicalSpace _ (@PseudoMetricSpace.toUniformSpace _
+        (@SeminormedAddCommGroup.toPseudoMetricSpace _
+          (@NormedAddCommGroup.toSeminormedAddCommGroup _ inferInstance)))) :=
+  inferInstance
+
+#print axioms OneParticleSpace.secondCountableTopology
+#print axioms OneParticleSpace.separableSpace
+assert_no_sorry OneParticleSpace.secondCountableTopology
+assert_no_sorry OneParticleSpace.separableSpace
+assert_pure_kernel OneParticleSpace.secondCountableTopology
+assert_pure_kernel OneParticleSpace.separableSpace
+
 
 /-! ### Free scalar Fock space -/
 
