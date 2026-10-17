@@ -1,0 +1,117 @@
+/- @dashboard
+id: casimir_energy_bridge
+label: Populated nonlinear motion and barrier control
+domain: validation
+phase: 10
+difficulty: hard
+blocks:
+blockedBy: torsional_energy
+desc: Instantiates a moving nonlinear solution and checks strict energy barriers.
+relevance: The constructed motion differs from the tangent oscillator at its initial state.
+ref: Decca et al. (2003), geometry and equation 2
+url: https://arxiv.org/html/quant-ph/0306136v2
+-/
+
+/- PLAIN
+The example starts with both displacement and velocity nonzero. Its force
+curves, so the tangent spring gives the wrong acceleration. Actual nonlinear
+motion exists, conserves energy, and cannot cross the stated barriers during
+its interval of existence. The numbers are synthetic units, not measurements.
+confidence: 90
+breaks: Local conservative model only; no global lifetime, period, fit or empirical error bar.
+-/
+
+import PhysProof.Physics.CondensedMatter.TorsionalEnergy
+
+/-! # Synthetic inhabitation, with old observations preserved
+The ideal force law used in this control is polynomial. Positive-gap inverse
+powers are admitted by the general regularity theorem, but neither a material
+Casimir force law nor pressure-conversion/sign conventions are derived here.
+The source's small-angle, small-amplitude, high-Q and calibration limits remain.
+-/
+
+set_option autoImplicit false
+noncomputable section
+namespace PhysProof.CasimirEnergyBridge
+open Set TorsionalResonance TorsionalFiniteMotion TorsionalEnergy
+
+/-- A curved force, centered at positive equilibrium separation one. -/
+def syntheticForce : ℝ → ℝ := quadraticForce 0 1 2 1
+
+lemma synthetic_regular : ContDiffOn ℝ 1 syntheticForce (Ioi 0) :=
+  ((quadratic_regularity 0 1 2 1).of_le (by norm_num)).contDiffOn
+
+lemma synthetic_torque (x : ℝ) : torque 4 1 1 syntheticForce x = -3*x-x^2 := by
+  unfold torque syntheticForce quadraticForce
+  ring
+
+/-- The potential is computed from its integral definition. -/
+theorem synthetic_potential (x : ℝ) :
+    potential 4 1 1 syntheticForce x = 3*x^2/2+x^3/3 := by
+  have hp (s : ℝ) : HasDerivAt (fun y : ℝ => -3*y^2/2-y^3/3)
+      (torque 4 1 1 syntheticForce s) s := by
+    convert ((((hasDerivAt_id s).pow 2).const_mul (-3)).div_const 2).sub
+      (((hasDerivAt_id s).pow 3).div_const 3) using 1
+    rw [synthetic_torque]
+    simp only [id_eq]
+    ring
+  have hc : Continuous (torque 4 1 1 syntheticForce) := by
+    unfold torque syntheticForce quadraticForce
+    fun_prop
+  rw [potential, intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (fun s _ => hp s) (hc.intervalIntegrable 0 x)]
+  norm_num
+  ring
+
+/-- The energy lies strictly below both unequal nonlinear barriers. -/
+theorem populated_barriers :
+    energy 1 4 1 1 syntheticForce (1/10) (1/10) = 61/3000 ∧
+    potential 4 1 1 syntheticForce (-1/5) = 43/750 ∧
+    potential 4 1 1 syntheticForce (1/5) = 47/750 ∧
+    (61/3000 : ℝ) < min (43/750) (47/750) := by
+  norm_num [energy, synthetic_potential]
+
+/-- A constructed, genuinely moving nonlinear trajectory inhabits the energy
+and barrier theorems. Its lifetime is a nonempty local interval only. -/
+theorem nonlinear_confined_solution :
+    ∃ ε > 0, ∃ q v : ℝ → ℝ, q 0 = 1/10 ∧ v 0 = 1/10 ∧
+      ∀ t ∈ Ioo (-ε) ε,
+        q t ∈ GapDomain 1 1 ∧ Dynamics 1 4 1 1 syntheticForce q v t ∧
+        energy 1 4 1 1 syntheticForce (q t) (v t) = 61/3000 ∧ |q t| < 1/5 := by
+  obtain ⟨ε,hε,q,v,hq,hv,hd⟩ := exists_local_trajectory 1 4 1 1 (1/10) (1/10)
+    syntheticForce synthetic_regular (by norm_num)
+  have h0 : (0 : ℝ) ∈ Ioo (-ε) ε := by constructor <;> linarith
+  have he := energy_conserved 1 4 1 1 (-ε) ε syntheticForce q v
+    (by norm_num) (by norm_num) synthetic_regular.continuousOn h0 hd
+  have hb := barrier_confinement 1 4 1 1 (-ε) ε (1/5) syntheticForce q v
+    (by norm_num) (by norm_num) synthetic_regular.continuousOn h0 hd
+    (by norm_num [hq])
+    (by norm_num [hq,hv,energy,synthetic_potential])
+    (by norm_num [hq,hv,energy,synthetic_potential])
+  refine ⟨ε,hε,q,v,hq,hv,fun t ht => ⟨(hd t ht).1,(hd t ht).2,?_,hb t ht⟩⟩
+  exact (he t ht).trans (by norm_num [hq,hv,energy,synthetic_potential])
+
+/-- Same initial position, different acceleration: the tangent law is not exact. -/
+theorem tangent_model_fails (q v : ℝ → ℝ) (hq : q 0 = 1 / 10)
+    (hd : Dynamics 1 4 1 1 syntheticForce q v 0) :
+    ¬ OscillatorAt 1 3 q v 0 := by
+  intro hlin
+  have he := hd.2.unique hlin.2
+  norm_num [synthetic_torque,hq] at he
+
+/-- Kinematics alone does not imply conservation; this prescribed motion gains energy. -/
+theorem kinematics_not_conservation :
+    HasDerivAt (fun t : ℝ => t) 1 (1/10) ∧
+    energy 1 4 1 1 syntheticForce (1/10) 1 - energy 1 4 1 1 syntheticForce 0 1 =
+      23/1500 := by
+  exact ⟨hasDerivAt_id _, by norm_num [energy,synthetic_potential]⟩
+
+#check nonlinear_confined_solution
+example : (0 : ℝ) < 1-1*(1/10) := by norm_num
+assert_pure_kernel synthetic_potential
+assert_pure_kernel populated_barriers
+assert_pure_kernel nonlinear_confined_solution
+assert_pure_kernel tangent_model_fails
+assert_pure_kernel kinematics_not_conservation
+
+end PhysProof.CasimirEnergyBridge
