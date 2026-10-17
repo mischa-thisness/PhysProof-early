@@ -1,0 +1,13 @@
+warning: PhysProof/Physics/Quantum/NeutronGravityPhase.lean:112:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+  rectangularPhase mi length v u hbar = leadingPhase mg g (length * height) v hbar * speedCorrection v u
+info: PhysProof/Physics/Quantum/NeutronGravityPhase.lean:211:0: PhysProof.NeutronGravityPhase.speedCorrection_bounds {v u eta : ℝ} (hv : 0 < v) (hu : 0 ≤ u) (huv : u ≤ v)
+  (heta : energyFraction v u ≤ eta) : 1 ≤ speedCorrection v u ∧ speedCorrection v u ≤ 1 + eta
+info: PhysProof/Physics/Quantum/NeutronGravityPhase.lean:212:0: PhysProof.NeutronGravityPhase.leadingPhase_deBroglie (mi mg g area wavelength h : ℝ) (hmi : mi ≠ 0)
+  (hlam : wavelength ≠ 0) (hh : h ≠ 0) :
+  leadingPhase mg g area (deBroglieSpeed mi wavelength h) (h / (2 * Real.pi)) =
+    wavelengthPhase mi mg g area wavelength h
+info: PhysProof/Physics/Quantum/NeutronGravityPhase.lean:213:0: PhysProof.NeutronGravityPhase.observed_ratio (mi mg g area wavelength h factor delta : ℝ) (hmi : mi ≠ 0)
+  (href : wavelengthPhase mi mi g area wavelength h ≠ 0) :
+  (wavelengthPhase mi mg g area wavelength h * factor + delta) / wavelengthPhase mi mi g area wavelength h =
+    mg / mi * factor + delta / wavelengthPhase mi mi g area wavelength h
+Build completed successfully (2502 jobs).
