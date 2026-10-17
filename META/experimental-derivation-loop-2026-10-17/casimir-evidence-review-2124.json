@@ -1,0 +1,21 @@
+{
+  "reviewer": "Codex root independent source-bound evidence review",
+  "status": "PASS",
+  "task": "casimir-energy-confinement-2026-10-17",
+  "verifier_sha256": "d474eee4f2eb5ba89cb2daff83f736ac6cb981d409a706dc0fc3c772775ce494",
+  "result": {
+    "member": "build-full-01.log",
+    "raw_sha256": "5454b17618b7f9725ad12ec1b7b3c483f9614e63714ca4137b369db8b644a5bd",
+    "jobs": 9083,
+    "source_bound": true,
+    "frozen_source": true,
+    "explicit_targets_cover_sources": true
+  },
+  "source_sha256": {
+    "PhysProof/Physics/CondensedMatter/TorsionalEnergy.lean": "676f657d514bfbf28684fd23cb3f558facf5a9603d976bd6d3c7d76202491e8d",
+    "PhysProof/Validation/CondensedMatter/CasimirEnergyBridge.lean": "f93b225c1c06d992e1269450e74281039f95b406717281114a7bf69f2b9e3341"
+  },
+  "archive_sha256": "c14f9d113ad28605988262bbacaf7d58c1f48b54616a6130d315d7afccf8be1e",
+  "members": 40,
+  "limit": "Local incremental full build; no clean replay, integration or publication."
+}
