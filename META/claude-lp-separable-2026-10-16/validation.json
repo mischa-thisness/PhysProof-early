@@ -1,0 +1,106 @@
+{
+  "task": "claude-lp-separable-2026-10-16",
+  "author": "Claude Fable worker loop",
+  "session_id": null,
+  "base": "3479d4c7cdfd03d268be539c6ee3ae0a54bd839b",
+  "branch": "claude/lp-separable",
+  "proof_commit": "4709dcd5207c6353c51f230078fbc646e5c5b74b",
+  "scope": [
+    "PhysProof/Mathlib/LpSeparable.lean",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+    "META/claude-lp-separable-2026-10-16"
+  ],
+  "files_changed": [
+    "PhysProof/Mathlib/LpSeparable.lean (new)",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean (additive: 65 lines after the OneParticleSpace InvolutiveStar instance: two docstring'd theorems, two docstring'd anonymous instances, three control examples, #print axioms and pins)",
+    "META/claude-lp-separable-2026-10-16/README.md (new)",
+    "META/claude-lp-separable-2026-10-16/validation.json (new)",
+    "META/claude-lp-separable-2026-10-16/build-LpSeparable.log.gz (new)",
+    "META/claude-lp-separable-2026-10-16/build-ScalarField.log.gz (new)"
+  ],
+  "declarations": [
+    "PhysProof.lp.separableSpace_of_countable (theorem)",
+    "PhysProof.lp.secondCountableTopology_of_countable (theorem)",
+    "PhysProof.lp.instSeparableSpace (instance, [Fact (p ≠ ⊤)])",
+    "PhysProof.lp.instSecondCountableTopology (instance, [Fact (p ≠ ⊤)])",
+    "PhysProof.OneParticleSpace.secondCountableTopology (theorem)",
+    "PhysProof.OneParticleSpace.separableSpace (theorem)",
+    "instance SecondCountableTopology (OneParticleSpace m hm) (anonymous, wraps the theorem)",
+    "instance TopologicalSpace.SeparableSpace (OneParticleSpace m hm) (anonymous, wraps the theorem)"
+  ],
+  "frozen_signatures": {
+    "lp.separableSpace_of_countable": "theorem PhysProof.lp.separableSpace_of_countable {ι : Type*} [Countable ι] {E : ι → Type*} [∀ i, NormedAddCommGroup (E i)] [∀ i, TopologicalSpace.SeparableSpace (E i)] {p : ENNReal} [Fact (1 ≤ p)] (hp : p ≠ ⊤) : TopologicalSpace.SeparableSpace (lp E p)",
+    "lp.secondCountableTopology_of_countable": "theorem PhysProof.lp.secondCountableTopology_of_countable {ι : Type*} [Countable ι] {E : ι → Type*} [∀ i, NormedAddCommGroup (E i)] [∀ i, TopologicalSpace.SeparableSpace (E i)] {p : ENNReal} [Fact (1 ≤ p)] (hp : p ≠ ⊤) : SecondCountableTopology (lp E p)",
+    "lp.instSeparableSpace": "instance PhysProof.lp.instSeparableSpace {ι : Type*} [Countable ι] {E : ι → Type*} [∀ i, NormedAddCommGroup (E i)] [∀ i, TopologicalSpace.SeparableSpace (E i)] {p : ENNReal} [Fact (1 ≤ p)] [Fact (p ≠ ⊤)] : TopologicalSpace.SeparableSpace (lp E p)",
+    "lp.instSecondCountableTopology": "instance PhysProof.lp.instSecondCountableTopology {ι : Type*} [Countable ι] {E : ι → Type*} [∀ i, NormedAddCommGroup (E i)] [∀ i, TopologicalSpace.SeparableSpace (E i)] {p : ENNReal} [Fact (1 ≤ p)] [Fact (p ≠ ⊤)] : SecondCountableTopology (lp E p)",
+    "OneParticleSpace.secondCountableTopology": "theorem PhysProof.OneParticleSpace.secondCountableTopology (m : ℝ) (hm : 0 < m) : SecondCountableTopology (OneParticleSpace m hm)",
+    "OneParticleSpace.separableSpace": "theorem PhysProof.OneParticleSpace.separableSpace (m : ℝ) (hm : 0 < m) : TopologicalSpace.SeparableSpace (OneParticleSpace m hm)"
+  },
+  "generalisation_note": "The lp theorem takes the span over ℤ (AddGroup.continuousSMul_int + Countable.to_separableSpace), so it needs only [∀ i, NormedAddCommGroup (E i)] — no scalar field binder at all. This is strictly more general than the planned [NormedSpace 𝕜] form and specialises to ℂ-fibres without change.",
+  "build_commands": [
+    "cd /home/mischa/projects/PhysProof/.worktrees/claude-lp-separable && LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Mathlib.LpSeparable",
+    "cd /home/mischa/projects/PhysProof/.worktrees/claude-lp-separable && LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.ScalarField"
+  ],
+  "build_exit": {
+    "PhysProof.Mathlib.LpSeparable": 0,
+    "PhysProof.Physics.QFT.FreeField.ScalarField": 0
+  },
+  "build_log": [
+    {
+      "path": "META/claude-lp-separable-2026-10-16/build-LpSeparable.log.gz",
+      "module": "PhysProof.Mathlib.LpSeparable",
+      "sha256": "21d82b26c6be3faf3a3ec2983094eeccdfb712fa482ac73467cdeb0243798e34",
+      "tail": "Build completed successfully (2023 jobs)."
+    },
+    {
+      "path": "META/claude-lp-separable-2026-10-16/build-ScalarField.log.gz",
+      "module": "PhysProof.Physics.QFT.FreeField.ScalarField",
+      "sha256": "077e8b98abe6c4526c46fdd58e7e3e1a832a323e6879e3bacaf9e470df0bc66a",
+      "tail": "Build completed successfully (8313 jobs)."
+    }
+  ],
+  "build_warnings": "Only the house-wide linter.style.longLine warnings on the two single-line @dashboard desc/relevance fields of LpSeparable.lean (lines 13-14), identical in kind to the sibling shims MatrixMeasurableSpace.lean and HilbertTensorProduct.lean. No warnings on the ScalarField.lean additions.",
+  "axioms": [
+    "'PhysProof.lp.separableSpace_of_countable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.lp.secondCountableTopology_of_countable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.OneParticleSpace.secondCountableTopology' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.OneParticleSpace.separableSpace' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "pins": [
+    "assert_no_sorry + assert_pure_kernel on lp.separableSpace_of_countable, lp.secondCountableTopology_of_countable (LpSeparable.lean)",
+    "assert_no_sorry + assert_pure_kernel on OneParticleSpace.secondCountableTopology, OneParticleSpace.separableSpace (ScalarField.lean, placed directly after the declarations, not in the auto-generated guard block)"
+  ],
+  "controls": [
+    "LpSeparable.lean: example SeparableSpace (lp (fun _ : ℕ => ℂ) 2) via the theorem; the same via the instance with a local Fact (2 ≠ ⊤); SecondCountableTopology (lp (fun _ : ℕ => ℂ) 2); a dependent family lp (fun n : ℕ => Fin n → ℂ) 2; #check on all four declarations",
+    "ScalarField.lean: inferInstance finds both OneParticleSpace instances; an explicit-instance-path example shows the SeparableSpace instance elaborates against the declared NormedAddCommGroup topology (no diamond)"
+  ],
+  "sorry_count": 0,
+  "remaining_work": "Stage 2 (not claimed here, FockSpace.lean not in scope): SeparableSpace (BosonNParticleSpace h n) for each n given SeparableSpace h, then SeparableSpace (BoseFockSpace h) := lp.separableSpace_of_countable (by norm_num), then retire freeScalarField_separable_axiom in ScalarField.lean using the OneParticleSpace instance landed here.",
+  "limits": [
+    "freeScalarField_separable_axiom is NOT retired; the axiom block, freeScalarField and every pre-existing declaration in ScalarField.lean are untouched.",
+    "Nothing is claimed for p = ∞ (ℓ^∞ is not separable) or for an uncountable index type.",
+    "No global Fact ((2 : ℝ≥0∞) ≠ ∞) instance was added; consumers supply it locally or pass the explicit hypothesis.",
+    "PhysProof.lean root import is NOT wired (requested below)."
+  ],
+  "integrator_requests": [
+    "Add `import PhysProof.Mathlib.LpSeparable` to PhysProof.lean next to the other PhysProof.Mathlib.* imports (ScalarField.lean does not import it; the two bricks are independent).",
+    "No .sorry-db edits are needed (sorry count unchanged); ledger entry for the new module if the glossary/atlas generator requires one (@dashboard block id lp_separable is present).",
+    "Push branch claude/lp-separable (coordinator pushes; nothing was pushed from the worktree)."
+  ],
+  "polish": {
+    "commit_polished": "4709dcd5207c6353c51f230078fbc646e5c5b74b",
+    "source": "verifier minor_issues (honesty/degeneracy, scope/contract, reproduce lenses); all three lenses accepted",
+    "fixed": [
+      "ScalarField.lean: docstrings added above the two anonymous instance wrappers (SecondCountableTopology, TopologicalSpace.SeparableSpace on OneParticleSpace m hm); no other line of the file changed (git diff vs base: 65 insertions, 0 deletions).",
+      "LpSeparable.lean @dashboard desc: 'One theorem, one instance, one self-test' corrected to two theorems, two instance forms, four self-tests.",
+      "LpSeparable.lean module docstring: 'zero axioms, every theorem pinned assert_pure_kernel' made precise: no project axioms (#print axioms shows propext, Classical.choice, Quot.sound), both theorems pinned assert_no_sorry + assert_pure_kernel, the instance forms are unpinned one-line wrappers.",
+      "validation.json: trailing newline added; ScalarField files_changed line count updated 57 -> 65; proof commit recorded; build logs regenerated after the polish with fresh sha256; recorded_at refreshed."
+    ],
+    "skipped": [
+      "linter.style.longLine on LpSeparable.lean lines 13-14 (single-line @dashboard desc/relevance): kept single-line to match every sibling PhysProof/Mathlib shim; all three verifier lenses marked it no-action.",
+      "PhysProof.lean root import of PhysProof.Mathlib.LpSeparable: outside the allowed paths; stays an integrator request below."
+    ],
+    "rebuilt": "both modules rebuilt after the polish (docstring-only Lean edits): LpSeparable exit 0 (2023 jobs), ScalarField exit 0 (8313 jobs); no errors; no warnings on the added ScalarField lines; axioms unchanged."
+  },
+  "recorded_at": "2026-10-17T04:40:31Z"
+}
