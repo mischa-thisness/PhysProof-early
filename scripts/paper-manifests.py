@@ -144,6 +144,11 @@ PAPERS = {
                   "PhysProof.Foundations.ProofEconomy.LivingNetwork",
                   "PhysProof.Foundations.Metatheory.TaoMath2",
                   "PhysProof.Validation.Math2Test"]),
+    # theophyseval-gemini-4-argon (2026-10-17): exact metatheory and validation
+    # modules for Gemini 4 Argon's local evaluation of arXiv:2610.16733v1.
+    "theophyseval-gemini-4-argon": ("TheoPhysEval, Compiled (Gemini 4 Argon)",
+                                    ["PhysProof.Foundations.Metatheory.TheoPhysEvalGemini",
+                                     "PhysProof.Validation.TheoPhysEvalGeminiTest"]),
 }
 
 

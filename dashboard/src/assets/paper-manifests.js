@@ -363,5 +363,15 @@ export const PAPER_MANIFESTS = {
    }
   ],
   "missing_anchors": []
+ },
+ "theophyseval-gemini-4-argon": {
+  "title": "TheoPhysEval, Compiled (Gemini 4 Argon)",
+  "anchor_modules": 2,
+  "closure_modules": 8,
+  "node_bearing": 6,
+  "axiom_count_sum": 0,
+  "sorry_count_sum": 0,
+  "debt_nodes": [],
+  "missing_anchors": []
  }
 };

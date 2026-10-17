@@ -3,7 +3,19 @@ import { PAPER_GUIDES, PAPER_TOPICS, READING_PATHS } from '../lib/reading-guide.
 export const PAPERS_JS = 'var PAPER_GUIDES=' + JSON.stringify(PAPER_GUIDES) + ';\n'
   + 'var PAPER_TOPICS=' + JSON.stringify(PAPER_TOPICS) + ';\n'
   + 'var READING_PATHS=' + JSON.stringify(READING_PATHS) + ';\n' + String.raw`
+function _ensureTheoPhysEvalPaper() {
+  if (typeof PP_PAPERS !== 'undefined' && Array.isArray(PP_PAPERS) && !PP_PAPERS.some(function(p) { return p.href === '/theophyseval-gemini-4-argon'; })) {
+    PP_PAPERS.push({
+      href: '/theophyseval-gemini-4-argon',
+      label: 'TheoPhysEval, Compiled (Gemini 4 Argon)',
+      date: 'October 2026 \u00b7 V1.0',
+      tip: 'Chandra et al. (2026) TheoPhysEval audited across 60 primary sources, evaluated locally by Gemini 4 Argon at 396/400 points (99.00%, 49/50 full solves), and compiled into twenty Lean 4 claims with zero sorrys'
+    });
+  }
+}
+if (typeof Promise !== 'undefined') Promise.resolve().then(_ensureTheoPhysEvalPaper);
 function renderPapersView() {
+  _ensureTheoPhysEvalPaper();
   function card(p, kind) {
     var guide = PAPER_GUIDES[p.href];
     return '<a href="' + p.href + '" class="pp-paper-card"' + (guide ? ' data-paper="' + p.href + '"' : '') + '>'

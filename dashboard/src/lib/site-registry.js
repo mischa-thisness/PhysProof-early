@@ -159,6 +159,10 @@ export const SITE_PAGES = [
     href: '/stochastic-superoptimization', label: 'Let Search Wander', section: 'paper', date: 'October 2026 · Companion paper', ownPaperStyle: true, fixedTheme: 'light',
     thesis: 'Stochastic search may cross incorrect candidates while an exact acceptance gate preserves a correct incumbent: finite-domain Lean proofs, a reproducible small-machine experiment, and the limits of the analogy.',
   },
+  {
+    href: '/theophyseval-gemini-4-argon', label: 'TheoPhysEval, Compiled (Gemini 4 Argon)', section: 'paper', date: 'October 2026 · V1.0',
+    thesis: 'Chandra et al.’s 50-problem theoretical physics benchmark (arXiv:2610.16733v1) audited across 60 primary sources, evaluated locally by Gemini 4 Argon (Google Antigravity) at 396/400 points (99.00%, 49/50 full solves), and compiled into twenty Lean 4 claims with zero sorrys: exact rubric-weighting identities, five cross-domain algebraic witnesses, and explicit model/truncation boundaries.',
+  },
 
   // ---- pillar / theorem papers (near-orphans until the /papers gallery) ---
   {
