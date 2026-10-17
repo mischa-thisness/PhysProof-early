@@ -1,0 +1,61 @@
+{
+  "task": "page-wootters-finite-window-2026-10-17",
+  "base": "d96a5a63cf8f2767d92df261b32d028761e827a5",
+  "dependency_task": "page-wootters-two-time-2026-10-17",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/PageWoottersFiniteWindow.lean": "01cfca8e19a600edba6c876e1e528dc72ab85bec1fffcfae3076be0800bc9a9e",
+    "PhysProof/Validation/PageWoottersFiniteWindowBridge.lean": "7bd3f84776e15f2f1b8263353fb9a5f71ed7366cc2d4dce2503780f2966389f0"
+  },
+  "source_frozen": true,
+  "targeted_build": {
+    "attempt": "build-05",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Physics.Quantum.PageWoottersFiniteWindow",
+      "PhysProof.Validation.PageWoottersFiniteWindowBridge"
+    ],
+    "exit": 0,
+    "jobs": 8314,
+    "owned_warnings": 0
+  },
+  "full_build": {
+    "attempt": "build-full-01",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof",
+      "PhysProof.Physics.Quantum.PageWoottersFiniteWindow",
+      "PhysProof.Validation.PageWoottersFiniteWindowBridge"
+    ],
+    "exit": 0,
+    "jobs": 9084,
+    "root_linter_errors": 0
+  },
+  "preflight": {
+    "status": "not run",
+    "reason": "Coordinator granted normal full directly after successful final targeted build; no preflight result claimed"
+  },
+  "pure_kernel_guards": 13,
+  "preservation": "preservation.json and check-preservation.py: fourteen old source/data/root/toolchain/report files",
+  "review": "independent-review.json: exact-hash mathematical/source PASS",
+  "scholarly_selftest": "6 suites PASS",
+  "enrichment_selftest": "20/20 PASS",
+  "honesty_audits": "scoped-audits-final.json: no conditional-form, axiom-discharge, exfalso or sorry findings; valid PLAIN blocks",
+  "failed_attempts": [
+    "build-01",
+    "build-02",
+    "build-03",
+    "build-04"
+  ],
+  "evidence_grade": "Incremental private-cache wrapper validation and strict axiom-closure guards; not independent clean replay, hosted CI, integration or publication",
+  "remaining": [
+    "Integrator dependency ordering and combined landing validation; root imports unchanged",
+    "Uniform continuous phase-window sampling is supplied, not derived from the experiment",
+    "Dimensionless phase length has no new physical-delay or plate-setting calibration",
+    "The conservative conditional error constant is not claimed sharp",
+    "No cancellation of divergent GPPT integrals or cosmological constrained-clock result",
+    "The Moreva v1 Eq11 discrepancy and source admissions remain preserved",
+    "All old observations, signatures and admissions preserved"
+  ]
+}

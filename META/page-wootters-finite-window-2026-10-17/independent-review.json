@@ -1,0 +1,53 @@
+{
+  "reviewer": "Codex independent read-only source reviewer /root/dashboard_refresh_audit",
+  "review_utc": "2026-10-17T22:42:34.811075+00:00",
+  "result": "PASS",
+  "scope": "Final mathematical and primary-source review bound to frozen source bytes; full-build/package binding is separate.",
+  "base": "d96a5a63cf8f2767d92df261b32d028761e827a5",
+  "worktree": "/home/mischa/.codex/worktrees/page-wootters-finite-window/PhysProof",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/PageWoottersFiniteWindow.lean": "01cfca8e19a600edba6c876e1e528dc72ab85bec1fffcfae3076be0800bc9a9e",
+    "PhysProof/Validation/PageWoottersFiniteWindowBridge.lean": "7bd3f84776e15f2f1b8263353fb9a5f71ed7366cc2d4dce2503780f2966389f0"
+  },
+  "target_snapshot_sha256": {
+    "PhysProof/Physics/Quantum/PageWoottersFiniteWindow.lean": "01cfca8e19a600edba6c876e1e528dc72ab85bec1fffcfae3076be0800bc9a9e",
+    "PhysProof/Validation/PageWoottersFiniteWindowBridge.lean": "7bd3f84776e15f2f1b8263353fb9a5f71ed7366cc2d4dce2503780f2966389f0"
+  },
+  "findings": [
+    "Actual sequential instrument Born masses are averaged before conditioning; inherited initial selection mass1/2 is retained.",
+    "The all-four Fourier decomposition has correct signs and factors. Explicit interval integrals and bounded sine boundary terms derive uniform raw errors9/(32L) and1/(4L), without assuming a response law.",
+    "For L>1 the denominator lower bound(L-1)/(4L)>0 is derived, not assumed, and the conditional outcomes form a normalized nonnegative law.",
+    "The conservative ratio error17/(8(L-1)) follows from the raw errors and denominator bound. No sharpness claim is made.",
+    "Full positive integer periods recover the predecessor probabilities at arbitrary starting phase.",
+    "Length32 gives clock mass at least31/128, normalized conditional probabilities and error at most17/248.",
+    "The actual short window[0,pi/4] at zero delay has rawHV3/16+1/(2pi), two positive clock masses1/4\u00b11/(2pi), and conditional(3pi+8)/(4pi+8)>3/4. Thus the control is populated and does not exploit null conditioning.",
+    "All predecessor tracked source files are unchanged relative to the exact base; the additive files have13 strict guards and no new admission tokens."
+  ],
+  "scope_limits": [
+    "Continuous uniform phase sampling over the specified window and dimensionless length are supplied model assumptions, not inferred experimental plate distributions or duration calibration.",
+    "L>1 is sufficient for a uniform denominator bound, not necessary for every populated window.",
+    "The short-window control shows the finite model differs from its complete-period average; it does not diagnose experimental bias or refute full constrained-clock dynamics.",
+    "The Moreva v1 Eq11 printed mismatch and all previous uncertainty, observer-label, state-identification, tomography and Wheeler-DeWitt limits remain preserved."
+  ],
+  "primary_source": {
+    "url": "https://arxiv.org/html/1310.4691v1",
+    "doi": "10.1103/PhysRevA.89.052122",
+    "pdf_sha256": "4ae84e0205fcfb5eb5b81ae5c2051ddea68791b8bd4b7fa35a63c3e68d0b8dce",
+    "text_sha256": "bfe3ac57fcda4f6c1464623a477d798b15550906c985c2b9970476e3d4207394",
+    "audit": "Exact primary cache rehashed and live primary reopened this batch; Appendix Eq7-13 inspected."
+  },
+  "preserved_predecessor_source_count": 778,
+  "observed_target_evidence": {
+    "attempt": "build-05",
+    "exit": 0,
+    "jobs": 8314,
+    "source_frozen": true,
+    "log_sha256": "20e99ebb3985b7dcfa402b8b66841f9c019c892339ec47d03c5865a0749ce3cb",
+    "guards": 13,
+    "owned_source_warnings": [],
+    "reviewer_ran_build": false
+  },
+  "full_build_reviewed": false,
+  "package_binding_reviewed": false,
+  "actions": "Read-only review and retained target/snapshot checks; wrote only this private audit receipt."
+}

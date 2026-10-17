@@ -1,0 +1,112 @@
+/- @dashboard
+id: page_wootters_finite_window_bridge
+label: Populated finite-window bounds and short-window control
+domain: quantum_info
+phase: 10
+difficulty: medium
+blocks: unified_validation
+blockedBy: page_wootters_finite_window
+desc: Certifies a long finite window and an exact short-window departure from the period law.
+relevance: Positive conditioning mass alone does not justify complete-period averaging.
+ref: Moreva et al., Time from quantum entanglement: an experimental illustration (2014)
+url: https://arxiv.org/html/1310.4691v1
+-/
+
+/- PLAIN
+A window of phase length 32 has a positive clock-event population and a
+controlled error for every starting phase. A shorter window gives a different
+conditional probability even though both clock-event populations are positive.
+These are exact ideal-model comparisons, not new experimental error bars.
+confidence: 88
+breaks: Phase length and uniform sampling are stipulated; plate settings are not calibrated here.
+-/
+
+import PhysProof.Physics.Quantum.PageWoottersFiniteWindow
+
+/-!
+The Moreva v1 Eq.11 discrepancy and all earlier empirical admissions are
+preserved. The source's random plate choices do not establish continuous
+uniform sampling on these stipulated windows. No cosmological clock or
+physical delay calibration follows from the dimensionless phase calculation.
+-/
+
+set_option autoImplicit false
+noncomputable section
+namespace PhysProof.Validation.PageWoottersFiniteWindowBridge
+open PhysProof.Quantum.PageWoottersTwoTimeInstrument
+open PhysProof.Quantum.PageWoottersFiniteWindow
+
+/-- An inhabited finite window with a nontrivial uniform error bound. -/
+theorem length32_certificate (a δ : ℝ) (b j : Fin 2) :
+    31/128 ≤ windowClock a 32 δ b ∧
+    |windowConditional a 32 δ b j-conditional δ b j| ≤ 17/248 ∧
+    (∑ j, windowConditional a 32 δ b j) = 1 := by
+  refine ⟨?_,?_,(windowConditional_distribution a 32 δ b (by norm_num)).2⟩
+  · have h := (windowClock_lower a 32 δ b (by norm_num)).2
+    norm_num at h
+    exact h
+  · have h := windowConditional_error a 32 δ b j (by norm_num)
+    norm_num at h
+    exact h
+
+/-- The full-period predecessor is recovered at arbitrary start for two periods. -/
+theorem two_periods_exact (a δ : ℝ) (b j : Fin 2) :
+    windowJoint a (4*Real.pi) δ (b,j) = averagedJoint δ (b,j) := by
+  simpa only [Nat.cast_ofNat, show (2:ℝ)*(2*Real.pi) = 4*Real.pi by ring] using
+    full_periods_exact a δ 2 (by norm_num) b j
+
+lemma short_cos_two : cosineWindow 0 (Real.pi/4) 2 0 = 2/Real.pi := by
+  unfold cosineWindow
+  rw [show (2:ℝ)*(0+Real.pi/4)+0 = Real.pi/2 by ring,Real.sin_pi_div_two]
+  norm_num
+  ring
+
+lemma short_cos_four : cosineWindow 0 (Real.pi/4) 4 0 = 0 := by
+  unfold cosineWindow
+  rw [show (4:ℝ)*(0+Real.pi/4)+0 = Real.pi by ring,Real.sin_pi]
+  norm_num
+
+theorem short_window_masses :
+    windowJoint 0 (Real.pi/4) 0 (0,1) = 3/16+1/(2*Real.pi) ∧
+    windowClock 0 (Real.pi/4) 0 0 = 1/4+1/(2*Real.pi) ∧
+    windowClock 0 (Real.pi/4) 0 1 = 1/4-1/(2*Real.pi) := by
+  have hL : Real.pi/4 ≠ 0 := by positivity
+  rw [windowJoint_formula _ _ _ _ _ hL,windowClock_formula _ _ _ _ hL,
+    windowClock_formula _ _ _ _ hL]
+  norm_num [center,clockSign,systemSign,short_cos_two,short_cos_four]
+  constructor
+  · ring
+  · constructor <;> ring
+
+/-- A short uniform window differs from the full-period law, with no null conditioning. -/
+theorem short_window_control :
+    0 < windowClock 0 (Real.pi/4) 0 0 ∧
+    0 < windowClock 0 (Real.pi/4) 0 1 ∧
+    windowConditional 0 (Real.pi/4) 0 0 1 = (3*Real.pi+8)/(4*Real.pi+8) ∧
+    conditional 0 0 1 < windowConditional 0 (Real.pi/4) 0 0 1 := by
+  have hm := short_window_masses
+  have hc : windowConditional 0 (Real.pi/4) 0 0 1 =
+      (3*Real.pi+8)/(4*Real.pi+8) := by
+    rw [windowConditional,hm.1,hm.2.1]
+    field_simp
+    ring
+  refine ⟨?_,?_,hc,?_⟩
+  · rw [hm.2.1]; positivity
+  · rw [hm.2.2]
+    have hf : 1/(2*Real.pi) < (1/4:ℝ) := by
+      apply (div_lt_iff₀ (by positivity : 0 < 2*Real.pi)).mpr
+      nlinarith [Real.pi_gt_three]
+    linarith
+  · rw [hc,conditional_HV]
+    norm_num
+    apply (lt_div_iff₀ (by positivity : 0 < 4*Real.pi+8)).mpr
+    nlinarith
+
+#check length32_certificate
+#check short_window_control
+assert_pure_kernel length32_certificate
+assert_pure_kernel two_periods_exact
+assert_pure_kernel short_window_masses
+assert_pure_kernel short_window_control
+
+end PhysProof.Validation.PageWoottersFiniteWindowBridge

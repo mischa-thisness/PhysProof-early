@@ -1,0 +1,29 @@
+{
+  "audit_utc": "2026-10-17T22:32:10.478959+00:00",
+  "mode": "read-only conceptual and primary-source audit; no build",
+  "base": "d96a5a63cf8f2767d92df261b32d028761e827a5",
+  "source_sha256": {
+    "/home/mischa/.codex/worktrees/page-wootters-two-time/PhysProof/PhysProof/Physics/Quantum/PageWoottersTwoTimeInstrument.lean": "8e8634c7f3f36e750b7f8fd4db914db6aacf8b9ca474aa1a7f56973d059fd040",
+    "/home/mischa/.codex/worktrees/page-wootters-two-time/PhysProof/PhysProof/Validation/PageWoottersTwoTimeBridge.lean": "e03cdf48e81f080184b60c9502e8c3257ee0a210c5909667342426832d5c1bff",
+    "/home/mischa/.codex/worktrees/page-wootters-two-time/PhysProof/META/page-wootters-two-time-2026-10-17/source-audit.md": "0d751e8a88f6aaae8c4e66a12082f3c4806eacf9896e5bb79216fabd8a21c9aa",
+    "/home/mischa/.codex/worktrees/page-wootters-two-time/PhysProof/META/page-wootters-two-time-2026-10-17/primary-inputs.json": "4ff9126cbf600c383e8b3e84abd74f0f626974112001b27a58957dc609513534"
+  },
+  "primary_cache_sha256": {
+    "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof21/page-wootters-sources/moreva-v1.pdf": "4ae84e0205fcfb5eb5b81ae5c2051ddea68791b8bd4b7fa35a63c3e68d0b8dce",
+    "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof21/page-wootters-sources/moreva-v1.txt": "bfe3ac57fcda4f6c1464623a477d798b15550906c985c2b9970476e3d4207394"
+  },
+  "primary_url": "https://arxiv.org/html/1310.4691v1",
+  "primary_live_page_reopened": true,
+  "candidate_observed_sha256": {
+    "/home/mischa/.codex/worktrees/page-wootters-finite-window/PhysProof/PhysProof/Physics/Quantum/PageWoottersFiniteWindow.lean": "b44326a3732a108465bf39997340a065e134eb164db9c1a08f6f6f61715ceff0"
+  },
+  "candidate_final_build_binding": false,
+  "report": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof25/batch10-protocol-audit-2224/page-wootters-report.md",
+  "report_sha256": "a7ca73fa260fb7b06f6e12431f71a281cafbad68d77d5ee14bef4dd9b6a9f012",
+  "conceptual_result": "PASS, final source-bound review pending",
+  "core_routed_manuals": "14 current manuals byte-identical to preceding fully read batch; science-audit reread",
+  "science_audit_sha256": "8e836a2d62a9ac775bd09f402440afb0f25d2097cf16bfc5d12637640e9543f4",
+  "diagnostics": [
+    "Initial PW bridge hash lookup used nonexistent QuantumInfo path; corrected to PhysProof/Validation/PageWoottersTwoTimeBridge.lean. No input source changed."
+  ]
+}
