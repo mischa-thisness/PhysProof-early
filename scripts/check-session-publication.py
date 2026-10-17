@@ -149,7 +149,11 @@ def fetch_json(base: str, endpoint: str, timeout: float, max_bytes: int):
 def source(path: Path, references: dict) -> str:
     resolved = path.resolve()
     raw = resolved.read_bytes()
-    references[str(resolved)] = {"path": str(resolved), "sha256": digest(raw)}
+    sha = digest(raw)
+    previous = references.get(str(resolved))
+    if previous is not None and previous.get("sha256") != sha:
+        raise ValueError("reference changed between captures: " + str(resolved))
+    references[str(resolved)] = {"path": str(resolved), "sha256": sha}
     # Match Python text-mode publication's universal newline decoding.
     return raw.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
 
