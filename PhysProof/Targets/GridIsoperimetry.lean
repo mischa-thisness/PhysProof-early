@@ -310,7 +310,7 @@ theorem vonNeumannEntropy_le_half_log_boundary_sq {q : ℕ} (Ω : State L q) (h�
     have hp := mul_le_mul_of_nonneg_right hiso hlog
     nlinarith
 
-/-! ## (7) Cut-connectedness of the open grid and bounded-perimeter linear law -/
+/-! ## (7) Cut-connectedness of the open grid and algebraic corollary for capped-perimeter regions -/
 
 /-- The graph-cut boundary of any grid region is nonnegative. -/
 theorem boundary_nonneg (A : Finset (Vertex L)) : 0 ≤ boundary A := by
@@ -358,9 +358,11 @@ theorem vonNeumannEntropy_eq_zero_of_boundary_eq_zero {q : ℕ} (Ω : State L q)
   · exact vonNeumannEntropy_empty Ω hΩ
   · exact vonNeumannEntropy_univ Ω hΩ
 
-/-- **Bounded-perimeter linear area law.** On any regime of regions with perimeter
-`boundary A ≤ B`, every normalized state satisfies the linear boundary bound
-`vonNeumannEntropy Ω A ≤ ((log q / 2) * B) * boundary A` uniformly in `L`. -/
+/-- **Trivial algebraic corollary of the boundary-squared bound when `boundary A ≤ B` (not an area law).**
+Rewriting `boundary A ^ 2 ≤ B * boundary A` in `vonNeumannEntropy_le_half_log_boundary_sq` gives
+`vonNeumannEntropy Ω A ≤ ((log q / 2) * B) * boundary A` for every unit vector `Ω`, with no
+Hamiltonian, ground-state, or spectral-gap hypothesis and with a prefactor proportional to the
+perimeter cap `B`. -/
 theorem vonNeumannEntropy_le_linear_boundary_of_boundary_le {q : ℕ} (Ω : State L q)
     (hΩ : ‖Ω‖ = 1) {A : Finset (Vertex L)} {B : ℝ} (hB : boundary A ≤ B) :
     vonNeumannEntropy Ω A ≤ (Real.log q / 2 * B) * boundary A := by
@@ -689,9 +691,10 @@ theorem boundary_eq_of_boundary_symmDiff_eq_zero {A B : Finset (Vertex L)}
   rw [hb] at habs
   exact sub_eq_zero.mp (abs_nonpos_iff.mp habs)
 
-/-- **Linear-perimeter entropy bound in a symmetric-difference ball:**
+/-- **Capped-perimeter entropy corollary in a symmetric-difference ball (not an area law):**
 if `B` has perimeter at most `b` and `A` lies within symmetric-difference boundary distance `c` of
-`B`, then `A` satisfies a linear area law with constant `(log q / 2) * (b + c)`. -/
+`B`, then `boundary A ≤ b + c` gives `vonNeumannEntropy Ω A ≤ ((log q / 2) * (b + c)) * boundary A`
+for every unit vector `Ω`, with prefactor growing with `b + c`. -/
 theorem vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_le {q : ℕ} (Ω : State L q)
     (hΩ : ‖Ω‖ = 1) {A B : Finset (Vertex L)} {b c : ℝ}
     (hB : boundary B ≤ b) (hd : boundary (symmDiff A B) ≤ c) :
@@ -699,9 +702,9 @@ theorem vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_le {q : ℕ} (
   apply vonNeumannEntropy_le_linear_boundary_of_boundary_le Ω hΩ
   linarith [boundary_le_add_boundary_symmDiff A B]
 
-/-- **Linear-perimeter entropy transfer across zero-distance equivalence classes:**
-if `boundary B ≤ b` and `boundary (symmDiff A B) = 0`, then `A` satisfies the same linear area law
-`vonNeumannEntropy Ω A ≤ ((log q / 2) * b) * boundary A`. -/
+/-- **Capped-perimeter entropy corollary across zero-distance equivalence classes (not an area law):**
+if `boundary B ≤ b` and `boundary (symmDiff A B) = 0`, then `boundary A ≤ b` gives
+`vonNeumannEntropy Ω A ≤ ((log q / 2) * b) * boundary A` for every unit vector `Ω`. -/
 theorem vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_eq_zero {q : ℕ}
     (Ω : State L q) (hΩ : ‖Ω‖ = 1) {A B : Finset (Vertex L)} {b : ℝ}
     (hB : boundary B ≤ b) (hd : boundary (symmDiff A B) = 0) :
@@ -797,7 +800,8 @@ theorem mutualInformation_eq_of_boundary_symmDiff_eq_zero [NeZero L] {q : ℕ}
   · rw [mutualInformation_compl_left Ω hΩ, vonNeumannEntropy_compl Ω hΩ]
     exact Or.inr rfl
 
-/-- **Bounded-perimeter linear mutual-information bound:** if `boundary A ≤ bA` and `boundary B ≤ bB`,
+/-- **Capped-perimeter mutual-information corollary (for every unit vector, not an area law):**
+if `boundary A ≤ bA` and `boundary B ≤ bB`,
 then `I_Ω(A : B) ≤ (log q / 2 * bA) * boundary A + (log q / 2 * bB) * boundary B`. -/
 theorem mutualInformation_le_linear_boundary_of_boundary_le {q : ℕ} (Ω : State L q)
     (hΩ : ‖Ω‖ = 1) {A B : Finset (Vertex L)} {bA bB : ℝ}
@@ -929,12 +933,14 @@ theorem abs_conditionalEntropy_le_half_log_add_boundary_sq {q : ℕ} (Ω : State
 /-! ## Quantum conditional mutual information and tripartite interaction information
 
 Building on `conditionalEntropy` and `mutualInformation`, we formalize quantum conditional mutual
-information `I_Ω(A : B | C) := S_Ω(A | C) - S_Ω(A | B ∪ C)` and the Kitaev–Preskill / Levin–Wen
-tripartite interaction information `I₃(A : B : C) := I_Ω(A : B) + I_Ω(A : C) - I_Ω(A : B ∪ C)`.
-We prove the 4-term and 7-term inclusion–exclusion expansions, full $S_3$ permutation symmetry of
-`tripartiteInformation`, the pure-state 4-partition vanishing theorem
-`I₃(A : B : (A ∪ B)ᶜ) = 0` for disjoint `A, B` (and the resulting duality
-`I_Ω(A : B | (A ∪ B)ᶜ) = I_Ω(A : B)`), and uniform boundary-squared bounds on `|I_Ω(A : B | C)|`. -/
+information `I_Ω(A : B | C) := S_Ω(A | C) - S_Ω(A | B ∪ C)` and tripartite interaction information
+`I₃(A : B : C) := I_Ω(A : B) + I_Ω(A : C) - I_Ω(A : B ∪ C)` for arbitrary regions and every unit
+vector `Ω` on the open `L × L` grid. We prove the 4-term and 7-term inclusion–exclusion expansions,
+full $S_3$ permutation symmetry of `tripartiteInformation`, the pure-state 4-partition vanishing
+identity `I₃(A : B : (A ∪ B)ᶜ) = 0` for disjoint `A, B` (from `S_Ω(Xᶜ) = S_Ω(X)`, giving
+`I_Ω(A : B | (A ∪ B)ᶜ) = I_Ω(A : B)`), and boundary-squared bounds on `|I_Ω(A : B | C)|`. As above,
+these identities hold for every unit vector with no Hamiltonian, ground-state, or spectral-gap
+hypothesis and do not contribute to `uniform_area_law_unconditional`. -/
 
 /-- **Quantum conditional mutual information** `I_Ω(A : B | C) := S_Ω(A | C) - S_Ω(A | B ∪ C)`
 between regions `A` and `B` conditioned on `C` in a lattice state `Ω`. -/
@@ -1009,8 +1015,10 @@ theorem conditionalMutualInformation_subset_right {q : ℕ} (Ω : State L q)
   unfold conditionalMutualInformation
   rw [conditionalEntropy_subset Ω (Finset.subset_union_left : A ⊆ A ∪ C), sub_zero]
 
-/-- **Tripartite quantum interaction information (Kitaev–Preskill topological entanglement
-functional)** `I₃(A : B : C) := I_Ω(A : B) + I_Ω(A : C) - I_Ω(A : B ∪ C)`. -/
+/-- **Tripartite interaction information**
+`I₃(A : B : C) := I_Ω(A : B) + I_Ω(A : C) - I_Ω(A : B ∪ C)` for arbitrary regions `A, B, C` and
+state `Ω` (combinatorially the inclusion–exclusion combination of `S_Ω`, with no area-law or
+topological-order assumption). -/
 noncomputable def tripartiteInformation {q : ℕ} (Ω : State L q)
     (A B C : Finset (Vertex L)) : ℝ :=
   mutualInformation Ω A B + mutualInformation Ω A C - mutualInformation Ω A (B ∪ C)
