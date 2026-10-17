@@ -1,0 +1,13 @@
+{
+  "task": "claude-cameron-martin-retire-2026-10-16",
+  "author": "Claude Fable worker loop",
+  "kind": "full-build-receipt",
+  "worktree": "/home/mischa/projects/PhysProof/.worktrees/claude-cameron-martin-retire",
+  "source_head": "d5cffecfb7b06d8b37bf985287eedfa6d6daa92f",
+  "command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 nice -n 10 bash scripts/lake-build.sh",
+  "exit": 0,
+  "jobs": 9072,
+  "log": {"path": "META/claude-cameron-martin-retire-2026-10-16/full-build.log.gz", "sha256": "f05f35a454a7152f4ca4d8c3c0f5a361752ca084eae01fe2d21ba6609bdd76dd"},
+  "limits": "Full wrapper build of the whole library in this worktree at source_head; upstream modules replay from the reflinked cache. It is a local build receipt, not a kernel replay (envcheck) and not an integration receipt.",
+  "recorded_at": "2026-10-17T04:48:35Z"
+}
