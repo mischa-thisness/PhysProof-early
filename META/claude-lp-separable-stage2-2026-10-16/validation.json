@@ -113,5 +113,17 @@
     "Regenerate the dotfile stores (.sorry-db, .axiom-*.json, .contagion-db, census) via the normal lifecycle; none were touched here.",
     "Push branch claude/lp-separable-stage2 (coordinator pushes; nothing was pushed from the worktree). Merge after stage 1 (its tip is this branch's base)."
   ],
-  "recorded_at": "2026-10-17T05:00:02Z"
+  "recorded_at": "2026-10-17T05:00:02Z",
+  "polish": {
+    "commit": "c56b2ff08",
+    "on_commit": "7633454ce",
+    "changed": [
+      "PhysProof/Mathlib/LpSeparable.lean",
+      "PhysProof/Physics/QFT/FreeField/ScalarField.lean"
+    ],
+    "what": "docstring-only: stage-1 instance docstrings and the LpSeparable header no longer say the axiom still stands; the ScalarField module docstring's stale sorry'd-linearity sentence now names segalFieldFn_map_add, freeScalarField_fieldMap_map_smul_axiom (a theorem) and freeScalarField_fieldMap_map_add_yields_false",
+    "rebuild": "LpSeparable 2023 jobs, FockSpace 8273 jobs, ScalarField 8314 jobs, all exit 0 (polish-stage2.log in the coordinator scratchpad; not archived)",
+    "recorded_at": "2026-10-17T05:11:43Z"
+  },
+  "commit": "7633454ce61d819bc41f45310e04c0c47307e5ae"
 }
