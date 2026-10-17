@@ -1,0 +1,60 @@
+{
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/AharonovBohmVisibility.lean": "478a8f7a9a02f430cc31368b361f00ef20c57950bc74a68ad55141208f742abc",
+    "PhysProof/Validation/QuantumInfo/AharonovBohmVisibilityBridge.lean": "e12e2e249d7ee2d70473839b21d4fb014d9d07e235f5e16c44f6978c9380a2e9"
+  },
+  "checks": [
+    {
+      "name": "dashboard-yaml",
+      "exit": 0,
+      "summary": "dashboard-yaml-lint: 2/2 valid, 0 errors, 0 warnings"
+    },
+    {
+      "name": "conditional-form",
+      "command": [
+        "python3",
+        "scripts/detect-conditional-form.py",
+        "--root",
+        "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof45/ab-scope-check/PhysProof",
+        "--json"
+      ],
+      "exit": 0,
+      "stats": {
+        "total_theorems": 29,
+        "conditional_count": 0,
+        "tautological_count": 0,
+        "done_counted": 0,
+        "done_counted_undisclosed": 0,
+        "done_counted_allowlisted": 0
+      }
+    },
+    {
+      "name": "axiom-discharge",
+      "command": [
+        "python3",
+        "scripts/detect-axiom-discharge.py",
+        "--root",
+        "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof45/ab-scope-check/PhysProof",
+        "--json"
+      ],
+      "exit": 0,
+      "stats": {
+        "total_findings": 0
+      }
+    },
+    {
+      "name": "exfalso-vacuous",
+      "command": [
+        "python3",
+        "scripts/detect-exfalso-vacuous.py",
+        "--root",
+        "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof45/ab-scope-check/PhysProof",
+        "--json"
+      ],
+      "exit": 0,
+      "stats": {
+        "total_findings": 0
+      }
+    }
+  ]
+}
