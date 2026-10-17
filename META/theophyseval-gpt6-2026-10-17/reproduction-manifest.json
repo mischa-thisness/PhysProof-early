@@ -1,23 +1,27 @@
 {
   "schema_version": 1,
-  "captured_utc": "2026-10-17T17:40:32.579340+00:00",
+  "captured_utc": "2026-10-17T18:29:36.360330+00:00",
   "scope": "fixed local-result assembly snapshot before official grades; live execution receipts separate",
   "base_commit": "5dd1fec875bca46e4a78c1936f4999d69168072e",
-  "assembly_head_before_root_artifact_commit": "bf9a1e846621a92a1092e7163845e258a9f5c123",
+  "assembly_head_before_root_artifact_commit": "52a55470c2bc46cedf1ec9dad208f3c023c291c3",
   "components": {
     "sources": {
-      "commit": "184287205b017f6edc254245d5031d755ac33456",
+      "commit": "bdb323e195323e9c8903e3b524e02691bb9428f7",
       "path": "META/theophyseval-gpt6-sources-2026-10-17"
     },
     "formal": {
-      "commit": "e406a6acf90521d720c70c37b23d5b4999ed1713",
-      "Lean_last_edit_commit": "1c36d531d216d4552493e689cad840f7de4e08fc",
-      "path": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean"
+      "commit": "6fdf8a6602917ebaa5c9390c448ff23c207ed93c",
+      "Lean_last_edit_commit": "229afc803f5072f52c9e5252529dab9e24865ca2",
+      "path": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
+      "compilation_theorem_count": 43,
+      "current_source_fresh_replay": "deferred; see a2d-kernel-replay-receipt.json",
+      "prior_fresh_replay_source_sha256": "1608563417b0590f4e995f3034722b62c130819a6f37398c32211f2f7fdb8604",
+      "prior_fresh_replay_theorem_count": 38
     },
     "numerics": {
-      "commit": "f644b4fa1b42bf4852bdf33db85dab98702002ee",
+      "commit": "1d3b98638eb0ba16055901612d8e0b87603188de",
       "path": "META/theophyseval-gpt6-numerics-2026-10-17",
-      "scope": "numerical results plus synthetic harness assurance"
+      "scope": "Original local numerical results, band review, guarded DFT harness validation and exact official problem identity map"
     }
   },
   "source_files_sha256": {
@@ -26,12 +30,23 @@
     "META/theophyseval-gpt6-2026-10-17/band_symbolic.py": "fb4ab3fb88b8607cd861c79e001f8c13ad0192b408d3b95e7b99b5994f0e2e71",
     "META/theophyseval-gpt6-2026-10-17/band-symbolic-results.json": "bca0426999f63bb72d4b78c5458032a2ffac48ffe2288639edbe11d718b2efaa",
     "META/theophyseval-gpt6-2026-10-17/local-answer-freeze.json": "672871a93129f352585b2f2ccceb790bdb2eeb9d91454deca4123e9b0692c3ab",
-    "PhysProof/Validation/TheoPhysEvalGPT6Test.lean": "1608563417b0590f4e995f3034722b62c130819a6f37398c32211f2f7fdb8604"
+    "PhysProof/Validation/TheoPhysEvalGPT6Test.lean": "753ddacc4d69b90ccf6818336b6f0b420b6e0a293bc63ccb5abb4a33fe268c34",
+    "META/theophyseval-gpt6-2026-10-17/a4b_structural_checks.py": "97c8f3d803d2c7c5a0c8838281d0c046bdb4ac5a1555bc1ac96ea413c77d5f52",
+    "META/theophyseval-gpt6-2026-10-17/a4b-structural-checks.json": "3a10e656e6466f8466d227bad24a2b4c43bd93d5eec5a402c924590cfef3ede5",
+    "META/theophyseval-gpt6-2026-10-17/a4b-partial-freeze.json": "bf0bba67314832615fe1b467e9be9add85f674949aef07b2f924a5a724b2d672",
+    "META/theophyseval-gpt6-2026-10-17/a4b_structural_followup.py": "7ef35eca15dec11b9cc59126ba8fcdba949f1a836e32d7d14001aecabe351546",
+    "META/theophyseval-gpt6-2026-10-17/a4b-structural-followup.json": "5817bc6f88ea167faf1fd9a940f62c8558e153fc0af975e82dd72fc7aeeeb988",
+    "META/theophyseval-gpt6-2026-10-17/a4b-followup-freeze.json": "0bcc8678444ae87062d625adab8c85d51f1353e1915c73223fafa0efa7cce6ee",
+    "META/theophyseval-gpt6-2026-10-17/official-postfreeze-audit-plan.json": "0f7158d1262e074e5f414fa323cea5dc295dae00c8c984b272090600f2140397",
+    "META/theophyseval-gpt6-numerics-2026-10-17/problem-identity-mapping.json": "b61cb7502bea46006749e05c1077b6f9ff935b5ac8c53b5134936ca7af68ace0",
+    "META/theophyseval-gpt6-sources-2026-10-17/three-state-provenance.json": "20a2f57ff161bbb87061c140dfb92cc619dbf271fdb612861e857d23ec0f3d7a",
+    "META/theophyseval-gpt6-sources-2026-10-17/three-state-validation.json": "88fe1eb1945ec2c31ffce833acbb57ce6bece0d69a8f84d6ad9b69073eb4fcba"
   },
   "model": "gpt-6-astra",
   "reasoning_effort": "ultra",
   "official_dataset_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
-  "formal_full_build_inputs": "META/theophyseval-gpt6-lean-2026-10-17/full-build-source-manifest.json",
+  "formal_full_build_inputs": "META/theophyseval-gpt6-lean-2026-10-17/a2d-build-source-manifest.json",
   "Python_environment": "Python3.13.12 for root and band-review calculations; worker requirements and receipts identify their separate versions",
-  "canonical_landing": "not yet established"
+  "canonical_landing": "not yet established",
+  "previous_snapshot": "reproduction-manifest-20261017T174032.json"
 }

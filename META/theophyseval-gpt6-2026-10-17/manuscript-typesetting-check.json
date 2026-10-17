@@ -1,26 +1,40 @@
 {
-  "checked_utc": "2026-10-17T18:02:57.132082+00:00",
-  "source_sha256": "4ad3a45b44946152e44293838f7d00911fa24eec4fe964b895319ca1ae0392ed",
-  "builtin_compile": "failed: uncached bundle cannot be fetched by built-in compiler",
-  "host_check": "Tectonic typesetting to XDV only; no replacement PDF generated",
+  "checked_utc": "2026-10-17T18:32:26.049682+00:00",
+  "source_sha256": "6c86bfb4f2cc50d888391f8a0f365f9d1cc12130aac7678dfbed98cfa7635a2a",
+  "builtin_compile": "Unavailable: uncached v33 bundle fetch failed in built-in compiler",
+  "host_check": "XDV typesetting only; no new PDF",
   "command": [
     "/usr/lib/chatgpt/resources/tectonic/tectonic",
     "--untrusted",
-    "--only-cached",
     "--outfmt",
     "xdv",
     "--keep-logs",
     "--outdir",
-    "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/paper-source-check-20261017T1803",
+    "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/paper-source-check-20261017T183223",
     "/home/mischa/.codex/worktrees/theophyseval-gpt6/PhysProof/Papers/theophyseval-gpt6/main.tex"
   ],
+  "environment_overrides": {
+    "FONTCONFIG_FILE": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/paper-source-check-20261017T183207/fonts.conf",
+    "FONTCONFIG_PATH": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/paper-source-check-20261017T183207"
+  },
   "exit_code": 0,
-  "private_output": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/paper-source-check-20261017T1803",
+  "private_output": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/paper-source-check-20261017T183223",
   "pdf_files_generated": 0,
-  "overfull_warning_lines": [],
+  "xdv_files_generated": 1,
+  "overfull_or_error_lines": [],
   "output_sha256": {
-    "main.log": "47c5b951a097608d28107cb61e6a1e7893c09c3f1000ae5d1b81d00b13e9c0cb",
-    "main.xdv": "d6d7afa97a849a6be8591955f7f60be8a9dc5f4b2e12fc1bbb2bcf17545c7818",
-    "compiler.log": "3b16fe344e636c9f17efa67b521729c897a233f83db84b23996ca13ac210914c"
-  }
+    "compiler.log": "ee28ebd037bacfe55bf2ea750ea8d3e74a56933022997506b95958e7dd99678a",
+    "main.log": "31b094adc47c55fd6593dcea1ca5ac25b55fc3f08723dd020e255c744d3b37e4",
+    "main.xdv": "7b35d7b45fb8041b83ef5eed4e1535be79bfce9083e51c6a5c68a84c698babb5"
+  },
+  "limitations": [
+    "Process-local font discovery uses cached bundle fonts; system Fontconfig compatibility warnings may remain",
+    "This does not repair built-in preview infrastructure",
+    "No source replacement or alternate PDF was generated"
+  ],
+  "retained_failed_attempt": "manuscript-typesetting-font-failure.json",
+  "retained_failed_attempts": [
+    "manuscript-typesetting-font-failure.json",
+    "manuscript-typesetting-missing-font.json"
+  ]
 }
