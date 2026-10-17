@@ -5,9 +5,9 @@ import PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded
 /-!
 # Two-state spectral correlations and zero-energy subtraction
 
-The bounded Borel calculus gives a sharp exponential estimate for matrix
-elements of the spectral Laplace operator on a gapped spectral band. The
-operator is identified with the existing diagonal `spectralLaplaceB`.
+The bounded Borel calculus gives an exponential estimate for matrix
+elements of the spectral Laplace operator on a gapped spectral band. Its diagonal
+matrix elements equal the existing `spectralLaplaceB` (`correlation_diag`).
 
 Nonnegative spectral support and an empty interval `(0, Δ)` identify the
 complement of the zero-energy projection with the band `[Δ, ∞)`. Subtracting
@@ -15,6 +15,15 @@ the zero-energy contribution therefore gives a decaying two-state correlation.
 Calling this a vacuum subtraction requires the separately stated identification
 of the zero-energy projection with the vacuum line. No OS reconstruction,
 pointwise Schwinger kernel, or Yang--Mills mass-gap construction is asserted.
+In the general theorems the PVM `E` is arbitrary (`correlation_diag_eq_schwingerTwoPointB`
+takes it from a given `WightmanTheory`), and nonnegative spectral support and the empty
+interval `(0, Δ)` are hypotheses on it. For the PVM of a `WightmanTheory` on a nontrivial
+space, nonnegative spectral support is the imported theorem
+`WightmanTheory.spectralMeasureH_vanishes_below_zero`; the empty interval `(0, Δ)` is not
+derived for it. The only PVM constructed in this file is the two-level model `TwoLevel.pvm`
+below, which is not a lattice model, and it is the only PVM for which this file proves both
+conditions (the gap with `Δ = 1`). No lattice or Wilson transfer operator is identified with
+`laplaceOp`, and neither condition is derived for any lattice operator.
 -/
 
 /- PLAIN
@@ -67,8 +76,9 @@ theorem correlation_diag_eq_schwingerTwoPointB {FieldIndex : Type*}
     correlation qft.spectralMeasureH.pvm v v τ hτ = schwingerTwoPointB qft v τ :=
   correlation_diag qft.spectralMeasureH.pvm v τ hτ
 
-/-- Restricting the Laplace symbol to energies at least `Δ` supplies the sharp
-bound `exp (-Δ * τ)`. This does not assume the desired correlation estimate. -/
+/-- Restricting the Laplace symbol to energies at least `Δ` supplies the bound
+`exp (-Δ * τ)`, attained at `x = Δ` when `Δ ≥ 0`. This does not assume the desired
+correlation estimate. -/
 theorem restricted_symbol_bound {τ Δ : ℝ} (hτ : 0 ≤ τ) (x : ℝ) :
     ‖(Ici Δ).indicator (fun _ => (1 : ℂ)) x * laplaceKernelC τ x‖ ≤
       Real.exp (-Δ * τ) := by
@@ -103,8 +113,10 @@ theorem norm_laplaceOp_le_of_gapped (E : BorelPVM H) {τ Δ : ℝ} (hτ : 0 ≤ 
   rw [hv', offDiagOpB_bound_irrel E g hm hm hb (restricted_symbol_bound hτ)]
   exact norm_offDiagOpB_apply_le_sharp E g hm (restricted_symbol_bound hτ) v
 
-/-- Sharp off-diagonal spectral decay, with no spectral hypothesis on the
-left state. The right state is explicitly supported at energies at least `Δ`. -/
+/-- Off-diagonal spectral bound by `exp (-Δ * τ)`, with no spectral hypothesis on the left
+state. The right state is explicitly supported at energies at least `Δ`; no sign of `Δ` is
+assumed, so this is decay in `τ` only when `0 < Δ`. For `Δ = 1` the two-level model attains
+the bound (`TwoLevel.correlation_excited` with `TwoLevel.excited_norm`). -/
 theorem norm_correlation_le_of_gapped (E : BorelPVM H) {τ Δ : ℝ} (hτ : 0 ≤ τ)
     (u : H) {v : H} (hv : (E.proj (Ici Δ) measurableSet_Ici).toClm v = v) :
     ‖correlation E u v τ hτ‖ ≤ Real.exp (-Δ * τ) * ‖u‖ * ‖v‖ := by
@@ -226,7 +238,7 @@ theorem sub_zeroEnergy_eq_centered (E : BorelPVM H) (u v : H) (τ : ℝ) (hτ : 
       change _ = inner ℂ (u - zeroProjection E u) _
       rw [inner_sub_left, hz, sub_zero]
 
-/-- Exponential decay after removing the entire zero-energy part, with a sharp
+/-- Exponential decay after removing the entire zero-energy part, with a
 prefactor using both centered states. The assumptions state spectral support
 and an empty interval, not the desired correlation bound. -/
 theorem norm_sub_zeroEnergy_le (E : BorelPVM H) {Δ τ : ℝ} (hΔ : 0 < Δ) (hτ : 0 ≤ τ)
@@ -249,7 +261,14 @@ theorem norm_sub_vacuum_le (E : BorelPVM H) (Ω : H) (_hΩnorm : ‖Ω‖ = 1)
   simpa only [centered, hΩ, inner_smul_right, mul_comm (inner ℂ Ω v)] using
     norm_sub_zeroEnergy_le E hΔ hτ hneg hgap u v
 
-/-! ## Semigroup Law, Self-Adjoint Square Root, and Discrete Transfer-Step Decay -/
+/-! ## Semigroup law, half-step factorization, and decay at natural-number multiples of a time step
+
+In this section `T(τ)` abbreviates `laplaceOp E τ hτ`, the bounded Borel calculus of the
+given `BorelPVM` `E` applied to the symbol `laplaceKernelC τ`, that is
+`λ ↦ exp (-τ * max λ 0)`; the first two lemmas concern that symbol alone. The letter `T`
+does not refer to a transfer matrix. The PVM `E` is an input, not a construction, and
+nothing in this section identifies `laplaceOp` with a lattice or Wilson transfer
+operator. -/
 
 /-- At Euclidean time `τ = 0`, the clamped Laplace symbol is identically `1`. -/
 theorem laplaceKernelC_zero : laplaceKernelC 0 = fun _ : ℝ => (1 : ℂ) := by
@@ -303,9 +322,13 @@ theorem laplaceOp_isSelfAdjoint (E : BorelPVM H) (τ : ℝ) (hτ : 0 ≤ τ) :
     (laplaceKernelC_continuous τ).measurable (norm_laplaceKernelC_le_one hτ)
     (fun _ => Complex.conj_ofReal _)
 
-/-- **Explicit Half-Step Square-Root Factorization (`T(τ) = T(τ/2) ∘ T(τ/2)`):**
-The self-adjoint operator `laplaceOp E (τ / 2) (div_nonneg hτ zero_le_two)` is an exact
-Borel-grade square root of `laplaceOp E τ hτ`. -/
+/-- **Half-Step Factorization (`T(τ) = T(τ/2) ∘ T(τ/2)`):**
+The operator `laplaceOp E (τ / 2) (div_nonneg hτ zero_le_two)`, self-adjoint by
+`laplaceOp_isSelfAdjoint`, squares to `laplaceOp E τ hτ`; this is the only sense of
+`sqrt` in the name, and positivity or uniqueness of this square root is not proved here.
+The proof is `laplaceOp_add` at `τ / 2`: the factorization exists because the operator
+is defined through the given PVM `E`, and it says nothing about operators that are not
+presented this way. -/
 theorem laplaceOp_eq_comp_sqrt (E : BorelPVM H) (τ : ℝ) (hτ : 0 ≤ τ) :
     laplaceOp E τ hτ =
       (laplaceOp E (τ / 2) (div_nonneg hτ zero_le_two)).comp
@@ -314,9 +337,10 @@ theorem laplaceOp_eq_comp_sqrt (E : BorelPVM H) (τ : ℝ) (hτ : 0 ≤ τ) :
   congr 1
   ring
 
-/-- **Discrete Transfer-Step Power Identity (`(T(a))^n = T(n · a)`):**
-Iterating the single-step transfer operator `laplaceOp E a ha` `n` times equals the
-Laplace operator at Euclidean time `(n : ℝ) * a`. -/
+/-- **Power Identity (`(T(a))^n = T(n · a)`):**
+The `n`-th power of the Laplace operator `laplaceOp E a ha` at Euclidean time step `a`
+equals the Laplace operator at Euclidean time `(n : ℝ) * a`. Here `E` is an arbitrary
+`BorelPVM`; `laplaceOp E a ha` is not identified with a lattice transfer operator. -/
 theorem laplaceOp_pow_nat (E : BorelPVM H) {a : ℝ} (ha : 0 ≤ a) (n : ℕ) :
     (laplaceOp E a ha) ^ n =
       laplaceOp E ((n : ℝ) * a) (mul_nonneg (Nat.cast_nonneg n) ha) := by
@@ -333,9 +357,12 @@ theorem laplaceOp_pow_nat (E : BorelPVM H) {a : ℝ} (ha : 0 ≤ a) (n : ℕ) :
     push_cast
     ring
 
-/-- **Discrete `n`-Step Geometric Correlation Decay After Zero-Energy Subtraction:**
-At `n` discrete transfer steps of lattice spacing `a ≥ 0`, the zero-energy-subtracted
-two-state matrix element of `(laplaceOp E a ha) ^ n` contracts by `(Real.exp (-Δ * a)) ^ n`. -/
+/-- **Geometric Bound in `n` After Zero-Energy Subtraction:**
+For a Euclidean time step `a ≥ 0`, the zero-energy-subtracted two-state matrix element
+of `(laplaceOp E a ha) ^ n` is bounded by `(Real.exp (-Δ * a)) ^ n` times the norms of
+the centered states; this is decay in `n` only when `0 < a` (at `a = 0` the factor is `1`).
+Nonnegative spectral support (`hneg`), `0 < Δ` (`hΔ`) and the empty interval `(0, Δ)`
+(`hgap`) are hypotheses of the theorem, not properties derived for any lattice operator. -/
 theorem norm_sub_zeroEnergy_pow_nat_le (E : BorelPVM H) {Δ a : ℝ} (hΔ : 0 < Δ) (ha : 0 ≤ a)
     (hneg : E.proj (Iio 0) measurableSet_Iio = OrthogonalProjection.zero)
     (hgap : E.proj (Ioo 0 Δ) measurableSet_Ioo = OrthogonalProjection.zero)
@@ -351,9 +378,16 @@ theorem norm_sub_zeroEnergy_pow_nat_le (E : BorelPVM H) {Δ a : ℝ} (hΔ : 0 < 
     ring
   rwa [hexp] at h
 
-/-- **Discrete `n`-Step Geometric Correlation Decay After Rank-One Vacuum Subtraction:**
-At `n` discrete transfer steps of spacing `a ≥ 0`, the vacuum-subtracted two-state
-matrix element of `(laplaceOp E a ha) ^ n` contracts by `(Real.exp (-Δ * a)) ^ n`. -/
+/-- **Geometric Bound in `n` After Rank-One Vacuum Subtraction:**
+For a Euclidean time step `a ≥ 0`, the vacuum-subtracted two-state matrix element of
+`(laplaceOp E a ha) ^ n` is bounded by `(Real.exp (-Δ * a)) ^ n` times the norms of the
+vacuum-subtracted states; this is decay in `n` only when `0 < a` (at `a = 0` the factor
+is `1`). As in `norm_sub_vacuum_le`, identifying the zero-energy
+projection with the line through `Ω` is the explicit hypothesis `hΩ`; nonnegative
+spectral support (`hneg`), `0 < Δ` (`hΔ`) and the empty interval `(0, Δ)` (`hgap`) are
+likewise hypotheses of the theorem. The normalization `hΩnorm` is not used by the
+proof; it is kept only so that `hΩ` describes a rank-one projection (the sibling
+`norm_sub_vacuum_le` marks the same binder `_hΩnorm`). -/
 theorem norm_sub_vacuum_pow_nat_le (E : BorelPVM H) (Ω : H) (hΩnorm : ‖Ω‖ = 1)
     (hΩ : ∀ v, zeroProjection E v = (inner ℂ Ω v) • Ω)
     {Δ a : ℝ} (hΔ : 0 < Δ) (ha : 0 ≤ a)

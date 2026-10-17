@@ -410,7 +410,10 @@ def record_build(root, receipt_path, log_path=Path('.last-build-output'),
             raise ValueError('The wrapper build log is empty')
         if fingerprint(root) != source_hash:
             raise ValueError('Sources changed while recording the build')
-        receipt = dict(exit_code=0, command='bash scripts/lake-build.sh', author='Codex',
+        # Record the seat that ran the build; unknown attribution stays unknown
+        # (docs/SESSION-CONTINUITY.md) rather than defaulting to one seat.
+        author = os.environ.get('PHYSPROOF_AGENT', '').strip() or 'unrecorded'
+        receipt = dict(exit_code=0, command='bash scripts/lake-build.sh', author=author,
             checked_at=datetime.now(timezone.utc).isoformat(), source_fingerprint=source_hash,
             log=str(saved.relative_to(root)), log_sha256=hashlib.sha256(full_log).hexdigest(),
             full_log_sha256=hashlib.sha256(full_log).hexdigest(),

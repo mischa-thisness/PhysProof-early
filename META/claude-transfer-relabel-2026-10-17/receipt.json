@@ -1,0 +1,97 @@
+{
+ "schema_version": 1,
+ "task": "claude-transfer-relabel-2026-10-17",
+ "investigation_id": "claude-transfer-relabel-2026-10-17",
+ "author": "Claude (project-thread correction worker)",
+ "session_id": null,
+ "branch": "claude/transfer-relabel-2026-10-17",
+ "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+ "recorded_at": "2026-10-17T17:14:40+00:00",
+ "authorization": "Mischa, 2026-10-17: \"do all of this\" (project chat, answering the coordinator menu for the Gemini Wilson review: lane 1 = this correction branch); integrator = Gemini loop (Mischa, project thread, 2026-10-17 14:30 UTC); road widening \"1. yes\" and renames \"2. later\" (project thread, 2026-10-17 16:48:49 UTC).",
+ "scope": "Docstring and comment corrections only in four Lean files; one script attribution fix; durable project records under META/claude-project/ and this folder. No Lean statement, identifier, proof or import changed.",
+ "owned_paths": [
+  "PhysProof/Physics/QFT/Constructive/WilsonOSTransferKernel.lean",
+  "PhysProof/Physics/QFT/Constructive/WilsonTransferSquareRoot.lean",
+  "PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean",
+  "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
+  "scripts/build-unified-validation.py",
+  "META/claude-project/gemini-wilson-review-2026-10-17.md",
+  "META/claude-project/tree-status-2026-10-15.md",
+  "META/claude-project/gemini-loop-prompt-2026-10-17.md",
+  "META/claude-transfer-relabel-2026-10-17/"
+ ],
+ "statement_preservation": {
+  "method": "META/claude-transfer-relabel-2026-10-17/strip_lean.py compares the non-comment token stream (nesting-aware block comments, line comments, string literals kept) of each edited file against the base blob; mutation-tested (changing one keyword or inserting one tactic is reported as CODE DIFFERS).",
+  "results": {
+   "PhysProof/Physics/QFT/Constructive/WilsonOSTransferKernel.lean": {
+    "non_comment_tokens_vs_base": "CODE IDENTICAL",
+    "lines_added": 142,
+    "lines_removed": 57
+   },
+   "PhysProof/Physics/QFT/Constructive/WilsonTransferSquareRoot.lean": {
+    "non_comment_tokens_vs_base": "CODE IDENTICAL",
+    "lines_added": 137,
+    "lines_removed": 72
+   },
+   "PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean": {
+    "non_comment_tokens_vs_base": "CODE IDENTICAL",
+    "lines_added": 55,
+    "lines_removed": 21
+   },
+   "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean": {
+    "non_comment_tokens_vs_base": "CODE IDENTICAL",
+    "lines_added": 71,
+    "lines_removed": 29
+   }
+  }
+ },
+ "review_basis": {
+  "report": "META/claude-project/gemini-wilson-review-2026-10-17.md",
+  "edit_process": "one editor per file working from the verified findings; two independent skeptics per file (accuracy; preservation and residual overclaims); a fix pass; then a final two-skeptic pass whose six blocking wording problems were applied before the builds below."
+ },
+ "validation": [
+  {
+   "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonOSTransferKernel PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot PhysProof.Physics.QFT.Constructive.SpectralCorrelationDecay PhysProof.Physics.QFT.Constructive.WilsonEvenTorusRectangleTower",
+   "started": "2026-10-17T17:10:52Z",
+   "exit_code": 0,
+   "jobs": 8378,
+   "log": "META/claude-transfer-relabel-2026-10-17/module-build.log.gz",
+   "log_gz_sha256": "298c73c356271891434875fd4253697380b1844cac226f9e1cb1ce2c8ddf55f0",
+   "log_sha256_uncompressed_trace_lines_removed": "ad04dbabea3a00b06bb83d87c383916f5f2d2fe439404da4eb004b33ee78c9cf"
+  },
+  {
+   "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh",
+   "started": "2026-10-17T17:11:31Z",
+   "exit_code": 0,
+   "jobs": 9079,
+   "log": "META/claude-transfer-relabel-2026-10-17/full-build.log.gz",
+   "log_gz_sha256": "26a222ff30fbc578c012583ba14438819157b5eb9cef31d124193bcec0afd62d",
+   "log_sha256_uncompressed_trace_lines_removed": "936d6e0798990d7ec41df6388b49b8beb1edea71ceb80b7d12ca7e7f0dcbb02e"
+  },
+  {
+   "command": "python3 tests/test-unified-build-receipts.py",
+   "result": "30 tests OK"
+  },
+  {
+   "command": "python3 tests/test-unified-validation.py",
+   "result": "9 failures, identical with the unmodified script at the base (stale authored reviews: stale_review vs reviewed_bound); not caused by this change"
+  }
+ ],
+ "build_notes": [
+  "Warnings in the four edited modules are all pre-existing at the base: three over-100-character lines (WilsonTransferSquareRoot two, WilsonOSTransferKernel one) and the unused binder hΩnorm in SpectralCorrelationDecay.norm_sub_vacuum_pow_nat_le.",
+  "The single sorryAx line in the full log is the pre-existing positive control in CompassionateDecisionAudit.lean.",
+  "Builds ran in the worker worktree with its own reflinked .lake/build; upstream package oleans resolve from the main checkout .lake/packages (read-only, same pins). Local source-tree evidence, not an exact-commit replay."
+ ],
+ "integrator_requests": [
+  "Integrate this branch at the submitted SHA (full wrapper build and smoke at integration), then close the task with coordination.py integrate.",
+  "No PhysProof.lean change is needed: no module was added or removed.",
+  "Register trivialOSKernelDecomposition (TransferMatrix.lean:1016) as a stub structure in .refused-escapes.json so the degenerate-witness detector flags done theorems closing an OSKernelDecomposition existential through it, exempting the inhabitation guard osKernelDecomposition_nonempty.",
+  "Record Mischa's approval of the road-2026-10-13-001 widening (C0-C2) in .roads.json, citing META/claude-transfer-relabel-2026-10-17/road-widening-approval.md.",
+  "Carry out the record, store and detector items in META/claude-project/gemini-loop-prompt-2026-10-17.md (session 956 authorship, s957-s964 overclaims, area-law proved events, .sorry-db, progress stores, road fields, detector re-runs).",
+  "The unused binder hΩnorm (SpectralCorrelationDecay.lean, norm_sub_vacuum_pow_nat_le) is left in place: removing or renaming it changes the declaration's signature, which this docstring-only change does not do."
+ ],
+ "deferred": [
+  "Renames of the overclaiming public identifiers (wilsonTransferKernel_*, wilsonEvenTransferKernel_*, fluctuationProj, openHalvesBlock_heatBath_squareRoot, effective_stringTension_even_box_bounds, module names): Mischa chose \"later\", after this branch is integrated.",
+  "WilsonTransferL2SquareRoot.lean and GridIsoperimetry.lean docstrings: scopes held by submitted Gemini tasks; assigned to the Gemini loop in the prompt."
+ ]
+}
