@@ -1,0 +1,231 @@
+
+Untitled-enrichment audit (offline, no API calls)
+  entries whose citation cannot support ANY title match, yet carry an identifier: 56
+  Each is a probable mis-graft from the pre-s738 matcher. Verify by
+  resolving the identifier and comparing the real title to the citation.
+
+  PhysProof/Foundations/QuantumDarwinism/Einselection.lean  (5)
+    10.1103/PhysRevD.24.1516
+      ← Zurek 1981
+        title tokens: ['zurek']
+    10.1103/RevModPhys.75.715
+      ← Zurek 2003
+        title tokens: ['zurek']
+    10.1038/nphys1202
+      ← Zurek 2009
+        title tokens: ['zurek']
+    10.1103/RevModPhys.75.715
+      ← Zurek (2003), §II.C, Eq. (2.26)
+        title tokens: ['zurek']
+    10.1103/RevModPhys.75.715
+      ← Zurek (2003), §II.C
+        title tokens: ['zurek']
+
+  PhysProof/Foundations/QuantumDarwinism/Envariance.lean  (4)
+    10.1103/PhysRevA.71.052105
+      ← Zurek 2005
+        title tokens: ['zurek']
+    10.1103/RevModPhys.75.715
+      ← Zurek 2003
+        title tokens: ['zurek']
+    10.1017/9781009552868
+      ← Zurek 2025
+        title tokens: ['zurek']
+    10.1038/nphys1202
+      ← Zurek (2005, 2009)
+        title tokens: ['zurek']
+
+  PhysProof/Physics/Quantum/BekensteinBound.lean  (4)
+    10.1103/PhysRevD.23.287
+      ← Bekenstein 1981
+        title tokens: ['bekenstein']
+    10.1088/0264-9381/25/20/205021
+      ← Casini 2008
+        title tokens: ['casini']
+    10.1088/1126-6708/1999/07/004
+      ← Bousso 1999
+        title tokens: ['bousso']
+    10.1103/PhysRevD.7.2333
+      ← Bekenstein 1973
+        title tokens: ['bekenstein']
+
+  PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean  (3)
+    10.1007/BF01456804
+      ← Weyl 1912
+        title tokens: ['weyl']
+    10.1007/978-1-4612-0653-8
+      ← Bhatia 1997
+        title tokens: ['bhatia']
+    10.1007/bf02551274
+      ← Cybenko 1989
+        title tokens: ['cybenko']
+
+  PhysProof/Foundations/Probability/BornRuleFromBits.lean  (3)
+    10.1103/PhysRevA.71.052105
+      ← Zurek 2005
+        title tokens: ['zurek']
+    10.1512/iumj.1957.6.56050
+      ← Gleason 1957
+        title tokens: ['gleason']
+    10.1016/S0019-9958(64)90223-2
+      ← Solomonoff 1964
+        title tokens: ['solomonoff']
+
+  PhysProof/Foundations/QuantumDarwinism/Redundancy.lean  (3)
+    10.1038/nphys1202
+      ← Zurek 2009
+        title tokens: ['zurek']
+    10.1038/nphys1202
+      ← Zurek (2009), Eq. (1)
+        title tokens: ['zurek']
+    10.1038/nphys1202
+      ← Zurek (2009), §2, Eq. (3)
+        title tokens: ['zurek']
+
+  PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean  (3)
+    10.1103/PhysRevLett.122.010403
+      ← Le & Olaya-Castro 2019
+        title tokens: ['olaya-castro']
+    10.22331/q-2021-11-08-571
+      ← Korbicz 2021
+        title tokens: ['korbicz']
+    10.1103/PhysRevLett.122.010403
+      ← Le & Olaya-Castro (2019), Theorem 1
+        title tokens: ['olaya-castro']
+
+  PhysProof/Geometry/FiberBundle/Connection.lean  (3)
+    10.1002/9781118165584
+      ← [Kobayashi-Nomizu Vol. I, §I.4](https://doi.org/10.1002/9781118165584)
+        title tokens: ['kobayashi-nomizu']
+    10.1201/9781315275826
+      ← [Nakahara §10.3](https://doi.org/10.1201/9781315275826)
+        title tokens: ['nakahara']
+    10.1002/9781118165584
+      ← [Kobayashi-Nomizu Vol. I, Theorem II.3.1](https://doi.org/10.1002/9781118165584)
+        title tokens: ['kobayashi-nomizu']
+
+  PhysProof/Targets/DigitalPhysicsBootstrap.lean  (3)
+    10.1147/rd.53.0183
+      ← Landauer 1961
+        title tokens: ['landauer']
+    10.1023/A:1024443232206
+      ← Fredkin 2003
+        title tokens: ['fredkin']
+    2407.07171v3
+      ← Carneiro 2024
+        title tokens: ['carneiro']
+
+  PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean  (2)
+    10.1016/S0019-9958(64)90223-2
+      ← Solomonoff 1964
+        title tokens: ['solomonoff']
+    quant-ph/0011122
+      ← Schmidhuber 2000
+        title tokens: ['schmidhuber']
+
+  PhysProof/Foundations/CellularAutomata.lean  (2)
+    10.1007/BF01691062
+      ← Hedlund 1969
+        title tokens: ['hedlund']
+    10.1147/rd.53.0183
+      ← Landauer 1961
+        title tokens: ['landauer']
+
+  PhysProof/Geometry/FiberBundle/Curvature.lean  (2)
+    10.1002/9781118165584
+      ← [Kobayashi-Nomizu Vol. I, Proposition II.5.1](https://doi.org/10.1002/9781118165584)
+        title tokens: ['kobayashi-nomizu']
+    10.1002/9781118165584
+      ← [Kobayashi-Nomizu Vol. I, Theorem II.5.4](https://doi.org/10.1002/9781118165584)
+        title tokens: ['kobayashi-nomizu']
+
+  PhysProof/Geometry/Riemannian/HodgeStar.lean  (2)
+    10.1007/978-1-4757-1799-0
+      ← [Warner, Ch. 4, Thm 4.2](https://scholar.google.com/scholar?q=Warner%2C%20Ch.%204%2C%20T
+        title tokens: ['warner']
+    10.1201/9781315275826
+      ← [Nakahara, Eq. (7.171)](https://doi.org/10.1201/9781315275826)
+        title tokens: ['nakahara']
+
+  PhysProof/Physics/Classical/YangMillsClassical.lean  (2)
+    10.1007/978-1-4684-0148-9
+      ← [Bleecker, Ch. 3 Thm 3.3.1](https://store.doverpublications.com/products/9780486445464)
+        title tokens: ['bleecker']
+    10.1007/978-1-4684-0148-9
+      ← [Bleecker, Ch. 3 §3.3](https://store.doverpublications.com/products/9780486445464)
+        title tokens: ['bleecker']
+
+  PhysProof/Targets/ItFromBitUAT.lean  (2)
+    10.1007/bf02551274
+      ← Cybenko 1989
+        title tokens: ['cybenko']
+    10.1016/0893-6080(91)90009-t
+      ← Hornik 1991
+        title tokens: ['hornik']
+
+  PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean  (1)
+    10.1145/321356.321363
+      ← Chaitin 1966
+        title tokens: ['chaitin']
+
+  PhysProof/Foundations/Metatheory/Soundness.lean  (1)
+    2403.14064
+      ← Carneiro 2024
+        title tokens: ['carneiro']
+
+  PhysProof/Foundations/Metatheory/VExpr.lean  (1)
+    2403.14064
+      ← Carneiro 2024
+        title tokens: ['carneiro']
+
+  PhysProof/Foundations/Probability/MartinLofRandomness.lean  (1)
+    10.1007/BF01694181
+      ← Schnorr 1971
+        title tokens: ['schnorr']
+
+  PhysProof/Foundations/ReversibleComputation.lean  (1)
+    10.1147/rd.53.0183
+      ← Landauer 1961
+        title tokens: ['landauer']
+
+  PhysProof/Geometry/FiberBundle/AssociatedBundle.lean  (1)
+    10.1002/9781118165584
+      ← [Kobayashi-Nomizu Vol. I, §I.5](https://doi.org/10.1002/9781118165584)
+        title tokens: ['kobayashi-nomizu']
+
+  PhysProof/Geometry/FiberBundle/PrincipalBundle.lean  (1)
+    10.1201/9781315275826
+      ← [Nakahara, Chapter 9, Section 9.1](https://doi.org/10.1201/9781315275826)
+        title tokens: ['nakahara']
+
+  PhysProof/Physics/CondensedMatter/BlochTheory.lean  (1)
+    10.1007/BF01339455
+      ← Bloch 1929
+        title tokens: ['bloch']
+
+  PhysProof/Physics/QFT/Axioms/PoincareGroup.lean  (1)
+    10.1017/CBO9781139644167
+      ← [Weinberg Vol. I, Appendix C](https://doi.org/10.1017/CBO9781139644167)
+        title tokens: ['weinberg']
+
+  PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean  (1)
+    10.1103/PhysRevLett.30.1346
+      ← Politzer 1973
+        title tokens: ['politzer']
+
+  PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean  (1)
+    10.1103/PhysRevD.10.2445
+      ← Wilson 1974
+        title tokens: ['wilson']
+
+  PhysProof/Targets/ConstructiveProofChain.lean  (1)
+    10.1007/BF01215223
+      ← Balaban 1984-1989
+        title tokens: ['balaban']
+
+  PhysProof/Targets/SpectralGapHierarchy.lean  (1)
+    10.1103/PhysRevD.10.2445
+      ← Wilson 1974
+        title tokens: ['wilson']
+
+  → wrote META/aharonov-bohm-interference-2026-10-17/untitled-audit.json

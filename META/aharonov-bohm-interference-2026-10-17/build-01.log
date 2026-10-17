@@ -1,0 +1,62 @@
+✖ [3286/3286] Building PhysProof.Physics.Quantum.AharonovBohmInterference (12s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/PhysProof/Physics/Quantum/AharonovBohmInterference.lean -o /home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/build/lib/lean/PhysProof/Physics/Quantum/AharonovBohmInterference.olean -i /home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/build/lib/lean/PhysProof/Physics/Quantum/AharonovBohmInterference.ilean -c /home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/build/ir/PhysProof/Physics/Quantum/AharonovBohmInterference.c --setup /home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/build/ir/PhysProof/Physics/Quantum/AharonovBohmInterference.setup.json --json
+error: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:32:47: No applicable extensionality theorem found for type
+  ℂ
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+error: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:35:2: No applicable extensionality theorem found for type
+  ℂ
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+error: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:38:2: No applicable extensionality theorem found for type
+  ℂ
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+warning: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:102:61: This simp argument is unused:
+  Complex.div_re
+
+Hint: Omit it from the simp argument list.
+  simp [probability, amplitude, phase, Complex.normSq_apply, C̵o̵m̵p̵l̵e̵x̵.̵d̵i̵v̵_̵r̵e̵,̵ ̵Complex.div_im, Real.cos_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:102:77: This simp argument is unused:
+  Complex.div_im
+
+Hint: Omit it from the simp argument list.
+  simp [probability, amplitude, phase, Complex.normSq_apply, Complex.div_re, C̵o̵m̵p̵l̵e̵x̵.̵d̵i̵v̵_̵i̵m̵,̵
+  ̵ ̵ ̵ ̵ ̵Real.cos_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:118:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:128:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:144:77: unsolved goals
+α β : ℝ
+⊢ 2⁻¹ * 2⁻¹ + 2⁻¹ * 2⁻¹ = 2⁻¹
+info: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:165:0: PhysProof.AharonovBohmInterference.gauge_transport.{u_1} {V : Type u_1} (c : ℝ) (a : V → V → ℝ) (χ : V → ℝ) (p : ℕ → V)
+  (n : ℕ) : transport c (gauge a χ) p n = transport c a p n * phase (c * (χ (p n) - χ (p 0)))
+info: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:166:0: PhysProof.AharonovBohmInterference.path_fringe.{u_1} {V : Type u_1} (c θ : ℝ) (a : V → V → ℝ) (p q : ℕ → V) (n m : ℕ) :
+  Complex.normSq ((transport c a p n + phase θ * transport c a q m) / 2) =
+    (1 + Real.cos (c * (action a p n - action a q m) - θ)) / 2
+error: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:169:0: assert_pure_kernel failed: 'PhysProof.AharonovBohmInterference.transport_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:171:0: assert_pure_kernel failed: 'PhysProof.AharonovBohmInterference.gauge_transport' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:172:0: assert_pure_kernel failed: 'PhysProof.AharonovBohmInterference.relative_transport' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:173:0: assert_pure_kernel failed: 'PhysProof.AharonovBohmInterference.same_endpoints_gauge_invariant' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:178:0: assert_pure_kernel failed: 'PhysProof.AharonovBohmInterference.path_fringe' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:179:0: assert_pure_kernel failed: 'PhysProof.AharonovBohmInterference.path_fringe_gauge_invariant' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:180:0: assert_pure_kernel failed: 'PhysProof.AharonovBohmInterference.orthogonal_records_flat' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:182:0: assert_pure_kernel failed: 'PhysProof.AharonovBohmInterference.diamond_destructive' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:183:0: assert_pure_kernel failed: 'PhysProof.AharonovBohmInterference.populated_controls' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.Quantum.AharonovBohmInterference
+error: build failed

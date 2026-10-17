@@ -1,0 +1,8 @@
+{
+  "exfalso_findings": {
+    "PhysProof/Physics/Quantum/AharonovBohmInterference.lean": [],
+    "PhysProof/Validation/QuantumInfo/AharonovBohmInterferenceBridge.lean": []
+  },
+  "unused_hypothesis_review": "The low-confidence he/hbar flags in pair_charge_wrong_control are consumed by field_simp in its nonzero phase identity; no cosmetic premise claim. The enclosing zero-charge control also degenerates harmlessly; the phase identity requires nonzero constants.",
+  "semantic_review": "Transport premise is an edge connection; conclusion is derived probability. Flux/action equality is named physical correspondence, not the probability conclusion. Diamond and nonzero constants instantiate assumptions; controls reject absence of coherent phase contrast."
+}
