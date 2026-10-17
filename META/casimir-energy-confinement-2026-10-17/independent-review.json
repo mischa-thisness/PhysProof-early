@@ -1,0 +1,25 @@
+{
+  "reviewer": "/root",
+  "author": "Codex independent root reviewer",
+  "result": "PASS",
+  "mode": "Read-only mathematical and source review; no reviewer edits or builds",
+  "source_sha256": {
+    "PhysProof/Physics/CondensedMatter/TorsionalEnergy.lean": "676f657d514bfbf28684fd23cb3f558facf5a9603d976bd6d3c7d76202491e8d",
+    "PhysProof/Validation/CondensedMatter/CasimirEnergyBridge.lean": "f93b225c1c06d992e1269450e74281039f95b406717281114a7bf69f2b9e3341"
+  },
+  "scope": [
+    "Actual integrated torque and local C1 positive-gap trajectory construction",
+    "Independent energy conservation and any-interval IVT nonescape",
+    "Nonzero inertia for inertial equation and conservation, positive inertia for barriers",
+    "Moving nonlinear example, unequal barriers and tangent-acceleration falsifier",
+    "Source geometry and local-lifetime limitations"
+  ],
+  "final_diff": "Only correct API typing/proof normalization and explicit zero-inertia/positive-gap documentation; no weakened statements",
+  "limitations": [
+    "Compilation and source-bound full evidence are separate gates",
+    "No global lifetime, period, return time or fitted resonance",
+    "No material force or pressure sign/conversion derivation",
+    "Generic cubic remainder-to-barrier estimate remains future work"
+  ],
+  "attribution": "Parent conceptual review of complete initial candidate and exact-hash final review, 2026-10-17"
+}
