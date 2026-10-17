@@ -1,0 +1,35 @@
+{
+  "audit_utc": "2026-10-17T23:00:05.673310+00:00",
+  "model": "Five iid attempted Option Bool measurements; accept iff K>=3 and no retained false.",
+  "exact_event_mass": "10*a^3*d^2+5*a^4*d+a^5, a=u*p, d=1-u*p-v*(1-p)",
+  "exact_fraction_checks": [
+    {
+      "p": "1/2",
+      "u": "1/2",
+      "v": "1/2",
+      "mass": "51/1024",
+      "decimal": "0.0498046875"
+    },
+    {
+      "p": "1",
+      "u": "1/2",
+      "v": "1/2",
+      "mass": "1/2",
+      "decimal": "0.5"
+    },
+    {
+      "p": "1/2",
+      "u": "9/10",
+      "v": "1/100",
+      "mass": "3206871/8000000",
+      "decimal": "0.400858875"
+    }
+  ],
+  "method": "Independent Python Fraction arithmetic, not a Lean proof or empirical measurement.",
+  "critical_scope": "The <=1/2 null is not setting B RepresentedBiseparable: its sharp ceiling is (5+sqrt5)/8. Therefore51/1024 is a half-null bound or p=1/2 populated control, not uniform B biseparable false-positive control.",
+  "actual_B_boundary_fair_mass_decimal": "0.3547582731332619284002020111379714854632",
+  "B_diagnostic_method": "40-digit Decimal using actual B ceiling.",
+  "conditional_count_support": "D>0 suffices for algebraic factorization; conditional-on-K=k interpretation additionally requires positive binomial count mass.0<D<1 and k<=N suffice; D=1 supports onlyk=N. k=0 has vacuous no-false event, avoided by this rule.",
+  "status": "Rational calculations PASS; witness-null interpretation must retain stated scope.",
+  "review_resolution": "Root acknowledged that applying the p=1/2 example to the existing B boundary was mistaken. That application is rejected; arithmetic remains a valid generic example. Prefer actual B ceiling in final bridge. No experimental data changed and no Lean compilation failed because of this audit finding."
+}
