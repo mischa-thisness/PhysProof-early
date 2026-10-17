@@ -8,9 +8,12 @@ import Mathlib.Util.AssertNoSorry
 `strongCouplingDecayRate β : ℝ≥0∞` is the supremum, in the extended
 nonnegative reals, of every real rate `r` for which the finite-volume uniform
 covariance bound of `abs_covariance_four_uniform` holds with `r` in place of
-`log 2`. The validity predicate `ValidDecayRate β r` is the inner body of the
-already-landed sibling `m2_four_uniform` (`WilsonStrongCouplingExample.lean`)
-at `K := S.card`, `a := r` and fixed `β`: it quantifies over every `N : ℕ`,
+`log 2`. The validity predicate `ValidDecayRate β r` is the inner body of
+`m2_four_uniform` up to binder order (the already-landed sibling in
+`WilsonStrongCouplingExample.lean`, which places `Disjoint`, `SeparatedAt` and
+`S.card ≤ K` after all binders where `ValidDecayRate` interleaves them), at
+`K := S.card`, `a := r` and fixed `β`, whose interval hypotheses `0 ≤ β ≤ β₀`
+become hypotheses of the theorems below: it quantifies over every `N : ℕ`,
 every nonzero `L : ℕ`, disjoint supports `S T`, separation cutoff `m`, bounded
 measurable local observables `F G` and bounds `MF MG`, exactly as
 `abs_covariance_four_uniform` does, with the prefactor pinned to
@@ -53,9 +56,10 @@ class is introduced: this is the M2 hypothesis class.
   from the satisfiable M2 hypothesis class (`square_covariance_le_one_over_36`,
   `four_covariance_le_one_fifth`). Nothing here exhibits a nonzero-covariance
   instance, so no statement says the rate is attained.
-* `WilsonStrongCouplingDecay.decayRate β` is a different, explicit real object
-  with a β-dependent prefactor `12 K q / (1 - 20 q)`; it is not identified with
-  this object.
+* `WilsonStrongCouplingDecay.decayRate β` is a different, explicit real object,
+  `-Real.log (20 * q)` with a β-dependent prefactor `12 K q / (1 - 20 q)`, where
+  `q = activationBound (2 * β)` (`abs_covariance_four_exponential`); it is not
+  identified with this object.
 * The `ℝ≥0∞` supremum is load-bearing: a real `sSup` would send the `β = 0`
   object to `0` (unbounded set) and invert `strongCouplingDecayRate_zero`.
 * Restricted to `d = 4` at this pin.
@@ -76,7 +80,8 @@ with rate `r` in place of `log 2` and the pinned prefactor
 `MF * MG * (3 * S.card / 5)`, for every `N` and every nonzero `L` as in
 `abs_covariance_four_uniform`, all disjoint supports, every separation cutoff
 and every bounded measurable local observable pair. This is the inner body of
-`m2_four_uniform` at `K := S.card`; no free constant appears. -/
+`m2_four_uniform` up to binder order, at `K := S.card` and fixed `β`; no free
+constant appears. -/
 def ValidDecayRate (β r : ℝ) : Prop :=
   ∀ (N L : ℕ) [NeZero L] (S T : Finset (Edge 4 L)), Disjoint S T →
     ∀ (m : ℕ), SeparatedAt S T m →
