@@ -1,0 +1,35 @@
+{
+  "started_at": "2026-10-17T17:19:54.289566+00:00",
+  "base_commit": "6fe3357cd14e9e33dbc41668ed5dd77afdf9c127",
+  "cwd": "/home/mischa/.codex/worktrees/photon-counting-background/PhysProof",
+  "session_id": null,
+  "command_argv": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Validation.QuantumInfo.AntibunchingBackgroundBridge",
+    "PhysProof"
+  ],
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/PhotonCountingBackground.lean": "72b86d02465886bf103429f00d5c54d062797bf580df1686992bb92feffab00c",
+    "PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean": "051cb089e22b89fe5d447bd648aee42633aa5798302f88c65c263a42b1509ca4"
+  },
+  "environment": {
+    "PHYSPROOF_AGENT": "codex",
+    "PHYSPROOF_INVESTIGATION_ID": "photon-counting-background-2026-10-17",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LAKE_QUIET": "1",
+    "LAKE_BUILD_LOG": "META/photon-counting-background-2026-10-17/build-04-full.log"
+  },
+  "unset_environment": [
+    "PHYSPROOF_SESSION_ID"
+  ],
+  "scope": "Full root target plus explicit new bridge; no root import changes",
+  "finished_at": "2026-10-17T17:20:11.887321+00:00",
+  "exit_code": 0,
+  "source_sha256_after": {
+    "PhysProof/Physics/Quantum/PhotonCountingBackground.lean": "72b86d02465886bf103429f00d5c54d062797bf580df1686992bb92feffab00c",
+    "PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean": "051cb089e22b89fe5d447bd648aee42633aa5798302f88c65c263a42b1509ca4"
+  },
+  "source_unchanged": true
+}
