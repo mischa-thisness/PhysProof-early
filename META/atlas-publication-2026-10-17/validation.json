@@ -1,0 +1,52 @@
+{
+  "schema": "atlas-publication-validation-v1",
+  "task": "atlas-publication-2026-10-17",
+  "base": "b081eccee6a7c244c355dc8c832e99184b5d12cb",
+  "branch": "codex/atlas-publication",
+  "sourceFiles": [
+    {
+      "path": "scripts/check-atlas-publication.py",
+      "sha256": "934e3353b360738d5cff7f5b8aba800aaa1ef9618527aa18af5e05a7cd3e9015"
+    },
+    {
+      "path": "tests/test-atlas-publication.py",
+      "sha256": "ebe016c5e23b9cb73b43aa25005b9810be3e724ec3194be656f876f5b2c135a0"
+    },
+    {
+      "path": "scripts/build-proof-atlas.py",
+      "sha256": "c878faba39ac0580076fff600eba6f5cebbee334310278add63bb27399732d9d"
+    },
+    {
+      "path": "scripts/atlas_format.py",
+      "sha256": "6c0e8adae6b9e64d844aea3ddd79b38155e4aeb97c61f058d7eec81b7a44ff4d"
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 -B tests/test-atlas-publication.py -v",
+      "exit": 0,
+      "tests": 24,
+      "evidence": "META/atlas-publication-2026-10-17/tests.log"
+    },
+    {
+      "command": "ast.parse both new Python files",
+      "exit": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit": 0
+    },
+    {
+      "command": "python3 -B scripts/check-atlas-publication.py --expected-dir /home/mischa/projects/PhysProof/.proof-atlas --url https://physproof.thisness.us --output META/atlas-publication-2026-10-17/public-readback-final.json --timeout 10 --budget 90",
+      "exit": 0,
+      "status": "verified",
+      "hash": "56d042de4251",
+      "evidence": "META/atlas-publication-2026-10-17/public-readback-final.json"
+    }
+  ],
+  "notRun": [
+    "Lean build (no Lean changes)",
+    "dashboard build/smoke (no dashboard runtime changes)",
+    "lifecycle/deploy/canonical regeneration (integrator-owned)"
+  ]
+}
