@@ -11,6 +11,7 @@ from collections import Counter
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 
 
@@ -50,7 +51,9 @@ def inspect_job(job, freezes):
                         for path in sorted((base / folder).rglob('*')):
                             if path.is_symlink():
                                 files.append({'path': path.relative_to(trial).as_posix(),
-                                              'symlink_not_followed': True})
+                                              'symlink_not_followed': True,
+                                              'symlink_target_sha256': hashlib.sha256(
+                                                  os.fsencode(os.readlink(path))).hexdigest()})
                             elif path.is_file():
                                 files.append({'path': path.relative_to(trial).as_posix(),
                                               'bytes': path.stat().st_size,
