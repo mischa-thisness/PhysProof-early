@@ -1,0 +1,26 @@
+{
+  "attempt": "build-full-01",
+  "command": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof",
+    "PhysProof.Physics.Quantum.PageWoottersClockPOVM",
+    "PhysProof.Validation.PageWoottersClockPOVMBridge"
+  ],
+  "exit_code": 0,
+  "log": "build-full-01.log",
+  "log_sha256": "2c95c4bc30daedf41e754a3287956254842dbac9e8f5991ae0946a6af05a43d8",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/PageWoottersClockPOVM.lean": "555bfa56264bc75ade86d3c7619cd4d61b1f80ad41b79d2a6c93545b2c1ba412",
+    "PhysProof/Validation/PageWoottersClockPOVMBridge.lean": "8d00a4ea8fa709e00276fb27215e2d038bac7b3100a0690f42e4cae5cfd48c91"
+  },
+  "source_before_sha256": {
+    "PhysProof/Physics/Quantum/PageWoottersClockPOVM.lean": "555bfa56264bc75ade86d3c7619cd4d61b1f80ad41b79d2a6c93545b2c1ba412",
+    "PhysProof/Validation/PageWoottersClockPOVMBridge.lean": "8d00a4ea8fa709e00276fb27215e2d038bac7b3100a0690f42e4cae5cfd48c91"
+  },
+  "source_after_sha256": {
+    "PhysProof/Physics/Quantum/PageWoottersClockPOVM.lean": "555bfa56264bc75ade86d3c7619cd4d61b1f80ad41b79d2a6c93545b2c1ba412",
+    "PhysProof/Validation/PageWoottersClockPOVMBridge.lean": "8d00a4ea8fa709e00276fb27215e2d038bac7b3100a0690f42e4cae5cfd48c91"
+  },
+  "source_frozen": true
+}
