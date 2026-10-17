@@ -1,0 +1,22 @@
+{
+  "task": "thermal-partition-noise-2026-10-17",
+  "author": "Codex thermal partition noise worker",
+  "branch": "codex/thermal-partition-noise",
+  "source_commit": "d06fef52a1f38f8d9d62ddc5132e231533b2bbd6",
+  "source_commit_signature": "G; git verify-commit passed",
+  "dependency_task": "fqhe-partition-noise-2026-10-17",
+  "dependency_commit": "75afc2f4b4f125f24a91e1e3decd0d0d66684e9d",
+  "exact_final_head": "The registry submission pins the subsequent evidence commit; source hashes remain unchanged.",
+  "source_sha256": {
+    "PhysProof/Physics/CondensedMatter/ThermalPartitionNoise.lean": "158f3db4b60863ac2c55c8af3c7ddbd49bb1609605190d647ef414a828469133",
+    "PhysProof/Validation/CondensedMatter/ThermalPartitionBridge.lean": "a679418eb414f0483f9c44ff1c45317cc28b1914c1ef8d1ed0b19bfb80771ad5"
+  },
+  "validation": "Targeted 8273 jobs and full root plus both new targets 9082 jobs PASS; strict pure-kernel guards; root independent review PASS.",
+  "logs_archive_sha256": "8f435b7f310ea91df3217809a8a82882b50b096e70c78e29f067cec6e8a5ee21",
+  "logs_count": 31,
+  "integration_order": [
+    "fqhe-partition-noise-2026-10-17",
+    "thermal-partition-noise-2026-10-17"
+  ],
+  "remaining": "Integrator review/landing, combined checks and publication. No clean replay or hosted CI claimed."
+}
