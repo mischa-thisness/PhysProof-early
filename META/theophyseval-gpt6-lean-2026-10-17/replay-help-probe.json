@@ -1,0 +1,18 @@
+{
+  "recorded_utc": "2026-10-17T17:52:37.377421+00:00",
+  "command": [
+    "lake",
+    "env",
+    "leanchecker",
+    "--help"
+  ],
+  "exit_code": 143,
+  "termination": "SIGTERM sent only to the observed own-checkout leanchecker --help process after verifying PID/cwd/argv",
+  "reason": "The builtin CLI has no help branch and ignores unrecognized flags; --help with no target selects the default project. Probe was stopped rather than treating it as an intended whole-project replay.",
+  "output": "No stdout or stderr received before termination.",
+  "verification_claim": false,
+  "external_independent_checker_probe": {
+    "lean4lean_in_PATH": null,
+    "documented_local_lean4lean_checkout_exists": false
+  }
+}

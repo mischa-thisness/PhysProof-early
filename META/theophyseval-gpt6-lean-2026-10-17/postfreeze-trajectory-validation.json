@@ -1,0 +1,23 @@
+{
+  "files": {
+    "POSTFREEZE-TRAJECTORY-AUDIT.md": "e4f9571bcbfad21034dfc661145d71f2c9913b70ffa12d52e446098419a3f220",
+    "a2d-postfreeze-replay-readiness.json": "52d4f75987a73f598ca976ae3adbdb08ffab753ee5e5ba4d96783fd0e4c6051a",
+    "audit_frozen_trajectories.py": "09ea200e5dbd58e3f05cee2780686b9c0401b90d4076623618afc636c51b13eb",
+    "postfreeze-trajectory-audit.json": "bec3a45505cfbcfd813528d7e4c62aa483022cf513d3a8a57b7e58aca8c59967",
+    "postfreeze-trajectory-findings.json": "863ea1c5ba6b5a554fa9a746f0115ba167ba8cb26dd7c5e06704e8bbf9ef0611",
+    "verify_postfreeze_trajectories.py": "0a70cc996a12cf2893c12891fe69f87f669e80779172f66f8c843ebf0f0ee1ca"
+  },
+  "parent_commit": "6fdf8a6602917ebaa5c9390c448ff23c207ed93c",
+  "recorded_utc": "2026-10-17T22:31:19.460460+00:00",
+  "scope": "New audit files only, after final answer freeze. No Lean source or existing receipts edited.",
+  "validation": {
+    "all_94_trial_freezes_and_result_hashes_passed": true,
+    "deterministic_reproduction_with_pythonhashseed_941": true,
+    "full_frozen_inventory_checks_passed": true,
+    "git_diff_check_passed": true,
+    "no_heavy_Lean_build": true,
+    "no_solver_or_grader_execution": true,
+    "portable_consistency_privacy_checks": 35,
+    "synthetic_screening_controls": 24
+  }
+}
