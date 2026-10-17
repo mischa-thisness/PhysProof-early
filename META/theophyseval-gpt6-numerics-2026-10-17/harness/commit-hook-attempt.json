@@ -1,0 +1,6 @@
+{
+  "attempt": "First normal signed commit attempt",
+  "outcome": "Rejected by gitleaks generic-api-key rule",
+  "finding": "Nine SHA-256 manifest entries whose path contained synthetic-key-marker were flagged; these are hashes of the public SYNTHETIC_ONLY_MARKER fixture, not credentials",
+  "remediation": "Represent file hashes as records with separate path and sha256 fields; no hook bypass or allowlist change"
+}
