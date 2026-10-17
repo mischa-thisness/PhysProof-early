@@ -1,0 +1,177 @@
+ℹ [8265/8273] Replayed PhysProof.Physics.CondensedMatter.JosephsonRelation
+info: PhysProof/Physics/CondensedMatter/JosephsonRelation.lean:298:0: PhysProof.condensate_singlevalued_iff (qOverHbar Φ : ℝ) :
+  cexp (I * ↑(qOverHbar * Φ)) = 1 ↔ ∃ n, qOverHbar * Φ = 2 * Real.pi * ↑n
+info: PhysProof/Physics/CondensedMatter/JosephsonRelation.lean:299:0: PhysProof.flux_quantized (qOverHbar Φ : ℝ) (hq : qOverHbar ≠ 0) (h : cexp (I * ↑(qOverHbar * Φ)) = 1) :
+  ∃ n, Φ = ↑n * (2 * Real.pi / qOverHbar)
+info: PhysProof/Physics/CondensedMatter/JosephsonRelation.lean:300:0: PhysProof.fluxQuantumFemtoWeber_mem_band : fluxQuantumFemtoWeber ∈ Set.Icc (206 / 100) (208 / 100)
+info: PhysProof/Physics/CondensedMatter/JosephsonRelation.lean:301:0: PhysProof.shapiroStepMicroVolt_mem_band : shapiroStepMicroVolt ∈ Set.Icc (206 / 10) (208 / 10)
+info: PhysProof/Physics/CondensedMatter/JosephsonRelation.lean:302:0: PhysProof.josephsonConstantGHzPerVolt_mem_band :
+  josephsonConstantGHzPerVolt ∈ Set.Icc (483597847 / 1000) (483597849 / 1000)
+info: PhysProof/Physics/CondensedMatter/JosephsonRelation.lean:303:0: PhysProof.josephsonConstant_mul_fluxQuantum : josephsonConstantGHzPerVolt * fluxQuantumFemtoWeber = 10 ^ 6
+info: PhysProof/Physics/CondensedMatter/JosephsonRelation.lean:304:0: PhysProof.vonKlitzingConstantOhm : ℝ
+info: PhysProof/Physics/CondensedMatter/JosephsonRelation.lean:305:0: PhysProof.josephsonConstant_sq_mul_vonKlitzing :
+  josephsonConstantGHzPerVolt ^ 2 * vonKlitzingConstantOhm = 4 * 10 ^ 24 / 662607015
+info: PhysProof/Physics/CondensedMatter/JosephsonRelation.lean:306:0: PhysProof.vonKlitzing_determined_by_josephson :
+  vonKlitzingConstantOhm = 4 * 10 ^ 24 / 662607015 / josephsonConstantGHzPerVolt ^ 2
+info: PhysProof/Physics/CondensedMatter/JosephsonRelation.lean:309:0: 'PhysProof.condensate_singlevalued_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/CondensedMatter/JosephsonRelation.lean:310:0: 'PhysProof.flux_quantized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/CondensedMatter/JosephsonRelation.lean:311:0: 'PhysProof.fluxQuantumFemtoWeber_mem_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/CondensedMatter/JosephsonRelation.lean:312:0: 'PhysProof.shapiroStepMicroVolt_mem_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/CondensedMatter/JosephsonRelation.lean:313:0: 'PhysProof.josephsonConstantGHzPerVolt_mem_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/CondensedMatter/JosephsonRelation.lean:314:0: 'PhysProof.josephsonConstant_mul_fluxQuantum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/CondensedMatter/JosephsonRelation.lean:315:0: 'PhysProof.josephsonConstant_sq_mul_vonKlitzing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/CondensedMatter/JosephsonRelation.lean:316:0: 'PhysProof.vonKlitzing_determined_by_josephson' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8267/8273] Replayed PhysProof.Foundations.Units
+warning: PhysProof/Foundations/Units.lean:183:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:184:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:186:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:201:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:204:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:205:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:206:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:207:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:208:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:211:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:212:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:213:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:214:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:218:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:219:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:221:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Foundations/Units.lean:519:0: Quantity.ofReal Dimension.energy 1 : Quantity Dimension.energy
+info: PhysProof/Foundations/Units.lean:520:0: @Quantity.mul : {d e : Dimension} → Quantity d → Quantity e → Quantity (d + e)
+info: PhysProof/Foundations/Units.lean:521:0: @Quantity.cast : {d e : Dimension} → d = e → Quantity d → Quantity e
+warning: PhysProof/Foundations/Units.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:59:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:61:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:62:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:84:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:90:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:94:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:95:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+ℹ [8268/8273] Replayed PhysProof.Validation.Measurement
+info: PhysProof/Validation/Measurement.lean:310:0: PhysProof.Measurement : Type
+info: PhysProof/Validation/Measurement.lean:311:0: PhysProof.Measurement.interval (m : Measurement) : Set ℝ
+info: PhysProof/Validation/Measurement.lean:312:0: PhysProof.Measurement.interval_nonempty (m : Measurement) : ↑m.value - ↑m.uncertainty ≤ ↑m.value + ↑m.uncertainty
+info: PhysProof/Validation/Measurement.lean:313:0: PhysProof.Measurement.value_mem_interval (m : Measurement) : ↑m.value ∈ m.interval
+info: PhysProof/Validation/Measurement.lean:314:0: PhysProof.Measurement.addValues (m1 m2 : Measurement) : Measurement
+info: PhysProof/Validation/Measurement.lean:315:0: PhysProof.Measurement.addValues_interval_contains (m1 m2 : Measurement) (x y : ℝ) (hx : x ∈ m1.interval)
+  (hy : y ∈ m2.interval) : x + y ∈ (m1.addValues m2).interval
+info: PhysProof/Validation/Measurement.lean:316:0: PhysProof.Measurement.scaleValue (q : ℚ) (m : Measurement) : Measurement
+info: PhysProof/Validation/Measurement.lean:317:0: PhysProof.Measurement.scaleValue_interval_contains (q : ℚ) (m : Measurement) (x : ℝ) (hx : x ∈ m.interval) :
+  ↑q * x ∈ (Measurement.scaleValue q m).interval
+info: PhysProof/Validation/Measurement.lean:318:0: PhysProof.Measurement.subValues (m1 m2 : Measurement) : Measurement
+info: PhysProof/Validation/Measurement.lean:319:0: PhysProof.Measurement.subValues_interval_contains (m1 m2 : Measurement) (x y : ℝ) (hx : x ∈ m1.interval)
+  (hy : y ∈ m2.interval) : x - y ∈ (m1.subValues m2).interval
+ℹ [8269/8273] Replayed PhysProof.Validation.Consistency
+info: PhysProof/Validation/Consistency.lean:204:0: PhysProof.Measurement.consistentWith (m : Measurement) (bound : Set ℝ) : Prop
+info: PhysProof/Validation/Consistency.lean:205:0: PhysProof.Measurement.consistentWith_Icc_iff (m : Measurement) (lo hi : ℝ) :
+  m.consistentWith (Set.Icc lo hi) ↔ lo ≤ ↑m.value - ↑m.uncertainty ∧ ↑m.value + ↑m.uncertainty ≤ hi
+info: PhysProof/Validation/Consistency.lean:206:0: PhysProof.Measurement.consistentWith_Icc (m : Measurement) (lo hi : ℝ) (hlo : lo ≤ ↑m.value - ↑m.uncertainty)
+  (hhi : ↑m.value + ↑m.uncertainty ≤ hi) : m.consistentWith (Set.Icc lo hi)
+info: PhysProof/Validation/Consistency.lean:207:0: PhysProof.Measurement.consistentWith_mono {m : Measurement} {B1 B2 : Set ℝ} (h : m.consistentWith B1) (hsub : B1 ⊆ B2) :
+  m.consistentWith B2
+info: PhysProof/Validation/Consistency.lean:208:0: PhysProof.Measurement.disjointFrom (m₁ m₂ : Measurement) : Prop
+info: PhysProof/Validation/Consistency.lean:209:0: PhysProof.Measurement.disjointFrom_of_upper_lt_lower (m₁ m₂ : Measurement)
+  (h : ↑m₁.value + ↑m₁.uncertainty < ↑m₂.value - ↑m₂.uncertainty) : m₁.disjointFrom m₂
+info: PhysProof/Validation/Consistency.lean:210:0: PhysProof.Measurement.disjointFrom_of_upper_lt_lower' (m₁ m₂ : Measurement)
+  (h : ↑m₂.value + ↑m₂.uncertainty < ↑m₁.value - ↑m₁.uncertainty) : m₁.disjointFrom m₂
+info: PhysProof/Validation/Consistency.lean:211:0: PhysProof.Measurement.no_common_value_of_disjoint (m₁ m₂ : Measurement) (hd : m₁.disjointFrom m₂) :
+  ¬∃ x ∈ m₁.interval, x ∈ m₂.interval
+ℹ [8270/8273] Replayed PhysProof.Validation.TestablePrediction
+info: PhysProof/Validation/TestablePrediction.lean:171:0: TestablePrediction : Type u_1 → Type
+info: PhysProof/Validation/TestablePrediction.lean:172:0: @TestablePrediction.isConsistent : {alpha : Type u_1} → [inst : TestablePrediction alpha] → Prop
+info: PhysProof/Validation/TestablePrediction.lean:173:0: @TestablePrediction.falsify : ∀ {alpha : Type u_1} [inst : TestablePrediction alpha] {T : Prop},
+  (T → TestablePrediction.isConsistent) → ¬TestablePrediction.isConsistent → ¬T
+ℹ [8271/8273] Replayed PhysProof.Validation.QuantumInfo.AharonovBohmTest
+info: PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean:177:0: PhysProof.aharonov_bohm_phase_ratio : Measurement
+info: PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean:178:0: PhysProof.aharonov_bohm_phase_ratio_value : ↑aharonov_bohm_phase_ratio.value = 1
+info: PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean:179:0: PhysProof.AharonovBohmTest : Type
+info: PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean:180:0: PhysProof.aharonovBohmTest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean:181:0: PhysProof.aharonov_bohm_no_effect_falsified : ¬aharonov_bohm_phase_ratio.consistentWith (Set.Icc 0 (1 / 2))
+info: PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean:182:0: PhysProof.ab_phase_one_fluxon (e ℏ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) : e / ℏ * fluxQuantumNatural (2 * e) ℏ = Real.pi
+info: PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean:183:0: PhysProof.ab_phase_n_fluxons (n : ℤ) (e ℏ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+  e / ℏ * (↑n * fluxQuantumNatural (2 * e) ℏ) = ↑n * Real.pi
+info: PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean:184:0: PhysProof.ab_phase_even_fluxons_trivial (n : ℤ) (hn : Even n) : ∃ k, ↑n * Real.pi = ↑k * (2 * Real.pi)
+info: PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean:185:0: PhysProof.ab_phase_odd_fluxons_pi (n : ℤ) (hn : Odd n) : ∃ k, ↑n * Real.pi = ↑k * (2 * Real.pi) + Real.pi
+✖ [8272/8273] Building PhysProof.Physics.Quantum.AharonovBohmInterference (7.1s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/PhysProof/Physics/Quantum/AharonovBohmInterference.lean -o /home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/build/lib/lean/PhysProof/Physics/Quantum/AharonovBohmInterference.olean -i /home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/build/lib/lean/PhysProof/Physics/Quantum/AharonovBohmInterference.ilean -c /home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/build/ir/PhysProof/Physics/Quantum/AharonovBohmInterference.c --setup /home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof/.lake/build/ir/PhysProof/Physics/Quantum/AharonovBohmInterference.setup.json --json
+error: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:35:67: No goals to be solved
+error: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:38:67: No goals to be solved
+error: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:167:26: Type mismatch: After simplification, term
+  diamond_destructive
+ has type
+  transport 1 diamond upperPath 2 + transport 1 diamond lowerPath 2 = 0
+but is expected to have type
+  Complex.normSq (transport 1 diamond upperPath 2 + transport 1 diamond lowerPath 2) / (2 * 2) = ?m.110
+info: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:169:0: PhysProof.AharonovBohmInterference.gauge_transport.{u_1} {V : Type u_1} (c : ℝ) (a : V → V → ℝ) (χ : V → ℝ) (p : ℕ → V)
+  (n : ℕ) : transport c (gauge a χ) p n = transport c a p n * phase (c * (χ (p n) - χ (p 0)))
+info: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:170:0: PhysProof.AharonovBohmInterference.path_fringe.{u_1} {V : Type u_1} (c θ : ℝ) (a : V → V → ℝ) (p q : ℕ → V) (n m : ℕ) :
+  Complex.normSq ((transport c a p n + phase θ * transport c a q m) / 2) =
+    (1 + Real.cos (c * (action a p n - action a q m) - θ)) / 2
+error: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:173:0: assert_pure_kernel failed: 'PhysProof.AharonovBohmInterference.transport_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:175:0: assert_pure_kernel failed: 'PhysProof.AharonovBohmInterference.gauge_transport' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:176:0: assert_pure_kernel failed: 'PhysProof.AharonovBohmInterference.relative_transport' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:177:0: assert_pure_kernel failed: 'PhysProof.AharonovBohmInterference.same_endpoints_gauge_invariant' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:182:0: assert_pure_kernel failed: 'PhysProof.AharonovBohmInterference.path_fringe' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:183:0: assert_pure_kernel failed: 'PhysProof.AharonovBohmInterference.path_fringe_gauge_invariant' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/Quantum/AharonovBohmInterference.lean:186:0: assert_pure_kernel failed: 'PhysProof.AharonovBohmInterference.diamond_destructive' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.Quantum.AharonovBohmInterference
+error: build failed
