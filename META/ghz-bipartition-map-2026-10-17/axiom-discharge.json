@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "scripts/detect-axiom-discharge.py",
+    "--root",
+    "<private exact two-file snapshot>",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"generated\": \"2026-10-17T17:51:56.133963+00:00\",\n  \"total_axioms\": 0,\n  \"total_findings\": 0,\n  \"findings\": []\n}\n",
+  "stderr": "",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/GHZBipartitionMap.lean": "0633c765a3003d359c99092d4c1b340a00818174e5e37a6df431a1f665469f15",
+    "PhysProof/Validation/QuantumInfo/GHZBipartitionBridge.lean": "c1756158b13495e49f5c7ce4e77ab38dba19e4a5e745dd355ab7a5a0d3d8b4f0"
+  }
+}

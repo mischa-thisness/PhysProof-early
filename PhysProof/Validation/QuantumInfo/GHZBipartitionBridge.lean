@@ -1,0 +1,74 @@
+/- @dashboard
+id: ghz_bipartition_bridge
+label: Six-qubit GHZ — explicit all-cut fidelity bridge
+phase: 10
+difficulty: medium-hard
+blocks: qd_darwinism_test
+blockedBy: ghz_bipartition_map, ghz_fidelity_witness
+witness_level: declared
+desc: The constructed six-qubit balanced GHZ target excludes every finite mixture of normalized products over nontrivial physical subsets from setting A's recorded fidelity interval. Target decomposition and cut isometries are now definitions and theorems, not supplied premises.
+relevance: Removes the ideal six-qubit target/cut construction gap while retaining the empirical fidelity-identification and statistical limitations.
+ref: Chen et al., Science Bulletin 64, 580–585 (2019); Bourennane et al., Phys. Rev. Lett. 92, 087902 (2004)
+url: https://doi.org/10.1016/j.scib.2019.03.032
+-/
+
+/- PLAIN
+The ideal balanced six-qubit GHZ state now has an explicit split into every
+possible pair of nonempty groups. A finite mixture of product states across
+any of those splits cannot reach fidelity above one-half. Setting A's
+recorded interval starts at 0.857, so it is disjoint from that model class.
+confidence: 100
+breaks: The measured tomography fidelity must refer to this ideal target
+and the same squared-overlap convention. The proof does not reconstruct
+data, derive a confidence level, or certify the nonorthogonal setting B.
+-/
+
+import PhysProof.Physics.Quantum.GHZBipartitionMap
+import PhysProof.Validation.QuantumInfo.QuantumDarwinismTest
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option linter.style.longLine false
+
+open scoped BigOperators
+
+namespace PhysProof
+
+/-! Primary correspondence is inherited from the audited predecessor:
+Chen et al., arXiv:1808.07388, Eq. (1) and §III use a balanced system input
+and five 180° rotations for setting A. This gives the ideal equal zero/one
+six-qubit target represented here. The laboratory state and estimated
+fidelity are not derived from mathematics. Setting B's 72° and 100° local
+rotations remain outside the balanced orthogonal criterion.
+
+The state class below is a finite convex ensemble of explicitly embedded
+product vectors. Any nonempty proper subset is available independently
+for each component; no target identity or cut map is assumed. An equivalence
+to an independently defined density-matrix biseparability predicate and
+infinite-mixture closure are not claimed. All inherited data remain untouched.
+-/
+
+/-- Actual nontrivial six-qubit cuts and normalized products imply exclusion
+from the recorded A interval, using the constructed ideal GHZ target. -/
+theorem qd_A_excludes_explicit_six_qubit_products {J : Type*} [Fintype J]
+    (cuts : J → GHZBipartitionMap.NontrivialCut 6) (weight : J → ℝ)
+    (x : ∀ j, GHZBipartitionMap.LeftSpace (cuts j).val)
+    (y : ∀ j, GHZBipartitionMap.RightSpace (cuts j).val)
+    (hweight : ∀ j, 0 ≤ weight j) (hsum : ∑ j, weight j = 1)
+    (hx : ∀ j, ‖x j‖ = 1) (hy : ∀ j, ‖y j‖ = 1) :
+    GHZFidelityWitness.ensembleFidelity (GHZBipartitionMap.ghz 6) weight
+      (fun j => GHZBipartitionMap.cutProduct (cuts j).val (x j) (y j)) ∉
+      qdPhotonicBranchingFidelityA.interval := by
+  have hbound := GHZBipartitionMap.ghz_product_ensemble_fidelity_le cuts weight x y
+    hweight hsum hx hy
+  intro hmem
+  have hlo := hmem.1
+  norm_num [Measurement.interval, qdPhotonicBranchingFidelityA] at hlo
+  linarith
+
+example : ‖GHZBipartitionMap.ghz 6‖ = 1 := GHZBipartitionMap.ghz_norm (by norm_num)
+
+#check qd_A_excludes_explicit_six_qubit_products
+assert_pure_kernel qd_A_excludes_explicit_six_qubit_products
+
+end PhysProof

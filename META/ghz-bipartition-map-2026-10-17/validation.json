@@ -1,0 +1,172 @@
+{
+  "task": "ghz-bipartition-map-2026-10-17",
+  "author": "Codex",
+  "recorded_utc": "2026-10-17T17:54:03.766488+00:00",
+  "worktree": "/home/mischa/.codex/worktrees/ghz-bipartition-map/PhysProof",
+  "branch": "codex/ghz-bipartition-map",
+  "base_sha": "a3ac18682e7bb443ddabf29cd5cb2b9f30591445",
+  "origin_main_at_start": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+  "dependencies": [
+    {
+      "task": "ghz-fidelity-witness-2026-10-17",
+      "sha": "a3ac18682e7bb443ddabf29cd5cb2b9f30591445",
+      "reason": "Reviewed generic tensor-product fidelity ceiling and preserved A measurement bridge; still submitted, so predecessor source paths remain untouched."
+    }
+  ],
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/GHZBipartitionMap.lean": "0633c765a3003d359c99092d4c1b340a00818174e5e37a6df431a1f665469f15",
+    "PhysProof/Validation/QuantumInfo/GHZBipartitionBridge.lean": "c1756158b13495e49f5c7ce4e77ab38dba19e4a5e745dd355ab7a5a0d3d8b4f0"
+  },
+  "source_sha256_before_full_build": {
+    "PhysProof/Physics/Quantum/GHZBipartitionMap.lean": "0633c765a3003d359c99092d4c1b340a00818174e5e37a6df431a1f665469f15",
+    "PhysProof/Validation/QuantumInfo/GHZBipartitionBridge.lean": "c1756158b13495e49f5c7ce4e77ab38dba19e4a5e745dd355ab7a5a0d3d8b4f0"
+  },
+  "source_sha256_after_full_build": {
+    "PhysProof/Physics/Quantum/GHZBipartitionMap.lean": "0633c765a3003d359c99092d4c1b340a00818174e5e37a6df431a1f665469f15",
+    "PhysProof/Validation/QuantumInfo/GHZBipartitionBridge.lean": "c1756158b13495e49f5c7ce4e77ab38dba19e4a5e745dd355ab7a5a0d3d8b4f0"
+  },
+  "source_unchanged_during_full_build": true,
+  "source_before_receipt": "source-before-full.json",
+  "all_existing_tracked_files_unchanged": true,
+  "root_imports_unchanged": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "targeted_build": {
+    "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=codex-ghz-cut-map PHYSPROOF_INVESTIGATION_ID=ghz-bipartition-map-2026-10-17 LAKE_NO_EMIT=1 LAKE_BUILD_LOG=META/ghz-bipartition-map-2026-10-17/build-07.log bash scripts/lake-build.sh PhysProof.Physics.Quantum.GHZBipartitionMap PhysProof.Validation.QuantumInfo.GHZBipartitionBridge",
+    "exit_code": 0,
+    "jobs": 8350,
+    "log": "build-07.log.gz"
+  },
+  "full_build": {
+    "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=codex-ghz-cut-map PHYSPROOF_INVESTIGATION_ID=ghz-bipartition-map-2026-10-17 LAKE_NO_EMIT=1 LAKE_BUILD_LOG=META/ghz-bipartition-map-2026-10-17/build-full-01.log bash scripts/lake-build.sh PhysProof PhysProof.Validation.QuantumInfo.GHZBipartitionBridge",
+    "exit_code": 0,
+    "jobs": 9082,
+    "log": "build-full-01.log.gz",
+    "console_log": "build-full-01-console.log.gz",
+    "root_linters": 6,
+    "root_linter_errors": 0,
+    "root_declarations": 21861,
+    "root_generated_declarations": 22245,
+    "root_linter_scope": "Unchanged root environment result replayed; the explicit new bridge and its imported theory are built separately in the same wrapper invocation."
+  },
+  "pure_kernel_guards": [
+    {
+      "file": "PhysProof/Physics/Quantum/GHZBipartitionMap.lean",
+      "declaration": "cutIsometry_basis"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZBipartitionMap.lean",
+      "declaration": "branchBit_injective"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZBipartitionMap.lean",
+      "declaration": "branches_orthonormal"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZBipartitionMap.lean",
+      "declaration": "ghz_norm"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZBipartitionMap.lean",
+      "declaration": "cutIsometry_ghz"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZBipartitionMap.lean",
+      "declaration": "left_branches_orthonormal"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZBipartitionMap.lean",
+      "declaration": "right_branches_orthonormal"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZBipartitionMap.lean",
+      "declaration": "cutProduct_norm"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZBipartitionMap.lean",
+      "declaration": "ghz_product_ensemble_fidelity_le"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZBipartitionMap.lean",
+      "declaration": "branches_norm"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZBipartitionMap.lean",
+      "declaration": "cutProduct_branch"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZBipartitionMap.lean",
+      "declaration": "ghz_branch_fidelity"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZBipartitionMap.lean",
+      "declaration": "exampleCuts_different"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZBipartitionMap.lean",
+      "declaration": "three_qubit_mixture_saturates"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZBipartitionMap.lean",
+      "declaration": "three_qubit_self_fidelity"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZBipartitionMap.lean",
+      "declaration": "ghz_cut_product_fidelity_le"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZBipartitionMap.lean",
+      "declaration": "three_qubit_not_product"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZBipartitionMap.lean",
+      "declaration": "empty_side_branches_coincide"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZBipartitionMap.lean",
+      "declaration": "empty_cut_product_control"
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/GHZBipartitionBridge.lean",
+      "declaration": "qd_A_excludes_explicit_six_qubit_products"
+    }
+  ],
+  "new_admissions": 0,
+  "new_axioms": 0,
+  "failed_attempts": {
+    "build-01.log.gz": "Missing DecidableEq generic branch index instance; downstream elaboration errors.",
+    "build-03.log.gz": "Empty-side control simplifier reduced subtype membership to True instead of deriving contradiction.",
+    "build-04.log.gz": "Tried obsolete theorem spelling Finset.not_mem_empty.",
+    "build-05.log.gz": "Empty-side simplifier failure retained.",
+    "build-06.log.gz": "Diagnostic trace retained; resolved with explicit Finset.notMem_empty elimination."
+  },
+  "successful_attempts": [
+    "build-02.log.gz",
+    "build-07.log.gz",
+    "build-full-01.log.gz"
+  ],
+  "checks": {
+    "git_diff_check": 0,
+    "conditional_form": "0 findings across 20 theorems",
+    "axiom_discharge": "0 findings",
+    "exfalso_vacuous": "0 findings",
+    "scholarly_self_test": "6 suites passed",
+    "reference_self_test": "20/20 passed",
+    "untitled_reference_audit": "exit0;56 prior suspected mismatches; report retained and root report restored"
+  },
+  "cache": {
+    "private": true,
+    "seed": "Private reflink of completed ghz-fidelity-witness .lake under donor .lake-build.lock",
+    "shared_writable_symlinks": false,
+    "limit": "Incremental cached build; replay traces may mention donor/canonical paths. No independent cache-free replay or hosted CI claimed."
+  },
+  "review": "review.md",
+  "source_audit": "source-audit.md",
+  "log_archive_index": "log-archive-index.json",
+  "limitations": [
+    "Explicit ideal finite-qubit register and all nonempty proper-subset cut maps are proved; experimental tomography and fidelity calibration are not.",
+    "Finite convex ensembles of cutProduct states; no density-matrix biseparability equivalence or infinite-mixture closure theorem.",
+    "The six-qubit bridge preserves the recorded A interval and is conditional on empirical target/fidelity identification; no new confidence level.",
+    "B retains its different nonorthogonal target; no B-specific threshold or certification.",
+    "Existing admissions and source-audit findings preserved; submission is not integration/publication."
+  ]
+}
