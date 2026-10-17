@@ -1,0 +1,21 @@
+{
+  "recorded_at": "2026-10-17T03:39:28.310164+00:00",
+  "reviewer": "Codex concurrent loop reviewer",
+  "task": "wilson-block-operator-2026-10-16",
+  "stage": "draft source review; compilation pending",
+  "source_path": "PhysProof/Physics/QFT/Constructive/WilsonBlockOperator.lean",
+  "source_sha256": "b1063d27520f3a7b485c55fb921142ff3c937cb64311a2215d883db9ebafab65",
+  "findings": [
+    "The definition is conditional expectation into lpMeas followed by the subspace inclusion, acting on real L2 of the actual interacting Wilson probability.",
+    "The bounded-observable agreement theorem links the abstract projection to the existing normalized Wilson heat bath.",
+    "Norm exactly one follows from fixed constant one; this alone is not a no-gap statement on centered states.",
+    "The explicit centered origin-plaquette state is fixed by a nonempty proper retainedBlock, has zero Wilson mean and is nonzero through the existing strictly positive variance result.",
+    "The final negation excludes all strict factors r < 1 on centered L2 for that specific proper block at every real beta.",
+    "Existing declarations and permanent admissions are unchanged."
+  ],
+  "limitations": [
+    "This source review is not successful compilation.",
+    "The negative control concerns one block, not a sweep or mixture over blocks.",
+    "No physical transfer, continuum, mixing or mass-gap theorem is claimed."
+  ]
+}
