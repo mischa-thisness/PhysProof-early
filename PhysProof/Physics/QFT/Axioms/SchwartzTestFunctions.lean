@@ -832,6 +832,233 @@ theorem SupportedInNegativeTime.spaceReflect {n : ℕ} {f : Test n}
     SupportedInNegativeTime (spaceReflect f) ↔ SupportedInNegativeTime f :=
   ⟨fun h => by simpa using h.spaceReflect, fun h => h.spaceReflect⟩
 
+/-! ## 8. Osterwalder–Schrader reflection-positivity bilinear pairing and pre-Hilbert quotient
+
+In Osterwalder–Schrader reconstruction (Osterwalder–Schrader 1973 §3, 1975 §II; Glimm–Jaffe 1987
+§6.1), a bilinear Schwinger pairing `B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ` induces the
+time-reflected pairing `⟨f, g⟩_{θ, B} := B (timeReflect f) g`. Restricted to the positive-time
+Schwartz subspace `positiveTimeSubmodule n`, this pairs negative-time reflected test functions
+`timeReflect f ∈ negativeTimeSubmodule n` with positive-time test functions
+`g ∈ positiveTimeSubmodule n`.
+
+When `B` satisfies `IsOSReflectionPositive B` (Hermiticity and non-negativity on positive-time
+test functions), `positiveTimeReflectionPairing B` satisfies the Osterwalder–Schrader
+Cauchy–Schwarz inequality `(B (θ f) g)² ≤ B (θ f) f · B (θ g) g`, its null set
+`{f ∈ positiveTimeSubmodule n | B (θ f) f = 0}` is a linear submodule `osNullSubmodule B hB`,
+and the quotient `OSPreHilbert B hB := (positiveTimeSubmodule n) ⧸ (osNullSubmodule B hB)` forms
+the pre-Hilbert space of physical quantum states. -/
+
+/-- The Osterwalder–Schrader reflection-twisted bilinear pairing
+`⟨f, g⟩_{θ, B} := B (timeReflect f) g` associated to a bilinear form
+`B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ`. -/
+def reflectionPairing {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ) :
+    Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ :=
+  B.comp timeReflect.toLinearMap
+
+@[simp] theorem reflectionPairing_apply {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (f g : Test n) :
+    reflectionPairing B f g = B (timeReflect f) g := rfl
+
+@[simp] theorem reflectionPairing_involutive {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ) :
+    reflectionPairing (reflectionPairing B) = B := by
+  ext f g
+  simp [reflectionPairing_apply, timeReflect_involutive]
+
+/-- Restriction of the reflection-twisted bilinear pairing `B (timeReflect f) g` to the
+positive-time Schwartz subspace `positiveTimeSubmodule n`. -/
+def positiveTimeReflectionPairing {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ) :
+    positiveTimeSubmodule n →ₗ[ℝ] positiveTimeSubmodule n →ₗ[ℝ] ℝ :=
+  ((reflectionPairing B).comp (positiveTimeSubmodule n).subtype).compl₂
+    (positiveTimeSubmodule n).subtype
+
+@[simp] theorem positiveTimeReflectionPairing_apply {n : ℕ}
+    (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ) (f g : positiveTimeSubmodule n) :
+    positiveTimeReflectionPairing B f g = B (timeReflect (f : Test n)) (g : Test n) := rfl
+
+/-- Evaluating `positiveTimeReflectionPairing B f g` pairs a negative-time reflected test
+function `timeReflect f ∈ negativeTimeSubmodule n` against `g ∈ positiveTimeSubmodule n`. -/
+theorem timeReflect_coe_mem_negativeTimeSubmodule {n : ℕ} (f : positiveTimeSubmodule n) :
+    timeReflect (f : Test n) ∈ negativeTimeSubmodule n :=
+  f.2.timeReflect
+
+/-- **Osterwalder–Schrader reflection positivity (Axiom OS2 / E2)** for a bilinear pairing
+`B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ`: symmetry and positive-semidefiniteness of `B (timeReflect f) g`
+on positive-time Schwartz test functions. -/
+structure IsOSReflectionPositive {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ) : Prop where
+  symm : ∀ ⦃f g : Test n⦄, SupportedInPositiveTime f → SupportedInPositiveTime g →
+    B (timeReflect f) g = B (timeReflect g) f
+  nonneg : ∀ ⦃f : Test n⦄, SupportedInPositiveTime f → 0 ≤ B (timeReflect f) f
+
+namespace IsOSReflectionPositive
+
+variable {n : ℕ} {B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ}
+
+theorem pairing_symm (hB : IsOSReflectionPositive B) (f g : positiveTimeSubmodule n) :
+    positiveTimeReflectionPairing B f g = positiveTimeReflectionPairing B g f :=
+  hB.symm f.2 g.2
+
+theorem pairing_self_nonneg (hB : IsOSReflectionPositive B) (f : positiveTimeSubmodule n) :
+    0 ≤ positiveTimeReflectionPairing B f f :=
+  hB.nonneg f.2
+
+theorem pairing_add_self (hB : IsOSReflectionPositive B) (f g : positiveTimeSubmodule n) :
+    positiveTimeReflectionPairing B (f + g) (f + g) =
+      positiveTimeReflectionPairing B f f +
+        2 * positiveTimeReflectionPairing B f g +
+        positiveTimeReflectionPairing B g g := by
+  simp only [map_add, LinearMap.add_apply, hB.pairing_symm g f]
+  ring
+
+theorem pairing_sub_self (hB : IsOSReflectionPositive B) (f g : positiveTimeSubmodule n) :
+    positiveTimeReflectionPairing B (f - g) (f - g) =
+      positiveTimeReflectionPairing B f f -
+        2 * positiveTimeReflectionPairing B f g +
+        positiveTimeReflectionPairing B g g := by
+  simp only [map_sub, LinearMap.sub_apply, hB.pairing_symm g f]
+  ring
+
+theorem pairing_smul_add_smul_self (hB : IsOSReflectionPositive B)
+    (a b : ℝ) (f g : positiveTimeSubmodule n) :
+    positiveTimeReflectionPairing B (a • f + b • g) (a • f + b • g) =
+      a ^ 2 * positiveTimeReflectionPairing B f f +
+        2 * a * b * positiveTimeReflectionPairing B f g +
+        b ^ 2 * positiveTimeReflectionPairing B g g := by
+  simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul,
+    hB.pairing_symm g f]
+  ring
+
+theorem pairing_smul_add_smul_self_nonneg (hB : IsOSReflectionPositive B)
+    (a b : ℝ) (f g : positiveTimeSubmodule n) :
+    0 ≤ a ^ 2 * positiveTimeReflectionPairing B f f +
+      2 * a * b * positiveTimeReflectionPairing B f g +
+      b ^ 2 * positiveTimeReflectionPairing B g g := by
+  rw [← hB.pairing_smul_add_smul_self]
+  exact hB.pairing_self_nonneg (a • f + b • g)
+
+/-- **Osterwalder–Schrader Cauchy–Schwarz inequality on `positiveTimeSubmodule n`:**
+for any reflection-positive bilinear pairing `B`,
+`(B (timeReflect f) g)² ≤ B (timeReflect f) f · B (timeReflect g) g`. -/
+theorem cauchy_schwarz (hB : IsOSReflectionPositive B) (f g : positiveTimeSubmodule n) :
+    (positiveTimeReflectionPairing B f g) ^ 2 ≤
+      positiveTimeReflectionPairing B f f * positiveTimeReflectionPairing B g g := by
+  let a := positiveTimeReflectionPairing B f f
+  let b := positiveTimeReflectionPairing B f g
+  let c := positiveTimeReflectionPairing B g g
+  change b ^ 2 ≤ a * c
+  have hc0 : 0 ≤ c := hB.pairing_self_nonneg g
+  rcases eq_or_lt_of_le hc0 with hc | hc_pos
+  · have hb0 : b = 0 := by
+      by_contra hb_ne
+      have hquad : 0 ≤ 1 ^ 2 * a + 2 * 1 * (-(a + 1) / (2 * b)) * b +
+          (-(a + 1) / (2 * b)) ^ 2 * c :=
+        hB.pairing_smul_add_smul_self_nonneg 1 (-(a + 1) / (2 * b)) f g
+      have hcz : (-(a + 1) / (2 * b)) ^ 2 * c = 0 := by
+        rw [← hc, mul_zero]
+      have hdiv : 2 * 1 * (-(a + 1) / (2 * b)) * b = -(a + 1) := by
+        field_simp [hb_ne]
+      linarith
+    rw [hb0, ← hc]
+    norm_num
+  · have hquad : 0 ≤ c ^ 2 * a + 2 * c * (-b) * b + (-b) ^ 2 * c :=
+      hB.pairing_smul_add_smul_self_nonneg c (-b) f g
+    have hfac : c ^ 2 * a + 2 * c * (-b) * b + (-b) ^ 2 * c = c * (a * c - b ^ 2) := by ring
+    rw [hfac] at hquad
+    have hac : 0 ≤ a * c - b ^ 2 := nonneg_of_mul_nonneg_right hquad hc_pos
+    linarith
+
+/-- If a positive-time test function `f` has zero OS reflection norm `B (timeReflect f) f = 0`,
+it is reflection-orthogonal to every `g ∈ positiveTimeSubmodule n`. -/
+theorem apply_eq_zero_of_self_eq_zero (hB : IsOSReflectionPositive B)
+    {f : positiveTimeSubmodule n} (hf : positiveTimeReflectionPairing B f f = 0)
+    (g : positiveTimeSubmodule n) :
+    positiveTimeReflectionPairing B f g = 0 := by
+  have hcs := hB.cauchy_schwarz f g
+  rw [hf, zero_mul] at hcs
+  exact sq_eq_zero_iff.mp (le_antisymm hcs (sq_nonneg _))
+
+theorem self_add_eq_zero (hB : IsOSReflectionPositive B)
+    {f g : positiveTimeSubmodule n}
+    (hf : positiveTimeReflectionPairing B f f = 0)
+    (hg : positiveTimeReflectionPairing B g g = 0) :
+    positiveTimeReflectionPairing B (f + g) (f + g) = 0 := by
+  rw [hB.pairing_add_self, hf, hg, hB.apply_eq_zero_of_self_eq_zero hf g]
+  ring
+
+theorem self_smul_eq_zero (_hB : IsOSReflectionPositive B)
+    (c : ℝ) {f : positiveTimeSubmodule n}
+    (hf : positiveTimeReflectionPairing B f f = 0) :
+    positiveTimeReflectionPairing B (c • f) (c • f) = 0 := by
+  simp [map_smul, LinearMap.smul_apply, smul_eq_mul, hf]
+
+end IsOSReflectionPositive
+
+/-- **Osterwalder–Schrader null submodule (`𝒩 ⊂ Test₊`):** the subspace of positive-time Schwartz
+test functions of zero reflection norm `B (timeReflect f) f = 0`. -/
+def osNullSubmodule {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) : Submodule ℝ (positiveTimeSubmodule n) where
+  carrier := {f | positiveTimeReflectionPairing B f f = 0}
+  zero_mem' := by simp
+  add_mem' hf hg := hB.self_add_eq_zero hf hg
+  smul_mem' c _ hf := hB.self_smul_eq_zero c hf
+
+@[simp] theorem mem_osNullSubmodule_iff {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (f : positiveTimeSubmodule n) :
+    f ∈ osNullSubmodule B hB ↔ positiveTimeReflectionPairing B f f = 0 := Iff.rfl
+
+/-- A positive-time test function belongs to `osNullSubmodule B hB` iff it is orthogonal to
+every `g ∈ positiveTimeSubmodule n` under `positiveTimeReflectionPairing B`. -/
+theorem mem_osNullSubmodule_iff_forall_orthog {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (f : positiveTimeSubmodule n) :
+    f ∈ osNullSubmodule B hB ↔
+      ∀ g : positiveTimeSubmodule n, positiveTimeReflectionPairing B f g = 0 :=
+  ⟨fun hf g => hB.apply_eq_zero_of_self_eq_zero hf g, fun h => h f⟩
+
+/-- **Osterwalder–Schrader pre-Hilbert space quotient**
+`(positiveTimeSubmodule n) ⧸ (osNullSubmodule B hB)` before Hilbert completion. -/
+abbrev OSPreHilbert {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) : Type :=
+  (positiveTimeSubmodule n) ⧸ (osNullSubmodule B hB)
+
+/-- Factorized reflection-positive bilinear form `B_L(f, g) := L (timeReflect f) · L g` associated
+to any continuous linear functional `L : Functional n`. Under `reflectionPairing`, the double
+time reflection cancels by `timeReflect_involutive`, yielding the positive-semidefinite square
+`⟨f, g⟩_{θ, B_L} = L f · L g`. -/
+def reflectedProductForm {n : ℕ} (L : Functional n) : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ :=
+  ((LinearMap.mul ℝ ℝ).comp (L.toLinearMap.comp timeReflect.toLinearMap)).compl₂ L.toLinearMap
+
+@[simp] theorem reflectedProductForm_apply {n : ℕ} (L : Functional n) (f g : Test n) :
+    reflectedProductForm L f g = L (timeReflect f) * L g := rfl
+
+@[simp] theorem reflectionPairing_reflectedProductForm_apply {n : ℕ} (L : Functional n)
+    (f g : Test n) :
+    reflectionPairing (reflectedProductForm L) f g = L f * L g := by
+  simp [reflectionPairing_apply, reflectedProductForm_apply, timeReflect_involutive]
+
+/-- Every continuous linear functional `L : Functional n` induces an Osterwalder–Schrader
+reflection-positive bilinear form `reflectedProductForm L`. -/
+theorem isOSReflectionPositive_reflectedProductForm {n : ℕ} (L : Functional n) :
+    IsOSReflectionPositive (reflectedProductForm L) where
+  symm f g _ _ := by
+    simp [reflectedProductForm_apply, timeReflect_involutive, mul_comm]
+  nonneg f _ := by
+    simp only [reflectedProductForm_apply, timeReflect_involutive]
+    exact mul_self_nonneg (L f)
+
+/-- Evaluating the reflection-twisted form of `reflectedProductForm (integral n)` on `unitBump n`
+gives `1`, certifying that reflection-positive bilinear forms on `Test n` do not collapse to `0`. -/
+theorem reflectionPairing_reflectedProductForm_integral_unitBump (n : ℕ) :
+    reflectionPairing (reflectedProductForm (integral n)) (unitBump n) (unitBump n) = 1 := by
+  rw [reflectionPairing_reflectedProductForm_apply, integral_unitBump, mul_one]
+
+/-- The reflection-positive bilinear form `reflectedProductForm (integral n)` is non-zero for
+every `n : ℕ`. -/
+theorem reflectedProductForm_integral_ne_zero (n : ℕ) :
+    reflectedProductForm (integral n) ≠ 0 := by
+  intro h0
+  have h1 := reflectionPairing_reflectedProductForm_integral_unitBump n
+  rw [h0] at h1
+  simp [reflectionPairing] at h1
+
 example : integral 1 (unitBump 1) = 1 := integral_unitBump 1
 example : integral 2 ≠ 0 := integral_ne_zero 2
 example (f : Test 2) : timeReflect (timeReflect f) = f := timeReflect_involutive f
@@ -849,6 +1076,10 @@ example (a : Spacetime) (f : Test 2) :
     spaceReflect (blockTranslate a f) =
       blockTranslate (spaceReflectSpacetime a) (spaceReflect f) :=
   spaceReflect_blockTranslate a f
+example : IsOSReflectionPositive (reflectedProductForm (integral 2)) :=
+  isOSReflectionPositive_reflectedProductForm (integral 2)
+example : reflectedProductForm (integral 2) ≠ 0 :=
+  reflectedProductForm_integral_ne_zero 2
 
 #check Functional
 #check integral_translate
@@ -872,6 +1103,15 @@ example (a : Spacetime) (f : Test 2) :
 #check timeReflect_spaceReflect
 #check supportedInPositiveTime_spaceReflect_iff
 #check supportedInNegativeTime_spaceReflect_iff
+#check reflectionPairing
+#check positiveTimeReflectionPairing
+#check IsOSReflectionPositive
+#check IsOSReflectionPositive.cauchy_schwarz
+#check osNullSubmodule
+#check mem_osNullSubmodule_iff_forall_orthog
+#check OSPreHilbert
+#check isOSReflectionPositive_reflectedProductForm
+#check reflectedProductForm_integral_ne_zero
 assert_pure_kernel translate_continuous
 assert_pure_kernel translate_inverse
 assert_pure_kernel integral_translate
@@ -934,4 +1174,31 @@ assert_pure_kernel SupportedInPositiveTime.spaceReflect
 assert_pure_kernel supportedInPositiveTime_spaceReflect_iff
 assert_pure_kernel SupportedInNegativeTime.spaceReflect
 assert_pure_kernel supportedInNegativeTime_spaceReflect_iff
+assert_pure_kernel reflectionPairing
+assert_pure_kernel reflectionPairing_apply
+assert_pure_kernel reflectionPairing_involutive
+assert_pure_kernel positiveTimeReflectionPairing
+assert_pure_kernel positiveTimeReflectionPairing_apply
+assert_pure_kernel timeReflect_coe_mem_negativeTimeSubmodule
+assert_pure_kernel IsOSReflectionPositive
+assert_pure_kernel IsOSReflectionPositive.pairing_symm
+assert_pure_kernel IsOSReflectionPositive.pairing_self_nonneg
+assert_pure_kernel IsOSReflectionPositive.pairing_add_self
+assert_pure_kernel IsOSReflectionPositive.pairing_sub_self
+assert_pure_kernel IsOSReflectionPositive.pairing_smul_add_smul_self
+assert_pure_kernel IsOSReflectionPositive.pairing_smul_add_smul_self_nonneg
+assert_pure_kernel IsOSReflectionPositive.cauchy_schwarz
+assert_pure_kernel IsOSReflectionPositive.apply_eq_zero_of_self_eq_zero
+assert_pure_kernel IsOSReflectionPositive.self_add_eq_zero
+assert_pure_kernel IsOSReflectionPositive.self_smul_eq_zero
+assert_pure_kernel osNullSubmodule
+assert_pure_kernel mem_osNullSubmodule_iff
+assert_pure_kernel mem_osNullSubmodule_iff_forall_orthog
+assert_pure_kernel OSPreHilbert
+assert_pure_kernel reflectedProductForm
+assert_pure_kernel reflectedProductForm_apply
+assert_pure_kernel reflectionPairing_reflectedProductForm_apply
+assert_pure_kernel isOSReflectionPositive_reflectedProductForm
+assert_pure_kernel reflectionPairing_reflectedProductForm_integral_unitBump
+assert_pure_kernel reflectedProductForm_integral_ne_zero
 end PhysProof.OSSchwartz
