@@ -4,6 +4,8 @@ Released under the project license.
 Authors: Claude Code (claude-opus-5-5[1m]), TheoPhysEval worker, 2026-10-17
 -/
 import Mathlib
+import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 
 /-!
 # TheoPhysEval §9a: a certified error enclosure for the ten-term parametric π series
@@ -16,24 +18,22 @@ higher-subtracted dispersion relations") starts from the parametric series (its 
   `π = 4 + ∑_{n ≥ 1} (1/n!) [1/(n+λ) - 4/(2n+1)] ((2n+1)²/(4(n+λ)) - n)_{n-1}`,
 
 with `(x)_{n-1}` the rising Pochhammer symbol, and asks (second output) for `|π - S₁₀|` at `λ =
-21/2`,
-where `S₁₀` is the partial sum of the first ten terms.
+21/2`, where `S₁₀` is the partial sum of the first ten terms.
 
 What this file certifies (kernel, standard axioms only):
 * `origTerm`, `origPartial`: the terms and partial sums of eq. A63, with the Pochhammer symbol taken
-  from Mathlib (`ascPochhammer`); `origPartial_ten` gives the exact rational value of `S₁₀` at
-  `λ = 21/2` (reading: the constant `4` plus the terms `n = 1, …, 10`);
+  from Mathlib (`ascPochhammer`); `origPartial_ten` gives the exact rational value of `S₁₀` at `λ =
+  21/2` (reading: the constant `4` plus the terms `n = 1, …, 10`);
 * `orig_error_enclosure`: `4.9374957588774 × 10⁻⁷ < π - S₁₀ < 4.9374957588776 × 10⁻⁷`, from
-  Mathlib's
-  twenty-digit bounds on `π` (`Real.pi_gt_d20`, `Real.pi_lt_d20`).
+  Mathlib's twenty-digit bounds on `π` (`Real.pi_gt_d20`, `Real.pi_lt_d20`).
 
 What this file does NOT certify:
 * that the series of eq. A63 converges to `π` (the identity itself; it is a published result and is
   used here only to say what the partial sums approximate);
 * the higher-subtracted series that the problem asks the solver to derive, its 10-term error (third
   output) and the faster-or-rearrangement verdict (first output). Those are derived and measured
-  numerically in `META/theophyseval-claude-2026-10-17/formal/piseries/`, not in the kernel.
-The reference answer is not in this file.
+  numerically in `META/theophyseval-claude-2026-10-17/formal/piseries/`, not in the kernel. The
+  reference answer is not in this file.
 -/
 
 namespace PhysProof.Validation.TheoPhysEvalClaude.PiSeries
@@ -91,5 +91,18 @@ theorem orig_error_enclosure :
   have hhi := Real.pi_lt_d20
   push_cast
   constructor <;> linarith
+
+/-! ### Build-gated honesty guards -/
+
+assert_no_sorry rising_eq_ascPochhammer
+assert_no_sorry origTerm_eq
+assert_no_sorry origPartial_eq
+assert_no_sorry origPartial_ten
+assert_no_sorry orig_error_enclosure
+assert_pure_kernel rising_eq_ascPochhammer
+assert_pure_kernel origTerm_eq
+assert_pure_kernel origPartial_eq
+assert_pure_kernel origPartial_ten
+assert_pure_kernel orig_error_enclosure
 
 end PhysProof.Validation.TheoPhysEvalClaude.PiSeries

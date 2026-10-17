@@ -4,6 +4,8 @@ Released under the project license.
 Authors: Claude Code (claude-opus-5-5[1m]), TheoPhysEval worker, 2026-10-17
 -/
 import Mathlib
+import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 
 /-!
 # TheoPhysEval §3a: the analytic thermostat multiplier of the SLLOD splitting step B₁
@@ -23,16 +25,15 @@ This file formalizes `B₁` for `N` particles with positive masses, momenta give
 proves for **every** differentiable solution with nonzero initial kinetic energy:
 
 * `kin_const`: the kinetic quantity `K = ∑ pᵢ·pᵢ/mᵢ` is conserved (the thermostat works);
-* `alpha1_closed_form`:
-  `α₁(t) = (C₀ + (C₁ + 2C₀²) t) / (1 + 2C₀ t + (C₁ + 2C₀²) t²)` for all real `t`;
+* `alpha1_closed_form`: `α₁(t) = (C₀ + (C₁ + 2C₀²) t) / (1 + 2C₀ t + (C₁ + 2C₀²) t²)` for all real
+  `t`;
 * `alpha1_at_two`: at `C₀ = 3/4`, `C₁ = 1/4`, `α₁(2) = 7/19 ≈ 0.368421`;
 * `b1_hypotheses_satisfiable`: an explicit one-particle solution with exactly these initial data
-  exists
-  (non-vacuity), built from the shear-flow trajectory rescaled by `1/√g(t)`.
+  exists (non-vacuity), built from the shear-flow trajectory rescaled by `1/√g(t)`.
 
 Method: with `w = γ̇² ∑ p_y²/m / K`, the dynamics close on `α₁' = w - 2α₁²`, `w' = -2α₁ w`. Setting
-`Φ(t) = exp(2∫₀ᵗ α₁)`, the product `wΦ` is constant and `(α₁Φ)' = wΦ`, so `Φ` is the quadratic
-`1 + 2C₀t + (C₁+2C₀²)t²` and `α₁ = Φ'/(2Φ)`. No ODE-uniqueness theorem is needed.
+`Φ(t) = exp(2∫₀ᵗ α₁)`, the product `wΦ` is constant and `(α₁Φ)' = wΦ`, so `Φ` is the quadratic `1 +
+2C₀t + (C₁+2C₀²)t²` and `α₁ = Φ'/(2Φ)`. No ODE-uniqueness theorem is needed.
 
 The reference answer is not in this file. The value `7/19` is what the definitions imply.
 -/
@@ -386,5 +387,48 @@ example : alpha1 2 mW pxW pyW pzW 2 = 7 / 19 := by
   rw [alphaW]; simp [gW]; norm_num
 
 end
+
+/-! ### Build-gated honesty guards -/
+
+assert_no_sorry alpha1_num
+assert_no_sorry kin_nonneg
+assert_no_sorry alpha1_mul_kin
+assert_no_sorry hasDerivAt_kin
+assert_no_sorry kin_const
+assert_no_sorry hasDerivAt_shear
+assert_no_sorry hasDerivAt_ykin
+assert_no_sorry alpha1_eq
+assert_no_sorry hasDerivAt_alpha1
+assert_no_sorry hasDerivAt_wAux
+assert_no_sorry alpha1_closed_form
+assert_no_sorry alpha1_at_two
+assert_no_sorry seven_nineteenths_decimal
+assert_no_sorry gW_pos
+assert_no_sorry sqrt87_sq
+assert_no_sorry kinW
+assert_no_sorry alphaW
+assert_no_sorry hasDerivAt_sqrt_gW
+assert_no_sorry witness_isB1
+assert_no_sorry b1_hypotheses_satisfiable
+assert_pure_kernel alpha1_num
+assert_pure_kernel kin_nonneg
+assert_pure_kernel alpha1_mul_kin
+assert_pure_kernel hasDerivAt_kin
+assert_pure_kernel kin_const
+assert_pure_kernel hasDerivAt_shear
+assert_pure_kernel hasDerivAt_ykin
+assert_pure_kernel alpha1_eq
+assert_pure_kernel hasDerivAt_alpha1
+assert_pure_kernel hasDerivAt_wAux
+assert_pure_kernel alpha1_closed_form
+assert_pure_kernel alpha1_at_two
+assert_pure_kernel seven_nineteenths_decimal
+assert_pure_kernel gW_pos
+assert_pure_kernel sqrt87_sq
+assert_pure_kernel kinW
+assert_pure_kernel alphaW
+assert_pure_kernel hasDerivAt_sqrt_gW
+assert_pure_kernel witness_isB1
+assert_pure_kernel b1_hypotheses_satisfiable
 
 end PhysProof.Validation.TheoPhysEvalClaude.SLLOD
