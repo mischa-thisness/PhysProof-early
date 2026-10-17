@@ -1,0 +1,80 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+12:25PM INF 0 commits scanned.
+12:25PM INF scanned ~4175137 bytes (4.18 MB) in 20s
+12:25PM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 1 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  sorry-db-guard: WARN                                  ║
+  ╚══════════════════════════════════════════════════════════╝
+
+  Staged 2 .lean file(s), but `.sorry-db` is NOT staged, and a
+  fresh scan would change the catalogue (normalized sha256
+  cb3802cf → 721e4131).
+  Your working-tree .sorry-db was NOT modified by this check.
+
+  To refresh honestly (scan + classifier — NEVER the scan alone, which
+  strips the 26 permanent-by-design proof_kind tags):
+      bash scripts/sorry-scan.sh && python3 scripts/classify-proof-kind.py
+      git add .sorry-db && git commit --amend --no-edit
+
+  Or, if the drift is intended noise, proceed as-is — `make end` runs
+  the full scan+classify pipeline at close-out.
+
+  Bypass switches:
+      SKIP_SORRY_DB_GUARD=1 git commit ...   # skip this check
+      git commit --no-verify                  # skip all hooks
+      STRICT=1                                # escalates this WARN
+                                              # to a BLOCK in shell env
+
+✅ Pre-commit checks passed - proceeding with commit
+[codex/casimir-resonance 2097bbdf0] Derive torsional force-gradient readout and controlled resonance bounds
+ 36 files changed, 52471 insertions(+)
+ create mode 100644 META/casimir-resonance-2026-10-17/additional-honesty-audits.json
+ create mode 100644 META/casimir-resonance-2026-10-17/attempt-01.json
+ create mode 100644 META/casimir-resonance-2026-10-17/attempt-01.lean.txt
+ create mode 100644 META/casimir-resonance-2026-10-17/attempt-02.json
+ create mode 100644 META/casimir-resonance-2026-10-17/attempt-02.lean.txt
+ create mode 100644 META/casimir-resonance-2026-10-17/attempt-03-CasimirResonanceBridge.lean.txt
+ create mode 100644 META/casimir-resonance-2026-10-17/attempt-03-TorsionalResonance.lean.txt
+ create mode 100644 META/casimir-resonance-2026-10-17/attempt-03.json
+ create mode 100644 META/casimir-resonance-2026-10-17/attempt-04-CasimirResonanceBridge.lean.txt
+ create mode 100644 META/casimir-resonance-2026-10-17/attempt-04-TorsionalResonance.lean.txt
+ create mode 100644 META/casimir-resonance-2026-10-17/attempt-04.json
+ create mode 100644 META/casimir-resonance-2026-10-17/build-01.log
+ create mode 100644 META/casimir-resonance-2026-10-17/build-02.log
+ create mode 100644 META/casimir-resonance-2026-10-17/build-03.log
+ create mode 100644 META/casimir-resonance-2026-10-17/build-04.log
+ create mode 100644 META/casimir-resonance-2026-10-17/build-full-01.log
+ create mode 100644 META/casimir-resonance-2026-10-17/check-preservation.py
+ create mode 100644 META/casimir-resonance-2026-10-17/enrichment-selftest.log
+ create mode 100644 META/casimir-resonance-2026-10-17/full-build-receipt.json
+ create mode 100644 META/casimir-resonance-2026-10-17/independent-review.json
+ create mode 100644 META/casimir-resonance-2026-10-17/logs-manifest.json
+ create mode 100644 META/casimir-resonance-2026-10-17/logs.tar.gz
+ create mode 100644 META/casimir-resonance-2026-10-17/plan.md
+ create mode 100644 META/casimir-resonance-2026-10-17/preservation.json
+ create mode 100644 META/casimir-resonance-2026-10-17/primary-inputs.json
+ create mode 100644 META/casimir-resonance-2026-10-17/reflections.md
+ create mode 100644 META/casimir-resonance-2026-10-17/report.md
+ create mode 100644 META/casimir-resonance-2026-10-17/scholarly-selftest.log
+ create mode 100644 META/casimir-resonance-2026-10-17/scoped-audits.json
+ create mode 100644 META/casimir-resonance-2026-10-17/source-audit.md
+ create mode 100644 META/casimir-resonance-2026-10-17/source-lookup.json
+ create mode 100644 META/casimir-resonance-2026-10-17/untitled-audit.json
+ create mode 100644 META/casimir-resonance-2026-10-17/untitled-audit.log
+ create mode 100644 META/casimir-resonance-2026-10-17/validation.json
+ create mode 100644 PhysProof/Physics/CondensedMatter/TorsionalResonance.lean
+ create mode 100644 PhysProof/Validation/CondensedMatter/CasimirResonanceBridge.lean
