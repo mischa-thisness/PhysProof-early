@@ -412,12 +412,197 @@ theorem SupportedInPositiveTime.blockTranslate_of_time_nonneg {n : ℕ} {a : Spa
   rw [hmod]
   linarith
 
+/-! ### Euclidean symmetry intertwining and negative-time reflection duality -/
+
+/-- Euclidean time reflection on a single spacetime vector `a ∈ ℝ⁴`: negates coordinate `0`
+(time) and preserves spatial coordinates `1, 2, 3`. -/
+def timeReflectSpacetime (a : Spacetime) : Spacetime :=
+  (WithLp.equiv 2 (Fin 4 → ℝ)).symm
+    (fun j =>
+      if (j : ℕ) = 0 then -(WithLp.equiv 2 (Fin 4 → ℝ) a j)
+      else WithLp.equiv 2 (Fin 4 → ℝ) a j)
+
+@[simp] theorem timeReflectSpacetime_coord (a : Spacetime) (j : Fin 4) :
+    WithLp.equiv 2 (Fin 4 → ℝ) (timeReflectSpacetime a) j =
+      if (j : ℕ) = 0 then -(WithLp.equiv 2 (Fin 4 → ℝ) a j)
+      else WithLp.equiv 2 (Fin 4 → ℝ) a j := by
+  unfold timeReflectSpacetime
+  rw [Equiv.apply_symm_apply]
+
+@[simp] theorem timeReflectSpacetime_involutive (a : Spacetime) :
+    timeReflectSpacetime (timeReflectSpacetime a) = a := by
+  apply (WithLp.equiv 2 (Fin 4 → ℝ)).injective
+  funext j
+  rw [timeReflectSpacetime_coord, timeReflectSpacetime_coord]
+  split_ifs <;> ring
+
+@[simp] theorem timeReflectSpacetime_zero :
+    timeReflectSpacetime 0 = 0 := by
+  apply (WithLp.equiv 2 (Fin 4 → ℝ)).injective
+  funext j
+  rw [timeReflectSpacetime_coord]
+  change (if (j : ℕ) = 0 then -(0 : ℝ) else 0) = 0
+  split_ifs <;> ring
+
+@[simp] theorem timeReflectSpacetime_neg (a : Spacetime) :
+    timeReflectSpacetime (-a) = -timeReflectSpacetime a := by
+  apply (WithLp.equiv 2 (Fin 4 → ℝ)).injective
+  funext j
+  rw [timeReflectSpacetime_coord]
+  change (if (j : ℕ) = 0 then -(-(WithLp.equiv 2 (Fin 4 → ℝ) a j))
+    else -(WithLp.equiv 2 (Fin 4 → ℝ) a j)) =
+    -(WithLp.equiv 2 (Fin 4 → ℝ) (timeReflectSpacetime a) j)
+  rw [timeReflectSpacetime_coord]
+  split_ifs <;> ring
+
+theorem timeReflectConfig_sub (n : ℕ) (x y : Configuration n) :
+    timeReflectConfig n (x - y) = timeReflectConfig n x - timeReflectConfig n y :=
+  (timeReflectLinearEquiv n).map_sub x y
+
+theorem timeReflectConfig_blockDisp (n : ℕ) (a : Spacetime) :
+    timeReflectConfig n (blockDisp n a) = blockDisp n (timeReflectSpacetime a) := by
+  apply (WithLp.equiv 2 (Fin (4 * n) → ℝ)).injective
+  funext i
+  rw [timeReflectConfig_coord, blockDisp_coord, blockDisp_coord, timeReflectSpacetime_coord]
+
+/-- **Time-reflection / translation intertwining on `Test n`.** Reflecting time after
+translating by `a ∈ ℝ⁴` equals translating by `timeReflectSpacetime a` after reflecting time. -/
+theorem timeReflect_blockTranslate {n : ℕ} (a : Spacetime) (f : Test n) :
+    timeReflect (blockTranslate a f) = blockTranslate (timeReflectSpacetime a) (timeReflect f) := by
+  ext x
+  simp only [timeReflect_apply, blockTranslate_apply, timeReflectConfig_sub,
+    timeReflectConfig_blockDisp, timeReflectSpacetime_involutive]
+
+theorem timeReflectConfig_blockPermConfig (n : ℕ) (σ : Equiv.Perm (Fin n))
+    (x : Configuration n) :
+    timeReflectConfig n (blockPermConfig n σ x) =
+      blockPermConfig n σ (timeReflectConfig n x) := by
+  apply (WithLp.equiv 2 (Fin (4 * n) → ℝ)).injective
+  funext i
+  rw [timeReflectConfig_coord, blockPermConfig_coord, blockPermConfig_coord,
+    timeReflectConfig_coord]
+  have hmod : (4 * (σ.symm ⟨(i : ℕ) / 4, by omega⟩ : ℕ) + (i : ℕ) % 4) % 4 = (i : ℕ) % 4 := by
+    omega
+  simp only [hmod]
+
+/-- **Time-reflection / point-permutation commutation on `Test n`.** Simultaneous time reflection
+commutes with bosonic argument permutation `permute σ`. -/
+theorem timeReflect_permute {n : ℕ} (σ : Equiv.Perm (Fin n)) (f : Test n) :
+    timeReflect (permute σ f) = permute σ (timeReflect f) := by
+  ext x
+  simp only [timeReflect_apply, permute_apply, timeReflectConfig_blockPermConfig]
+
+theorem blockPermConfig_sub (n : ℕ) (σ : Equiv.Perm (Fin n)) (x y : Configuration n) :
+    blockPermConfig n σ (x - y) = blockPermConfig n σ x - blockPermConfig n σ y :=
+  (blockPermLinearEquiv n σ).map_sub x y
+
+theorem blockPermConfig_blockDisp (n : ℕ) (σ : Equiv.Perm (Fin n)) (a : Spacetime) :
+    blockPermConfig n σ (blockDisp n a) = blockDisp n a := by
+  apply (WithLp.equiv 2 (Fin (4 * n) → ℝ)).injective
+  funext i
+  rw [blockPermConfig_coord, blockDisp_coord, blockDisp_coord]
+  have hmod : (⟨(4 * (σ.symm ⟨(i : ℕ) / 4, by omega⟩ : ℕ) + (i : ℕ) % 4) % 4,
+      by omega⟩ : Fin 4) = ⟨(i : ℕ) % 4, by omega⟩ := by
+    ext
+    change (4 * (σ.symm ⟨(i : ℕ) / 4, by omega⟩ : ℕ) + (i : ℕ) % 4) % 4 = (i : ℕ) % 4
+    omega
+  rw [hmod]
+
+/-- **Point-permutation / block-translation commutation on `Test n`.** Bosonic argument
+permutation commutes with simultaneous spacetime translation. -/
+theorem permute_blockTranslate {n : ℕ} (σ : Equiv.Perm (Fin n)) (a : Spacetime) (f : Test n) :
+    permute σ (blockTranslate a f) = blockTranslate a (permute σ f) := by
+  ext x
+  simp only [permute_apply, blockTranslate_apply, blockPermConfig_sub, blockPermConfig_blockDisp]
+
+/-- A Schwartz test function `f : Test n` is supported in the negative-time half-space if it
+vanishes whenever any of its `n` spacetime arguments has nonnegative Euclidean time coordinate
+(index `4k`). -/
+def SupportedInNegativeTime {n : ℕ} (f : Test n) : Prop :=
+  ∀ x : Configuration n,
+    (∃ k : Fin n, 0 ≤ WithLp.equiv 2 (Fin (4 * n) → ℝ) x ⟨4 * (k : ℕ), by omega⟩) →
+    f x = 0
+
+/-- The negative-time Schwartz test functions form an `ℝ`-submodule of `Test n`. -/
+def negativeTimeSubmodule (n : ℕ) : Submodule ℝ (Test n) where
+  carrier := {f | SupportedInNegativeTime f}
+  zero_mem' := by
+    intro x _
+    rfl
+  add_mem' hf hg := by
+    intro x hx
+    simp [hf x hx, hg x hx]
+  smul_mem' c f hf := by
+    intro x hx
+    simp [hf x hx]
+
+@[simp] theorem mem_negativeTimeSubmodule {n : ℕ} (f : Test n) :
+    f ∈ negativeTimeSubmodule n ↔ SupportedInNegativeTime f := Iff.rfl
+
+/-- Time reflection maps positive-time Schwartz test functions into negative-time Schwartz
+test functions (the geometric half-space flip underlying OS reflection positivity). -/
+theorem SupportedInPositiveTime.timeReflect {n : ℕ} {f : Test n}
+    (hf : SupportedInPositiveTime f) :
+    SupportedInNegativeTime (timeReflect f) := by
+  intro x ⟨k, hk⟩
+  rw [timeReflect_apply]
+  apply hf
+  refine ⟨k, ?_⟩
+  rw [timeReflectConfig_coord]
+  have hmod : (4 * (k : ℕ)) % 4 = 0 := by omega
+  simp only [hmod, ↓reduceIte]
+  linarith
+
+/-- Time reflection maps negative-time Schwartz test functions into positive-time Schwartz
+test functions. -/
+theorem SupportedInNegativeTime.timeReflect {n : ℕ} {f : Test n}
+    (hf : SupportedInNegativeTime f) :
+    SupportedInPositiveTime (timeReflect f) := by
+  intro x ⟨k, hk⟩
+  rw [timeReflect_apply]
+  apply hf
+  refine ⟨k, ?_⟩
+  rw [timeReflectConfig_coord]
+  have hmod : (4 * (k : ℕ)) % 4 = 0 := by omega
+  simp only [hmod, ↓reduceIte]
+  linarith
+
+@[simp] theorem supportedInNegativeTime_timeReflect_iff {n : ℕ} (f : Test n) :
+    SupportedInNegativeTime (timeReflect f) ↔ SupportedInPositiveTime f :=
+  ⟨fun h => by simpa using h.timeReflect, fun h => h.timeReflect⟩
+
+/-- Backward Euclidean-time block translation (`a₀ ≤ 0`) preserves the negative-time Schwartz
+subspace. -/
+theorem SupportedInNegativeTime.blockTranslate_of_time_nonpos {n : ℕ} {a : Spacetime}
+    (ha : WithLp.equiv 2 (Fin 4 → ℝ) a 0 ≤ 0) {f : Test n}
+    (hf : SupportedInNegativeTime f) :
+    SupportedInNegativeTime (blockTranslate a f) := by
+  intro x ⟨k, hk⟩
+  rw [blockTranslate_apply]
+  apply hf
+  refine ⟨k, ?_⟩
+  let i : Fin (4 * n) := ⟨4 * (k : ℕ), by omega⟩
+  have hsub : WithLp.equiv 2 (Fin (4 * n) → ℝ) (x - blockDisp n a) i =
+      WithLp.equiv 2 (Fin (4 * n) → ℝ) x i -
+        WithLp.equiv 2 (Fin (4 * n) → ℝ) (blockDisp n a) i := rfl
+  rw [hsub, blockDisp_coord]
+  have hmod : (⟨(i : ℕ) % 4, by omega⟩ : Fin 4) = 0 := by
+    ext
+    change (4 * (k : ℕ)) % 4 = 0
+    omega
+  rw [hmod]
+  linarith
+
 example : integral 1 (unitBump 1) = 1 := integral_unitBump 1
 example : integral 2 ≠ 0 := integral_ne_zero 2
 example (f : Test 2) : timeReflect (timeReflect f) = f := timeReflect_involutive f
 example (f : Test 2) : permute (Equiv.swap (0 : Fin 2) 1) (permute (Equiv.swap 0 1) f) = f := by
   simpa using permute_symm_apply (Equiv.swap (0 : Fin 2) 1) f
 example : (0 : Test 2) ∈ positiveTimeSubmodule 2 := (positiveTimeSubmodule 2).zero_mem
+example : (0 : Test 2) ∈ negativeTimeSubmodule 2 := (negativeTimeSubmodule 2).zero_mem
+example (a : Spacetime) (f : Test 2) :
+    timeReflect (blockTranslate a f) = blockTranslate (timeReflectSpacetime a) (timeReflect f) :=
+  timeReflect_blockTranslate a f
 
 #check Functional
 #check integral_translate
@@ -429,6 +614,12 @@ example : (0 : Test 2) ∈ positiveTimeSubmodule 2 := (positiveTimeSubmodule 2).
 #check positiveTimeSubmodule
 #check SupportedInPositiveTime.permute
 #check SupportedInPositiveTime.blockTranslate_of_time_nonneg
+#check timeReflect_blockTranslate
+#check timeReflect_permute
+#check permute_blockTranslate
+#check negativeTimeSubmodule
+#check supportedInNegativeTime_timeReflect_iff
+#check SupportedInNegativeTime.blockTranslate_of_time_nonpos
 assert_pure_kernel translate_continuous
 assert_pure_kernel translate_inverse
 assert_pure_kernel integral_translate
@@ -452,4 +643,21 @@ assert_pure_kernel permute_symm_apply
 assert_pure_kernel positiveTimeSubmodule
 assert_pure_kernel SupportedInPositiveTime.permute
 assert_pure_kernel SupportedInPositiveTime.blockTranslate_of_time_nonneg
+assert_pure_kernel timeReflectSpacetime
+assert_pure_kernel timeReflectSpacetime_involutive
+assert_pure_kernel timeReflectSpacetime_zero
+assert_pure_kernel timeReflectSpacetime_neg
+assert_pure_kernel timeReflectConfig_sub
+assert_pure_kernel timeReflectConfig_blockDisp
+assert_pure_kernel timeReflect_blockTranslate
+assert_pure_kernel timeReflectConfig_blockPermConfig
+assert_pure_kernel timeReflect_permute
+assert_pure_kernel blockPermConfig_sub
+assert_pure_kernel blockPermConfig_blockDisp
+assert_pure_kernel permute_blockTranslate
+assert_pure_kernel negativeTimeSubmodule
+assert_pure_kernel SupportedInPositiveTime.timeReflect
+assert_pure_kernel SupportedInNegativeTime.timeReflect
+assert_pure_kernel supportedInNegativeTime_timeReflect_iff
+assert_pure_kernel SupportedInNegativeTime.blockTranslate_of_time_nonpos
 end PhysProof.OSSchwartz

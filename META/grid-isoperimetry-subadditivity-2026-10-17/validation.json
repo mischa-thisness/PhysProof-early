@@ -1,0 +1,24 @@
+{
+  "investigation": "grid-isoperimetry-subadditivity-2026-10-17",
+  "session": 961,
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "base_commit": "829d517a4847344ec3766190b184a8aad9e80a81",
+  "paths": [
+    "PhysProof/Targets/GridIsoperimetry.lean",
+    "META/grid-isoperimetry-subadditivity-2026-10-17"
+  ],
+  "build_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Targets.GridIsoperimetry",
+  "build_status": "pass",
+  "declarations_added": [
+    "PhysProof.GridAreaLaw.boundary_empty",
+    "PhysProof.GridAreaLaw.boundary_univ",
+    "PhysProof.GridAreaLaw.boundary_submodular",
+    "PhysProof.GridAreaLaw.boundary_union_le",
+    "PhysProof.GridAreaLaw.boundary_inter_le",
+    "PhysProof.GridAreaLaw.boundary_biUnion_le",
+    "PhysProof.GridAreaLaw.vonNeumannEntropy_union_le_half_log_add_boundary_sq",
+    "PhysProof.GridAreaLaw.vonNeumannEntropy_biUnion_le_half_log_sum_boundary_sq"
+  ],
+  "pure_kernel": true,
+  "sorrys_added": 0
+}
