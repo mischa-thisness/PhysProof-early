@@ -1,0 +1,79 @@
+{
+  "checked_utc": "2026-10-17T22:40:00.625392+00:00",
+  "scope": "Source-bound final publication checks. No deployment, canonical integration, fresh scientific computation or expanded kernel replay is implied.",
+  "source_sha256": "172c1f67df0884dad802ab8649575cbe337b54096429bfe3d1e93854765bf6fa",
+  "html_sha256": "e67453fe49abaf97deb93370058583cdcb9ba1b0a5255003babd00c33fc4db98",
+  "checks": {
+    "public_source_export": {
+      "result": "passed",
+      "sources": 70,
+      "ledger_sha256": "28a81aac614c1a57ba81a49a55005533e14ab64e0917db94c0123ab6edfe596e"
+    },
+    "grading_portable_verifier": {
+      "result": "passed",
+      "checks": 34,
+      "mutation_controls": 21,
+      "script_sha256": "17273f6d41e903e162f0976bccd2182340df0638d6d6127c2d9e4f72ce116aca",
+      "report_sha256": "6f5728aeaa3a5a9448c13865588752dbfd89da65cc7b991a02c00bc10ed339a3"
+    },
+    "bounded_trajectory_portable_verifier": {
+      "result": "passed",
+      "checks": 35,
+      "script_sha256": "0a70cc996a12cf2893c12891fe69f87f669e80779172f66f8c843ebf0f0ee1ca",
+      "findings_sha256": "863ea1c5ba6b5a554fa9a746f0115ba167ba8cb26dd7c5e06704e8bbf9ef0611"
+    },
+    "collector_synthetic_controls": {
+      "result": "passed",
+      "checks": 14,
+      "receipt_sha256": "ca4b05276f8f262be7336ddeec6f63dd217e286ac9c20380f89f0744c58b4654"
+    },
+    "public_summary_consistency": {
+      "result": "passed",
+      "public_problems": 50,
+      "stage_rows": 100,
+      "sealed_trials": 94,
+      "script_sha256": "a8072db9c1e138d6d3a9f9f260d354263bfaa9b5c424907029dc414abccd7aa9",
+      "summary_sha256": "ad597279aca1ab5b3208e6b054314ce1031c59164ad5504b2141b5366c1b119e"
+    },
+    "web_freshness": {
+      "result": "passed",
+      "receipt_sha256": "8baec9e276cf4549b95ec3ec19981b312d4122f450487e6e76577af7a4e30771"
+    },
+    "standalone_browser": {
+      "result": "passed",
+      "widths": [
+        1440,
+        1024,
+        768,
+        390,
+        360
+      ],
+      "receipt_sha256": "267a6701a41041d34e4041e4e6969f4aa250f59ee470f6f15ab55a51ee626ffc"
+    },
+    "full_worker": {
+      "result": "passed_with_existing_D3_soft_warning",
+      "receipt": "META/theophyseval-gpt6-numerics-2026-10-17/publication/full-worker-final/receipt.json",
+      "receipt_sha256": "08824cb55ea30576d057231c517c5c16c22ca7d462f7da63d9285432e46a1b74"
+    },
+    "latex_typesetting": {
+      "result": "XDV_source_passed_no_overflow",
+      "receipt_sha256": "7d3243a4aa33ad562ef902c2420e28af13b9368315a2d5073ec979fe9d1a3938",
+      "builtin_editor_compiler": "unavailable_uncached_bundle_fetch_failure",
+      "pdf_generated": false
+    },
+    "python_and_js_syntax": {
+      "result": "passed"
+    },
+    "prepared_canonical_patches": {
+      "result": "apply_check_passed_not_applied",
+      "receipt_sha256": "1c9fedde4b4e2f7a83209d76ea2a5030684efb30f50be328dca07f368ddff55b"
+    }
+  },
+  "preserved_failures": [
+    "Initial360px MathML overflow",
+    "Initial source-typesetting line overflow",
+    "Built-in editor compiler bundle fetch failure",
+    "Nominal isolated evaluation invalidated by connected search"
+  ],
+  "visual_review": "Desktop official section and390px access audit reviewed; mobile text and explicit invalidation legible; no page overflow."
+}

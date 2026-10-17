@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Synthetic, feedback-canary tests for the final submission/score boundary."""
 import hashlib
+import argparse
 import json
 from pathlib import Path
 import tempfile
@@ -24,16 +25,25 @@ def run():
         jobs, freezes, seal = root / 'jobs', root / 'freezes', root / 'seal.json'
         jobs.mkdir(); freezes.mkdir()
         identities = root / 'identities.json'
+        task_names = root / 'task-names.json'
         original_identities = collect_official.IDENTITIES
+        original_task_names = collect_official.TASK_NAMES
         collect_official.IDENTITIES = identities
+        collect_official.TASK_NAMES = task_names
         expected_names = {}
+        declared_names = {}
         identities.write_text(json.dumps({'jobs': expected_names}))
+        def write_name_mapping():
+            task_names.write_text(json.dumps({'jobs': declared_names,
+                'identity_manifest_sha256': hashlib.sha256(identities.read_bytes()).hexdigest()}))
+        write_name_mapping()
         checks['feedback_requires_prior_final_seal'] = rejects(lambda: collect_scores(jobs, freezes, seal))
         checks['missing_job_rejected'] = rejects(lambda: freeze_all(jobs, freezes, seal))
         for name, (track, count) in EXPECTED_JOBS.items():
             job = jobs / name
             job.mkdir()
             expected_names[name] = []
+            declared_names[name] = {}
             (job / 'result.json').write_text(json.dumps({'n_total_trials': count, 'finished_at': 'done'}))
             for i in range(count):
                 task = ('all-electron-to-crystal' if count == 1 else
@@ -41,10 +51,14 @@ def run():
                 if track == 'isolated':
                     task += '-isolated'
                 expected_names[name].append(task)
+                declared = 'TheoPhysEval/' + task
+                declared_names[name][task] = {'declared_task_name': declared,
+                    'pinned_task_metadata_sha256': '0' * 64}
                 trial = job / (task + '__fixture')
                 (trial / 'agent').mkdir(parents=True)
                 (trial / 'agent' / 'submission.txt').write_text('FROZEN_SOLVER_ANSWER')
-                result = {'task_name': task, 'finished_at': 'done',
+                result = {'task_name': declared, 'finished_at': 'done',
+                          'config': {'task': {'path': str(root / 'tasks' / task)}},
                           'verifier_result': {'rewards': {'reward': 1}},
                           'exception_info': None}
                 if count == 1:
@@ -55,12 +69,18 @@ def run():
                         for j, step in enumerate(EXPECTED_STEPS)]
                 (trial / 'result.json').write_text(json.dumps(result))
         identities.write_text(json.dumps({'jobs': expected_names}))
+        write_name_mapping()
         first_trial_result = next(jobs.glob('*/*/result.json'))
         original_result = first_trial_result.read_text()
         changed = json.loads(original_result)
         changed['task_name'] = 'unexpected-substitute-task'
         first_trial_result.write_text(json.dumps(changed))
         checks['wrong_task_identity_rejected'] = rejects(lambda: freeze_all(jobs, freezes, seal))
+        first_trial_result.write_text(original_result)
+        changed = json.loads(original_result)
+        changed['config']['task']['path'] = str(root / 'tasks' / 'unexpected-directory')
+        first_trial_result.write_text(json.dumps(changed))
+        checks['wrong_task_directory_rejected'] = rejects(lambda: freeze_all(jobs, freezes, seal))
         first_trial_result.write_text(original_result)
         link = first_trial_result.parent / 'agent' / 'submission-link'
         link.symlink_to('unread-target-a')
@@ -90,6 +110,10 @@ def run():
         checks['manual_review_excluded_from_automatic_acceptance'] = True
         assert 'SECRET_FEEDBACK_CANARY' not in json.dumps(scores)
         checks['exception_messages_not_exported'] = True
+        original_mapping = task_names.read_text()
+        task_names.write_text(original_mapping + '\n')
+        checks['post_freeze_declared_name_mapping_change_rejected'] = rejects(lambda: collect_scores(jobs, freezes, seal))
+        task_names.write_text(original_mapping)
         link.unlink()
         link.symlink_to('unread-target-b')
         checks['post_freeze_symlink_retarget_rejected'] = rejects(lambda: collect_scores(jobs, freezes, seal))
@@ -99,14 +123,18 @@ def run():
         artifact.write_text('MUTATED')
         checks['post_freeze_artifact_change_rejected'] = rejects(lambda: collect_scores(jobs, freezes, seal))
         collect_official.IDENTITIES = original_identities
+        collect_official.TASK_NAMES = original_task_names
     return checks
 
 
 if __name__ == '__main__':
     base = Path(__file__).resolve().parent
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, default=base / 'collection-validation.json')
+    args = parser.parse_args()
     value = {'scope': 'Synthetic fixtures only; no official grader results read.',
              'checks': run(),
              'source_sha256': {name: hashlib.sha256((base / name).read_bytes()).hexdigest()
                                for name in ('collect_official.py', 'monitor_official.py', 'validate_collection.py')}}
-    (base / 'collection-validation.json').write_text(json.dumps(value, indent=2) + '\n')
+    args.output.write_text(json.dumps(value, indent=2) + '\n')
     print(json.dumps(value, indent=2))

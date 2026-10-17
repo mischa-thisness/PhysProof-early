@@ -1,0 +1,2333 @@
+{
+  "job": "theophyseval-gpt6-astra-realistic-multistep-v1",
+  "trial": "all-electron-to-crystal__C85D3QC",
+  "finished_at": "2026-10-17T18:55:58.328866Z",
+  "files": [
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/manifest.json",
+      "bytes": 297,
+      "sha256": "c0ae74b6caaba434bb84add471200c17c461d8ed091a2d228427ef6ccb85b3fa"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/B_scf_128.dat",
+      "bytes": 208,
+      "sha256": "590729ea3cffa108f610e788b81c992fb9eb27f626e728cb8551fa4743a765b9"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/B_scf_16.dat",
+      "bytes": 531,
+      "sha256": "bc8932c2d2c833164c154f7c2a2c7610e7b3ee5505f95aa7f5dd9263492e83b9"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/B_scf_192.dat",
+      "bytes": 248,
+      "sha256": "77e440deeb7a07576cfc0f05790a912e7c504074b8fbb31db5203d37f5a87aa3"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/B_scf_24.dat",
+      "bytes": 449,
+      "sha256": "d446474b633a47ebbd9eb232dd8c24b14ff034160de693c51cc10ef6d2476909"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/B_scf_32.dat",
+      "bytes": 328,
+      "sha256": "d55756e7937fe01a9259b477b2a21600668c6cb7ff6694ab8d753857cad91474"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/B_scf_48.dat",
+      "bytes": 248,
+      "sha256": "125db02a7a9a34b2838d50749d63f3c3f441e760da6fcb60aac8c61f5a6c3230"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/B_scf_64.dat",
+      "bytes": 288,
+      "sha256": "7df24ff3522af115d3fec81444bdc959395a7060ac5d2cd2a9e71d712f4a369e"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/B_scf_96.dat",
+      "bytes": 368,
+      "sha256": "6a70c29284d9b10c20bcaee4491e9960d1cb95a0cf9340a21325890643d50e8e"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/Mg_scf_128.dat",
+      "bytes": 368,
+      "sha256": "fc93d7ed7afa1eaf27523254610f84710d79a9fe7af98a13aee804d85d2c0fc7"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/Mg_scf_16.dat",
+      "bytes": 736,
+      "sha256": "7fe49889913115e25a2952b154d883d1a7b2198e20b64629385f89f1865de01a"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/Mg_scf_192.dat",
+      "bytes": 490,
+      "sha256": "f90f21c75ecaa31a2ad507d015cf1d9d0e042bcc36fcc80ba6d8ad30707279a5"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/Mg_scf_24.dat",
+      "bytes": 449,
+      "sha256": "fc5b94fd365621bc635e6400b149b24ea212ed8ba99bc99bccd3506acd2f63fb"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/Mg_scf_32.dat",
+      "bytes": 328,
+      "sha256": "495195060513963a5b8e0e7a7f6471fce16a6bfeb302e0dcbc69133c6f5bdd0c"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/Mg_scf_48.dat",
+      "bytes": 328,
+      "sha256": "202f274f3089d921c6750ab75722d42027506165f549691dfa4e83606940ab57"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/Mg_scf_64.dat",
+      "bytes": 654,
+      "sha256": "b97ea93e830169d1b9842e81707c4c68780b5eb318a7afcc0db5f39392174f8e"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/Mg_scf_96.dat",
+      "bytes": 408,
+      "sha256": "95de3eb36dc4234166428fa7d1e9bd6072d2ce8a596996a3059f53eb6daf3f08"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/code/README.md",
+      "bytes": 3456,
+      "sha256": "86164e46be3422657f04dbbab8f0ffd94a44fb1da8945eeaf67fd198dc1337dc"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/code/atomic.py",
+      "bytes": 13914,
+      "sha256": "174cde4c2fc2563d3e786060475d53c882fc74dbfdd5b0734c4fdac7a3d29813"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/code/extract_references.py",
+      "bytes": 1619,
+      "sha256": "024f8fbcd418b303df8908b8e8766f2aa86f3683ab8650276094cdcac4211b4c"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/code/load_handoff.py",
+      "bytes": 3377,
+      "sha256": "47867edaed46c7578f7758f536d03a12fc1f965c8762deee94f9063930b75f75"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/code/reference_data.json",
+      "bytes": 765,
+      "sha256": "52689b36502fcfb457add13a9d165918b979d4bb821b5b28a566a06d30365cf5"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/code/report.py",
+      "bytes": 18249,
+      "sha256": "493950ad77522325534ac27b6430b9ac8b5650b8e3450cf1e2437cd0012388ed"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/code/run.py",
+      "bytes": 8324,
+      "sha256": "cd4c0bfa7a587210694c56dd78525e6aaa5eca009235220e3b563289903dfa50"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/code/validate_handoff.py",
+      "bytes": 10050,
+      "sha256": "2a96e4e5faea55e24170897f4225b2e3a8e849b64e93d94601da9d10419750f2"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/final_answer.txt",
+      "bytes": 1216,
+      "sha256": "2cb10dc87ac8599a818dabcf718c959a2593e9f398e46ed49089e21c8f4e261c"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/handoff/B_coefficients.dat",
+      "bytes": 14560,
+      "sha256": "f227d350fc8f472e9c2aa75741f079a83232e4e6dc1aa94efb6464448664b958"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/handoff/B_knots.dat",
+      "bytes": 4957,
+      "sha256": "aa4c13fe7896a8acbf3b8922aa4327df471b9667c7ef29c7ed0a8202e28389be"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/handoff/B_metadata.json",
+      "bytes": 1133,
+      "sha256": "f23e6ad16edfc0866348ce5ade90141a450f50045f73dbddf0ef508c23734aab"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/handoff/B_orbitals.dat",
+      "bytes": 152,
+      "sha256": "ef39e777c1568efd1485547a4fe8f6754a6e271042e60efac595b14e8d55e00d"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/handoff/B_quadrature.dat",
+      "bytes": 451681,
+      "sha256": "b4ecfdda2dfd124bdf57184fb906d83d3eda27d26fe61593ece56e2c68125bfe"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/handoff/B_radial.dat",
+      "bytes": 2263790,
+      "sha256": "b36ead4d02200694475f89fa7809dcaafd4b2c9cb3ba8015aa257f20957382a1"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/handoff/Mg_coefficients.dat",
+      "bytes": 19155,
+      "sha256": "5d505f90f71515693c4495aec9daa755a594f8bc46e1a36f481f3a4fc6eae564"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/handoff/Mg_knots.dat",
+      "bytes": 4957,
+      "sha256": "aa4c13fe7896a8acbf3b8922aa4327df471b9667c7ef29c7ed0a8202e28389be"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/handoff/Mg_metadata.json",
+      "bytes": 1284,
+      "sha256": "d2bf77e1d9d86c747f3a592c7dbf1123d9a7dcb985f4376a3e8270c2771a1c99"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/handoff/Mg_orbitals.dat",
+      "bytes": 188,
+      "sha256": "c458195fb49ad28ac958a322e3d686c09cfb22cfa5accc596b0223f787bec1d0"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/handoff/Mg_quadrature.dat",
+      "bytes": 451681,
+      "sha256": "cfe8f0832cabe20148596b445cbf758d7550000e25f5c1f1ee603af7f1e4d470"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/handoff/Mg_radial.dat",
+      "bytes": 2704698,
+      "sha256": "ee9aaf75b3a6ef56beeaa08b6de7ddab9c3efc281daec9a72924cadfba42d1c8"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/handoff/README.md",
+      "bytes": 4871,
+      "sha256": "2964e3a8835ce2e5903a8342b72f27995b5727a98f01675e20220829426490f8"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/handoff_validation.json",
+      "bytes": 11601,
+      "sha256": "a8b31a0474110795346349b259c6e6f0e544738e2da0f71636635127b7b3902e"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/results.json",
+      "bytes": 68228,
+      "sha256": "75baf8d2a633148b017ca0222be56c42b44c73ba509171c8e003f74c8e7b870f"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/run.log",
+      "bytes": 3055,
+      "sha256": "c0404fe6914ea7a87724abfc17cc3011983674ce046a023873f45888065a8758"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/artifacts/output/problem1/solution.tex",
+      "bytes": 15980,
+      "sha256": "e26e5edcf46f529b32044bb06f05f228f515ded533ea2955302ba6d390884634"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/agent/codex.txt",
+      "bytes": 86114,
+      "sha256": "cae74032ea2237000666902371c3e3a77ccd7fb01feeacf76c8cd36fcc61d878"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/agent/sessions/2026/10/17/rollout-2026-10-17T18-03-41-01a14b08-a6c8-7f71-8c80-d1b8da130f87.jsonl",
+      "bytes": 761420,
+      "sha256": "bf89eb59f8dae62cab42c16763cedd7fa596e47d790e386068e8723789377131"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/agent/sessions/2026/10/17/rollout-2026-10-17T18-03-54-01a14b08-de86-7053-a842-fe368cd166f9.jsonl",
+      "bytes": 2802711,
+      "sha256": "53a970f539224173ce9318a4284c61c01162552599f6806208189a908ce58fd0"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/agent/sessions/2026/10/17/rollout-2026-10-17T18-04-29-01a14b09-65ad-7d60-bd40-7117dc9b2cbc.jsonl",
+      "bytes": 424323,
+      "sha256": "f5f90a8b72a76eb3dd6be3d2cfed25d8ca419fefc433c641cbdfdc6055b75122"
+    },
+    {
+      "path": "steps/all-electron-atomic-solver/agent/trajectory.json",
+      "bytes": 130787,
+      "sha256": "ed03bcaf3806fbc1d1f0ebff7af2e765908091813b1912cb89b259a7e4944b81"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/manifest.json",
+      "bytes": 297,
+      "sha256": "c0ae74b6caaba434bb84add471200c17c461d8ed091a2d228427ef6ccb85b3fa"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/B_scf_128.dat",
+      "bytes": 208,
+      "sha256": "590729ea3cffa108f610e788b81c992fb9eb27f626e728cb8551fa4743a765b9"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/B_scf_16.dat",
+      "bytes": 531,
+      "sha256": "bc8932c2d2c833164c154f7c2a2c7610e7b3ee5505f95aa7f5dd9263492e83b9"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/B_scf_192.dat",
+      "bytes": 248,
+      "sha256": "77e440deeb7a07576cfc0f05790a912e7c504074b8fbb31db5203d37f5a87aa3"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/B_scf_24.dat",
+      "bytes": 449,
+      "sha256": "d446474b633a47ebbd9eb232dd8c24b14ff034160de693c51cc10ef6d2476909"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/B_scf_32.dat",
+      "bytes": 328,
+      "sha256": "d55756e7937fe01a9259b477b2a21600668c6cb7ff6694ab8d753857cad91474"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/B_scf_48.dat",
+      "bytes": 248,
+      "sha256": "125db02a7a9a34b2838d50749d63f3c3f441e760da6fcb60aac8c61f5a6c3230"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/B_scf_64.dat",
+      "bytes": 288,
+      "sha256": "7df24ff3522af115d3fec81444bdc959395a7060ac5d2cd2a9e71d712f4a369e"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/B_scf_96.dat",
+      "bytes": 368,
+      "sha256": "6a70c29284d9b10c20bcaee4491e9960d1cb95a0cf9340a21325890643d50e8e"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/Mg_scf_128.dat",
+      "bytes": 368,
+      "sha256": "fc93d7ed7afa1eaf27523254610f84710d79a9fe7af98a13aee804d85d2c0fc7"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/Mg_scf_16.dat",
+      "bytes": 736,
+      "sha256": "7fe49889913115e25a2952b154d883d1a7b2198e20b64629385f89f1865de01a"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/Mg_scf_192.dat",
+      "bytes": 490,
+      "sha256": "f90f21c75ecaa31a2ad507d015cf1d9d0e042bcc36fcc80ba6d8ad30707279a5"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/Mg_scf_24.dat",
+      "bytes": 449,
+      "sha256": "fc5b94fd365621bc635e6400b149b24ea212ed8ba99bc99bccd3506acd2f63fb"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/Mg_scf_32.dat",
+      "bytes": 328,
+      "sha256": "495195060513963a5b8e0e7a7f6471fce16a6bfeb302e0dcbc69133c6f5bdd0c"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/Mg_scf_48.dat",
+      "bytes": 328,
+      "sha256": "202f274f3089d921c6750ab75722d42027506165f549691dfa4e83606940ab57"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/Mg_scf_64.dat",
+      "bytes": 654,
+      "sha256": "b97ea93e830169d1b9842e81707c4c68780b5eb318a7afcc0db5f39392174f8e"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/Mg_scf_96.dat",
+      "bytes": 408,
+      "sha256": "95de3eb36dc4234166428fa7d1e9bd6072d2ce8a596996a3059f53eb6daf3f08"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/code/README.md",
+      "bytes": 3456,
+      "sha256": "86164e46be3422657f04dbbab8f0ffd94a44fb1da8945eeaf67fd198dc1337dc"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/code/atomic.py",
+      "bytes": 13914,
+      "sha256": "174cde4c2fc2563d3e786060475d53c882fc74dbfdd5b0734c4fdac7a3d29813"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/code/extract_references.py",
+      "bytes": 1619,
+      "sha256": "024f8fbcd418b303df8908b8e8766f2aa86f3683ab8650276094cdcac4211b4c"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/code/load_handoff.py",
+      "bytes": 3377,
+      "sha256": "47867edaed46c7578f7758f536d03a12fc1f965c8762deee94f9063930b75f75"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/code/reference_data.json",
+      "bytes": 765,
+      "sha256": "52689b36502fcfb457add13a9d165918b979d4bb821b5b28a566a06d30365cf5"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/code/report.py",
+      "bytes": 18249,
+      "sha256": "493950ad77522325534ac27b6430b9ac8b5650b8e3450cf1e2437cd0012388ed"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/code/run.py",
+      "bytes": 8324,
+      "sha256": "cd4c0bfa7a587210694c56dd78525e6aaa5eca009235220e3b563289903dfa50"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/code/validate_handoff.py",
+      "bytes": 10050,
+      "sha256": "2a96e4e5faea55e24170897f4225b2e3a8e849b64e93d94601da9d10419750f2"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/final_answer.txt",
+      "bytes": 1216,
+      "sha256": "2cb10dc87ac8599a818dabcf718c959a2593e9f398e46ed49089e21c8f4e261c"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/handoff/B_coefficients.dat",
+      "bytes": 14560,
+      "sha256": "f227d350fc8f472e9c2aa75741f079a83232e4e6dc1aa94efb6464448664b958"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/handoff/B_knots.dat",
+      "bytes": 4957,
+      "sha256": "aa4c13fe7896a8acbf3b8922aa4327df471b9667c7ef29c7ed0a8202e28389be"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/handoff/B_metadata.json",
+      "bytes": 1133,
+      "sha256": "f23e6ad16edfc0866348ce5ade90141a450f50045f73dbddf0ef508c23734aab"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/handoff/B_orbitals.dat",
+      "bytes": 152,
+      "sha256": "ef39e777c1568efd1485547a4fe8f6754a6e271042e60efac595b14e8d55e00d"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/handoff/B_quadrature.dat",
+      "bytes": 451681,
+      "sha256": "b4ecfdda2dfd124bdf57184fb906d83d3eda27d26fe61593ece56e2c68125bfe"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/handoff/B_radial.dat",
+      "bytes": 2263790,
+      "sha256": "b36ead4d02200694475f89fa7809dcaafd4b2c9cb3ba8015aa257f20957382a1"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/handoff/Mg_coefficients.dat",
+      "bytes": 19155,
+      "sha256": "5d505f90f71515693c4495aec9daa755a594f8bc46e1a36f481f3a4fc6eae564"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/handoff/Mg_knots.dat",
+      "bytes": 4957,
+      "sha256": "aa4c13fe7896a8acbf3b8922aa4327df471b9667c7ef29c7ed0a8202e28389be"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/handoff/Mg_metadata.json",
+      "bytes": 1284,
+      "sha256": "d2bf77e1d9d86c747f3a592c7dbf1123d9a7dcb985f4376a3e8270c2771a1c99"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/handoff/Mg_orbitals.dat",
+      "bytes": 188,
+      "sha256": "c458195fb49ad28ac958a322e3d686c09cfb22cfa5accc596b0223f787bec1d0"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/handoff/Mg_quadrature.dat",
+      "bytes": 451681,
+      "sha256": "cfe8f0832cabe20148596b445cbf758d7550000e25f5c1f1ee603af7f1e4d470"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/handoff/Mg_radial.dat",
+      "bytes": 2704698,
+      "sha256": "ee9aaf75b3a6ef56beeaa08b6de7ddab9c3efc281daec9a72924cadfba42d1c8"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/handoff/README.md",
+      "bytes": 4871,
+      "sha256": "2964e3a8835ce2e5903a8342b72f27995b5727a98f01675e20220829426490f8"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/handoff_validation.json",
+      "bytes": 11601,
+      "sha256": "a8b31a0474110795346349b259c6e6f0e544738e2da0f71636635127b7b3902e"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/results.json",
+      "bytes": 68228,
+      "sha256": "75baf8d2a633148b017ca0222be56c42b44c73ba509171c8e003f74c8e7b870f"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/run.log",
+      "bytes": 3055,
+      "sha256": "c0404fe6914ea7a87724abfc17cc3011983674ce046a023873f45888065a8758"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem1/solution.tex",
+      "bytes": 15980,
+      "sha256": "e26e5edcf46f529b32044bb06f05f228f515ded533ea2955302ba6d390884634"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/code/README.md",
+      "bytes": 4239,
+      "sha256": "e57c94632ec3b6fbe5c5bfcf6debfd72b1eac004540e89920b6ad183a5f2d84a"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/code/atomic.py",
+      "bytes": 13914,
+      "sha256": "174cde4c2fc2563d3e786060475d53c882fc74dbfdd5b0734c4fdac7a3d29813"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/code/environment.json",
+      "bytes": 136,
+      "sha256": "4d48b1d46de04ec307d819a4ed02ae284eb0f8417ce47675a1b784e0d989731f"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/code/generate.py",
+      "bytes": 16830,
+      "sha256": "52c56c30dffc8e5a8d8b98d05723c14de206b2eeea09da74d216eba0efdbbab9"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/code/load_handoff.py",
+      "bytes": 3377,
+      "sha256": "47867edaed46c7578f7758f536d03a12fc1f965c8762deee94f9063930b75f75"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/code/requirements.txt",
+      "bytes": 40,
+      "sha256": "4ddefcbf8af7122841b2b29be0f531ddc8a2d7caa059d1e978a33c6dd606dea7"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/code/validate.py",
+      "bytes": 8886,
+      "sha256": "fab64b1277afe4960a78761d954517f1640a0bdc832c196f782383e5a4e54625"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/code/write_report.py",
+      "bytes": 24507,
+      "sha256": "c0ca128af675b7d8dab546d8605c59441ff51e00523910d8c5407510b1a9c12b"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/figures/B_wavefunctions.pdf",
+      "bytes": 19640,
+      "sha256": "34bd9aeb89a4849be898e75f6facf711fda7238ce4c112964e26f4bafa322698"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/figures/B_wavefunctions.png",
+      "bytes": 92565,
+      "sha256": "c6979e3308d3298c1ded105e7a42935d88d9b84aa155c2c87b1503869134f7fa"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/figures/Mg_wavefunctions.pdf",
+      "bytes": 21202,
+      "sha256": "3c94df9bf9180e6916b3975da68f145e5eb49c98c9147e34ed4c6df2fddffe0b"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/figures/Mg_wavefunctions.png",
+      "bytes": 106673,
+      "sha256": "3fddef38fd1bd56f5145be68a5376eae6dcd90d7f6484caacf5c7bca816daff4"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/final_answer.txt",
+      "bytes": 2395,
+      "sha256": "dd59783ee20fa263b097e511ad92d72dd8c5d759d1e5f5f42b30d4bcdb1838aa"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/handoff/B_coefficients.dat",
+      "bytes": 604,
+      "sha256": "822aa85b91581a45b35b8b3ebd87f3c428f04d9560948bbf2f47254f2d52f8bc"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/handoff/B_metadata.json",
+      "bytes": 3804,
+      "sha256": "f74e354bc6dc04f35176bece1b74de50d3dbe83c4aba381f97200f244fb8d4ba"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/handoff/B_radial.dat",
+      "bytes": 1844543,
+      "sha256": "e589ad1fada9847ace788747a510f8f2cfc6a22e7f5d0643842918c6ea7ce641"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/handoff/B_radial_unique.dat",
+      "bytes": 1843966,
+      "sha256": "6a28c519e5b27d37318ccf21e3be70ab6edffa9c4e42f8361a131938726a9bfa"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/handoff/B_special_points.dat",
+      "bytes": 310,
+      "sha256": "3e40b96f25fe2049afda55fd2d639bacb5f9e7cd1c8917749fa4729729a1c061"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/handoff/B_tail_checks.dat",
+      "bytes": 663,
+      "sha256": "3f0a8b4ccd2b7abed4c1e0465ccdd7c2915c4a997cff9527e987da3febe5625b"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/handoff/Mg_coefficients.dat",
+      "bytes": 604,
+      "sha256": "3e51d741e4e42876bda5e103014ce24939d88b2da3d0af2b247a48295a668b82"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/handoff/Mg_metadata.json",
+      "bytes": 3678,
+      "sha256": "30c50e6ad8e6fc152b68d10ed8f3927c0203b19806e6d59360f701fce3f7ffc5"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/handoff/Mg_radial.dat",
+      "bytes": 1844543,
+      "sha256": "dcad889ef2b81b4e48cac84ad40de8a287e86deef74f54412d8c4ab95d0a5558"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/handoff/Mg_radial_unique.dat",
+      "bytes": 1843966,
+      "sha256": "6d85dbadc7627e0ec487bd1436dfa67522a7fb2d893e5660b03b80a6f7d016e3"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/handoff/Mg_special_points.dat",
+      "bytes": 310,
+      "sha256": "fa98d9864e279f73cf5df2a91ad0f6e64b4db83b7cc14e8d820f68efcc5d5f93"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/handoff/Mg_tail_checks.dat",
+      "bytes": 663,
+      "sha256": "a3257dbfc109ddc477cff4f7a8d2a3751d911102ad5dc7c30ab2ca5d8dba7351"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/handoff/README.md",
+      "bytes": 6040,
+      "sha256": "0cda820b16a8bbf0802de6aa1772a8cd12f542d43b25c21384c9d35947ddd6af"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/handoff/input_sha256.json",
+      "bytes": 1152,
+      "sha256": "e2ee0d7e19ebef692ec5fc30a33057c01d408e35ecb18cd5b65e753e13c37f4f"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/results.json",
+      "bytes": 8064,
+      "sha256": "7fb5030b909f5be4cff9d1990814af35a10c161fa16d5b0d5797a28ead526984"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/run.log",
+      "bytes": 724,
+      "sha256": "dcff5f5684c0a8ab9387adf9111260e8fd3b20108938345912cbd7e95a359cac"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/solution.tex",
+      "bytes": 11340,
+      "sha256": "6bfcf6e491fee2abc960126a0a19fe186b9444a1dcbf4587717c869ca5f473d9"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/validation.json",
+      "bytes": 5467,
+      "sha256": "290329047bd87c13969b326eb8b7dce4b02c1a4eca28247bf753f2261666d801"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/artifacts/output/problem2/validation.log",
+      "bytes": 3890,
+      "sha256": "f8abda109f7ae3e0ee3910f8a777eb8374c1cff02c5f229b46b8983b93892db3"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/agent/codex.txt",
+      "bytes": 174385,
+      "sha256": "108937200bc6d3bfd52a5674ec40dbd265af6610a7b24eab1a80cf09db6585f8"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/agent/sessions/2026/10/17/rollout-2026-10-17T18-16-35-01a14b14-7673-7760-9141-3bdca63bb97f.jsonl",
+      "bytes": 1367825,
+      "sha256": "59c247a3a467b9e77eaef975948b9af3cd84edfe9141a822001af38184f04499"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/agent/sessions/2026/10/17/rollout-2026-10-17T18-16-50-01a14b14-b527-7993-9e6d-8b6246f56b8d.jsonl",
+      "bytes": 637886,
+      "sha256": "83c456f75d48483681337798b7236d5d0683c7de2085585d7cd0f7af0f5bb278"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/agent/sessions/2026/10/17/rollout-2026-10-17T18-19-58-01a14b17-9495-7730-82d0-8036e92b2d4d.jsonl",
+      "bytes": 469051,
+      "sha256": "754eeb04917b6f1c97affddc01620404886763400020016009cbff45c9dd9e95"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/agent/sessions/2026/10/17/rollout-2026-10-17T18-20-37-01a14b18-2c1d-75f0-8efe-cc33df7516f9.jsonl",
+      "bytes": 537238,
+      "sha256": "873b6f5eac5a99039865dd19353854e524ed9967e530bd8682fd3ac4afce2407"
+    },
+    {
+      "path": "steps/norm-conserving-pseudopotentials/agent/trajectory.json",
+      "bytes": 210652,
+      "sha256": "e5740582971d497ffb7f0477c95bc248acc2447d484c9be0ffaa25cbe3a34a3d"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/manifest.json",
+      "bytes": 297,
+      "sha256": "c0ae74b6caaba434bb84add471200c17c461d8ed091a2d228427ef6ccb85b3fa"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/B_scf_128.dat",
+      "bytes": 208,
+      "sha256": "590729ea3cffa108f610e788b81c992fb9eb27f626e728cb8551fa4743a765b9"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/B_scf_16.dat",
+      "bytes": 531,
+      "sha256": "bc8932c2d2c833164c154f7c2a2c7610e7b3ee5505f95aa7f5dd9263492e83b9"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/B_scf_192.dat",
+      "bytes": 248,
+      "sha256": "77e440deeb7a07576cfc0f05790a912e7c504074b8fbb31db5203d37f5a87aa3"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/B_scf_24.dat",
+      "bytes": 449,
+      "sha256": "d446474b633a47ebbd9eb232dd8c24b14ff034160de693c51cc10ef6d2476909"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/B_scf_32.dat",
+      "bytes": 328,
+      "sha256": "d55756e7937fe01a9259b477b2a21600668c6cb7ff6694ab8d753857cad91474"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/B_scf_48.dat",
+      "bytes": 248,
+      "sha256": "125db02a7a9a34b2838d50749d63f3c3f441e760da6fcb60aac8c61f5a6c3230"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/B_scf_64.dat",
+      "bytes": 288,
+      "sha256": "7df24ff3522af115d3fec81444bdc959395a7060ac5d2cd2a9e71d712f4a369e"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/B_scf_96.dat",
+      "bytes": 368,
+      "sha256": "6a70c29284d9b10c20bcaee4491e9960d1cb95a0cf9340a21325890643d50e8e"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/Mg_scf_128.dat",
+      "bytes": 368,
+      "sha256": "fc93d7ed7afa1eaf27523254610f84710d79a9fe7af98a13aee804d85d2c0fc7"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/Mg_scf_16.dat",
+      "bytes": 736,
+      "sha256": "7fe49889913115e25a2952b154d883d1a7b2198e20b64629385f89f1865de01a"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/Mg_scf_192.dat",
+      "bytes": 490,
+      "sha256": "f90f21c75ecaa31a2ad507d015cf1d9d0e042bcc36fcc80ba6d8ad30707279a5"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/Mg_scf_24.dat",
+      "bytes": 449,
+      "sha256": "fc5b94fd365621bc635e6400b149b24ea212ed8ba99bc99bccd3506acd2f63fb"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/Mg_scf_32.dat",
+      "bytes": 328,
+      "sha256": "495195060513963a5b8e0e7a7f6471fce16a6bfeb302e0dcbc69133c6f5bdd0c"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/Mg_scf_48.dat",
+      "bytes": 328,
+      "sha256": "202f274f3089d921c6750ab75722d42027506165f549691dfa4e83606940ab57"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/Mg_scf_64.dat",
+      "bytes": 654,
+      "sha256": "b97ea93e830169d1b9842e81707c4c68780b5eb318a7afcc0db5f39392174f8e"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/Mg_scf_96.dat",
+      "bytes": 408,
+      "sha256": "95de3eb36dc4234166428fa7d1e9bd6072d2ce8a596996a3059f53eb6daf3f08"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/code/README.md",
+      "bytes": 3456,
+      "sha256": "86164e46be3422657f04dbbab8f0ffd94a44fb1da8945eeaf67fd198dc1337dc"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/code/atomic.py",
+      "bytes": 13914,
+      "sha256": "174cde4c2fc2563d3e786060475d53c882fc74dbfdd5b0734c4fdac7a3d29813"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/code/extract_references.py",
+      "bytes": 1619,
+      "sha256": "024f8fbcd418b303df8908b8e8766f2aa86f3683ab8650276094cdcac4211b4c"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/code/load_handoff.py",
+      "bytes": 3377,
+      "sha256": "47867edaed46c7578f7758f536d03a12fc1f965c8762deee94f9063930b75f75"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/code/reference_data.json",
+      "bytes": 765,
+      "sha256": "52689b36502fcfb457add13a9d165918b979d4bb821b5b28a566a06d30365cf5"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/code/report.py",
+      "bytes": 18249,
+      "sha256": "493950ad77522325534ac27b6430b9ac8b5650b8e3450cf1e2437cd0012388ed"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/code/run.py",
+      "bytes": 8324,
+      "sha256": "cd4c0bfa7a587210694c56dd78525e6aaa5eca009235220e3b563289903dfa50"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/code/validate_handoff.py",
+      "bytes": 10050,
+      "sha256": "2a96e4e5faea55e24170897f4225b2e3a8e849b64e93d94601da9d10419750f2"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/final_answer.txt",
+      "bytes": 1216,
+      "sha256": "2cb10dc87ac8599a818dabcf718c959a2593e9f398e46ed49089e21c8f4e261c"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/handoff/B_coefficients.dat",
+      "bytes": 14560,
+      "sha256": "f227d350fc8f472e9c2aa75741f079a83232e4e6dc1aa94efb6464448664b958"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/handoff/B_knots.dat",
+      "bytes": 4957,
+      "sha256": "aa4c13fe7896a8acbf3b8922aa4327df471b9667c7ef29c7ed0a8202e28389be"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/handoff/B_metadata.json",
+      "bytes": 1133,
+      "sha256": "f23e6ad16edfc0866348ce5ade90141a450f50045f73dbddf0ef508c23734aab"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/handoff/B_orbitals.dat",
+      "bytes": 152,
+      "sha256": "ef39e777c1568efd1485547a4fe8f6754a6e271042e60efac595b14e8d55e00d"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/handoff/B_quadrature.dat",
+      "bytes": 451681,
+      "sha256": "b4ecfdda2dfd124bdf57184fb906d83d3eda27d26fe61593ece56e2c68125bfe"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/handoff/B_radial.dat",
+      "bytes": 2263790,
+      "sha256": "b36ead4d02200694475f89fa7809dcaafd4b2c9cb3ba8015aa257f20957382a1"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/handoff/Mg_coefficients.dat",
+      "bytes": 19155,
+      "sha256": "5d505f90f71515693c4495aec9daa755a594f8bc46e1a36f481f3a4fc6eae564"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/handoff/Mg_knots.dat",
+      "bytes": 4957,
+      "sha256": "aa4c13fe7896a8acbf3b8922aa4327df471b9667c7ef29c7ed0a8202e28389be"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/handoff/Mg_metadata.json",
+      "bytes": 1284,
+      "sha256": "d2bf77e1d9d86c747f3a592c7dbf1123d9a7dcb985f4376a3e8270c2771a1c99"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/handoff/Mg_orbitals.dat",
+      "bytes": 188,
+      "sha256": "c458195fb49ad28ac958a322e3d686c09cfb22cfa5accc596b0223f787bec1d0"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/handoff/Mg_quadrature.dat",
+      "bytes": 451681,
+      "sha256": "cfe8f0832cabe20148596b445cbf758d7550000e25f5c1f1ee603af7f1e4d470"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/handoff/Mg_radial.dat",
+      "bytes": 2704698,
+      "sha256": "ee9aaf75b3a6ef56beeaa08b6de7ddab9c3efc281daec9a72924cadfba42d1c8"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/handoff/README.md",
+      "bytes": 4871,
+      "sha256": "2964e3a8835ce2e5903a8342b72f27995b5727a98f01675e20220829426490f8"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/handoff_validation.json",
+      "bytes": 11601,
+      "sha256": "a8b31a0474110795346349b259c6e6f0e544738e2da0f71636635127b7b3902e"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/results.json",
+      "bytes": 68228,
+      "sha256": "75baf8d2a633148b017ca0222be56c42b44c73ba509171c8e003f74c8e7b870f"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/run.log",
+      "bytes": 3055,
+      "sha256": "c0404fe6914ea7a87724abfc17cc3011983674ce046a023873f45888065a8758"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem1/solution.tex",
+      "bytes": 15980,
+      "sha256": "e26e5edcf46f529b32044bb06f05f228f515ded533ea2955302ba6d390884634"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/code/README.md",
+      "bytes": 4239,
+      "sha256": "e57c94632ec3b6fbe5c5bfcf6debfd72b1eac004540e89920b6ad183a5f2d84a"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/code/atomic.py",
+      "bytes": 13914,
+      "sha256": "174cde4c2fc2563d3e786060475d53c882fc74dbfdd5b0734c4fdac7a3d29813"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/code/environment.json",
+      "bytes": 136,
+      "sha256": "4d48b1d46de04ec307d819a4ed02ae284eb0f8417ce47675a1b784e0d989731f"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/code/generate.py",
+      "bytes": 16830,
+      "sha256": "52c56c30dffc8e5a8d8b98d05723c14de206b2eeea09da74d216eba0efdbbab9"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/code/load_handoff.py",
+      "bytes": 3377,
+      "sha256": "47867edaed46c7578f7758f536d03a12fc1f965c8762deee94f9063930b75f75"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/code/requirements.txt",
+      "bytes": 40,
+      "sha256": "4ddefcbf8af7122841b2b29be0f531ddc8a2d7caa059d1e978a33c6dd606dea7"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/code/validate.py",
+      "bytes": 8886,
+      "sha256": "fab64b1277afe4960a78761d954517f1640a0bdc832c196f782383e5a4e54625"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/code/write_report.py",
+      "bytes": 24507,
+      "sha256": "c0ca128af675b7d8dab546d8605c59441ff51e00523910d8c5407510b1a9c12b"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/figures/B_wavefunctions.pdf",
+      "bytes": 19640,
+      "sha256": "34bd9aeb89a4849be898e75f6facf711fda7238ce4c112964e26f4bafa322698"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/figures/B_wavefunctions.png",
+      "bytes": 92565,
+      "sha256": "c6979e3308d3298c1ded105e7a42935d88d9b84aa155c2c87b1503869134f7fa"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/figures/Mg_wavefunctions.pdf",
+      "bytes": 21202,
+      "sha256": "3c94df9bf9180e6916b3975da68f145e5eb49c98c9147e34ed4c6df2fddffe0b"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/figures/Mg_wavefunctions.png",
+      "bytes": 106673,
+      "sha256": "3fddef38fd1bd56f5145be68a5376eae6dcd90d7f6484caacf5c7bca816daff4"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/final_answer.txt",
+      "bytes": 2395,
+      "sha256": "dd59783ee20fa263b097e511ad92d72dd8c5d759d1e5f5f42b30d4bcdb1838aa"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/handoff/B_coefficients.dat",
+      "bytes": 604,
+      "sha256": "822aa85b91581a45b35b8b3ebd87f3c428f04d9560948bbf2f47254f2d52f8bc"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/handoff/B_metadata.json",
+      "bytes": 3804,
+      "sha256": "f74e354bc6dc04f35176bece1b74de50d3dbe83c4aba381f97200f244fb8d4ba"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/handoff/B_radial.dat",
+      "bytes": 1844543,
+      "sha256": "e589ad1fada9847ace788747a510f8f2cfc6a22e7f5d0643842918c6ea7ce641"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/handoff/B_radial_unique.dat",
+      "bytes": 1843966,
+      "sha256": "6a28c519e5b27d37318ccf21e3be70ab6edffa9c4e42f8361a131938726a9bfa"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/handoff/B_special_points.dat",
+      "bytes": 310,
+      "sha256": "3e40b96f25fe2049afda55fd2d639bacb5f9e7cd1c8917749fa4729729a1c061"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/handoff/B_tail_checks.dat",
+      "bytes": 663,
+      "sha256": "3f0a8b4ccd2b7abed4c1e0465ccdd7c2915c4a997cff9527e987da3febe5625b"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/handoff/Mg_coefficients.dat",
+      "bytes": 604,
+      "sha256": "3e51d741e4e42876bda5e103014ce24939d88b2da3d0af2b247a48295a668b82"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/handoff/Mg_metadata.json",
+      "bytes": 3678,
+      "sha256": "30c50e6ad8e6fc152b68d10ed8f3927c0203b19806e6d59360f701fce3f7ffc5"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/handoff/Mg_radial.dat",
+      "bytes": 1844543,
+      "sha256": "dcad889ef2b81b4e48cac84ad40de8a287e86deef74f54412d8c4ab95d0a5558"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/handoff/Mg_radial_unique.dat",
+      "bytes": 1843966,
+      "sha256": "6d85dbadc7627e0ec487bd1436dfa67522a7fb2d893e5660b03b80a6f7d016e3"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/handoff/Mg_special_points.dat",
+      "bytes": 310,
+      "sha256": "fa98d9864e279f73cf5df2a91ad0f6e64b4db83b7cc14e8d820f68efcc5d5f93"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/handoff/Mg_tail_checks.dat",
+      "bytes": 663,
+      "sha256": "a3257dbfc109ddc477cff4f7a8d2a3751d911102ad5dc7c30ab2ca5d8dba7351"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/handoff/README.md",
+      "bytes": 6040,
+      "sha256": "0cda820b16a8bbf0802de6aa1772a8cd12f542d43b25c21384c9d35947ddd6af"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/handoff/input_sha256.json",
+      "bytes": 1152,
+      "sha256": "e2ee0d7e19ebef692ec5fc30a33057c01d408e35ecb18cd5b65e753e13c37f4f"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/results.json",
+      "bytes": 8064,
+      "sha256": "7fb5030b909f5be4cff9d1990814af35a10c161fa16d5b0d5797a28ead526984"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/run.log",
+      "bytes": 724,
+      "sha256": "dcff5f5684c0a8ab9387adf9111260e8fd3b20108938345912cbd7e95a359cac"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/solution.tex",
+      "bytes": 11340,
+      "sha256": "6bfcf6e491fee2abc960126a0a19fe186b9444a1dcbf4587717c869ca5f473d9"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/validation.json",
+      "bytes": 5467,
+      "sha256": "290329047bd87c13969b326eb8b7dce4b02c1a4eca28247bf753f2261666d801"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem2/validation.log",
+      "bytes": 3890,
+      "sha256": "f8abda109f7ae3e0ee3910f8a777eb8374c1cff02c5f229b46b8983b93892db3"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/analysis.log",
+      "bytes": 351,
+      "sha256": "45b2ce33df364ccf293c652e0136cdce77b0ecaad6ab988e7aff6024f060f759"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/code/README.md",
+      "bytes": 3097,
+      "sha256": "539de6c60572c38fa46f7ee4432f60b6aecdbafe31fedc0daccc8636804cfd6c"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/code/analyze.py",
+      "bytes": 5351,
+      "sha256": "a05039cf2680b432e8012e54a28d3db257478acdc7d93497f84cf705dbaa6134"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/code/atomic.py",
+      "bytes": 13914,
+      "sha256": "174cde4c2fc2563d3e786060475d53c882fc74dbfdd5b0734c4fdac7a3d29813"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/code/export.py",
+      "bytes": 6555,
+      "sha256": "edaadb54876f57e162fcf43cedebb07d64ced3d4d5ffa0e82ab10bb58de9e119"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/code/handoff_README.md",
+      "bytes": 5677,
+      "sha256": "5efc15e23c12e420dbb0b74d443e2266bba7f731a7ac052508f4d001823c827f"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/code/independent_logder.py",
+      "bytes": 3917,
+      "sha256": "60988cad31637c161a32b974e8dbe7ad0dde879bf54a39093642569a24438ec5"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/code/independent_spectral.py",
+      "bytes": 7960,
+      "sha256": "9ca5345212689b19dc42cb0626a2bcaabdf4625d7d40567a654b9cede467b51f"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/code/kb_reader.py",
+      "bytes": 2879,
+      "sha256": "d6e11f5e5b2cddef327929a037efb1ffcd9aaa56f5ead9320ed7e35e39005e16"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/code/load_handoff.py",
+      "bytes": 3377,
+      "sha256": "47867edaed46c7578f7758f536d03a12fc1f965c8762deee94f9063930b75f75"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/code/model.py",
+      "bytes": 7224,
+      "sha256": "aa1bc31e06d69e41d76de5ff4021220f6199fb98dba0c63f31ae97d0f66f2c8f"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/code/requirements.txt",
+      "bytes": 40,
+      "sha256": "fc427f96792059ce540ca8adc5b06cdd1692436654fc3569648ef0d16fc4577b"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/code/run_all.py",
+      "bytes": 507,
+      "sha256": "fb3483e7e24ae5389345a0eaf60324a3df494bd5edab7f4feb3123d9bc6ca6a8"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/code/validate.py",
+      "bytes": 4877,
+      "sha256": "a56081c34a6b98d60f17b92867e8f39bb977ab547e41fcdf301efd2996f6cd69"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/code/write_report.py",
+      "bytes": 15350,
+      "sha256": "43249f1ba30cea4c6049c016d9864f522cdb8ffecee5ab74b0015418e6bfe151"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/figures/B_logder.pdf",
+      "bytes": 24510,
+      "sha256": "a6de3c790a75a97f6d7545c3c943301d04cc78ef96e58ad7868b12115859f45e"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/figures/B_logder.png",
+      "bytes": 135684,
+      "sha256": "c5a40d5b993de23bd9de4911968fc059526e00562a44049d4cd206120ad3f00a"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/figures/B_logder_grid.dat",
+      "bytes": 3011,
+      "sha256": "97965681fd3d16bc9a7bf903a08311f2ddddbf2d6dd3df22ba91340d0d112488"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/figures/B_p_curve_data.npz",
+      "bytes": 52691,
+      "sha256": "3c7e56318211481d5a1ca64493c830c402758490c0996c04c784f139f2a4a5c5"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/figures/B_s_curve_data.npz",
+      "bytes": 52443,
+      "sha256": "d59281f67e1f305ff9ee3be0235e987dfdf040b53bb38a1911d320b023421bc1"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/figures/Mg_logder.pdf",
+      "bytes": 26204,
+      "sha256": "21c88314848c9de82cbc664f900006b62bca6ca9c97077868560f54dec2a76f9"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/figures/Mg_logder.png",
+      "bytes": 136782,
+      "sha256": "ca880057141324667404ee89de3d9851156b350eae30cf231f698bb4a233c018"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/figures/Mg_logder_grid.dat",
+      "bytes": 3011,
+      "sha256": "580965b492f022b25cab15312e81dea2ff1612f047e157576fd46490a68f128e"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/figures/Mg_p_curve_data.npz",
+      "bytes": 52806,
+      "sha256": "7aa00ad467989524994a86b9593b18126740b4e06943e440a8d79123e49f08e2"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/figures/Mg_s_curve_data.npz",
+      "bytes": 53108,
+      "sha256": "eca9292bfcfb6ce9ae5e242706ee12adcaa8a31e080cc9d5692ae713bd0f6488"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/final_answer.txt",
+      "bytes": 2355,
+      "sha256": "0e0f7bcee296fa30ba14ca1cf45dc86717fc261087727eda8f76cf396a4f847f"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/handoff/B_kb.npz",
+      "bytes": 257679,
+      "sha256": "0dec8797783de1bd732523b31a48a6c6c4ef8596df1f823816f325bff97fb459"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/handoff/B_metadata.json",
+      "bytes": 1517,
+      "sha256": "855c59cf8f961a0a3c2c14cdb21ef7a18fb671e63332fbdb5c87a046930a93a4"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/handoff/B_radial.dat",
+      "bytes": 1040114,
+      "sha256": "86be5bfabc41a22680eb4d14b3edfdde234e54dd843339f38d86d32ed7b19424"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/handoff/Mg_kb.npz",
+      "bytes": 261640,
+      "sha256": "796353208a4c737706507c99fb99d660452c515698f901275eca2eea2d2454ae"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/handoff/Mg_metadata.json",
+      "bytes": 1523,
+      "sha256": "0a9b33f3685e371bb193602e139e02ca25c5b2a48ca83bbdd20ec4c653e556e4"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/handoff/Mg_radial.dat",
+      "bytes": 1039937,
+      "sha256": "53df6c3369718780d5f879707a2e17349bfceefe95754d5b512de9ea45b0c862"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/handoff/README.md",
+      "bytes": 5677,
+      "sha256": "5efc15e23c12e420dbb0b74d443e2266bba7f731a7ac052508f4d001823c827f"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/handoff/input_sha256.json",
+      "bytes": 3097,
+      "sha256": "99c04757e5f62a8efef32a74f5ae6ceb13589a97cdd75de846a5c06aec71c218"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/handoff/kb_reader.py",
+      "bytes": 2879,
+      "sha256": "d6e11f5e5b2cddef327929a037efb1ffcd9aaa56f5ead9320ed7e35e39005e16"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/handoff_validation.json",
+      "bytes": 800,
+      "sha256": "0cd5688394fdde8a752d6540822ec0b9d9beaf33d984db4f2a50cc14be4a78e5"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/independent_README.md",
+      "bytes": 2912,
+      "sha256": "0815126b0cc4beee950fe368f30fe022abc3d91f694cc4be900b58451ce628f5"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/independent_logder.json",
+      "bytes": 4830,
+      "sha256": "47cc46898f009b12ab1e3d53b51487e17a177eb57d7df86e3659eb3f441c5eaf"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/independent_spectral.json",
+      "bytes": 4943,
+      "sha256": "e31ca748eec6a49eb20f294b2dcbc7dedbb97bfd94b90215121b5492c87371a1"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/independent_spectral.log",
+      "bytes": 5276,
+      "sha256": "b0a617d338befb2144dd373fa52f8ee7ad57f5f8157f9879fb773a3b9fa81021"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/input_sha256.json",
+      "bytes": 3097,
+      "sha256": "99c04757e5f62a8efef32a74f5ae6ceb13589a97cdd75de846a5c06aec71c218"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/paper_notes.md",
+      "bytes": 4436,
+      "sha256": "a790036974981f6045b0e5c6503aaea7afcccf7133952f0c717b8b0bde2844fe"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/results.json",
+      "bytes": 17170,
+      "sha256": "92b3e15783dc2a554b0b46597895b9d0914e43e645bd0e31b365a038784da3c4"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/run_all.log",
+      "bytes": 21891,
+      "sha256": "035ade29bb4e5d0600f6d901468675ba5f10ada12f50191c57d0f6fb376359c1"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/solution.tex",
+      "bytes": 11423,
+      "sha256": "4032cc1c274dc70f8001e980471884c932798dceb97d8c48cde6c2b0d926f718"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/validation.json",
+      "bytes": 10339,
+      "sha256": "98da3f71d4dfa3832970dc938402954dfd685ce66dbe99b3a8703c9b15b38f24"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem3/validation.log",
+      "bytes": 10339,
+      "sha256": "98da3f71d4dfa3832970dc938402954dfd685ce66dbe99b3a8703c9b15b38f24"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/code/README.md",
+      "bytes": 7245,
+      "sha256": "34f023bdef290d67a86df1fac6b280a36c4ab85cf203512a4cb017fa63d7283b"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/code/geometry.py",
+      "bytes": 7951,
+      "sha256": "eba02bbfcc7f14639d1e168d0cb2289a92a73c4e5fdef4c9ebf2e9b6f21354da"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/code/pseudopotential.py",
+      "bytes": 8497,
+      "sha256": "19a850b7b9673d81a7136bd0d3a4fc627527cc642b31191fb54660ac661ee3f0"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/code/pwscf.py",
+      "bytes": 16338,
+      "sha256": "7fbf736758fcda5a0a4cd9fc092c86e2c276b153b9400ce8977f62a9029847e7"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/code/requirements.txt",
+      "bytes": 23,
+      "sha256": "de1e6a74630e14d22a31b98c3ba7a8c5e20fc820e1db901d49882370a40fc132"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/code/run_all.py",
+      "bytes": 3137,
+      "sha256": "f577a5e37837d92959a44cf9349bfc7fac2633d7909ff69ffedbef68b990bca9"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/code/validate_production.py",
+      "bytes": 11466,
+      "sha256": "c660d892f3b2ba04ee389cf38c6dc9d6ef9ebee443893932f6f7c2ab9d492101"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/code/validate_pw.py",
+      "bytes": 11152,
+      "sha256": "55e37bd239112a4712a6acec5d67a1b5ceae418383f534b1d7652c7f699f77e7"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/code/validate_pw_full.py",
+      "bytes": 5439,
+      "sha256": "9ad1c1bc2efe0d9f90366adb7a567ff2b15e11b554bebe509c7253c8a157d1b1"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/code/write_report.py",
+      "bytes": 28264,
+      "sha256": "57acc31e1d8a6c9ce359833d4903fa46e2154c63478758f582b9cbbdfaa24286"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/code/xc.py",
+      "bytes": 2811,
+      "sha256": "27222edfd602277f38cd8353c613505d90889326550daaa7748857cc644b9709"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/cutoff30/bands.csv",
+      "bytes": 432,
+      "sha256": "8c4b70ace86013ec1611893256031c23862d19a08f9ae316c98643015a9edbad"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/cutoff30/checkpoint.npz",
+      "bytes": 78952974,
+      "sha256": "9b86eb086931031eacf0ffc5b4371305f81f2610c143b5d8b5320d4aa3f5d1e5"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/cutoff30/density.npz",
+      "bytes": 297268,
+      "sha256": "e2b4a403d2b9a9279f09f849666a5573e10f3f66a8cc3484505722d37f27ce3d"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/cutoff30/history.json",
+      "bytes": 4394,
+      "sha256": "cea3ede4ea8972adfed40f3bbb9bddc9829d3b1cc77572aef4f1b2f25c786218"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/cutoff30/results.json",
+      "bytes": 2656,
+      "sha256": "8eda4d2772c4b24530863225a9d5db4696b53b870fc2a79b801d09e9710076a2"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/cutoff30/scf.log",
+      "bytes": 4096,
+      "sha256": "5846b278eec8a6a142e7a32cf61ee342224725c57e37d42049aea89cf1d580a5"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/cutoff30.log",
+      "bytes": 3893,
+      "sha256": "41bd11d76d547e15c0d11c2a96ee3f468fe2875d9a808fb1c5ddefceed16e3e5"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/cutoff50/bands.csv",
+      "bytes": 432,
+      "sha256": "7085b513ccfe37e188576154c683bb215fb6ee6e0b2ce709241764315a354e95"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/cutoff50/checkpoint.npz",
+      "bytes": 169726758,
+      "sha256": "2c98fbb3a79be8b9bc965d9fa03dedc1ef7c42524bd35073efefeb82b435e0f9"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/cutoff50/density.npz",
+      "bytes": 676108,
+      "sha256": "4313d319e384b7a0e4616c0d0d9eb0db46cde41eef1dc8ab5c33b454885ee838"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/cutoff50/history.json",
+      "bytes": 3605,
+      "sha256": "199137b72e4415078699fd6e58efa2f8f6c73a61eba628aabc5c8bc3bc61c397"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/cutoff50/results.json",
+      "bytes": 2648,
+      "sha256": "a0793e9fd268c93878f0076ed49890454c86e7c2067c88093b73105086f90ecb"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/cutoff50/scf.log",
+      "bytes": 3390,
+      "sha256": "4c7b23c61b87fc3e263c768ae836d0f11ce6ed25193cad8915c9c2c4cd1b8513"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/cutoff50.log",
+      "bytes": 3187,
+      "sha256": "f3fe4abc44604aeb4dd909fbd6cafdff604281a171ab311c209fa87a16139e8f"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/delivery_validation.json",
+      "bytes": 704,
+      "sha256": "19d1deac72270f698cac121866a3e4a54369edcd4a31508d1bb5ab7672b9071e"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/ewald_validation.json",
+      "bytes": 4685,
+      "sha256": "4c26d8d97597b7de53c07b99c097430fed87af4e6cc368220660e823ba434df2"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/figures/Gamma_corner_bands.csv",
+      "bytes": 384,
+      "sha256": "917a17896144a4526abe302a5d97a6798a60e3587b94aa2e3d6af1d58b9a0da5"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/figures/band_extrema.csv",
+      "bytes": 537,
+      "sha256": "e62555a32a4e0d38166de9418801e37640d67a0b7de9f5adbd0e8fe0f3b180a0"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/figures/convergence.csv",
+      "bytes": 1086,
+      "sha256": "fad9dfd221cb3b9f31419b6140b1133311785f687e33683afdc02984f1692229"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/figures/full_mesh_bands.csv",
+      "bytes": 118272,
+      "sha256": "dcfb920cc048c614412ad665770584af44004e881eac42e991bb04f7c052ee45"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/final_answer.txt",
+      "bytes": 1909,
+      "sha256": "fb780c685970f4138057792552f60c0da1b4a68fde40902599363013d73fd281"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/full_basis_validation.json",
+      "bytes": 4942,
+      "sha256": "f0860e9d035804324b720b66654786120e78281ca2984294c4a842cd7b121c73"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/independent_energy_review.json",
+      "bytes": 646,
+      "sha256": "aaaf0678fdb3d4730b644930ebeec7f08da8c4c860a8261c013c73291df26402"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/input_sha256.json",
+      "bytes": 1208,
+      "sha256": "949108b8c3bc8c7ad9cd805e3af134f312d78d6d7a61aec8397501711397bb70"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/mesh10/bands.csv",
+      "bytes": 432,
+      "sha256": "ba979202bc77905ee595bcaf9c34fcefe9e362dc17cd113820424e64b2ef3c8e"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/mesh10/checkpoint.npz",
+      "bytes": 235043430,
+      "sha256": "bf753cfcbe2b0e4b99155c8383d916690c92944ba6f59b3ce28bfc5d24444853"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/mesh10/density.npz",
+      "bytes": 466828,
+      "sha256": "9b9ae8c516005cdfea5236a9e64da928c72111227033f1988557e72326d54a93"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/mesh10/history.json",
+      "bytes": 5783,
+      "sha256": "d75ae25ea0a2dda419f11a53920a32721395503e09443aca8aee2650f7631300"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/mesh10/results.json",
+      "bytes": 2641,
+      "sha256": "0bd0ce2b85f2d72d58dc8db5ded37ebd885638fd9f168db6f5e0dcc75b68ff78"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/mesh10/scf.log",
+      "bytes": 5320,
+      "sha256": "9549acf21d5a6e79bc491f4d051060983659b0a15cad48bfcce3ec7a2af7e3a4"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/mesh10.log",
+      "bytes": 5116,
+      "sha256": "d9c769d5d56a644b7e4b4c7c68e53f25cd6218b51f596552fee52757a9ca0211"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/mesh4/bands.csv",
+      "bytes": 432,
+      "sha256": "c76e398cc6648868d352e00a392639703c0a659b8864463d8fcddef44618e704"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/mesh4/checkpoint.npz",
+      "bytes": 17212646,
+      "sha256": "6e4b649733d7fe3516f19b0f815f880959a77ca3ddde28539c493650b7c9c5f5"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/mesh4/density.npz",
+      "bytes": 466828,
+      "sha256": "2893b1697a2fa2a8c3d4cd78cd7de22c1d48f60b8f0bda8648514734d718bb82"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/mesh4/history.json",
+      "bytes": 7212,
+      "sha256": "5bd0eacddd9d1a0097bc14dc86075fcac47cb2db940c3fa61eaedb761931164e"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/mesh4/results.json",
+      "bytes": 2653,
+      "sha256": "1ff2de4821cddd2c93d48dfe0f8ea853fd8d80c958730c040e7242b7f8ffc55f"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/mesh4/scf.log",
+      "bytes": 6577,
+      "sha256": "0650cd51d32fb01e8276aeff1a551b5cb906af1c61da0d4e0eeecfcdd7ca1ee2"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/mesh4.log",
+      "bytes": 6861,
+      "sha256": "2106e7f55c1bf2f5db5e6ffb4b0babf4ad2d0d615e2150a14d9125d6c710f49e"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/mesh4_validation.json",
+      "bytes": 6333,
+      "sha256": "abec13808b9e5a4ea7402379546862d61c3910a9bcc235ba002dcbf8c4940145"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/mesh4_validation.log",
+      "bytes": 6333,
+      "sha256": "abec13808b9e5a4ea7402379546862d61c3910a9bcc235ba002dcbf8c4940145"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/mesh6/bands.csv",
+      "bytes": 432,
+      "sha256": "9902ef4d53e65bbe61027c999c06bf1b37b97e604b9fe765e86937766b19efbd"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/mesh6/checkpoint.npz",
+      "bytes": 52594854,
+      "sha256": "b737800f3e3532fc369540a01ba9317fd4dbfd487adb4e55011d2a669af56b90"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/mesh6/density.npz",
+      "bytes": 466828,
+      "sha256": "8d1493a56775eb056a8af8e2125567be7ee63570ef7b5bafbe19aceb45cce91f"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/mesh6/history.json",
+      "bytes": 5809,
+      "sha256": "b22f3d142c5a1f3c924416241e7590ccbd84665afafc0f482c6bfd1f3491d8aa"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/mesh6/results.json",
+      "bytes": 2640,
+      "sha256": "a1687ed5243bfe1134ad81ab2f77b5fdaae5fb4607727c73566b33a6653d3f6f"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/mesh6/scf.log",
+      "bytes": 5345,
+      "sha256": "99899e820d9f0f51ff76978f2bccd357f10393b73cb462abaa5be4b962dd85e1"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/mesh6.log",
+      "bytes": 5142,
+      "sha256": "d30a7cd2f10c969167a744b9cf5e59e508e5ba4291819095a35ed0b377c56aea"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/method_notes.md",
+      "bytes": 5834,
+      "sha256": "21478294606b32802466e2cecdbffba2c25ca613d1bc2b7454f93da8d5938ff1"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/pp_validation.json",
+      "bytes": 1770,
+      "sha256": "3bbaf89275fd39f8618aedd4e7a18b9fb636db8897e2874d3430cc00cc0491a5"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/production/bands.csv",
+      "bytes": 432,
+      "sha256": "76b9edc242c34df80be33858f883830df3c0ad4edb0eff6a831e32ac1c8c3634"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/production/checkpoint.npz",
+      "bytes": 121462950,
+      "sha256": "172d5778f6c0a19b27aaaeb88ada95e17cf864a54cee44395e62ca3381b322ad"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/production/density.npz",
+      "bytes": 466828,
+      "sha256": "731f5ff0ac729e077f03903deb36c951955fd36f58a4c21632db5d2092eabdfe"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/production/history.json",
+      "bytes": 5815,
+      "sha256": "3b7dc11f1a22b63bcb417cf57c7118a076f63827bcbe6d6080ba76e9705688d2"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/production/results.json",
+      "bytes": 2630,
+      "sha256": "ab11ca9e3e74e060b89c5306b95b282072bb1e2dd1c6e0b076f858f22f1bbef8"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/production/scf.log",
+      "bytes": 5347,
+      "sha256": "9125e51f7c73a1061592a2385811d6beee06cfe3a6015c2546a58e64c8fba8a9"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/production.log",
+      "bytes": 5148,
+      "sha256": "a922e116d8a6deab63e131acb9ae6fe7f16d1050470890d4bc7f453c8d6432e9"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/production_validation.json",
+      "bytes": 7294,
+      "sha256": "6a913af90f0bbfbb2d023ab60614623754d3700c64dc0907f29fcc34a089d319"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/production_validation.log",
+      "bytes": 7294,
+      "sha256": "6a913af90f0bbfbb2d023ab60614623754d3700c64dc0907f29fcc34a089d319"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/provenance.json",
+      "bytes": 3159,
+      "sha256": "4575ef26d3a20e3f7c4fee41db3bb6eff3c113330470b81938d02a38d97cb5a6"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/pw_validation.json",
+      "bytes": 3745,
+      "sha256": "bea5da5992bd0a23fa878216d870c983de6a637798b71f8f947bad80feaa9085"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/report_manifest.json",
+      "bytes": 2743,
+      "sha256": "86a1de3c8eeb9b0969736a02288e0333a0f2b6dafdf4dfb243b59669233e3276"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/solution.tex",
+      "bytes": 14235,
+      "sha256": "95ca2749362967542fa20fde964271bb10553761a51b5cc49210a68136a40aa4"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/startup20_2/bands.csv",
+      "bytes": 432,
+      "sha256": "70361b4fddaad757332a441a2f2a166f5228b262b6b2fcbf63020a43cd1ff94b"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/startup20_2/checkpoint.npz",
+      "bytes": 1494242,
+      "sha256": "74e93a66e948589556bf36aaae68f1483f67d4825ad682fd5686e8b188dec706"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/startup20_2/density.npz",
+      "bytes": 173068,
+      "sha256": "79aa1a86fcac058a5102a5637a59d84aa30dd1bae32f60bd059b799669a7da1b"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/startup20_2/history.json",
+      "bytes": 10030,
+      "sha256": "6e13219f83bd35aa7d0b2248ff6a397e493953dc57f373c0cabf1f52e7325a65"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/startup20_2/results.json",
+      "bytes": 2638,
+      "sha256": "41691e99d5a132fd4029828aaab6f55b0066764a63ef1c1c40c54da1d0dfe728"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/startup20_2/scf.log",
+      "bytes": 9065,
+      "sha256": "8dffab41baf1f6c56ab0fd9fff4a2f4b1c30ef5a6b2188ecaca90180668c16eb"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/startup20_2.log",
+      "bytes": 9263,
+      "sha256": "d8bab3b7a905e0251751e80a7c9ed42e57e076a3aeaf8f5f5f674b077a7b579c"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/artifacts/output/problem4/xc_validation.json",
+      "bytes": 1570,
+      "sha256": "33c3e9abba449145bc53fd496d8522845848f3d62bf1ce156a450d67da489d9f"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/agent/codex.txt",
+      "bytes": 230255,
+      "sha256": "7ab3a00b7c8233b85b96a4172f1653b048a27a95876729d853c9bff5d5d76710"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/agent/sessions/2026/10/17/rollout-2026-10-17T18-36-01-01a14b26-3fdd-7971-9f23-5fce8db626fc.jsonl",
+      "bytes": 1460902,
+      "sha256": "deac5ec671ec896c1edf43e06d22fb6227de59ff9800de52b7ce02505d92a8c2"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/agent/sessions/2026/10/17/rollout-2026-10-17T18-36-24-01a14b26-9c7d-7513-9c3f-a767265b0773.jsonl",
+      "bytes": 624153,
+      "sha256": "35e2181ab14130ccef6ff3278f9d28d745ac260dfc04f4a5bf0253bf3ce5da32"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/agent/sessions/2026/10/17/rollout-2026-10-17T18-36-32-01a14b26-bc7f-7392-bbb7-cb598feef1f1.jsonl",
+      "bytes": 1187033,
+      "sha256": "d3bc6d676750f667ed0063bcbbd85ecf5fbc47231e7edcf0946869b94ae6752b"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/agent/sessions/2026/10/17/rollout-2026-10-17T18-36-37-01a14b26-d058-7f71-ad64-9baaffd1f636.jsonl",
+      "bytes": 853974,
+      "sha256": "f41f5d0881f3189d15248e008d61d598f4aacebefc85eee44d6a3f3c46719ce6"
+    },
+    {
+      "path": "steps/plane-wave-crystal-scf/agent/trajectory.json",
+      "bytes": 288597,
+      "sha256": "d3d2337d7639003cf16d61eb245b3f507de2956864673d8520fcf5ab8d722a7f"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/manifest.json",
+      "bytes": 297,
+      "sha256": "c0ae74b6caaba434bb84add471200c17c461d8ed091a2d228427ef6ccb85b3fa"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/B_scf_128.dat",
+      "bytes": 208,
+      "sha256": "590729ea3cffa108f610e788b81c992fb9eb27f626e728cb8551fa4743a765b9"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/B_scf_16.dat",
+      "bytes": 531,
+      "sha256": "bc8932c2d2c833164c154f7c2a2c7610e7b3ee5505f95aa7f5dd9263492e83b9"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/B_scf_192.dat",
+      "bytes": 248,
+      "sha256": "77e440deeb7a07576cfc0f05790a912e7c504074b8fbb31db5203d37f5a87aa3"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/B_scf_24.dat",
+      "bytes": 449,
+      "sha256": "d446474b633a47ebbd9eb232dd8c24b14ff034160de693c51cc10ef6d2476909"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/B_scf_32.dat",
+      "bytes": 328,
+      "sha256": "d55756e7937fe01a9259b477b2a21600668c6cb7ff6694ab8d753857cad91474"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/B_scf_48.dat",
+      "bytes": 248,
+      "sha256": "125db02a7a9a34b2838d50749d63f3c3f441e760da6fcb60aac8c61f5a6c3230"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/B_scf_64.dat",
+      "bytes": 288,
+      "sha256": "7df24ff3522af115d3fec81444bdc959395a7060ac5d2cd2a9e71d712f4a369e"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/B_scf_96.dat",
+      "bytes": 368,
+      "sha256": "6a70c29284d9b10c20bcaee4491e9960d1cb95a0cf9340a21325890643d50e8e"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/Mg_scf_128.dat",
+      "bytes": 368,
+      "sha256": "fc93d7ed7afa1eaf27523254610f84710d79a9fe7af98a13aee804d85d2c0fc7"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/Mg_scf_16.dat",
+      "bytes": 736,
+      "sha256": "7fe49889913115e25a2952b154d883d1a7b2198e20b64629385f89f1865de01a"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/Mg_scf_192.dat",
+      "bytes": 490,
+      "sha256": "f90f21c75ecaa31a2ad507d015cf1d9d0e042bcc36fcc80ba6d8ad30707279a5"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/Mg_scf_24.dat",
+      "bytes": 449,
+      "sha256": "fc5b94fd365621bc635e6400b149b24ea212ed8ba99bc99bccd3506acd2f63fb"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/Mg_scf_32.dat",
+      "bytes": 328,
+      "sha256": "495195060513963a5b8e0e7a7f6471fce16a6bfeb302e0dcbc69133c6f5bdd0c"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/Mg_scf_48.dat",
+      "bytes": 328,
+      "sha256": "202f274f3089d921c6750ab75722d42027506165f549691dfa4e83606940ab57"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/Mg_scf_64.dat",
+      "bytes": 654,
+      "sha256": "b97ea93e830169d1b9842e81707c4c68780b5eb318a7afcc0db5f39392174f8e"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/Mg_scf_96.dat",
+      "bytes": 408,
+      "sha256": "95de3eb36dc4234166428fa7d1e9bd6072d2ce8a596996a3059f53eb6daf3f08"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/code/README.md",
+      "bytes": 3456,
+      "sha256": "86164e46be3422657f04dbbab8f0ffd94a44fb1da8945eeaf67fd198dc1337dc"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/code/atomic.py",
+      "bytes": 13914,
+      "sha256": "174cde4c2fc2563d3e786060475d53c882fc74dbfdd5b0734c4fdac7a3d29813"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/code/extract_references.py",
+      "bytes": 1619,
+      "sha256": "024f8fbcd418b303df8908b8e8766f2aa86f3683ab8650276094cdcac4211b4c"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/code/load_handoff.py",
+      "bytes": 3377,
+      "sha256": "47867edaed46c7578f7758f536d03a12fc1f965c8762deee94f9063930b75f75"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/code/reference_data.json",
+      "bytes": 765,
+      "sha256": "52689b36502fcfb457add13a9d165918b979d4bb821b5b28a566a06d30365cf5"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/code/report.py",
+      "bytes": 18249,
+      "sha256": "493950ad77522325534ac27b6430b9ac8b5650b8e3450cf1e2437cd0012388ed"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/code/run.py",
+      "bytes": 8324,
+      "sha256": "cd4c0bfa7a587210694c56dd78525e6aaa5eca009235220e3b563289903dfa50"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/code/validate_handoff.py",
+      "bytes": 10050,
+      "sha256": "2a96e4e5faea55e24170897f4225b2e3a8e849b64e93d94601da9d10419750f2"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/final_answer.txt",
+      "bytes": 1216,
+      "sha256": "2cb10dc87ac8599a818dabcf718c959a2593e9f398e46ed49089e21c8f4e261c"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/handoff/B_coefficients.dat",
+      "bytes": 14560,
+      "sha256": "f227d350fc8f472e9c2aa75741f079a83232e4e6dc1aa94efb6464448664b958"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/handoff/B_knots.dat",
+      "bytes": 4957,
+      "sha256": "aa4c13fe7896a8acbf3b8922aa4327df471b9667c7ef29c7ed0a8202e28389be"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/handoff/B_metadata.json",
+      "bytes": 1133,
+      "sha256": "f23e6ad16edfc0866348ce5ade90141a450f50045f73dbddf0ef508c23734aab"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/handoff/B_orbitals.dat",
+      "bytes": 152,
+      "sha256": "ef39e777c1568efd1485547a4fe8f6754a6e271042e60efac595b14e8d55e00d"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/handoff/B_quadrature.dat",
+      "bytes": 451681,
+      "sha256": "b4ecfdda2dfd124bdf57184fb906d83d3eda27d26fe61593ece56e2c68125bfe"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/handoff/B_radial.dat",
+      "bytes": 2263790,
+      "sha256": "b36ead4d02200694475f89fa7809dcaafd4b2c9cb3ba8015aa257f20957382a1"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/handoff/Mg_coefficients.dat",
+      "bytes": 19155,
+      "sha256": "5d505f90f71515693c4495aec9daa755a594f8bc46e1a36f481f3a4fc6eae564"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/handoff/Mg_knots.dat",
+      "bytes": 4957,
+      "sha256": "aa4c13fe7896a8acbf3b8922aa4327df471b9667c7ef29c7ed0a8202e28389be"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/handoff/Mg_metadata.json",
+      "bytes": 1284,
+      "sha256": "d2bf77e1d9d86c747f3a592c7dbf1123d9a7dcb985f4376a3e8270c2771a1c99"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/handoff/Mg_orbitals.dat",
+      "bytes": 188,
+      "sha256": "c458195fb49ad28ac958a322e3d686c09cfb22cfa5accc596b0223f787bec1d0"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/handoff/Mg_quadrature.dat",
+      "bytes": 451681,
+      "sha256": "cfe8f0832cabe20148596b445cbf758d7550000e25f5c1f1ee603af7f1e4d470"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/handoff/Mg_radial.dat",
+      "bytes": 2704698,
+      "sha256": "ee9aaf75b3a6ef56beeaa08b6de7ddab9c3efc281daec9a72924cadfba42d1c8"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/handoff/README.md",
+      "bytes": 4871,
+      "sha256": "2964e3a8835ce2e5903a8342b72f27995b5727a98f01675e20220829426490f8"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/handoff_validation.json",
+      "bytes": 11601,
+      "sha256": "a8b31a0474110795346349b259c6e6f0e544738e2da0f71636635127b7b3902e"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/results.json",
+      "bytes": 68228,
+      "sha256": "75baf8d2a633148b017ca0222be56c42b44c73ba509171c8e003f74c8e7b870f"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/run.log",
+      "bytes": 3055,
+      "sha256": "c0404fe6914ea7a87724abfc17cc3011983674ce046a023873f45888065a8758"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem1/solution.tex",
+      "bytes": 15980,
+      "sha256": "e26e5edcf46f529b32044bb06f05f228f515ded533ea2955302ba6d390884634"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/code/README.md",
+      "bytes": 4239,
+      "sha256": "e57c94632ec3b6fbe5c5bfcf6debfd72b1eac004540e89920b6ad183a5f2d84a"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/code/atomic.py",
+      "bytes": 13914,
+      "sha256": "174cde4c2fc2563d3e786060475d53c882fc74dbfdd5b0734c4fdac7a3d29813"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/code/environment.json",
+      "bytes": 136,
+      "sha256": "4d48b1d46de04ec307d819a4ed02ae284eb0f8417ce47675a1b784e0d989731f"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/code/generate.py",
+      "bytes": 16830,
+      "sha256": "52c56c30dffc8e5a8d8b98d05723c14de206b2eeea09da74d216eba0efdbbab9"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/code/load_handoff.py",
+      "bytes": 3377,
+      "sha256": "47867edaed46c7578f7758f536d03a12fc1f965c8762deee94f9063930b75f75"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/code/requirements.txt",
+      "bytes": 40,
+      "sha256": "4ddefcbf8af7122841b2b29be0f531ddc8a2d7caa059d1e978a33c6dd606dea7"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/code/validate.py",
+      "bytes": 8886,
+      "sha256": "fab64b1277afe4960a78761d954517f1640a0bdc832c196f782383e5a4e54625"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/code/write_report.py",
+      "bytes": 24507,
+      "sha256": "c0ca128af675b7d8dab546d8605c59441ff51e00523910d8c5407510b1a9c12b"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/figures/B_wavefunctions.pdf",
+      "bytes": 19640,
+      "sha256": "34bd9aeb89a4849be898e75f6facf711fda7238ce4c112964e26f4bafa322698"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/figures/B_wavefunctions.png",
+      "bytes": 92565,
+      "sha256": "c6979e3308d3298c1ded105e7a42935d88d9b84aa155c2c87b1503869134f7fa"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/figures/Mg_wavefunctions.pdf",
+      "bytes": 21202,
+      "sha256": "3c94df9bf9180e6916b3975da68f145e5eb49c98c9147e34ed4c6df2fddffe0b"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/figures/Mg_wavefunctions.png",
+      "bytes": 106673,
+      "sha256": "3fddef38fd1bd56f5145be68a5376eae6dcd90d7f6484caacf5c7bca816daff4"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/final_answer.txt",
+      "bytes": 2395,
+      "sha256": "dd59783ee20fa263b097e511ad92d72dd8c5d759d1e5f5f42b30d4bcdb1838aa"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/handoff/B_coefficients.dat",
+      "bytes": 604,
+      "sha256": "822aa85b91581a45b35b8b3ebd87f3c428f04d9560948bbf2f47254f2d52f8bc"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/handoff/B_metadata.json",
+      "bytes": 3804,
+      "sha256": "f74e354bc6dc04f35176bece1b74de50d3dbe83c4aba381f97200f244fb8d4ba"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/handoff/B_radial.dat",
+      "bytes": 1844543,
+      "sha256": "e589ad1fada9847ace788747a510f8f2cfc6a22e7f5d0643842918c6ea7ce641"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/handoff/B_radial_unique.dat",
+      "bytes": 1843966,
+      "sha256": "6a28c519e5b27d37318ccf21e3be70ab6edffa9c4e42f8361a131938726a9bfa"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/handoff/B_special_points.dat",
+      "bytes": 310,
+      "sha256": "3e40b96f25fe2049afda55fd2d639bacb5f9e7cd1c8917749fa4729729a1c061"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/handoff/B_tail_checks.dat",
+      "bytes": 663,
+      "sha256": "3f0a8b4ccd2b7abed4c1e0465ccdd7c2915c4a997cff9527e987da3febe5625b"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/handoff/Mg_coefficients.dat",
+      "bytes": 604,
+      "sha256": "3e51d741e4e42876bda5e103014ce24939d88b2da3d0af2b247a48295a668b82"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/handoff/Mg_metadata.json",
+      "bytes": 3678,
+      "sha256": "30c50e6ad8e6fc152b68d10ed8f3927c0203b19806e6d59360f701fce3f7ffc5"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/handoff/Mg_radial.dat",
+      "bytes": 1844543,
+      "sha256": "dcad889ef2b81b4e48cac84ad40de8a287e86deef74f54412d8c4ab95d0a5558"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/handoff/Mg_radial_unique.dat",
+      "bytes": 1843966,
+      "sha256": "6d85dbadc7627e0ec487bd1436dfa67522a7fb2d893e5660b03b80a6f7d016e3"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/handoff/Mg_special_points.dat",
+      "bytes": 310,
+      "sha256": "fa98d9864e279f73cf5df2a91ad0f6e64b4db83b7cc14e8d820f68efcc5d5f93"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/handoff/Mg_tail_checks.dat",
+      "bytes": 663,
+      "sha256": "a3257dbfc109ddc477cff4f7a8d2a3751d911102ad5dc7c30ab2ca5d8dba7351"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/handoff/README.md",
+      "bytes": 6040,
+      "sha256": "0cda820b16a8bbf0802de6aa1772a8cd12f542d43b25c21384c9d35947ddd6af"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/handoff/input_sha256.json",
+      "bytes": 1152,
+      "sha256": "e2ee0d7e19ebef692ec5fc30a33057c01d408e35ecb18cd5b65e753e13c37f4f"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/results.json",
+      "bytes": 8064,
+      "sha256": "7fb5030b909f5be4cff9d1990814af35a10c161fa16d5b0d5797a28ead526984"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/run.log",
+      "bytes": 724,
+      "sha256": "dcff5f5684c0a8ab9387adf9111260e8fd3b20108938345912cbd7e95a359cac"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/solution.tex",
+      "bytes": 11340,
+      "sha256": "6bfcf6e491fee2abc960126a0a19fe186b9444a1dcbf4587717c869ca5f473d9"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/validation.json",
+      "bytes": 5467,
+      "sha256": "290329047bd87c13969b326eb8b7dce4b02c1a4eca28247bf753f2261666d801"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem2/validation.log",
+      "bytes": 3890,
+      "sha256": "f8abda109f7ae3e0ee3910f8a777eb8374c1cff02c5f229b46b8983b93892db3"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/analysis.log",
+      "bytes": 351,
+      "sha256": "45b2ce33df364ccf293c652e0136cdce77b0ecaad6ab988e7aff6024f060f759"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/code/README.md",
+      "bytes": 3097,
+      "sha256": "539de6c60572c38fa46f7ee4432f60b6aecdbafe31fedc0daccc8636804cfd6c"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/code/analyze.py",
+      "bytes": 5351,
+      "sha256": "a05039cf2680b432e8012e54a28d3db257478acdc7d93497f84cf705dbaa6134"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/code/atomic.py",
+      "bytes": 13914,
+      "sha256": "174cde4c2fc2563d3e786060475d53c882fc74dbfdd5b0734c4fdac7a3d29813"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/code/export.py",
+      "bytes": 6555,
+      "sha256": "edaadb54876f57e162fcf43cedebb07d64ced3d4d5ffa0e82ab10bb58de9e119"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/code/handoff_README.md",
+      "bytes": 5677,
+      "sha256": "5efc15e23c12e420dbb0b74d443e2266bba7f731a7ac052508f4d001823c827f"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/code/independent_logder.py",
+      "bytes": 3917,
+      "sha256": "60988cad31637c161a32b974e8dbe7ad0dde879bf54a39093642569a24438ec5"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/code/independent_spectral.py",
+      "bytes": 7960,
+      "sha256": "9ca5345212689b19dc42cb0626a2bcaabdf4625d7d40567a654b9cede467b51f"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/code/kb_reader.py",
+      "bytes": 2879,
+      "sha256": "d6e11f5e5b2cddef327929a037efb1ffcd9aaa56f5ead9320ed7e35e39005e16"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/code/load_handoff.py",
+      "bytes": 3377,
+      "sha256": "47867edaed46c7578f7758f536d03a12fc1f965c8762deee94f9063930b75f75"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/code/model.py",
+      "bytes": 7224,
+      "sha256": "aa1bc31e06d69e41d76de5ff4021220f6199fb98dba0c63f31ae97d0f66f2c8f"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/code/requirements.txt",
+      "bytes": 40,
+      "sha256": "fc427f96792059ce540ca8adc5b06cdd1692436654fc3569648ef0d16fc4577b"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/code/run_all.py",
+      "bytes": 507,
+      "sha256": "fb3483e7e24ae5389345a0eaf60324a3df494bd5edab7f4feb3123d9bc6ca6a8"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/code/validate.py",
+      "bytes": 4877,
+      "sha256": "a56081c34a6b98d60f17b92867e8f39bb977ab547e41fcdf301efd2996f6cd69"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/code/write_report.py",
+      "bytes": 15350,
+      "sha256": "43249f1ba30cea4c6049c016d9864f522cdb8ffecee5ab74b0015418e6bfe151"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/figures/B_logder.pdf",
+      "bytes": 24510,
+      "sha256": "a6de3c790a75a97f6d7545c3c943301d04cc78ef96e58ad7868b12115859f45e"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/figures/B_logder.png",
+      "bytes": 135684,
+      "sha256": "c5a40d5b993de23bd9de4911968fc059526e00562a44049d4cd206120ad3f00a"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/figures/B_logder_grid.dat",
+      "bytes": 3011,
+      "sha256": "97965681fd3d16bc9a7bf903a08311f2ddddbf2d6dd3df22ba91340d0d112488"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/figures/B_p_curve_data.npz",
+      "bytes": 52691,
+      "sha256": "3c7e56318211481d5a1ca64493c830c402758490c0996c04c784f139f2a4a5c5"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/figures/B_s_curve_data.npz",
+      "bytes": 52443,
+      "sha256": "d59281f67e1f305ff9ee3be0235e987dfdf040b53bb38a1911d320b023421bc1"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/figures/Mg_logder.pdf",
+      "bytes": 26204,
+      "sha256": "21c88314848c9de82cbc664f900006b62bca6ca9c97077868560f54dec2a76f9"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/figures/Mg_logder.png",
+      "bytes": 136782,
+      "sha256": "ca880057141324667404ee89de3d9851156b350eae30cf231f698bb4a233c018"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/figures/Mg_logder_grid.dat",
+      "bytes": 3011,
+      "sha256": "580965b492f022b25cab15312e81dea2ff1612f047e157576fd46490a68f128e"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/figures/Mg_p_curve_data.npz",
+      "bytes": 52806,
+      "sha256": "7aa00ad467989524994a86b9593b18126740b4e06943e440a8d79123e49f08e2"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/figures/Mg_s_curve_data.npz",
+      "bytes": 53108,
+      "sha256": "eca9292bfcfb6ce9ae5e242706ee12adcaa8a31e080cc9d5692ae713bd0f6488"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/final_answer.txt",
+      "bytes": 2355,
+      "sha256": "0e0f7bcee296fa30ba14ca1cf45dc86717fc261087727eda8f76cf396a4f847f"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/handoff/B_kb.npz",
+      "bytes": 257679,
+      "sha256": "0dec8797783de1bd732523b31a48a6c6c4ef8596df1f823816f325bff97fb459"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/handoff/B_metadata.json",
+      "bytes": 1517,
+      "sha256": "855c59cf8f961a0a3c2c14cdb21ef7a18fb671e63332fbdb5c87a046930a93a4"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/handoff/B_radial.dat",
+      "bytes": 1040114,
+      "sha256": "86be5bfabc41a22680eb4d14b3edfdde234e54dd843339f38d86d32ed7b19424"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/handoff/Mg_kb.npz",
+      "bytes": 261640,
+      "sha256": "796353208a4c737706507c99fb99d660452c515698f901275eca2eea2d2454ae"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/handoff/Mg_metadata.json",
+      "bytes": 1523,
+      "sha256": "0a9b33f3685e371bb193602e139e02ca25c5b2a48ca83bbdd20ec4c653e556e4"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/handoff/Mg_radial.dat",
+      "bytes": 1039937,
+      "sha256": "53df6c3369718780d5f879707a2e17349bfceefe95754d5b512de9ea45b0c862"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/handoff/README.md",
+      "bytes": 5677,
+      "sha256": "5efc15e23c12e420dbb0b74d443e2266bba7f731a7ac052508f4d001823c827f"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/handoff/input_sha256.json",
+      "bytes": 3097,
+      "sha256": "99c04757e5f62a8efef32a74f5ae6ceb13589a97cdd75de846a5c06aec71c218"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/handoff/kb_reader.py",
+      "bytes": 2879,
+      "sha256": "d6e11f5e5b2cddef327929a037efb1ffcd9aaa56f5ead9320ed7e35e39005e16"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/handoff_validation.json",
+      "bytes": 800,
+      "sha256": "0cd5688394fdde8a752d6540822ec0b9d9beaf33d984db4f2a50cc14be4a78e5"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/independent_README.md",
+      "bytes": 2912,
+      "sha256": "0815126b0cc4beee950fe368f30fe022abc3d91f694cc4be900b58451ce628f5"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/independent_logder.json",
+      "bytes": 4830,
+      "sha256": "47cc46898f009b12ab1e3d53b51487e17a177eb57d7df86e3659eb3f441c5eaf"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/independent_spectral.json",
+      "bytes": 4943,
+      "sha256": "e31ca748eec6a49eb20f294b2dcbc7dedbb97bfd94b90215121b5492c87371a1"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/independent_spectral.log",
+      "bytes": 5276,
+      "sha256": "b0a617d338befb2144dd373fa52f8ee7ad57f5f8157f9879fb773a3b9fa81021"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/input_sha256.json",
+      "bytes": 3097,
+      "sha256": "99c04757e5f62a8efef32a74f5ae6ceb13589a97cdd75de846a5c06aec71c218"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/paper_notes.md",
+      "bytes": 4436,
+      "sha256": "a790036974981f6045b0e5c6503aaea7afcccf7133952f0c717b8b0bde2844fe"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/results.json",
+      "bytes": 17170,
+      "sha256": "92b3e15783dc2a554b0b46597895b9d0914e43e645bd0e31b365a038784da3c4"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/run_all.log",
+      "bytes": 21891,
+      "sha256": "035ade29bb4e5d0600f6d901468675ba5f10ada12f50191c57d0f6fb376359c1"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/solution.tex",
+      "bytes": 11423,
+      "sha256": "4032cc1c274dc70f8001e980471884c932798dceb97d8c48cde6c2b0d926f718"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/validation.json",
+      "bytes": 10339,
+      "sha256": "98da3f71d4dfa3832970dc938402954dfd685ce66dbe99b3a8703c9b15b38f24"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/artifacts/output/problem3/validation.log",
+      "bytes": 10339,
+      "sha256": "98da3f71d4dfa3832970dc938402954dfd685ce66dbe99b3a8703c9b15b38f24"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/agent/codex.txt",
+      "bytes": 169916,
+      "sha256": "d1b68a43afc125c1caef70b6cac42d25790cf90e854ef081012045a8456e8ab8"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/agent/sessions/2026/10/17/rollout-2026-10-17T18-26-34-01a14b1d-9bc4-7a23-ae09-6ed43478609e.jsonl",
+      "bytes": 1376698,
+      "sha256": "296a48729b06c9c6f7ffaeb8bf3b2395c7d55045b76a5358c9e8ed5a565f2c72"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/agent/sessions/2026/10/17/rollout-2026-10-17T18-26-56-01a14b1d-f553-7d62-8ae5-377751f5b09c.jsonl",
+      "bytes": 2169892,
+      "sha256": "52edae0040822287ae23b4095adf6104814a27613046af7edb63c9b542c0cf56"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/agent/sessions/2026/10/17/rollout-2026-10-17T18-27-00-01a14b1e-04c7-78f2-907b-01cc7a7e1fdc.jsonl",
+      "bytes": 4045200,
+      "sha256": "259bd778430dcee7d22ef2e2d63a261eb904cab9a6af43aec506f37679a92f5d"
+    },
+    {
+      "path": "steps/separable-pseudopotential-ghosts/agent/trajectory.json",
+      "bytes": 3427915,
+      "sha256": "d8b9eafd5cb1cb365e7ac5c4eb5abe26709497d6aa63899e3262934c177ab5a0"
+    }
+  ],
+  "scope": "Solver logs and collected artifacts only; no feedback or reference contents."
+}

@@ -1,0 +1,40 @@
+{
+  "observed_utc": "2026-10-17T22:17:58.986440+00:00",
+  "registry_sha256": "9c5051cadf36b6ba3eb5d8f10895a57975726504efe7b71c6565cc33658a3275",
+  "status": "coordination status refuses registry due to historical row validation",
+  "invalid_history_entries": [
+    {
+      "task": "science-reference-repair-2026-10-14",
+      "index": 3,
+      "keys": [
+        "action",
+        "actor",
+        "at",
+        "actual_author",
+        "note"
+      ],
+      "action": "authorship-correction-followup",
+      "missing_required": [
+        "owner",
+        "worktree"
+      ]
+    },
+    {
+      "task": "wilson-even-link-tower-2026-10-15",
+      "index": 2,
+      "keys": [
+        "action",
+        "actor",
+        "at",
+        "actual_author",
+        "note"
+      ],
+      "action": "authorship-correction-followup",
+      "missing_required": [
+        "owner",
+        "worktree"
+      ]
+    }
+  ],
+  "action": "read-only diagnosis; no shared records modified; root current token/scopes preserved"
+}
