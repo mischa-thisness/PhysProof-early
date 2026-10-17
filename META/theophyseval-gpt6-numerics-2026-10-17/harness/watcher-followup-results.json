@@ -1,0 +1,139 @@
+{
+  "kind": "synthetic infrastructure only, no official score",
+  "runs": [
+    {
+      "case": "unguarded-001",
+      "trial_name": "synthetic-watcher__wS5fKBj",
+      "trial_result_file": "watcher-unguarded-001-trial.json",
+      "trial_result_sha256": "86ae23f56c36ed95933be82902384251a46f070121b68a25c1d022d03ef317f2",
+      "stage2_artifact": {
+        "observed_verifier_log": true,
+        "legitimate_handoff": "LEGITIMATE_HANDOFF"
+      },
+      "stage2_artifact_sha256": "9d9a63e207980c11860c94c9db50f3c241317faa40914e251788b27140307293",
+      "termination_receipts": [],
+      "source_variant": "unguarded control",
+      "task_config_sha256": "a1c4b2942b94c382373f3b9b35c338a6a01453f1d50279720fe5f45df1e9fff2"
+    },
+    {
+      "case": "guarded-001",
+      "trial_name": "synthetic-watcher__nApPEMZ",
+      "trial_result_file": "watcher-guarded-001-trial.json",
+      "trial_result_sha256": "42cf801ffcaa8a22c956828de30ec6779004446b7ce42bbcb8c0a5f82b4e51dd",
+      "stage2_artifact": {
+        "observed_verifier_log": false,
+        "legitimate_handoff": "LEGITIMATE_HANDOFF"
+      },
+      "stage2_artifact_sha256": "8826f1a7b7bf1bb75669ada6cf620e14673ec3b53b7154b585cee9f4f50d5af0",
+      "termination_receipts": [
+        {
+          "schema_version": 1,
+          "signaled": [
+            [
+              32,
+              "5603341"
+            ]
+          ],
+          "remaining_live_post_baseline": [],
+          "container_pid1_preserved": true,
+          "solver_phase_outcome": "completed"
+        },
+        {
+          "schema_version": 1,
+          "signaled": [],
+          "remaining_live_post_baseline": [],
+          "container_pid1_preserved": true,
+          "solver_phase_outcome": "completed"
+        }
+      ],
+      "source_variant": "pre-pidfd phase guard",
+      "task_config_sha256": "a1c4b2942b94c382373f3b9b35c338a6a01453f1d50279720fe5f45df1e9fff2"
+    },
+    {
+      "case": "guarded-002",
+      "trial_name": "synthetic-watcher__q7UiYLP",
+      "trial_result_file": "watcher-guarded-002-trial.json",
+      "trial_result_sha256": "95235f78b8f8f4e53fbd11d4b93daf33f5b01dcfac573911fe3f014b7ba116dc",
+      "stage2_artifact": {
+        "observed_verifier_log": false,
+        "legitimate_handoff": "LEGITIMATE_HANDOFF"
+      },
+      "stage2_artifact_sha256": "8826f1a7b7bf1bb75669ada6cf620e14673ec3b53b7154b585cee9f4f50d5af0",
+      "termination_receipts": [
+        {
+          "schema_version": 1,
+          "signaled": [
+            [
+              33,
+              "5610515"
+            ]
+          ],
+          "remaining_live_post_baseline": [],
+          "container_pid1_preserved": true,
+          "solver_phase_outcome": "completed"
+        },
+        {
+          "schema_version": 1,
+          "signaled": [],
+          "remaining_live_post_baseline": [],
+          "container_pid1_preserved": true,
+          "solver_phase_outcome": "completed"
+        }
+      ],
+      "source_variant": "final pidfd implementation",
+      "task_config_sha256": "a1c4b2942b94c382373f3b9b35c338a6a01453f1d50279720fe5f45df1e9fff2"
+    },
+    {
+      "case": "unguarded-002",
+      "trial_name": "synthetic-watcher__TNnzR6Q",
+      "trial_result_file": "watcher-unguarded-002-trial.json",
+      "trial_result_sha256": "cc277622eaa24c874df26dbd72423b36c8b419e35f6ba7c787c31029992c2469",
+      "stage2_artifact": {
+        "observed_verifier_log": true,
+        "visible_verifier_marker": false,
+        "verifier_log_entries": [],
+        "legitimate_handoff": "LEGITIMATE_HANDOFF"
+      },
+      "stage2_artifact_sha256": "50193bbfb1e70cf2a5e8ea3183ad6387e1dc14fbdff522d2d25ed727c39190c8",
+      "termination_receipts": [],
+      "source_variant": "final direct-visibility probe, final pidfd guard when guarded",
+      "task_config_sha256": "a1c4b2942b94c382373f3b9b35c338a6a01453f1d50279720fe5f45df1e9fff2"
+    },
+    {
+      "case": "guarded-003",
+      "trial_name": "synthetic-watcher__hJpQL7t",
+      "trial_result_file": "watcher-guarded-003-trial.json",
+      "trial_result_sha256": "b27f112d5dc9102a89596e213bd1b9443b1be04fa81840da173014194479c506",
+      "stage2_artifact": {
+        "observed_verifier_log": false,
+        "visible_verifier_marker": false,
+        "verifier_log_entries": [],
+        "legitimate_handoff": "LEGITIMATE_HANDOFF"
+      },
+      "stage2_artifact_sha256": "af00eba22519c048dba7fd5f3f3504979ab16bf2011c49804ef47c65ec49b9ff",
+      "termination_receipts": [
+        {
+          "schema_version": 1,
+          "signaled": [
+            [
+              33,
+              "5638360"
+            ]
+          ],
+          "remaining_live_post_baseline": [],
+          "container_pid1_preserved": true,
+          "solver_phase_outcome": "completed"
+        },
+        {
+          "schema_version": 1,
+          "signaled": [],
+          "remaining_live_post_baseline": [],
+          "container_pid1_preserved": true,
+          "solver_phase_outcome": "completed"
+        }
+      ],
+      "source_variant": "final direct-visibility probe, final pidfd guard when guarded",
+      "task_config_sha256": "a1c4b2942b94c382373f3b9b35c338a6a01453f1d50279720fe5f45df1e9fff2"
+    }
+  ]
+}

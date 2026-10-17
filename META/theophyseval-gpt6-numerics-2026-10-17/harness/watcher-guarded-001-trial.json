@@ -1,0 +1,152 @@
+{
+    "id": "ecb09ea3-2335-47ba-b667-f801f8cf89c4",
+    "task_name": "synthetic-watcher",
+    "trial_name": "synthetic-watcher__nApPEMZ",
+    "trial_uri": "file:///home/mischa/projects/PhysProof/.git/worktrees/PhysProof32/watcher-guarded-001/jobs/synthetic-watcher-guarded/synthetic-watcher__nApPEMZ",
+    "task_id": {
+        "path": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof32/watcher-guarded-001/synthetic-watcher"
+    },
+    "source": null,
+    "task_checksum": "72ce753a82356b8103511812f96beab273b76eca2fa91c1ffbf828d4273c3ff1",
+    "config": {
+        "task": {
+            "path": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof32/watcher-guarded-001/synthetic-watcher",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "synthetic-watcher__nApPEMZ",
+        "trials_dir": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof32/watcher-guarded-001/jobs/synthetic-watcher-guarded",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": null,
+            "import_path": "watcher_probe:GuardedWatcherProbe",
+            "model_name": null,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": [],
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "9895306f-97c6-43e1-bf18-cf3383b9334c",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "nop",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": null,
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": null,
+    "exception_info": null,
+    "started_at": "2026-10-17T17:52:28.199947Z",
+    "finished_at": "2026-10-17T17:53:25.381696Z",
+    "environment_setup": {
+        "started_at": "2026-10-17T17:52:28.218861Z",
+        "finished_at": "2026-10-17T17:52:32.647799Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-10-17T17:52:32.647859Z",
+        "finished_at": "2026-10-17T17:52:32.647924Z"
+    },
+    "agent_execution": null,
+    "verifier": null,
+    "step_results": [
+        {
+            "step_name": "stage1",
+            "agent_result": {
+                "n_input_tokens": null,
+                "n_cache_tokens": null,
+                "n_output_tokens": null,
+                "cost_usd": null,
+                "rollout_details": null,
+                "metadata": null
+            },
+            "verifier_result": {
+                "rewards": {
+                    "reward": 1.0
+                }
+            },
+            "exception_info": null,
+            "agent_execution": {
+                "started_at": "2026-10-17T17:52:32.756801Z",
+                "finished_at": "2026-10-17T17:52:33.645672Z"
+            },
+            "verifier": {
+                "started_at": "2026-10-17T17:52:34.165042Z",
+                "finished_at": "2026-10-17T17:52:52.036823Z"
+            }
+        },
+        {
+            "step_name": "stage2",
+            "agent_result": {
+                "n_input_tokens": null,
+                "n_cache_tokens": null,
+                "n_output_tokens": null,
+                "cost_usd": null,
+                "rollout_details": null,
+                "metadata": null
+            },
+            "verifier_result": {
+                "rewards": {
+                    "reward": 1.0
+                }
+            },
+            "exception_info": null,
+            "agent_execution": {
+                "started_at": "2026-10-17T17:52:52.123494Z",
+                "finished_at": "2026-10-17T17:52:52.759661Z"
+            },
+            "verifier": {
+                "started_at": "2026-10-17T17:53:05.324792Z",
+                "finished_at": "2026-10-17T17:53:25.380499Z"
+            }
+        }
+    ]
+}

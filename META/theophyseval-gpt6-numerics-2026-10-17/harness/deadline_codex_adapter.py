@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from local_codex_adapter import LocalPinnedCodex
+from container_process_guard import ContainerProcessGuardMixin
 
 
 class TaskWallDeadlineExceeded(RuntimeError):
@@ -61,17 +62,20 @@ class TaskWallDeadlineMixin:
         self.logger.info("Task-wide wall budget: %.6f seconds remaining", remaining)
         if remaining <= 0:
             raise TaskWallDeadlineExceeded("Task-wide wall deadline exhausted before solver stage")
-        # Cancellation follows the underlying adapter's usual finally cleanup.
+        # Distinguish this deadline from an unrelated TimeoutError raised inside
+        # the adapter, e.g. by a network or runtime operation.
+        deadline_scope = asyncio.timeout(remaining)
         try:
-            return await asyncio.wait_for(
-                super().run(instruction, environment, context), timeout=remaining
-            )
+            async with deadline_scope:
+                return await super().run(instruction, environment, context)
         except asyncio.TimeoutError as exc:
+            if not deadline_scope.expired():
+                raise
             raise TaskWallDeadlineExceeded(
                 "Task-wide wall deadline expired during solver stage "
                 f"(total budget {self.total_wall_timeout_sec:g} seconds)"
             ) from exc
 
 
-class DeadlinePinnedCodex(TaskWallDeadlineMixin, LocalPinnedCodex):
+class DeadlinePinnedCodex(ContainerProcessGuardMixin, TaskWallDeadlineMixin, LocalPinnedCodex):
     """Set kwargs.total_wall_timeout_sec=72000 for the four-stage DFT family."""
