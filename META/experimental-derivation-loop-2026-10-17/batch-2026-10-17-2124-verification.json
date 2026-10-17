@@ -1,0 +1,228 @@
+{
+  "observed_at_utc": "2026-10-17T21:43:35.319555+00:00",
+  "result": "PASS",
+  "source_scopes_disjoint": true,
+  "lanes": [
+    {
+      "task": "qd-repeated-witness-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "6d0d674d53bcc5f07a83af736a1411d8d5c7c5f0",
+      "branch": "codex/qd-repeated-witness",
+      "worktree": "/home/mischa/.codex/worktrees/qd-repeated-witness/PhysProof",
+      "base": "69cb9b0055949cbc57e5e49e806dafa6996071e1",
+      "registry_dependencies": [
+        "qd-density-witness-2026-10-17"
+      ],
+      "expected_dependency_verified": "qd-density-witness-2026-10-17",
+      "base_ancestor_verified": true,
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "6d0d674d53bcc5f07a83af736a1411d8d5c7c5f0",
+        "16a8a34ad0df2e1b957a61682f821e7392f49a68"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/Quantum/RepeatedMeasurementWitness.lean",
+        "PhysProof/Validation/QuantumInfo/QDRepeatedWitnessBridge.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/RepeatedMeasurementWitness.lean": "3924fa410062eb93abc82f306eb659925278cc36862a9f61dccafcd3e09d6b38",
+        "PhysProof/Validation/QuantumInfo/QDRepeatedWitnessBridge.lean": "a91d8788cb45b2fdc519ad240ea1c229f0b1f1bde1445a036dce34805fb3bc0f"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/qd-repeated-witness-2026-10-17/validation.json",
+          "sha256": "e29628e0ce262dabfb399207af17b6a841fd7f995cc75986124b5d3a1da7f1f9"
+        },
+        {
+          "path": "META/qd-repeated-witness-2026-10-17/full-build-receipt.json",
+          "sha256": "11783ea534987d1377b08e954f9c22ffb15db94bcb52debdcf6208b5c3275866"
+        },
+        {
+          "path": "META/qd-repeated-witness-2026-10-17/logs-manifest.json",
+          "sha256": "703d757f4964bfa945a118c371a91548c13525cfdc91aa5cca8be01ba1149a5b"
+        },
+        {
+          "path": "META/qd-repeated-witness-2026-10-17/logs.tar.gz",
+          "sha256": "32fbaf6e01483ef0e93481bfcbdb1f004773c5235278a66881073dae0ac89670"
+        },
+        {
+          "path": "META/qd-repeated-witness-2026-10-17/attempts.json",
+          "sha256": "ec897c38629b7adeb6cff38a8bc6461a4e74fe9d2255520184afb8810aa1e08c"
+        },
+        {
+          "path": "META/qd-repeated-witness-2026-10-17/preservation.json",
+          "sha256": "ed37e68a87c77a8276d668db229a14674569dfd44766e2865359d06d63e88264"
+        },
+        {
+          "path": "META/qd-repeated-witness-2026-10-17/review.json",
+          "sha256": "aff11cd85cf2086504236c38cceca0d5c8c0c18e404211ec1d0682b8fe7b2980"
+        },
+        {
+          "path": "META/qd-repeated-witness-2026-10-17/report.md",
+          "sha256": "c6c9483c73e14ce1a2aa256223fb9df0d4c66f5489cb8db6e9ed969e26ba1f1b"
+        },
+        {
+          "path": "META/qd-repeated-witness-2026-10-17/journal.md",
+          "sha256": "1d46e3ef2d5a031b17876de563c6bfcf8d89a8229166ed247ff7e2fb029e1f34"
+        },
+        {
+          "path": "META/qd-repeated-witness-2026-10-17/reflection.md",
+          "sha256": "722d27cbe83335d4f7c7181b58b38cfcbd49e9bd6548fd15c535e78e9e17263c"
+        },
+        {
+          "path": "META/qd-repeated-witness-2026-10-17/protocol-report.md",
+          "sha256": "c4a22a5727f4504b9236b1fec13f0908f5d27643b046796cc7a9e876f002bb51"
+        },
+        {
+          "path": "META/qd-repeated-witness-2026-10-17/protocol-receipt.json",
+          "sha256": "89f7abb12a9887e9d1cc2e9490f0cabded34d54d77df5c2ce40da9fc872395b9"
+        },
+        {
+          "path": "META/qd-repeated-witness-2026-10-17/scoped-audits.json",
+          "sha256": "c83e10af79e601c48f60e5f68b4127c38a9f9c438afc2cc64c7bcfe987ad778e"
+        },
+        {
+          "path": "META/qd-repeated-witness-2026-10-17/cache-isolation.json",
+          "sha256": "a79d7d58759989ca95c0f299dfce3e739226d7e6fbef3206135e4bbfa23ed317"
+        },
+        {
+          "path": "META/qd-repeated-witness-2026-10-17/authored-record-checks.json",
+          "sha256": "f5b8200753e53f5a07ade2c8e6d9861177d21c23dbabb991ea8f49714aaf92bf"
+        },
+        {
+          "path": "META/qd-repeated-witness-2026-10-17/untitled-audit-preservation.json",
+          "sha256": "39ca006f42c947e7edc363aa6475405df40c6e5037e57f059221cf494978fd82"
+        },
+        {
+          "path": "META/qd-repeated-witness-2026-10-17/run-build.py",
+          "sha256": "08cf3df3e8ca995ca7e368cc9d5d1299811bea88a22e1ee7c36eabd5b171810a"
+        },
+        {
+          "path": "META/qd-repeated-witness-2026-10-17/finalize-evidence.py",
+          "sha256": "24d568288d5f6e2a4ef5391fc6ec4098e0cc1b509cb2092f7e50dd39b19793f5"
+        }
+      ],
+      "archives": [
+        {
+          "path": "META/qd-repeated-witness-2026-10-17/logs.tar.gz",
+          "sha256": "32fbaf6e01483ef0e93481bfcbdb1f004773c5235278a66881073dae0ac89670"
+        }
+      ],
+      "full_logs": [
+        {
+          "member": "full04.log",
+          "raw_sha256": "6c1bb85bc9178c5ef9eb71bb9b90380c040455ffe03d9235f67d650aabbc7201",
+          "jobs": 9089,
+          "source_bound": true,
+          "frozen_source": true,
+          "explicit_targets_cover_sources": true,
+          "archive": "META/qd-repeated-witness-2026-10-17/logs.tar.gz"
+        }
+      ],
+      "full_build": "PASS: retained full root log; incremental private cache"
+    },
+    {
+      "task": "casimir-energy-confinement-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "88db613c3e43deca41adb476e3a67f99060afdd5",
+      "branch": "codex/casimir-energy-confinement",
+      "worktree": "/home/mischa/.codex/worktrees/casimir-energy-confinement/PhysProof",
+      "base": "f7ce094cc74d7854cf049028f54d04eed69dda11",
+      "registry_dependencies": [
+        "casimir-finite-motion-2026-10-17"
+      ],
+      "expected_dependency_verified": "casimir-finite-motion-2026-10-17",
+      "base_ancestor_verified": true,
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "88db613c3e43deca41adb476e3a67f99060afdd5"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/CondensedMatter/TorsionalEnergy.lean",
+        "PhysProof/Validation/CondensedMatter/CasimirEnergyBridge.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/CondensedMatter/TorsionalEnergy.lean": "676f657d514bfbf28684fd23cb3f558facf5a9603d976bd6d3c7d76202491e8d",
+        "PhysProof/Validation/CondensedMatter/CasimirEnergyBridge.lean": "f93b225c1c06d992e1269450e74281039f95b406717281114a7bf69f2b9e3341"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/casimir-energy-confinement-2026-10-17/report.md",
+          "sha256": "58a70092d9f8a155ccec2a4695c783b589114a60abab2231b84473b6d41bb538"
+        },
+        {
+          "path": "META/casimir-energy-confinement-2026-10-17/validation.json",
+          "sha256": "9415e102fdbea4284a6f94299d5625415d870e0e16485d597ef09357966f081b"
+        },
+        {
+          "path": "META/casimir-energy-confinement-2026-10-17/full-build-receipt.json",
+          "sha256": "e6b3129c59cc9c7892ce7c02bb4441053d3dcea4c527289f55633645ebd7e7c7"
+        },
+        {
+          "path": "META/casimir-energy-confinement-2026-10-17/target-build-receipt.json",
+          "sha256": "9243ccbc2564022ac0cf239cdd0c6ee0e8d207702c36bef76ca1b64987da3840"
+        },
+        {
+          "path": "META/casimir-energy-confinement-2026-10-17/logs-manifest.json",
+          "sha256": "1087ce0ff1f5b24f06969c636eaf3b403c19ad75550d7a150068bcb55c9a4bf3"
+        },
+        {
+          "path": "META/casimir-energy-confinement-2026-10-17/logs.tar.gz",
+          "sha256": "c14f9d113ad28605988262bbacaf7d58c1f48b54616a6130d315d7afccf8be1e"
+        },
+        {
+          "path": "META/casimir-energy-confinement-2026-10-17/independent-review.json",
+          "sha256": "96c7049bdc4a4486732434203eb0f2cd01308661d36a79a02357a98f88406b20"
+        },
+        {
+          "path": "META/casimir-energy-confinement-2026-10-17/preservation.json",
+          "sha256": "97ea305aa51e619edbc06fc19a98b47cf4ea99d4bf1e1088c41b78b7849293dc"
+        },
+        {
+          "path": "META/casimir-energy-confinement-2026-10-17/source-audit.md",
+          "sha256": "a1eee030b81dc67567da236b29ed7a0b36fce4c65744c5a92434f6197ece75ff"
+        },
+        {
+          "path": "META/casimir-energy-confinement-2026-10-17/primary-inputs.json",
+          "sha256": "409998f8bf9d6f44f655f7930bcf7bbe1665a815b10029327f6a54773dcb949d"
+        },
+        {
+          "path": "META/casimir-energy-confinement-2026-10-17/reflections.md",
+          "sha256": "a2c788c92ca0c4895d7007f635e934108c82b39c02200a8e8ee2500c8bb35d3b"
+        },
+        {
+          "path": "META/casimir-energy-confinement-2026-10-17/scoped-audits-final.json",
+          "sha256": "db1fad9b4e9c060deca254ca7fb6c7e71fd1c9100418db763d458a17fe25e9ce"
+        }
+      ],
+      "archives": [
+        {
+          "path": "META/casimir-energy-confinement-2026-10-17/logs.tar.gz",
+          "sha256": "c14f9d113ad28605988262bbacaf7d58c1f48b54616a6130d315d7afccf8be1e"
+        }
+      ],
+      "full_logs": [
+        {
+          "member": "build-full-01.log",
+          "raw_sha256": "5454b17618b7f9725ad12ec1b7b3c483f9614e63714ca4137b369db8b644a5bd",
+          "jobs": 9083,
+          "source_bound": true,
+          "frozen_source": true,
+          "explicit_targets_cover_sources": true,
+          "archive": "META/casimir-energy-confinement-2026-10-17/logs.tar.gz"
+        }
+      ],
+      "full_build": "PASS: retained full root log; incremental private cache"
+    }
+  ],
+  "limits": [
+    "Two separately built submissions; combined integration remains unverified",
+    "New standalone bridge imports are integration work, checked explicitly in targeted builds",
+    "No fresh whole-environment kernel replay, hosted CI, publication or apparatus calibration",
+    "Registry, branch and remote states are observations and may change after this receipt"
+  ]
+}
