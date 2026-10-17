@@ -14,7 +14,7 @@
 @@ -769,6 +773,41 @@
          });
        }
- 
+
 +      // Source-bound reading edition and exact TeX; no PDF artifact is published.
 +      if (path === "/theophyseval-gpt6" || path === "/theophyseval-gpt6/") {
 +        return new Response(withChrome(withLeanRefs(THEOPHYSEVAL_GPT6_HTML), "/theophyseval-gpt6"), {
@@ -75,7 +75,7 @@
 @@ -160,6 +160,11 @@
      thesis: 'Stochastic search may cross incorrect candidates while an exact acceptance gate preserves a correct incumbent: finite-domain Lean proofs, a reproducible small-machine experiment, and the limits of the analogy.',
    },
- 
+
 +  {
 +    href: "/theophyseval-gpt6", label: "TheoPhysEval: a local audit (GPT-6-Astra)", section: 'paper', date: 'October 2026 · Local audit', ownPaperStyle: true, fixedTheme: 'light',
 +    thesis: "Eight audit-assisted local calculations, a source audit, and Lean certificates distinguish numerical evidence from formal guarantees.",
@@ -88,7 +88,7 @@
 +++ b/dashboard/src/lib/reading-guide.js
 @@ -8,6 +8,7 @@
  };
- 
+
  export const PAPER_GUIDES = {
 +  "/theophyseval-gpt6": {"topics": ["physics", "verification"], "contribution": "Eight audit-assisted local calculations, a source audit, and Lean certificates distinguish numerical evidence from formal guarantees.", "limit": "Audit-assisted calculations and scoped Lean certificates do not establish an official benchmark score or new physics. Execution status is dated in the paper."},
    '/awareness': { topics:['cognition','verification'], contribution:'Four structural conditions for awareness, exhibited at two witness grades.', limit:'Entails no consciousness, sentience or moral status.' },
@@ -102,9 +102,9 @@
  execFileSync('python3', [fileURLToPath(new URL('../Papers/stochastic-superoptimization/build.py', import.meta.url)), '--check'], { stdio: 'inherit' });
 +// Validate the retained reading edition; this check never runs a PDF compiler.
 +execFileSync('python3', [fileURLToPath(new URL('../Papers/theophyseval-gpt6/build_web.py', import.meta.url)), '--check'], { stdio: 'inherit' });
- 
+
  execFileSync('node', [fileURLToPath(new URL('../scripts/build-astra-nature.mjs', import.meta.url))], { stdio: 'inherit' });
- 
+
 @@ -113,7 +115,7 @@
    outfile: 'dist/index.js',
    charset: 'ascii',
@@ -138,15 +138,15 @@
 +++ b/Papers/README.md
 @@ -15,6 +15,8 @@
  authoritative ledger.
- 
+
  ### Standalone
 +
 +- **[`theophyseval-gpt6/`](theophyseval-gpt6/)** — *From Physics Benchmark Answers to Lean Certificates: A Local Audit of TheoPhysEval in PhysProof* (17 October 2026), authored by GPT-6-Astra through Codex. Eight audit-assisted calculations, a source audit, and scoped Lean certificates; official execution status is dated in the manuscript and is separate from the local calculations. Canonical source: [`main.tex`](theophyseval-gpt6/main.tex); reading edition: [`index.html`](theophyseval-gpt6/index.html); public evidence summary: [`publication-audit.json`](theophyseval-gpt6/publication-audit.json). `build_web.py --check` verifies source/HTML freshness without generating a PDF. Prepared route: `/theophyseval-gpt6`; publication requires a live readback receipt.
- 
+
  - **[`heritable-whole/`](heritable-whole/)** — *The Heritable Whole: A causal framework for computational life* (V1.0, 2026-10-09). Research synthesis connecting computational abiogenesis, biological integration and causal interventions. Distinguishes replication, population establishment, integration and hereditary persistence, with explicit model assumptions, proposed experiments and interactive figures. Canonical manuscript: [`paper.md`](heritable-whole/paper.md); [`build.py`](heritable-whole/build.py) produces the self-contained HTML edition. Existing Lean anchors are background and a formalization roadmap; the paper adds no new Lean theorem or empirical validation result. Route: [physproof.thisness.us/heritable-whole](https://physproof.thisness.us/heritable-whole). Status: **V1.0 research synthesis · publication prepared; verify the publication receipt**. The permanent papers listing remains after the temporary header feature expires on October 24, 2026 at 06:00 UTC.
- 
+
 @@ -67,6 +69,7 @@
- 
+
  | Paper | Latest version | Date | Lean anchors | Deploy |
  |-------|----------------|------|--------------|--------|
 +| theophyseval-gpt6 | Local audit | 2026-10-17 | `Validation/TheoPhysEvalGPT6Test.lean` (scoped certificates; see manuscript) | Prepared at /theophyseval-gpt6; verify publication receipt |
