@@ -622,6 +622,92 @@ theorem vonNeumannEntropy_le_half_log_add_boundary_symmDiff_sq {q : ℕ} (Ω : S
   exact (vonNeumannEntropy_le_half_log_boundary_sq Ω hΩ A).trans
     (mul_le_mul_of_nonneg_left hsq (by positivity))
 
+@[simp] theorem symmDiff_symmDiff_cancel_left (A B : Finset (Vertex L)) :
+    symmDiff A (symmDiff A B) = B :=
+  _root_.symmDiff_symmDiff_cancel_left A B
+
+@[simp] theorem symmDiff_symmDiff_cancel_right (A B : Finset (Vertex L)) :
+    symmDiff (symmDiff A B) B = A := by
+  ext v
+  simp only [Finset.mem_symmDiff]
+  tauto
+
+theorem symmDiff_assoc (A B C : Finset (Vertex L)) :
+    symmDiff (symmDiff A B) C = symmDiff A (symmDiff B C) :=
+  _root_.symmDiff_assoc A B C
+
+@[simp] theorem symmDiff_symmDiff_right (A B C : Finset (Vertex L)) :
+    symmDiff (symmDiff A C) (symmDiff B C) = symmDiff A B := by
+  ext v
+  simp only [Finset.mem_symmDiff]
+  tauto
+
+@[simp] theorem symmDiff_symmDiff_left (A B C : Finset (Vertex L)) :
+    symmDiff (symmDiff C A) (symmDiff C B) = symmDiff A B := by
+  ext v
+  simp only [Finset.mem_symmDiff]
+  tauto
+
+/-- **Translation invariance of the symmetric-difference boundary pseudometric (right):**
+perturbing both `A` and `B` by symmetric difference with `C` preserves their boundary distance. -/
+@[simp] theorem boundary_symmDiff_symmDiff_right (A B C : Finset (Vertex L)) :
+    boundary (symmDiff (symmDiff A C) (symmDiff B C)) = boundary (symmDiff A B) := by
+  rw [symmDiff_symmDiff_right]
+
+/-- **Translation invariance of the symmetric-difference boundary pseudometric (left):**
+perturbing both `A` and `B` by symmetric difference with `C` preserves their boundary distance. -/
+@[simp] theorem boundary_symmDiff_symmDiff_left (A B C : Finset (Vertex L)) :
+    boundary (symmDiff (symmDiff C A) (symmDiff C B)) = boundary (symmDiff A B) := by
+  rw [symmDiff_symmDiff_left]
+
+/-- **Reverse triangle inequality for the symmetric-difference boundary pseudometric:**
+`|boundary (symmDiff A C) - boundary (symmDiff B C)| ≤ boundary (symmDiff A B)`. -/
+theorem abs_boundary_symmDiff_sub_boundary_symmDiff_le (A B C : Finset (Vertex L)) :
+    |boundary (symmDiff A C) - boundary (symmDiff B C)| ≤ boundary (symmDiff A B) := by
+  rw [abs_sub_le_iff]
+  refine ⟨?_, ?_⟩
+  · linarith [boundary_symmDiff_triangle A B C]
+  · linarith [boundary_symmDiff_triangle B A C, boundary_symmDiff_comm A B]
+
+/-- **Four-point Lipschitz inequality for the symmetric-difference boundary pseudometric:**
+`|boundary (symmDiff A B) - boundary (symmDiff C D)| ≤
+  boundary (symmDiff A C) + boundary (symmDiff B D)`. -/
+theorem abs_boundary_symmDiff_sub_boundary_symmDiff_le_add (A B C D : Finset (Vertex L)) :
+    |boundary (symmDiff A B) - boundary (symmDiff C D)| ≤
+      boundary (symmDiff A C) + boundary (symmDiff B D) := by
+  rw [abs_sub_le_iff]
+  refine ⟨?_, ?_⟩
+  · linarith [boundary_symmDiff_triangle A C B, boundary_symmDiff_triangle C D B,
+      boundary_symmDiff_comm B D]
+  · linarith [boundary_symmDiff_triangle C A D, boundary_symmDiff_triangle A B D,
+      boundary_symmDiff_comm A C]
+
+/-- Zero symmetric-difference boundary distance implies equal perimeter `boundary A = boundary B`. -/
+theorem boundary_eq_of_boundary_symmDiff_eq_zero {A B : Finset (Vertex L)}
+    (hb : boundary (symmDiff A B) = 0) : boundary A = boundary B := by
+  have habs := abs_boundary_sub_boundary_le_boundary_symmDiff A B
+  rw [hb] at habs
+  exact sub_eq_zero.mp (abs_nonpos_iff.mp habs)
+
+/-- **Linear-perimeter entropy bound in a symmetric-difference ball:**
+if `B` has perimeter at most `b` and `A` lies within symmetric-difference boundary distance `c` of
+`B`, then `A` satisfies a linear area law with constant `(log q / 2) * (b + c)`. -/
+theorem vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_le {q : ℕ} (Ω : State L q)
+    (hΩ : ‖Ω‖ = 1) {A B : Finset (Vertex L)} {b c : ℝ}
+    (hB : boundary B ≤ b) (hd : boundary (symmDiff A B) ≤ c) :
+    vonNeumannEntropy Ω A ≤ ((Real.log q / 2) * (b + c)) * boundary A := by
+  apply vonNeumannEntropy_le_linear_boundary_of_boundary_le Ω hΩ
+  linarith [boundary_le_add_boundary_symmDiff A B]
+
+/-- **Linear-perimeter entropy transfer across zero-distance equivalence classes:**
+if `boundary B ≤ b` and `boundary (symmDiff A B) = 0`, then `A` satisfies the same linear area law
+`vonNeumannEntropy Ω A ≤ ((log q / 2) * b) * boundary A`. -/
+theorem vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_eq_zero {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) {A B : Finset (Vertex L)} {b : ℝ}
+    (hB : boundary B ≤ b) (hd : boundary (symmDiff A B) = 0) :
+    vonNeumannEntropy Ω A ≤ ((Real.log q / 2) * b) * boundary A := by
+  simpa using vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_le Ω hΩ hB (le_of_eq hd)
+
 /-! ## Tests and controls -/
 
 /-- Tightness at `L = 2`: the full row `{(0, 0), (0, 1)}` has boundary `2` and
@@ -666,6 +752,11 @@ example : boundary (symmDiff ({(0, 0)} : Finset (Vertex 2)) {(1, 1)}) ≤
     boundary (symmDiff ({(0, 0)} : Finset (Vertex 2)) {(0, 1)}) +
       boundary (symmDiff ({(0, 1)} : Finset (Vertex 2)) {(1, 1)}) :=
   boundary_symmDiff_triangle _ _ _
+
+example : |boundary (symmDiff ({(0, 0)} : Finset (Vertex 2)) {(1, 1)}) -
+      boundary (symmDiff ({(0, 1)} : Finset (Vertex 2)) {(1, 1)})| ≤
+    boundary (symmDiff ({(0, 0)} : Finset (Vertex 2)) {(0, 1)}) :=
+  abs_boundary_symmDiff_sub_boundary_symmDiff_le _ _ _
 
 example : vonNeumannEntropy bellGridState ({(0, 1)} : Finset (Vertex 2)) ≤
     (Real.log (2 : ℕ) / 2) *
@@ -726,6 +817,18 @@ example (C : ℝ) (h : ∀ (hv : Vertex 2 → Operator 2 2) (he : Edge 2 → Ope
 #check eq_or_eq_compl_of_boundary_symmDiff_eq_zero
 #check vonNeumannEntropy_eq_of_boundary_symmDiff_eq_zero
 #check vonNeumannEntropy_le_half_log_add_boundary_symmDiff_sq
+#check symmDiff_symmDiff_cancel_left
+#check symmDiff_symmDiff_cancel_right
+#check symmDiff_assoc
+#check symmDiff_symmDiff_right
+#check symmDiff_symmDiff_left
+#check boundary_symmDiff_symmDiff_right
+#check boundary_symmDiff_symmDiff_left
+#check abs_boundary_symmDiff_sub_boundary_symmDiff_le
+#check abs_boundary_symmDiff_sub_boundary_symmDiff_le_add
+#check boundary_eq_of_boundary_symmDiff_eq_zero
+#check vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_le
+#check vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_eq_zero
 assert_pure_kernel exists_flip_aux
 assert_pure_kernel exists_flip
 assert_pure_kernel exists_rowEdge_crossing
@@ -776,5 +879,17 @@ assert_pure_kernel boundary_symmDiff_triangle
 assert_pure_kernel eq_or_eq_compl_of_boundary_symmDiff_eq_zero
 assert_pure_kernel vonNeumannEntropy_eq_of_boundary_symmDiff_eq_zero
 assert_pure_kernel vonNeumannEntropy_le_half_log_add_boundary_symmDiff_sq
+assert_pure_kernel symmDiff_symmDiff_cancel_left
+assert_pure_kernel symmDiff_symmDiff_cancel_right
+assert_pure_kernel symmDiff_assoc
+assert_pure_kernel symmDiff_symmDiff_right
+assert_pure_kernel symmDiff_symmDiff_left
+assert_pure_kernel boundary_symmDiff_symmDiff_right
+assert_pure_kernel boundary_symmDiff_symmDiff_left
+assert_pure_kernel abs_boundary_symmDiff_sub_boundary_symmDiff_le
+assert_pure_kernel abs_boundary_symmDiff_sub_boundary_symmDiff_le_add
+assert_pure_kernel boundary_eq_of_boundary_symmDiff_eq_zero
+assert_pure_kernel vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_le
+assert_pure_kernel vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_eq_zero
 assert_pure_kernel isoperimetry_equality_two_by_two
 end PhysProof.GridAreaLaw

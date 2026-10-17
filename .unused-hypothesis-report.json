@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T10:02:02.789045+00:00",
+  "generated": "2026-10-17T11:14:46.505087+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -4068,6 +4068,18 @@
       "proof_preview": "by   induction n with   | zero => simp [value]   | succ n ih =>     have hn' : n < width := by omega     have hm := Nat.mul_le_mul_right (value radix digits n) "
     },
     {
+      "name": "vonNeumannEntropy_le_linear_boundary_of_boundary_symmDiff_le",
+      "file": "PhysProof/Targets/GridIsoperimetry.lean",
+      "line": 695,
+      "unused": [
+        "hB"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   apply vonNeumannEntropy_le_linear_boundary_of_boundary_le \u03a9 h\u03a9   linarith [boundary_le_add_boundary_symmDiff A B]"
+    },
+    {
       "name": "weinbergAngle_at_GUT",
       "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
       "line": 323,
@@ -4117,10 +4129,10 @@
     }
   ],
   "stats": {
-    "total_findings": 334,
+    "total_findings": 335,
     "findings_with_3plus": 17,
     "high_confidence": 14,
-    "low_confidence": 320,
+    "low_confidence": 321,
     "high_confidence_3plus": 3
   }
 }

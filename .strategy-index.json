@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T03:59:59.109318",
+  "generated": "2026-10-17T05:12:49.394539",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -40430,6 +40430,52 @@
         "sqrtTransfer \u03bd h\u03b2 ^ (n + 1)",
         "pow_succ' (sqrtTransfer (N := N) \u03bd h\u03b2) n"
       ]
+    },
+    {
+      "description": "**What worked:** In `SchwartzTestFunctions.lean`, Lean 4's `Submodule.linearMap_qext` (`@[ext]` for linear maps out of a quotient submodule) made lifting a bilinear map in two arguments via `Submodule",
+      "session": 964,
+      "heading": "What worked",
+      "sorry_refs": [
+        "SchwartzTestFunctions.lean",
+        "Submodule.linearMap_qext",
+        "@[ext]",
+        "Submodule.liftQ",
+        "ext g",
+        "OSPreHilbert B hB \u2192\u2097[\u211d] \u211d",
+        "(osNullSubmodule B hB).mkQ",
+        "g : positiveTimeSubmodule n",
+        "map_add'",
+        "map_smul'",
+        "osNullSubmodule_le_ker_osInnerProductAux"
+      ]
+    },
+    {
+      "description": "In `WilsonTransferL2SquareRoot.lean`, `calc` chains mixing `\u2016(transfer (N := N) \u03bd h\u03b2 ^ m) f\u2016` and `\u2016f\u2016` failed `gcongr` unification unless the implicit parameter `(N := N)` was supplied explicitly on ",
+      "session": 964,
+      "heading": "What worked",
+      "sorry_refs": [
+        "WilsonTransferL2SquareRoot.lean",
+        "calc",
+        "\u2016(transfer (N := N) \u03bd h\u03b2 ^ m) f\u2016",
+        "\u2016f\u2016",
+        "gcongr",
+        "(N := N)",
+        "transfer",
+        "sqrtTransfer"
+      ]
+    },
+    {
+      "description": "In `WilsonTransferL2SquareRoot.lean`, `re_inner_transfer_pow_self_le_norm_sq` at $n = 0$ required rewriting `re_inner_transfer_pow_zero_self` directly because `re_inner_transfer_pow_mono` compares `(t",
+      "session": 964,
+      "heading": "What worked",
+      "sorry_refs": [
+        "WilsonTransferL2SquareRoot.lean",
+        "re_inner_transfer_pow_self_le_norm_sq",
+        "re_inner_transfer_pow_zero_self",
+        "re_inner_transfer_pow_mono",
+        "(transfer ^ n) f",
+        "(transfer ^ 0) f = f"
+      ]
     }
   ],
   "successful_strategies": [
@@ -44793,6 +44839,41 @@
       "type": "discovery",
       "context": "Proved 12 open-grid symmetric-difference boundary pseudometric, zero-distance rigidity (A = B \u2228 A = B\u1d9c), and pure-state",
       "description": "PhysProof/Targets/GridIsoperimetry.lean || GridIsoperimetry.lean (plg 97/100)"
+    },
+    {
+      "type": "strategy",
+      "context": "session_964",
+      "description": "session 964: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "Session 964 parallel worktree plan across top 3 briefing priorities: (1) SchwartzTestFunctions.lean (test Heartbeat 749",
+      "description": "--plg"
+    },
+    {
+      "type": "strategy",
+      "context": "session_964",
+      "description": "session 964: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_964",
+      "description": "Session 964 parallel worktree plan across top 3 briefing priorities: (1) SchwartzTestFunctions.lean (test Heartbeat 749 hypothesis: lift positiveTimeReflectionPairing via Submodule.liftQ to a positive-definite symmetric inner product osInnerProduct on OSPreHilbert B hB and prove strict positive-defi"
+    },
+    {
+      "type": "discovery",
+      "context": "SchwartzTestFunctions",
+      "description": "Confirmed Heartbeat 749 hypothesis: two-stage Submodule.liftQ lifts positiveTimeReflectionPairing B to a symmetric bilinear form osInnerProduct on OSPreHilbert B hB whose diagonal vanishes iff x = 0 (osInnerProduct_self_eq_zero_iff), with Nontrivial OSPreHilbert witnessed by zeroPointUnitBump (23 pu"
+    },
+    {
+      "type": "pattern",
+      "context": "WilsonTransferL2SquareRoot",
+      "description": "Proved 17 pure-kernel multi-step L2 transfer power contraction, correlation monotonicity, general even-step log-convexity (Re <f, T_beta^n f>)^2 <= ||f||^2 * Re <f, T_beta^(2n) f>, and positive-power kernel stabilization ker(T_beta^(n+1)) = ker(T_beta) = ker(S_beta) via dyadic halving (transfer_pow_"
+    },
+    {
+      "type": "discovery",
+      "context": "GridIsoperimetry",
+      "description": "Proved 12 pure-kernel symmetric-difference translation invariance, reverse triangle inequality, 4-point metric Lipschitz inequality, and symmetric-difference ball linear-perimeter entropy bounds in GridIsoperimetry.lean || Perturbing any pair of lattice regions by the same symmetric difference prese"
     }
   ],
   "effectiveness": [
@@ -50389,10 +50470,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5535,
+    "journal_insights": 5538,
     "successful_attempts": 332,
     "failed_attempts": 264,
-    "activity_events": 37,
+    "activity_events": 44,
     "effectiveness_scored": 364
   },
   "by_module": {

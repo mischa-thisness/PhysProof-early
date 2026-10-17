@@ -1059,6 +1059,186 @@ theorem reflectedProductForm_integral_ne_zero (n : ℕ) :
   rw [h0] at h1
   simp [reflectionPairing] at h1
 
+/-! ## 9. Strictly positive-definite inner product on the OS quotient `OSPreHilbert B hB`
+
+Using `Submodule.liftQ` in both arguments together with `mem_osNullSubmodule_iff_forall_orthog`
+and `IsOSReflectionPositive.pairing_symm`, the positive-semidefinite reflection pairing
+`positiveTimeReflectionPairing B` descends to a symmetric bilinear form
+`osInnerProduct B hB : OSPreHilbert B hB →ₗ[ℝ] OSPreHilbert B hB →ₗ[ℝ] ℝ` whose diagonal
+`osInnerProduct B hB x x` is strictly positive on every non-zero quantum state `x ≠ 0` in the
+quotient `OSPreHilbert B hB`. -/
+
+/-- Canonical linear quotient projection `positiveTimeSubmodule n →ₗ[ℝ] OSPreHilbert B hB` modulo
+the Osterwalder–Schrader null submodule `osNullSubmodule B hB`. -/
+def osQuotientMk {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) :
+    positiveTimeSubmodule n →ₗ[ℝ] OSPreHilbert B hB :=
+  (osNullSubmodule B hB).mkQ
+
+theorem osQuotientMk_surjective {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) :
+    Function.Surjective (osQuotientMk B hB) :=
+  Submodule.mkQ_surjective (osNullSubmodule B hB)
+
+@[simp] theorem osQuotientMk_eq_zero_iff {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (f : positiveTimeSubmodule n) :
+    osQuotientMk B hB f = 0 ↔ positiveTimeReflectionPairing B f f = 0 := by
+  rw [osQuotientMk, ← LinearMap.mem_ker, Submodule.ker_mkQ, mem_osNullSubmodule_iff]
+
+theorem osQuotientMk_eq_iff {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (f g : positiveTimeSubmodule n) :
+    osQuotientMk B hB f = osQuotientMk B hB g ↔
+      positiveTimeReflectionPairing B (f - g) (f - g) = 0 := by
+  rw [← sub_eq_zero, ← map_sub, osQuotientMk_eq_zero_iff]
+
+/-- Every element of `osNullSubmodule B hB` lies in the right kernel of
+`positiveTimeReflectionPairing B f`. -/
+theorem osNullSubmodule_le_ker_right {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (f : positiveTimeSubmodule n) :
+    osNullSubmodule B hB ≤ LinearMap.ker (positiveTimeReflectionPairing B f) := by
+  intro g hg
+  rw [LinearMap.mem_ker, hB.pairing_symm f g]
+  exact (mem_osNullSubmodule_iff_forall_orthog B hB g).mp hg f
+
+/-- First-stage quotient lift of `positiveTimeReflectionPairing B` in the second argument. -/
+def osInnerProductAux {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) :
+    positiveTimeSubmodule n →ₗ[ℝ] OSPreHilbert B hB →ₗ[ℝ] ℝ where
+  toFun f := (osNullSubmodule B hB).liftQ (positiveTimeReflectionPairing B f)
+    (osNullSubmodule_le_ker_right B hB f)
+  map_add' _ _ := by
+    ext g
+    simp
+  map_smul' _ _ := by
+    ext g
+    simp
+
+@[simp] theorem osInnerProductAux_apply_mk {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (f g : positiveTimeSubmodule n) :
+    osInnerProductAux B hB f (osQuotientMk B hB g) = positiveTimeReflectionPairing B f g := rfl
+
+/-- Every element of `osNullSubmodule B hB` lies in the kernel of `osInnerProductAux B hB`. -/
+theorem osNullSubmodule_le_ker_osInnerProductAux {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) :
+    osNullSubmodule B hB ≤ LinearMap.ker (osInnerProductAux B hB) := by
+  intro f hf
+  rw [LinearMap.mem_ker]
+  ext g
+  exact (mem_osNullSubmodule_iff_forall_orthog B hB f).mp hf g
+
+/-- **Osterwalder–Schrader quotient inner product** on `OSPreHilbert B hB`, obtained by lifting
+`positiveTimeReflectionPairing B` across `osNullSubmodule B hB` in both arguments. -/
+def osInnerProduct {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) :
+    OSPreHilbert B hB →ₗ[ℝ] OSPreHilbert B hB →ₗ[ℝ] ℝ :=
+  (osNullSubmodule B hB).liftQ (osInnerProductAux B hB)
+    (osNullSubmodule_le_ker_osInnerProductAux B hB)
+
+@[simp] theorem osInnerProduct_mk_mk {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (f g : positiveTimeSubmodule n) :
+    osInnerProduct B hB (osQuotientMk B hB f) (osQuotientMk B hB g) =
+      positiveTimeReflectionPairing B f g := rfl
+
+/-- Symmetry of the Osterwalder–Schrader quotient inner product on `OSPreHilbert B hB`. -/
+theorem osInnerProduct_symm {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (x y : OSPreHilbert B hB) :
+    osInnerProduct B hB x y = osInnerProduct B hB y x := by
+  rcases osQuotientMk_surjective B hB x with ⟨f, rfl⟩
+  rcases osQuotientMk_surjective B hB y with ⟨g, rfl⟩
+  exact hB.pairing_symm f g
+
+/-- Non-negativity of the diagonal Osterwalder–Schrader quotient inner product. -/
+theorem osInnerProduct_self_nonneg {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (x : OSPreHilbert B hB) :
+    0 ≤ osInnerProduct B hB x x := by
+  rcases osQuotientMk_surjective B hB x with ⟨f, rfl⟩
+  exact hB.pairing_self_nonneg f
+
+/-- **Cauchy–Schwarz inequality on the Osterwalder–Schrader quotient `OSPreHilbert B hB`:**
+`(⟨x, y⟩_{OS})² ≤ ⟨x, x⟩_{OS} · ⟨y, y⟩_{OS}`. -/
+theorem osInnerProduct_cauchy_schwarz {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (x y : OSPreHilbert B hB) :
+    (osInnerProduct B hB x y) ^ 2 ≤
+      osInnerProduct B hB x x * osInnerProduct B hB y y := by
+  rcases osQuotientMk_surjective B hB x with ⟨f, rfl⟩
+  rcases osQuotientMk_surjective B hB y with ⟨g, rfl⟩
+  exact hB.cauchy_schwarz f g
+
+/-- **Strict positive-definiteness on `OSPreHilbert B hB`:** the quotient inner product of `x`
+with itself vanishes if and only if `x = 0` in `OSPreHilbert B hB`. -/
+@[simp] theorem osInnerProduct_self_eq_zero_iff {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (x : OSPreHilbert B hB) :
+    osInnerProduct B hB x x = 0 ↔ x = 0 := by
+  rcases osQuotientMk_surjective B hB x with ⟨f, rfl⟩
+  rw [osInnerProduct_mk_mk, osQuotientMk_eq_zero_iff]
+
+/-- The diagonal quotient inner product is strictly positive if and only if `x ≠ 0`. -/
+theorem osInnerProduct_self_pos_iff {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) (x : OSPreHilbert B hB) :
+    0 < osInnerProduct B hB x x ↔ x ≠ 0 := by
+  rw [lt_iff_le_and_ne, ne_comm, Ne, osInnerProduct_self_eq_zero_iff]
+  exact ⟨fun h => h.2, fun h => ⟨osInnerProduct_self_nonneg B hB x, h⟩⟩
+
+/-- **Non-degeneracy of `osInnerProduct`:** if `x` is orthogonal to every `y ∈ OSPreHilbert B hB`,
+then `x = 0`. -/
+theorem osInnerProduct_eq_zero_of_forall_right {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
+    (hB : IsOSReflectionPositive B) {x : OSPreHilbert B hB}
+    (h : ∀ y : OSPreHilbert B hB, osInnerProduct B hB x y = 0) :
+    x = 0 :=
+  (osInnerProduct_self_eq_zero_iff B hB x).mp (h x)
+
+@[simp] theorem positiveTimeReflectionPairing_reflectedProductForm_apply {n : ℕ}
+    (L : Functional n) (f g : positiveTimeSubmodule n) :
+    positiveTimeReflectionPairing (reflectedProductForm L) f g =
+      L (f : Test n) * L (g : Test n) := by
+  simp [positiveTimeReflectionPairing_apply, reflectedProductForm_apply, timeReflect_involutive]
+
+@[simp] theorem osQuotientMk_reflectedProductForm_eq_zero_iff {n : ℕ}
+    (L : Functional n) (f : positiveTimeSubmodule n) :
+    osQuotientMk (reflectedProductForm L) (isOSReflectionPositive_reflectedProductForm L) f = 0 ↔
+      L (f : Test n) = 0 := by
+  rw [osQuotientMk_eq_zero_iff, positiveTimeReflectionPairing_reflectedProductForm_apply,
+    mul_self_eq_zero]
+
+/-- Every `0`-point Schwartz test function is vacuously supported in positive Euclidean time. -/
+theorem supportedInPositiveTime_of_zero (f : Test 0) : SupportedInPositiveTime f :=
+  fun _ ⟨k, _⟩ => Fin.elim0 k
+
+/-- The normalized `0`-point Gaussian bump as an element of `positiveTimeSubmodule 0`. -/
+def zeroPointUnitBump : positiveTimeSubmodule 0 :=
+  ⟨unitBump 0, supportedInPositiveTime_of_zero (unitBump 0)⟩
+
+/-- On the `0`-point vacuum sector, the quotient class of `zeroPointUnitBump` has unit OS inner
+product with itself. -/
+theorem osInnerProduct_zeroPointUnitBump_self :
+    osInnerProduct (reflectedProductForm (integral 0))
+      (isOSReflectionPositive_reflectedProductForm (integral 0))
+      (osQuotientMk (reflectedProductForm (integral 0))
+        (isOSReflectionPositive_reflectedProductForm (integral 0)) zeroPointUnitBump)
+      (osQuotientMk (reflectedProductForm (integral 0))
+        (isOSReflectionPositive_reflectedProductForm (integral 0)) zeroPointUnitBump) = 1 := by
+  rw [osInnerProduct_mk_mk, positiveTimeReflectionPairing_reflectedProductForm_apply]
+  change integral 0 (unitBump 0) * integral 0 (unitBump 0) = 1
+  rw [integral_unitBump, mul_one]
+
+/-- The quotient class of `zeroPointUnitBump` in `OSPreHilbert` is non-zero. -/
+theorem osQuotientMk_zeroPointUnitBump_ne_zero :
+    osQuotientMk (reflectedProductForm (integral 0))
+      (isOSReflectionPositive_reflectedProductForm (integral 0)) zeroPointUnitBump ≠ 0 := by
+  rw [Ne, osQuotientMk_reflectedProductForm_eq_zero_iff]
+  change integral 0 (unitBump 0) ≠ 0
+  rw [integral_unitBump]
+  exact one_ne_zero
+
+/-- The Osterwalder–Schrader pre-Hilbert quotient for `reflectedProductForm (integral 0)` is
+nontrivial. -/
+theorem osPreHilbert_reflectedProductForm_integral_zero_nontrivial :
+    Nontrivial (OSPreHilbert (reflectedProductForm (integral 0))
+      (isOSReflectionPositive_reflectedProductForm (integral 0))) :=
+  ⟨⟨osQuotientMk (reflectedProductForm (integral 0))
+      (isOSReflectionPositive_reflectedProductForm (integral 0)) zeroPointUnitBump,
+    0, osQuotientMk_zeroPointUnitBump_ne_zero⟩⟩
+
 example : integral 1 (unitBump 1) = 1 := integral_unitBump 1
 example : integral 2 ≠ 0 := integral_ne_zero 2
 example (f : Test 2) : timeReflect (timeReflect f) = f := timeReflect_involutive f
@@ -1080,6 +1260,9 @@ example : IsOSReflectionPositive (reflectedProductForm (integral 2)) :=
   isOSReflectionPositive_reflectedProductForm (integral 2)
 example : reflectedProductForm (integral 2) ≠ 0 :=
   reflectedProductForm_integral_ne_zero 2
+example : Nontrivial (OSPreHilbert (reflectedProductForm (integral 0))
+    (isOSReflectionPositive_reflectedProductForm (integral 0))) :=
+  osPreHilbert_reflectedProductForm_integral_zero_nontrivial
 
 #check Functional
 #check integral_translate
@@ -1112,6 +1295,12 @@ example : reflectedProductForm (integral 2) ≠ 0 :=
 #check OSPreHilbert
 #check isOSReflectionPositive_reflectedProductForm
 #check reflectedProductForm_integral_ne_zero
+#check osQuotientMk
+#check osInnerProduct
+#check osInnerProduct_cauchy_schwarz
+#check osInnerProduct_self_eq_zero_iff
+#check osInnerProduct_self_pos_iff
+#check osPreHilbert_reflectedProductForm_integral_zero_nontrivial
 assert_pure_kernel translate_continuous
 assert_pure_kernel translate_inverse
 assert_pure_kernel integral_translate
@@ -1201,4 +1390,27 @@ assert_pure_kernel reflectionPairing_reflectedProductForm_apply
 assert_pure_kernel isOSReflectionPositive_reflectedProductForm
 assert_pure_kernel reflectionPairing_reflectedProductForm_integral_unitBump
 assert_pure_kernel reflectedProductForm_integral_ne_zero
+assert_pure_kernel osQuotientMk
+assert_pure_kernel osQuotientMk_surjective
+assert_pure_kernel osQuotientMk_eq_zero_iff
+assert_pure_kernel osQuotientMk_eq_iff
+assert_pure_kernel osNullSubmodule_le_ker_right
+assert_pure_kernel osInnerProductAux
+assert_pure_kernel osInnerProductAux_apply_mk
+assert_pure_kernel osNullSubmodule_le_ker_osInnerProductAux
+assert_pure_kernel osInnerProduct
+assert_pure_kernel osInnerProduct_mk_mk
+assert_pure_kernel osInnerProduct_symm
+assert_pure_kernel osInnerProduct_self_nonneg
+assert_pure_kernel osInnerProduct_cauchy_schwarz
+assert_pure_kernel osInnerProduct_self_eq_zero_iff
+assert_pure_kernel osInnerProduct_self_pos_iff
+assert_pure_kernel osInnerProduct_eq_zero_of_forall_right
+assert_pure_kernel positiveTimeReflectionPairing_reflectedProductForm_apply
+assert_pure_kernel osQuotientMk_reflectedProductForm_eq_zero_iff
+assert_pure_kernel supportedInPositiveTime_of_zero
+assert_pure_kernel zeroPointUnitBump
+assert_pure_kernel osInnerProduct_zeroPointUnitBump_self
+assert_pure_kernel osQuotientMk_zeroPointUnitBump_ne_zero
+assert_pure_kernel osPreHilbert_reflectedProductForm_integral_zero_nontrivial
 end PhysProof.OSSchwartz

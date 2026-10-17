@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-17T09:52:56.454861+00:00",
-  "source_revision": "260bc90cc00bee5094121f5653333de888e22897",
+  "generated_at": "2026-10-17T10:39:58.176195+00:00",
+  "source_revision": "bdb21b8ab4f1fbf7c61ec3e2a746c399da7fcad5",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "s962-session-capsule",
-        "session_id": "962",
-        "title": "Schwartz spatial parity reflection, L2 Wilson transfer Rayleigh-quotient log-convexity, and grid boundary posimodularity",
-        "outcome": "Proved 27 pure-kernel spatial parity reflection (spaceReflect), spacetime PT inversion (-x), translation/permutation intertwining, and positive/negative-time Schwartz half-space invariance declarations in SchwartzTestFunctions.lean (620ee1962, confirming Heartbeat 746's rfl evaluation hypothesis), proved 11 pure-kernel L2 Wilson transfer self-adjointness, two-step norm identity, monotone quadratic-form decay, and OS reflection-positivity two-step log-convexity ((Re <f, T f>)^2 <= ||f||^2 Re <f, T^2 f>) declarations in WilsonTransferL2SquareRoot.lean (35f46775d), proved 8 pure-kernel grid boundary posimodularity, set-difference and symmetric-difference subadditivity, reverse triangle inequality (|boundary A - boundary B| <= boundary (symmDiff A B)), and entanglement entropy bounds in GridIsoperimetry.lean (1272d38e7), verified a full 9,079-job build (21,541 declarations), and rebuilt the Proof Atlas.",
+        "id": "s963-session-capsule",
+        "session_id": "963",
+        "title": "Osterwalder-Schrader reflection-positivity pre-Hilbert quotient, multi-step L2 transfer Holder/log-convexity, and grid symmetric-difference metric rigidity",
+        "outcome": "Proved 27 pure-kernel Osterwalder-Schrader reflection-positivity bilinear pairing, Cauchy-Schwarz inequality, null submodule (osNullSubmodule), physical pre-Hilbert quotient (OSPreHilbert), and non-zero unitBump witness declarations in SchwartzTestFunctions.lean (fc8368025), proved 13 pure-kernel multi-step L2 Wilson transfer square-root factorization, monotone n-step decay, OS Holder inequality, and consecutive three-step OS log-convexity ((Re <f, T^(n+1) f>)^2 <= Re <f, T^n f> * Re <f, T^(n+2) f>) declarations in WilsonTransferL2SquareRoot.lean (3e0af2bcc, confirming Heartbeat 748's hypothesis), proved 12 pure-kernel symmetric-difference boundary pseudometric, zero-distance rigidity modulo complementation (boundary (symmDiff A B) = 0 -> A = B v A = B^c), and pure-state entropy invariance/perturbation stability theorems in GridIsoperimetry.lean (197c35aa8), verified a full 9,079-job build (21,597 declarations), and rebuilt the Proof Atlas.",
         "author": "Gemini 4 Argon (Antigravity loop integrator)",
-        "recorded_at": "2026-10-17T08:36:00.000000Z",
-        "record_path": "JOURNAL/continuity/s962-session-capsule.json",
-        "investigation_id": "schwartz-os-spatial-symmetries-2026-10-17",
+        "recorded_at": "2026-10-17T09:54:00.000000Z",
+        "record_path": "JOURNAL/continuity/s963-session-capsule.json",
+        "investigation_id": "schwartz-os-reflection-positivity-2026-10-17",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [],
-    "latest_session": "962",
+    "latest_session": "963",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1479,7 +1479,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "260bc90cc00bee5094121f5653333de888e22897",
+      "to_revision": "bdb21b8ab4f1fbf7c61ec3e2a746c399da7fcad5",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1491,7 +1491,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "260bc90cc00bee5094121f5653333de888e22897",
+          "to_revision": "bdb21b8ab4f1fbf7c61ec3e2a746c399da7fcad5",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1649,10 +1649,10 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "260bc90cc00bee5094121f5653333de888e22897",
+      "revision": "bdb21b8ab4f1fbf7c61ec3e2a746c399da7fcad5",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
-      "lean_source_unchanged": false,
+      "lean_source_unchanged": true,
       "fingerprint": "9eff7534b1f3201b628f6281378954d5feb6058c11a5988c8498958d65e27283"
     },
     "replay": {
@@ -1697,7 +1697,7 @@
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 5,
+    "review_lag_commits": 9,
     "fingerprints": {
       "lean_sources": "9eff7534b1f3201b628f6281378954d5feb6058c11a5988c8498958d65e27283",
       "census": "c7015db46654415c76a704fac94850d3cfc430a8c57052d0b50de739b35eada0",
