@@ -1,0 +1,29 @@
+{
+  "attempt": "build-full-01",
+  "command": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof",
+    "PhysProof.Physics.CondensedMatter.TorsionalEnergy",
+    "PhysProof.Validation.CondensedMatter.CasimirEnergyBridge"
+  ],
+  "exit_code": 0,
+  "log": "build-full-01.log",
+  "log_sha256": "5454b17618b7f9725ad12ec1b7b3c483f9614e63714ca4137b369db8b644a5bd",
+  "source_sha256": {
+    "PhysProof/Physics/CondensedMatter/TorsionalEnergy.lean": "676f657d514bfbf28684fd23cb3f558facf5a9603d976bd6d3c7d76202491e8d",
+    "PhysProof/Validation/CondensedMatter/CasimirEnergyBridge.lean": "f93b225c1c06d992e1269450e74281039f95b406717281114a7bf69f2b9e3341"
+  },
+  "source_before_sha256": {
+    "PhysProof/Physics/CondensedMatter/TorsionalEnergy.lean": "676f657d514bfbf28684fd23cb3f558facf5a9603d976bd6d3c7d76202491e8d",
+    "PhysProof/Validation/CondensedMatter/CasimirEnergyBridge.lean": "f93b225c1c06d992e1269450e74281039f95b406717281114a7bf69f2b9e3341"
+  },
+  "source_after_sha256": {
+    "PhysProof/Physics/CondensedMatter/TorsionalEnergy.lean": "676f657d514bfbf28684fd23cb3f558facf5a9603d976bd6d3c7d76202491e8d",
+    "PhysProof/Validation/CondensedMatter/CasimirEnergyBridge.lean": "f93b225c1c06d992e1269450e74281039f95b406717281114a7bf69f2b9e3341"
+  },
+  "source_frozen": true,
+  "jobs": 9083,
+  "exit": 0,
+  "root_linter_errors": 0
+}

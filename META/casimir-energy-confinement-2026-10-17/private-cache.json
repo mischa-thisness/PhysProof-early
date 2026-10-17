@@ -1,0 +1,26 @@
+{
+  "copy": "cp -a --reflink=auto",
+  "lock": "donor .lake-build.lock",
+  "checks": [
+    {
+      "path": ".lake",
+      "not_symlink": true,
+      "different_inode_from_donor": true
+    },
+    {
+      "path": ".lake/build",
+      "not_symlink": true,
+      "different_inode_from_donor": true
+    },
+    {
+      "path": ".lake/packages/mathlib",
+      "not_symlink": true,
+      "different_inode_from_donor": true
+    },
+    {
+      "path": ".lake/packages/quantumInfo",
+      "not_symlink": true,
+      "different_inode_from_donor": true
+    }
+  ]
+}
