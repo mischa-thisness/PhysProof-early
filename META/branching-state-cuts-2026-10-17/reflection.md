@@ -1,0 +1,9 @@
+# Worker reflection
+
+The useful scientific step was proving a bound for all actual cuts, not repeating the old numerical threshold or assuming a decomposition. The zero system-overlap factor lets one orient any cut, while the nonempty opposite product supplies the uniform overlap bound. The photon-5 attaining state turns an upper bound into a sharp ceiling. The retained experimental scalar still does not establish entanglement through this witness.
+
+The main implementation lesson is to factor finite functions structurally before using coordinate case splits. Enumerating all register functions or expanding all 64 Boolean cases produced slow Lean elaboration and obscured ordinary API mistakes. Splitting the four strong bits with immediate zero-branch simplification leaves only four weak-bit cases. `Fin.cases` with an explicit dependent empty-index lambda constructs mixture vectors; `fin_cases` is appropriate for propositions but cannot eliminate list membership into those vector types. Finite index successor normalization and inverse-square rewriting were proof engineering issues, not changes to the model or theorem strength.
+
+All failures remain tied to exact candidate hashes and snapshots. Independent review checked the mathematical route while targeted compilation exposed implementation mistakes. The shared machine's Gemini heavy build delayed a full check; the worker preserved its processes and used only its owned compiler. A source-frozen no-build preflight is useful for identifying a safe cached validation, but cannot be relabeled as full validation.
+
+Future work should connect finite ensemble expressions to a formal density-operator convention and calibrate the experimentally estimated projector fidelity. Those are substantive new obligations; they should not be silently inferred from this ideal-state theorem. The distinct assigned cuts control is deliberately not advertised as excluding a common-cut representation.

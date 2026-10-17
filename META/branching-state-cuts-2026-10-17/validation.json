@@ -1,0 +1,142 @@
+{
+  "status": "PASS",
+  "task": "branching-state-cuts-2026-10-17",
+  "base_commit": "7d8e5b6387398971c8d1aa1cb82ec6da945fcb21",
+  "dependency_task": "branching-state-fidelity-2026-10-17",
+  "branch": "codex/branching-state-cuts",
+  "owned_paths": [
+    "PhysProof/Physics/Quantum/BranchingStateCuts.lean",
+    "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean",
+    "META/branching-state-cuts-2026-10-17/"
+  ],
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+    "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "7c80622569fd9d3292e2777b626af959ab64c1485721349991277261531be69d"
+  },
+  "target_build": {
+    "attempt": "build-15",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Physics.Quantum.BranchingStateCuts",
+      "PhysProof.Validation.QuantumInfo.QDBiseparableBridge"
+    ],
+    "exit": 0,
+    "jobs": 8353,
+    "source_frozen": true
+  },
+  "cache_preflight": {
+    "attempt": "preflight-16-no-build",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "--no-build",
+      "PhysProof",
+      "PhysProof.Physics.Quantum.BranchingStateCuts",
+      "PhysProof.Validation.QuantumInfo.QDBiseparableBridge"
+    ],
+    "exit": 0,
+    "source_frozen": true,
+    "is_full_build": false
+  },
+  "full_build": {
+    "attempt": "build-17-full",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof",
+      "PhysProof.Physics.Quantum.BranchingStateCuts",
+      "PhysProof.Validation.QuantumInfo.QDBiseparableBridge"
+    ],
+    "source_sha256": {
+      "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+      "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "7c80622569fd9d3292e2777b626af959ab64c1485721349991277261531be69d"
+    },
+    "started_at": "2026-10-17T19:18:02.911858+00:00",
+    "exit": 0,
+    "source_after_sha256": {
+      "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+      "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "7c80622569fd9d3292e2777b626af959ab64c1485721349991277261531be69d"
+    },
+    "source_frozen": true,
+    "finished_at": "2026-10-17T19:18:13.305936+00:00",
+    "jobs": 9085,
+    "raw_log": "build-17-full.log",
+    "raw_log_sha256": "bea870479dfc05d335fe88dab781fb3ce50b32f3aa57bc6cf80872a95f2667ba"
+  },
+  "full_build_receipt": "full-build-receipt.json",
+  "log_archive": "logs.tar.gz",
+  "logs_manifest": "logs-manifest.json",
+  "guards": [
+    "PhysProof.BranchingStateCuts.productVector_inner",
+    "PhysProof.BranchingStateCuts.productVector_norm",
+    "PhysProof.BranchingStateCuts.rotatedProduct_norm",
+    "PhysProof.BranchingStateCuts.zero_rotated_inner",
+    "PhysProof.BranchingStateCuts.cut_productVector",
+    "PhysProof.BranchingStateCuts.overlap_le",
+    "PhysProof.BranchingStateCuts.zero_rotated_orthonormal",
+    "PhysProof.BranchingStateCuts.cut_branchingVector",
+    "PhysProof.BranchingStateCuts.branch_fidelity_swap",
+    "PhysProof.BranchingStateCuts.all_cut_product_fidelity_le",
+    "PhysProof.BranchingStateCuts.all_cut_mixture_fidelity_le",
+    "PhysProof.Validation.QDBiseparableBridge.system_overlap_zero",
+    "PhysProof.Validation.QDBiseparableBridge.local_overlap_bounds",
+    "PhysProof.Validation.QDBiseparableBridge.rotatedProduct_halfAngles",
+    "PhysProof.Validation.QDBiseparableBridge.branchingVector_eq_targetB",
+    "PhysProof.Validation.QDBiseparableBridge.targetB_all_cut_product_bound",
+    "PhysProof.Validation.QDBiseparableBridge.targetB_biseparable_bound",
+    "PhysProof.Validation.QDBiseparableBridge.all_cut_ceiling_attained",
+    "PhysProof.Validation.QDBiseparableBridge.zero_product_fidelity",
+    "PhysProof.Validation.QDBiseparableBridge.mixed_factors_normalized",
+    "PhysProof.Validation.QDBiseparableBridge.mixedState_one",
+    "PhysProof.Validation.QDBiseparableBridge.heterogeneous_mixture_control",
+    "PhysProof.Validation.QDBiseparableBridge.targetB_not_product",
+    "PhysProof.Validation.QDBiseparableBridge.empty_rotated_branch",
+    "PhysProof.Validation.QDBiseparableBridge.empty_cut_control"
+  ],
+  "guard_count": 25,
+  "scoped_checks": "scoped-checks.json",
+  "review": "review.md",
+  "new_module_warnings": [],
+  "failed_attempts": 13,
+  "attempt_history": "attempt-history.json",
+  "scholarly_self_test": "6 suites PASS",
+  "reference_self_test": "20 tests PASS",
+  "offline_untitled_audit": {
+    "exit": 0,
+    "preexisting_suspected_misgrafts": 56,
+    "receipt": "reference-untitled-audit.json"
+  },
+  "preserved_source": "All previously tracked source bytes unchanged; explicit predecessor/measurement/root/pin comparisons in scoped-checks.json.",
+  "cache": {
+    "kind": "private reflink under donor .lake-build.lock",
+    "donor": "/home/mischa/.codex/worktrees/branching-state-fidelity/PhysProof/.lake",
+    "clean_room_replay": false,
+    "replayed_legacy_trace_paths": true
+  },
+  "claims": {
+    "global_all_cut_upper_bound": true,
+    "sharp_ceiling_attained": true,
+    "actual_six_qubit_target_and_all_cut_maps": true,
+    "finite_varying_cut_mixture_bound": true,
+    "distinct_assigned_cut_control": true,
+    "ensemble_has_no_common_cut_representation": false,
+    "density_representation_theorem": false,
+    "experimental_density_reconstruction": false,
+    "statistical_coverage": false
+  },
+  "new_sorry": 0,
+  "new_axiom": 0,
+  "native_decide": false,
+  "session_id": null,
+  "LAKE_NO_EMIT": "1",
+  "integration": false,
+  "publication": false,
+  "limitations": [
+    "Finite represented convex mixtures of normalized products; density-operator representation is not established.",
+    "The mixedCuts example uses distinct assigned cuts but also admits a common photon-5-cut representation.",
+    "Ideal balanced target, real source rotations and exact amplitudes; no apparatus/tomography/coverage inference.",
+    "Stored measurement data and interval preserved; below-ceiling scalar does not prove experimental separability.",
+    "Private cached local validation, not clean-room replay or hosted CI."
+  ]
+}
