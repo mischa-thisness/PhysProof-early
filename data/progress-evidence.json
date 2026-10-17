@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_revision": "4c055d711d9803bb8f7a33ba64110cd4963d199e",
+  "reviewed_revision": "eaabffdcedf78dde4ddf248232dc30535937269d",
   "description": "Reviewed mathematical annotations. Counts, trust closures, dependency edges, and availability are computed from machine evidence; prose does not override missing or stale measurements.",
   "comparisons": [
     {
@@ -126,7 +126,7 @@
       "declaration": {
         "name": "PhysProof.freeScalarField_isWightman",
         "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-        "line": 1492
+        "line": 1599
       },
       "summary": "The constructed free-field package satisfies the formal Wightman interface under its explicit project axioms.",
       "assumption_categories": {
@@ -147,7 +147,7 @@
         "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom": "mathematical_debt",
         "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_unique_axiom": "mathematical_debt"
       },
-      "limits": "Positive mass and the finite-particle common domain are part of the model. Remaining covariance, locality, representation, spectrum, and Fock-space assumptions must stay visible; sorry-free does not mean axiom-free."
+      "limits": "Positive mass and the finite-particle common domain are part of the model. Separability of the Fock space is now a pure-kernel theorem (freeScalarField_separable_axiom, s959). Remaining covariance, locality, representation, and spectrum assumptions must stay visible; sorry-free does not mean axiom-free."
     },
     {
       "id": "is-ought-admission",
@@ -379,9 +379,9 @@
     {
       "id": "even-torus-os-transfer-tower",
       "label": "From side-four reflection to general even-torus transfer square-roots and string-tension bounds",
-      "session": 958,
+      "session": 959,
       "before": "Osterwalder-Seiler transfer-kernel positivity was specialized to d = 4, L = 4, and rectangle bounds on general even tori stopped at raw power inequalities.",
-      "after": "For every dimension d and even side length L = 2m, the Wilson transfer kernel factors into a countable sum of squares of single-slice feature integrals and induces a self-adjoint positive L² contraction with a unique positive operator square root, while all rectangles 1 ≤ I, J ≤ 2m satisfy 0 ≤ -log W(I,J)/(I·J) ≤ -log W(1,1) at β > 0.",
+      "after": "For every dimension d and even side length L = 2m, the Wilson transfer kernel factors into a countable sum of squares of single-slice feature integrals and induces a self-adjoint positive L² contraction with a unique positive operator square root whose squared norm equals the transfer quadratic form, while all rectangles 1 ≤ I, J ≤ 2m satisfy 0 ≤ -log W(I,J)/(I·J) ≤ -log W(1,1) at β > 0 and strong-coupling covariance decay holds across d ≥ 2 and torus sup-distance.",
       "source": {
         "name": "PhysProof.WilsonEvenTorusRectangleTower.effective_stringTension_even_box_bounds",
         "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
@@ -399,22 +399,22 @@
           "line": 737
         },
         {
-          "name": "PhysProof.WilsonTransferL2.sqrtTransfer_unique",
+          "name": "PhysProof.WilsonTransferL2.inner_transfer_self_eq_norm_sqrtTransfer_sq",
           "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
-          "line": 76
+          "line": 116
         },
         {
-          "name": "PhysProof.SpectralCorrelationDecay.laplaceOp_eq_comp_sqrt",
-          "file": "PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean",
-          "line": 309
+          "name": "PhysProof.WilsonStrongCouplingDecayGeneral.abs_covariance_general_exponential",
+          "file": "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecayGeneral.lean",
+          "line": 144
         },
         {
-          "name": "PhysProof.WilsonEvenTorusRectangleTower.wilsonW_even_box_pos",
-          "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
-          "line": 501
+          "name": "PhysProof.WilsonLatticeSeparation.abs_covariance_four_exponential_of_siteDist",
+          "file": "PhysProof/Physics/QFT/Constructive/WilsonLatticeSeparation.lean",
+          "line": 308
         }
       ],
-      "limits": "Proves finite-volume transfer-kernel square-root decomposition and L² positive operator square-root uniqueness for general U(N) at β ≥ 0, self-adjoint Borel-PVM Laplace semigroup/square-root factorization, and SU(2) logarithmic string-tension bounds on TorusPlaq d (2*m) for 1 ≤ I, J ≤ 2m at β > 0. Infinite-volume limit, strict positivity of the infinite-volume string tension σ(β) > 0, and continuum reconstruction remain open."
+      "limits": "Proves finite-volume transfer-kernel square-root decomposition and L² positive operator square-root quadratic-form identity for general U(N) at β ≥ 0, strong-coupling covariance decay in d ≥ 2 and in torus sup-distance, and SU(2) logarithmic string-tension bounds on TorusPlaq d (2*m) for 1 ≤ I, J ≤ 2m at β > 0. Infinite-volume limit, strict positivity of the infinite-volume string tension σ(β) > 0, and continuum reconstruction remain open."
     }
   ],
   "reuse_candidates": [

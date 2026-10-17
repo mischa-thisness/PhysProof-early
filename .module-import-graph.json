@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T04:57:01.510415+00:00",
+  "generated": "2026-10-17T05:50:46.899012+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -431,6 +431,7 @@
     "PhysProof.Linter",
     "PhysProof.Mathlib.HilbertTensorProduct",
     "PhysProof.Mathlib.IteratedTensor",
+    "PhysProof.Mathlib.LpSeparable",
     "PhysProof.Mathlib.MatrixMeasurableSpace",
     "PhysProof.Mathlib.PermanentPosSemidef",
     "PhysProof.Mathlib.SchurHadamard",
@@ -521,6 +522,7 @@
     "PhysProof.Physics.QFT.Constructive.WilsonFullPlaquetteSign",
     "PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure",
     "PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse",
+    "PhysProof.Physics.QFT.Constructive.WilsonLatticeSeparation",
     "PhysProof.Physics.QFT.Constructive.WilsonLinkAction",
     "PhysProof.Physics.QFT.Constructive.WilsonLinkHaar",
     "PhysProof.Physics.QFT.Constructive.WilsonLinkInteraction",
@@ -543,6 +545,7 @@
     "PhysProof.Physics.QFT.Constructive.WilsonReflectionPairing",
     "PhysProof.Physics.QFT.Constructive.WilsonReflectionPositivity",
     "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecay",
+    "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayGeneral",
     "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingExample",
     "PhysProof.Physics.QFT.Constructive.WilsonTorusGauge",
     "PhysProof.Physics.QFT.Constructive.WilsonTorusGaugeMeasure",
@@ -4055,6 +4058,10 @@
       "to": "PhysProof.Mathlib.ULiftInnerProduct"
     },
     {
+      "from": "PhysProof.Mathlib.LpSeparable",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Mathlib.SymMapDescent",
       "to": "PhysProof.Mathlib.IteratedTensor"
     },
@@ -4867,6 +4874,14 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonLatticeSeparation",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecay"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonLatticeSeparation",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonLinkAction",
       "to": "PhysProof.Physics.QFT.Constructive.WilsonLinkReflection"
     },
@@ -5055,6 +5070,14 @@
       "to": "PhysProof.Physics.QFT.Constructive.WilsonTorusGauge"
     },
     {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayGeneral",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecay"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayGeneral",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingExample",
       "to": "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecay"
     },
@@ -5157,6 +5180,10 @@
     {
       "from": "PhysProof.Physics.QFT.FreeField.FockSpace",
       "to": "PhysProof.Mathlib.SymMapDescent"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.FockSpace",
+      "to": "PhysProof.Mathlib.LpSeparable"
     },
     {
       "from": "PhysProof.Physics.QFT.FreeField.FockSpace",
@@ -7604,14 +7631,14 @@
     }
   ],
   "stats": {
-    "node_count": 758,
-    "edge_count": 1710,
-    "external_count": 443,
-    "total_bytes": 22153431,
-    "avg_bytes_per_module": 29226.2,
-    "root_count": 131,
+    "node_count": 761,
+    "edge_count": 1716,
+    "external_count": 444,
+    "total_bytes": 22240978,
+    "avg_bytes_per_module": 29226.0,
+    "root_count": 133,
     "leaf_count": 59,
-    "max_fan_in": 253,
+    "max_fan_in": 256,
     "max_fan_out": 88,
     "subareas": {
       "Algebra": 6,
@@ -7625,8 +7652,8 @@
       "Geometry": 55,
       "Interactive": 1,
       "root": 1,
-      "Mathlib": 7,
-      "Physics": 186,
+      "Mathlib": 8,
+      "Physics": 188,
       "Targets": 19,
       "Topology": 2,
       "Util": 5,
@@ -7636,7 +7663,7 @@
     "top_external_imports": [
       [
         "Mathlib.Util.AssertNoSorry",
-        314
+        317
       ],
       [
         "Mathlib",
@@ -7723,16 +7750,16 @@
         8
       ],
       [
+        "Mathlib.Topology.Algebra.Module.Basic",
+        8
+      ],
+      [
         "Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap",
         8
       ],
       [
         "Mathlib.Data.Real.Basic",
         8
-      ],
-      [
-        "Mathlib.Topology.Algebra.Module.Basic",
-        7
       ],
       [
         "Mathlib.Tactic.Linarith",
@@ -7791,14 +7818,14 @@
         5
       ],
       [
-        "Mathlib.Analysis.Calculus.Deriv.Mul",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
         5
       ]
     ],
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        253
+        256
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -8060,8 +8087,10 @@
     "PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockDynamics",
     "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusRectangleTower",
+    "PhysProof.Physics.QFT.Constructive.WilsonLatticeSeparation",
     "PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionBounds",
     "PhysProof.Physics.QFT.Constructive.WilsonLoopSelection",
+    "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayGeneral",
     "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingExample",
     "PhysProof.Physics.QFT.Constructive.WilsonTransferL2SquareRoot",
     "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",

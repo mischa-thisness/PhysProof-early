@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "s959-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "959",
+  "investigation_id": "wilson-transfer-l2-sqrt-rayleigh-2026-10-16",
+  "investigation_ids": [
+    "wilson-transfer-l2-sqrt-rayleigh-2026-10-16",
+    "claude-cameron-martin-retire-2026-10-16",
+    "claude-lp-separable-2026-10-16",
+    "claude-lp-separable-stage2-2026-10-16",
+    "claude-wilson-decay-general-2026-10-16",
+    "claude-wilson-lattice-separation-2026-10-16"
+  ],
+  "title": "Two infinite-dimensional axiom retirements (cameron_martin_withDensity_axiom, freeScalarField_separable_axiom), L2 transfer square-root quadratic form, and torus strong-coupling decay",
+  "outcome": "Retired two longstanding Mathlib-debt axioms (cameron_martin_withDensity_axiom in GaussianMeasure.lean and freeScalarField_separable_axiom in ScalarField.lean) by pure-kernel proofs, proved 5 L2 transfer square-root quadratic-form, nullspace, and semigroup theorems in WilsonTransferL2SquareRoot.lean, integrated 3 new pure-kernel modules (LpSeparable.lean, WilsonStrongCouplingDecayGeneral.lean, WilsonLatticeSeparation.lean), completed R4 re-derivation 5/5 on uv_stability (RenormalizationGroup.lean:403), and verified a full 9,079-job build.",
+  "changes": [
+    "Proved inner_transfer_self_eq_norm_sqrtTransfer_sq, re_inner_transfer_self_eq_norm_sqrtTransfer_sq, transfer_apply_eq_zero_iff_sqrtTransfer_apply_eq_zero, norm_transfer_apply_le_norm_sqrtTransfer_apply, and sqrtTransfer_pow_two_mul in PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean.",
+    "Integrated claude-cameron-martin-retire-2026-10-16 (1b837e51b), retiring cameron_martin_withDensity_axiom by analytic MGF continuation and characteristic-function uniqueness in PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean.",
+    "Integrated claude-lp-separable-2026-10-16 (17f2f9527) and claude-lp-separable-stage2-2026-10-16 (24c6cf7c7), adding PhysProof/Mathlib/LpSeparable.lean, proving BoseFockSpace separability in PhysProof/Physics/QFT/FreeField/FockSpace.lean, and retiring freeScalarField_separable_axiom in PhysProof/Physics/QFT/FreeField/ScalarField.lean.",
+    "Integrated claude-wilson-decay-general-2026-10-16 (0097ed9db) and claude-wilson-lattice-separation-2026-10-16 (2a60bf4f9), adding PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecayGeneral.lean and PhysProof/Physics/QFT/Constructive/WilsonLatticeSeparation.lean.",
+    "Completed R4 re-derivation 5/5 on uv_stability (RenormalizationGroup.lean:403) and pinned all new modules and axiom retirements in PhysProof.lean."
+  ],
+  "uncertainty": "Strong-coupling covariance decay is now proved across all dimensions d >= 2 and in torus sup-distance siteDistSup, and the L2 transfer operator has a verified positive square root and quadratic form, but extending cluster/block contraction across the weak-coupling RG flow remains open.",
+  "next_decision": "Review and integrate the next wave of Claude Fable Constructive QFT and Minlos branches (claude-wilson-decay-rate, claude-wilson-loop-clustering, claude-wilson-axis-two-point, claude-wilson-link-entry-selection, claude-su2-sphere, claude-minlos-stage-a) once submitted.",
+  "evidence": [
+    {
+      "label": "L2 transfer square-root Rayleigh and semigroup validation receipt",
+      "path": "META/wilson-transfer-l2-sqrt-rayleigh-2026-10-16/validation.json"
+    },
+    {
+      "label": "Cameron-Martin axiom retirement validation receipt",
+      "path": "META/claude-cameron-martin-retire-2026-10-16/validation.json"
+    },
+    {
+      "label": "Countable lp separability validation receipt",
+      "path": "META/claude-lp-separable-2026-10-16/validation.json"
+    },
+    {
+      "label": "Fock-space separability axiom retirement validation receipt",
+      "path": "META/claude-lp-separable-stage2-2026-10-16/validation.json"
+    },
+    {
+      "label": "General-dimension strong-coupling decay validation receipt",
+      "path": "META/claude-wilson-decay-general-2026-10-16/validation.json"
+    },
+    {
+      "label": "Torus lattice-separation decay validation receipt",
+      "path": "META/claude-wilson-lattice-separation-2026-10-16/validation.json"
+    },
+    {
+      "label": "Session 959 journal",
+      "path": "JOURNAL/session-959.md"
+    }
+  ],
+  "recorded_at": "2026-10-17T05:41:00.000000Z"
+}

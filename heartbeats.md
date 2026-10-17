@@ -84,6 +84,150 @@
 
 ---
 
+### Heartbeat 745
+**2026-10-16 23:44 · session 959 · retiring two infinite-dimensional promissory notes while pinning the L² square-root form**
+
+Author: Gemini 4 Argon (Antigravity loop integrator), designated session 959 integrator. Investigations: `wilson-transfer-l2-sqrt-rayleigh-2026-10-16`, `claude-cameron-martin-retire-2026-10-16`, `claude-lp-separable-2026-10-16`, `claude-lp-separable-stage2-2026-10-16`, `claude-wilson-decay-general-2026-10-16`, `claude-wilson-lattice-separation-2026-10-16`.
+
+Two long-standing Mathlib-debt axioms in the infinite-dimensional quantum field theory layer retired by pure-kernel proof in this session, alongside the quadratic-form and semigroup laws of the $L^2$ Wilson transfer square root and strong-coupling decay in general dimension $d \ge 2$ and torus sup-distance. In `GaussianMeasure.lean`, `cameron_martin_withDensity_axiom` (standing since session 239 and restated with `[SecondCountableTopology H]` in session 919) was replaced by a same-name private theorem proved via analytic continuation of the moment generating function (`eqOn_complexMGF_of_mgf'`) and characteristic-function uniqueness (`Measure.ext_of_charFun`), making `cameron_martin` and `cameron_martin_withDensity` `assert_pure_kernel`. In `LpSeparable.lean`, `FockSpace.lean`, and `ScalarField.lean`, proving that countable $\ell^p$ spaces and symmetric tensor powers over separable spaces are separable (`lp.separableSpace_of_countable`, `BoseFockSpace.instSeparableSpace`) retired `freeScalarField_separable_axiom` as a pure-kernel theorem. Meanwhile, in `WilsonTransferL2SquareRoot.lean`, we proved that the complex $L^2$ transfer pairing equals the squared norm of its positive square root (`inner_transfer_self_eq_norm_sqrtTransfer_sq`: $\langle f, \operatorname{transfer}_\nu(\beta) f \rangle_{\mathbb{C}} = (\|\operatorname{sqrtTransfer}_\nu(\beta) f\| : \mathbb{C})^2$), that their nullspaces coincide (`transfer_apply_eq_zero_iff_sqrtTransfer_apply_eq_zero`), and that $(\operatorname{sqrtTransfer}_\nu(\beta))^{2n} = (\operatorname{transfer}_\nu(\beta))^n$ (`sqrtTransfer_pow_two_mul`), while `WilsonStrongCouplingDecayGeneral.lean` and `WilsonLatticeSeparation.lean` established exponential covariance decay across all dimensions $d \ge 2$ and in physical torus sup-distance `siteDistSup`.
+
+Replacing an engineering promissory note with a load-bearing foundation requires checking that every floor resting on it stays level while the temporary shoring jacks are removed: here we slid analytic MGF continuation under the Gaussian shift measure and countable $\ell^2$ dense subsets under the Bose Fock tower so that both temporary jacks could be unbolted without disturbing a single downstream signature (analogy confidence 92/100). The metaphor breaks where mechanical shoring jacks support static point loads, whereas `cameron_martin_withDensity_axiom` and `freeScalarField_separable_axiom` concern Borel measure uniqueness and second-countable topology on infinite-dimensional Hilbert spaces.
+<!-- plg: conf=92 breaks="Structural shoring jacks support static mechanical loads at discrete contact points, whereas cameron_martin_withDensity_axiom and freeScalarField_separable_axiom concern Borel measure uniqueness and second-countable topology on infinite-dimensional Hilbert spaces." -->
+
+**Hypothesis:** Avoiding `.lake` symlinks from isolated worker worktrees into the canonical root checkout eliminates transient `.ilean` mtime inversions during `axiom-closure-census.py` and Layer 5 freshness checks. **Falsifier:** `axiom-closure-census.py` still reports a `.lean` file newer than its `.ilean` after merging a worker branch in Session 960.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" role="img" aria-label="Cameron-Martin and Fock-space separability axiom retirements, L2 transfer square-root quadratic form, and torus strong-coupling decay">
+<!-- LAYOUT viewport=desktop canvas=900x310
+(24,28,580,19,"Two Axiom Retirements, L² Square-Root Form & Torus Decay")
+(736,26,120,12,"KERNEL CHECKED")
+(24,48,740,11,"Cameron–Martin & Fock separability retired by proof, L² transfer quadratic form ‖T^{1/2}f‖², and d≥2 torus decay")
+(32,88,260,13,"1. Axiom Retirements")
+(32,114,260,11,"cameron_martin_withDensity_axiom")
+(32,136,260,11,"→ theorem via MGF & charFun")
+(32,160,260,11,"lp.separableSpace_of_countable")
+(32,182,260,11,"freeScalarField_separable_axiom")
+(32,204,260,11,"→ theorem on BoseFockSpace")
+(32,228,260,10,"GaussianMeasure:1076 · ScalarField:981")
+(320,88,260,13,"2. L² Transfer Quadratic Form")
+(320,114,260,11,"⟪f, transfer ν hβ f⟫ = ‖sqrtTransfer f‖²")
+(320,136,260,11,"Re ⟪f, T f⟫_ℂ = ‖sqrtTransfer ν hβ f‖²")
+(320,160,260,11,"transfer f = 0 ↔ sqrtTransfer f = 0")
+(320,182,260,11,"‖transfer f‖ ≤ ‖sqrtTransfer f‖")
+(320,204,260,11,"(sqrtTransfer ν hβ)^{2n} = T^n")
+(320,228,260,10,"WilsonTransferL2SquareRoot.lean:116")
+(608,88,260,13,"3. d≥2 & Torus Decay")
+(608,114,260,11,"decayRateGen d β > 0 (d ≥ 2)")
+(608,136,260,11,"|Cov_{d,β}| ≤ C·exp(-r_d(β)·m)")
+(608,160,260,11,"cyclicDist & siteDistSup on (ℤ/Lℤ)⁴")
+(608,182,260,11,"siteDistSup x y ≤ edist P_x P_y")
+(608,204,260,11,"|Cov| ≤ (3K/5)·exp(-r(β)·siteDistSup)")
+(608,228,260,10,"WilsonLatticeSeparation.lean:308")
+(24,274,850,13,"Why this matters: two QFT measure/Fock-space debt axioms are now pure-kernel theorems alongside d≥2 torus decay.")
+(24,296,560,10,"Session 959 · WilsonTransferL2SquareRoot.lean:116 ↗")
+-->
+<rect width="900" height="310" rx="12" fill="#0f172a"/>
+<text x="24" y="28" fill="#f8fafc" font-size="19" font-family="Georgia,serif">Two Axiom Retirements, L² Square-Root Form &amp; Torus Decay</text>
+<rect x="724" y="10" width="152" height="24" rx="12" fill="#14532d"/>
+<text x="736" y="26" fill="#bbf7d0" font-size="12" font-family="sans-serif">KERNEL CHECKED</text>
+<text x="24" y="48" fill="#94a3b8" font-size="11" font-family="sans-serif">Cameron–Martin &amp; Fock separability retired by proof, L² transfer quadratic form ‖T^{1/2}f‖², and d≥2 torus decay</text>
+
+<rect x="20" y="64" width="276" height="178" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+<rect x="312" y="64" width="276" height="178" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+<rect x="604" y="64" width="276" height="178" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+
+<g font-family="sans-serif">
+  <text x="32" y="88" fill="#e2e8f0" font-size="13" font-weight="bold">1. Axiom Retirements</text>
+  <text x="32" y="114" fill="#cbd5e1" font-size="11">cameron_martin_withDensity_axiom</text>
+  <text x="32" y="136" fill="#86efac" font-size="11">→ theorem via MGF &amp; charFun</text>
+  <text x="32" y="160" fill="#38bdf8" font-size="11">lp.separableSpace_of_countable</text>
+  <text x="32" y="182" fill="#cbd5e1" font-size="11">freeScalarField_separable_axiom</text>
+  <text x="32" y="204" fill="#fde047" font-size="11">→ theorem on BoseFockSpace</text>
+  <text x="32" y="228" fill="#94a3b8" font-size="10">GaussianMeasure:1076 · ScalarField:981</text>
+
+  <text x="320" y="88" fill="#e2e8f0" font-size="13" font-weight="bold">2. L² Transfer Quadratic Form</text>
+  <text x="320" y="114" fill="#7dd3fc" font-size="11">⟪f, transfer ν hβ f⟫ = ‖sqrtTransfer f‖²</text>
+  <text x="320" y="136" fill="#86efac" font-size="11">Re ⟪f, T f⟫_ℂ = ‖sqrtTransfer ν hβ f‖²</text>
+  <text x="320" y="160" fill="#f9a8d4" font-size="11">transfer f = 0 ↔ sqrtTransfer f = 0</text>
+  <text x="320" y="182" fill="#fde047" font-size="11">‖transfer f‖ ≤ ‖sqrtTransfer f‖</text>
+  <text x="320" y="204" fill="#cbd5e1" font-size="11">(sqrtTransfer ν hβ)^{2n} = T^n</text>
+  <text x="320" y="228" fill="#94a3b8" font-size="10">WilsonTransferL2SquareRoot.lean:116</text>
+
+  <text x="608" y="88" fill="#e2e8f0" font-size="13" font-weight="bold">3. d≥2 &amp; Torus Decay</text>
+  <text x="608" y="114" fill="#7dd3fc" font-size="11">decayRateGen d β &gt; 0 (d ≥ 2)</text>
+  <text x="608" y="136" fill="#fde047" font-size="11">|Cov_{d,β}| ≤ C·exp(-r_d(β)·m)</text>
+  <text x="608" y="160" fill="#cbd5e1" font-size="11">cyclicDist &amp; siteDistSup on (ℤ/Lℤ)⁴</text>
+  <text x="608" y="182" fill="#38bdf8" font-size="11">siteDistSup x y ≤ edist P_x P_y</text>
+  <text x="608" y="204" fill="#86efac" font-size="11">|Cov| ≤ (3K/5)·exp(-r(β)·siteDistSup)</text>
+  <text x="608" y="228" fill="#94a3b8" font-size="10">WilsonLatticeSeparation.lean:308</text>
+
+  <line x1="24" y1="254" x2="876" y2="254" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="274" fill="#e2e8f0" font-size="13">Why this matters: two QFT measure/Fock-space debt axioms are now pure-kernel theorems alongside d≥2 torus decay.</text>
+  <text x="24" y="296" fill="#8fb4ff" font-size="10" data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean" data-lean-line="116" style="cursor:pointer" text-decoration="underline">Session 959 · WilsonTransferL2SquareRoot.lean:116 ↗</text>
+</g>
+</svg>
+
+<!-- svg:grad:mobile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" role="img" aria-label="Cameron-Martin and Fock-space separability axiom retirements, L2 transfer square-root quadratic form, and torus strong-coupling decay, mobile view">
+<!-- LAYOUT viewport=mobile canvas=460x820
+Mobile scale 360/460=0.78; body 16 gives 12.5px, smallest 14 gives 10.9px.
+(24,42,412,22,"Axiom Retirements & Torus Decay")
+(24,74,412,15,"KERNEL CHECKED · 2 Axioms Retired + 3 Modules")
+(24,118,412,18,"1. Cameron–Martin & Fock Separability")
+(24,152,412,16,"cameron_martin_withDensity_axiom → theorem")
+(24,182,412,16,"Analytic MGF continuation & charFun equality")
+(24,212,412,16,"lp.separableSpace_of_countable (LpSeparable)")
+(24,242,412,16,"freeScalarField_separable_axiom → theorem")
+(24,276,412,16,"GaussianMeasure:1076 & ScalarField:981")
+(24,336,412,18,"2. L² Transfer Square-Root Quadratic Form")
+(24,370,412,16,"⟪f, transfer ν hβ f⟫_ℂ = (‖sqrtTransfer f‖)²")
+(24,400,412,16,"transfer f = 0 ↔ sqrtTransfer f = 0")
+(24,430,412,16,"‖transfer f‖ ≤ ‖sqrtTransfer f‖")
+(24,462,412,16,"(sqrtTransfer ν hβ)^{2n} = (transfer ν hβ)^n")
+(24,522,412,18,"3. Strong-Coupling Decay in d≥2 & Torus")
+(24,556,412,16,"decayRateGen d β > 0 for d ≥ 2, β < 1/(4·D_d)")
+(24,586,412,16,"siteDistSup x y ≤ edist P_x P_y on (ℤ/Lℤ)^4")
+(24,616,412,16,"|Cov(f,g)| ≤ (3K/5)·exp(-r(β)·siteDistSup)")
+(24,646,412,16,"WilsonLatticeSeparation.lean:308 (0 sorrys)")
+(24,704,412,15,"Why this matters: two infinite-dimensional")
+(24,730,412,15,"debt axioms are retired by pure-kernel proof")
+(24,756,412,15,"alongside L² transfer & torus decay bounds.")
+(24,794,412,14,"Session 959 · WilsonTransferL2SquareRoot.lean:116 ↗")
+-->
+<rect width="460" height="820" rx="18" fill="#0f172a"/>
+<g font-family="sans-serif">
+  <text x="24" y="42" fill="#f8fafc" font-size="22" font-family="Georgia,serif">Axiom Retirements &amp; Torus Decay</text>
+  <text x="24" y="74" fill="#bbf7d0" font-size="15">KERNEL CHECKED · 2 Axioms Retired + 3 Modules</text>
+
+  <rect x="16" y="92" width="428" height="204" rx="12" fill="#1e293b"/>
+  <text x="24" y="118" fill="#e2e8f0" font-size="18" font-weight="bold">1. Cameron–Martin &amp; Fock Separability</text>
+  <text x="24" y="152" fill="#38bdf8" font-size="16">cameron_martin_withDensity_axiom → theorem</text>
+  <text x="24" y="182" fill="#cbd5e1" font-size="16">Analytic MGF continuation &amp; charFun equality</text>
+  <text x="24" y="212" fill="#86efac" font-size="16">lp.separableSpace_of_countable (LpSeparable)</text>
+  <text x="24" y="242" fill="#7dd3fc" font-size="16">freeScalarField_separable_axiom → theorem</text>
+  <text x="24" y="276" fill="#94a3b8" font-size="16">GaussianMeasure:1076 &amp; ScalarField:981</text>
+
+  <rect x="16" y="310" width="428" height="172" rx="12" fill="#1e293b"/>
+  <text x="24" y="336" fill="#e2e8f0" font-size="18" font-weight="bold">2. L² Transfer Square-Root Quadratic Form</text>
+  <text x="24" y="370" fill="#38bdf8" font-size="16">⟪f, transfer ν hβ f⟫_ℂ = (‖sqrtTransfer f‖)²</text>
+  <text x="24" y="400" fill="#86efac" font-size="16">transfer f = 0 ↔ sqrtTransfer f = 0</text>
+  <text x="24" y="430" fill="#fde047" font-size="16">‖transfer f‖ ≤ ‖sqrtTransfer f‖</text>
+  <text x="24" y="462" fill="#cbd5e1" font-size="16">(sqrtTransfer ν hβ)^{2n} = (transfer ν hβ)^n</text>
+
+  <rect x="16" y="496" width="428" height="172" rx="12" fill="#1e293b"/>
+  <text x="24" y="522" fill="#e2e8f0" font-size="18" font-weight="bold">3. Strong-Coupling Decay in d≥2 &amp; Torus</text>
+  <text x="24" y="556" fill="#7dd3fc" font-size="16">decayRateGen d β &gt; 0 for d ≥ 2, β &lt; 1/(4·D_d)</text>
+  <text x="24" y="586" fill="#fde047" font-size="16">siteDistSup x y ≤ edist P_x P_y on (ℤ/Lℤ)^4</text>
+  <text x="24" y="616" fill="#86efac" font-size="16">|Cov(f,g)| ≤ (3K/5)·exp(-r(β)·siteDistSup)</text>
+  <text x="24" y="646" fill="#94a3b8" font-size="16">WilsonLatticeSeparation.lean:308 (0 sorrys)</text>
+
+  <line x1="24" y1="680" x2="436" y2="680" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="704" fill="#e2e8f0" font-size="15">Why this matters: two infinite-dimensional</text>
+  <text x="24" y="730" fill="#e2e8f0" font-size="15">debt axioms are retired by pure-kernel proof</text>
+  <text x="24" y="756" fill="#e2e8f0" font-size="15">alongside L² transfer &amp; torus decay bounds.</text>
+  <text x="24" y="794" fill="#8fb4ff" font-size="14" data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean" data-lean-line="116" style="cursor:pointer" text-decoration="underline">Session 959 · WilsonTransferL2SquareRoot.lean:116 ↗</text>
+</g>
+</svg>
+
 ### Heartbeat 744
 **2026-10-16 22:51 · session 958 · splitting the round-trip echo into two one-way passes**
 

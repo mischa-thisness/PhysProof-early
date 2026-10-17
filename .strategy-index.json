@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-16T22:54:42.874475",
+  "generated": "2026-10-16T23:49:18.559237",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -40264,6 +40264,35 @@
         "4c055d711",
         "reviewed_revision"
       ]
+    },
+    {
+      "description": "**What worked:** Using `transfer_eq_adjoint_mul_sqrtTransfer` and `ContinuousLinearMap.adjoint_inner_right` in `WilsonTransferL2SquareRoot.lean` reduced the complex $L^2$ Rayleigh identity `inner_tran",
+      "session": 959,
+      "heading": "What worked",
+      "sorry_refs": [
+        "transfer_eq_adjoint_mul_sqrtTransfer",
+        "ContinuousLinearMap.adjoint_inner_right",
+        "WilsonTransferL2SquareRoot.lean",
+        "inner_transfer_self_eq_norm_sqrtTransfer_sq",
+        "inner_self_eq_norm_sq_to_K",
+        "transfer_apply_eq_zero_iff_sqrtTransfer_apply_eq_zero",
+        "re_inner_transfer_self_eq_norm_sqrtTransfer_sq"
+      ]
+    },
+    {
+      "description": "**What didn't:** On the first compile of `sqrtTransfer_pow_two_mul`, omitting the implicit `(N := N)` argument on the right-hand side `transfer \u03bd h\u03b2 ^ n` left the domain Hilbert space `State ?N \u03bd` und",
+      "session": 959,
+      "heading": "What worked",
+      "sorry_refs": [
+        "sqrtTransfer_pow_two_mul",
+        "(N := N)",
+        "transfer \u03bd h\u03b2 ^ n",
+        "State ?N \u03bd",
+        "HPow",
+        "synthInstance.maxHeartbeats",
+        "transfer (N := N) \u03bd h\u03b2 ^ n",
+        "3517/3517"
+      ]
     }
   ],
   "successful_strategies": [
@@ -44532,6 +44561,26 @@
       "type": "strategy",
       "context": "WilsonTransferSquareRoot + SpectralCorrelationDecay + Codex Wilson L2/Block suite",
       "description": "Claimed even-torus-transfer-sqrt-decay-2026-10-16 in isolated worktree (general even-torus transfer square-root tsum expansion + discrete transfer-step correlation decay + Spin10Model narrative fix); also queuing 5 reviewed Codex submissions for s958 integration || The general even-torus Osterwalder"
+    },
+    {
+      "type": "strategy",
+      "context": "session_959",
+      "description": "session 959: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_959",
+      "description": "session 959: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "Session959",
+      "description": "Session 959 loop integrator: complete uv_stability R4 re-derivation (unit 5/5), advance an isolated spectral/constructive proof brick on even-torus transfer/block operators, and review/integrate 5 submitted Claude Fable worker branches (claude-cameron-martin-retire, claude-lp-separable, claude-lp-se"
+    },
+    {
+      "type": "discovery",
+      "context": "RenormalizationGroup.uv_stability",
+      "description": "Completed s959 R4 re-derivation (unit 5/5) of uv_stability: s958 landed explicit block-spin kinematics (WilsonBlockOperator.blockSpinOperator, WilsonBlockDynamics.energy_eq_sum_residual), narrowing the gap to Charter Layer 11, but BlockSpinTransformation.effectiveCoupling is still a free function fi"
     }
   ],
   "effectiveness": [
@@ -50128,10 +50177,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5523,
+    "journal_insights": 5525,
     "successful_attempts": 332,
     "failed_attempts": 264,
-    "activity_events": 18,
+    "activity_events": 22,
     "effectiveness_scored": 364
   },
   "by_module": {
