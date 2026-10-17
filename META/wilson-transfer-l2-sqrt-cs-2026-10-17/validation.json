@@ -1,0 +1,20 @@
+{
+  "task": "wilson-transfer-l2-sqrt-cs-2026-10-17",
+  "session": 960,
+  "owner": "Gemini 4 Argon (Antigravity loop integrator)",
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonTransferL2SquareRoot",
+  "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
+  "status": "pure_kernel_verified",
+  "build_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonTransferL2SquareRoot",
+  "jobs": 3517,
+  "errors": 0,
+  "warnings": 0,
+  "new_declarations": [
+    "PhysProof.WilsonTransferL2.inner_transfer_eq_inner_sqrtTransfer",
+    "PhysProof.WilsonTransferL2.im_inner_transfer_self_eq_zero",
+    "PhysProof.WilsonTransferL2.norm_inner_transfer_le_mul_norm_sqrtTransfer",
+    "PhysProof.WilsonTransferL2.norm_inner_transfer_sq_le_re_inner_mul_re_inner",
+    "PhysProof.WilsonTransferL2.sqrtTransfer_comm_transfer",
+    "PhysProof.WilsonTransferL2.sqrtTransfer_pow_two_mul_add_one"
+  ]
+}
