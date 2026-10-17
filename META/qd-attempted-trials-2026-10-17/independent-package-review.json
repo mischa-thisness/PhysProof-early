@@ -1,0 +1,135 @@
+{
+  "member": "full01.log",
+  "raw_sha256": "0979253ec0ce7ec16f9a401158508fda974f2a828c31b197246758bdda138fd5",
+  "jobs": 9093,
+  "source_bound": true,
+  "frozen_source": true,
+  "explicit_targets_cover_sources": true,
+  "status": "PASS",
+  "reviewer": "Codex independent package reviewer /root/dashboard_refresh_audit",
+  "reviewed_at_utc": "2026-10-17T23:23:55.528408+00:00",
+  "worktree": "/home/mischa/.codex/worktrees/qd-attempted-trials/PhysProof",
+  "verifier": "/home/mischa/.codex/worktrees/experimental-derivation-loop/PhysProof/META/experimental-derivation-loop-2026-10-17/verify-batch-11.py",
+  "verifier_sha256": "2ae3a11b4a9bdef4eda537f184816885a436e173b1c2cfa5f6b3dbae219f96d9",
+  "verifier_loading": "AST imports and function definitions only; no script body or packer/build executed",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/AttemptedMeasurementTrials.lean": "c9605481ca87dd3cf1295db32d26c28ba67ed7a6ff1e075f6644c7f1b5985020",
+    "PhysProof/Validation/QuantumInfo/QDAttemptedTrialsBridge.lean": "8324384d8550ca98a44d42714607a414474352153fa0b5e9dd98a19591ea3841"
+  },
+  "archive_sha256": "05ae8c1034d5acd0183eac587c9a39227fe12f506221f9ffd0d8ed3fb5729d98",
+  "archive_members": 123,
+  "archive_all_member_hashes_and_private_or_local_bytes": "PASS",
+  "actual_raw_log": "/home/mischa/.codex/worktrees/qd-attempted-trials/PhysProof/.last-build-output",
+  "actual_raw_exit_target_sidecars_match_archive": true,
+  "runner_binding": "run-build.py copies actual default wrapper log and sidecars; explicit worker identity, unset session and LAKE_NO_EMIT=1",
+  "all_attempts": [
+    {
+      "attempt": "target01",
+      "exit": 1,
+      "source_frozen": true,
+      "log_sha256": "3f0732210036e9ac75dae0d6d8c84684017e40042af8fb624ced6d6a8e03fa76",
+      "snapshots_and_sidecars": "PASS"
+    },
+    {
+      "attempt": "target02",
+      "exit": 1,
+      "source_frozen": true,
+      "log_sha256": "2b9a73084086fcc5acb66ee39b7df53550fd1cebe84383f98918bc08033c7d24",
+      "snapshots_and_sidecars": "PASS"
+    },
+    {
+      "attempt": "target03",
+      "exit": 1,
+      "source_frozen": true,
+      "log_sha256": "239a6b28481833c5455bc8ced7f7a05fa37794e40a75ba8b091bba772bd3e78a",
+      "snapshots_and_sidecars": "PASS"
+    },
+    {
+      "attempt": "target04",
+      "exit": 1,
+      "source_frozen": true,
+      "log_sha256": "d82a82b1182d50c14adf16e84e12ac23c119f37279030edd2432e1f3634d8403",
+      "snapshots_and_sidecars": "PASS"
+    },
+    {
+      "attempt": "target05",
+      "exit": 1,
+      "source_frozen": true,
+      "log_sha256": "5363d8f74d2016d0fc7633c645f58f998c68be2de65dbf5699a95ebfe87e95fb",
+      "snapshots_and_sidecars": "PASS"
+    },
+    {
+      "attempt": "target06",
+      "exit": 1,
+      "source_frozen": true,
+      "log_sha256": "26169636a477a393fea69ccfdb785013b97b56e9e8f8c27b1418000ed1fdd708",
+      "snapshots_and_sidecars": "PASS"
+    },
+    {
+      "attempt": "target07",
+      "exit": 1,
+      "source_frozen": true,
+      "log_sha256": "f4dbc0be7704f27783fc8337888079bc3912b50e034567f4aa0105d6d7f9204f",
+      "snapshots_and_sidecars": "PASS"
+    },
+    {
+      "attempt": "target08",
+      "exit": 1,
+      "source_frozen": true,
+      "log_sha256": "0329dd717e0484646802e500950a60f89e45e00d65ff2c89cacb5d720eece7c3",
+      "snapshots_and_sidecars": "PASS"
+    },
+    {
+      "attempt": "target09",
+      "exit": 1,
+      "source_frozen": true,
+      "log_sha256": "641fc9ef68f866a4211a9892184a75eeb9c809e45919c4664d102738a76be34f",
+      "snapshots_and_sidecars": "PASS"
+    },
+    {
+      "attempt": "target10",
+      "exit": 1,
+      "source_frozen": true,
+      "log_sha256": "0adab88546b29e0163061d47cc6721ad17aa79fde0696714d163da33029519d9",
+      "snapshots_and_sidecars": "PASS"
+    },
+    {
+      "attempt": "target11",
+      "exit": 0,
+      "source_frozen": true,
+      "log_sha256": "e106afb84af93e44855f92f941323e31a779983405d161a64e2062ed861dc9ce",
+      "snapshots_and_sidecars": "PASS"
+    },
+    {
+      "attempt": "full01",
+      "exit": 0,
+      "source_frozen": true,
+      "log_sha256": "0979253ec0ce7ec16f9a401158508fda974f2a828c31b197246758bdda138fd5",
+      "snapshots_and_sidecars": "PASS"
+    }
+  ],
+  "final_target_and_full_source_snapshots_equal_current_bytes": true,
+  "source_review_sha256": "50d3b14854167d7d98b534ab72b69f066a4b68b2c65a528c17411529f014db2e",
+  "source_review_byte_identical_to_private_receipt": true,
+  "inherited_lean_preservation": "774 old Lean files and root/toolchain independently checked in unchanged final source receipt",
+  "strict_guard_count": 26,
+  "full_root_lint_errors": 0,
+  "owned_warnings": [
+    "One disclosed core flexible-simp warning; bridge clean"
+  ],
+  "scoped_audits": "PASS with exact final source hashes; no conditional-form, axiom-discharge, exfalso, sorry or PLAIN findings",
+  "findings": [],
+  "historical_evidence": "All ten unsuccessful targeted attempts, target11 and full01 retained with source snapshots, actual raw logs and exit/target sidecars; attempt-summary.json explains each, including attempt10 style-cleanup regression.",
+  "limitations": [
+    "Read-only precommit evidence audit, not independent clean replay or hosted CI.",
+    "Signed commit, remote tip, registry submission, integration and publication remain separate.",
+    "Fresh iid attempted copies and fixed synthetic instrument/retention law; no stopping-law or laboratory calibration claim.",
+    "The half-state number is not a uniform setting-B null guarantee; actual B boundary control retained."
+  ],
+  "operations": {
+    "builds": false,
+    "packer_execution": false,
+    "source_writes": false,
+    "git_mutations": false
+  }
+}

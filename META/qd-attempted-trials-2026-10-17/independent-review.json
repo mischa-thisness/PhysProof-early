@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "reviewer": "Codex independent source reviewer /root/dashboard_refresh_audit",
+  "reviewed_at_utc": "2026-10-17T23:20:56.701052+00:00",
+  "kind": "Read-only mathematical and source review; not independent compilation or final full package audit",
+  "worktree": "/home/mischa/.codex/worktrees/qd-attempted-trials/PhysProof",
+  "dependency_commit": "71421ba110b188b795edb501827ab5ed47bee8de",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/AttemptedMeasurementTrials.lean": "c9605481ca87dd3cf1295db32d26c28ba67ed7a6ff1e075f6644c7f1b5985020",
+    "PhysProof/Validation/QuantumInfo/QDAttemptedTrialsBridge.lean": "8324384d8550ca98a44d42714607a414474352153fa0b5e9dd98a19591ea3841"
+  },
+  "observed_target": {
+    "attempt": "target11",
+    "exit": 0,
+    "jobs": 8362,
+    "source_frozen": true,
+    "snapshots_equal_current_source": true,
+    "log_sha256": "e106afb84af93e44855f92f941323e31a779983405d161a64e2062ed861dc9ce",
+    "actual_raw_and_target_exit_sidecars": "PASS",
+    "owned_warnings": [
+      "One nonmaterial flexible-simp warning in cleanMass_succ_zero; bridge clean"
+    ]
+  },
+  "guards": {
+    "PhysProof/Physics/Quantum/AttemptedMeasurementTrials.lean": [
+      "attempts",
+      "attempts_normalized",
+      "countMass_nonneg",
+      "countMass_normalized",
+      "countWeight_binomial",
+      "retainedCount_le",
+      "countMass_eq",
+      "cleanMass_eq",
+      "lossy_count",
+      "lossy_clean",
+      "retained_factorization",
+      "fair_factorization",
+      "no_detection",
+      "count_positive"
+    ],
+    "PhysProof/Validation/QuantumInfo/QDAttemptedTrialsBridge.lean": [
+      "acceptFive_counts",
+      "acceptFive_formula",
+      "conditional_count_law",
+      "halfEnsemble",
+      "half_represented",
+      "half_acceptance",
+      "fair_half_control",
+      "unfair_half_control",
+      "ideal_fair_power",
+      "actual_boundary_fair_control",
+      "half_all_raw_outcomes_positive",
+      "zero_retention_rejects"
+    ]
+  },
+  "preservation": {
+    "all_inherited_lean_files_byte_equal_to_base": 774,
+    "root_and_toolchain_files_preserved": true,
+    "tracked_source_diff": []
+  },
+  "findings": [],
+  "reviewed_arguments": [
+    "Actual iid product law over Option Bool attempts includes retained yes, retained no and discard.",
+    "Count support, normalization and nonnegative masses are derived; clean/count recurrences use the actual event indicators.",
+    "Common indicator with propositional extensionality fixes Lean Decidable-instance matching without changing events.",
+    "Binomial formulas hold for all n,k including zero counts and unsupported k; the zero-count convention is explicit.",
+    "Unconditioned retained factorization requires D>0, and conditional division additionally uses0<D<1 andk<=n for strictly positive count support.",
+    "Fair retention restores p in the label factor, but retains the random-resource count multiplier.",
+    "Five-attempt acceptance is the actual K>=3 and no-retained-no event, excludesK0 and equals the sum forK3,4,5.",
+    "halfDensity is a constructed represented product density; its acceptance1/2 is derived from the actual target and cut model.",
+    "Fair half-state acceptance51/1024 and asymmetric-loss acceptance3206871/8000000 are controls for this state, not uniform setting-B null bounds.",
+    "The actual represented B boundary has c=(5+sqrt5)/8 and pass rate(10c^3+5c^4+c^5)/32>1/4; this preserves and enforces the rejected half-null application.",
+    "Ideal fair-retention power1/2, all three asymmetric raw outcomes positive, and zero-retention rejection are inhabited controls."
+  ],
+  "primary_source": {
+    "url": "https://arxiv.org/html/1808.07388v2",
+    "cache_sha256": "07ee8979ca9b006ad058c547d3dd32ec49a2920fa8957102e0d55b45a629a608",
+    "reuse": "Primary passages reopened in this batch and cache rehashed again for this final review.",
+    "scope": "729-setting tomography and Monte Carlo reconstruction uncertainty are not this binary target protocol; single-photon efficiency does not calibrate u,v for the global target POVM."
+  },
+  "limits": [
+    "Fresh iid copies, fixed actual target instrument and supplied retention parameters remain model assumptions.",
+    "No waiting-until-k-retained, adaptive stopping protocol, full retained-sequence law, apparatus calibration or reanalysis of old uncertainty is claimed.",
+    "Represented finite biseparable ensemble scope remains explicit.",
+    "Full source-bound wrapper/package evidence, signed submission, integration and publication are separate gates."
+  ],
+  "operations": {
+    "builds": false,
+    "source_writes": false,
+    "git_mutations": false,
+    "private_receipt_only": true
+  }
+}
