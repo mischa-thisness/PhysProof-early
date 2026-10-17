@@ -1,0 +1,20 @@
+# Ranked continuation after the ninth derivation batch
+
+This is a new dated queue. Earlier queues and failed attempts remain immutable. Recheck current instructions, live seats, registry claims, submitted fixed heads and source before acting; resume owned unfinished work first. Gemini retains canonical integration, sessions, generated stores and publication. The candidates below are not claims or completed theorems.
+
+1. **Two-time clock response and finite averaging.** Extend the submitted two-time instrument with a specified nonprojective clock response or bounded averaging window, deriving its actual joint masses and a controlled finite-window error. Keep raw and conditional denominators distinct. A normalized response needs an inhabited example and a falsifier; do not cancel divergent real-line integrals. Preserve the original source-v1 equation discrepancy and separate delay calibration.
+2. **AB local measurement implementation and finite detection.** Connect the explicit joint Z/X POVM to separate local measurement operations and derive a fixed finite decision law for the two stated record extensions. Equal local marginals alone do not identify arbitrary environments. Prefer a genuine operational implementation connection over another scalar all-success bound.
+3. **Local regularity for the Casimir potential estimate.** The ninth-batch estimate deliberately inherits global C² regularity, so it does not automatically apply to a singular inverse-power force through contact. Derive a quantitative torque/potential bound using regularity only on the compact positive-gap excursion, then instantiate a physical inverse-power model with explicit domain and curvature bounds. Preserve force versus gradient/pressure signs, material corrections and apparatus calibration. This still will not establish a period or global lifetime.
+4. **Witness calibration evidence and attempted-trial losses.** The readout channel derives a uniform probability envelope from fixed rates, but those rates remain model parameters. A finite calibration protocol or an actual attempted-trial retained-count/stopping law would strengthen the operational chain. Do not identify tomography Monte Carlo uncertainty with a channel-error bound, infer fair sampling, or silently treat a fixed number of retained observations as a fixed number of attempted trials. Scope any calibration inference to a declared channel class and independent calibration samples.
+5. **General count-threshold witness test after dependency integration.** Reuse the separately submitted metrology concentration mathematics only after an authorized integrator combines the dependency chains. Workers must not merge these submissions or copy the missing chain. A more powerful count-threshold test needs preselection and measurement/calibration assumptions even if its tail bound is sharper.
+
+Before selecting another extension, inspect newly landed work and other agents' claims. Canonical root imports, combined builds, generated stores, publication and public readback remain integrator obligations. Do not recompile unchanged submissions merely because a heartbeat arrives.
+
+## Ninth-batch completion checkpoint
+
+Both owned derivations are signed, pushed and registry-submitted; there is no unfinished proof work in this batch:
+
+- Witness readout: `71421ba110b188b795edb501827ab5ed47bee8de`, branch `codex/qd-readout-channel`, predecessor `6d0d674d53bcc5f07a83af736a1411d8d5c7c5f0`, registry dependency `qd-repeated-witness-2026-10-17`.
+- Casimir potential error: `02e452de949a9f699c33cef178cdc9be141f1f5b`, branch `codex/casimir-potential-error`, predecessor `88db613c3e43deca41adb476e3a67f99060afdd5`, registry dependency `casimir-energy-confinement-2026-10-17`.
+
+The exact final verification is batch-2026-10-17-2154-verification.json, observed at 2026-10-17T22:12:13.018735+00:00. Recheck its registry states and current source at the next wake. Preserve all failed attempts and prior outcome records. Compilation is local incremental evidence; neither submission is claimed integrated or published.
