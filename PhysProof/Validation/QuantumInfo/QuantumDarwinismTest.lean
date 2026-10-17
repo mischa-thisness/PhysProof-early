@@ -6,8 +6,8 @@ phase: 10
 difficulty: easy
 blocks: digital_physics
 blockedBy: measurement, consistency, testable_prediction, falsifiability, qd_objectivity_bound
-desc: First experimental anchor for the quantum-Darwinism stack — the six-photon branching-state fidelities of the 2019 photonic quantum simulator (Chen et al., Science Bulletin 64, 580), tested against the GHZ-class biseparability threshold F > 1/2 that witnesses the genuine multipartite branching structure quantum Darwinism requires.
-relevance: Quantum Darwinism's mutual-information plateau I(S:F) ≈ S(ρ_S) was observed photonically (2019) and in superconducting circuits (2025), but no Measurement anchored it in Validation/. This file records the two branching-state preparation fidelities the photonic paper states WITH uncertainties (0.859±0.002 and 0.703±0.004), checks them against the biseparable ceiling 1/2, and cross-references the in-tree GHZ model (broadcastQubitSetup) whose exact plateau I(S:{i}) = S and ceiling I(S:univ) = 2S are the theorems the experiments' curves trace.
+desc: Six-photon branching-state fidelities from Chen et al. (2019). A tensor-product witness derives the one-half ceiling for the balanced orthogonal target of setting A. Setting B has nonorthogonal local branches and is explicitly excluded from that witness.
+relevance: Preserves both reported fidelities and their numerical windows, derives A's conditional entanglement witness from Schmidt geometry and convex mixtures, and separates that witness from the exact plateau and ceiling of the in-tree GHZ model. B's numerical window alone does not certify genuine multipartite entanglement.
 ref: Chen et al. (2019), Touil et al. (2025), Gühne & Tóth (2009), Zurek (2009)
 url: https://en.wikipedia.org/wiki/Quantum_Darwinism
 links:
@@ -26,8 +26,9 @@ The 2019 six-photon experiment (one system qubit, five environment
 qubits) prepared the branching states quantum Darwinism is about and
 measured the mutual-information plateau. The two preparation
 fidelities are the quantities the paper states WITH uncertainties;
-both clear the GHZ-class biseparability ceiling F = 1/2, witnessing
-the genuine multipartite branching structure.
+both exceed 1/2 numerically. Only setting A supplies the balanced
+orthogonal target to which the one-half witness applies. Setting B
+has nonorthogonal fragment branches and is not certified by this test.
 
 ## Honesty notes
 1. The plateau curves themselves are graphical in both sources; the
@@ -36,48 +37,44 @@ the genuine multipartite branching structure.
    numeric uncertainty, so it is cited in prose and deliberately NOT
    encoded as a Measurement — fabricating an error bar to fill a field
    would violate Core Principle 5.
-2. The inference "F > 1/2 ⟹ genuine multipartite entanglement" is the
-   standard GHZ-class fidelity witness (Gühne & Tóth 2009, §6.3); its
-   validity is a cited theorem of quantum information, not something
-   this file proves.
+2. The one-half bound is derived in GHZFidelityWitness.lean from
+   balanced orthogonal Schmidt terms, normalized product components,
+   and finite convex mixtures across represented cuts. Part V connects
+   it to A with explicit target and cut representations. This is not
+   tomography reconstruction, a confidence-level calculation, or a
+   proof of which SLOCC entanglement class a state belongs to.
 3. Measuring a preparation fidelity is not measuring redundancy; the
    cross-reference theorems connect the experiments to the in-tree GHZ
    model whose plateau and ceiling are exact theorems.
 -/
 
 /- NARRATIVE
-The first experimental anchor for the quantum-Darwinism stack. The 2019
-six-photon photonic simulator (one system qubit, five environment photons)
-prepared the branching states quantum Darwinism is about and measured the
-mutual-information plateau; this module records the two preparation
-fidelities the paper states WITH uncertainties (0.859±0.002 for the strong-
-decoherence setting, 0.703±0.004 for the weaker one) as rational
-Measurements, checks each against the GHZ-class biseparability window
-[1/2, 1] with kernel-checked consistency proofs, and carries the Popper
-falsifier: any biseparable model of the preparation is refuted by the
-measured interval. Two cross-reference theorems tie the experiments to the
-in-tree GHZ model of ObjectivityBound.lean, whose plateau ratio 1 and
-full-environment ceiling ratio 2 are exact theorems — the profile the 2019
-and 2025 experiments' curves trace (the 2025 superconducting full-
-environment value "about 1.83" is cited in prose only, because its source
-states no numeric uncertainty and inventing one would violate Core
-Principle 5).
+Both reported six-photon preparation fidelities remain encoded with their
+published uncertainties. The new model derivation bounds product overlaps
+by squared Schmidt coefficients and extends the bound to finite mixtures
+whose components may use different bipartitions. For the balanced,
+orthogonal target of setting A this yields one-half, below the whole
+recorded interval [0.857, 0.861]. The bridge makes its target mapping and
+product-mixture premises explicit. Setting B has nonorthogonal branches
+at two individual fragments: its retained [0.5, 1] numerical window does
+not certify multipartite entanglement. Neither preparation fidelity is a
+measurement of redundancy. The in-tree model separately proves plateau
+ratio 1 and full-environment ratio 2. The 2025 source's "about 1.83" has
+no stated numerical uncertainty and remains prose only.
 -/
 
 /- PLAIN
-A lab in Hefei built the exact three-roomed rumor mill our GHZ model
-describes — one secret, five eavesdropping photons — and published signed,
-error-barred receipts for how faithfully the mill was built. We filed those
-receipts in the ledger, proved they clear the bar that certifies genuine
-multi-party entanglement (fidelity above one-half), and pointed at the two
-model numbers the experiment's plots chase: every eavesdropper hears the
-whole story (ratio 1), and all of them together hear it twice over
-(ratio 2).
+A six-photon experiment compared two prepared states with two different
+ideal templates. For template A, we prove that mixtures of states split
+across the represented partitions can match it with fidelity at most
+one-half. The recorded A interval lies above that ceiling. Template B is
+different: some local branch states overlap, so the same ceiling cannot
+be used without another derivation. Both experimental readings remain in
+the ledger, but only A is connected to this witness.
 confidence: 81
-breaks: "receipts" are state fidelities, one step removed from the
-mutual-information plateau itself, which both papers report only
-graphically; and the biseparability bar certifies the state's
-entanglement class, not the plateau shape directly.
+breaks: The theorem needs the stated target, partition representations,
+and fidelity convention. It does not reconstruct the apparatus or the
+density matrix, assign statistical confidence, or infer a plateau shape.
 -/
 
 /- @experiment
@@ -88,7 +85,7 @@ entanglement class, not the plateau shape directly.
   uncertainty: 0.002
   unit: "dimensionless (state fidelity F)"
   theory_bound: "[0.5, 1]"
-  theory_bound_name: "GHZ-class biseparability threshold to unit fidelity"
+  theory_bound_name: "Balanced GHZ target biseparability threshold to unit fidelity"
   pass: true
   reference: "Chen et al., Science Bulletin 64, 580-585 (2019)"
   doi: "10.1016/j.scib.2019.03.032"
@@ -101,7 +98,7 @@ entanglement class, not the plateau shape directly.
   uncertainty: 0.004
   unit: "dimensionless (state fidelity F)"
   theory_bound: "[0.5, 1]"
-  theory_bound_name: "GHZ-class biseparability threshold to unit fidelity"
+  theory_bound_name: "Legacy numerical window; not a B-specific entanglement witness"
   pass: true
   reference: "Chen et al., Science Bulletin 64, 580-585 (2019)"
   doi: "10.1016/j.scib.2019.03.032"
@@ -152,7 +149,13 @@ PAPER: Gühne & Tóth, "Entanglement detection", Phys. Rep. 474, 1-75 (2009)
   url: https://doi.org/10.1016/j.physrep.2009.02.004
   doi: 10.1016/j.physrep.2009.02.004
   arxiv: 0811.2803
-  "Section 6.3: GHZ-class biseparability ceiling F <= 1/2"
+  "Sections 3.6.1-3.6.2: projector witnesses and the balanced GHZ biseparability ceiling"
+
+PAPER: Bourennane et al., "Experimental Detection of Multipartite Entanglement using Witness Operators", Phys. Rev. Lett. 92, 087902 (2004)
+  url: https://doi.org/10.1103/PhysRevLett.92.087902
+  doi: 10.1103/PhysRevLett.92.087902
+  arxiv: quant-ph/0309043
+  "Appendix: product overlap is bounded by the largest Schmidt coefficient; biseparable mixtures can use different cuts."
 
 PAPER: Zurek, "Quantum Darwinism", Nature Physics 5, 181-188 (2009)
   url: https://doi.org/10.1038/nphys1202
@@ -164,6 +167,7 @@ PAPER: Zurek, "Quantum Darwinism", Nature Physics 5, 181-188 (2009)
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
 import PhysProof.Foundations.QuantumDarwinism.ObjectivityBound
+import PhysProof.Physics.Quantum.GHZFidelityWitness
 
 set_option autoImplicit false
 
@@ -254,17 +258,17 @@ theorem qd_photonic_pointer_coherence_suppressed :
 
 /-! ## Part II: Testable predictions
 
-The theoretical bound is the GHZ-class fidelity window (1/2, 1]:
-biseparable six-qubit states satisfy F ≤ 1/2 for GHZ-class target
-states (Gühne & Tóth 2009, §6.3), and fidelity is bounded by 1 by
-definition. We state the bound as the closed interval [1/2, 1]; the
-strict biseparability refutation is Part III's falsifier. -/
+The preserved intervals [1/2, 1] are numerical checks. For setting A,
+the lower endpoint also matches the balanced GHZ target's biseparable
+ceiling. Setting B's target is not balanced orthogonal at every cut;
+its interval containment does not have that entanglement interpretation.
+The new structural derivation for A appears in Part V. -/
 
 /-- Phantom type: the θ→A branching-state fidelity as a testable
 prediction. -/
 inductive QDPhotonicObjectivityTestA : Type
 
-/-- The θ→A fidelity measurement against the GHZ-class window [1/2, 1]:
+/-- The θ→A fidelity measurement against the balanced GHZ target window [1/2, 1]:
 the measured interval [0.857, 0.861] clears the biseparable ceiling. -/
 noncomputable instance : TestablePrediction QDPhotonicObjectivityTestA where
   theoreticalBound := Set.Icc (1/2) 1
@@ -281,8 +285,9 @@ theorem qdPhotonicObjectivityTestA_consistent :
 prediction. -/
 inductive QDPhotonicObjectivityTestB : Type
 
-/-- The θ→B fidelity measurement against the GHZ-class window [1/2, 1]:
-the measured interval [0.699, 0.707] clears the biseparable ceiling. -/
+/-- The θ→B fidelity measurement against the retained numerical window [1/2, 1].
+The measured interval [0.699, 0.707] lies inside it; this is not a B-specific
+entanglement witness because its target has nonorthogonal local branches. -/
 noncomputable instance : TestablePrediction QDPhotonicObjectivityTestB where
   theoreticalBound := Set.Icc (1/2) 1
   measurement := qdPhotonicBranchingFidelityB
@@ -296,15 +301,10 @@ theorem qdPhotonicObjectivityTestB_consistent :
 
 /-! ## Part III: Popper falsifier -/
 
-/-- **Falsifier: biseparability of the θ→A preparation is refuted.**
-
-Any theory T asserting the θ→A six-photon state was biseparable — i.e.
-that its GHZ-class fidelity obeys the biseparable ceiling F ≤ 1/2
-(Gühne & Tóth 2009) — contradicts the measured central value 0.859,
-even at the lower edge of its uncertainty interval. Modus tollens in
-the house `bekenstein_falsifies_supersaturation` shape. The residual
-premise (validity of the fidelity witness itself) is cited, not
-proved here — see Honesty note 2 in the module docstring. -/
+/-- **Legacy numerical falsifier for setting A.** Its premise explicitly
+assumes a theory implies the one-half inequality. This original statement
+and proof are preserved; Part V supplies a separate structural derivation
+for finite product ensembles with a matched balanced target. -/
 theorem qd_photonic_falsifies_biseparability (T : Prop)
     (hT : T → (qdPhotonicBranchingFidelityA.value : ℝ) -
       qdPhotonicBranchingFidelityA.uncertainty ≤ 1/2) :
@@ -346,6 +346,56 @@ theorem ghz_model_ceiling_ratio_two :
   have hH : QuantumDarwinism.broadcastQubitSetup.system_entropy ≠ 0 :=
     ne_of_gt QuantumDarwinism.mixedQubit_entropy_pos
   rw [div_self hH, mul_one]
+
+/-! ## Part V: Target-matched Schmidt witness
+
+Chen et al., arXiv:1808.07388, Eq. (1) and experimental settings in §III:
+A has five 180° rotations and the balanced system input, hence orthogonal
+local branches. B has rotations (180°, 180°, 180°, 72°, 100°); the latter
+two fragments' branch pairs overlap. In particular the singleton cut at
+the 72° fragment cannot use A's orthonormal branch representation. We do
+not compute a global B-specific biseparable ceiling here and do not apply
+the one-half witness to B. The nonorthogonal counterexample in the physics
+module is an illustrative control, not a model of B.
+
+The following theorem uses actual tensor-product states and cut isometries,
+not an assumed fidelity inequality. Identifying the apparatus's fitted
+fidelity with this ensemble expectation and supplying every relevant
+physical cut remain explicit modeling obligations. The recorded interval
+is not claimed to be a deterministic confidence guarantee.
+-/
+
+open scoped BigOperators TensorProduct
+
+/-- No finite product ensemble with the matched balanced orthogonal target
+at each represented cut has fidelity in A's recorded interval. -/
+theorem qd_A_excludes_balanced_cut_ensemble
+    {H J : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Fintype J]
+    (L R : J → Type*)
+    [∀ j, NormedAddCommGroup (L j)] [∀ j, InnerProductSpace ℂ (L j)]
+    [∀ j, NormedAddCommGroup (R j)] [∀ j, InnerProductSpace ℂ (R j)]
+    (target : H) (weight : J → ℝ) (state : J → H)
+    (cut : ∀ j, H →ₗᵢ[ℂ] (L j ⊗[ℂ] R j))
+    (a : ∀ j, Fin 2 → L j) (b : ∀ j, Fin 2 → R j)
+    (x : ∀ j, L j) (y : ∀ j, R j)
+    (hweight : ∀ j, 0 ≤ weight j) (hsum : ∑ j, weight j = 1)
+    (ha : ∀ j, Orthonormal ℂ (a j)) (hb : ∀ j, Orthonormal ℂ (b j))
+    (hx : ∀ j, ‖x j‖ = 1) (hy : ∀ j, ‖y j‖ = 1)
+    (htarget : ∀ j, cut j target = GHZFidelityWitness.balancedTarget (a j) (b j))
+    (hstate : ∀ j, cut j (state j) = x j ⊗ₜ[ℂ] y j) :
+    GHZFidelityWitness.ensembleFidelity target weight state ∉
+      qdPhotonicBranchingFidelityA.interval := by
+  have hbound := GHZFidelityWitness.finite_biseparable_fidelity_le L R
+    target weight state cut (fun _ => fun _ : Fin 2 => GHZFidelityWitness.halfAmplitude)
+    a b x y hweight hsum ha hb hx hy htarget hstate (1 / 2) (by norm_num)
+    (fun _ _ => le_of_eq GHZFidelityWitness.halfAmplitude_norm_sq)
+  intro hmem
+  have hlo := hmem.1
+  norm_num [Measurement.interval, qdPhotonicBranchingFidelityA] at hlo
+  linarith
+
+#check qd_A_excludes_balanced_cut_ensemble
+assert_pure_kernel qd_A_excludes_balanced_cut_ensemble
 
 /-! ## Type checks -/
 

@@ -1,0 +1,150 @@
+{
+  "task": "ghz-fidelity-witness-2026-10-17",
+  "author": "Codex",
+  "recorded_utc": "2026-10-17T17:30:16.295103+00:00",
+  "worktree": "/home/mischa/.codex/worktrees/ghz-fidelity-witness/PhysProof",
+  "branch": "codex/ghz-fidelity-witness",
+  "base_sha": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/GHZFidelityWitness.lean": "990613d192c0f797da5879cbcb9f3e7e747e214aa411294ab74f9e74a773cb14",
+    "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean": "b37c371d1e6cc03a738eda0f3b30881e3eed6a5a71870e29900770de0daa500d"
+  },
+  "source_sha256_before_full_build": {
+    "PhysProof/Physics/Quantum/GHZFidelityWitness.lean": "990613d192c0f797da5879cbcb9f3e7e747e214aa411294ab74f9e74a773cb14",
+    "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean": "b37c371d1e6cc03a738eda0f3b30881e3eed6a5a71870e29900770de0daa500d"
+  },
+  "source_sha256_after_full_build": {
+    "PhysProof/Physics/Quantum/GHZFidelityWitness.lean": "990613d192c0f797da5879cbcb9f3e7e747e214aa411294ab74f9e74a773cb14",
+    "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean": "b37c371d1e6cc03a738eda0f3b30881e3eed6a5a71870e29900770de0daa500d"
+  },
+  "source_unchanged_during_full_build": true,
+  "source_boundary": "Hashes observed after final source edits and before full build, compared after completion. Final Git commit is pinned by the registry submission.",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "targeted_build": {
+    "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=codex-ghz-fidelity PHYSPROOF_INVESTIGATION_ID=ghz-fidelity-witness-2026-10-17 LAKE_NO_EMIT=1 LAKE_BUILD_LOG=META/ghz-fidelity-witness-2026-10-17/build-05.log bash scripts/lake-build.sh PhysProof.Physics.Quantum.GHZFidelityWitness PhysProof.Validation.QuantumInfo.QuantumDarwinismTest",
+    "exit_code": 0,
+    "jobs": 8348,
+    "log": "build-05.log.gz",
+    "scope": "A normalization/common-index doc clarification followed this target build; final full build uses exact final source hashes."
+  },
+  "full_build": {
+    "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=codex-ghz-fidelity PHYSPROOF_INVESTIGATION_ID=ghz-fidelity-witness-2026-10-17 LAKE_NO_EMIT=1 LAKE_BUILD_LOG=META/ghz-fidelity-witness-2026-10-17/build-full-01.log bash scripts/lake-build.sh",
+    "exit_code": 0,
+    "jobs": 9080,
+    "log": "build-full-01.log.gz",
+    "console_log": "build-full-01-console.log.gz",
+    "root_linters": 6,
+    "root_linter_errors": 0,
+    "root_declarations": 21861,
+    "root_generated_declarations": 22245
+  },
+  "pure_kernel_guards": [
+    {
+      "file": "PhysProof/Physics/Quantum/GHZFidelityWitness.lean",
+      "declaration": "schmidt_amplitude_bound"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZFidelityWitness.lean",
+      "declaration": "schmidt_product_inner"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZFidelityWitness.lean",
+      "declaration": "schmidt_product_fidelity_le"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZFidelityWitness.lean",
+      "declaration": "finite_biseparable_fidelity_le"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZFidelityWitness.lean",
+      "declaration": "schmidt_norm_sq"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZFidelityWitness.lean",
+      "declaration": "orthonormal_sum_norm_sq"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZFidelityWitness.lean",
+      "declaration": "schmidt_basis_fidelity"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZFidelityWitness.lean",
+      "declaration": "halfAmplitude_norm_sq"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZFidelityWitness.lean",
+      "declaration": "balancedTarget_norm"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZFidelityWitness.lean",
+      "declaration": "balanced_product_fidelity_le"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZFidelityWitness.lean",
+      "declaration": "balanced_branch_mixture_saturates"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZFidelityWitness.lean",
+      "declaration": "balanced_target_not_product"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZFidelityWitness.lean",
+      "declaration": "unbalanced_product_control"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GHZFidelityWitness.lean",
+      "declaration": "nonorthogonal_branch_control"
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "declaration": "qd_A_excludes_balanced_cut_ensemble"
+    }
+  ],
+  "new_admissions": 0,
+  "new_axioms": 0,
+  "guard_scope": "Compile-time recursive axiom closure guards on the named theorems; not a separate fresh kernel replay or hosted CI.",
+  "failed_attempts": [
+    {
+      "build": "build-02.log.gz",
+      "reason": "Control normalization and square-root elaboration failed; retained."
+    },
+    {
+      "build": "build-03.log.gz",
+      "reason": "Nonorthogonal control sum/normalization rewrites failed; retained."
+    }
+  ],
+  "successful_attempts": [
+    "build-01.log.gz",
+    "build-04.log.gz",
+    "build-05.log.gz",
+    "build-full-01.log.gz"
+  ],
+  "cache": {
+    "private": true,
+    "symlink_root_build_or_packages": false,
+    "seed": "Private reflink of neutron-gravity-phase worktree .lake under donor .lake-build.lock",
+    "limit": "Inherited replay traces retain donor/canonical source paths; new module, modified validation and root compile traces use this private worktree. Incremental wrapper build, not cache-free replay."
+  },
+  "checks": {
+    "git_diff_check": 0,
+    "scholarly_self_test": "6 suites passed",
+    "reference_self_test": "20/20 passed",
+    "untitled_reference_audit": "exit0 with56 pre-existing suspected mismatches; report retained; generated root report restored",
+    "conditional_form": "0 findings across22 declarations",
+    "axiom_discharge": "0 findings",
+    "exfalso_vacuous": "0 findings"
+  },
+  "preservation": "preservation.json",
+  "review": "review.md",
+  "source_audit": "source-audit.md",
+  "primary_source_hashes": "primary-source-hashes.json",
+  "log_archive_index": "log-archive-index.json",
+  "limitations": [
+    "All relevant physical bipartitions and target identifications are supplied cut/htarget data; no implemented six-qubit A tensor map or cut enumeration.",
+    "Finite ensembles and supplied common-index Schmidt expansions only; no density-matrix reconstruction, Schmidt-existence or infinite-mixture closure theorem.",
+    "The bridge excludes modeled fidelities from the recorded A interval; it does not derive confidence levels or apparatus calibration.",
+    "No B-specific entanglement ceiling or SLOCC GHZ-class certificate is claimed.",
+    "Existing root admissions and 56 citation-audit findings remain; no new admissions.",
+    "Submission is not integration, hosted CI, deployment, or public readback."
+  ]
+}
