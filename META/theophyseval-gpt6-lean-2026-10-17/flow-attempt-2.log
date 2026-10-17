@@ -1,0 +1,30 @@
+✖ [3290/3290] Building PhysProof.Validation.TheoPhysEvalGPT6Test (2.0s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/theophyseval-gpt6-lean/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/theophyseval-gpt6-lean/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/theophyseval-gpt6-lean/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/theophyseval-gpt6-lean/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/theophyseval-gpt6-lean/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/theophyseval-gpt6-lean/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/theophyseval-gpt6-lean/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/theophyseval-gpt6-lean/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/theophyseval-gpt6-lean/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/theophyseval-gpt6-lean/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/theophyseval-gpt6-lean/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/theophyseval-gpt6-lean/PhysProof/PhysProof/Validation/TheoPhysEvalGPT6Test.lean -o /home/mischa/.codex/worktrees/theophyseval-gpt6-lean/PhysProof/.lake/build/lib/lean/PhysProof/Validation/TheoPhysEvalGPT6Test.olean -i /home/mischa/.codex/worktrees/theophyseval-gpt6-lean/PhysProof/.lake/build/lib/lean/PhysProof/Validation/TheoPhysEvalGPT6Test.ilean -c /home/mischa/.codex/worktrees/theophyseval-gpt6-lean/PhysProof/.lake/build/ir/PhysProof/Validation/TheoPhysEvalGPT6Test.c --setup /home/mischa/.codex/worktrees/theophyseval-gpt6-lean/PhysProof/.lake/build/ir/PhysProof/Validation/TheoPhysEvalGPT6Test.setup.json --json
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:53:0: PhysProof.TheoPhysEvalGPT6.analyticAlpha (C0 C1 t : ℝ) : ℝ
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:54:0: PhysProof.TheoPhysEvalGPT6.analyticBeta (C0 C1 t : ℝ) : ℝ
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:219:0: PhysProof.TheoPhysEvalGPT6.weightedNormSq.{u_1} {ι : Type u_1} [Fintype ι] (w x y z : ι → ℝ) : ℝ
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:220:0: PhysProof.TheoPhysEvalGPT6.particleAlpha.{u_1} {ι : Type u_1} [Fintype ι] (w : ι → ℝ) (γ : ℝ) (x y z : ι → ℝ) : ℝ
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:514:0: PhysProof.TheoPhysEvalGPT6.a3aFlowAlpha (t : ℝ) : ℝ
+error: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:518:72: unsolved goals
+t : ℝ
+⊢ (√(thermostatDenominator (3 / 4) 4⁻¹ t) ^ 2)⁻¹ = (thermostatDenominator (3 / 4) 4⁻¹ t)⁻¹
+warning: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:519:36: This simp argument is unused:
+  Real.sq_sqrt (le_of_lt (a3a_denominator_pos t))
+
+Hint: Omit it from the simp argument list.
+  simp only [a3aFlowScale, inv_pow, R̵e̵a̵l̵.̵s̵q̵_̵s̵q̵r̵t̵ ̵(̵l̵e̵_̵o̵f̵_̵l̵t̵ ̵(̵a̵3̵a̵_̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵_̵p̵o̵s̵ ̵t̵)̵)̵,̵ ̵one_div]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:531:14: unsolved goals
+t : ℝ
+⊢ thermostatDenominator (3 / 4) (1 / 4) t / thermostatDenominator (3 / 4) (1 / 4) t = 1
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:678:0: 'PhysProof.TheoPhysEvalGPT6.a3a_particle_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:680:0: 'PhysProof.TheoPhysEvalGPT6.a3a_unique_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:682:0: 'PhysProof.TheoPhysEvalGPT6.a11a_real_coefficient_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:684:0: 'PhysProof.TheoPhysEvalGPT6.a11a_domain_mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Validation.TheoPhysEvalGPT6Test
+error: build failed

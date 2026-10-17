@@ -136,3 +136,13 @@ rules to its future setting. It also checks that two candidate geometric sizes
 obey the stated scalar formulas while keeping a defect in the input convention
 visible. Analogy confidence: 90/100; the chain analogy omits the precise
 differentiability, domain, and existence distinctions described above.
+
+## Follow-up: explicit global flow, 2026-10-17
+
+The original report above records source commit `364407774e2064677abe243ed54a2f669faf33ff`.
+The subsequent [flow follow-up](FLOW-FOLLOWUP.md) supplies a concrete global
+one-particle trajectory satisfying every dynamic premise simultaneously.
+It resolves the whole-flow witness limitation for that specific trajectory,
+preserves every original theorem statement, and raises the module inventory to
+38 theorems with 76 guards. The original receipt is preserved; the newer
+source is bound by `flow-build-receipt.json`.
