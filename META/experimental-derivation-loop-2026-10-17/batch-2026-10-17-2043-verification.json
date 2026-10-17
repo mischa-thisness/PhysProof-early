@@ -1,0 +1,407 @@
+{
+  "observed_at_utc": "2026-10-17T21:18:18.676641+00:00",
+  "result": "PASS",
+  "source_scopes_disjoint": true,
+  "lanes": [
+    {
+      "task": "page-wootters-two-time-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "d96a5a63cf8f2767d92df261b32d028761e827a5",
+      "branch": "codex/page-wootters-two-time",
+      "worktree": "/home/mischa/.codex/worktrees/page-wootters-two-time/PhysProof",
+      "base": "4146707f2b7e3c0435868c1a5ac41627a6825257",
+      "registry_dependencies": [
+        "page-wootters-clock-povm-2026-10-17"
+      ],
+      "expected_dependency_verified": "page-wootters-clock-povm-2026-10-17",
+      "base_ancestor_verified": true,
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "d96a5a63cf8f2767d92df261b32d028761e827a5"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/Quantum/PageWoottersTwoTimeInstrument.lean",
+        "PhysProof/Validation/PageWoottersTwoTimeBridge.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/PageWoottersTwoTimeInstrument.lean": "8e8634c7f3f36e750b7f8fd4db914db6aacf8b9ca474aa1a7f56973d059fd040",
+        "PhysProof/Validation/PageWoottersTwoTimeBridge.lean": "e03cdf48e81f080184b60c9502e8c3257ee0a210c5909667342426832d5c1bff"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/page-wootters-two-time-2026-10-17/report.md",
+          "sha256": "8761e35709d696f099512cd3ee15baa25361f03b5f7b4c47cb140520f4b0e487"
+        },
+        {
+          "path": "META/page-wootters-two-time-2026-10-17/validation.json",
+          "sha256": "ee8573a93efb95c0ac0fc4bdbd5d16da3fc42f5694da33cd4f4348da7b7838a1"
+        },
+        {
+          "path": "META/page-wootters-two-time-2026-10-17/full-build-receipt.json",
+          "sha256": "23a3cce6045664d2f5036a00138ca53c4787107aeca147774abb36b71017d15e"
+        },
+        {
+          "path": "META/page-wootters-two-time-2026-10-17/target-build-receipt.json",
+          "sha256": "1d86f3436b1052c8e3b9dd26e981261e319c1cfd6aa5bfda8be82f7e44237af7"
+        },
+        {
+          "path": "META/page-wootters-two-time-2026-10-17/logs-manifest.json",
+          "sha256": "450e6439c88881dd1d2058623f038ac49d6fe51e6272ecc6879e97eb12bfba0f"
+        },
+        {
+          "path": "META/page-wootters-two-time-2026-10-17/logs.tar.gz",
+          "sha256": "8aff9425424430307127c45c0ccbf3f841c77322c799578cad5d736cc6c65f45"
+        },
+        {
+          "path": "META/page-wootters-two-time-2026-10-17/independent-review.json",
+          "sha256": "7eb29c2ba1f4fb1c6c522b7c3fb993a0d7e0309155e9ab5c0e91e7837cde0602"
+        },
+        {
+          "path": "META/page-wootters-two-time-2026-10-17/preservation.json",
+          "sha256": "5c500e1ad13f1d401bd865881860b171db117e8932eaff06378ca2d74f4f3e6e"
+        },
+        {
+          "path": "META/page-wootters-two-time-2026-10-17/source-audit.md",
+          "sha256": "0d751e8a88f6aaae8c4e66a12082f3c4806eacf9896e5bb79216fabd8a21c9aa"
+        },
+        {
+          "path": "META/page-wootters-two-time-2026-10-17/primary-inputs.json",
+          "sha256": "4ff9126cbf600c383e8b3e84abd74f0f626974112001b27a58957dc609513534"
+        },
+        {
+          "path": "META/page-wootters-two-time-2026-10-17/reflections.md",
+          "sha256": "34464c07a81e1937c8c8759bad0373eb485d02dd6e9c125f54408b5834c92c71"
+        },
+        {
+          "path": "META/page-wootters-two-time-2026-10-17/scoped-audits-final.json",
+          "sha256": "0a46397cedd9988f2c3e756b5061946f13dfb88e1383ff9a02cb8bb1fadba7b6"
+        }
+      ],
+      "archives": [
+        {
+          "path": "META/page-wootters-two-time-2026-10-17/logs.tar.gz",
+          "sha256": "8aff9425424430307127c45c0ccbf3f841c77322c799578cad5d736cc6c65f45"
+        }
+      ],
+      "full_logs": [
+        {
+          "member": "build-full-01.log",
+          "raw_sha256": "c8935373c722152ffcf7e1aaa586e47d616469a2a42c4ae2569a0e563b0d9749",
+          "jobs": 9083,
+          "source_bound": true,
+          "frozen_source": true,
+          "explicit_targets_cover_sources": true,
+          "archive": "META/page-wootters-two-time-2026-10-17/logs.tar.gz"
+        }
+      ],
+      "full_build": "PASS: retained full root log; incremental private cache"
+    },
+    {
+      "task": "ab-phase-channel-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "88695b37ac2cb99bcad4af8fefca83b9eda3fb00",
+      "branch": "codex/ab-phase-channel",
+      "worktree": "/home/mischa/.codex/worktrees/ab-phase-channel/PhysProof",
+      "base": "c53b41d9e0a0df767486af8e42fd31fe3a31be07",
+      "registry_dependencies": [
+        "ab-visibility-2026-10-17"
+      ],
+      "expected_dependency_verified": "ab-visibility-2026-10-17",
+      "base_ancestor_verified": true,
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "88695b37ac2cb99bcad4af8fefca83b9eda3fb00",
+        "6117bbfe6275468a1c4d69207dee68990eb53392"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/Quantum/AharonovBohmPhaseChannel.lean",
+        "PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/AharonovBohmPhaseChannel.lean": "28c92b2b787515d9c331f3db26b012788083fada434bec10f647aa921a4ecdd6",
+        "PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean": "e4917cb11d1c8b36b9eee166ab53d3f93a792203967420ef2dfc19b08b1d300e"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/ab-phase-channel-2026-10-17/report.md",
+          "sha256": "6c43b19081d8f68a13ebc3777f51ad4f51230dfa62c0b0841f9438bbec163c36"
+        },
+        {
+          "path": "META/ab-phase-channel-2026-10-17/validation.json",
+          "sha256": "9d1498e2e6cc6001e575b3ec78f2b03b00cf67f462d1f1afddfea35a45e876a7"
+        },
+        {
+          "path": "META/ab-phase-channel-2026-10-17/full-build-receipt.json",
+          "sha256": "ea53fce496d65e3f4af4aff22c0e5016c2a7d8b9fff7e9d534127251aeefc721"
+        },
+        {
+          "path": "META/ab-phase-channel-2026-10-17/logs-manifest.json",
+          "sha256": "87dcec9a7b0cb3d1b72101abd1a600cde65073d3b7706e12786d8abac9b99e55"
+        },
+        {
+          "path": "META/ab-phase-channel-2026-10-17/logs.tar.gz",
+          "sha256": "20f4b15e7eaeecf28d6d2924f34f8ae5d6a9427da76069ec717c55cb9c24818c"
+        },
+        {
+          "path": "META/ab-phase-channel-2026-10-17/independent-review.json",
+          "sha256": "4a773aec7deed4d54d415fb281735e550d6168767128d0972141ffbfb49ebba5"
+        },
+        {
+          "path": "META/ab-phase-channel-2026-10-17/clean-check.json",
+          "sha256": "d3d89f723dc91353e8b47b005b4824e3739b1760623450555850f85b5a61e57f"
+        },
+        {
+          "path": "META/ab-phase-channel-2026-10-17/scoped-checks.json",
+          "sha256": "2b4a9720c12150f4585ae2c6c792c91bacb7826f128b696ca0f63bf575b5c59f"
+        },
+        {
+          "path": "META/ab-phase-channel-2026-10-17/source-audit.md",
+          "sha256": "9d7fb6b9e0cc81e7a2f1d6dd15c8d640baa1596fe6445067a6b16138a14bdbb9"
+        },
+        {
+          "path": "META/ab-phase-channel-2026-10-17/primary-inputs.json",
+          "sha256": "52c4a796ccb1fa1c903f37b4169f8b23836ec3e6b91d0d6ee9a97ba6765237af"
+        },
+        {
+          "path": "META/ab-phase-channel-2026-10-17/preserved-source.json",
+          "sha256": "6186a63abc3c50408d8f0e2cc0ee71a86d70af1181d09a7678ee91d6dd66633a"
+        }
+      ],
+      "archives": [
+        {
+          "path": "META/ab-phase-channel-2026-10-17/logs.tar.gz",
+          "sha256": "20f4b15e7eaeecf28d6d2924f34f8ae5d6a9427da76069ec717c55cb9c24818c"
+        }
+      ],
+      "full_logs": [
+        {
+          "member": "build-full-10.log",
+          "raw_sha256": "261b7896f1280badd8fd838c5e468bbfa1df6c24d236f7852c88a7dbf761210c",
+          "jobs": 9085,
+          "source_bound": true,
+          "frozen_source": true,
+          "explicit_targets_cover_sources": true,
+          "archive": "META/ab-phase-channel-2026-10-17/logs.tar.gz"
+        }
+      ],
+      "full_build": "PASS: retained full root log; incremental private cache"
+    },
+    {
+      "task": "metrology-confidence-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "cbe78ed88ac36bb6821b965b08b576496a354546",
+      "branch": "codex/metrology-confidence",
+      "worktree": "/home/mischa/.codex/worktrees/metrology-confidence/PhysProof",
+      "base": "120fe955dbc9d5f239b7ddcaf9535d327f135714",
+      "registry_dependencies": [
+        "metrology-finite-sample-2026-10-17"
+      ],
+      "expected_dependency_verified": "metrology-finite-sample-2026-10-17",
+      "base_ancestor_verified": true,
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "cbe78ed88ac36bb6821b965b08b576496a354546",
+        "0dfd49bb8deb28c635b5e76eadb9b11dde4ac8b6"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/Quantum/MetrologyConfidence.lean",
+        "PhysProof/Validation/MetrologyConfidenceBridge.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/MetrologyConfidence.lean": "3e01ffdb157d736c3a2c7e759851ce8aeac1de2c1326742b6b8eca5add230e9b",
+        "PhysProof/Validation/MetrologyConfidenceBridge.lean": "7a2463cda95912acbf56ca582a0d5905a04dd6cd7779bda6b7d5c8df2f1e845f"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/metrology-confidence-2026-10-17/handoff.json",
+          "sha256": "9effb85b9a40996ce03a2d541bd65640f2ba3f1fe862f27b82562e1367ce51fd"
+        },
+        {
+          "path": "META/metrology-confidence-2026-10-17/validation.json",
+          "sha256": "a737e120423e5afed8b154f0123f1d6170807708c168b649bf96cf23ffda2dd1"
+        },
+        {
+          "path": "META/metrology-confidence-2026-10-17/full-build-receipt.json",
+          "sha256": "bb74ed409effe773f0796d47a3232581734260538d194eae306bdb95b7d78b61"
+        },
+        {
+          "path": "META/metrology-confidence-2026-10-17/target-build-receipt.json",
+          "sha256": "6a3ce28e066b0b44fcd2c6bc6ba6dfcd9e495b12b183c23d0a683252dcef6b51"
+        },
+        {
+          "path": "META/metrology-confidence-2026-10-17/logs-manifest.json",
+          "sha256": "c75d9757099460242673f719a38f459f5244dbc3d5140f83872e471249bad143"
+        },
+        {
+          "path": "META/metrology-confidence-2026-10-17/logs.tar.gz",
+          "sha256": "1c9ff3d39f8a6af2842c3bfc0dbd7457f05fdf8955e7539ca1fc6db238138be9"
+        },
+        {
+          "path": "META/metrology-confidence-2026-10-17/report.md",
+          "sha256": "7fbe3227d6e662a72fbfd5a3524f0ea9a50897f257e3622873d4fe9bdc258760"
+        },
+        {
+          "path": "META/metrology-confidence-2026-10-17/source-audit.md",
+          "sha256": "5edf8b6db053f6e028659863168e635ce53bb9d8a095b8c1171e0269b440eb3c"
+        },
+        {
+          "path": "META/metrology-confidence-2026-10-17/primary-inputs.json",
+          "sha256": "874a1905976a853c863a36de6c633de9d5853fdec7752f9a2fc5816440743851"
+        },
+        {
+          "path": "META/metrology-confidence-2026-10-17/preservation.json",
+          "sha256": "ae42b039ff147971d694cf4c21b308c6c1e8c5f95bbebe7d62e447133c070045"
+        },
+        {
+          "path": "META/metrology-confidence-2026-10-17/independent-review.json",
+          "sha256": "bc23f4f5fb7b3260d4e9c3ad684d16c068afd36c3aaa3c83b8cb73c666735c9c"
+        },
+        {
+          "path": "META/metrology-confidence-2026-10-17/evidence-binding-check.json",
+          "sha256": "97c63fa11a44ade016891a02983b5e462bdc0b9d7dd4579f350f2ae41cfa9421"
+        },
+        {
+          "path": "META/metrology-confidence-2026-10-17/scoped-audits.json",
+          "sha256": "d379e948098b35bcf57367e97ebaf6a6436d705707dabb9eb82743390be4c625"
+        },
+        {
+          "path": "META/metrology-confidence-2026-10-17/reflections.md",
+          "sha256": "b8577960b248fb0f8bdc45e0ffc190c8f0191a57c3dbb0108b7b620d24777452"
+        },
+        {
+          "path": "META/metrology-confidence-2026-10-17/cache-isolation.json",
+          "sha256": "ce0a3c88a4339d4511552df184db6bf32aaa19177c8e2b649827f7bff1a94963"
+        }
+      ],
+      "archives": [
+        {
+          "path": "META/metrology-confidence-2026-10-17/logs.tar.gz",
+          "sha256": "1c9ff3d39f8a6af2842c3bfc0dbd7457f05fdf8955e7539ca1fc6db238138be9"
+        }
+      ],
+      "full_logs": [
+        {
+          "member": "build-full-04.log",
+          "raw_sha256": "9e1e92329e5701942c568f775ed2554ea501b03a59bdfc7cc7f567af86fa9fbb",
+          "jobs": 9089,
+          "source_bound": true,
+          "frozen_source": true,
+          "explicit_targets_cover_sources": true,
+          "archive": "META/metrology-confidence-2026-10-17/logs.tar.gz"
+        }
+      ],
+      "full_build": "PASS: retained full root log; incremental private cache"
+    },
+    {
+      "task": "qd-density-witness-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "69cb9b0055949cbc57e5e49e806dafa6996071e1",
+      "branch": "codex/qd-density-witness",
+      "worktree": "/home/mischa/.codex/worktrees/qd-density-witness/PhysProof",
+      "base": "a391c4ea24c8fb1200fdec6910a891fd1af4dc67",
+      "registry_dependencies": [
+        "branching-state-cuts-2026-10-17"
+      ],
+      "expected_dependency_verified": "branching-state-cuts-2026-10-17",
+      "base_ancestor_verified": true,
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "69cb9b0055949cbc57e5e49e806dafa6996071e1"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/Quantum/FiniteEnsembleWitness.lean",
+        "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/FiniteEnsembleWitness.lean": "3b41110f50ffb13eefdf328659a58fffece82115a3906193e974a79bde5ee987",
+        "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean": "a9ff8d53cbbe7e170828eb76c2685bc32f179e7d17aaf19523fc332388d5d3c7"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/qd-density-witness-2026-10-17/report.md",
+          "sha256": "8bba96adaa64942895ed62e79ed591d002cc003a5a3f42dadcd4e40550c6a7df"
+        },
+        {
+          "path": "META/qd-density-witness-2026-10-17/validation.json",
+          "sha256": "6a0a8e32e9cb3ff35f98ac9a28e5ef538bbd5a6a93dd5b79f546f8498b12bd22"
+        },
+        {
+          "path": "META/qd-density-witness-2026-10-17/full-build-receipt.json",
+          "sha256": "dee96c9849472bd02dbadb671f93ff6bac28b45157b385fee828c61bbde130d1"
+        },
+        {
+          "path": "META/qd-density-witness-2026-10-17/logs-manifest.json",
+          "sha256": "368441037b8acebd26dc80213e8bf8f1c92233e72cd1e9e68b94797bcea10392"
+        },
+        {
+          "path": "META/qd-density-witness-2026-10-17/logs.tar.gz",
+          "sha256": "61bca7efb67204445f73ba3af67e50d8e23b7bb8840d15144a642e537bddc859"
+        },
+        {
+          "path": "META/qd-density-witness-2026-10-17/review.json",
+          "sha256": "6fc7d1454acd024b70a52dfb7f5ba872f4ce733925b23640bbc8ace0e816cf18"
+        },
+        {
+          "path": "META/qd-density-witness-2026-10-17/preservation.json",
+          "sha256": "50b5d23e486a3d4f1f9e39e3cb389ed0752c019871d6e8068995dcf5b1c708ad"
+        },
+        {
+          "path": "META/qd-density-witness-2026-10-17/claim-ledger.json",
+          "sha256": "7c15e8b6d997e5a1f9c2c29c76ddfd29df3bae7195a3022e85337ef068dc5935"
+        },
+        {
+          "path": "META/qd-density-witness-2026-10-17/primary-source-receipt.json",
+          "sha256": "713a73c6b494034e723890b911c9e94b5f6e70d5d7f03747e4362a833d9abd6d"
+        },
+        {
+          "path": "META/qd-density-witness-2026-10-17/scoped-audits.json",
+          "sha256": "3dc202f5b6ea559ad7c7894c6f21ec6265fa02c881b92643590501b1a4009a5c"
+        },
+        {
+          "path": "META/qd-density-witness-2026-10-17/attempts.json",
+          "sha256": "691c02decf79fc4517779a5f84e1c0bbc0035db72a977a66e467da8cf627e2fb"
+        },
+        {
+          "path": "META/qd-density-witness-2026-10-17/journal.md",
+          "sha256": "c97a142a3111815f4f65d2fb6a1167222e6b199ce68deb23a8d4d51ede3cc460"
+        },
+        {
+          "path": "META/qd-density-witness-2026-10-17/reflection.md",
+          "sha256": "1dfb754a9c4ed6b1e0e7a6efba8916b2fe39cf62b5168769d997f3fafeaad9ae"
+        }
+      ],
+      "archives": [
+        {
+          "path": "META/qd-density-witness-2026-10-17/logs.tar.gz",
+          "sha256": "61bca7efb67204445f73ba3af67e50d8e23b7bb8840d15144a642e537bddc859"
+        }
+      ],
+      "full_logs": [
+        {
+          "member": "build-full-07.log",
+          "raw_sha256": "c55506762b69733b4ac11a05007ade004d9335ab33fbf0c400fb83a6228f5178",
+          "jobs": 9087,
+          "source_bound": true,
+          "frozen_source": true,
+          "explicit_targets_cover_sources": true,
+          "archive": "META/qd-density-witness-2026-10-17/logs.tar.gz"
+        }
+      ],
+      "full_build": "PASS: retained full root log; incremental private cache"
+    }
+  ],
+  "limits": [
+    "Four separately built submissions; combined integration remains unverified",
+    "New standalone bridge imports are integration work, checked explicitly in targeted builds",
+    "No fresh whole-environment kernel replay, hosted CI, publication or apparatus calibration",
+    "Registry, branch and remote states are observations and may change after this receipt"
+  ]
+}

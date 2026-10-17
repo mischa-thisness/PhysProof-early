@@ -1,0 +1,91 @@
+{
+  "observed_at": "2026-10-17T21:07:49.414921+00:00",
+  "result": "PASS",
+  "workers": [
+    {
+      "worker": "page-wootters-two-time",
+      "donor": "/home/mischa/.codex/worktrees/page-wootters-clock-povm/PhysProof/.lake",
+      "private_cache": "/home/mischa/.codex/worktrees/page-wootters-two-time/PhysProof/.lake",
+      "samples": [
+        {
+          "path": "packages/mathlib/Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean",
+          "donor_inode": 159509493,
+          "private_inode": 160048779,
+          "private_links": 1,
+          "resolves_inside_private_cache": true
+        },
+        {
+          "path": "packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.olean",
+          "donor_inode": 159573269,
+          "private_inode": 160112184,
+          "private_links": 1,
+          "resolves_inside_private_cache": true
+        }
+      ]
+    },
+    {
+      "worker": "ab-phase-channel",
+      "donor": "/home/mischa/.codex/worktrees/ab-visibility/PhysProof/.lake",
+      "private_cache": "/home/mischa/.codex/worktrees/ab-phase-channel/PhysProof/.lake",
+      "samples": [
+        {
+          "path": "packages/mathlib/Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean",
+          "donor_inode": 159644216,
+          "private_inode": 160181810,
+          "private_links": 1,
+          "resolves_inside_private_cache": true
+        },
+        {
+          "path": "packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.olean",
+          "donor_inode": 159731973,
+          "private_inode": 160245238,
+          "private_links": 1,
+          "resolves_inside_private_cache": true
+        }
+      ]
+    },
+    {
+      "worker": "metrology-confidence",
+      "donor": "/home/mischa/.codex/worktrees/metrology-finite-sample/PhysProof/.lake",
+      "private_cache": "/home/mischa/.codex/worktrees/metrology-confidence/PhysProof/.lake",
+      "samples": [
+        {
+          "path": "packages/mathlib/Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean",
+          "donor_inode": 159374121,
+          "private_inode": 160448053,
+          "private_links": 1,
+          "resolves_inside_private_cache": true
+        },
+        {
+          "path": "packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.olean",
+          "donor_inode": 159437969,
+          "private_inode": 160511464,
+          "private_links": 1,
+          "resolves_inside_private_cache": true
+        }
+      ]
+    },
+    {
+      "worker": "qd-density-witness",
+      "donor": "/home/mischa/.codex/worktrees/branching-state-cuts/PhysProof/.lake",
+      "private_cache": "/home/mischa/.codex/worktrees/qd-density-witness/PhysProof/.lake",
+      "samples": [
+        {
+          "path": "packages/mathlib/Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean",
+          "donor_inode": 158789751,
+          "private_inode": 160268252,
+          "private_links": 1,
+          "resolves_inside_private_cache": true
+        },
+        {
+          "path": "packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.olean",
+          "donor_inode": 158915653,
+          "private_inode": 160378287,
+          "private_links": 1,
+          "resolves_inside_private_cache": true
+        }
+      ]
+    }
+  ],
+  "limitation": "Directory identity and source/olean inode samples; not a full inode census. Private incremental caches do not constitute a clean-environment replay."
+}
