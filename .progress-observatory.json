@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-15T02:33:31.431924+00:00",
-  "source_revision": "b81160d6c11ca9d94d5503913ad27b4219e3e272",
+  "generated_at": "2026-10-17T03:35:04.642755+00:00",
+  "source_revision": "b1b15403c776e0e309f3e50c28265933c1612d93",
   "session_activity": {
     "status": "available",
     "items": [
@@ -520,7 +520,7 @@
     "limits": []
   },
   "landmarks": {
-    "status": "stale",
+    "status": "available",
     "items": [
       {
         "id": "stone",
@@ -537,7 +537,7 @@
         "limits": [
           "An abstract Hilbert-space theorem. Real-time unitary evolution preserves norm; this does not prove a Yang–Mills mass gap or exponential decay."
         ],
-        "annotation_status": "stale",
+        "annotation_status": "available",
         "status": "kernel_pure",
         "kernel_pure": true,
         "assumption_count": 0,
@@ -557,7 +557,7 @@
         "limits": [
           "Finite, unary-encoded spectra; fuel lower bound remains a hypothesis. It neither decides the general infinite spectral-gap problem nor proves that all physics is computable."
         ],
-        "annotation_status": "stale",
+        "annotation_status": "available",
         "status": "kernel_pure",
         "kernel_pure": true,
         "assumption_count": 0,
@@ -577,7 +577,7 @@
         "limits": [
           "A Borel PVM is indexed by measurable sets. No extension to arbitrary subsets of the real line is asserted."
         ],
-        "annotation_status": "stale",
+        "annotation_status": "available",
         "status": "kernel_pure",
         "kernel_pure": true,
         "assumption_count": 0,
@@ -598,7 +598,7 @@
         "limits": [
           "Structural closure, thermodynamic dossier, classifier coverage, and benchmark agreement. No phenomenal consciousness, sentience, moral status, or intentional agency follows; live-pipeline fidelity and the partial-recursive embedding remain separate questions."
         ],
-        "annotation_status": "stale",
+        "annotation_status": "available",
         "status": "kernel_pure",
         "kernel_pure": true,
         "assumption_count": 0,
@@ -621,14 +621,14 @@
         "limits": [
           "Axiom-discharged: the constructive-existence axiom contains the desired existence and mass-gap conclusion. This is not a proof of the Clay problem. The compact-simple classification dependency is mathematics, even though the older stratification heuristic labels it Physics Standard."
         ],
-        "annotation_status": "stale",
+        "annotation_status": "available",
         "status": "assumptions_remaining",
         "kernel_pure": false,
         "assumption_count": 2,
         "assumptions": [
           {
             "name": "PhysProof.compact_simple_classification",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.compact_simple_classification",
               "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -638,7 +638,7 @@
           },
           {
             "name": "PhysProof.constructive_yang_mills_existence_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.constructive_yang_mills_existence_axiom",
               "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -679,14 +679,14 @@
         "limits": [
           "Positive mass and the finite-particle common domain are part of the model. Remaining covariance, locality, representation, spectrum, and Fock-space assumptions must stay visible; sorry-free does not mean axiom-free."
         ],
-        "annotation_status": "stale",
+        "annotation_status": "available",
         "status": "assumptions_remaining",
         "kernel_pure": false,
         "assumption_count": 15,
         "assumptions": [
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_covariance_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -696,7 +696,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_energyMomentumOp_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_energyMomentumOp_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -706,7 +706,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -716,7 +716,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_locality_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -726,7 +726,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -736,7 +736,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_poincareRep_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -746,7 +746,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_domain_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_poincareRep_domain_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -756,7 +756,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_mul_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_poincareRep_mul_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -766,7 +766,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_one_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_poincareRep_one_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -776,7 +776,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_unitary_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_poincareRep_unitary_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -786,7 +786,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_separable_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_separable_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -796,7 +796,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_spectralCondition_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -806,7 +806,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_translations_generated_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_translations_generated_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -816,7 +816,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_vacuum_invariant_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -826,7 +826,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_unique_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_vacuum_unique_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -852,14 +852,14 @@
         "limits": [
           "The source explicitly discloses that its literal proposition admits degenerate witnesses. The sorry is a policy-protected symbolic marker, not an unsolved formal theorem or a proof that the philosophical gap is unbridgeable."
         ],
-        "annotation_status": "stale",
+        "annotation_status": "available",
         "status": "assumptions_remaining",
         "kernel_pure": false,
         "assumption_count": 1,
         "assumptions": [
           {
             "name": "sorryAx",
-            "category": "unclassified",
+            "category": "permanent_admission",
             "reference": null
           }
         ]
@@ -868,7 +868,7 @@
     "limits": []
   },
   "scope_gains": {
-    "status": "stale",
+    "status": "available",
     "items": [
       {
         "id": "native-borel-evolution",
@@ -900,7 +900,7 @@
         "limits": [
           "A discharged witness requirement, not a new finite-to-infinite dimension transition. Both old and new formulations were already abstract Hilbert-space statements."
         ],
-        "status": "stale"
+        "status": "verified"
       },
       {
         "id": "full-generator-domain",
@@ -932,7 +932,7 @@
         "limits": [
           "This card explains the two proved steps of the native-Borel construction. Earlier supplied-witness theorems already proved mutual extensions; it does not claim earlier work only knew equality on a core."
         ],
-        "status": "stale"
+        "status": "verified"
       },
       {
         "id": "rich-witness-grade",
@@ -962,7 +962,7 @@
         "limits": [
           "A proved distinction between two formal structural predicates, not a scale of consciousness. The historical introduction used a larger trust base; the current census determines today's trust status."
         ],
-        "status": "stale"
+        "status": "verified"
       },
       {
         "id": "plaquette-to-rectangles",
@@ -992,7 +992,7 @@
         "limits": [
           "A geometric and definitional extension. Positivity, an area law, continuum control, and a Yang–Mills mass gap do not follow from the norm bound or loop construction."
         ],
-        "status": "stale"
+        "status": "verified"
       },
       {
         "id": "calculus-identification",
@@ -1022,7 +1022,7 @@
         "limits": [
           "An identification and reuse milestone, not a larger class of spectral measures. The bounded measurable-symbol hypotheses remain."
         ],
-        "status": "stale"
+        "status": "verified"
       },
       {
         "id": "hydrogen-radial-correction",
@@ -1056,7 +1056,7 @@
         "limits": [
           "A non-vacuous, one-body point-nucleus radial polynomial model with external deterministic input intervals. A self-adjoint Coulomb–Dirac operator realization and identification of these radial levels with its spectrum, full two-body recoil, radiative and finite-size corrections, covariance and a complete QED remainder remain open. The remaining budget is not an isolated Lamb shift. No extra experimental row or project-axiom discharge is counted."
         ],
-        "status": "stale"
+        "status": "verified"
       },
       {
         "id": "hydrogen-finite-mass-correction",
@@ -1105,13 +1105,47 @@
         "limits": [
           "The finite-mass formula is specified from CODATA Eq. (30); the new proofs derive its algebraic consequences using the existing one-body energy. They do not derive that physical law from project axioms. The mass-ratio envelope [1836.15267, 1836.15268] contains the existing adjusted input. Higher-order recoil, radiation, nuclear size, covariance and a controlled physical remainder remain open. An existing observation gains one further failed comparison, not an extra benchmark row or project-axiom discharge. Source review, local compilation and independent replay are separate evidence."
         ],
-        "status": "stale"
+        "status": "verified"
+      },
+      {
+        "id": "even-torus-os-transfer-tower",
+        "label": "From side-four reflection to general even-torus transfer kernels and string-tension bounds",
+        "session": 957,
+        "before": "Osterwalder-Seiler transfer-kernel positivity was specialized to d = 4, L = 4, and rectangle bounds on general even tori stopped at raw power inequalities.",
+        "after": "For every dimension d and even side length L = 2m, the Wilson transfer kernel factors into boundary-damped half-actions and a positive-semidefinite kinetic kernel, while all rectangles 1 ≤ I, J ≤ 2m satisfy 0 ≤ -log W(I,J)/(I·J) ≤ -log W(1,1) at β > 0.",
+        "source": {
+          "name": "PhysProof.WilsonEvenTorusRectangleTower.effective_stringTension_even_box_bounds",
+          "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
+          "line": 609,
+          "kind": "theorem"
+        },
+        "supporting_sources": [
+          {
+            "name": "PhysProof.WilsonOSTransferKernel.wilsonEvenOSKernel_quadratic_nonneg",
+            "file": "PhysProof/Physics/QFT/Constructive/WilsonOSTransferKernel.lean",
+            "line": 760
+          },
+          {
+            "name": "PhysProof.WilsonOSTransferKernel.wilsonEvenTransferKernel_haar_complex_nonneg",
+            "file": "PhysProof/Physics/QFT/Constructive/WilsonOSTransferKernel.lean",
+            "line": 796
+          },
+          {
+            "name": "PhysProof.WilsonEvenTorusRectangleTower.wilsonW_even_box_pos",
+            "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
+            "line": 501
+          }
+        ],
+        "limits": [
+          "Proves finite-volume transfer-kernel positive-semidefiniteness for general U(N) at β ≥ 0 and SU(2) logarithmic string-tension bounds on TorusPlaq d (2*m) for 1 ≤ I, J ≤ 2m at β > 0. Infinite-volume limit, strict positivity of the infinite-volume string tension σ(β) > 0, and continuum reconstruction remain open."
+        ],
+        "status": "verified"
       }
     ],
     "limits": []
   },
   "reuse": {
-    "status": "stale",
+    "status": "available",
     "items": [
       {
         "declaration": {
@@ -1386,7 +1420,7 @@
     ]
   },
   "frontier": {
-    "status": "stale",
+    "status": "available",
     "items": [
       {
         "id": "wilson-positive-interface",
@@ -1421,7 +1455,7 @@
           "line": 361
         },
         "limits": [
-          "The road unit that would have given this interface a constructed instance, U4b-iii, was superseded on 2026-10-13 (Mischa's decision \"reflect\"; road-2026-08-26-003 is recorded as landed at its proven scope). For SU(2) on the side-4, d = 4 torus with the full action, all-rectangle positivity fails: W(5,5) = −β⁷/65536 + O(β⁹), at evidence grade, not kernel-checked (META/claude-project/m1-route-options-2026-10-12.md). So no honest instance with μ ≠ ν exists there; the μ = ν case gives only a vacuous W ≡ 1, and the interface now reads as infinite-volume. Strict positivity is proved for the specified single-plaquette SU(2) construction at β>0 and refuted at β=0, and for every unit plaquette under the full side-4 action (WilsonTorusSymmetry.four_plaqExpectation_pos). Positivity of rectangles on a finite box is the open road road-2026-10-13-001 (reflection positivity, Stage A). Movement is compared from before session 914: both recorded prerequisites were already proved then, so this interval has no newly cleared prerequisite for this target."
+          "The road unit that would have given this interface a constructed instance, U4b-iii, was superseded on 2026-10-13 (Mischa's decision \"reflect\"; road-2026-08-26-003 is recorded as landed at its proven scope). For SU(2) on the side-4, d = 4 torus with the full action, all-rectangle positivity fails: W(5,5) = −β⁷/65536 + O(β⁹), at evidence grade, not kernel-checked (META/claude-project/m1-route-options-2026-10-12.md). Stage A of road-2026-10-13-001 (reflection positivity and positivity of rectangles on an even torus for 1 ≤ I, J ≤ 2m) is now proved in WilsonEvenTorusRectangleTower.lean (wilsonW_even_box_pos, effective_stringTension_even_box_bounds) together with the general even-torus Osterwalder-Seiler transfer-kernel decomposition (WilsonOSTransferKernel.lean); infinite-volume and continuum limits remain open."
         ],
         "cleared_count": 2,
         "remaining_count": 0,
@@ -1435,7 +1469,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "b81160d6c11ca9d94d5503913ad27b4219e3e272",
+      "to_revision": "b1b15403c776e0e309f3e50c28265933c1612d93",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1447,7 +1481,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "b81160d6c11ca9d94d5503913ad27b4219e3e272",
+          "to_revision": "b1b15403c776e0e309f3e50c28265933c1612d93",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1463,7 +1497,7 @@
     }
   },
   "dead_ends": {
-    "status": "stale",
+    "status": "available",
     "items": [
       {
         "id": "dyadic-borel-sampling",
@@ -1482,13 +1516,13 @@
           {
             "name": "PhysProof.ProjectionValuedMeasure.stepApproxLimit_not_indicatorCalculus",
             "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-            "line": 3336
+            "line": 3335
           }
         ],
         "limits": [
           "A failure of this sampling rule for general bounded measurable symbols. It does not refute the continuous-symbol case, Borel integration, or convergence for an appropriate different construction."
         ],
-        "verification_status": "stale"
+        "verification_status": "verified"
       },
       {
         "id": "general-bisection",
@@ -1507,18 +1541,18 @@
           {
             "name": "PhysProof.bisectNth_converges_to_ith_hypothesis_yields_false",
             "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-            "line": 994
+            "line": 987
           },
           {
             "name": "PhysProof.sturmCounterexample_not_unreducedTridiagonal",
             "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-            "line": 1047
+            "line": 1040
           }
         ],
         "limits": [
           "This refutes the original unguarded algorithm claim. It does not show that spectra of general rational Hermitian matrices cannot be computed by another method."
         ],
-        "verification_status": "stale"
+        "verification_status": "verified"
       },
       {
         "id": "all-threshold-minors",
@@ -1536,7 +1570,7 @@
         "limits": [
           "A verified impossible hypothesis, not an unsuccessful proof attempt. It leaves threshold-local nonvanishing hypotheses and the tridiagonal route available."
         ],
-        "verification_status": "stale"
+        "verification_status": "verified"
       },
       {
         "id": "haar-positivity",
@@ -1561,7 +1595,7 @@
         "limits": [
           "The counterexample is the specified single-plaquette construction at β=0; it does not refute the proved β>0 result or claim an area law."
         ],
-        "verification_status": "stale"
+        "verification_status": "verified"
       },
       {
         "id": "unrestricted-fixed-point",
@@ -1579,7 +1613,7 @@
         "limits": [
           "The unrestricted quantifier is false. This is not a refutation of the computability-restricted recursion theorem; a suitable partial-recursive embedding remains a separate task."
         ],
-        "verification_status": "stale"
+        "verification_status": "verified"
       },
       {
         "id": "thermostat-grade",
@@ -1597,7 +1631,7 @@
         "limits": [
           "A proved model separation, listed separately from a refuted axiom. It makes no claim about real thermostats having or lacking consciousness."
         ],
-        "verification_status": "stale"
+        "verification_status": "verified"
       }
     ],
     "limits": []
@@ -1605,17 +1639,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "b81160d6c11ca9d94d5503913ad27b4219e3e272",
+      "revision": "b1b15403c776e0e309f3e50c28265933c1612d93",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "35f820fa688eb840eeaf5059c25295245a322c9eabbffb9f9aa1b0a7acb633b9"
+      "fingerprint": "c4e14b6902f553a7fd06c1492fb0f5c3f81b1eafb46fada7830ff75c88674950"
     },
     "replay": {
-      "status": "unavailable",
+      "status": "stale",
       "revision": null,
-      "recorded_at": null,
-      "detail": "No completed replay receipt found. A checker installation or build is not a replay verdict."
+      "recorded_at": "2026-10-17T03:12:08Z",
+      "detail": "Environment replay: CLEAN (755 modules verified); replay verified artifacts since rebuilt (receipt fingerprint 74ab72ab9927, current 92595d015341).",
+      "fingerprint": "74ab72ab9927d257551a49d68a555315467bf9c8854eae1b7d2d984289c711e3",
+      "current_fingerprint": "92595d0153418d434d9d365de9be630c6883eb38e789958c5341d1458cfe3df2"
     },
     "publication": {
       "status": "stale",
@@ -1629,16 +1665,10 @@
       "detail": "Last separately recorded live verification; generating this payload does not verify its publication."
     },
     "build": {
-      "status": "available",
+      "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-15T02:28:07.604292+00:00",
-      "fingerprint": "7bdceb997f6c7b79d8a872584eb0ce42785ad28487beb9c92aa4023ea64cbb5c",
-      "reference": {
-        "file": "META/science-reference-repair-2026-10-14/validation-build.json",
-        "line": 1,
-        "name": "Local full-build receipt"
-      },
-      "detail": "Successful local full Lean build matches the current Lean sources and build configuration; retained log hash verified. No Git revision, independent replay or publication is attested."
+      "recorded_at": "2026-10-17T03:28:29.813020+00:00",
+      "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
   "methodology": {
@@ -1647,21 +1677,21 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 747,
+      "modules_measured": 755,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 8786
+      "excluded_unresolved_consumers": 8943
     },
     "census_status": "available",
     "census_binding": "source-mtime",
-    "annotation_status": "stale",
-    "annotation_revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
-    "review_lag_commits": 437,
+    "annotation_status": "available",
+    "annotation_revision": "b1b15403c776e0e309f3e50c28265933c1612d93",
+    "review_lag_commits": 0,
     "fingerprints": {
-      "lean_sources": "35f820fa688eb840eeaf5059c25295245a322c9eabbffb9f9aa1b0a7acb633b9",
-      "census": "998aa598cec2f95f16c3b1b2e35860840ef05601294a66a0eacb8c937f744956",
-      "annotations": "177fc156c09873078d6b58734c550df90a4ed3c7ef7b42601e8654a0b1c1715d"
+      "lean_sources": "c4e14b6902f553a7fd06c1492fb0f5c3f81b1eafb46fada7830ff75c88674950",
+      "census": "7e4bf9925ddc5598c7104084e356d31b0a4446ba6c323bdd70c6d9e0f2d66009",
+      "annotations": "0686277cbf940af5e2175f0dd60976a98f35b0d79313c0f67c059f8f3cb129ac"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-13T16:42:30.906024",
+  "generated": "2026-10-16T20:55:21.651912",
   "stats": {
     "total_findings": 40,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 741,
+    "files_audited": 754,
     "files_with_findings": 15,
-    "files_clean": 726,
+    "files_clean": 739,
     "integrity_avg": 97
   },
   "findings": [
@@ -17,7 +17,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1907,
+      "line": 1901,
       "declaration": "polyFun"
     },
     {
@@ -142,7 +142,7 @@
     {
       "type": "axiom-trace",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 901,
+      "line": 898,
       "declaration": "pvsnpPermanentGaps"
     },
     {
@@ -153,38 +153,38 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 261,
+      "line": 256,
       "declaration": "gauge_invariance_is_exact"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 288,
+      "line": 283,
       "declaration": "wilsonAction_classical_limit"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 510,
+      "line": 505,
       "declaration": "os1VanishingRate_tendsto_zero"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1741,
+      "line": 1735,
       "declaration": "freeScalarField_twoPoint"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1743,
+      "line": 1737,
       "declaration": "freeScalarField_twoPoint"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1745,
+      "line": 1739,
       "declaration": "freeScalarField_twoPoint"
     },
     {
@@ -211,8 +211,15 @@
     {
       "session": "197",
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-      "line": 408,
+      "line": 401,
       "declaration": "coulombPotential"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 587,
+      "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
@@ -223,65 +230,58 @@
     },
     {
       "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Targets/GrandUnification.lean",
       "line": 591,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice",
+      "axioms": "propext,Quot.sound,Classical.choice,BekensteinVerificationBoundHolds.placeholder",
       "file": "PhysProof/Targets/GrandUnification.lean",
       "line": 593,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice,BekensteinVerificationBoundHolds.placeholder",
-      "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 595,
-      "declaration": "grand_unified_bootstrap"
-    },
-    {
-      "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1750,
+      "line": 1745,
       "declaration": "lattice_to_wightman_unconditional"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 709,
+      "line": 706,
       "declaration": "ym_wightman_from_os"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 933,
+      "line": 932,
       "declaration": "yang_mills_it_from_bit_of_hasMassGap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 935,
+      "line": 934,
       "declaration": "yang_mills_it_from_bit_of_hasMassGap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 938,
+      "line": 937,
       "declaration": "yang_mills_it_from_bit_of_hasMassGap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 940,
+      "line": 939,
       "declaration": "yang_mills_it_from_bit_of_hasMassGap"
     }
   ],
@@ -1960,7 +1960,7 @@
       "phase": 10,
       "integrity": 100,
       "findings": 1,
-      "auditDate": "2026-10-13"
+      "auditDate": "2026-10-16"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -3017,6 +3017,14 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Physics/GUT/ElectroweakHiggs.lean",
+      "id": "electroweak_higgs_mechanism",
+      "label": "Electroweak Doublet Higgs Mechanism",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
       "id": "gut_georgi_glashow",
       "label": "Georgi-Glashow SU(5)",
@@ -3607,6 +3615,14 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Physics/Quantum/HOMMeasurementBridge.lean",
+      "id": "hom_measurement_bridge",
+      "label": "HOM \u2014 density states and quantum measurements",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
       "id": "harmonic_osc",
       "label": "Harmonic Oscillator",
@@ -3689,6 +3705,14 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Physics/Quantum/PostselectedTeleportation.lean",
+      "id": "postselected_teleportation",
+      "label": "Postselected Teleportation \u2014 Successful-Trial Benchmark",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
       "id": "schrodinger",
       "label": "Schrodinger Eq.",
@@ -3767,7 +3791,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-10-13"
+      "auditDate": "2026-10-16"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -3880,7 +3904,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-10-13"
+      "auditDate": "2026-10-16"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

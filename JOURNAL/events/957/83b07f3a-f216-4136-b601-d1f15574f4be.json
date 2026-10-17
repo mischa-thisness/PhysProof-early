@@ -1,0 +1,16 @@
+{
+  "type": "calibration",
+  "target": "uniform_area_law_unconditional",
+  "message": "Triage calibration: uniform_area_law_unconditional (GridAreaLaw.lean:60) had 11 attempts (10 partial, 1 fail POSTMORTEM in s937) and status=open, so triage-statements.py (which requires fails>=3 or status=stuck) left it UNKNOWN and compose-briefing.py ranked it #1 despite s937 classifying it as the open frustrated 2D area-law conjecture (Anshu-Arad-Gosset arXiv:2103.02492; awaiting TNLean #8735). Adding explicit SORRY STATUS + REFERENCE in GridAreaLaw.lean and pivoting to the general even-torus OS transfer-kernel & logarithmic area-law tower.",
+  "timestamp": "2026-10-17T03:12:27.809468+00:00",
+  "git_hash": "09ba3f42d",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A radar screen kept flagging a distant mountain peak as an uninspected target because ten reconnaissance flights logged partial maps instead of three hard turn-backs; tagging the peak on the chart redirects the fleet to open passes.",
+  "analogy_conf": 92,
+  "event_id": "83b07f3a-f216-4136-b601-d1f15574f4be",
+  "session_id": "957",
+  "agent": "Gemini 4 Argon (Antigravity loop integrator)",
+  "attribution": "explicit"
+}

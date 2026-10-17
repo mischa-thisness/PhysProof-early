@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-15T02:32:11.747119+00:00",
+  "generated": "2026-10-17T03:33:08.881183+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -5300,6 +5300,117 @@
       "total_fields": 5
     },
     {
+      "name": "NormedBundleCocycle",
+      "file": "PhysProof/Geometry/FiberBundle/NormedBaseBundle.lean",
+      "line": 190,
+      "kind": "structure-fields",
+      "advertised_arity": 6,
+      "top_level_arity": 6,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        "IsOpen",
+        "ContDiffOn",
+        "x",
+        "x",
+        "x",
+        "x"
+      ],
+      "conjuncts": [
+        "\u2200 i, IsOpen (domain i)",
+        "\u2200 i j, ContDiffOn \u211d \u22a4 (trans i j) (domain i \u2229 domain j)",
+        "\u2200 i j x, x \u2208 domain i \u2229 domain j \u2192 trans i j x \u2208 unitary \ud835\udd38",
+        "\u2200 i x, x \u2208 domain i \u2192 trans i i x = 1",
+        "\u2200 i j x, x \u2208 domain i \u2229 domain j \u2192 trans j i x = star (trans i j x)",
+        "\u2200 i j k x, x \u2208 domain i \u2229 (domain j \u2229 domain k) \u2192 trans j k x * trans i j x = trans i k x"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": "IsOpen",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": "ContDiffOn",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": "x",
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 5,
+          "witness": {
+            "name": "inner_unbOpB_y_arbitrary_false",
+            "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+            "line": 1566,
+            "instance": null
+          }
+        },
+        {
+          "conjunct": 3,
+          "head": "x",
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 5,
+          "witness": {
+            "name": "inner_unbOpB_y_arbitrary_false",
+            "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+            "line": 1566,
+            "instance": null
+          }
+        },
+        {
+          "conjunct": 4,
+          "head": "x",
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 5,
+          "witness": {
+            "name": "inner_unbOpB_y_arbitrary_false",
+            "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+            "line": 1566,
+            "instance": null
+          }
+        },
+        {
+          "conjunct": 5,
+          "head": "x",
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 5,
+          "witness": {
+            "name": "inner_unbOpB_y_arbitrary_false",
+            "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+            "line": 1566,
+            "instance": null
+          }
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 4,
+        "searchable_conjuncts": 6,
+        "not_applicable": 0,
+        "verdict": "independence NOT established \u2014 4/6 conjuncts have a bare negation witness, none with the siblings established alongside"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak",
+      "field_names": [
+        "isOpen_domain",
+        "smooth",
+        "mem_unitary",
+        "self_eq_one",
+        "symm_eq_star",
+        "cocycle_law"
+      ],
+      "total_fields": 8
+    },
+    {
       "name": "IsSubdivision",
       "file": "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean",
       "line": 123,
@@ -7442,6 +7553,108 @@
           "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
         }
       ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "InternalEven",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusLinkReflection.lean",
+      "line": 163,
+      "kind": "prop-def",
+      "advertised_arity": 3,
+      "top_level_arity": 3,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        "if",
+        null,
+        null
+      ],
+      "conjuncts": [
+        "if e.2 = \u03bd then 1 \u2264 (e.1 \u03bd).val",
+        "(e.1 \u03bd).val < m else 1 \u2264 (e.1 \u03bd).val",
+        "(e.1 \u03bd).val \u2264 m"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": "if",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 0,
+        "searchable_conjuncts": 1,
+        "not_applicable": 2,
+        "verdict": "independence NOT established \u2014 0/1 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "PositivePlaqEven",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusLinkReflection.lean",
+      "line": 669,
+      "kind": "prop-def",
+      "advertised_arity": 3,
+      "top_level_arity": 3,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        "if",
+        null,
+        null
+      ],
+      "conjuncts": [
+        "if CrossesEven m \u03bd p then 1 \u2264 (p.1 \u03bd).val",
+        "(p.1 \u03bd).val < m else 1 \u2264 (p.1 \u03bd).val",
+        "(p.1 \u03bd).val \u2264 m"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": "if",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 0,
+        "searchable_conjuncts": 1,
+        "not_applicable": 2,
+        "verdict": "independence NOT established \u2014 0/1 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+      },
+      "suspicious_pairs": [],
       "evidence_strength": "weak"
     },
     {
@@ -9923,6 +10136,37 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "cocycle_nonconstant_on_overlap",
+      "file": "PhysProof/Geometry/FiberBundle/NormedBaseBundle.lean",
+      "line": 440,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 3,
+      "top_level_arity": 3,
+      "conjunct_heads": [
+        "x",
+        "y",
+        "cocycle.trans"
+      ],
+      "proof_components": 5,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "x \u2208 cocycle.domain false \u2229 cocycle.domain true",
+          "text_j": "y \u2208 cocycle.domain false \u2229 cocycle.domain true",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 1 and 2 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "restTransportSubgroup_quaternion_noncommutative",
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
       "line": 1596,
@@ -11266,6 +11510,37 @@
       "reading": "advertised as 15 components but only 13 distinct values are supplied"
     },
     {
+      "name": "orientEquivEven",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusLinkReflection.lean",
+      "line": 399,
+      "assigned_fields": 6,
+      "distinct_values": 3,
+      "duplicates": [
+        {
+          "value": "(continuous_orientEven \u03bd i).measurable",
+          "fields": [
+            "measurable_toFun",
+            "measurable_invFun"
+          ]
+        },
+        {
+          "value": "orientEven \u03bd i",
+          "fields": [
+            "toFun",
+            "invFun"
+          ]
+        },
+        {
+          "value": "orientEven_involutive \u03bd i",
+          "fields": [
+            "left_inv",
+            "right_inv"
+          ]
+        }
+      ],
+      "reading": "advertised as 6 components but only 3 distinct values are supplied"
+    },
+    {
       "name": "orientEquiv_even",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusReflection.lean",
       "line": 472,
@@ -11476,16 +11751,16 @@
     }
   ],
   "stats": {
-    "files_scanned": 746,
-    "declarations_scanned": 18355,
-    "predicates_with_arity_ge_3": 134,
+    "files_scanned": 754,
+    "declarations_scanned": 18800,
+    "predicates_with_arity_ge_3": 137,
     "arity_earned": 1,
     "arity_partially_earned": 0,
-    "arity_unaudited": 124,
+    "arity_unaudited": 127,
     "predicates_with_suspicious_pairs": 10,
-    "theorem_conjunctions_seen": 463,
-    "theorem_conjunctions_flagged": 19,
-    "instance_duplicate_components": 52,
-    "total_findings": 81
+    "theorem_conjunctions_seen": 471,
+    "theorem_conjunctions_flagged": 20,
+    "instance_duplicate_components": 53,
+    "total_findings": 83
   }
 }

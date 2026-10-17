@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "s957-followup-reference-provenance-gate",
+  "kind": "followup",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "957",
+  "investigation_id": "even-torus-os-transfer-2026-10-16",
+  "subject": {
+    "kind": "decision",
+    "id": "s956-reference-provenance-gate"
+  },
+  "status": "resolved",
+  "summary": "Wired python3 scripts/enrich-references.py --audit-mismatches into scripts/citation-lint.sh and verified 0 mismatches across all 398 Lean files.",
+  "evidence": [
+    {
+      "label": "Updated citation-lint.sh with provenance gate",
+      "path": "scripts/citation-lint.sh"
+    },
+    {
+      "label": "Session 957 validation receipt",
+      "path": "META/even-torus-os-transfer-2026-10-16/validation.json"
+    }
+  ],
+  "recorded_at": "2026-10-17T03:37:46.449689Z"
+}
