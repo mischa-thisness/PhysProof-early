@@ -41,6 +41,7 @@ const ctx={PP_PAPERS:[old],Promise:undefined};
 vm.createContext(ctx); vm.runInContext(PAPERS_JS,ctx);
 vm.runInContext('_ensureTheoPhysEvalGPT6Paper();_ensureTheoPhysEvalGPT6Paper();',ctx);
 assert.equal(ctx.PP_PAPERS.filter(x=>x.href==='/theophyseval-gpt6').length,1);
+assert.match(ctx.PP_PAPERS.find(x=>x.href==='/theophyseval-gpt6').label,/GPT-6-Astra/);
 assert.equal(ctx.PP_PAPERS[0],old);
 if (PAPERS_JS.includes('function _ensureTheoPhysEvalPaper()')) {
   vm.runInContext('_ensureTheoPhysEvalPaper();_ensureTheoPhysEvalGPT6Paper();_ensureTheoPhysEvalPaper();',ctx);
@@ -48,6 +49,7 @@ if (PAPERS_JS.includes('function _ensureTheoPhysEvalPaper()')) {
   assert.equal(ctx.PP_PAPERS.filter(x=>x.href==='/theophyseval-gpt6').length,1);
 }
 assert.equal(SITE_PAGES.filter(x=>x.href==='/theophyseval-gpt6').length,1);
+assert.match(SITE_PAGES.find(x=>x.href==='/theophyseval-gpt6').label,/GPT-6-Astra/);
 assert(PAPER_GUIDES['/theophyseval-gpt6'].limit.includes('official benchmark score'));
 const source=fs.readFileSync(dir+'/dashboard/src/index.js','utf8');
 const start=source.indexOf('      // Source-bound reading edition');
@@ -55,7 +57,8 @@ const end=source.indexOf('      if (path === "/stochastic-superoptimization"',st
 const routes=source.slice(start,end);
 const tex='\\documentclass{article}\nSYNTHETIC ONLY\n';
 const context={Response,THEOPHYSEVAL_GPT6_HTML:'<h1>Synthetic paper</h1>',THEOPHYSEVAL_GPT6_TEX:tex,
-  THEOPHYSEVAL_GPT6_AUDIT:{scope:'synthetic'},THEOPHYSEVAL_GPT6_SOURCES:{references:[{id:'synthetic-1'}]},withChrome:x=>x,withLeanRefs:x=>x,
+  THEOPHYSEVAL_GPT6_AUDIT:{scope:'synthetic'},THEOPHYSEVAL_GPT6_SOURCES:{references:[{id:'synthetic-1'}]},
+  THEOPHYSEVAL_GPT6_WEB_RECEIPT:{schema_version:1,html_sha256:'synthetic-hash'},withChrome:x=>x,withLeanRefs:x=>x,
   withSecurityHeaders:x=>({...x,'X-Content-Type-Options':'nosniff'})};
 vm.createContext(context);
 vm.runInContext('function fetchPath(path) {'+routes+'return new Response("not found",{status:404});}',context);
@@ -68,11 +71,19 @@ assert.match(download.headers.get('Content-Disposition'),/^attachment;/);
 assert.equal(download.headers.get('X-Content-Type-Options'),'nosniff');
 assert.deepEqual(await context.fetchPath('/theophyseval-gpt6/publication-audit.json').json(),{scope:'synthetic'});
 assert.deepEqual(await context.fetchPath('/theophyseval-gpt6/source-audit.json').json(),{references:[{id:'synthetic-1'}]});
+const webReceipt=context.fetchPath('/theophyseval-gpt6/web-receipt.json');
+assert.equal(webReceipt.status,200);
+assert.equal(webReceipt.headers.get('Content-Type'),'application/json; charset=utf-8');
+assert.equal(webReceipt.headers.get('Content-Disposition'),'attachment; filename="theophyseval-gpt6-web-receipt.json"');
+assert.equal(webReceipt.headers.get('X-Content-Type-Options'),'nosniff');
+assert.equal(webReceipt.headers.get('Cache-Control'),'public, max-age=300');
+assert.deepEqual(await webReceipt.json(),{schema_version:1,html_sha256:'synthetic-hash'});
 for (const path of ['/theophyseval-gpt6/paper.pdf','/theophyseval-gpt6/main.pdf','/theophyseval-gpt6/missing'])
   assert.equal(context.fetchPath(path).status,404);
 console.log(JSON.stringify({emitted_script_syntax:true,card_idempotent:true,existing_card_preserved:true,
   gemini_helper_preserved:PAPERS_JS.includes('function _ensureTheoPhysEvalPaper()'),
-  synthetic_routes:true,tex_exact:true,audit_semantic:true,source_audit_semantic:true,no_pdf_route:true}));
+  synthetic_routes:true,tex_exact:true,audit_semantic:true,source_audit_semantic:true,
+  web_receipt_semantic_and_headers:true,card_and_registry_model_gpt6_astra:true,no_pdf_route:true}));
 '''
 
 
