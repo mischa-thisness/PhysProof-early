@@ -926,6 +926,208 @@ theorem abs_conditionalEntropy_le_half_log_add_boundary_sq {q : ℕ} (Ω : State
     mul_le_mul_of_nonneg_left hsq hlog
   linarith
 
+/-! ## Quantum conditional mutual information and tripartite interaction information
+
+Building on `conditionalEntropy` and `mutualInformation`, we formalize quantum conditional mutual
+information `I_Ω(A : B | C) := S_Ω(A | C) - S_Ω(A | B ∪ C)` and the Kitaev–Preskill / Levin–Wen
+tripartite interaction information `I₃(A : B : C) := I_Ω(A : B) + I_Ω(A : C) - I_Ω(A : B ∪ C)`.
+We prove the 4-term and 7-term inclusion–exclusion expansions, full $S_3$ permutation symmetry of
+`tripartiteInformation`, the pure-state 4-partition vanishing theorem
+`I₃(A : B : (A ∪ B)ᶜ) = 0` for disjoint `A, B` (and the resulting duality
+`I_Ω(A : B | (A ∪ B)ᶜ) = I_Ω(A : B)`), and uniform boundary-squared bounds on `|I_Ω(A : B | C)|`. -/
+
+/-- **Quantum conditional mutual information** `I_Ω(A : B | C) := S_Ω(A | C) - S_Ω(A | B ∪ C)`
+between regions `A` and `B` conditioned on `C` in a lattice state `Ω`. -/
+noncomputable def conditionalMutualInformation {q : ℕ} (Ω : State L q)
+    (A B C : Finset (Vertex L)) : ℝ :=
+  conditionalEntropy Ω A C - conditionalEntropy Ω A (B ∪ C)
+
+theorem conditionalMutualInformation_eq_vonNeumannEntropy {q : ℕ} (Ω : State L q)
+    (A B C : Finset (Vertex L)) :
+    conditionalMutualInformation Ω A B C =
+      vonNeumannEntropy Ω (A ∪ C) + vonNeumannEntropy Ω (B ∪ C) -
+        vonNeumannEntropy Ω (A ∪ B ∪ C) - vonNeumannEntropy Ω C := by
+  unfold conditionalMutualInformation conditionalEntropy
+  rw [Finset.union_assoc]
+  ring
+
+theorem conditionalMutualInformation_comm {q : ℕ} (Ω : State L q)
+    (A B C : Finset (Vertex L)) :
+    conditionalMutualInformation Ω A B C = conditionalMutualInformation Ω B A C := by
+  rw [conditionalMutualInformation_eq_vonNeumannEntropy,
+    conditionalMutualInformation_eq_vonNeumannEntropy,
+    Finset.union_comm A B]
+  ring
+
+theorem conditionalMutualInformation_eq_mutualInformation_sub {q : ℕ} (Ω : State L q)
+    (A B C : Finset (Vertex L)) :
+    conditionalMutualInformation Ω A B C =
+      mutualInformation Ω A (B ∪ C) - mutualInformation Ω A C := by
+  rw [mutualInformation_chain_rule]
+  rfl
+
+theorem mutualInformation_union_right_eq_add_conditionalMutualInformation {q : ℕ} (Ω : State L q)
+    (A B C : Finset (Vertex L)) :
+    mutualInformation Ω A (B ∪ C) =
+      mutualInformation Ω A C + conditionalMutualInformation Ω A B C := by
+  rw [conditionalMutualInformation_eq_mutualInformation_sub]
+  ring
+
+@[simp] theorem conditionalMutualInformation_empty_left {q : ℕ} (Ω : State L q)
+    (B C : Finset (Vertex L)) :
+    conditionalMutualInformation Ω ∅ B C = 0 := by
+  unfold conditionalMutualInformation
+  simp
+
+@[simp] theorem conditionalMutualInformation_empty_right {q : ℕ} (Ω : State L q)
+    (A C : Finset (Vertex L)) :
+    conditionalMutualInformation Ω A ∅ C = 0 := by
+  rw [conditionalMutualInformation_comm, conditionalMutualInformation_empty_left]
+
+@[simp] theorem conditionalMutualInformation_empty_cond {q : ℕ} (Ω : State L q)
+    (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) :
+    conditionalMutualInformation Ω A B ∅ = mutualInformation Ω A B := by
+  rw [conditionalMutualInformation_eq_mutualInformation_sub,
+    Finset.union_empty, mutualInformation_empty_right Ω hΩ A, sub_zero]
+
+theorem conditionalMutualInformation_subset_left {q : ℕ} (Ω : State L q)
+    {A B C : Finset (Vertex L)} (hAC : A ⊆ C) :
+    conditionalMutualInformation Ω A B C = 0 := by
+  unfold conditionalMutualInformation
+  rw [conditionalEntropy_subset Ω hAC,
+    conditionalEntropy_subset Ω (hAC.trans Finset.subset_union_right), sub_self]
+
+theorem conditionalMutualInformation_subset_right {q : ℕ} (Ω : State L q)
+    {A B C : Finset (Vertex L)} (hBC : B ⊆ C) :
+    conditionalMutualInformation Ω A B C = 0 := by
+  rw [conditionalMutualInformation_comm]
+  exact conditionalMutualInformation_subset_left Ω hBC
+
+@[simp] theorem conditionalMutualInformation_self {q : ℕ} (Ω : State L q)
+    (A C : Finset (Vertex L)) :
+    conditionalMutualInformation Ω A A C = conditionalEntropy Ω A C := by
+  unfold conditionalMutualInformation
+  rw [conditionalEntropy_subset Ω (Finset.subset_union_left : A ⊆ A ∪ C), sub_zero]
+
+/-- **Tripartite quantum interaction information (Kitaev–Preskill topological entanglement
+functional)** `I₃(A : B : C) := I_Ω(A : B) + I_Ω(A : C) - I_Ω(A : B ∪ C)`. -/
+noncomputable def tripartiteInformation {q : ℕ} (Ω : State L q)
+    (A B C : Finset (Vertex L)) : ℝ :=
+  mutualInformation Ω A B + mutualInformation Ω A C - mutualInformation Ω A (B ∪ C)
+
+theorem tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation
+    {q : ℕ} (Ω : State L q) (A B C : Finset (Vertex L)) :
+    tripartiteInformation Ω A B C =
+      mutualInformation Ω A B - conditionalMutualInformation Ω A B C := by
+  unfold tripartiteInformation
+  rw [conditionalMutualInformation_eq_mutualInformation_sub]
+  ring
+
+/-- **Seven-term inclusion–exclusion expansion of `tripartiteInformation`:**
+`I₃(A : B : C) = S(A) + S(B) + S(C) - S(A ∪ B) - S(A ∪ C) - S(B ∪ C) + S(A ∪ B ∪ C)`. -/
+theorem tripartiteInformation_eq_vonNeumannEntropy {q : ℕ} (Ω : State L q)
+    (A B C : Finset (Vertex L)) :
+    tripartiteInformation Ω A B C =
+      vonNeumannEntropy Ω A + vonNeumannEntropy Ω B + vonNeumannEntropy Ω C -
+        vonNeumannEntropy Ω (A ∪ B) - vonNeumannEntropy Ω (A ∪ C) -
+        vonNeumannEntropy Ω (B ∪ C) + vonNeumannEntropy Ω (A ∪ B ∪ C) := by
+  unfold tripartiteInformation mutualInformation
+  rw [Finset.union_assoc]
+  ring
+
+theorem tripartiteInformation_comm_right {q : ℕ} (Ω : State L q)
+    (A B C : Finset (Vertex L)) :
+    tripartiteInformation Ω A B C = tripartiteInformation Ω A C B := by
+  unfold tripartiteInformation
+  rw [Finset.union_comm B C]
+  ring
+
+theorem tripartiteInformation_comm_left {q : ℕ} (Ω : State L q)
+    (A B C : Finset (Vertex L)) :
+    tripartiteInformation Ω A B C = tripartiteInformation Ω B A C := by
+  rw [tripartiteInformation_eq_vonNeumannEntropy,
+    tripartiteInformation_eq_vonNeumannEntropy,
+    Finset.union_comm A B]
+  ring
+
+theorem tripartiteInformation_rotate {q : ℕ} (Ω : State L q)
+    (A B C : Finset (Vertex L)) :
+    tripartiteInformation Ω A B C = tripartiteInformation Ω B C A := by
+  rw [tripartiteInformation_comm_left, tripartiteInformation_comm_right]
+
+@[simp] theorem tripartiteInformation_empty_left {q : ℕ} (Ω : State L q)
+    (hΩ : ‖Ω‖ = 1) (B C : Finset (Vertex L)) :
+    tripartiteInformation Ω ∅ B C = 0 := by
+  rw [tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation,
+    mutualInformation_empty_left Ω hΩ B, conditionalMutualInformation_empty_left, sub_self]
+
+@[simp] theorem tripartiteInformation_empty_mid {q : ℕ} (Ω : State L q)
+    (hΩ : ‖Ω‖ = 1) (A C : Finset (Vertex L)) :
+    tripartiteInformation Ω A ∅ C = 0 := by
+  rw [tripartiteInformation_comm_left, tripartiteInformation_empty_left Ω hΩ]
+
+@[simp] theorem tripartiteInformation_empty_right {q : ℕ} (Ω : State L q)
+    (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) :
+    tripartiteInformation Ω A B ∅ = 0 := by
+  rw [tripartiteInformation_comm_right, tripartiteInformation_empty_mid Ω hΩ]
+
+/-- **Pure-state 4-partition vanishing of tripartite interaction information:**
+for any normalized pure state `Ω` and disjoint regions `A, B`,
+`I₃(A : B : (A ∪ B)ᶜ) = 0`. -/
+theorem tripartiteInformation_compl_union_eq_zero {q : ℕ} (Ω : State L q)
+    (hΩ : ‖Ω‖ = 1) {A B : Finset (Vertex L)} (hAB : Disjoint A B) :
+    tripartiteInformation Ω A B (A ∪ B)ᶜ = 0 := by
+  have hAC : A ∪ (A ∪ B)ᶜ = Bᶜ := by
+    ext v
+    simp only [Finset.mem_union, Finset.mem_compl]
+    have hd : v ∈ A → v ∉ B := fun hv => Finset.disjoint_left.mp hAB hv
+    tauto
+  have hBC : B ∪ (A ∪ B)ᶜ = Aᶜ := by
+    ext v
+    simp only [Finset.mem_union, Finset.mem_compl]
+    have hd : v ∈ A → v ∉ B := fun hv => Finset.disjoint_left.mp hAB hv
+    tauto
+  rw [tripartiteInformation_eq_vonNeumannEntropy, hAC, hBC,
+    Finset.union_compl, vonNeumannEntropy_univ Ω hΩ,
+    vonNeumannEntropy_compl Ω hΩ (A ∪ B),
+    vonNeumannEntropy_compl Ω hΩ B,
+    vonNeumannEntropy_compl Ω hΩ A]
+  ring
+
+/-- **Pure-state duality between mutual information and conditional mutual information:**
+for disjoint regions `A, B` in a normalized pure state `Ω`,
+`I_Ω(A : B | (A ∪ B)ᶜ) = I_Ω(A : B)`. -/
+theorem conditionalMutualInformation_compl_union_eq_mutualInformation {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) {A B : Finset (Vertex L)} (hAB : Disjoint A B) :
+    conditionalMutualInformation Ω A B (A ∪ B)ᶜ = mutualInformation Ω A B := by
+  have h := tripartiteInformation_compl_union_eq_zero Ω hΩ hAB
+  rw [tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation] at h
+  linarith
+
+/-- **Two-sided boundary-squared bound on quantum conditional mutual information:**
+`|I_Ω(A : B | C)| ≤ (log q / 2) * ((∂A + ∂C)² + (∂A + ∂B + ∂C)²)`
+for any normalized pure state `Ω` and regions `A, B, C`. -/
+theorem abs_conditionalMutualInformation_le_half_log_boundary_sq {q : ℕ}
+    (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A B C : Finset (Vertex L)) :
+    |conditionalMutualInformation Ω A B C| ≤
+      (Real.log q / 2) *
+        ((boundary A + boundary C) ^ 2 +
+          (boundary A + boundary B + boundary C) ^ 2) := by
+  unfold conditionalMutualInformation
+  have hlog : 0 ≤ Real.log q / 2 := div_nonneg (Real.log_natCast_nonneg q) (by norm_num)
+  have h1 := abs_conditionalEntropy_le_half_log_add_boundary_sq Ω hΩ A C
+  have h2 := abs_conditionalEntropy_le_half_log_add_boundary_sq Ω hΩ A (B ∪ C)
+  have hbA : 0 ≤ boundary A := boundary_nonneg A
+  have hbBC : 0 ≤ boundary (B ∪ C) := boundary_nonneg (B ∪ C)
+  have hbu : boundary (B ∪ C) ≤ boundary B + boundary C := boundary_union_le B C
+  have hsq : (boundary A + boundary (B ∪ C)) ^ 2 ≤
+      (boundary A + boundary B + boundary C) ^ 2 := by nlinarith
+  have h3 : (Real.log q / 2) * (boundary A + boundary (B ∪ C)) ^ 2 ≤
+      (Real.log q / 2) * (boundary A + boundary B + boundary C) ^ 2 :=
+    mul_le_mul_of_nonneg_left hsq hlog
+  have htri := abs_sub (conditionalEntropy Ω A C) (conditionalEntropy Ω A (B ∪ C))
+  linarith
+
 /-! ## Tests and controls -/
 
 /-- Tightness at `L = 2`: the full row `{(0, 0), (0, 1)}` has boundary `2` and
@@ -1000,6 +1202,11 @@ example : |conditionalEntropy bellGridState ({(0, 0)} : Finset (Vertex 2))
       (boundary ({(0, 0)} : Finset (Vertex 2)) +
         boundary ({(0, 1)} : Finset (Vertex 2))) ^ 2 :=
   abs_conditionalEntropy_le_half_log_add_boundary_sq bellGridState bellGridState_norm _ _
+
+example : tripartiteInformation bellGridState ({(0, 0)} : Finset (Vertex 2))
+    ({(0, 1)} : Finset (Vertex 2))
+    (({(0, 0)} : Finset (Vertex 2)) ∪ {(0, 1)})ᶜ = 0 :=
+  tripartiteInformation_compl_union_eq_zero bellGridState bellGridState_norm (by decide)
 
 -- PROBE 1 (verbatim)
 set_option linter.style.longLine false in
@@ -1077,6 +1284,10 @@ example (C : ℝ) (h : ∀ (hv : Vertex 2 → Operator 2 2) (he : Edge 2 → Ope
 #check conditionalEntropy_compl_right
 #check conditionalEntropy_chain_rule
 #check abs_conditionalEntropy_le_half_log_add_boundary_sq
+#check conditionalMutualInformation
+#check tripartiteInformation
+#check tripartiteInformation_compl_union_eq_zero
+#check abs_conditionalMutualInformation_le_half_log_boundary_sq
 assert_pure_kernel exists_flip_aux
 assert_pure_kernel exists_flip
 assert_pure_kernel exists_rowEdge_crossing
@@ -1167,5 +1378,28 @@ assert_pure_kernel conditionalEntropy_le_vonNeumannEntropy_union
 assert_pure_kernel neg_conditionalEntropy_le_vonNeumannEntropy
 assert_pure_kernel conditionalEntropy_le_half_log_add_boundary_sq
 assert_pure_kernel abs_conditionalEntropy_le_half_log_add_boundary_sq
+assert_pure_kernel conditionalMutualInformation
+assert_pure_kernel conditionalMutualInformation_eq_vonNeumannEntropy
+assert_pure_kernel conditionalMutualInformation_comm
+assert_pure_kernel conditionalMutualInformation_eq_mutualInformation_sub
+assert_pure_kernel mutualInformation_union_right_eq_add_conditionalMutualInformation
+assert_pure_kernel conditionalMutualInformation_empty_left
+assert_pure_kernel conditionalMutualInformation_empty_right
+assert_pure_kernel conditionalMutualInformation_empty_cond
+assert_pure_kernel conditionalMutualInformation_subset_left
+assert_pure_kernel conditionalMutualInformation_subset_right
+assert_pure_kernel conditionalMutualInformation_self
+assert_pure_kernel tripartiteInformation
+assert_pure_kernel tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation
+assert_pure_kernel tripartiteInformation_eq_vonNeumannEntropy
+assert_pure_kernel tripartiteInformation_comm_right
+assert_pure_kernel tripartiteInformation_comm_left
+assert_pure_kernel tripartiteInformation_rotate
+assert_pure_kernel tripartiteInformation_empty_left
+assert_pure_kernel tripartiteInformation_empty_mid
+assert_pure_kernel tripartiteInformation_empty_right
+assert_pure_kernel tripartiteInformation_compl_union_eq_zero
+assert_pure_kernel conditionalMutualInformation_compl_union_eq_mutualInformation
+assert_pure_kernel abs_conditionalMutualInformation_le_half_log_boundary_sq
 assert_pure_kernel isoperimetry_equality_two_by_two
 end PhysProof.GridAreaLaw
