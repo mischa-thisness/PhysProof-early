@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "s957-wilson-transfer-review-followup-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "957",
+  "investigation_id": "wilson-transfer-honesty-review-2026-10-17",
+  "investigation_ids": [
+    "wilson-transfer-honesty-review-2026-10-17"
+  ],
+  "title": "Session 957 followup: even-torus OS quadratic-form witness and rectangle lower bound relabeling",
+  "outcome": "Clarified that WilsonOSTransferKernel.lean packages an algebraic OSKernelDecomposition witness from a caller-supplied hypothesis h_psd and proves nonnegativity of finite reflected sums and Haar integrals of |f|^2, and that WilsonEvenTorusRectangleTower.lean proves a lower bound W(I,J) >= W(1,1)^(I*J) on the rectangle ratio (an upper bound -log W(I,J)/(I*J) <= -log W(1,1) on the negative log per unit area), not a confining upper bound or positive string-tension lower bound. Corrected the five non-existent declaration names and the link cardinality d*(2*m)^d in JOURNAL/session-957.md.",
+  "changes": [
+    "Appended dated followup to JOURNAL/session-957.md correcting the five non-existent declaration names, the EvenLinkConfig cardinality d*(2*m)^d, and the rectangle ratio bound direction.",
+    "Replaced the overclaiming transfer-operator spectral-gap next_decision with the one-step slice transfer prerequisite."
+  ],
+  "uncertainty": "Constructing a genuine one-step slice-to-slice transfer operator on TorusPlaq d (2*m) and proving an upper bound on W(I,J) (positive string tension) remain open.",
+  "next_decision": "Construct a genuine one-step slice-to-slice transfer operator before queueing transfer-operator spectral-gap claims on TorusPlaq d (2*m).",
+  "evidence": [
+    {
+      "label": "Wilson and transfer-matrix review (2026-10-17)",
+      "path": "META/claude-project/gemini-wilson-review-2026-10-17.md"
+    },
+    {
+      "label": "Claude relabel receipt",
+      "path": "META/claude-transfer-relabel-2026-10-17/receipt.json"
+    },
+    {
+      "label": "Session 957 journal",
+      "path": "JOURNAL/session-957.md"
+    }
+  ],
+  "recorded_at": "2026-10-17T18:40:19.429575Z"
+}

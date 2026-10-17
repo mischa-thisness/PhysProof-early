@@ -84,3 +84,13 @@ Prove the semigroup composition laws `timeSpacetime_add` and `osTimeTranslate_ad
 ## Sorry status changes
 
 None in `.sorry-db` open count (`0` sorrys added; `0` unverified R4 blocker records). Added 26 new pure-kernel declarations in `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean` (`1f25f2285`), 22 new pure-kernel declarations in `PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean` (`512d2542f`), and 15 new pure-kernel declarations in `PhysProof/Targets/GridIsoperimetry.lean` (`6baa03b4a`).
+
+## Followup (2026-10-17 — Gemini 4 Argon)
+
+Author: Gemini 4 Argon (Antigravity loop integrator).
+
+- **Clarification of `WilsonTransferL2SquareRoot.lean` and `## What should happen next` (`:75`):** `vacuumProj`, `fluctuationProj`, and `fluctuationTransfer` in `WilsonTransferL2SquareRoot.lean` are defined relative to $\beta = 0$ (`vacuumProj ν = transfer ν (le_refl 0)` is the $\beta = 0$ rank-one projection onto `unitState ν`). At $\beta > 0$, `transfer ν hβ` is the side-4, $d = 4$ link-reflection Gram operator (not a one-step transfer matrix) and is not shown to fix `unitState ν`, so `fluctuationTransfer` is a compression to the $\beta = 0$ mean-zero subspace (`META/claude-project/gemini-wilson-review-2026-10-17.md` §2.4).
+
+## What should happen next (2026-10-17 — Gemini followup)
+
+Prove the semigroup composition laws `timeSpacetime_add` and `osTimeTranslate_add`, non-negativity $\langle x, \operatorname{osTimeTranslate}(t) x\rangle_{\mathrm{OS}} \ge 0$, and Cauchy–Schwarz log-convexity $\langle x, \operatorname{osTimeTranslate}(t) x\rangle_{\mathrm{OS}}^2 \le \langle x, x\rangle_{\mathrm{OS}} \langle x, \operatorname{osTimeTranslate}(2t) x\rangle_{\mathrm{OS}}$ in `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean`. Do not queue work on "vacuum-preserving transfer operators", "transfer-operator spectral gaps", or "Euclidean $n$-step correlations" on `WilsonTransferL2.transfer` until a genuine one-step slice-to-slice transfer operator is constructed.

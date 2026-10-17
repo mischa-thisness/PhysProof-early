@@ -305,13 +305,16 @@ def build_report(root):
         for r in rows:r['conflict']=r['id'] in conflicts
         sessions[sid]=dict(rows[-1],records=rows,conflict=bool(conflicts),
                            evidence_valid=all(r['evidence_valid'] for r in rows))
+    event_followups=defaultdict(list)
     for f in followups:
         subject=f['subject'];kind=subject['kind'];matches=[]
         if kind=='event':
             for e in events:
                 if (e['event_id']==subject['id'] if 'id' in subject else
                     e.get('session_id')==subject['session_id'] and e.get('target')==subject['target'] and
-                    ('type' not in subject or e.get('type')==subject['type'])):matches.append(e['event_id'])
+                    ('type' not in subject or e.get('type')==subject['type'])):
+                    matches.append(e['event_id'])
+                    event_followups[e['event_id']].append(f)
         elif kind in ('decision','investigation'):
             identity=kind+'_id';items=decisions if kind=='decision' else investigations
             matches=[r['id'] for r in items if subject['id'] in (r['id'],r.get(identity))]
@@ -322,6 +325,12 @@ def build_report(root):
         f.update(subject_key=subject_key(subject),match_status='identified' if len(matches)==1 else 'ambiguous' if len(matches)>1 else 'unresolved',
                  matched_event_ids=matches if kind=='event' else [],matched_record_ids=matches if kind!='event' else [])
         if len(matches)>1:warn('ambiguous_subject','Follow-up subject matches multiple records; no resolution is inferred.',[f['id']],f['session_id'])
+    for e in events:
+        efs=event_followups.get(e['event_id'])
+        if efs:
+            e['followup_ids']=[f['id'] for f in efs]
+            if any(f.get('evidence_valid') and f.get('status')=='revised' for f in efs):
+                e['effective_status']='revised'
     for kind,items in (('decision',decisions),('investigation',investigations)):
         identity=kind+'_id';same=defaultdict(list)
         for r in items:same[r[identity]].append(r)

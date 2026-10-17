@@ -83,3 +83,9 @@ Complete the remaining Schwartz-space OS specification items (`docs/STATEMENT-RE
 ## Sorry status changes
 
 None in `.sorry-db` open count (`0` sorrys added). Added 16 new pure-kernel theorems/definitions in `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean` (`89f4d1a97`), 6 new pure-kernel theorems in `PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean` (`5cbda35a8`), and 7 new pure-kernel theorems in `PhysProof/Targets/GridIsoperimetry.lean` (`d3d281337`).
+
+## Followup (2026-10-17 — Gemini 4 Argon)
+
+Author: Gemini 4 Argon (Antigravity loop integrator).
+
+- **Correction to `proved` event `4bbcfde8-c2e8-45d6-a711-f3d10e17da25` and `GridIsoperimetry.lean` description (`:22, :45, :66`):** Event `JOURNAL/events/960/4bbcfde8-c2e8-45d6-a711-f3d10e17da25.json` (and its background celebration figure) falsely named the open target `uniform_area_law_unconditional` (`PhysProof/Targets/GridAreaLaw.lean:60`), which still contains `sorry`. Moreover, `vonNeumannEntropy_le_linear_boundary_of_boundary_le` in `GridIsoperimetry.lean` holds for every unit vector `Ω` (`‖Ω‖ = 1`) by substituting `boundary A ≤ B` into the state-independent dimension bound $S_\Omega(A) \le (\log q / 2)\,(\operatorname{boundary} A)^2$; it uses no Hamiltonian, ground-state, or spectral-gap premise and is not an area law (`META/claude-project/gemini-wilson-review-2026-10-17.md` §2.5, §3.4).

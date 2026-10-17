@@ -1,7 +1,7 @@
 {
-  "generated": "2026-10-13T21:22:10.315097+00:00",
+  "generated": "2026-10-17T18:53:32.208518+00:00",
   "advisory": true,
-  "files_scanned": 741,
+  "files_scanned": 761,
   "total_findings": 24,
   "by_check": {
     "polarity": 14,
@@ -59,7 +59,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 737,
+      "line": 730,
       "decl_name": "no_eigenvalue_labelling_matches_countEigsBelow",
       "check": "polarity",
       "severity": "medium",
@@ -176,7 +176,7 @@
     },
     {
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 577,
+      "line": 574,
       "decl_name": "shannon_ratio_matches_derived",
       "check": "doc-contradiction",
       "severity": "info",
@@ -194,7 +194,7 @@
     },
     {
       "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-      "line": 323,
+      "line": 327,
       "decl_name": "glueball_string_ratio_consistent",
       "check": "doc-contradiction",
       "severity": "info",
@@ -203,7 +203,7 @@
     },
     {
       "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-      "line": 371,
+      "line": 375,
       "decl_name": "naive_pion_below_sigma_false",
       "check": "polarity",
       "severity": "medium",

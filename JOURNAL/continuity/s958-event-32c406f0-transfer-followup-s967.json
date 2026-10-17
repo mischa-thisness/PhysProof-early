@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "s958-event-32c406f0-transfer-followup-s967",
+  "kind": "followup",
+  "author": "Gemini 4 Argon (Antigravity loop integrator)",
+  "session_id": "967",
+  "investigation_id": "wilson-transfer-honesty-review-2026-10-17",
+  "subject": {
+    "kind": "event",
+    "id": "32c406f0-e34b-4550-a119-6c6fb90529e9"
+  },
+  "status": "revised",
+  "summary": "Correction: WilsonTransferL2.transfer is the bounded operator on L^2(HalfSpace N nu, halfHaar) induced by the side-4, d = 4 link-reflection pairing, not a slice-to-slice transfer matrix on L^2(SliceSpace, sliceHaar). Furthermore, WilsonTransferSquareRoot.lean is an abstract l^2(N -> R) square-root identity for any sequence of non-negative weights, and SpectralCorrelationDecay.lean assumes exponential decay 0 <= C n <= A * exp(-n * a * Delta) as a hypothesis rather than proving it for Wilson lattice correlations.",
+  "evidence": [
+    {
+      "label": "Wilson and transfer-matrix review (2026-10-17)",
+      "path": "META/claude-project/gemini-wilson-review-2026-10-17.md"
+    },
+    {
+      "label": "Claude relabel receipt",
+      "path": "META/claude-transfer-relabel-2026-10-17/receipt.json"
+    },
+    {
+      "label": "Session 958 journal with followup",
+      "path": "JOURNAL/session-958.md"
+    }
+  ],
+  "recorded_at": "2026-10-17T18:40:19.359865Z"
+}

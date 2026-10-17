@@ -137,7 +137,7 @@ IDENT = r"[A-Za-z_Ͱ-Ͽἀ-῿][\w.Ͱ-Ͽἀ-῿']*"
 # fabricate one.
 REFUSAL_MARKER_RE = re.compile(
     r"do[ -]not[ -]close|refused|reopened|vacuous close|degenerately true"
-    r"|degenerate-by-design",
+    r"|degenerate-by-design|degenerate,\s+and\s+honestly\s+so",
     re.IGNORECASE,
 )
 
@@ -390,8 +390,19 @@ def registry_stub_names(registry):
     return stubs
 
 
+def registry_stub_exemptions(registry):
+    """Map stub structure name -> set of exempted decl names (e.g. inhabitation guards)."""
+    exempt = {}
+    for e in registry:
+        shape = e.get("degenerate_witness_shape", "")
+        if shape.startswith("stub-structure:"):
+            stub = shape.split(":", 1)[1].strip()
+            exempt.setdefault(stub, set()).update(e.get("exempt_decls", []))
+    return exempt
+
+
 def resolve_stub_types(stub_names, file_cache):
-    """Map stub def name -> its declared type, scanning `def <stub> : <T>`
+    """Map stub def name -> its declared type, scanning `def <stub> ... : <T>`
     lines across the tree. Missing resolution degrades gracefully (the
     stub-name head check still works; only the mode-a type check is lost)."""
     types = {}
@@ -400,7 +411,8 @@ def resolve_stub_types(stub_names, file_cache):
     pats = {
         s: re.compile(
             r"^[ \t]*" + ATTRS + MODIFIERS
-            + r"def\s+" + re.escape(s) + r"\s*:\s*(" + IDENT + ")"
+            + r"def\s+" + re.escape(s)
+            + r"(?:\s+\([^)]*\)|\s+\{[^}]*\}|\s+\[[^\]]*\])*\s*:\s*(" + IDENT + ")"
         )
         for s in stub_names
     }
@@ -492,6 +504,7 @@ def mode_b_scan(file_cache, root, registry, stub_names):
         if "." in n:
             registry_names.add(n.split(".")[-1])
     reg_by_name = {e.get("decl_name", ""): e for e in registry}
+    stub_exemptions = registry_stub_exemptions(registry)
 
     for fp, (raw, clean_lines) in sorted(file_cache.items()):
         relpath = (os.path.relpath(fp, PROJECT_DIR) if fp.startswith(PROJECT_DIR)
@@ -539,6 +552,9 @@ def mode_b_scan(file_cache, root, registry, stub_names):
                                       f"the statement before acting."))
             if stub_names and concl and exi:
                 for s in head_idents(proof) & stub_names:
+                    ex_set = stub_exemptions.get(s, set())
+                    if thm["name"] in ex_set or base in ex_set:
+                        continue
                     if s not in concl:
                         local.append(("stub-structure-witness", "high",
                                       f"proof head names registered stub "

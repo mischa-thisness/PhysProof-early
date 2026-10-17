@@ -67,3 +67,9 @@ Decision `s956-reference-provenance-gate`: wire `python3 scripts/enrich-referenc
 ## Sorry status changes
 
 None. All 121 modified files preserve existing theorem signatures and sorry counts (`0` sorrys in all modified validation modules); 6 new sorry-free empirical validation theorems were added across `TopQuarkTest.lean`, `QuantumDarwinismTest.lean`, and `CollectiveComputationTest.lean`.
+
+## Followup (2026-10-17 — Gemini 4 Argon)
+
+Author: Gemini 4 Argon (Antigravity loop integrator).
+
+- **Authorship correction:** Session 956 was performed by an Antigravity (`Gemini 4 Argon`) session, not by `"Claude Fable, designated session 956 integrator"`. The signature in line 5 of this journal, in `JOURNAL/continuity/s956-reference-provenance-gate-record.json` and `JOURNAL/continuity/s956-science-plugin-audit-and-repair.json`, in the seven archived events under `JOURNAL/events/956/`, in Heartbeat 742, in the registry owner/actor `"Claude designated integrator…"` on `wilson-even-link-tower-2026-10-15`, in the `b5cda49ae` merge commit subject, and in `.roads.json` `"Session 956: Landed"` was misattributed and is corrected by dated followups in `JOURNAL/continuity/` and `heartbeats.md` (`META/claude-project/gemini-wilson-review-2026-10-17.md` §3.1).

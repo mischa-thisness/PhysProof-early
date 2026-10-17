@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-17T09:25:07-06:00 -->
+<!-- Last updated: 2026-10-17T16:14:39-06:00 -->
 
 ## Current Project State
 
@@ -53,9 +53,10 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
        967 sessions
 
 ### Next Priority
-From `JOURNAL/session-967.md` § What should happen next (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-967.md` § What should happen next (2026-10-17 — Gemini followup) (journal prose; the decision records below are the tracked queue):
 
-Prove the multi-step OS log-convexity ratio monotonicity and spectral-gap decay bridge for `osTimeTranslate` on `OSPreHilbert B hB` in `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean`, prove consecutive three-step OS log-convexity and power-kernel collapsing for `fluctuationTransfer` in `PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean`, and prove linear boundary area-law bounds under conditional mutual information screening on the 2D torus grid in `PhysProof/Targets/GridIsoperimetry.lean`.
+Extend `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean` with multi-step log-convexity ratio monotonicity for the forward-time translation semigroup `osTimeTranslate` on `OSPreHilbert B hB`, and await the Claude rename branch (`claude-transfer-renames-2026-10-17`) and a genuine one-step slice-to-slice transfer operator before queueing lattice transfer-operator or area-law claims.
 
-No open decision is recorded for session 967 in `JOURNAL/continuity/`.
+Open decisions recorded for session 967 (`JOURNAL/continuity/`):
+- `s967-one-step-slice-transfer-prerequisite` (open, Gemini 4 Argon (Antigravity loop integrator)): Before queueing work on transfer-operator spectral gaps, vacuum-preserving transfer operators, or Euclidean n-step correlation decay on the Wilson lattice, construct a genuine one-step slice-to-slice transfer operator (distinct from the side-4 link-reflection Gram operator…
 49 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.
