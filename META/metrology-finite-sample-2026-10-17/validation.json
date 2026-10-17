@@ -1,0 +1,48 @@
+{
+  "task": "metrology-finite-sample-2026-10-17",
+  "base": "51894a42b0259dbec636b91243cf975e6e67364b",
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/FiniteMetrologyEstimator.lean": "64f4b43e615657862a4b0246f37f13dd3b080c4b48b3ce7e34bc7848b3cd44c4",
+    "PhysProof/Validation/MetrologyEstimatorBridge.lean": "377b594426584ded4596043f046264c8007a7cfac606b0b574ddd3853a8c607e"
+  },
+  "source_frozen": true,
+  "targeted_build": {
+    "attempt": "build-02",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Physics.Quantum.FiniteMetrologyEstimator",
+      "PhysProof.Validation.MetrologyEstimatorBridge"
+    ],
+    "exit": 0,
+    "jobs": 8280
+  },
+  "full_build": {
+    "attempt": "build-full-04",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof",
+      "PhysProof.Physics.Quantum.FiniteMetrologyEstimator",
+      "PhysProof.Validation.MetrologyEstimatorBridge"
+    ],
+    "exit": 0,
+    "jobs": 9087,
+    "root_linter_errors": 0
+  },
+  "pure_kernel_guards": 25,
+  "preservation": "preservation.json; check-preservation.py",
+  "review": "independent-review.json",
+  "scholarly_selftest": "6 suites PASS",
+  "enrichment_selftest": "20/20 PASS",
+  "untitled_audit": "56 existing suspects; zero owned matches",
+  "honesty_audits": "conditional-form, axiom-discharge, exfalso: zero scoped findings",
+  "plain_language": "both blocks valid",
+  "evidence_grade": "Local incremental private-cache wrapper builds and pure-kernel axiom-closure guards; no new clean-environment replay, hosted CI, integration or publication",
+  "remaining": [
+    "Integrator dependency ordering, combined build and root imports",
+    "Apparatus calibration and independent-repeat assumption",
+    "Restricted-phase estimator or other settings for global phase inference",
+    "Historical attribution/uncertainty remain unresolved"
+  ]
+}
