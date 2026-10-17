@@ -19,6 +19,8 @@ class FakeSolver:
 
     async def run(self, instruction, environment, context):
         self.calls += 1
+        if instruction == "inner-timeout":
+            raise asyncio.TimeoutError("synthetic inner runtime timeout")
         try:
             await asyncio.sleep(float(instruction))
         except asyncio.CancelledError:
@@ -60,12 +62,24 @@ async def main():
             await changed.run("0", None, None)
         except RuntimeError:
             outcomes["budget_change_rejected"] = changed.calls == 0
+        log3 = root / "inner" / "agent"
+        log3.mkdir(parents=True)
+        inner = DeadlineFake(logs_dir=log3, total_wall_timeout_sec=10)
+        try:
+            await inner.run("inner-timeout", None, None)
+        except asyncio.TimeoutError as exc:
+            outcomes["inner_timeout_preserved"] = (
+                type(exc) is asyncio.TimeoutError
+                and str(exc) == "synthetic inner runtime timeout"
+                and inner.calls == 1
+            )
     assert set(outcomes) == {
         "reconstructed_agent_denies_expired_stage",
         "deadline_receipt_not_reset",
         "active_stage_cancelled",
         "active_stage_elapsed_sec",
         "budget_change_rejected",
+        "inner_timeout_preserved",
     }
     assert all(value is True for key, value in outcomes.items() if key != "active_stage_elapsed_sec")
     assert outcomes["active_stage_elapsed_sec"] < 1
