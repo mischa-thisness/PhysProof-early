@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "fixture_parent": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof32/publication-fixtures-3i2ulthi",
+  "cases": [
+    {
+      "fixture": "caller-checkout",
+      "source": "/home/mischa/.codex/worktrees/theophyseval-gpt6/PhysProof",
+      "overlay_commit": null,
+      "patch_sha256": "77d974328cdb1ba7483f1c812c06dd39bce6837384655e392dd916cdabad7034",
+      "input_sha256": {
+        "dashboard/src/index.js": "f390e73bab0dd5ecce0dc70a7d3b5020f0a3c203a00795dc5624dcb3c0a6f11a",
+        "dashboard/src/html/papers.js": "9c2f40bc74e161ae29feb3307791fe12c2554e86b48fbb0fafe57559d15b6ba8",
+        "dashboard/src/lib/site-registry.js": "47670084953dac78748331465d581e49716c605303518f6b096633ca9fd49d1d",
+        "dashboard/src/lib/reading-guide.js": "6e293ecae53ad7dbfdadfffd5b4f6176e3e69e2ebab8b349ef724e08a0b5f34c",
+        "dashboard/esbuild.config.mjs": "149c2c33a418de34fb07b4b00a214716df5c5923da3f7a5cbc618cc8c8965f46",
+        "dashboard/src/data/glossary-coverage.json": "d3d3d26affeb36acddf5752318a2adf35181f6b19848a167dc5c34c29ee11c6b",
+        "Papers/README.md": "e23e118ba50e6e2b9553ae6acc606c7448978a83add4837facc2422f656765ef"
+      },
+      "output_sha256": {
+        "dashboard/src/index.js": "8101333d831a94161786d1eeb5110d76b40b61378ff62528194fa725ae1bef13",
+        "dashboard/src/html/papers.js": "7a10748cdf446a6e2201827e5d0ef9c441da55f091192a3cb3a7c8d4eda80925",
+        "dashboard/src/lib/site-registry.js": "18bddb1ee0741a797cf88ef429ddc2abca03e8e353a50999df9cc7861e5e4906",
+        "dashboard/src/lib/reading-guide.js": "41bd8df05fa8a7d992d50e9e8c87e079bb269b12331111f78ec02af7c44213ab",
+        "dashboard/esbuild.config.mjs": "656d4ed1067de0b4df50acd6da4ba3ce42361383ad89415cd230355763b3f009",
+        "dashboard/src/data/glossary-coverage.json": "82a6c296073d1a2e57482115255d570fa872828508b7d7db718b9d19d28b6ca7",
+        "Papers/README.md": "a2bd3603adf83289f0dcee914db1f83edda6e44df121c5d25b1f5fe52d9499f4"
+      },
+      "patch_application": true,
+      "source_preserved": true,
+      "javascript_syntax": true,
+      "behavior": {
+        "emitted_script_syntax": true,
+        "card_idempotent": true,
+        "existing_card_preserved": true,
+        "gemini_helper_preserved": false,
+        "synthetic_routes": true,
+        "tex_exact": true,
+        "audit_semantic": true,
+        "source_audit_semantic": true,
+        "no_pdf_route": true
+      },
+      "repeat_registration_rejected": true,
+      "negative_controls_rejected": [
+        "missing-route-anchor",
+        "missing-glossary-id",
+        "partial-existing-registration"
+      ]
+    },
+    {
+      "fixture": "main",
+      "source": "ce1efb6933d2651007709c1c940730cbaee7a796",
+      "overlay_commit": null,
+      "patch_sha256": "77d974328cdb1ba7483f1c812c06dd39bce6837384655e392dd916cdabad7034",
+      "input_sha256": {
+        "dashboard/src/index.js": "f390e73bab0dd5ecce0dc70a7d3b5020f0a3c203a00795dc5624dcb3c0a6f11a",
+        "dashboard/src/html/papers.js": "9c2f40bc74e161ae29feb3307791fe12c2554e86b48fbb0fafe57559d15b6ba8",
+        "dashboard/src/lib/site-registry.js": "47670084953dac78748331465d581e49716c605303518f6b096633ca9fd49d1d",
+        "dashboard/src/lib/reading-guide.js": "6e293ecae53ad7dbfdadfffd5b4f6176e3e69e2ebab8b349ef724e08a0b5f34c",
+        "dashboard/esbuild.config.mjs": "149c2c33a418de34fb07b4b00a214716df5c5923da3f7a5cbc618cc8c8965f46",
+        "dashboard/src/data/glossary-coverage.json": "d3d3d26affeb36acddf5752318a2adf35181f6b19848a167dc5c34c29ee11c6b",
+        "Papers/README.md": "e23e118ba50e6e2b9553ae6acc606c7448978a83add4837facc2422f656765ef"
+      },
+      "output_sha256": {
+        "dashboard/src/index.js": "8101333d831a94161786d1eeb5110d76b40b61378ff62528194fa725ae1bef13",
+        "dashboard/src/html/papers.js": "7a10748cdf446a6e2201827e5d0ef9c441da55f091192a3cb3a7c8d4eda80925",
+        "dashboard/src/lib/site-registry.js": "18bddb1ee0741a797cf88ef429ddc2abca03e8e353a50999df9cc7861e5e4906",
+        "dashboard/src/lib/reading-guide.js": "41bd8df05fa8a7d992d50e9e8c87e079bb269b12331111f78ec02af7c44213ab",
+        "dashboard/esbuild.config.mjs": "656d4ed1067de0b4df50acd6da4ba3ce42361383ad89415cd230355763b3f009",
+        "dashboard/src/data/glossary-coverage.json": "82a6c296073d1a2e57482115255d570fa872828508b7d7db718b9d19d28b6ca7",
+        "Papers/README.md": "a2bd3603adf83289f0dcee914db1f83edda6e44df121c5d25b1f5fe52d9499f4"
+      },
+      "patch_application": true,
+      "source_preserved": true,
+      "javascript_syntax": true,
+      "behavior": {
+        "emitted_script_syntax": true,
+        "card_idempotent": true,
+        "existing_card_preserved": true,
+        "gemini_helper_preserved": false,
+        "synthetic_routes": true,
+        "tex_exact": true,
+        "audit_semantic": true,
+        "source_audit_semantic": true,
+        "no_pdf_route": true
+      },
+      "repeat_registration_rejected": true,
+      "negative_controls_rejected": [
+        "missing-route-anchor",
+        "missing-glossary-id",
+        "partial-existing-registration"
+      ]
+    },
+    {
+      "fixture": "main-plus-gemini-routing",
+      "source": "ce1efb6933d2651007709c1c940730cbaee7a796",
+      "overlay_commit": "ed47ffd08add8e6815a91f16cc71a461511b3e49",
+      "patch_sha256": "b1249c6dd7722c3bd04db4e2f37d2dc74d821cdee02ce76e77c1c98ab5ba7d24",
+      "input_sha256": {
+        "dashboard/src/index.js": "f64c8d361c5712a43a5f189dcdd3bcc2fb2542dc855b06f6078cce41513b5ca0",
+        "dashboard/src/html/papers.js": "1b3e3d362c89dcdbb08d31178685df6f57e73cef735a5e3e225f0b75ec25dfcc",
+        "dashboard/src/lib/site-registry.js": "80701543b13cfccd96e1d70107ab9f8f17a5e0d9b92b2a0fc67b4786f24ba9d0",
+        "dashboard/src/lib/reading-guide.js": "e357463e1c196c1d233f6f8a4298abe71df2d6b539d5d0d663865cdd71bb1dca",
+        "dashboard/esbuild.config.mjs": "149c2c33a418de34fb07b4b00a214716df5c5923da3f7a5cbc618cc8c8965f46",
+        "dashboard/src/data/glossary-coverage.json": "d3d3d26affeb36acddf5752318a2adf35181f6b19848a167dc5c34c29ee11c6b",
+        "Papers/README.md": "e23e118ba50e6e2b9553ae6acc606c7448978a83add4837facc2422f656765ef"
+      },
+      "output_sha256": {
+        "dashboard/src/index.js": "831c4f4c1f5a64b3bcc7243c21d3f1c7b11318d6205a88d78062417633d9eb2e",
+        "dashboard/src/html/papers.js": "d62df93e54997f8623a2b1433a91457690fb6758388a5bce68e0e7f0d2d335e9",
+        "dashboard/src/lib/site-registry.js": "fbef93cebbbb62cc7a5caa2213d5189ffc70b6d29587839ff94e9714ae7346db",
+        "dashboard/src/lib/reading-guide.js": "9b6517a3e108d42b570657e8fa31ee8eb5217637064e07dff86bef85eb28c575",
+        "dashboard/esbuild.config.mjs": "656d4ed1067de0b4df50acd6da4ba3ce42361383ad89415cd230355763b3f009",
+        "dashboard/src/data/glossary-coverage.json": "82a6c296073d1a2e57482115255d570fa872828508b7d7db718b9d19d28b6ca7",
+        "Papers/README.md": "a2bd3603adf83289f0dcee914db1f83edda6e44df121c5d25b1f5fe52d9499f4"
+      },
+      "patch_application": true,
+      "source_preserved": true,
+      "javascript_syntax": true,
+      "behavior": {
+        "emitted_script_syntax": true,
+        "card_idempotent": true,
+        "existing_card_preserved": true,
+        "gemini_helper_preserved": true,
+        "synthetic_routes": true,
+        "tex_exact": true,
+        "audit_semantic": true,
+        "source_audit_semantic": true,
+        "no_pdf_route": true
+      },
+      "repeat_registration_rejected": true,
+      "negative_controls_rejected": [
+        "missing-route-anchor",
+        "missing-glossary-id",
+        "partial-existing-registration"
+      ]
+    }
+  ],
+  "test_source_sha256": {
+    "prepare_patch.py": "5d1219ba1828eb06938917ca0355f54c251adf050ee3d5372d6ad346ad16b26c",
+    "validate_patch.py": "7d69377425402802b46acb231b35cecb81c0550d11b8156a8533b2fbce7e3952"
+  },
+  "caller_unchanged_during_test": true,
+  "official_feedback_read": false,
+  "other_model_scope": "Four routing-interface source files only; no papers, graders, solutions or jobs.",
+  "limits": [
+    "Synthetic route tests stub chrome/Lean-link transforms; full Worker build and browser smoke remain integrator gates.",
+    "No Lean, full glossary gate, manuscript rendering, deployment, or live verification performed.",
+    "The separate submitted glossary-coverage claim must be resolved by the named integrator."
+  ]
+}
