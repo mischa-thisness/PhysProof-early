@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-17T07:54:12Z",
+  "generated_at": "2026-10-17T08:45:13Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -50,8 +50,8 @@
       "class": "attackable",
       "verdict": "GREEN",
       "raw_verdict": "GREEN",
-      "attempts": 11,
-      "real_attempts": 8,
+      "attempts": 12,
+      "real_attempts": 9,
       "distinct_families": 4,
       "probes": 3,
       "mathlib_searches": 1,
@@ -60,7 +60,7 @@
       "ladder_max_step": 8,
       "family_counts": {
         "mathlib-lookup": 1,
-        "decomposition": 6,
+        "decomposition": 7,
         "direct": 1,
         "verification": 2,
         "legacy": 1
@@ -72,7 +72,8 @@
         957,
         958,
         960,
-        961
+        961,
+        962
       ],
       "unmet": []
     },
@@ -1054,44 +1055,6 @@
       "unmet": []
     },
     {
-      "name": "theorem Wightman_massGap_implies_OS_massGap",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 2068,
-      "status": "open",
-      "difficulty": "very-hard",
-      "tags": [
-        "likely-bug"
-      ],
-      "class": "statement_finding",
-      "verdict": "N/A",
-      "raw_verdict": "N/A",
-      "attempts": 27,
-      "real_attempts": 23,
-      "distinct_families": 4,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 3,
-      "postmortem_written": true,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "verification": 4,
-        "decomposition": 3,
-        "brute": 19,
-        "direct": 1
-      },
-      "sessions_touched": [
-        655,
-        674,
-        711,
-        790,
-        826,
-        904,
-        920,
-        960
-      ],
-      "unmet": []
-    },
-    {
       "name": "theorem self_verification_chain",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
       "line": 574,
@@ -1125,6 +1088,45 @@
         904,
         920,
         957
+      ],
+      "unmet": []
+    },
+    {
+      "name": "theorem Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 2068,
+      "status": "open",
+      "difficulty": "very-hard",
+      "tags": [
+        "likely-bug"
+      ],
+      "class": "statement_finding",
+      "verdict": "N/A",
+      "raw_verdict": "N/A",
+      "attempts": 28,
+      "real_attempts": 24,
+      "distinct_families": 4,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 3,
+      "postmortem_written": true,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "verification": 4,
+        "decomposition": 4,
+        "brute": 19,
+        "direct": 1
+      },
+      "sessions_touched": [
+        655,
+        674,
+        711,
+        790,
+        826,
+        904,
+        920,
+        960,
+        962
       ],
       "unmet": []
     },

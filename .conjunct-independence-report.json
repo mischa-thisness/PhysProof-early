@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T07:07:00.429907+00:00",
+  "generated": "2026-10-17T07:57:11.438882+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -11476,6 +11476,40 @@
       "reading": "advertised as 11 components but only 10 distinct values are supplied"
     },
     {
+      "name": "C1PathOn.const",
+      "file": "PhysProof/Geometry/FiberBundle/PlanarPathLift.lean",
+      "line": 504,
+      "assigned_fields": 8,
+      "distinct_values": 6,
+      "duplicates": [
+        {
+          "value": "continuousOn_const",
+          "fields": [
+            "cont_vx",
+            "cont_vy"
+          ]
+        }
+      ],
+      "reading": "advertised as 8 components but only 6 distinct values are supplied"
+    },
+    {
+      "name": "zero",
+      "file": "PhysProof/Geometry/FiberBundle/PlanarPathLift.lean",
+      "line": 537,
+      "assigned_fields": 6,
+      "distinct_values": 3,
+      "duplicates": [
+        {
+          "value": "continuous_const",
+          "fields": [
+            "cont\u2081",
+            "cont\u2082"
+          ]
+        }
+      ],
+      "reading": "advertised as 6 components but only 3 distinct values are supplied"
+    },
+    {
       "name": "constPlanar",
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
       "line": 1944,
@@ -11769,7 +11803,7 @@
   ],
   "stats": {
     "files_scanned": 761,
-    "declarations_scanned": 19062,
+    "declarations_scanned": 19101,
     "predicates_with_arity_ge_3": 137,
     "arity_earned": 1,
     "arity_partially_earned": 0,
@@ -11777,7 +11811,7 @@
     "predicates_with_suspicious_pairs": 10,
     "theorem_conjunctions_seen": 472,
     "theorem_conjunctions_flagged": 20,
-    "instance_duplicate_components": 54,
-    "total_findings": 84
+    "instance_duplicate_components": 56,
+    "total_findings": 86
   }
 }

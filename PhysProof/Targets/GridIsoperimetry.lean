@@ -436,6 +436,91 @@ theorem vonNeumannEntropy_biUnion_le_half_log_sum_boundary_sq {q : ℕ} (Ω : St
   exact (vonNeumannEntropy_le_half_log_boundary_sq Ω hΩ (s.biUnion f)).trans
     (mul_le_mul_of_nonneg_left hsq (by positivity))
 
+/-- **Posimodularity (set-difference submodularity) of the grid boundary.** For any two grid
+regions `A, B`, `boundary (A \ B) + boundary (B \ A) ≤ boundary A + boundary B`. -/
+theorem boundary_sdiff_add_boundary_sdiff_le (A B : Finset (Vertex L)) :
+    boundary (A \ B) + boundary (B \ A) ≤ boundary A + boundary B := by
+  have hsub := boundary_submodular A (Bᶜ)
+  have hsdiff1 : A ∩ Bᶜ = A \ B := (Finset.sdiff_eq_inter_compl A B).symm
+  have hsdiff2 : (A ∪ Bᶜ)ᶜ = B \ A := by
+    ext v
+    simp [and_comm]
+  have hcompl1 : boundary (A ∪ Bᶜ) = boundary (B \ A) := by
+    rw [← boundary_compl (A ∪ Bᶜ), hsdiff2]
+  have hcompl2 : boundary (Bᶜ) = boundary B := boundary_compl B
+  rw [hsdiff1, hcompl1, hcompl2] at hsub
+  linarith
+
+/-- **Set-difference subadditivity of the grid boundary.** -/
+theorem boundary_sdiff_le (A B : Finset (Vertex L)) :
+    boundary (A \ B) ≤ boundary A + boundary B := by
+  linarith [boundary_sdiff_add_boundary_sdiff_le A B, boundary_nonneg (B \ A)]
+
+/-- **Symmetric-difference subadditivity of the grid boundary.** Posimodularity tightens the
+naive factor-2 bound on `symmDiff A B = (A \ B) ∪ (B \ A)` to `boundary A + boundary B`. -/
+theorem boundary_symmDiff_le (A B : Finset (Vertex L)) :
+    boundary (symmDiff A B) ≤ boundary A + boundary B := by
+  have hdef : symmDiff A B = (A \ B) ∪ (B \ A) := rfl
+  rw [hdef]
+  linarith [boundary_union_le (A \ B) (B \ A), boundary_sdiff_add_boundary_sdiff_le A B]
+
+/-- **Triangle inequality for the grid boundary with respect to symmetric difference.** -/
+theorem boundary_le_add_boundary_symmDiff (A B : Finset (Vertex L)) :
+    boundary A ≤ boundary B + boundary (symmDiff A B) := by
+  have hid : symmDiff B (symmDiff A B) = A := by
+    ext v
+    simp only [Finset.mem_symmDiff]
+    tauto
+  have h := boundary_symmDiff_le B (symmDiff A B)
+  rwa [hid] at h
+
+/-- **Reverse triangle inequality (Lipschitz stability) for the grid boundary:**
+`|boundary A - boundary B| ≤ boundary (symmDiff A B)`. -/
+theorem abs_boundary_sub_boundary_le_boundary_symmDiff (A B : Finset (Vertex L)) :
+    |boundary A - boundary B| ≤ boundary (symmDiff A B) := by
+  have h1 := boundary_le_add_boundary_symmDiff A B
+  have h2 := boundary_le_add_boundary_symmDiff B A
+  have hcomm : symmDiff B A = symmDiff A B := by
+    ext v
+    simp only [Finset.mem_symmDiff]
+    tauto
+  rw [hcomm] at h2
+  exact abs_sub_le_iff.mpr ⟨by linarith, by linarith⟩
+
+/-- **Two-region intersection entropy bound.** The entanglement entropy of `A ∩ B` is bounded by
+`(log q / 2) * (boundary A + boundary B)²`. -/
+theorem vonNeumannEntropy_inter_le_half_log_add_boundary_sq {q : ℕ} (Ω : State L q)
+    (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) :
+    vonNeumannEntropy Ω (A ∩ B) ≤ (Real.log q / 2) * (boundary A + boundary B) ^ 2 := by
+  have hsub : boundary (A ∩ B) ≤ boundary A + boundary B := boundary_inter_le A B
+  have hsq : boundary (A ∩ B) ^ 2 ≤ (boundary A + boundary B) ^ 2 :=
+    sq_le_sq' (by linarith [boundary_nonneg A, boundary_nonneg B, boundary_nonneg (A ∩ B)]) hsub
+  exact (vonNeumannEntropy_le_half_log_boundary_sq Ω hΩ (A ∩ B)).trans
+    (mul_le_mul_of_nonneg_left hsq (by positivity))
+
+/-- **Set-difference entropy bound.** The entanglement entropy of `A \ B` is bounded by
+`(log q / 2) * (boundary A + boundary B)²`. -/
+theorem vonNeumannEntropy_sdiff_le_half_log_add_boundary_sq {q : ℕ} (Ω : State L q)
+    (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) :
+    vonNeumannEntropy Ω (A \ B) ≤ (Real.log q / 2) * (boundary A + boundary B) ^ 2 := by
+  have hsub : boundary (A \ B) ≤ boundary A + boundary B := boundary_sdiff_le A B
+  have hsq : boundary (A \ B) ^ 2 ≤ (boundary A + boundary B) ^ 2 :=
+    sq_le_sq' (by linarith [boundary_nonneg A, boundary_nonneg B, boundary_nonneg (A \ B)]) hsub
+  exact (vonNeumannEntropy_le_half_log_boundary_sq Ω hΩ (A \ B)).trans
+    (mul_le_mul_of_nonneg_left hsq (by positivity))
+
+/-- **Symmetric-difference entropy bound.** The entanglement entropy of `symmDiff A B` is bounded by
+`(log q / 2) * (boundary A + boundary B)²`. -/
+theorem vonNeumannEntropy_symmDiff_le_half_log_add_boundary_sq {q : ℕ} (Ω : State L q)
+    (hΩ : ‖Ω‖ = 1) (A B : Finset (Vertex L)) :
+    vonNeumannEntropy Ω (symmDiff A B) ≤ (Real.log q / 2) * (boundary A + boundary B) ^ 2 := by
+  have hsub : boundary (symmDiff A B) ≤ boundary A + boundary B := boundary_symmDiff_le A B
+  have hsq : boundary (symmDiff A B) ^ 2 ≤ (boundary A + boundary B) ^ 2 :=
+    sq_le_sq'
+      (by linarith [boundary_nonneg A, boundary_nonneg B, boundary_nonneg (symmDiff A B)]) hsub
+  exact (vonNeumannEntropy_le_half_log_boundary_sq Ω hΩ (symmDiff A B)).trans
+    (mul_le_mul_of_nonneg_left hsq (by positivity))
+
 /-! ## Tests and controls -/
 
 /-- Tightness at `L = 2`: the full row `{(0, 0), (0, 1)}` has boundary `2` and
@@ -467,6 +552,14 @@ example : vonNeumannEntropy bellGridState (∅ : Finset (Vertex 2)) = 0 :=
 example : boundary (({(0, 0)} : Finset (Vertex 2)) ∪ {(0, 1)}) ≤
     boundary ({(0, 0)} : Finset (Vertex 2)) + boundary ({(0, 1)} : Finset (Vertex 2)) :=
   boundary_union_le _ _
+
+example : boundary (symmDiff ({(0, 0)} : Finset (Vertex 2)) {(0, 1)}) ≤
+    boundary ({(0, 0)} : Finset (Vertex 2)) + boundary ({(0, 1)} : Finset (Vertex 2)) :=
+  boundary_symmDiff_le _ _
+
+example : |boundary ({(0, 0)} : Finset (Vertex 2)) - boundary ({(0, 1)} : Finset (Vertex 2))| ≤
+    boundary (symmDiff ({(0, 0)} : Finset (Vertex 2)) {(0, 1)}) :=
+  abs_boundary_sub_boundary_le_boundary_symmDiff _ _
 
 -- PROBE 1 (verbatim)
 set_option linter.style.longLine false in
@@ -501,6 +594,14 @@ example (C : ℝ) (h : ∀ (hv : Vertex 2 → Operator 2 2) (he : Edge 2 → Ope
 #check boundary_submodular
 #check boundary_biUnion_le
 #check vonNeumannEntropy_biUnion_le_half_log_sum_boundary_sq
+#check boundary_sdiff_add_boundary_sdiff_le
+#check boundary_sdiff_le
+#check boundary_symmDiff_le
+#check boundary_le_add_boundary_symmDiff
+#check abs_boundary_sub_boundary_le_boundary_symmDiff
+#check vonNeumannEntropy_inter_le_half_log_add_boundary_sq
+#check vonNeumannEntropy_sdiff_le_half_log_add_boundary_sq
+#check vonNeumannEntropy_symmDiff_le_half_log_add_boundary_sq
 assert_pure_kernel exists_flip_aux
 assert_pure_kernel exists_flip
 assert_pure_kernel exists_rowEdge_crossing
@@ -531,5 +632,13 @@ assert_pure_kernel boundary_inter_le
 assert_pure_kernel boundary_biUnion_le
 assert_pure_kernel vonNeumannEntropy_union_le_half_log_add_boundary_sq
 assert_pure_kernel vonNeumannEntropy_biUnion_le_half_log_sum_boundary_sq
+assert_pure_kernel boundary_sdiff_add_boundary_sdiff_le
+assert_pure_kernel boundary_sdiff_le
+assert_pure_kernel boundary_symmDiff_le
+assert_pure_kernel boundary_le_add_boundary_symmDiff
+assert_pure_kernel abs_boundary_sub_boundary_le_boundary_symmDiff
+assert_pure_kernel vonNeumannEntropy_inter_le_half_log_add_boundary_sq
+assert_pure_kernel vonNeumannEntropy_sdiff_le_half_log_add_boundary_sq
+assert_pure_kernel vonNeumannEntropy_symmDiff_le_half_log_add_boundary_sq
 assert_pure_kernel isoperimetry_equality_two_by_two
 end PhysProof.GridAreaLaw
