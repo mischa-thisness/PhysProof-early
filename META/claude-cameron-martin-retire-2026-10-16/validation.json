@@ -1,0 +1,90 @@
+{
+  "task": "claude-cameron-martin-retire-2026-10-16: Retire cameron_martin_withDensity_axiom by a same-name same-statement private theorem (complex MGF continuation + Measure.ext_of_charFun)",
+  "author": "Claude Fable worker loop",
+  "session_id": null,
+  "base": "3479d4c7cdfd03d268be539c6ee3ae0a54bd839b",
+  "branch": "claude/cameron-martin-retire",
+  "scope": [
+    "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+    "PhysProof/Axioms/MathLibDebt.lean",
+    "META/claude-cameron-martin-retire-2026-10-16"
+  ],
+  "files_changed": [
+    "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+    "PhysProof/Axioms/MathLibDebt.lean",
+    "META/claude-cameron-martin-retire-2026-10-16/validation.json",
+    "META/claude-cameron-martin-retire-2026-10-16/README.md",
+    "META/claude-cameron-martin-retire-2026-10-16/SHA256SUMS",
+    "META/claude-cameron-martin-retire-2026-10-16/scratch-record-CM1.lean.txt",
+    "META/claude-cameron-martin-retire-2026-10-16/build-Cylindrical.log.gz",
+    "META/claude-cameron-martin-retire-2026-10-16/build-GaussianMeasure.log.gz",
+    "META/claude-cameron-martin-retire-2026-10-16/build-MathLibDebt.log.gz",
+    "META/claude-cameron-martin-retire-2026-10-16/build-ReflectionPositivity.log.gz"
+  ],
+  "declarations": [
+    "PhysProof.cameronMartinDensity_toReal (new theorem)",
+    "PhysProof.cameronMartinDensity_lt_top (new theorem)",
+    "PhysProof.cameronMartinDensity_toReal_mul_exp (new theorem)",
+    "PhysProof.isProbabilityMeasure_withDensity_cameronMartinDensity (new theorem)",
+    "PhysProof.GaussianMeasure.mgf_inner_withDensity (new theorem)",
+    "PhysProof.GaussianMeasure.integrableExpSet_inner_withDensity (new theorem)",
+    "PhysProof.GaussianMeasure.charFun_withDensity (new theorem)",
+    "PhysProof.GaussianMeasure.charFun_map_translate (new theorem)",
+    "PhysProof.cameron_martin_withDensity_axiom (private axiom -> private theorem; name and statement byte-identical)",
+    "PhysProof.cameron_martin_withDensity (unchanged statement; now pure kernel)",
+    "PhysProof.cameron_martin (unchanged statement; now pure kernel)"
+  ],
+  "declaration_name_deviation": "The plan suggested mgf_inner_eq / integrableExpSet_univ / integral_exp_add_mul_I on mu itself. The proof instead works directly with the reweighted measure nu = mu.withDensity rho_k (its real mgf is computed from the mgf field at the tilted direction k + t*xi), which makes the complex-shifted integral integral_exp_add_mul_I unnecessary; the names mgf_inner_withDensity / integrableExpSet_inner_withDensity record that. charFun_withDensity, charFun_map_translate, cameron_martin_withDensity_axiom, cameron_martin_withDensity, cameron_martin are as specified.",
+  "build_commands": [
+    "cd /home/mischa/projects/PhysProof/.worktrees/claude-cameron-martin-retire && LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Analysis.FunctionalIntegral.GaussianMeasure",
+    "cd /home/mischa/projects/PhysProof/.worktrees/claude-cameron-martin-retire && LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Axioms.MathLibDebt",
+    "cd /home/mischa/projects/PhysProof/.worktrees/claude-cameron-martin-retire && LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity",
+    "cd /home/mischa/projects/PhysProof/.worktrees/claude-cameron-martin-retire && LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Analysis.Measure.Cylindrical"
+  ],
+  "build_exit": {
+    "GaussianMeasure": 0,
+    "MathLibDebt": 0,
+    "ReflectionPositivity": 0,
+    "Cylindrical": 0
+  },
+  "build_log": [
+    {
+      "path": "META/claude-cameron-martin-retire-2026-10-16/build-Cylindrical.log.gz",
+      "sha256": "84e3ff159dc7d52ca1c83200646dad50943bd725babca19bfd2a8549ca532302"
+    },
+    {
+      "path": "META/claude-cameron-martin-retire-2026-10-16/build-GaussianMeasure.log.gz",
+      "sha256": "c92e4a7bdb633f9f48e3267ded4899bdfc36fa29ea4212e0a7dd5aee7e8160f6"
+    },
+    {
+      "path": "META/claude-cameron-martin-retire-2026-10-16/build-MathLibDebt.log.gz",
+      "sha256": "22929a15ac79a6b08851b12e64ee392fab54ad0d1870b905a97e0ce210714095"
+    },
+    {
+      "path": "META/claude-cameron-martin-retire-2026-10-16/build-ReflectionPositivity.log.gz",
+      "sha256": "b3de7d4fbb6bfef0eee4c8320f8d639a652eeedb784014427bf58dffa83ff241"
+    }
+  ],
+  "build_warnings": "11 warnings in the GaussianMeasure build, all pre-existing at base (two `show` linter hits at lines 446/474 inside placeholder_unconditional, nine >100-char frontmatter/prose lines; the set of long lines is identical to base shifted by the three new import lines). No warning originates in the new code.",
+  "axioms": {
+    "cameron_martin_withDensity_axiom (private theorem)": "'_private.PhysProof.Analysis.FunctionalIntegral.GaussianMeasure.0.PhysProof.cameron_martin_withDensity_axiom' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "GaussianMeasure.mgf_inner_withDensity": "'PhysProof.GaussianMeasure.mgf_inner_withDensity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "GaussianMeasure.integrableExpSet_inner_withDensity": "'PhysProof.GaussianMeasure.integrableExpSet_inner_withDensity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "GaussianMeasure.charFun_withDensity": "'PhysProof.GaussianMeasure.charFun_withDensity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "GaussianMeasure.charFun_map_translate": "'PhysProof.GaussianMeasure.charFun_map_translate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "cameron_martin_withDensity": "'PhysProof.cameron_martin_withDensity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "cameron_martin": "'PhysProof.cameron_martin' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "note": "cameronMartinDensity_toReal, cameronMartinDensity_lt_top, cameronMartinDensity_toReal_mul_exp, isProbabilityMeasure_withDensity_cameronMartinDensity carry assert_pure_kernel pins (build-gated) but no #print axioms line; the printed lines above are copied verbatim from build-GaussianMeasure.log.gz (lines 3863-3875, Lean wraps two of them across three lines)."
+  },
+  "sorry_count": 0,
+  "pins": "assert_no_sorry + assert_pure_kernel on cameron_martin_withDensity_axiom; assert_pure_kernel on the eight new theorems and on cameron_martin_withDensity and cameron_martin; two inline `example` controls (measure equality applied to a set; k = 0 collapses charFun_withDensity to the charFunction field).",
+  "remaining_work": "None in the Lean scope. Integrator follow-ups: regenerate the dotfile stores that still list the name as an axiom (.axiom-dependency-matrix.json, .axiom-stratification.json, .axiom-discharge-report.json, .axiom-closure-census.json, .genuine-closure-report.json, .file-confidence-shards/E.*); docs/YANG-MILLS-CONSTRUCTION.md prose and dashboard numbers (frontmatter integrity/findings fields untouched).",
+  "limits": "NOT claimed: any Cameron-Martin statement on non-separable H (the s919 countermodel stands; [SecondCountableTopology H] is genuinely consumed by Measure.ext_of_charFun). NOT claimed: the converse (translations outside Set.range C are singular), Feldman-Hajek, or existence of Gaussian measures with a given trace-class covariance; the structure GaussianMeasure is consumed as given, its mgf and charFunction fields are the only inputs. NOT claimed: that the [MeasurableAdd H] binder is needed (it is retained for byte-identical statement; the proof does not use it). The frontmatter integrity/findings/contagion numbers were not edited.",
+  "integrator_requests": [
+    "No PhysProof.lean change needed: the module is already imported at the root (no new module was created).",
+    "Shared-ledger edit to accept or redo: PhysProof/Axioms/MathLibDebt.lean, the single entry \"cameron_martin_withDensity_axiom\" (registry string kept; a dated RETIRED comment added following the freeScalarField_spectralMeasureH_axiom precedent).",
+    "Regenerate axiom census / stratification / closure-report dotfiles so the name is reclassified from axiom to theorem.",
+    "Update docs/YANG-MILLS-CONSTRUCTION.md prose and any dashboard count that still describes the identity as an axiom."
+  ],
+  "recorded_at": "2026-10-17T04:28:58Z"
+}
