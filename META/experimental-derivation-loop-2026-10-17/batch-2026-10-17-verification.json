@@ -1,0 +1,226 @@
+{
+  "observed_at_utc": "2026-10-17T17:01:13.334149+00:00",
+  "result": "PASS",
+  "source_scopes_disjoint": true,
+  "lanes": [
+    {
+      "task": "fqhe-partition-noise-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "75afc2f4b4f125f24a91e1e3decd0d0d66684e9d",
+      "branch": "codex/fqhe-partition-noise",
+      "worktree": "/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof",
+      "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "75afc2f4b4f125f24a91e1e3decd0d0d66684e9d",
+        "79b86fd9eaa0e8c09d77d79a60bc8140a973b067"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/CondensedMatter/PartitionNoise.lean",
+        "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/CondensedMatter/PartitionNoise.lean": "e7a028d834e73d1dd92f3d27fd6691b7d01907a37accf067311705d118be0763",
+        "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean": "0bcdf2d8b90116e716b0697c1691f87ba4a487e373f4cbdbb26b58c1d2bdf590",
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+        "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/fqhe-partition-noise-2026-10-17/report.md",
+          "sha256": "03fe8b76cafc56e53bfc866859925c1e88397301ce8930ee06cd790862a733bd"
+        },
+        {
+          "path": "META/fqhe-partition-noise-2026-10-17/build-receipt.json",
+          "sha256": "020f71ad7812d4b20d8ab98343af270c304778a1da77dc18743afe899f79956b"
+        },
+        {
+          "path": "META/fqhe-partition-noise-2026-10-17/preservation.json",
+          "sha256": "d4b7459ee1fbc0dcde415ae2c36b260af232e32bd98aa352b017a86c501b80e3"
+        },
+        {
+          "path": "META/fqhe-partition-noise-2026-10-17/review.json",
+          "sha256": "7569fd75e12237de6bb7946d8b8d4651d15323cd486a93edf4c8d2c68ec4a729"
+        },
+        {
+          "path": "META/fqhe-partition-noise-2026-10-17/handoff.json",
+          "sha256": "4787beada2102954abe1d4209b8c249a3ed4dc72bdec44db39a26554ae8de538"
+        }
+      ],
+      "full_build_log": "META/fqhe-partition-noise-2026-10-17/build-full-01.log.gz",
+      "full_build_gzip_sha256": "de0a197d37aeaae511e2e98462aa7a8eafa109cdcf76e1da3c162917e1e98797",
+      "full_build_raw_sha256": "67c3ac8629fe8d6d9c0d4b4439031cd83fd25d42bd0d658110390cbbf01c3107",
+      "full_build": "PASS: 9080 jobs and root lint summary, incremental private cache"
+    },
+    {
+      "task": "neutron-gravity-phase-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "498764ff6c19395f0a6e06cd11894c6f24f85f2e",
+      "branch": "codex/neutron-gravity-phase",
+      "worktree": "/home/mischa/.codex/worktrees/neutron-gravity-phase/PhysProof",
+      "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "498764ff6c19395f0a6e06cd11894c6f24f85f2e"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/Quantum/NeutronGravityPhase.lean",
+        "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/NeutronGravityPhase.lean": "b7894288380ab5921b4e1b55cebf736331d4f85fe255ed6d2f28bc14c9e85c16",
+        "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean": "e277bdd7199bca979175570b3c7ec6cfffc7cb61c3c39394a4fb283b51431376"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/neutron-gravity-phase-2026-10-17/validation.json",
+          "sha256": "944665feeb6334e8aaa563411c446dd4463dcd8c0ba62304a38960cc42161d26"
+        },
+        {
+          "path": "META/neutron-gravity-phase-2026-10-17/handoff.md",
+          "sha256": "a2dd69e9d22060b68c5bf065ee357de61d5b51bfc5e40b37e04516232ac06021"
+        },
+        {
+          "path": "META/neutron-gravity-phase-2026-10-17/review.json",
+          "sha256": "ad8d7409aa3651bf518f04f3e36d0c4fb4f57936763468cc5d6102039d67ad2f"
+        },
+        {
+          "path": "META/neutron-gravity-phase-2026-10-17/build-evidence.json",
+          "sha256": "fe7b2d7338eddb0f44aeb42353378cce8c051ecca5e95af80f9dda9856a0254b"
+        },
+        {
+          "path": "META/neutron-gravity-phase-2026-10-17/build-05-full.log.gz",
+          "sha256": "b655440933ed9ccf6ada395060a66f473610922198b38c27f5d7b0c2995b40f1"
+        },
+        {
+          "path": "META/neutron-gravity-phase-2026-10-17/scoped-checks.json",
+          "sha256": "d18a036e169cdb46bfbe5e1891b5ac8a3a8f9eae88c66c3f7649b5c6ab6791f6"
+        }
+      ],
+      "full_build_log": "META/neutron-gravity-phase-2026-10-17/build-05-full.log.gz",
+      "full_build_gzip_sha256": "b655440933ed9ccf6ada395060a66f473610922198b38c27f5d7b0c2995b40f1",
+      "full_build_raw_sha256": "5d19e286a3e07fb7ea25e005dc78992fc2f149dd831615dd87c609e67a1bab60",
+      "full_build": "PASS: 9080 jobs and root lint summary, incremental private cache"
+    },
+    {
+      "task": "semiclassical-photon-counting-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "6fe3357cd14e9e33dbc41668ed5dd77afdf9c127",
+      "branch": "codex/semiclassical-photon-counting",
+      "worktree": "/home/mischa/.codex/worktrees/semiclassical-photon-counting/PhysProof",
+      "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "6fe3357cd14e9e33dbc41668ed5dd77afdf9c127",
+        "59b4301982d097bb930e75f41a34ff37f5f03e60"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/Quantum/SemiclassicalPhotonCounting.lean",
+        "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/SemiclassicalPhotonCounting.lean": "7ba6b3a805ec048ce461cda82a585ae91bb292646572bcbf01e7e1cca65514bb",
+        "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean": "8e67f77311be177da4f2a50f17a1a2e3c6dbda33c4a30991bf095a8808bdbe84",
+        "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean": "52e366386c980c75e3863b326b17983c0808dbd83543f0891d5353f068a4c63b"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/semiclassical-photon-counting-2026-10-17/report.md",
+          "sha256": "7576f57670bd718d0c362cf8b4d6d1c58f2368bdbfe465006f15bdd68bbf25c0"
+        },
+        {
+          "path": "META/semiclassical-photon-counting-2026-10-17/validation.json",
+          "sha256": "59e7db8a4ef984a38e9cbea26117da1664741d1acfd35c33cd020ab4b9405fe2"
+        },
+        {
+          "path": "META/semiclassical-photon-counting-2026-10-17/preservation.json",
+          "sha256": "43365cbb3d7a81c42ce6c094566cbcb64b6cfdc82a141a21c08fd9945a54e19a"
+        },
+        {
+          "path": "META/semiclassical-photon-counting-2026-10-17/source-review.json",
+          "sha256": "5818ae5c49a794d56b2bd0cd4b1623d4982551920c0f2b9d4bf39ff0e899dea0"
+        },
+        {
+          "path": "META/semiclassical-photon-counting-2026-10-17/build-05.log",
+          "sha256": "637efb9397e1478343d808ad2562d5214df89bf170571b780b0f861f2379ded6"
+        },
+        {
+          "path": "META/semiclassical-photon-counting-2026-10-17/full-build-followup.md",
+          "sha256": "c57580c5c60a6bb32d353c601d40a034adc7d755ffdddef2727f5f2e8f29542a"
+        },
+        {
+          "path": "META/semiclassical-photon-counting-2026-10-17/full-build-followup.json",
+          "sha256": "7ee8a1ad03c3c50fddedf6674da323d6ab7dbe63418c9a24e14fd9e922c2f664"
+        },
+        {
+          "path": "META/semiclassical-photon-counting-2026-10-17/full-build-06.log.gz",
+          "sha256": "993a669e6fa3bd9bd1e833fce69666aa2fafb8c5568bf5c54d8d24957ef8d99c"
+        }
+      ],
+      "full_build_log": "META/semiclassical-photon-counting-2026-10-17/full-build-06.log.gz",
+      "full_build_gzip_sha256": "993a669e6fa3bd9bd1e833fce69666aa2fafb8c5568bf5c54d8d24957ef8d99c",
+      "full_build_raw_sha256": "d194840fca31d31fdf44bda4078a342f243f7a47f03cc9ca6b558f45aef42df8",
+      "full_build": "PASS: 9080 jobs and root lint summary, incremental private cache"
+    },
+    {
+      "task": "sorkin-detector-response-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "1009a061d85b7de9e0a2eba192d5f32652cf825c",
+      "branch": "codex/sorkin-detector-response",
+      "worktree": "/home/mischa/.codex/worktrees/sorkin-detector-response/PhysProof",
+      "base": "5dd1fec875bca46e4a78c1936f4999d69168072e",
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "1009a061d85b7de9e0a2eba192d5f32652cf825c"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/Quantum/SorkinDetectorResponse.lean",
+        "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/SorkinDetectorResponse.lean": "95d4c62fdadb7cf13d4da837b03881da9e01c62f00f1c6aeb6550c72bdaa5a72",
+        "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean": "563c35dd225fdbbbb0d6ad795de16e0166ec37ad14719fcdba8aa6c5a14dcc31"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/sorkin-detector-response-2026-10-17/report.md",
+          "sha256": "71767e0cd2adcb685712a6ac6a13ddb455a091e12082a3b08cefa6653cd8def8"
+        },
+        {
+          "path": "META/sorkin-detector-response-2026-10-17/validation.json",
+          "sha256": "1b4bb8ff9ae72d39b4176a58f846716f1fc45292c492a8f9d41fb13435bb8975"
+        },
+        {
+          "path": "META/sorkin-detector-response-2026-10-17/review.json",
+          "sha256": "ea07be66dda9dd794b6a2bba74ffe5b34effef5c12c8f614f074418bf43a8547"
+        },
+        {
+          "path": "META/sorkin-detector-response-2026-10-17/preservation.json",
+          "sha256": "a172322c14e613dabfed0e70ba5fdab8de69218d7c630c46bc514922136985a4"
+        },
+        {
+          "path": "META/sorkin-detector-response-2026-10-17/reflection.md",
+          "sha256": "8a56685f4795dfbd54440ee855be62a5588efc70c75c9c3584ab0fd26b439675"
+        }
+      ],
+      "full_build_log": "META/sorkin-detector-response-2026-10-17/build-final-full.log.gz",
+      "full_build_gzip_sha256": "61424733da46ef331eedefda950bed0f5418458dcf977152b280949fc0d2a7cc",
+      "full_build_raw_sha256": "b3e0b071da72eec07112e09101d95f80bd3341632daf54460004b605e3a92bc7",
+      "full_build": "PASS: 9080 jobs and root lint summary, incremental private cache"
+    }
+  ],
+  "limits": [
+    "Read-only verification of four separately built submissions, not combined integration",
+    "No fresh whole-environment kernel replay, hosted CI, publication or apparatus calibration",
+    "Registry, branch and remote states are observations and may change after this receipt"
+  ]
+}

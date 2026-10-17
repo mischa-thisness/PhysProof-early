@@ -1,0 +1,21 @@
+{
+  "recorded_at": "2026-10-17T21:40:18.123648+00:00",
+  "reviewer": "Codex /root/gemini_presence_check independent read-only subagent",
+  "task": "qd-repeated-witness-2026-10-17",
+  "status": "PASS",
+  "verifier_sha256": "d474eee4f2eb5ba89cb2daff83f736ac6cb981d409a706dc0fc3c772775ce494",
+  "full_attempt": "full04",
+  "full_jobs": 9089,
+  "full_log_sha256": "6c1bb85bc9178c5ef9eb71bb9b90380c040455ffe03d9235f67d650aabbc7201",
+  "archive_sha256": "32fbaf6e01483ef0e93481bfcbdb1f004773c5235278a66881073dae0ac89670",
+  "archive_members": 21,
+  "checks": [
+    "current/archived/reviewed final source equality",
+    "normal full command root plus both sources",
+    "log hash and root lint",
+    "wrapper exit/target sidecars",
+    "every regular archive member and manifest",
+    "target03 differing historical source/warnings preserved"
+  ],
+  "scope": "Local source-bound package, not integration or clean replay."
+}

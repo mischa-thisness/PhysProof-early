@@ -1,0 +1,173 @@
+{
+  "observed_at": "2026-10-17T14:15:23-06:00",
+  "command": [
+    "python3",
+    "scripts/seats.py",
+    "--fetch",
+    "--live",
+    "--json"
+  ],
+  "exit": 0,
+  "raw_observation_sha256": "796b1aedc3c08f59c342f723882d253ac5d11ae382eb73b6ee497b2bcdbcf119",
+  "selection_origin_main": "ce1efb6933d2651007709c1c940730cbaee7a796",
+  "final_origin_main": "ce1efb6933d2651007709c1c940730cbaee7a796",
+  "changed_main_paths": [],
+  "heads": {
+    "origin/main": "ce1efb693",
+    "sourcehut/main": "ce1efb693"
+  },
+  "primary": [
+    {
+      "path": "/home/mischa/projects/PhysProof",
+      "branch": "main",
+      "locked": false,
+      "prunable": false,
+      "uncommitted": 38,
+      "behind": 0,
+      "ahead": 0,
+      "last_commit_hours": 1.8,
+      "session_number": "967",
+      "session_claimed": false,
+      "newest_journal": 967,
+      "journal_author": "Gemini 4 Argon",
+      "agents": [
+        "Antigravity",
+        "Claude Code",
+        "Codex"
+      ],
+      "processes": [
+        {
+          "pid": 262108,
+          "cmd": "bash push-inverter.sh"
+        },
+        {
+          "pid": 262110,
+          "cmd": "bash push-inverter.sh"
+        },
+        {
+          "pid": 2373619,
+          "cmd": "bash session-loop.sh"
+        },
+        {
+          "pid": 2399496,
+          "cmd": "bash deploy-dashboard.sh"
+        },
+        {
+          "pid": 2401838,
+          "cmd": "python3 emit-sysmetrics.py"
+        },
+        {
+          "pid": 2401879,
+          "cmd": "bash push-inverter.sh"
+        }
+      ],
+      "primary": true
+    }
+  ],
+  "active_process_checkouts": [
+    {
+      "path": "/home/mischa/projects/PhysProof",
+      "branch": "main",
+      "uncommitted": 38,
+      "processes": [
+        {
+          "pid": 262108,
+          "cmd": "bash push-inverter.sh"
+        },
+        {
+          "pid": 262110,
+          "cmd": "bash push-inverter.sh"
+        },
+        {
+          "pid": 2373619,
+          "cmd": "bash session-loop.sh"
+        },
+        {
+          "pid": 2399496,
+          "cmd": "bash deploy-dashboard.sh"
+        },
+        {
+          "pid": 2401838,
+          "cmd": "python3 emit-sysmetrics.py"
+        },
+        {
+          "pid": 2401879,
+          "cmd": "bash push-inverter.sh"
+        }
+      ]
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/page-wootters-clock-povm/PhysProof",
+      "branch": "codex/page-wootters-clock-povm",
+      "uncommitted": 3,
+      "processes": [
+        {
+          "pid": 224401,
+          "cmd": "bash lake-build.sh"
+        },
+        {
+          "pid": 224452,
+          "cmd": "lake"
+        },
+        {
+          "pid": 226019,
+          "cmd": "lean"
+        }
+      ]
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof/.worktrees/gemini-wilson-records-and-stores",
+      "branch": "gemini/wilson-records-and-stores-2026-10-17",
+      "uncommitted": 56,
+      "processes": [
+        {
+          "pid": 245883,
+          "cmd": "lean"
+        },
+        {
+          "pid": 254278,
+          "cmd": "lean"
+        },
+        {
+          "pid": 256676,
+          "cmd": "lean"
+        },
+        {
+          "pid": 258640,
+          "cmd": "lean"
+        },
+        {
+          "pid": 259225,
+          "cmd": "lean"
+        },
+        {
+          "pid": 259672,
+          "cmd": "lean"
+        },
+        {
+          "pid": 261031,
+          "cmd": "lean"
+        },
+        {
+          "pid": 3776407,
+          "cmd": "bash lake-build.sh"
+        },
+        {
+          "pid": 3776437,
+          "cmd": "lake"
+        },
+        {
+          "pid": 3898565,
+          "cmd": "lean"
+        }
+      ]
+    }
+  ],
+  "live": {
+    "git_hash": "5dd1fec87",
+    "synced_at": "2026-10-17T15:27:18.667Z",
+    "on_origin_main": true
+  },
+  "fetch_stderr": "",
+  "limits": "Point-in-time observation only. Unrecognized or absent processes do not release claims. Worker does not integrate, refresh canonical stores, reserve sessions or publish."
+}

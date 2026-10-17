@@ -1,0 +1,10 @@
+{
+  "reviewer": "Codex QD density witness worker",
+  "initial_status": "fix_required",
+  "before_sha256": "522b7e3dafbdc211e6db2a0ebdde941999619033a2b6c081467b64c2ac04bfa2",
+  "finding": "Verifier accepted --no-build or arbitrary flags if logs otherwise looked like full builds. Independent review required explicitly rejecting preflight flags. The initial 23 negative and 2 positive fixtures remain preserved in verifier-selftest-2043.json.",
+  "other_checks": "Requested base ancestry and expected predecessor registry dependency checks; startup/queue scientific boundaries passed",
+  "response": "Normal full command now requires exactly PhysProof plus each owned module and no duplicate arguments/flags; added no-build and arbitrary-flag adversarial fixtures; ancestry and dependency now asserted",
+  "after_sha256": "5ed89a3b95831e91da6c283a0185d1adc107e49a969532e16782ffa6cd777a2e",
+  "final_review": "pending"
+}

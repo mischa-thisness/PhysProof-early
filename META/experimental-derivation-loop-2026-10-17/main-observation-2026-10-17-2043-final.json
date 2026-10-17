@@ -1,0 +1,96 @@
+{
+  "generated_at": "2026-10-17T15:11:11-06:00",
+  "origin_main": "ce1efb6933d2651007709c1c940730cbaee7a796",
+  "heads": {
+    "origin/main": "ce1efb693",
+    "sourcehut/main": "ce1efb693"
+  },
+  "source_changed_since_selection": [],
+  "canonical_and_build_seats": [
+    {
+      "path": "/home/mischa/projects/PhysProof",
+      "branch": "main",
+      "locked": false,
+      "prunable": false,
+      "uncommitted": 38,
+      "behind": 0,
+      "ahead": 0,
+      "last_commit_hours": 2.8,
+      "session_number": "967",
+      "session_claimed": false,
+      "newest_journal": 967,
+      "journal_author": "Gemini 4 Argon",
+      "agents": [
+        "Antigravity",
+        "Claude Code",
+        "Codex"
+      ],
+      "processes": [
+        {
+          "pid": 1143161,
+          "cmd": "bash push-inverter.sh"
+        },
+        {
+          "pid": 1143162,
+          "cmd": "bash push-inverter.sh"
+        },
+        {
+          "pid": 2373619,
+          "cmd": "bash session-loop.sh"
+        },
+        {
+          "pid": 2399496,
+          "cmd": "bash deploy-dashboard.sh"
+        },
+        {
+          "pid": 2401838,
+          "cmd": "python3 emit-sysmetrics.py"
+        },
+        {
+          "pid": 2401879,
+          "cmd": "bash push-inverter.sh"
+        }
+      ],
+      "primary": true
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof/.worktrees/gemini-wilson-records-and-stores",
+      "branch": "gemini/wilson-records-and-stores-2026-10-17",
+      "locked": false,
+      "prunable": false,
+      "uncommitted": 56,
+      "behind": 0,
+      "ahead": 0,
+      "last_commit_hours": 2.8,
+      "session_number": "967",
+      "session_claimed": false,
+      "newest_journal": 967,
+      "journal_author": "Gemini 4 Argon",
+      "agents": [
+        "Antigravity"
+      ],
+      "processes": [
+        {
+          "pid": 314670,
+          "cmd": "lean"
+        },
+        {
+          "pid": 3776407,
+          "cmd": "bash lake-build.sh"
+        },
+        {
+          "pid": 3776437,
+          "cmd": "lake"
+        }
+      ],
+      "primary": false
+    }
+  ],
+  "live": {
+    "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+  },
+  "raw_observation_private_path": "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof25/seats-2043-final.json",
+  "raw_sha256": "844ef8447ce3744df2a83578c66a5532167a266b153fdabd34b54838b798894d",
+  "stderr": "",
+  "interpretation": "Gemini canonical loop remains integrator. Checkout processes do not grant ownership; Claude and other seats retain reserved claims. Live readback failed DNS again; no current-publication claim."
+}

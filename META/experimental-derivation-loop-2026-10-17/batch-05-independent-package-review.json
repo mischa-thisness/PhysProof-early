@@ -1,0 +1,9 @@
+{
+  "reviewer": "Codex metrology detection worker /root/publication_verifier_review",
+  "current_packages": "PASS for AB53951c4e/CAS e76c7643/metrology51894a42 with exact signatures,remote,scope,source/full/archive and preservation checks",
+  "finding": "Optional full receipt fields and validation command could contradict selected final log without rejection",
+  "reproduction": "In-memory CAS full receipt.log changed to targeted-only06, log_sha256 zeros, jobs8298; original helper returned PASS for final07. Actual packages were consistent.",
+  "before_verifier_sha256": "f8374d464b17dd4b2ce7c887f79b63df1e1b056e00a6f0aecae2495639e5f0a0",
+  "resolution": "Check optional repeated attempt/log/hash/command/frozen/source/lint/jobs fields and archived wrapper exit/target sidecars for agreement; valid optional evidence fixture and ten new negative cases added",
+  "historical_record": "Pre-hardening fifth verifier snapshot retained; fourth and earlier verifiers unchanged"
+}

@@ -1,0 +1,25 @@
+{
+  "observed_at": "2026-10-17T22:08:44.513872+00:00",
+  "result": "PASS",
+  "reviewer": "Codex queue worker independent package review",
+  "verifier_sha256": "9b93783f5036fac5448285b87aabdad47b39e5eeb29db033524b6739d6a315da",
+  "source_sha256": {
+    "PhysProof/Physics/CondensedMatter/TorsionalPotentialError.lean": "238218abe292031c31b127d39c30753400fa7ddce9c2c5f3087bd0df725bbd0e",
+    "PhysProof/Validation/CondensedMatter/CasimirPotentialBridge.lean": "ef91b3ad8680c19cb08b75e02c8787a8f6d810093bf28ae7974af0e1704839f5"
+  },
+  "archive_sha256": "1ce599cd4f12be956f1fa67b94e7e26f9894798e69b3a2d5a00309405cbb8b14",
+  "archive_member_count": 30,
+  "full_log": {
+    "member": "build-full-01.log",
+    "raw_sha256": "f5c70af8c31f698d9f25319e9ea393f8bd7a856a1287736da2e544041f80ce35",
+    "jobs": 9085,
+    "source_bound": true,
+    "frozen_source": true,
+    "explicit_targets_cover_sources": true
+  },
+  "review_sha256": "0a77790a073bbaf662d6786077794b497383f666642409b47a213150133e3fb7",
+  "limits": [
+    "Local source-bound package review only; commit and remote binding awaits submission.",
+    "No clean replay, integration, publication or empirical calibration."
+  ]
+}

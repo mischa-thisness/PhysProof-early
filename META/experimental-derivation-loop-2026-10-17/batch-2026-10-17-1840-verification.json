@@ -1,0 +1,348 @@
+{
+  "observed_at_utc": "2026-10-17T19:23:02.725197+00:00",
+  "result": "PASS",
+  "source_scopes_disjoint": true,
+  "lanes": [
+    {
+      "task": "aharonov-bohm-interference-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "53951c4e27a5f26867ed0bfd20f9860238eb5ba1",
+      "branch": "codex/aharonov-bohm-interference",
+      "worktree": "/home/mischa/.codex/worktrees/aharonov-bohm-interference/PhysProof",
+      "base": "ce1efb6933d2651007709c1c940730cbaee7a796",
+      "registry_dependencies": [],
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "53951c4e27a5f26867ed0bfd20f9860238eb5ba1"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/Quantum/AharonovBohmInterference.lean",
+        "PhysProof/Validation/QuantumInfo/AharonovBohmInterferenceBridge.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/AharonovBohmInterference.lean": "5f9ab4e639db435c73bcbc4e9256abdec90787cf21388006c9aa2b687279a289",
+        "PhysProof/Validation/QuantumInfo/AharonovBohmInterferenceBridge.lean": "b7d5a8bd868924f035695ad751d8aaebc532b4ba6076cddfbb43ebe196b00746"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/aharonov-bohm-interference-2026-10-17/handoff.json",
+          "sha256": "68504a021558ebfb4c772ccd6c56008e641f0c0d6846de9e318e49387438596e"
+        },
+        {
+          "path": "META/aharonov-bohm-interference-2026-10-17/validation.json",
+          "sha256": "54bfc2e5f85e92c880ab0c5f7c0b2911a47c600bdcc794d9549299b3d25bcfb0"
+        },
+        {
+          "path": "META/aharonov-bohm-interference-2026-10-17/report.md",
+          "sha256": "9c44edd367450fa339f305f11b1452324087f698244de36970e640f6d8054c6f"
+        },
+        {
+          "path": "META/aharonov-bohm-interference-2026-10-17/full-build-receipt.json",
+          "sha256": "2ceced8bc3389552474c519e3e7bfabd026d7adceae655cb54a7128d8eebb8c9"
+        },
+        {
+          "path": "META/aharonov-bohm-interference-2026-10-17/logs-manifest.json",
+          "sha256": "d9cf00e181da331953210e4737eb2a02839d4cbc3ea343f439f291bdfb47a4b5"
+        },
+        {
+          "path": "META/aharonov-bohm-interference-2026-10-17/independent-review.json",
+          "sha256": "2446c4acd87b86347ae8771d167b2c76a0d622809ba5c8f5e7ad9edc7df27ca6"
+        }
+      ],
+      "archives": [
+        {
+          "path": "META/aharonov-bohm-interference-2026-10-17/logs.tar.gz",
+          "sha256": "f9afc9feedb7fe154ed80cd77bc91aee03c220ade83dc5486123fea12687c66d"
+        }
+      ],
+      "full_logs": [
+        {
+          "member": "build-full-02.log",
+          "raw_sha256": "2312291fabb976e9e1e65ee591d792ceb5d739d4cf9eb074a5dcf828818be461",
+          "jobs": 9081,
+          "source_bound": true,
+          "frozen_source": true,
+          "explicit_targets_cover_sources": true,
+          "archive": "META/aharonov-bohm-interference-2026-10-17/logs.tar.gz"
+        }
+      ],
+      "full_build": "PASS: retained full root log; incremental private cache"
+    },
+    {
+      "task": "branching-state-cuts-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "a391c4ea24c8fb1200fdec6910a891fd1af4dc67",
+      "branch": "codex/branching-state-cuts",
+      "worktree": "/home/mischa/.codex/worktrees/branching-state-cuts/PhysProof",
+      "base": "7d8e5b6387398971c8d1aa1cb82ec6da945fcb21",
+      "registry_dependencies": [
+        "branching-state-fidelity-2026-10-17"
+      ],
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "a391c4ea24c8fb1200fdec6910a891fd1af4dc67"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/BranchingStateCuts.lean": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+        "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean": "7c80622569fd9d3292e2777b626af959ab64c1485721349991277261531be69d"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/branching-state-cuts-2026-10-17/validation.json",
+          "sha256": "00d307dd47e0c0afb506b6e557d13dbb99add7c1e498ca1fade84719f9de9ce0"
+        },
+        {
+          "path": "META/branching-state-cuts-2026-10-17/full-build-receipt.json",
+          "sha256": "5a60db258de6478af4e072e83ae83bf177068193cd6dc98b22c93f28b00efd13"
+        },
+        {
+          "path": "META/branching-state-cuts-2026-10-17/logs-manifest.json",
+          "sha256": "0d187b6644bb91cc5639af8f7d19d0096b8fa9e59c71d360e2b2e59755ab1d14"
+        },
+        {
+          "path": "META/branching-state-cuts-2026-10-17/logs.tar.gz",
+          "sha256": "495f71ca956a27b21d4647b40aa4fedec83aa60ef0de6a633f18387ccc4c7921"
+        },
+        {
+          "path": "META/branching-state-cuts-2026-10-17/attempt-history.json",
+          "sha256": "76bf8a0ad478cf2e0ad340bb4439ee3e367da27e70295c631b83a9660c8877da"
+        },
+        {
+          "path": "META/branching-state-cuts-2026-10-17/scoped-checks.json",
+          "sha256": "b6f2b7b9c45a1aa77273b9a30e8528d1c3df729f5aac1630119fccba14bb24e0"
+        },
+        {
+          "path": "META/branching-state-cuts-2026-10-17/metadata-lint.json",
+          "sha256": "f17dd0d4b40bed10cebfaa8adf03adfb7c132782386f07922aa435fb8e61f40a"
+        },
+        {
+          "path": "META/branching-state-cuts-2026-10-17/review.md",
+          "sha256": "3eacef1f4e1888260e597b353ce4d882c3b1d647c9a212902712bacd7f7f3269"
+        },
+        {
+          "path": "META/branching-state-cuts-2026-10-17/report.md",
+          "sha256": "91ed4ab16211b217c357a09a551e4374b0e24226d158166d563d160c6e54520d"
+        },
+        {
+          "path": "META/branching-state-cuts-2026-10-17/source-audit.md",
+          "sha256": "21494a9bee3897d23a92762f94741c6b3541f9339935b69627bb9d732d1a4c20"
+        },
+        {
+          "path": "META/branching-state-cuts-2026-10-17/primary-source-hashes.json",
+          "sha256": "541545236f8f5dcf013448cd5cdb873e3d4bc5fa1ffcdd1ffaf03e1f472445bb"
+        },
+        {
+          "path": "META/branching-state-cuts-2026-10-17/citation-helper-checks.json",
+          "sha256": "5cb4c82b4eba1c22b0614f0b846af8b76fd311fec9a4f725c9ce8508a1ae5ded"
+        },
+        {
+          "path": "META/branching-state-cuts-2026-10-17/reference-untitled-audit.json",
+          "sha256": "bfd50f37d04c412295d0f6ab5a6a95658548d391a436fcdb61fbe2e35286cc30"
+        },
+        {
+          "path": "META/branching-state-cuts-2026-10-17/journal.md",
+          "sha256": "7ac8ca07a22516da7f69eb2ded9519bd5f37e20ae34a008dc87a034491b59bdc"
+        },
+        {
+          "path": "META/branching-state-cuts-2026-10-17/reflection.md",
+          "sha256": "362fbaa207fb883f58bdfd2b22a2ea6ea7452015438d5171bb666b1fb9d1e62a"
+        }
+      ],
+      "archives": [
+        {
+          "path": "META/branching-state-cuts-2026-10-17/logs.tar.gz",
+          "sha256": "495f71ca956a27b21d4647b40aa4fedec83aa60ef0de6a633f18387ccc4c7921"
+        }
+      ],
+      "full_logs": [
+        {
+          "member": "build-17-full.log",
+          "raw_sha256": "bea870479dfc05d335fe88dab781fb3ce50b32f3aa57bc6cf80872a95f2667ba",
+          "jobs": 9085,
+          "source_bound": true,
+          "frozen_source": true,
+          "explicit_targets_cover_sources": true,
+          "archive": "META/branching-state-cuts-2026-10-17/logs.tar.gz"
+        }
+      ],
+      "full_build": "PASS: retained full root log; incremental private cache"
+    },
+    {
+      "task": "metrology-detection-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "51894a42b0259dbec636b91243cf975e6e67364b",
+      "branch": "codex/metrology-detection",
+      "worktree": "/home/mischa/.codex/worktrees/metrology-detection/PhysProof",
+      "base": "041bd989e0bb8e2780211c532a48d170544996ee",
+      "registry_dependencies": [
+        "metrology-optimal-phase-2026-10-17"
+      ],
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "51894a42b0259dbec636b91243cf975e6e67364b",
+        "cce09b2e132d5dca221c6775452953c19228befd"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/Quantum/MetrologyDetectionChannel.lean",
+        "PhysProof/Validation/MetrologyDetectionBridge.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/Quantum/MetrologyDetectionChannel.lean": "c777e1e0796d772ccf259ca7ca69efbef8e5a6c55e257855550f9d834d28be63",
+        "PhysProof/Validation/MetrologyDetectionBridge.lean": "81b9e516b5a8259339642e0d5ebdae3d1bbfd5513ca982fc7d7920451eba943c"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/metrology-detection-2026-10-17/handoff.json",
+          "sha256": "81afc0e4be0976c63d722daf19452f69404e8fe7f9ec8c65e8ac102181551c25"
+        },
+        {
+          "path": "META/metrology-detection-2026-10-17/validation.json",
+          "sha256": "57852d88d9b2954dcbe2c6d149d1ba6bfde45270416f3eb5f66e99e86d3d3219"
+        },
+        {
+          "path": "META/metrology-detection-2026-10-17/full-build-receipt.json",
+          "sha256": "2434fc2c08a80f6053180a5a9f3f35f1ddf26d501a954e6af793258499a99baa"
+        },
+        {
+          "path": "META/metrology-detection-2026-10-17/logs-manifest.json",
+          "sha256": "5d6c96587becc99434d87565ed2f9255c3bb025b4f8473546c0e60040a58b885"
+        },
+        {
+          "path": "META/metrology-detection-2026-10-17/preservation.json",
+          "sha256": "544c95848a75b9446be839dd1c9f46f3dcf41745c39023d877d69f57364c90f3"
+        },
+        {
+          "path": "META/metrology-detection-2026-10-17/independent-review.json",
+          "sha256": "c7e695c4083a214118bdaeccff579b918c4bd44f9a8caf99c5636dbf52b587f2"
+        },
+        {
+          "path": "META/metrology-detection-2026-10-17/source-audit.md",
+          "sha256": "e9988286c6082e86caf4368a5c520cc5a5a522ce2912382dce6532aaf76e1e04"
+        },
+        {
+          "path": "META/metrology-detection-2026-10-17/report.md",
+          "sha256": "a15e756f281fbf88b0ce6b12caa78a285b3a3c03dc4112c48f9a37eaa53af51b"
+        },
+        {
+          "path": "META/metrology-detection-2026-10-17/evidence-binding-check.json",
+          "sha256": "e6b887763350104db9e0a04f33a9db2f42294f1ef71cd0607caad4998089ac7d"
+        }
+      ],
+      "archives": [
+        {
+          "path": "META/metrology-detection-2026-10-17/logs.tar.gz",
+          "sha256": "ff60fce8f3d648bdbe7d02e831328652d5a2c53742e4bdaa3d040e3c70ea33c6"
+        }
+      ],
+      "full_logs": [
+        {
+          "member": "build-full-01.log",
+          "raw_sha256": "73fd5ddd71ad89d6dcb63174e075c7db020d20375ac9fcb7a0c7193ca47c21d7",
+          "jobs": 9085,
+          "source_bound": true,
+          "frozen_source": true,
+          "explicit_targets_cover_sources": true,
+          "archive": "META/metrology-detection-2026-10-17/logs.tar.gz"
+        }
+      ],
+      "full_build": "PASS: retained full root log; incremental private cache"
+    },
+    {
+      "task": "casimir-calibration-2026-10-17",
+      "state_at_observation": "submitted",
+      "head": "e76c7643cae0e37f63fb7825da4b9fc24dcbb730",
+      "branch": "codex/casimir-calibration",
+      "worktree": "/home/mischa/.codex/worktrees/casimir-calibration/PhysProof",
+      "base": "11b542e2f4a7848289ad23fda4866c709219723f",
+      "registry_dependencies": [
+        "casimir-resonance-2026-10-17"
+      ],
+      "remote_matches": true,
+      "clean_worktree": true,
+      "verified_signed_commits": [
+        "e76c7643cae0e37f63fb7825da4b9fc24dcbb730"
+      ],
+      "owned_scope_only": true,
+      "changed_lean_paths": [
+        "PhysProof/Physics/CondensedMatter/TorsionalCalibration.lean",
+        "PhysProof/Validation/CondensedMatter/CasimirCalibrationBridge.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/CondensedMatter/TorsionalCalibration.lean": "6f905f0f708bcd8d8e3669c4f086dbe09ea96175fdf03847a3db20136eebaf5b",
+        "PhysProof/Validation/CondensedMatter/CasimirCalibrationBridge.lean": "4ccaed1318a6ace0714839583ce06c02524d21f5fdf85b9d0662132c4a815413"
+      },
+      "registry_evidence": [
+        {
+          "path": "META/casimir-calibration-2026-10-17/report.md",
+          "sha256": "54374450a3af0e199128a4b89f37fa4e1c870230e7ff5f239ed157aa08962f42"
+        },
+        {
+          "path": "META/casimir-calibration-2026-10-17/validation.json",
+          "sha256": "6dcbdd16cc0b552c762d6e534a168c8c760c6a69bda1f097446f4d7b2fc9ff3f"
+        },
+        {
+          "path": "META/casimir-calibration-2026-10-17/full-build-receipt.json",
+          "sha256": "0ef2707c1aca23c6ec655dbd4b5e0b21bdb1db90b87aa4ba317f65afbeb08164"
+        },
+        {
+          "path": "META/casimir-calibration-2026-10-17/logs-manifest.json",
+          "sha256": "d1c4d7805c384e8769dc2362e56e6ddc5e86774d99f7c25f960646c40ff4acfa"
+        },
+        {
+          "path": "META/casimir-calibration-2026-10-17/logs.tar.gz",
+          "sha256": "9a27ce5214d2679af4ff5fbd89b0fd3b1fb4f0c393c021b6cebbc639262d2f22"
+        },
+        {
+          "path": "META/casimir-calibration-2026-10-17/preservation.json",
+          "sha256": "6b3696b4e19519d355b0eab4b3038263246bfd30b2470c96a4e491dd9c5511f4"
+        },
+        {
+          "path": "META/casimir-calibration-2026-10-17/review.json",
+          "sha256": "e88bf0b04c19adfb6c0939ffc004b4f00797612b791aced786a077191efec6df"
+        },
+        {
+          "path": "META/casimir-calibration-2026-10-17/primary-source-receipt.json",
+          "sha256": "c9db4fe3dd0f8ec112f4c58980c2c8c33a64df540b611c15c8610c6e571c7c89"
+        },
+        {
+          "path": "META/casimir-calibration-2026-10-17/claim-ledger.json",
+          "sha256": "3806b22c93f5d46306b39fd4195c4ef75f11894df58bf9c51976d1c0949072ee"
+        }
+      ],
+      "archives": [
+        {
+          "path": "META/casimir-calibration-2026-10-17/logs.tar.gz",
+          "sha256": "9a27ce5214d2679af4ff5fbd89b0fd3b1fb4f0c393c021b6cebbc639262d2f22"
+        }
+      ],
+      "full_logs": [
+        {
+          "member": "build-full-07.log",
+          "raw_sha256": "27dd82ce30e675759f12e7d04d365f9dc68d9943cec60b8654e8cf391adcf379",
+          "jobs": 9083,
+          "source_bound": true,
+          "frozen_source": true,
+          "explicit_targets_cover_sources": true,
+          "archive": "META/casimir-calibration-2026-10-17/logs.tar.gz"
+        }
+      ],
+      "full_build": "PASS: retained full root log; incremental private cache"
+    }
+  ],
+  "limits": [
+    "Four separately built submissions; combined integration remains unverified",
+    "New standalone bridge imports are integration work, checked explicitly in targeted builds",
+    "No fresh whole-environment kernel replay, hosted CI, publication or apparatus calibration",
+    "Registry, branch and remote states are observations and may change after this receipt"
+  ]
+}
