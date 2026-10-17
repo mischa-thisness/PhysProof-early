@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "audit_id": "hom-validation-audit-2026-10-17",
+  "source_commit": "b081eccee6a7c244c355dc8c832e99184b5d12cb",
+  "status": "passed",
+  "command": "python3 META/hom-validation-audit-2026-10-17/checks.py --write",
+  "source_hashes_verified": 19,
+  "claims_checked": 10,
+  "findings_checked": 6,
+  "polynomial_identity_cases": 180,
+  "single_model_cases": 175,
+  "two_component_mixtures": 30625,
+  "controls": {
+    "equal_energy_full_overlap": "1/2",
+    "unequal_energy_full_overlap": "8/25",
+    "no_overlap": "0"
+  },
+  "rejected_inputs": {
+    "zero_baseline": "positive baseline required",
+    "overlap_exceeds_one": "invalid model input",
+    "negative_weight": "invalid model input",
+    "unnormalized_weights": "weights must sum to one",
+    "negative_energy": "invalid model input"
+  },
+  "phase_counterexamples": {
+    "0_pi": {
+      "first_moment": [
+        "0",
+        "0"
+      ],
+      "second_moment": [
+        "1",
+        "0"
+      ],
+      "coincidence": "0",
+      "baseline": "1",
+      "visibility": "1"
+    },
+    "quadrature": {
+      "first_moment": [
+        "0",
+        "0"
+      ],
+      "second_moment": [
+        "-1",
+        "0"
+      ],
+      "coincidence": "1",
+      "baseline": "1",
+      "visibility": "0"
+    },
+    "four_cardinal": {
+      "first_moment": [
+        "0",
+        "0"
+      ],
+      "second_moment": [
+        "0",
+        "0"
+      ],
+      "coincidence": "1/2",
+      "baseline": "1",
+      "visibility": "1/2"
+    }
+  },
+  "intervals": {
+    "hong_record": [
+      "39/50",
+      "22/25"
+    ],
+    "modern_record": [
+      "49/50",
+      "1"
+    ],
+    "somaschi_corrected": [
+      "9911/10000",
+      "10001/10000"
+    ],
+    "somaschi_uncorrected": [
+      "197/200",
+      "993/1000"
+    ]
+  },
+  "scope_check": "passed",
+  "whitespace_check": "passed",
+  "artifact_sha256": {
+    "checks.py": "839fd3ae4b5701393513eae3d9aa1c782d65fef35bd8a5fdcaaa97f980e07690",
+    "ledger.json": "b177405011aff0f31ec4f72275c6ae3cd0db2d3c804b598dbe116115d5ca4dac",
+    "reflection.md": "b51a6b01e6cc4a1b3a8b4c89da4db23dba5b96c6c57e30b7c9d26adad62b097f",
+    "report.md": "8008c50f450e001e6fd38025b92c268060f0d945c654854b0cc7f7cd91d237fa",
+    "source-manifest.json": "67c2ff1217c4432cf74352edbff4302c0a882721b0e62a70bb2fd757f6548b49",
+    "source-retrieval.json": "b1ae441e0c34faeb341b62707b73b2f61364436d5ea289768b13a95a0f803fa1"
+  },
+  "new_lean_kernel_replay": false,
+  "network_requests_in_check": false,
+  "limits": [
+    "Exact enumeration is not a universal formal proof.",
+    "Primary source receipts are historical retrieval evidence; URLs may change.",
+    "No independent experimental calibration or physical bridge is certified."
+  ]
+}
