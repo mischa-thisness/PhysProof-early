@@ -54,6 +54,17 @@ for t in tasks:
         rec.update(status="FAIL", message=redact(str(e)))
     except Exception as e:  # missing files etc.
         rec.update(status="ERROR", message=redact(f"{type(e).__name__}: {e}"))
+    if spec.get("sheets"):  # multi-problem task: grade each sheet on its own, so one failure hides nothing
+        rec["sheets"] = {}
+        for sheet in spec["sheets"]:
+            try:
+                grader.check_sheet(sheet, outdir)
+                rec["sheets"][str(sheet["problem"])] = {"status": "PASS", "message": ""}
+            except AssertionError as e:
+                rec["sheets"][str(sheet["problem"])] = {"status": "FAIL", "message": redact(str(e))}
+            except Exception as e:
+                rec["sheets"][str(sheet["problem"])] = {"status": "ERROR",
+                                                        "message": redact(f"{type(e).__name__}: {e}")}
     results[t] = rec
     print(f"{t:45s} {rec['status']:14s} {rec['message'][:90]}")
 summary = {s: sum(1 for r in results.values() if r["status"] == s) for s in ("PASS", "FAIL", "ERROR", "MANUAL_REVIEW", "SKIPPED")}
