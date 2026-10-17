@@ -15,7 +15,7 @@ conversion. No PDF import, download route, or PDF compiler is added.
 ## Changes prepared
 
 `integration.patch` was generated against the parent's checkout. Its seven
-input hashes are in `patch-receipt.json`; those files matched canonical main
+input hashes are in `patch-receipt-normalized.json`; those files matched canonical main
 `ce1efb6933d2651007709c1c940730cbaee7a796` at inspection.
 
 1. `dashboard/src/index.js`: import the HTML, TeX and two public JSON files;
@@ -105,8 +105,19 @@ This packet deliberately does not run that operation on a real checkout.
 
 `validation.json` retains the initial passing fixture run before the requested
 source-audit download was added. `validation-with-source-audit.json` retains
-the first passing extended run. `validation-final.json` binds the final scripts
-by SHA-256 and is the authoritative final validation receipt.
+the first passing extended run. `validation-final.json` binds the first frozen
+scripts by SHA-256. The subsequent `validation-normalized.json` is the final
+receipt after patch-context whitespace normalization described below.
+
+The initial commit `24bee3b4d` retained a passing applicable patch, but
+`git diff --cached --check` reported nine lone-space context lines inside that
+patch artifact. The shell command sequence continued into a normal signed
+commit instead of stopping at that diagnostic. No target source had trailing
+whitespace. The generator now emits Git-accepted empty context lines; all
+three application/behavior fixtures were rerun and a fresh diff check was
+required before the follow-up commit. The original patch hash and receipts
+remain recorded in `patch-receipt.json` and the initial commit. This is a
+patch-storage correction, with unchanged intended target-file hashes.
 
 Three private fixtures were populated solely with these allowed source files:
 the current parent checkout, canonical main `ce1efb693...`, and that main with

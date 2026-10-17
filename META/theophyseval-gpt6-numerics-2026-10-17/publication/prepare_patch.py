@@ -138,6 +138,9 @@ def prepare(checkout):
     transformed = transform(originals, [entry['id'] for entry in entries])
     patch = ''.join(''.join(difflib.unified_diff(originals[name].splitlines(True),
         transformed[name].splitlines(True), fromfile='a/' + name, tofile='b/' + name)) for name in FILES)
+    # Git accepts unprefixed empty context lines. Avoid storing a lone space
+    # there, which git diff --check flags when the patch itself is committed.
+    patch = patch.replace('\n \n', '\n\n')
     receipt = {'schema_version': 1, 'action': 'prepare_patch_only_no_application',
         'checkout': str(checkout), 'input_sha256': {n: hashlib.sha256(v.encode()).hexdigest() for n,v in originals.items()},
         'output_sha256': {n: hashlib.sha256(v.encode()).hexdigest() for n,v in transformed.items()},
