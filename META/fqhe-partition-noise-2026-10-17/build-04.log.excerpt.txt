@@ -1,0 +1,67 @@
+ℹ [8270/8271] Built PhysProof.Physics.CondensedMatter.PartitionNoise (3.6s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/PhysProof/Physics/CondensedMatter/PartitionNoise.lean -o /home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/build/lib/lean/PhysProof/Physics/CondensedMatter/PartitionNoise.olean -i /home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/build/lib/lean/PhysProof/Physics/CondensedMatter/PartitionNoise.ilean -c /home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/build/ir/PhysProof/Physics/CondensedMatter/PartitionNoise.c --setup /home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/build/ir/PhysProof/Physics/CondensedMatter/PartitionNoise.setup.json --json
+info: PhysProof/Physics/CondensedMatter/PartitionNoise.lean:300:0: PhysProof.Physics.CondensedMatter.PartitionNoise.independentPair (p : ℝ) (hp : 0 ≤ p) (hp1 : p ≤ 1) :
+  Trials (Bool × Bool) Bool
+info: PhysProof/Physics/CondensedMatter/PartitionNoise.lean:311:0: PhysProof.Physics.CondensedMatter.PartitionNoise.Trials.variance_count.{u_1, u_2} {Ω : Type u_1} {ι : Type u_2}
+  [Fintype Ω] [Fintype ι] (M : Trials Ω ι) : M.law.variance M.count = ↑(Fintype.card ι) * M.p * (1 - M.p)
+info: PhysProof/Physics/CondensedMatter/PartitionNoise.lean:312:0: PhysProof.Physics.CondensedMatter.PartitionNoise.Trials.partition_noise.{u_1, u_2} {Ω : Type u_1} {ι : Type u_2}
+  [Fintype Ω] [Fintype ι] (M : Trials Ω ι) (q T : ℝ) : M.windowNoise q T = 2 * q * M.current q T * (1 - M.p)
+info: PhysProof/Physics/CondensedMatter/PartitionNoise.lean:313:0: PhysProof.Physics.CondensedMatter.PartitionNoise.Trials.inferred_charge_eq.{u_1, u_2} {Ω : Type u_1} {ι : Type u_2}
+  [Fintype Ω] [Fintype ι] (M : Trials Ω ι) (hn : 0 < Fintype.card ι) {q T : ℝ} (hq : 0 < q) (hT : 0 < T) (hp : 0 < M.p)
+  (hp1 : M.p < 1) : inferredCharge (M.windowNoise q T) (M.current q T) M.p = q
+⚠ [8271/8271] Built PhysProof.Validation.CondensedMatter.FQHEFractionalChargeTest (11s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean -o /home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/build/lib/lean/PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.olean -i /home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/build/lib/lean/PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.ilean -c /home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/build/ir/PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.c --setup /home/mischa/.codex/worktrees/fqhe-partition-noise/PhysProof/.lake/build/ir/PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.setup.json --json
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:414:0: PhysProof.depicciotto_1997_fqhe_quasiparticle_charge_third : Measurement
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:415:0: PhysProof.dolev_2008_fqhe_quasiparticle_charge_quarter : Measurement
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:416:0: PhysProof.laughlin_1983_fqhe_fractional_charge_third : Measurement
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:417:0: PhysProof.depicciotto_1997_fqhe_quasiparticle_charge_third_value :
+  ↑depicciotto_1997_fqhe_quasiparticle_charge_third.value = 33 / 100
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:418:0: PhysProof.dolev_2008_fqhe_quasiparticle_charge_quarter_value :
+  ↑dolev_2008_fqhe_quasiparticle_charge_quarter.value = 25 / 100
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:419:0: PhysProof.laughlin_1983_fqhe_fractional_charge_third_value :
+  ↑laughlin_1983_fqhe_fractional_charge_third.value = 333 / 1000
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:420:0: PhysProof.dolev_smaller_than_depicciotto_charge :
+  ↑dolev_2008_fqhe_quasiparticle_charge_quarter.value < ↑depicciotto_1997_fqhe_quasiparticle_charge_third.value
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:421:0: PhysProof.all_fqhe_charges_sub_electron :
+  ↑depicciotto_1997_fqhe_quasiparticle_charge_third.value < 1 ∧
+    ↑dolev_2008_fqhe_quasiparticle_charge_quarter.value < 1 ∧ ↑laughlin_1983_fqhe_fractional_charge_third.value < 1
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:422:0: PhysProof.DePicciotto1997FQHETest : Type
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:423:0: PhysProof.Dolev2008FQHETest : Type
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:424:0: PhysProof.Laughlin1983FQHETest : Type
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:425:0: PhysProof.dePicciotto1997FQHETest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:426:0: PhysProof.dolev2008FQHETest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:427:0: PhysProof.laughlin1983FQHETest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:428:0: PhysProof.fqhe_half_charge_falsified :
+  ¬depicciotto_1997_fqhe_quasiparticle_charge_third.consistentWith (Set.Ici (1 / 2))
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:429:0: PhysProof.depicciotto_agrees_with_laughlin_at_one_third :
+  depicciotto_1997_fqhe_quasiparticle_charge_third.value ∈ Set.Icc (31 / 100) (35 / 100) ∧
+    laughlin_1983_fqhe_fractional_charge_third.value ∈ Set.Icc (31 / 100) (35 / 100)
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:498:0: PhysProof.depicciotto_long_chain_contains_laughlin_band :
+  ↑depicciotto_1997_fqhe_quasiparticle_charge_third.value -
+        ↑depicciotto_1997_fqhe_quasiparticle_charge_third.uncertainty ≤
+      ↑laughlin_1983_fqhe_fractional_charge_third.value - ↑laughlin_1983_fqhe_fractional_charge_third.uncertainty ∧
+    ↑laughlin_1983_fqhe_fractional_charge_third.value + ↑laughlin_1983_fqhe_fractional_charge_third.uncertainty ≤
+      ↑depicciotto_1997_fqhe_quasiparticle_charge_third.value +
+        ↑depicciotto_1997_fqhe_quasiparticle_charge_third.uncertainty
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:574:0: PhysProof.hallConductanceNatural (ν e h : ℝ) : ℝ
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:575:0: PhysProof.pumpedCharge (ν e h : ℝ) : ℝ
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:576:0: PhysProof.laughlin_pumped_charge (ν e h : ℝ) (he : e ≠ 0) (hh : h ≠ 0) : pumpedCharge ν e h = ν * e
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:577:0: PhysProof.laughlin_third_quasiparticle_charge (e h : ℝ) (he : e ≠ 0) (hh : h ≠ 0) : pumpedCharge (1 / 3) e h / e = 1 / 3
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:578:0: PhysProof.laughlin_fraction_matches_derived :
+  ↑laughlin_1983_fqhe_fractional_charge_third.value = ↑⌊1000 * (1 / 3)⌋ / 1000
+warning: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:615:17: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:615:17: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:626:13: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:640:0: PhysProof.pumpedChargeHalfFlux (ν e h : ℝ) : ℝ
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:641:0: PhysProof.mooreRead_half_flux_pumped_charge (ν e h : ℝ) (he : e ≠ 0) (hh : h ≠ 0) :
+  pumpedChargeHalfFlux ν e h = ν * e / 2
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:642:0: PhysProof.mooreRead_quarter_charge (e h : ℝ) (he : e ≠ 0) (hh : h ≠ 0) : pumpedChargeHalfFlux (1 / 2) e h / e = 1 / 4
+info: PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:643:0: PhysProof.dolev_fraction_matches_derived (e h : ℝ) (he : e ≠ 0) (hh : h ≠ 0) :
+  ↑dolev_2008_fqhe_quasiparticle_charge_quarter.value = pumpedChargeHalfFlux (1 / 2) e h / e
+Build completed successfully (8271 jobs).
