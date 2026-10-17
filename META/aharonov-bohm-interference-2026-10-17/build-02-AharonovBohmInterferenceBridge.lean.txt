@@ -1,0 +1,107 @@
+/- @dashboard
+id: aharonov_bohm_interference_bridge
+label: Electron fluxon to half-fringe displacement
+domain: quantum_info
+phase: 10
+difficulty: medium
+blocks:
+blockedBy: aharonov_bohm_interference, aharonov_bohm_test
+desc: Connects the electron coupling and preserved superconducting fluxon to a derived two-port intensity, with charge-factor and distinguishable-path controls.
+relevance: Separates the model prediction of a half fringe from the stored experimental phase ratio and its unresolved uncertainty provenance.
+diffRationale: Combines discrete holonomy, complex amplitude Born probabilities, flux arithmetic and controls while preserving all data.
+ref: Osakabe et al., Physical Review A 34, 815 (1986)
+url: https://doi.org/10.1103/PhysRevA.34.815
+-/
+/- PLAIN
+One superconducting flux quantum gives an electron a half-turn of relative phase. In a coherent balanced interferometer that moves a bright fringe to a dark one. Using the pair charge for the electron would incorrectly predict a whole turn; retaining distinguishable path records removes the contrast.
+confidence: 100
+breaks: The flux-to-discrete-action correspondence is an explicit physical input. Shielding, continuum dynamics and the old 0.03 uncertainty are not proved or authenticated here.
+-/
+import PhysProof.Physics.Quantum.AharonovBohmInterference
+import PhysProof.Validation.QuantumInfo.AharonovBohmTest
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option linter.style.longLine false
+
+namespace PhysProof.AharonovBohmInterferenceBridge
+open AharonovBohmInterference
+
+/-- Positive orientation uses e as the charge magnitude; reversing orientation changes
+phase sign. Equal coherent paths and a balanced output splitter are model assumptions. -/
+noncomputable def fluxProbability (e ℏ Φ θ : ℝ) : ℝ := probability ((e/ℏ)*Φ) θ
+
+theorem flux_prediction (e ℏ Φ θ : ℝ) :
+    fluxProbability e ℏ Φ θ = (1+Real.cos ((e/ℏ)*Φ-θ))/2 := born_fringe _ _
+
+/-- Here the loop action equals the physical flux as a separate correspondence input;
+the theorem derives the detector probability from sequential edge transport. -/
+theorem transport_to_flux {V : Type*} (e ℏ Φ θ : ℝ) (a : V → V → ℝ)
+    (p q : ℕ → V) (n m : ℕ) (hflux : action a p n-action a q m = Φ) :
+    Complex.normSq ((transport (e/ℏ) a p n + phase θ * transport (e/ℏ) a q m)/2) =
+      fluxProbability e ℏ Φ θ := by
+  rw [path_fringe, hflux, flux_prediction]
+
+/-- Flux h/(2e) and electron coupling e/hbar give a shift by half a fringe. -/
+theorem one_fluxon_half_fringe (e ℏ θ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    fluxProbability e ℏ (fluxQuantumNatural (2*e) ℏ) θ = (1-Real.cos θ)/2 := by
+  rw [flux_prediction, ab_phase_one_fluxon e ℏ he hℏ, Real.cos_pi_sub]
+  ring
+
+theorem one_fluxon_swaps_ports (e ℏ θ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    fluxProbability e ℏ (fluxQuantumNatural (2*e) ℏ) θ =
+      1-fluxProbability e ℏ 0 θ := by
+  rw [one_fluxon_half_fringe e ℏ θ he hℏ, flux_prediction]
+  simp
+  ring
+
+/-- Substitution of pair charge into the electron coupling loses the half-fringe shift. -/
+theorem pair_charge_wrong_control (e ℏ θ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    fluxProbability (2*e) ℏ (fluxQuantumNatural (2*e) ℏ) θ =
+      fluxProbability e ℏ 0 θ := by
+  have h : (2*e/ℏ)*fluxQuantumNatural (2*e) ℏ = 2*Real.pi := by
+    unfold fluxQuantumNatural
+    field_simp
+  rw [flux_prediction, flux_prediction, h]
+  simp [Real.cos_sub, Real.cos_two_pi, Real.sin_two_pi]
+
+/-- Probability data by itself cannot distinguish opposite phase orientations. -/
+theorem orientation_ambiguity (e ℏ Φ : ℝ) :
+    fluxProbability e ℏ (-Φ) 0 = fluxProbability e ℏ Φ 0 := by
+  simp [flux_prediction]
+
+/-- Genuine contrast falsifier at a specified bias, without an empirical claim. -/
+theorem populated_electron_control :
+    fluxProbability 1 1 (fluxQuantumNatural 2 1) 0 = 0 ∧
+    fluxProbability 2 1 (fluxQuantumNatural 2 1) 0 = 1 ∧
+    fluxProbability 1 1 0 0 = 1 := by
+  constructor
+  · simpa using one_fluxon_half_fringe 1 1 0 (by norm_num) (by norm_num)
+  constructor
+  · simpa [fluxProbability, born_fringe] using pair_charge_wrong_control 1 1 0 (by norm_num) (by norm_num)
+  · simp [fluxProbability, born_fringe]
+
+/-- The same phase contrast is absent when orthogonal path records are retained. -/
+theorem recorded_flux_control (e ℏ Φ θ : ℝ) :
+    recordedProbability ((e/ℏ)*Φ) θ = 1/2 := orthogonal_records_flat _ _
+
+/-- Existing arithmetic acceptance is preserved, not a provenance or calibration result. -/
+theorem stored_ratio_preserved :
+    aharonov_bohm_phase_ratio.value = 1 ∧ aharonov_bohm_phase_ratio.uncertainty = 3/100 := by
+  constructor <;> rfl
+
+#check transport_to_flux
+#check one_fluxon_half_fringe
+example : fluxProbability 1 1 0 0 = 1 := populated_electron_control.2.2
+
+assert_pure_kernel flux_prediction
+assert_pure_kernel transport_to_flux
+assert_pure_kernel one_fluxon_half_fringe
+assert_pure_kernel one_fluxon_swaps_ports
+assert_pure_kernel pair_charge_wrong_control
+assert_pure_kernel orientation_ambiguity
+assert_pure_kernel populated_electron_control
+assert_pure_kernel recorded_flux_control
+assert_pure_kernel stored_ratio_preserved
+
+end PhysProof.AharonovBohmInterferenceBridge
