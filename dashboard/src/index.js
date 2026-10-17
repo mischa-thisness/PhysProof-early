@@ -41,6 +41,7 @@ import { EXTRACTABLE_FRACTION_PAPER_HTML } from './assets/extractable-fraction-p
 import { P_VS_NP_PAPER_HTML } from './assets/p-vs-np-paper.js';
 import { LEARNING_CURVE_PAPER_HTML } from './assets/learning-curve-paper.js';
 import { MATH_2_0_PAPER_HTML } from './assets/math-2-0-paper.js';
+import { THEOPHYSEVAL_GEMINI_4_ARGON_PAPER_HTML } from './assets/theophyseval-gemini-4-argon-paper.js';
 import STOCHASTIC_SUPEROPTIMIZATION_HTML from '../../Papers/stochastic-superoptimization/index.html';
 import STOCHASTIC_SUPEROPTIMIZATION_MD from '../../Papers/stochastic-superoptimization/paper.md';
 import STOCHASTIC_SUPEROPTIMIZATION_PDF from '../../Papers/stochastic-superoptimization/paper.pdf';
@@ -683,6 +684,17 @@ export default {
       // paper route.
       if (path === "/math-2-0" || path === "/math-2-0/") {
         return new Response(withChrome(withLeanRefs(MATH_2_0_PAPER_HTML), "/math-2-0"), {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+
+      // TheoPhysEval, Compiled — Gemini 4 Argon (Papers/theophyseval-gemini-4-argon/) —
+      // inline SVG figures only, no <canvas>; same CSP as every paper route.
+      if (path === "/theophyseval-gemini-4-argon" || path === "/theophyseval-gemini-4-argon/") {
+        return new Response(withChrome(withLeanRefs(THEOPHYSEVAL_GEMINI_4_ARGON_PAPER_HTML), "/theophyseval-gemini-4-argon"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
