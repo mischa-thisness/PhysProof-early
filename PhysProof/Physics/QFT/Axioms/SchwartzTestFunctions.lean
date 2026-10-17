@@ -116,12 +116,319 @@ theorem antiderivative_not_schwartz {n : ℕ} (a : Configuration n)
   ext x
   simpa only [SchwartzMap.sub_apply, translate_apply, hf] using hF x
 
+/-! ### Block spacetime translations, time reflection, and point permutations -/
+
+/-- Four-dimensional Euclidean spacetime `ℝ⁴`. -/
+abbrev Spacetime := EuclideanSpace ℝ (Fin 4)
+
+/-- Replicate a single spacetime displacement `a ∈ ℝ⁴` across all `n` 4-coordinate blocks
+of `Configuration n = ℝ^{4n}`. -/
+def blockDisp (n : ℕ) (a : Spacetime) : Configuration n :=
+  (WithLp.equiv 2 (Fin (4 * n) → ℝ)).symm
+    (fun i => WithLp.equiv 2 (Fin 4 → ℝ) a ⟨(i : ℕ) % 4, by omega⟩)
+
+@[simp] theorem blockDisp_coord (n : ℕ) (a : Spacetime) (i : Fin (4 * n)) :
+    WithLp.equiv 2 (Fin (4 * n) → ℝ) (blockDisp n a) i =
+      WithLp.equiv 2 (Fin 4 → ℝ) a ⟨(i : ℕ) % 4, by omega⟩ := by
+  unfold blockDisp
+  rw [Equiv.apply_symm_apply]
+
+@[simp] theorem blockDisp_zero (n : ℕ) : blockDisp n 0 = 0 := by
+  apply (WithLp.equiv 2 (Fin (4 * n) → ℝ)).injective
+  funext i
+  rw [blockDisp_coord]
+  rfl
+
+@[simp] theorem blockDisp_neg (n : ℕ) (a : Spacetime) :
+    blockDisp n (-a) = -blockDisp n a := by
+  apply (WithLp.equiv 2 (Fin (4 * n) → ℝ)).injective
+  funext i
+  rw [blockDisp_coord]
+  rfl
+
+theorem blockDisp_add (n : ℕ) (a b : Spacetime) :
+    blockDisp n (a + b) = blockDisp n a + blockDisp n b := by
+  apply (WithLp.equiv 2 (Fin (4 * n) → ℝ)).injective
+  funext i
+  rw [blockDisp_coord]
+  rfl
+
+/-- Simultaneous translation of all `n` spacetime arguments by `a ∈ ℝ⁴` on `Test n`. -/
+def blockTranslate {n : ℕ} (a : Spacetime) : Test n →L[ℝ] Test n :=
+  translate (blockDisp n a)
+
+@[simp] theorem blockTranslate_apply {n : ℕ} (a : Spacetime) (f : Test n)
+    (x : Configuration n) :
+    blockTranslate a f x = f (x - blockDisp n a) := rfl
+
+@[simp] theorem blockTranslate_zero {n : ℕ} (f : Test n) :
+    blockTranslate 0 f = f := by
+  ext x
+  simp [blockTranslate]
+
+theorem blockTranslate_inverse {n : ℕ} (a : Spacetime) (f : Test n) :
+    blockTranslate (-a) (blockTranslate a f) = f := by
+  unfold blockTranslate
+  rw [blockDisp_neg]
+  exact translate_inverse (blockDisp n a) f
+
+theorem integral_blockTranslate {n : ℕ} (a : Spacetime) (f : Test n) :
+    integral n (blockTranslate a f) = integral n f :=
+  integral_translate (blockDisp n a) f
+
+/-- `unitBump n` is not a coboundary under any simultaneous block spacetime shift `a ∈ ℝ⁴`
+(including the unit Euclidean-time translation that collapses all-functions `OSTheory`). -/
+theorem unitBump_not_blockCoboundary {n : ℕ} (a : Spacetime) :
+    ¬ ∃ f : Test n, f - blockTranslate a f = unitBump n :=
+  unitBump_not_coboundary (blockDisp n a)
+
+/-- Simultaneous Euclidean time reflection on `Configuration n = ℝ^{4n}`: negates coordinate
+`4k` (time) in each 4-block and preserves spatial coordinates `4k + 1, 4k + 2, 4k + 3`. -/
+def timeReflectConfig (n : ℕ) (x : Configuration n) : Configuration n :=
+  (WithLp.equiv 2 (Fin (4 * n) → ℝ)).symm
+    (fun i =>
+      if (i : ℕ) % 4 = 0 then -(WithLp.equiv 2 (Fin (4 * n) → ℝ) x i)
+      else WithLp.equiv 2 (Fin (4 * n) → ℝ) x i)
+
+@[simp] theorem timeReflectConfig_coord (n : ℕ) (x : Configuration n) (i : Fin (4 * n)) :
+    WithLp.equiv 2 (Fin (4 * n) → ℝ) (timeReflectConfig n x) i =
+      if (i : ℕ) % 4 = 0 then -(WithLp.equiv 2 (Fin (4 * n) → ℝ) x i)
+      else WithLp.equiv 2 (Fin (4 * n) → ℝ) x i := by
+  unfold timeReflectConfig
+  rw [Equiv.apply_symm_apply]
+
+@[simp] theorem timeReflectConfig_involutive (n : ℕ) (x : Configuration n) :
+    timeReflectConfig n (timeReflectConfig n x) = x := by
+  apply (WithLp.equiv 2 (Fin (4 * n) → ℝ)).injective
+  funext i
+  rw [timeReflectConfig_coord, timeReflectConfig_coord]
+  split_ifs <;> ring
+
+/-- Block time reflection packaged as a linear equivalence on `Configuration n`. -/
+def timeReflectLinearEquiv (n : ℕ) : Configuration n ≃ₗ[ℝ] Configuration n where
+  toFun := timeReflectConfig n
+  invFun := timeReflectConfig n
+  left_inv := timeReflectConfig_involutive n
+  right_inv := timeReflectConfig_involutive n
+  map_add' x y := by
+    apply (WithLp.equiv 2 (Fin (4 * n) → ℝ)).injective
+    funext i
+    rw [timeReflectConfig_coord]
+    change (if (i : ℕ) % 4 = 0 then
+        -(WithLp.equiv 2 (Fin (4 * n) → ℝ) x i + WithLp.equiv 2 (Fin (4 * n) → ℝ) y i)
+      else WithLp.equiv 2 (Fin (4 * n) → ℝ) x i + WithLp.equiv 2 (Fin (4 * n) → ℝ) y i) =
+      WithLp.equiv 2 (Fin (4 * n) → ℝ) (timeReflectConfig n x) i +
+        WithLp.equiv 2 (Fin (4 * n) → ℝ) (timeReflectConfig n y) i
+    rw [timeReflectConfig_coord, timeReflectConfig_coord]
+    split_ifs <;> ring
+  map_smul' c x := by
+    apply (WithLp.equiv 2 (Fin (4 * n) → ℝ)).injective
+    funext i
+    rw [timeReflectConfig_coord]
+    change (if (i : ℕ) % 4 = 0 then -(c * WithLp.equiv 2 (Fin (4 * n) → ℝ) x i)
+      else c * WithLp.equiv 2 (Fin (4 * n) → ℝ) x i) =
+      c * WithLp.equiv 2 (Fin (4 * n) → ℝ) (timeReflectConfig n x) i
+    rw [timeReflectConfig_coord]
+    split_ifs <;> ring
+
+/-- Continuous linear equivalence on `Configuration n` induced by block time reflection. -/
+def timeReflectCLE (n : ℕ) : Configuration n ≃L[ℝ] Configuration n :=
+  (timeReflectLinearEquiv n).toContinuousLinearEquiv
+
+/-- Simultaneous Euclidean time reflection as a continuous linear map on Schwartz test
+functions `Test n`. -/
+def timeReflect {n : ℕ} : Test n →L[ℝ] Test n :=
+  pullback (timeReflectCLE n)
+
+@[simp] theorem timeReflect_apply {n : ℕ} (f : Test n) (x : Configuration n) :
+    timeReflect f x = f (timeReflectConfig n x) := rfl
+
+@[simp] theorem timeReflect_involutive {n : ℕ} (f : Test n) :
+    timeReflect (timeReflect f) = f := by
+  ext x
+  simp [timeReflect_apply, timeReflectConfig_involutive]
+
+/-- Action of a permutation `σ ∈ S_n` on the `n` 4-coordinate blocks of `Configuration n`:
+the `k`-th block of the output comes from the `σ⁻¹(k)`-th block of `x`, matching
+`OsterwalderSchrader.permuteTestFn`. -/
+def blockPermConfig (n : ℕ) (σ : Equiv.Perm (Fin n)) (x : Configuration n) :
+    Configuration n :=
+  (WithLp.equiv 2 (Fin (4 * n) → ℝ)).symm
+    (fun i =>
+      let blockIdx := (i : ℕ) / 4
+      let compIdx := (i : ℕ) % 4
+      let srcBlock := σ.symm ⟨blockIdx, by omega⟩
+      WithLp.equiv 2 (Fin (4 * n) → ℝ) x ⟨4 * (srcBlock : ℕ) + compIdx, by omega⟩)
+
+@[simp] theorem blockPermConfig_coord (n : ℕ) (σ : Equiv.Perm (Fin n))
+    (x : Configuration n) (i : Fin (4 * n)) :
+    WithLp.equiv 2 (Fin (4 * n) → ℝ) (blockPermConfig n σ x) i =
+      WithLp.equiv 2 (Fin (4 * n) → ℝ) x
+        ⟨4 * (σ.symm ⟨(i : ℕ) / 4, by omega⟩ : ℕ) + (i : ℕ) % 4, by omega⟩ := by
+  unfold blockPermConfig
+  rw [Equiv.apply_symm_apply]
+
+@[simp] theorem blockPermConfig_one (n : ℕ) (x : Configuration n) :
+    blockPermConfig n 1 x = x := by
+  apply (WithLp.equiv 2 (Fin (4 * n) → ℝ)).injective
+  funext i
+  rw [blockPermConfig_coord]
+  apply congrArg (WithLp.equiv 2 (Fin (4 * n) → ℝ) x)
+  ext
+  simp [Nat.div_add_mod]
+
+theorem blockPermConfig_symm_apply (n : ℕ) (σ : Equiv.Perm (Fin n))
+    (x : Configuration n) :
+    blockPermConfig n σ.symm (blockPermConfig n σ x) = x := by
+  apply (WithLp.equiv 2 (Fin (4 * n) → ℝ)).injective
+  funext i
+  rw [blockPermConfig_coord, blockPermConfig_coord]
+  apply congrArg (WithLp.equiv 2 (Fin (4 * n) → ℝ) x)
+  have hdiv : (4 * ((Equiv.symm σ.symm) ⟨(i : ℕ) / 4, by omega⟩ : ℕ) + (i : ℕ) % 4) / 4 =
+      ((Equiv.symm σ.symm) ⟨(i : ℕ) / 4, by omega⟩ : ℕ) := by omega
+  have hmod : (4 * ((Equiv.symm σ.symm) ⟨(i : ℕ) / 4, by omega⟩ : ℕ) + (i : ℕ) % 4) % 4 =
+      (i : ℕ) % 4 := by omega
+  have hblk : (⟨(4 * ((Equiv.symm σ.symm) ⟨(i : ℕ) / 4, by omega⟩ : ℕ) + (i : ℕ) % 4) / 4,
+      by omega⟩ : Fin n) = σ ⟨(i : ℕ) / 4, by omega⟩ := by
+    ext
+    exact hdiv
+  ext
+  simp only [hblk, Equiv.symm_apply_apply, hmod, Nat.div_add_mod]
+
+theorem blockPermConfig_apply_symm (n : ℕ) (σ : Equiv.Perm (Fin n))
+    (x : Configuration n) :
+    blockPermConfig n σ (blockPermConfig n σ.symm x) = x :=
+  blockPermConfig_symm_apply n σ.symm x
+
+/-- Block point permutation packaged as a linear equivalence on `Configuration n`. -/
+def blockPermLinearEquiv (n : ℕ) (σ : Equiv.Perm (Fin n)) :
+    Configuration n ≃ₗ[ℝ] Configuration n where
+  toFun := blockPermConfig n σ
+  invFun := blockPermConfig n σ.symm
+  left_inv := blockPermConfig_symm_apply n σ
+  right_inv := blockPermConfig_apply_symm n σ
+  map_add' x y := by
+    apply (WithLp.equiv 2 (Fin (4 * n) → ℝ)).injective
+    funext i
+    rw [blockPermConfig_coord]
+    change WithLp.equiv 2 (Fin (4 * n) → ℝ) x _ + WithLp.equiv 2 (Fin (4 * n) → ℝ) y _ =
+      WithLp.equiv 2 (Fin (4 * n) → ℝ) (blockPermConfig n σ x) i +
+        WithLp.equiv 2 (Fin (4 * n) → ℝ) (blockPermConfig n σ y) i
+    rw [blockPermConfig_coord, blockPermConfig_coord]
+  map_smul' c x := by
+    apply (WithLp.equiv 2 (Fin (4 * n) → ℝ)).injective
+    funext i
+    rw [blockPermConfig_coord]
+    change c * WithLp.equiv 2 (Fin (4 * n) → ℝ) x _ =
+      c * WithLp.equiv 2 (Fin (4 * n) → ℝ) (blockPermConfig n σ x) i
+    rw [blockPermConfig_coord]
+
+/-- Continuous linear equivalence on `Configuration n` induced by block point permutation. -/
+def blockPermCLE (n : ℕ) (σ : Equiv.Perm (Fin n)) :
+    Configuration n ≃L[ℝ] Configuration n :=
+  (blockPermLinearEquiv n σ).toContinuousLinearEquiv
+
+/-- Bosonic permutation of the `n` spacetime arguments as a continuous linear map on
+Schwartz test functions `Test n`. -/
+def permute {n : ℕ} (σ : Equiv.Perm (Fin n)) : Test n →L[ℝ] Test n :=
+  pullback (blockPermCLE n σ)
+
+@[simp] theorem permute_apply {n : ℕ} (σ : Equiv.Perm (Fin n)) (f : Test n)
+    (x : Configuration n) :
+    permute σ f x = f (blockPermConfig n σ x) := rfl
+
+@[simp] theorem permute_one {n : ℕ} (f : Test n) :
+    permute (1 : Equiv.Perm (Fin n)) f = f := by
+  ext x
+  simp [permute_apply, blockPermConfig_one]
+
+@[simp] theorem permute_symm_apply {n : ℕ} (σ : Equiv.Perm (Fin n)) (f : Test n) :
+    permute σ.symm (permute σ f) = f := by
+  ext x
+  simp [permute_apply, blockPermConfig_apply_symm]
+
+/-! ### Positive-time Schwartz subspace and OS semigroup / permutation invariance -/
+
+/-- A Schwartz test function `f : Test n` is supported in the positive-time half-space if it
+vanishes whenever any of its `n` spacetime arguments has nonpositive Euclidean time coordinate
+(index `4k`). -/
+def SupportedInPositiveTime {n : ℕ} (f : Test n) : Prop :=
+  ∀ x : Configuration n,
+    (∃ k : Fin n, WithLp.equiv 2 (Fin (4 * n) → ℝ) x ⟨4 * (k : ℕ), by omega⟩ ≤ 0) →
+    f x = 0
+
+/-- The positive-time Schwartz test functions form an `ℝ`-submodule of `Test n`. -/
+def positiveTimeSubmodule (n : ℕ) : Submodule ℝ (Test n) where
+  carrier := {f | SupportedInPositiveTime f}
+  zero_mem' := by
+    intro x _
+    rfl
+  add_mem' hf hg := by
+    intro x hx
+    simp [hf x hx, hg x hx]
+  smul_mem' c f hf := by
+    intro x hx
+    simp [hf x hx]
+
+@[simp] theorem mem_positiveTimeSubmodule {n : ℕ} (f : Test n) :
+    f ∈ positiveTimeSubmodule n ↔ SupportedInPositiveTime f := Iff.rfl
+
+/-- Bosonic permutation `permute σ` preserves the positive-time Schwartz subspace. -/
+theorem SupportedInPositiveTime.permute {n : ℕ} (σ : Equiv.Perm (Fin n)) {f : Test n}
+    (hf : SupportedInPositiveTime f) :
+    SupportedInPositiveTime (permute σ f) := by
+  intro x ⟨k, hk⟩
+  rw [permute_apply]
+  apply hf
+  refine ⟨σ k, ?_⟩
+  rw [blockPermConfig_coord]
+  have hmod : (4 * (σ k : ℕ)) % 4 = 0 := by omega
+  have hidx : (⟨4 * (σ.symm ⟨(4 * (σ k : ℕ)) / 4, by omega⟩ : ℕ) + (4 * (σ k : ℕ)) % 4,
+      by omega⟩ : Fin (4 * n)) = ⟨4 * (k : ℕ), by omega⟩ := by
+    ext
+    simp [hmod]
+  rw [hidx]
+  exact hk
+
+/-- Forward Euclidean-time block translation (`a₀ ≥ 0`) preserves the positive-time Schwartz
+subspace (the domain invariance required for the Osterwalder-Schrader contraction semigroup). -/
+theorem SupportedInPositiveTime.blockTranslate_of_time_nonneg {n : ℕ} {a : Spacetime}
+    (ha : 0 ≤ WithLp.equiv 2 (Fin 4 → ℝ) a 0) {f : Test n}
+    (hf : SupportedInPositiveTime f) :
+    SupportedInPositiveTime (blockTranslate a f) := by
+  intro x ⟨k, hk⟩
+  rw [blockTranslate_apply]
+  apply hf
+  refine ⟨k, ?_⟩
+  let i : Fin (4 * n) := ⟨4 * (k : ℕ), by omega⟩
+  have hsub : WithLp.equiv 2 (Fin (4 * n) → ℝ) (x - blockDisp n a) i =
+      WithLp.equiv 2 (Fin (4 * n) → ℝ) x i -
+        WithLp.equiv 2 (Fin (4 * n) → ℝ) (blockDisp n a) i := rfl
+  rw [hsub, blockDisp_coord]
+  have hmod : (⟨(i : ℕ) % 4, by omega⟩ : Fin 4) = 0 := by
+    ext
+    change (4 * (k : ℕ)) % 4 = 0
+    omega
+  rw [hmod]
+  linarith
+
 example : integral 1 (unitBump 1) = 1 := integral_unitBump 1
 example : integral 2 ≠ 0 := integral_ne_zero 2
+example (f : Test 2) : timeReflect (timeReflect f) = f := timeReflect_involutive f
+example (f : Test 2) : permute (Equiv.swap (0 : Fin 2) 1) (permute (Equiv.swap 0 1) f) = f := by
+  simpa using permute_symm_apply (Equiv.swap (0 : Fin 2) 1) f
+example : (0 : Test 2) ∈ positiveTimeSubmodule 2 := (positiveTimeSubmodule 2).zero_mem
 
 #check Functional
 #check integral_translate
 #check antiderivative_not_schwartz
+#check blockTranslate_inverse
+#check unitBump_not_blockCoboundary
+#check timeReflect_involutive
+#check permute_symm_apply
+#check positiveTimeSubmodule
+#check SupportedInPositiveTime.permute
+#check SupportedInPositiveTime.blockTranslate_of_time_nonneg
 assert_pure_kernel translate_continuous
 assert_pure_kernel translate_inverse
 assert_pure_kernel integral_translate
@@ -129,4 +436,20 @@ assert_pure_kernel integral_unitBump
 assert_pure_kernel integral_ne_zero
 assert_pure_kernel unitBump_not_coboundary
 assert_pure_kernel antiderivative_not_schwartz
+assert_pure_kernel blockDisp_zero
+assert_pure_kernel blockDisp_neg
+assert_pure_kernel blockDisp_add
+assert_pure_kernel blockTranslate_zero
+assert_pure_kernel blockTranslate_inverse
+assert_pure_kernel integral_blockTranslate
+assert_pure_kernel unitBump_not_blockCoboundary
+assert_pure_kernel timeReflectConfig_involutive
+assert_pure_kernel timeReflect_involutive
+assert_pure_kernel blockPermConfig_one
+assert_pure_kernel blockPermConfig_symm_apply
+assert_pure_kernel permute_one
+assert_pure_kernel permute_symm_apply
+assert_pure_kernel positiveTimeSubmodule
+assert_pure_kernel SupportedInPositiveTime.permute
+assert_pure_kernel SupportedInPositiveTime.blockTranslate_of_time_nonneg
 end PhysProof.OSSchwartz
