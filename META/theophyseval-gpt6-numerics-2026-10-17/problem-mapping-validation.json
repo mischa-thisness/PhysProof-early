@@ -1,0 +1,66 @@
+{
+  "mapping_sha256": "b61cb7502bea46006749e05c1077b6f9ff935b5ac8c53b5134936ca7af68ace0",
+  "coverage": {
+    "tasks_per_track": 47,
+    "stages_per_track": 50,
+    "paper_problems": 50,
+    "allowed_release_inputs_hashed": 194,
+    "byte_identical_track_prompt_pairs": 50,
+    "ambiguous_matches": 0
+  },
+  "source_recomputed": true,
+  "negative_controls": {
+    "missing_problem": "rejected",
+    "duplicate_paper_id": "rejected",
+    "swapped_quiver_ids": "rejected",
+    "wrong_dft_stage_order": "rejected",
+    "changed_isolated_prompt_hash": "rejected"
+  },
+  "official_results_read": false,
+  "author": "GPT-6-Astra through Codex",
+  "scope": "Official task identity mapping from permitted solver inputs, not a result or score",
+  "release_revision": "6c6fe63a8c87f15e8fa05f3bcb549a3d44190b5d",
+  "files": [
+    {
+      "path": "build_problem_mapping.py",
+      "sha256": "ab1b8dd52601ca7fb7f8f6bc39e123a7ef19055527d274ccc611f2bee3ec9245"
+    },
+    {
+      "path": "verify_problem_mapping.py",
+      "sha256": "004dbb8d5fabb7995924226b9b96ef1766cd358244a396bd9064258c7bfd647a"
+    },
+    {
+      "path": "problem-identity-mapping.json",
+      "sha256": "b61cb7502bea46006749e05c1077b6f9ff935b5ac8c53b5134936ca7af68ace0"
+    }
+  ],
+  "running_harness_unchanged_from": "947c4bcbf064387e7b741144e60929b81b7479cc",
+  "source_command": [
+    "python3",
+    "META/theophyseval-gpt6-numerics-2026-10-17/verify_problem_mapping.py",
+    "--snapshot",
+    "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/theophyseval-official",
+    "--paper",
+    "/home/mischa/projects/PhysProof/.git/worktrees/PhysProof30/theophyseval-inputs/paper.txt",
+    "--ledger",
+    "/home/mischa/.codex/worktrees/theophyseval-gpt6/PhysProof/META/theophyseval-gpt6-2026-10-17/problem-ledger.json"
+  ],
+  "initial_check_corrections": [
+    {
+      "failure": "Initial cue check stopped at A6d: supplied crystal was not a contiguous phrase in the public paper",
+      "correction": "Use crystal supplied as, present in both versions; identity unchanged"
+    },
+    {
+      "failure": "Batch cue review found simultaneous and nested were headings rather than literal words in their released prompts",
+      "correction": "Use componentwise conjugate for A7c and iterated Laurent coefficient for A9e; distinct requested calculations verified directly"
+    }
+  ],
+  "limits": [
+    "Identity correspondence does not assert paper-summary and released-prompt byte equivalence",
+    "No scientific answers, grading keys, verifier code, grader documentation, or official job outputs used",
+    "The public paper Appendix B text was encountered while locating the Appendix A boundary; it was excluded from mapping and not supplied to fresh solvers",
+    "The recorded HF local download revision and matching Git blob etags bind the local allowed inputs; this is not an independent remote commit-signature attestation",
+    "Live ledger execution fields may change; source revalidation compares its stable ID/title/theme projection"
+  ],
+  "independent_review_status": "Requested from peer; pending at this receipt, not claimed as completed"
+}
