@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T05:12:47.722862",
+  "generated": "2026-10-17T06:21:00.513691",
   "stats": {
     "total": 9,
     "open": 8,
@@ -27708,9 +27708,9 @@
         "continuum",
         "digital_physics"
       ],
-      "attempts": 30,
-      "last_attempt": "2026-10-17T03:20:38.787283",
-      "last_attempt_notes": "[partial] decomposition:schwartz-os-reflection-positivity-pairing: Session 963: proved 27 pure-kernel Osterwalder-Schrader reflection-positivity bilinear pairing (reflectionPairing, positiveTimeReflectionPairing), Cauchy-Schwarz inequality (IsOSReflectionPositive.cauchy_schwarz), OS null submodule (osNullSubmodule), OSPreHilbert quotient, and non-collapsing reflection-positive witness (reflectedProductForm) declarations in PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean (fc8368025)",
+      "attempts": 31,
+      "last_attempt": "2026-10-17T06:14:21.206976",
+      "last_attempt_notes": "[partial] direct:OS quotient symmetry lifts osSpaceReflect and osPermute via Submodule.mapQ and inner-product invariance in SchwartzTestFunctions.lean: Proved 24 pure-kernel declarations lifting spatial parity and bosonic argument permutations to OSPreHilbert B hB and establishing osInnerProduct_osSpaceReflect and osInnerProduct_osPermute",
       "tags": [
         "likely-bug"
       ],
@@ -27935,6 +27935,14 @@
           "reason": "Session 963: proved 27 pure-kernel Osterwalder-Schrader reflection-positivity bilinear pairing (reflectionPairing, positiveTimeReflectionPairing), Cauchy-Schwarz inequality (IsOSReflectionPositive.cauchy_schwarz), OS null submodule (osNullSubmodule), OSPreHilbert quotient, and non-collapsing reflection-positive witness (reflectedProductForm) declarations in PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean (fc8368025)",
           "timestamp": "2026-10-17T03:20:38.787283",
           "lines_written": 268
+        },
+        {
+          "session": 965,
+          "strategy": "direct:OS quotient symmetry lifts osSpaceReflect and osPermute via Submodule.mapQ and inner-product invariance in SchwartzTestFunctions.lean",
+          "result": "partial",
+          "reason": "Proved 24 pure-kernel declarations lifting spatial parity and bosonic argument permutations to OSPreHilbert B hB and establishing osInnerProduct_osSpaceReflect and osInnerProduct_osPermute",
+          "timestamp": "2026-10-17T06:14:21.206976",
+          "lines_written": 196
         }
       ],
       "proof_kind": "open"
@@ -29147,9 +29155,9 @@
       "blocks": [
         "ym_mass_gap"
       ],
-      "attempts": 31,
-      "last_attempt": "2026-10-17T03:42:56.109008",
-      "last_attempt_notes": "[partial] Prove multi-step L2 transfer operator Holder and consecutive 3-step OS log-convexity bounds via positive square-root factorization: Proved 13 pure-kernel multi-step L2 transfer operator Holder/log-convexity theorems (inner_sqrtTransfer_pow_left, inner_transfer_pow_left, inner_transfer_pow_eq_inner_sqrtTransfer_pow, inner_transfer_pow_self_eq_norm_sqrtTransfer_pow_sq, re_inner_transfer_pow_self_eq_norm_sqrtTransfer_pow_sq, re_inner_transfer_pow_self_nonneg, norm_inner_transfer_pow_self_eq_re, re_inner_transfer_pow_two_mul_self_eq_norm_transfer_pow_sq, inner_transfer_pow_add_self_eq_inner_transfer_pow, re_inner_transfer_pow_add_self_le_norm_mul_norm, re_inner_transfer_pow_add_self_sq_le, re_inner_transfer_pow_succ_self_le, re_inner_transfer_pow_succ_self_sq_le) in WilsonTransferL2SquareRoot.lean",
+      "attempts": 32,
+      "last_attempt": "2026-10-17T06:14:21.314709",
+      "last_attempt_notes": "[partial] direct:Orthogonal L2 vacuum/fluctuation projection decomposition, strong-coupling fluctuation annihilation, and Rayleigh lower-bound doubling in WilsonTransferL2SquareRoot.lean: Proved 22 pure-kernel declarations establishing vacuumProj/fluctuationProj Pythagorean norm decomposition, transfer_zero_pow_succ_fluctuationProj, and sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le",
       "tags": [
         "honest-unconditional",
         "statement-bug",
@@ -29382,6 +29390,14 @@
           "reason": "Proved 13 pure-kernel multi-step L2 transfer operator Holder/log-convexity theorems (inner_sqrtTransfer_pow_left, inner_transfer_pow_left, inner_transfer_pow_eq_inner_sqrtTransfer_pow, inner_transfer_pow_self_eq_norm_sqrtTransfer_pow_sq, re_inner_transfer_pow_self_eq_norm_sqrtTransfer_pow_sq, re_inner_transfer_pow_self_nonneg, norm_inner_transfer_pow_self_eq_re, re_inner_transfer_pow_two_mul_self_eq_norm_transfer_pow_sq, inner_transfer_pow_add_self_eq_inner_transfer_pow, re_inner_transfer_pow_add_self_le_norm_mul_norm, re_inner_transfer_pow_add_self_sq_le, re_inner_transfer_pow_succ_self_le, re_inner_transfer_pow_succ_self_sq_le) in WilsonTransferL2SquareRoot.lean",
           "timestamp": "2026-10-17T03:42:56.109008",
           "lines_written": 195
+        },
+        {
+          "session": 965,
+          "strategy": "direct:Orthogonal L2 vacuum/fluctuation projection decomposition, strong-coupling fluctuation annihilation, and Rayleigh lower-bound doubling in WilsonTransferL2SquareRoot.lean",
+          "result": "partial",
+          "reason": "Proved 22 pure-kernel declarations establishing vacuumProj/fluctuationProj Pythagorean norm decomposition, transfer_zero_pow_succ_fluctuationProj, and sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le",
+          "timestamp": "2026-10-17T06:14:21.314709",
+          "lines_written": 206
         }
       ],
       "proof_kind": "open"
@@ -35356,9 +35372,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 18,
-      "last_attempt": "2026-10-17T03:59:26.906864",
-      "last_attempt_notes": "[partial] direct:Prove symmetric-difference boundary pseudometric, zero-distance rigidity modulo complementation, and entropy perturbation stability on the L x L open grid: Proved 12 pure-kernel theorems (symmDiff_compl_compl, symmDiff_compl_left, symmDiff_compl_right, boundary_symmDiff_compl_compl, boundary_symmDiff_compl_left, boundary_symmDiff_compl_right, boundary_symmDiff_self, boundary_symmDiff_comm, boundary_symmDiff_triangle, eq_or_eq_compl_of_boundary_symmDiff_eq_zero, vonNeumannEntropy_eq_of_boundary_symmDiff_eq_zero, vonNeumannEntropy_le_half_log_add_boundary_symmDiff_sq) in GridIsoperimetry.lean",
+      "attempts": 19,
+      "last_attempt": "2026-10-17T06:14:21.415709",
+      "last_attempt_notes": "[partial] direct:Bipartite quantum mutual information boundary-squared and linear-perimeter bounds in GridIsoperimetry.lean: Proved 13 pure-kernel declarations on mutualInformation, including mutualInformation_compl_right (I(A:Ac)=2S(A)), mutualInformation_le_half_log_add_boundary_sq, and mutualInformation_eq_of_boundary_symmDiff_eq_zero",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -35502,6 +35518,14 @@
           "reason": "Proved 12 pure-kernel theorems (symmDiff_compl_compl, symmDiff_compl_left, symmDiff_compl_right, boundary_symmDiff_compl_compl, boundary_symmDiff_compl_left, boundary_symmDiff_compl_right, boundary_symmDiff_self, boundary_symmDiff_comm, boundary_symmDiff_triangle, eq_or_eq_compl_of_boundary_symmDiff_eq_zero, vonNeumannEntropy_eq_of_boundary_symmDiff_eq_zero, vonNeumannEntropy_le_half_log_add_boundary_symmDiff_sq) in GridIsoperimetry.lean",
           "timestamp": "2026-10-17T03:59:26.906864",
           "lines_written": 135
+        },
+        {
+          "session": 965,
+          "strategy": "direct:Bipartite quantum mutual information boundary-squared and linear-perimeter bounds in GridIsoperimetry.lean",
+          "result": "partial",
+          "reason": "Proved 13 pure-kernel declarations on mutualInformation, including mutualInformation_compl_right (I(A:Ac)=2S(A)), mutualInformation_le_half_log_add_boundary_sq, and mutualInformation_eq_of_boundary_symmDiff_eq_zero",
+          "timestamp": "2026-10-17T06:14:21.415709",
+          "lines_written": 131
         }
       ],
       "proof_kind": "open"

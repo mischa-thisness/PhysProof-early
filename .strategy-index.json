@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T05:12:49.394539",
+  "generated": "2026-10-17T06:21:01.592744",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -40476,6 +40476,45 @@
         "(transfer ^ n) f",
         "(transfer ^ 0) f = f"
       ]
+    },
+    {
+      "description": "In `SchwartzTestFunctions.lean`, `LinearMap.restrict` combined with `Submodule.mapQ` lifted both `spaceReflect` and `permute \u03c3` across `osNullSubmodule B hB` in two lines each once `timeReflect_spaceR",
+      "session": 965,
+      "heading": "What worked",
+      "sorry_refs": [
+        "SchwartzTestFunctions.lean",
+        "LinearMap.restrict",
+        "Submodule.mapQ",
+        "spaceReflect",
+        "permute \u03c3",
+        "osNullSubmodule B hB",
+        "timeReflect_spaceReflect",
+        "timeReflect_permute"
+      ]
+    },
+    {
+      "description": "In `WilsonTransferL2SquareRoot.lean`, `norm_add_sq (\ud835\udd5c := \u2102)` together with `inner_vacuumProj_fluctuationProj` closed the Pythagorean decomposition `\u2016f\u2016 ^ 2 = \u2016vacuumProj \u03bd f\u2016 ^ 2 + \u2016fluctuationProj \u03bd ",
+      "session": 965,
+      "heading": "What worked",
+      "sorry_refs": [
+        "WilsonTransferL2SquareRoot.lean",
+        "norm_add_sq (\ud835\udd5c := \u2102)",
+        "inner_vacuumProj_fluctuationProj",
+        "\u2016f\u2016 ^ 2 = \u2016vacuumProj \u03bd f\u2016 ^ 2 + \u2016fluctuationProj \u03bd f\u2016 ^ 2"
+      ]
+    },
+    {
+      "description": "In `WilsonTransferL2SquareRoot.lean`, `ContinuousLinearMap.adjoint_one` did not match the bundled star-module form on `State N \u03bd \u2192L[\u2102] State N \u03bd`; proving `fluctuationProj_isSelfAdjoint : IsSelfAdjoin",
+      "session": 965,
+      "heading": "What worked",
+      "sorry_refs": [
+        "WilsonTransferL2SquareRoot.lean",
+        "ContinuousLinearMap.adjoint_one",
+        "State N \u03bd \u2192L[\u2102] State N \u03bd",
+        "fluctuationProj_isSelfAdjoint : IsSelfAdjoint (fluctuationProj \u03bd) := (IsSelfAdjoint.one _).sub (vacuumProj_isSelfAdjoint \u03bd)",
+        "\u2190 ContinuousLinearMap.star_eq_adjoint",
+        "fluctuationProj_adjoint_eq_self"
+      ]
     }
   ],
   "successful_strategies": [
@@ -44874,6 +44913,26 @@
       "type": "discovery",
       "context": "GridIsoperimetry",
       "description": "Proved 12 pure-kernel symmetric-difference translation invariance, reverse triangle inequality, 4-point metric Lipschitz inequality, and symmetric-difference ball linear-perimeter entropy bounds in GridIsoperimetry.lean || Perturbing any pair of lattice regions by the same symmetric difference prese"
+    },
+    {
+      "type": "strategy",
+      "context": "session_965",
+      "description": "session 965: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "Session 965 3-brick plan: (1) SchwartzTestFunctions.lean \u2014 lift spaceReflect and permute via Submodule.mapQ to OSPreHilb",
+      "description": "--target || Executing three parallel pure-kernel investigations across Schwartz OS quotient symmetries, two-sided L2 Wilson transfer projection bounds, and 2D grid mutual-information perimeter bounds (plg 95/100)"
+    },
+    {
+      "type": "discovery",
+      "context": "Resolved s965 narrative cross-source questions: (1) release-audit.py --what-blocks riemann reports [mathlib_pr_series] r",
+      "description": "--target || Diagnosed why the release-audit scanner flags the Riemann pillar: its sole blocker is an unfiled external Mathlib pull-request item (residue_theorem), not an open Lean theorem in the repository (plg 96/100)"
+    },
+    {
+      "type": "discovery",
+      "context": "release-audit-riemann-and-worker-claims",
+      "description": "Resolved s965 narrative cross-source questions: (1) release-audit.py --what-blocks riemann reports [mathlib_pr_series] residue_theorem (status=drafted in external Mathlib PR ledger, not an in-tree open sorry; RiemannHypothesis.lean has 0 open sorrys); (2) the 6 Claude Fable worker loop tasks (claude"
     }
   ],
   "effectiveness": [
@@ -50470,10 +50529,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5538,
+    "journal_insights": 5541,
     "successful_attempts": 332,
     "failed_attempts": 264,
-    "activity_events": 44,
+    "activity_events": 48,
     "effectiveness_scored": 364
   },
   "by_module": {

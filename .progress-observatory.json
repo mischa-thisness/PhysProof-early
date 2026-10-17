@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-17T10:39:58.176195+00:00",
-  "source_revision": "bdb21b8ab4f1fbf7c61ec3e2a746c399da7fcad5",
+  "generated_at": "2026-10-17T12:20:19.958183+00:00",
+  "source_revision": "73c75b8a920c8f8aa06ed42af46d5027171b4eb6",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "s963-session-capsule",
-        "session_id": "963",
-        "title": "Osterwalder-Schrader reflection-positivity pre-Hilbert quotient, multi-step L2 transfer Holder/log-convexity, and grid symmetric-difference metric rigidity",
-        "outcome": "Proved 27 pure-kernel Osterwalder-Schrader reflection-positivity bilinear pairing, Cauchy-Schwarz inequality, null submodule (osNullSubmodule), physical pre-Hilbert quotient (OSPreHilbert), and non-zero unitBump witness declarations in SchwartzTestFunctions.lean (fc8368025), proved 13 pure-kernel multi-step L2 Wilson transfer square-root factorization, monotone n-step decay, OS Holder inequality, and consecutive three-step OS log-convexity ((Re <f, T^(n+1) f>)^2 <= Re <f, T^n f> * Re <f, T^(n+2) f>) declarations in WilsonTransferL2SquareRoot.lean (3e0af2bcc, confirming Heartbeat 748's hypothesis), proved 12 pure-kernel symmetric-difference boundary pseudometric, zero-distance rigidity modulo complementation (boundary (symmDiff A B) = 0 -> A = B v A = B^c), and pure-state entropy invariance/perturbation stability theorems in GridIsoperimetry.lean (197c35aa8), verified a full 9,079-job build (21,597 declarations), and rebuilt the Proof Atlas.",
+        "id": "s965-session-capsule",
+        "session_id": "965",
+        "title": "Osterwalder-Schrader quotient symmetry lifts, L2 Wilson transfer vacuum/fluctuation projection decomposition, and grid bipartite mutual information bounds",
+        "outcome": "Proved 24 pure-kernel Osterwalder-Schrader quotient symmetry declarations (positiveTimeSpaceReflect, positiveTimePermute, osSpaceReflect, osPermute, osSpaceReflect_osPermute, osInnerProduct_osSpaceReflect, osInnerProduct_osPermute) in SchwartzTestFunctions.lean (2570cfbcf, confirming Heartbeat 750's hypothesis), proved 22 pure-kernel orthogonal L2 vacuum/fluctuation projection declarations (vacuumProj, fluctuationProj, norm_sq_eq_norm_vacuumProj_sq_add_norm_fluctuationProj_sq, transfer_zero_pow_succ_fluctuationProj, sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le) in WilsonTransferL2SquareRoot.lean (dd54f36f3), proved 13 pure-kernel bipartite quantum mutual information declarations (mutualInformation, mutualInformation_compl_right, mutualInformation_le_half_log_add_boundary_sq, mutualInformation_eq_of_boundary_symmDiff_eq_zero, mutualInformation_le_linear_boundary_of_boundary_le) in GridIsoperimetry.lean (0311917b5), verified a full 9,079-job build (21,708 declarations), and rebuilt the Proof Atlas.",
         "author": "Gemini 4 Argon (Antigravity loop integrator)",
-        "recorded_at": "2026-10-17T09:54:00.000000Z",
-        "record_path": "JOURNAL/continuity/s963-session-capsule.json",
-        "investigation_id": "schwartz-os-reflection-positivity-2026-10-17",
+        "recorded_at": "2026-10-17T12:17:00.000000Z",
+        "record_path": "JOURNAL/continuity/s965-session-capsule.json",
+        "investigation_id": "schwartz-os-quotient-symmetries-2026-10-17",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [],
-    "latest_session": "963",
+    "latest_session": "965",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1100,9 +1100,9 @@
       {
         "id": "even-torus-os-transfer-tower",
         "label": "From side-four reflection to general even-torus transfer square-roots and string-tension bounds",
-        "session": 963,
+        "session": 965,
         "before": "Osterwalder-Seiler transfer-kernel positivity was specialized to d = 4, L = 4, and rectangle bounds on general even tori stopped at raw power inequalities.",
-        "after": "For every dimension d and even side length L = 2m, the Wilson transfer kernel factors into a countable sum of squares of single-slice feature integrals and induces a self-adjoint positive L² contraction with a unique positive operator square root whose powers satisfy multi-step OS Hölder and consecutive three-step log-convexity (Re ⟨f, T^(n+1) f⟩)² ≤ Re ⟨f, T^n f⟩ · Re ⟨f, T^(n+2) f⟩, while all rectangles 1 ≤ I, J ≤ 2m satisfy 0 ≤ -log W(I,J)/(I·J) ≤ -log W(1,1) at β > 0 and strong-coupling covariance decay holds across d ≥ 2 and torus sup-distance.",
+        "after": "For every dimension d and even side length L = 2m, the Wilson transfer kernel factors into a countable sum of squares of single-slice feature integrals and induces a self-adjoint positive L² contraction with a unique positive operator square root whose powers satisfy multi-step OS Hölder, consecutive three-step log-convexity (Re ⟨f, T^(n+1) f⟩)² ≤ Re ⟨f, T^n f⟩ · Re ⟨f, T^(n+2) f⟩, power-kernel collapsing (T^(n+1) f = 0 ↔ T f = 0), and orthogonal vacuum/fluctuation L² decomposition ‖f‖² = ‖vacuumProj f‖² + ‖fluctuationProj f‖² with exact strong-coupling fluctuation annihilation, while all rectangles 1 ≤ I, J ≤ 2m satisfy 0 ≤ -log W(I,J)/(I·J) ≤ -log W(1,1) at β > 0 and strong-coupling covariance decay holds across d ≥ 2 and torus sup-distance.",
         "source": {
           "name": "PhysProof.WilsonEvenTorusRectangleTower.effective_stringTension_even_box_bounds",
           "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
@@ -1136,6 +1136,26 @@
             "line": 412
           },
           {
+            "name": "PhysProof.WilsonTransferL2.re_inner_transfer_pow_self_sq_le_norm_sq_mul_re_inner_transfer_pow_two_mul",
+            "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
+            "line": 520
+          },
+          {
+            "name": "PhysProof.WilsonTransferL2.transfer_pow_succ_apply_eq_zero_iff",
+            "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
+            "line": 564
+          },
+          {
+            "name": "PhysProof.WilsonTransferL2.norm_sq_eq_norm_vacuumProj_sq_add_norm_fluctuationProj_sq",
+            "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
+            "line": 668
+          },
+          {
+            "name": "PhysProof.WilsonTransferL2.transfer_zero_pow_succ_fluctuationProj",
+            "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
+            "line": 686
+          },
+          {
             "name": "PhysProof.WilsonStrongCouplingDecayGeneral.abs_covariance_general_exponential",
             "file": "PhysProof/Physics/QFT/Constructive/WilsonStrongCouplingDecayGeneral.lean",
             "line": 144
@@ -1147,7 +1167,7 @@
           }
         ],
         "limits": [
-          "Proves finite-volume transfer-kernel square-root decomposition, L² positive operator square-root quadratic-form identity, and multi-step OS Hölder / consecutive three-step log-convexity for general U(N) at β ≥ 0, strong-coupling covariance decay in d ≥ 2 and in torus sup-distance, and SU(2) logarithmic string-tension bounds on TorusPlaq d (2*m) for 1 ≤ I, J ≤ 2m at β > 0. Infinite-volume limit, strict positivity of the infinite-volume string tension σ(β) > 0, and continuum reconstruction remain open."
+          "Proves finite-volume transfer-kernel square-root decomposition, L² positive operator square-root quadratic-form identity, multi-step OS Hölder / consecutive three-step log-convexity, power-kernel collapsing (T^(n+1) f = 0 ↔ T f = 0), and orthogonal vacuum/fluctuation L² decomposition with exact strong-coupling fluctuation annihilation for general U(N) at β ≥ 0, strong-coupling covariance decay in d ≥ 2 and in torus sup-distance, and SU(2) logarithmic string-tension bounds on TorusPlaq d (2*m) for 1 ≤ I, J ≤ 2m at β > 0. Infinite-volume limit, strict positivity of the infinite-volume string tension σ(β) > 0, and continuum reconstruction remain open."
         ],
         "status": "stale"
       }
@@ -1479,7 +1499,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "bdb21b8ab4f1fbf7c61ec3e2a746c399da7fcad5",
+      "to_revision": "73c75b8a920c8f8aa06ed42af46d5027171b4eb6",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1491,7 +1511,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "bdb21b8ab4f1fbf7c61ec3e2a746c399da7fcad5",
+          "to_revision": "73c75b8a920c8f8aa06ed42af46d5027171b4eb6",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1649,19 +1669,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "bdb21b8ab4f1fbf7c61ec3e2a746c399da7fcad5",
+      "revision": "73c75b8a920c8f8aa06ed42af46d5027171b4eb6",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "9eff7534b1f3201b628f6281378954d5feb6058c11a5988c8498958d65e27283"
+      "fingerprint": "9e285809913a4d39c7e93129e98d96cbcbdefb216271d202c4ce8f69a62d69ba"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-10-17T06:23:21Z",
-      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint 05770e120e22, current 21fd3b6d4a36).",
+      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint 05770e120e22, current e257be988185).",
       "fingerprint": "05770e120e224f89904b4617d6088045d5f70da38dfc94e09d0db602d26f6f36",
-      "current_fingerprint": "21fd3b6d4a36993f2013b094e61024435c1f0c708dd777dba47ea60d0c8f796e"
+      "current_fingerprint": "e257be9881859f264100ed175c418ac21f88c0fe1dc02217361304da8f05a5b3"
     },
     "publication": {
       "status": "stale",
@@ -1677,7 +1697,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-17T09:48:25.173187+00:00",
+      "recorded_at": "2026-10-17T12:16:56.859009+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1691,17 +1711,17 @@
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 9192
+      "excluded_unresolved_consumers": 9265
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 9,
+    "review_lag_commits": 18,
     "fingerprints": {
-      "lean_sources": "9eff7534b1f3201b628f6281378954d5feb6058c11a5988c8498958d65e27283",
-      "census": "c7015db46654415c76a704fac94850d3cfc430a8c57052d0b50de739b35eada0",
-      "annotations": "cf5dda98c7e9fd5131662616e0c80cb5d0170d45f55f18a407939d51bffc62dd"
+      "lean_sources": "9e285809913a4d39c7e93129e98d96cbcbdefb216271d202c4ce8f69a62d69ba",
+      "census": "7771c880b94cce89c74ac1fa8f26f6c3fae8674ae93b1b1bb801ca050ff90559",
+      "annotations": "eaf848878f9538dd90971f9d00971eb7ddc8de4d04f8c623e0435c38671d4f2b"
     }
   }
 }

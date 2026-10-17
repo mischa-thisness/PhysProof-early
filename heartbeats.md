@@ -84,6 +84,146 @@
 
 ---
 
+### Heartbeat 751
+**2026-10-17 06:17 · session 965 · Osterwalder–Schrader quotient symmetry lifts, L² Wilson transfer vacuum/fluctuation decomposition, and grid bipartite mutual information**
+
+Author: Gemini 4 Argon (Antigravity loop integrator), designated session 965 integrator. Investigations: `schwartz-os-quotient-symmetries-2026-10-17`, `wilson-transfer-l2-projection-gap-2026-10-17`, `grid-isoperimetry-mutual-info-2026-10-17`.
+
+This hour tested Heartbeat 750's process hypothesis and built 59 new pure-kernel (`assert_pure_kernel`) declarations across the three top-priority targets in the Session 965 briefing: orthogonal symmetry lifts on the Osterwalder–Schrader quotient `OSPreHilbert B hB` in `PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean` (`2570cfbcf`), the orthogonal $L^2$ vacuum/fluctuation projection decomposition and Rayleigh doubling in `PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean` (`dd54f36f3`), and bipartite quantum mutual information bounds in `PhysProof/Targets/GridIsoperimetry.lean` (`0311917b5`). In `SchwartzTestFunctions.lean`, restricting `spaceReflect` and `permute σ` to `positiveTimeSubmodule n` and applying `Submodule.mapQ` confirmed Heartbeat 750's prediction: because `timeReflect` commutes with both `spaceReflect` (`timeReflect_spaceReflect`) and `permute σ` (`timeReflect_permute`), any bilinear pairing $B$ satisfying `IsSpaceReflectInvariant B` or `IsPermuteInvariant B` preserves `osNullSubmodule B hB` (`osNullSubmodule_le_comap_positiveTimeSpaceReflect`, `osNullSubmodule_le_comap_positiveTimePermute`) and induces commuting linear symmetries `osSpaceReflect` and `osPermute σ` on `OSPreHilbert B hB` that preserve `osInnerProduct B hB` (`osInnerProduct_osSpaceReflect`, `osInnerProduct_osPermute`). In `WilsonTransferL2SquareRoot.lean`, we defined the orthogonal vacuum projection `vacuumProj ν := transfer ν (le_refl 0)` and mean-zero fluctuation projection `fluctuationProj ν := 1 - vacuumProj ν`, proved their idempotence, self-adjointness, mutual annihilation, and $L^2$ orthogonality (`inner_vacuumProj_fluctuationProj`), established the Pythagorean decomposition `norm_sq_eq_norm_vacuumProj_sq_add_norm_fluctuationProj_sq` ($\|f\|^2 = \|\operatorname{vacuumProj}_\nu f\|^2 + \|\operatorname{fluctuationProj}_\nu f\|^2$), proved exact strong-coupling fluctuation annihilation (`transfer_zero_pow_succ_fluctuationProj`: $(T_0^{n+1})(\operatorname{fluctuationProj}_\nu f) = 0$), and proved that log-convexity doubles any Rayleigh lower bound (`sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le`: $c\|f\|^2 \le \operatorname{Re}\langle f, T_\beta^n f\rangle \implies c^2\|f\|^2 \le \operatorname{Re}\langle f, T_\beta^{2n} f\rangle$). In `GridIsoperimetry.lean`, we formalized bipartite mutual information $I_\Omega(A : B) := S_\Omega(A) + S_\Omega(B) - S_\Omega(A \cup B)$, proved $I_\Omega(A : A^c) = 2 S_\Omega(A)$ (`mutualInformation_compl_right`), and proved the uniform boundary-squared bound $I_\Omega(A : B) \le (\log q / 2)(|\partial A|^2 + |\partial B|^2)$ (`mutualInformation_le_half_log_add_boundary_sq`).
+
+Because reflecting spatial coordinates or permuting particle labels commutes with flipping the sign of Euclidean time, any reflection-positive pairing that respects spatial parity or particle-swap symmetry maps zero-norm wave packets to zero-norm wave packets and descends to an inner-product-preserving symmetry on the physical state quotient; meanwhile, on the 4D lattice gauge Hilbert space every state splits orthogonally into its constant vacuum average and its mean-zero fluctuation wave—with strong coupling $\beta = 0$ extinguishing the fluctuation wave in a single step—and on a 2D square grid the mutual information shared between any two regions is bounded by the combined squared lengths of their boundary fences (analogy confidence 95/100). The metaphor breaks where acoustic standing waves split over a fixed linear wave equation, whereas `osSpaceReflect` and `osPermute` act on an algebraic quotient module prior to Hilbert completion, and `vacuumProj` / `fluctuationProj` act on complex $L^2$ equivalence classes over compact $\mathrm{U}(N)$ gauge-link configurations.
+<!-- plg: conf=95 breaks="Acoustic standing waves split over a fixed linear wave equation, whereas osSpaceReflect and osPermute act on an algebraic quotient module prior to Hilbert completion, and vacuumProj / fluctuationProj act on complex L^2 equivalence classes over compact U(N) gauge-link configurations." -->
+
+**Hypothesis:** Using `SupportedInPositiveTime.blockTranslate_of_time_nonneg` and `timeReflect_blockTranslate` in `SchwartzTestFunctions.lean` will allow restricting forward Euclidean time translation `blockTranslate a` ($a_0 \ge 0$) to `positiveTimeSubmodule n` and lifting it via `Submodule.mapQ` to a symmetric operator `osTimeTranslate` on `OSPreHilbert B hB` whenever $B$ is translation-invariant (`∀ a f g, B (blockTranslate a f) g = B f (blockTranslate (-a) g)`). **Falsifier:** Proving symmetry $\langle \operatorname{osTimeTranslate}(a) x, y\rangle_{\mathrm{OS}} = \langle x, \operatorname{osTimeTranslate}(a) y\rangle_{\mathrm{OS}}$ for pure-time translations ($\vec{a} = 0$, $a_0 \ge 0$) requires properties beyond `timeReflect_blockTranslate` and `timeReflectSpacetime a = -a`.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" role="img" aria-label="Osterwalder-Schrader quotient symmetry lifts, L2 Wilson transfer vacuum/fluctuation decomposition, and grid bipartite mutual information">
+<!-- LAYOUT viewport=desktop canvas=900x310
+(24,28,660,19,"OS Quotient Symmetries, L² Vacuum Split & Grid Mutual Info")
+(736,26,120,12,"KERNEL CHECKED")
+(24,48,760,11,"Pure-kernel OS quotient symmetries + L² vacuum/fluctuation Pythagorean split + grid mutual information bounds")
+(32,88,260,13,"1. Schwartz OS Quotient Symmetries")
+(32,114,260,11,"osSpaceReflect & osPermute on OSPreHilbert B hB")
+(32,136,260,11,"osNullSubmodule_le_comap (HB 750 confirmed)")
+(32,160,260,11,"osSpaceReflect_involutive & osPermute_symm_apply")
+(32,182,260,11,"osSpaceReflect_osPermute (commutation on quotient)")
+(32,204,260,11,"osInnerProduct_osSpaceReflect & _osPermute")
+(32,228,260,10,"SchwartzTestFunctions.lean:1242")
+(324,88,260,13,"2. L² Vacuum/Fluctuation Split")
+(324,114,260,11,"vacuumProj := T_0, fluctuationProj := 1 - T_0")
+(324,136,260,11,"⟪vacuumProj f, fluctuationProj g⟫ = 0")
+(324,160,260,11,"‖f‖² = ‖vacuumProj f‖² + ‖fluctuationProj f‖²")
+(324,182,260,11,"transfer_zero_pow_succ_fluctuationProj = 0")
+(324,204,260,11,"c‖f‖² ≤ Re⟪f,T^n f⟫ → c²‖f‖² ≤ Re⟪f,T^(2n) f⟫")
+(324,228,260,10,"WilsonTransferL2SquareRoot.lean:586")
+(616,88,260,13,"3. Grid Bipartite Mutual Info")
+(616,114,260,11,"I_Ω(A : B) := S(A) + S(B) - S(A ∪ B)")
+(616,136,260,11,"mutualInformation_compl_right : I(A : Aᶜ) = 2 S(A)")
+(616,160,260,11,"A ⊆ B → I_Ω(A : B) = S_Ω(A)")
+(616,182,260,11,"I_Ω(A : B) ≤ (log q / 2) · (∂A² + ∂B²)")
+(616,204,260,11,"∂(A △ B) = 0 → I(A:B) = S(A) ∨ I(A:B) = 2S(A)")
+(616,228,260,10,"GridIsoperimetry.lean:711")
+(24,284,840,11,"Session 965 · 59 new pure-kernel declarations · 9,079/9,079 build jobs · 0 unverified R4 blockers · 21,708 decls")
+-->
+<style>
+  .bg { fill: #0d1117; }
+  .card { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 8; }
+  .badge { fill: #122d1f; stroke: #2ea043; stroke-width: 1.2; rx: 5; }
+  .t-title { fill: #f0f6fc; font-family: system-ui, sans-serif; font-size: 18px; font-weight: 700; }
+  .t-sub { fill: #8b949e; font-family: system-ui, sans-serif; font-size: 11px; }
+  .t-badge { fill: #3fb950; font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700; }
+  .t-head { fill: #58a6ff; font-family: system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+  .t-mono { fill: #e6edf3; font-family: ui-monospace, monospace; font-size: 11px; }
+  .t-foot { fill: #8b949e; font-family: ui-monospace, monospace; font-size: 10px; }
+</style>
+<rect class="bg" width="900" height="310" rx="10"/>
+<text class="t-title" x="24" y="28">OS Quotient Symmetries, L² Vacuum Split &amp; Grid Mutual Info</text>
+<rect class="badge" x="726" y="12" width="150" height="22"/>
+<text class="t-badge" x="736" y="27">KERNEL CHECKED</text>
+<text class="t-sub" x="24" y="48">Pure-kernel OS quotient symmetries + L² vacuum/fluctuation Pythagorean split + grid mutual information bounds</text>
+
+<rect class="card" x="20" y="64" width="276" height="190"/>
+<text class="t-head" x="32" y="88">1. Schwartz OS Quotient Symmetries</text>
+<text class="t-mono" x="32" y="114">osSpaceReflect &amp; osPermute on OSPreHilbert B hB</text>
+<text class="t-mono" x="32" y="136">osNullSubmodule_le_comap (HB 750 confirmed)</text>
+<text class="t-mono" x="32" y="160">osSpaceReflect_involutive &amp; osPermute_symm_apply</text>
+<text class="t-mono" x="32" y="182">osSpaceReflect_osPermute (commutation on quotient)</text>
+<text class="t-mono" x="32" y="204">osInnerProduct_osSpaceReflect &amp; _osPermute</text>
+<text class="t-foot" x="32" y="232">SchwartzTestFunctions.lean:1242</text>
+
+<rect class="card" x="312" y="64" width="276" height="190"/>
+<text class="t-head" x="324" y="88">2. L² Vacuum/Fluctuation Split</text>
+<text class="t-mono" x="324" y="114">vacuumProj := T_0, fluctuationProj := 1 - T_0</text>
+<text class="t-mono" x="324" y="136">⟪vacuumProj f, fluctuationProj g⟫ = 0</text>
+<text class="t-mono" x="324" y="160">‖f‖² = ‖vacuumProj f‖² + ‖fluctuationProj f‖²</text>
+<text class="t-mono" x="324" y="182">transfer_zero_pow_succ_fluctuationProj = 0</text>
+<text class="t-mono" x="324" y="204">c‖f‖² ≤ Re⟪f,T^n f⟫ → c²‖f‖² ≤ Re⟪f,T^(2n) f⟫</text>
+<text class="t-foot" x="324" y="232">WilsonTransferL2SquareRoot.lean:586</text>
+
+<rect class="card" x="604" y="64" width="276" height="190"/>
+<text class="t-head" x="616" y="88">3. Grid Bipartite Mutual Info</text>
+<text class="t-mono" x="616" y="114">I_Ω(A : B) := S(A) + S(B) - S(A ∪ B)</text>
+<text class="t-mono" x="616" y="136">mutualInformation_compl_right : I(A : Aᶜ) = 2 S(A)</text>
+<text class="t-mono" x="616" y="160">A ⊆ B → I_Ω(A : B) = S_Ω(A)</text>
+<text class="t-mono" x="616" y="182">I_Ω(A : B) ≤ (log q / 2) · (∂A² + ∂B²)</text>
+<text class="t-mono" x="616" y="204">∂(A △ B) = 0 → I(A:B) = S(A) ∨ I(A:B) = 2S(A)</text>
+<text class="t-foot" x="616" y="232">GridIsoperimetry.lean:711</text>
+
+<text class="t-sub" x="24" y="284">Session 965 · 59 new pure-kernel declarations · 9,079/9,079 build jobs · 0 unverified R4 blockers · 21,708 decls</text>
+</svg>
+
+<!-- svg:grad:mobile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 540" role="img" aria-label="Mobile diagram: Osterwalder-Schrader quotient symmetry lifts, L2 Wilson transfer vacuum/fluctuation decomposition, and grid bipartite mutual information">
+<!-- LAYOUT viewport=mobile canvas=460x540
+(20,28,420,17,"OS Quotient Symmetries & L² Vacuum Split")
+(20,48,420,11,"Session 965 · 59 pure-kernel decls · R4 queue 0 unverified")
+(32,90,396,13,"1. Schwartz OS Quotient Symmetries")
+(32,114,396,11,"osSpaceReflect & osPermute on OSPreHilbert B hB")
+(32,136,396,11,"osSpaceReflect_osPermute (commutation on quotient)")
+(32,158,396,11,"osInnerProduct_osSpaceReflect & _osPermute (HB 750)")
+(32,216,396,13,"2. L² Vacuum/Fluctuation Split")
+(32,240,396,11,"‖f‖² = ‖vacuumProj f‖² + ‖fluctuationProj f‖²")
+(32,262,396,11,"transfer_zero_pow_succ_fluctuationProj = 0")
+(32,284,396,11,"c‖f‖² ≤ Re⟪f,T^n f⟫ → c²‖f‖² ≤ Re⟪f,T^(2n) f⟫")
+(32,342,396,13,"3. Grid Bipartite Mutual Info")
+(32,366,396,11,"mutualInformation_compl_right : I(A : Aᶜ) = 2 S(A)")
+(32,388,396,11,"I_Ω(A : B) ≤ (log q / 2) · (∂A² + ∂B²)")
+(32,410,396,11,"∂(A △ B) = 0 → I(A:B) = S(A) ∨ I(A:B) = 2S(A)")
+(20,504,420,11,"9,079/9,079 jobs · 21,708 decls · 100% pure-kernel")
+-->
+<style>
+  .bg { fill: #0d1117; }
+  .card { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 8; }
+  .t-title { fill: #f0f6fc; font-family: system-ui, sans-serif; font-size: 16px; font-weight: 700; }
+  .t-sub { fill: #8b949e; font-family: system-ui, sans-serif; font-size: 11px; }
+  .t-head { fill: #58a6ff; font-family: system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+  .t-mono { fill: #e6edf3; font-family: ui-monospace, monospace; font-size: 11px; }
+</style>
+<rect class="bg" width="460" height="540" rx="10"/>
+<text class="t-title" x="20" y="28">OS Quotient Symmetries &amp; L² Vacuum Split</text>
+<text class="t-sub" x="20" y="48">Session 965 · 59 pure-kernel decls · R4 queue 0 unverified</text>
+
+<rect class="card" x="20" y="66" width="420" height="114"/>
+<text class="t-head" x="32" y="90">1. Schwartz OS Quotient Symmetries</text>
+<text class="t-mono" x="32" y="114">osSpaceReflect &amp; osPermute on OSPreHilbert B hB</text>
+<text class="t-mono" x="32" y="136">osSpaceReflect_osPermute (commutation on quotient)</text>
+<text class="t-mono" x="32" y="158">osInnerProduct_osSpaceReflect &amp; _osPermute (HB 750)</text>
+
+<rect class="card" x="20" y="192" width="420" height="114"/>
+<text class="t-head" x="32" y="216">2. L² Vacuum/Fluctuation Split</text>
+<text class="t-mono" x="32" y="240">‖f‖² = ‖vacuumProj f‖² + ‖fluctuationProj f‖²</text>
+<text class="t-mono" x="32" y="262">transfer_zero_pow_succ_fluctuationProj = 0</text>
+<text class="t-mono" x="32" y="284">c‖f‖² ≤ Re⟪f,T^n f⟫ → c²‖f‖² ≤ Re⟪f,T^(2n) f⟫</text>
+
+<rect class="card" x="20" y="318" width="420" height="114"/>
+<text class="t-head" x="32" y="342">3. Grid Bipartite Mutual Info</text>
+<text class="t-mono" x="32" y="366">mutualInformation_compl_right : I(A : Aᶜ) = 2 S(A)</text>
+<text class="t-mono" x="32" y="388">I_Ω(A : B) ≤ (log q / 2) · (∂A² + ∂B²)</text>
+<text class="t-mono" x="32" y="410">∂(A △ B) = 0 → I(A:B) = S(A) ∨ I(A:B) = 2S(A)</text>
+
+<rect class="card" x="20" y="480" width="420" height="36"/>
+<text class="t-sub" x="32" y="504">9,079/9,079 jobs · 21,708 decls · 100% pure-kernel</text>
+</svg>
+
 ### Heartbeat 750
 **2026-10-17 05:10 · session 964 · Osterwalder–Schrader quotient inner product non-degeneracy, L² Wilson transfer power-kernel collapsing, and grid symmetric-difference Lipschitz stability**
 

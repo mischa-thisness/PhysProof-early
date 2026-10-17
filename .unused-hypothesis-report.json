@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-17T11:14:46.505087+00:00",
+  "generated": "2026-10-17T12:22:39.927611+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -3660,6 +3660,18 @@
       "proof_preview": "by   have h\u0394r : 0 < \u0394 - r := by linarith   set \u03b5 := min r (\u0394 - r) / 2 with h\u03b5_def   have h\u03b5_pos : 0 < \u03b5 := by positivity   have hE_nonzero := hE_support r hr_sp"
     },
     {
+      "name": "sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
+      "line": 721,
+      "unused": [
+        "hc0"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "N) \u03bd h\u03b2 ^ n) f\u27eb_\u2102).re) :     c ^ 2 * \u2016f\u2016 ^ 2 \u2264 (\u27eaf, (transfer (N := N) \u03bd h\u03b2 ^ (2 * n)) f\u27eb_\u2102).re := by   by_cases hf : f = 0   \u00b7 simp [hf]   \u00b7 have hpos : 0 < \u2016f"
+    },
+    {
       "name": "sqrtPrim_ge",
       "file": "PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean",
       "line": 120,
@@ -4129,10 +4141,10 @@
     }
   ],
   "stats": {
-    "total_findings": 335,
+    "total_findings": 336,
     "findings_with_3plus": 17,
     "high_confidence": 14,
-    "low_confidence": 321,
+    "low_confidence": 322,
     "high_confidence_3plus": 3
   }
 }
