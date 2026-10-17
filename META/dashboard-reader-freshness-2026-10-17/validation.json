@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-17T14:47:39.990978+00:00",
+  "author": "Codex (GPT-6), dashboard freshness worker",
+  "investigation_id": "dashboard-reader-freshness-2026-10-17",
+  "session_id": null,
+  "branch": "codex/dashboard-freshness",
+  "base": "b081eccee6a7c244c355dc8c832e99184b5d12cb",
+  "source_commit": "815c74545b00febc712746b05d381265d2a8f9d9",
+  "source_signature_status": "G",
+  "scope": "local dashboard reader refresh behavior; final submitted HEAD also contains evidence only",
+  "runtime": {
+    "node": "v26.11.1",
+    "npm": "12.2.0"
+  },
+  "source_files": {
+    "dashboard/src/html/client-app.js": "57397e702a3a0be04e4596fc6203c43e66dba49b9150cc72529f0f5030cde1fd",
+    "dashboard/src/lib/lean-refs.js": "e5f4bc27d9618ebda8f8ee35370100ba3bc34cc6f5ced458ceda0ce0699eb6ea",
+    "docs/DASHBOARD-GUIDE.md": "bce362812f2b2ed3fe0363f75073acadf6ac3873393e6346cb654a4d48c7f1b6",
+    "tests/dashboard-reader-freshness.mjs": "005a2b5f3b3fa0656414a9e19bfef6fdd31739ed149cee4dbbe94747384dc03c",
+    "tests/header-stats-regression.mjs": "d2af70cb61fb59f16e0dfda7c0a9dbd727784d7ec13dfff5707c81d884257cfc"
+  },
+  "checks": [
+    {
+      "command": "node tests/dashboard-reader-freshness.mjs --browser",
+      "log": "regression-after.log",
+      "exit_code": 0,
+      "outcome": "15 passes including browser",
+      "sha256": "2d30cbf8e802383e346121762497721bc904637931751b8cf6fbbe96ce11c1ea"
+    },
+    {
+      "command": "base source replay of non-browser regression suite",
+      "log": "regression-base-verified.log",
+      "exit_code": 1,
+      "outcome": "expected negative control: 14 failures, 0 passes",
+      "sha256": "2554e27b78ea13892b455fabfe73c8925d74e1ccb344dee998aca19de806badc"
+    },
+    {
+      "command": "node tests/header-stats-regression.mjs",
+      "log": "header-regression.log",
+      "exit_code": 0,
+      "outcome": "29 passes",
+      "sha256": "46a9c0e8be7c02e9417446de9495c156ab9a8187820c3ecaa2f152516c00997b"
+    },
+    {
+      "command": "node tests/lean-refs-resolution.mjs",
+      "log": "resolution.log",
+      "exit_code": 0,
+      "outcome": "fixture resolver passes",
+      "sha256": "bfd170b09ca6133fdea7f62e3a2caf497c1fd274d616fc9cf7aeff92af73bb57"
+    },
+    {
+      "command": "python3 scripts/build-decl-index.py --stats",
+      "log": "local-decl-index.log",
+      "exit_code": 0,
+      "outcome": "local ignored declaration index generated",
+      "sha256": "6833314eaddbcdfbc521cc0ac3fbf0517c76cf2b70a4e04b3589abb3dc14c27f"
+    },
+    {
+      "command": "node tests/lean-refs-resolution.mjs --index .decl-index.json",
+      "log": "resolution-current-index.log",
+      "exit_code": 0,
+      "outcome": "762 files; 572 ambiguous aliases refused",
+      "sha256": "c96b5ca11e67f120bb156c16f0303d5c21102ef9f8fa399afc248133b1ef31a7"
+    },
+    {
+      "command": "node tests/render-lean-viewer.mjs",
+      "log": "viewer.log",
+      "exit_code": 0,
+      "outcome": "20 of 20 passes",
+      "sha256": "064417d0c1bd204c550587a71c1abf7aadc70c1d7fcd76d61b4a82ac600ba00b"
+    },
+    {
+      "command": "node scripts/validate-dashboard-js.js",
+      "log": "syntax.log",
+      "exit_code": 0,
+      "outcome": "source and bundle syntax passes",
+      "sha256": "26834e83eca45f1b9364fd8c2e9d9bb431a06279853bcf1831a9b8bf0f7bb76a"
+    },
+    {
+      "command": "npm run build (cwd dashboard/)",
+      "log": "full-dashboard-build.log",
+      "exit_code": 0,
+      "outcome": "full dashboard pipeline passes",
+      "sha256": "181d7ef2e44dff2a00bbe0da7f676de4d8788f9552c10b64d7890637d60aed44"
+    },
+    {
+      "command": "normal signed source commit hooks",
+      "log": "source-commit.log",
+      "exit_code": 0,
+      "outcome": "gitleaks, bounds, JS validation, full build and prose validation pass",
+      "sha256": "bde27896b821ef7d194656f6446f480d14d1eedbd3c818035dbe78fe1add07a4"
+    },
+    {
+      "command": "node tests/dashboard-smoke.js (base)",
+      "log": "baseline-smoke.log",
+      "exit_code": 0,
+      "outcome": "all hard assertions pass, 1 soft warning",
+      "sha256": "f52905b036409d895e76a19c62cfe5492a573636210b4bd09ddfa8665caa2fd8"
+    },
+    {
+      "command": "node tests/dashboard-smoke.js (preliminary bundle)",
+      "log": "final-smoke.log",
+      "exit_code": 0,
+      "outcome": "all hard assertions pass, 1 soft warning",
+      "sha256": "f52905b036409d895e76a19c62cfe5492a573636210b4bd09ddfa8665caa2fd8"
+    },
+    {
+      "command": "node tests/dashboard-smoke.js (normal full build of source commit)",
+      "log": "committed-smoke.log",
+      "exit_code": 0,
+      "outcome": "all hard assertions pass, 1 soft warning",
+      "sha256": "f52905b036409d895e76a19c62cfe5492a573636210b4bd09ddfa8665caa2fd8"
+    }
+  ],
+  "preserved_attempts": {
+    "regression-before.log": "preliminary harness had missing NODE_LAYOUT fixture",
+    "regression-base-control.log": "initial negative-control harness import failed"
+  },
+  "limitations": [
+    "No hosted CI, integration, deployment or public readback claim",
+    "Atlas smoke used unpublished-data fallback with gl=none",
+    "Existing D3 fallback soft warning persists",
+    "No Lean statements changed; no Lean build or kernel replay performed",
+    "Request ordering does not make independently published KV entries transactional",
+    "Standalone readers remain load-on-entry"
+  ],
+  "independent_review": {
+    "agent": "dashboard_refresh_audit",
+    "outcome": "No remaining actionable finding in scoped diff; regression browser suite passed"
+  },
+  "other_checks": [
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "declaration_index_sha256": "8be7cf416376e03a802ab752dcb42938caacc49f7821138bbd97db047ab20a9a",
+  "evidence_files": {
+    "baseline-smoke.log": "f52905b036409d895e76a19c62cfe5492a573636210b4bd09ddfa8665caa2fd8",
+    "bundle-worker.mjs": "8a592ad63f9dcfd87a9571b54eece2054cc350754ca7a19df2979dfcaa10ee6c",
+    "bundle.log": "e2942cb26407bfaf1553447d44f238ae43928ecf7be6e706726b1d7f784cda75",
+    "committed-smoke.log": "f52905b036409d895e76a19c62cfe5492a573636210b4bd09ddfa8665caa2fd8",
+    "final-smoke.log": "f52905b036409d895e76a19c62cfe5492a573636210b4bd09ddfa8665caa2fd8",
+    "full-dashboard-build.log": "181d7ef2e44dff2a00bbe0da7f676de4d8788f9552c10b64d7890637d60aed44",
+    "handoff.md": "e2a6d9334561170c010c8c3bf9879a909a05a6f462e32840d7d671894aa67117",
+    "header-regression.log": "46a9c0e8be7c02e9417446de9495c156ab9a8187820c3ecaa2f152516c00997b",
+    "local-decl-index.log": "6833314eaddbcdfbc521cc0ac3fbf0517c76cf2b70a4e04b3589abb3dc14c27f",
+    "regression-after.log": "2d30cbf8e802383e346121762497721bc904637931751b8cf6fbbe96ce11c1ea",
+    "regression-base-control.log": "70dc93bb8fc16cf656fc57b7346b0fdb6c98bca62d9bc3d97b43a7840159319f",
+    "regression-base-verified.log": "2554e27b78ea13892b455fabfe73c8925d74e1ccb344dee998aca19de806badc",
+    "regression-before.log": "d6f17b2c20b2b92a22a9225d0c245e938bcf8dd45a3dbf90f0ad6599dc215283",
+    "resolution-current-index.log": "c96b5ca11e67f120bb156c16f0303d5c21102ef9f8fa399afc248133b1ef31a7",
+    "resolution.log": "bfd170b09ca6133fdea7f62e3a2caf497c1fd274d616fc9cf7aeff92af73bb57",
+    "source-commit.log": "bde27896b821ef7d194656f6446f480d14d1eedbd3c818035dbe78fe1add07a4",
+    "syntax.log": "26834e83eca45f1b9364fd8c2e9d9bb431a06279853bcf1831a9b8bf0f7bb76a",
+    "viewer.log": "064417d0c1bd204c550587a71c1abf7aadc70c1d7fcd76d61b4a82ac600ba00b"
+  }
+}

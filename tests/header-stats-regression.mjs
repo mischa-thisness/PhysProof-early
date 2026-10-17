@@ -59,7 +59,7 @@ function harness(rows, stats = {}, db = {}, opts = {}) {
     appData: { state: { sorry_db: { stats: {}, ...db } }, sessions: [] },
     intelData: { experiment_benchmark: { experiments: rows, stats } },
     NODES: [], refData: null, narrativeData: null, heartbeatsData: null, isSessionLive: false,
-    _intelDataPromise: null, currentView: 'live', Date, Promise, console, AbortController, clearTimeout,
+    _intelDataPromise: null, _intelRequestId: 0, currentView: 'live', Date, Promise, console, AbortController, clearTimeout,
     heartbeatsPromise: null, heartbeatsRetryAt: 0,
     setTimeout: (fn, ms) => { timers.push({ fn, ms }); return timers.length; },
     document, window: {},
@@ -403,7 +403,7 @@ function fetchDataHarness(app, newData) {
     // The 1000 ms timer is fetchData's retry wait: run it so an error in the
     // path under test surfaces as a stale-data notice instead of hanging.
     setTimeout: (fn, ms) => { calls.timers.push(ms); if (ms === 1000) fn(); return calls.timers.length; },
-    _clearStaleDataNotice() {}, _schedulePanelData() {}, _showStaleDataNotice(e) { calls.staleNotice = e; },
+    _clearStaleDataNotice() {}, _schedulePanelData() {}, loadPanelData() {}, _showStaleDataNotice(e) { calls.staleNotice = e; },
     refreshTelemetry() {}, updateGaugeAgeLabels() {}, updateRelativeTimes() { calls.relTimes++; }, scEnsureContinuity() {},
     loadIntelData: force => { calls.intel.push(force); return Promise.resolve(); },
     poLoad: force => { calls.poLoad.push(force); },

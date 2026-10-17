@@ -5279,42 +5279,75 @@ var heartbeatsPromise = null;
 var heartbeatsRetryAt = 0;
 
 // Detail-panel data: literature references and PLG narratives. Fetched OFF the
-// first-paint path (see fetchData) and at most once each; if one lands while a
-// node is selected, the open panel is re-rendered so the section fills in.
+// first-paint path (see fetchData), then refreshed on publication changes.
+// Keep the last successful values while requests are pending or unavailable.
 var _panelDataInFlight = false;
 var _panelDataScheduled = false;
+var _panelRequestId = 0;
+var _panelRefreshNeeded = false;
+var _panelRetryAt = 0;
 // Idle prefetch: warm before the first click, but never in front of the graph.
 function _schedulePanelData() {
-  if (_panelDataScheduled || (refData && narrativeData)) return;
+  if (_panelDataScheduled || _panelDataInFlight || Date.now() < _panelRetryAt
+      || (refData && narrativeData && !_panelRefreshNeeded)) return;
   _panelDataScheduled = true;
   var go = function() { loadPanelData(); };
   if (window.requestIdleCallback) window.requestIdleCallback(go, { timeout: 6000 });
   else setTimeout(go, 2500);
 }
-function loadPanelData() {
-  if (_panelDataInFlight || (refData && narrativeData)) return;
+function loadPanelData(force) {
+  if (!force && (_panelDataInFlight || Date.now() < _panelRetryAt
+      || (refData && narrativeData && !_panelRefreshNeeded))) return;
+  var requestId = ++_panelRequestId;
+  var refresh = force || _panelRefreshNeeded;
   _panelDataInFlight = true;
   var want = [];
-  if (!refData) want.push(['/api/references', function(j) { refData = j; }]);
-  if (!narrativeData) want.push(['/api/narratives', function(j) { narrativeData = j; }]);
+  if (refresh || !refData) want.push(['/api/references', function(j) { refData = j; }]);
+  if (refresh || !narrativeData) want.push(['/api/narratives', function(j) { narrativeData = j; }]);
   if (!want.length) { _panelDataInFlight = false; return; }
-  Promise.all(want.map(function(w) {
-    return fetch(w[0]).then(function(r) { return r.ok ? r.json() : null; })
-      .then(function(j) { if (j) w[1](j); }).catch(function() {});
+  var failed = false;
+  return Promise.all(want.map(function(w) {
+    var controller = new AbortController();
+    var timeout = setTimeout(function() { controller.abort(); }, 15000);
+    return fetch(w[0], {cache: 'no-cache', signal: controller.signal})
+      .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(j) {
+        if (!j || typeof j !== 'object' || Array.isArray(j)) throw new Error('Invalid panel data');
+        if (requestId === _panelRequestId) w[1](j);
+      }).catch(function() { failed = true; }).finally(function() { clearTimeout(timeout); });
   })).then(function() {
+    if (requestId !== _panelRequestId) return;
     _panelDataInFlight = false;
     _panelDataScheduled = false;
+    _panelRefreshNeeded = failed;
+    _panelRetryAt = failed ? Date.now() + 30000 : 0;
     // Only repaint if something is actually showing this data.
     try {
-      if (typeof selectedNode !== 'undefined' && selectedNode && typeof renderDetail === 'function') renderDetail();
+      if (typeof selectedNode !== 'undefined' && selectedNode) refreshSelectedDetail();
     } catch (e) {}
   });
+}
+
+function refreshSelectedDetail() {
+  var panel = document.getElementById('detail-panel');
+  var drawer = document.getElementById('detail-drawer-content');
+  var drawerScroll = document.getElementById('detail-drawer');
+  var panelTop = panel ? panel.scrollTop : 0;
+  var drawerTop = drawerScroll ? drawerScroll.scrollTop : 0;
+  renderDetail();
+  if (document.querySelector('#detail-drawer.open')) {
+    if (selectedNode) renderDetailInDrawer(true);
+    else if (drawer && panel) drawer.innerHTML = panel.innerHTML;
+  }
+  if (panel) panel.scrollTop = panelTop;
+  if (drawerScroll) drawerScroll.scrollTop = drawerTop;
 }
 
 var refData = null;
 var narrativeData = null;
 var intelData = null;
 var _intelDataPromise = null;
+var _intelRequestId = 0;
 function loadIntelData(force) {
   // The 'force' flag bypasses the cache to re-pull /api/intelligence after a push, so the
   // priority half of the live surfaces — the pinned "What's hard right now" card
@@ -5322,13 +5355,15 @@ function loadIntelData(force) {
   // Trust/Frontier lenses — tracks every regeneration of .priority-ranking.json
   // instead of freezing at first load. Without it, the two guards below keep
   // the warm/idle/first-load callers a no-op once intel is cached (no refetch
-  // storm). The push trigger lives in fetchData's heavyStale block.
+  // storm). The publication-change trigger lives in fetchData.
   if (!force && intelData) return Promise.resolve(intelData);
   if (!force && _intelDataPromise) return _intelDataPromise;
-  _intelDataPromise = fetch('/api/intelligence').then(function(r) {
+  var requestId = ++_intelRequestId;
+  _intelDataPromise = fetch('/api/intelligence', {cache: force ? 'no-cache' : 'default'}).then(function(r) {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
   }).then(function(data) {
+    if (requestId !== _intelRequestId) return intelData;
     if (data && Object.keys(data).length > 0) {
       // SWAP, never null: intelData is only ever reassigned here, inside this
       // non-empty gate, so no surface (lazy modals that deref intelData.*
@@ -5341,7 +5376,7 @@ function loadIntelData(force) {
       // Propagate priority-ranking into is_frontier so the Frontier lens works.
       _mergeIntelFrontierIntoNodes();
       if (currentView === 'graph') {
-        try { renderGraph(); renderDetail(); renderLegend(); } catch (_) {}
+        try { renderGraph(); refreshSelectedDetail(); renderLegend(); } catch (_) {}
       }
       _intelRetryUsed = false;
       // s920 (header freshness, C1): repaint the whole stats row when intel
@@ -5370,6 +5405,7 @@ function loadIntelData(force) {
     _intelRetryOnce();
     return null;
   }).catch(function() {
+    if (requestId !== _intelRequestId) return intelData;
     _intelDataPromise = null;
     _intelRetryOnce();
     return null;
@@ -5384,7 +5420,11 @@ var _intelRetryUsed = false;
 function _intelRetryOnce() {
   if (_intelRetryUsed) return;
   _intelRetryUsed = true;
-  setTimeout(function() { try { loadIntelData(true); } catch (_) {} }, 5000);
+  var requestId = _intelRequestId;
+  setTimeout(function() {
+    if (requestId !== _intelRequestId) return;
+    try { loadIntelData(true); } catch (_) {}
+  }, 5000);
 }
 // Re-render the header stats row in place, keeping an open phone "more" panel
 // open and keyboard focus on the pill that had it.
@@ -6001,6 +6041,7 @@ function buildNodes(apiNodes, sorrys) {
   Object.keys(nodeMap).forEach(function(id) { NODES.push(nodeMap[id]); });
   NODE_MAP = {};
   NODES.forEach(function(n) { NODE_MAP[n.id] = n; });
+  if (selectedNode) selectedNode = NODE_MAP[selectedNode.id] || null;
   if (window._urlSelectedNodeId && !selectedNode && NODE_MAP[window._urlSelectedNodeId]) {
     selectedNode = NODE_MAP[window._urlSelectedNodeId];
     delete window._urlSelectedNodeId;
@@ -20543,6 +20584,24 @@ async function fetchData(retries) {
     // requested on idle, and on demand the moment a panel actually needs them.
     _schedulePanelData();
 
+    // Auxiliary caches follow publications whether the change is first seen in
+    // a lite tick or in its full follow-up. A later sync supersedes pending
+    // requests; older completions cannot overwrite the newly requested data.
+    var publicationChanged = appData && ((appData.lastSync !== newData.lastSync)
+      || (appData.sessionsSig !== newData.sessionsSig));
+    if (publicationChanged) {
+      loadIntelData(true);
+      loadPanelData(true);
+      try { if (typeof poLoad === 'function') poLoad(true); } catch (_) {}
+      try {
+        if (window.PPLeanRefs && window.PPLeanRefs.refresh) {
+          window.PPLeanRefs.refresh(function(ok) {
+            if (ok && selectedNode) refreshSelectedDetail();
+          });
+        }
+      } catch (_) {}
+    }
+
     if (newData.lite) {
       // Splice the cached heavy blobs back in so the wholesale appData=newData
       // assignment (and every appData.state.* reader) keeps working. These change only on a
@@ -20562,25 +20621,6 @@ async function fetchData(retries) {
       if (heavyStale) {
         window._stateHydrated = false;
         setTimeout(function() { try { fetchData(); } catch (_) {} }, 80);
-        // A push rotated lastSync / sessions → the intelligence blob
-        // (.priority-ranking.json, cascade counts, triage verdicts) was
-        // regenerated in the SAME push batch as the new sorry_db. Force-refetch it
-        // once so the "What's hard right now" card and the /graph lenses track the
-        // push instead of freezing at first load. Gated on heavyStale (fires only
-        // on a real push, not every 5 s poll) + an in-flight flag so overlapping
-        // pushes never double-fetch. loadIntelData's catch resolves (never
-        // rejects), so .finally always clears the flag.
-        if (!window._intelForceInflight) {
-          window._intelForceInflight = true;
-          try {
-            loadIntelData(true).finally(function() { window._intelForceInflight = false; });
-          } catch (_) { window._intelForceInflight = false; }
-        }
-        // s920 (C6 i): the Progress status line is fetched once per tab and was
-        // pinned to that copy across every later push. The same sync rewrote
-        // the progress report, so refetch it now (poLoad deduplicates an
-        // in-flight request; a failure keeps the previous snapshot, labelled).
-        try { if (typeof poLoad === "function") poLoad(true); } catch (_) {}
       }
     } else {
       // Full fetch landed — the heavy blobs are fresh; switch polls to lite.
@@ -20826,8 +20866,10 @@ async function fetchData(retries) {
         try { initTouchPanZoom(); } catch (_) {}  // re-wire pinch/pan on the fresh svg
         try { renderLegend(); } catch (_) {}      // done/sorry tallies may have moved
         if (_gw) { _gw.scrollLeft = _sl; _gw.scrollTop = _st; }
-        if (selectedNode) { try { renderDetail(); } catch (_) {} }
       }
+      // Labels, explanations and audit metadata can change without moving any
+      // graph geometry. Keep the inspect panel independent of the SVG cache.
+      try { refreshSelectedDetail(); } catch (_) {}
     } else {
       renderCurrentView();
     }
@@ -22382,4 +22424,3 @@ function _renderArtGalleryModal() {
     + '</div>';
 }
 `;
-
