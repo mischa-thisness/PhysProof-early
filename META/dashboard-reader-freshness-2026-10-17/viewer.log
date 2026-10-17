@@ -1,0 +1,29 @@
+npm notice run physproof-dash@0.2.0 npx
+npm notice run 'esbuild' /home/mischa/.codex/worktrees/dashboard-freshness/PhysProof/.render-out/_entry.mjs --bundle --platform=node --loader:.woff2=binary --outfile=/home/mischa/.codex/worktrees/dashboard-freshness/PhysProof/.render-out/_emit.cjs
+
+  ../.render-out/_emit.cjs  3.0mb ⚠️
+
+⚡ Done in 61ms
+  PASS  declaration index loads
+  PASS  declaration name resolves  — PhysProof/Foundations/Metatheory/HonestGaps.lean:144
+  PASS  full path resolves  — PhysProof/Foundations/Awareness/Core.lean:0
+  PASS  bare basename resolves  — PhysProof/Foundations/Metatheory/HonestGaps.lean:0
+  PASS  module name resolves  — PhysProof/Foundations/Awareness/Core.lean:0
+  PASS  build-error location resolves  — PhysProof/Analysis/UnboundedOperator/BorelPVM.lean:311
+  PASS  ambiguous basename refuses  — Basic.lean -> null
+  PASS  non-project identifier refuses  — norm_num -> null
+  PASS  code spans enhanced  — 2/3 linked
+  PASS  viewer opens
+  PASS  source renders with lines  — 265 lines
+  PASS  sorry gutter marks render  — 3 marked
+  PASS  meta bar populated  — imports 1imported by 2no axioms declaredlast touched s700 · Jun 27 1:38 PM
+  PASS  forward imports linkified  — 1 imports
+  PASS  declaration outline renders  — 4 entries, first "thmis_implies_ought_gap"
+  PASS  navigating pushes history
+  PASS  back returns to the previous file  — PhysProof/Foundations/Metatheory/HonestGaps.lean
+  PASS  detector marks render in the gutter  — CompactSimple.lean: 3 lines, 3 badges, 2 axiom badges
+  PASS  palette finds declarations  — 1 hits: Declis_implies_ought_gapPhysProof.Metatheory.HonestGaps · HonestGaps.l
+  PASS  no page errors
+
+20/20 checks passed
+screenshots in /home/mischa/.codex/worktrees/dashboard-freshness/PhysProof/.render-out
