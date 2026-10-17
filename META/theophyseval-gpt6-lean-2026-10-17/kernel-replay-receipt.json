@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-10-17T18:04:39.014838+00:00",
+  "investigation_id": "theophyseval-gpt6-lean-2026-10-17",
+  "author_model": "GPT-6-Astra",
+  "verified_source_commit": "e406a6acf90521d720c70c37b23d5b4999ed1713",
+  "source_commit_with_latest_Lean_edit": "1c36d531d216d4552493e689cad840f7de4e08fc",
+  "branch": "codex/theophyseval-gpt6-lean-2026-10-17",
+  "module": "PhysProof.Validation.TheoPhysEvalGPT6Test",
+  "module_source_sha256": "1608563417b0590f4e995f3034722b62c130819a6f37398c32211f2f7fdb8604",
+  "module_olean": {
+    "bytes": 1601360,
+    "sha256": "6a3346aa9437fd59799fbb5d2132aba6ab059ab9cf1554b582108789fb9e2dbc"
+  },
+  "outcome": "passed",
+  "execution": {
+    "command": [
+      "flock",
+      "-n",
+      ".lake-build.lock",
+      "flock",
+      "-n",
+      ".envcheck.lock",
+      "timeout",
+      "-k",
+      "30",
+      "900",
+      "lake",
+      "env",
+      "leanchecker",
+      "--fresh",
+      "--verbose",
+      "PhysProof.Validation.TheoPhysEvalGPT6Test"
+    ],
+    "environment": {
+      "LAKE_NO_EMIT": "1",
+      "LEAN_NUM_THREADS": "1"
+    },
+    "started_utc": "2026-10-17T17:51:58.651951+00:00",
+    "source_commit": "e406a6acf90521d720c70c37b23d5b4999ed1713",
+    "other_Lean_processes_observed_at_start": [],
+    "finished_utc": "2026-10-17T18:03:12.974151+00:00",
+    "elapsed_seconds": 674.3208851379968,
+    "exit_code": 0,
+    "children_max_rss_kib": 3793552,
+    "children_user_seconds": 642.759818,
+    "children_system_seconds": 4.816601,
+    "resource_measurement": "Python resource.getrusage(RUSAGE_CHILDREN); high-water max across exited child process tree, not sum of simultaneous resident sets."
+  },
+  "checker_implementation": "Installed Lean 4.30.0-rc1 builtin leanchecker using Lean own kernel; separate process, not an independent implementation.",
+  "replay_mode": "--fresh: replay the target imported environment constant map into an empty Lean environment, subject to implementation exclusions.",
+  "input_identity": {
+    "before_and_after_snapshots_equal": true,
+    "tracked_project_Lean_and_build_input_count": 2038,
+    "tool_file_count": 8,
+    "artifact_part_count": 32467,
+    "artifact_bytes": 7546531224,
+    "artifact_map_sha256": "7553625a7bbc856c6f314f68f40c2b398b71fde2ab1055f0a972b1b97a8ab14b",
+    "artifact_inventory_scope": "All .olean, .olean.server and .olean.private files on the resolved Lean search path; overinclusive of target dependency closure.",
+    "module_or_declaration_verification_count": "Not reported; inventory count must not be used as verified module/declaration count."
+  },
+  "pre_replay_wrapper_build": {
+    "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Validation.TheoPhysEvalGPT6Test",
+    "exit_code": 0,
+    "jobs": 3290,
+    "incremental": true
+  },
+  "prior_receipts": [
+    "flow-build-receipt.json",
+    "full-build-receipt.json"
+  ],
+  "retained_non_results": [
+    "The --help probe was terminated (143) because no help branch exists and it selected the default root; no verification credited.",
+    "The first instrumented command failed (69) because /usr/bin/time is absent; no checker began."
+  ],
+  "limits": [
+    "The same Lean kernel implementation is trusted; no independent external kernel implementation was run.",
+    "Replay skips unsafe and partial declarations. Imported axioms remain axioms; this does not certify all imported declarations as assumption-free.",
+    "The 38 theorem-specific no-sorry and pure-kernel guards and six printed standard-axiom closures are separate prior compilation evidence.",
+    "This is target-module/import-closure replay, not a whole-PhysProof root replay or clean source dependency rebuild.",
+    "Other worktrees began builds after launch; private writable COW artifacts and identical before/after hashes protect source identity, not host-wide process exclusivity.",
+    "No theorem, statement, Lean source, build input or replay-visible artifact changed during the check.",
+    "The physical model correspondence, official benchmark scores, canonical root integration, hosted CI and publication are separate evidence layers."
+  ],
+  "evidence_sha256": {
+    "snapshot_replay_inputs.py": "277826c8896a2e3855158f96b7297440c33f079600de66f07879894ab0787f1b",
+    "KERNEL-REPLAY-METHOD.md": "6f634c042c077f726dc451afd979c597ec938de2ff9dddcda22ba9986fb3329b",
+    "replay-inputs-before.json.gz": "dfd582d7d3738637a11f558f981fb44fc32cbf047a17a2f045fd2d91d6cf9c9d",
+    "replay-inputs-after.json.gz": "dfd582d7d3738637a11f558f981fb44fc32cbf047a17a2f045fd2d91d6cf9c9d",
+    "fresh-kernel-replay-run.json": "eb326bb84ff378a50d3d162e21431acd1cdc270059ae8375e723edd5bdbf71da",
+    "fresh-kernel-replay.log": "cc5c40c11a19196b4cf0a46e4cff467f5454ffe239b18aad9e4846d1f2707b3a",
+    "fresh-kernel-replay-samples.jsonl": "3b21318981c9fa020834ebaf8169778be5a214e7cf18c7cf47d75039e12594bc",
+    "replay-toolchain-dependencies.json": "9e9e51a9bb4626048fc308692c0ef090c49b049686c930738c0070a7fbca9de8",
+    "replay-help-probe.json": "01c212bb5cc2c4a0e08558dc34ed2976c8967ba3c997a214ad68033243fa5cdb",
+    "fresh-kernel-replay-attempt-1.json": "01c08109360b9494db72d9e4016e4d5c67f4a53012f829e7dddadb9616615036",
+    "fresh-kernel-replay-attempt-1.log": "6e911eaf62c9e303991186a38693f2481f7c557a4b2562a14e514172955a74b2",
+    "pre-replay-target-build.log": "a2fa78012b8e1c5071d255bb810f674cb6f9977fd2c9786dbe03772ed4dd5353",
+    "pre-replay-target-build.log.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "pre-replay-target-build.log.target": "0f3ca7972d78fcab3ef1b55e91b0f7e8ce7e73e300106a8eed4559e0ff19d95c"
+  }
+}
